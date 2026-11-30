@@ -143,6 +143,7 @@ import { MURIM_WUXIA_TOOLS } from "./murimWuxiaTools";
 import { JOSEON_DOOR_TOOLS } from "./joseonInteriorLink";
 import { SKY_ISLAND_TOOLS } from "./skyIslandTools";
 import { STEAMPUNK_CITY_TOOLS } from "./steampunkCityTools";
+import { CYBERPUNK_CITY_TOOLS } from "./cyberpunkCityTools";
 import { SF_STATION_TOOLS } from "./sfStationTools";
 import { WASTELAND_TOOLS } from "./wastelandTools";
 import { GOTHIC_PLACE_TOOLS } from "./gothicPlaceTools";
@@ -345,6 +346,8 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(SKY_ISLAND_TOOLS, "tile"),
   // 스팀펑크 도시(steampunk_city) 구성기 — 거리·공장역·운하 부두·실내 여섯 가지를 한 번에 짓고(배치·통행은 구성기), 건물 문 ↔ 실내를 잇는다.
   ...withDomain(STEAMPUNK_CITY_TOOLS, "tile"),
+  // 사이버펑크 네온 시티(cyberpunk_city) 구성기 — 네온 대로·야시장·구룡 뒷골목·메가코프 광장·운하 부두·사이버 몰을 짓고 건물 문 ↔ 실내를 잇는다.
+  ...withDomain(CYBERPUNK_CITY_TOOLS, "tile"),
   // JRPG 한 고장 분량 — 마을 집 문 ↔ 여관·상점·장로 실내, 가장자리 ↔ 가도(보이는 적·상자), 가도 끝 ↔ 던전(중간 보스·수호자)을 하위 도구로 잇는다.
   ...withDomain(JRPG_VOLUME_TOOLS, "tile"),
   // 크로노 트리거·FF6 한 장 — 거점 장면 + 실내·장면·던전 갈래 + NPC·퀘스트·사건 컷신·시간의 문을 하위 도구로 묶는다.

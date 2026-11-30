@@ -20,6 +20,8 @@ export const PLACE_STYLES = [
   { id: "kr-modern", about: "present-day Korea (Seoul etc., modern_city chipset): street, house" },
   { id: "jp-modern", about: "present-day Japan (jp_city chipset): street, house, village" },
   { id: "wizarding", about: "magic school, Hogwarts-like (wizarding_world): interior, house, village, street" },
+  { id: "steampunk", about: "Victorian steampunk city (steampunk_city): interior, house, village, street" },
+  { id: "cyberpunk", about: "neon cyberpunk megacity (cyberpunk_city): interior, house, village, street" },
   { id: "sengoku", about: "Sengoku/Edo Japan interiors (interior with layout)" },
   { id: "modern", about: "generic modern interiors (interior with layout, modern_city room kit)" },
   { id: "monster", about: "monster-collecting (Pokémon-like) starter town: village, empty project only" },
@@ -29,8 +31,8 @@ export type PlaceStyleId = (typeof PLACE_STYLES)[number]["id"];
 export const DEFAULT_PLACE_STYLE: PlaceStyleId = "fantasy";
 export const PLACE_STYLE_IDS: readonly PlaceStyleId[] = PLACE_STYLES.map((s) => s.id);
 
-/** 버들항 마을 빌더(village·칸 배치 마을)가 받지 않는 화풍 — 그 화풍의 마을은 제 빌더가 짓거나(일본·마법 학교) 지을 빌더가 없다(전국). */
-export const NOT_BEODEUL_VILLAGE: ReadonlySet<string> = new Set<PlaceStyleId>(["jp-modern", "wizarding", "sengoku"]);
+/** 버들항 마을 빌더(village·칸 배치 마을)가 받지 않는 화풍 — 그 화풍의 마을은 제 빌더가 짓거나(일본·마법 학교·스팀펑크·사이버펑크) 지을 빌더가 없다(전국). */
+export const NOT_BEODEUL_VILLAGE: ReadonlySet<string> = new Set<PlaceStyleId>(["jp-modern", "wizarding", "steampunk", "cyberpunk", "sengoku"]);
 
 /** 구조 있는 화풍 값 — 세계 장소(world.ts)와 칩셋 풀 마을(villageChipsetPool.ts). 앞붙이를 떼어 읽는다(낱말 판정이 아니다). */
 export const STRUCTURED_STYLE_PREFIXES = ["world:", "pool:"] as const;

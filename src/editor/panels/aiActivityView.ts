@@ -8,6 +8,7 @@ import { ACTIVITY_APPLIED_SUMMARY, ACTIVITY_APPLYING_SUMMARY, activityText, type
 import { activityArchiveFailed, readActivityArchive, retainActivityTrace } from "@/ai/activityTraceArchive";
 import { bindActivityLevel, createActivityLevelControl, getActivityLevel } from "./aiActivityPreference";
 import { toolBriefLabel, toolGroup, toolLabel } from "./aiToolLabels";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { friendlyExecutionError, GENERIC_EXECUTION_ERROR } from "@/ai/piAgent/userFacingCopy";
 
 export interface ActivityView { root: HTMLElement; update(trace: ActivityTrace | undefined, actor?: string): void }
@@ -120,6 +121,60 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
   } } });
   const controls = el("div", { class: "ai-activity-filters", children: [search, filter, actorFilter, latest, exportButton] });
   root.append(pipeline.root, meta, controls, more, columns, list, notice);
+  const setText = (node: HTMLElement, text: string): void => {
+    if (node.textContent === text) return;
+    const only = node.firstChild;
+    if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+    else node.textContent = text;
+  };
+  let watchedDetails: HTMLDetailsElement | null = null;
+  let pendingRenderFrame = 0;
+  let gestureUnsub: (() => void) | null = null;
+  const onWatchedDetailsToggle = (): void => {
+    if (watchedDetails && watchedDetails.open) {
+      watchedDetails.removeEventListener("toggle", onWatchedDetailsToggle);
+      watchedDetails = null;
+      render();
+    }
+  };
+  const deferIfCollapsedOrHidden = (): boolean => {
+    if (!root.isConnected || typeof root.closest !== "function") return false;
+    const closed = root.closest("details:not([open])") as HTMLDetailsElement | null;
+    if (closed) {
+      if (watchedDetails !== closed) {
+        watchedDetails?.removeEventListener("toggle", onWatchedDetailsToggle);
+        watchedDetails = closed;
+        closed.addEventListener("toggle", onWatchedDetailsToggle);
+      }
+      return true;
+    }
+    if (root.parentElement?.closest("[hidden]")) return true;
+    return false;
+  };
+  const scheduleRender = (): void => {
+    if (root.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          scheduleRender();
+        });
+      }
+      return;
+    }
+    if (root.isConnected && typeof requestAnimationFrame === "function") {
+      if (!pendingRenderFrame) {
+        pendingRenderFrame = requestAnimationFrame(() => {
+          pendingRenderFrame = 0;
+          if (root.isConnected && isMapGestureActive()) { scheduleRender(); return; }
+          render();
+        });
+      }
+      return;
+    }
+    render();
+  };
   let lastRowsSignature = "";
   let lastRender: { trace: ActivityTrace; actor?: string; level: string; shown: number; severity: string; selectedActor: string; query: string; failed: boolean; length: number } | undefined;
   function render(): void {
@@ -128,6 +183,7 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     const shouldHideRoot = level === "none" || !trace;
     if (root.hidden !== shouldHideRoot) root.hidden = shouldHideRoot;
     if (!trace || level === "none") return;
+    if (deferIfCollapsedOrHidden()) return;
     const current = trace;
     const failed = activityArchiveFailed(current.id);
     if (lastRender && lastRender.trace === current && lastRender.length === current.entries.length
@@ -155,7 +211,7 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     // 팀원 상세에서도 4단계 파이프라인 머리를 보인다 — 그 팀원의 기록만으로 단계를 센다.
     pipeline.update(actor ? { ...current, entries: index.byActor.get(actor) ?? [] } : current);
     const metaText = `실행 기록 · ${current.entries.length}건 · ${current.phase}`;
-    if (meta.textContent !== metaText) meta.textContent = metaText;
+    setText(meta, metaText);
     const source = actor ? index.byActor.get(actor) ?? [] : current.entries;
     const candidates = options.historical ? source.map(entry => entry.status === "running"
       ? { ...entry, status: "info" as const, summary: `${entry.summary} · 종료 응답 미수집` } : entry) : source;
@@ -336,7 +392,7 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     const warnings = [options.historical ? `이전 실행 기록 · 마지막 기록 상태: ${current.phase}` : "", current.dropped ? `보존 상한으로 이전 ${current.dropped}건이 제외됐어요.` : "", activityArchiveFailed(current.id) ? "기기에 기록을 저장하지 못했어요. 현재 화면에서 내려받을 수 있어요." : ""];
     if (level === "brief" && recent && ["turn", "delta", "heartbeat"].includes(recent.kind) && !["완료", "적용됨", "검토 대기", "실패", "중단", "버림"].includes(current.phase)) warnings.unshift("생각하는 중…");
     const warningText = warnings.filter(Boolean).join(" ");
-    if (notice.textContent !== warningText) notice.textContent = warningText;
+    setText(notice, warningText);
     const hideNotice = !warningText;
     if (notice.hidden !== hideNotice) notice.hidden = hideNotice;
   }
@@ -348,7 +404,7 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     if (trace?.id !== next?.id || actor !== memberActor) { shown = 50; opened.clear(); }
     trace = next; actor = memberActor;
     if (trace?.entries.length && options.archive !== false) retainActivityTrace(trace);
-    render();
+    scheduleRender();
   } };
 }
 

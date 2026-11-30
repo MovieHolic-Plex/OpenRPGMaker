@@ -2,7 +2,7 @@ import type { Command, GameEvent, MapId, Project, TilesetDef } from "@/project/t
 import { resolveCommandListAtPath } from "@/editor/eventCommandPaths";
 import { jsonEqual } from "@/util/structuralJson";
 import { shareContentDigests } from "@/project/persistence/core/contentDigest";
-import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { registerLazyTilesets, unregisterLazyTilesets } from "@/project/lazyTilesetRead";
 import {
   copyTilesetDictionaryPreservingLazy,
@@ -34,7 +34,7 @@ export function cloneProjectSharingReferenceDocuments(project: Project): Project
       continue;
     }
     const tileset = project.tilesets[id]!;
-    if (isPendingLazyTileset(tileset)) {
+    if (isPendingLazyTileset(tileset) || isFreshBundledTileset(tileset)) {
       lazy.push([id, tileset]);
       tilesets[id] = null as unknown as TilesetDef;
       continue;

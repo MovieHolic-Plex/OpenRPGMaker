@@ -42,6 +42,57 @@ export function yieldWhileGesture(apply: () => void, state: { off: (() => void) 
   return true;
 }
 
+/**
+ * 사용자가 맵 위에서 칠하기·팬·드래그 중이면 제스처가 끝날 때까지(최대 `maxWaitMs`) 기다린다.
+ * 조수 체크포인트 적용이 사용자의 포인터 제스처 한복판을 끊지 않게 한다.
+ */
+export function waitForMapGestureIdle(signal?: AbortSignal, maxWaitMs = 900): Promise<void> {
+  if (!active || signal?.aborted) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    let settled = false;
+    let off: (() => void) | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let rafId = 0;
+    const cleanup = (): void => {
+      off?.();
+      off = null;
+      if (timer !== null) { clearTimeout(timer); timer = null; }
+      if (rafId && typeof cancelAnimationFrame === "function") { cancelAnimationFrame(rafId); rafId = 0; }
+      signal?.removeEventListener("abort", onAbortOrDeadline);
+    };
+    const resolveNow = (): void => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve();
+    };
+    const onAbortOrDeadline = (): void => {
+      // Resolve directly without waiting on rAF so cancellation or deadline expiry never stalls in background tabs.
+      resolveNow();
+    };
+    const onGestureEnd = (): void => {
+      if (settled) return;
+      off?.();
+      off = null;
+      // Let one frame paint the user's completed stroke/pan before running heavy apply work,
+      // while keeping the deadline timer and abort listener active until resolution.
+      if (typeof requestAnimationFrame === "function" && !signal?.aborted) {
+        if (!rafId) {
+          rafId = requestAnimationFrame(() => {
+            rafId = 0;
+            resolveNow();
+          });
+        }
+      } else {
+        resolveNow();
+      }
+    };
+    off = subscribeMapGesture((on) => { if (!on) onGestureEnd(); });
+    timer = setTimeout(onAbortOrDeadline, maxWaitMs);
+    signal?.addEventListener("abort", onAbortOrDeadline, { once: true });
+  });
+}
+
 /** 테스트 전용. */
 export function resetMapGestureForTest(): void {
   active = false;

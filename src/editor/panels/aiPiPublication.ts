@@ -8,6 +8,7 @@ import { mapLossConfirmRequest } from "@/ai/mapDestructionConfirm";
 import { applyProposedProject, captureApplyAuthority } from "@/editor/tools/applyChangesetToStore";
 import { describeMergeConflicts } from "@/project/projectMerge";
 import { adoptSpatialToolProof } from "@/editor/tools/spatialToolState";
+import { waitForMapGestureIdle } from "@/editor/mapGestureState";
 import { isUntouchedMap } from "@/project/projectBlankness";
 import type { Project } from "@/project/types";
 import { registerAssistantDecision, requestAssistantDecisionDetailed } from "./aiDecisionPrompt";
@@ -108,6 +109,9 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
     }
     surface.signal?.throwIfAborted();
     await presentation?.beforeApply(project, next);
+    surface.signal?.throwIfAborted();
+    // 사용자가 지금 맵을 칠하거나 드래그·팬하는 중이면 제스처가 끝날 때까지 체크포인트 반영을 양보한다.
+    await waitForMapGestureIdle(surface.signal);
     surface.signal?.throwIfAborted();
     adoptSpatialToolProof(next, checkpoint.spatialProof, project);
     const result = await applyProposedProject(next, {

@@ -64,7 +64,7 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const localizeNewPlace = (spec: PlaceSpec): PlaceSpec => {
     const taskText = String(task ?? "");
     const style = placeStyleOf(spec);
-    const keyed = style === "joseon" || style === "wizarding" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
+    const keyed = style === "joseon" || style === "wizarding" || style === "steampunk" || style === "cyberpunk" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
     if (keyed.type !== "village") return keyed;
     // 한국 현대 화풍 마을은 버들항 종류 표를 쓰지 않는다(마을 빌더가 받아도 버들항 종류 이름을 붙이지 않는다).
     const beodeul = builderFor(keyed)?.id === "village" && style !== "kr-modern";

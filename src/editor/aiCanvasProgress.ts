@@ -53,7 +53,16 @@ export function startAiCanvasProgress(instruction: string): AiCanvasProgress {
   root.append(heading, request, stage);
   const host = document.querySelector(".phaser-container");
   host?.append(root);
-  const visibility = () => { root.hidden = !isAiLiveCanvasEnabled(); };
+  const setText = (node: HTMLElement, text: string): void => {
+    if (node.textContent === text) return;
+    const only = node.firstChild;
+    if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+    else node.textContent = text;
+  };
+  const visibility = () => {
+    const nextHidden = !isAiLiveCanvasEnabled();
+    if (root.hidden !== nextHidden) root.hidden = nextHidden;
+  };
   visibility();
   const unsubscribe = subscribeAiLiveCanvas(visibility);
   let finished = false;
@@ -67,11 +76,11 @@ export function startAiCanvasProgress(instruction: string): AiCanvasProgress {
   };
   retire = finish;
   return {
-    status(text) { if (owns()) stage.textContent = text; },
+    status(text) { if (owns()) setText(stage, text); },
     event(raw) {
       if (!owns()) return;
       const next = canvasProgressStageOfEvent(raw);
-      if (next !== null) stage.textContent = next;
+      if (next !== null) setText(stage, next);
     },
     async paint() {
       // Paint the acknowledgement before intent classification / large base capture.

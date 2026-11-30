@@ -195,6 +195,21 @@ const DOOR_OF: Record<string, { h?: string; v?: string }> = {
   sweet_shop: { h: "wz-v2-in-door-gothic" }, candy_backroom: { h: "wz-v2-in-door-gothic" },
   wand_parlor: { h: "wz-v2-in-door-gothic" }, tome_room: { h: "wz-v2-in-door-gothic" },
   butterbeer_pub: { h: "wz-v2-in-door-gothic" }, inn_parlor: { h: "wz-v2-in-door-gothic" },
+  // steampunk_city(스팀펑크 도시 v2) 실내 — 황동 리벳 아치 칸막이문·옆문.
+  clockwork_workshop: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, blueprint_study: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  boiler_core: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, coal_bunker: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  turbine_hall: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, valve_control: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  voltaic_lab: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, alchemical_room: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  inn_lobby: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, victorian_suite: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  brass_taproom: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, snug_lounge: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  airship_bridge: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" }, chart_cabin: { h: "sp-v2-in-door-brass-arch", v: "sp-v2-in-sidedoor-brass" },
+  // cyberpunk_city(사이버펑크 네온 시티 v1) 실내 — 네온 시안 슬라이딩 방화문·옆문.
+  ripperdoc_clinic: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" }, cyber_recovery: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" },
+  neon_dancehall: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" }, vip_synth_bar: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" },
+  netrunner_bunker: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" }, server_vault: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" },
+  corp_atrium: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" }, exec_office: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" },
+  capsule_quarters: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" }, alley_lounge: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" },
+  ramen_counter_hall: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" }, back_kitchen: { h: "cp-v1-in-door-cyber", v: "cp-v1-in-sidedoor-cyber" },
 };
 
 
@@ -342,6 +357,34 @@ const STYLE_PALETTES: Readonly<Record<string, Readonly<Record<Exclude<InteriorSt
     D: {
       floors: { "mc-floor-lino": "mc-floor-dorm", "mc-floor-corridor": "mc-floor-parquet", "mc-floor-parquet": "mc-floor-cafe" },
       walls: { "mc-wall-class": "mc-wall-cafe", "mc-wall-corridor": "mc-wall-dorm", "mc-wall-dorm": "mc-wall-class" },
+    },
+  },
+  steampunk_city: {
+    B: {
+      floors: { "sp-v2-flr-oak-herringbone": "sp-v2-flr-workshop-plank", "sp-v2-flr-workshop-plank": "sp-v2-flr-oak-herringbone", "sp-v2-flr-boiler-ironplate": "sp-v2-flr-brass-inlay-stone", "sp-v2-flr-victorian-checker": "sp-v2-flr-station-terrazzo" },
+      walls: { "sp-v2-iwall-brick-pipe": "sp-v2-iwall-riveted-boiler", "sp-v2-iwall-mahogany-pub": "sp-v2-iwall-brass-wainscot", "sp-v2-iwall-brass-wainscot": "sp-v2-iwall-clockwork-arch" },
+    },
+    C: {
+      floors: { "sp-v2-flr-oak-herringbone": "sp-v2-flr-velvet-pub-carpet", "sp-v2-flr-workshop-plank": "sp-v2-flr-boiler-ironplate", "sp-v2-flr-victorian-checker": "sp-v2-flr-brass-inlay-stone" },
+      walls: { "sp-v2-iwall-brick-pipe": "sp-v2-iwall-clockwork-arch", "sp-v2-iwall-mahogany-pub": "sp-v2-iwall-airship-cabin", "sp-v2-iwall-riveted-boiler": "sp-v2-iwall-brick-pipe" },
+    },
+    D: {
+      floors: { "sp-v2-flr-oak-herringbone": "sp-v2-flr-airship-teak", "sp-v2-flr-workshop-plank": "sp-v2-flr-station-terrazzo", "sp-v2-flr-boiler-ironplate": "sp-v2-flr-workshop-plank" },
+      walls: { "sp-v2-iwall-brick-pipe": "sp-v2-iwall-brass-wainscot", "sp-v2-iwall-mahogany-pub": "sp-v2-iwall-clockwork-arch", "sp-v2-iwall-airship-cabin": "sp-v2-iwall-mahogany-pub" },
+    },
+  },
+  cyberpunk_city: {
+    B: {
+      floors: { "cp-v1-flr-clinic-polymer": "cp-v1-flr-corp-marble", "cp-v1-flr-club-dark-slate": "cp-v1-flr-vip-crimson-rug", "cp-v1-flr-hacker-cable-mat": "cp-v1-flr-server-grate", "cp-v1-flr-kowloon-tile": "cp-v1-flr-garage-epoxy" },
+      walls: { "cp-v1-iwall-clinic-sterile": "cp-v1-iwall-megacorp-sleek", "cp-v1-iwall-neon-club": "cp-v1-iwall-kowloon-grime", "cp-v1-iwall-hacker-bunker": "cp-v1-iwall-server-vault" },
+    },
+    C: {
+      floors: { "cp-v1-flr-clinic-polymer": "cp-v1-flr-garage-epoxy", "cp-v1-flr-club-dark-slate": "cp-v1-flr-kowloon-tile", "cp-v1-flr-corp-marble": "cp-v1-flr-clinic-polymer" },
+      walls: { "cp-v1-iwall-clinic-sterile": "cp-v1-iwall-server-vault", "cp-v1-iwall-megacorp-sleek": "cp-v1-iwall-clinic-sterile", "cp-v1-iwall-kowloon-grime": "cp-v1-iwall-hacker-bunker" },
+    },
+    D: {
+      floors: { "cp-v1-flr-club-dark-slate": "cp-v1-flr-corp-marble", "cp-v1-flr-hacker-cable-mat": "cp-v1-flr-garage-epoxy", "cp-v1-flr-kowloon-tile": "cp-v1-flr-club-dark-slate" },
+      walls: { "cp-v1-iwall-neon-club": "cp-v1-iwall-megacorp-sleek", "cp-v1-iwall-hacker-bunker": "cp-v1-iwall-kowloon-grime", "cp-v1-iwall-server-vault": "cp-v1-iwall-hacker-bunker" },
     },
   },
   atlas_biome_interior: {

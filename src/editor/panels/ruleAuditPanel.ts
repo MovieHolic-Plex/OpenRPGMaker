@@ -2,7 +2,7 @@ import { MAP_EDIT_HISTORY_EVENT } from "@/editor/mapEditHistory";
 import { runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { clusterRuleLintIssues } from "@/project/lint/clusterRuleLint";
 import type { LintIssue } from "@/project/lint/projectLint";
-import { store } from "@/project/store";
+import { isTileCellChange, store } from "@/project/store";
 import { el } from "@/util/dom";
 
 /** Emitted when the deferred toolbar badge calculation finishes. */
@@ -137,7 +137,10 @@ export function installRuleAuditPanelAutoMount(): void {
   autoMountInstalled = true;
   const schedule = (): void => scheduleRuleAuditPanelMount();
   if (typeof window !== "undefined") window.addEventListener(MAP_EDIT_HISTORY_EVENT, schedule);
-  store.subscribe(schedule);
+  store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    schedule();
+  });
   schedule();
 }
 

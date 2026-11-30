@@ -22,6 +22,7 @@ const KNOWN_FAMILY_LABELS: Readonly<Record<string, string>> = {
   "oprn-murim": "무림 강호(도트)",
   "oprn-sky": "하늘섬(도트)",
   "oprn-steampunk": "스팀펑크 도시(도트)",
+  "oprn-cyberpunk": "사이버펑크 네온 시티(도트)",
   "oprn-campus": "현대 학교·캠퍼스(도트)",
   "oprn-scifi": "SF 정거장·네온 거리",
   "oprn-gothic": "고딕 저택·묘지(호러)",
