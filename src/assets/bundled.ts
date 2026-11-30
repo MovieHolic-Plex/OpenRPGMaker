@@ -994,25 +994,33 @@ export function ensureBundledProjectTextures(
       // 통째로 멈춘다(이후 맵이 다시 그려지지 않는다). 다음 프레임 예약으로는 늦다 — 같은 틱 안에서 씬이 다시 짓게 알린다.
       if (removedBakedTexture) scene.events?.emit(BAKED_TILE_TEXTURES_REMOVED_EVENT);
     }
+    const loadedCharsetLoadKeys: string[] = [];
     for (const asset of charsetAssets) {
       const loadKey = rawCharsetTextureKey(asset.textureKey);
       inFlight.delete(loadKey);
       if (scene.textures.exists(loadKey)) {
         counts?.delete(loadKey);
-        flushBundledLoadCallbacks(scene, loadKey);
+        loadedCharsetLoadKeys.push(loadKey);
       } else if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, loadKey);
       }
     }
+    if (charsetKeys.size > 0) registerEasyRpgCharsetTextures(scene, charsetKeys);
+    for (const loadKey of loadedCharsetLoadKeys) flushBundledLoadCallbacks(scene, loadKey);
+
+    const loadedCropIds: string[] = [];
     for (const asset of cropAssets) {
       inFlight.delete(asset.id);
       if (scene.textures.exists(asset.id)) {
         counts?.delete(asset.id);
-        flushBundledLoadCallbacks(scene, asset.id);
+        loadedCropIds.push(asset.id);
       } else if (!scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, asset.id);
       }
     }
+    if (cropIds.size > 0) registerFarmingCropFrames(scene, cropIds);
+    for (const id of loadedCropIds) flushBundledLoadCallbacks(scene, id);
+
     for (const asset of objectAssets) {
       inFlight.delete(asset.id);
       if (scene.textures.exists(asset.id)) {
@@ -1032,8 +1040,6 @@ export function ensureBundledProjectTextures(
         clearBundledLoadCallbacks(scene, id);
       }
     }
-    if (charsetKeys.size > 0) registerEasyRpgCharsetTextures(scene, charsetKeys);
-    if (cropIds.size > 0) registerFarmingCropFrames(scene, cropIds);
     for (const { asset, loadKey } of failedChipsets) {
       if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, loadKey);
