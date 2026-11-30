@@ -169,10 +169,14 @@ describe("AI 1:1 평지 격자 언덕 시공 (map.relief 렌더링 들어올림 
     const ctx = { project };
     const curMap = () => ctx.project.maps[mapId]!;
 
-    // 1. h 누락/비유한 rect op 거부 + h:0 정상 허용
+    // 1. h 누락/비유한 rect op 및 소수 rect 좌표 거부 + h:0 정상 허용
     const badOp = runTool(ctx, "sculpt_relief", { mapId, ops: [{ op: "rect", rect: [4, 4, 12, 10] }] }, { dryRun: false });
     expect(badOp.ok).toBe(false);
     expect(badOp.issues?.[0]?.code).toBe("invalid-args");
+
+    const fracRect = runTool(ctx, "sculpt_relief", { mapId, ops: [{ op: "rect", rect: [4, 4.5, 12, 10], h: 1 }] }, { dryRun: false });
+    expect(fracRect.ok).toBe(false);
+    expect(fracRect.issues?.[0]?.code).toBe("invalid-args");
 
     const zeroCut = runTool(ctx, "sculpt_relief", { mapId, ops: [{ op: "rect", rect: [4, 4, 12, 10], h: 0 }] }, { dryRun: false });
     expect(zeroCut.ok, zeroCut.summary).toBe(true);
@@ -188,7 +192,7 @@ describe("AI 1:1 평지 격자 언덕 시공 (map.relief 렌더링 들어올림 
     expect(tinyContour.ok).toBe(false);
     expect(curMap().terrainDesign?.features?.length ?? 0).toBe(0);
 
-    // 3. shallowWidth > 8 은 정규화 탈락 전에 거부해 유령 featureId 를 만들지 않는다
+    // 3. shallowWidth > 8 및 waterLevel > 0 호수는 거부한다
     const badLake = runTool(ctx, "design_terrain", {
       mapId,
       tool: "lake",
@@ -198,6 +202,16 @@ describe("AI 1:1 평지 격자 언덕 시공 (map.relief 렌더링 들어올림 
     }, { dryRun: false });
     expect(badLake.ok).toBe(false);
     expect(curMap().terrainDesign?.features?.length ?? 0).toBe(0);
+
+    const raisedWater = runTool(ctx, "design_terrain", {
+      mapId,
+      tool: "lake",
+      areaShape: "rect",
+      points: [{ x: 2, y: 2 }, { x: 8, y: 7 }],
+      waterLevel: 2,
+    }, { dryRun: false });
+    expect(raisedWater.ok).toBe(false);
+    expect(raisedWater.issues?.[0]?.code).toBe("invalid-args");
 
     // 4. 분리된 두 연못: 첫 연못(깊이 3)의 중심 깊이는 두 번째 연못(maxDepth:1) 추가 후에도 보존된다
     const pond1 = runTool(ctx, "design_terrain", {

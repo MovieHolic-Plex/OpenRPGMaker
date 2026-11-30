@@ -5,7 +5,7 @@
 // 대신 flatGridTerrain.ts 가 칩셋의 원본 풀 테두리·2단 절벽·돌계단 타일을 1:1 정위치 격자에 직접 굽는다(0~3단 적층).
 // ops DSL(@/project/relief/ops)로 산·능선·골짜기·계단식 단을 한 번에 빚고, 통행은 돌계단(place_terrain_ramp·lay_terrain_road)으로 잇는다.
 
-import { applyFlatHillGridToDraft, flatHillStats, MAX_FLAT_HILL_TIER, resolveFlatCliffSpec } from "@/editor/flatGridTerrain";
+import { applyFlatHillGridToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, resolveFlatCliffSpec } from "@/editor/flatGridTerrain";
 import { copiedTerrainMap } from "@/editor/terrainDesignPlans";
 import { cellPassability } from "@/project/collision";
 import { layerTileAt } from "@/project/mapLayers";
@@ -69,10 +69,12 @@ export function validateBakedStructures(
   afterMap: GameMap,
   tileset: TilesetDef,
   afterLevels: Uint8Array,
+  contextMode?: "outdoor" | "dungeon",
 ): string | null {
   const placements = beforeMap.structurePlacements;
   if (!placements?.length) return null;
-  const spec = resolveFlatCliffSpec(tileset);
+  const mode = contextMode ?? detectFlatTerrainMode(beforeMap, tileset);
+  const spec = resolveFlatCliffSpec(tileset, mode);
   const w = afterMap.width;
   const h = afterMap.height;
   for (const p of placements) {
@@ -135,7 +137,7 @@ function isFiniteNum(v: unknown): v is number {
 }
 
 function isRectTuple(v: unknown): boolean {
-  return Array.isArray(v) && v.length === 4 && v.every(isFiniteNum);
+  return Array.isArray(v) && v.length === 4 && v.every((n) => typeof n === "number" && Number.isInteger(n));
 }
 
 function isPointTuple(v: unknown): boolean {
@@ -266,7 +268,7 @@ const readRelief: ToolDefinition = {
     const access = reliefAccess(draft, map);
     const mixedNote = cur.mixedFlatMaxTier > 0 ? ` (혼합 지형: 1:1 격자 ${cur.mixedFlatMaxTier}단 공존)` : "";
     const baseCheck = cur.mode === "legacy-relief"
-      ? `${checkRelief(cur.grid, map.relief?.style).text}\n주의: 구 렌더링 들어올림(map.relief) 지형입니다${mixedNote}. sculpt_relief(reset:true) 로 다시 빚으면 잠기지 않은 구 들어올림을 1:1 평지 격자 타일 언덕으로 전환합니다.`
+      ? `${checkRelief(cur.grid, map.relief?.style).text}\n주의: 구 렌더링 들어올림(map.relief) 지형입니다${mixedNote}. 전체 맵을 1:1 평지 격자로 전환할 때 sculpt_relief(reset:true) 는 기존 언덕을 복사하지 않고 0단 빈 격자에서 시작하므로, 현재 행렬을 읽고 보존할 모든 언덕을 ops 로 함께 지정해야 합니다(잠긴 칸은 높이 변경 불가).`
       : cur.maxTier > 0
         ? `1:1 평지 격자 언덕 최대 ${cur.maxTier}단 · 돌계단 ${cur.stairCells}칸 (렌더링 들어올림 없음)`
         : "평지(전부 0단)";
@@ -344,27 +346,31 @@ const sculptRelief: ToolDefinition = {
     }
     protectHeightEdits(map, tileset, prevEffectiveGrid, h);
 
-    // 구 relief 칸을 0으로 명시적으로 낮춘 경우 해당 칸만 구 relief 정리 대상에 포함한다.
-    const loweredLegacy: number[] = [];
+    // 구 relief 칸을 0으로 명시적으로 낮추거나 ops 로 높이를 변경한 칸만 구 relief 정리 대상에 포함한다.
+    const convertedLegacy: number[] = [];
     if (map.relief && args.reset !== true) {
       for (let y = 0; y < map.height; y += 1) {
         for (let x = 0; x < map.width; x += 1) {
           const i = y * map.width + x;
-          if ((map.relief.levels[i] ?? 0) > 0 && Math.max(0, Math.round(h[y]?.[x] ?? 0)) === 0) {
-            loweredLegacy.push(i);
+          const nextV = Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(h[y]?.[x] ?? 0)));
+          const prevV = prevEffectiveGrid[y]?.[x] ?? 0;
+          if ((map.relief.levels[i] ?? 0) > 0 && (nextV === 0 || nextV !== prevV)) {
+            convertedLegacy.push(i);
           }
         }
       }
     }
 
     // 분리된 작업본에 먼저 굽고 집터·문 앞이 온전한지 확인한 뒤에만 커밋한다.
+    const contextMode = detectFlatTerrainMode(map, tileset);
     const work = copiedTerrainMap(map);
     const applied = applyFlatHillGridToDraft(work, tileset, h, {
+      contextMode,
       reset: args.reset === true,
-      ...(loweredLegacy.length ? { clearLegacyCells: loweredLegacy } : {}),
+      ...(convertedLegacy.length ? { clearLegacyCells: convertedLegacy } : {}),
     });
     if (!applied.ok) throw new ToolError(applied.reason, { code: "terrain-flat-spec-missing", mapId: map.id });
-    const structureIssue = validateBakedStructures(map, work, tileset, applied.levels);
+    const structureIssue = validateBakedStructures(map, work, tileset, applied.levels, contextMode);
     if (structureIssue) {
       throw new ToolError(structureIssue, { code: "terrain-house-foundation", mapId: map.id });
     }

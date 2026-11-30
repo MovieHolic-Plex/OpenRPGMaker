@@ -196,9 +196,25 @@ export function resolveFlatCliffSpec(tileset: TilesetDef | undefined, mode: "out
   const roadFallback = terrainRoadTile(tileset) ?? groundTile;
   const resolvedStair = stairTile >= 0 ? stairTile : roadFallback;
   const resolvedBridge = bridgeTile >= 0 ? bridgeTile : roadFallback;
+  // 메타데이터 폴백에서 1:1 언덕 역추론이 성립하려면 groundTile 과 구분되는 별도 통행 가능 고원 타일이 필요하다.
+  let distinctPlateauTile = -1;
+  if (explicitCliffTile >= 0) {
+    const candidates = [
+      terrainMaterialTile(tileset, "dirt"),
+      terrainMaterialTile(tileset, "grass"),
+      terrainMaterialTile(tileset, "stone"),
+      groundTile + 1,
+    ];
+    for (const cand of candidates) {
+      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && isOpenPass(tileset, cand)) {
+        distinctPlateauTile = cand;
+        break;
+      }
+    }
+  }
   const spec = buildSets({
     groundTile,
-    plateauTile: groundTile,
+    plateauTile: distinctPlateauTile >= 0 ? distinctPlateauTile : groundTile,
     rimNW: cliffTile,
     rimN: [cliffTile],
     rimNE: cliffTile,
@@ -212,7 +228,7 @@ export function resolveFlatCliffSpec(tileset: TilesetDef | undefined, mode: "out
     stairBottom: { single: resolvedStair, left: resolvedStair, mid: resolvedStair, right: resolvedStair },
     rimStepTile: roadFallback,
     bridgeDeck: [resolvedBridge],
-    hasDedicatedCliffSpec: explicitCliffTile >= 0,
+    hasDedicatedCliffSpec: explicitCliffTile >= 0 && distinctPlateauTile >= 0,
   });
   cached[mode] = spec;
   return spec;
@@ -1388,7 +1404,7 @@ export function applyFlatHillGridToDraft(
 
   // 구 렌더링 들어올림(map.relief) 잔재 정리:
   // - reset: 잠기지 않은 모든 칸의 구 relief 를 제거한다(잠긴 구 relief 칸은 보존).
-  // - 부분 편집(!reset): 실제로 변환/변경된 칸과 명시적 정리 대상만 제거해 편집 바깥의 구 relief 는 보존한다.
+  // - 부분 편집(!reset): 실제로 타일·단이 바뀐 칸, 명시적 낮춤(forceGround), 그리고 호출자가 지정한 변환 영역(clearLegacyCells)만 제거한다.
   if (draft.relief) {
     if (reset) {
       const unlocked: number[] = [];
@@ -1400,7 +1416,7 @@ export function applyFlatHillGridToDraft(
       const clearSet = new Set<number>(changed);
       for (let i = 0; i < total; i += 1) {
         if (terrainLocked(draft.terrainDesign, i)) continue;
-        if (nextLevels[i]! > 0 || forceGround.has(i)) clearSet.add(i);
+        if (nextLevels[i] !== prevLevels[i] || forceGround.has(i)) clearSet.add(i);
       }
       if (options?.clearLegacyCells) {
         for (const i of options.clearLegacyCells) {
@@ -1600,10 +1616,20 @@ export function applyFlatRoadToDraft(
       eventCells.add(e.y * draft.width + e.x);
     }
   }
+  const structureCells = new Set<number>();
+  for (const p of draft.structurePlacements ?? []) {
+    for (let sy = p.y; sy < p.y + p.h; sy += 1) {
+      for (let sx = p.x; sx < p.x + p.w; sx += 1) {
+        if (sx >= 0 && sy >= 0 && sx < draft.width && sy < draft.height) {
+          structureCells.add(sy * draft.width + sx);
+        }
+      }
+    }
+  }
   const cellRoadEditable = (idx: number): boolean => {
     if (terrainLocked(draft.terrainDesign, idx)) return false;
     if (layerTileAt(draft, 3, idx) >= 0 || layerTileAt(draft, 4, idx) >= 0) return false;
-    if (eventCells.has(idx)) return false;
+    if (eventCells.has(idx) || structureCells.has(idx)) return false;
     return true;
   };
 
@@ -1617,14 +1643,17 @@ export function applyFlatRoadToDraft(
       const cy = Math.floor(idx / draft.width);
       const t = layerTileAt(draft, 1, idx);
       let botY = -1;
-      if (cliffSpec.southLowerSet.has(t) || cliffSpec.stairSet.has(t)) {
-        const upIdx = cy > 0 ? (cy - 1) * draft.width + cx : -1;
-        const upTile = upIdx >= 0 ? layerTileAt(draft, 1, upIdx) : -1;
-        botY = upIdx >= 0 && (cliffSpec.southUpperSet.has(upTile) || cliffSpec.stairSet.has(upTile))
-          ? cy
-          : (cy + 1 < draft.height && cliffSpec.southLowerSet.has(layerTileAt(draft, 1, (cy + 1) * draft.width + cx)) ? cy + 1 : cy);
+      const upIdx = cy > 0 ? (cy - 1) * draft.width + cx : -1;
+      const upTile = upIdx >= 0 ? layerTileAt(draft, 1, upIdx) : -1;
+      const downTile = cy + 1 < draft.height ? layerTileAt(draft, 1, (cy + 1) * draft.width + cx) : -1;
+      if (cliffSpec.southLowerSet.has(t)) {
+        botY = cy;
       } else if (cliffSpec.southUpperSet.has(t) && cy + 1 < draft.height) {
         botY = cy + 1;
+      } else if (cliffSpec.stairSet.has(t)) {
+        const upIsPair = upIdx >= 0 && (cliffSpec.southUpperSet.has(upTile) || cliffSpec.stairSet.has(upTile));
+        const downIsPair = downTile >= 0 && (cliffSpec.southLowerSet.has(downTile) || cliffSpec.stairSet.has(downTile));
+        botY = upIsPair ? cy : (downIsPair ? cy + 1 : cy);
       }
       if (botY < 0) continue;
       let colMap = stairColumnsByBotY.get(botY);
@@ -1689,6 +1718,20 @@ export function applyFlatRoadToDraft(
 
   const bridgeCells = new Set<number>();
   const roadCells: number[] = [];
+  let unbridgedWetCells = 0;
+
+  let bridgeDeck: readonly number[] | null = spec ? spec.bridgeDeck : null;
+  if (!bridgeDeck) {
+    for (let i = 0; i < (tileset.tileMeta?.length ?? 0); i += 1) {
+      const m = tileset.tileMeta?.[i];
+      if (!m || m.defaultLayer === "upper") continue;
+      const text = `${m.role ?? ""} ${m.label ?? ""} ${(m.tags ?? []).join(" ")}`;
+      if (isOpenPass(tileset, i) && /bridge|다리|잔교|널판|plank/i.test(text)) {
+        bridgeDeck = [i];
+        break;
+      }
+    }
+  }
 
   for (const idx of footprintIndices) {
     if (stairCellSet.has(idx)) continue;
@@ -1698,8 +1741,12 @@ export function applyFlatRoadToDraft(
     const cur2 = layerTileAt(draft, 2, idx);
     const isWet = (draft.terrainDesign?.waterDepth?.[idx] ?? 0) > 0 || waterSet.has(cur1);
 
-    if (isWet && spec) {
-      const deck = spec.bridgeDeck[Math.abs(idx) % spec.bridgeDeck.length]!;
+    if (isWet) {
+      if (!bridgeDeck) {
+        unbridgedWetCells += 1;
+        continue;
+      }
+      const deck = bridgeDeck[Math.abs(idx) % bridgeDeck.length]!;
       nextL1[idx] = deck;
       nextL2[idx] = -1;
       bridgeCells.add(idx);
@@ -1722,6 +1769,10 @@ export function applyFlatRoadToDraft(
     nextL1[idx] = roadTile;
     nextL2[idx] = -1;
     roadCells.push(idx);
+  }
+
+  if (unbridgedWetCells > 0) {
+    return { ok: false, stairs: 0, bridges: 0, cells: 0, touched: [], reason: `이 칩셋에는 물을 건너는 다리 타일이 없어 수역 ${unbridgedWetCells}칸을 지나는 길을 시공할 수 없습니다` };
   }
 
   const allTouched = new Set<number>([...stairCellSet, ...bridgeCells, ...roadCells]);

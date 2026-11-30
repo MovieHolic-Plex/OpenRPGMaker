@@ -1,6 +1,6 @@
 // Assistant adapters for the same planners used by the terrain icon dock.
 // 1:1 평지 격자 언덕(flatGridTerrain)을 기본 경로로 사용하여 구 map.relief 렌더링 들어올리기 버그를 방지한다.
-import { applyFlatHillGridToDraft, applyFlatRoadToDraft, applyFlatWaterToDraft, flatHillStats, MAX_FLAT_HILL_TIER, planFlatStairOnDraft } from "@/editor/flatGridTerrain";
+import { applyFlatHillGridToDraft, applyFlatRoadToDraft, applyFlatWaterToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, planFlatStairOnDraft } from "@/editor/flatGridTerrain";
 import { lineCells, polygonCells, symmetryVariants, transformPoint, type TerrainPoint } from "@/editor/terrainDesignGeometry";
 import { copiedTerrainMap, planTerrainDesign, terrainEditable, type TerrainDesignOptions } from "@/editor/terrainDesignPlans";
 import { planTerrainFeature, terrainFeatureCell } from "@/editor/terrainFeatures";
@@ -204,15 +204,25 @@ const designTool: ToolDefinition = {
       const cells = [...all.keys()].filter(i => terrainEditable(work, i) && !approaches.has(i));
       if (!cells.length) throw new ToolError("잠금·물체·통로를 피해 빈 영역을 고르세요", { code: "terrain-placement", mapId: map.id });
 
+      const contextMode = detectFlatTerrainMode(work, ts);
+
       if (selectedTool === "lake") {
-        const res = applyFlatWaterToDraft(work, ts, cells, { maxDepth: options.maxDepth, shallowWidth: options.shallowWidth });
+        if (options.waterLevel > 0) {
+          throw new ToolError("1:1 평지 격자 호수에서는 waterLevel > 0(들어올린 수면)을 지원하지 않습니다. waterLevel:0 으로 두고 maxDepth·shallowWidth 로 깊이를 조절하세요", { code: "invalid-args", mapId: map.id });
+        }
+        const res = applyFlatWaterToDraft(work, ts, cells, { contextMode, maxDepth: options.maxDepth, shallowWidth: options.shallowWidth });
         if (!res.ok) throw new ToolError(res.reason, { code: "terrain-placement", mapId: map.id });
+        const afterLevels = flatHillStats(work, ts, contextMode)?.levels ?? new Uint8Array(work.width * work.height);
+        const structureIssue = validateBakedStructures(base, work, ts, afterLevels, contextMode);
+        if (structureIssue) {
+          throw new ToolError(structureIssue, { code: "terrain-house-foundation", mapId: map.id });
+        }
         const featureId = commitFlatFeature(work, base, "lake", points, options, old);
         commitWorkedMap(map, work);
         return { summary: res.reason, data: { mapId: map.id, terrainMode: "flat-grid", affectedCells: res.changed, featureId } };
       }
 
-      const curFlat = flatHillStats(work, ts);
+      const curFlat = flatHillStats(work, ts, contextMode);
       const grid: number[][] = Array.from({ length: work.height }, (_, y) =>
         Array.from({ length: work.width }, (_, x) => curFlat?.levels[y * work.width + x] ?? 0));
       let modified = 0;
@@ -230,7 +240,7 @@ const designTool: ToolDefinition = {
         }
       }
       if (!modified) throw new ToolError("변경되는 높이 칸이 없습니다. 영역이나 delta 값을 확인하세요", { code: "terrain-placement", mapId: map.id });
-      const res = applyFlatHillGridToDraft(work, ts, grid);
+      const res = applyFlatHillGridToDraft(work, ts, grid, { contextMode, clearLegacyCells: cells });
       if (!res.ok) throw new ToolError(res.reason, { code: "terrain-placement", mapId: map.id });
       if (res.changed === 0) {
         const changedVsLive = old
@@ -240,7 +250,7 @@ const designTool: ToolDefinition = {
           throw new ToolError("영역이 너무 좁아 1:1 언덕(최소 폭 3×높이 4칸)이 형성되지 않았습니다. 영역을 넓히거나 delta 값을 확인하세요", { code: "terrain-placement", mapId: map.id });
         }
       }
-      const structureIssue = validateBakedStructures(base, work, ts, res.levels);
+      const structureIssue = validateBakedStructures(base, work, ts, res.levels, contextMode);
       if (structureIssue) {
         throw new ToolError(structureIssue, { code: "terrain-house-foundation", mapId: map.id });
       }
