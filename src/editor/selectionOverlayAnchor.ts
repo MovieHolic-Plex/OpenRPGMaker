@@ -70,49 +70,70 @@ export function anchoredBuildPalettePosition(input: {
   };
 }
 
-/** 선택 액션 칩: 드래그 놓은 점(포인터) 근처에 띄운다 — context-menu 처럼.
- *  포인터가 없거나 화면 밖이면 선택 rect 우측(자리 없으면 좌) 세로 중앙으로 flip.
- *  어느 쪽도 캔버스 안에 안 들어가면 패딩 안쪽으로 clamp. */
+function overlapArea(a: OverlayRect, b: OverlayRect): number {
+  const x = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x));
+  const y = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+  return x * y;
+}
+
+/** 선택 액션 바: 선택 영역을 가리지 않고, 그 바로 아래(자리 없으면 위·옆)에 붙인다. */
 export function anchoredSelectionChipsPosition(input: {
   readonly selectionRect: OverlayRect;
   readonly popupSize: OverlaySize;
   readonly canvasSize: OverlaySize;
-  /** 우클릭 드래그 놓은 점(캔버스 내 좌표). 없으면 rect 기준. */
+  /** 우클릭 드래그 놓은 점(캔버스 내 좌표). 가로 정렬에만 쓰고, 영역 위에는 올리지 않는다. */
   readonly pointer?: OverlayPoint;
   readonly gap?: number;
   readonly padding?: number;
 }): OverlayPoint {
   const gap = input.gap ?? SELECTION_OVERLAY_GAP_PX;
   const padding = input.padding ?? SELECTION_OVERLAY_PADDING_PX;
-  const maxX = Math.max(padding, input.canvasSize.width - input.popupSize.width - padding);
-  const maxY = Math.max(padding, input.canvasSize.height - input.popupSize.height - padding);
+  const sel = input.selectionRect;
+  const w = input.popupSize.width;
+  const h = input.popupSize.height;
+  const canvas = input.canvasSize;
+  const maxX = Math.max(padding, canvas.width - w - padding);
+  const maxY = Math.max(padding, canvas.height - h - padding);
+  const clampX = (x: number) => clampNumber(x, padding, maxX);
+  const clampY = (y: number) => clampNumber(y, padding, maxY);
 
   const px = input.pointer?.x;
   const py = input.pointer?.y;
   const hasPointer = typeof px === "number" && typeof py === "number";
+  const baseX = hasPointer ? px - w / 2 : sel.x + sel.width / 2 - w / 2;
+  const baseY = hasPointer ? py - h / 2 : sel.y + sel.height / 2 - h / 2;
 
-  // 1) 포인터 기준: 놓은 점 바로 아래/위, 가로는 점 중심.
-  if (hasPointer) {
-    const belowY = py + gap * 2;
-    const aboveY = py - input.popupSize.height - gap * 2;
-    const preferBelow = belowY + input.popupSize.height + padding <= input.canvasSize.height;
-    const preferY = preferBelow ? belowY : aboveY;
-    const centeredX = px - input.popupSize.width / 2;
-    return {
-      x: clampNumber(centeredX, padding, maxX),
-      y: clampNumber(preferY, padding, maxY),
-    };
-  }
-
-  // 2) rect 기준 flip: 우측, 자리 없으면 좌측. 세로는 rect 중앙.
-  const rightX = input.selectionRect.x + input.selectionRect.width + gap;
-  const leftX = input.selectionRect.x - input.popupSize.width - gap;
-  const preferRight = rightX + input.popupSize.width + padding <= input.canvasSize.width;
-  const preferredX = preferRight ? rightX : leftX;
-  const centeredY = input.selectionRect.y + input.selectionRect.height / 2 - input.popupSize.height / 2;
-  return {
-    x: clampNumber(preferredX, padding, maxX),
-    y: clampNumber(centeredY, padding, maxY),
+  const fits = (point: OverlayPoint): boolean => {
+    if (point.x < padding - 0.5 || point.y < padding - 0.5) return false;
+    if (point.x + w > canvas.width - padding + 0.5) return false;
+    if (point.y + h > canvas.height - padding + 0.5) return false;
+    return overlapArea({ x: point.x, y: point.y, width: w, height: h }, sel) === 0;
   };
+
+  // 아래 → 위 → 오른쪽 → 왼쪽. 축을 클램프해서 영역 위로 끌어오지 않는다.
+  const candidates: readonly OverlayPoint[] = [
+    { x: clampX(baseX), y: sel.y + sel.height + gap },
+    { x: clampX(baseX), y: sel.y - h - gap },
+    { x: sel.x + sel.width + gap, y: clampY(baseY) },
+    { x: sel.x - w - gap, y: clampY(baseY) },
+  ];
+  const fitted = candidates.find(fits);
+  if (fitted) return fitted;
+
+  let best: OverlayPoint = { x: clampX(baseX), y: clampY(sel.y + sel.height + gap) };
+  let bestOverlap = Number.POSITIVE_INFINITY;
+  for (const raw of [
+    { x: clampX(baseX), y: clampY(sel.y + sel.height + gap) },
+    { x: clampX(baseX), y: clampY(sel.y - h - gap) },
+    { x: clampX(sel.x + sel.width + gap), y: clampY(baseY) },
+    { x: clampX(sel.x - w - gap), y: clampY(baseY) },
+  ]) {
+    const area = overlapArea({ x: raw.x, y: raw.y, width: w, height: h }, sel);
+    if (area < bestOverlap) {
+      bestOverlap = area;
+      best = raw;
+    }
+  }
+  return best;
 }
 

@@ -10,7 +10,7 @@ import { buildNpcArchetypePrompt, NPC_ARCHETYPES, recommendedNpcArchetypes } fro
 import { buildDirectArchetypePrompt, DIRECT_ARCHETYPES, recommendedDirectArchetypes } from "@/editor/selectionDirectArchetypes";
 import { buildEncounterArchetypePrompt, ENCOUNTER_ARCHETYPES, recommendedEncounterArchetypes } from "@/editor/selectionEncounterArchetypes";
 import { userText } from "@/ai/v2/request/text";
-import { renderSelectionActionChips } from "@/editor/selectionActionChips";
+import { focusSelectionActionPrompt, renderSelectionActionChips } from "@/editor/selectionActionChips";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig } from "@/ai/llmClient";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { v2ToolPool } from "@/ai/v2/request/toolGroups";
@@ -94,20 +94,30 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     resetMapEditHistory();
   });
 
-  it("초기에는 1줄 컴팩트 HUD만 보이고 서랍은 접혀 있으며, 구역 태그·NPC 서랍·Ctrl+C 복사가 동작한다", () => {
+  it("초기에는 입력창이 먼저 보이고 서랍은 접혀 있으며, 구역 태그·NPC 서랍·Ctrl+C 복사가 동작한다", () => {
     const mapId = store.getCurrent().startMapId;
     const handoff = vi.fn();
     const bar = renderSelectionActionChips({ mapId, x: 2, y: 2, width: 4, height: 3 }, handoff);
     document.body.append(bar);
 
-    // 1줄 컴팩트 HUD: 1·2·3 + 4 조수 지시
+    // 입력창이 먼저, 빠른 동작 버튼은 보조 줄
+    const composer = bar.querySelector<HTMLElement>("[data-testid='selection-chip-composer']")!;
+    const prompt = bar.querySelector<HTMLTextAreaElement>("[data-testid='selection-chip-prompt']")!;
+    expect(composer.hidden).toBe(false);
+    expect(prompt).toBeTruthy();
+    expect(bar.querySelector("[data-testid='selection-chip-ai-toggle']")).toBeFalsy();
     expect(bar.querySelector("[data-testid='selection-context-row']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-npc']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-direct']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-encounter']")).toBeTruthy();
-    expect(bar.querySelector("[data-testid='selection-chip-ai-toggle']")).toBeTruthy();
+    expect(bar.querySelector(".selection-action-context-btn.is-top")).toBeNull();
+    expect(bar.querySelector(".selection-action-context-btn.is-active")).toBeNull();
+    const first = bar.firstElementChild as HTMLElement | null;
+    expect(first?.classList.contains("selection-action-drawer-composer") || first?.dataset.testid === "selection-chip-composer").toBe(true);
+    focusSelectionActionPrompt(bar);
+    expect(document.activeElement).toBe(prompt);
 
-    // 초기 서랍과 더보기 팝오버는 접혀 있다
+    // 아키타입 서랍과 더보기 팝오버는 접혀 있다
     const drawer = bar.querySelector<HTMLElement>("[data-testid='selection-drawer']")!;
     expect(drawer.hidden).toBe(true);
     const morePop = bar.querySelector<HTMLElement>("[data-testid='selection-more-popover']")!;
@@ -161,6 +171,7 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     expect(zoneBtn.classList.contains("is-saved")).toBe(true);
     expect(zoneBtn.dataset.zoneSource).toBe("location");
     expect(drawer.hidden).toBe(true);
+    expect(composer.hidden).toBe(false);
   });
 
   it("조수에게 넘기기가 성공했을 때만 onHandedOff 를 불러 바를 내리게 한다 — 빈 입력은 바를 남긴다", () => {
@@ -173,7 +184,6 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
       const handedOff = vi.fn();
       const bar = renderSelectionActionChips({ mapId, x: 2, y: 2, width: 4, height: 3 }, handoff, () => undefined, handedOff);
       document.body.append(bar);
-      bar.querySelector<HTMLButtonElement>("[data-testid='selection-chip-ai-toggle']")!.click();
       const prompt = bar.querySelector<HTMLTextAreaElement>("[data-testid='selection-chip-prompt']")!;
       const enter = () => prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
 
