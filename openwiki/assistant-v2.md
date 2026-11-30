@@ -1012,7 +1012,8 @@ r1w-fun 의 대화창에는 이름표만 떴다. 까닭 셋:
 아직 감싸개로 남은 것(작은 일 측정 뒤에 정한다):
 - `withItemUtilityCleanup`: 회복약에 딸려 온 `escapeTo`·`repelSteps` 를 이름·설명 낱말로 가려 뺀다(모델 버릇 보정 — 도구 계약으로 옮길 근거가 아직 없다).
 - `withTransferRelocation`: 두 끝을 놓은 뒤의 거절(기존 문 봉쇄·도착 칸 겹침)에 `doorAt` 을 빼고 다시 부른다. 문앞 막힘은 이제 도구가 먼저 처리한다.
-- `withActorLookRetry`(칩 관문), `withEncountersOnlyWhenAsked`(요청에 따라 조우 끔), `withPictureSearchBudget`(그림 찾기 3번 상한).
+- `withActorLookRetry`(칩 관문), `withPictureSearchBudget`(그림 찾기 3번 상한).
+- (2026-11-30 지움) `withEncountersOnlyWhenAsked` — 요청에 조우 낱말이 없으면 `encounterRate:0` 으로 덮어썼다. 지금은 `withEncounterRateRequired`(`src/ai/v2/game.ts`)가 `set_encounter_table`·`make_hunting_ground` 의 `encounterRate` 를 **필수 칸**으로 내놓을 뿐이다 — 켤지·얼마나는 모델이 호출마다 적는다(0 = 끔). 요청 글을 읽지 않는다.
 
 증거: `test/toolsReadEmptyAndBlocked.test.ts`.
 
