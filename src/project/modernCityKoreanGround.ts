@@ -9,8 +9,12 @@ export interface KRGround {
   /** 건물 뒤 마당·필지 바닥(골목과 다른 결). */
   yard(x: number, y: number): void;
   asphalt(x: number, y: number): void;
+  /** 가로 2차선 이면도로(중앙 점선 분리, 전용 키트가 없으면 일반 아스팔트). */
+  road2H(x: number, y0: number): void;
+  /** 세로 2차선 이면도로(중앙 점선 분리, 전용 키트가 없으면 일반 아스팔트). */
+  road2V(x0: number, y: number): void;
   curb(x: number, y: number, roadSide: "s" | "n" | "e" | "w"): void;
-  /** 가로 도로 한 열(폭 4 또는 6) — 가운데 두 줄이 노란 중앙선. */
+  /** 가로 도로 한 열(폭 4 또는 6) — 차선 점선 분리선 + 복선 노란 중앙선. */
   roadColumn(x: number, y0: number, width: number): void;
   crosswalk(x: number, y: number, across: "ew" | "ns"): void;
   plaza(x: number, y: number): void;
@@ -58,6 +62,8 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
   }
   const center = pal.kit("mc-road-ew-2lane");
   const lineA = center?.rows[2]?.tiles[0] ?? road[0]!, lineB = center?.rows[3]?.tiles[0] ?? road[0]!;
+  const road4 = pal.kit("mc-prop-kr-road-4lane"), road6 = pal.kit("mc-prop-kr-road-6lane");
+  const road2ew = pal.kit("mc-prop-kr-road-2lane-ew"), road2ns = pal.kit("mc-prop-kr-road-2lane-ns");
   const tact = pal.kit("mc-in-mci-tactile"); const tactTile = tact?.rows[0]?.upperTiles?.[0] ?? tact?.rows[0]?.tiles[0] ?? -1;
   const set = (x: number, y: number, t: number | undefined, use: Use) => { if (!b.in(x, y) || t === undefined || t < 0) return; const i = b.k(x, y); b.lower[i] = t; b.use[i] = use; };
   const G: KRGround = {
@@ -69,8 +75,32 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
     },
     yard: (x, y) => set(x, y, P.yard ? P.yard(x, y) : yardOwn.length ? yardOwn[Math.floor(cellHash(x, y, 13) * yardOwn.length)] : outdoorFloor(granite, 2, x, y) ?? side[0], "yard"),
     asphalt: (x, y) => set(x, y, road[0], "road"),
+    road2H: (x, y0) => {
+      if (road2ew && road2ew.height === 2) {
+        set(x, y0, road2ew.rows[0]!.tiles[x % road2ew.width], "road");
+        set(x, y0 + 1, road2ew.rows[1]!.tiles[x % road2ew.width], "road");
+      } else {
+        set(x, y0, road[0], "road");
+        set(x, y0 + 1, road[0], "road");
+      }
+    },
+    road2V: (x0, y) => {
+      if (road2ns && road2ns.width === 2) {
+        const row = road2ns.rows[y % road2ns.height]!.tiles;
+        set(x0, y, row[0], "road");
+        set(x0 + 1, y, row[1], "road");
+      } else {
+        set(x0, y, road[0], "road");
+        set(x0 + 1, y, road[0], "road");
+      }
+    },
     curb: (x, y, s) => set(x, y, curb[s === "s" ? 0 : s === "n" ? 1 : s === "e" ? 2 : 3] ?? side[0], "walk"),
     roadColumn: (x, y0, width) => {
+      const rk = width === 6 ? road6 : width === 4 ? road4 : undefined;
+      if (rk && rk.height === width) {
+        for (let k = 0; k < width; k++) set(x, y0 + k, rk.rows[k]!.tiles[x % rk.width], "road");
+        return;
+      }
       const mid = Math.floor(width / 2) - 1;
       for (let k = 0; k < width; k++) set(x, y0 + k, k === mid ? lineA : k === mid + 1 ? lineB : road[0], "road");
     },

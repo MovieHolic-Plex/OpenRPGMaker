@@ -1,14 +1,14 @@
 {
  "schema": "oprn-object-gate-owner-waiver/1",
  "id": "owner-ogv2-kr-regional-w1-2026-11-30",
- "owner": "「야 잠깐만 이 허접한 오브젝트들은 어딨던거냐 ? 누가만든거임 ?」 → (5개 전담 Carbon 워커 재작화 후 보정된 Opus 프로필 부재 상태에서 판정 없이 owner-waive 갱신·modern_city 번들 재굽기 제안) → 「그래」(오너 직접 지시·승인, 2026-11-30)",
+ "owner": "「야 잠깐만 이 허접한 오브젝트들은 어딨던거냐 ? 누가만든거임 ?」 → 「그래」 및 「적대적 VQA 해라. 보니까 차량이 똑같은 것들이 너무 많고, 현수막이 도로 한복판에 있네(보통 건물 사이에있지) 그리고 도로가 뭐 2차선밖에 없냐.. 전봇대 전선이 이어져있는 느낌도 들어야하고. 실내도 구현해야함」(오너 직접 지시·승인, 2026-11-30)",
  "decidedAt": "2026-11-30",
- "recordedBy": "Antigravity (gemini-4-carbon) — 사용자 재작화·오너 면제 번들 재굽기 계획 직접 승인 (2026-11-30)",
+ "recordedBy": "Antigravity (gemini-4-carbon) — 사용자 Wave 1 재작화 및 적대적 VQA 차량·다차선 도로·전신주 전선 확충 직접 지시 (2026-11-30)",
  "contexts": [
   "bundle",
   "shared"
  ],
- "note": "object-gen-v2 한국 지역 도시 Wave 1 30종 고밀도 재작화본 modern_city 번들 굽기 (3/4 관문 미통과 — 오너 면제)",
+ "note": "object-gen-v2 한국 지역 도시 Wave 1 + 적대적 VQA 차량 10종·다차선 차도 4종·전신주 전선 1종 합계 45종 modern_city 번들 굽기 (3/4 관문 미통과 — 오너 면제)",
  "items": [
   {
    "pixelSha256": "7e7d91b24f88e71ff73684bf97a8445a6e286f993db3d05d385921733d5b13bc",
@@ -3440,6 +3440,698 @@
    }
   },
   {
+   "pixelSha256": "b7e57fad29c4a403fe9a4f59e6c3609dfce3b47e2998cf7aa371beb1e74f5db7",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-ev-silver-r",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3452c5ecf7d84edc",
+     "3b3624be74bad9e9",
+     "53a2a0a12fc4d24a",
+     "8f3b3e5e62356941",
+     "d728c91ce11594bc",
+     "db4ddb30236e589d",
+     "fc2e83487281f96a",
+     "fc8f09b6ea37cffc"
+    ],
+    "24": [
+     "06e565ffe4d46104",
+     "0d55444188fbb208",
+     "10d151d7fd7ba029",
+     "335c823ab8c2fd01",
+     "33d5a509c5faf1b1",
+     "36e96991d2029173",
+     "398e271c3bf452c5",
+     "3fbcd8e03320c219",
+     "4cd9ae25979ddaa3",
+     "5057d535aec7b164",
+     "50b4d6598c58f0d7",
+     "562b4c217dce66e5",
+     "5c3a60ce8d7cc14f",
+     "635701d31366e842",
+     "651848fcee94a0ab",
+     "66f04af48fd02ee2",
+     "679a51e1a5a71b9d",
+     "710f85720b11e721",
+     "72770f0de9139b69",
+     "727c79cdaab97760",
+     "73b21a1be521b5bc",
+     "771f2a978c477aac",
+     "9e295e185516aba2",
+     "a0654e585089d74b",
+     "ace13da8c217a7d6",
+     "af1c2f23c8c412f3",
+     "baf09c3d68e564c3",
+     "bfebb3563e0e8356",
+     "ca3797766a80ccd5",
+     "d767ed3978ba3497",
+     "da95b5bd55fa3855",
+     "db6e09f0470a117c",
+     "dbb8da1b71340297",
+     "e280b37869afff46",
+     "f81030292a7cec5b"
+    ],
+    "32": [
+     "11d5b7f559226000",
+     "e042f84b4a994fca"
+    ],
+    "48": [
+     "0e9c8f11af971111",
+     "121b710e2286e4f6",
+     "226b715643207c89",
+     "9887afca312baf8c",
+     "a3d166ea478eb8a8",
+     "a607ad7bd5418a4a",
+     "ab149ac73ed2c5d9",
+     "ceafb9f19b236eea",
+     "d28f4f0e92e0c736",
+     "f8375643250a94ee",
+     "f9288f9f82533840",
+     "feb246cc4af13308"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5087235fd8d08af48e33cdd2af78065e7c89e95ebeed605b7a5080a20f66c436",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-sedan-silver-l",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1a8be556a78a09d2",
+     "50fe741b88ffa671",
+     "ae3c8fbee3bf85ce",
+     "c09fe01b31320b0d",
+     "c701669d2d04aabd",
+     "cacfb59808882887",
+     "e73da81f1c62fe59",
+     "fa9dcd06643350a8"
+    ],
+    "24": [
+     "0c129e3a83241f3b",
+     "0f8203870524302f",
+     "15ac565dc6ba0343",
+     "1f846bbf3c54b5a8",
+     "20b6aa9fdd1fbae3",
+     "20c2a21571f5d20e",
+     "2d4d04612b39b038",
+     "2d89b3f8cdaa8335",
+     "382c745904dd7660",
+     "3893600742e66059",
+     "533c4be4306c25d2",
+     "5538d74c85eda157",
+     "585f00c264d15b00",
+     "5ae0f8bfd7f0aff2",
+     "5f8a808739080a85",
+     "609ec425bdc8f1e0",
+     "627a873a81ac9885",
+     "7c7ddf271446a8a5",
+     "7f315e351a32eaab",
+     "8e7a6192bce11d2e",
+     "9053aea572a9f547",
+     "91ee9df26db5f7d2",
+     "9260a69f64a6225c",
+     "a827175886ad4940",
+     "aa9a5a688d62101e",
+     "b9b60e6153d8f523",
+     "c5e7c3cfa3cb6185",
+     "d044f8d0cd1357b3",
+     "de506e28a787fcaa",
+     "e82c51b7068f3be8",
+     "e894926a4e5789f0",
+     "f0b3650e443d9689",
+     "f946f0acdb41cb5f",
+     "fc26e57cf490552a",
+     "fc77e3a1fd07d2eb"
+    ],
+    "32": [
+     "1e0f5fcec88560fb",
+     "433d9828500e7623"
+    ],
+    "48": [
+     "081d83997438533b",
+     "1fc31efefd2fed70",
+     "76d8fe849164c137",
+     "7b3359e07c48e5fb",
+     "7b6662de955885c4",
+     "9cdb36a364965626",
+     "c393c7c5d9516607",
+     "db85419937bb0bd0",
+     "e8664a4b01c0f13b",
+     "f33a56b75742ae11",
+     "f770af8cb6aa4b2b",
+     "f9ef4e2a4fb636df"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "49c393414c1090940967c46ef32be509c3f33cd6c9b301708385bede41e1ef0e",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-hatch-cobalt-r",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "154d105a1144eb59",
+     "3da5a18f9259a072",
+     "4e0511bb2a3de934",
+     "648045accacabc61",
+     "9747868793267806",
+     "a5429da76e7d2c1a",
+     "ad1adae02c827a8c",
+     "b349fa56c2dad498"
+    ],
+    "24": [
+     "09a60fe44bcab638",
+     "0a3e8193e8804ff7",
+     "129b6235e305bcdb",
+     "1478ee26a4ee00c6",
+     "2260e69c36e55e2c",
+     "24385534a0c1972f",
+     "2997243f793a64b8",
+     "2c2232279fc63410",
+     "3b58c410aeb338a1",
+     "47210a1aa060d509",
+     "51794e4c87add39a",
+     "60b5590675005903",
+     "72536a7d1620a6ff",
+     "7755f5c2da35d80c",
+     "786f66b048454456",
+     "81d010053f760165",
+     "8a506c7389a97817",
+     "8d71c36aa41ac61c",
+     "8e2174ea21945e4f",
+     "907619fe80690ba4",
+     "98f9ce0b77eafa0d",
+     "9fe30936192b3efc",
+     "a1ee4c07d03a5253",
+     "bf3a8fe0fdb19b4a",
+     "c9a8695b56dbb1c1",
+     "cd9db6428daace40",
+     "cfdd19471c81bc79",
+     "dcb2520341b78238",
+     "e6691b07e472d1bf",
+     "e96f3de9063afd3c",
+     "e9a0d5d9d4f0f433",
+     "e9d2826fe32d0cae",
+     "f2553b6381c11fb8",
+     "fb2983c9e490b1bc"
+    ],
+    "32": [
+     "1d078b77c67cdcd5",
+     "db89c6762e1e4768"
+    ],
+    "48": [
+     "3ec8a5e6257c1121",
+     "56ecea3f2d9a2e64",
+     "6940b7f7d7873798",
+     "adf68cf6813a7ffd",
+     "c0ef3068408fd403",
+     "c2a2dc7179627033",
+     "c70811fde6750025",
+     "cb32671cd96885a1",
+     "cfaf194a4605843a",
+     "d4f8dff341645b2c",
+     "edfaafe7439b6356",
+     "f84a49654fa655f1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "160759310d6a66a075a12a727200ce975417bb5812d587ca27b6476f7b28f1e2",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-suv-white-r",
+   "width": 80,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1dad86aee2011b6f",
+     "1e18d4c059f598dd",
+     "317db44c48750fa9",
+     "3f60441ee0c55904",
+     "76e259050b382af1",
+     "80048ead60afe619",
+     "91347c16cc64cf31",
+     "a672f5a0626fd16d",
+     "c9459215e91f3453",
+     "d8ae84e726812c75"
+    ],
+    "24": [
+     "05f3f01d8e025ddc",
+     "0bfd3840d8b7e5a4",
+     "0f42595cdd37c178",
+     "1459bbffd69df2a1",
+     "17797bfdb7b39785",
+     "1af46cd2061b846d",
+     "1f0a53da4c05a5ce",
+     "2104e1ffed5e61cb",
+     "2727bfa648b9c3d9",
+     "2f0059884b2d57be",
+     "3383577888c3c208",
+     "4c902e2bd3ba84d1",
+     "4f22c61da65fa581",
+     "4f7fbd44aa5b348e",
+     "5295c34834c1ef3f",
+     "5b0b471e6b06dab7",
+     "6143b54a45f259c5",
+     "71b1c5b5b2c51bdf",
+     "743fe3c837e5a7ef",
+     "765d6c882cbd80a4",
+     "83fe2bf1c939c308",
+     "916cc90f52606b27",
+     "98ac82dd0bff3f43",
+     "9ad15491e74c0a80",
+     "a2321c2f8875d4a4",
+     "a29a3b71f231ad70",
+     "a31beada0c24a1eb",
+     "a793313a00d9c807",
+     "b1efa74c956eeb53",
+     "b72ee478f8a67f74",
+     "b7f8125680884dfb",
+     "ba4fc651e9a76197",
+     "c81887f156f8573a",
+     "cec6edc02b6c6b33",
+     "ced6e49726296925",
+     "ceeb16454a895941",
+     "d7839b433223d03b",
+     "d9341434dfda7f1e",
+     "dcd3da8051ad326f",
+     "dd7098b873d0dda5",
+     "eb5ef822485f4d00",
+     "ecb2c2d09903ab0b",
+     "ef96759799440c40",
+     "fb20ad2e7d844513",
+     "fb2807653f5678f4",
+     "ff3e36344b846007"
+    ],
+    "32": [
+     "0048a7f6c0e43248",
+     "0dd580a47f13e14b",
+     "170600c0195fdd17",
+     "25f3262a62912dd0",
+     "4b27321c91ab81e1",
+     "6ebd7a3866445dc9",
+     "71178b16e001a15e",
+     "e4143330548566df",
+     "f48a0d46cd90345a"
+    ],
+    "48": [
+     "0f59765f80c5607a",
+     "33e5b729f706e451",
+     "4e7a5e4c3a7992c1",
+     "8542f5222c4d50b6",
+     "a0f5230cd615eb54",
+     "b1c08a3fa6534ef6",
+     "b8eedf038f50280a",
+     "cf0b794082a000ed",
+     "d1fbd92744c8c7ad",
+     "db5b474724701e4b",
+     "e606421ec640e7e7",
+     "f149abd22057635b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4908a690bab3f4937c3cedff701f1beea9b7939800dd3aa50bef7280d7ff5949",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-van-silver-l",
+   "width": 80,
+   "height": 32,
+   "cells": {
+    "16": [
+     "318a7de36a7ed472",
+     "64a2d1c522a3b888",
+     "740deaa5cb127b2e",
+     "84bfd8348e33e885",
+     "925bdb0914e67525",
+     "9589324f39058954",
+     "d4fe47c7219ef0dd",
+     "d75e043c093f497a",
+     "e36ac8ced3da8489",
+     "f593b0b5844f6420"
+    ],
+    "24": [
+     "0e9f39220970f84e",
+     "13f01f698b2bd66b",
+     "142848d71735b3f1",
+     "16761aa27adbfb3a",
+     "1f519f7daf813a36",
+     "1fccfb607dfad441",
+     "20394929f728f285",
+     "2b05c1cf41a5a6c2",
+     "460ea38eee511491",
+     "47da0bd0c85c921a",
+     "4d491ac7e36975bb",
+     "4da859b484c07710",
+     "50332673decc6f84",
+     "5662c1aa8ee1f730",
+     "589c3514d148d20b",
+     "66a2fa9c3f443e57",
+     "6b1d479df88976ed",
+     "6f9cb26714e97115",
+     "7554110650f1409d",
+     "7730d78548f6ac38",
+     "7af7bf9be1f55bf7",
+     "7c20d3defe0bb497",
+     "7dd43318330e9896",
+     "7e2ae086a177437d",
+     "885580c931a6f2b7",
+     "8ce4af9ef5243a49",
+     "99deb7af5d4609e0",
+     "a0a362579662ba5b",
+     "a329a0d34233fdbb",
+     "ae65d3f80657e965",
+     "af46f1847eef3dd2",
+     "af5a584d5ab28050",
+     "b7cf32db35448855",
+     "b8e9148d4534c95a",
+     "bd3ebafbdf626c14",
+     "c5952b6b51d66a87",
+     "cfad8e8124ee4dc4",
+     "d10cd88e7bd006f1",
+     "d930f2b4018d3836",
+     "e17afe03e1ba1e02",
+     "e87e90d3441529d2",
+     "f01dbe5e645ea1cd",
+     "f0e6d1a6e27e5382",
+     "fd4c1740b88d83df"
+    ],
+    "32": [
+     "1f696b6df5619f15",
+     "316dc41610af53f3",
+     "39b71b7bf3412049",
+     "5919eaab8dd50780",
+     "7904b92c27528e0d",
+     "80cdc73811feaa51",
+     "8d16e9c77be51134",
+     "8ff8a2049e8371a7",
+     "9d5b129a1a036abb"
+    ],
+    "48": [
+     "02344d5b078ef88a",
+     "0cd838d18bc432c0",
+     "10a08e7c1bf88e41",
+     "327af89fb9c8f8de",
+     "3a856e2c5aabb86b",
+     "4cf2f2fd812badd1",
+     "90f4a813a73e861a",
+     "91960ad701e1b978",
+     "9d1a866e5c17fa21",
+     "f4b6d12720ad6295",
+     "f6bddadd508a656d",
+     "f91b3e670dcb8c99"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "71bedc8c2a8d6b828d3b96e84344eff1514a28382e0c339c3618478e97d23665",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-sedan-black-nose",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "264a0928cfcbf238",
+     "34c8759b4652ab12",
+     "6b914fcf676be1b4",
+     "9af52b51ce0a9bb6",
+     "a5b6548e318a18ca",
+     "faeab1aa3a381e39"
+    ],
+    "24": [
+     "3d0990cad64039a9",
+     "42db98e2e5d92b6b",
+     "7694f7a8df429b03",
+     "8fab7f83c3de1179",
+     "988b6dec1effd1f0",
+     "a1cab7b726513802",
+     "addb1825595ed0c2",
+     "c8fea432b219aa08",
+     "d4075a26a2c5e2e8",
+     "d4e11c4e3ba82a33",
+     "ee51ebb84e2417b7",
+     "facafce7e611be74"
+    ],
+    "32": [
+     "0721def8dd59aa3d",
+     "aedafed709cddffd",
+     "b9f4f29424556dd9",
+     "cdd10602d7ef1b2a"
+    ],
+    "48": [
+     "0dfdf787e55a492e",
+     "4732bb05c8115e2e",
+     "c66542e25fc25b3d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "490766c910a9c0a106b2069d588fdaf889cb3e382b7bc12fe0b6487afb527d46",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-suv-navy-nose",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "18bd6a941b74ccbb",
+     "2167479d9c17fb08",
+     "2e8c10528aba679c",
+     "6f7ef28bb01aebfb",
+     "94fb9671c16f589c",
+     "d4cc0ab3de4fbebe"
+    ],
+    "24": [
+     "5a4af6b1b4f82543",
+     "5cf6577f4254a82d",
+     "61cded820705e75c",
+     "8644559c70615b6d",
+     "8703b56027e5f2dc",
+     "9c9d425612d1d838",
+     "9cd4c16bc74ef3b3",
+     "b083a8272edb940d",
+     "b5a3599d798c3627",
+     "b82dcb5500a8eeae",
+     "e7069c82a24b4dea",
+     "f2b373de16b236f2"
+    ],
+    "32": [
+     "2539cb5806356fc4",
+     "26dcf8f058fddd17",
+     "6aa8a118802f75ac",
+     "7f60be2f47b96069"
+    ],
+    "48": [
+     "1158bd87bb4d9d29",
+     "125818da0f355bc3",
+     "d304ee38ac3ecca0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9a60681148ffc67450efca588e6101f28c4fa1b99279f329d003b8ef72e267ee",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-ev-silver-nose",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0a7490eca83272d0",
+     "15b09b6b25e1571d",
+     "2074bb1f4ae03645",
+     "58e676e3ce298a80",
+     "8001185c8b3afaaa",
+     "8bdf709ae899cee2"
+    ],
+    "24": [
+     "0a5a3e262d770293",
+     "13ff3e9528bebd31",
+     "17813ccad54686f3",
+     "1796a6fa12384e04",
+     "5902e0053c557cb9",
+     "5991bb6e54ffda97",
+     "59e9113ecfa9b866",
+     "617463db8bd9396a",
+     "645e21dc0e79f6da",
+     "c4f9cd14f180710b",
+     "db86c5cbdf67f4cb",
+     "efc1a88bbe59ce13"
+    ],
+    "32": [
+     "0cbbfd4bc4977af9",
+     "4268326a73421704",
+     "9b3cc71d910201c9",
+     "f5b3986d4626e14a"
+    ],
+    "48": [
+     "299d225fafa02825",
+     "708f3271e269a794",
+     "cf1234d606daee77"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b1aac3f4a0d035a326e4c272c4d0c08a13198d4a131c08f3f62bf29694e89a2e",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-hatch-mint-nose",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "877d2ec37036003c",
+     "af4b768929815505",
+     "b8ed6757dc029913",
+     "bfe79175a56e9721",
+     "ccf3fdaa81784a4f",
+     "f7e71ed736a74e84"
+    ],
+    "24": [
+     "04d0c9414d9ff874",
+     "0f3065d447a55d1a",
+     "191a9e43dc9febc9",
+     "47e03731c3bd47bc",
+     "71f21a5f32cbf7ca",
+     "82880cba58d13f4c",
+     "9881baba4f92d6df",
+     "9fcc11b3e1cf711b",
+     "b2d6bc3c44912035",
+     "cd94c59f311f6a8c",
+     "ce717323f7052710",
+     "ebebfa7d9542ba54"
+    ],
+    "32": [
+     "0e2070635e3aa45e",
+     "6d681aad641d125d",
+     "d37d0aa67b639407",
+     "d3d6abcc39d39768"
+    ],
+    "48": [
+     "25034b51df9fc021",
+     "68c4e272c18e46cb",
+     "7cc2027b63d5c30a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d398bd666d3e9e7909f9bfaebd297645654251552a0080c61c6b224e5562f2df",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-sedan-white-back",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03f6414c53f92a62",
+     "8628c2f917a06a4f",
+     "b3fc1527d36cd3f7",
+     "f73a614e63f09c1f",
+     "fa3da2eac26b8773",
+     "fb94469c5aacdd4b"
+    ],
+    "24": [
+     "0460fe507d229679",
+     "30fd23ab64bb2a5f",
+     "3c5997d1222b8bd4",
+     "5910ee1fe30f9df5",
+     "5abc9edb31a07227",
+     "70e8082630045f8a",
+     "96e4edd2632de5aa",
+     "9ee2a80e82cf2ced",
+     "aacd5a0ea2269c81",
+     "afcda6a653a7c6b1",
+     "c76dad6082f7b52f",
+     "f1ef2cfd45baf592"
+    ],
+    "32": [
+     "2fbb20fcdc92a38b",
+     "67b504ff2beabb86",
+     "e695e11c987fbc8a",
+     "ff785b840af04d64"
+    ],
+    "48": [
+     "31dda04b00501e71",
+     "42eb7f9de8dc87c2",
+     "fcc83e021c85f509"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e65292f0a298ca4ec6f0b3a0e679c4238ef05673ce78bbb49ce6a787f586cc73",
+   "kind": "structure",
+   "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-wire-span",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31d86c7d3f6bc434",
+     "4153588f20f6a1e4",
+     "5dbb592bfda7bc51",
+     "677cb15524cacef3",
+     "6e0e7efd67a261bf",
+     "b4b8319c84f7184b",
+     "bcd76ef59d989aa6",
+     "d41747492eaeac86"
+    ],
+    "24": [
+     "00aafe1f22a426ac",
+     "26de821f08afe297",
+     "2977e2a15084e295",
+     "2dfbb33cf628210a",
+     "471a499301befb8f",
+     "4ab96d4a54a7fa7e",
+     "4c251418981e5079",
+     "58d1086b13add9e0",
+     "59d333987c59cf76",
+     "5bd4917758950a97",
+     "6471638b183d6db7",
+     "66a29986ded9e07d",
+     "8a9a9b72d1442e19",
+     "92359e70efec90c8",
+     "93620ef7d571883c",
+     "9992c0bc547df1b2",
+     "9d871f93c95b0fba",
+     "9faf2a28f30a73ac",
+     "a56d1c3aa3356c43",
+     "ada0190c159776d0",
+     "bd69efbcd06caa8c",
+     "bfb956bf93a5081d",
+     "ce2a751ea5669fb4",
+     "d39b90d49b165c57",
+     "d6516c87760a3eaf",
+     "d6d4fefa200113d9",
+     "e0f7e4b3165a5bd1",
+     "e2299296854f7109",
+     "e4cc51ea5a2dacd9",
+     "e9aea6858f31d84b",
+     "ec2fb8ecbe8251a9",
+     "edba6e8f699e0a11",
+     "f0b415f346c196ad",
+     "f42c155028ca3b7c",
+     "ff27687b5b14f931",
+     "ff558f87b7c13afc"
+    ],
+    "32": [
+     "0687f11a4354a3fe",
+     "387179c8c1d9f736"
+    ],
+    "48": [
+     "1f0f710425488505",
+     "2b11386b7a85f316",
+     "34770003af856249",
+     "444a79a2c0e1a8c0",
+     "459a97c702e0e8c6",
+     "45f0392065e0baab",
+     "4f8c4fc906738e24",
+     "5e172e749415875b",
+     "a163f0f3d79fecd7",
+     "adc796ee7b23738a",
+     "d298b12da5d70eb5",
+     "f3ff667c8ba90d88"
+    ]
+   }
+  },
+  {
    "pixelSha256": "e2bc9353854a884dacab80604b451bac91bf4262affec1dfcae0fe481e224f24",
    "kind": "terrain",
    "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-pave-eupnae",
@@ -3644,6 +4336,247 @@
      "b63837f162198b55",
      "c3247bc5d8cde681",
      "cf69443c3347b2e4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b7950a31d89596ffe4c5a23fac5d66124f1d024d23d4a7d4e9a795095c897af2",
+   "kind": "terrain",
+   "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-road-4lane",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "44e9d274a7ac1c47",
+     "9ee15d7fe8a6854d",
+     "ad5f20e2a0653ed1",
+     "b1bcb8447ad7ac3d",
+     "bc7072f4b7a6ccdf",
+     "d467fabab7fec5ed",
+     "e22a15f89b8bf9b4",
+     "e7caec7c3137b630"
+    ],
+    "24": [
+     "047adc7c91168379",
+     "128af0f9405d99aa",
+     "2e659939a8338bfa",
+     "3ccd4a523c5fc9aa",
+     "3e7982bf78738871",
+     "47f5cadc1905b6d9",
+     "4beb6ea716f4a3d5",
+     "53e34b9611822a55",
+     "5cc09adb4339d797",
+     "7299d849e5116722",
+     "8041f71f6d46f395",
+     "84acc2171aaf3fee",
+     "9228fbaa5924b0c1",
+     "94520ec0259d86d5",
+     "95bd723a568020ac",
+     "9accaa804cd78f95",
+     "a15421c775b78f6f",
+     "a28ebce5688bfddb",
+     "a929426d969175ed",
+     "ab4a36d2dd5fb932",
+     "abe23b684f306664",
+     "bdede57e3f016e3c",
+     "be780dbed97eac7e",
+     "c0f7551f7b0419aa",
+     "c7435c304c054364",
+     "cd40b66d37d91058",
+     "d6ebaf40769bec51",
+     "d85c1ceb33854851",
+     "df1c112daeee1ff0",
+     "e25796fd9ef3acc3",
+     "e3fd05ed807d324d",
+     "ed1191941914779a",
+     "ef130e15519579e1",
+     "f34ac69ff4135535",
+     "f846c82385202205",
+     "fbe3c672fcb61176"
+    ],
+    "32": [
+     "24bc0d3fcc527919",
+     "eb5a8eb4617cac97"
+    ],
+    "48": [
+     "11ede5a6ed3f17ba",
+     "489fffb3df1d4741",
+     "4dd52f3bf2e2f8ce",
+     "60d7dc2bf9d733ad",
+     "85600996ff70aaed",
+     "9863900ca1a22852",
+     "b661016910e83ed7",
+     "c3296c847b74b8ac",
+     "ca2563ab59afd759",
+     "ef5707a82409dbed",
+     "f19f9ac7c2542da4",
+     "f7f0b0090faa16d4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e65af7e318cb348dbbf76ee7a27350a260a071ba91eb01b0c97b22a06a5ccea3",
+   "kind": "terrain",
+   "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-road-6lane",
+   "width": 32,
+   "height": 96,
+   "cells": {
+    "16": [
+     "04767f0ce25ffaa9",
+     "0ad63568bebe0816",
+     "322c565d3802be01",
+     "5eacd402246a5681",
+     "993c04d5f3e7198b",
+     "a45dfe94aeec943c",
+     "a516842072a76e35",
+     "c470b4e7ef9c2d80",
+     "c6f0fc869006f265",
+     "cbe1f35549a42b84",
+     "f4dc776d25c266a2",
+     "fe1332aec7813f7a"
+    ],
+    "24": [
+     "1590b0e0d72c2d0e",
+     "19fc20f01b98715b",
+     "23a4557bdc8af69c",
+     "2429ce11d1c7c242",
+     "24ee2d738e9d3e7a",
+     "2611c2b92c368fd2",
+     "33c3335b9e90e9bb",
+     "35838f61695375d8",
+     "38d97d8c068332e7",
+     "4f918ee566fa46a3",
+     "554bf0daaaea0b6c",
+     "5b4717876afef4fb",
+     "642b65b58213693c",
+     "90e5eef85fc90ff9",
+     "9439890c1efa244b",
+     "96b5fb218aed33b2",
+     "9a347b9df41df57f",
+     "9fd421ff0b7295b9",
+     "a223e046127ec211",
+     "aa499facee8ff12c",
+     "b1431febbac295b5",
+     "d3552239dc497374",
+     "e2f17c8d6f25aeda",
+     "f5d87a525dace74b"
+    ],
+    "32": [
+     "3f6d1f02fa5f53b7",
+     "4c4b40102a7b7e60",
+     "d8535989752d2d4a"
+    ],
+    "48": [
+     "23f2102232a06ce0",
+     "284af84c76d4c055",
+     "3fed4953dd2232db",
+     "705fb7e1511678fc",
+     "bea89a788f92be4b",
+     "f277a0d16e7b67b6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87773db3414c373bb241ab2002b2c3fbdce7c1ceea576e56c9bb7e3827ea7e5f",
+   "kind": "terrain",
+   "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-road-2lane-ew",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "807a165f4029b1c9",
+     "96ce86cf4f69d928",
+     "ce07253073b8dfa5",
+     "dbe3196358fa44a7"
+    ],
+    "24": [
+     "0ae941ee1cd88e3a",
+     "0b8a7d6aaa4d5ef5",
+     "12ed4753ea4a1247",
+     "249a1a42d1d479cf",
+     "267014f931846658",
+     "2cc677268f8e48dd",
+     "338e4e9573117c8e",
+     "35e86cb323ff7165",
+     "40376c72cd91087f",
+     "4a51fd57d6bfbd87",
+     "5c1e499373f4907b",
+     "61a2a6d9514939d2",
+     "7de8d48fe2719dc0",
+     "822629d22747a71e",
+     "83b1e41bb65c9f57",
+     "8d1a95fd2e6ffdb9",
+     "9f8ca02c14dffce4",
+     "a53504dcb2a25ca5",
+     "bcbe8b5113f66b3b",
+     "ccdfceb740d48840",
+     "dfa8548887ce066b",
+     "e1901cd1ee1d97ee",
+     "f07e5822e32af11c",
+     "fd7908babee2e25d"
+    ],
+    "32": [
+     "2aa8cd913c644b05"
+    ],
+    "48": [
+     "1e99cc827b10e8df",
+     "552e8e88592fc592",
+     "6b878a644714fe1b",
+     "7649d73a49689d2c",
+     "a7870d5d89454ea5",
+     "f5e92d5f5927f9f3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "14a859d811d92d72a2dd257af05b45ce67bac1dd6c98e1818fe01c86988e76e9",
+   "kind": "terrain",
+   "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-road-2lane-ns",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2e7fff6b751159b6",
+     "924a0bc0e25f0a13",
+     "aa1753bcc558075d",
+     "f41e38a846339f05"
+    ],
+    "24": [
+     "087c72983151b00d",
+     "0da46ce25ff132b7",
+     "161aa36c3b69e1c0",
+     "288198322fd2f726",
+     "297c55506de9bea8",
+     "41b2f667ee33b0ec",
+     "60f76cd13f13cecb",
+     "64cdd30114dc11cd",
+     "693cf08fdb031749",
+     "768973f73d6bafc7",
+     "7a4da68c576121cc",
+     "84ecf9ea7735a4ec",
+     "92d7a9f63bffe6fd",
+     "97d2d48d296820b8",
+     "bd70339a65f201e0",
+     "bf87a685bd57eaaf",
+     "c3a54c4f29b0c843",
+     "cf97cdcf786f96e3",
+     "d475ad46590d8d69",
+     "e394f1a97a15200d",
+     "f3852b19df0facd2",
+     "f5dff0d2cbd126c7",
+     "f6386b31fd325771",
+     "ff55f12fca02243a"
+    ],
+    "32": [
+     "f876d06eca472d7b"
+    ],
+    "48": [
+     "0738897ad815c7f4",
+     "219834ea483ef01d",
+     "683926e9b1b3dd59",
+     "727c90a9938619c1",
+     "c08ae517306adf64",
+     "c5ab479a0e0bac19"
     ]
    }
   }

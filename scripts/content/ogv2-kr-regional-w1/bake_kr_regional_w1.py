@@ -48,41 +48,41 @@ ENGLISH_WORD_RE = re.compile(r"[A-Za-z]{2,}")
 
 # (id, w, h, tier, program, door_dx, door_w, roof_empty, ko_name, desc)
 NEW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, str]] = [
-    # Provincial Town (읍내) 7
-    ("mc-bld-kr-nonghyup", 6, 7, "medium", "mc_supermarket", 2, 2, False, "한국 읍내 한솔농협 하나로마트",
+    # Provincial Town (읍내) 7 — 전용 한국 지역 실내 7종 연결
+    ("mc-bld-kr-nonghyup", 6, 7, "medium", "mc_kr_nonghyup", 2, 2, False, "한국 읍내 한솔농협 하나로마트",
      "은백색 화강석 외벽과 청록·딥그린 한솔농협 간판, 청과 진열창과 파란 자동화코너를 갖춘 읍내 농협."),
-    ("mc-bld-kr-seedshop", 4, 5, "small", "mc_florist", 1, 2, False, "한국 읍내 풍년 종묘·농약사",
+    ("mc-bld-kr-seedshop", 4, 5, "small", "mc_kr_seedshop", 1, 2, False, "한국 읍내 풍년 종묘·농약사",
      "옥상 모종 선반과 청록 줄무늬 어닝, 비료 포대와 모종 상자가 놓인 단층 종묘농약 상가."),
-    ("mc-bld-kr-dabang", 4, 6, "small", "mc_tea_room", 1, 2, False, "한국 읍내 2층 청솔다방 상가",
+    ("mc-bld-kr-dabang", 4, 6, "small", "mc_kr_dabang", 1, 2, False, "한국 읍내 2층 청솔다방 상가",
      "파란 물탱크 옥상과 차분한 슬레이트 벽돌 외벽, 남색 청솔다방 간판과 커튼 창을 갖춘 2층 다방."),
-    ("mc-bld-kr-gukbap", 4, 5, "small", "mc_bunsik", 1, 2, False, "한국 터미널 앞 장터국밥 식당",
+    ("mc-bld-kr-gukbap", 4, 5, "small", "mc_kr_gukbap", 1, 2, False, "한국 터미널 앞 장터국밥 식당",
      "청회색 기와 지붕과 스테인리스 환기구, 가마솥 김이 비치는 창과 장터국밥 간판 단층 식당."),
-    ("mc-bld-kr-yeogwan", 5, 7, "medium", "mc_boarding_house", 2, 1, False, "한국 역전 3층 대성여관",
+    ("mc-bld-kr-yeogwan", 5, 7, "medium", "mc_kr_yeogwan", 2, 1, False, "한국 역전 3층 대성여관",
      "파란 물탱크 옥상과 담청색 모자이크 타일 외벽, 세로 돌출 사인과 코발트색 대성여관 간판 숙박건물."),
-    ("mc-bld-kr-guncheong", 7, 8, "large", "mc_ward_office", 2, 3, False, "한국 지방 버들군청 본관 청사",
+    ("mc-bld-kr-guncheong", 7, 8, "large", "mc_kr_guncheong", 2, 3, False, "한국 지방 버들군청 본관 청사",
      "태양광 패널·태극기 게양대 옥상과 은백색 포천석 열주 외벽, 남색 버들군청 간판을 갖춘 군청 청사."),
-    ("mc-bld-kr-barber", 4, 5, "small", "mc_kr_salon", 1, 2, False, "한국 읍내 현대이발관 상가",
+    ("mc-bld-kr-barber", 4, 5, "small", "mc_kr_barber", 1, 2, False, "한국 읍내 현대이발관 상가",
      "백색·담청색 타일 외벽과 코발트 현대이발 간판, 좌우 삼색 원통 회전등이 도는 읍내 이용원."),
-    # Busan Harbor & Hillside (부산 항구 · 산복도로) 7
-    ("mc-bld-kr-fishmarket", 7, 7, "large", "mc_supermarket", 2, 3, False, "한국 항구 갈매기지붕 남항수산시장",
+    # Busan Harbor & Hillside (부산 항구 · 산복도로) 7 — 전용 한국 지역 실내 6종 연결
+    ("mc-bld-kr-fishmarket", 7, 7, "large", "mc_kr_fishmarket", 2, 3, False, "한국 항구 갈매기지붕 남항수산시장",
      "갈매기 물결형 파란 금속 지붕과 대형 코발트 수산시장 간판, 푸른 활어 수조가 늘어선 항구 수산시장."),
-    ("mc-bld-kr-hoehouse", 5, 7, "medium", "mc_restaurant", 2, 1, False, "한국 해안 3층 부산활어횟집",
+    ("mc-bld-kr-hoehouse", 5, 7, "medium", "mc_kr_hoehouse", 2, 1, False, "한국 해안 3층 부산활어횟집",
      "쿨화이트 타일 외벽과 오션뷰 통유리 홀, 1층 대형 파란 활어 수족관과 활어횟집 간판을 갖춘 횟집."),
-    ("mc-bld-kr-driedfish", 4, 5, "small", "mc_konbini", 1, 2, False, "한국 부두 남포건어물·어구 상회",
+    ("mc-bld-kr-driedfish", 4, 5, "small", "mc_kr_driedfish", 1, 2, False, "한국 부두 남포건어물·어구 상회",
      "옥상 오징어 건조망과 남색 건어물점 간판, 마른 오징어 다발과 멸치 상자가 진열된 부두 상점."),
-    ("mc-bld-kr-oceancafe", 5, 6, "small", "mc_cafe_lounge", 2, 1, False, "한국 해변 루프탑 바다카페",
+    ("mc-bld-kr-oceancafe", 5, 6, "small", "mc_kr_oceancafe", 2, 1, False, "한국 해변 루프탑 바다카페",
      "파란 파라솔 루프탑 테라스와 마린블루·화이트 외벽, 통유리 오션뷰 창과 바다카페 간판 2층 카페."),
-    ("mc-bld-kr-ferryterm", 7, 8, "xlarge", "mc_station", 2, 3, False, "한국 항구 연안부두 여객터미널",
+    ("mc-bld-kr-ferryterm", 7, 8, "xlarge", "mc_kr_ferryterm", 2, 3, False, "한국 항구 연안부두 여객터미널",
      "레이더 관제탑 옥상과 청회색 복층유리 커튼월, 남색 연안부두 간판과 대합실 출입구를 갖춘 해운 터미널."),
-    ("mc-bld-kr-hillhouse-A", 4, 5, "small", "mc_house", 1, 2, True, "한국 산복도로 하늘색 슬래브 단독주택",
+    ("mc-bld-kr-hillhouse-A", 4, 5, "small", "mc_kr_hillhouse", 1, 2, True, "한국 산복도로 하늘색 슬래브 단독주택",
      "파란 물탱크 방수 옥상과 파스텔 하늘색 외벽, 화강석 축대 기단과 파란 철제 대문을 갖춘 해안 언덕 주택."),
-    ("mc-bld-kr-hillhouse-B", 4, 6, "small", "mc_villa", 1, 2, True, "한국 산복도로 민트 2층 외벽계단 주택",
+    ("mc-bld-kr-hillhouse-B", 4, 6, "small", "mc_kr_hillhouse", 1, 2, True, "한국 산복도로 민트 2층 외벽계단 주택",
      "외벽 철제 계단과 쿨화이트·민트 투톤 외벽, 화강석 기단을 갖춘 산복도로 2층 다세대 주택."),
 ]
 
 # (id, gate_kind, mode, urban_class, w, h, extra_tags, ko_name, desc)
 REGIONAL_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, str]] = [
-    ("mc-prop-kr-intercity-bus-r", "structure", "solid_all", "bus-side", 6, 2, ["slot:parked", "set:eupnae", "max:3"],
+    ("mc-prop-kr-intercity-bus-r", "structure", "solid_all", "bus-side", 6, 2, ["slot:parked", "set:common", "max:2"],
      "한국 은색·코발트 시외직행 우등버스(오른쪽 향함)", "천장 냉방기 2기와 화물칸, 코발트·자주 띠 도색을 갖춘 6×2 시외직행 우등버스."),
     ("mc-prop-kr-oiljang-tent-a", "structure", "prop", None, 3, 2, ["slot:stall", "set:eupnae", "max:8"],
      "한국 읍내 오일장 파란 천막 채소 좌판", "파란·하얀 줄무늬 캐노피 천막 아래 배추·무·고무대야 매대가 놓인 3×2 오일장 좌판."),
@@ -106,18 +106,49 @@ REGIONAL_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, 
      "한국 항구 방파제 빨간 원통 등대", "팔각 콘크리트 기단 위에 진홍색 원통 탑신과 백색 등롱실을 갖춘 2×4 방파제 등대."),
     ("mc-prop-kr-hill-railing", "structure", "solid_all", None, 2, 1, ["slot:hillEdge", "set:hillside", "max:40"],
      "한국 산복도로 청백색 강관 안전난간", "언덕 석축 옹벽 위를 따라 이어지는 파란·하얀 2단 철제 안전난간 2×1 기물."),
+    # VQA Fleet Expansion: 5 Side-Parked Korean Vehicles + 5 Nose/Rear Parked Korean Vehicles + 1 Overhead Utility Wire Span
+    ("mc-prop-kr-ev-silver-r", "structure", "solid_all", "car-side", 4, 2, ["slot:parked", "set:common", "max:3"],
+     "한국 은색 크로스오버 전기자동차(오른쪽 향함)", "파노라마 글라스 루프와 사선 캐릭터 라인, 픽셀 램프와 하늘색 전기차 번호판을 갖춘 4×2 차량."),
+    ("mc-prop-kr-sedan-silver-l", "structure", "solid_all", "car-side", 4, 2, ["slot:parked", "set:common", "max:3"],
+     "한국 은회색 중형 패스트백 승용차(왼쪽 향함)", "크롬 창틀 몰딩과 완만한 쿠페형 트렁크 라인, 터빈 알로이 휠을 갖춘 4×2 중형 세단."),
+    ("mc-prop-kr-hatch-cobalt-r", "structure", "solid_all", "car-side", 4, 2, ["slot:parked", "set:common", "max:3"],
+     "한국 코발트 투톤 경형 해치백(오른쪽 향함)", "쿨화이트 투톤 루프랙과 원형 주간주행등, 단정한 박스형 차체를 갖춘 4×2 한국형 경차."),
+    ("mc-prop-kr-suv-white-r", "structure", "solid_all", "truck-side", 5, 2, ["slot:parked", "set:common", "max:3"],
+     "한국 진주백색 대형 3열 승합차(오른쪽 향함)", "루프레일·파노라마 선루프와 각진 휠아치 클래딩, 수직형 주간주행등을 갖춘 5×2 대형 레저 차량."),
+    ("mc-prop-kr-van-silver-l", "structure", "solid_all", "truck-side", 5, 2, ["slot:parked", "set:common", "max:2"],
+     "한국 은색 모노볼륨 다목적 승합밴(왼쪽 향함)", "통유리 파노라마 창과 슬라이딩 도어 레일, 수평형 전면 램프와 수직 테일램프를 갖춘 5×2 승합밴."),
+    ("mc-prop-kr-sedan-black-nose", "structure", "solid_all", "car-nose", 2, 3, ["slot:parkedNose", "set:common", "max:3"],
+     "한국 주차된 흑요석 대형 세단(정면)", "수평형 주간주행등과 오각 매트릭스 그릴, 선루프가 달린 2×3 정면 주차 대형 승용차."),
+    ("mc-prop-kr-suv-navy-nose", "structure", "solid_all", "car-nose", 2, 3, ["slot:parkedNose", "set:common", "max:3"],
+     "한국 주차된 남색 중형 레저용 승합차(정면)", "은색 루프레일과 파노라마 선루프, 부메랑 주간주행등과 스키드 플레이트를 갖춘 2×3 정면 주차 차량."),
+    ("mc-prop-kr-ev-silver-nose", "structure", "solid_all", "car-nose", 2, 3, ["slot:parkedNose", "set:common", "max:3"],
+     "한국 주차된 은색 전기 크로스오버(정면)", "픽셀 라이트 바와 하늘색 전기차 번호판, 클램셸 후드와 글라스 루프를 갖춘 2×3 정면 주차 전기차."),
+    ("mc-prop-kr-hatch-mint-nose", "structure", "solid_all", "car-nose", 2, 3, ["slot:parkedNose", "set:common", "max:3"],
+     "한국 주차된 민트 투톤 경차(정면)", "흰색 루프 크로스바와 원형 링 헤드램프, 아담한 차체를 갖춘 2×3 정면 주차 경차."),
+    ("mc-prop-kr-sedan-white-back", "structure", "solid_all", "car-nose", 2, 3, ["slot:parkedNose", "set:common", "max:3"],
+     "한국 전면주차된 백색 중형 승용차(후면)", "열선 뒷유리와 수평형 적색 테일램프 바, 샤크핀 안테나와 듀얼 머플러가 보이는 2×3 전면주차 후면 차량."),
+    ("mc-prop-kr-wire-span", "structure", "overhead", None, 4, 2, ["slot:wire", "set:common", "max:40"],
+     "한국 전신주 가공 배전선·광케이블 연결 경간", "전신주 사이를 포물선으로 잇는 3상 고압 배전선과 광접속함·여장 코일 통신선 4×2 공중 가선(밑으로 통행)."),
 ]
 
-# (id, w, h, blocked, ko_name, desc)
-REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, str, str]] = [
-    ("mc-prop-kr-pave-eupnae", 2, 2, False, "한국 읍내 담회색 줄눈 시멘트 보도블록",
+# (id, w, h, blocked, is_road, ko_name, desc)
+REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
+    ("mc-prop-kr-pave-eupnae", 2, 2, False, False, "한국 읍내 담회색 줄눈 시멘트 보도블록",
      "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥."),
-    ("mc-prop-kr-quay-stone", 2, 2, False, "한국 항구 부두 화강석·콘크리트 안벽 바닥",
+    ("mc-prop-kr-quay-stone", 2, 2, False, False, "한국 항구 부두 화강석·콘크리트 안벽 바닥",
      "염분에 강한 청회색 화강석·콘크리트 슬래브를 깐 저대비 2×2 항구 부두 바닥."),
-    ("mc-prop-kr-sea-water", 2, 2, True, "한국 남항 짙은 코발트 바닷물 지형",
+    ("mc-prop-kr-sea-water", 2, 2, True, False, "한국 남항 짙은 코발트 바닷물 지형",
      "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘)."),
-    ("mc-prop-kr-hill-wall", 2, 2, True, "한국 산복도로 화강석 메쌓기 옹벽 지형",
+    ("mc-prop-kr-hill-wall", 2, 2, True, False, "한국 산복도로 화강석 메쌓기 옹벽 지형",
      "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘)."),
+    ("mc-prop-kr-road-4lane", 2, 4, False, True, "한국 왕복 4차선 아스팔트 차도 단면",
+     "백색 점선 차선 분리선과 황색 복선 중앙선이 도색된 왕복 4차선 아스팔트 간선 차도(2×4 반복)."),
+    ("mc-prop-kr-road-6lane", 2, 6, False, True, "한국 왕복 6차선 아스팔트 대로 차도 단면",
+     "편도 3차로 백색 점선 차선과 황색 복선 중앙선이 도색된 왕복 6차선 아스팔트 대로 차도(2×6 반복)."),
+    ("mc-prop-kr-road-2lane-ew", 2, 2, False, True, "한국 동서향 2차선 아스팔트 차도 단면",
+     "백색 점선 중앙 차선이 도색된 동서향 왕복 2차선 아스팔트 이면 차도(2×2 반복)."),
+    ("mc-prop-kr-road-2lane-ns", 2, 2, False, True, "한국 남북향 2차선 아스팔트 차도 단면",
+     "백색 점선 중앙 차선이 도색된 남북향 왕복 2차선 아스팔트 이면 차도(2×2 반복)."),
 ]
 
 
@@ -160,7 +191,9 @@ def pack_batch() -> None:
     for pid, _gk, mode, ucls, w, h, xtags, ko, desc in REGIONAL_PROPS:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
         im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
-        if mode == "solid_all":
+        if mode == "overhead":
+            block = []
+        elif mode == "solid_all":
             block = [
                 [x, y]
                 for y in range(h)
@@ -188,8 +221,9 @@ def pack_batch() -> None:
         if ucls:
             entry["urbanClass"] = ucls
         items.append(entry)
-    for gid, w, h, blocked, ko, desc in REGIONAL_GROUND_TILES:
+    for gid, w, h, blocked, is_road, ko, desc in REGIONAL_GROUND_TILES:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+        g_tags = ["country:kr", "한국", "ground"] + (["road", "차도", "아스팔트"] if is_road else [])
         g_entry: dict = {
             "id": gid,
             "name": ko,
@@ -199,18 +233,18 @@ def pack_batch() -> None:
             "w": w,
             "h": h,
             "block": [[x, y] for y in range(h) for x in range(w)] if blocked else [],
-            "tags": ["country:kr", "한국", "ground"],
+            "tags": g_tags,
             "words": [ko, gid],
             "description": desc,
         }
         if blocked:
             g_entry["passage"] = "blocked"
         items.append(g_entry)
-    assert len(items) == 30, len(items)
+    assert len(items) == 45, len(items)
     spec = {
         "packId": "ogv2-kr-regional-w1",
-        "title": "한국 지역 도시 Wave 1 30종 (지방 읍내 12 · 부산 항구·산복도로 18, 쿨톤 화강암·마린 팔레트)",
-        "summary": "Carbon Medium 1-pass cool-palette Korean provincial town (eupnae), coastal harbor & hillside village buildings, boats, props & terrain (30 sprites)",
+        "title": "한국 지역 도시 Wave 1 45종 (지방 읍내·부산 항구·산복도로 건물 14 · 차량·배·전선·기물 23 · 다차선 차도·지형 8)",
+        "summary": "Carbon Medium 1-pass cool-palette Korean provincial town (eupnae), coastal harbor & hillside village buildings, diverse Korean vehicles, overhead utility wires, multi-lane roads & terrain (45 sprites)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -249,14 +283,14 @@ def all_manifest_entries() -> list[tuple[Path, str, str]]:
         assert im.size == (w * T, h * T), f"{gid}: {im.size}"
         assert_no_pure_black(im, gid)
         out.append((p, "terrain", f"modern_city/ogv2_kr_regional_w1_ground/{gid}"))
-    assert len(out) == 30, len(out)
+    assert len(out) == 45, len(out)
     return out
 
 
 def write_manifest() -> None:
     items = [{"png": str(p.relative_to(ROOT)), "kind": gk, "label": lbl} for p, gk, lbl in all_manifest_entries()]
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1: 12 Eupnae + 18 Busan Harbor & Hillside cool-palette sprites).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA Fleet/Roads/Wires: 45 cool-palette sprites).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
@@ -430,7 +464,9 @@ def bake(dry: bool = False) -> None:
                     lows.append(-1)
                     ups.append(-1)
                     continue
-                if mode == "solid_all":
+                if mode == "overhead":
+                    p_obj, prio, layer_home = PASS, "upper", "upper"
+                elif mode == "solid_all":
                     p_obj, prio, layer_home = SOLID, "upper", "upper"
                 else:
                     is_solid = ry == h - 1
@@ -482,13 +518,21 @@ def bake(dry: bool = False) -> None:
             },
         })
 
-    # 3) 4 Regional Ground, Sea Water & Retaining Wall Tiles
-    for gid, w, h, blocked_flag, ko, desc in REGIONAL_GROUND_TILES:
+    # 3) 8 Regional Ground, Multi-Lane Road, Sea Water & Retaining Wall Tiles
+    for gid, w, h, blocked_flag, is_road, ko, desc in REGIONAL_GROUND_TILES:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
         im = gated_images[PIECES_DIR / f"{gid}.png"]
         krows = []
         cell_pass = SOLID if blocked_flag else PASS
-        tile_tags = ["modern-city", "ground", "country:kr", ko] if blocked_flag else ["modern-city", "ground", "walk", "country:kr", ko]
+        if is_road:
+            tile_tags = ["modern-city", "ground", "road", "차도", "아스팔트", "country:kr", ko]
+            kit_tags = ["modern-city", "terrain", "ground", "road", "차도", "country:kr", ko]
+        elif blocked_flag:
+            tile_tags = ["modern-city", "ground", "country:kr", ko]
+            kit_tags = ["modern-city", "terrain", "ground", "country:kr", ko]
+        else:
+            tile_tags = ["modern-city", "ground", "walk", "country:kr", ko]
+            kit_tags = ["modern-city", "terrain", "ground", "country:kr", ko]
         for ry in range(h):
             lows = []
             for rx in range(w):
@@ -527,7 +571,7 @@ def bake(dry: bool = False) -> None:
             "ai": {
                 "description": f"{desc} — 3/4 관문 미통과 — 오너 면제({WAIVER_BATCH_ID}).",
                 "placementRules": "아래층 반복 지형 칸 배치.",
-                "tags": ["modern-city", "terrain", "ground", "country:kr", ko],
+                "tags": kit_tags,
                 "role": "terrain",
                 "repeatability": "repeat",
                 "layerHome": "lower",
@@ -636,6 +680,9 @@ def run_generators() -> None:
         "wd_eupnae_blds_2.py",
         "we_harbor_blds.py",
         "wf_regional_terrain.py",
+        "wg_vqa_vehicles_side.py",
+        "wh_vqa_vehicles_nose.py",
+        "wi_vqa_roads_wires.py",
     ):
         subprocess.run([sys.executable, str(HERE / script_name)], cwd=ROOT, check=True)
 

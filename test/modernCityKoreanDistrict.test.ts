@@ -243,7 +243,7 @@ describe("한국 도시 지구 구성기", () => {
     }
   });
 
-  it("지방 읍내·부산 항구·산복도로 지구에서 권역별 대표 건물과 항구·옹벽 기물이 선다", () => {
+    it("지방 읍내·부산 항구·산복도로 지구에서 권역별 대표 건물과 항구·옹벽 기물이 선다", () => {
     for (const seed of [1, 2, 3]) {
       const eup = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "eupnae" } }, pal);
       expect(eup.buildings.some((d) => ["kr-guncheong", "kr-terminal", "kr-nonghyup"].includes(d.kind)), `eupnae s${seed}`).toBe(true);
@@ -255,6 +255,59 @@ describe("한국 도시 지구 구성기", () => {
       expect(hill.props.some((p) => p.kit === "mc-prop-kr-hill-railing"), `hillside railing s${seed}`).toBe(true);
     }
   });
+
+  it("적대적 VQA: 현수막은 도로 위에 뜨지 않고, 다차선 차도·전봇대 공중 전선·다양한 차량이 배치된다", () => {
+    const road46 = new Set([
+      ...(pal.kit("mc-prop-kr-road-4lane")?.rows.flatMap((r) => r.tiles) ?? []),
+      ...(pal.kit("mc-prop-kr-road-6lane")?.rows.flatMap((r) => r.tiles) ?? []),
+    ].filter((t) => t >= 0));
+    for (const kind of KR_DISTRICT_KINDS) for (const seed of [1, 2]) {
+      const r = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: kind.id } }, pal);
+      // 1) 현수막(mc-prop-kr-banner-hang)은 차도 칸(roadTiles) 위에 한 칸도 걸리지 않고 양끝이 건물에 묶인다
+      for (const p of r.props.filter((q) => q.kit === "mc-prop-kr-banner-hang")) {
+        for (let dx = 0; dx < 4; dx++) expect(roadTiles.has(r.lower[p.y * W + p.x + dx]!), `${kind.id} s${seed} banner over road at (${p.x + dx},${p.y})`).toBe(false);
+      }
+      // 2) 대로 지구(읍내·항구·대학가·오피스·역앞·상가골목·아파트단지)에는 다차선 차선 도색이 깔린다
+      if (["eupnae", "harbor", "campus-town", "blvd-office", "station-front", "sangga-alley", "apt-complex"].includes(kind.id)) {
+        expect(r.lower.some((t) => road46.has(t)), `${kind.id} s${seed} multi-lane road`).toBe(true);
+      }
+      // 3) 전봇대가 서는 지구에는 전봇대 사이 공중 배전·통신선(mc-prop-kr-wire-span)이 이어진다
+      if (["eupnae", "harbor", "hillside", "sangga-alley", "villa-town"].includes(kind.id)) {
+        expect(r.props.some((p) => p.kit === "mc-prop-kr-wire-span"), `${kind.id} s${seed} overhead wire`).toBe(true);
+      }
+    }
+    // 4) 차량 다양성: 한 거리 맵에 세워진 한국 차량이 최소 4종 이상 섞인다
+    const eupVeh = new Set(composeModernCityStreet({ width: W, height: H, seed: 1, district: { korean: true, kind: "sangga-alley" } }, pal).props
+      .map((p) => p.kit).filter((k) => k.startsWith("mc-prop-kr-") && /(sedan|suv|ev|hatch|van|porter|bongo|taxi|truck|bus)/.test(k)));
+    expect(eupVeh.size).toBeGreaterThanOrEqual(4);
+  });
+
+  it("한국 지역 전용 실내 13종이 모두 비사각형으로 지어지고 거리 건물 문과 양방향 연결된다", () => {
+    const built = street(fresh(), "eupnae-link", { seed: 1, district: "eupnae" });
+    expect(built.res.ok, built.res.summary).toBe(true);
+    let project = built.project;
+    const krRegionalPrograms = [
+      "mc_kr_nonghyup", "mc_kr_guncheong", "mc_kr_yeogwan", "mc_kr_dabang", "mc_kr_gukbap",
+      "mc_kr_seedshop", "mc_kr_barber", "mc_kr_fishmarket", "mc_kr_hoehouse", "mc_kr_driedfish",
+      "mc_kr_oceancafe", "mc_kr_ferryterm", "mc_kr_hillhouse",
+    ] as const;
+    const interiorIds: string[] = [];
+    for (const prog of krRegionalPrograms) {
+      const ctx: ToolContext = { project, currentMapId: "eupnae-link", assistantRun: true };
+      const res = runTool(ctx, "build_hand_interior_room", { tileset: MODERN_CITY_ID, name: prog, layout: { program: prog, seed: 1 } });
+      expect(res.ok, `${prog}: ${res.summary}`).toBe(true);
+      project = ctx.project;
+      interiorIds.push(String((res.data as { mapId: string }).mapId));
+    }
+    // 거리 건물 첫 3채를 실제 실내 맵과 왕복 연결 검증
+    const blds = (built.res.data as { buildings: { doors: { x: number; y: number }[] }[] }).buildings.slice(0, 3);
+    blds.forEach((b, idx) => {
+      const ctx: ToolContext = { project, currentMapId: "eupnae-link", assistantRun: true };
+      const link = runTool(ctx, "link_modern_city_interior", { mapId: "eupnae-link", door: b.doors[0]!, width: b.doors.length, interiorMapId: interiorIds[idx]! });
+      expect(link.ok, `link #${idx}: ${link.summary}`).toBe(true);
+      project = ctx.project;
+    });
+  }, 60_000);
 
   // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.
   describe("한국 건물 키트가 시트에 있을 때", () => {

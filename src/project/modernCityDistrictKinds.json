@@ -641,7 +641,6 @@
     "kr-hillhouse",
     "kr-villa",
     "kr-dasedae",
-    "kr-gosiwon",
     "kr-laundry",
     "kr-bunsik",
     "kr-dabang",
@@ -650,7 +649,6 @@
     "kr-church",
     "kr-bathhouse",
     "kr-oceancafe",
-    "kr-stationery",
     "kr-conv",
     "kr-sangga3",
     "house-modern",
@@ -851,7 +849,7 @@
    "n": 3,
    "kits": [
     {
-     "k": "mc-prop-pole-a",
+     "k": "mc-prop-recycle3-b",
      "dx": 0
     },
     {
@@ -1294,6 +1292,7 @@
     5
    ],
    "lots": [
+    "parking",
     "pocket",
     "construction"
    ],
@@ -1317,7 +1316,7 @@
     "buildings": 22,
     "objects": 140
    },
-   "lotN": 1,
+   "lotN": 2,
    "sets": [
     "office"
    ],
@@ -1446,7 +1445,7 @@
     },
     {
      "t": "B",
-     "min": 7,
+     "min": 6,
      "max": 9,
      "mix": "campus"
     },
@@ -1455,12 +1454,12 @@
     },
     {
      "t": "B",
-     "min": 7,
+     "min": 6,
      "max": 10,
      "mix": "campus"
     },
     {
-     "t": "sidep"
+     "t": "blvd"
     },
     {
      "t": "B",
@@ -1488,6 +1487,7 @@
    "subway": 1,
    "parked": 0.4,
    "scenes": [
+    "bus-stop",
     "cafe-terrace",
     "bike-rack",
     "notice-board",
@@ -1522,7 +1522,8 @@
     "front": "front-tile",
     "play": "play-floor"
    },
-   "frontTile": true
+   "frontTile": true,
+   "blvdLanes": 4
   },
   {
    "id": "riverside",
@@ -1732,7 +1733,7 @@
      ]
     },
     {
-     "t": "sidep"
+     "t": "blvd"
     },
     {
      "t": "B",
@@ -1745,7 +1746,7 @@
     },
     {
      "t": "alley",
-     "h": 4,
+     "h": 3,
      "stalls": true
     },
     {
@@ -1755,7 +1756,7 @@
      "mix": "eupnae"
     },
     {
-     "t": "side"
+     "t": "sidep"
     },
     {
      "t": "B",
@@ -1783,6 +1784,7 @@
    "subway": 0,
    "parked": 0.55,
    "scenes": [
+    "bus-stop",
     "street-stall",
     "vending-row",
     "pole-trash",
@@ -1811,7 +1813,8 @@
     "plaza": "plaza-stone",
     "arcade": "market-floor",
     "play": "play-floor"
-   }
+   },
+   "blvdLanes": 4
   },
   {
    "id": "harbor",
@@ -1840,7 +1843,7 @@
      ]
     },
     {
-     "t": "sidep"
+     "t": "blvd"
     },
     {
      "t": "B",
@@ -1869,6 +1872,7 @@
    "subway": 0,
    "parked": 0.45,
    "scenes": [
+    "bus-stop",
     "street-stall",
     "vending-row",
     "cafe-terrace",
@@ -1900,7 +1904,8 @@
     "arcade": "market-floor",
     "quay": "quay-stone",
     "sea": "sea-water"
-   }
+   },
+   "blvdLanes": 4
   },
   {
    "id": "hillside",
@@ -2080,13 +2085,24 @@
    "mc-prop-kr-porter-blue-r",
    "mc-prop-kr-bongo-white-l",
    "mc-prop-kr-hagwon-van-r",
-   "mc-prop-kr-parcel-truck-l"
+   "mc-prop-kr-parcel-truck-l",
+   "mc-prop-kr-ev-silver-r",
+   "mc-prop-kr-sedan-silver-l",
+   "mc-prop-kr-hatch-cobalt-r",
+   "mc-prop-kr-suv-white-r",
+   "mc-prop-kr-van-silver-l",
+   "mc-prop-kr-intercity-bus-r"
   ],
   "parkedNose": [
    "mc-prop-kr-suv-white-nose",
    "mc-prop-kr-porter-nose",
    "mc-prop-kr-sedan-gray-nose",
-   "mc-prop-kr-taxi-orange-nose"
+   "mc-prop-kr-taxi-orange-nose",
+   "mc-prop-kr-sedan-black-nose",
+   "mc-prop-kr-suv-navy-nose",
+   "mc-prop-kr-ev-silver-nose",
+   "mc-prop-kr-hatch-mint-nose",
+   "mc-prop-kr-sedan-white-back"
   ],
   "stall": [
    "mc-prop-stall-a",
