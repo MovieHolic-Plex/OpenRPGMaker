@@ -170,6 +170,24 @@ const MISSING_FACE_NAMES = {
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
   ],
+  "missing-heroes1": [
+    "양서 기사", "원시 전사 소녀", "마법사 소녀", "고철 로봇",
+    "도적 정찰병", "연보라 마법사", "노장군", "무대 가수",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-scarloxy-people3": [
+    "경찰관 · 남색 제복", "연구원 · 흰 가운", "간호사 · 분홍 머리 흰 드레스", "단원 · 검은 코트(남)",
+    "단원 · 검은 코트(여)", "낚시꾼 · 카키 모자", "캠퍼 · 밀짚모자", "등산가 · 갈색 모자",
+    "곤충채집 소년", "숲지기 · 초록 튜닉", "탐험가 · 황토 옷(여)", "라이벌 · 붉은 모자",
+    "여자 트레이너 · 분홍 재킷", "여학생 · 남색 리본", "신관 · 청록 로브", "얼음 도장 보스",
+  ],
+  "missing-scarloxy-people4": [
+    "전기 도장 보스", "바위 도장 보스", "에스퍼 도장 보스", "어린이 · 금발 갈래머리",
+    "해변 관광객", "박사 · 흰 가운", "학생 · 흰 셔츠 붉은 넥타이(남)", "요리사 · 높은 흰 모자",
+    "레인저 · 초록 챙 모자", "점원 · 청록 캡·앞치마(남)", "점원 · 하늘색 리본·앞치마(여)", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
 };
 
 const SHEETS = [
@@ -206,6 +224,9 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-fantasy-people11.png", "generated-faceset-missing-fantasy-people11", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people12.png", "generated-faceset-missing-fantasy-people12", "missing"),
   sheet("assets/generated/faceset/missing-fantasy-people13.png", "generated-faceset-missing-fantasy-people13", "missing"),
+  sheet("assets/generated/faceset/missing-heroes1.png", "generated-faceset-missing-heroes1", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people3.png", "generated-faceset-missing-scarloxy-people3", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people4.png", "generated-faceset-missing-scarloxy-people4", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
