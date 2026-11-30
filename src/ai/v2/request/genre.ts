@@ -1,16 +1,4 @@
-// 장르·주제 낱말 — 공포·퍼즐·연애·몬스터 수집·대화 장면, 그리고 어느 세계든 어울리는 요청(모험·무엇이든).
-import { kw } from "./text";
-
-/** 연애 게임 낱말(연애 기본값을 깐다). */
-export const ROMANCE_SETUP_WORDS = new RegExp(String.raw`연애|데이트|${kw("썸")}|썸\s*타|고백|공략|호감도|러브|미연시|romance|dating`, "iu");
-
-/** 게임 하나를 시작하는 요청(장소 하나만 짓는 요청이면 HUD·연애 루프는 건드리지 않는다). */
-export const GAME_SETUP_WORDS = /게임|game/iu;
-
-/** 모험가·용사가 주인공인 이야기 — 전투 낱말이 없어도 검사 차림이 맞다. */
-export const SWORD_HERO_WORDS = /용사|모험|검사|기사|전사|영웅|퀘스트|rpg|hero|adventure|quest|knight|warrior/iu;
-/** 주인공이 여자라고 말한 요청. */
-export const HEROINE_WORDS = /소녀|여자|여성|아가씨|그녀|girl|woman|heroine/iu;
+// 장르·주제 낱말 — 몬스터 수집·세계 고르기, 그리고 어느 세계든 어울리는 요청(모험·무엇이든).
 
 /** 몬스터 수집 낱말 — 세계 고르기(request/world.ts)만 쓴다(AUDIT 3.6). 지시문 카드는 낱말로 싣지 않는다. */
 export const MONSTER_WORDS = /포켓몬|몬스터 ?수집|monster[- ]?collect|pok[eé]mon|트레이너|체육관|연구소|몬스터 ?센터/iu;
