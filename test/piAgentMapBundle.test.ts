@@ -596,7 +596,7 @@ describe("piAgent mapBundle", () => {
     expect(claim?.ok).toBe(true);
     // 기다리다 끊긴 요청은 잠금을 잡지 않고 null 로 끝난다.
     const aborted = new AbortController();
-    const cancelled = acquireWhenFree(locks, () => locks.acquire("p", [root], "late"), aborted.signal);
+    const cancelled = acquireWhenFree(locks, () => locks.acquire("p", ["map_new"], "late"), aborted.signal);
     aborted.abort();
     expect(await cancelled).toBeNull();
     claim?.release();
