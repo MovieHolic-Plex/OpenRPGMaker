@@ -2689,11 +2689,14 @@ const makeHuntingGround: ToolDefinition = {
         ...(phaseWarnings.length ? { warnings: phaseWarnings } : {}),
       };
     }
+    // encounterRate 0 을 명시하면 랜덤 인카운터를 끈다는 뜻이다 — 기본 항목을 지어 넣지 않고 있던 표도 건드리지 않는다
+    // (2026-11-30: 「랜덤 인카운터는 사용하지 않는다」 사냥터가 encounterRate 0 과 함께 조우표 항목을 남겼다).
+    const randomOff = args.encounterRate === 0 && args.encounterEntries === undefined;
     const entries = args.encounterEntries !== undefined
       ? parseEncounterEntries(draft, map, args.encounterEntries)
-      : allTroops.map((tid) => ({ troopId: tid, weight: 1, conditions: { region: area } }));
+      : randomOff ? [] : allTroops.map((tid) => ({ troopId: tid, weight: 1, conditions: { region: area } }));
     if (entries.length > 0) map.encounterTable = entries;
-    else delete map.encounterTable;
+    else if (!randomOff) delete map.encounterTable;
     const rateNote = applyEncounterRate(map, args.encounterRate, entries.length > 0);
     return {
       summary: `${map.name} 사냥터 구성 — 스폰 ${spawns.map((s) => s.id).join(",")}, 트룹 ${allTroops.join(",")}, 인카운터 ${entries.length}개${rateNote === undefined ? "" : ` — ${rateNote}`}`,
