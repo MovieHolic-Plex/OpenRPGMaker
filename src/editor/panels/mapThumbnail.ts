@@ -55,6 +55,7 @@ const renderedCache = new Map<string, HTMLCanvasElement>();
 const stageCache = new Map<string, HTMLCanvasElement>();
 const renderedMapIds = new Set<MapId>();
 const inFlightStages = new Map<string, Promise<HTMLCanvasElement | null>>();
+const stickyInFlightStages = new Set<string>();
 const mapContentHashes = new WeakMap<GameMap, number>();
 const pendingTestIdsByKey = new Map<string, Set<string>>();
 const pendingTimersByKey = new Map<string, number>();
@@ -236,7 +237,13 @@ async function paintFromMap(
   };
   const isSuperseded = (): boolean => {
     const testIds = pendingTestIdsByKey.get(key);
-    return !testIds || testIds.size === 0 || store.getCurrent().maps[map.id] !== map;
+    if (!testIds || testIds.size === 0) return true;
+    const currentProject = store.getCurrent();
+    const currentMap = currentProject.maps[map.id];
+    if (!currentMap) return true;
+    if (currentMap === map) return false;
+    // Allow key-preserving clones (e.g. non-tile metadata/event edits via updateMap) to complete.
+    return thumbnailKey(map.id, currentMap, width, height, currentProject.tilesets[currentMap.tilesetId]) !== key;
   };
   const tileset = project.tilesets[map.tilesetId];
   if (!tileset || isSuperseded()) {
@@ -268,6 +275,7 @@ export function renderSharedMapStage(
   map: GameMap,
   tileset: TilesetDef,
   maxEdge = STAGE_MAX_EDGE,
+  options?: { readonly abortIfSuperseded?: boolean },
 ): Promise<HTMLCanvasElement | null> {
   const stageMaxEdge = Math.max(STAGE_MAX_EDGE, maxEdge);
   const sKey = stageCacheKey(map, tileset, stageMaxEdge);
@@ -277,10 +285,24 @@ export function renderSharedMapStage(
     stageCache.set(sKey, cached);
     return Promise.resolve(cached);
   }
+  const abortIfSuperseded = options?.abortIfSuperseded === true;
+  if (!abortIfSuperseded) stickyInFlightStages.add(sKey);
   const existing = inFlightStages.get(sKey);
   if (existing) return existing;
 
-  const task = (async (): Promise<HTMLCanvasElement | null> => {
+  const isStageSuperseded = (): boolean => {
+    if (!abortIfSuperseded || stickyInFlightStages.has(sKey)) return false;
+    const currentProject = store.getCurrent();
+    const currentMap = currentProject.maps[map.id];
+    if (!currentMap) return true;
+    if (currentMap === map) return false;
+    const currentTileset = currentProject.tilesets[currentMap.tilesetId];
+    if (!currentTileset) return true;
+    return stageCacheKey(currentMap, currentTileset, stageMaxEdge) !== sKey;
+  };
+
+  let task!: Promise<HTMLCanvasElement | null>;
+  task = (async (): Promise<HTMLCanvasElement | null> => {
     const tile = map.tileSize || tileset.tileSize || 16;
     const pixelWidth = map.width * tile;
     const pixelHeight = map.height * tile;
@@ -308,8 +330,11 @@ export function renderSharedMapStage(
     } else {
       for (const layer of ["lower", "upper"] as const) {
         for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
-          // Abort superseded map snapshots mid-render so rapid checkpoints/paints never finish dead work.
-          if (store.getCurrent().maps[map.id] !== map) return null;
+          // Abort superseded thumbnail snapshots mid-render unless a snapshot caller (e.g. inline minimap) still needs this stage.
+          if (isStageSuperseded()) {
+            if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
+            return null;
+          }
           const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
           drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
           if (end < map.height || layer === "lower") await yieldToTask();
@@ -329,7 +354,10 @@ export function renderSharedMapStage(
 
   inFlightStages.set(sKey, task);
   const cleanup = (): void => {
-    if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
+    if (inFlightStages.get(sKey) === task) {
+      inFlightStages.delete(sKey);
+      stickyInFlightStages.delete(sKey);
+    }
   };
   // Attach resolving handlers so a rejected `task` does not create a second unhandled rejection.
   void task.then(cleanup, cleanup);
@@ -343,7 +371,7 @@ async function renderStage(
   targetHeight: number,
 ): Promise<HTMLCanvasElement | null> {
   const stageMaxEdge = Math.max(STAGE_MAX_EDGE, targetWidth * BACKING_SCALE, targetHeight * BACKING_SCALE);
-  const full = await renderSharedMapStage(map, tileset, stageMaxEdge);
+  const full = await renderSharedMapStage(map, tileset, stageMaxEdge, { abortIfSuperseded: true });
   if (!full || typeof document === "undefined") return null;
   const stageWidth = full.width;
   const stageHeight = full.height;

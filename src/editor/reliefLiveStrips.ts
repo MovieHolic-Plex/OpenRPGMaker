@@ -129,7 +129,7 @@ export class ReliefLiveStrips {
     const view = this.viewport(), key = this.pageViewKey(view);
     if (key === this.viewKey) return false;
     const patch = this.image.sync(this.scene, this.revision, view, undefined, undefined, 24);
-    if (!patch.more) this.viewKey = key;
+    this.viewKey = patch.more ? "" : key;
     if (patch.rects.length) this.redrawRects(patch.rows, patch.rects);
     return patch.more;
   }

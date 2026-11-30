@@ -1016,7 +1016,7 @@ function collectProjectNumbers(value: unknown, out: Set<number>): void {
   }
 }
 
-const NUMERIC_ONLY_PLAY_KEYS = new Set([
+const MAP_NUMERIC_ONLY_PLAY_KEYS = new Set([
   "lowerTiles",
   "upperTiles",
   "lowerTileStacks",
@@ -1024,6 +1024,9 @@ const NUMERIC_ONLY_PLAY_KEYS = new Set([
   "lowerOverlayTiles",
   "upperOverlayTiles",
   "shadowBits",
+]);
+
+const TILESET_NUMERIC_ONLY_PLAY_KEYS = new Set([
   "passability",
   "priority",
   "terrain",
@@ -1031,8 +1034,8 @@ const NUMERIC_ONLY_PLAY_KEYS = new Set([
 
 const tilesetPlayStringCache = new WeakMap<object, readonly string[]>();
 
-function collectProjectStrings(value: unknown, out: Set<string>): void {
-  collectPlayStrings(value, out, "");
+function collectProjectStrings(value: unknown, out: Set<string>, parentKey = ""): void {
+  collectPlayStrings(value, out, parentKey);
 }
 
 /**
@@ -1049,22 +1052,19 @@ export function collectPlayReferencedStrings(project: Project): Set<string> {
       let cached = tilesetPlayStringCache.get(tileset);
       if (!cached) {
         const local = new Set<string>();
-        collectProjectStrings(tileset, local);
+        collectProjectStrings(tileset, local, "__tileset__");
         cached = [...local];
         tilesetPlayStringCache.set(tileset, cached);
       }
       for (let i = 0; i < cached.length; i += 1) strings.add(cached[i]!);
     } else {
-      collectProjectStrings(tileset, strings);
+      collectProjectStrings(tileset, strings, "__tileset__");
     }
   }
   return strings;
 }
 
-function collectPlayStrings(value: unknown, out: Set<string>, key: string): void {
-  // 적·종족 도감의 필드 그림 id. 전투 초상은 전투 DOM 이 그때 받고,
-  // 맵에 깔린 스폰만 fieldSpawnMonsterResourceIds 가 다시 넣는다.
-  if (key === "monsterResourceId" || key === "uploaded" || NUMERIC_ONLY_PLAY_KEYS.has(key)) return;
+function collectPlayStrings(value: unknown, out: Set<string>, parentKey: string): void {
   if (typeof value === "string") {
     out.add(value);
     return;
@@ -1074,15 +1074,26 @@ function collectPlayStrings(value: unknown, out: Set<string>, key: string): void
     for (let i = 0; i < value.length; i += 1) {
       const item = value[i];
       if (typeof item === "string") out.add(item);
-      else if (item !== null && typeof item === "object") collectPlayStrings(item, out, key);
+      else if (item !== null && typeof item === "object") collectPlayStrings(item, out, "");
     }
     return;
   }
   const record = value as Record<string, unknown>;
+  const isMapDictionary = parentKey === "maps";
   for (const childKey in record) {
     if (!Object.prototype.hasOwnProperty.call(record, childKey)) continue;
-    if (childKey === "monsterResourceId" || childKey === "uploaded" || NUMERIC_ONLY_PLAY_KEYS.has(childKey)) continue;
     const child = record[childKey];
+    if (isMapDictionary) {
+      // Keys in project.maps are arbitrary user map IDs (e.g. "terrain", "priority", "uploaded"); never drop a map entry by key name.
+      if (child !== null && typeof child === "object") collectPlayStrings(child, out, "__map__");
+      continue;
+    }
+    if (parentKey === "assets" && childKey === "uploaded") continue;
+    // 적·종족 도감의 필드 그림 id. 전투 초상은 전투 DOM 이 그때 받고,
+    // 맵에 깔린 스폰만 fieldSpawnMonsterResourceIds 가 다시 넣는다.
+    if (childKey === "monsterResourceId" && typeof child === "string") continue;
+    if (parentKey === "__map__" && MAP_NUMERIC_ONLY_PLAY_KEYS.has(childKey) && Array.isArray(child)) continue;
+    if (parentKey === "__tileset__" && TILESET_NUMERIC_ONLY_PLAY_KEYS.has(childKey) && Array.isArray(child)) continue;
     if (typeof child === "string") out.add(child);
     else if (child !== null && typeof child === "object") collectPlayStrings(child, out, childKey);
   }
