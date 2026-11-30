@@ -25,23 +25,8 @@ import { mvpGame } from "../judge/blueprintScale";
 import { buildsWholeGame } from "../request/readers";
 import { classifyRequest } from "../request/intent";
 import { userText } from "../request/text";
-import { directV2Turn, fastApplyTurn, noteFastWarnings } from "./fastApply";
+import { directV2Turn, fastApplyTurn, isFatalFastRegionProblem, noteFastWarnings } from "./fastApply";
 
-const FATAL_FAST_REGION_GAME_IDS: ReadonlySet<string> = new Set([
-  "실행", "엔딩", "전투", "전투 난이도", "전투 세기", "이동", "길막", "끊긴 고리", "시작", "잠긴 방",
-]);
-
-function isFatalFastRegionProblem(p: import("../judge/finishGate").V2GateProblem): boolean {
-  const f = p.finding;
-  if (!f) return false;
-  if (f.judge === "play") return true;
-  if (f.judge === "ship" && f.id === "no-healing") return true;
-  if (f.judge === "game") {
-    if (FATAL_FAST_REGION_GAME_IDS.has(f.id)) return true;
-    if (f.id === "깃발" && (f.variant === "undeclared" || f.variant === "self-switch")) return true;
-  }
-  return false;
-}
 
 /**
  * 새 게임의 첫 초안(MVP) 턴인가 — 시작 저장본에 청사진이 없었고, 이번에 mvp 청사진으로 게임 하나를 짓는다.

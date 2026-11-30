@@ -2,6 +2,7 @@
 // 순수 함수(store·DOM·네트워크 의존 없음) — 구역 성격별 추천 정렬과
 // 현재 맵 실데이터(mapPlacementContext + DB 트룹/적 + worldCanon + 구역 좌표) 기반 상세 프롬프트를 생성한다.
 import { buildMapPlacementContext } from "@/ai/mapPlacementContext";
+import { withIntentNote } from "@/ai/piAgent/monsterGameRequest";
 import { resolveWorldCanon, worldCanonHasContent } from "@/project/world/canon";
 import type { GameMap, Project } from "@/project/types";
 import type { SelectionRect } from "./selectionTerrainSummary";
@@ -220,11 +221,13 @@ export function buildEncounterArchetypePrompt(input: BuildEncounterArchetypeProm
     ? `기준 통행 칸 (${suggestedCell.x}, ${suggestedCell.y})`
     : `영역 내 빈 통행 칸 없음 (영역 재선택 또는 통행 가능 칸 확인 필요)`;
 
-  const lines: string[] = [
+  const asked: string[] = [
     `[대상 구역] ${zoneDesc} · 좌표 (${selection.x},${selection.y})~(${xEnd},${yEnd}) ${selection.width}×${selection.height}칸 · ${cellHint}`,
     `[작업 종류] ${arch.icon} ${arch.label} 조우·전투 저작 (권장 도구: ${arch.tools.join(", ")})`,
-    ...arch.specLines.map((line) => `• ${line}`),
   ];
+  // 작업 명세·맵 실데이터·가드레일은 우리가 붙이는 지침이다 — 의도 메모로 뒤에 둔다. 요청 낱말 판정이 명세의 「chase 여부를 설정」을
+  // 추격 요청으로 읽어 «요청은 추격인데 추격자가 없다» 를 냈다(2026-11-30 사냥터).
+  const lines: string[] = arch.specLines.map((line) => `• ${line}`);
 
   if (input.project && input.map) {
     const placement = buildMapPlacementContext(input.project, input.map.id);
@@ -257,12 +260,12 @@ export function buildEncounterArchetypePrompt(input: BuildEncounterArchetypeProm
 
   const memo = input.userMemo?.trim();
   if (memo) {
-    lines.push(`[사용자 추가 요청] ${memo}`);
+    asked.push(`[사용자 추가 요청] ${memo}`);
   }
 
   lines.push(
     `[필수 가드레일] 반드시 선택 영역 안(또는 해당 locationId)의 통행 가능 칸 기준으로만 조우·스폰을 설정하고, 입구·시작점 2칸 이내 급습 배치와 기존 지형·건물·NPC 훼손은 금지해.`,
   );
 
-  return lines.join("\n");
+  return withIntentNote(asked.join("\n"), lines.join("\n"));
 }

@@ -2,7 +2,7 @@ import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 import { BLIND_MODEL_FINDING, isBlindImageStatus } from "../scripts/lib/piTeamRuntime";
 import { createTeamBoardState, reduceTeamBoard, markTeamBoardFailed, markTeamBoardReview, teamBoardFailureReason, type TeamBoardState } from "@/ai/piAgent/teamBoardState";
 import { teamActivityAge, teamObservation } from "@/editor/panels/aiTeamObservation";
-import { activityPhase } from "@/ai/activityTrace";
+import { activityPayload, activityPhase, createActivityTrace, recordActivityEvent } from "@/ai/activityTrace";
 import { Window } from "happy-dom";
 import { setTeamReviewActions } from "@/ai/piAgent/teamActivity";
 import { createTeamWorkPane } from "@/editor/panels/aiTeamWorkPane";
@@ -497,5 +497,28 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
         .some((entry) => entry.kind === "tool" && String((entry as { summary?: string }).summary ?? "").startsWith("완료:"));
       expect(completed).toBe(true);
     }, 30000);
+  });
+});
+
+describe("activityTrace receipts", () => {
+  // 2026-11-30: 같은 객체를 두 칸이 나눠 가진 결과(fieldSpawn·fieldSpawns[0])가 «[순환 참조]» 로 찍혔다.
+  it("expands a shared reference in each place and marks only true cycles", () => {
+    const spawn = { id: "fs1", troopId: "slime" };
+    expect(activityPayload({ fieldSpawn: spawn, fieldSpawns: [spawn] })).toEqual({ fieldSpawn: spawn, fieldSpawns: [spawn] });
+    const loop: { id: string; self?: unknown } = { id: "a" };
+    loop.self = loop;
+    expect(activityPayload(loop)).toEqual({ id: "a", self: "[순환 참조]" });
+  });
+
+  // 2026-11-30: 제자리에서 바뀌는 스트림 행의 at 이 매번 옮겨 복사한 로그의 시각 순서가 뒤섞였다.
+  it("keeps a stream receipt's first time as at and its latest signal as endedAt", () => {
+    let trace = createActivityTrace("순서", "", 1000);
+    trace = recordActivityEvent(trace, { type: "delta", kind: "text", text: "a", at: 2000 });
+    trace = recordActivityEvent(trace, { type: "tool_end", id: "t", name: "get_map_region", ok: true, summary: "맵 확인", at: 3000 });
+    trace = recordActivityEvent(trace, { type: "delta", kind: "text", text: "b", at: 4000 });
+    const stream = trace.entries.find((entry) => entry.name === "model.stream")!;
+    expect(stream).toMatchObject({ at: 2000, endedAt: 4000, output: { lastAt: 4000, count: 2 } });
+    const times = trace.entries.map((entry) => entry.at);
+    expect(times).toEqual([...times].sort((a, b) => a - b));
   });
 });
