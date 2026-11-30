@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.475.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — complete final 38 ScarloxyPeople paired faces, busts & full portraits (94/94 · 337/337 100%) (#5581) (`2de7452`)
+
+### 기능
+
+- **assets** — complete final 38 ScarloxyPeople paired faces, busts & full portraits (94/94 · 337/337 100%) (#5581) (`2de7452`)
+
 ## 0.474.1 — 2026-11-30
 
 ### 주요 변경
