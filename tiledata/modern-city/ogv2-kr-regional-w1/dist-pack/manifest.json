@@ -18,7 +18,7 @@
         "id": "tex_ogv2-kr-regional-w1",
         "name": "ogv2-kr-regional-w1.png",
         "kind": "tileset",
-        "blob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+        "blob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
         "mime": "image/png",
         "meta": {
           "width": 320,
@@ -15874,18 +15874,18 @@
     }
   },
   "previews": [
-    "df8dd84246c9b33a69dbb355715d06420feaeda3c43dd7b1783d9f087654696e"
+    "35782cd979264992b5e7c3fbb59021feb733f44e7adc94a5a4dd328a11fe60e3"
   ],
   "blobs": [
     {
-      "sha256": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+      "sha256": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
       "mime": "image/png",
-      "bytes": 30709
+      "bytes": 78189
     },
     {
-      "sha256": "df8dd84246c9b33a69dbb355715d06420feaeda3c43dd7b1783d9f087654696e",
+      "sha256": "35782cd979264992b5e7c3fbb59021feb733f44e7adc94a5a4dd328a11fe60e3",
       "mime": "image/png",
-      "bytes": 41173
+      "bytes": 95527
     }
   ]
 }

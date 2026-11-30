@@ -6,6 +6,7 @@ Includes:
   - 7 Busan Harbor & Hillside (부산 항구 · 산복도로) buildings + 8 boats/harbor/hillside props + 3 quay/sea/wall tiles (18)
 
 Usage:
+  python3 scripts/content/ogv2-kr-regional-w1/bake_kr_regional_w1.py generate
   python3 scripts/content/ogv2-kr-regional-w1/bake_kr_regional_w1.py pack
   python3 scripts/content/ogv2-kr-regional-w1/bake_kr_regional_w1.py manifest
   python3 scripts/content/ogv2-kr-regional-w1/bake_kr_regional_w1.py gate
@@ -407,8 +408,12 @@ def bake(dry: bool = False) -> None:
             lows = []
             ups = []
             for rx in range(w):
+                pin_key = f"ogv2krw1:prop:{pid}:{rx},{ry}"
                 cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
                 if not cell.getbbox():
+                    old_tid = own["cells"].get(pin_key)
+                    if old_tid is not None:
+                        mine[old_tid] = (Image.new("RGBA", (T, T), (0, 0, 0, 0)), PASS, "lower", None)
                     lows.append(-1)
                     ups.append(-1)
                     continue
@@ -419,7 +424,7 @@ def bake(dry: bool = False) -> None:
                     p_obj, prio, layer_home = (SOLID if is_solid else PASS), "upper", "upper"
                 solid_flag = not all(p_obj.values())
                 tid = alloc_slot(
-                    f"ogv2krw1:prop:{pid}:{rx},{ry}",
+                    pin_key,
                     cell,
                     p_obj,
                     prio,
@@ -610,9 +615,23 @@ def bake(dry: bool = False) -> None:
     print("BAKED KR REGIONAL W1 30 OK:", json.dumps(report, ensure_ascii=False))
 
 
+def run_generators() -> None:
+    for script_name in (
+        "wa_vehicles_boats.py",
+        "wb_market_harbor_props.py",
+        "wc_eupnae_blds_1.py",
+        "wd_eupnae_blds_2.py",
+        "we_harbor_blds.py",
+        "wf_regional_terrain.py",
+    ):
+        subprocess.run([sys.executable, str(HERE / script_name)], cwd=ROOT, check=True)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "manifest"
-    if cmd == "pack":
+    if cmd == "generate":
+        run_generators()
+    elif cmd == "pack":
         pack_batch()
     elif cmd == "manifest":
         write_manifest()

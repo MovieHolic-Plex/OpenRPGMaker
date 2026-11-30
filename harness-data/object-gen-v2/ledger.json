@@ -15348,14 +15348,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-barber.png",
           "width": 64,
           "height": 80,
-          "pixelSha256": "ba9dd5c5316d1d5b84fb194be3f00caf193980bb7fa5c70323300b60a082883e",
-          "fileSha256": "e0b3b6db3ac7ce8df19dfc86031e5159969f15b5c20013d468f2abd1a711b19f",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "9b46fc562d86b533fb130a3fb9725472aad5fee771dc0025226a0950c7533568",
+          "fileSha256": "d669bae3c749c7fe1ef7c69d5a9b302f0fd7e65231506992a38d706aa460f521",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wd_eupnae_blds_2.py",
           "promptBrief": "백색·담청색 타일 외벽과 코발트 현대이발 간판, 좌우 삼색 원통 회전등이 도는 읍내 이용원.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-barber"
           }
         },
@@ -15364,14 +15364,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-dabang.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "a8e5fc7d4e7743551c5471005bbffd5029e0476f501c0a79c2e769b90860829e",
-          "fileSha256": "d2178343708bd716dd32d4aa438275eebfe8ed8f9febfabc49b6f08b55bc11ac",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "e952568bfd0873cc2bbbf790cf7e2ec99ebebff5fbda835bc5a378697169a490",
+          "fileSha256": "64b5fd26b6840f7427e76fa76382048d3464d2b74b6ca86955c146419d56a016",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wc_eupnae_blds_1.py",
           "promptBrief": "파란 물탱크 옥상과 차분한 슬레이트 벽돌 외벽, 남색 청솔다방 간판과 커튼 창을 갖춘 2층 다방.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-dabang"
           }
         },
@@ -15380,14 +15380,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-driedfish.png",
           "width": 64,
           "height": 80,
-          "pixelSha256": "b935cf2eba8488f9230c30ceaf4272595d72ac4aff87ca998ae6073666c403d4",
-          "fileSha256": "eb2e863f6a2718161e3e569a80ad1fd60fe2d6de5a6e6c1afdf2fde47f766cf1",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "f5e01fd875d18f2a5f9a441a9aaa60606a5de8db83220e008fd36af3cc063f27",
+          "fileSha256": "56db128072f58f327ed68bd7b1352dde3606974bb5be99c863b727cdad0300a1",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/we_harbor_blds.py",
           "promptBrief": "옥상 오징어 건조망과 남색 건어물점 간판, 마른 오징어 다발과 멸치 상자가 진열된 부두 상점.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-driedfish"
           }
         },
@@ -15396,14 +15396,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-ferryterm.png",
           "width": 112,
           "height": 128,
-          "pixelSha256": "cf168fce5455306c615bdcca128bcf83632d9fd8ecfcdf1df7b79b62e907bf96",
-          "fileSha256": "b3a149512d550a03e3c2e5be106f7be61bae0e3cb7cfbd3f3b47195933cdde34",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "91aa3606b1785b5cc66d05b226b6d28e8fda2fef7e9f419f727cd0b4676e2132",
+          "fileSha256": "d8182c3d30fe03d9ffbff05b2010f2692ae43a4fd98ca6790a43e39d2958bae7",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/we_harbor_blds.py",
           "promptBrief": "레이더 관제탑 옥상과 청회색 복층유리 커튼월, 남색 연안부두 간판과 대합실 출입구를 갖춘 해운 터미널.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-ferryterm"
           }
         },
@@ -15412,14 +15412,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-fishmarket.png",
           "width": 112,
           "height": 112,
-          "pixelSha256": "1d5d78c051d9e7a532634ffc8d7cea84bb5bea0839fea700abf75bbb7c189c70",
-          "fileSha256": "2e1c176156d3002909fdcb5846130931957d9053bd743c9c103f993294918262",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "80aa7497609e9849a7f7a18e306280eefa8594a53393ff75fe02abfce971d037",
+          "fileSha256": "0071ba30699e7e81fe858e7c525343a9f8ec8fbadb202bac94189c7a091c9b64",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/we_harbor_blds.py",
           "promptBrief": "갈매기 물결형 파란 금속 지붕과 대형 코발트 수산시장 간판, 푸른 활어 수조가 늘어선 항구 수산시장.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-fishmarket"
           }
         },
@@ -15428,14 +15428,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-gukbap.png",
           "width": 64,
           "height": 80,
-          "pixelSha256": "9ffebe2f96a80b3baed4d897deb1a515b0d0ea149da99209d39505245f02e6c1",
-          "fileSha256": "1a62fbd68cc18bbaf0d6d3302f8348cc5c8f2f302d198213d5c2232d6dc6a49b",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "4b8c2e1763613f0fad3f3b82971eb8911a2fef8d6e1b5f6047ff0e00c218d290",
+          "fileSha256": "6d864c54ff497364b2775ca9f598f71c6261227bfb27cccdc5639a65cb1954cc",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wd_eupnae_blds_2.py",
           "promptBrief": "청회색 기와 지붕과 스테인리스 환기구, 가마솥 김이 비치는 창과 장터국밥 간판 단층 식당.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-gukbap"
           }
         },
@@ -15444,14 +15444,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-guncheong.png",
           "width": 112,
           "height": 128,
-          "pixelSha256": "16ed4d7d97017d165aeae2a57caa75e761575ebbb9cc51a8acb3cbe645950269",
-          "fileSha256": "2c440c12c4a997d34ac9a1cc42f9fd4a1ba555fde5f1da2fe2db8a713ef782ec",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "d3ca5d25a2c828868fa55c775ac8d3f57c9d4955f17d510b3e167107523b5a03",
+          "fileSha256": "b559563acbda9acf83f373f66e0c3baf228252f7be4e6cf15c689f445210ab9e",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wc_eupnae_blds_1.py",
           "promptBrief": "태양광 패널·태극기 게양대 옥상과 은백색 포천석 열주 외벽, 남색 버들군청 간판을 갖춘 군청 청사.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-guncheong"
           }
         },
@@ -15460,14 +15460,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hillhouse-A.png",
           "width": 64,
           "height": 80,
-          "pixelSha256": "1728948926ff0e783e4b59a7c6c9138816d83d54e977c1433b62b355e67d103d",
-          "fileSha256": "d9291b7140d178aff3a77a5d9793564acc489045da887273bd7c129110f9cdc4",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "ebe5313bf0f76d4b9c375f4646be11845e3cd567c9a5c8ca1914a9abbc300f44",
+          "fileSha256": "3bd537a0aa85fa2660d047c2c8afd2726960286f9effcbf876712d8bb6e2b916",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wd_eupnae_blds_2.py",
           "promptBrief": "파란 물탱크 방수 옥상과 파스텔 하늘색 외벽, 화강석 축대 기단과 파란 철제 대문을 갖춘 해안 언덕 주택.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-hillhouse-A"
           }
         },
@@ -15476,14 +15476,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hillhouse-B.png",
           "width": 64,
           "height": 96,
-          "pixelSha256": "a915982ba55669033dc07d828489e126222250d696d7a5007b4e1a96da3b4b56",
-          "fileSha256": "c6b85e85a757b082cce05de8dcbbf7165c538b729ea2e75ef319f0ea7f206e89",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "c9733fe04afe1d38a4fdbc235878cd8c741902145e8f0507ad03e2d1263c2724",
+          "fileSha256": "24032775e66bf4576b59e395a1fc8932aafd8814a15bc6d6ace3e629882fce07",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wd_eupnae_blds_2.py",
           "promptBrief": "외벽 철제 계단과 쿨화이트·민트 투톤 외벽, 화강석 기단을 갖춘 산복도로 2층 다세대 주택.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-hillhouse-B"
           }
         },
@@ -15492,14 +15492,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hoehouse.png",
           "width": 80,
           "height": 112,
-          "pixelSha256": "fc3212c8447f96de5b4d3f84b0e1a2a8f121f349990c534b253804549f7626a3",
-          "fileSha256": "ef9c7ce820d5f833523e6c60590b0bdb8d84e3da12ceee8fbff3e4e5e844ec92",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "bc10d96c5e726c347c888978b6c2838e875588816a7a8f1724fffb25abe70bb9",
+          "fileSha256": "6331dfd37d05f6833f09a2542d80318429b11987a357f5a8edd90856e4e3bfbc",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/we_harbor_blds.py",
           "promptBrief": "쿨화이트 타일 외벽과 오션뷰 통유리 홀, 1층 대형 파란 활어 수족관과 활어횟집 간판을 갖춘 횟집.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-hoehouse"
           }
         },
@@ -15508,14 +15508,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-nonghyup.png",
           "width": 96,
           "height": 112,
-          "pixelSha256": "4b3ecf1f11875f731fc0a9cb3761deb3973c5cdaca39c2667b266254aaa10e17",
-          "fileSha256": "4a2e7d32588096473cba71211ff52667cb3235f1f76f2e67b262ef4dee16a171",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "7e7d91b24f88e71ff73684bf97a8445a6e286f993db3d05d385921733d5b13bc",
+          "fileSha256": "c0e24c15d598c695155739cf38910aebc7ab291e6161487466cbcdcd82a42ba5",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wc_eupnae_blds_1.py",
           "promptBrief": "은백색 화강석 외벽과 청록·딥그린 한솔농협 간판, 청과 진열창과 파란 자동화코너를 갖춘 읍내 농협.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-nonghyup"
           }
         },
@@ -15524,14 +15524,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-oceancafe.png",
           "width": 80,
           "height": 96,
-          "pixelSha256": "7b2799ab2d57c4a13d9707b2b6cf2fc4ed19916e26b855eed48ffe28c4c4c91e",
-          "fileSha256": "e72e980c889d9dec0078ad97cc4c0cb3296a755ebfcd758fa75c3702ee16c1fb",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "2bdb4da559ba7f5b573b41abd106b1d0e8ebd41c77dc7ab6919bec2b8e80c8c5",
+          "fileSha256": "42a4de524f3b53d27549e19864966114da14e591fcdc2f3ce7a565ee4cbbe472",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/we_harbor_blds.py",
           "promptBrief": "파란 파라솔 루프탑 테라스와 마린블루·화이트 외벽, 통유리 오션뷰 창과 바다카페 간판 2층 카페.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-oceancafe"
           }
         },
@@ -15540,14 +15540,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-seedshop.png",
           "width": 64,
           "height": 80,
-          "pixelSha256": "fdbdf18a42753b3a1ac66da334739c56cc4ba7422cac75cf7981ee7db775c137",
-          "fileSha256": "7af8c70cc95c9c94f0c7bbf330c00a399b0d7792cb21eb302e6e67211c5d2ffc",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "617376c45083f9c71e5ccccbce9d390fdf7c875d15937a0b018b99927201204a",
+          "fileSha256": "d92a5d9d4fedb007621e5f0f78527ce0795e7f08c96c811ce884317a0392a29a",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wd_eupnae_blds_2.py",
           "promptBrief": "옥상 모종 선반과 청록 줄무늬 어닝, 비료 포대와 모종 상자가 놓인 단층 종묘농약 상가.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-seedshop"
           }
         },
@@ -15556,14 +15556,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-yeogwan.png",
           "width": 80,
           "height": 112,
-          "pixelSha256": "8a3435d92cfce7f183bb6e5e04e17062a46b425adaea9cb3d0aab9c422a83c75",
-          "fileSha256": "0a825092b0533fa83a9f86ef2028ae2be82996f7baf62abb60062a4456031c1d",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "01cd67252d00cc46941dbebd7c455a715ce5f1a8e8a35f647a5febfb53996d10",
+          "fileSha256": "f9661c1bd17364c8d97519e48ef39d64cfe9444cd38a830f618003669a46c113",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wc_eupnae_blds_1.py",
           "promptBrief": "파란 물탱크 옥상과 담청색 모자이크 타일 외벽, 세로 돌출 사인과 코발트색 대성여관 간판 숙박건물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-bld-kr-yeogwan"
           }
         },
@@ -15572,14 +15572,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-fertilizer-pallet.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "3b67019219fbcf7a4d6afef7bb455043cfbe861b04f5f37b21990ada71164d98",
-          "fileSha256": "9d192b905e47287a58ddd74df74d0f245f1f94543f608767c36deaa00c1c1905",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "b74b3711592d16636f236c404e9a56d28609dc0df2ab024889795c7d883505c0",
+          "fileSha256": "dd9c4880347247c710a42e9e07ac5261db412d5f901ad22be8d5efd4fda9e017",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wb_market_harbor_props.py",
           "promptBrief": "파란 플라스틱 팔레트 위에 청색·백색·민트 비료 포대를 3단 적재한 2×2 농자재 기물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-fertilizer-pallet"
           }
         },
@@ -15588,14 +15588,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-fish-tank-blue.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "a11e4e6f4d18ab0baab008ad12c55379f0e9a4dcee886125d81aa3437ec1f201",
-          "fileSha256": "80364724d9d68dd4ecf6f376b3f212648429278e2d8e1ae4252ddda598b6f1aa",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "2de5006bc7bd0795af826f03a9f03efb0b968b4b01cbd9c089d2beda595f8ba3",
+          "fileSha256": "3a0348e9ae98ff66f472b338f4262e17e943d1a97da4dd56604ad2f1592de6cf",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wb_market_harbor_props.py",
           "promptBrief": "산소 기포기가 달린 2단 파란 수조 안에 활어가 헤엄치는 2×2 횟집·수산시장 기물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-fish-tank-blue"
           }
         },
@@ -15604,14 +15604,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-fishing-boat-r.png",
           "width": 80,
           "height": 32,
-          "pixelSha256": "60cedbc1f77dfe78ef6fd5e7b9a9dc990a1019b0e9a9847e010cf7f085451580",
-          "fileSha256": "cb1879e391bcbe6786b75421688a460d72f26113229af5913cc764a16fefc47c",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "aceeb1f2a9bc2865eb8c37ddf8f0f831ea75d3227f3d8f32a31b2d83b602f502",
+          "fileSha256": "309324fd1eed3c567d02570be132bd08042cbf1629075884b31363a95db5855d",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wa_vehicles_boats.py",
           "promptBrief": "백색·코발트 선체와 조타실, 집어등 프레임과 구명부환을 갖춘 5×2 정박 소형 어선.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-fishing-boat-r"
           }
         },
@@ -15620,14 +15620,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-hill-railing.png",
           "width": 32,
           "height": 16,
-          "pixelSha256": "dea4ea432db5c076cb4f837503ead59bfbb4b7c7a4b196931bcf728bdecef28b",
-          "fileSha256": "66ff3a7f6456f69b2c1fbde38198f9f7edce0368f1a4a042da45dc6c8f953178",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "ed7bf69104f3cfa0ae4fa0194713e25062c5c31929b987b827b28d5429bb527b",
+          "fileSha256": "0f33406fed58c584e50001510a48d0bce896666f3bb20ceabff1589f40e3683f",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wb_market_harbor_props.py",
           "promptBrief": "언덕 석축 옹벽 위를 따라 이어지는 파란·하얀 2단 철제 안전난간 2×1 기물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-hill-railing"
           }
         },
@@ -15636,14 +15636,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-hill-wall.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "05362e75830ded3570d266ecb6e827f2bd7d17acaf861c1c03e15b0ad8ff5d86",
-          "fileSha256": "34797cd8028ffc1722b2d55e8c4b1206ebd2f3a8dd1c5970d3d1778148b6bd77",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "b56238ebc6ea3c2fa2a30c238298fb9bb904cb4e25e1fa3ca9de08255f17f462",
+          "fileSha256": "e23d24ce1dfa0dae51f63f1a605733309ea3b24f1aa14b898f7061c6b463f348",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wf_regional_terrain.py",
           "promptBrief": "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-hill-wall"
           }
         },
@@ -15652,14 +15652,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-icebox-stack.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "eca3755219cc0d2d8a88ca70d3234e8a16d07032fa1d1ae6eaa4d88d69160547",
-          "fileSha256": "9c497cbde68584b24cbf182ed69d829ca67f399369650c8702555c810b178362",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "8cebcd7567efb4cbdef8a9526ad89cd04b2461e0bc3617d1c9543c561603c031",
+          "fileSha256": "3cb35fb2a80af00553d8c7c3aa1d94c1dc48277c56b9646b91c54677461e62af",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wb_market_harbor_props.py",
           "promptBrief": "파란 보냉 테이프로 밀봉한 흰색 스티로폼 수산물 아이스박스 3단 더미 2×2 기물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-icebox-stack"
           }
         },
@@ -15668,14 +15668,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-r.png",
           "width": 96,
           "height": 32,
-          "pixelSha256": "ce95af85de2b8710bb228e66216f114168489ec37b5f2e005545679a11ec0a61",
-          "fileSha256": "3aa87f02e2a28ef58d7cf92ec34ff1940dcfffdeb46436bd797a5b685fbe8eb1",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "879deca377a16f3fcf52329d48449dff6795118607953caa1d1e38dd5e820659",
+          "fileSha256": "70ac7310592e25e4a764b828c630d263c03e63d674de3363d83746d5db19ac68",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wa_vehicles_boats.py",
           "promptBrief": "천장 냉방기 2기와 화물칸, 코발트·자주 띠 도색을 갖춘 6×2 시외직행 우등버스.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-intercity-bus-r"
           }
         },
@@ -15684,14 +15684,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-lighthouse-red.png",
           "width": 32,
           "height": 64,
-          "pixelSha256": "28042425c203aeedcc29b8db06450a501dd98655b8ea6818776823473ee569ef",
-          "fileSha256": "dc4de274423ed7fe88451f65ed6ac8748f24c1c58d3ab1f012f77dd547ecbf3f",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "d152e0f5f753014fe5fc5b291b1f8f5b986057d18f16445a4e2eb1237fd5b813",
+          "fileSha256": "8a619ab39f5a395c195014309796539b13f9f9e704c7076da8d4b977c56a224e",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wa_vehicles_boats.py",
           "promptBrief": "팔각 콘크리트 기단 위에 진홍색 원통 탑신과 백색 등롱실을 갖춘 2×4 방파제 등대.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-lighthouse-red"
           }
         },
@@ -15700,14 +15700,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-mooring-bitt.png",
           "width": 32,
           "height": 16,
-          "pixelSha256": "309b24d3e67c48bc87ef6910fa6630b2d0b4869b5be55d95ab748e64916e5e68",
-          "fileSha256": "0d9c2e110ef72b6bc3deaf1ee0a24a13585699ccd0347e862dbede4e4250d439",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "49bc846217f85164d50fdba79eec865ec673703eeeb3978db6446474abcfae2c",
+          "fileSha256": "1fe02c80811217dd57ab10ad2373b7a94e8989dd744c15d619af51eabdbb2410",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wa_vehicles_boats.py",
           "promptBrief": "부두 안벽 가장자리에 박힌 검푸른 주철 쌍기둥 계선주와 파란 계류 밧줄 2×1 기물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-mooring-bitt"
           }
         },
@@ -15716,14 +15716,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-oiljang-tent-a.png",
           "width": 48,
           "height": 32,
-          "pixelSha256": "21ac793a6c334216afaea78955ca628867d82229baf1c6d805919c21ea470549",
-          "fileSha256": "f8a0be324c393c4c16d6f9c2f21adf1aa50b40c19841c376a096d81b2b957353",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "543e3bfd30239a43f86d26b501f1d988f72ca39a6aa6d5b1ae33b50fcfbeda20",
+          "fileSha256": "e48f4f12118227940560849a8e9ff944d0eb2ea401bab113f96f431a80ccc246",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wb_market_harbor_props.py",
           "promptBrief": "파란·하얀 줄무늬 캐노피 천막 아래 배추·무·고무대야 매대가 놓인 3×2 오일장 좌판.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-oiljang-tent-a"
           }
         },
@@ -15732,14 +15732,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-oiljang-tent-b.png",
           "width": 48,
           "height": 32,
-          "pixelSha256": "449835408521c5d935eec8d4821be80021ffc1ac10d8c21b9c95179f6f9a307e",
-          "fileSha256": "59854c5bcb0544a35d2fbf3af0f15f369fd4c634867d55e4d0a9d433227fde36",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "cbf0b068399001b028cebaa2f3d77171831abfdf36a804984a3f40e95c583ae4",
+          "fileSha256": "0b950b97ac820a5c48094bdfff5604146b6a5c7d1a7aa0fd05f6a90054c14a9a",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wb_market_harbor_props.py",
           "promptBrief": "청록·남색 팔각 파라솔과 스테인리스 매대·보냉 아이스박스를 갖춘 3×2 장터 좌판.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-oiljang-tent-b"
           }
         },
@@ -15748,14 +15748,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-pave-eupnae.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "89746edbfae6d95a86a2ea5a107c5534b6b9fb0cba9174f2562475218baee23e",
-          "fileSha256": "afed70e221a17c3c489545a4cfed70623901018d922b037cf663d82080725452",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w01_eupnae.py",
+          "pixelSha256": "e2bc9353854a884dacab80604b451bac91bf4262affec1dfcae0fe481e224f24",
+          "fileSha256": "3d49c95a69519c216fede5c2a4683197b7419d5bbc8b485b1577cd09412717bf",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wf_regional_terrain.py",
           "promptBrief": "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-pave-eupnae"
           }
         },
@@ -15764,14 +15764,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-quay-stone.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "19210cc7ab77b6897194324484f652df7e79e0a7727e969cbc98d191ebf4de60",
-          "fileSha256": "0fe918b9b84607567a2d1d95b7b1702807d726600407382759413462c609ec63",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "e93f88eb9c7961bb245edbb7b27770c659500a79ad9fc957ea6471e6dab89989",
+          "fileSha256": "aca58c5cc8b2703316591c3d646cbf685a55e7129a38adec190e151900b0338e",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wf_regional_terrain.py",
           "promptBrief": "염분에 강한 청회색 화강석·콘크리트 슬래브를 깐 저대비 2×2 항구 부두 바닥.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-quay-stone"
           }
         },
@@ -15780,14 +15780,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-sea-water.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "622f09980eb6ba19d453cc50c1b16f63eb160766cb7133f26cba83553aa43402",
-          "fileSha256": "663bc5294f891475a6304cf1041f659ded53faa74f0540d35d8146d2b9b26678",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "bb9708be7938780c2a972e0977d70afa349292f97eb5b7cee2d4b85f95a5e3cb",
+          "fileSha256": "2699524245a6c43b0ea4a2cf97ee7264c0f3d149995f62ee4e6f73654bae997e",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wf_regional_terrain.py",
           "promptBrief": "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-sea-water"
           }
         },
@@ -15796,14 +15796,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-tetrapod-pair.png",
           "width": 48,
           "height": 32,
-          "pixelSha256": "ae895513bd3674a4b6fc9561b8e32021f15bd41834c1ad0fa15533fcb6575e8a",
-          "fileSha256": "e78ba1ba8a1bb4e88a29948aa4521235b56629db34beb848436f1fa61b0e327f",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "3728ec5d8ce47a174d8ba777d196cd047eee7de0e53d0f31f77ec9b453c2478d",
+          "fileSha256": "4af726ac84c6b6c163a6c65de124bed98211c14c067f0e6f596bec324bbfa32c",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wa_vehicles_boats.py",
           "promptBrief": "파도를 막는 4발 원뿔형 콘크리트 소파블록 두 기가 맞물린 3×2 해안 방파제 기물.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-tetrapod-pair"
           }
         },
@@ -15812,14 +15812,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-trawler-l.png",
           "width": 96,
           "height": 32,
-          "pixelSha256": "8e5b5320ccf72019b37da76221068943f1510d9eff7e7432c7e3260e5972cdd3",
-          "fileSha256": "e915d912a7a724c053b0cc836a0063818c37c34ec3fda20ba23db2ea2e9e5759",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/w02_harbor_hillside.py",
+          "pixelSha256": "867faa98869dc63a61e9202e979ff8c2c43f478b4d85c2eaf3770b21fd3f5b39",
+          "fileSha256": "f49747a3584b28838209d8389fab0f35b9b37758037e2fb5e466d65af5387e46",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wa_vehicles_boats.py",
           "promptBrief": "남색·은백색 강선 선체와 레이더 브리지, 후미 크레인과 어상자를 실은 6×2 중형 어선.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "6214a8d00cd5c2b40794d8426ebcf0c3fbd49bc4b2af73b7c93d7c9848d1a493",
+            "sheetBlob": "71f71b1669022e8c506716551e3acf09832fbf69664d136dbb81ef8050439bc0",
             "kitId": "mc-prop-kr-trawler-l"
           }
         }
