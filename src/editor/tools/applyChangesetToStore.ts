@@ -359,6 +359,8 @@ export interface ApplyProposedProjectOptions {
    * 사람이 다른 맵을 고쳤거나 다른 맵의 AI 실행이 먼저 반영돼도 이 실행의 체크포인트가 죽지 않게 한다.
    */
   readonly rebase?: { readonly lineage: Project };
+  /** Caller guarantees `proposed` is a freshly constructed unshared snapshot not mutated after apply. */
+  readonly ownedProposal?: boolean;
   /**
    * 적용 뒤 화면을 그 맵으로 데려갈까. 기본 "visible-only". "visible-only" 는 보고 있는 맵일 때만 강조·재생하고
    * 맵을 바꾸거나 카메라를 옮기지 않는다 — 다른 맵에서 도는 백그라운드 실행이 사용자를 끌고 다니지 않게.
@@ -543,10 +545,10 @@ export async function applyProposedProject(
     : mapCellApply(before, appliedProject, options.snapshotMapId ?? null);
   const commitProject = options.resetProject === true
     ? store.replaceProject(appliedProject, { ...change, projectSwitch: false }, onApplied)
-    : store.replace(appliedProject, { change, onApplied, ...(renderCells ? { renderCells } : {}) });
-  if (!options.operation?.signal.aborted) focusAcceptedAgentChanges(before, appliedProject, { follow: options.focus === "follow" });
+    : store.replace(appliedProject, { change, onApplied, ...(options.ownedProposal ? { ownedIncoming: true } : {}), ...(renderCells ? { renderCells } : {}) });
+  if (!options.operation?.signal.aborted) focusAcceptedAgentChanges(before, commitProject, { follow: options.focus === "follow" });
   const commitInput: CommitLogInput = {
-    project: appliedProject,
+    project: commitProject,
     identity: currentAgentEditorIdentity(options.agentName ?? loadAiConfig().model),
     reviewStatus: options.reviewStatus ?? "approved",
     summary: options.summary,

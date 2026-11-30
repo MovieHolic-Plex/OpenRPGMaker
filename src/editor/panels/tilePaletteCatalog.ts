@@ -10,6 +10,8 @@
 import { autotileRepresentativeTile } from "@/editor/panels/tilePaletteGrid";
 import { autotileGroupLayer, autotileVariantForMask, AUTOTILE_DIR, canonicalAutotileMask8 } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
+import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
+import { isStoreOwnedEntry } from "@/project/projectClone";
 import { isRetiredObject } from "@/project/retiredObjects";
 import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
 import type {
@@ -1122,7 +1124,14 @@ function fnvMixStr(hash: number, text: string | undefined): number {
   return h;
 }
 
+const storeOwnedCatalogTokens = new WeakMap<TilesetDef, string>();
+
 function catalogToken(tileset: TilesetDef): string {
+  const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
+  if (immutable) {
+    const cached = storeOwnedCatalogTokens.get(tileset);
+    if (cached !== undefined) return cached;
+  }
   let sig = 0x811c9dc5;
   sig = fnvMixStr(sig, tileset.id);
   sig = fnvMix(sig, tileset.count);
@@ -1167,7 +1176,7 @@ function catalogToken(tileset: TilesetDef): string {
       for (const tag of tags) sig = fnvMixStr(sig, tag);
     }
   }
-  return [
+  const token = [
     tileset.count,
     tileset.autotileGroups?.length ?? 0,
     tileset.tileGroups?.length ?? 0,
@@ -1175,6 +1184,8 @@ function catalogToken(tileset: TilesetDef): string {
     meta.length,
     sig.toString(16),
   ].join("|");
+  if (immutable) storeOwnedCatalogTokens.set(tileset, token);
+  return token;
 }
 
 function scoreBlob(blob: string, label: string, tokens: readonly string[]): number | null {

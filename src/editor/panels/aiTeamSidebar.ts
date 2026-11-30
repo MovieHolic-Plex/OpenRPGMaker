@@ -36,6 +36,25 @@ const laneLabel: Record<LaneState["status"], string> = {
 const terminalPhases = new Set(["적용됨", "완료", "버림", "중단", "실패"]);
 const COLLAPSED_KEY = "oprn:ai-team-sidebar-collapsed";
 
+function setText(node: HTMLElement, text: string): void {
+  if (node.textContent === text) return;
+  const only = node.firstChild;
+  if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+  else node.textContent = text;
+}
+function setHidden(node: HTMLElement, hidden: boolean): void {
+  if (node.hidden !== hidden) node.hidden = hidden;
+}
+function setAttr(node: HTMLElement, name: string, value: string): void {
+  if (node.getAttribute(name) !== value) node.setAttribute(name, value);
+}
+function setInert(node: HTMLElement, inert: boolean): void {
+  if (node.inert !== inert) node.inert = inert;
+}
+function setClass(node: HTMLElement, name: string, on: boolean): void {
+  if (node.classList.contains(name) !== on) node.classList.toggle(name, on);
+}
+
 export function createAiTeamSidebar(options: { settings: HTMLElement }): { root: HTMLElement; openSettings(): void; openFirstMember(): void; openMember(id?: string): boolean; getLogSelection(): AiLogSelection | undefined; setEmbedded(on: boolean): void; dispose(): void } {
   const manager = laneSession();
   let activity: TeamBoardState | null = null;
@@ -137,14 +156,15 @@ export function createAiTeamSidebar(options: { settings: HTMLElement }): { root:
 
   function syncCollapsed(): void {
     const shut = collapsed && !embedded;
-    root.classList.toggle("is-collapsed", shut);
-    root.dataset.collapsed = String(shut);
+    setClass(root, "is-collapsed", shut);
+    const collapsedVal = String(shut);
+    if (root.dataset.collapsed !== collapsedVal) root.dataset.collapsed = collapsedVal;
     const label = collapsed ? "AI 팀 펼치기" : "AI 팀 접기";
-    collapse.setAttribute("aria-expanded", String(!collapsed));
-    collapse.setAttribute("aria-label", label);
-    collapse.setAttribute("title", label);
+    setAttr(collapse, "aria-expanded", String(!collapsed));
+    setAttr(collapse, "aria-label", label);
+    setAttr(collapse, "title", label);
     // Keep the same live nodes and drafts; hidden controls must leave the tab order.
-    for (const node of [overview, roster, empty, detail, outcome, settings]) node.inert = shut;
+    for (const node of [overview, roster, empty, detail, outcome, settings]) setInert(node, shut);
   }
   function setCollapsed(next: boolean): void {
     if (next === collapsed) return;
@@ -189,11 +209,17 @@ export function createAiTeamSidebar(options: { settings: HTMLElement }): { root:
   function action(label: string, id: string, fn: () => void): HTMLButtonElement {
     return el("button", { text: label, attrs: { type: "button" }, dataset: { testid: id }, on: { click: fn } }) as HTMLButtonElement;
   }
+  let lastSelectionSig = "";
   function renderDetail(): void {
     if (disposed) return;
-    detail.hidden = view === "team" && selected === null;
-    if (detail.hidden) return;
-    tabs.hidden = view !== "team"; composer.hidden = view !== "team"; mapView.hidden = view !== "team"; notice.hidden = true; actions.replaceChildren();
+    const hideDetail = view === "team" && selected === null;
+    setHidden(detail, hideDetail);
+    if (hideDetail) return;
+    setHidden(tabs, view !== "team");
+    setHidden(composer, view !== "team");
+    setHidden(mapView, view !== "team");
+    setHidden(notice, true);
+    actions.replaceChildren();
     if (view === "settings") {
       title.textContent = "AI 팀 설정"; stateText.textContent = "역할 · 모델 · 작업 범위"; avatar.replaceChildren(deckIcon("gear"));
       if (!content.contains(options.settings)) content.replaceChildren(options.settings);
@@ -347,26 +373,32 @@ export function createAiTeamSidebar(options: { settings: HTMLElement }): { root:
     }
     if (selected && !rows.some(m => m.key === selected)) selected = null;
     reconcileRoster(rows, m => m.key, m => JSON.stringify([m.name, m.state, m.icon, observe(m), mediaFor(m)?.at(-1)?.id, view === "team" && selected === m.key]));
-    empty.hidden = rows.length > 0;
-    overview.hidden = !activity || activity.mode !== "team";
-    request.textContent = activity?.task ?? "";
+    setHidden(empty, rows.length > 0);
+    const hideTeamOverview = !activity || activity.mode !== "team";
+    setHidden(overview, hideTeamOverview);
+    setText(request, activity?.task ?? "");
     const leader = activity?.agents.find(agent => agent.role === "orchestrator");
-    leadText.textContent = leader ? `팀장 · ${teamObservation(leader, activity?.trace).action}` : "팀장 · 작업 배정을 준비하는 중";
+    setText(leadText, leader ? `팀장 · ${teamObservation(leader, activity?.trace).action}` : "팀장 · 작업 배정을 준비하는 중");
     const running = rows.filter(m => m.state === "실행 중").length;
     const waiting = rows.filter(m => m.state === "대기").length;
     const complete = rows.filter(m => ["완료", "적용됨"].includes(m.state)).length;
-    counts.textContent = [`활동 중 ${running}`, waiting ? `대기 ${waiting}` : "", complete ? `완료 ${complete}` : ""].filter(Boolean).join(" · ");
-    collapseStatus.textContent = running ? String(running) : "";
-    collapse.setAttribute("aria-description", counts.textContent);
-    outcome.hidden = !activity || activity.mode !== "team";
-    outcome.textContent = activity?.error ? friendlyExecutionError(activity.error) : activity?.applied || (activity ? `팀 작업 · ${activity.phase}` : "");
-    root.classList.toggle("has-detail", selected !== null || view === "settings");
+    const countsText = [`활동 중 ${running}`, waiting ? `대기 ${waiting}` : "", complete ? `완료 ${complete}` : ""].filter(Boolean).join(" · ");
+    setText(counts, countsText);
+    setText(collapseStatus, running ? String(running) : "");
+    setAttr(collapse, "aria-description", countsText);
+    setHidden(outcome, hideTeamOverview);
+    setText(outcome, activity?.error ? friendlyExecutionError(activity.error) : activity?.applied || (activity ? `팀 작업 · ${activity.phase}` : ""));
+    setClass(root, "has-detail", selected !== null || view === "settings");
     // 팀 작업이 없으면 레일을 톱니 하나 폭으로 접는다 — 84px 가 「팀 작업 없음」 한 줄을 위해 늘 캔버스를 먹었다.
-    root.classList.toggle("is-idle", rows.length === 0 && view === "team" && selected === null);
-    team.setAttribute("aria-pressed", String(view === "team"));
+    setClass(root, "is-idle", rows.length === 0 && view === "team" && selected === null);
+    setAttr(team, "aria-pressed", String(view === "team"));
     renderDetail();
     syncCollapsed();
-    root.dispatchEvent(new Event("oprn:ai-member-selection", { bubbles: true }));
+    const selectionSig = `${view}|${selected ?? ""}`;
+    if (selectionSig !== lastSelectionSig) {
+      lastSelectionSig = selectionSig;
+      root.dispatchEvent(new Event("oprn:ai-member-selection", { bubbles: true }));
+    }
   }
   async function sendFollowUp(): Promise<void> {
     const m = member(); const text = input.value.trim();

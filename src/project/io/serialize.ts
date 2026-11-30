@@ -107,7 +107,10 @@ export function deserialize(raw: string): Project {
  * Validate a value that JSON.parse (or a structuredClone of one) already owns.
  * Current-schema loads adopt that tree instead of cloning it again.
  */
-export function deserializeParsed(parsed: unknown): Project {
+export function deserializeParsed(
+  parsed: unknown,
+  options?: { readonly skipValidatedTilesetIds?: ReadonlySet<string> },
+): Project {
   const data = requireRecord("project", parsed);
   const version = requireNumber("version", data.version);
   // 내보낸 게임은 번들 타일셋을 참조로 싣는다(bundledTilesetRefs.ts) — 검사 전에 번들 정의로 되돌린다.
@@ -121,7 +124,10 @@ export function deserializeParsed(parsed: unknown): Project {
   // v3 는 얼굴 짝(시트 id + faceIndex)을 들고 있다 — 낱장 얼굴 id 로 바꾼 뒤 검사한다.
   if (version === 3) return migrateV3toV4(data);
   if (version === SCHEMA_VERSION) {
-    const project = validateProjectV4(decodeCinematicWire(data as unknown as Project) as unknown as typeof data, { adoptParsed: true });
+    const project = validateProjectV4(
+      decodeCinematicWire(data as unknown as Project) as unknown as typeof data,
+      { adoptParsed: true, ...(options?.skipValidatedTilesetIds ? { skipValidatedTilesetIds: options.skipValidatedTilesetIds } : {}) },
+    );
     // 저장본에서 뺀 번들·공용 참고문서를 되돌린다 — 정규화 전에 되돌려야 「로드가 프로젝트를 바꿨다」로 세지 않는다.
     restoreOwnedReferenceDocuments(project);
     return project;
