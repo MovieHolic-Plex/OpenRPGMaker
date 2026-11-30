@@ -36,8 +36,10 @@ export function isBareTileMap(map: GameMap): boolean {
 
 // 청사진 장소가 빈 맵(2026-10-29 vm3 flash escape): 모델이 청사진 장소를 지금 맵 이름 「빈 맵」 그대로 적고 그 위에 책상·쪽지·자물쇠 이벤트만 두었다 —
 // 장소가 «있으니» 장소 자동 짓기가 돌지 않아 잔디 한 장 위의 반짝이 세 개로 끝났다(판정 «단일 빈 맵»). 끝맺음이 그런 단계의 장소 이름을
-// 요청·제목의 장소 낱말(「잠긴 방」…)로 바꿔 장소 짓기가 실제 방을 짓게 하고, 지은 뒤 빈 맵의 이벤트를 그 방으로 옮긴다(대사·스위치 그대로).
-const PLACE_NOUN = /([가-힣]+\s)?(밀실|다락방|지하실|서재|창고|연구실|실험실|교실|저택|오두막|감옥|독방|방)(?=$|[^가-힣]|의|에|에서|을|를|이|가|은|는)/u;
+// 정해진 이름(「방」, 겹치면 「방 2」…)으로 바꿔 장소 짓기가 실제 방을 짓게 하고, 지은 뒤 빈 맵의 이벤트를 그 방으로 옮긴다(대사·스위치 그대로).
+// 2026-11-30 하네스 걷기: 요청·제목의 장소 낱말 정규식(PLACE_NOUN — 밀실·다락방·지하실…)으로 이름을 고르던 것을 지웠다. 이름은 결정적 기본값이다 —
+// 다른 이름을 원하면 모델이 청사진 장소 이름을 적는다.
+const BARE_PLACE_NAME = "방";
 /** 빈 맵을 가리키는 청사진 단계의 장소 이름을 바꾼다. 바꾼 이름 → 빈 맵 id. */
 export function renameBareBlueprintPlaces(project: Project): { project: Project; renamed: Map<string, string> } {
   const renamed = new Map<string, string>();
@@ -46,9 +48,7 @@ export function renameBareBlueprintPlaces(project: Project): { project: Project;
   const bareOf = new Map<string, string>();
   for (const s of bp.steps) { const m = blueprintMapFor(project, s.place); if (m && isBareTileMap(m) && !bareOf.has(s.place)) bareOf.set(s.place, m.id); }
   if (!bareOf.size) return { project, renamed };
-  const text = [bp.title, (bp as { request?: string }).request, bp.playerGoal].filter(Boolean).join(" ");
-  const noun = PLACE_NOUN.exec(text);
-  const base = noun ? `${noun[1] ?? ""}${noun[2]}`.trim() : "방";
+  const base = BARE_PLACE_NAME;
   const steps = bp.steps.map((s) => {
     const bare = bareOf.get(s.place);
     if (!bare) return s;

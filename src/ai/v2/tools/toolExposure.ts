@@ -17,8 +17,7 @@ import type { Project } from "@/project/types";
 import type { PiAssistantV2Env } from "../shared/env";
 import { V2_TOOL_EN, type ToolTextEn } from "./toolTextEn";
 import { classifyRequest, describeIntent } from "../request/intent";
-import { HIGH_ONLY_OPENING_TOOLS, resolveOpeningPolicy } from "../request/openingPolicy";
-import { getOhMyPiProvider } from "@/ai/ohMyPiProviders";
+import { resolveOpeningPolicy } from "../request/openingPolicy";
 import { PLACE_BUILD_VERBS } from "../prompt/placeSpecs";
 import { composedWorldFor, gameVariation } from "../request/world";
 import { leanPromptFor } from "../request/readers";
@@ -259,28 +258,21 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const task = String(env.request.task ?? "");
   // 이 요청을 어떻게 갈랐는지 실행 기록에 한 줄 남긴다 — 지시문·도구·검사가 모두 이 분류를 읽는다.
   const intent = classifyRequest(task, env.ctx.project);
-  const openingPolicy = resolveOpeningPolicy({
-    model: env.modelId ?? (env.request.model?.trim() || (env.request.provider ? getOhMyPiProvider(env.request.provider)?.defaultModel : undefined)),
-    canGenerateImages: env.canGenerateImages ?? Boolean(env.generateImage),
-  });
+  const openingPolicy = resolveOpeningPolicy({ canGenerateImages: env.canGenerateImages ?? Boolean(env.generateImage) });
   env.emit({
     type: "execution_status",
     name: "v2.request.intent",
     ok: true,
-    summary: `요청 분류: ${describeIntent(intent)} · 오프닝 ${openingPolicy.tier}${openingPolicy.canGenerateImages ? " (+CG)" : " (무생성)"}`,
-    data: { scope: intent.scope, wholeGame: intent.wholeGame, why: intent.why, openingTier: openingPolicy.tier, canGenerateImages: openingPolicy.canGenerateImages },
+    summary: `요청 분류: ${describeIntent(intent)} · 오프닝${openingPolicy.canGenerateImages ? " (+CG)" : " (무생성)"}`,
+    data: { scope: intent.scope, wholeGame: intent.wholeGame, why: intent.why, canGenerateImages: openingPolicy.canGenerateImages },
   });
   const lazyOn = intent.tools.game && !intent.audio.musicOnly;
   // 장소를 짓지 않는 요청(readers.leanPromptFor)이면 장소 짓기 동사도 필요할 때 싣는다 — 지시문의 장소 카드와 함께 빠진다.
   // 구성기 세계의 게임(world.ts)도 같다 — 장소는 build_places 가 짓는다. 버들항 전용 숲길 도구는 그 세계에 싣지 않는다(다른 칩셋 맵이 섞인다).
   const composedWorld = composedWorldFor(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task);
   if (composedWorld) tools = tools.filter((t) => !BEODEUL_ONLY_TOOLS.has(t.name));
-  // 오프닝 모델 등급·이미지 생성 유무에 맞춘 도구 걸러내기:
-  // - medium 등급: 다중 레이어 애니메틱 연출 도구는 기본 노출/추천에서 빼서 엔진 무대·단순 map-view·그림책 경로에 집중시킨다.
-  // - 이미지 생성 불가(오프닝 단독 요청): generate_art 를 노출에서 빼서 로그인 오류 헛시도를 차단한다.
-  const hideForOpeningPolicy = (name: string): boolean =>
-    (!openingPolicy.allowAnimaticDirecting && HIGH_ONLY_OPENING_TOOLS.has(name))
-    || (!openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art");
+  // 이미지 생성 불가(오프닝 단독 요청): generate_art 를 노출에서 빼서 로그인 오류 헛시도를 차단한다. 모델 이름으로 도구를 가르지 않는다(2026-11-30).
+  const hideForOpeningPolicy = (name: string): boolean => !openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art";
   const lean = leanPromptFor(env.ctx.project, task);
   const fastRegion = fastApplyTurn(task, env.ctx.project);
   const placeLazy = lean || composedWorld || fastRegion;

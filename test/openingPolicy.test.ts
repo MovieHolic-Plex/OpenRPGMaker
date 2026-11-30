@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import type { Project } from "@/project/types";
-import {
-  HIGH_ONLY_OPENING_TOOLS,
-  resolveOpeningModelTier,
-  resolveOpeningPolicy,
-} from "@/ai/v2/request/openingPolicy";
+import { resolveOpeningPolicy } from "@/ai/v2/request/openingPolicy";
 import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { createV2Tools } from "@/ai/v2/tools/verbs";
@@ -15,39 +11,7 @@ import { OPENING_STAGE_TOOLS } from "@/editor/tools/openingStageTools";
 import { coerceToolArgs } from "@/ai/piAgent/argCoerce";
 
 describe("openingPolicy", () => {
-  it("limits high tier strictly to Sol, Sonnet, Opus, Fable, Astra, Neon, Carbon, Argon", () => {
-    const highModels = [
-      "gpt-6.2-sol",
-      "claude-sonnet-5-5",
-      "claude-opus-5-5",
-      "fable-5-2",
-      "gpt-6.2-astra",
-      "gemini-4-neon",
-      "carbon-1",
-      "gemini-4-argon-high",
-      "sonnet",
-      "OPUS",
-    ];
-    for (const model of highModels) {
-      expect(resolveOpeningModelTier(model)).toBe("high");
-    }
-
-    const mediumModels = [
-      "gemini-3.8-flash",
-      "claude-haiku-5-5",
-      "gpt-6.1-terra",
-      "gpt-6-luna",
-      "deepseek-v4.1-flash",
-      "gpt-5.4-mini",
-      "",
-      undefined,
-    ];
-    for (const model of mediumModels) {
-      expect(resolveOpeningModelTier(model)).toBe("medium");
-    }
-  });
-
-  it("hides high-only animatic tools for medium models and hides generate_art when image generation is unavailable", () => {
+  it("gives every model the same opening tools — only image generation hides generate_art (no model-name tiers)", () => {
     const p = createBlankProject() as Project;
     const runExposure = (model: string, canGenerateImages: boolean) => {
       const env = {
@@ -61,24 +25,17 @@ describe("openingPolicy", () => {
         render: async () => "",
         checkpoint: async () => {},
       } as never;
-      return exposeV2Tools(env, createV2Tools(env, new V2Session()));
+      const exposed = exposeV2Tools(env, createV2Tools(env, new V2Session()));
+      return new Set([...exposed.tools.map((t) => t.name), ...exposed.offered]);
     };
-
-    const mediumNoImg = runExposure("gemini-3.8-flash", false);
-    const mediumVisible = new Set([...mediumNoImg.tools.map((t) => t.name), ...mediumNoImg.offered]);
-    for (const tool of HIGH_ONLY_OPENING_TOOLS) expect(mediumVisible.has(tool)).toBe(false);
-    expect(mediumVisible.has("generate_art")).toBe(false);
-    expect(mediumVisible.has("compose_opening")).toBe(true);
-    expect(mediumVisible.has("author_opening_stage")).toBe(true);
-    expect(mediumVisible.has("make_opening_storybook")).toBe(true);
-
-    const highWithImg = runExposure("claude-sonnet-5-5", true);
-    const highVisible = new Set([...highWithImg.tools.map((t) => t.name), ...highWithImg.offered]);
-    expect(highVisible.has("compose_opening")).toBe(true);
-    expect(highVisible.has("animate_opening_camera")).toBe(true);
-    expect(highVisible.has("upsert_opening_layer")).toBe(true);
-    expect(highVisible.has("author_opening_stage")).toBe(true);
-    expect(highVisible.has("generate_art")).toBe(true);
+    const smallNoImg = runExposure("gemini-3.8-flash", false);
+    const bigWithImg = runExposure("claude-sonnet-5-5", true);
+    for (const tool of ["compose_opening", "author_opening_stage", "animate_opening_camera", "upsert_opening_layer"]) {
+      expect(smallNoImg.has(tool), tool).toBe(true);
+      expect(bigWithImg.has(tool), tool).toBe(true);
+    }
+    expect(smallNoImg.has("generate_art")).toBe(false);
+    expect(bigWithImg.has("generate_art")).toBe(true);
   });
 
   it("compose_opening builds full-bleed 480x270 animatics without pixelGrid and preserves stage", () => {
@@ -131,37 +88,21 @@ describe("openingPolicy", () => {
     expect(((coerced as Record<string, unknown>).beats as Array<{ kind: string; text?: string }>)[0]?.text).toBe("방금 등대 쪽 하늘 봤어?");
   });
 
-  it("adapts v2 system prompt guidance by model tier and image generation availability", () => {
+  it("adapts v2 system prompt guidance to image generation only", () => {
     const p = createBlankProject() as Project;
-    const highNoImg = buildV2SystemPrompt(p, p.startMapId, "새 게임 오프닝 만들어 줘", undefined, "k", {
-      model: "gemini-4-neon",
-      canGenerateImages: false,
-    }).join("\n");
-    expect(highNoImg).toContain("Opening (high tier");
-    expect(highNoImg).toContain("No image generation in this run");
-
-    const mediumWithImg = buildV2SystemPrompt(p, p.startMapId, "새 게임 오프닝 만들어 줘", undefined, "k", {
-      model: "claude-haiku-5-5",
-      canGenerateImages: true,
-    }).join("\n");
-    expect(mediumWithImg).toContain("Opening (medium tier");
-    expect(mediumWithImg).toContain("generate_art{target:'opening'");
-    expect(mediumWithImg).toContain("referenceResourceId");
+    const noImg = buildV2SystemPrompt(p, p.startMapId, "새 게임 오프닝 만들어 줘", undefined, "k", { model: "gemini-4-neon", canGenerateImages: false }).join("\n");
+    expect(noImg).toContain("Opening (use compose_opening first)");
+    expect(noImg).toContain("No image generation in this run");
+    expect(noImg).not.toMatch(/(high|medium) tier/u);
+    const withImg = buildV2SystemPrompt(p, p.startMapId, "새 게임 오프닝 만들어 줘", undefined, "k", { model: "claude-haiku-5-5", canGenerateImages: true }).join("\n");
+    expect(withImg).toContain("Opening (use compose_opening first)");
+    expect(withImg).toContain("generate_art{target:'opening'");
+    expect(withImg).toContain("referenceResourceId");
   });
 
-  it("sets allowAnimaticDirecting and allowGeneratedOpeningCg cleanly", () => {
-    expect(resolveOpeningPolicy({ model: "fable-5-2", canGenerateImages: false })).toEqual({
-      tier: "high",
-      canGenerateImages: false,
-      allowAnimaticDirecting: true,
-      allowGeneratedOpeningCg: false,
-    });
-    expect(resolveOpeningPolicy({ model: "gpt-6.1-terra", canGenerateImages: true })).toEqual({
-      tier: "medium",
-      canGenerateImages: true,
-      allowAnimaticDirecting: false,
-      allowGeneratedOpeningCg: true,
-    });
+  it("resolves only the image-generation flags", () => {
+    expect(resolveOpeningPolicy({ canGenerateImages: false })).toEqual({ canGenerateImages: false, allowGeneratedOpeningCg: false });
+    expect(resolveOpeningPolicy({ canGenerateImages: true })).toEqual({ canGenerateImages: true, allowGeneratedOpeningCg: true });
   });
 
   it("compose_opening honors explicit entry (including new-game) and preserves existing attract config when omitted", () => {
@@ -198,7 +139,7 @@ describe("openingPolicy", () => {
     expect(p.startPos.y).toBeGreaterThanOrEqual(0);
   });
 
-  it("resolves provider default model when request.model is omitted during v2 tool exposure", () => {
+  it("exposes the animatic tools when request.model is omitted", () => {
     const p = createBlankProject() as Project;
     const env = {
       ctx: { project: p, currentMapId: p.startMapId, assistantRun: true },
