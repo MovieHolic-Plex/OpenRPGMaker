@@ -18,6 +18,8 @@ import { protectedHouseCells } from "@/editor/tools/houseProtection";
 import { resolveObject } from "@/editor/tools/sharedObjectTools";
 import { isBuildingKit } from "@/editor/tools/buildingSite";
 import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
+import { PIXEL_ZOOM_SNAP_MAX_HEIGHT, pixelSnappedCameraZoom, resolveCameraZoom } from "@/project/cameraZoom";
+import { PLAY_RESOLUTION_LIMITS, resolvePlayResolution } from "@/project/playResolution";
 import { isEntranceArt } from "../place/entrances";
 import { nameScore } from "../todo/names";
 import { NOT_IN_RECORD, changesStored, storedAt, storedRecordFor } from "@/editor/tools/dbRecordStored";
@@ -419,7 +421,113 @@ const PRE_RULES: readonly PreRule[] = [
       return { args: { ...args, x: nx, y: ny }, note: notes.join(" · ") };
     },
   },
+  {
+    // set_map_properties: 린트 오기(cameraZoom)로 인한 실패(30건)와 도트 화면 소수 줌 스래싱(1.4~2.5, 15건)·과확대(3× → 10×5.6칸)를 실행 전에 막는다.
+    tool: /^set_map_properties$/u, id: "set-map-zoom",
+    apply(args, project) {
+      const notes: string[] = [];
+      let next: Obj = args;
+      if ("cameraZoom" in next && next.zoom === undefined && typeof next.cameraZoom === "number" && Number.isFinite(next.cameraZoom)) {
+        const { cameraZoom, ...rest } = next;
+        next = { ...rest, zoom: cameraZoom };
+        notes.push("set_map_properties uses 'zoom', not 'cameraZoom' — renamed to zoom");
+      }
+      const zoom = next.zoom;
+      if (typeof zoom === "number" && Number.isFinite(zoom) && zoom > 1) {
+        const res = resolvePlayResolution(project.system);
+        const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        if (lowResPixel) {
+          const snapped = pixelSnappedCameraZoom(zoom, project.system);
+          const mapId = typeof next.mapId === "string" ? next.mapId : undefined;
+          const map = mapId ? project.maps[mapId] : undefined;
+          const tile = map?.tileSize && map.tileSize > 0 ? map.tileSize : 16;
+          const maxSafe = maxSafePixelZoom(res, tile);
+          if (snapped > maxSafe) {
+            return {
+              reject: `zoom=${zoom} on ${res.width}×${res.height} shrinks the viewport to ${(res.width / (tile * snapped)).toFixed(1)}×${(res.height / (tile * snapped)).toFixed(1)} tiles (minimum ${MIN_PIXEL_VIEW_TILES_W}×${MIN_PIXEL_VIEW_TILES_H}). Keep integer zoom <= ${maxSafe} on this resolution, or expand the map instead.`,
+            };
+          }
+          if (Math.abs(snapped - zoom) > 1e-6) {
+            next = { ...next, zoom: snapped };
+            notes.push(`pixel-art screen (${res.width}×${res.height}) requires integer zoom — snapped ${zoom} → ${snapped}`);
+          }
+        }
+      }
+      return notes.length ? { args: next, note: notes.join(" · ") } : undefined;
+    },
+  },
+  {
+    // set_project_settings: 도트 화면 전역 과확대·소수 배율 스래싱과 배율 없는 HD playResolution 급변을 막는다.
+    tool: /^set_project_settings$/u, id: "project-view-zoom",
+    apply(args, project) {
+      const rawRes = isObj(args.playResolution) ? args.playResolution : undefined;
+      if (rawRes) {
+        const rw = typeof rawRes.width === "number" ? rawRes.width : NaN;
+        const rh = typeof rawRes.height === "number" ? rawRes.height : NaN;
+        if (
+          !Number.isFinite(rw) || !Number.isFinite(rh)
+          || rw < PLAY_RESOLUTION_LIMITS.minWidth || rh < PLAY_RESOLUTION_LIMITS.minHeight
+          || rw > PLAY_RESOLUTION_LIMITS.maxWidth || rh > PLAY_RESOLUTION_LIMITS.maxHeight
+        ) {
+          return {
+            reject: `playResolution ${String(rawRes.width)}×${String(rawRes.height)} is out of bounds (${PLAY_RESOLUTION_LIMITS.minWidth}×${PLAY_RESOLUTION_LIMITS.minHeight}..${PLAY_RESOLUTION_LIMITS.maxWidth}×${PLAY_RESOLUTION_LIMITS.maxHeight}). Only change playResolution when the user explicitly asks.`,
+          };
+        }
+      }
+      const nextDialogueStyle = (isObj(args.dialogue) && typeof args.dialogue.style === "string"
+        ? args.dialogue.style
+        : project.system?.dialogueStyle) as Project["system"]["dialogueStyle"];
+      const nextResInput = rawRes
+        ? { width: rawRes.width as number, height: rawRes.height as number }
+        : project.system?.playResolution;
+      const nextSystem = {
+        ...project.system,
+        ...(nextResInput ? { playResolution: nextResInput } : {}),
+        ...(nextDialogueStyle ? { dialogueStyle: nextDialogueStyle } : {}),
+      };
+      if (rawRes) {
+        const rh = rawRes.height as number;
+        const rw = rawRes.width as number;
+        const effectiveZoom = typeof args.cameraZoom === "number" && Number.isFinite(args.cameraZoom)
+          ? args.cameraZoom
+          : resolveCameraZoom(nextSystem);
+        if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && effectiveZoom <= 1.2) {
+          return {
+            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (16 * effectiveZoom))}×${Math.round(rh / (16 * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
+          };
+        }
+      }
+      if (typeof args.cameraZoom === "number" && Number.isFinite(args.cameraZoom) && args.cameraZoom > 1) {
+        const res = resolvePlayResolution(nextSystem);
+        const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        if (lowResPixel) {
+          const snapped = pixelSnappedCameraZoom(args.cameraZoom, nextSystem);
+          const maxSafe = maxSafePixelZoom(res, 16);
+          if (snapped > maxSafe) {
+            return {
+              reject: `cameraZoom=${args.cameraZoom} on ${res.width}×${res.height} shrinks the global viewport to ${(res.width / (16 * snapped)).toFixed(1)}×${(res.height / (16 * snapped)).toFixed(1)} tiles. Keep global cameraZoom <= ${maxSafe} (or set zoom on a single small room with set_map_properties).`,
+            };
+          }
+          if (Math.abs(snapped - args.cameraZoom) > 1e-6) {
+            return {
+              args: { ...args, cameraZoom: snapped },
+              note: `pixel-art screen (${res.width}×${res.height}) requires integer cameraZoom — snapped ${args.cameraZoom} → ${snapped}`,
+            };
+          }
+        }
+      }
+      return undefined;
+    },
+  },
 ];
+
+/** 도트 게임(≤540p)에서 줌으로 시야가 이 칸 수 미만으로 쪼개지지 않게 지키는 최소 가시 타일 수. */
+const MIN_PIXEL_VIEW_TILES_W = 12;
+const MIN_PIXEL_VIEW_TILES_H = 8;
+function maxSafePixelZoom(res: { readonly width: number; readonly height: number }, tileSize = 16): number {
+  const ts = tileSize > 0 ? tileSize : 16;
+  return Math.max(1, Math.floor(Math.min(res.width / (ts * MIN_PIXEL_VIEW_TILES_W), res.height / (ts * MIN_PIXEL_VIEW_TILES_H))));
+}
 
 /**
  * 실행 전 검사. schema = 모델이 본 도구 인자 스키마. 돌려주는 값: 고친 인자(+고침 글) 또는 돌려보냄.

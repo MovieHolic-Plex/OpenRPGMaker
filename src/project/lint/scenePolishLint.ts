@@ -1595,7 +1595,7 @@ function checkMapSmallerThanScreen(project: Project, issues: LintIssue[]): void 
     if (voidShare <= MAX_VOID_SHARE) continue;
     issues.push({
       severity: "warning", code: "scene-map-smaller-than-screen", mapId: map.id,
-      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / ts)}×${Math.ceil(sh / ts)}칸) 보다 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — 바깥 풍경·벽 줄을 덧대 화면 크기까지 넓히거나, 방에 있는 동안 카메라 배율을 올려 둔다(방 맵의 cameraZoom).`,
+      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / ts)}×${Math.ceil(sh / ts)}칸) 보다 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — 바깥 풍경·벽 줄을 덧대 화면 크기까지 넓히거나, 방 맵에만 정수 배율 2배(set_map_properties의 zoom:2 — 소수·3배 이상·playResolution 변경 금지)를 건다.`,
     });
   }
 }
