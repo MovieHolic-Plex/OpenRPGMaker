@@ -124,8 +124,8 @@ describe("fullCharacterReferenceAudit", () => {
       expect(migrated.every(row => row.status === "no-face" && row.faceResourceId === null)).toBe(true);
     });
 
-    it("removes 41 blank cells from picker, prompt and search despite stored profiles", async () => {
-      expect(GENERATED_FACESET_FACE_IDS.size).toBe(41);
+    it("removes 48 blank cells from picker, prompt and search despite stored profiles", async () => {
+      expect(GENERATED_FACESET_FACE_IDS.size).toBe(48);
       const p = project();
       for (const id of GENERATED_FACESET_FACE_IDS) p.resourceProfiles.push({kind:"faceset",assetId:id,name:"빈 칸"});
       const picker = new Set(listDatabaseResourceOptions("faceset",p).map(row=>row.id));
