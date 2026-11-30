@@ -203,6 +203,11 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 - **옛 방식(2026-09-27~11-26, 기록 보존):** `Bun.build --compile` 로 `oh-my-pi-worker[.exe]` 와 `pi_natives.*.node` 를 플랫폼별로 굽고 `linux.files`/`win.files` 로 상대 OS 바이너리를 뺐다. 이제는 플랫폼 공용 `ai-worker.mjs` 하나만 실으므로 플랫폼별 워커 제외가 필요 없다.
 - **주의: 워커 스크립트 경로 지연 계산.** `scripts/lib/ohMyPiPiAi.mjs` 의 `startWorker()` 는 CJS 로 번들된 Electron 메인에서 `import.meta` 가 `{}` 이므로,
   `new URL("../oh-my-pi-worker.ts", import.meta.url)` 은 소스 워커 분기에서만 지연 평가한다.
+- **호스트 모듈의 저장소 뿌리 (2026-11-30).** 함수 안으로 미뤄도 CJS 번들에서 `fileURLToPath(import.meta.url)` 을 부르면 그 기능이 던진다 —
+  조수의 캐릭터 만들기(`workshopGen.mjs`)가 `The "path" argument … Received undefined` 로 실패했다. 그래서 `scripts/lib/hostRepoRoot.mjs` 의
+  `hostRepoRoot(import.meta.url)` 하나로 찾는다: `OPRN_REPO_ROOT` → 모듈 URL → 둘 다 없으면 그 변수 이름을 담아 던진다. Electron 메인은
+  `OPRN_REPO_ROOT ??= app.getAppPath()` 를 정하고, 패키지에는 `tiledata/gen-kits.lock.json`·`worldmap-kit.lock.json` 을 싣는다.
+  `build-electron.mjs` 검사(`unguardedImportMetaReads`)는 최상위 읽기뿐 아니라 함수 안의 맨 읽기도 막는다 — `hostRepoRoot(…)`·존재 확인·`try` 바로 안만 통과.
 - 검증: 패키지에서 꺼낸 `dist-electron/ai-worker.mjs` 를 **빈 HOME** 으로 `ELECTRON_RUN_AS_NODE=1 electron dist-electron/ai-worker.mjs` (또는 `node dist-electron/ai-worker.mjs`) 로 띄워 `READY <port>` 가 나오는지 본다.
   앱 전체는 Playwright `_electron` 으로 `linux-unpacked/oprn` 을 띄워 렌더러에서
   `window.oprn.companionOrigin + "/v1/chat/completions"` 를 `x-oprn-companion-token` 헤더로 부른다.

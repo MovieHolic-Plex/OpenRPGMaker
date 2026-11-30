@@ -49,6 +49,7 @@ import {
   markTeamBoardDiscarded,
   markTeamBoardDone,
   markTeamBoardFailed,
+  teamBoardFailureReason,
   markTeamBoardReview,
   reduceTeamBoard,
   type TeamBoardState,
@@ -614,7 +615,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   if (!background) setTeamReviewActions(null);
   surface.appendCard(board.root);
   const sync = (): void => {
-    if (boardState.trace) boardState = { ...boardState, trace: activityPhase(boardState.trace, boardState.phase) };
+    if (boardState.trace) boardState = { ...boardState, trace: activityPhase(boardState.trace, boardState.phase, Date.now(), teamBoardFailureReason(boardState)) };
     board.update(boardState);
     surface.onActivity?.(boardState);
     if (!background) publishTeamActivity(boardState);
@@ -1058,9 +1059,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         undoneSteps ? "직전 변경을 되돌렸습니다." : options.planOnly ? "계획만 세웠습니다." : answer ? "답변했습니다 — 프로젝트는 그대로입니다." : "바뀐 것이 없습니다.",
       );
     const failed = boardState.phase === "실패";
-    const failureReason = failed ? boardState.error
-      || boardState.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agent.summary || agent.lastLine}`).join("\n")
-      || "작업을 끝내지 못했어요." : undefined;
+    const failureReason = failed ? teamBoardFailureReason(boardState) || "작업을 끝내지 못했어요." : undefined;
     const caption = failed
       ? droppedEverything ? spillReason : "작업을 끝내지 못했어요. 프로젝트는 바꾸지 않았어요."
       : undoneSteps ? "직전 변경을 되돌렸어요."

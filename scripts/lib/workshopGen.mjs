@@ -17,8 +17,8 @@
 import { spawn, execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { hostRepoRoot } from "./hostRepoRoot.mjs";
 
 const KITS = ["char-gen", "tile-gen"];
 const CLIS = ["claude", "codex", "gemini"];
@@ -28,7 +28,7 @@ const JOB_TTL_MS = 6 * 60 * 60 * 1000;
 const jobs = new Map();
 
 function repoRoot() {
-  return process.env.OPRN_REPO_ROOT || resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
+  return hostRepoRoot(import.meta.url);
 }
 function cacheRoot() {
   return process.env.OPRN_GEN_KITS_CACHE || join(homedir(), ".cache", "oprn", "gen-kits");
