@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults/blankProject";
 import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
-import { PLACE_SPEC_INDEX, placeSpecCards, placeSpecKindOf } from "@/ai/v2/prompt/placeSpecs";
+import { PLACE_SPEC_INDEX, PLACE_STYLE_CARD, placeSpecCards, placeSpecKindOf } from "@/ai/v2/prompt/placeSpecs";
 import { editOnlyRequest } from "@/ai/v2/request/readers";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { INTERIOR_CARD } from "@/ai/v2/place/builders/interior";
@@ -63,8 +63,10 @@ describe("aiV2LeanPrompt", () => {
       expect(placeSpecKindOf(undefined)).toBeUndefined();
       const project = createBlankProject();
       const cards = placeSpecCards("interior", project, project.startMapId, task);
-      expect(cards[0]).toBe(INTERIOR_CARD);
-      expect(cards[1]).toContain("[Interior catalog");
+      // 장소 명세 카드는 화풍 카드(style·preset 은 모델이 고른다)부터 — 그다음 실내 카드와 칩셋 목록.
+      expect(cards[0]).toBe(PLACE_STYLE_CARD);
+      expect(cards[1]).toBe(INTERIOR_CARD);
+      expect(cards[2]).toContain("[Interior catalog");
     });
     it("edit-only requests load place-building verbs on demand", () => {
       const project = builtProject();
