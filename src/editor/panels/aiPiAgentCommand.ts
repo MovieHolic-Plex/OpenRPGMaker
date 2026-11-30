@@ -443,7 +443,12 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 왜(2026-11-30 실측, 91MB 프로젝트): 첫 전송 직후 이 요약 하나가 메인 스레드를 약 1.5s 세웠다(조수에게 지시하면 에디터가 멈춤).
   // 중단돼도 끝까지 미리 한다(양보하며) — 여기서 멈추면 아래 동기 요약이 남은 항목을 한 덩어리로 다시 센다. 중단 결과는 아래 실행 경로가 낸다.
   const primedIdentity = store.getProjectIdentity().id;
-  await primeSharedEntryDigests(store.getCurrent(), yieldToTask);
+  // 미리 하는 사이 항목이 늘었으면(큰 업로드 등) 새 문서로 한 번 더 — 믿은 항목은 그대로 지나 싸다. 몇 번이면 충분하다.
+  for (let round = 0; round < 3; round += 1) {
+    const primed = store.getCurrent();
+    await primeSharedEntryDigests(primed, yieldToTask);
+    if (store.getCurrent() === primed) break;
+  }
   // 미리 하기는 큰 프로젝트에서 수 초 양보한다 — 그 사이 다른 프로젝트를 열었으면 이 실행의 기준을 새 프로젝트로 잡지 않는다.
   // 런타임 정체성 id 로 본다(실행 키는 저장소 준비 전후로 모양이 바뀐다 — 같은 프로젝트를 «바뀜» 으로 보면 안 된다).
   if (store.getProjectIdentity().id !== primedIdentity) {
