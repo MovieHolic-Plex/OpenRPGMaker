@@ -25,7 +25,12 @@
   `· map · N단계`, other maps as dots, round ■ stop. It replaces the top-left dark activity
   card and the team wing. On the map one blue `◌ 동작` tag floats above a dashed box.
 - Paint layers stay quiet: events are small amber dots, portal badges only on the event layer.
-- Evidence: `/workspace/orm-uiC/shots/pr1-*.png`, `pr2-idle|select|working.png` vs
+- Sidebar (3/3): header `맵` 12px/650 text-2 with only [search · +] visible (other head buttons on
+  hover). Map rows 30px radius 7, current map soft gray fill + 600. Row end = 7px status dot (working
+  accent, needs-answer warning, both with a 3px tinted ring) + thread count (12px text-3, tabular).
+  Only the current map shows its threads (3 rows 28px/12.5px, 6px dot, short time on the right,
+  `N개 더 보기`); `게임 전체` is the first, folded tree row. The palette is a 22% band (2 swatch rows).
+- Evidence: `/workspace/orm-uiC/shots/pr1-*.png`, `pr2-idle|select|working.png`, `pr3-idle|working.png` vs
   `/workspace/orm-uimock/shots/mock-C.png` / `mock-C-working.png`.
 
 ## AI settings modal — rail + panes (2026-09-16)
