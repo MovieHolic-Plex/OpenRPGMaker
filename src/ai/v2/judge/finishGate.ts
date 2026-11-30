@@ -3,7 +3,7 @@
 import { sceneCraftProblems } from "./sceneCraft";
 import { shipBlockers } from "./shipChecks";
 import { asksSettingOnly, asksStoreOnly, asksToBeTold, buildsWholeGame } from "../request/readers";
-import type { PiAssistantV2Env } from "../shared/env";
+import { runBaseOf, type PiAssistantV2Env } from "../shared/env";
 import { type StageWrites } from "../shared/stageWrites";
 import type { Project } from "@/project/types";
 import { audioOnly } from "../request/readers";
@@ -110,9 +110,9 @@ export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { pr
   const missing = [...session.missingArt];
   const fixable = open.filter((o) => o.rounds < o.cap);
   // 게임 내용 검사(날씨·엔딩·상태·물건 고르기·깃발·부작용) — 요청 낱말과 실제로 바뀐 이벤트를 맞댄다.
-  let game: Finding[] = env ? gameFindings(env.request.project, env.ctx.project, env.request.task, session.stageWrites) : [];
+  let game: Finding[] = env ? gameFindings(runBaseOf(env), env.ctx.project, env.request.task, session.stageWrites) : [];
   // 변주 카드의 구조 장치·순서(2026-11-26 variant-remeasure) — 카드 씨앗이 프로젝트 열쇠라 env 가 있을 때만 잰다.
-  if (env) try { game.push(...variationStructureProblems(env.request.project, env.ctx.project, env.request.task, env.request.projectKey ? String(env.request.projectKey) : undefined)); } catch { /* 검사 실패는 무시 */ }
+  if (env) try { game.push(...variationStructureProblems(runBaseOf(env), env.ctx.project, env.request.task, env.request.projectKey ? String(env.request.projectKey) : undefined)); } catch { /* 검사 실패는 무시 */ }
   // 첫 판 MVP 는 엔딩을 만들지 않는다 — 요청 글(첫 화면 지시문)의 «엔딩» 낱말로 엔딩을 요구하지 않는다(judge/blueprintScale.endsAtMvp).
   if (env && endsAtMvp(env.ctx.project)) game = game.filter((g) => g.id !== "엔딩");
   // 아무것도 안 바꾸고 «도구가 없다»며 끝내기(2026-10-24 g3-edit-move: 대장장이 옮기기를 묻기만 했다, g3-apple-count: 그림 카드만 남겼다).
@@ -128,7 +128,7 @@ export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { pr
   if (env && !settingOnly && !storeOnly && (!asksToBeTold(env.request.task) || triedWrite)) {
     const pick = (p: typeof env.ctx.project) => [p.maps, p.database, p.endings ?? null, p.commonEvents ?? null, p.switches, p.variables, p.startMapId, p.startPos ?? null, p.system ?? null, p.dialogueDesk ?? null, p.meta ?? null, p.session ?? null, p.quests ?? null, (p as { characters?: unknown }).characters ?? null, (p as { worldCanon?: unknown }).worldCanon ?? null];
     try {
-      if (jsonEqual(pick(env.request.project), pick(env.ctx.project))) game.push(tagged("game", "실행", "이 요청으로 맵·데이터가 하나도 바뀌지 않았다. 묻거나 «도구가 없다»·«도구 호출 횟수 초과»라고 끝내지 말고 실행한다(도구 호출 횟수 제한은 없다 — 2026-10-29 3c Argon 이 room_parts 한 번 뒤 «호출 횟수 초과»라며 짓지 않았다). 장소·방은 make_place(방은 zones[].design 을 채워서)로 짓는다. 있는 NPC·물건은 move_event·upsert_event·patch_event_page 로 고치고, 새 것은 add_people·add_event·upsert_event 로 만든다. 꼭 맞는 그림이 없으면 가장 비슷한 기존 그림·물건으로 두고 보고에 적는다(아이템·이벤트·대사는 그림과 상관없이 만든다)."));
+      if (jsonEqual(pick(runBaseOf(env)), pick(env.ctx.project))) game.push(tagged("game", "실행", "이 요청으로 맵·데이터가 하나도 바뀌지 않았다. 묻거나 «도구가 없다»·«도구 호출 횟수 초과»라고 끝내지 말고 실행한다(도구 호출 횟수 제한은 없다 — 2026-10-29 3c Argon 이 room_parts 한 번 뒤 «호출 횟수 초과»라며 짓지 않았다). 장소·방은 make_place(방은 zones[].design 을 채워서)로 짓는다. 있는 NPC·물건은 move_event·upsert_event·patch_event_page 로 고치고, 새 것은 add_people·add_event·upsert_event 로 만든다. 꼭 맞는 그림이 없으면 가장 비슷한 기존 그림·물건으로 두고 보고에 적는다(아이템·이벤트·대사는 그림과 상관없이 만든다)."));
     } catch { /* 비교 실패는 무시 */ }
   }
   // 음악만 바라는 요청: 음악 밖 지적(이미 있던 체크포인트 위협·출하 차단…)은 일감이 아니다 — 한 바퀴를 더 돌리지 않고 기록에만 남긴다.

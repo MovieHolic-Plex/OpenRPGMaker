@@ -92,7 +92,8 @@ import {
 import { buildToolCapabilityIndex } from "../../src/ai/toolCapabilityIndex.ts";
 import { exportSpatialToolProof } from "../../src/editor/tools/spatialToolState.ts";
 import { createDeltaRelay } from "../../src/ai/piAgent/deltaRelay.ts";
-import { applyMapDeltas, diffMapsForDelta } from "../../src/ai/piAgent/mapDelta.ts";
+import { applyMapDeltas, diffMapsForDelta, type PiMapDelta } from "../../src/ai/piAgent/mapDelta.ts";
+import { absorbForeignChanges, absorbForeignMapChanges, foreignMapDeltas } from "../../src/ai/piAgent/runLedger.ts";
 import { buildPiAgentSystemPrompt } from "../../src/ai/piAgent/systemPrompt.ts";
 import { gameDesignBriefContext } from "../../src/project/gameDesignBrief.ts";
 import { isModelStallError, isTransientProviderStreamError, modelStallFailure, modelStallLimits, PI_PROVIDER_STREAM_RETRY_LIMIT, providerStreamResumePrompt, withModelStallLimits } from "../../src/ai/piAgent/providerRetry.ts";
@@ -1117,6 +1118,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   };
   const incremental = !!request.applyMode && request.applyMode !== "review" && !request.readOnly && !options.readOnlyTools && !!options.onCheckpoint;
   let accepted = snapshotProjectKeepingHeavy(ctx.project);
+  // 실행별 변경 장부(runLedger.ts): «이번 실행이 바꾼 것» 을 재는 기준선. 체크포인트 ACK 에 섞여 온 남의 맵 변경을 여기에도 옮겨
+  // 기준선↔ctx.project 비교(사람 만들기·배치·실내 검사·v2 끝맺음 관문)가 이 실행의 몫만 보게 한다. 시공 표시 섀도우도 같이 옮긴다.
+  let runBase = base;
+  let absorbIntoGhostShadow: ((deltas: readonly PiMapDelta[], ack: Project) => void) | undefined;
   // 편집기에 그림을 청할 때 줄은 «마지막 적용본»(accepted) 과 비교해 줄인다 — 처음 요청과 비교하면 마을이 타일셋을 한 번 바꾼 뒤로
   // 그림마다 그 타일셋(버들항 26.8MB)이 실려 한 장 왕복이 약 21초였다(2026-11-25 draft-10min). accepted 는 부르는 순간의 값을 읽는다.
   const renderToEditor: RunPiAgentOptions["renderToolImage"] = options.renderToolImage
@@ -1170,6 +1175,11 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       // ACK 는 같은 모양으로 돌아온다 — 뺀 타일셋은 이쪽 사본에서 다시 붙인다.
       const merged = restoreCheckpointProject(project, published ?? project, unchangedKeys, wire.unchangedTilesetIds);
       ckSlow("after onCheckpoint+restore");
+      const foreign = foreignMapDeltas(project.maps, merged.maps);
+      if (foreign.length) {
+        runBase = absorbForeignChanges(runBase, project, merged, foreign);
+        absorbIntoGhostShadow?.(foreign, merged);
+      }
       ctx.project = merged;
       accepted = snapshotProjectKeepingHeavy(merged);
       ownHeavyForInPlaceEdits();
@@ -1889,6 +1899,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     || undefined;
   const v2Env: PiAssistantV2Env | undefined = options.v2 ? {
     ctx, request, emit, record: recordCall,
+    runBase: () => runBase,
     ...(resolvedModelId ? { modelId: resolvedModelId } : {}),
     requireToolNextTurn: (toolName?: string) => { if (toolName) ensureV2Tool(toolName); forceToolTurn = toolName ?? true; },
     preferToolNextTurn: (toolName: string, reminder: string) => { ensureV2Tool(toolName); softPref = { id: `v2-next-${++softSeq}`, toolName, reminder, served: 0, reminded: false }; },
@@ -2337,6 +2348,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     emit({ type: "map_delta", maps: changes });
     return changes.length;
   };
+  // 남의 변경(체크포인트 ACK)은 섀도우에 조용히 옮긴다 — 다시 흘리면 사람 편집이 AI 시공으로 보이고 따라가기 카메라가 그쪽으로 간다.
+  absorbIntoGhostShadow = (foreign, ack) => { ghostShadow = absorbForeignMapChanges(ghostShadow, foreign, ack.maps); };
   const repeats = new PiRepeatBreaker();
   const toolArgs = new Map<string, unknown>();
   const unsubscribe = agent.subscribe((event: { type: string; [key: string]: unknown }) => {
@@ -3051,10 +3064,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
       // 역할과 맞지 않는 번들 칩으로 선 이름 붙은 사람(「무기점 주인」이 여관 앞치마 칩)을 만든다 — 걷기 칩은 공방 작업, 얼굴은 생성 브로커.
       // 모델이 generate_walk_chip 으로 만든 외형도 얼굴이 없으면 여기서 그린다(도구 응답 45초를 막지 않는다). 사람이 고르거나 적용하지 않는다.
-      const misfits = misfitCharacters(ctx.project, base).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
+      const misfits = misfitCharacters(ctx.project, runBase).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
       const chipsLeft = Math.max(0, WALK_CHIP_RUN_BUDGET - walkChipStarts);
-      const faceless = facelessNewAppearances(ctx.project, base, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
-      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, base).length) {
+      const faceless = facelessNewAppearances(ctx.project, runBase, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
+      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, runBase).length) {
         const say = (summary: string) => emit({ type: 'execution_status', name: 'character.make.progress', ok: true, summary });
         const deadline = Date.now() + CHARACTER_MAKE_WALL_MS;
         const deps = {
@@ -3080,7 +3093,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         const madeIds = new Set(made.flatMap(o => o.appearanceId ? [o.appearanceId] : []));
         const faces = await drawFaces(faceless.filter(job => !madeIds.has(job.appearanceId)), { ...deps, drawFace: countedDraw });
         // 칩은 역할에 맞는데 검토된 짝 얼굴이 없어 대사창에 얼굴이 없는 사람(REFMAP 칩 대부분) — 외형을 잇고 얼굴만 그린다.
-        const fitFaceless = facelessFitCharacters(ctx.project, base);
+        const fitFaceless = facelessFitCharacters(ctx.project, runBase);
         const faceOnlyCap = facesLeft();
         const faceOnly = fitFaceless.length ? await makeCharacters(fitFaceless, { ...deps, drawFace: countedDraw, chipsLeft: faceOnlyCap, faceOnly: true }) : [];
         const outcomes = [...made, ...faces, ...faceOnly];
@@ -3097,12 +3110,12 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     if (!options.v2 && !fatal && !rejected && !request.readOnly && turns < maxTurns && !options.signal?.aborted && !conceptSkipsLayoutQuality(request.task) && !monsterGameProduction.requested) {
       const describe = (issues: typeof layout) => issues.map(i => `${i.mapId} ${i.problems.join(", ")}`).join(" / ");
       // 1배 특징 확인을 거친 맵은 빈 바닥(보정된 자)까지 그 루프가 봤다 — 옛 권고를 한 번 더 돌리지 않는다.
-      let layout = inspectPiLayoutQuality(ctx.project, base, request.mapIds, reviewedMapIds);
+      let layout = inspectPiLayoutQuality(ctx.project, runBase, request.mapIds, reviewedMapIds);
       // 권고는 한 번뿐이다(팩 세트 맵 check_pack_map 재권고는 2026-10-07 팩 프리셋과 함께 지웠다).
       if (layout.length && turns < maxTurns && !options.signal?.aborted) {
         emit({ type: "execution_status", name: "layout_quality", ok: false, summary: `배치 품질 기준 미달 — 한 번 더 고칩니다: ${describe(layout)}`, data: layout });
         await promptResuming(piLayoutRepairPrompt(layout));
-        layout = inspectPiLayoutQuality(ctx.project, base, request.mapIds, reviewedMapIds);
+        layout = inspectPiLayoutQuality(ctx.project, runBase, request.mapIds, reviewedMapIds);
         emit({ type: "execution_status", name: "layout_quality", ok: layout.length === 0,
           summary: layout.length ? `배치 품질 수리 뒤에도 기준 미달: ${describe(layout)}` : "배치 품질 기준 통과", data: layout });
         // 다시 잰 숫자는 조수가 모른다 — 수리 턴의 보고가 「이상 없음」으로 끝났다(2026-10-11 사막 2건). 미달이면 고치게 하지 않고 보고에 적게만 한다.
@@ -3111,7 +3124,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     }
     let previousInteriorIssues = '';
     for (let attempt = 0; !fatal && !rejected && attempt < 2; attempt++) {
-      const problems = interiorCompletion.inspect(ctx.project, base);
+      const problems = interiorCompletion.inspect(ctx.project, runBase);
       const signature = JSON.stringify(problems);
       if (!problems.length || signature === previousInteriorIssues || turns >= maxTurns || options.signal?.aborted) break;
       previousInteriorIssues = signature;
@@ -3165,7 +3178,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     emit({ type: "execution_status", name: "run.no_answer", ok: false, summary: note });
     emit({ type: "assistant", text: note });
   }
-  const interiorProblems = interiorCompletion.inspect(ctx.project, base);
+  const interiorProblems = interiorCompletion.inspect(ctx.project, runBase);
   if (interiorProblems.length) emit({ type: 'error', message: '실내 미완료: ' + JSON.stringify(interiorProblems) });
   const done: PiAgentDoneEvent = {
     ...(monsterGameProduction.requested ? { monsterGameProduction: { issues: monsterGameProduction.inspect(ctx.project), playbackVerified: false as const } } : {}),
