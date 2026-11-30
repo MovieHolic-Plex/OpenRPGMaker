@@ -119,7 +119,8 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 - **주제**(`request/topics.ts` `TOPIC_WORDS` + 전투 판정, 31개): 게임 카드(`prompt/gameCard.ts` `GAME_LINES`)의 줄마다 주제 표지가 붙었다 — `core`(늘) · `items` · `equipment` · `battle` · `gates` · `weather` · `snow` · `forest` … 작은 일과 장소 하나에는 `core` 와 걸린 주제의 줄만 싣는다. 「Fallen-Star-style jobs」 머리줄은 그 아래 줄이 하나라도 실릴 때만 붙는다.
 - **작은 일은 빈 프로젝트에서도 작은 일이다.** 전에는 빈 프로젝트의 모든 요청이 장소 카드 전부를 받았다. 이제 시킨 일이 분명하면(`…세워 줘`·`옮겨 줘`) 작은 일이고, 시킨 일 없이 묘사만 온 글(「폐업 직전 태엽 장난감 가게」 — `scope.bareDescription`)과 빈 프로젝트의 「계속」만 첫 장소를 짓는 시작으로 본다.
 - **필요할 때 싣는 것**: `write_blueprint` `build_blueprint_path` `make_place` `edit_place` `review_layout` 와 오프닝 도구는(`set_project_settings` 는 제목을 말한 요청에만 싣는다 — 아래 「작은 일의 처음 싣는 도구」) 작은 일에 처음부터 싣지 않는다. 이름은 `load_tools` 설명에 뜨고, 이름으로 부르면 그 자리에서 실린다(있는 도구는 그대로다 — 싣는 때만 바뀌었다). 엔딩·전투·상자·이어 주기처럼 요청이 주제를 말하면 그 도구(`define_ending`·`upsert_troop`·`place_chest`·`create_transfer_pair`…)는 처음부터 실린다.
-- **실내 칩셋 목록**(약 1.6만 자)은 실내 방을 짓거나 고치는 요청에만 실린다. 작은 일에는 싣지 않는다(「상점 주인」의 「상점」은 방을 짓는 말이 아니다).
+- **실내 칩셋 목록**(약 1.6만 자)은 지금 맵(없으면 시작 맵)이 손 도트 실내일 때만 지시문에 실린다(2026-11-30, 하네스 걷기 §10 3번 — 전에는 `INTERIOR_WORDS` 실내 낱말로 실었다). 그 밖에는 모델이 `read_specs{names:["interior"]}` 로 읽거나, 배치 없이 부른 실내 `make_place` 가 돌려보낼 때 한 번 준다(`verbs/place.ts`). 모델이 읽은 목록의 칩셋(지시문 또는 read_specs)은 `tools/context.ts` `shownCardTileset` 이 기억하고, 다른 칩셋의 마을을 지으면 그 마을의 실내 목록을 마을 결과에 붙인다.
+- **낱말로 싣던 카드는 없다**(2026-11-30, `prompt/systemPrompt.ts conditionalCards`): 몬스터 마을 카드는 지금 맵이 몬스터 칩셋일 때만 싣고, 아니면 `make_place style:"monster"` 첫 호출에 화풍 관문(`styleGate`)이 준다. 두 선택 대화 장면 카드는 연애 계약이 있을 때만 싣고, 아니면 `read_specs{names:["scene"]}`. 월드맵 개념 전체는 월드맵이 있는 프로젝트에만 싣고, 아니면 한 줄(`WORLD_MAP_LINE`)이 `read_specs{names:["world_map"]}` 을 가리킨다. `MONSTER_WORDS`(세계 고르기용, §10 3.6 남음)를 뺀 `CHOICE_SCENE_WORDS`·`WORLD_MAP_WORDS`·`INTERIOR_WORDS` 는 지웠다.
 - **장소에 문을 내는 말은 장소 짓기가 아니다**(`place.ts` `NOT_THE_PLACE`): 「족장의 긴 집에 뒷문을 하나 만들어 줘」는 고치기다 — 전에는 장소 짓기로 갈려 도구 44개·10만 자가 실렸다.
 - **휑한 야외 채우기**: 「빈 곳에」「빈 눈밭에 나무랑 바위를 놓아 줘」「허전해」「꾸며 줘」(`toolGroups.DRESS_WORDS`)면 `find_empty_ground` · `furnish_outdoor_area` · `list_spatial_designs` · `stamp_object` 와 `DRESS_CARD` 한 줄을 싣는다. `furnish_outdoor_area` 는 게임 도구 묶음과 처음 싣는 목록(`V2_UP_FRONT`)에도 들었다.
 
@@ -3552,7 +3553,7 @@ b 쪽의 처음 여섯 판(fun-v2 · jrpg-w1 · fun-w1 · jrpg-v2 · jrpg-w3 · 
 - 두 선택 대화 장면(`scene.ts`, 동사 `add_scene`): 확정 연애 기획(romance-scene 계약)이 있으면 `author_romance_scene` → 상대 그림을 짝 얼굴 칩으로 바꾸고 상대 줄 앞에만 얼굴(`withSpeakerFaces`, 주인공 줄은 얼굴 지움) → `inspect_romance_scene`.
   현대 무대(일본 도시·학교 칩셋)인데 주인공이 판타지 기본 걷기 그림이면 `upsert_actor` 로 남학생 칩(짝 얼굴 포함)으로 갈아입힌다(외형 프리셋을 쓰는 배우는 그대로).
   계약이 없으면 `place_npc` 한 번(첫 대화 + 선택별 반응·자기 스위치 A/B + 선택별 재대화 쪽)을 세우고 `runSceneTest` 로 두 선택·재대화를 돌린다. 출하 플레이어 확인 `scripts/qa/runtime/v2-romance-scene.scenario.mjs`.
-- 조건 카드: 몬스터 마을 카드는 요청 낱말(포켓몬·몬스터 수집·연구소…)이나 보는 맵이 몬스터 계열일 때, 대화 장면 카드는 연애 계약이 있거나 요청에 대화 장면·선택지·고백 낱말이 있을 때만 싣는다(`prompt.ts conditionalCards`, 각 ≈420자).
+- 조건 카드: 몬스터 마을 카드는 보는 맵이 몬스터 계열일 때(아니면 `make_place style:"monster"` 첫 호출에 화풍 관문이 준다), 대화 장면 카드는 연애 계약이 있을 때만 싣는다 — 요청 낱말로는 싣지 않는다(2026-11-30). 그 밖에는 `read_specs{names:["scene"]}`(`prompt/systemPrompt.ts conditionalCards`, 각 ≈420자).
 - 사람 그림: 장르 잠금이 강제 중이면 허용 칩만 고른다. 「몬스터 수집」 꼬리표는 적 낱말로 보지 않는다(Scarloxy 주민 칩이 통째로 빠져 할아버지가 소년 그림이 됐다). 바깥 맵에서는 같은 부름의 사람끼리 바로 옆에 세우지 않는다.
 - 사람(`people.ts` → `place_npc` 두 쪽: 첫 대화 → 자기 스위치 → 다음 대화), 자리 낱말(입구·광장·문 앞)을 걸어 닿고 길을 막지 않는 칸으로.
   바깥 맵 사람은 길(칸 이름표·태그로 판정한 길 칸) 위보다 길가를 고른다(점수 +8).
