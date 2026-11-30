@@ -661,14 +661,14 @@ function syncPortalToggleButton(button: HTMLButtonElement, shown: boolean): void
 
 function makeEventPortalBadgesToggle(): HTMLButtonElement {
   const button = el("button", {
-    class: "tile-section-settings event-portal-badges-toggle",
+    class: "tile-section-settings tile-section-portal-toggle",
     attrs: {
       type: "button",
       "aria-label": "포털 배지 보이기/숨기기",
     },
     dataset: { testid: "event-portal-badges-toggle" },
     children: [
-      el("span", { class: "event-portal-badges-toggle-arrow", text: "⇢", attrs: { "aria-hidden": "true" } }),
+      el("span", { class: "tile-section-portal-toggle-arrow", text: "⇢", attrs: { "aria-hidden": "true" } }),
       el("span", { text: "포털 배지" }),
     ],
     on: { click: () => { toggleCanvasPortalBadges(); } },
