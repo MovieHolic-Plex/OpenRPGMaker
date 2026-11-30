@@ -339,7 +339,7 @@ function valenCrash(project: Project, text: (body: string, speaker?: string) => 
     id: FS_VALEN_MACHINE_STATE, name: "기계화", restriction: "없음", removalCondition: "전투 종료", battleAura: "paralyze-spark",
     recoverNaturallyFromTurn: 0, recoverNaturallyChance: 0, recoverWhenHitChance: 0,
     runtimeEffects: {
-      transformResourceId: "generated-enemy-golem-iron", removeOnBattleEnd: true,
+      transformResourceId: "generated-enemy-valen-machine", removeOnBattleEnd: true,
       damageTypeRates: { physical: 0, magic: 25, elements: { thunder: 200 } },
     },
   } as unknown as StateRecord);

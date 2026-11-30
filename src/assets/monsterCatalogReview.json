@@ -649,6 +649,12 @@
       "nativeSheet": "assets/generated/pixel-enemies/ash-collector.png",
       "sha256": "a06918776313e9833f1a6c0abd339cec623b04a4af3de817ee18d7e1be76b2b9",
       "grid": "5x4"
+    },
+    "generated-enemy-valen-machine": {
+      "url": "/assets/generated/pixel-enemy-portraits/valen-machine.png",
+      "nativeSheet": "assets/generated/pixel-enemies/valen-machine.png",
+      "sha256": "60622246863a58cd795faf33d99fee6261ef543844e4789944daded09d622a40",
+      "grid": "5x4"
     }
   },
   "nativeArtCommits": [
