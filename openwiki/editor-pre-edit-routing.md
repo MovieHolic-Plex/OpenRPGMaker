@@ -1,5 +1,26 @@
 # Editor Pre-edit Routing & Cautions
 
+## 편집기 화면 — 방향 C 한 줄 크롬 (2026-11-30)
+
+오너가 고른 시안 C(`mock-C.png`)에 맞춘 화면 정리다. **기능은 지우지 않고 집만 옮겼다** — 아래 표가 옛 자리 → 새 자리다.
+
+| 기능 | 옛 자리 | 새 자리 (코드) |
+|---|---|---|
+| 왼쪽 열 접기 | 미니맵 머리 ◧ | 톱바 왼쪽 끝 `topbar-sidebar-toggle` (`menu.ts renderSidebarToggle` → `toggleLeftColumn`). 미니맵 ◧ 는 DOM 에만 |
+| 맵 설정 · 분위기 · 월드 보드 · 맵 바꾸기 | 미니맵 머리 ⚙ ☀ ◈ · 맵 이름 | 톱바 맵 이름 메뉴 `menu-map-crumb` → `menu-map-settings` · `menu-map-mood` · `menu-map-world-board`(M) · `menu-map-switch` · `menu-map-minimap` (`mapMenuCommands`). 분위기·맵 바꾸기는 미니맵을 먼저 띄운다 |
+| 미니맵 | 늘 떠 있음(접기 −/+) | 평소 숨김(`oprn:floating-minimap-shown`). 오른쪽 아래 배율 알약 지도 단추 `canvas-zoom-minimap`, 맵 메뉴, ⌘K 「화면: 미니맵 보기/숨기기」가 `FLOATING_MINIMAP_TOGGLE_EVENT` 로 띄운다. 머리 × 는 닫기. 숨은 동안 썸네일·오버레이를 그리지 않는다 |
+| 배율 | 가운데 위 도구 알약의 `editor-zoom-group` | 오른쪽 아래 `canvas-zoom-pill` (`canvasToolPill.ts renderCanvasZoomPill`, 호스트는 `editorZoomToolbar.setCanvasZoomPillHost`): [지도 \| `canvas-zoom-out` · `editor-zoom-group`(목록은 위로) · `canvas-zoom-in`] |
+| 저장 상태 | 톱바 오른쪽 | 경로 바로 뒤 옅은 글자(`toolbar-save`, 같은 testid·title). 예제(?demo=)는 「예제 · 저장 안 됨」 — 캔버스 위 예제 띠(`save-skip-banner`)는 띄우지 않는다 |
+| 기물 · NPC·이벤트 떠 있는 창 | 좌하단 독 `canvas-bottom-dock` | 독 막대는 hidden(DOM 유지). 창은 O·D / U 단축키와 ⌘K 「플로팅 오브젝트 팔레트」, 톱바 레이어 기물·이벤트가 같은 일을 한다 |
+| 팔레트 종류 | 팔레트 맨 위 「기물 \| 타일」 | 없음 — 팔레트는 톱바 레이어를 따른다(`paletteKindToggle.ts` 는 남김) |
+| 자주 쓰는 타일 | 팔레트 머리 줄 | 팔레트 ⋯ 메뉴 맨 위 「자주 쓰는 타일」(`palette-recent-*` testid 그대로). 머리 줄은 `palette-head-title`(「바닥 타일」/「상위 타일」) + 검색 · ⋯ |
+| 브러시 카드 | 이름 붙은 2열 카드 | 이름 없는 56px 견본 4열(이름은 title·aria-label). 칩은 한 줄 가로 스크롤(「이 맵」 · 「전체」, 원래 이름은 title) |
+
+- 톱바는 52px, 가운데 레이어 분절은 회색 트랙 + 흰 띄운 칸(13px). 상품 점 「O OPRN Studio」 은 DOM 에만(aria-hidden).
+- 남은 단계(다음 PR): 도구 알약을 아래 한 줄 바로 내리고 조수 입구·활동 표면을 그 바에 합친다, 사이드바 스레드 접기.
+- 계약: `test/studioBarActions.test.ts`(왼쪽 묶음 순서·맵 메뉴 항목), `test/floatingMinimapHud.test.ts`(숨김 기본·이벤트로 띄움),
+  `test/editorPanelsSuite22.test.ts`(배율 알약 구성).
+
 ## 기물 단위 편집 — 바닥 / 상위 / 기물 / 이벤트 (2026-11-29)
 
 레이어 줄은 [지형 | 바닥 | 상위 | 기물 | 이벤트] 다. 바닥·상위는 예전 그대로 칸마다 칠하는 타일 층이고 각자 팔레트를 가진다.
@@ -7,7 +28,7 @@
 `"upper"` 그대로 두고 `upperEditUnit`(기본 `"tile"` = 상위, `"object"` = 기물)이 둘을 가른다
 (`objectEditMode.ts` `editSurfaceOf`/`editSurfacePatch`, 단축키 Shift+2 상위 · Shift+4 기물, 명령 「레이어: 기물」).
 
-- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`): 따로 기억하는 상태가 없고 위 레이어 줄과 같은
+- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`) — 2026-11-30 방향 C 부터 달지 않는다(팔레트는 톱바 레이어를 따른다). 옛 설명: 따로 기억하는 상태가 없고 위 레이어 줄과 같은
   `editSurfaceOf` 를 읽는다. 「타일」은 마지막으로 쓴 타일 층(바닥/상위, 기본 바닥)으로, 「기물」은 기물 보기로 간다. 이벤트·지형 붓에서는 숨는다.
   `tilePalette.ts` 의 보조 자식(`isAuxiliaryPaletteChild`)이라 제자리 팔레트 재사용을 깨지 않는다.
 - **기물 보기**(`isObjectEditMode` = upper + object + 지형 붓·스포이트 아님): 팔레트는 기물 패널(`createLeftPropsPane`,
