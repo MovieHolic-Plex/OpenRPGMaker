@@ -4168,7 +4168,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (!geometry) return;
     // 작업 진행 배지(region-task-badge)와 같은 자리를 쓰지 않도록 왼쪽 위 모서리에 붙인다.
     const left = `${Math.round(geometry.canvasLeft - geometry.hostLeft + rect.x)}px`;
-    const top = `${Math.round(geometry.canvasTop - geometry.hostTop + rect.y - 22)}px`;
+    const top = `${Math.round(geometry.canvasTop - geometry.hostTop + rect.y - 25)}px`;
     if (this.regionSizeBadge.style.left !== left) this.regionSizeBadge.style.left = left;
     if (this.regionSizeBadge.style.top !== top) this.regionSizeBadge.style.top = top;
   }
