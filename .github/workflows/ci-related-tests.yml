@@ -9,8 +9,8 @@ name: ci-related-tests
 #   조각 잡 이름은 `related-tests (n)` 이다. 정보용인 것은 그대로다(merge-pr 필수 체크 아님).
 #   아래 «깊이 1» 설명은 옛 판의 근거로 남긴다.
 # 러너: 2026-12-01 부터 mdc2(CI 러너 5대: mdc2-2~6, 러너마다 4코어/20GB, 슬라이스 20코어/100GB 상한)와 GitHub 호스티드가 나눠 맡는다.
-#   related-select 가 mdc2 의 oprn-ci-slots(https://mdc2.tail9e7432.ts.net:8443/oprn-ci-slots/status — 토큰 없음, systemd·/proc 만 본다)에
-#   빈 자리를 묻고 그만큼만 mdc2 로 보낸다. mdc2 가 바쁘거나(메모리 40GB 미만·load 32 초과 포함) 꺼져 있으면 0 자리 → 전부 호스티드.
+#   related-select 가 러너 API 로 놀고 있는 mdc2-ci 러너를 세고(기다리는 mdc2-ci 잡은 뺀다) 그만큼만 mdc2 로 보낸다.
+#   mdc2 가 바쁘거나 꺼져 있거나 비밀 MDC2_RUNNERS_READ_TOKEN 이 없으면 0 자리 → 전부 호스티드(멈추는 조각 없음).
 #   포크 PR 은 늘 호스티드다. 끄기: 저장소 변수 CI_MDC2=off(코드 변경 없음).
 #
 # 왜 (2026-11-24): PR 에는 ci-fast(타입체크·빌드·패리티·정적)만 돌고 전체 vitest(약 3,000파일, 시험 시간 합 16.5시간)는 ci-full 만 돈다.
@@ -44,6 +44,10 @@ on:
         description: "비교 대상 커밋/참조 (기본 HEAD)"
         required: false
         type: string
+      mdc2_chunks:
+        description: "mdc2 로 보낼 조각 수를 강제한다(러너 점검용, 비우면 빈 자리만큼)"
+        required: false
+        type: string
       selector_args:
         description: "scripts/vitest-related.mjs 에 더 넘길 인자 (예: --budget-seconds 300) — 상한·배율 실험용"
         required: false
@@ -55,6 +59,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read   # mdc2 빈 자리 세기: mdc2-ci 를 기다리는 잡 수
 
 jobs:
   select:
@@ -66,6 +71,46 @@ jobs:
       mode: ${{ steps.select.outputs.mode }}
       matrix: ${{ steps.select.outputs.matrix }}
     steps:
+      # mdc2 빈 자리 세기 (2026-12-01): mdc2 CI 러너(라벨 mdc2-ci) 중 온라인·놀고 있는 대수 − 이미 mdc2-ci 를 기다리는 잡 수.
+      # 러너 목록 API 는 Administration 읽기 권한이 필요해 GITHUB_TOKEN 으로는 못 본다 → 비밀 MDC2_RUNNERS_READ_TOKEN
+      # (이 저장소만·Administration: Read-only 인 fine-grained 토큰). 이 스텝은 체크아웃 전에 돌고 토큰은 이 스텝 env 에만 있다.
+      # 비밀 없음·API 실패·포크 PR·저장소 변수 CI_MDC2=off → 0 자리 = 전 조각 호스티드. mdc2 가 꺼져 있으면 온라인 0 대라 역시 0 이다.
+      # 수동 실행의 mdc2_chunks 입력은 자리 수를 강제한다(러너 점검용).
+      - name: mdc2 빈 자리 세기
+        id: mdc2
+        env:
+          USE_MDC2: ${{ vars.CI_MDC2 != 'off' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+          FORCE: ${{ inputs.mdc2_chunks }}
+          RUNNERS_TOKEN: ${{ secrets.MDC2_RUNNERS_READ_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -uo pipefail
+          free=0
+          if [ "$USE_MDC2" != "true" ]; then
+            why="꺼짐(포크 PR 또는 CI_MDC2=off)"
+          elif [ -n "${FORCE:-}" ]; then
+            free=$FORCE; why="수동 강제"
+          elif [ -z "${RUNNERS_TOKEN:-}" ]; then
+            why="MDC2_RUNNERS_READ_TOKEN 없음"
+          else
+            idle=$(curl -fsS -m 10 -H "Authorization: Bearer $RUNNERS_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/$REPO/actions/runners?per_page=100" \
+              | jq '[.runners[] | select(.status == "online" and (.busy | not) and any(.labels[]; .name == "mdc2-ci"))] | length' 2>/dev/null || echo 0)
+            # 이미 mdc2-ci 자리를 기다리는 잡(다른 PR 이 방금 받아 간 자리)을 뺀다. GITHUB_TOKEN(actions: read)으로 본다.
+            waiting=0
+            for st in queued in_progress; do
+              for run in $(gh api "repos/$REPO/actions/runs?status=$st&per_page=50" --jq '.workflow_runs[].id' 2>/dev/null); do
+                n=$(gh api "repos/$REPO/actions/runs/$run/jobs?per_page=100" --jq '[.jobs[] | select(.status == "queued" and any(.labels[]; . == "mdc2-ci"))] | length' 2>/dev/null || echo 0)
+                waiting=$((waiting + n))
+              done
+            done
+            free=$(( idle > waiting ? idle - waiting : 0 )); why="놀고 있는 mdc2-ci ${idle}대 − 기다리는 잡 ${waiting}개"
+          fi
+          [[ "$free" =~ ^[0-9]+$ ]] || free=0
+          echo "mdc2 자리 ${free} (${why})" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "free=$free" >> "$GITHUB_OUTPUT"
+
       # pull_request 체크아웃은 「PR 머리 + 지금 main」 병합 커밋이라 HEAD^1 = main 이다(ci-fast.yml 과 같다) — 이력은 둘이면 된다.
       # 선택기(testImportGraph.mjs)는 git ls-files 로 전체 경로를 읽고, 코드(.ts/.js 등)와 .omo/test-timings.json 만 디스크에서 읽는다.
       # 대형 비코드 폴더·JSON·바이너리를 빼 30,599파일(532MB) → 13,504파일(~120MB)로 줄인다.
@@ -112,9 +157,7 @@ jobs:
           BASE: ${{ inputs.base }}
           HEAD_REF: ${{ inputs.head }}
           SELECTOR_ARGS: ${{ inputs.selector_args }}
-          # mdc2 와 호스티드가 조각을 나눠 맡는다(2026-12-01). 포크 PR 은 mdc2 에 가지 않는다(공개 저장소). 끄기: 저장소 변수 CI_MDC2=off.
-          USE_MDC2: ${{ vars.CI_MDC2 != 'off' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
-          MDC2_SLOTS_URL: https://mdc2.tail9e7432.ts.net:8443/oprn-ci-slots/claim
+          MDC2_FREE: ${{ steps.mdc2.outputs.free || '0' }}
         run: |
           set -euo pipefail
           if [ "$EVENT" = "pull_request" ]; then base="HEAD^1"; head="HEAD"; else base="$BASE"; head="${HEAD_REF:-HEAD}"; fi
@@ -122,15 +165,9 @@ jobs:
           # shellcheck disable=SC2086 — SELECTOR_ARGS 는 공백으로 나눈 인자 목록이다(수동 실행 전용).
           node scripts/vitest-related.mjs --base "$base" --head "$head" --out "$RUNNER_TEMP/related/all.list" --matrix "$RUNNER_TEMP/related/matrix.json" --summary "$GITHUB_STEP_SUMMARY" $SELECTOR_ARGS
           count=$(grep -c . "$RUNNER_TEMP/related/all.list" || true)
-          # mdc2 자리 나누기: mdc2 의 oprn-ci-slots 가 지금 비어 있는 CI 러너 수만큼만 내준다(내준 자리는 150초 예약).
-          # 응답이 없거나(꺼짐·네트워크) 0 이면 전 조각이 호스티드다 — mdc2 를 기다리며 멈추는 조각은 없다.
+          # mdc2 자리 나누기: 위 «mdc2 빈 자리 세기» 가 센 수만큼 앞 조각을 mdc2 로, 나머지는 호스티드로 보낸다.
           want=$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).chunk.length' "$RUNNER_TEMP/related/matrix.json")
-          granted=0
-          if [ "$USE_MDC2" = "true" ] && [ "$count" != "0" ]; then
-            resp=$(curl -fsS -m 5 "${MDC2_SLOTS_URL}?want=${want}&run=${GITHUB_RUN_ID}" 2>/dev/null || true)
-            granted=$(node -e 'let g = 0; try { g = JSON.parse(process.argv[1]).granted; } catch {} console.log(Number.isInteger(g) && g > 0 ? g : 0)' "$resp")
-            echo "mdc2 자리: 조각 ${want}개 중 ${granted}개 (${resp:-응답 없음})"
-          fi
+          granted=$(( MDC2_FREE < want ? MDC2_FREE : want ))
           node -e '
             const fs = require("fs");
             const [file, granted] = [process.argv[1], Number(process.argv[2])];
