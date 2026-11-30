@@ -101,10 +101,12 @@ for (const mode of MODES) {
 
 test.describe("맵 패널 헤더 — expert", () => {
   // 이름 검색은 왼쪽 열 맨 위 검색칸으로 갔다(2026-11-03) — 머리의 필터 토글은 없다. 남은 네 버튼을 같은 그물로 본다.
-  const HEADER_BUTTONS = ["map-add", "map-add-folder", "map-set-start", "map-toggle-all"] as const;
+  // 방향 C(2026-11-30): 머리는 [검색 · +] 둘만 늘 보이고 나머지는 머리에 마우스를 올리면 보인다.
+  const HEADER_BUTTONS = ["map-tree-search", "map-add", "map-add-folder", "map-set-start", "map-toggle-all"] as const;
 
   test("헤더 버튼 4개가 모두 보이는 글리프를 가진다", async ({ page }) => {
     await bootEditor(page, "expert");
+    await page.locator(".map-sidebar-section .map-tree-header").first().hover();
     for (const testid of HEADER_BUTTONS) {
       const button = page.getByTestId(testid);
       await expect(button).toBeVisible();
@@ -129,6 +131,8 @@ test.describe("맵 필터 점진적 노출", () => {
     await expect(facets).toBeHidden();
     await expect(page.getByTestId("map-tree-filter-toggle")).toHaveCount(0);
 
+    // 방향 C: 검색칸은 「맵」 머리의 검색 단추로 연다.
+    await page.getByTestId("map-tree-search").click();
     await page.getByTestId("map-tree-filter").fill("시장");
     await expect(page.getByTestId("map-tree-filter")).toHaveValue("시장");
     await expect(facets).toBeVisible();

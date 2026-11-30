@@ -9,11 +9,10 @@ import { ENDING_WORK_WORDS, QUEST_WORDS, SCRIPT_TIER, SHOP_NOUN, SHOP_WORDS, V2_
 import { withoutClosedLifeToolNames } from "@/editor/tools/lifeSimClosure";
 
 /** 게임 카드 줄의 주제. */
-export type GameTopic =
-  | "script" | "items" | "equipment" | "affection" | "time" | "rename" | "gates" | "status" | "weather" | "staging" | "examine" | "maps" | "battle" | "boss"
-  | "flashback" | "feelings" | "ending" | "snow" | "forest" | "search" | "fieldEnemy" | "replace" | "opening" | "readable" | "vanish" | "patrol" | "door" | "removeMap" | "chest" | "hero" | "scene"
-  | "enemy" | "save" | "light" | "start" | "gameOver" | "quest" | "copy"
-  | "trap" | "lockDoor" | "storage" | "farm" | "fishing" | "deadline" | "readingAids" | "actionCombat" | "monsters" | "starter" | "trainer" | "codeLock" | "gauge" | "hidePush" | "chase" | "lifePetals" | "craft" | "sellPrice" | "present" | "timeLimit";
+export const GAME_TOPICS = [
+  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
+] as const;
+export type GameTopic = typeof GAME_TOPICS[number];
 
 const TOPIC_WORDS: readonly (readonly [GameTopic, RegExp])[] = [
   ["script", SCRIPT_TIER.words],

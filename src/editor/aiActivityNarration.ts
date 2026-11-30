@@ -104,6 +104,7 @@ const READ_ONLY_VILLAGE = new Set([
 const READ_ONLY_QUALITY = new Set([
   "evaluate_game_quality", "run_lint",
   "lint_world", "analyze_map_tile_usage",
+  "run_game_qa", "control_test_play",
 ]);
 const READ_ONLY_QUEST = new Set(["lint_quest", "verify_quest"]);
 

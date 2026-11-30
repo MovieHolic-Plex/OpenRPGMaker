@@ -46,6 +46,7 @@ import { createDialogueUI } from "@/player/dialogue";
 import { installConfirmPressTracker } from "@/player/confirmMashGuard";
 import { destroyBattleSceneOnHost } from "@/player/battleDom";
 import { markPlayRender } from "@/app/perfMetrics";
+import { recordQaBootMetric, registerQaHotResetHandler } from "@/player/qaRuntimeControls";
 import type { PlayScene } from "@/player/PlayScene";
 import { isPlayScene } from "@/player/playerGuards";
 import { createPlaySurface, type PlaySurface } from "@/player/playSurface";
@@ -690,6 +691,7 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
         console.error("[player] refreshRuntimeSurfaces failed:", refreshError);
       }
       markPlayRender(startedAt);
+      if (options.qaInstrumentation === true) recordQaBootMetric(performance.now() - startedAt, "cold");
       loading.remove();
       firstScreen();
       bootDiag("ready", true, { detail: "boot complete" });
@@ -1370,8 +1372,39 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
   };
 
   // 호스트 "다시 시작": 타이틀을 거치지 않고 진행 상태 없는 런을 다시 띄운다.
+  // 이미 활성 PlayScene 이 있고 오프닝을 건너뛰는 일반 재시작이면 WebGL·텍스처를 파괴하지 않고
+  // 세션만 갈아 끼우는 Hot Reset 으로 < 50ms 만에 재시작한다.
   const restartRun = (): void => {
     if (!shellActive) return;
+    const opening = store.getCurrent().system.opening;
+    const willPlayOpening =
+      !options.startOverride &&
+      !options.initialEventTestId &&
+      options.shouldPlayOpening?.() !== false &&
+      Boolean(opening?.enabled && (!opening.entry || opening.entry.mode === "new-game") && (opening.scenes.length || opening.stage));
+    const liveScene = activeScene();
+    const hotRestartFn = liveScene && typeof (liveScene as unknown as { hotRestart?: (s: PlaySession) => void }).hotRestart === "function"
+      ? (liveScene as unknown as { hotRestart: (s: PlaySession) => void }).hotRestart.bind(liveScene)
+      : undefined;
+    if (
+      options.qaInstrumentation === true &&
+      !willPlayOpening &&
+      !options.initialEventTestId &&
+      game &&
+      hotRestartFn &&
+      lastBootRequest.safeMode === (options.safeMode === true)
+    ) {
+      const hotStart = performance.now();
+      closeMenu();
+      const bootProject = store.getCurrent();
+      const freshSession = newSession(effectiveSpawn({ ...(restartSpawn ? { spawn: restartSpawn } : {}) }, bootProject), bootProject);
+      const storage = safeLocalStorage();
+      if (storage) syncSessionWithDeviceRecords(storage, bootProject, freshSession);
+      hotRestartFn(freshSession);
+      recordQaBootMetric(performance.now() - hotStart, "hot-reset");
+      if (playStage) focusPlayCanvas(playStage);
+      return;
+    }
     startGame({
       ...(restartSpawn ? { spawn: restartSpawn } : {}),
       eventTestId: options.initialEventTestId ?? "",
@@ -1408,9 +1441,12 @@ export function renderPlayer(main: HTMLElement, options: RenderPlayerOptions = {
     }
   });
 
+  const releaseQaHotReset = options.qaInstrumentation === true ? registerQaHotResetHandler(restartRun) : () => undefined;
+
   document.addEventListener("keydown", onKeyDown);
   teardownShell = () => {
     shellActive = false;
+    releaseQaHotReset();
     cinematicAssets.dispose();
     audioWarmup.dispose();
     document.removeEventListener("keydown", onKeyDown);
@@ -1446,6 +1482,7 @@ export function teardownPlayer(): void {
   teardownShell?.();
   teardownShell = null;
   delete window.__oprnInput;
+  delete (window as Window & { __oprnQa?: unknown }).__oprnQa;
 }
 
 function isRuntimeMenuKey(key: string): key is RuntimeMenuKey {

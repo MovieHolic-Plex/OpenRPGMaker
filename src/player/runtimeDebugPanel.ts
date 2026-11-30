@@ -16,6 +16,8 @@ import { upsertPreset, type StatePreset } from "@/testing/debugSession";
 import type { RuntimeDebugHook } from "@/player/playSceneTestHooks";
 import { STORAGE_PREFIX } from "@/util/appStorage";
 import { renderRunLogSection } from "@/player/runtimeDebugRunLog";
+import { activeEventRunLog } from "@/player/eventRunLog";
+import { getQaRuntimeState } from "@/player/qaRuntimeControls";
 import { focusPlayCanvas } from "@/player/focusGuard";
 
 // 패널 확장 상태 저장 키. 접두사는 STORAGE_PREFIX(=`oprn:`)를 쓴다 —
@@ -96,17 +98,20 @@ function ensureDebugPanelStyles(): void {
 .runtime-debug-dump summary{font-weight:400;font-size:11px;color:var(--text-2,#9aa3b5)}
 .runtime-debug-state{background:var(--bg-inset,#0c0e14);border:1px solid var(--border-subtle,rgba(255,255,255,.07));
   border-radius:var(--radius-s,6px);color:var(--text-2,#9aa3b5);margin-top:var(--space-2,8px);padding:var(--space-1,4px);max-height:160px;overflow:auto;white-space:pre-wrap;font-size:11px;font-family:var(--font-mono,monospace)}
-/* ESC 상태 메뉴가 열려 있는 동안은 이 패널이 메뉴 푸터를 덮는다.
-   실측(1280x900, 배율 3.417): 패널 849..871 vs 푸터 824..865 — 소지금·설명·시간이 있는
-   아래 16px 가 가려졌다. 전투도 같다 — 실측(1360x768, rm2000): 패널 711..739 vs 무대 밑변 743,
-   상태창의 대기 순서와 조작 안내가 통째로 가렸다. 무대 높이를 깎으면 0.5 단위 배율이 한 단계
-   내려가므로(1.4375→1.0) 공간을 뚝 떼는 대신 게임 UI 에 자리를 비킨다.
-   이 패널은 테스트 플레이 창 전용 보조물이므로 게임 UI 에 양보한다.
-   주의: 이 패널은 windowNode(.test-play-window)에 스테이지와 **형제**로 붙는다
-   (testPlayModal.ts: windowNode.append(titlebar, body, renderRuntimeDebugPanel())).
-   그래서 .play-stage 하위 선택자로는 절대 안 잡힌다 — 공통 조상에서 :has() 로 내려와야 한다. */
-.test-play-window:has([data-testid='main-menu']) .runtime-debug-panel,
-.test-play-window:has([data-testid='battle-scene']) .runtime-debug-panel{display:none}
+.runtime-debug-qa-sec{margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.09));display:flex;flex-direction:column;gap:5px}
+.runtime-debug-qa-sec-head{font-size:11px;font-weight:700;color:var(--text-1,#e9ecf3);display:flex;align-items:center;justify-content:space-between;gap:6px}
+.runtime-debug-qa-results{display:flex;flex-direction:column;gap:4px;max-height:160px;overflow:auto}
+.runtime-debug-qa-item{display:flex;flex-direction:column;gap:2px;padding:5px 6px;border-radius:var(--radius-s,6px);
+  background:var(--bg-inset,#0c0e14);border:1px solid var(--border-subtle,rgba(255,255,255,.08));font-size:11px;text-align:left;cursor:pointer;color:var(--text-1,#e9ecf3)}
+.runtime-debug-qa-item:hover{border-color:var(--accent,#6c79f2)}
+.runtime-debug-qa-item[data-sev="blocker"]{border-left:3px solid #ef4444}
+.runtime-debug-qa-item[data-sev="warning"]{border-left:3px solid #f59e0b}
+.runtime-debug-qa-item[data-sev="info"]{border-left:3px solid #38bdf8}
+.runtime-debug-qa-badge{font-family:var(--font-mono,monospace);font-size:10px;color:var(--text-2,#9aa3b5)}
+/* ESC 상태 메뉴가 열려 있는 동안은 이 패널이 메뉴 푸터를 덮으므로 숨긴다.
+   전투 중에는 접힌 단추를 우상단으로 옮겨 아래 전투 HUD 를 가리지 않으면서 QA 패널을 열 수 있게 둔다. */
+.test-play-window:has([data-testid='main-menu']) .runtime-debug-panel{display:none}
+.test-play-window:has([data-testid='battle-scene']) .runtime-debug-panel:not([open]){top:74px;right:10px;bottom:auto;left:auto}
 `;
   document.head.append(style);
 }
@@ -462,6 +467,139 @@ export function renderRuntimeDebugPanel(playBody?: HTMLElement): HTMLElement {
     },
   });
 
+  // ── 빠른 전투 · 모의전 QA ──────────────────────────────────────
+  const troopEntries: OptionEntry[] = project.database.troops.map((tr) => ({ id: tr.id, name: tr.name }));
+  const { row: troopFilterRow, select: troopSelect } = filterableSelect(troopEntries, "runtime-debug-troop", "트룹 검색(이름/ID)");
+  const battleSimResult = el("span", { class: "runtime-debug-live", dataset: { testid: "runtime-debug-battle-sim-result" } });
+  const startBattleBtn = el("button", {
+    class: "runtime-debug-btn", text: "즉시 전투", attrs: { type: "button" },
+    dataset: { testid: "runtime-debug-start-battle" },
+    on: {
+      click: () => {
+        if (!troopSelect.value) return;
+        debug()?.startTroopBattle?.(troopSelect.value);
+        if (playBody) focusPlayCanvas(playBody);
+      },
+    },
+  });
+  const simBattleBtn = el("button", {
+    class: "runtime-debug-btn", text: "모의전 20회", attrs: { type: "button" },
+    dataset: { testid: "runtime-debug-sim-battle" },
+    on: {
+      click: () => {
+        const troopId = troopSelect.value;
+        if (!troopId) return;
+        battleSimResult.textContent = "모의전 계산 중…";
+        void import("@/battle/simulate").then(({ simulateBattle }) => {
+          const currentProject = store.getCurrent();
+          const state = debug()?.readState();
+          const partyIds = state?.partyActorIds?.length ? state.partyActorIds : undefined;
+          const leadId = partyIds?.[0] ?? currentProject.database.actors[0]?.id;
+          const heroLevel = (leadId ? state?.actorLevels?.[leadId] : undefined) ?? 1;
+          const res = simulateBattle({ project: currentProject, troopId, heroLevel, ...(partyIds ? { partyActorIds: partyIds } : {}), n: 20, seed: 1 });
+          battleSimResult.textContent = `승률 ${Math.round(res.winRate * 100)}% · 평균 ${res.avgTurns.toFixed(1)}턴`;
+        }).catch((err) => {
+          battleSimResult.textContent = `모의전 실패: ${err instanceof Error ? err.message : String(err)}`;
+        });
+      },
+    },
+  });
+  const battleQaSection = el("div", {
+    class: "runtime-debug-qa-sec",
+    dataset: { testid: "runtime-debug-battle-qa" },
+    children: [
+      el("div", { class: "runtime-debug-qa-sec-head", children: [el("span", { text: "전투 · 밸런스 QA" }), battleSimResult] }),
+      troopFilterRow,
+      el("div", { class: "runtime-debug-controls", children: [troopSelect, startBattleBtn, simBattleBtn] }),
+    ],
+  });
+
+  // ── 원클릭 자동 QA 점검 (runGameCheck) ─────────────────────────
+  const qaSummary = el("span", { class: "runtime-debug-live", dataset: { testid: "runtime-debug-autoqa-summary" }, text: "대기" });
+  const qaResults = el("div", { class: "runtime-debug-qa-results", dataset: { testid: "runtime-debug-autoqa-results" } });
+  const runQaAudit = (withAutoPlay: boolean): void => {
+    qaSummary.textContent = withAutoPlay ? "자동 플레이 점검 중…" : "정적 QA 점검 중…";
+    qaResults.replaceChildren();
+    void import("@/qa/gameCheck").then(({ runGameCheck }) => {
+      const report = runGameCheck(store.getCurrent(), { skipAutoPlay: !withAutoPlay, autoPlayBudgetMs: 12_000 });
+      qaSummary.textContent = `막힘 ${report.counts.blocker} · 경고 ${report.counts.warning} · 참고 ${report.counts.info} (${report.ms}ms)`;
+      if (report.findings.length === 0) {
+        qaResults.replaceChildren(el("span", { class: "runtime-debug-label", text: "발견된 문제가 없습니다." }));
+        return;
+      }
+      const items = report.findings.slice(0, 20).map((finding) => {
+        const whereLabel = finding.where?.mapId
+          ? `${finding.where.mapName || finding.where.mapId}${finding.where.x !== undefined && finding.where.y !== undefined ? ` (${finding.where.x},${finding.where.y})` : ""}`
+          : finding.code;
+        return el("button", {
+          class: "runtime-debug-qa-item",
+          attrs: { type: "button", title: finding.where?.mapId ? "클릭해 해당 위치로 이동" : finding.code },
+          dataset: { sev: finding.severity },
+          children: [
+            el("span", { class: "runtime-debug-qa-badge", text: `[${finding.severity.toUpperCase()}] ${whereLabel}` }),
+            el("span", { text: finding.message }),
+          ],
+          on: {
+            click: () => {
+              const targetMapId = finding.where?.mapId;
+              if (!targetMapId) return;
+              const map = store.getCurrent().maps[targetMapId];
+              const x = finding.where?.x ?? Math.floor((map?.width ?? 2) / 2);
+              const y = finding.where?.y ?? Math.floor((map?.height ?? 2) / 2);
+              debug()?.teleport(targetMapId, x, y);
+              if (playBody) focusPlayCanvas(playBody);
+            },
+          },
+        });
+      });
+      qaResults.replaceChildren(...items);
+    }).catch((err) => {
+      qaSummary.textContent = `점검 오류: ${err instanceof Error ? err.message : String(err)}`;
+    });
+  };
+  const copyBugReportBtn = el("button", {
+    class: "runtime-debug-btn", text: "AI 버그 리포트 복사", attrs: { type: "button" },
+    dataset: { testid: "runtime-debug-copy-bug-report" },
+    on: {
+      click: () => {
+        const state = debug()?.readState();
+        const qa = getQaRuntimeState();
+        const missingFn = (window as Window & { __oprnMissingTextures?: () => { missing?: number } }).__oprnMissingTextures;
+        const missing = missingFn?.();
+        const recentLog = activeEventRunLog()?.query({ limit: 15 }).entries ?? [];
+        const onSwitches = Object.entries(state?.switches ?? {}).filter(([, v]) => v).map(([k]) => k);
+        const nonZeroVars = Object.entries(state?.variables ?? {}).filter(([, v]) => v !== 0).map(([k, v]) => `${k}=${v}`);
+        const lines = [
+          `## 테스트 실행 QA 리포트`,
+          `- 프로젝트: ${store.getCurrent().meta.title || "(제목 없음)"}`,
+          `- 위치: ${state ? `${state.currentMapId} (${state.x}, ${state.y})` : "알 수 없음"}`,
+          `- 부팅: ${qa.bootElapsedMs ?? "?"}ms (${qa.bootKind ?? "?"}) · 배속 ${qa.speedMultiplier}× · 누락 텍스처 ${missing?.missing ?? 0}`,
+          `- ON 스위치: ${onSwitches.length ? onSwitches.slice(0, 20).join(", ") : "없음"}`,
+          `- 0이 아닌 변수: ${nonZeroVars.length ? nonZeroVars.slice(0, 20).join(", ") : "없음"}`,
+          `- 최근 이벤트 로그 (${recentLog.length}건): ${JSON.stringify(recentLog.slice(-6))}`,
+        ];
+        void navigator.clipboard?.writeText(lines.join("\n"));
+        qaSummary.textContent = "AI 버그 리포트를 클립보드에 복사했습니다";
+      },
+    },
+  });
+  const autoQaSection = el("div", {
+    class: "runtime-debug-qa-sec",
+    dataset: { testid: "runtime-debug-autoqa" },
+    children: [
+      el("div", { class: "runtime-debug-qa-sec-head", children: [el("span", { text: "자동 QA 진단" }), qaSummary] }),
+      el("div", {
+        class: "runtime-debug-controls",
+        children: [
+          el("button", { class: "runtime-debug-btn", text: "빠른 정적 QA", attrs: { type: "button" }, dataset: { testid: "runtime-debug-autoqa-fast" }, on: { click: () => runQaAudit(false) } }),
+          el("button", { class: "runtime-debug-btn", text: "엔딩 자동플레이", attrs: { type: "button" }, dataset: { testid: "runtime-debug-autoqa-full" }, on: { click: () => runQaAudit(true) } }),
+          copyBugReportBtn,
+        ],
+      }),
+      qaResults,
+    ],
+  });
+
   // 한 줄 라이브 상태. summary 안에 두는 이유: 펼치면 제목 옆에 바로 보이고, 접혀도 DOM 에 남아
   // 라이브 루프가 dataset(기계 판독 경로)을 계속 갱신한다 — 화면에서만 숨긴다(CSS :not([open])).
   const liveLine = el("span", { class: "runtime-debug-live", dataset: { testid: "runtime-debug-live-state" } });
@@ -475,10 +613,12 @@ export function renderRuntimeDebugPanel(playBody?: HTMLElement): HTMLElement {
         dataset: { testid: "runtime-debug-toggle" },
         children: [
           // 글자 단추다 — 27x19 이모지 알약은 무엇인지 읽히지 않았다(HIG C-99).
-          el("span", { class: "runtime-debug-title", text: "디버그" }),
+          el("span", { class: "runtime-debug-title", text: "QA · 디버그" }),
           liveLine,
         ],
       }),
+      autoQaSection,
+      battleQaSection,
       labeled("스위치", switchFilterRow, switchRow),
       labeled("변수", varFilterRow, varRow),
       labeled("아이템", itemFilterRow, itemRow),

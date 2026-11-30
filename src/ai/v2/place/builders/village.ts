@@ -1,7 +1,7 @@
 // 조수 v2 마을 빌더 — PlaceSpec(village) → v1 author_beodeul_town 인자. 모델은 칸·좌표를 쓰지 않는다.
 // 명세의 낱말(size·theme·style·features·hints)만 도구 손잡이로 옮기고, 도구가 못 하는 것은 missingArt 로 정직하게 보고한다.
 import { doorTail, kitLabel } from "../doorHouse";
-import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { usesCodeTerrain } from "@/editor/tools/authorBeodeulTown";
 import { BEODEUL_VILLAGE_KINDS, VILLAGE_KIND_EXAMPLES, nearestVillageKind, villageKindById, villageKindExamples, villageKindMenu } from "@/editor/tools/beodeulVillageKinds";
 import { FEATURE_WORD_STRENGTH, askedBuildingKits, askedBuildingLabel, askedBuildingMenu, nearestBuildingKits } from "@/editor/tools/beodeulAskedBuildings";
@@ -295,9 +295,7 @@ export function villageMapSize(spec: PlaceSpec, args: Record<string, unknown>, p
 function targetMapId(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0]) return previous.result.mapIds[0];
   if (spec.mapId) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && cur.tilesetId === BEODEUL_TILESET && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec, (cur) => cur.tilesetId === BEODEUL_TILESET);
 }
 
 const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);

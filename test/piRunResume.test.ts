@@ -3,6 +3,7 @@ import { freshBlankProject as createBlankProject } from "./support/blankProject"
 import { appliedByInterruptedRun, appliedCallKey, inFlightMarkerText, noteTeamProgress, PI_RUN_IN_FLIGHT, readResumeMemory, RESUME_MAX_APPLIED, resumeTaskText, withAppliedCall, type PiRunJournal, type TeamProgress } from "@/ai/piAgent/runResume";
 import { interruptedPiRun } from "@/editor/panels/aiPiRunInterrupted";
 import { CONTINUE_WORDS } from "@/ai/v2/request/readers";
+import { declared } from "./support/declare";
 import { createV2Turn } from "@/ai/v2/turn/turn";
 import type { PiAssistantV2Env } from "@/ai/v2/shared/env";
 import type { Project } from "@/project/types";
@@ -63,9 +64,11 @@ describe("Pi 실행 이어 하기 기록(runResume)", () => {
     expect(decideResumeProvider(claude, codex, [{ providerId: claude, connected: true, limitedUntil: 100 }], 150)).toEqual({ kind: "switch", providerId: claude });
   });
 
-  it("이어 하기 요청 글은 v2 의 «계속» 판정을 켠다(할 일 목록을 되살리는 길)", () => {
-    expect(CONTINUE_WORDS.test(resumeTaskText(journal, 3))).toBe(true);
-    expect(CONTINUE_WORDS.test(resumeTaskText(journal, 0))).toBe(true);
+  // 2026-11-30 §10 1번: «계속» 은 낱말로 알아보지 않는다 — 이어 하기 글을 받은 모델이 scope continue 를 선언하면 할 일 목록이 되살아난다.
+  it("이어 하기 요청 글은 모델이 scope continue 를 선언할 때 v2 의 «계속» 판정을 켠다(할 일 목록을 되살리는 길)", () => {
+    expect(CONTINUE_WORDS.test(resumeTaskText(journal, 3))).toBe(false);
+    expect(CONTINUE_WORDS.test(declared(resumeTaskText(journal, 3), { scope: "continue" }))).toBe(true);
+    expect(CONTINUE_WORDS.test(declared(resumeTaskText(journal, 0), { scope: "continue" }))).toBe(true);
   });
 
   it("팀 실행: 담당이 ok 로 끝난 맵만 끝난 배정으로 세고, 표지에 실어 되읽으며, 이어 하기 글에 그 맵을 적는다", () => {
@@ -81,7 +84,7 @@ describe("Pi 실행 이어 하기 기록(runResume)", () => {
     expect(interruptedPiRun([{ kind: "user", text: "r" }, { kind: "status", text: inFlightMarkerText(team) }])?.journal?.doneMaps).toEqual(["map_town"]);
     const text = resumeTaskText(team, 0, ["마을(map_town)"]);
     expect(text).toContain("마을(map_town)");
-    expect(CONTINUE_WORDS.test(text)).toBe(true);
+    expect(CONTINUE_WORDS.test(declared(text, { scope: "continue" }))).toBe(true);
   });
 
   it("v2 턴: 체크포인트마다 적용 호출 키를 프로젝트에 싣고, 이어 하기 실행은 그 호출을 한 번만 건너뛴다", () => {

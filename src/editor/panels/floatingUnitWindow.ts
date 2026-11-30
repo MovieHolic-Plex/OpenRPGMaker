@@ -402,10 +402,26 @@ export function mountFloatingUnitWindow(
     );
   }
 
+  function syncSelectionInPlace(): void {
+    if (!open) return;
+    const { project, mapId, map } = currentContext();
+    const selectedId = editorState.get().selectedEventId;
+    for (const row of listBody.querySelectorAll<HTMLElement>('[data-testid^="floating-unit-row-"]')) {
+      const id = row.dataset.testid?.slice("floating-unit-row-".length) ?? "";
+      row.classList.toggle("is-active", Boolean(selectedId) && id === selectedId);
+    }
+    renderQuickCard(project, mapId, map, selectedId);
+  }
+
+  let lastListLayoutKey = "";
+
   function renderList(): void {
     if (!open) return;
     const { project, mapId, map } = currentContext();
     const state = editorState.get();
+    const layoutKey = `${mapId ?? ""}|${activeFilter}|${searchQuery.trim().toLowerCase()}`;
+    const prevScrollTop = layoutKey === lastListLayoutKey ? listBody.scrollTop : 0;
+    lastListLayoutKey = layoutKey;
     clearChildren(listBody);
 
     if (!mapId || !map) {
@@ -533,6 +549,7 @@ export function mountFloatingUnitWindow(
 
     renderQuickCard(project, mapId, map, state.selectedEventId);
     statusText.textContent = `이벤트 ${map.events.length}개 · 클릭 빠른편집 · 더블클릭 상세`;
+    if (prevScrollTop > 0) listBody.scrollTop = prevScrollTop;
   }
 
   function applyPosition(): void {
@@ -611,6 +628,10 @@ export function mountFloatingUnitWindow(
     lastUnitEditorState = state;
     if (!open) return;
     if (state.currentMapId === prev.currentMapId && state.selectedEventId === prev.selectedEventId && state.layer === prev.layer) return;
+    if (state.currentMapId === prev.currentMapId && state.layer === prev.layer) {
+      syncSelectionInPlace();
+      return;
+    }
     renderList();
   });
   const unsubStore = store.subscribe((_project, change) => {

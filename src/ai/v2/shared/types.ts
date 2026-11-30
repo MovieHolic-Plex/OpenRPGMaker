@@ -87,6 +87,10 @@ export interface PlaceSpec {
   readonly program?: import("@/project/settlementProgram").SettlementProgram;
   /** 이미 있는 맵을 그 자리에서 다시 지을 때(고치기·「이 방을」). 생략하면 빌더가 정한다(빈 시작 맵이면 그 맵). */
   readonly mapId?: string;
+  /** 어느 맵에 짓나(place/placeTarget.ts): current = 지금 보는 빈 맵을 크기에 맞춰 그 위에, new = 새 맵. 안 적으면 지금 맵이 빈 맵이면 current, 아니면 new. */
+  readonly target?: "current" | "new";
+  /** 맵 크기(칸). 크기를 스스로 정하는 빌더(마을·거리·지형)가 쓴다 — 실내·던전 등은 배치가 크기를 정하고 쓰지 않았다고 알린다. */
+  readonly mapSize?: { readonly w: number; readonly h: number };
   /** 카드가 알려 준 빌더 손잡이(물·지붕·형태 등). 모르는 키는 빌더가 무시하고 경고한다. 씨앗(seed)은 모델이 쓰지 않는다 — make_place 가 버리고 요청·게임 열쇠로 정한다. */
   readonly hints?: Readonly<Record<string, string | number | boolean>>;
   /** (던전·동굴) 조수가 설계한 층 — 방(역할·크기·모양·자리·물·특징)·잇는 길·입구 쪽. 형식 src/editor/dungeonKit/designLayout.ts DungeonDesign. 함수는 조화·검사만. */

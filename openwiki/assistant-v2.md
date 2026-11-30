@@ -70,38 +70,32 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 - `stamp_object` 는 찍기 전후에 기물 둘레의 접근 경로를 타일 통행 규칙으로 비교한다. 작은 바닥 구역이 더 넓은 바닥과 끊어지면 찍기는 성공하고, 결과에 고립된 칸 좌표가 실린다. r8 에서는 여관 짐과 묘지 관으로 이 문제가 생겼다.
 - `make_place` 의 포구 지형 미리보기와 완성 결과에는 하구 제한이 실린다. 해안 빌더는 바닷가와 만을 그리고, 바다로 흘러드는 강이나 완성된 마을의 해안 재시공은 지원하지 않는다.
 
-## 요청 의도 — 요청을 한 번만 가른다 (2026-11-11, 리팩토링 B1)
+## 요청 의도 — 모델이 선언하고, 낱말로 가르지 않는다 (2026-11-30, 하네스 걷기 §10 1번)
 
-구조 재점검(2026-11-11) 4절: 요청을 낱말 목록 201개로 가르고, 「게임 하나 만들기냐」를 13파일 34곳이 따로 물어 서로 어긋났다.
-이제 요청 한 줄은 `src/ai/v2/request/intent.ts` 가 **한 번** 분류해 기록 하나로 남기고, 다른 곳은 그 기록만 읽는다.
+2026-11-11(리팩토링 B1)부터 요청 한 줄은 `src/ai/v2/request/intent.ts` 가 **한 번** 분류해 기록 하나로 남기고, 다른 곳은 그 기록만 읽는다.
+2026-11-30 사용자 결정으로 그 분류를 요청 낱말 표(201개 넘는 정규식)로 내리지 않는다 — **모델이 첫 호출 `declare_turn` 으로 선언**하고, 의도는 그 선언과 프로젝트 상태만 읽는다.
+낱말 판정으로 돌아가는 길(fallback)은 없다. 선언이 없으면 고정된 결정적 기본이다: `scope edit`, 나머지 false, 작은 공통 도구 + `load_tools`.
 
 | 무엇 | 어디 |
 |---|---|
-| 글만 본 분류 `readRequest(task)` → `RequestText` | 범위 `scope`(question · audio · wholeGame · continue · place · edit) · 까닭 `why`(영어 한 줄) · `write` · `continuation` · `placeBuild` · `oneRoom` · `audio` · `combat` · `horror` · `puzzle` · `ending` · `art` · `tools`(도구 묶음) |
-| 프로젝트까지 본 분류 `classifyRequest(task, project)` → `RequestIntent` | 위 + `wholeGame`(이번 턴이 게임 하나를 짓는가) · `fresh` · `editOnly`. (요청 글, 프로젝트의 빈/청사진 상태)마다 한 번 계산해 기억한다 |
-| 옛 이름으로 읽기 `request/readers.ts` | `wantsWholeGame` `buildsWholeGame` `oneProjectGame` `editOnlyRequest` `leanPromptFor` `isWriteRequest` `CONTINUE_WORDS.test` `audioOnly` `musicOnly` `wantsGameTools` `v2ExtraToolNames` `asksForEncounters` … — 낱말을 다시 맞추지 않고 기록을 읽는다. 끝맺음 검사용 원문 정규식(`asks*`)은 2026-11-30 지웠다(아래 「할 일 고리」의 `asked`) |
-| 낱말·규칙 | `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` `toolGroups.ts` `text.ts`(이름 가리기·절 나누기·한 글자 낱말) |
-| 실행 기록 | `exposeV2Tools` 가 턴마다 `v2.request.intent` 상태 한 줄(「요청 분류: scope … — why」)을 낸다 |
+| 선언 `TurnDeclaration` | `request/declaration.ts` — `scope`(question · audio · wholeGame · continue · place · edit, 필수) · `oneRoom` · `manyMaps` · `audio`(music·sound·both) · `encounters` · `foes` · `boss` · `topics`(게임 카드 줄 주제, `GAME_TOPICS`) · `kits`(도구 묶음 id, `TOOL_KITS`) · `jobs`(people·logic·move·sell). 글마다 한 턴의 선언을 적어 두고(`declareTurn`) 턴 시작에 지운다(`clearTurnDeclaration`, `turn/context.ts`) |
+| 선언만 본 분류 `readRequest(task)` → `RequestText` | 범위·`write`(question 이 아니면)·`continuation`·`placeBuild`·`makeGame`·`oneRoom`·`audio`·`combat`·`puzzle`(codeLock·lockDoor·gates·hidePush 주제)·`ending`·`tools`(`declaredToolGroups`)·`topics`·`job`·`smallTools`. `why` 는 «declared by the model» 또는 «not declared — fixed default (edit)» |
+| 프로젝트까지 본 분류 `classifyRequest(task, project)` → `RequestIntent` | 위 + `wholeGame`(wholeGame 이거나, continue 가 청사진 있는 프로젝트를 잇는다) · `fresh` · `editOnly` |
+| 옛 이름으로 읽기 `request/readers.ts` | `wantsWholeGame` `buildsWholeGame` `leanPromptFor` `isWriteRequest` `audioOnly` `musicOnly` … — 모두 선언을 읽는다 |
+| 선언 도구 `declare_turn` | `turn/declare.ts`. 늘 처음부터 실리고 첫 호출로 강제된다(`beforeFirstPrompt`; 선택 영역 직행 턴은 기본으로 바로 시공). 받으면 ① 선언을 적고 ② 그 선언으로 처음 목록을 다시 재 빠진 도구를 `load_tools` 와 같은 길로 싣고 ③ 선언으로 새로 든 지식 카드(`knowledgeCards` 전후 차이)를 결과로 돌려주고(하네스 걷기 3.5) ④ continue 면 앞 실행의 열린 할 일을 되살리고 ⑤ 게임 하나면 할 일 고리(todo init)로 넘어가라고 이른다 |
+| 실행 기록 | 턴 시작 `v2.request.intent`(선언 전 — `undeclared`), 선언 뒤 `v2.request.declared`(선언·카드 수·되살림) |
 
-규칙(고칠 자리는 여기 한 곳):
+상태가 정하는 것(낱말이 아니다):
 
-1. **이름·제목·대사 속 낱말은 주제가 아니다.** 「게임 제목을 '별의 노래'로 바꿔 줘」의 「노래」, 「"보스를 조심해"라고 말하게」의 「보스」는 가리고(□) 본다(`text.maskNames`: 이름 낱말 뒤 따옴표 · 따옴표 뒤 「~(이)라고/로 바꿔」 · 따옴표 없는 「이름을 X로 바꿔」). 그 밖의 따옴표(「「여관」 하나 지어 줘」)는 그대로다.
-2. **게임 하나 = 게임이 만들 대상일 때.** 「추리 게임 만들어 줘」「게임을 도트 그래픽으로 만들어 줘」「… 게임으로」「엔딩까지 이어지게 해 줘」「(회상 스토리)」 컨셉 카드. 「게임 속 상점 NPC」「게임에 쓸 서재」「게임 타이틀 화면 만들어 줘」「엔딩까지 가는 길에 표지판」「처음부터 끝까지 맞춤법 검토」는 아니다. 첫 화면에서 장르 포스터를 골라 보낸 «사용자 의도: … / 선택한 시작 장르: …» 꼴도 게임 하나다(만들라는 동사가 없어도 — `scope.START_GENRE_POSTER`, 2026-11-24 qa1124-ai-gen: 이 꼴 5요청이 0/5 였다). 「…게임으로 만들어」와 같이 지은 것이 있는 프로젝트에서는 고치기다(`intoGame`). 첫 게임 다양성은 `scripts/qa/assistant-v2/firstGameVariety.mts` 로 잰다(요청 10종 × 프로젝트 열쇠 100, 모델 없음).
-3. **작은 요청은 게임 하나로 시작한 프로젝트에서도 작은 요청이다.** 청사진의 게임 하나 범위는 이어 하기만 물려받는다 — 「계속」「남은 거 마저 해 줘」「끝까지 만들어 줘」「다시 해 줘」처럼 이어 하라는 말뿐인 문장, 또는 「처음에 부탁한 대로」. 「이 대사 계속 나오게 해 줘」는 이어 하기가 아니다. 이어 하기 판정은 사용자 글만 본다(실행기가 붙이는 앞 요청 메모 안의 「계속」에 걸리지 않는다).
-4. **소리만 = 소리 일만.** 소리 낱말이 없는 절이 다른 일을 시키면(「음악 넣고 크레딧에 내 이름도 넣어 줘」) 소리만이 아니다.
-5. **한 글자 낱말은 낱말로만.** `text.kw`: 독·돈·적·칼·활·값·틈·잠·턴·썸·방·성·궁·집·층·섬·산·강. 「독서실」「썸네일」「방법」「성격」「건강을」「한 방에」는 걸리지 않는다. 붙여 쓰는 장소(다락방·마왕성·빵집·숲길)는 따로 든다.
-6. **판정은 사용자 글만 읽는다 (2026-11-23, assistant-prompt-review F1~F3).** 첫 화면 지시문(`buildWelcomeGenrePresetPrompt`·`buildWelcomeFreeTextPrompt`)은 사용자가 쓴 글·고른 장르 표지 줄·확정 기획만 경계선(`INTENT_NOTE_BOUNDARY`) 앞에 두고, 체크리스트·장르 요령·전투 화면 안내·대표 데모 박자표는 `withIntentNote` 로 뒤에 붙인다. `withoutIntentNote` 는 경계선 뒤와 /goal 캠페인 계약 머리를 모두 떼고, 기록(audit `kind:user`)·앞선 요청 메모·팀장 «사용자 지시» 줄에는 사용자 글만 싣는다(팀장은 뒤 지침을 «시스템이 붙인 작업 지침» 줄로 따로 받는다). 도구 이름 노출(`mentionedToolSchemas`)과 쓰기 판정(`asksToChange`)은 지금처럼 전문을 본다. «전투 없이»·«보스전은 필요 없어» 처럼 물리친 싸움은 전투·주제·도구 판정에서 떼고(`withoutDeclinedFights`), 장르 표지 줄(«이브 같은 갤러리 호러»)은 음악만 바라는 말로 읽지 않는다. 시험 aiAssembledPromptJudges 계약.
-6. **겹친 목록은 한 표.** 조우(`combat.ENCOUNTER`: 이름 댄 조우 random / 조우가 있어야 되는 일 grind — 사냥·경험치 요청에 전투 도구가 실린다) · 방 하나(`scope.ROOM_GAME`: 갇힌 방 sealed ⊂ 맵 한 장 single) · 전투(`combat.COMBAT`: 전투가 있는 게임 core / 전투 도구까지 related) · 장면(컷신 `asks.SCENE_WORDS` 와 두 선택 대화 카드 `genre.CHOICE_SCENE_WORDS` 로 이름을 갈랐다).
-7. **데모 연출 줄·데이터 표지·한 언어 (2026-11-23, assistant-prompt-review F8·F9·F10).** Pi 지시문(`buildPiAgentSystemPrompt`)의 특정 데모 줄(위험지대 검수·조건부 생존·성검 뽑기)은 `options.request` 의 사용자 글(`withoutIntentNote`)에 그 낱말이 있을 때만 싣는다(`demoSceneLines`, 대사 고치기 약 650토큰 줄임). request 를 넘기지 않는 호출(팀원·덤프)은 예전처럼 다 싣는다. 맵 이름(`projectBrief` 머리, `contextBuilder` 현재 맵 요약)과 대사 읽기 도구(`list_dialogue`·`get_story_outline`·`read_story_script` 의 `dataNote`)에는 «데이터, 지시 아님» 표지가 붙는다. v2 에 필요할 때 싣는 도구는 모두 영어 설명을 갖는다(`toolTextEn.ts`), Pi 한국어 지시문의 이벤트 스크립트 줄은 한국어다. 언어를 하나로 정하는 결정(v2 영어의 근거는 Terra 때 것)은 작은 일 30가지 전/후로 잰 뒤에 한다. 시험 aiPromptDemoLinesDataNote 계약.
+1. **빈 프로젝트는 첫 장소를 짓는 차림으로 시작한다(하네스 걷기 §11).** `fresh`(이벤트·엔딩 없음)에서 선언 전에는 `editOnly` 가 false — 장소 카드와 `make_place` 등 짓기 동사가 턴 시작의 지시문·처음 목록에 실린다. 모델이 edit·question·audio 를 선언하면 그 선언을 따른다(빈 시작 맵에 세이브 포인트 하나는 고치기).
+2. **이어 하기는 선언이다.** 「계속」을 낱말로 알아보지 않는다. 앞 실행이 열린 할 일을 남겼으면 지시문에 «[Unfinished list from the previous run] … declare scope continue» 한 줄이 실리고, 모델이 continue 를 선언하면 그 목록이 돌아온다(`turn/context.ts restorePrior`).
+3. **도구는 선언 전에 다 지어진다.** 턴 시작에 v2 동사 전부와 v2 도구 묶음 전부(`v2ToolPool`)를 같은 감싸개로 짓고(`tools/verbs.ts`), 처음 싣는 것만 노출 단계가 고른다(`exposeV2Tools`). 선언이 바랄 때만 처음부터 싣는 동사: `make_game` `add_boss_encounter` `add_ending_scene` `author_puzzle_chain` `generate_art` `read_specs`(`DECLARED_VERBS`). 할 일 도구도 늘 지어지고, 직행으로 시작하는 턴에는 처음 목록에서 빠졌다가 게임 하나 선언에 실린다.
+4. **쓰기 요청·직행 턴은 부를 때마다 읽는다** — `turn.writeRequest()`·`direct()` 가 선언 뒤 바뀐다(질문 선언이면 «아무것도 안 바뀜» 재촉이 없다).
+5. **검토자의 소리만 문구(6.11)** 는 선언의 `scope audio` 를 읽는다.
 
-증거(모델 없음):
+아직 남은 낱말 표(이 선언을 읽지 않고 요청 글을 본다 — 다음 PR 에서 지운다): `request/scope.ts` `audio.ts` `combat.ts` `place.ts` `genre.ts` `asks.ts` 의 단어 상수, `toolGroups.ts` 묶음의 `words`, `topics.ts TOPIC_WORDS`, `text.ts maskNames`,  요청 뼈대(`loop/requestSkeleton.ts`).
 
-- 말뭉치 aiV2RequestIntent 계약 — 실제 요청 120줄 × 기대 칸(범위·게임 하나·소리만·도구 묶음·조우·방 하나·이어 하기). 재점검에서 잘못 갈린 문장이 모두 들어 있다. 규칙을 고치면 여기에 줄을 더한다.
-- `scripts/qa/assistant-v2/wholeGameTable.mts`(스위트 12 프롬프트·방 과제 17개·후속 차례 90줄): 어긋남 0.
-- `golden.mts --diff`: 기준 126줄 가운데 65줄이 달라졌다(더한 요청 6개 × 3상태는 따로) — 잘못 갈리던 문장 9개의 지시문·도구가 바뀌었고(「별의 노래」 8도구 → 온 도구, 「엔딩까지 가는 길에 표지판」·「처음부터 끝까지 맞춤법」·「게임 속 상점 NPC」 게임 하나 → 고치기, 「독서실」 게임 카드 빠짐, 「사냥터 경험치」 전투 도구 실림, 「동굴로 가게 이어 줘」 실내 목록 빠짐, 「맵 이름 바꿔 줘」·소리만 요청은 가벼운 지시문), 게임 하나로 시작한 프로젝트의 작은 요청 30여 줄이 `wholeWithProject true→false` 로 바뀌었다. 「계속」「남은 거 마저 해 줘」와 측정용 후속 문장은 그대로 게임 하나다.
-
-아직 이 기록을 읽지 않는 자리: `tools/context.ts` 의 청사진 재촉 두 곳(`buildsWholeGame(project, task)` — `request/readers.ts`, 요청 글과 프로젝트 상태를 본다. 2026-11-30 코드 대조: 예전 이름 `wantsWholeGame`)과 v1 실행기(`scripts/lib/piAgentRuntime.ts`, v2 가 아닐 때만).
-판정 코드의 요청 읽기는 2026-11-11 B7 에서 `request/readers.ts` 로 옮겼다(아래 「이어 하기 턴의 판정」).
+증거(모델 없음): 시험 aiV2TurnDeclaration 계약 — 선언 없음 → edit 기본, 선언별 범위·도구 묶음·카드, 빈 프로젝트 → 장소 짓기, continue → 할 일 되살림.
 
 **판정의 낱말 표를 데이터로 (2026-11-30, 하네스 걷기 §10 4번 2부 — AUDIT 6.6–6.10).** 끝맺음·게임 검사가 요청·이름 글을 정규식으로 읽던 다섯 자리를 데이터 칸으로 바꿨다(낱말로 돌아가는 길은 없다).
 
@@ -971,6 +965,15 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   - `withEncountersOnlyWhenAsked` 덮어쓰기를 지우고 `withEncounterRateRequired`(`src/ai/v2/game.ts`)가 `set_encounter_table`·`make_hunting_ground` 의 `encounterRate` 를 필수 칸으로 내놓는다(0 = 끔).
   - 빈 시작 맵 치환 시 요청·제목의 장소 낱말 정규식(`PLACE_NOUN`) 고르기를 지우고 정해진 이름 「방」(겹치면 「방 2」…)으로 바꾼다.
 
+
+## 어느 맵에 어떤 크기로 짓나 — `spec.target` · `spec.mapSize` (2026-12-01, AUDIT §11)
+
+- 빈 프로젝트는 작은 자리표시 맵(`map_blank_start` 20×15)으로 열린다. 첫 장소는 그 맵을 키워 짓거나 새 맵에 짓고 빈 시작 맵을 치운다(`retireSeedStart`, 상태 규칙 그대로).
+- **한 규칙 (`src/ai/v2/place/placeTarget.ts`):** 빌더마다 따로 있던 «지금 맵이 빈 맵이면 그 맵» 고르기를 `blankCurrentMap` 하나로 모았다(village · dungeon · 칸 배치 · kr-modern · jp-city · 깎은 지형). joseon · wizarding · interior 는 `askedPlaceTarget` 으로 같은 칸을 읽는다.
+  - `spec.target`: `current`(지금 보는 빈 맵을 크기에 맞춰 그 위에) · `new`(새 맵). 안 적으면 상태 규칙 — 지금 맵이 빈 맵이면 current, 아니면 new(`defaultPlaceTarget`). `hints.newMap:true` 는 new 와 같다. 다시 짓기(이전 기록)·`spec.mapId` 가 먼저다.
+  - `spec.mapSize {w,h}`(10–200칸): make_place 공통 단계(`withPlaceTarget`)가 크기를 스스로 정하는 빌더(village · kr-modern · jp-city · sheer-terrain)에 `hints.width·height` 로 건넨다. 모델이 hints 에 직접 적은 크기가 먼저다. 실내·던전·조선·마법 학교·칩셋 풀 마을은 배치·판·구성기가 크기를 정해 쓰지 않고, 결과에 그렇다고 한 줄 알린다.
+  - 낱말로 고르지 않는다. 짓기 경로에 들어갈지는 §10-1 의 턴 선언(`declare_turn`) 몫이다.
+- 실측(모델 없음, 빈 프로젝트): fantasy 마을 기본 → 시작 맵을 42×42 로 키움 · `mapSize 60×46` → 60×46 · `target:"new"` → 새 맵 50×40, 빈 시작 맵 0 · kr-modern 거리 `mapSize 50×36` → 시작 맵 50×36 · 실내 `mapSize` → 배치 크기(16×11)와 알림 · 던전 `target:"new"` → 새 맵 39×57. 시험 `test/aiV2PlaceTarget.test.ts`.
 
 ## 마을·던전 빌더는 이름을 읽지 않는다 — `spec.theme` · `spec.features` id (2026-12-01, AUDIT §7 · §10-9)
 

@@ -8,7 +8,7 @@ import { resolveCurrentMapId } from "@/editor/mapSelection";
 import { ATMOSPHERE_PRESETS, normalizeAtmosphereEffects, type AtmosphereEffect } from "@/project/atmosphere";
 import { normalizeMapClimate } from "@/project/mapClimate";
 import { resolvePostFx, type ResolvedPostFx } from "@/project/postFx";
-import { store } from "@/project/store";
+import { isTileCellChange, store } from "@/project/store";
 import type { GameMap } from "@/project/types";
 import { el } from "@/util/dom";
 
@@ -672,7 +672,10 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
     : null;
   resizeObserver?.observe(canvasArea);
 
-  const unsubStore = store.subscribe(() => refreshNow());
+  const unsubStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    refreshNow();
+  });
   const unsubPreviewToggle = subscribeEditorMoodPreview(() => refreshNow());
   const onVisibility = (): void => {
     if (document.hidden) stopLoop();

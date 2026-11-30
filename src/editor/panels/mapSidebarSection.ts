@@ -5,7 +5,7 @@ import { markMapSeen, subscribeThreadSeen } from "@/editor/aiThreadSeen";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isTileCellChange, store } from "@/project/store";
-import { getMapFilterQuery, renderMapList } from "./mapList";
+import { getMapFilterQuery, renderMapList, setMapListLead } from "./mapList";
 
 /** Painting emits per pointer sample; the tree only needs the settled stroke (thumbnails). */
 const TILE_PAINT_SETTLE_MS = 500;
@@ -14,7 +14,7 @@ const TILE_PAINT_SETTLE_MS = 500;
  * 왼쪽 열의 「맵」 섹션 — 어느 맵을 고칠지 고르는 트리 하나. 이름 검색칸은 열 맨 위(`search`)가 갖는다.
  * 맵 속성은 행을 두 번 누르거나 행 메뉴의 「맵 설정」으로 연다(mapPropertiesDialog).
  */
-export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; dispose(): void } {
+export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; setLead(node: HTMLElement | null): void; dispose(): void } {
   let mapId = editorState.get().currentMapId;
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
   let pendingRefresh = false;
@@ -106,6 +106,8 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
   return {
     root,
     show: refresh,
+    // 트리 맨 위(머리 바로 아래)에 끼울 줄 — 왼쪽 열의 「게임 전체」(방향 C).
+    setLead: (node) => setMapListLead(list, node),
     dispose: () => {
       if (settleTimer !== null) clearTimeout(settleTimer);
       if (typeof document !== "undefined") document.removeEventListener("focusout", onFocusOut);
