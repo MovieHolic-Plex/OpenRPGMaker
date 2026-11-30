@@ -60,7 +60,6 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
     pendingBrief: undefined as string | undefined,
     freshNext: false,
     reinjections: 0,
-    skeletonShown: false,
     changedNow: undefined as ReturnType<typeof changedSince> | undefined,
     exposure: undefined as V2ToolExposure | undefined,
     /** 노출 전의 도구 전부 — 선언 뒤 싣기(turn/declare.ts)가 선언한 요청의 처음 목록을 다시 잰다. */
@@ -95,7 +94,7 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
   // 앞 실행의 할 일은 턴 시작에 되살리지 않는다 — «계속» 을 낱말로 알아보던 판정을 지웠다(하네스 걷기 §10 1번). 지시문이 열린 목록이 있다고 알리고,
   // 모델이 scope continue 를 선언하면 그때 되살린다(turn/declare.ts restorePrior).
   const restorePrior = (): boolean => {
-    if (store.initialized || !store.restore(priorTodo, carryOver(request.task, request.project as Project, store.baseline ?? { maps: new Map(), events: new Map(), items: new Map(), troops: new Map() }))) return false;
+    if (store.initialized || !store.restore(priorTodo, carryOver(store.baseline ?? { maps: new Map(), events: new Map(), items: new Map(), troops: new Map() }))) return false;
     const c = store.counts();
     options.onEvent?.({ type: "execution_status", name: "v2.todo.restore", ok: true, at: Date.now(), summary: `앞 실행의 할 일을 이어 받음 — ${c.open}개 열림 · ${c.blocked}개는 막힌 채(다시 다투지 않음)`, data: { list: store.view() } });
     return true;

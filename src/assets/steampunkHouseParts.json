@@ -1,0 +1,1213 @@
+{
+  "version": 1,
+  "tilesetId": "steampunk_city",
+  "walls": {
+    "victorian-brick": [
+      [
+        2550,
+        2551,
+        2552,
+        2553
+      ],
+      [
+        2554,
+        2555,
+        2556,
+        2557
+      ],
+      [
+        2558,
+        2559,
+        2560,
+        2561
+      ]
+    ],
+    "brass-iron": [
+      [
+        2562,
+        2563,
+        2564,
+        2565
+      ],
+      [
+        2566,
+        2567,
+        2568,
+        2569
+      ],
+      [
+        2570,
+        2571,
+        2572,
+        2573
+      ]
+    ],
+    "soot-ashlar": [
+      [
+        2574,
+        2575,
+        2576,
+        2577
+      ],
+      [
+        2578,
+        2579,
+        2580,
+        2581
+      ],
+      [
+        2582,
+        2583,
+        2584,
+        2585
+      ]
+    ],
+    "timber-industrial": [
+      [
+        2586,
+        2587,
+        2588,
+        2589
+      ],
+      [
+        2590,
+        2591,
+        2592,
+        2593
+      ],
+      [
+        2594,
+        2595,
+        2596,
+        2597
+      ]
+    ],
+    "copper-arcade": [
+      [
+        2598,
+        2599,
+        2600,
+        2601
+      ],
+      [
+        2602,
+        2603,
+        2604,
+        2605
+      ]
+    ]
+  },
+  "jetty": [
+    2606,
+    2607,
+    2608
+  ],
+  "parapet": [
+    2609,
+    2610,
+    2611
+  ],
+  "roofs": {
+    "soot-slate": [
+      [
+        2612,
+        2613,
+        2614,
+        2615,
+        2616,
+        2617
+      ],
+      [
+        2618,
+        2619,
+        2620,
+        2621,
+        2622,
+        2623
+      ],
+      [
+        2624,
+        2625,
+        2626,
+        2627,
+        2628,
+        2629
+      ]
+    ],
+    "verdigris-copper": [
+      [
+        2630,
+        2631,
+        2632,
+        2633,
+        2634,
+        2635
+      ],
+      [
+        2636,
+        2637,
+        2638,
+        2639,
+        2640,
+        2641
+      ],
+      [
+        2642,
+        2643,
+        2644,
+        2645,
+        2646,
+        2647
+      ]
+    ],
+    "rusted-iron": [
+      [
+        2648,
+        2649,
+        2650,
+        2651,
+        2652,
+        2653
+      ],
+      [
+        2654,
+        2655,
+        2656,
+        2657,
+        2658,
+        2659
+      ],
+      [
+        2660,
+        2661,
+        2662,
+        2663,
+        2664,
+        2665
+      ]
+    ],
+    "mansard-lead": [
+      [
+        2666,
+        2667,
+        2668,
+        2669,
+        2670,
+        2671
+      ],
+      [
+        2672,
+        2673,
+        2674,
+        2675,
+        2676,
+        2677
+      ],
+      [
+        2678,
+        2679,
+        2680,
+        2681,
+        2682,
+        2683
+      ]
+    ],
+    "crimson-tile": [
+      [
+        2684,
+        2685,
+        2686,
+        2687,
+        2688,
+        2689
+      ],
+      [
+        2690,
+        2691,
+        2692,
+        2693,
+        2694,
+        2695
+      ],
+      [
+        2696,
+        2697,
+        2698,
+        2699,
+        2700,
+        2701
+      ]
+    ],
+    "sawtooth-glass": [
+      [
+        2702,
+        2703,
+        2704,
+        2705,
+        2706,
+        2707
+      ],
+      [
+        2708,
+        2709,
+        2710,
+        2711,
+        2712,
+        2713
+      ],
+      [
+        2714,
+        2715,
+        2716,
+        2717,
+        2718,
+        2719
+      ]
+    ],
+    "copper-vault": [
+      [
+        2720,
+        2721,
+        2722
+      ],
+      [
+        2723,
+        2724,
+        2725
+      ],
+      [
+        2726,
+        2727,
+        2728
+      ]
+    ]
+  },
+  "stamps": {
+    "win-factory-arch": [
+      [
+        2729
+      ],
+      [
+        2730
+      ]
+    ],
+    "win-victorian-sash": [
+      [
+        2731
+      ],
+      [
+        2732
+      ]
+    ],
+    "win-brass-clock": [
+      [
+        2733,
+        2734
+      ],
+      [
+        2735,
+        2736
+      ]
+    ],
+    "win-brass-porthole": [
+      [
+        2737
+      ]
+    ],
+    "bay-clockmaker": [
+      [
+        2738,
+        2739
+      ],
+      [
+        2740,
+        2741
+      ]
+    ],
+    "bay-automaton": [
+      [
+        2742,
+        2743
+      ],
+      [
+        2744,
+        2745
+      ]
+    ],
+    "bay-apothecary": [
+      [
+        2746,
+        2747
+      ],
+      [
+        2748,
+        2749
+      ]
+    ],
+    "bay-bakery": [
+      [
+        2750,
+        2751
+      ],
+      [
+        2752,
+        2753
+      ]
+    ],
+    "door-iron-double": [
+      [
+        2754,
+        2755
+      ],
+      [
+        2756,
+        2757
+      ]
+    ],
+    "door-victorian-pub": [
+      [
+        2758,
+        2759
+      ],
+      [
+        2760,
+        2761
+      ]
+    ],
+    "door-shop-brass": [
+      [
+        2762
+      ],
+      [
+        2763
+      ]
+    ],
+    "door-arcade-glass": [
+      [
+        2764,
+        2765
+      ],
+      [
+        2766,
+        2767
+      ]
+    ],
+    "roof-dormer": [
+      [
+        2768
+      ],
+      [
+        2769
+      ]
+    ],
+    "roof-smokestack-brick": [
+      [
+        2770
+      ],
+      [
+        2771
+      ]
+    ],
+    "roof-exhaust-brass": [
+      [
+        2772
+      ],
+      [
+        2773
+      ]
+    ],
+    "wall-steam-pipe": [
+      [
+        2774
+      ],
+      [
+        2775
+      ]
+    ],
+    "turret-belfry-copper": [
+      [
+        2776,
+        2777,
+        2778
+      ],
+      [
+        2779,
+        2780,
+        2781
+      ],
+      [
+        2782,
+        2783,
+        2784
+      ],
+      [
+        2785,
+        2786,
+        2787
+      ]
+    ],
+    "sign-gear-hanging": [
+      [
+        2788
+      ]
+    ]
+  },
+  "houses": [
+    {
+      "id": "sp-v2-house-01",
+      "name": "진홍 기와 산업반목조 협소 태엽 수리점",
+      "shape": "gable",
+      "width": 4,
+      "height": 5,
+      "wall": "timber-industrial",
+      "roof": "crimson-tile",
+      "doorDx": 1,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "태엽공방",
+        "박공",
+        "소형"
+      ]
+    },
+    {
+      "id": "sp-v2-house-02",
+      "name": "청록 동판 빅토리안 적벽돌 시계장인 공방",
+      "shape": "gable",
+      "width": 5,
+      "height": 7,
+      "wall": "victorian-brick",
+      "roof": "verdigris-copper",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "시계공방",
+        "청록동판",
+        "박공"
+      ]
+    },
+    {
+      "id": "sp-v2-house-03",
+      "name": "녹슨 철판 보일러철골 오토마톤 제작소",
+      "shape": "gable",
+      "width": 5,
+      "height": 7,
+      "wall": "brass-iron",
+      "roof": "rusted-iron",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "오토마톤",
+        "철골",
+        "박공"
+      ]
+    },
+    {
+      "id": "sp-v2-house-04",
+      "name": "망사르드 납슬레이트 테슬라 연금 약국",
+      "shape": "gable",
+      "width": 5,
+      "height": 7,
+      "wall": "soot-ashlar",
+      "roof": "mansard-lead",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "연금약국",
+        "테슬라",
+        "박공"
+      ]
+    },
+    {
+      "id": "sp-v2-house-05",
+      "name": "진홍 기와 산업반목조 스팀 커피·파이 베이커리",
+      "shape": "rect",
+      "width": 5,
+      "height": 5,
+      "wall": "timber-industrial",
+      "roof": "crimson-tile",
+      "doorDx": 1,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "베이커리",
+        "커피하우스"
+      ]
+    },
+    {
+      "id": "sp-v2-house-06",
+      "name": "황동 거더 돌출보 2층 증기 세탁·프레스소",
+      "shape": "rect",
+      "width": 6,
+      "height": 7,
+      "wall": "victorian-brick",
+      "roof": "soot-slate",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "증기세탁소",
+        "황동거더"
+      ]
+    },
+    {
+      "id": "sp-v2-house-07",
+      "name": "빅토리안 마호가니 쌍문 코그앤피스톤 주점",
+      "shape": "gable",
+      "width": 7,
+      "height": 7,
+      "wall": "victorian-brick",
+      "roof": "mansard-lead",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "주점",
+        "펍",
+        "빅토리안",
+        "박공"
+      ]
+    },
+    {
+      "id": "sp-v2-house-08",
+      "name": "천문 황동 시계판 런던 표준시 관측소",
+      "shape": "gable",
+      "width": 5,
+      "height": 7,
+      "wall": "soot-ashlar",
+      "roof": "verdigris-copper",
+      "doorDx": 2,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "관측소",
+        "황동시계",
+        "청록동판",
+        "박공"
+      ]
+    },
+    {
+      "id": "sp-v2-house-09",
+      "name": "톱니 채광창 보일러철골 정밀 밸브 기공소",
+      "shape": "rect",
+      "width": 6,
+      "height": 7,
+      "wall": "brass-iron",
+      "roof": "sawtooth-glass",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "기공소",
+        "채광창",
+        "철골"
+      ]
+    },
+    {
+      "id": "sp-v2-house-10",
+      "name": "쌍쇼윈도 7칸 청록박공 왕립 태엽·기계 백화점",
+      "shape": "gable",
+      "width": 7,
+      "height": 8,
+      "wall": "victorian-brick",
+      "roof": "verdigris-copper",
+      "doorDx": 3,
+      "doorDy": 7,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "상점",
+        "백화점",
+        "쌍쇼윈도",
+        "박공"
+      ]
+    },
+    {
+      "id": "sp-v2-house-11",
+      "name": "2연동 블룸즈버리 적벽돌 방화벽 연립주택",
+      "shape": "rowhouse_2",
+      "width": 8,
+      "height": 6,
+      "wall": "victorian-brick",
+      "roof": "soot-slate",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "연립주택",
+        "로우하우스",
+        "벽돌",
+        "2연동"
+      ]
+    },
+    {
+      "id": "sp-v2-house-12",
+      "name": "2연동 하이스트리트 시계점·베이커리 연립상가",
+      "shape": "rowhouse_2",
+      "width": 10,
+      "height": 6,
+      "wall": "soot-ashlar",
+      "roof": "verdigris-copper",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "연립상가",
+        "테라스",
+        "시계점",
+        "베이커리"
+      ]
+    },
+    {
+      "id": "sp-v2-house-13",
+      "name": "2연동 황동거더 오토마톤·연금약국 공방 테라스",
+      "shape": "rowhouse_2",
+      "width": 10,
+      "height": 7,
+      "wall": "timber-industrial",
+      "roof": "crimson-tile",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "연립공방",
+        "테라스",
+        "오토마톤",
+        "연금술"
+      ]
+    },
+    {
+      "id": "sp-v2-house-14",
+      "name": "2연동 켄싱턴 망사르드 도머 석회암 타운하우스",
+      "shape": "rowhouse_2",
+      "width": 8,
+      "height": 7,
+      "wall": "soot-ashlar",
+      "roof": "mansard-lead",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "타운하우스",
+        "망사르드",
+        "석회암",
+        "2연동"
+      ]
+    },
+    {
+      "id": "sp-v2-house-15",
+      "name": "3연동 화이트채플 적벽돌·석회암 장인 연립주택",
+      "shape": "rowhouse_3",
+      "width": 12,
+      "height": 6,
+      "wall": "victorian-brick",
+      "roof": "soot-slate",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "연립주택",
+        "3연동",
+        "화이트채플",
+        "테라스"
+      ]
+    },
+    {
+      "id": "sp-v2-house-16",
+      "name": "3연동 코그휠 앨리 삼색 박공 기공사 아케이드",
+      "shape": "rowhouse_3",
+      "width": 12,
+      "height": 6,
+      "wall": "timber-industrial",
+      "roof": "crimson-tile",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "연립상가",
+        "3연동",
+        "아케이드",
+        "기공사"
+      ]
+    },
+    {
+      "id": "sp-v2-house-17",
+      "name": "3연동 벨그레이비아 망사르드 황동거더 귀족 테라스",
+      "shape": "rowhouse_3",
+      "width": 12,
+      "height": 7,
+      "wall": "soot-ashlar",
+      "roof": "mansard-lead",
+      "doorDx": 5,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "연립주택",
+        "3연동",
+        "벨그레이비아",
+        "망사르드"
+      ]
+    },
+    {
+      "id": "sp-v2-house-18",
+      "name": "2연동 증기 인쇄소·빅토리안 펍 복합 상가",
+      "shape": "rowhouse_2",
+      "width": 10,
+      "height": 7,
+      "wall": "victorian-brick",
+      "roof": "sawtooth-glass",
+      "doorDx": 1,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "연립상가",
+        "펍",
+        "인쇄소",
+        "2연동"
+      ]
+    },
+    {
+      "id": "sp-v2-house-19",
+      "name": "L자형 톱니채광창 적벽돌 증기 방직 공장",
+      "shape": "L_left",
+      "width": 9,
+      "height": 8,
+      "wall": "victorian-brick",
+      "roof": "sawtooth-glass",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "L자형",
+        "공장",
+        "채광창",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-20",
+      "name": "ㄴ자형 녹슨철판 보일러철골 피스톤 주조소",
+      "shape": "L_right",
+      "width": 9,
+      "height": 8,
+      "wall": "brass-iron",
+      "roof": "rusted-iron",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "ㄴ자형",
+        "주조소",
+        "보일러",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-21",
+      "name": "L자형 진홍 골이음 황금기어 비행선 승무원 여관",
+      "shape": "L_left",
+      "width": 9,
+      "height": 8,
+      "wall": "timber-industrial",
+      "roof": "crimson-tile",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "L자형",
+        "여관",
+        "주점",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-22",
+      "name": "ㄴ자형 망사르드 왕립 특허·전신국 청사",
+      "shape": "L_right",
+      "width": 9,
+      "height": 8,
+      "wall": "soot-ashlar",
+      "roof": "mansard-lead",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "ㄴ자형",
+        "전신국",
+        "청사",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-23",
+      "name": "T자형 10칸 청록동판 왕립 발명가 길드 회관",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "soot-ashlar",
+      "roof": "verdigris-copper",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "T자형",
+        "길드회관",
+        "청록동판",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-24",
+      "name": "T자형 10칸 채광창 증기 기관차 조립창",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "victorian-brick",
+      "roof": "sawtooth-glass",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "T자형",
+        "기관차창",
+        "채광창",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-25",
+      "name": "T자형 10칸 망사르드 그랜드 터미널 철도 호텔",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "victorian-brick",
+      "roof": "mansard-lead",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "T자형",
+        "철도호텔",
+        "망사르드",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-26",
+      "name": "ㄷ자형 10칸 중정 보일러철골 제련·주물 공장",
+      "shape": "U_court",
+      "width": 10,
+      "height": 8,
+      "wall": "brass-iron",
+      "roof": "rusted-iron",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "ㄷ자형",
+        "제련소",
+        "중정",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-27",
+      "name": "ㄷ자형 10칸 청록동판 제국 증기 상품 거래소",
+      "shape": "U_court",
+      "width": 10,
+      "height": 8,
+      "wall": "soot-ashlar",
+      "roof": "verdigris-copper",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "ㄷ자형",
+        "거래소",
+        "청록동판",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-28",
+      "name": "ㄷ자형 12칸 대안뜰 왕립 공학 폴리테크닉 본관",
+      "shape": "U_court",
+      "width": 12,
+      "height": 8,
+      "wall": "victorian-brick",
+      "roof": "soot-slate",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "ㄷ자형",
+        "공학아카데미",
+        "본관",
+        "대형"
+      ]
+    },
+    {
+      "id": "sp-v2-house-29",
+      "name": "ㄴ자형 청록동판 에테르 증류·전해 연구원",
+      "shape": "L_right",
+      "width": 9,
+      "height": 8,
+      "wall": "victorian-brick",
+      "roof": "verdigris-copper",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "모듈집",
+        "ㄴ자형",
+        "연구원",
+        "테슬라",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-30",
+      "name": "ㄷ자형 10칸 진홍지붕 브래스그리핀 역참 여관",
+      "shape": "U_court",
+      "width": 10,
+      "height": 8,
+      "wall": "timber-industrial",
+      "roof": "crimson-tile",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "ㄷ자형",
+        "여관",
+        "중정",
+        "다중날개"
+      ]
+    },
+    {
+      "id": "sp-v2-house-31",
+      "name": "우측 사각 시계탑 파빌리온 중앙 전신·시보국",
+      "shape": "rect",
+      "width": 9,
+      "height": 7,
+      "wall": "soot-ashlar",
+      "roof": "verdigris-copper",
+      "doorDx": 2,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "시계탑",
+        "파빌리온",
+        "전신국",
+        "청록동판"
+      ]
+    },
+    {
+      "id": "sp-v2-house-32",
+      "name": "좌측 사각 시계탑 적벽돌 증기 중앙역사",
+      "shape": "gable",
+      "width": 9,
+      "height": 7,
+      "wall": "victorian-brick",
+      "roof": "soot-slate",
+      "doorDx": 5,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "시계탑",
+        "중앙역",
+        "기차역",
+        "벽돌"
+      ]
+    },
+    {
+      "id": "sp-v2-house-33",
+      "name": "쌍첨탑 종루 파빌리온 제국 기관사 의사당",
+      "shape": "gable",
+      "width": 10,
+      "height": 7,
+      "wall": "soot-ashlar",
+      "roof": "mansard-lead",
+      "doorDx": 4,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "쌍시계탑",
+        "의사당",
+        "대형",
+        "망사르드"
+      ]
+    },
+    {
+      "id": "sp-v2-house-34",
+      "name": "우측 시계탑 황동거더 장갑함 기관 본부",
+      "shape": "gable",
+      "width": 9,
+      "height": 8,
+      "wall": "brass-iron",
+      "roof": "rusted-iron",
+      "doorDx": 2,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "시계탑",
+        "보일러철골",
+        "황동거더",
+        "본부"
+      ]
+    },
+    {
+      "id": "sp-v2-house-35",
+      "name": "평옥상 주철난간 고압 보일러 기관 요새",
+      "shape": "parapet_keep",
+      "width": 6,
+      "height": 6,
+      "wall": "brass-iron",
+      "roof": "rusted-iron",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "평옥상",
+        "철제난간",
+        "보일러요새"
+      ]
+    },
+    {
+      "id": "sp-v2-house-36",
+      "name": "평옥상 주철난간 시립 증기 펌프·발전소",
+      "shape": "parapet_keep",
+      "width": 8,
+      "height": 6,
+      "wall": "victorian-brick",
+      "roof": "soot-slate",
+      "doorDx": 3,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "평옥상",
+        "발전소",
+        "펌프장",
+        "철제난간"
+      ]
+    },
+    {
+      "id": "sp-v2-house-37",
+      "name": "소형 6칸 수정궁 동제 아치 유리 박람관",
+      "shape": "conservatory",
+      "width": 6,
+      "height": 5,
+      "wall": "copper-arcade",
+      "roof": "copper-vault",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "유리온실",
+        "박람관",
+        "수정궁",
+        "동제아치"
+      ]
+    },
+    {
+      "id": "sp-v2-house-38",
+      "name": "장형 8칸 수정궁 만국 증기기관 전람관",
+      "shape": "conservatory",
+      "width": 8,
+      "height": 5,
+      "wall": "copper-arcade",
+      "roof": "copper-vault",
+      "doorDx": 3,
+      "doorDy": 4,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "유리온실",
+        "만국박람회",
+        "수정궁",
+        "장형"
+      ]
+    },
+    {
+      "id": "sp-v2-house-39",
+      "name": "T자형 10칸 중앙 볼트 제국 수정궁 대온실",
+      "shape": "conservatory_T",
+      "width": 10,
+      "height": 7,
+      "wall": "copper-arcade",
+      "roof": "copper-vault",
+      "doorDx": 4,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "유리온실",
+        "T자형",
+        "수정궁",
+        "대형"
+      ]
+    },
+    {
+      "id": "sp-v2-house-40",
+      "name": "좌측 시계탑 황동거더 런던 시장 길드 관저",
+      "shape": "gable",
+      "width": 9,
+      "height": 8,
+      "wall": "soot-ashlar",
+      "roof": "verdigris-copper",
+      "doorDx": 5,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "모듈집",
+        "시계탑",
+        "관저",
+        "황동거더",
+        "청록동판"
+      ]
+    }
+  ]
+}

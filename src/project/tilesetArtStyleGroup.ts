@@ -55,6 +55,7 @@ const BEODEUL_FAMILIES_SET = new Set<string>([
   "oprn-murim",
   "oprn-sky",
   "oprn-steampunk",
+  "oprn-cyberpunk",
   "oprn-campus",
   "oprn-scifi",
   "oprn-gothic",
@@ -135,7 +136,7 @@ export function sharedThemeGroupForTilesetId(tilesetId: string): SharedThemeGrou
   ) {
     return "fantasy";
   }
-  if (tilesetId === "sf_station" || tilesetId === "steampunk_city") return "scifi";
+  if (tilesetId === "sf_station" || tilesetId === "steampunk_city" || tilesetId === "cyberpunk_city") return "scifi";
   if (tilesetId.startsWith("emerald_monster_")) return "monster-emerald";
   if (
     tilesetId === "monster_rooms" ||

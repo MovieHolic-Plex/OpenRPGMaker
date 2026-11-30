@@ -95,13 +95,15 @@ function observeGroundChanges(): void {
   if (observing) return;
   observing = true;
   reliefStore.subscribe?.((project, change) => {
-  if (change.scope !== "map") { grounds.clear(); return; }
+  if (change.projectSwitch) { grounds.clear(); return; }
+  if (change.scope !== "map") return;
   const entry = grounds.get(change.mapId);
   if (!entry) return;
   const map = project.maps[change.mapId];
-  if (!map || map.width !== entry.map.width || map.height !== entry.map.height || map.tilesetId !== entry.map.tilesetId || (!change.relief && !change.cells?.length)) {
+  if (!map || map.width !== entry.map.width || map.height !== entry.map.height || map.tilesetId !== entry.map.tilesetId) {
     grounds.delete(change.mapId); return;
   }
+  if (!change.relief && !change.cells?.length) return;
   entry.map = map;
   const indices = new Set<number>();
   for (const c of change.cells ?? []) if (c.layer === "lower" && c.x >= 0 && c.y >= 0 && c.x < map.width && c.y < map.height) indices.add(c.y * map.width + c.x);
@@ -121,7 +123,30 @@ function observeGroundChanges(): void {
 export function createReliefGroundSurface(map: GameMap, tileset: TilesetDef, atlas: GroundRaster): ReliefGroundSurface {
   observeGroundChanges();
   const old = grounds.get(map.id);
-  if (old && old.map === map && old.tileset === tileset && old.atlas === atlas) return old.surface;
+  if (old && old.tileset === tileset && old.atlas === atlas && old.map.width === map.width && old.map.height === map.height) {
+    if (old.map === map) return old.surface;
+    // Same tileset/atlas/dimensions with a new committed map snapshot (e.g. AI checkpoint or project-scope store.replace):
+    // diff cell fingerprints in place so unchanged maps skip relief re-bakes and small tile edits patch only affected windows
+    // instead of replacing the surface object and forcing a full relief re-bake.
+    if (reliefStore.getCurrent().maps[map.id] === map) {
+      old.map = map;
+      const w = map.width, h = map.height;
+      let dirty = false;
+      for (let i = 0; i < old.cells.length; i++) {
+        const next = fingerprint(map, i);
+        if (old.cells[i] === next) continue;
+        old.cells[i] = next;
+        dirty = true;
+        const x = i % w, y = (i / w) | 0;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx, ny = y + dy;
+          if (nx >= 0 && nx < w && ny >= 0 && ny < h) old.resolved.delete(ny * w + nx);
+        }
+      }
+      if (dirty) old.signature = ++groundSerial;
+      return old.surface;
+    }
+  }
   const cells = new Int32Array(map.width * map.height);
   for (let i = 0; i < cells.length; i++) cells[i] = fingerprint(map, i);
   let tilesetCaches = cellCaches.get(atlas);

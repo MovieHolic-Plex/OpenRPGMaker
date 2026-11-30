@@ -1,0 +1,961 @@
+{
+  "version": 1,
+  "count": 105,
+  "items": [
+    {
+      "id": "cp-v1-bld-holo-obelisk-tower",
+      "file": "cp-v1-bld-holo-obelisk-tower.png",
+      "ko": "메가코프 홀로그램 오벨리스크 기념탑",
+      "w": 4,
+      "h": 8,
+      "role": "building",
+      "door": {
+        "dx": 1,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      }
+    },
+    {
+      "id": "cp-v1-bld-subway-neon-entrance",
+      "file": "cp-v1-bld-subway-neon-entrance.png",
+      "ko": "네온 지하철 유리 캐노피 출입구",
+      "w": 4,
+      "h": 4,
+      "role": "building",
+      "door": {
+        "dx": 1,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      }
+    },
+    {
+      "id": "cp-v1-prop-skybridge-gantry",
+      "file": "cp-v1-prop-skybridge-gantry.png",
+      "ko": "사이버 네온 배관 육교 아치",
+      "w": 6,
+      "h": 4,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-checkpoint-gate",
+      "file": "cp-v1-prop-checkpoint-gate.png",
+      "ko": "기업 구역 장갑 검문소 차단 게이트",
+      "w": 6,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-holo-koi-fountain",
+      "file": "cp-v1-prop-holo-koi-fountain.png",
+      "ko": "홀로그램 비단잉어·연꽃 팔각 분수대",
+      "w": 4,
+      "h": 4,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-spinner-police-r",
+      "file": "cp-v1-prop-spinner-police-r.png",
+      "ko": "치안국 스피너 순찰차 (측면)",
+      "w": 4,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-spinner-police-n",
+      "file": "cp-v1-prop-spinner-police-n.png",
+      "ko": "치안국 스피너 순찰차 (정면)",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cyber-taxi-r",
+      "file": "cp-v1-prop-cyber-taxi-r.png",
+      "ko": "체커 네온 사이버 택시 (측면)",
+      "w": 4,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cyber-taxi-n",
+      "file": "cp-v1-prop-cyber-taxi-n.png",
+      "ko": "체커 네온 사이버 택시 (정면)",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-coupe-r",
+      "file": "cp-v1-prop-neon-coupe-r.png",
+      "ko": "크림슨 네온 스트리트 쿠페 (측면)",
+      "w": 4,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-coupe-n",
+      "file": "cp-v1-prop-neon-coupe-n.png",
+      "ko": "크림슨 네온 스트리트 쿠페 (정면)",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cyber-bike-r",
+      "file": "cp-v1-prop-cyber-bike-r.png",
+      "ko": "진홍 레이싱 사이버 바이크 (측면)",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cyber-bike-n",
+      "file": "cp-v1-prop-cyber-bike-n.png",
+      "ko": "진홍 레이싱 사이버 바이크 (정면)",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-trauma-van-r",
+      "file": "cp-v1-prop-trauma-van-r.png",
+      "ko": "트라우마 응급 장갑 구급밴 (측면)",
+      "w": 5,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-trauma-van-n",
+      "file": "cp-v1-prop-trauma-van-n.png",
+      "ko": "트라우마 응급 장갑 구급밴 (정면)",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-corp-apc-r",
+      "file": "cp-v1-prop-corp-apc-r.png",
+      "ko": "기업 전술 장갑 수송차 APC (측면)",
+      "w": 5,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-maglev-car",
+      "file": "cp-v1-prop-maglev-car.png",
+      "ko": "자기부상 모노레일 전동차",
+      "w": 7,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-yatai-ramen-stall",
+      "file": "cp-v1-prop-yatai-ramen-stall.png",
+      "ko": "야시장 네온 라멘 포장마차",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-yatai-cyberware-stall",
+      "file": "cp-v1-prop-yatai-cyberware-stall.png",
+      "ko": "암시장 사이버웨어 노점 부스",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-yatai-skewer-stall",
+      "file": "cp-v1-prop-yatai-skewer-stall.png",
+      "ko": "네온 합성꼬치·버블티 야시장 노점",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-vending-trio",
+      "file": "cp-v1-prop-vending-trio.png",
+      "ko": "네온 스마트 자판기 3연속 뱅크",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-vending-single",
+      "file": "cp-v1-prop-vending-single.png",
+      "ko": "소형 네온 음료 자판기",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-data-terminal-booth",
+      "file": "cp-v1-prop-data-terminal-booth.png",
+      "ko": "방음 후드 공중 넷 접속 단말 부스",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-holo-ad-totem-cyan",
+      "file": "cp-v1-prop-holo-ad-totem-cyan.png",
+      "ko": "시안 홀로그램 광고 토템",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-holo-ad-totem-pink",
+      "file": "cp-v1-prop-holo-ad-totem-pink.png",
+      "ko": "마젠타 홀로그램 광고 토템",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-streetlamp-l",
+      "file": "cp-v1-prop-neon-streetlamp-l.png",
+      "ko": "시안 LED 절곡 가로등 (좌향)",
+      "w": 1,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-streetlamp-r",
+      "file": "cp-v1-prop-neon-streetlamp-r.png",
+      "ko": "마젠타·시안 트윈 보행자 조명주",
+      "w": 1,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-crosswalk-signal",
+      "file": "cp-v1-prop-crosswalk-signal.png",
+      "ko": "미래형 보행자 횡단 신호등",
+      "w": 1,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-security-mech-turret",
+      "file": "cp-v1-prop-security-mech-turret.png",
+      "ko": "4족 보행 기업 경비 드론 포탑",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-delivery-drone-pad",
+      "file": "cp-v1-prop-delivery-drone-pad.png",
+      "ko": "화물 드론 착륙 패드와 쿼드콥터",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-power-transformer-box",
+      "file": "cp-v1-prop-power-transformer-box.png",
+      "ko": "스티커 고압 변압기 배전함",
+      "w": 2,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cyber-dumpster",
+      "file": "cp-v1-prop-cyber-dumpster.png",
+      "ko": "산업용 강철 대형 쓰레기 수거함",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-plastic-crate-stack",
+      "file": "cp-v1-prop-plastic-crate-stack.png",
+      "ko": "폴리머 화물 상자·냉각수 통 적재물",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-alley-pipe-arch",
+      "file": "cp-v1-prop-alley-pipe-arch.png",
+      "ko": "골목 공조 덕트·케이블 오버헤드 아치",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-steam-manhole",
+      "file": "cp-v1-prop-steam-manhole.png",
+      "ko": "증기 분출 도로 맨홀 배수구",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-concrete-bench-led",
+      "file": "cp-v1-prop-concrete-bench-led.png",
+      "ko": "시안 언더글로 브루탈리즘 벤치",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-hazard-bollard-row",
+      "file": "cp-v1-prop-hazard-bollard-row.png",
+      "ko": "가변형 해저드·시안 LED 볼라드 열",
+      "w": 3,
+      "h": 1,
+      "role": "fence",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-chainlink-fence-h",
+      "file": "cp-v1-prop-chainlink-fence-h.png",
+      "ko": "골목 경고 철망 보안 펜스",
+      "w": 3,
+      "h": 2,
+      "role": "fence",
+      "door": null
+    },
+    {
+      "id": "cp-v1-nat-neon-sakura-tree",
+      "file": "cp-v1-nat-neon-sakura-tree.png",
+      "ko": "네온 사쿠라 광장 플랜터 가로수",
+      "w": 3,
+      "h": 4,
+      "role": "nature",
+      "door": null
+    },
+    {
+      "id": "cp-v1-nat-bio-ginkgo-tree",
+      "file": "cp-v1-nat-bio-ginkgo-tree.png",
+      "ko": "바이오 에메랄드 은행나무 가로수",
+      "w": 3,
+      "h": 4,
+      "role": "nature",
+      "door": null
+    },
+    {
+      "id": "cp-v1-nat-sidewalk-cybertree",
+      "file": "cp-v1-nat-sidewalk-cybertree.png",
+      "ko": "시안 업라이트 보도 소형 사이버수",
+      "w": 2,
+      "h": 3,
+      "role": "nature",
+      "door": null
+    },
+    {
+      "id": "cp-v1-nat-hydroponic-planter",
+      "file": "cp-v1-nat-hydroponic-planter.png",
+      "ko": "수경재배 발광 유리 바이오 화단",
+      "w": 3,
+      "h": 2,
+      "role": "nature",
+      "door": null
+    },
+    {
+      "id": "cp-v1-nat-bamboo-led-box",
+      "file": "cp-v1-nat-bamboo-led-box.png",
+      "ko": "LED 업라이트 대나무 플랜터 박스",
+      "w": 2,
+      "h": 3,
+      "role": "nature",
+      "door": null
+    },
+    {
+      "id": "cp-v1-nat-alley-weed-drums",
+      "file": "cp-v1-nat-alley-weed-drums.png",
+      "ko": "녹슨 화학 드럼통과 골목 양치식물",
+      "w": 2,
+      "h": 2,
+      "role": "nature",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-refl-pink",
+      "file": "cp-v1-decal-refl-pink.png",
+      "ko": "젖은 노면 마젠타 네온 반사광",
+      "w": 2,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-refl-cyan",
+      "file": "cp-v1-decal-refl-cyan.png",
+      "ko": "젖은 노면 시안 네온 반사광",
+      "w": 2,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-refl-amber",
+      "file": "cp-v1-decal-refl-amber.png",
+      "ko": "젖은 노면 황금 텅스텐 반사광",
+      "w": 2,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-puddle-cyan",
+      "file": "cp-v1-decal-puddle-cyan.png",
+      "ko": "시안 윤곽 음각 거울 물웅덩이",
+      "w": 3,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-puddle-pink",
+      "file": "cp-v1-decal-puddle-pink.png",
+      "ko": "마젠타 윤곽 음각 거울 물웅덩이",
+      "w": 3,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-vending-duo-rb",
+      "file": "cp-v1-prop-vending-duo-rb.png",
+      "ko": "적청 트윈 네온 음료 자판기",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-gachapon-bank",
+      "file": "cp-v1-prop-gachapon-bank.png",
+      "ko": "2단 네온 가챠폰 캡슐토이 뱅크",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-arcade-duo-outdoor",
+      "file": "cp-v1-prop-arcade-duo-outdoor.png",
+      "ko": "스트리트 레트로 사이버 오락기 2연속",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-newsstand-kiosk",
+      "file": "cp-v1-prop-newsstand-kiosk.png",
+      "ko": "24시 사이버 잡지·데이터칩 가판 부스",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-ramen-table-red",
+      "file": "cp-v1-prop-ramen-table-red.png",
+      "ko": "포장마차 원형 적색 테이블·스툴 세트",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-izakaya-table-cyan",
+      "file": "cp-v1-prop-izakaya-table-cyan.png",
+      "ko": "뒷골목 맥주상자 테이블·네온 스툴 세트",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-counter-stools-row",
+      "file": "cp-v1-prop-counter-stools-row.png",
+      "ko": "노점 전면 적색 스툴 3열",
+      "w": 2,
+      "h": 1,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-standee-ramen",
+      "file": "cp-v1-prop-neon-standee-ramen.png",
+      "ko": "심야 라멘 네온 A형 입간판",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-standee-cyber",
+      "file": "cp-v1-prop-neon-standee-cyber.png",
+      "ko": "사이버 개조 시안 A형 입간판",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-standee-med",
+      "file": "cp-v1-prop-neon-standee-med.png",
+      "ko": "전자약국 십자 네온 입간판",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-chochin-pole-pair",
+      "file": "cp-v1-prop-chochin-pole-pair.png",
+      "ko": "적색 제등 2단 거리 조명주",
+      "w": 1,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-yatai-takoyaki-stall",
+      "file": "cp-v1-prop-yatai-takoyaki-stall.png",
+      "ko": "네온 타코야키·만두 포장마차",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-yatai-drink-bar",
+      "file": "cp-v1-prop-yatai-drink-bar.png",
+      "ko": "사이버 네온 칵테일·버블티 노점 바",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-beer-crate-stack",
+      "file": "cp-v1-prop-beer-crate-stack.png",
+      "ko": "플라스틱 맥주·음료 상자 적재더미",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-olive-wood-crates",
+      "file": "cp-v1-prop-olive-wood-crates.png",
+      "ko": "구룡 골목 국방·적갈 화물상자 더미",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cardboard-parcel-pile",
+      "file": "cp-v1-prop-cardboard-parcel-pile.png",
+      "ko": "방수 테이프 택배 박스와 팔레트 더미",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-umbrella-rack-sign",
+      "file": "cp-v1-prop-umbrella-rack-sign.png",
+      "ko": "상점 앞 비닐우산 꽂이와 주의 표지",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-ice-freezer-chest",
+      "file": "cp-v1-prop-ice-freezer-chest.png",
+      "ko": "편의점 야외 유리문 냉동 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-atm-crypto-kiosk",
+      "file": "cp-v1-prop-atm-crypto-kiosk.png",
+      "ko": "거리 방호 크립토 ATM 단말기",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-scooter-delivery-box",
+      "file": "cp-v1-prop-scooter-delivery-box.png",
+      "ko": "보온 배달통 장착 심야 배달 스쿠터",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-trash-bags-pile",
+      "file": "cp-v1-prop-trash-bags-pile.png",
+      "ko": "묵직한 검은 쓰레기봉투 묶음",
+      "w": 2,
+      "h": 1,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-trash-bags-cone",
+      "file": "cp-v1-prop-trash-bags-cone.png",
+      "ko": "골목 쓰레기봉투 더미와 주황 라바콘",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-traffic-cone-pair",
+      "file": "cp-v1-prop-traffic-cone-pair.png",
+      "ko": "주황 반사띠 도로 안전 라바콘 쌍",
+      "w": 2,
+      "h": 1,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-neon-barricade-h",
+      "file": "cp-v1-prop-neon-barricade-h.png",
+      "ko": "적색 경광등 공사 해저드 바리케이드",
+      "w": 3,
+      "h": 2,
+      "role": "fence",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-concrete-jersey-barrier",
+      "file": "cp-v1-prop-concrete-jersey-barrier.png",
+      "ko": "그래피티 콘크리트 방호벽 바리케이드",
+      "w": 3,
+      "h": 2,
+      "role": "fence",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-chainlink-fence-v",
+      "file": "cp-v1-prop-chainlink-fence-v.png",
+      "ko": "골목 철망 보안 펜스 (세로형)",
+      "w": 1,
+      "h": 3,
+      "role": "fence",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-chainlink-yard-l",
+      "file": "cp-v1-prop-chainlink-yard-l.png",
+      "ko": "철망 펜스 화물·라바콘 야적 코너",
+      "w": 3,
+      "h": 3,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-rusty-drum-trio",
+      "file": "cp-v1-prop-rusty-drum-trio.png",
+      "ko": "구룡 골목 200L 철제 드럼통 3단 묶음",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-gas-cylinder-rack",
+      "file": "cp-v1-prop-gas-cylinder-rack.png",
+      "ko": "고압 냉매·LP 가스통 결속 랙",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-twin-ac-ground",
+      "file": "cp-v1-prop-twin-ac-ground.png",
+      "ko": "노상 트윈 대형 실외기 팬 유닛",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cooling-chiller-skid",
+      "file": "cp-v1-prop-cooling-chiller-skid.png",
+      "ko": "액화질소 냉각 탱크·배관 스키드",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cable-spool-wooden",
+      "file": "cp-v1-prop-cable-spool-wooden.png",
+      "ko": "대형 목재 광케이블 드럼 보빈",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-scrap-cyber-cart",
+      "file": "cp-v1-prop-scrap-cyber-cart.png",
+      "ko": "고물 CRT·드로이드 부품 손수레",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-portable-generator",
+      "file": "cp-v1-prop-portable-generator.png",
+      "ko": "야시장 휴대용 디젤·배터리 발전기",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-fire-hydrant-valve",
+      "file": "cp-v1-prop-fire-hydrant-valve.png",
+      "ko": "고압 트윈 소화전과 배관 밸브",
+      "w": 1,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-utility-pole-trans",
+      "file": "cp-v1-prop-utility-pole-trans.png",
+      "ko": "변압기·전선다발 구룡 콘크리트 전신주",
+      "w": 2,
+      "h": 4,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-scooter-row-3",
+      "file": "cp-v1-prop-scooter-row-3.png",
+      "ko": "공유 전동 스쿠터·모페드 3대 주차열",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cyber-rickshaw",
+      "file": "cp-v1-prop-cyber-rickshaw.png",
+      "ko": "네온 캐노피 3륜 사이버 툭툭 인력거",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-cargo-trike-r",
+      "file": "cp-v1-prop-cargo-trike-r.png",
+      "ko": "화물 상자 적재 전동 3륜 카고바이크",
+      "w": 3,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-prop-police-drone-dock",
+      "file": "cp-v1-prop-police-drone-dock.png",
+      "ko": "치안국 자율 순찰드론 충전 스테이션",
+      "w": 2,
+      "h": 2,
+      "role": "prop",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-cable-sag-3w",
+      "file": "cp-v1-over-cable-sag-3w.png",
+      "ko": "구룡 골목 처진 고압전선 다발 (3칸)",
+      "w": 3,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-cable-sag-4w",
+      "file": "cp-v1-over-cable-sag-4w.png",
+      "ko": "번화가 교차 처진 광케이블 다발 (4칸)",
+      "w": 4,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-cable-lantern-3w",
+      "file": "cp-v1-over-cable-lantern-3w.png",
+      "ko": "골목 상공 적색 제등 줄전구 (3칸)",
+      "w": 3,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-cable-neon-4w",
+      "file": "cp-v1-over-cable-neon-4w.png",
+      "ko": "야시장 상공 네온 태그 케이블 (4칸)",
+      "w": 4,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-banner-cyber-4w",
+      "file": "cp-v1-over-banner-cyber-4w.png",
+      "ko": "상공 횡단 전뇌가 네온 아치 배너 (4칸)",
+      "w": 4,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-pipe-bridge-4w",
+      "file": "cp-v1-over-pipe-bridge-4w.png",
+      "ko": "상공 횡단 냉각수·증기 배관 브릿지 (4칸)",
+      "w": 4,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-laundry-wires-3w",
+      "file": "cp-v1-over-laundry-wires-3w.png",
+      "ko": "구룡 뒷골목 공중 전선과 방수천 (3칸)",
+      "w": 3,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-over-holo-ribbon-4w",
+      "file": "cp-v1-over-holo-ribbon-4w.png",
+      "ko": "메가코프 상공 홀로그램 티커 리본 (4칸)",
+      "w": 4,
+      "h": 2,
+      "role": "overhead",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-drain-grate",
+      "file": "cp-v1-decal-drain-grate.png",
+      "ko": "노면 주철 빗물 배수 그레이트",
+      "w": 1,
+      "h": 1,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-iron-manhole",
+      "file": "cp-v1-decal-iron-manhole.png",
+      "ko": "교차로 원형 주철 맨홀 뚜껑",
+      "w": 2,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-crosswalk-h",
+      "file": "cp-v1-decal-crosswalk-h.png",
+      "ko": "젖은 도로 시안·백색 횡단보도 (가로통행)",
+      "w": 4,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-crosswalk-v",
+      "file": "cp-v1-decal-crosswalk-v.png",
+      "ko": "젖은 도로 시안·백색 횡단보도 (세로통행)",
+      "w": 2,
+      "h": 4,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-hazard-stripe",
+      "file": "cp-v1-decal-hazard-stripe.png",
+      "ko": "연석 황흑 대각선 경계 도색띠",
+      "w": 3,
+      "h": 1,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-floor-cables",
+      "file": "cp-v1-decal-floor-cables.png",
+      "ko": "노면 횡단 케이블 보호턱과 배선",
+      "w": 2,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-oil-slick",
+      "file": "cp-v1-decal-oil-slick.png",
+      "ko": "노면 폐유 무지개 유막과 전단지",
+      "w": 2,
+      "h": 2,
+      "role": "ground_decal",
+      "door": null
+    },
+    {
+      "id": "cp-v1-decal-vent-grate-wide",
+      "file": "cp-v1-decal-vent-grate-wide.png",
+      "ko": "보도 지하철 환기 철제 그레이트",
+      "w": 2,
+      "h": 1,
+      "role": "ground_decal",
+      "door": null
+    }
+  ]
+}

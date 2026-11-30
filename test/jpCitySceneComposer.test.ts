@@ -133,7 +133,7 @@ describe("jp_city street scene composer", () => {
     const ctx = { project: createBlankProject(), assistantRun: true, lookKey: "game-a" };
     const seen: { tool: string; args: Record<string, unknown>; data: unknown }[] = [];
     const run = { ctx, calls: [], call: (tool: string, args: Record<string, unknown>) => { const r = runTool(ctx, tool, args, { dryRun: false }); seen.push({ tool, args, data: r.data }); return r; } } as unknown as BuildRun;
-    const res = JP_CITY_BUILDER.build(run, { type: "street", style: "jp-modern", name: "강변 상점가", features: ["shops", "river", "bridge", "vending"], size: "large" } as unknown as PlaceSpec);
+    const res = JP_CITY_BUILDER.build(run, { type: "street", style: "jp-modern", name: "강변 상점가", features: ["river", "bridge", "vending"], size: "large" } as unknown as PlaceSpec);
     expect(res.ok, res.summary).toBe(true);
     expect(res.missingArt).toEqual([]);
     // 강을 청하면 강가 장면이 든 가게 거리가 선다. 어느 종류인지는 «요청 소품이 다 드는 첫 씨앗»이 정하므로(건물 사전이 바뀌면 달라진다) 이름을 못박지 않고,

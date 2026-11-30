@@ -111,10 +111,13 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
   let logicalW = 0;
   let logicalH = 0;
   let pixelRatio = 1;
+  let sizeDirty = true;
 
   const offscreenLight = typeof document !== "undefined" ? document.createElement("canvas") : null;
 
   function syncCanvasSize(): boolean {
+    if (!sizeDirty && logicalW > 0 && logicalH > 0) return false;
+    sizeDirty = false;
     const rect = canvasArea.getBoundingClientRect();
     const w = Math.max(1, Math.round(rect.width || canvasArea.clientWidth || 800));
     const h = Math.max(1, Math.round(rect.height || canvasArea.clientHeight || 600));
@@ -569,16 +572,14 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
     ctx.restore();
   }
 
-  function renderFrame(nowMs: number): void {
-    syncCanvasSize();
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    ctx.clearRect(0, 0, logicalW, logicalH);
+  function setHostHidden(hidden: boolean): void {
+    if (host.hidden !== hidden) host.hidden = hidden;
+  }
 
+  function renderFrame(nowMs: number): void {
     if (!isEditorMoodPreviewEnabled()) {
       applyPhaserFilter(null);
-      host.hidden = true;
+      setHostHidden(true);
       stopLoop();
       return;
     }
@@ -586,7 +587,7 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
     const map = currentMap();
     if (!map) {
       applyPhaserFilter(null);
-      host.hidden = true;
+      setHostHidden(true);
       stopLoop();
       return;
     }
@@ -604,11 +605,17 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
     applyPhaserFilter(postFx);
 
     const anyOverlay = postFx.active || effects.length > 0 || Boolean(fixedWeather) || hasClouds || hasLighting;
-    host.hidden = !anyOverlay;
+    setHostHidden(!anyOverlay);
     if (!anyOverlay) {
       stopLoop();
       return;
     }
+
+    syncCanvasSize();
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    ctx.clearRect(0, 0, logicalW, logicalH);
 
     const tSec = nowMs * 0.001;
     const suppressRays = Boolean(
@@ -668,7 +675,7 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
   };
 
   const resizeObserver = typeof ResizeObserver === "function"
-    ? new ResizeObserver(() => refreshNow())
+    ? new ResizeObserver(() => { sizeDirty = true; refreshNow(); })
     : null;
   resizeObserver?.observe(canvasArea);
 

@@ -22,9 +22,10 @@ import { currentHumanEditorIdentity, type EditorIdentity } from "./editorIdentit
 //  이미 기준선에서 빨강이라 새 오류 하나가 그 속에 묻힌다).
 import { projectViewWithoutEventDrafts } from "./eventDrafts";
 import { projectWireView } from "./io/serialize";
+import { primeBundledTilesetDiffViews } from "./bundledTilesetDiff";
 import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "./persistence/core/contentDigest";
 import { afterBootSettled } from "@/util/bootSettled";
-import { yieldToTask } from "@/util/yieldToTask";
+import { yieldToIdleSlice } from "@/util/yieldToTask";
 import type { CommitReviewStatus } from "./persistence/types";
 import { projectRepository } from "./persistence/repository";
 import type { ChangeSummary } from "@/project/types";
@@ -47,11 +48,11 @@ export type CommitLogInput = {
  */
 let lastManualDigest: string | null = null;
 
-function manualCommitDigest(project: Project): string {
+function manualCommitDigest(project: Project, prebuiltView?: ReturnType<typeof projectWireView>): string {
   // 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다(projectClone 계약) — 적용 권위 요약(authoredProjectBaseline)과 같이
   // 요약을 이미 가진 공유 항목은 대조를 건너뛴다. 왜(2026-09-28 실측, 실제 프로젝트 12맵): 조수 체크포인트 뒤 한가할 때
   // 도는 이 요약이 타일셋 노드를 전부 다시 대조해 한 번에 약 0.6s 메인 스레드를 세웠다.
-  const view = projectWireView(projectViewWithoutEventDrafts(project));
+  const view = prebuiltView ?? projectWireView(projectViewWithoutEventDrafts(project));
   return withTrustedSharedEntries(() => {
     const digest = jsonContentDigest(view)!;
     trustSharedProjectEntries(view);
@@ -260,19 +261,24 @@ export function resetManualProjectCommitBaseline(project: Project): void {
 let pendingManualDigestProject: Project | null = null;
 let pendingManualDigestScheduled = false;
 
-/** 한가한 때의 기준 요약: 공유 항목을 양보하며 먼저 데운 뒤 센다. 그 사이 새 기준·사람 저장 커밋이 오면 그쪽이 센다. */
+/** 한가한 때의 기준 요약: 번들 타일셋 차이와 공유 항목을 양보하며 먼저 데운 뒤 센다. 그 사이 새 기준·사람 저장 커밋이 오면 그쪽이 센다. */
 async function settlePendingManualDigestSliced(): Promise<void> {
   const project = pendingManualDigestProject;
   if (!project) return;
-  await primeSharedEntryDigests(projectWireView(projectViewWithoutEventDrafts(project)), yieldToTask, () => pendingManualDigestProject !== project);
-  if (pendingManualDigestProject === project) settlePendingManualDigest();
+  const withoutDrafts = projectViewWithoutEventDrafts(project);
+  const stale = () => pendingManualDigestProject !== project;
+  await primeBundledTilesetDiffViews(withoutDrafts, yieldToIdleSlice, stale);
+  if (stale()) return;
+  const view = projectWireView(withoutDrafts);
+  await primeSharedEntryDigests(view, yieldToIdleSlice, stale);
+  if (!stale()) settlePendingManualDigest(view);
 }
 
 /** 미뤄 둔 기준 요약을 지금 센다. 그 사이 새 기준이 오면 마지막 것만 센다. */
-function settlePendingManualDigest(): void {
+function settlePendingManualDigest(prebuiltView?: ReturnType<typeof projectWireView>): void {
   const project = pendingManualDigestProject;
   pendingManualDigestProject = null;
-  if (project) lastManualDigest = manualCommitDigest(project);
+  if (project) lastManualDigest = manualCommitDigest(project, prebuiltView);
 }
 
 export function summaryForDiff(diff: ChangeSummary): string {

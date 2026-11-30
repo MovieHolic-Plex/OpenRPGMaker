@@ -32,6 +32,8 @@ const BUNDLED_PLAIN_GROUND_TILES: Record<string, number> = {
   sky_island: 3,
   // 스팀펑크 도시: 4번 = 판석 보도(반복 가능한 아래층 바닥, 굽기 핀 tiledata/steampunk-city/bake-pins.json 이 번호를 고정한다).
   steampunk_city: 4,
+  // 사이버펑크 네온 시티: 17번 = 사이버 폴리머 보도 판석(4x4 저대비 심리스 지형 첫 칸).
+  cyberpunk_city: 17,
   // 24번 = 캠퍼스 잔디(반복 가능한 아래층 바닥).
   modern_campus: 1,
   // SF 정거장: 갑판 판 기본 변형(sf:floor:deck-plate 첫 칸, 자리 키 핀 고정).

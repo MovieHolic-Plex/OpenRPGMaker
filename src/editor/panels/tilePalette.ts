@@ -268,7 +268,16 @@ export function refreshTilePalette(container: HTMLElement): void {
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener(TILE_GRAFT_IMAGE_BAKED_EVENT, () => {
     const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
-    if (root && renderedPaletteInputs.has(root)) preservePaletteViewport(() => refreshTilePalette(root));
+    if (!root) return;
+    const rendered = renderedPaletteInputs.get(root);
+    if (!rendered) return;
+    if (rendered.shell.parentElement === root && !root.querySelector("[data-sidebar-surface]")) {
+      const inputs = paletteRenderInputs();
+      if (inputs && inputs.length === rendered.inputs.length && inputs.every((value, index) => value === rendered.inputs[index])) {
+        return;
+      }
+    }
+    preservePaletteViewport(() => refreshTilePalette(root));
   });
 }
 
@@ -1523,20 +1532,21 @@ function preservePaletteViewport(action: () => void): void {
   const scroll = rawScroll && shouldResetSheet ? { ...rawScroll, sheetLeft: 0, sheetTop: 0 } : rawScroll;
   const windowScroll = { x: window.scrollX, y: window.scrollY };
   action();
-  const restore = (): void => {
+  const restore = (): boolean => {
     const nextContainer = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
     const nextPalette = nextContainer ? paletteViewportElement(nextContainer) : null;
     // 다시 그려지지 않았으면(선택만 제자리에서 옮긴 클릭) 스크롤도 그대로다. 여기서 scrollTop 을
     // 쓰면 방금 바뀐 활성 칸 때문에 레이아웃을 강제로 네 번 더 돈다.
-    if (nextContainer === container && nextPalette === palette) return;
+    if (nextContainer === container && nextPalette === palette) return false;
     if (scroll && nextContainer && nextPalette) applyPaletteScroll(nextContainer, nextPalette, scroll);
     if (palette && container && scroll) applyPaletteScroll(container, palette, scroll);
     window.scrollTo(windowScroll.x, windowScroll.y);
+    return true;
   };
-  restore();
-  window.setTimeout(restore, 0);
-  window.setTimeout(restore, 50);
-  window.requestAnimationFrame(restore);
+  if (!restore()) return;
+  window.setTimeout(() => { restore(); }, 0);
+  window.setTimeout(() => { restore(); }, 50);
+  window.requestAnimationFrame(() => { restore(); });
 }
 
 function readPaletteScroll(container: HTMLElement): PaletteScroll {

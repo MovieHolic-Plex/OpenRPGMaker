@@ -6,6 +6,105 @@
 
 <!-- releases -->
 
+## 0.481.0 — 2026-11-30
+
+### 주요 변경
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+### 기능
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+
+### 성능
+
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **v2** — jp city builder reads exact feature ids, no word rules (AUDIT §10 item 9) (#5605) (`d1a288b`)
+- **v2** — delete request skeleton and forced todo bounce (AUDIT §10 item 5) (#5607) (`179cf95`)
+- **v2** — delete request word tables unused after declare_turn (AUDIT §10 item 1) (#5606) (`61b5ddb`)
+- **v2** — kr-modern street shops from exact feature names (AUDIT §10 item 9) (#5603) (`4db66bb`)
+
+### 기타
+
+- v2: genre defaults read the declaration, not request words (§10 item 6a, AUDIT 4.6) (#5609) (`5aa3d21`)
+
+</details>
+
+## 0.480.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets,player** — expand Actor1:0~7 Track A·B·C pose sheets (ActorPoses17~40) and party auto-poses (#5587) (`969ff9e`)
+
+### 기능
+
+- **charsets,player** — expand Actor1:0~7 Track A·B·C pose sheets (ActorPoses17~40) and party auto-poses (#5587) (`969ff9e`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- **related-tests** — cap default PR runs to fast narrow <=4 chunks, skip drafts, and share mdc2-ci slots safely (#5615) (`8dd4c27`)
+- **merge-pr** — harden concurrent merge retries, conflict fail-fast, parity shard transition, and check-run pagination (#5613) (`53ceed2`)
+- **fast** — route non-fork ci-fast to dedicated mdc2-ci-fast lane (6 runners) and merge parity to 1 shard (#5612) (`47d25ab`)
+
+</details>
+
+## 0.479.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 상단 헤더 아이콘 미니멀 개편 — 업데이트 확인·도구 트레이 이동·자동 채우기 개명 (#5604) (`53f4975`)
+- **editor,project** — cut AI assistant streaming & checkpoint lag across 4 bottleneck clusters (#5591) (`8f53367`)
+
+### 기능
+
+- **editor** — 상단 헤더 아이콘 미니멀 개편 — 업데이트 확인·도구 트레이 이동·자동 채우기 개명 (#5604) (`53f4975`)
+
+### 성능
+
+- **editor,project** — cut AI assistant streaming & checkpoint lag across 4 bottleneck clusters (#5591) (`8f53367`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — village/dungeon builders read spec ids, not name words (AUDIT §7, item 9) (#5598) (`3e971a4`)
+
+</details>
+
+## 0.478.0 — 2026-11-30
+
+### 주요 변경
+
+- **test-play,qa** — 테스트 실행 고속화·QA 워크벤치 및 AI QA 브리지 추가 (#5599) (`da62d38`)
+- **ai-v2** — declare_turn — request intent from the model's declaration, no keyword classifier (AUDIT §10.1 part A) (#5583) (`4d6e613`)
+
+### 기능
+
+- **test-play,qa** — 테스트 실행 고속화·QA 워크벤치 및 AI QA 브리지 추가 (#5599) (`da62d38`)
+- **ai-v2** — declare_turn — request intent from the model's declaration, no keyword classifier (AUDIT §10.1 part A) (#5583) (`4d6e613`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — place target / mapSize — one rule for every builder (AUDIT §11, item 1 part B) (#5597) (`afa3c5b`)
+
+</details>
+
 ## 0.477.1 — 2026-11-30
 
 ### 주요 변경

@@ -118,6 +118,7 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
       skipSnapshot: mode !== "step" && count > 0,
       snapshotLabel: `AI ${checkpoint.label}`, snapshotMapId: surface.getCurrentMapId(),
       rebase: { lineage: project },
+      ownedProposal: true,
       ...(surface.focus ? { focus: surface.focus } : {}),
       onApplied: applied => {
         project = applied.commitProject ?? applied.applied;
