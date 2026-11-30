@@ -17,7 +17,7 @@ const NS_W = 4;   // 세로 이면도로: 보도 1 + 차도 2 + 보도 1
 interface VRoad { readonly x: number; readonly y0: number; readonly y1: number; readonly w: number; readonly lane: boolean; readonly through: boolean }
 
 function stripHeight(s: KRStrip, wide: boolean): number {
-  return s.t === "blvd" ? 7 + (wide ? 6 : 4) : s.t === "side" ? 5 : s.t === "sidep" ? 7 : s.t === "alley" ? s.h ?? 3 : s.t === "plaza" ? s.h ?? 4 : s.t === "river" ? 7 : s.min ?? 7;
+  return s.t === "blvd" ? 7 + (wide ? 6 : 4) : s.t === "side" ? 5 : s.t === "sidep" ? 7 : s.t === "alley" ? s.h ?? 3 : s.t === "plaza" ? s.h ?? 4 : s.t === "river" ? 7 : s.t === "harbor" ? 8 : s.t === "terrace" ? 5 : s.min ?? 7;
 }
 /** 줄을 맵 높이에 맞춘다: 모자라면 줄을 덜고(기본 위에서, trim:"bottom" 은 아래에서), 남으면 건물 줄+골목을 더하고, 나머지는 건물 줄 높이로 나눈다. */
 function fitStrips(kind: KRDistrictKind, H: number, wide: boolean, r: () => number, tall = 0, anchorH: (s: KRStrip) => number = () => 0): Band[] {
@@ -32,7 +32,8 @@ function fitStrips(kind: KRDistrictKind, H: number, wide: boolean, r: () => numb
   const roomFor = () => H - list.reduce((a, s) => a + stripHeight(s, wide), 0) + Math.max(...list.filter((s) => s.t === "B").map((s) => s.min ?? 7));
   while (tall > 0 && roomFor() < tall && list.filter((s) => s.t === "B").length > 2) {
     const i = kind.trim === "bottom" ? list.map((s) => s.t).lastIndexOf("B") : list.findIndex((s) => s.t === "B");
-    const j = list[i + 1] && list[i + 1]!.t !== "B" && list[i + 1]!.t !== "blvd" ? i + 1 : list[i - 1] && list[i - 1]!.t !== "B" && list[i - 1]!.t !== "blvd" ? i - 1 : -1;
+    const keepStrip = (t: KRStrip["t"]) => t === "B" || t === "blvd" || t === "harbor";
+    const j = list[i + 1] && !keepStrip(list[i + 1]!.t) ? i + 1 : list[i - 1] && !keepStrip(list[i - 1]!.t) ? i - 1 : -1;
     list = list.filter((_, k) => k !== i && k !== j);
   }
   const firstB = list.find((s) => s.t === "B") ?? { t: "B" as const, min: 7, max: 9, mix: "shop" };
@@ -91,6 +92,16 @@ function paintBand(b: Board, g: KRGround, band: Band, wide: boolean) {
     row(y0, g.walk); row(y0 + 1, g.bike); row(y0 + 2, g.lawn);
     for (let y = y0 + 3; y <= y1 - 2; y++) row(y, g.water);
     row(y1 - 1, g.deck); row(y1, g.walk);
+  } else if (s.t === "harbor") {
+    // 항구 수변: 부두 산책로 세 줄(가게 앞 · 지나는 길 · 안벽) · 연석 한 줄 · 남쪽 바다 네 줄
+    for (const y of [y0, y0 + 1, y0 + 2]) row(y, g.quay);
+    row(y0 + 3, (x, y) => g.curb(x, y, "n"));
+    for (let y = y0 + 4; y <= y1; y++) row(y, g.sea);
+  } else if (s.t === "terrace") {
+    // 산복도로 단차 옹벽: 윗단 집 앞 · 윗단 보행길 · 화강석 옹벽 두 줄(계단만 열림) · 아랫단 골목길
+    row(y0, g.walk); row(y0 + 1, g.walk);
+    for (let y = y0 + 2; y <= y1 - 1; y++) row(y, g.hillWall);
+    row(y1, (x, y) => g.alley(x, y, "walk"));
   }
 }
 
@@ -143,10 +154,11 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   const bandAt = (y: number) => bands.find((x) => y >= x.y0 && y <= x.y1)!;
   for (const v of vroads) for (let y = v.y0; y <= v.y1; y++) {
     const band = bandAt(y), t = band.s.t;
+    if (t === "harbor" && y >= band.y0 + 4) continue;
     const onRoad = band.roadY !== undefined && y >= band.roadY && y < band.roadY + band.roadW! + (band.parkW ?? 0);
     if (band.parkW && y >= band.roadY! + band.roadW!) for (let x = v.x; x < v.x + v.w; x++) b.keep[b.k(x, y)] = true;      // 세로 길 어귀에는 차를 세우지 않는다
     // 세로 길을 건너는 자리: 골목은 지나는 줄, 이면도로·대로는 보도 줄 — 행인은 횡단보도로만 차도를 건넌다.
-    const crossRow = t === "alley" || t === "plaza" || t === "river" ? y === band.y0 + 1 : t === "blvd" ? y === band.y0 + 1 || y === band.y1 - 1 : t === "B" ? false : y === band.y0 + 1 || y === band.y1;
+    const crossRow = t === "alley" || t === "plaza" || t === "river" || t === "harbor" ? y === band.y0 + 1 : t === "terrace" ? y === band.y0 + 1 || y === band.y1 : t === "blvd" ? y === band.y0 + 1 || y === band.y1 - 1 : t === "B" ? false : y === band.y0 + 1 || y === band.y1;
     if (v.lane) { for (let x = v.x; x < v.x + v.w; x++) { if (onRoad) g.crosswalk(x, y, "ew"); else g.plaza(x, y); } b.keep[b.k(v.x + 1, y)] = true; continue; }
     for (const x of [v.x + 1, v.x + 2]) { if (crossRow) g.crosswalk(x, y, "ns"); else g.asphalt(x, y); }
     for (const x of [v.x, v.x + 3]) { if (onRoad) g.crosswalk(x, y, "ew"); else g.walk(x, y); b.keep[b.k(x, y)] = true; }      // 세로 길 보도는 지나는 길 — 기물을 세우지 않는다
@@ -159,6 +171,17 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   const crossing = (band: Band) => vroads.filter((v) => v.y0 <= band.y0 && v.y1 >= band.y1).sort((p, q) => p.x - q.x);
   const segsOf = (band: Band): [number, number][] => { const out: [number, number][] = []; let from = 0; for (const v of crossing(band)) { out.push([from, v.x - 1]); from = v.x + v.w; } out.push([from, W - 1]); return out; };
   const widest = (band: Band) => segsOf(band).reduce((p, q) => (q[1] - q[0] > p[1] - p[0] ? q : p));
+  // 산복도로 단차 옹벽(terrace): 구간마다 화강석 돌계단(2칸 폭)을 한둘 내어 윗단 보행길(y0+1)과 아랫단 골목(y1)을 잇는다.
+  for (const band of bands) if (band.s.t === "terrace") {
+    for (const [sx0, sx1] of segsOf(band)) {
+      const span = sx1 - sx0 + 1; if (span < 4) continue;
+      const pts = span >= 20 ? [sx0 + Math.floor(span * 0.25), sx0 + Math.floor(span * 0.72)] : [sx0 + Math.floor((span - 2) / 2)];
+      for (const sx of pts) for (const x of [sx, Math.min(sx1, sx + 1)]) {
+        for (let y = band.y0 + 2; y <= band.y1 - 1; y++) { g.plaza(x, y); b.keep[b.k(x, y)] = true; }
+        b.keep[b.k(x, band.y0 + 1)] = true; b.keep[b.k(x, band.y1)] = true;
+      }
+    }
+  }
   // 길을 건너는 횡단보도(가장 넓은 구간 가운데, 2칸 폭)
   const crossings: { x: number; band: Band }[] = [];
   for (const band of bands) if (band.roadY !== undefined) {
@@ -182,7 +205,7 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   const wantExits = Math.max(0, Math.min(4, Math.round(district.subwayExits ?? kind.subway)));
   const exitSlots: { x: number; band: Band }[] = [];
   // 출구 자리: 길을 마주한 줄의 구간 끝(세로 길 쪽 모퉁이 먼저). 대로·광장을 마주한 줄 먼저, 그다음 이면도로, 골목은 마지막.
-  const rank = (band: Band) => ({ blvd: 0, plaza: 0, side: 1, sidep: 1, river: 2, alley: 3, B: 9 } as const)[below(band)?.s.t ?? "B"];
+  const rank = (band: Band) => ({ blvd: 0, plaza: 0, harbor: 1, side: 1, sidep: 1, river: 2, terrace: 3, alley: 3, B: 9 } as const)[below(band)?.s.t ?? "B"];
   const facing = shuffle(r, bBands.filter((band) => rank(band) < 9).flatMap((band) => segsOf(band).filter((s) => s[1] - s[0] + 1 >= 12).map((s) => ({ band, s })))).sort((p, q) => rank(p.band) - rank(q.band));
   const exitAt = new Map<string, number>();
   for (const f of facing) { if (exitAt.size >= wantExits) break; exitAt.set(`${f.band.y0}:${f.s[0]}`, f.s[1] < W - 1 ? f.s[1] - 4 : f.s[0]); }   // 세로 길 쪽 모퉁이(오른쪽 끝이 길에 닿으면 그 끝)
@@ -362,6 +385,36 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
       if (pal.kit("mc-prop-kr-river-rail")) for (let x = 1 + Math.floor(r() * 4); x < W - 6; x += 9 + Math.floor(r() * 5)) for (let k = 0; k < 4 + Math.floor(r() * 3); k++) if (x + k < bx - 1 || x + k > bx + 2) putOn(b, "mc-prop-kr-river-rail", x + k, y0 + 2, ["park"]);
       lineProps(b, r, "river", 0, W - 1, y0 + 2, [4, 7], ["park"]);
       lineProps(b, r, "plaza", 0, W - 1, y1 - 1, [6, 10], ["walk"]);
+    } else if (s.t === "harbor") {
+      const putOnSea = (id: string, x: number, y: number, mark: "prop" | "veh") => {
+        const k = pal.kit(id); if (!k) return false;
+        for (let ry = 0; ry < k.height; ry++) for (let rx = 0; rx < k.width; rx++) {
+          const X = x + rx, Y = y + ry; if (!b.in(X, Y)) return false;
+          const i = b.k(X, Y); if (b.upper[i]! >= 0 || b.keep[i] || b.use[i] !== "bld") return false;
+        }
+        b.stamp(id, x, y, mark); b.props.push({ kit: id, x, y }); return true;
+      };
+      for (let x = 0; x < W; x++) b.keep[b.k(x, y0 + 1)] = true;      // 부두 산책로 지나는 줄
+      spot("plaza", y0 + 2);
+      if (pal.kit("mc-prop-kr-lighthouse-red")) putOn(b, "mc-prop-kr-lighthouse-red", r() < 0.5 ? W - 4 : 2, y0 + 3, ["walk"]);
+      if (pal.kit("mc-prop-kr-mooring-bitt")) for (let x = 5 + Math.floor(r() * 4); x < W - 6; x += 8 + Math.floor(r() * 5)) putOn(b, "mc-prop-kr-mooring-bitt", x, y0 + 3, ["walk"]);
+      lineProps(b, r, "plaza", 0, W - 1, y0 + 2, [7, 12], ["walk"]);
+      for (let x = W - 14; x + 2 < W - 1; x += 4) putOnSea("mc-prop-kr-tetrapod-pair", x, y0 + 4, "prop");
+      const boats = slotKits(b, "harborBoat");
+      if (boats.length) for (let x = 3 + Math.floor(r() * 4); x + 6 < W - 15; x += 9 + Math.floor(r() * 5)) {
+        const id = pick(r, boats), by = y0 + 4 + Math.floor(r() * 2);
+        if (by + b.kit(id).height - 1 <= y1) putOnSea(id, x, by, "veh");
+      }
+    } else if (s.t === "terrace") {
+      for (let x = 0; x < W; x++) { b.keep[b.k(x, y0 + 1)] = true; b.keep[b.k(x, y1)] = true; }
+      if (pal.kit("mc-prop-kr-hill-railing")) for (let x = 0; x + 1 < W; x += 2) {
+        const i0 = b.k(x, y0 + 2), i1 = b.k(x + 1, y0 + 2);
+        if (b.upper[i0]! < 0 && b.upper[i1]! < 0 && !b.keep[i0] && !b.keep[i1] && b.use[i0] === "bld" && b.use[i1] === "bld") {
+          b.stamp("mc-prop-kr-hill-railing", x, y0 + 2, "prop"); b.props.push({ kit: "mc-prop-kr-hill-railing", x, y: y0 + 2 });
+        }
+      }
+      poleAlong(y0);
+      spot("alleyS", y1);
     }
     if (hasFront) {
       // 가게 앞: 세로 입간판(가게 종류) → 보도로 번진 물건

@@ -243,6 +243,19 @@ describe("한국 도시 지구 구성기", () => {
     }
   });
 
+  it("지방 읍내·부산 항구·산복도로 지구에서 권역별 대표 건물과 항구·옹벽 기물이 선다", () => {
+    for (const seed of [1, 2, 3]) {
+      const eup = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "eupnae" } }, pal);
+      expect(eup.buildings.some((d) => ["kr-guncheong", "kr-terminal", "kr-nonghyup"].includes(d.kind)), `eupnae s${seed}`).toBe(true);
+      const har = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "harbor" } }, pal);
+      expect(har.buildings.some((d) => ["kr-fishmarket", "kr-ferryterm"].includes(d.kind)), `harbor s${seed}`).toBe(true);
+      expect(har.props.some((p) => ["mc-prop-kr-fishing-boat-r", "mc-prop-kr-trawler-l"].includes(p.kit)), `harbor boats s${seed}`).toBe(true);
+      const hill = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "hillside" } }, pal);
+      expect(hill.buildings.some((d) => d.kind === "kr-hillhouse"), `hillside house s${seed}`).toBe(true);
+      expect(hill.props.some((p) => p.kit === "mc-prop-kr-hill-railing"), `hillside railing s${seed}`).toBe(true);
+    }
+  });
+
   // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.
   describe("한국 건물 키트가 시트에 있을 때", () => {
     const ts2 = createModernCityTileset();

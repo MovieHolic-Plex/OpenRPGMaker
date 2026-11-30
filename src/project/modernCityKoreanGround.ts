@@ -19,24 +19,28 @@ export interface KRGround {
   water(x: number, y: number): void;
   tactile(x: number, y: number): void;
   manhole(x: number, y: number): void;
-  /** 주차장 바닥 · 시장 통로 바닥 · 자전거길 · 나무 데크 · 놀이터 탄성 바닥 — 전용 그림이 없으면 기존 주차장 노면·광장·모래를 쓴다. */
+  /** 주차장 바닥 · 시장 통로 바닥 · 자전거길 · 나무 데크 · 놀이터 탄성 바닥 · 부두 안벽 · 바닷물 · 산복도로 옹벽 — 전용 그림이 없으면 기존 노면·광장·물·석재벽을 쓴다. */
   lot(x: number, y: number): void;
   arcade(x: number, y: number): void;
   bike(x: number, y: number): void;
   deck(x: number, y: number): void;
   play(x: number, y: number): void;
+  quay(x: number, y: number): void;
+  sea(x: number, y: number): void;
+  hillWall(x: number, y: number): void;
   /** 가게 앞 타일: 이미 걷는 칸의 바닥 그림만 바꾼다(그림이 없으면 그대로). */
   front(x: number, y: number): void;
 }
 /** 지구 종류가 고른 바닥 그림 이름(키트 mc-prop-kr-<이름>, 굽기 bake_kr_street.py) — 없는 이름·없는 키트는 기본 바닥. */
-export type KRGroundNames = Readonly<Partial<Record<"walk" | "alley" | "yard" | "lot" | "plaza" | "arcade" | "bike" | "deck" | "play" | "front", string>>>;
+export type KRGroundNames = Readonly<Partial<Record<"walk" | "alley" | "yard" | "lot" | "plaza" | "arcade" | "bike" | "deck" | "play" | "front" | "quay" | "sea" | "hillWall", string>>>;
 
 export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}): KRGround {
   // 바닥 그림 키트의 아래층 칸 배열을 가로·세로로 되풀이한다.
   const pat = (name: string | undefined) => { const k = name ? pal.kit(`mc-prop-kr-${name}`) : undefined; return k && k.rows.every((r) => r.tiles.every((t) => t >= 0)) ? (x: number, y: number) => k.rows[y % k.height]!.tiles[x % k.width]! : undefined; };
-  const P = { walk: pat(names.walk), alley: pat(names.alley), yard: pat(names.yard), lot: pat(names.lot), plaza: pat(names.plaza ?? "plaza-stone"), tactile: pat("tactile-strip"), arcade: pat(names.arcade), bike: pat(names.bike), deck: pat(names.deck), play: pat(names.play), front: pat(names.front) };
+  const P = { walk: pat(names.walk), alley: pat(names.alley), yard: pat(names.yard), lot: pat(names.lot), plaza: pat(names.plaza ?? "plaza-stone"), tactile: pat("tactile-strip"), arcade: pat(names.arcade), bike: pat(names.bike), deck: pat(names.deck), play: pat(names.play), front: pat(names.front), quay: pat(names.quay ?? "quay-stone"), sea: pat(names.sea ?? "sea-water"), hillWall: pat(names.hillWall ?? "hill-wall") };
   const side = pal.group("mc:sidewalk"), road = pal.group("mc:road"), curb = pal.group("mc:curb"), cross = pal.group("mc:crosswalk"), plaza = pal.group("mc:plaza");
   const green = pal.group("mc:green"), water = pal.group("mc:water"), manhole = pal.group("mc:marking-manhole");
+  const lobbyWall = pal.group("mc:interior-wall-mci-wall-lobby");
   const yardOwn = pal.group("mc:kr-yard"), granite = pal.group("mc:interior-floor-mci-tile-concourse");
   const alleyOwn = pal.group("mc:kr-alley"), concrete = pal.group("mc:interior-floor-mci-concrete");
   // The plain drive aisle in the parking kit is tagged as parking, so the street walker can cross it.
@@ -48,7 +52,7 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
   function paving(material: string | undefined, x: number, y: number) {
     if (material === "pave-red") return outdoorFloor(granite, 2, x, y) ?? plaza[0];
     if (material === "pave-check") return outdoorFloor(granite, 2, x, y) ?? plaza[(x + y) % 2];
-    if (material === "pave-grey") return outdoorFloor(concrete, 4, x, y) ?? side[0];
+    if (material === "pave-grey" || material === "pave-eupnae") return outdoorFloor(concrete, 4, x, y) ?? side[0];
     if (material === "pave-granite") return outdoorFloor(granite, 2, x, y);
     return undefined;
   }
@@ -85,6 +89,9 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
     bike: (x, y) => { if (P.bike) set(x, y, P.bike(x, y), "walk"); else G.plaza(x, y); },
     deck: (x, y) => { if (P.deck) set(x, y, P.deck(x, y), "walk"); else G.plaza(x, y); },
     play: (x, y) => { if (P.play) set(x, y, P.play(x, y), "park"); else G.sand(x, y); },
+    quay: (x, y) => set(x, y, P.quay?.(x, y) ?? P.plaza?.(x, y) ?? outdoorFloor(granite, 2, x, y) ?? side[0], "walk"),
+    sea: (x, y) => set(x, y, P.sea?.(x, y) ?? water[0] ?? road[0], "bld"),
+    hillWall: (x, y) => set(x, y, P.hillWall?.(x, y) ?? lobbyWall[0] ?? water[0] ?? road[0], "bld"),
     front: (x, y) => { if (P.front && b.in(x, y) && b.use[b.k(x, y)] === "walk") b.lower[b.k(x, y)] = P.front(x, y); },
     manhole: (x, y) => { const t = manhole[Math.floor(cellHash(x, y, 11) * Math.min(2, manhole.length))]; if (t !== undefined && b.in(x, y) && b.upper[b.k(x, y)] < 0 && !b.keep[b.k(x, y)]) b.upper[b.k(x, y)] = t; },
   };
