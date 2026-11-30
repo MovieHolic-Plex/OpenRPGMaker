@@ -22,6 +22,8 @@ interface SwingWindowTracker {
 }
 
 const swingTrackers = new WeakMap<object, SwingWindowTracker>();
+/** `applyPoseSlotFrame` 이 실제로 씌운 일시적 포즈 텍스처 키만 추적해, 외부 텍스처나 부분 스텁을 덮어쓰지 않는다. */
+const activeAutoPoseTextures = new WeakMap<object, string>();
 
 function resolveLeadActor1PoseSheets(scene: PlaySceneContext): Actor1AutoPoseSheetKeys | null {
   if (scene.playerSprite?.texture !== ACTOR1_BASE_TEXTURE) return null;
@@ -39,12 +41,21 @@ function applyPoseSlotFrame(
   characterIndex: number,
   pattern: number,
 ): boolean {
-  if (!scene.player || !hasPoseTexture(scene, textureKey)) return false;
-  if (scene.player.texture?.key !== textureKey) {
-    scene.player.setTexture(textureKey);
-    setCharacterBaseOrigin(scene.player, undefined);
+  const player = scene.player;
+  if (
+    !player ||
+    typeof player.setTexture !== "function" ||
+    typeof player.setFrame !== "function" ||
+    !hasPoseTexture(scene, textureKey)
+  ) {
+    return false;
   }
-  scene.player.setFrame(
+  if (player.texture?.key !== textureKey) {
+    player.setTexture(textureKey);
+    setCharacterBaseOrigin(player, undefined);
+  }
+  activeAutoPoseTextures.set(player, textureKey);
+  player.setFrame(
     charsetFrameIndex({
       characterIndex,
       direction: scene.facing,
@@ -59,9 +70,15 @@ export function restorePlayerBasePose(scene: PlaySceneContext): void {
   const player = scene.player;
   const base = scene.playerSprite;
   if (!player || !base) return;
-  if (!player.texture?.key || player.texture.key === base.texture) return;
-  player.setTexture(base.texture);
-  setCharacterBaseOrigin(player, base.origin);
+  const activePoseKey = activeAutoPoseTextures.get(player);
+  if (!activePoseKey) return;
+  activeAutoPoseTextures.delete(player);
+  if (typeof player.setTexture !== "function" || typeof player.setFrame !== "function") return;
+  if (player.texture?.key && player.texture.key !== activePoseKey) return;
+  if (player.texture?.key !== base.texture) {
+    player.setTexture(base.texture);
+    setCharacterBaseOrigin(player, base.origin);
+  }
   player.setFrame(
     scene.moving ? base.walkFrameFor(scene.facing, scene.walkFrame) : base.idleFrameFor(scene.facing),
   );
@@ -81,7 +98,8 @@ export function applyPlayerHopAutoPose(scene: PlaySceneContext, progress: number
 
 function resolveHeroSwingSlot(scene: PlaySceneContext): number {
   const project = store.getCurrent();
-  const leadId = scene.session.partyActorIds[0];
+  if (!project?.database) return 2;
+  const leadId = scene.session?.partyActorIds?.[0];
   const actor = leadId ? project.database.actors.find((entry) => entry.id === leadId) : undefined;
   if (!actor) return 2;
   const classId = effectiveActorClassId(project, scene.session, actor.id);
