@@ -685,7 +685,7 @@ def draw_roof_slab(
     cv.vline(x1 - 1, y0 + 1, y1 - 1, pb.c(parapet_ramp, 2))
     # Inner roof surface
     for y in range(y0 + 2, y1 - 2):
-        for x in range(x0 + 2, x1 - 2):
+        for x in range(x0 + 2, x1 - 1):
             n = h2(x // 2, y // 2, 23)
             di = 0 if n < 68 else (1 if n < 86 else -1)
             if (x - x0) % 16 == 0 or (y - y0) % 10 == 0:

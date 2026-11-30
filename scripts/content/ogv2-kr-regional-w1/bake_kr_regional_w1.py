@@ -128,10 +128,21 @@ def assert_no_pure_black(im: Image.Image, label: str) -> None:
     assert cnt == 0, f"{label}: found {cnt} pure #000000 pixels"
 
 
+def building_solid_cells(im: Image.Image, w: int, h: int) -> list[list[int]]:
+    """Shared solid-cell footprint used identically by both pack_batch() and bake()."""
+    return [
+        [x, y]
+        for y in range(h)
+        for x in range(w)
+        if im.crop((x * T, y * T, (x + 1) * T, (y + 1) * T)).getbbox()
+    ]
+
+
 def pack_batch() -> None:
     items = []
     for bid, w, h, tier, prog, *_r, ko, desc in NEW_BUILDINGS:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+        im = Image.open(PIECES_DIR / f"{bid}.png").convert("RGBA")
         tags = ["country:kr", f"tier:{tier}", "한국", "건물"]
         if prog:
             tags.append(f"program:{prog}")
@@ -141,7 +152,7 @@ def pack_batch() -> None:
             "type": "building",
             "w": w,
             "h": h,
-            "block": [[x, y] for y in range(1, h) for x in range(w)],
+            "block": building_solid_cells(im, w, h),
             "tags": tags,
             "words": [ko, bid],
             "description": desc,
@@ -258,12 +269,13 @@ def check_gate() -> tuple[list[str], list[tuple[str, str]], dict[Path, Image.Ima
     for p, gk, lbl in all_manifest_entries():
         im = Image.open(p).convert("RGBA")
         im.load()
-        why = OG.refusal(im, kind=gk, context="bundle")
-        if why is None:
+        try:
+            OG.require_pass(im, kind=gk, context="bundle", label=lbl)
+        except OG.ObjectGateRefused as exc:
+            blocked.append((lbl, str(exc)))
+        else:
             opened.append(lbl)
             gated_images[p] = im
-        else:
-            blocked.append((lbl, why))
     return opened, blocked, gated_images
 
 
@@ -321,13 +333,14 @@ def bake(dry: bool = False) -> None:
     for bid, w, h, tier, prog, door_dx, door_w, roof_empty, ko, desc in NEW_BUILDINGS:
         assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
         im = gated_images[PIECES_DIR / f"{bid}.png"]
+        solid_set = {(cx, cy) for cx, cy in building_solid_cells(im, w, h)}
         krows = []
         for ry in range(h):
             ups = []
             for rx in range(w):
                 pin_key = f"ogv2krw1:bld:{bid}:{rx},{ry}"
                 cell = im.crop((rx * T, ry * T, rx * T + T, ry * T + T))
-                if not cell.getbbox():
+                if (rx, ry) not in solid_set:
                     old_tid = own["cells"].get(pin_key)
                     if old_tid is not None:
                         mine[old_tid] = (Image.new("RGBA", (T, T), (0, 0, 0, 0)), PASS, "lower", None)
@@ -607,10 +620,10 @@ def bake(dry: bool = False) -> None:
         return
 
     out_sheet.save(PNG_PATH, optimize=True)
-    TS_PATH.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    SH_PATH.write_text(f'{{"count": {count},"tilesPerRow": {cols}}}\n', encoding="utf-8")
     PINS_PATH.write_text(json.dumps(pins, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     OWN_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    TS_PATH.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    SH_PATH.write_text(f'{{"count": {count},"tilesPerRow": {cols}}}\n', encoding="utf-8")
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("BAKED KR REGIONAL W1 30 OK:", json.dumps(report, ensure_ascii=False))
 
