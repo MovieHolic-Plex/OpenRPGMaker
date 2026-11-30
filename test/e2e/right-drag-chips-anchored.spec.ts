@@ -58,8 +58,9 @@ test("우클릭 드래그 놓은 자리에 선택 칩이 뜬다 (우하단 고�
   const chipCenterY = chipBox.y + chipBox.height / 2;
   expect(Math.abs(chipCenterY - y1)).toBeLessThan(120);
 
-  // 컴팩트 HUD 주요 버튼(조수 지시 / 더보기)과 더보기 팝오버 안의 복사 버튼 확인
-  await expect(page.getByTestId("selection-chip-ai-toggle")).toBeVisible();
+  // 입력창이 먼저 보이고, 더보기 팝오버 안의 복사 버튼도 확인
+  await expect(page.getByTestId("selection-chip-prompt")).toBeVisible();
+  await expect(page.getByTestId("selection-chip-prompt")).toBeFocused();
   await expect(page.getByTestId("selection-chip-more")).toBeVisible();
   await page.getByTestId("selection-chip-more").click();
   await expect(page.getByTestId("selection-chip-copy")).toBeVisible();

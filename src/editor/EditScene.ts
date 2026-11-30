@@ -1727,11 +1727,10 @@ export class EditScene extends PhaserRuntime.Scene {
     const screen = this.pointerScreenPosition(ptr);
     if (significant && rect) {
       // 우클릭 드래그 → **영역을 잡는 동작**이다. 놓은 자리에 선택 액션 바가 뜨고,
-      // AI 작업은 그 바의 첫 버튼이다.
-      // 한동안은 여기서 영역 작업 창을 바로 열었는데(우클릭 드래그의 목적이 사실상 AI라는
-      // 전제), 그러면 복사·붙여넣기·지우기·구조물 저장이 전부 창 뒤로 밀려 Esc(취소
-      // 어포던스)를 거쳐야 닿았다. 실수로 드래그해도 큰 창이 떴다. 제스처는 선택까지만 하고
-      // 무엇을 할지는 바에서 고른다.
+      // 입력창이 먼저 열려 바로 지시할 수 있다. 빠른 동작 버튼은 그 아래 보조 줄이다.
+      // 한동안은 여기서 영역 작업 창을 바로 열었는데, 그러면 복사·붙여넣기·지우기·
+      // 구조물 저장이 전부 창 뒤로 밀려 Esc 를 거쳐야 닿았다. 실수로 드래그해도 큰 창이
+      // 떴다. 제스처는 선택까지만 하고, 바의 입력창에 초점을 둔다.
       this.lastRightDragScreen = screen;
       selectTileRegion(gesture.mapId, {
         mapId: gesture.mapId,
@@ -2860,6 +2859,10 @@ export class EditScene extends PhaserRuntime.Scene {
         this.syncStructureObjectOverlay();
         this.renderBuildPaletteOverlay();
         requestEditRenderFrame(this.game);
+      },
+      onRegionSelectionCommitted: () => {
+        this.focusSelectionPromptOnRender = true;
+        this.flushDomOverlayLayout();
       },
     });
     return this.dragOperationHandler;
