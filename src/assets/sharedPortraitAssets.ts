@@ -383,11 +383,69 @@ const fantasyPeoplePortraits = FANTASY_PEOPLE_PORTRAIT_SETS.flatMap((set) => {
     rendering: "pixel" as const,
   }));
 });
+/**
+ * Heroes·Wizarding·ScarloxyPeople 1~14 칩셋의 짝 흉상·전신 도트 초상(2026-11-30, 72px 흉상·144px 전신·24색 이진 알파).
+ * 48×48 짝 얼굴(generated-faceset-missing-*)과 1:1 쌍이며 기본 표정(base) 2종(bust/full)을 제공한다.
+ */
+export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
+  readonly stem: string;
+  readonly name: string;
+  readonly faceId: string;
+}[] = [
+  { stem: "hr-tt-amphibian-knight", name: "양서 기사", faceId: "generated-faceset-missing-heroes1-00" },
+  { stem: "hr-tt-stone-age-girl", name: "원시 전사 소녀", faceId: "generated-faceset-missing-heroes1-01" },
+  { stem: "hr-tt-spell-girl", name: "마법사 소녀", faceId: "generated-faceset-missing-heroes1-02" },
+  { stem: "hr-tt-scrap-robot", name: "고철 로봇", faceId: "generated-faceset-missing-heroes1-03" },
+  { stem: "hr-iw-rogue-scout", name: "도적 정찰병", faceId: "generated-faceset-missing-heroes1-04" },
+  { stem: "hr-iw-spell-girl", name: "연보라 마법사", faceId: "generated-faceset-missing-heroes1-05" },
+  { stem: "hr-iw-old-general", name: "노장군", faceId: "generated-faceset-missing-heroes1-06" },
+  { stem: "hr-iw-stage-singer", name: "무대 가수", faceId: "generated-faceset-missing-heroes1-07" },
+  { stem: "sc-officer-navy", name: "경찰관 · 남색 제복", faceId: "generated-faceset-missing-scarloxy-people3-00" },
+  { stem: "sc-researcher-white", name: "연구원 · 흰 가운", faceId: "generated-faceset-missing-scarloxy-people3-01" },
+  { stem: "sc-nurse-white", name: "간호사 · 분홍 머리 흰 드레스", faceId: "generated-faceset-missing-scarloxy-people3-02" },
+  { stem: "sc-grunt-black", name: "단원 · 검은 코트(남)", faceId: "generated-faceset-missing-scarloxy-people3-03" },
+  { stem: "sc-grunt-black-f", name: "단원 · 검은 코트(여)", faceId: "generated-faceset-missing-scarloxy-people3-04" },
+  { stem: "sc-fisher-khaki", name: "낚시꾼 · 카키 모자", faceId: "generated-faceset-missing-scarloxy-people3-05" },
+  { stem: "sc-camper-straw", name: "캠퍼 · 밀짚모자", faceId: "generated-faceset-missing-scarloxy-people3-06" },
+  { stem: "sc-hiker-brown", name: "등산가 · 갈색 모자", faceId: "generated-faceset-missing-scarloxy-people3-07" },
+  { stem: "sc-bugcatcher-green", name: "곤충채집 소년", faceId: "generated-faceset-missing-scarloxy-people3-08" },
+  { stem: "sc-forester-green", name: "숲지기 · 초록 튜닉", faceId: "generated-faceset-missing-scarloxy-people3-09" },
+  { stem: "sc-explorer-f-khaki", name: "탐험가 · 황토 옷(여)", faceId: "generated-faceset-missing-scarloxy-people3-10" },
+  { stem: "sc-rival-red", name: "라이벌 · 붉은 모자", faceId: "generated-faceset-missing-scarloxy-people3-11" },
+  { stem: "sc-trainer-f-pink", name: "여자 트레이너 · 분홍 재킷", faceId: "generated-faceset-missing-scarloxy-people3-12" },
+  { stem: "sc-schoolgirl-navy", name: "여학생 · 남색 리본", faceId: "generated-faceset-missing-scarloxy-people3-13" },
+  { stem: "sc-priestess-white", name: "신관 · 청록 로브", faceId: "generated-faceset-missing-scarloxy-people3-14" },
+  { stem: "sc-boss-ice", name: "얼음 도장 보스", faceId: "generated-faceset-missing-scarloxy-people3-15" },
+  { stem: "sc-boss-electric", name: "전기 도장 보스", faceId: "generated-faceset-missing-scarloxy-people4-00" },
+  { stem: "sc-boss-rock", name: "바위 도장 보스", faceId: "generated-faceset-missing-scarloxy-people4-01" },
+  { stem: "sc-boss-esper", name: "에스퍼 도장 보스", faceId: "generated-faceset-missing-scarloxy-people4-02" },
+  { stem: "sc-kid-blonde", name: "어린이 · 금발 갈래머리", faceId: "generated-faceset-missing-scarloxy-people4-03" },
+  { stem: "sc-beach-bikini", name: "해변 관광객", faceId: "generated-faceset-missing-scarloxy-people4-04" },
+  { stem: "sc-doctor", name: "박사 · 흰 가운", faceId: "generated-faceset-missing-scarloxy-people4-05" },
+  { stem: "sc-student-m", name: "학생 · 흰 셔츠 붉은 넥타이(남)", faceId: "generated-faceset-missing-scarloxy-people4-06" },
+  { stem: "sc-chef", name: "요리사 · 높은 흰 모자", faceId: "generated-faceset-missing-scarloxy-people4-07" },
+  { stem: "sc-ranger", name: "레인저 · 초록 챙 모자", faceId: "generated-faceset-missing-scarloxy-people4-08" },
+  { stem: "sc-clerk-m", name: "점원 · 청록 캡·앞치마(남)", faceId: "generated-faceset-missing-scarloxy-people4-09" },
+  { stem: "sc-clerk-f", name: "점원 · 하늘색 리본·앞치마(여)", faceId: "generated-faceset-missing-scarloxy-people4-10" },
+];
+const pairedCharsetPortraits = PAIRED_CHARSET_PORTRAIT_SETS.flatMap((set) => {
+  const setId = `shared-${set.stem}-expressions`;
+  return SHARED_PORTRAIT_MODES.map((mode) => ({
+    id: sharedPortraitId(setId, mode, "base"),
+    name: `${set.name} · ${MODE_LABELS[mode]} ${SHARED_PORTRAIT_EXPRESSION_LABELS.base}`,
+    path: `assets/shared/portraits/${set.stem}/${mode}-base.png`,
+    setId,
+    mode,
+    expression: "base" as const,
+    rendering: "pixel" as const,
+  }));
+});
 export const SHARED_PORTRAIT_ASSETS: readonly SharedPortraitAsset[] = [
   ...faceSetPortraits,
   ...modernPortraits,
   ...castPortraits,
   ...fantasyPeoplePortraits,
+  ...pairedCharsetPortraits,
 ];
 
 const BY_ID = new Map(SHARED_PORTRAIT_ASSETS.map((asset) => [asset.id, asset]));
@@ -397,6 +455,10 @@ const ORIGINAL_FACE_SETS = new Map<string, string>([
     `shared-${source.stem}`,
   ]),
   ...FANTASY_PEOPLE_PORTRAIT_SETS.map((set): [string, string] => [
+    set.faceId,
+    `shared-${set.stem}-expressions`,
+  ]),
+  ...PAIRED_CHARSET_PORTRAIT_SETS.map((set): [string, string] => [
     set.faceId,
     `shared-${set.stem}-expressions`,
   ]),

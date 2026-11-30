@@ -229,6 +229,8 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people13.png` (200 active cells across 13 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
 - Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (400 PNGs across 200 characters).
 - Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..25`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- **Heroes 1 & ScarloxyPeople 1–5#1 paired faces, busts & full-body portraits (2026-11-30):**
+  - 35 characters (`Heroes1` 8/8 + `ScarloxyPeople1..5#1` 27/94) with matching 48×48 faces (`generated/faceset/missing-heroes1.png`, `missing-scarloxy-people3.png`–`missing-scarloxy-people4.png`), 72px busts, and 144px full-body portraits (`shared/portraits/{hr,sc}-*/{bust,full}-base.png`, 70 PNGs; 24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS`.
 
 ### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
 
