@@ -201,23 +201,22 @@ const setProjectSettings: ToolDefinition = {
       },
       smallMapFill: {
         type: "boolean",
-        description: "화면보다 작은 방을 정수 배율로 키워 화면을 채울지(생략 = 끔: 작은 방은 원래 크기로 가운데, 남는 곳은 여백). 방탈출처럼 작은 방의 단서를 크게 보여야 할 때만 true.",
+        description: "화면보다 작은 방을 정수 배율로 키워 화면을 채울지(생략 = 끔). 사용자가 요청했을 때만 변경한다 — 임의로 켜거나 끄지 말 것.",
       },
       cameraZoom: {
         type: "number",
         minimum: CAMERA_ZOOM_LIMITS.min,
         maximum: CAMERA_ZOOM_LIMITS.max,
         description:
-          "프로젝트 기본 카메라 배율(0.25~6, 생략=1). 해상도는 픽셀 밀도이고 보이는 범위는 이 배율이 정한다."
+          "프로젝트 기본 카메라 배율(0.25~6, 생략=1). 사용자가 전역 배율 변경을 직접 요청했을 때만 설정한다(도트 게임 ≤540p는 정수 1·2만, 특정 방 확대는 set_map_properties의 zoom 사용)."
           + " 1920x1080 배경 아트를 1:1로 쓰려면 playResolution 1440x1080 + cameraZoom 4.5."
           + " 이벤트 명령(m2-201)은 이 값을 일시적으로 덮어쓴다.",
       },
       playResolution: {
         type: "object",
         description:
-          "게임 논리 해상도(픽셀 밀도). 올려도 보이는 범위는 안 늘고 도트만 선명해진다 — "
-          + "범위는 카메라 배율(script_cutscene 의 camera.zoom, CAMERA_ZOOM_LIMITS 0.25~6)이 정한다. "
-          + "1920x1080 배경 아트를 1:1로 쓰려면 1440x1080 + zoom 4.5(시야 20x15 타일 = 320x240 과 동일, 배경 배율 1.0).",
+          "게임 논리 해상도(픽셀 밀도). 사용자가 해상도·화면 비율 변경을 직접 요청했을 때만 설정한다 — 임의로 바꾸면 모든 맵의 시야와 UI 비율이 어긋난다. "
+          + "고해상도(>540p)로 올릴 때는 cameraZoom을 함께 맞춰야 한다(예: 1440x1080 + cameraZoom 4.5).",
         properties: {
           width: { type: "integer", minimum: 160, maximum: 1920 },
           height: { type: "integer", minimum: 120, maximum: 1080 },
