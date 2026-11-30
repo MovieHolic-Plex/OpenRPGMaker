@@ -61,13 +61,22 @@ function syncCanvasToolbarMount(): void {
 /**
  * 캔버스 도구 알약(.canvas-toolbar · 붓·영역·자동 채우기·↶↷)을 등록한다.
  * 상단 헤더 슬롯(.studio-tool-tray-slot)이 열려 있으면 그 자리로 바로 붙는다.
+ * null 로 해제할 때는 헤더 슬롯에 남아 있던 기존 DOM 노드도 함께 떼어낸다.
  */
 export function registerCanvasToolbarNode(node: HTMLElement | null): void {
+  if (canvasToolbarNode && canvasToolbarNode !== node) {
+    canvasToolbarNode.remove();
+  }
   canvasToolbarNode = node;
   if (node) {
     renderCanvasToolPill(node);
     syncCanvasToolbarMount();
   }
+}
+
+/** AI 스튜디오 등에서 일시 입양했던 도구 알약을 현재 살아 있는 헤더 슬롯으로 다시 맞춘다. */
+export function resyncCanvasToolbarMount(): void {
+  syncCanvasToolbarMount();
 }
 
 /**

@@ -23,6 +23,7 @@ import { createPlanningListView, currentPlanningMapId, type PlanningListView } f
 import { listMapPlanningItems } from "@/editor/mapPlanningActions";
 import { openToolBrowserModal } from "@/editor/panels/toolBrowserModal";
 import { createStudioDirectorBoard } from "@/editor/panels/studioDirectorBoard";
+import { resyncCanvasToolbarMount } from "@/editor/panels/editorZoomToolbar";
 import type { ToolDefinition } from "@/editor/tools/types";
 import { subscribeTeamActivity } from "@/ai/piAgent/teamActivity";
 import { LANE_STATUS_LABEL, type LaneState } from "@/ai/piAgent/lane";
@@ -1302,6 +1303,7 @@ export function createStudioShell(options: StudioShellOptions): StudioShell {
     }
     parked = [];
     monitorChrome.replaceChildren();
+    resyncCanvasToolbarMount();
     requestCanvasFit();
   };
 

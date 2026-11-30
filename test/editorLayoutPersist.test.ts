@@ -151,6 +151,7 @@ function mockEditorDependencies(): void {
     },
     registerCanvasToolbarNode: () => {},
     mountCanvasToolbarSlot: () => {},
+    resyncCanvasToolbarMount: () => {},
     setCanvasZoomPillHost: () => {},
   }));
   vi.doMock("@/editor/panels/mapList", () => ({
