@@ -280,9 +280,11 @@ export function markTeamBoardFailed(state: TeamBoardState, message: string): Tea
 export function teamBoardFailureReason(state: TeamBoardState): string | undefined {
   if (state.phase !== "실패") return undefined;
   const agentReason = (agent: TeamBoardAgent): string => {
-    // 보고(summary)는 오류 전에 한 말일 수 있다 — assistant 뒤 error 면 summary 는 앞의 답이다. 기록된 오류를 먼저 쓴다.
-    const lastError = [...agent.log].reverse().find((entry) => entry.kind === "error");
-    return (lastError && "text" in lastError ? lastError.text : "") || agent.summary || agent.lastLine;
+    // 보고(summary)는 오류 전에 한 말일 수 있다 — assistant 뒤 error 면 summary 는 앞의 답이다. 그래서 과정 행에서 고른다:
+    // 나중에 남은 쪽(마지막 error, 또는 그 뒤의 실패한 done 보고). 제공자 오류 뒤 실행이 이어지다 다른 까닭으로 실패하면 그 까닭이 답이다.
+    const last = [...agent.log].reverse().find((entry) => entry.kind === "error" || (entry.kind === "done" && !entry.ok && entry.summary.trim().length > 0));
+    const fromLog = last?.kind === "error" ? last.text : last?.kind === "done" ? last.summary : "";
+    return fromLog || agent.summary || agent.lastLine;
   };
   return state.error
     || state.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agentReason(agent)}`).join("\n")

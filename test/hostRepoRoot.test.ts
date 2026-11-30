@@ -78,5 +78,7 @@ describe("unguardedImportMetaReads", () => {
     expect(flagged("  return import_meta.url ? fileURLToPath(import_meta.url) : null;")).toBe(false);
     expect(flagged("  const a = import_meta.url && fileURLToPath(import_meta.url);")).toBe(false);
     expect(flagged('  const a = typeof import_meta.url === "string" ? fileURLToPath(import_meta.url) : null;')).toBe(false);
+    expect(flagged('  return typeof import_meta.url === "undefined" ? fileURLToPath(import_meta.url) : null;')).toBe(true);
+    expect(flagged('  return typeof import_meta.url !== "undefined" ? fileURLToPath(import_meta.url) : null;')).toBe(false);
   });
 });
