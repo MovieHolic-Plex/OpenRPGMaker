@@ -4,6 +4,7 @@
 // 일꾼 미리보기는 맵 목록과 같은 내용 해시 썸네일 캐시(mapThumbnail → 공용 thumbCache 로 옮겨 갈 자리)를 쓴다.
 import type { PiAgentEvent } from "@/ai/piAgent/protocol";
 import { labelRunningForm } from "@/editor/aiActivityNarration";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { el } from "@/util/dom";
 import type { AiLiveStatus } from "./aiLiveStatus";
 import { createRunTimeline, type TimelineLane, type TimelineRow, type TimelineSnapshot } from "./aiRunTimeline";
@@ -274,11 +275,27 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     if (options.onPaint && typeof performance !== "undefined") options.onPaint(performance.now() - paintStart);
   };
 
+  let gestureUnsub: (() => void) | null = null;
   const schedule = (): void => {
+    if (root.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          schedule();
+        });
+      }
+      return;
+    }
     if (scheduled) return;
     scheduled = true;
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(paint);
-    else setTimeout(paint, 16);
+    if (typeof requestAnimationFrame === "function") {
+      requestAnimationFrame(() => {
+        if (root.isConnected && isMapGestureActive()) { scheduled = false; schedule(); return; }
+        paint();
+      });
+    } else setTimeout(paint, 16);
   };
 
   const ensureTicker = (): void => {
@@ -304,6 +321,8 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
       options.live.finish();
       timeline.finish(ok);
       if (ticker) { clearInterval(ticker); ticker = null; }
+      gestureUnsub?.();
+      gestureUnsub = null;
       // 패널이 이미 내려갔으면(문서가 없음 — 시험 해체·창 닫힘 뒤 늦게 끝난 실행) 그릴 곳이 없다.
       if (typeof document === "undefined") return;
       paint();

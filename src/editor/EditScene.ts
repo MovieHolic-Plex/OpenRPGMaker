@@ -3036,9 +3036,12 @@ export class EditScene extends PhaserRuntime.Scene {
     const mapId = this.mapId();
     const map = mapId ? store.getCurrent().maps[mapId] : undefined;
     // A full page bake can occupy the main thread for hundreds of milliseconds.
-    // Keep pointer samples cheap on authored terrain maps and draw the final
-    // state on release instead of starting a bake mid-stroke.
-    return this.isPainting && !!map && map.width * map.height >= 512;
+    // Keep pointer samples and camera pans cheap on authored terrain maps and draw
+    // the final state on release instead of starting a bake mid-gesture.
+    const gestureBusy = this.isPainting
+      || (this.cameraPanController?.active() ?? false)
+      || (this.dragOperationHandler?.busy() ?? false);
+    return gestureBusy && !!map && map.width * map.height >= 512;
   }
   private scheduleReliefRender(): void {
     if (this.reliefRenderQueued) return;
@@ -3710,9 +3713,9 @@ export class EditScene extends PhaserRuntime.Scene {
     if (wasPainting) this.tilePaintEngine?.endStroke();
     this.isPainting = false;
     this.lastPaintKey = "";
-    if (this.reliefRenderDeferred || (wasPainting && editorState.get().tool === "relief")) this.scheduleReliefRender();
     this.stopPan();
     this.syncMapGestureFlag();
+    if (this.reliefRenderDeferred || (wasPainting && editorState.get().tool === "relief")) this.scheduleReliefRender();
     return "gesture";
   }
 

@@ -8,6 +8,7 @@ import { ACTIVITY_APPLIED_SUMMARY, ACTIVITY_APPLYING_SUMMARY, activityText, type
 import { activityArchiveFailed, readActivityArchive, retainActivityTrace } from "@/ai/activityTraceArchive";
 import { bindActivityLevel, createActivityLevelControl, getActivityLevel } from "./aiActivityPreference";
 import { toolBriefLabel, toolGroup, toolLabel } from "./aiToolLabels";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { friendlyExecutionError, GENERIC_EXECUTION_ERROR } from "@/ai/piAgent/userFacingCopy";
 
 export interface ActivityView { root: HTMLElement; update(trace: ActivityTrace | undefined, actor?: string): void }
@@ -128,6 +129,7 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
   };
   let watchedDetails: HTMLDetailsElement | null = null;
   let pendingRenderFrame = 0;
+  let gestureUnsub: (() => void) | null = null;
   const onWatchedDetailsToggle = (): void => {
     if (watchedDetails && watchedDetails.open) {
       watchedDetails.removeEventListener("toggle", onWatchedDetailsToggle);
@@ -150,10 +152,22 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     return false;
   };
   const scheduleRender = (): void => {
+    if (root.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          scheduleRender();
+        });
+      }
+      return;
+    }
     if (root.isConnected && typeof requestAnimationFrame === "function") {
       if (!pendingRenderFrame) {
         pendingRenderFrame = requestAnimationFrame(() => {
           pendingRenderFrame = 0;
+          if (root.isConnected && isMapGestureActive()) { scheduleRender(); return; }
           render();
         });
       }

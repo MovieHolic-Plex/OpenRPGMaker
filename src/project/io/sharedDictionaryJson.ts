@@ -395,11 +395,23 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   const reusable = new Map<string, Record<string, unknown>>();
   const skipValidatedTilesetIds = new Set<string>();
   const baselineTilesets = unchangedBaseline?.tilesets as Record<string, unknown> | undefined;
+  let reusedBattleAnimations: unknown[] | null = null;
   const parts: string[] = [];
   for (const key of Object.keys(view)) {
     const value = view[key];
     let piece: string | undefined;
-    if (key === "tilesets" && isPlainRecord(value)) {
+    if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
+      const animations = value.battleAnimations;
+      const baselineAnimations = (unchangedBaseline.database as unknown as Record<string, unknown> | undefined)?.battleAnimations;
+      if (Array.isArray(animations) && animations === baselineAnimations && animations.length > 0) {
+        // battleAnimations is read-only during deserialize/validateProjectReferences and accounts for
+        // ~90% of database JSON size. Keep all other database tables on the full roundtrip path.
+        reusedBattleAnimations = animations;
+        piece = JSON.stringify({ ...value, battleAnimations: [] });
+      } else {
+        piece = JSON.stringify(value);
+      }
+    } else if (key === "tilesets" && isPlainRecord(value)) {
       const tilesetParts: string[] = [];
       for (const id of Object.keys(value)) {
         if (pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
@@ -457,6 +469,9 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   }
   const raw = `{${parts.join(",")}}`;
   const parsed = JSON.parse(raw) as Record<string, unknown>;
+  if (reusedBattleAnimations && isPlainRecord(parsed.database)) {
+    (parsed.database as Record<string, unknown>).battleAnimations = reusedBattleAnimations;
+  }
   if (reusable.size > 0 && isPlainRecord(parsed.tilesets)) {
     const parsedTilesets = parsed.tilesets as Record<string, unknown>;
     for (const [id, shallow] of reusable) parsedTilesets[id] = shallow;

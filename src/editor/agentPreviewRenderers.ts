@@ -144,6 +144,8 @@ export interface AgentGhostPreviewRendererOptions {
 
 export class AgentGhostPreviewRenderer {
   private readonly domMarkers: HTMLElement[] = [];
+  private domMarkerHost: HTMLElement | null = null;
+  private domMarkerSig = "";
   private phaseChip: HTMLElement | null = null;
   private clock: () => number;
   private startTime: number | null = null;
@@ -811,11 +813,43 @@ export class AgentGhostPreviewRenderer {
     // Panning after the reveal must materialize the newly visible tiles too.
     if (this.animGroup && this.schedule.length) this.update();
     if (typeof document === "undefined") return;
-    this.clearDomMarkers();
     this.schedulePositionPhaseChip(previews);
-    if (previews.length === 0) return;
+    if (previews.length === 0) {
+      if (this.domMarkers.length > 0) this.clearDomMarkers();
+      return;
+    }
     const host = this.scene.game.canvas.parentElement;
-    if (!host) return;
+    if (!host) {
+      if (this.domMarkers.length > 0) this.clearDomMarkers();
+      return;
+    }
+    const actions = getInlineProposalActions();
+    const hidden = isAgentGhostPreviewHidden();
+    const sig = `${previews.map((p) => p.label || "").join("\u0000")}|${actions ? 1 : 0}|${hidden ? 1 : 0}`;
+    if (
+      this.domMarkers.length === previews.length
+      && this.domMarkerHost === host
+      && this.domMarkerSig === sig
+      && this.domMarkers.every((m) => m.parentElement === host)
+    ) {
+      // Reposition existing markers in place during pan/zoom instead of removing and recreating DOM nodes.
+      for (let i = 0; i < previews.length; i += 1) {
+        const rect = this.screenRect(previews[i]!.bounds);
+        const marker = this.domMarkers[i]!;
+        const left = `${rect.x}px`;
+        const top = `${rect.y}px`;
+        const width = `${rect.width}px`;
+        const height = `${rect.height}px`;
+        if (marker.style.left !== left) marker.style.left = left;
+        if (marker.style.top !== top) marker.style.top = top;
+        if (marker.style.width !== width) marker.style.width = width;
+        if (marker.style.height !== height) marker.style.height = height;
+      }
+      return;
+    }
+    this.clearDomMarkers();
+    this.domMarkerHost = host;
+    this.domMarkerSig = sig;
     for (const preview of previews) {
       const rect = this.screenRect(preview.bounds);
       const marker = document.createElement("div");
@@ -827,11 +861,10 @@ export class AgentGhostPreviewRenderer {
       marker.style.top = `${rect.y}px`;
       marker.style.width = `${rect.width}px`;
       marker.style.height = `${rect.height}px`;
-      if (isAgentGhostPreviewHidden()) marker.classList.add("is-ghost-hidden");
+      if (hidden) marker.classList.add("is-ghost-hidden");
       host.append(marker);
       this.domMarkers.push(marker);
     }
-    const actions = getInlineProposalActions();
     if (actions && previews.length > 0) {
       const firstMarker = this.domMarkers[0];
       if (firstMarker) {
@@ -920,6 +953,8 @@ export class AgentGhostPreviewRenderer {
   private clearDomMarkers(): void {
     for (const marker of this.domMarkers) marker.remove();
     this.domMarkers.length = 0;
+    this.domMarkerHost = null;
+    this.domMarkerSig = "";
   }
 }
 

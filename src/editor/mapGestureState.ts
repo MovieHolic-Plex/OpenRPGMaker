@@ -42,6 +42,36 @@ export function yieldWhileGesture(apply: () => void, state: { off: (() => void) 
   return true;
 }
 
+/**
+ * 사용자가 맵 위에서 칠하기·팬·드래그 중이면 제스처가 끝날 때까지(최대 `maxWaitMs`) 기다린다.
+ * 조수 체크포인트 적용이 사용자의 포인터 제스처 한복판을 끊지 않게 한다.
+ */
+export function waitForMapGestureIdle(signal?: AbortSignal, maxWaitMs = 900): Promise<void> {
+  if (!active || signal?.aborted) return Promise.resolve();
+  return new Promise<void>((resolve) => {
+    let done = false;
+    let off: (() => void) | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const finish = (): void => {
+      if (done) return;
+      done = true;
+      off?.();
+      off = null;
+      if (timer !== null) { clearTimeout(timer); timer = null; }
+      signal?.removeEventListener("abort", finish);
+      // Let one frame paint the user's completed stroke/pan before running heavy apply work.
+      if (typeof requestAnimationFrame === "function" && !signal?.aborted) {
+        requestAnimationFrame(() => resolve());
+      } else {
+        resolve();
+      }
+    };
+    off = subscribeMapGesture((on) => { if (!on) finish(); });
+    timer = setTimeout(finish, maxWaitMs);
+    signal?.addEventListener("abort", finish, { once: true });
+  });
+}
+
 /** 테스트 전용. */
 export function resetMapGestureForTest(): void {
   active = false;

@@ -1,6 +1,7 @@
 import type { PiAgentEvent } from "@/ai/piAgent/protocol";
 import { isAiLiveCanvasEnabled, subscribeAiLiveCanvas } from "@/editor/aiLiveCanvas";
 import { narrateAiActivity } from "@/editor/aiActivityNarration";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import type { Project } from "@/project/types";
 import { el } from "@/util/dom";
 import { bindActivityLevel, getActivityLevel } from "./aiActivityPreference";
@@ -191,11 +192,16 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
   };
 
   let pendingRaf = 0;
+  let gestureUnsub: (() => void) | null = null;
   let recentDirty = false;
   let pendingAttention: { label: string; target: string } | null = null;
   const flushUi = (): void => {
     pendingRaf = 0;
     if (disposed) return;
+    if (root.isConnected && isMapGestureActive()) {
+      scheduleUi();
+      return;
+    }
     if (recentDirty) {
       recentDirty = false;
       setText(count, `처리한 작업 ${processed}건`);
@@ -215,6 +221,17 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
     }
   };
   const scheduleUi = (): void => {
+    if (root.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          scheduleUi();
+        });
+      }
+      return;
+    }
     if (root.isConnected && typeof requestAnimationFrame === "function") {
       if (!pendingRaf) pendingRaf = requestAnimationFrame(flushUi);
       return;
@@ -225,6 +242,8 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;
+    gestureUnsub?.();
+    gestureUnsub = null;
     if (pendingRaf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(pendingRaf);
     pendingRaf = 0;
     clearInterval(timer);
