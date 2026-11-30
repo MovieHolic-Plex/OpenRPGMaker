@@ -6,6 +6,26 @@
 
 <!-- releases -->
 
+## 0.474.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 영역 드래그 직후 입력창이 먼저 뜨고 초점이 가게 한다 (#5572) (`7b011a7`)
+
+### 수정
+
+- **editor** — 영역 드래그 직후 입력창이 먼저 뜨고 초점이 가게 한다 (#5572) (`7b011a7`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — request-matching gates read todo asked declarations, drop readers.ts word regexes (AUDIT item 4) (#5574) (`3f2e762`)
+- **ai-v2** — prompt cards and region tools stop loading by request words (AUDIT item 3) (#5570) (`2784da3`)
+
+</details>
+
 ## 0.474.0 — 2026-11-30
 
 ### 주요 변경
