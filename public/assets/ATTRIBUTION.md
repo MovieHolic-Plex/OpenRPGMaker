@@ -241,6 +241,11 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - Paired 5-expression 64×64 pixel-art dialogue busts (`shared/portraits/sc-*/bust-{base,happy,sad,angry,surprised}.png`, 160 PNGs; 16-color indexed quantize, binary alpha, Astra cast-portrait Stage-1 + blind canary VQA locked) and zero-resize 1:1 48×48 close-up faces (`generated/faceset/missing-scarloxy-people1.png` and `missing-scarloxy-people2.png`, `#82b9e4` backdrop, sliced via `node scripts/slice-faceset-sheets.mjs`).
 - Pairing: `src/assets/scarloxyPeopleCharsets.json`, `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_scarloxy_people15..18`), and `src/assets/sharedPortraitAssets.ts` (`CAST_PORTRAIT_SETS`).
 
+### Undead 1–2 EasyRPG RTP Zombie & Undead Charsets (2026-11-30)
+
+- 16 walking zombie & undead sprites (`generated/charsets/Undead1.png`–`Undead2.png`, 288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `full12` mode, 2-stage mechanical + blind visual QA locked) on 16 official EasyRPG RTP 24×32 walking bases (`People1:0,1,3,4`, `People3:4,6,7`, `People4:4`, `People5:3`, `Actor1:2,6`, `Actor2:3`, `Actor3:0,2`, `Actor4:5,6`).
+- Upstream EasyRPG RTP (`https://github.com/EasyRPG/RTP`) is licensed under Creative Commons Attribution 4.0 International (`easyrpg/COPYING`, full author credits in `easyrpg/AUTHORS.md`). Changes were made: palettes, heads, garments, and undead anatomy were redrawn across all 12 frames per character (`src/assets/undeadCharsets.json`). The upstream authors do not endorse these derivatives.
+
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)
 
