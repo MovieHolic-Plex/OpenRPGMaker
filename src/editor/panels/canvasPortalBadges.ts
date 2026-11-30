@@ -92,6 +92,9 @@ export function mountCanvasPortalBadges(
     attrs: { "aria-label": "맵 이동 포털 바로가기" },
   });
   canvasArea.append(layer);
+  // 방향 C(2026-11-30): 칠하는 레이어(바닥·상위·…)에서는 배지를 그리지 않는다 — 시안 mock-C 의 조용한 지도.
+  // 이벤트 레이어에서만 보인다(CSS 가 data-edit-layer 를 읽는다). 맵 이동은 맵 이름 메뉴 「맵 바꾸기」 에도 있다.
+  layer.dataset.editLayer = editorState.get().layer;
 
   let rafId = 0;
 
@@ -175,6 +178,7 @@ export function mountCanvasPortalBadges(
   const unsubVp = subscribeEditorCameraViewport(() => schedulePaint());
   let lastPortalMapId = editorState.get().currentMapId;
   const unsubEditor = editorState.subscribe((state) => {
+    if (layer.dataset.editLayer !== state.layer) layer.dataset.editLayer = state.layer;
     if (state.currentMapId === lastPortalMapId) return;
     lastPortalMapId = state.currentMapId;
     schedulePaint();
