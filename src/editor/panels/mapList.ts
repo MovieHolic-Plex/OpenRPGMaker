@@ -1771,6 +1771,8 @@ export function resetMapListUiStateForTests(): void {
   renamingMapId = null;
   selectedMapIds.clear();
   expandedThreadMaps.clear();
+  openThreadMaps.clear();
+  closedThreadMaps.clear();
   lastClickedMapId = null;
   collapsedMapIds.clear();
   notifyThreadSearchChange();

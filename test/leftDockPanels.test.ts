@@ -337,6 +337,10 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     try {
       const gamewide = findByTestId(root, "ai-thread-gamewide");
       expect(gamewide).not.toBeNull();
+      // 방향 C: 「게임 전체」 는 접힌 줄(개수만) — 갈매기로 편다. 지금 맵의 대화는 처음부터 펼쳐져 있다.
+      expect(findByTestId(gamewide!, "ai-thread-row-gw_1")).toBeNull();
+      expect(findByTestId(gamewide!, "ai-thread-gamewide-count")?.textContent).toBe("1");
+      findByTestId(gamewide!, "ai-thread-gamewide-toggle")!.click();
       expect(findByTestId(gamewide!, "ai-thread-row-gw_1")?.textContent).toContain("전체 능력치 조정");
       expect(findByTestId(gamewide!, "ai-thread-badge-gw_1")?.textContent).toBe("작업 중");
 
@@ -360,9 +364,11 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     ]);
     try {
       const gamewide = findByTestId(root, "ai-thread-gamewide")!;
+      findByTestId(gamewide, "ai-thread-gamewide-toggle")!.click();
       expect(gamewide.querySelectorAll(".ai-thread-row")).toHaveLength(3);
       const more = findByTestId(gamewide, "ai-thread-gamewide-more");
       expect(more).not.toBeNull();
+      expect(more?.textContent).toBe("2개 더 보기");
       more!.click();
       expect(gamewide.querySelectorAll(".ai-thread-row")).toHaveLength(5);
       expect(findByTestId(gamewide, "ai-thread-gamewide-more")).toBeNull();
@@ -383,6 +389,9 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     const echoes = new Map([["map_b", [origRow]]]);
     const { root, workspace, openThreadSpy } = await setupSidebarWithThreads([origRow], { echoes });
     try {
+      // 방향 C: 지금 맵이 아닌 맵의 대화는 접혀 있다 — 갈매기로 편다.
+      expect(findByTestId(root, "ai-thread-group-map_b")).toBeNull();
+      findByTestId(root, "map-toggle-map_b")?.click();
       const groupB = findByTestId(root, "ai-thread-group-map_b");
       expect(groupB).not.toBeNull();
       const echo = findByTestId(groupB!, "ai-thread-echo-orig_1");
@@ -420,9 +429,9 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       { id: "mb_2", title: "숲속 가로등 놓기", savedAt: 100, homeMapId: "map_b" },
     ]);
     try {
-      // 먼저 map_b 를 접어 둔 뒤 검색하면 스레드 제목 일치로 다시 펼쳐져야 한다.
-      findByTestId(root, "map-toggle-map_b")?.click();
+      // 지금 맵이 아닌 map_b 의 대화는 접혀 있다(방향 C) — 검색하면 스레드 제목 일치로 펼쳐져야 한다.
       expect(findByTestId(root, "ai-thread-group-map_b")).toBeNull();
+      expect(findByTestId(root, "map-thread-count-map_b")?.textContent).toBe("2");
 
       setFilterQuery("우물");
       const rows = root.querySelectorAll(".ai-thread-row");
@@ -489,6 +498,7 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       { id: "mb_new", title: "달빛 숲 초안", savedAt: 100, homeMapId: secondId, freshness: "new" },
     ]);
     try {
+      findByTestId(root, "ai-thread-gamewide-toggle")!.click();
       expect(findByTestId(root, "ai-thread-badge-gw_new")?.textContent).toBe("새로");
       expect(findByTestId(root, "ai-thread-badge-ma_changed")?.textContent).toBe("바뀜");
       expect(findByTestId(root, "ai-thread-badge-ma_new")?.textContent).toBe("새로");
@@ -506,6 +516,7 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       { id: "gw_ctx", title: "전투 밸런스 조정", savedAt: 400, homeMapId: null },
     ]);
     try {
+      findByTestId(root, "ai-thread-gamewide-toggle")!.click();
       const row = findByTestId(root, "ai-thread-row-gw_ctx");
       expect(row).not.toBeNull();
       row!.dispatchEvent(new Event("contextmenu", { bubbles: true, cancelable: true }));
