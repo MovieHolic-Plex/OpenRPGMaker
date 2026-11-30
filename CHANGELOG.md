@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.463.1 — 2026-11-30
+
+### 주요 변경
+
+- **monster,fallen-star** — replace cult-fanatic sheet via official battle-gen gif20 pipeline (#5536) (`8a1d84d`)
+
+### 수정
+
+- **monster,fallen-star** — replace cult-fanatic sheet via official battle-gen gif20 pipeline (#5536) (`8a1d84d`)
+
 ## 0.463.0 — 2026-11-30
 
 ### 주요 변경
