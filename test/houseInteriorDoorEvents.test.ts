@@ -151,9 +151,15 @@ describe("house interior & proper door transfer events", () => {
       y: 5,
     });
     expect(stamped.ok, stamped.summary).toBe(true);
-    const sData = stamped.data as { entrances?: { x: number; y: number; front: { x: number; y: number } }[] };
+    const sData = stamped.data as {
+      entrances?: { x: number; y: number; note: string }[];
+      parts?: { kind: string; x: number; y: number; front?: { x: number; y: number } }[];
+    };
     expect(sData.entrances).toEqual([
-      expect.objectContaining({ x: 11, y: 6, front: { x: 11, y: 7 } }),
+      expect.objectContaining({ x: 11, y: 6 }),
+    ]);
+    expect(sData.parts).toEqual([
+      expect.objectContaining({ kind: "entrance", x: 11, y: 6, front: { x: 11, y: 7 } }),
     ]);
     // Target tileset now recognizes the grafted door cell natively
     expect(isEntranceArt(ctx.project, ctx.project.maps[mapId]!, 11, 6)).toBe(true);

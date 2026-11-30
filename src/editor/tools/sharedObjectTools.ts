@@ -375,7 +375,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       ];
       // 입구·상호작용·점원 등 부위가 있는 킷은 맵 절대 좌표로 해석해 돌려준다.
       const resolvedParts = kitDef ? resolveKitParts(kitDef, { x: Number(args.x), y: Number(args.y) }) : [];
-      const entrances = resolvedParts.length
+      const entranceDetails = resolvedParts.length
         ? resolvedParts
           .filter((p) => p.kind === "entrance")
           .map((p) => ({ x: p.x, y: p.y, width: p.width, front: p.front ?? { x: p.x, y: p.y + 1 }, note: p.note }))
@@ -385,8 +385,10 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
           const front = part.approach ? { x: Number(args.x) + part.approach.dx, y: Number(args.y) + part.approach.dy } : { x: ex, y: ey + 1 };
           return { x: ex, y: ey, width: part.w ?? 1, front, note: part.note ?? "" };
         });
-      const entranceText = entrances.length
-        ? ` · 입구 문 ${entrances.map(e => `(${e.x},${e.y})${e.width > 1 ? ` 폭${e.width}` : ""} [문앞 (${e.front.x},${e.front.y})]`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
+      // 기존 data.entrances 계약({x,y,note})을 유지하면서, 폭·접근 칸(width/front)은 data.parts 와 summary 로 함께 전달한다.
+      const entrances = entranceDetails.map(({ x, y, note }) => ({ x, y, note }));
+      const entranceText = entranceDetails.length
+        ? ` · 입구 ${entranceDetails.map(e => `(${e.x},${e.y})${e.width > 1 ? ` 폭${e.width}` : ""} [문앞 (${e.front.x},${e.front.y})]`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
         : "";
       const partsText = formatNonEntrancePartsNote(resolvedParts);
       const { tileMap: _tileMap, ...publicResult } = result;
