@@ -102,7 +102,7 @@ def render_kit_sheet(kits: list[dict], filename: str) -> str:
     sheet = Image.new("RGBA", (Wd, max(64, y + rowh + pad)), (36, 34, 52, 255))
     dr = ImageDraw.Draw(sheet)
     for x0, y0, k, im in place:
-        label = k["id"].replace("wz-v2-", "").replace("wz-ogv2-", "p7-")
+        label = k["id"].replace("wz-v2-", "").replace("wz-v5-", "v5-").replace("wz-ogv2-", "p7-")
         dr.text((x0, y0), label[:22], fill=(252, 250, 244, 255), font=FONT)
         sheet.alpha_composite(im.resize((im.width * S, im.height * S), Image.NEAREST), (x0, y0 + 14))
     sheet.save(IMG_DIR / filename, optimize=True)
@@ -289,7 +289,7 @@ def build_outdoor_tampers(d: dict) -> list[tuple[str, str, dict, list[tuple[int,
 
 
 def main() -> None:
-    active_kits = [k for k in DATA["structureKits"] if k["id"].startswith(("wz-v2-", "wz-v4-", "wz-ogv2-"))]
+    active_kits = [k for k in DATA["structureKits"] if k["id"].startswith(("wz-v2-", "wz-v4-", "wz-v5-", "wz-ogv2-"))]
     outdoor_kits = [k for k in active_kits if "실내" not in (k.get("ai", {}).get("tags") or [])]
     indoor_kits = [k for k in active_kits if "실내" in (k.get("ai", {}).get("tags") or [])]
 
@@ -396,7 +396,8 @@ def main() -> None:
         "- `create_map({ name, tilesetId: \"wizarding_world\", width: 54, height: 44 })` 후 `compose_wizarding_world_map({ mapId, style, seed })` 한 번으로 짠다.",
         "- `style`: `castle_courtyard`(호그와트 성채 중정) · `hogsmeade_village`(호그스미드 눈 덮인 상점가) · `quidditch_pitch`(야외 퀴디치 경기장) · `black_lake`(검은 호수 선착장) · `forbidden_forest`(금지된 숲 가장자리) · `greenhouse_grounds`(약초학 유리온실 단지).",
         "- 모든 건물은 남향이며 문 칸(`doors`)은 막힘, 바로 아래 접근칸(`access`)은 걸을 수 있는 바닥이다. 실내 이음은 `link_wizarding_world_interior` 를 쓴다.",
-        "- 인물·생물 걷기 칩은 `Wizarding1`~`Wizarding5` (35종, 용도 `wz-characters`)를 이벤트로 배치한다.",
+        "- 타일 조립형 건물 키트(`wz-v5-house-01`~`wz-v5-house-42`, 파츠 `wz-v5-win-*`·`wz-v5-bay-*`·`wz-v5-door-*`·`wz-v5-turret-*`)로 골목 상점·설원 여관·연립 상가·L/ㄴ/T/ㄷ 안뜰 저택·온실을 자유롭게 조립한다.",
+        f"- 인물·생물 걷기 칩은 `Wizarding1`~`Wizarding5` ({len(CHARS['characters'])}종, 용도 `wz-characters`)를 이벤트로 배치한다.",
     ])
 
     dict_lines = [
@@ -404,20 +405,20 @@ def main() -> None:
         "",
         HEAD,
         "",
-        "## 4×4 저대비 바탕 지형 & 47-모양 블롭 오토타일",
+        "## 4×4 저대비 바탕 지형 · 47-모양 블롭 오토타일 · v5 모듈형 건축 타일 그룹",
         "| 이름 | 그룹 id | 대표 칸 | 통행 |",
         "|---|---|---|---|",
     ]
     for g in DATA["tileGroups"]:
-        if g["id"].startswith("wz:wz-v3-"):
+        if g["id"].startswith(("wz:wz-v3-", "wz:wz-v5-mod-")):
             t = g["tileIds"][0]
-            dict_lines.append(f"| {g['name']} | `{g['id']}` | {t} ({len(g['tileIds'])}칸) | {'걷는다' if passable(t) else '막힘(물)'} |")
+            dict_lines.append(f"| {g['name']} | `{g['id']}` | {t} ({len(g['tileIds'])}칸) | {'걷는다' if passable(t) else '막힘'} |")
     dict_lines.append("\n## 다중 칸 야외 조립 키트 전체 배열 (`stamp_tileset_object`)")
     for k in outdoor_kits:
         t_rows = [r["tiles"] for r in k["rows"]]
         u_rows = [r["upperTiles"] for r in k["rows"]]
         ent = next((p for p in (k.get("parts") or []) if p.get("kind") == "entrance"), None)
-        ent_txt = f" · 문 칸 dx={ent['dx']}..{ent['dx'] + ent.get('w', 1) - 1}, dy={k['height'] - 1}(막힘)" if ent else ""
+        ent_txt = f" · 문 칸 dx={ent['dx']}..{ent['dx'] + ent.get('w', 1) - 1}, dy={ent.get('dy', k['height'] - 1)}(막힘)" if ent else ""
         dict_lines.append(
             f"### `{k['id']}` {k['name']} — {k['width']}×{k['height']}{ent_txt}\n"
             f"- {k['ai']['description'][:160]}\n"

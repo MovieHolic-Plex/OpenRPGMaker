@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 26,
-  "totalSprites": 905,
+  "totalBatches": 27,
+  "totalSprites": 937,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -14715,6 +14715,527 @@
             "assetId": "tex_wizarding-ogv2-v4",
             "sheetBlob": "95cced615c1b1ae447848bdec9a8d3501b8a45d965fb8d57c49534bdb02023f5",
             "kitId": "wz-v4-stair-stone-up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wizarding-ogv2-v5",
+      "spec": "tiledata/wizarding-ogv2-v5/spec.json",
+      "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 32,
+      "items": [
+        {
+          "id": "wz-v5-band-jetty-beams",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-band-jetty-beams.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "b9309d187d35bcd4a6a66cc522358c31ea0c5f81f4df1d43a24c4ffd4681596f",
+          "fileSha256": "e6fc957b293e42f71433df63282e3c0cda816dd543a68a417d50e740dbb16c11",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
+          "promptBrief": "상층이 앞으로 돌출되는 튜더식 조각 코벨 받침과 그림자 띠장 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-band-jetty-beams"
+          }
+        },
+        {
+          "id": "wz-v5-bay-artifacts",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-bay-artifacts.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e1becd03cb2859dab278f8f263c4de785d889ddac02a9cbe0155c8ca61f2d7de",
+          "fileSha256": "bf3c44aa3001d908a583adb8b73ecfcb11b54517cf61450ef8f2f87a4301376b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "황동 혼천의와 푸른 수정구·지팡이 거치대가 진열된 3/4 돌출 마도구 쇼윈도.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-bay-artifacts"
+          }
+        },
+        {
+          "id": "wz-v5-bay-potions",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-bay-potions.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "8c2c1ba0665e2433a4a0bdf34c2797c9272879a9a1276c8266a1c35cd7228d2c",
+          "fileSha256": "c7f73da8fbcc94af664e79e6c527a0316de5ca64829f14ab6db8239c51ebce52",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "에메랄드·자수정·황금빛 시약 플라스크가 빛나는 3/4 돌출 약방 쇼윈도.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-bay-potions"
+          }
+        },
+        {
+          "id": "wz-v5-bay-sweets",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-bay-sweets.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "031bfb194d6be485ec57486546d89d3620f92751a407065ecb5c0a39c7031660",
+          "fileSha256": "90bb01c1632ce96b6a2c2869249848b82b4b4eddd62b9c18d0b5c450e3d5ed4c",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "파스텔 사탕 유리병과 리본 상자·층층 케이크가 진열된 3/4 돌출 과자점 쇼윈도.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-bay-sweets"
+          }
+        },
+        {
+          "id": "wz-v5-bay-tomes",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-bay-tomes.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "93b35af37888e7bd836373e615acceea9a929a75bfcad0e2c53d79deec5005de",
+          "fileSha256": "b3b815e69064006a29cf09838db1fe8709e6804fae7b9ba33e13e70863f16a7d",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "동판 차양 아래 고서적과 양피지 두루마리가 진열된 3/4 돌출 상점 쇼윈도.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-bay-tomes"
+          }
+        },
+        {
+          "id": "wz-v5-door-castle-single",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-door-castle-single.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "90b41e473ec31acbb6beb73d741b79ecfb12aa494cfc18b6494b6a292b1bc9ba",
+          "fileSha256": "e27327260d6f315e945c76191bd07fa38caeb6f6e369b6d752601c9ab58e2bf3",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "연철 경첩과 반원 채광창·돌 디딤단을 갖춘 1×2 석조 아치 출입문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-door-castle-single"
+          }
+        },
+        {
+          "id": "wz-v5-door-conservatory",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-door-conservatory.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e0135674f58c90f12b8cb85eb5a38354b3554fff7b7b46c8d8c9b20782e3df29",
+          "fileSha256": "ae3454b7bf3b5e04407249a5be8910aa5a05c8e74a204f0b0e773b691d8216f7",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "섬세한 연철 장식과 아치 유리창으로 제작된 2×2 온실 정문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-door-conservatory"
+          }
+        },
+        {
+          "id": "wz-v5-door-gothic-double",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-door-gothic-double.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "4a2c6fdce1dfe33841e6eea77cd7c022bda6c8ca24cc97707acff2522a8cb905",
+          "fileSha256": "2ace1281a7b4229370aac3f20deef9955a3959f2e8b3a1ed289f1f44b9675083",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "조각된 석조 첨두 아치와 철제 장식 참나무 쌍문·돌 계단으로 구성된 대형 정문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-door-gothic-double"
+          }
+        },
+        {
+          "id": "wz-v5-door-shop-wood",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-door-shop-wood.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "2b21b5cf45afe7dbb48587cdadf1255f9d2f6c209d9b1da01f434decad489d6d",
+          "fileSha256": "5de3d949f1d6ccdcb408ac8378018ddbd834da38e1e752a9f62aff6f82a301b5",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "따뜻한 상단 유리창과 황동 손잡이·돌 문턱이 달린 1×2 상점 출입문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-door-shop-wood"
+          }
+        },
+        {
+          "id": "wz-v5-parapet-crenel",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-parapet-crenel.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "4b14f2c27d13612787eb157a9e48beae64aeaa5e68580920b955255f1ddd850f",
+          "fileSha256": "251dd3ec9b6878b3158e650e45876cb5e160f64a3d39b089df78d5412f49f58f",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "윗면 석재 두께가 보이는 3/4 탑뷰 성채 총안(메를론) 옥상 흉벽 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-parapet-crenel"
+          }
+        },
+        {
+          "id": "wz-v5-roof-amethyst",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-amethyst.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "eb8c59e68b52f81a0501f80dab155de262269f0c4043ef6496a1e6e17712d5b2",
+          "fileSha256": "3df7358abcac066651b887259f7d3027beefc189d5bc6f0f75d11ce8742b2395",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "표준 9패치 경사 지붕, 정면 삼각 박공, 날개 골이음을 담은 자수정 보라 기와 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-amethyst"
+          }
+        },
+        {
+          "id": "wz-v5-roof-chimney-brick",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-chimney-brick.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "b43d5b0cc40f0642c2b3ceba696b5c767f50aa43c2dcf8cd2449756b084d8b98",
+          "fileSha256": "1a737a9aa2ef18b6188fd6e098a4e8072c32fac957a4e728a7a7b134b9f3465b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "계단식 코벨 머리장식과 도기 연통을 올린 3/4 적벽돌 지붕 굴뚝.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-chimney-brick"
+          }
+        },
+        {
+          "id": "wz-v5-roof-chimney-stone",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-chimney-stone.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "b67b2fc5b1c8fdf91792dbaec564688a709ba2f7332381244c9b69484dcf4a17",
+          "fileSha256": "e3f15543ccf145a83d816dceec5f8096d010902e25ce56303b73ccd011f36670",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "3/4 입체 양감의 다듬은 석조 몸통과 테라코타 쌍연통이 달린 지붕 굴뚝.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-chimney-stone"
+          }
+        },
+        {
+          "id": "wz-v5-roof-crimson",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-crimson.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "181cd6ac848417bcaa37a3aaf2dc19e0eb3eccfcbc4a1c2047041b0f58772714",
+          "fileSha256": "33fc022a86d3a34d2af906f37128fd56472c2c778af0dd3e3fccd7c98b2f344c",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "따뜻한 진홍 기와와 크림 반목조 박공·날개 골이음을 담은 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-crimson"
+          }
+        },
+        {
+          "id": "wz-v5-roof-dormer",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-dormer.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "26fde8c9e4386ab1c2865368043280c4f8b723a3589385e14f5a73de880817db",
+          "fileSha256": "0805ec1579e42cd4dc79325396f02c876c79f1a6e5fd0dfbf63c6023f2c11470",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "지붕 경사면 위에 얹는 소형 슬레이트 박공 도머 다락창.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-dormer"
+          }
+        },
+        {
+          "id": "wz-v5-roof-glass-arch",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-glass-arch.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "fd54d3dbf6502369809fbadb882ceeca1d8ea155fa7604bfdf31998b09e23182",
+          "fileSha256": "7ff68243c9c196a1a07280404164695b309c6005feb0e47c2f75104ad2e54ef1",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "연철 용마루 장식과 곡선 유리 볼트 리브로 구성된 약초 온실 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-glass-arch"
+          }
+        },
+        {
+          "id": "wz-v5-roof-mint",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-mint.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "d33d4bdd281652f3a8fc830c0f297c5864ed2c1120e5c8b53ddf5b080b1d62d3",
+          "fileSha256": "fcc4e46059319e8636c5fc3c9bcdbf78eae7d95841794220b7a597d66cb20c2c",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "마법 과자점·찻집에 어울리는 세이지 민트 기와와 정면 박공·골이음 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-mint"
+          }
+        },
+        {
+          "id": "wz-v5-roof-slate",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-slate.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "df2c9ff787841f0c76535c5510665149d9e000650e2c8dbdeff6567f16411afc",
+          "fileSha256": "721f3a0fc413d65cdc228a9475440ae337188cd6dfb93e45c83a1ef7a0c749df",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "표준 9패치 경사 지붕, 정면 삼각 박공, L·T·ㄷ 날개 골이음을 담은 청석 슬레이트 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-slate"
+          }
+        },
+        {
+          "id": "wz-v5-roof-snow-slate",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-snow-slate.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "2e05b8f9675dbcf5cededf1d66ccc14aa061e5ac320423fef2071a5e5864766a",
+          "fileSha256": "5edb0067a39375d2a05aa841433a53df458abbd005b0b0e1b4cd468d158447e3",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "소복한 눈더미가 용마루와 처마·박공에 쌓인 겨울 마을 슬레이트 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-snow-slate"
+          }
+        },
+        {
+          "id": "wz-v5-roof-snow-timber",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-snow-timber.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "eba71b24e07f4b599fae8a9587c8945b6bc3d7bdb8b9fd276c19b72c89f31047",
+          "fileSha256": "18b71f65acd5f0e4e1ce44bc78313fd845b7977fc619fd6ea3865325dcf0cc22",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "따뜻한 삼나무 기와 위에 두툼한 겨울 눈이 내려앉은 상점가 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-snow-timber"
+          }
+        },
+        {
+          "id": "wz-v5-roof-verdigris",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-roof-verdigris.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "2f5ae1e4f84ea0a45b51f7075c02df2df132c7168f7aab0b89a847cf0419199a",
+          "fileSha256": "092e131319ea83e1219113db64487c4cc2bd8878a62d5c02bae86316b76fa2a5",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_roofs.py",
+          "promptBrief": "산화된 청록 동판 기와와 정면 삼각 박공·날개 골이음을 담은 지붕 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-roof-verdigris"
+          }
+        },
+        {
+          "id": "wz-v5-sign-hanging-iron",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-sign-hanging-iron.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "550089dfe9a907baa5d6b6782b01e348140500d12c2a09922a27a349b3cbe7ed",
+          "fileSha256": "fe21e6e962c5be0a0866e47da9ea9fb86dafdb09e4e693672053073a4d7ddad4",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "글자 없이 황금 가마솥과 별 문양만 새긴 연철 걸이형 상점 간판.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-sign-hanging-iron"
+          }
+        },
+        {
+          "id": "wz-v5-turret-cone-slate",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-turret-cone-slate.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "4ecf235278a18753a5e78bd9f901b05cf98281652f06234f3323cedadafe1e48",
+          "fileSha256": "c376d2c37ba5823484a60e6d6d658f83af3f50f68e72e7bea9a07afea68af76b",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "황동 풍향계 첨탑과 푸른 슬레이트 고깔 지붕·석조 원통 몸체로 이루어진 3×4 모서리 포탑.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-turret-cone-slate"
+          }
+        },
+        {
+          "id": "wz-v5-wall-dark-brick",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-dark-brick.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "bd603d720588aea25f7e83c2e8f1d9ee4825731d058e9f49446ee9c91f15d0a1",
+          "fileSha256": "ac40a93cbd60be6a1c384f5fd3b1dd9870efa3f1dffe5b20f55cffb4c16a53d8",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
+          "promptBrief": "깊은 적갈색 벽돌과 모서리 석재 코인 블록으로 마감한 마법 골목 외벽 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-wall-dark-brick"
+          }
+        },
+        {
+          "id": "wz-v5-wall-glass-conservatory",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-glass-conservatory.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "cacba59ef57ffede839da9e67ad6b095636b5519708c77b456837f906a43278d",
+          "fileSha256": "d9bf5fd491f82bf0001f336e86e8ef377f9269734fe3529ac44bd9250a69118e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
+          "promptBrief": "어두운 연철 기둥과 빛나는 식물원 유리창·벽돌 기단으로 구성된 온실 외벽 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-wall-glass-conservatory"
+          }
+        },
+        {
+          "id": "wz-v5-wall-gothic-ashlar",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-gothic-ashlar.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "186c66254c8032a3ce3bec51178ba30494277776ca5d16dc0e0c55d0d09d2ee3",
+          "fileSha256": "bc2dd76b019a9e5dac30ed21bd07f377b8a382d539524c145f8dce3f253510da",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
+          "promptBrief": "64×48 9-슬라이스 및 부벽 기둥을 포함한 스코틀랜드 석회암 외벽 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-wall-gothic-ashlar"
+          }
+        },
+        {
+          "id": "wz-v5-wall-slate-tower",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-slate-tower.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "a5ae386745b3b45a68ea6f5a1d7f02fefc6a8307a161c8b543859ab593c72b12",
+          "fileSha256": "69aef80a80b74d4ffa3dbb34419f2fc02c16c07589172ed8991c3e4a64857e11",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
+          "promptBrief": "묵직한 청회색 점판암 석재와 부벽 기둥을 갖춘 성채·기숙사 외벽 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-wall-slate-tower"
+          }
+        },
+        {
+          "id": "wz-v5-wall-tudor-cream",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-tudor-cream.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "ead13af2cd404bf2b12ced7a0aa87a746a4f2b37e6dd822a3116731b03005272",
+          "fileSha256": "7713580f1bfd45facc3587eb31cec034f854571583043dcc4b1981530a1c0506",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
+          "promptBrief": "따뜻한 크림 회벽과 어두운 참나무 골조·돌 기단으로 구성된 튜더 상점 외벽 모듈.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-wall-tudor-cream"
+          }
+        },
+        {
+          "id": "wz-v5-win-arched-stone",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-arched-stone.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "94e9b60583e4e7f48bd800eb2d5679180393abab1d6dddf5b42757ad08598cee",
+          "fileSha256": "52c93e4dfaef1092c4654688c1fca8b0c0ce580c05a36944a80c8d2977955120",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "다락층이나 좁은 벽 칸에 배치하는 1×1 석조 아치 창문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-win-arched-stone"
+          }
+        },
+        {
+          "id": "wz-v5-win-gothic-lancet",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-gothic-lancet.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "35a92b32ebfd2439f7d419e74f0501e53637c69ab17b2bc5340725cea4643606",
+          "fileSha256": "16a63d0b134299b9356b5f392298e3eb5fd106031c0f1ec5fd9185945cec91c0",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "어떤 외벽 위에도 겹쳐 찍는 뾰족 석조 아치 스테인드글라스 창문.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-win-gothic-lancet"
+          }
+        },
+        {
+          "id": "wz-v5-win-gothic-rose",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-gothic-rose.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "0201c66351d4fb6674db97f916ffa1374786b0c4217086f9ee2fe1654dd4ab74",
+          "fileSha256": "10640ffa59c2e4fc8bd109ccc762ca6d8d76f048e029171612db41065beffde1",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "박공 아래나 성채 정면에 배치하는 보석빛 원형 석조 장미창.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-win-gothic-rose"
+          }
+        },
+        {
+          "id": "wz-v5-win-tudor-lattice",
+          "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-tudor-lattice.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "b970c0fb8c8b4d28383de9bd7c2c8015c4d5cb12ca7a083f57bc662e52e353fd",
+          "fileSha256": "941e75512a8a8f505bff45f5a10266eed9747c3a5ab2a9bc3c84baaabb4fe24e",
+          "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
+          "promptBrief": "따뜻한 촛불 빛이 비치는 참나무 틀 마름모 격자 창문과 창턱 화분.",
+          "packRef": {
+            "tilesetId": "ts_wizarding-ogv2-v5",
+            "assetId": "tex_wizarding-ogv2-v5",
+            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "kitId": "wz-v5-win-tudor-lattice"
           }
         }
       ]

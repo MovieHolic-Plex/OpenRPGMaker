@@ -302,21 +302,24 @@ class Board {
     const r: WizardingRect = { x, y, w: kit.width, h: kit.height };
     if (!this.canPlace(r, 1, ["grass", "snowfield", "stone", "snow", "dirt", "turf"])) return undefined;
     const ent = (kit.parts ?? []).find((p) => p.kind === "entrance");
+    const doorDy = ent?.dy ?? kit.height - 1;
     const dxs = ent
       ? Array.from({ length: ent.w ?? 1 }, (_, k) => ent.dx + k)
       : [Math.floor(kit.width / 2)];
-    const doors = dxs.map((dx) => ({ x: x + dx, y: y + kit.height - 1 }));
-    const access = dxs.map((dx) => ({ x: x + dx, y: y + kit.height }));
+    const doors = dxs.map((dx) => ({ x: x + dx, y: y + doorDy }));
+    const access = dxs.map((dx) => ({ x: x + dx, y: y + doorDy + 1 }));
     for (const a of access) {
-      if (!this.inBounds(a.x, a.y + 1)) return undefined;
+      if (!this.inBounds(a.x, Math.max(a.y + 1, y + kit.height))) return undefined;
     }
     this.stampRaw(kitId, x, y, "building");
     for (const a of access) {
-      this.paintCell(a.x, a.y, roadMat);
-      this.paintCell(a.x, a.y + 1, roadMat);
-      this.reserve({ x: a.x, y: a.y, w: 1, h: 2 });
+      const southExitY = Math.max(a.y + 1, y + kit.height);
+      for (let py = a.y; py <= southExitY; py++) {
+        this.paintCell(a.x, py, roadMat);
+      }
+      this.reserve({ x: a.x, y: a.y, w: 1, h: southExitY - a.y + 1 });
       if (roadY !== undefined) {
-        const yMin = Math.min(a.y, roadY), yMax = Math.max(a.y, roadY);
+        const yMin = Math.min(a.y, roadY), yMax = Math.max(southExitY, roadY);
         this.paint({ x: a.x, y: yMin, w: 2, h: yMax - yMin + 1 }, roadMat);
         this.reserve({ x: a.x, y: yMin, w: 2, h: yMax - yMin + 1 });
       }
@@ -409,14 +412,30 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
   b.roadLine(cx, H - 1, cx, northStop, 3, mainMat);
   b.roadLine(0, cy, W - 1, cy, 3, mainMat);
 
+  const pickPool = (ids: readonly string[], idx: number, fallback: string): string => {
+    const avail = ids.filter((id) => Boolean(pal.kit(id)));
+    if (avail.length === 0) return fallback;
+    return avail[(Math.abs(seed * 7 + idx * 3)) % avail.length]!;
+  };
+
   if (style === "castle_courtyard") {
-    // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Clocktower, Astronomy Turret & Fountain
+    // Grand Gothic Academy Courtyard combining Landmark Towers with Modular U/T/L Courtyard Wings & Turret Dormitories
     b.paintRounded({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone", 3);
-    b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
-    b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", 10, cy + 3, cy, "stone");
-    b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 15, cy + 3, cy, "stone");
+    const northHall = pickPool(
+      ["wz-v5-house-31", "wz-v5-house-29", "wz-v5-house-37", "wz-v2-bld-great-hall"],
+      0,
+      "wz-v2-bld-great-hall",
+    );
+    const northKit = pal.kit(northHall);
+    const northX = cx - Math.floor((northKit?.width ?? 8) / 2);
+    b.placeBuilding(northHall, northX, 2, 13, "stone");
+    b.placeBuilding("wz-v2-bld-clocktower", 10, 3, 15, "stone");
+    b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 3, 15, "stone");
+    const westDorm = pickPool(["wz-v5-house-35", "wz-v5-house-33", "wz-v5-house-38"], 1, "wz-v2-bld-greenhouse");
+    const eastDorm = pickPool(["wz-v5-house-36", "wz-v5-house-27", "wz-v5-house-28"], 2, "wz-ogv2-bld-owl-post-tower");
+    b.placeBuilding(westDorm, 10, cy + 2, cy, "stone");
+    const eastKit = pal.kit(eastDorm);
+    b.placeBuilding(eastDorm, W - 10 - (eastKit?.width ?? 7), cy + 2, cy, "stone");
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
     b.reserve({ x: cx - 1, y: gateY, w: 2, h: 6 });
@@ -436,21 +455,32 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 4, cy + 3, ["stone"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 12);
   } else if (style === "hogsmeade_village") {
-    // Snow-Blanketed Hogsmeade Wizard Shopping High Street (snowfield base + 47-blob snowbank cobble lanes + winter snow pines!)
+    // Snow-Blanketed Wizard Shopping Village assembled from varied Modular Snow Gables, Rowhouses & L-Inns!
     const northSt = 11;
     const southSt = H - 8;
     const midY = Math.max(northSt + 2, cy - 7);
     b.roadLine(4, northSt, W - 5, northSt, 3, "snow");
     b.roadLine(4, southSt, W - 5, southSt, 3, "snow");
     b.paintRounded({ x: cx - 5, y: cy - 3, w: 11, h: 7 }, "snow", 2);
-    b.placeBuilding("wz-v2-bld-three-broomsticks", 5, 2, northSt, "snow");
-    b.placeBuilding("wz-v2-bld-honeydukes", 14, 3, northSt, "snow");
-    b.placeBuilding("wz-ogv2-bld-wand-shop", cx + 3, 2, northSt, "snow");
-    b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 11, 2, northSt, "snow");
-    b.placeBuilding("wz-v2-bld-tome-scroll-shop", 7, midY, cy, "snow");
-    b.placeBuilding("wz-v2-bld-joke-shop", W - 13, midY, cy, "snow");
-    b.placeBuilding("wz-ogv2-bld-owl-post-tower", 9, cy + 2, southSt, "snow");
-    b.placeBuilding("wz-v2-bld-hagrid-hut", W - 14, cy + 3, southSt, "snow");
+    const nwInn = pickPool(["wz-v5-house-16", "wz-v5-house-13", "wz-v5-house-32"], 0, "wz-v2-bld-three-broomsticks");
+    const nShopA = pickPool(["wz-v5-house-03", "wz-v5-house-06", "wz-v5-house-22"], 1, "wz-v2-bld-honeydukes");
+    const neTerrace = pickPool(["wz-v5-house-23", "wz-v5-house-15", "wz-v5-house-20"], 2, "wz-ogv2-bld-wand-shop");
+    const farEastShop = pickPool(["wz-v5-house-18", "wz-v5-house-02", "wz-v5-house-09"], 3, "wz-ogv2-bld-apothecary-magic");
+    const midWestShop = pickPool(["wz-v5-house-19", "wz-v5-house-01", "wz-v5-house-10"], 4, "wz-v2-bld-tome-scroll-shop");
+    const midEastShop = pickPool(["wz-v5-house-04", "wz-v5-house-24", "wz-v5-house-08"], 5, "wz-v2-bld-joke-shop");
+    const swHouse = pickPool(["wz-v5-house-17", "wz-v5-house-12", "wz-v5-house-16"], 6, "wz-ogv2-bld-owl-post-tower");
+    const seHouse = pickPool(["wz-v5-house-11", "wz-v5-house-14", "wz-v5-house-26"], 7, "wz-v2-bld-hagrid-hut");
+
+    b.placeBuilding(nwInn, 4, 2, northSt, "snow");
+    b.placeBuilding(nShopA, 14, 3, northSt, "snow");
+    b.placeBuilding(neTerrace, cx + 3, 2, northSt, "snow");
+    b.placeBuilding(farEastShop, W - 9, 3, northSt, "snow");
+    b.placeBuilding(midWestShop, 6, midY, cy, "snow");
+    const meKit = pal.kit(midEastShop);
+    b.placeBuilding(midEastShop, W - 6 - (meKit?.width ?? 6), midY, cy, "snow");
+    b.placeBuilding(swHouse, 7, cy + 2, southSt, "snow");
+    const seKit = pal.kit(seHouse);
+    b.placeBuilding(seHouse, W - 7 - (seKit?.width ?? 6), cy + 2, southSt, "snow");
     b.placeProp("wz-v2-prop-thestral-carriage", cx + 4, cy + 4, ["snowfield", "snow"], 1);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx - 4, northSt + 2, ["snowfield", "snow"], 0);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 3, southSt - 4, ["snowfield", "snow"], 0);
@@ -525,14 +555,17 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-nat-whomping-willow", W - 14, cy + 3, ["grass"], 1);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 22);
   } else {
-    // greenhouse_grounds: Herbology Conservatory Complex with stone walks, topiary hedges & recessed loam garden beds
+    // greenhouse_grounds: Botanical Conservatory Complex with Modular Small/Long/T-Wing Iron-Glass Conservatories!
     b.paintRounded({ x: 8, y: 8, w: W - 16, h: H - 16 }, "stone", 3);
     b.paintRounded({ x: cx + 2, y: cy + 2, w: 10, h: 7 }, "dirt", 2);
-    b.placeBuilding("wz-v2-bld-greenhouse", 9, 4, 13, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", cx + 2, 4, 13, "stone");
-    b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 14, 4, 14, "stone");
+    const westGh = pickPool(["wz-v5-house-40", "wz-v5-house-39", "wz-v2-bld-greenhouse"], 0, "wz-v2-bld-greenhouse");
+    const eastGh = pickPool(["wz-v5-house-41", "wz-v5-house-40", "wz-v2-bld-greenhouse"], 1, "wz-v2-bld-greenhouse");
+    const herbShop = pickPool(["wz-v5-house-05", "wz-v5-house-24", "wz-v5-house-34"], 2, "wz-ogv2-bld-apothecary-magic");
+    b.placeBuilding(westGh, 9, 4, 13, "stone");
+    b.placeBuilding(eastGh, cx + 2, 3, 13, "stone");
     b.placeBuilding("wz-v2-bld-clocktower", 10, cy + 2, cy, "stone");
-    b.placeBuilding("wz-v2-bld-tome-scroll-shop", W - 15, cy + 3, cy, "stone");
+    const hsKit = pal.kit(herbShop);
+    b.placeBuilding(herbShop, W - 10 - (hsKit?.width ?? 6), cy + 2, cy, "stone");
     b.placeProp("wz-v4-nat-courtyard-hedge", 10, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 3, 12, ["stone"], 0);
     b.placeProp("wz-v2-prop-courtyard-fountain", cx - 5, 13, ["stone"], 1);

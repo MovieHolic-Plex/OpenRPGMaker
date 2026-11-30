@@ -272,13 +272,27 @@ def bake(dry=False, take_all=False):
         char_list.append(dict(id=cid, name=name, space=space, desc=f'{name} — 데모에서 승인된 native 걷기 시트.', img=Image.open(os.path.join(wzlib.TD, rel)).convert('RGBA'), source='native'))
     for mod, ch in chars:
         char_list.append(dict(id=ch['id'], name=ch['name'], space=ch['space'], desc=ch['desc'], img=wzlib.render_character(ch).img(), source=mod))
+    RETIRED_CHAR_IDS = {
+        'wz-chr-elder-wandmaker',
+        'wz-chr-potions-master',
+        'wz-chr-student-gryffindor',
+        'wz-chr-student-slytherin',
+        'wz-chr-student-ravenclaw',
+        'wz-chr-student-hufflepuff',
+        'wz-chr-quidditch-gryffindor',
+        'wz-chr-quidditch-slytherin',
+        'wz-chr-quidditch-ravenclaw',
+        'wz-chr-quidditch-hufflepuff',
+    }
     sheets, char_meta = [], []
     for i, c in enumerate(char_list):
         n, k = divmod(i, 8)
         if k == 0: sheets.append(Image.new('RGBA', (288, 256), (0, 0, 0, 0)))
+        if c['id'] in RETIRED_CHAR_IDS:
+            continue
         sheets[n].alpha_composite(c['img'], ((k % 4) * 72, (k // 4) * 128))
         char_meta.append(dict(id=c['id'], name=c['name'], space=c['space'], spaceName=wzlib.SPACES[c['space']], desc=c['desc'], sheet=n + 1, index=k, source=c['source']))
-    rep['charsets'] = dict(sheets=len(sheets), characters=len(char_list))
+    rep['charsets'] = dict(sheets=len(sheets), characters=len(char_meta))
 
     # 7) 예제 맵
     ex_out = []
