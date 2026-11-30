@@ -41,17 +41,17 @@ TILE_SIZE = 16
 
 
 def gen_flr_clinic_polymer() -> Image.Image:
-    """cp-v1-flr-clinic-polymer: Sterile cool-white medical polymer sheet tiles + subtle cyan seam."""
+    """cp-v1-flr-clinic-polymer: Sterile cool-slate medical polymer sheet tiles + subtle cyanwash seam."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    seam = R("coolwhite", 2)      # L=74.4
-    cyan_s = R("glass", 5)        # L=75.3
-    lo = R("white", 2)            # L=76.5
-    mid = R("coolwhite", 3)       # L=83.8
-    b2 = R("white", 3)            # L=85.1
-    hi = R("coolwhite", 4)        # L=91.1
+    seam = R("cyanwash", 2)
+    cyan_s = R("cyanwash", 3)
+    lo = R("sconcrete", 3)
+    mid = R("sconcrete", 4)
+    b2 = R("vibushi", 4)
+    hi = R("cyanwash", 4)
 
     for y in range(h):
         for x in range(w):
@@ -73,17 +73,17 @@ def gen_flr_clinic_polymer() -> Image.Image:
 
 
 def gen_flr_club_dark_slate() -> Image.Image:
-    """cp-v1-flr-club-dark-slate: Dark charcoal club slate slabs with subtle indigo sheen."""
+    """cp-v1-flr-club-dark-slate: Dark indigo club slate slabs with subtle violet sheen."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    mrt = R("asphalt", 1)         # L=28.6
-    lo = R("kawara", 1)           # L=30.6
-    b1 = R("tarmac", 1)           # L=34.9
-    b2 = R("tarmac", 2)           # L=38.4
-    sheen = R("kawara", 2)        # L=38.8
-    hi = R("navy", 3)             # L=42.2
+    mrt = R("wetslate", 0)
+    lo = R("vkawara", 1)
+    b1 = R("wetslate", 1)
+    b2 = R("wetslate", 2)
+    sheen = R("vkawara", 2)
+    hi = R("pinkwash", 2)
 
     for y in range(h):
         for x in range(w):
@@ -111,18 +111,17 @@ def gen_flr_hacker_cable_mat() -> Image.Image:
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    groove = R("tarmac", 0)       # L=28.6
-    lo = R("steel", 1)            # L=31.6
-    body1 = R("tarmac", 1)        # L=34.9
-    body2 = R("tarmac", 2)        # L=38.4
-    teal_ch = R("midori", 2)      # L=39.5
-    rib = R("steel", 2)           # L=41.3
-    amber_ch = R("straw", 1)      # L=44.3
+    groove = R("wetslate", 0)
+    lo = R("sconcrete", 1)
+    body1 = R("wetslate", 1)
+    body2 = R("wetslate", 2)
+    teal_ch = R("vmoss", 1)
+    rib = R("sconcrete", 2)
+    amber_ch = R("rust", 2)
 
     for y in range(h):
         for x in range(w):
             lx, ly = x % 16, y % 16
-            # Horizontal recessed cable duct at y in 30..33 & vertical branch at x in 30..33
             if 30 <= y <= 33:
                 if y in (30, 33):
                     c = groove
@@ -145,17 +144,17 @@ def gen_flr_hacker_cable_mat() -> Image.Image:
 
 
 def gen_flr_corp_marble() -> Image.Image:
-    """cp-v1-flr-corp-marble: Megacorp polished ash-white marble slabs with diagonal mineral veins."""
+    """cp-v1-flr-corp-marble: Megacorp polished cool-lavender marble slabs with subtle mineral veins."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    seam = R("white", 2)          # L=76.5
-    vein_d = R("stone", 5)        # L=78.9
-    vein_l = R("coolwhite", 3)    # L=83.8
-    base_a = R("white", 3)        # L=85.1
-    base_b = R("coolwhite", 4)    # L=91.1
-    hi = R("white", 5)            # L=95.1
+    seam = R("vibushi", 4)
+    vein_d = R("sconcrete", 4)
+    vein_l = R("sconcrete", 5)
+    base_a = R("sconcrete", 5)
+    base_b = R("vibushi", 5)
+    hi = R("vsteel", 5)
 
     for y in range(h):
         for x in range(w):
@@ -178,18 +177,18 @@ def gen_flr_corp_marble() -> Image.Image:
 
 
 def gen_flr_kowloon_tile() -> Image.Image:
-    """cp-v1-flr-kowloon-tile: Weathered noodle-shop/tenement ceramic floor tiles (dL <= 17)."""
+    """cp-v1-flr-kowloon-tile: Weathered noodle-shop/tenement nocturnal ceramic floor tiles (dL <= 17)."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    grout = R("flagstone", 2)     # L=48.2
-    scuff = R("concrete", 2)      # L=53.8
-    warm_lo = R("earth", 2)       # L=55.5
-    ochre = R("straw", 2)         # L=56.8
-    mid = R("flagstone", 3)       # L=58.2
-    warm_mid = R("earth", 3)      # L=60.4
-    hi = R("concrete", 3)         # L=64.2
+    grout = R("vwood", 1)
+    scuff = R("vcedar", 1)
+    warm_lo = R("rust", 1)
+    ochre = R("vcedar", 2)
+    mid = R("vmortar", 2)
+    warm_mid = R("rust", 2)
+    hi = R("vplaster", 2)
 
     for y in range(h):
         for x in range(w):
@@ -218,12 +217,12 @@ def gen_flr_server_grate() -> Image.Image:
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    seam = R("kuro", 2)           # L=31.1
-    slot = R("tile", 1)           # L=34.6
-    teal_sub = R("midori", 2)     # L=39.5
-    body = R("ibushi", 2)         # L=39.9
-    mid = R("steel", 2)           # L=41.3
-    rim = R("kawara", 3)          # L=47.2
+    seam = R("wetslate", 0)
+    slot = R("cyanwash", 0)
+    teal_sub = R("cyanwash", 1)
+    body = R("wetslate", 1)
+    mid = R("sconcrete", 1)
+    rim = R("wetslate", 2)
 
     for y in range(h):
         for x in range(w):
@@ -236,7 +235,6 @@ def gen_flr_server_grate() -> Image.Image:
                 c = mid
             else:
                 c = body
-                # Calm spaced airflow vent slots inside panel center
                 if ly in (4, 7, 10) and lx in (3, 4, 7, 8, 11, 12):
                     c = teal_sub if ((x // 16 + y // 16) % 2 == 0 and ly == 7) else slot
                 elif lx in (2, 13) and ly in (2, 13):
@@ -251,19 +249,17 @@ def gen_flr_vip_crimson_rug() -> Image.Image:
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    deep = R("maple", 1)          # L=29.1
-    lo = R("brick", 1)            # L=31.5
-    b1 = R("red", 1)              # L=34.6
-    b2 = R("maple", 2)            # L=36.9
-    plum = R("pink", 1)           # L=39.8
-    hi = R("red", 2)              # L=44.0
+    deep = R("crimson", 0)
+    lo = R("vbrick", 1)
+    b1 = R("redvend", 1)
+    b2 = R("vbrick", 2)
+    plum = R("crimson", 1)
+    hi = R("redvend", 2)
 
     for y in range(h):
         for x in range(w):
-            # Smooth plush 4x4 velvety weave
             tw = ((x // 4) + (y // 4)) % 3
             c = b2 if tw == 0 else (b1 if tw == 1 else lo)
-            # Tone-on-tone 32x32 Art-Deco diamond medallion
             lx, ly = x % 32, y % 32
             md = abs(lx - 16) + abs(ly - 16)
             if md in (9, 10):
@@ -277,18 +273,18 @@ def gen_flr_vip_crimson_rug() -> Image.Image:
 
 
 def gen_flr_garage_epoxy() -> Image.Image:
-    """cp-v1-flr-garage-epoxy: Industrial cyber-garage sealed blue-grey epoxy concrete."""
+    """cp-v1-flr-garage-epoxy: Industrial cyber-garage sealed slate-violet epoxy concrete."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    seam = R("tile", 2)           # L=43.0
-    oil = R("pavement", 2)        # L=46.1
-    lo = R("kawara", 3)           # L=47.2
-    mid1 = R("steel", 3)          # L=51.8
-    mid2 = R("tile", 3)           # L=51.9
-    hi1 = R("pavement", 3)        # L=55.8
-    hi2 = R("kawara", 4)          # L=56.4
+    seam = R("sconcrete", 1)
+    oil = R("wetslate", 1)
+    lo = R("sconcrete", 2)
+    mid1 = R("vibushi", 2)
+    mid2 = R("wetslate", 2)
+    hi1 = R("sconcrete", 3)
+    hi2 = R("vibushi", 3)
 
     for y in range(h):
         for x in range(w):

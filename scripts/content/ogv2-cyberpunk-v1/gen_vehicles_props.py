@@ -2207,7 +2207,108 @@ def build_alley_weed_drums() -> Image.Image:
 
 
 # ===========================================================================
-# REGISTRY OF ALL 44 PIECES & MANIFEST BUILDER
+# 5. WALKABLE WET-GROUND NEON REFLECTIONS & SUNKEN MIRROR PUDDLES (5)
+# ===========================================================================
+def _build_wet_neon_reflection_decal(rmp: str, wash_rmp: str, seed: int) -> Image.Image:
+    """32x32 (2x2 walkable) authentic stone-crown horizontal wet neon glints (preserves 8x4 cobble mortar!)."""
+    c = Canvas(32, 32)
+    for cy in range(7):
+        y0 = 1 + cy * 4
+        if y0 + 2 >= 31:
+            break
+        ty = cy / 6.0
+        row_off = (cy % 2) * 4
+        for bx in range(-1, 5):
+            sx0 = bx * 8 - row_off
+            hv = (hash2d(bx + 7, cy + 3, seed) & 0xFF) / 255.0
+            # Center bias with organic irregular lateral spread (no V-cone!)
+            mid_x = sx0 + 4
+            if mid_x < 2 or mid_x > 29:
+                continue
+            dist_x = abs(mid_x - 15.5) / 14.5
+            energy = (1.0 - dist_x * 0.68) * (1.0 - ty * 0.58) * (0.55 + hv * 0.65)
+            if energy < 0.30:
+                continue
+            # Paint only inside the 6x2 crown of this individual stone (`lx=1..6, ly=1..2`), leaving mortar untouched!
+            x_a = max(1, sx0 + 1)
+            x_b = min(30, sx0 + 6)
+            if x_b - x_a < 2:
+                continue
+            if energy > 0.66:
+                c.hline(x_a, x_b, y0 + 1, R(rmp, 5 if ty < 0.35 else 4))
+                if x_b - x_a >= 3:
+                    c.hline(x_a + 1, x_b - 1, y0 + 1, R(rmp, 6 if ty < 0.25 else 5))
+                c.hline(x_a, x_b, y0 + 2, R(wash_rmp, 4 if ty < 0.4 else 3))
+            elif energy > 0.45:
+                c.hline(x_a, x_b, y0 + 1, R(rmp, 4 if ty < 0.5 else 3))
+                if (bx + cy + seed) % 2 == 0:
+                    c.hline(x_a + 1, x_b - 1, y0 + 2, R(wash_rmp, 3))
+            else:
+                c.hline(x_a + 1, x_b - 1, y0 + 1, R(wash_rmp, 3 if ty < 0.5 else 2))
+    return c.im
+
+
+def build_decal_refl_pink() -> Image.Image:
+    return _build_wet_neon_reflection_decal("magenta", "pinkwash", 17)
+
+
+def build_decal_refl_cyan() -> Image.Image:
+    return _build_wet_neon_reflection_decal("cyan", "cyanwash", 31)
+
+
+def build_decal_refl_amber() -> Image.Image:
+    return _build_wet_neon_reflection_decal("amber", "rust", 53)
+
+
+def _build_sunken_mirror_puddle_decal(rim_rmp: str, refl_rmp: str, seed: int) -> Image.Image:
+    """48x32 (3x2 walkable) subtle two-lobe rain puddle blended calmly into dark slate with broken 1px neon rim."""
+    c = Canvas(48, 32)
+    lobes = (
+        [(19, 16, 12.5, 7.5), (31, 18, 9.5, 6.0)]
+        if seed % 2 == 1
+        else [(27, 15, 13.0, 7.2), (15, 18, 8.8, 5.8)]
+    )
+    inside: set[tuple[int, int]] = set()
+    for y in range(3, 29):
+        for x in range(4, 44):
+            for lx, ly, rx, ry in lobes:
+                ang = math.atan2(y - ly, x - lx)
+                wob = 1.0 + 0.12 * math.sin(ang * 3.0 + seed)
+                if ((x - lx) / (rx * wob)) ** 2 + ((y - ly) / (ry * wob)) ** 2 <= 1.0:
+                    inside.add((x, y))
+                    break
+
+    for (x, y) in inside:
+        is_rim = any((x + ox, y + oy) not in inside for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)))
+        hv = hash2d(x, y, seed + 5) & 0xFF
+        if is_rim:
+            if y >= 16 and hv > 125:
+                c.set(x, y, R(rim_rmp, 5 if hv > 205 else 3))
+            elif y <= 11 and hv > 155:
+                c.set(x, y, R("wetslate", 0))
+            else:
+                c.set(x, y, R("wetslate", 1))
+        else:
+            # Calm shallow mirror water (`wetslate[1]` + subtle horizontal neon sky shimmer bars)
+            if y in (13, 16, 19) and 14 <= x <= 33 and ((x // 3 + y + seed) % 3 == 0):
+                c.set(x, y, R(refl_rmp, 4 if y == 16 else 3))
+            elif y in (14, 17) and 16 <= x <= 31 and ((x // 2 + seed) % 3 == 0):
+                c.set(x, y, R("cyanwash" if refl_rmp == "cyan" else "pinkwash", 2))
+            else:
+                c.set(x, y, R("wetslate", 1 if ((x // 2 + y // 2) % 3 != 0) else 0))
+    return c.im
+
+
+def build_decal_puddle_cyan() -> Image.Image:
+    return _build_sunken_mirror_puddle_decal("cyan", "cyan", 11)
+
+
+def build_decal_puddle_pink() -> Image.Image:
+    return _build_sunken_mirror_puddle_decal("magenta", "magenta", 29)
+
+
+# ===========================================================================
+# REGISTRY OF ALL 49 PIECES & MANIFEST BUILDER
 # ===========================================================================
 SPECS = [
     # 1. Signature Cyberpunk Landmarks & Overpasses (5)
@@ -2258,7 +2359,21 @@ SPECS = [
     ("cp-v1-nat-hydroponic-planter", "수경재배 발광 유리 바이오 화단", 3, 2, "nature", None, build_hydroponic_planter),
     ("cp-v1-nat-bamboo-led-box", "LED 업라이트 대나무 플랜터 박스", 2, 3, "nature", None, build_bamboo_led_box),
     ("cp-v1-nat-alley-weed-drums", "녹슨 화학 드럼통과 골목 양치식물", 2, 2, "nature", None, build_alley_weed_drums),
+    # 5. Walkable Wet-Ground Neon Reflections & Sunken Mirror Puddles (5)
+    ("cp-v1-decal-refl-pink", "젖은 노면 마젠타 네온 반사광", 2, 2, "ground_decal", None, build_decal_refl_pink),
+    ("cp-v1-decal-refl-cyan", "젖은 노면 시안 네온 반사광", 2, 2, "ground_decal", None, build_decal_refl_cyan),
+    ("cp-v1-decal-refl-amber", "젖은 노면 황금 텅스텐 반사광", 2, 2, "ground_decal", None, build_decal_refl_amber),
+    ("cp-v1-decal-puddle-cyan", "시안 윤곽 음각 거울 물웅덩이", 3, 2, "ground_decal", None, build_decal_puddle_cyan),
+    ("cp-v1-decal-puddle-pink", "마젠타 윤곽 음각 거울 물웅덩이", 3, 2, "ground_decal", None, build_decal_puddle_pink),
 ]
+
+from props_pack_storefront_hawker import PACK_A_SPECS  # noqa: E402
+from props_pack_alley_industrial import PACK_B_SPECS  # noqa: E402
+from props_pack_overhead_decals import PACK_C_SPECS  # noqa: E402
+
+SPECS.extend(PACK_A_SPECS)
+SPECS.extend(PACK_B_SPECS)
+SPECS.extend(PACK_C_SPECS)
 
 
 def render_preview_sheet(saved_images: list[tuple[str, int, int, Image.Image]]) -> None:
@@ -2293,8 +2408,8 @@ def render_preview_sheet(saved_images: list[tuple[str, int, int, Image.Image]]) 
 
 
 def main() -> None:
-    if len(SPECS) != 44:
-        raise RuntimeError(f"Expected 44 specs, got {len(SPECS)}")
+    if len(SPECS) != 105:
+        raise RuntimeError(f"Expected 105 specs, got {len(SPECS)}")
 
     PROPS_DIR.mkdir(parents=True, exist_ok=True)
     expected_files = {f"{pid}.png" for pid, *_ in SPECS}

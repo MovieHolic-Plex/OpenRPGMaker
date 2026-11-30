@@ -309,60 +309,74 @@ def gen_bay_ripperdoc() -> Canvas:
     for fx in (19, 21, 23):
         cv.set(fx, 13, R("coolwhite", 5))
         cv.set(fx, 14, R("steel", 4))
-    # Pink bio-fluid canister at x=25..26, y=16..22
-    cv.fill_rect(25, 16, 2, 6, R("pink", 4))
-    cv.hline(25, 26, 15, R("steel", 4))
-    cv.hline(25, 26, 22, R("steel", 3))
+    # Pink & Acid Cyber-Lime bio-fluid canisters at x=24..26, y=16..22
+    cv.fill_rect(24, 17, 1, 5, R("cyberlime", 5))
+    cv.fill_rect(25, 16, 2, 6, R("pink", 5))
+    cv.hline(24, 26, 15, R("steel", 4))
+    cv.hline(24, 26, 22, R("steel", 3))
     return cv
 
 
 # =============================================================================
-# 6. cp-v1-bay-ramen-bar.png (32x32) — warm lantern/noren & glowing counter
+# 6. cp-v1-bay-ramen-bar.png (32x32) — Warm Cedar Counter, Scarlet Awning, Cream Noren & Twin Chochin!
 # =============================================================================
 def gen_bay_ramen_bar() -> Canvas:
     cv = Canvas(32, 32)
     _draw_cyber_bay_frame(
         cv,
-        hood_top=R("ibushi", 4),
-        hood_mid=R("cha", 3),
-        trim_neon=R("orange", 4),
-        base_mid=R("brick", 3),
-        base_lo=R("brick", 2),
+        hood_top=R("red", 5),
+        hood_mid=R("maple", 3),
+        trim_neon=R("orange", 5),
+        base_mid=R("wood", 3),
+        base_lo=R("darkwood", 2),
     )
-    # Warm tungsten noodle-bar interior (x=4..27, y=9..23)
+    # Ribbed scarlet-burgundy street-yatai awning stripes on hood (y=4..7)
+    for x in range(2, 30):
+        rib = (x % 3 == 0)
+        cv.set(x, 4, R("maple", 3 if rib else 5))
+        cv.set(x, 5, R("red", 3 if rib else 5))
+        cv.set(x, 6, R("maple", 2 if rib else 4))
+
+    # Warm golden tungsten noodle-bar interior & cedar counter (x=4..27, y=9..23)
     for y in range(9, 24):
         for x in range(4, 28):
             if y < 15:
-                cv.set(x, y, R("orange", 3))
-            elif y < 20:
-                cv.set(x, y, R("yellow", 5 if (x % 6 in (2, 3)) else 4))
+                cv.set(x, y, R("yellow", 4))
+            elif y < 19:
+                cv.set(x, y, R("yellow", 6 if (12 <= x <= 19) else 5))
+            elif y in (19, 20):
+                cv.set(x, y, R("wood", 6) if y == 19 else R("cedar", 4))
             else:
-                # Wooden counter bar at y=20..21 + dark under-counter y=22..23
-                cv.set(x, y, R("cedar", 5 if y == 20 else 3) if y in (20, 21) else R("darkwood", 2))
+                cv.set(x, y, R("darkwood", 2))
 
-    # Split indigo/crimson noren curtain flaps across top of window (x=10..27, y=9..14)
-    for fx0 in (10, 16, 22):
-        for y in range(9, 15):
-            for x in range(fx0, fx0 + 5):
-                if y == 14:
-                    cv.set(x, y, R("cream", 5) if (x - fx0) in (1, 3) else R("red", 3))
-                elif (x - fx0) == 2 and y in (11, 12):
-                    cv.set(x, y, R("cream", 6))
-                else:
-                    cv.set(x, y, R("red", 4 if y < 12 else 3))
+    # Chef silhouette behind counter (x=15..18, y=15..18)
+    cv.hline(15, 18, 15, R("cream", 7))
+    cv.hline(15, 18, 16, R("orange", 6))
+    cv.fill_rect(15, 17, 4, 2, R("cream", 6))
 
-    # Glowing red chochin paper lantern on left (x=5..8, y=11..18)
-    cv.hline(6, 7, 10, R("kuro", 0))
-    cv.hline(6, 7, 18, R("kuro", 0))
-    for y in range(11, 18):
-        lx0, lx1 = (6, 7) if y in (11, 17) else (5, 8)
-        for x in range(lx0, lx1 + 1):
-            cv.set(x, y, R("yellow", 5) if (x in (6, 7) and y in (13, 14)) else R("red", 4 if x < 8 else 3))
+    # 4 Split Scarlet-Burgundy Noren Flaps with Warm Ivory `ラ ー メ ン` (x=8..23, y=9..14)
+    for flap in range(4):
+        fx0 = 8 + flap * 4
+        cv.fill_rect(fx0, 9, 3, 5, R("red", 4 if flap % 2 == 0 else 3))
+        cv.vline(fx0 + 3, 9, 13, R("darkwood", 1))
+        cv.hline(fx0, fx0 + 2, 10, R("cream", 7))
+        if flap != 1:
+            cv.set(fx0 + 1, 12, R("cream", 6))
 
-    # Steaming ramen bowls on counter (x=12..14 and x=19..21, y=18..19)
-    for bx in (12, 19):
-        cv.hline(bx, bx + 2, 19, R("red", 4))
-        cv.hline(bx, bx + 2, 18, R("white", 6))
+    # Twin Sculpted Glowing Fiery Orange-Red Chochin Lanterns (left x=4..7, right x=24..27, y=10..17)
+    for lx0 in (4, 24):
+        cv.hline(lx0 + 1, lx0 + 2, 10, R("ink", 0))
+        cv.hline(lx0 + 1, lx0 + 2, 17, R("ink", 0))
+        for y in range(11, 17):
+            x_a, x_b = (lx0 + 1, lx0 + 2) if y in (11, 16) else (lx0, lx0 + 3)
+            for x in range(x_a, x_b + 1):
+                core = (x in (lx0 + 1, lx0 + 2)) and (y in (13, 14))
+                cv.set(x, y, R("yellow", 7) if core else R("orange", 5 if x < lx0 + 3 else 4))
+
+    # 3 Red Counter Bar Stools at y=21..23
+    for sx in (10, 15, 20):
+        cv.hline(sx, sx + 2, 21, R("red", 5))
+        cv.vline(sx + 1, 22, 23, R("vsteel", 5))
     return cv
 
 
@@ -421,11 +435,11 @@ def gen_bay_konbini() -> Canvas:
         base_mid=R("tile", 3),
         base_lo=R("tile", 2),
     )
-    # Crisp Konbini tri-band fascia stripe on hood (y=5..7: teal, coolwhite, pink!)
+    # Crisp Konbini tri-band fascia stripe on hood (y=5..7: cyberlime, warm cream, fiery orange!)
     for x in range(2, 30):
-        cv.set(x, 5, R("teal", 4))
-        cv.set(x, 6, R("coolwhite", 5))
-        cv.set(x, 7, R("pink", 4))
+        cv.set(x, 5, R("cyberlime", 5))
+        cv.set(x, 6, R("cream", 7))
+        cv.set(x, 7, R("orange", 5))
 
     # Bright 24h interior drink coolers & snack shelves (x=4..27, y=9..23)
     for y in range(9, 24):
@@ -632,123 +646,86 @@ def gen_door_atrium_glass() -> Canvas:
 
 
 # =============================================================================
-# 13. cp-v1-sign-fascia-cyan.png (32x16) — sleek 9px-tall (y=6..14) cyan/teal neon fascia board
+# 13. cp-v1-sign-fascia-cyan.png (32x16) — Strict y=6..15 Neon Fascia (`薬 局 +`)!
 # =============================================================================
 def gen_sign_fascia_cyan() -> Canvas:
     cv = Canvas(32, 16)
-    # 9px-tall disciplined signboard at x=1..30, y=6..14 (+ 1px drop shadow at y=15)
-    for x in range(1, 31):
-        cv.set(x, 6, R("kuro", 0) if x in (1, 30) else R("steel", 5 if x < 18 else 4))
-        cv.set(x, 7, R("kuro", 0) if x in (1, 30) else R("teal", 4))
-        cv.set(x, 13, R("kuro", 0) if x in (1, 30) else R("teal", 3))
-        cv.set(x, 14, R("kuro", 0))
-        cv.set(x, 15, R("ink", 0))
-
-    for y in range(8, 13):
-        cv.set(1, y, R("kuro", 0))
-        cv.set(2, y, R("teal", 4))
-        cv.set(29, y, R("teal", 3))
-        cv.set(30, y, R("kuro", 0))
-        for x in range(3, 29):
-            cv.set(x, y, R("kuro", 0) if (x + y) % 5 == 0 else R("navy", 0))
-
-    # Compact amber chip-emblem on left (x=4..7, y=9..11)
-    cv.fill_rect(4, 9, 4, 3, R("yellow", 5))
-    cv.set(5, 10, R("kuro", 0))
-    cv.set(6, 10, R("orange", 4))
-
-    # Crisp 3px-tall pixel-katakana / cyber-glyph strokes across x=10..27, y=9..11
-    glyph_cols = {
-        10: (9, 10, 11), 11: (9,), 12: (9, 10, 11),
-        14: (9, 11), 15: (9, 10, 11), 16: (11,),
-        18: (9, 10, 11), 19: (10,), 20: (9, 10, 11),
-        22: (9,), 23: (9, 10, 11), 24: (9,),
-        26: (9, 11), 27: (10,),
-    }
-    for gx, ys in glyph_cols.items():
-        for gy in ys:
-            cv.set(gx, gy, R("coolwhite", 5) if gy == 9 else R("glass", 5))
+    cv.fill_rect(1, 6, 30, 9, R("crimson", 0))
+    cv.hline(1, 30, 6, R("cyan", 6))
+    cv.hline(2, 29, 14, R("cyan", 5))
+    cv.hline(2, 30, 15, R("ink", 0))
+    cv.vline(1, 6, 14, R("cyan", 5))
+    cv.vline(30, 6, 14, R("holoblue", 4))
+    # Crisp 7px `薬` (x=3), `局` (x=13), and `+` (x=23..28) inside y=7..13!
+    g_pharma = [
+        ("########", ".#.##.#.", "..####..", ".######.", "...##...", "########", ".#.##.#."),
+        (".######.", ".#....#.", ".######.", ".#......", ".#.####.", "#..#..#.", "#..####."),
+    ]
+    for gi, rows in enumerate(g_pharma):
+        gx0 = 3 + gi * 10
+        for ry, row in enumerate(rows):
+            for rx, bit in enumerate(row):
+                if bit == "#":
+                    cv.set(gx0 + rx, 7 + ry, R("cyan", 7 if ry < 4 else 6))
+    for ry, row in enumerate(["..BB..", "..BB..", "BBBBBB", "BWWWWB", "BBBBBB", "..BB..", "..BB.."]):
+        for rx, ch in enumerate(row):
+            if ch != ".":
+                cv.set(22 + rx, 7 + ry, R("cyan", 7) if ch == "W" else R("holoblue", 5))
     return cv
 
 
 # =============================================================================
-# 14. cp-v1-sign-fascia-pink.png (32x16) — sleek 9px-tall (y=6..14) magenta/amber neon fascia board
+# 14. cp-v1-sign-fascia-pink.png (32x16) — Strict y=6..15 Hot-Pink Neon Fascia (`電 脳 堂`)!
 # =============================================================================
 def gen_sign_fascia_pink() -> Canvas:
     cv = Canvas(32, 16)
-    for x in range(1, 31):
-        cv.set(x, 6, R("kuro", 0) if x in (1, 30) else R("steel", 4))
-        cv.set(x, 7, R("kuro", 0) if x in (1, 30) else R("pink", 4))
-        cv.set(x, 13, R("kuro", 0) if x in (1, 30) else R("orange", 4))
-        cv.set(x, 14, R("kuro", 0))
-        cv.set(x, 15, R("ink", 0))
-
-    for y in range(8, 13):
-        cv.set(1, y, R("kuro", 0))
-        cv.set(2, y, R("pink", 4))
-        cv.set(29, y, R("pink", 3))
-        cv.set(30, y, R("kuro", 0))
-        for x in range(3, 29):
-            cv.set(x, y, R("ink", 0))
-
-    # Synth diamond emblem on left (x=4..7, y=9..11)
-    cv.set(5, 9, R("glass", 5))
-    cv.set(6, 9, R("glass", 5))
-    cv.hline(4, 7, 10, R("coolwhite", 5))
-    cv.set(5, 11, R("teal", 4))
-    cv.set(6, 11, R("teal", 4))
-
-    # Crisp magenta/yellow pixel-glyph strokes across x=10..27, y=9..11
-    glyph_cols = {
-        10: (9, 11), 11: (9, 10, 11), 12: (9,),
-        14: (9, 10, 11), 15: (9, 11), 16: (9, 10, 11),
-        18: (9,), 19: (9, 10, 11), 20: (11,),
-        22: (9, 10, 11), 23: (10,), 24: (9, 11),
-        26: (9, 10, 11), 27: (9, 11),
-    }
-    for gx, ys in glyph_cols.items():
-        for gy in ys:
-            cv.set(gx, gy, R("pink", 5) if gy in (9, 10) else R("yellow", 5))
+    cv.fill_rect(1, 6, 30, 9, R("crimson", 0))
+    cv.hline(1, 30, 6, R("magenta", 6))
+    cv.hline(2, 29, 14, R("magenta", 5))
+    cv.hline(2, 30, 15, R("ink", 0))
+    cv.vline(1, 6, 14, R("magenta", 6))
+    cv.vline(30, 6, 14, R("crimson", 4))
+    g_denno = [
+        ("########", "#..##..#", "########", ".######.", ".#.##.#.", "...#....", "...#####"),
+        ("##..#.#.", "##.####.", "##....#.", "##.#..#.", "##..##..", "#..#..#.", "#.#####."),
+        ("...##...", ".######.", "..####..", "..#..#..", "..####..", "...##...", "########"),
+    ]
+    for gi, rows in enumerate(g_denno):
+        gx0 = 3 + gi * 9
+        for ry, row in enumerate(rows):
+            for rx, bit in enumerate(row):
+                if bit == "#":
+                    cv.set(gx0 + rx, 7 + ry, R("magenta", 7 if ry < 4 else 6))
     return cv
 
 
 # =============================================================================
-# 15. cp-v1-sign-blade-vertical.png (16x32) — flush left-bracketed vertical neon blade sign
-#     CP-02: x=0..2 & y=0..3 100% transparent; brackets at x=3..4; blade casing x=5..13, y=4..27!
+# 15. cp-v1-sign-blade-vertical.png (16x32) — Strict x=5..13, y=4..27 `ネオン` Sleeve Sign!
 # =============================================================================
 def gen_sign_blade_vertical() -> Canvas:
     cv = Canvas(16, 32)
-    # Horizontal steel mounting brackets at x=3..4, y=7..8 and y=22..23 (bolts flush to inner cheek x=3!)
     for by in (7, 22):
-        cv.set(3, by, R("steel", 3))
-        cv.set(4, by, R("steel", 4))
-        cv.set(3, by + 1, R("kuro", 0))
-        cv.set(4, by + 1, R("kuro", 0))
+        cv.set(3, by, R("vsteel", 4))
+        cv.set(4, by, R("vsteel", 5))
+        cv.set(3, by + 1, R("ink", 0))
+        cv.set(4, by + 1, R("ink", 0))
 
-    # 3/4 vertical sign casing strictly within x=5..13, y=4..27
-    cv.hline(6, 12, 4, R("kuro", 0))
-    cv.hline(5, 13, 5, R("steel", 5))
-    cv.set(5, 5, R("kuro", 0))
-    cv.set(13, 5, R("kuro", 0))
-    for y in range(6, 27):
-        cv.set(5, y, R("kuro", 0))
-        cv.set(6, y, R("pink", 4) if y % 2 == 0 else R("pink", 5))
-        cv.set(12, y, R("glass", 5) if y % 2 == 0 else R("teal", 4))
-        cv.set(13, y, R("kuro", 0))
-        for x in range(7, 12):
-            cv.set(x, y, R("ink", 0))
-    cv.hline(5, 13, 27, R("kuro", 0))
-
-    # 4 stacked crisp neon glyphs inside x=8..10
-    for gy0, col_hi, col_lo in (
-        (7, R("coolwhite", 5), R("glass", 5)),
-        (12, R("yellow", 5), R("orange", 4)),
-        (17, R("pink", 5), R("pink", 4)),
-        (22, R("coolwhite", 5), R("teal", 4)),
-    ):
-        cv.hline(8, 10, gy0, col_hi)
-        cv.set(9, gy0 + 1, col_hi)
-        cv.hline(8, 10, gy0 + 2, col_lo)
+    cv.fill_rect(5, 4, 9, 24, R("crimson", 0))
+    cv.hline(6, 12, 4, R("magenta", 7))
+    cv.hline(6, 12, 27, R("magenta", 5))
+    cv.vline(5, 5, 26, R("magenta", 6))
+    cv.vline(13, 5, 26, R("magenta", 5))
+    mini_neon = [
+        ("..#..", "#####", "....#", "..##.", "#.#.#", "..#.."),
+        ("...#.", "#####", "..##.", ".#.#.", "#..#.", "..##."),
+        ("##...", "..#.#", "....#", "...#.", ".###.", "##..."),
+    ]
+    for idx_g, rows in enumerate(mini_neon):
+        gy0 = 6 + idx_g * 7
+        for ry, row in enumerate(rows):
+            for rx, bit in enumerate(row):
+                if bit == "#":
+                    cv.set(7 + rx, gy0 + ry, R("magenta", 7 if ry < 4 else 6))
     return cv
 
 
@@ -987,62 +964,94 @@ def gen_roof_holo_antenna() -> Canvas:
 
 
 # =============================================================================
-# 20. cp-v1-roof-billboard-frame.png (32x32) — 3/4 angled steel rooftop neon ad-screen + rear struts!
+# 20. cp-v1-roof-billboard-frame.png (32x32) — v7 Curved Cyan-Louver Anime Portrait CRT Billboard!
 # =============================================================================
 def gen_roof_billboard_frame() -> Canvas:
     cv = Canvas(32, 32)
-    # 1) 3/4 Top steel catwalk & floodlight hood (x=2..26, y=2..5)
-    for x in range(5, 25, 6):
-        cv.set(x, 2, R("yellow", 5))
-        cv.set(x + 1, 2, R("coolwhite", 5))
-        cv.set(x, 3, R("steel", 4))
-        cv.set(x + 1, 3, R("kuro", 1))
-    cv.hline(2, 26, 4, R("steel", 5))
-    cv.hline(2, 26, 5, R("kuro", 0))
+    # 1) 3/4 Top steel catwalk & floodlights (x=2..26, y=2..5)
+    for x in (6, 14, 22):
+        cv.set(x, 2, R("amber", 6)); cv.set(x + 1, 2, R("vsteel", 7))
+        cv.set(x, 3, R("vsteel", 4)); cv.set(x + 1, 3, R("ink", 1))
+    cv.hline(2, 26, 4, R("vsteel", 6))
+    cv.hline(2, 26, 5, R("ink", 0))
 
-    # 2) Crisp Cyber-Holo Ad Screen (x=2..25, y=6..22 — synthwave horizon sun + geometric bars, NO broken letters!)
-    cv.stroke_rect(2, 6, 24, 17, R("kuro", 0))
-    cv.stroke_rect(3, 7, 22, 15, R("teal", 4))
-    for y in range(8, 21):
-        for x in range(4, 24):
-            # Synthwave horizon at y=16 + glowing magenta/gold sun centered at (11, 13)
-            sr = math.hypot(x - 11.0, y - 13.0)
-            if y == 16:
-                cv.set(x, y, R("glass", 6))
-            elif y > 16:
-                grid = ((x - 11) % 4 == 0) or (y == 19)
-                cv.set(x, y, R("pink", 4) if grid else R("ink", 1))
-            elif sr <= 4.2 and y != 13:
-                cv.set(x, y, R("yellow", 5) if y < 12 else R("pink", 5))
-            elif x >= 17 and y in (10, 12, 14):
-                # Clean compact horizontal pixel data bars on right
-                cv.set(x, y, R("coolwhite", 5) if y == 10 else R("glass", 5))
-            else:
-                cv.set(x, y, R("navy", 1 if y < 12 else 2))
+    # 2) Curved Left Cyan Louver Bezel (x=2..4, y=6..22) + Horizontal-Scanline Anime Cyber-Girl Screen (x=5..25, y=6..22)!
+    cv.stroke_rect(2, 6, 24, 17, R("ink", 0))
+    for y in range(7, 22):
+        # Left cyan louver column
+        cv.set(3, y, R("cyan", 6) if y % 3 == 1 else (R("holoblue", 4) if y % 3 == 2 else R("vpipe", 1)))
+        cv.set(4, y, R("vpipe", 1))
+        scan = (y % 2 == 0)
+        for x in range(5, 25):
+            cv.set(x, y, R("neonpurp", 4 if scan else 5))
 
-    # 3) 3/4 Rear Steel A-Frame Diagonal Strut Braces & Concrete Ballast Blocks (x=25..30, y=6..29 + base y=23..29)!
+    # Crisp 20x15 1x Horizontal-Scanline Close-Up Anime Portrait inside (x=5..24, y=7..21)!
+    mini_girl = [
+        "..DDDHHHHHHHHHHHDD..",
+        ".DDHHHHHLLHHHHHHHDD.",
+        ".DHHHHHHFFFHHHHHHDD.",
+        ".DHHHHFFFFFFFFHHHDD.",
+        ".DHHHHFKKKKKKFFHHDD.",
+        ".DHHHFFKWWIIIKFFHDD.",
+        ".DHHGSFSWWIIIKFFFDD.",
+        ".DHHG.SSFFFFFFFFFDD.",
+        ".DDHHGGSSSFFFFFRKDD.",
+        "..DDHHHDDDSSSFFKWW..",
+        "..DDDHHDDDDDSSFF.WW.",
+        "...DDHHDDDDDDSSF..WE",
+        "....DDHDDDD..SSF....",
+        ".............SSF....",
+        "............SSSS....",
+    ]
+    for ry, row in enumerate(mini_girl):
+        sy = 7 + ry
+        scan = (sy % 2 == 0)
+        for rx, ch in enumerate(row):
+            if ch == ".":
+                continue
+            sx = 5 + rx
+            if ch == "D":
+                cv.set(sx, sy, R("neonpurp", 1))
+            elif ch == "H":
+                cv.set(sx, sy, R("neonpurp", 2 if scan else 3))
+            elif ch == "L":
+                cv.set(sx, sy, R("neonpurp", 4))
+            elif ch == "F":
+                cv.set(sx, sy, R("neonpurp", 6 if scan else 7))
+            elif ch == "S":
+                cv.set(sx, sy, R("pinkwash", 5))
+            elif ch == "K":
+                cv.set(sx, sy, R("ink", 0))
+            elif ch == "W":
+                cv.set(sx, sy, R("vsteel", 7))
+            elif ch == "I":
+                cv.set(sx, sy, R("neonpurp", 2))
+            elif ch == "R":
+                cv.set(sx, sy, R("crimson", 4))
+            elif ch == "G":
+                cv.set(sx, sy, R("amber", 6))
+            elif ch == "E":
+                cv.set(sx, sy, R("lantern", 6))
+
+    # 3) 3/4 Rear Steel A-Frame Diagonal Strut Braces & Concrete Ballast Pads (x=25..30, y=6..29)!
     for y in range(6, 23):
-        # Thick 3/4 side edge of screen cabinet at x=26
-        cv.set(26, y, R("steel", 2))
-        # Diagonal rear steel strut sloping from (26, 8) down-right to (29, 26)
+        cv.set(26, y, R("vsteel", 3))
         sx = 26 + max(0, (y - 8) * 3 // 15)
         if sx <= 29:
-            cv.set(sx, y, R("steel", 4))
-            cv.set(min(30, sx + 1), y, R("kuro", 0))
+            cv.set(sx, y, R("vsteel", 5))
+            cv.set(min(30, sx + 1), y, R("ink", 0))
         if y in (12, 18):
-            cv.hline(26, sx, y, R("kuro", 2))
+            cv.hline(26, sx, y, R("vpipe", 1))
 
-    # Steel support legs + rear concrete counterweight blocks across y=23..29
     for y in range(23, 29):
         for lx in (4, 14, 23):
-            cv.set(lx, y, R("steel", 4))
-            cv.set(lx + 1, y, R("kuro", 0))
+            cv.set(lx, y, R("vsteel", 5))
+            cv.set(lx + 1, y, R("ink", 0))
         if y == 25:
-            cv.hline(4, 28, y, R("steel", 3))
-    # Grounded concrete ballast pads at y=27..29
+            cv.hline(4, 28, y, R("vsteel", 3))
     for bx in (3, 13, 22, 27):
-        cv.fill_rect(bx, 27, 4, 2, R("concrete", 4 if bx < 25 else 3))
-        cv.hline(bx, bx + 3, 29, R("kuro", 0))
+        cv.fill_rect(bx, 27, 4, 2, R("sconcrete", 4 if bx < 25 else 3))
+        cv.hline(bx, bx + 3, 29, R("ink", 0))
     return cv
 
 

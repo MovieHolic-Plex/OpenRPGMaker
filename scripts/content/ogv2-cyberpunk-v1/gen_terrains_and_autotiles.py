@@ -119,60 +119,56 @@ TURF_WEAVE_16: tuple[str, ...] = (
 
 
 def wet_tarmac_weave_16(wx: int, wy: int) -> RGBA:
-    """16x16 periodic rain-dampened asphalt weave (tarmac[0..3] + kawara[2] cool sheen)."""
+    """16x16 periodic rain-dampened neutral gunmetal asphalt weave (contrasting cleanly against violet cobbles!)."""
     ch = TARMAC_WEAVE_16[wy % 16][wx % 16]
     if ch == "0":
-        return R("tarmac", 0)
+        return R("asphalt", 1)
     if ch == "1":
         return R("tarmac", 1)
     if ch == "2":
-        return R("tarmac", 2)
+        return R("asphalt", 2)
     if ch == "3":
-        return R("tarmac", 3)
-    return R("kawara", 2)
+        return R("tarmac", 2)
+    return R("petrol_slate", 1)
 
 
 def cyber_pavement_weave_16(wx: int, wy: int) -> RGBA:
-    """16x16 periodic staggered architectural slate/polymer sidewalk slabs on `lane` ramp."""
+    """16x16 periodic District A rounded 8x4 wet violet cobblestones (`vcobble` + `vkawara` + `vconcrete`)."""
     lx, ly = wx % 16, wy % 16
-    row = ly // 8
-    ry = ly % 8
-    sx = (lx + (4 if row == 1 else 0)) % 8
-    mrt = R("lane", 0)
-    lo = R("lane", 1)
-    b1 = R("lane", 2)
-    b2 = R("lane", 3)
-    hi = R("lane", 4)
-    if ry == 7 or sx == 7:
-        return mrt if (lx + ly) % 3 != 0 else lo
-    if (ry in (0, 6)) and (sx in (0, 6)):
-        return lo
-    if ry == 0 and 1 <= sx <= 4:
-        return hi
-    if ry == 6 or sx == 6:
-        return lo
-    return b2 if ((row + (lx + (4 if row == 1 else 0)) // 8) % 2 == 0) else b1
+    row = ly // 4
+    ry = ly % 4
+    sx = (lx + (4 if row % 2 == 1 else 0)) % 8
+    shv = hash2d((wx + (4 if row % 2 == 1 else 0)) // 8 % 2, row, 37) & 0xFF
+    is_corner = (ry in (1, 3)) and (sx in (1, 7))
+    if ry == 0 or sx == 0 or is_corner:
+        return R("vcobble" if (row + sx) % 2 == 0 else "vconcrete", 0)
+    rmp = "vcobble" if shv % 3 != 0 else ("vkawara" if shv % 2 == 0 else "vconcrete")
+    if ry == 1:
+        return R(rmp, 2)
+    if ry == 2 and 2 <= sx <= 6:
+        return R(rmp, 2 if shv > 140 else 1)
+    return R(rmp, 1)
 
 
 def synth_turf_weave_16(wx: int, wy: int) -> RGBA:
-    """16x16 periodic dark-emerald synthetic/bio-moss turf (`teal[2]` + `lawn[2..4]`)."""
+    """16x16 periodic nocturnal dark-emerald bio-moss turf (`vmoss[0..2]` + `emerald[1]`)."""
     ch = TURF_WEAVE_16[wy % 16][wx % 16]
     if ch == "0":
-        return R("teal", 2)
+        return R("emerald", 0)
     if ch == "1":
-        return R("lawn", 2)
+        return R("vmoss", 1)
     if ch == "2":
-        return R("lawn", 3)
-    return R("lawn", 4)
+        return R("emerald", 1)
+    return R("vmoss", 2)
 
 
 # ---------------------------------------------------------------------------
-# 6 Outdoor 64x64 Seamless Low-Contrast Terrains
+# 6 Outdoor 64x64 Seamless Low-Contrast Terrains (v7 Master Nocturnal Carbon)
 # ---------------------------------------------------------------------------
 
 
 def gen_wet_tarmac() -> Image.Image:
-    """cp-v1-ter-wet-tarmac: Dark rain-dampened urban asphalt (16x16 periodic base + subtle puddles)."""
+    """cp-v1-ter-wet-tarmac: Rain-soaked indigo-slate asphalt + sunken dark mirror puddles."""
     im = Image.new("RGBA", (64, 64))
     px = im.load()
     assert px is not None
@@ -180,38 +176,34 @@ def gen_wet_tarmac() -> Image.Image:
         for x in range(64):
             px[x, y] = wet_tarmac_weave_16(x, y)
 
-    # Interior-safe damp sheen patches (strictly inside 3..12 of each 16x16 cell so borders stay 16x16-periodic)
     puddles = [
-        (0, 0, 5, 6, 5, 3),
-        (2, 0, 6, 8, 4, 3),
-        (1, 1, 5, 7, 5, 3),
-        (3, 1, 6, 6, 4, 4),
-        (0, 2, 6, 8, 5, 3),
-        (2, 2, 5, 6, 5, 3),
-        (1, 3, 6, 7, 4, 3),
-        (3, 3, 5, 8, 5, 3),
+        (0, 0, 4, 6, 7, 4, "cyanwash"),
+        (2, 0, 5, 7, 6, 4, "pinkwash"),
+        (1, 1, 4, 6, 7, 4, "wetslate"),
+        (3, 1, 5, 6, 6, 4, "cyanwash"),
+        (0, 2, 5, 7, 6, 4, "pinkwash"),
+        (2, 2, 4, 6, 7, 4, "wetslate"),
+        (1, 3, 5, 7, 6, 4, "pinkwash"),
+        (3, 3, 4, 7, 7, 4, "cyanwash"),
     ]
-    c_deep = R("tarmac", 0)
-    c_cool = R("kawara", 1)
-    c_glint = R("tarmac", 4)
-    for cx, cy, lx0, ly0, pw, ph in puddles:
+    for cx, cy, lx0, ly0, pw, ph, rim_rmp in puddles:
         for dy in range(ph):
             for dx in range(pw):
                 if (dx in (0, pw - 1)) and (dy in (0, ph - 1)):
                     continue
                 xp = cx * 16 + lx0 + dx
                 yp = cy * 16 + ly0 + dy
-                if dy == 0 and 1 <= dx <= pw - 2:
-                    px[xp, yp] = c_glint if dx == 2 else R("kawara", 2)
-                elif dy == ph - 1:
-                    px[xp, yp] = c_deep
+                if dy == ph - 1 and 1 <= dx <= pw - 2:
+                    px[xp, yp] = R(rim_rmp, 1)
+                elif dy == 0 and 2 <= dx <= pw - 3:
+                    px[xp, yp] = R("tarmac", 2)
                 else:
-                    px[xp, yp] = c_cool if (dx + dy) % 2 == 0 else c_deep
+                    px[xp, yp] = R("asphalt", 1) if (dx + dy) % 2 == 0 else R("tarmac", 1)
     return im
 
 
 def gen_cyber_pavement() -> Image.Image:
-    """cp-v1-ter-cyber-pavement: Beodeul-style staggered architectural slate/polymer sidewalk slabs."""
+    """cp-v1-ter-cyber-pavement: District A 8x4 sculpted rounded wet violet cobblestones."""
     im = Image.new("RGBA", (64, 64))
     px = im.load()
     assert px is not None
@@ -219,99 +211,60 @@ def gen_cyber_pavement() -> Image.Image:
         for x in range(64):
             px[x, y] = cyber_pavement_weave_16(x, y)
 
-    # Subtle 64x64 macro slab tone variation inside slab interiors (keeps 16x16 seam compatibility)
-    c_hi2 = R("lane", 5)
-    c_mid = R("pavement", 4)
-    accents = [(1, 0), (3, 0), (0, 1), (2, 2), (3, 2), (1, 3)]
-    for cx, cy in accents:
-        ox, oy = cx * 16 + 5, cy * 16 + 1
-        px[ox, oy] = c_hi2
-        px[ox + 1, oy] = c_hi2
-        px[ox, oy + 2] = c_mid
-        px[ox + 1, oy + 2] = c_mid
+    # Subtle wet violet/magenta & cyan ambient sheen on interior stone crowns (seam-safe!)
+    for cx, cy, rmp in ((0, 0, "pinkwash"), (2, 1, "cyanwash"), (1, 2, "vkawara"), (3, 3, "pinkwash")):
+        ox, oy = cx * 16 + 5, cy * 16 + 5
+        px[ox, oy] = R(rmp, 2)
+        px[ox + 1, oy] = R(rmp, 2)
     return im
 
 
 def gen_kowloon_concrete() -> Image.Image:
-    """cp-v1-ter-kowloon-concrete: Weathered back-alley concrete flagstones (dL <= 18)."""
-    w, h = 64, 64
-    im = Image.new("RGBA", (w, h))
+    """cp-v1-ter-kowloon-concrete: District B v7 calm 16x16 wet slate concrete deck slabs."""
+    im = Image.new("RGBA", (64, 64))
     px = im.load()
     assert px is not None
-    mortar = R("concrete", 2)     # L=53.8
-    damp = R("earth", 2)          # L=55.5
-    lo = R("pavement", 3)         # L=55.8
-    b1 = R("lane", 1)             # L=57.9
-    b2 = R("lane", 2)             # L=60.9
-    warm = R("earth", 3)          # L=60.4
-    b3 = R("concrete", 3)         # L=64.2
-    hi = R("lane", 4)             # L=66.3
-
-    for y in range(h):
-        for x in range(w):
-            px[x, y] = mortar if (hash2d(x, y, 11) % 4 != 0) else damp
-
-    row_joints = [
-        [(2, 18, "a"), (18, 33, "b"), (33, 50, "c"), (50, 66, "a")],
-        [(10, 26, "b"), (26, 42, "a"), (42, 56, "c"), (56, 74, "b")],
-        [(4, 20, "c"), (20, 37, "a"), (37, 51, "b"), (51, 68, "a")],
-        [(12, 27, "a"), (27, 44, "c"), (44, 58, "b"), (58, 76, "a")],
-        [(1, 17, "b"), (17, 34, "a"), (34, 49, "c"), (49, 65, "b")],
-        [(9, 24, "a"), (24, 40, "b"), (40, 55, "a"), (55, 73, "c")],
-        [(3, 19, "c"), (19, 35, "b"), (35, 50, "a"), (50, 67, "b")],
-        [(11, 27, "a"), (27, 42, "c"), (42, 57, "b"), (57, 75, "a")],
-    ]
-    fams = {
-        "a": (hi, b3, b2, b1),
-        "b": (b3, b2, b1, lo),
-        "c": (b3, b2, warm, lo),
-    }
-    for r, segs in enumerate(row_joints):
-        y0 = r * 8
-        sh = 7
-        for x0, x1, fam in segs:
-            sw = x1 - x0 - 1
-            c_hi, c_b1, c_b2, c_lo = fams[fam]
-            for dy in range(sh):
-                for dx in range(sw):
-                    if (dy in (0, sh - 1)) and (dx in (0, sw - 1)):
-                        continue
-                    xp, yp = (x0 + dx) % w, (y0 + dy) % h
-                    if dy == 0 and 1 <= dx <= sw // 2:
-                        c = c_hi
-                    elif dy == sh - 1 or dx == sw - 1:
-                        c = c_lo
-                    else:
-                        n = hash2d(xp, yp, 37) % 7
-                        c = c_b1 if n in (0, 1) else (c_b2 if n in (2, 3, 4) else c_lo)
-                    px[xp, yp] = c
-
-    # Subtle weathered hairline cracks inside 4 slabs
-    for cx, cy in ((8, 11), (38, 19), (22, 43), (53, 51)):
-        px[cx % 64, cy % 64] = mortar
-        px[(cx + 1) % 64, (cy + 1) % 64] = lo
-        px[(cx + 2) % 64, (cy + 1) % 64] = damp
+    for y in range(64):
+        yc = y % 16
+        row = y // 16
+        for x in range(64):
+            xc = x % 16
+            col = x // 16
+            b_hv = hash2d(col, row, 19) & 0xFF
+            gx, gy = (x // 2) * 2, (y // 2) * 2
+            puddle = (
+                math.sin(gx * math.pi / 16.0 + 0.6) * math.cos(gy * math.pi / 16.0 - 0.3) * 0.55
+                + math.sin((gx + gy) * math.pi / 32.0) * 0.35
+            )
+            if yc == 0 or xc == 0:
+                px[x, y] = R("wetslate" if (col + row) % 2 == 0 else "sconcrete", 0)
+            elif yc == 1 and 2 <= xc <= 14:
+                px[x, y] = R("wetslate" if puddle > 0.05 else "sconcrete", 2 if puddle > 0.15 else 1)
+            elif xc == 1 and 2 <= yc <= 14 and b_hv > 110:
+                px[x, y] = R("sconcrete", 2)
+            else:
+                idx = max(0, min(2, round(1.15 + puddle * 0.85 + (0.2 if b_hv > 180 else 0.0))))
+                rmp = "wetslate" if puddle > 0.12 else ("vcobble" if (b_hv + col) % 4 == 0 else "sconcrete")
+                px[x, y] = R(rmp, idx)
     return im
 
 
 def gen_steel_catwalk() -> Image.Image:
-    """cp-v1-ter-steel-catwalk: Subtle industrial diamond-plate / tech deck (dL <= 18.5, adj <= 3.2)."""
+    """cp-v1-ter-steel-catwalk: Elevated Skybridge dark-violet bolted steel & concrete deck (dL <= 16)."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    seam = R("tarmac", 1)         # L=34.9
-    sh = R("tarmac", 2)           # L=38.4
-    base_a = R("ibushi", 2)       # L=39.9
-    base_b = R("steel", 2)        # L=41.3
-    mid = R("tarmac", 3)          # L=41.7
-    tread = R("tarmac", 4)        # L=45.4
-    rim_hi = R("kawara", 3)       # L=47.2
-    bolt_hi = R("tarmac", 5)      # L=49.3
+    seam = R("sconcrete", 0)
+    sh = R("wetslate", 1)
+    base_a = R("vibushi", 1)
+    base_b = R("sconcrete", 1)
+    mid = R("wetslate", 2)
+    tread = R("sconcrete", 2)
+    rim_hi = R("vibushi", 2)
 
     for y in range(h):
         for x in range(w):
-            # 16x16 bolted deck panels with staggered X offset every row of panels
             py = y % 16
             px_off = (x + (8 if (y // 16) % 2 == 1 else 0)) % 16
             if py == 15 or px_off == 15:
@@ -324,7 +277,6 @@ def gen_steel_catwalk() -> Image.Image:
                 c = sh
             else:
                 c = base_b if ((x // 16 + y // 16) % 2 == 0) else base_a
-                # Calm spaced diamond-plate chevrons (2px soft ribs, low contrast)
                 gx, gy = px_off - 3, py - 3
                 if 0 <= gx <= 9 and 0 <= gy <= 8:
                     if gx in (1, 6) and gy in (1, 5):
@@ -333,22 +285,20 @@ def gen_steel_catwalk() -> Image.Image:
                         c = mid
                     elif gx in (2, 7) and gy in (2, 6):
                         c = sh
-            # Corner recessed rivets
             if px_off in (2, 12) and py in (2, 12):
-                c = bolt_hi if py == 2 else sh
+                c = rim_hi if py == 2 else sh
             px[x, y] = c
     return im
 
 
 def gen_synth_turf() -> Image.Image:
-    """cp-v1-ter-synth-turf: Corporate plaza dark-emerald synthetic/bio-moss turf (16x16 periodic!)."""
+    """cp-v1-ter-synth-turf: Nocturnal dark-emerald bioluminescent moss planter bed (16x16 periodic)."""
     im = Image.new("RGBA", (64, 64))
     px = im.load()
     assert px is not None
-    # Strictly 16x16 periodic so any tile alignment matches autotile interiors & borders seamlessly
-    c_sh = R("teal", 2)           # L=49.7
-    c_mid = R("midori", 4)        # L=58.3
-    c_hi = R("green", 3)          # L=60.8
+    c_sh = R("vmoss", 0)
+    c_mid = R("vmoss", 1)
+    c_hi = R("emerald", 1)
     for y in range(64):
         for x in range(64):
             c = synth_turf_weave_16(x, y)
@@ -364,43 +314,28 @@ def gen_synth_turf() -> Image.Image:
 
 
 def gen_neon_canal() -> Image.Image:
-    """cp-v1-ter-neon-canal: Deep dark coolant/rain-drainage canal water (blocked, dL <= 18)."""
+    """cp-v1-ter-neon-canal: Ref #1 deep petrol-teal canal water with magenta, cyan & golden lantern ripples (dL <= 19)."""
     w, h = 64, 64
     im = Image.new("RGBA", (w, h))
     px = im.load()
     assert px is not None
-    w_deep = R("teal", 0)         # L=26.8
-    w_dark = R("glass", 1)        # L=28.6
-    w_mid = R("navy", 2)          # L=33.2
-    w_cool = R("tile", 1)         # L=34.6
-    w_teal = R("teal", 1)         # L=37.7
-    w_glint = R("glass", 2)       # L=39.0
-
     for y in range(h):
+        wave_m = math.sin(y * math.pi / 8.0) * 2.4
+        wave_c = math.cos(y * math.pi / 8.0) * 1.9
+        wave_a = math.sin((y + 4) * math.pi / 8.0) * 1.5
         for x in range(w):
             band = ((x // 4) * 3 + (y // 2) * 5) % 9
-            if band in (0, 1):
-                c = w_deep
-            elif band in (2, 3, 4, 5):
-                c = w_dark
-            elif band in (6, 7):
-                c = w_mid
-            else:
-                c = w_cool
+            c = R("canal_petrol", 0) if band < 2 else (R("canal_petrol", 1) if band < 7 else R("canal_petrol", 2))
+            dm = abs((x - 45.0) - wave_m)
+            dc = abs((x - 16.0) - wave_c)
+            da = abs((x - 31.0) - wave_a)
+            if dm < 4.5 and y % 2 == 0:
+                c = R("scarletwash", 1) if dm < 1.9 else R("pinkwash", 1)
+            elif dc < 4.2 and (y + 1) % 2 == 0:
+                c = R("canal_petrol", 2) if dc < 2.0 else R("cyanwash", 1)
+            elif da < 2.8 and y % 4 == 1:
+                c = R("goldwash", 1)
             px[x, y] = c
-
-    # Smooth horizontal coolant wavelets (toroidal)
-    ripples = [
-        (5, 6, 5), (27, 5, 4), (48, 9, 5),
-        (14, 19, 5), (36, 22, 4), (55, 26, 4),
-        (7, 35, 5), (29, 38, 5), (50, 42, 4),
-        (17, 51, 5), (40, 55, 5), (58, 59, 4),
-    ]
-    for rx, ry, ln in ripples:
-        for i in range(ln):
-            xp = (rx + i) % w
-            px[xp, ry % h] = w_glint if 1 <= i <= ln - 2 else w_teal
-            px[xp, (ry + 1) % h] = w_deep
     return im
 
 
@@ -478,17 +413,16 @@ def _mask_depth(
 
 
 def _plaza_inner_16(lx: int, ly: int) -> RGBA:
-    """Corporate geometric plaza tile interior (sleek slate slabs + subtle teal inlay)."""
-    gx, gy = lx % 8, ly % 8
-    if gx == 7 or gy == 7:
-        return R("kawara", 2)
-    if (lx in (7, 8)) and (ly in (7, 8)):
-        return R("teal", 2)
-    if gy == 0 and 1 <= gx <= 5:
-        return R("kawara", 5)
-    if gx == 0 and 1 <= gy <= 5:
-        return R("kawara", 4)
-    return R("kawara", 3) if ((lx // 8 + ly // 8) % 2 == 0) else R("tile", 3)
+    """Calm 16x16 dark-indigo polished megacorp granite slabs + subtle cyan inlay (zero busy 8x8 checkerboard!)."""
+    if lx == 15 or ly == 15:
+        return R("wetslate", 0)
+    if (lx in (0, 14)) and (ly in (0, 14)):
+        return R("cyanwash", 2)
+    if ly == 0 and 1 <= lx <= 13:
+        return R("sconcrete", 3)
+    if lx == 0 and 1 <= ly <= 13:
+        return R("wetslate", 2)
+    return R("sconcrete", 2) if ((lx // 4 + ly // 4) % 3 == 0) else R("wetslate", 2)
 
 
 def build_autotile_sheet_192x64(
@@ -820,7 +754,7 @@ def main() -> None:
     manifest_doc = {
         "schema": "cyberpunk-ogv2-terrains/1",
         "packId": "cyberpunk-ogv2-v1",
-        "palette": "harness/object-gen-v2/palettes/fable-city.json",
+        "palette": "tiledata/cyberpunk-city/cyberpunk-fable-night.json",
         "tileSize": TILE_SIZE,
         "canonicalMasks": CANON,
         "shapeCells": shape_cells,

@@ -3,18 +3,28 @@ import rawParts from "@/assets/cyberpunkBuildingParts.json" with { type: "json" 
 
 export type CyberpunkWallMaterial =
   | "brutalist-concrete"
+  | "brutalist-sandstone"
+  | "brutalist-petrol"
+  | "brutalist-olive"
   | "megacorp-curtainwall"
+  | "curtain-cobalt"
   | "kowloon-shanty"
+  | "kowloon-terracotta"
+  | "kowloon-copper"
   | "dark-polymer"
+  | "polymer-charcoal"
   | "neon-atrium";
 
 export type CyberpunkRoofMaterial =
   | "tar-gravel"
+  | "tar-warm"
   | "solar-grid"
   | "kowloon-tin"
+  | "tin-verdigris"
   | "corp-helideck"
   | "copper-cooling"
   | "cyber-mansard"
+  | "mansard-burgundy"
   | "atrium-vault";
 
 export type CyberpunkBuildingShape =
@@ -117,19 +127,29 @@ export const CYBERPUNK_BUILDING_TEMPLATES: readonly CyberpunkBuildingTemplateMet
 
 export const CYBERPUNK_WALL_MATERIALS: readonly CyberpunkWallMaterial[] = [
   "brutalist-concrete",
+  "brutalist-sandstone",
+  "brutalist-petrol",
+  "brutalist-olive",
   "megacorp-curtainwall",
+  "curtain-cobalt",
   "kowloon-shanty",
+  "kowloon-terracotta",
+  "kowloon-copper",
   "dark-polymer",
+  "polymer-charcoal",
   "neon-atrium",
 ];
 
 export const CYBERPUNK_ROOF_MATERIALS: readonly CyberpunkRoofMaterial[] = [
   "tar-gravel",
+  "tar-warm",
   "solar-grid",
   "kowloon-tin",
+  "tin-verdigris",
   "corp-helideck",
   "copper-cooling",
   "cyber-mansard",
+  "mansard-burgundy",
   "atrium-vault",
 ];
 

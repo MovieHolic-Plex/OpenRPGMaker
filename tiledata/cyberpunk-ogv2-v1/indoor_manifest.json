@@ -108,9 +108,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 16.69,
-      "adjOklabDl": 1.27,
-      "pixelSha256": "57cbcfc30759f349b703d01471be576df301d68fce18d4bf4ce1ab66caef0816",
+      "oklabDlSpan": 14.97,
+      "adjOklabDl": 1.2,
+      "pixelSha256": "ee6a9d66c9c45eab10153105d0373af8b277c227631278bf3cc2b088fa43b618",
       "tags": [
         "indoor",
         "floor",
@@ -132,9 +132,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 13.59,
-      "adjOklabDl": 2.45,
-      "pixelSha256": "4d137d6911633c0ef93a148a6190bf4ee251e4f4737aacc83752f01a087997f4",
+      "oklabDlSpan": 14.09,
+      "adjOklabDl": 2.37,
+      "pixelSha256": "99a9e7c0709bb300f9cce8236d1e9ac32c467d7019e4940c3a6d46a0e2f939a4",
       "tags": [
         "indoor",
         "floor",
@@ -156,9 +156,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 15.68,
-      "adjOklabDl": 1.89,
-      "pixelSha256": "46b4b88de60012fb4f55d324ac8487cda5c2d0907b95df6d6741c702d7d85e40",
+      "oklabDlSpan": 14.7,
+      "adjOklabDl": 1.72,
+      "pixelSha256": "c0a3eded795c9f632ad62ee84f128852215e7554188254127aa8bde08b5b8ddc",
       "tags": [
         "indoor",
         "floor",
@@ -180,9 +180,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 18.63,
-      "adjOklabDl": 2.06,
-      "pixelSha256": "559c2be620f2fa7cb579fc95b504800e794cdf68a4c1467086d8bb8a05816df6",
+      "oklabDlSpan": 13.72,
+      "adjOklabDl": 1.6,
+      "pixelSha256": "7aa476bb5fcb34eca9f4732d4a63dbeb6041ea9c1acdfdeb7ccd333354e07bd7",
       "tags": [
         "indoor",
         "floor",
@@ -204,9 +204,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 15.94,
-      "adjOklabDl": 2.56,
-      "pixelSha256": "b5af3c1440051cd6a441d5d7cc7802d77e8151e7629ec004943848fb4d18404b",
+      "oklabDlSpan": 15.39,
+      "adjOklabDl": 2.83,
+      "pixelSha256": "1c27fd2b2f3e1201ded91f6129eec546841fd528442c340071908c29ad5284bf",
       "tags": [
         "indoor",
         "floor",
@@ -228,9 +228,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 16.04,
-      "adjOklabDl": 1.87,
-      "pixelSha256": "51fb18f343eb54afc37af093175aabfe44dcafa6d10c05f4fdea84bccf772834",
+      "oklabDlSpan": 9.51,
+      "adjOklabDl": 0.9,
+      "pixelSha256": "b8c2c7118ecff4ccdbcf306b35dcbc210abe8b7f509e3ae0a8debb7db360e2b9",
       "tags": [
         "indoor",
         "floor",
@@ -252,9 +252,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 14.94,
-      "adjOklabDl": 1.7,
-      "pixelSha256": "be17abdb117b619793b0a619ce1ac5ff42c479075f7cdeff8652f5296f3c9d5d",
+      "oklabDlSpan": 18.6,
+      "adjOklabDl": 1.89,
+      "pixelSha256": "db92a9a04d28d165f8795adec274a83c92c3839cf89a8e5fcab38d5ced563c2d",
       "tags": [
         "indoor",
         "floor",
@@ -276,9 +276,9 @@
       "place": "ground",
       "layer": "lower",
       "passage": "walkable",
-      "oklabDlSpan": 13.38,
-      "adjOklabDl": 1.49,
-      "pixelSha256": "3c1d16cb0dc5c2eaa1898eab75c668d1d50e88114dab35c68f62b63106090c50",
+      "oklabDlSpan": 16.1,
+      "adjOklabDl": 1.69,
+      "pixelSha256": "04ce8a1a2a2376db0fcb549846f644a53f69f47379d21708b5295357c4492f62",
       "tags": [
         "indoor",
         "floor",
@@ -301,7 +301,7 @@
         32
       ],
       "passage": "blocked",
-      "pixelSha256": "6e14519300e6c233359d87728825b144e6c06a3ee77dc0e0c345990aa08be01d",
+      "pixelSha256": "89f1d127e7dd80665b6592e412e3e051c07e04ec12f9e95298535a02d52f2c28",
       "tags": [
         "indoor",
         "wall",
@@ -321,7 +321,7 @@
         32
       ],
       "passage": "blocked",
-      "pixelSha256": "7b480c3b0b80ab51e9d39f81574d78f6a0bbb13f0b03180596fcb686d15e46c0",
+      "pixelSha256": "19d52d1f778a5c872f37a0f63312e7e13ca48b5ee4a5ac27bdc35c9f0584218a",
       "tags": [
         "indoor",
         "wall",
@@ -341,7 +341,7 @@
         32
       ],
       "passage": "blocked",
-      "pixelSha256": "8f813cc04bc00e43a698f796b0a1a39b766bb5eb1ab19d940a6a5ae5aa2a226c",
+      "pixelSha256": "5ada0f3362f57f33ea836613cbcddedd96c6036953cf2e8a2213f65c1c56ed6d",
       "tags": [
         "indoor",
         "wall",
@@ -361,7 +361,7 @@
         32
       ],
       "passage": "blocked",
-      "pixelSha256": "0fab9d23f5b2ebd849f663dc87d5b38d2289e1a48326db1589175724a204a703",
+      "pixelSha256": "f17a3c64bc41c6485fecfab109fa338ec6d03a0e859c36dd28528b7eb1746457",
       "tags": [
         "indoor",
         "wall",
@@ -381,7 +381,7 @@
         32
       ],
       "passage": "blocked",
-      "pixelSha256": "ecf6d8b0ca197f0184c38b1b38a0d91cd9ff0fa79771bd579c4fb45fd7a26899",
+      "pixelSha256": "548f7f0f4bc74362c9e67a51a77dcb6b8914503de8e2aacddc254df151764967",
       "tags": [
         "indoor",
         "wall",
@@ -401,7 +401,7 @@
         32
       ],
       "passage": "blocked",
-      "pixelSha256": "fefdcba4b73f34993d968ed1c1c8e37c98dfcd81c7be96f4614062470c0d19a7",
+      "pixelSha256": "42c1f30275c81ae8164409b6c7ec11aed0daa0cb27e74de1bc868c93262c4dee",
       "tags": [
         "indoor",
         "wall",
@@ -426,7 +426,7 @@
       ],
       "opaquePixels": 829,
       "uniqueColors": 18,
-      "pixelSha256": "9a935946d26ca31ed5327219862d5cd0ae0ff22757172ab99c321b278d604f92",
+      "pixelSha256": "9f7702d7c1af259b0faff58935fbd15af856e8be9eceb9bb736a283a35c0827b",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -450,7 +450,7 @@
       ],
       "opaquePixels": 1852,
       "uniqueColors": 21,
-      "pixelSha256": "64bc425b663aaf32dd8dd4aef0e064243e6ad6e68e69575dfe3185ec3427a823",
+      "pixelSha256": "151408c8a71077f3f63d77aa5e352588ec29f9f0e2e0dc5ff8e23ae6e6c75b73",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -474,7 +474,7 @@
       ],
       "opaquePixels": 718,
       "uniqueColors": 16,
-      "pixelSha256": "2d91d1a3bc47ba98da884d094c03c09b0ffd729265e000c22099c5a3f6ace285",
+      "pixelSha256": "e5d7f4dfae6b0693036206362999e000c84b28c8d57514938ad0de559dfec1d4",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -498,7 +498,7 @@
       ],
       "opaquePixels": 982,
       "uniqueColors": 17,
-      "pixelSha256": "e71510cdf488b6e1f0a5573e3c9e9312a9ac0c7fd6b1161cee537987d5501371",
+      "pixelSha256": "3f14e1d6834a3891bc32408cc84c80fc918b85bed030011027994366cd0acb35",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -522,7 +522,7 @@
       ],
       "opaquePixels": 622,
       "uniqueColors": 13,
-      "pixelSha256": "60afcacffbd53ecb488257358e3e3536dd3a23baee36f41706d17be9beb50c22",
+      "pixelSha256": "7f545eb11588467927c6d089833f87dd3f19ef6293642472d6a28e316e71ec41",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -546,7 +546,7 @@
       ],
       "opaquePixels": 1762,
       "uniqueColors": 29,
-      "pixelSha256": "30131f4afad16f076b37826045940ef5f2445caca23e2823c9cd56c087179ad2",
+      "pixelSha256": "496b9e66e341c16562da48175f445328610a711ba39266b39a3c0afcf8181ce5",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -570,7 +570,7 @@
       ],
       "opaquePixels": 514,
       "uniqueColors": 14,
-      "pixelSha256": "6aea5ed55fddf46dcb7fd6d18047a822c656e0edbec1d52999df977075e7c79c",
+      "pixelSha256": "c4a7f21dfc1a41a765236225a585d5f0b93429443dc8441224ef5c99b898adeb",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -594,7 +594,7 @@
       ],
       "opaquePixels": 1200,
       "uniqueColors": 17,
-      "pixelSha256": "bc54495c5adafeac320abe8e9e854cd6ba8beb2bdad949c3b29111df03490791",
+      "pixelSha256": "e3ddbbfff11303a1f9d8cb924443c0b4b6d92e76cfae310daee6668f5c1723cd",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -617,8 +617,8 @@
         32
       ],
       "opaquePixels": 1514,
-      "uniqueColors": 24,
-      "pixelSha256": "63b14d3344e47ac6d94b21df540e662cf63065be64d081324de1966a332a96c2",
+      "uniqueColors": 22,
+      "pixelSha256": "d2dd7344b6bd6b31cc5f656327be58e3959e2dd8348a835d830637fc0c98b584",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -641,8 +641,8 @@
         48
       ],
       "opaquePixels": 2638,
-      "uniqueColors": 29,
-      "pixelSha256": "88d56930f0ad2c23f083b5cc6239233788166676768741b4019a35f495069ba4",
+      "uniqueColors": 27,
+      "pixelSha256": "a424b67fc8af86711b6507c0e2764cd45b1ea9c44da12a0b1a4472c197f3ea5e",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -665,8 +665,8 @@
         32
       ],
       "opaquePixels": 1594,
-      "uniqueColors": 17,
-      "pixelSha256": "818cb65c8f9dc9b48028ece07082eec2e96ebf32e09fabafd94ba2c29665c13c",
+      "uniqueColors": 15,
+      "pixelSha256": "dcaa1e746d8c6fecb1595d5f8ba01d6d6462929b3d77813902bd77faef4ffaaf",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -690,7 +690,7 @@
       ],
       "opaquePixels": 1144,
       "uniqueColors": 10,
-      "pixelSha256": "7439205040c80f4b2bd10dd7b0857ecdccdaaafa191d756ab653d560d7153833",
+      "pixelSha256": "c79c87c82f3cb18718c2488f8213c16e185367454da009fb9085835c48c1c32e",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -713,8 +713,8 @@
         32
       ],
       "opaquePixels": 398,
-      "uniqueColors": 10,
-      "pixelSha256": "18834764718d13b206ec6c1b404e88618ccdc9bdea1c0162b3cfc4c061fc7094",
+      "uniqueColors": 9,
+      "pixelSha256": "c82d58d560a6627ca749cab402965d4d153f1066faea2ad4bd7840d94a4d54b4",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -737,8 +737,8 @@
         48
       ],
       "opaquePixels": 1038,
-      "uniqueColors": 9,
-      "pixelSha256": "5a284627e0c62fcebb85999ee4c9db6555df951a88ce5e3b4c4c82aeb551c7c8",
+      "uniqueColors": 7,
+      "pixelSha256": "d4c47a73f51d1bab3a3d5619bc92433f77f5a52c543cf8b67bbb66d1db1f1cf9",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -761,8 +761,8 @@
         32
       ],
       "opaquePixels": 491,
-      "uniqueColors": 9,
-      "pixelSha256": "ec106ca7ff50ae418271b56769e107fffeca78f0720a28162df97bf16ed2ece4",
+      "uniqueColors": 8,
+      "pixelSha256": "28b1a1c75518a55c60064e3bdbb4f8bf3fa6b461bf97cce65ba849d30a09b7ae",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -785,8 +785,8 @@
         48
       ],
       "opaquePixels": 1176,
-      "uniqueColors": 16,
-      "pixelSha256": "bd1176636773197b0a6e24219c264388360141318313c4966134b93d4d998ace",
+      "uniqueColors": 14,
+      "pixelSha256": "4763c80400d7a33cf642a9bb0cd65e2a0b4b4c1317cc09c6cf599514604b82df",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -810,7 +810,7 @@
       ],
       "opaquePixels": 3072,
       "uniqueColors": 21,
-      "pixelSha256": "50f444e275d99fdeabc7d54d047420e33abc3c5bc76722dcea5a78b57bebabc1",
+      "pixelSha256": "bbcc59a94b6b0d4c212a5dddc52ac84e00c37d5d2138889bdc7f8a16742b4e62",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -834,7 +834,7 @@
       ],
       "opaquePixels": 240,
       "uniqueColors": 6,
-      "pixelSha256": "deb0dc2e468f72214c266bd9bd4b647685f32a242824c9cb0746553d8bd79114",
+      "pixelSha256": "341b9a587db15fdca7724c3fee6f210b52c2ec4aa47e4b4a659291fd3d3f507b",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -858,7 +858,7 @@
       ],
       "opaquePixels": 1064,
       "uniqueColors": 16,
-      "pixelSha256": "9c33f6aabab4676edae81cdd5ef5e7469bb20b64947ddd9b1104f1e53048fdc9",
+      "pixelSha256": "bf33ec77ceb615edbf8781e9f13553bd84e701ffe72467d8cee3a2e4edc77b8f",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -881,8 +881,8 @@
         32
       ],
       "opaquePixels": 1200,
-      "uniqueColors": 19,
-      "pixelSha256": "8928907f885e37b9c0a0a9e91df2082e90eefcfab4fc38de229661a7d8ee9e15",
+      "uniqueColors": 17,
+      "pixelSha256": "a98493aa0b52353e664d585551e14da0aeb8f303d63533fd2b2d6e8600632ca4",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -905,8 +905,8 @@
         32
       ],
       "opaquePixels": 560,
-      "uniqueColors": 14,
-      "pixelSha256": "4c37a022223e0069ace684136543a5b1ea18bca08cb66b35b7f697ff0b61e93e",
+      "uniqueColors": 12,
+      "pixelSha256": "cbf38ccfd6fb11b3da92a62b595ceadeae50b4e79147556f6fc9813a369b513e",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -929,8 +929,8 @@
         48
       ],
       "opaquePixels": 1090,
-      "uniqueColors": 12,
-      "pixelSha256": "93c5f8c34fa8a419deb5a01a8a8a920e6eef7f0bcd4f34b9fa31f6385b7688b0",
+      "uniqueColors": 10,
+      "pixelSha256": "cd4c8d70902c23515ded5c56a96440dcf97036bd5bbfdfe3f7c9404ada2cdaac",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -954,7 +954,7 @@
       ],
       "opaquePixels": 930,
       "uniqueColors": 13,
-      "pixelSha256": "dfa004f64af3d6ac12328b7a7b3be555c8d841f36779f4257f611cfe4b8f6935",
+      "pixelSha256": "dbf5ce116be1a93b29d8cc248a6c8e1974dfe76bb8cc38d674cd12756f15723e",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -978,7 +978,7 @@
       ],
       "opaquePixels": 347,
       "uniqueColors": 14,
-      "pixelSha256": "23f75f1283310dc1cbc5343b56145709ce39aa9b5c7970a25692e36b5f08f10b",
+      "pixelSha256": "6937e6397e0c44b3f0e16d40f7a409cb1e73e17819ecde5d050d778d54c72052",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1002,7 +1002,7 @@
       ],
       "opaquePixels": 1090,
       "uniqueColors": 13,
-      "pixelSha256": "9b8771b90420c3eecaf0e3435855ad8f497d3e6c44d052cf58e90f5ac207c28d",
+      "pixelSha256": "07b6b4bfe69192e0c7584edebe23980a0f6cea05ac7899755abfd32b14918ec9",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1026,7 +1026,7 @@
       ],
       "opaquePixels": 550,
       "uniqueColors": 16,
-      "pixelSha256": "9666ebfe63981a572ab3f6dfef31203e977f0dbb6e09fdf3cf0ee39f5a3e138f",
+      "pixelSha256": "8df377d43cb45fcb092ada5d7902fdd836e3bcdf50688bc3fa16a0bca05ccf31",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1049,8 +1049,8 @@
         32
       ],
       "opaquePixels": 1598,
-      "uniqueColors": 12,
-      "pixelSha256": "61d0191af2e8f678a85e27cad23e3af640322d32e66137ddcb9e2ce020cb7fc2",
+      "uniqueColors": 10,
+      "pixelSha256": "4c9055145ac9cff62904d02fe948bcb03ab08db9fb8d41751d91db63a4c787ae",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1073,8 +1073,8 @@
         32
       ],
       "opaquePixels": 760,
-      "uniqueColors": 11,
-      "pixelSha256": "85d881e1f669c00ff71e13c93e50d6ca105c7bd3b0e332dee9bd83185b04ac3c",
+      "uniqueColors": 8,
+      "pixelSha256": "52659ea9d130b7e157cebe2ac916a799be4815a608307f7914f0e20a85e09aa7",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1097,8 +1097,8 @@
         48
       ],
       "opaquePixels": 1481,
-      "uniqueColors": 14,
-      "pixelSha256": "958bb1962ba710ed7fc40480592c2c325320bab3116ed9e55ae6eb9e9b8696af",
+      "uniqueColors": 13,
+      "pixelSha256": "eca250b6a9e82eacaf06b0556fe0497d985573c42907784c62d9f490ca683554",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1122,7 +1122,7 @@
       ],
       "opaquePixels": 1012,
       "uniqueColors": 15,
-      "pixelSha256": "604f85869a3a8ee9efe5e7235ed0b33c039259d77e3d3fcf2d2275b2adb579c5",
+      "pixelSha256": "b0040bc3cc96b0b5ae7128b7e4d5e91dc51657de701c640dc667fa877296f278",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1145,8 +1145,8 @@
         48
       ],
       "opaquePixels": 1034,
-      "uniqueColors": 15,
-      "pixelSha256": "110ed639bdcef4ba33987b732903efddbff753c21da86fa74875b0e2e2961276",
+      "uniqueColors": 12,
+      "pixelSha256": "5467844b69638f560a0e787aea4453d12fbb82de8aab5a69f2b424dcbebdc409",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1170,7 +1170,7 @@
       ],
       "opaquePixels": 1136,
       "uniqueColors": 11,
-      "pixelSha256": "d8774232ddd5a54b41f10e9c7b332d1cba06b7a9f21c5671742329cb6413bfc9",
+      "pixelSha256": "3c8b2670564ebf74df2eee4d23ffd86610adeba5a111ff79f647c2746bfdfc69",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1194,7 +1194,7 @@
       ],
       "opaquePixels": 1934,
       "uniqueColors": 20,
-      "pixelSha256": "c7c03712ab64d42692f346cdedecab470d206b6a12a952f8a61504a552a883ff",
+      "pixelSha256": "62e799ca16f2e4c4d044b255fba55ed7ee220349607afdf02964701f82b393d9",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1218,7 +1218,7 @@
       ],
       "opaquePixels": 1462,
       "uniqueColors": 16,
-      "pixelSha256": "113002f5107c9b86a9b2f61fb9a997c6a8e1a2d14c4160ba27b9b85b3aea8367",
+      "pixelSha256": "eba44a2dd86c2c173a51a82b74b58108db83511b53a2d1b4a61b1bcf70fa2912",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1242,7 +1242,7 @@
       ],
       "opaquePixels": 574,
       "uniqueColors": 11,
-      "pixelSha256": "ac1ae0f32f336049476b9eef6d74f9f2b9b3805f93c57a2dbf2adcf215eb3ba0",
+      "pixelSha256": "33a5e0a2ac36bc2eccb3eee16acb93633e2e24f07aadccdb3c232ea1df3fd5af",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1266,7 +1266,7 @@
       ],
       "opaquePixels": 438,
       "uniqueColors": 18,
-      "pixelSha256": "0c49d6f202cbc532ae7c2517171639f4e6de756d30c799343dd1f375f17a583e",
+      "pixelSha256": "d3ecca2626c54e55ea18fe2bc16c4b201021d71b303febfd255a6fcf36f6426a",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1290,7 +1290,7 @@
       ],
       "opaquePixels": 1126,
       "uniqueColors": 17,
-      "pixelSha256": "a07599c2b836119c0fd4308d664bc3a2094183a3a2fd7a2a2e15d4a436c39a44",
+      "pixelSha256": "678ba96b485084874b76a76d0ed088acb0c2e552ba4c0b3f1934c4688446cff5",
       "tags": [
         "cyberpunk",
         "indoor",
@@ -1314,7 +1314,7 @@
       ],
       "opaquePixels": 694,
       "uniqueColors": 13,
-      "pixelSha256": "8fd81f9eda563e01b27badf003e189e1fcc6516e28603688781b9c57292af19e",
+      "pixelSha256": "7fdbc5e031c42c7a62480cb52ef396bf7fec869efc2ae5245cfa0d830f6af5f1",
       "tags": [
         "cyberpunk",
         "indoor",

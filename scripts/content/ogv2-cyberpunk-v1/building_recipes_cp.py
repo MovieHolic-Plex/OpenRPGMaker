@@ -22,11 +22,14 @@ if str(SCRIPT_DIR) not in sys.path:
 
 from common import (  # noqa: E402
     ALLOWED_RGB,
+    INV_RAMP,
     MODULAR_DIR,
     R,
+    RAMPS,
     RGBA,
     Canvas,
     darken_px,
+    smooth_radiosity_image,
     verify_sprite,
 )
 from gen_roofs import (  # noqa: E402
@@ -42,6 +45,30 @@ T = 16
 ROOF_THEME_MAP: dict[str, ParapetTheme] = {
     th.stem.replace("cp-v1-roof-", ""): th for th in _themes()
 }
+ROOF_THEME_MAP["tar-warm"] = ParapetTheme(
+    stem="cp-v1-roof-tar-warm",
+    kind="tar",
+    seed=117,
+    parapet=(R("kuro", 0), R("earth", 1), R("earth", 2), R("warm_sandstone", 3), R("warm_sandstone", 4), R("warm_sandstone", 5)),
+    accent_hi=R("brass_gold", 5),
+    accent_lo=R("earth", 3),
+)
+ROOF_THEME_MAP["tin-verdigris"] = ParapetTheme(
+    stem="cp-v1-roof-tin-verdigris",
+    kind="tin",
+    seed=319,
+    parapet=(R("darkwood", 0), R("rooftile", 1), R("copper_patina", 2), R("rooftile", 3), R("rooftile", 4), R("rooftile", 5)),
+    accent_hi=R("copper_patina", 5),
+    accent_lo=R("rooftile", 3),
+)
+ROOF_THEME_MAP["mansard-burgundy"] = ParapetTheme(
+    stem="cp-v1-roof-mansard-burgundy",
+    kind="mansard",
+    seed=619,
+    parapet=(R("kuro", 0), R("maple", 1), R("maple", 2), R("maple", 3), R("maple", 5), R("maple", 6)),
+    accent_hi=R("brass_gold", 5),
+    accent_lo=R("orange", 4),
+)
 
 
 def _load_crop_grid(stem: str) -> list[list[Image.Image]]:
@@ -101,6 +128,27 @@ def _make_stair_bulkhead() -> Image.Image:
     return cv.im
 
 
+def _recolor_image(im: Image.Image, ramp_map: dict[str, str]) -> Image.Image:
+    out = im.copy()
+    px = out.load()
+    assert px is not None
+    w, h = out.size
+    for y in range(h):
+        for x in range(w):
+            c = px[x, y]
+            if c[3] == 0:
+                continue
+            hit = INV_RAMP.get(c[:3])
+            if hit and hit[0] in ramp_map:
+                tgt = ramp_map[hit[0]]
+                px[x, y] = R(tgt, min(len(RAMPS[tgt]) - 1, hit[1]))
+    return out
+
+
+def _recolor_grid(grid: list[list[Image.Image]], ramp_map: dict[str, str]) -> list[list[Image.Image]]:
+    return [[_recolor_image(cell, ramp_map) for cell in row] for row in grid]
+
+
 class CPModularBank:
     def __init__(self) -> None:
         self.walls = {
@@ -113,6 +161,34 @@ class CPModularBank:
                 "neon-atrium",
             )
         }
+        self.walls["brutalist-sandstone"] = _recolor_grid(
+            self.walls["brutalist-concrete"],
+            {"concrete": "warm_sandstone", "pavement": "earth", "sconcrete": "warm_sandstone"},
+        )
+        self.walls["brutalist-petrol"] = _recolor_grid(
+            self.walls["brutalist-concrete"],
+            {"concrete": "petrol_slate", "pavement": "stone", "sconcrete": "petrol_slate"},
+        )
+        self.walls["brutalist-olive"] = _recolor_grid(
+            self.walls["brutalist-concrete"],
+            {"concrete": "olive_hull", "pavement": "moss", "sconcrete": "olive_hull"},
+        )
+        self.walls["kowloon-terracotta"] = _recolor_grid(
+            self.walls["kowloon-shanty"],
+            {"ibushi": "brick", "stone": "warm_sandstone", "pavement": "earth"},
+        )
+        self.walls["kowloon-copper"] = _recolor_grid(
+            self.walls["kowloon-shanty"],
+            {"brick": "copper_patina", "ibushi": "rooftile", "cha": "brass_gold"},
+        )
+        self.walls["polymer-charcoal"] = _recolor_grid(
+            self.walls["dark-polymer"],
+            {"asphalt": "charcoal_brass", "tarmac": "charcoal_brass", "kawara": "brass_gold", "vsteel": "brass_gold"},
+        )
+        self.walls["curtain-cobalt"] = _recolor_grid(
+            self.walls["megacorp-curtainwall"],
+            {"vglass": "blue", "teal": "cyan", "vsteel": "coolwhite"},
+        )
         self.cable_band = _load_crop_grid("cp-v1-band-cable-fascia")[0]
         self.parapet = _load_crop_grid("cp-v1-parapet-tech-rail")[0]
         self.roofs = {
@@ -127,6 +203,18 @@ class CPModularBank:
                 "atrium-vault",
             )
         }
+        self.roofs["tar-warm"] = _recolor_grid(
+            self.roofs["tar-gravel"],
+            {"asphalt": "charcoal_brass", "tarmac": "warm_sandstone", "concrete": "warm_sandstone", "pavement": "earth"},
+        )
+        self.roofs["tin-verdigris"] = _recolor_grid(
+            self.roofs["kowloon-tin"],
+            {"ibushi": "rooftile", "kawara": "petrol_slate", "stone": "warm_sandstone"},
+        )
+        self.roofs["mansard-burgundy"] = _recolor_grid(
+            self.roofs["cyber-mansard"],
+            {"kawara": "maple", "asphalt": "charcoal_brass", "teal": "yellow"},
+        )
         self.stamps = {
             k: Image.open(MODULAR_DIR / f"cp-v1-{k}.png").convert("RGBA")
             for k in (
@@ -152,7 +240,49 @@ class CPModularBank:
                 "roof-billboard-frame",
             )
         }
-        self.sign_blade_right = self.stamps["sign-blade-vertical"].transpose(Image.FLIP_LEFT_RIGHT)
+        self.fascia_variants: dict[str, tuple[Image.Image, str]] = {
+            "pink":   (self.stamps["sign-fascia-pink"], "pink"),
+            "cyan":   (self.stamps["sign-fascia-cyan"], "cyan"),
+            "lime":   (_recolor_image(self.stamps["sign-fascia-cyan"], {"cyan": "cyberlime", "holoblue": "midori", "crimson": "moss"}), "lime"),
+            "cobalt": (_recolor_image(self.stamps["sign-fascia-cyan"], {"cyan": "cream", "holoblue": "blue", "crimson": "navy"}), "cobalt"),
+            "amber":  (_recolor_image(self.stamps["sign-fascia-pink"], {"magenta": "yellow", "crimson": "orange"}), "amber"),
+            "red":    (_recolor_image(self.stamps["sign-fascia-pink"], {"magenta": "cream", "crimson": "red"}), "red"),
+            "coral":  (_recolor_image(self.stamps["sign-fascia-pink"], {"magenta": "sakura_coral", "crimson": "ultraviolet"}), "coral"),
+        }
+        sbr = self.stamps["sign-blade-vertical"].transpose(Image.FLIP_LEFT_RIGHT)
+        sbr_px = sbr.load()
+        assert sbr_px is not None
+        for yy in range(5, 27):
+            for xx in range(3, 10):
+                sbr_px[xx, yy] = R("crimson", 0)
+        mini_neon_r = [
+            ("..#..", "#####", "....#", "..##.", "#.#.#", "..#.."),
+            ("...#.", "#####", "..##.", ".#.#.", "#..#.", "..##."),
+            ("##...", "..#.#", "....#", "...#.", ".###.", "##..."),
+        ]
+        for idx_g, rows in enumerate(mini_neon_r):
+            gy0 = 6 + idx_g * 7
+            for ry, row in enumerate(rows):
+                for rx, bit in enumerate(row):
+                    if bit == "#":
+                        sbr_px[4 + rx, gy0 + ry] = R("magenta", 7 if ry < 4 else 6)
+        self.sign_blade_right = sbr
+        self.blade_left_variants: dict[str, tuple[Image.Image, str]] = {
+            "pink":   (self.stamps["sign-blade-vertical"], "pink"),
+            "cyan":   (_recolor_image(self.stamps["sign-blade-vertical"], {"magenta": "cyan", "crimson": "navy"}), "cyan"),
+            "lime":   (_recolor_image(self.stamps["sign-blade-vertical"], {"magenta": "cyberlime", "crimson": "moss"}), "lime"),
+            "amber":  (_recolor_image(self.stamps["sign-blade-vertical"], {"magenta": "yellow", "crimson": "red"}), "amber"),
+            "cobalt": (_recolor_image(self.stamps["sign-blade-vertical"], {"magenta": "blue", "crimson": "navy"}), "cobalt"),
+            "violet": (_recolor_image(self.stamps["sign-blade-vertical"], {"magenta": "ultraviolet", "crimson": "ink"}), "violet"),
+        }
+        self.blade_right_variants: dict[str, tuple[Image.Image, str]] = {
+            "pink":   (sbr, "pink"),
+            "cyan":   (_recolor_image(sbr, {"magenta": "cyan", "crimson": "navy"}), "cyan"),
+            "lime":   (_recolor_image(sbr, {"magenta": "cyberlime", "crimson": "moss"}), "lime"),
+            "amber":  (_recolor_image(sbr, {"magenta": "yellow", "crimson": "red"}), "amber"),
+            "cobalt": (_recolor_image(sbr, {"magenta": "blue", "crimson": "navy"}), "cobalt"),
+            "violet": (_recolor_image(sbr, {"magenta": "ultraviolet", "crimson": "ink"}), "violet"),
+        }
         self.stair_bulkhead = _make_stair_bulkhead()
 
 
@@ -665,8 +795,36 @@ def _cast_vertical_shadow(canvas: Image.Image, sx_start: int, direction: int, y0
                 cpx[sx, py] = darken_px(cpx[sx, py], st)
 
 
+def _pick_wall_variant(base_wall: str, b_num: int, sub_idx: int = 0) -> str:
+    variants = {
+        "brutalist-concrete": ("brutalist-concrete", "brutalist-sandstone", "brutalist-petrol", "brutalist-olive"),
+        "kowloon-shanty": ("kowloon-shanty", "kowloon-terracotta", "kowloon-copper"),
+        "dark-polymer": ("dark-polymer", "polymer-charcoal", "brutalist-petrol"),
+        "megacorp-curtainwall": ("megacorp-curtainwall", "curtain-cobalt"),
+    }
+    opts = variants.get(base_wall)
+    if not opts:
+        return base_wall
+    return opts[(b_num * 3 + sub_idx * 2) % len(opts)]
+
+
+def _pick_roof_variant(base_roof: str, b_num: int, sub_idx: int = 0) -> str:
+    variants = {
+        "tar-gravel": ("tar-gravel", "tar-warm"),
+        "kowloon-tin": ("kowloon-tin", "tin-verdigris"),
+        "cyber-mansard": ("cyber-mansard", "mansard-burgundy"),
+    }
+    opts = variants.get(base_roof)
+    if not opts:
+        return base_roof
+    return opts[(b_num + sub_idx) % len(opts)]
+
+
 def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> AssembledBuilding:
     W, H = recipe.w, recipe.h
+    b_num = int(recipe.id.split("-")[-1])
+    eff_wall = _pick_wall_variant(recipe.wall, b_num, 0)
+    eff_roof = _pick_roof_variant(recipe.roof, b_num, 0)
     canvas = Image.new("RGBA", (W * T, H * T), (0, 0, 0, 0))
     rh = recipe.roof_h
     wh = H - rh
@@ -677,7 +835,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         _paint_wall_box(
             canvas,
             bank,
-            recipe.wall,
+            eff_wall,
             0,
             rh,
             W,
@@ -689,7 +847,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         _paint_rooftop_box(
             canvas,
             bank,
-            recipe.roof,
+            eff_roof,
             0,
             0,
             W,
@@ -702,7 +860,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         _paint_wall_box(
             canvas,
             bank,
-            recipe.wall,
+            eff_wall,
             0,
             rh,
             W,
@@ -729,8 +887,10 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
             w2 = (W - w1) // 2
             widths = [w1, w2, W - w1 - w2]
 
-        uwalls = list(recipe.unit_walls) if recipe.unit_walls else [recipe.wall] * n_units
-        uroofs = list(recipe.unit_roofs) if recipe.unit_roofs else [recipe.roof] * n_units
+        raw_uwalls = list(recipe.unit_walls) if recipe.unit_walls else [recipe.wall] * n_units
+        raw_uroofs = list(recipe.unit_roofs) if recipe.unit_roofs else [recipe.roof] * n_units
+        uwalls = [_pick_wall_variant(w_k, b_num, i + 1) for i, w_k in enumerate(raw_uwalls)]
+        uroofs = [_pick_roof_variant(r_k, b_num, i + 1) for i, r_k in enumerate(raw_uroofs)]
         uoffs = list(recipe.unit_top_offsets) if recipe.unit_top_offsets else [0] * n_units
 
         # Paint units + record sky step cells above shorter stepped units
@@ -800,7 +960,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         _paint_wall_box(
             canvas,
             bank,
-            recipe.wall,
+            eff_wall,
             0,
             rh,
             W,
@@ -812,7 +972,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
 
         # 2) Paint wing front walls (y = wing_roof_bot + 1 .. H - 1)
         for wx0, wlen, wb in wings:
-            _paint_wall_box(canvas, bank, recipe.wall, wx0, wb + 1, wlen, wing_wall_h)
+            _paint_wall_box(canvas, bank, eff_wall, wx0, wb + 1, wlen, wing_wall_h)
 
         # 3) Paint continuous unbroken L/T/U 3/4 recessed rooftop deck + perimeter parapet collar!
         _paint_polygon_rooftop(canvas, recipe.roof, W, rh, wings)
@@ -842,9 +1002,9 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
                     outside_cells.add((gx, gy))
 
         # 1) Podium base wall + 3/4 podium terrace rooftop
-        podium_wall = recipe.wall
-        tower_wall = recipe.wall_top or recipe.wall
-        podium_roof = "tar-gravel" if recipe.roof != "tar-gravel" else "solar-grid"
+        podium_wall = eff_wall
+        tower_wall = _pick_wall_variant(recipe.wall_top or recipe.wall, b_num, 2)
+        podium_roof = "tar-warm" if recipe.roof != "tar-gravel" else "solar-grid"
         _paint_wall_box(canvas, bank, podium_wall, 0, pod_roof_y + pod_rh, W, pod_wh, post_cols=recipe.post_cols)
         _paint_rooftop_box(canvas, bank, podium_roof, 0, pod_roof_y, W, pod_rh)
 
@@ -871,7 +1031,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         _cast_vertical_shadow(canvas, (W - sb) * T, 1, pod_roof_y * T + 3, tower_wall_bot * T)
 
         # 3) Upper tower 3/4 rooftop deck (y = 0 .. rh - 1)
-        _paint_rooftop_box(canvas, bank, recipe.roof, sb, 0, tw, rh)
+        _paint_rooftop_box(canvas, bank, eff_roof, sb, 0, tw, rh)
 
     elif recipe.shape == "corner_penthouse":
         # Main body starts at main_y0 = 1 so orthogonal 3-wide corner penthouse(s) rise 16px higher at y = 0!
@@ -886,7 +1046,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         _paint_wall_box(
             canvas,
             bank,
-            recipe.wall,
+            eff_wall,
             0,
             main_y0 + rh,
             W,
@@ -897,7 +1057,7 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
         )
         body_x0 = 3 if recipe.left_penthouse else 0
         body_w = W - body_x0 - (3 if recipe.right_penthouse else 0)
-        _paint_rooftop_box(canvas, bank, recipe.roof, body_x0, main_y0, body_w, rh)
+        _paint_rooftop_box(canvas, bank, eff_roof, body_x0, main_y0, body_w, rh)
 
         if recipe.left_penthouse:
             _paint_cyber_corner_penthouse(canvas, bank, recipe, 0, main_y0)
@@ -918,24 +1078,77 @@ def assemble_building_recipe(recipe: BuildingRecipe, bank: CPModularBank) -> Ass
     else:
         raise ValueError(f"Unknown recipe shape: {recipe.shape}")
 
-    # Stamp swappable facade, neon & 3/4 rooftop addons
-    for ad in recipe.addons:
+    # Stamp swappable facade, multi-spectrum neon & 3/4 rooftop addons + true Oklab wall-wash radiosity!
+    rad_modes = {
+        "bay-ramen-bar": ("amber", 0.92),
+        "bay-ripperdoc": ("lime", 0.85),
+        "bay-cyber-tech": ("cobalt", 0.82),
+        "bay-konbini": ("amber", 0.80),
+        "roof-billboard-frame": ("violet", 0.80),
+    }
+    pink_fascia_cycle = ("pink", "amber", "red", "coral", "pink", "amber")
+    cyan_fascia_cycle = ("cyan", "lime", "cobalt", "cyan", "lime", "cobalt")
+    blade_cycle = ("pink", "cyan", "lime", "amber", "cobalt", "violet")
+
+    for ad_idx, ad in enumerate(recipe.addons):
         px = ad.dx * T + ad.px_offset_x
         py = ad.dy * T + ad.px_offset_y
-        if ad.stamp == "sign-blade-right":
-            sim = bank.sign_blade_right
+        override_rad: tuple[str, float] | None = None
+        if ad.stamp == "sign-fascia-pink":
+            vkey = pink_fascia_cycle[(b_num + ad_idx) % len(pink_fascia_cycle)]
+            sim, rcol = bank.fascia_variants[vkey]
+            override_rad = (rcol, 0.95)
+        elif ad.stamp == "sign-fascia-cyan":
+            vkey = cyan_fascia_cycle[(b_num + ad_idx) % len(cyan_fascia_cycle)]
+            sim, rcol = bank.fascia_variants[vkey]
+            override_rad = (rcol, 0.95)
+        elif ad.stamp == "sign-blade-vertical":
+            vkey = blade_cycle[(b_num + ad_idx) % len(blade_cycle)]
+            sim, rcol = bank.blade_left_variants[vkey]
+            override_rad = (rcol, 0.95)
+        elif ad.stamp == "sign-blade-right":
+            vkey = blade_cycle[(b_num + ad_idx + 2) % len(blade_cycle)]
+            sim, rcol = bank.blade_right_variants[vkey]
+            override_rad = (rcol, 0.95)
         elif ad.stamp == "roof-stair-bulkhead":
             sim = bank.stair_bulkhead
         else:
             sim = bank.stamps[ad.stamp]
+        eff_rad = override_rad or rad_modes.get(ad.stamp)
+        if eff_rad is not None:
+            rmode, rpow = eff_rad
+            smooth_radiosity_image(
+                canvas,
+                px + sim.width * 0.5,
+                py + sim.height * 0.5,
+                sim.width * 0.78,
+                sim.height * 1.02,
+                color_mode=rmode,
+                power=rpow,
+            )
         _paste_stamp_px(canvas, sim, px, py)
 
-    # Stamp main entrance door last
+    # Hero Megabillboard Upgrade on cp-v1-bld-34 ("네온 빌보드 셋백 10칸 미디어 방송국 타워"):
+    # Stamp our v7 Master 94x55 Curved Cyan-Louver Smoker-Girl CRT Megabillboard across the central tower shaft!
+    if recipe.id == "cp-v1-bld-34":
+        hero_tower_p = MODULAR_DIR.parent / "hero" / "cp-v1-hero-billboard-tower.png"
+        if not hero_tower_p.exists():
+            hero_tower_p = MODULAR_DIR.parents[1] / "cyberpunk-skyway-v6" / "pieces" / "carbon-cp-billboard-tower.png"
+        if hero_tower_p.exists():
+            ht = Image.open(hero_tower_p).convert("RGBA").crop((2, 0, 96, 55))
+            smooth_radiosity_image(canvas, 80, 104, 44, 14, color_mode="violet", power=0.85)
+            _paste_stamp_px(canvas, ht, 33, 50)
+
+    # Stamp main entrance door last (+ doorway neon spill)
     door_im = bank.stamps[recipe.door_stamp]
     door_w = door_im.width // T
     door_h = door_im.height // T
     door_dy = recipe.door_dy if recipe.door_dy is not None else (H - 1)
-    _paste_stamp_px(canvas, door_im, recipe.door_dx * T, (door_dy - door_h + 1) * T)
+    door_px = recipe.door_dx * T
+    door_py = (door_dy - door_h + 1) * T
+    if recipe.door_stamp in ("door-club-neon", "door-atrium-glass"):
+        smooth_radiosity_image(canvas, door_px + door_im.width * 0.5, door_py + door_im.height * 0.5, 22, 22, color_mode="pink", power=0.80)
+    _paste_stamp_px(canvas, door_im, door_px, door_py)
 
     return AssembledBuilding(
         recipe=recipe,
@@ -1458,7 +1671,7 @@ BUILDING_RECIPES_42: list[BuildingRecipe] = [
         addons=[
             A("bay-cyber-tech", 1, 7), A("bay-konbini", 7, 7),
             A("win-corp-ribbon", 3, 3), A("win-corp-ribbon", 6, 3),
-            A("roof-billboard-frame", 4, 0, px_offset_y=4),
+            A("roof-hvac-chiller", 3, 0, px_offset_y=6), A("roof-holo-antenna", 6, 0, px_offset_y=4),
         ],
     ),
 

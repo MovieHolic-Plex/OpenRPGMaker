@@ -20,7 +20,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from common import Canvas, R, RGBA, darken_px, hash2d, save_png  # noqa: E402
+from common import Canvas, R, RGBA, darken_px, hash2d, save_png, sculpt_calm_concrete_canvas  # noqa: E402
 
 STEM_BRUTALIST = "cp-v1-wall-brutalist-concrete"
 STEM_CURTAINWALL = "cp-v1-wall-megacorp-curtainwall"

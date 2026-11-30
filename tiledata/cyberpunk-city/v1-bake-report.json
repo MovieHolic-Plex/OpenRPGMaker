@@ -1,21 +1,21 @@
 {
-  "count": 2859,
-  "rows": 60,
+  "count": 4053,
+  "rows": 85,
   "sheetPx": [
     768,
-    960
+    1360
   ],
   "autotiles": 6,
-  "total_kits": 144,
+  "total_kits": 205,
   "buildings_42": 42,
   "roomspec_floors": 8,
   "roomspec_walls": 6,
   "roomspec_objects": 40,
   "gate": {
-    "checked": 144,
+    "checked": 205,
     "passed": 0,
     "provisional": 0,
-    "owner_waived": 144,
+    "owner_waived": 205,
     "status": "3/4 관문 미통과 — 오너 면제"
   },
   "definition_violations": 0,

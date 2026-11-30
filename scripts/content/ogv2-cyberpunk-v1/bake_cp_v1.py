@@ -197,6 +197,8 @@ def write_and_verify_waiver() -> tuple[int, int, int]:
                 k = "wall_structure"
             elif "-nat-" in p.stem:
                 k = "organic"
+            elif "-decal-" in p.stem:
+                k = "terrain"
             else:
                 k = gkind
             all_pngs.append((p, k, f"cyberpunk_city/v1/{p.stem}"))
@@ -220,7 +222,7 @@ def write_and_verify_waiver() -> tuple[int, int, int]:
         "decidedAt": "2026-11-30",
         "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-11-30)",
         "contexts": ["bundle", "shared"],
-        "note": "사이버펑크 네온 시티(cyberpunk_city) v1 독립 신설 Carbon Medium: 4x4 심리스 지형 6종 · 47블롭 오토타일 6종 · 3/4 옥상 슬래브 모듈 외벽/지붕/파사드 34종(42채 조립) · 스피너/사이버바이크/야시장 44종 · 리퍼닥/나이트클럽/넷러너 실내 54종 (총 144종, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+        "note": "사이버펑크 네온 시티(cyberpunk_city) v7 마스터 야간 리마스터 Carbon Medium: 4x4 심리스 지형 6종 · 47블롭 오토타일 6종 · 3/4 옥상 슬래브 모듈 외벽/지붕/파사드·Galmuri9 간판·네온 월워시·애니 빌보드 34종(42채 조립) · 스피너/사이버바이크/야시장/스카이브릿지 44종 · 리퍼닥/나이트클럽/넷러너 실내 54종 (총 144종, cyberpunk-fable-night.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
         "items": waiver_items,
     }
     WAIVER_PATH.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -412,9 +414,10 @@ def bake(dry: bool = False) -> dict:
             "confidence": "high",
         })
 
-    # ── C) 44 Cyberpunk Landmarks, Vehicles, Night-Market Stalls & Street Props ──
+    # ── C) 49 Cyberpunk Landmarks, Vehicles, Night-Market Stalls, Street Props & Ground Decals ──
     p_man = json.loads((BUNDLE_DIR / "props_manifest.json").read_text(encoding="utf-8"))
     prop_group_tids: list[int] = []
+    decal_group_tids: list[int] = []
     for item in p_man["items"]:
         pid = item["id"]
         ko = item["ko"]
@@ -435,21 +438,26 @@ def bake(dry: bool = False) -> dict:
                 cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
                 if not np.asarray(cell)[:, :, 3].any():
                     continue
-                if is_arch:
+                is_decal = role == "ground_decal"
+                is_overhead = role == "overhead"
+                if is_decal or is_overhead:
+                    is_pass = True
+                elif is_arch:
                     is_pass = (ry < h - 1) or (rx in range(1, w - 1))
                 elif role == "building":
                     is_pass = ry == 0
                 else:
                     is_pass = ry < max(1, h - 2) if h >= 3 else (ry == 0 and h == 2)
+                norm_role = "prop" if role in ("nature", "ground_decal", "overhead") else role
                 tid = alloc_slot(
                     f"cpv1:prop:{pid}:{rx},{ry}",
                     cell,
                     PASS if is_pass else SOLID,
-                    "upper",
+                    "lower" if is_decal else "upper",
                     {
                         "label": f"{ko} ({rx+1},{ry+1})",
                         "description": f"{ko} (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
-                        "role": "prop" if role == "nature" else role,
+                        "role": norm_role,
                         "passage": "passable" if is_pass else "solid",
                         "defaultLayer": "upper",
                         "tags": ["cyberpunk", ko],
@@ -459,7 +467,10 @@ def bake(dry: bool = False) -> dict:
                         "layerBacking": "none",
                     },
                 )
-                prop_group_tids.append(tid)
+                if is_decal:
+                    decal_group_tids.append(tid)
+                else:
+                    prop_group_tids.append(tid)
                 ups[rx] = tid
             krows.append({"tiles": los, "upperTiles": ups})
 
@@ -476,9 +487,9 @@ def bake(dry: bool = False) -> dict:
                 "description": f"{ko} ({w}×{h}칸) — 사이버펑크 네온 시티 시그니처 에셋. 3/4 관문 미통과 — 오너 면제({WAIVER_ID}).",
                 "placementRules": "건물은 출입구 아래 접근칸을 보도로 비워 두고, 차량·포장마차·홀로그램·가로수는 용도에 맞는 바닥 위에 놓는다.",
                 "tags": ["cyberpunk", role, ko],
-                "role": "prop" if role == "nature" else role,
+                "role": "prop" if role in ("nature", "ground_decal", "overhead") else role,
                 "repeatability": "fixed",
-                "layerHome": "upper",
+                "layerHome": "lower" if role == "ground_decal" else "upper",
                 "themes": ["사이버펑크"],
                 "origin": "ai",
                 "confidence": "high",
@@ -505,6 +516,19 @@ def bake(dry: bool = False) -> dict:
             "source": "bundled-default",
             "confidence": "high",
         })
+    if decal_group_tids:
+        new_groups.append({
+            "id": "cp:cp-v1-ground-decals",
+            "name": "사이버펑크 v1 젖은 노면 네온 반사·거울 물웅덩이",
+            "role": "prop",
+            "defaultLayer": "lower",
+            "layerHome": "lower",
+            "tileIds": sorted(set(decal_group_tids)),
+            "description": "젖은 보도블록·타르막 위 네온 반사광·거울 물웅덩이 데칼(위층 투명 오버레이, 캐릭터 아래 우선순위).",
+            "placementRules": "상점 출입구 앞·도로 위 upperTiles에 놓아 플레이어가 밟고 지나가게 한다.",
+            "source": "bundled-default",
+            "confidence": "high",
+        })
 
     # ── D) 34 Modular Building Parts + 20 Addon Kits + 42 VQA-Verified Cyberpunk Buildings ──
     bank = CPModularBank()
@@ -522,9 +546,16 @@ def bake(dry: bool = False) -> dict:
     }
     wall_ko = {
         "brutalist-concrete": "브루탈리즘 노출콘크리트 외벽",
+        "brutalist-sandstone": "브루탈리즘 웜 샌드스톤 외벽",
+        "brutalist-petrol": "페트롤 슬레이트 장갑 외벽",
+        "brutalist-olive": "인더스트리얼 올리브 강판 외벽",
         "megacorp-curtainwall": "메가코프 유리 커튼월 외벽",
+        "curtain-cobalt": "코발트 울트라마린 유리 커튼월",
         "kowloon-shanty": "구룡 슬럼 함석·벽돌 외벽",
+        "kowloon-terracotta": "구룡 적벽돌·테라코타 외벽",
+        "kowloon-copper": "구룡 청동·파티나 배관 외벽",
         "dark-polymer": "다크 폴리머 장갑 패널 외벽",
+        "polymer-charcoal": "차콜 브라스 금속 패널 외벽",
         "neon-atrium": "네온 아트리움 유리 아케이드벽",
     }
     for wkey, wgrid in bank.walls.items():
@@ -600,11 +631,14 @@ def bake(dry: bool = False) -> dict:
 
     roof_ko = {
         "tar-gravel": "3/4 타르 자갈 평옥상 슬래브",
+        "tar-warm": "3/4 웜 아스팔트·브라스 평옥상",
         "solar-grid": "3/4 태양광 어레이 옥상 데크",
         "kowloon-tin": "3/4 구룡 파형 함석 옥상",
+        "tin-verdigris": "3/4 청록 파티나 파형 동판 옥상",
         "corp-helideck": "3/4 메가코프 헬리패드 옥상",
         "copper-cooling": "3/4 동관 냉각 채널 옥상",
         "cyber-mansard": "3/4 장갑 티타늄 맨사드 지붕",
+        "mansard-burgundy": "3/4 버건디 브라스 맨사드 지붕",
         "atrium-vault": "3/4 네온 유리 아트리움 볼트",
     }
     for rkey, rgrid in bank.roofs.items():
