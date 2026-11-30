@@ -6,6 +6,20 @@
 
 <!-- releases -->
 
+## 0.485.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크 표시 (#5628) (`d8f340a`)
+- **assets** — add 3x3 native 48x48 giant undead boss walking charsets (#5588) (`883a9be`)
+- **ai** — add detailed event flow logging and one-click trace copy button (#5622) (`b40937f`)
+
+### 기능
+
+- **editor** — 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크 표시 (#5628) (`d8f340a`)
+- **assets** — add 3x3 native 48x48 giant undead boss walking charsets (#5588) (`883a9be`)
+- **ai** — add detailed event flow logging and one-click trace copy button (#5622) (`b40937f`)
+
 ## 0.484.0 — 2026-11-30
 
 ### 주요 변경
