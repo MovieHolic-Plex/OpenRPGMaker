@@ -23,7 +23,7 @@ import {
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
-import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts } from "./objectSearch";
+import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
 
@@ -217,6 +217,7 @@ const listTilesetObjects: ToolDefinition = {
     + "scope:'style' 을 주거나 현재 시트에 맞는 낱말이 0건이면 같은 화풍의 전체 시트 프리팹(source:'style', sourceTilesetId)까지 함께 보여 주며, 찍을 때 그 칸만 현재 맵 타일셋에 자동 이식된다. "
     + "id·이름·크기·태그·놓는 면·종류(decal 바닥 표시/prop 막힘/tall 밑줄만 막힘/wallmount 벽·옥상 부착/door 문/overhead 머리 위)·이어 찍기 축. "
     + "place(장소·용도)·surface(floor/water/wall)·maxWidth·maxHeight 로 거르고, 이름·태그가 질의와 정확히 같은 물체부터 보여 준다. "
+    + "같은 이름(또는 이름 A·B·C) 변형은 한 행으로 접고 variantIds 에 남긴다. 행 id 를 지정 없이 찍으면 도구가 프로젝트 열쇠와 자리로 변형을 고른다. "
     + "응답 = 요약(총 수·많은 태그) + 앞 limit 개(기본 40) + nextOffset. 놓을 때는 stamp_tileset_object.",
   mode: "read",
   parameters: {
@@ -255,7 +256,7 @@ const listTilesetObjects: ToolDefinition = {
         return words.every(word => fields.some(field => field.includes(word))) && matchesObjectFilter(searchable, filter);
       })
       .sort((a, b) => Number(b.placed) - Number(a.placed) || a.rank - b.rank || a.index - b.index);
-    const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId })));
+    const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId, foldCatalog: variantFoldCatalog(entry.kit.ai?.description, entry.kit.ai?.tags) })));
     const ownIds = new Set(collapsed.map((row) => row.id));
     const includeStyle = (scope === "style" || (collapsed.length === 0 && query.length > 0)) && sharedPrefabCatalogReady() && Boolean(tileset);
     const styleEntries = includeStyle && tileset
