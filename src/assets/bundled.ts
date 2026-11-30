@@ -701,9 +701,22 @@ function isLoaderBusy(scene: Phaser.Scene): boolean {
   return typeof load.isLoading === "function" && load.isLoading();
 }
 
+/** Phaser.Scenes.SHUTDOWN (8), DESTROYED (9). CREATING(4) 중 호출도 허용한다. */
+const PHASER_SCENE_SHUTDOWN = 8;
+
 function isSceneActiveForLoad(scene: Phaser.Scene): boolean {
-  const sys = (scene as { sys?: { isActive?: () => boolean } }).sys;
-  return sys?.isActive ? sys.isActive() : true;
+  const sys = (scene as {
+    sys?: {
+      readonly isActive?: () => boolean;
+      readonly settings?: { readonly status?: number };
+      readonly game?: { readonly pendingDestroy?: boolean };
+    };
+  }).sys;
+  if (!sys) return true;
+  if (sys.game?.pendingDestroy) return false;
+  const status = sys.settings?.status;
+  if (typeof status === "number") return status < PHASER_SCENE_SHUTDOWN;
+  return sys.isActive ? sys.isActive() : true;
 }
 
 /**

@@ -11,7 +11,11 @@ import type Phaser from "phaser";
 type SceneImageHost = {
   readonly textures: Pick<Phaser.Textures.TextureManager, "exists">;
   readonly load: Pick<Phaser.Loader.LoaderPlugin, "image" | "once" | "off" | "on" | "start" | "isLoading">;
-  readonly sys?: { readonly isActive?: () => boolean };
+  readonly sys?: {
+    readonly isActive?: () => boolean;
+    readonly settings?: { readonly status?: number };
+    readonly game?: unknown;
+  };
 };
 
 type QueuedImageRequest = {
@@ -26,11 +30,14 @@ type DeferredLoaderQueue = {
   waiting: boolean;
   startScheduled: boolean;
   pendingStartCount: number;
+  readonly attached: Set<() => void>;
   readonly items: QueuedImageRequest[];
 };
 
 const DEFAULT_IMAGE_RETRIES = 2;
 const RETRY_BASE_DELAY_MS = 300;
+/** Phaser.Scenes.SHUTDOWN (8), DESTROYED (9). CREATING(4)·RUNNING(5)·PAUSED(6) 은 허용한다. */
+const SCENE_STATUS_SHUTDOWN = 8;
 const pendingLoads = new WeakMap<object, Map<string, Promise<string | undefined>>>();
 const deferredQueues = new WeakMap<object, DeferredLoaderQueue>();
 
@@ -39,16 +46,32 @@ function isRetryableImageUrl(url: string): boolean {
 }
 
 function sceneStillAlive(scene: SceneImageHost): boolean {
-  return scene.sys?.isActive ? scene.sys.isActive() : true;
+  const sys = scene.sys;
+  if (!sys) return true;
+  if ((sys.game as { readonly pendingDestroy?: boolean } | undefined)?.pendingDestroy) return false;
+  const status = sys.settings?.status;
+  if (typeof status === "number") return status < SCENE_STATUS_SHUTDOWN;
+  return sys.isActive ? sys.isActive() : true;
 }
 
 function getLoaderQueue(scene: SceneImageHost): DeferredLoaderQueue {
   let queue = deferredQueues.get(scene);
   if (!queue) {
-    queue = { waiting: false, startScheduled: false, pendingStartCount: 0, items: [] };
+    queue = { waiting: false, startScheduled: false, pendingStartCount: 0, attached: new Set(), items: [] };
     deferredQueues.set(scene, queue);
   }
   return queue;
+}
+
+function discardSceneQueue(scene: SceneImageHost, inFlight: Map<string, Promise<string | undefined>>): void {
+  const queue = deferredQueues.get(scene);
+  deferredQueues.delete(scene);
+  if (!queue) return;
+  for (const abort of [...queue.attached]) abort();
+  for (const item of queue.items.splice(0, queue.items.length)) {
+    inFlight.delete(item.textureKey);
+    item.resolve(undefined);
+  }
 }
 
 function attachAndEnqueueImage(
@@ -57,7 +80,7 @@ function attachAndEnqueueImage(
   request: QueuedImageRequest,
 ): boolean {
   if (!sceneStillAlive(scene)) {
-    deferredQueues.delete(scene);
+    discardSceneQueue(scene, inFlight);
     inFlight.delete(request.textureKey);
     request.resolve(undefined);
     return false;
@@ -67,11 +90,17 @@ function attachAndEnqueueImage(
     request.resolve(request.textureKey);
     return false;
   }
+  const queue = getLoaderQueue(scene);
   const finish = (): void => {
     scene.load.off(`filecomplete-image-${request.textureKey}`, onComplete);
     scene.load.off("loaderror", onError);
-    const queue = deferredQueues.get(scene);
-    if (queue && queue.pendingStartCount > 0) queue.pendingStartCount -= 1;
+    queue.attached.delete(abortPending);
+    if (queue.pendingStartCount > 0) queue.pendingStartCount -= 1;
+  };
+  const abortPending = (): void => {
+    finish();
+    inFlight.delete(request.textureKey);
+    request.resolve(undefined);
   };
   const onComplete = (): void => {
     finish();
@@ -92,21 +121,22 @@ function attachAndEnqueueImage(
     inFlight.delete(request.textureKey);
     request.resolve(undefined);
   };
+  queue.attached.add(abortPending);
   scene.load.once(`filecomplete-image-${request.textureKey}`, onComplete);
   scene.load.on("loaderror", onError);
   scene.load.image(request.textureKey, request.url);
-  getLoaderQueue(scene).pendingStartCount += 1;
+  queue.pendingStartCount += 1;
   return true;
 }
 
-function scheduleBatchStart(scene: SceneImageHost): void {
+function scheduleBatchStart(scene: SceneImageHost, inFlight: Map<string, Promise<string | undefined>>): void {
   const queue = getLoaderQueue(scene);
   if (queue.startScheduled) return;
   queue.startScheduled = true;
   queueMicrotask(() => {
     queue.startScheduled = false;
     if (!sceneStillAlive(scene)) {
-      deferredQueues.delete(scene);
+      discardSceneQueue(scene, inFlight);
       return;
     }
     if (queue.pendingStartCount === 0) return;
@@ -122,7 +152,7 @@ function startOrDeferImageRequest(
   request: QueuedImageRequest,
 ): void {
   if (!sceneStillAlive(scene)) {
-    deferredQueues.delete(scene);
+    discardSceneQueue(scene, inFlight);
     inFlight.delete(request.textureKey);
     request.resolve(undefined);
     return;
@@ -141,6 +171,10 @@ function startOrDeferImageRequest(
       queue.waiting = true;
       scene.load.once("complete", () => {
         queue.waiting = false;
+        if (!sceneStillAlive(scene)) {
+          discardSceneQueue(scene, inFlight);
+          return;
+        }
         const batch = queue.items.splice(0, queue.items.length);
         if (batch.length === 0) return;
         let queuedAny = false;
@@ -157,7 +191,7 @@ function startOrDeferImageRequest(
 
   // 같은 동기 루프에서 들어온 여러 이미지 요청을 한 배치에 모아 병렬 다운로드하도록 마이크로태스크에서 1회 시작한다.
   if (attachAndEnqueueImage(scene, inFlight, request)) {
-    scheduleBatchStart(scene);
+    scheduleBatchStart(scene, inFlight);
   }
 }
 
