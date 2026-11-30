@@ -1160,7 +1160,10 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     button.style.display = visible ? "inline-flex" : "none";
     button.dataset.updateState = status.state.kind;
     if (!view) {
-      scheduledAfterWork = false;
+      // 일시적인 checking 재확인 동안에는 「작업 마치고 업데이트」 예약과 작업 구독을 유지한다.
+      if (status.state.kind !== "checking") {
+        scheduledAfterWork = false;
+      }
       closeDialog(false);
       syncWorkSubscription();
       currentTooltip = "";
