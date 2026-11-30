@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.474.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
+### 기능
+
+- **assets** — add paired faces, busts & full portraits for Wizarding 1–5 (35/35) and ScarloxyPeople Batch 2 (+29 → 56/94) (#5556) (`23f26cb`)
+
 ## 0.473.0 — 2026-11-30
 
 ### 주요 변경
