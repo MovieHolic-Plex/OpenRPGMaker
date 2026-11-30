@@ -2,10 +2,8 @@
 import { endingBackdropCandidates, isBundledPictureId } from "@/project/defaultLeaks";
 import { ROMANCE_TITLE_BACKGROUNDS, isRomanceTitleTarget } from "@/project/romanceTitleArt";
 import type { Project } from "@/project/types";
-import { findOpeningStillMood } from "@/assets/openingStillMoods";
-import { blankMap, blueprintStoryText } from "@/project/blueprintAssembly";
+import { blankMap, isPlaceholderTitle } from "@/project/blueprintAssembly";
 import { openingMapViewMapId } from "@/project/openingMapView";
-import { requestedTitle } from "../request/title";
 import { Obj, ShipBlocker } from "./shipCheckReads";
 
 /**
@@ -55,50 +53,19 @@ export function openingWithoutPlace(project: Project): ShipBlocker[] {
   }];
 }
 
-/** 그림 설명·태그가 말하는 계절·풍토 낱말 — 요청·게임 글에 같은 계열 낱말이 없으면 «다른 이야기 그림»이다. */
-// story = 청사진 이야기·부제처럼 긴 글에 쓰는 좁은 낱말(「눈을 떴다」의 눈은 겨울이 아니다). 없으면 premise.
-const SETTING_WORDS: readonly { readonly key: string; readonly art: RegExp; readonly premise: RegExp; readonly story?: RegExp }[] = [
-  { key: "눈·겨울", art: /눈 덮인|설원|겨울|눈 쌓인|winter|snow|얼음|오로라/iu, premise: /눈|겨울|설원|얼음|빙|크리스마스|winter|snow|ice/iu,
-    story: /눈보라|눈 덮|눈 쌓|눈이 내|눈 내리|눈발|눈송이|폭설|겨울|설원|빙판|얼음|크리스마스|winter|snow/iu },
-  { key: "사막", art: /사막|모래|피라미드|desert|오아시스/iu, premise: /사막|모래|피라미드|오아시스|desert/iu },
-  { key: "바다·해저", art: /해저|바다|항구|ocean|harbor/iu, premise: /바다|해저|항구|섬|배를|해변|ocean|sea|harbor/iu },
-];
-
-function artText(id: string | undefined): string {
-  if (!id) return "";
-  const still = findOpeningStillMood(id);
-  if (still) return `${still.name} ${still.description} ${still.tags.join(" ")}`;
-  return id === "oprn-title-field" ? "별빛 아래 눈 덮인 산과 소나무, 등불 켜진 눈 마을(편집기 기본 타이틀)" : "";
-}
-
 /**
- * 타이틀·엔딩 그림이 이야기와 다른 곳이다(2026-10-25 판정 J10·J17): 약초 숲 JRPG 타이틀에 눈 내리는 기본 마을, 서울 연애 엔딩 셋이
- * 눈 덮인 산골 마을(엔딩 그림이 비어 타이틀 그림을 이어 썼다). 그림 설명의 계절·풍토 낱말이 요청·게임 글에 없으면 짚는다.
+ * 엔딩에 마지막 그림이 없어 편집기 기본 타이틀 그림(눈 마을)이 깔린다(2026-10-25 판정 J17).
+ * 2026-11-30 하네스 걷기 §10 4번(6.6): 그림 설명의 계절·풍토 낱말을 요청·게임 글과 맞추던 표(SETTING_WORDS)는 지웠다 —
+ * 그림이 이야기와 맞는지는 화면 검수(VQA)가 본다. 여기는 데이터만 본다: 그림 없는 엔딩 × 기본 타이틀 그림.
  */
-export function offPremiseArt(project: Project, task: string): ShipBlocker[] {
+export function endingsOnDefaultTitleArt(project: Project): ShipBlocker[] {
   const s = project.system as unknown as Obj;
   const title = (s.titleScreen ?? {}) as Obj;
   const titleBg = (title.backgroundResourceId ?? s.titleResourceId) as string | undefined;
-  // 청사진 이야기·타이틀 부제도 이야기다 — 조립(applyBlueprintAssembly)이 청사진 글로 타이틀 그림을 고르니 검사도 같은 글을 본다
-  // (2026-10-29 standin 추리 「눈보라에 갇힌 겨울밤 시골 여관」: 조립이 눈 마을을 골랐는데 요청 글에 눈이 없다고 막았다).
-  const premise = [task, project.meta.title, String(title.title ?? ""), ...(project.endings ?? []).map((e) => e.name), ...Object.values(project.maps).map((m) => m.name)].join(" ");
-  const story = [String(title.logoSubtitle ?? ""), project.gameBlueprint ? blueprintStoryText(project, project.gameBlueprint) : ""].join("\n");
-  const clash = (id: string | undefined): string | undefined => {
-    const text = artText(id);
-    return SETTING_WORDS.find((w) => w.art.test(text) && !w.premise.test(premise) && !(w.story ?? w.premise).test(story))?.key;
-  };
-  const out: ShipBlocker[] = [];
-  // 편집기 기본 타이틀 그림은 title-image 가 이미 짚는다.
-  const tKey = titleBg === "oprn-title-field" ? undefined : clash(titleBg);
-  if (tKey) out.push({ id: "title-off-premise", message: `타이틀 그림(${titleBg}: ${artText(titleBg).slice(0, 40)}…)이 ${tKey} 풍경인데 이 게임 이야기에는 ${tKey}이 없다 — list_resources{kind:'backdrop', query:<무대 낱말>}·list_opening_media{kind:'image', query:<무대 낱말>} 로 이야기의 장소 그림을 골라 set_title_screen{backgroundResourceId} 로 바꾼다.`, evidence: `title=${titleBg}` });
+  if (titleBg !== "oprn-title-field") return [];
   const bare = (project.endings ?? []).filter((e) => !e.presentation?.backgroundResourceId);
-  const fallKey = clash(titleBg);
-  if (bare.length && (fallKey || titleBg === "oprn-title-field")) out.push({ id: "ending-off-premise", message: `엔딩 ${bare.length}개(${bare.slice(0, 3).map((e) => e.name).join("·")})에 마지막 그림이 없어 타이틀 그림(${titleBg})이 깔린다 — ${fallKey ? `${fallKey} 풍경이라 이 이야기와 다르다` : "편집기 기본 눈 마을이다"}. define_ending 의 presentation.backgroundResourceId 에 그 엔딩의 장소 그림(list_resources{kind:'backdrop', query:<장소 낱말>} 에서 가장 가까운 것)을 준다.`, evidence: bare.map((e) => e.id).join(",") });
-  for (const e of project.endings ?? []) {
-    const key = clash(e.presentation?.backgroundResourceId);
-    if (key) out.push({ id: "ending-off-premise", message: `엔딩 「${e.name}」 그림(${e.presentation!.backgroundResourceId})이 ${key} 풍경인데 이야기에는 ${key}이 없다 — 이 엔딩의 장소 그림으로 바꾼다.`, evidence: `${e.id}=${e.presentation!.backgroundResourceId}` });
-  }
-  return out;
+  if (!bare.length) return [];
+  return [{ id: "ending-off-premise", message: `엔딩 ${bare.length}개(${bare.slice(0, 3).map((e) => e.name).join("·")})에 마지막 그림이 없어 타이틀 그림(${titleBg})이 깔린다 — 편집기 기본 눈 마을이다. define_ending 의 presentation.backgroundResourceId 에 그 엔딩의 장소 그림(list_resources{kind:'backdrop', query:<장소 낱말>} 에서 가장 가까운 것)을 준다.`, evidence: bare.map((e) => e.id).join(",") }];
 }
 
 /**
@@ -137,14 +104,16 @@ export function defaultPlaceLeaks(project: Project, task: string): ShipBlocker[]
   return out;
 }
 
-const squash = (s: string): string => s.replace(/\s+/gu, "").normalize("NFC");
-
-export function titleMismatch(project: Project, task: string): ShipBlocker[] {
-  const want = requestedTitle(task);
-  if (!want) return [];
+/**
+ * 청사진에 지은 제목이 있는데 타이틀은 아직 자리표시(「새 게임」·id 꼴)다. 2026-11-30 하네스 걷기 §10 4번(6.6·2.16):
+ * 요청 글에서 「」로 묶인 제목을 캐던 정규식(request/title.ts)은 지웠다 — 제목은 모델이 write_blueprint{title}·set_title_screen{title} 에 적은 값이다.
+ */
+export function titleMismatch(project: Project): ShipBlocker[] {
+  const want = project.gameBlueprint?.title?.trim();
+  if (!want || isPlaceholderTitle(want)) return [];
   const shown = String(((project.system as unknown as Obj).titleScreen as Obj | undefined)?.title ?? project.meta.title ?? "").trim();
-  if (squash(shown) === squash(want)) return [];
-  return [{ id: "title-not-requested", message: `요청한 제목은 「${want}」인데 타이틀이 「${shown || "(없음)"}」이다 — set_title_screen{title:"${want}"} 로 요청한 제목을 그대로 쓴다.`, evidence: `want=${want} shown=${shown}` }];
+  if (shown && !isPlaceholderTitle(shown)) return [];
+  return [{ id: "title-not-requested", message: `청사진 제목은 「${want}」인데 타이틀이 「${shown || "(없음)"}」(자리표시)이다 — set_title_screen{title:"${want}"} 로 제목을 쓴다.`, evidence: `blueprint=${want} shown=${shown}` }];
 }
 
 /**

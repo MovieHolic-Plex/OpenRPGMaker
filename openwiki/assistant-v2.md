@@ -97,6 +97,19 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 
 증거(모델 없음): 시험 aiV2TurnDeclaration 계약 — 선언 없음 → edit 기본, 선언별 범위·도구 묶음·카드, 빈 프로젝트 → 장소 짓기, continue → 할 일 되살림.
 
+**판정의 낱말 표를 데이터로 (2026-11-30, 하네스 걷기 §10 4번 2부 — AUDIT 6.6–6.10).** 끝맺음·게임 검사가 요청·이름 글을 정규식으로 읽던 다섯 자리를 데이터 칸으로 바꿨다(낱말로 돌아가는 길은 없다).
+
+| 자리 | 전 | 지금 |
+|---|---|---|
+| `judge/shipArtChecks` 타이틀·엔딩 그림 | `SETTING_WORDS`(눈·사막·바다 낱말)로 그림 설명 ↔ 요청 글 대조 | 지움 — 그림 ↔ 이야기는 화면 검수가 본다. 남은 것은 `endingsOnDefaultTitleArt`(그림 없는 엔딩 × 편집기 기본 타이틀 그림) |
+| `judge/shipArtChecks.titleMismatch` | `request/title.ts` 가 요청의 「」 제목을 캤다 | 청사진 `title` 이 있는데 타이틀이 아직 자리표시(`isPlaceholderTitle`)일 때만. `request/title.ts` 지움 |
+| `judge/lookChecks.pristineFantasyHero` | 요청·제목의 현대·연애·공포/용사·모험 낱말 | 현대 칩셋 맵(칩셋 family·id)이 있을 때만 |
+| `judge/enemyChecks` 보스 | `BOSS_WORDS`(보스·마왕·드래곤… 이름) | 적 레코드 `role:"boss"`(`upsert_enemy{role:"boss"}` 가 남기고 `normal` 이 지운다) · `collapseEffect:"bossSink"` · `hideHp` |
+| `judge/puzzleChecks.lockOf` 잠긴 문 | 첫 페이지 대사의 «잠겨…» 낱말 | 조건 없는 페이지에 이동이 없고, 뒤의 아이템·스위치 조건 페이지가 이동하거나(priority same → 아님) 지나가게 한다 — `lock_door` 가 짓는 모양 |
+| `judge/todoCheckFacts.mapKinds` 장소 종류 | 맵 이름 낱말(`KIND_WORDS`) | 칩셋 id(cave·dungeon·interior 계열)와 기후 `indoor` 만. 종류는 모델이 `check.placeKind` 로 적는다 |
+
+검토자 문구(`judge/advisor.scopeAdviceToRequest` 의 `audioOnly`/`musicOnly`, AUDIT 6.11)는 낱말 정규식이 아니라 요청 분류 기록(`readRequest`)을 읽는다 — 분류 자체를 모델 선언으로 바꾸는 §10 1번(2.1)과 함께 옮긴다.
+
 ## 지시문·도구 예산 — 작은 일에는 그 일의 카드와 도구만 (2026-11-11, 리팩토링 B1 뒤)
 
 구조 재점검(2026-11-11) 실측: 빈 프로젝트에서 「이 맵에 상점 주인 한 명 세워 줘」 한 줄에 지시문 63,679자와 도구 43개(97,272자)가 실렸고 첫 도구가 `write_blueprint` 였다.

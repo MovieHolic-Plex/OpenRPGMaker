@@ -730,14 +730,16 @@ export function syncSelectionOverlay(
   // 경계가 배경에 묻혀 어디까지 골랐는지 보이지 않았다. 어느 지형 위에서도 한쪽은 대비를 낸다.
   // 마칭앤츠 애니메이션은 쓰지 않는다 — 이 편집기는 매 프레임 작업으로 렉을 겪은 이력이 있고,
   // 정적 이중선으로 목적(경계 판독)은 달성된다.
-  const outline = scene.add.rectangle(x, y, w, h, 0x3bc9db, 0.12);
+  // 방향 C(2026-11-30, 시안 mock-C): 강조 파랑(--accent #1A6FE0) 2px 선 + 옅은 파랑 바탕, 바깥은 흰 3px 로 받친다
+  // (어두운 지형 위에서도 경계가 보인다). 크기 배지(region-size-badge)도 같은 파랑이다.
+  const outline = scene.add.rectangle(x, y, w, h, 0x1a6fe0, 0.14);
   outline.setOrigin(0, 0);
-  outline.setStrokeStyle(4, 0x10333a, 0.75);
+  outline.setStrokeStyle(4, 0xffffff, 0.55);
   layer.add(outline);
 
   const inner = scene.add.rectangle(x, y, w, h, 0x000000, 0);
   inner.setOrigin(0, 0);
-  inner.setStrokeStyle(2, 0x7fe7f5, 1);
+  inner.setStrokeStyle(2, 0x1a6fe0, 1);
   layer.add(inner);
 }
 

@@ -742,3 +742,11 @@
     width: min(320px, calc(100vw - 24px));
   }
 }
+
+/* 방향 C(2026-11-30): 미니맵은 평소 숨는다 — 배율 알약의 지도 단추·맵 메뉴가 띄운다(floatingMinimapHud.ts setShown). */
+.floating-minimap-hud[hidden] {
+  display: none;
+}
+.floating-minimap-hud .fmh-head-actions [hidden] {
+  display: none;
+}

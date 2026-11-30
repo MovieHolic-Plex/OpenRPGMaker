@@ -2,6 +2,9 @@
 // 캔버스 좌하단 「빠른 배치 독」: [기물 O | NPC·이벤트 U].
 // 상단 바(지형·바닥·상위·이벤트)는 레이어/모드 전환을 담당하고,
 // 좌하단 독은 완성 개체(스탬프·상호작용 프롭·NPC/이벤트)를 플로팅 창으로 바로 꺼내 까는 역할만 맡는다.
+//
+// 방향 C(2026-11-30): 보이는 독 막대는 접었다 — 톱바 레이어(기물·이벤트)를 고르면 왼쪽 팔레트가 같은 것을 보이고,
+// 떠 있는 창은 그대로 O·D(기물)·U(NPC·이벤트) 단축키와 ⌘K 「플로팅 오브젝트 팔레트」가 연다. 창과 단추 DOM 은 남긴다.
 
 import { editorState } from "@/editor/editorState";
 import { mountFloatingDoodadWindow, type FloatingDoodadWindowMount } from "@/editor/panels/floatingDoodadWindow";
@@ -39,7 +42,7 @@ export function mountCanvasBottomDock(canvasArea: HTMLElement): () => void {
 
   const dock = el("nav", {
     class: "canvas-bottom-dock",
-    attrs: { "aria-label": "빠른 배치 독" },
+    attrs: { "aria-label": "빠른 배치 독", hidden: "", "aria-hidden": "true" },
     dataset: { testid: "canvas-bottom-dock" },
     children: [
       el("div", {

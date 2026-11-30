@@ -744,15 +744,18 @@ describe("lookChecks", () => {
         const hero = p.database.actors.find((a) => a.id === "actor_hero") ?? p.database.actors[0]!;
         hero.characterResourceId = "easyrpg-charset-actor1";
         hero.characterIndex = 0;
-        expect(pristineHeroLines(p, "현대 카페 연애 이야기")).toHaveLength(1);
-        expect(pristineHeroLines(p, "용사의 모험 이야기")).toEqual([]);
+        // 데이터만 본다(2026-11-30 AUDIT 6.7): 기본 판타지 칩셋 맵이면 지적하지 않고, 현대 칩셋 맵이면 지적한다.
+        expect(pristineHeroLines(p)).toEqual([]);
+        const start = p.maps[p.startMapId]!;
+        start.tilesetId = "jp_city";
+        expect(pristineHeroLines(p)).toHaveLength(1);
 
         const applied = applyStorySetupDefaults(p, "폐업 직전 장난감 가게 회상 스토리 게임", true);
         expect(applied.some((line) => line.includes("주인공 차림"))).toBe(true);
         const after = p.database.actors.find((a) => a.id === hero.id)!;
         expect(after.characterResourceId).not.toBe("easyrpg-charset-actor1");
         expect(after.initialEquipment?.weapon).not.toBe("equip_sword");
-        expect(pristineHeroLines(p, "현대 카페 연애 이야기")).toEqual([]);
+        expect(pristineHeroLines(p)).toEqual([]);
       });
     });
   });

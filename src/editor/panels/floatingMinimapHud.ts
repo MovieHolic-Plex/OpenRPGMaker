@@ -60,7 +60,17 @@ export const FLOATING_MINIMAP_TOGGLE_EVENT = "oprn:floating-minimap-toggle";
 export const FLOATING_MAP_SWITCHER_OPEN_EVENT = "oprn:floating-map-switcher-open";
 export const FLOATING_MOOD_POPOVER_OPEN_EVENT = "oprn:floating-mood-popover-open";
 
+/** 미니맵이 캔버스에 떠 있는지가 바뀌면 쏜다 — 오른쪽 아래 배율 알약의 지도 단추가 켜짐을 맞춘다. */
+export const FLOATING_MINIMAP_SHOWN_EVENT = "oprn:floating-minimap-shown";
 const MINIMAP_COLLAPSED_KEY = "oprn:floating-minimap-collapsed";
+// 방향 C(2026-11-30): 미니맵은 평소 숨는다. 오른쪽 아래 배율 알약의 지도 단추·맵 메뉴 「미니맵 보기」·⌘K 가 띄운다.
+const MINIMAP_SHOWN_KEY = "oprn:floating-minimap-shown";
+let minimapShown = false;
+
+/** 떠 있는 미니맵이 지금 보이는가. 마운트 전에는 저장된 값을 읽는다. */
+export function isFloatingMinimapShown(): boolean {
+  return minimapShown;
+}
 const MINIMAP_STAGE_W = 196;
 const MINIMAP_STAGE_H = 112;
 const THUMB_SETTLE_MS = 400;
@@ -117,6 +127,12 @@ const QUICK_SUN_DUSK: Partial<MapSunlight> = { enabled: true, azimuth: 262, alti
  * 이름으로 적을 짐작한다. 「적」 한 글자는 낱말일 때만 — 예전 /적/ 은 「목적지」「흔적」「기적」을 빨간 점으로 칠했다.
  */
 const ENEMY_NAME_PATTERN = /(?:^|[\s_\-·(\[])적(?:$|[\s_\-·)\]\d])|적군|적병|몬스터|보스|산적|슬라임|마물|enemy|boss|monster/iu;
+
+function hideNode<T extends HTMLElement>(node: T): T {
+  node.hidden = true;
+  node.setAttribute("aria-hidden", "true");
+  return node;
+}
 
 function sunMatches(sun: Partial<MapSunlight> | undefined, preset: Partial<MapSunlight>): boolean {
   return Boolean(sun?.enabled) && sun?.azimuth === preset.azimuth && sun?.altitude === preset.altitude;
@@ -273,6 +289,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
   let collapsed = false;
   try {
     collapsed = localStorage.getItem(MINIMAP_COLLAPSED_KEY) === "1";
+    minimapShown = localStorage.getItem(MINIMAP_SHOWN_KEY) === "1";
   } catch { /* ignore restricted storage */ }
 
   let switcherOpen = false;
@@ -344,17 +361,18 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
 
   const collapseBtn = el("button", {
     class: "fmh-icon-btn",
-    attrs: { type: "button", title: "미니맵 접기/펴기", "aria-label": "미니맵 접기/펴기", "aria-expanded": String(!collapsed) },
+    attrs: { type: "button", title: "미니맵 닫기", "aria-label": "미니맵 닫기", "aria-expanded": String(!collapsed) },
     dataset: { testid: "floating-minimap-collapse" },
-    text: collapsed ? "+" : "−",
-    on: { click: () => setCollapsed(!collapsed) },
+    text: "×",
+    on: { click: () => setShown(false) },
   }) as HTMLButtonElement;
 
   const head = el("div", {
     class: "fmh-head",
     children: [
       mapNameBtn,
-      el("div", { class: "fmh-head-actions", children: [worldBoardBtn, moodBtn, mapSettingsBtn, sidebarBtn, collapseBtn] }),
+      // ◧ 는 톱바 왼쪽 끝 단추가 맡는다(방향 C) — DOM·testid 만 남긴다.
+      el("div", { class: "fmh-head-actions", children: [worldBoardBtn, moodBtn, mapSettingsBtn, hideNode(sidebarBtn), collapseBtn] }),
     ],
   });
 
@@ -560,6 +578,25 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
     dataset: { testid: "floating-minimap-hud", mode: "tile" },
     children: [head, stage, foot, popover, moodPopover],
   });
+  card.hidden = !minimapShown;
+
+  /** 보이기/숨기기. 숨으면 열린 팝오버도 닫는다. 맵 메뉴의 분위기·맵 바꾸기는 먼저 띄우고 연다. */
+  function setShown(next: boolean): void {
+    if (minimapShown === next && card.hidden === !next) return;
+    minimapShown = next;
+    card.hidden = !next;
+    if (!next) {
+      setSwitcherOpen(false);
+      setMoodOpen(false);
+    } else if (collapsed) {
+      setCollapsed(false);
+    } else {
+      syncThumbnail();
+      drawOverlay();
+    }
+    try { localStorage.setItem(MINIMAP_SHOWN_KEY, next ? "1" : "0"); } catch { /* ignore */ }
+    window.dispatchEvent(new Event(FLOATING_MINIMAP_SHOWN_EVENT));
+  }
 
   function currentContext(): { readonly project: Project; readonly mapId: MapId | null; readonly map: GameMap | undefined } {
     const project = store.getCurrent();
@@ -660,7 +697,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
 
   /** 뷰포트 게시는 팬 중 매 프레임 온다 — 한 프레임에 한 번만 그린다. */
   function scheduleOverlay(): void {
-    if (collapsed || overlayFrame !== null) return;
+    if (collapsed || !minimapShown || overlayFrame !== null) return;
     if (typeof requestAnimationFrame !== "function") {
       drawOverlay();
       return;
@@ -1263,9 +1300,12 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
     if (switcherOpen) setSwitcherOpen(false);
     if (moodOpen) setMoodOpen(false);
   };
-  const onToggleEvent = (): void => setCollapsed(!collapsed);
-  const onSwitcherEvent = (): void => setSwitcherOpen(true);
-  const onMoodEvent = (): void => setMoodOpen(!moodOpen);
+  const onToggleEvent = (): void => setShown(!minimapShown);
+  const onSwitcherEvent = (): void => { setShown(true); setSwitcherOpen(true); };
+  const onMoodEvent = (): void => {
+    if (!minimapShown) { setShown(true); setMoodOpen(true); return; }
+    setMoodOpen(!moodOpen);
+  };
 
   const onWindowResize = (): void => fitOpenPopover();
   window.addEventListener("resize", onWindowResize);
@@ -1293,7 +1333,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
       return;
     }
     syncChrome();
-    if (!collapsed) {
+    if (!collapsed && minimapShown) {
       syncThumbnail();
       drawOverlay();
     }
@@ -1305,7 +1345,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
       if (settleTimer !== null) clearTimeout(settleTimer);
       settleTimer = setTimeout(() => {
         settleTimer = null;
-        if (!collapsed) {
+        if (!collapsed && minimapShown) {
           syncThumbnail();
           drawOverlay();
         }
@@ -1313,7 +1353,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
       return;
     }
     syncChrome();
-    if (!collapsed) {
+    if (!collapsed && minimapShown) {
       // 키가 같으면(타일 그림이 그대로면) 캔버스를 갈지 않는다.
       syncThumbnail();
       drawOverlay();
@@ -1324,7 +1364,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
 
   canvasArea.append(card);
   syncChrome();
-  if (!collapsed) {
+  if (!collapsed && minimapShown) {
     syncThumbnail(true);
     drawOverlay();
   }
@@ -1344,5 +1384,6 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
     window.removeEventListener(FLOATING_MAP_SWITCHER_OPEN_EVENT, onSwitcherEvent);
     window.removeEventListener(FLOATING_MOOD_POPOVER_OPEN_EVENT, onMoodEvent);
     card.remove();
+    minimapShown = false;
   };
 }

@@ -111,6 +111,7 @@ export function normalizeEnemyRecord(
     })(),
     ...(normalizeEnemyCollapseEffect(record.collapseEffect) ? { collapseEffect: normalizeEnemyCollapseEffect(record.collapseEffect) } : {}),
     ...(record.hideHp === true ? { hideHp: true } : {}),
+    ...(record.role === "boss" ? { role: "boss" as const } : {}),
   };
 }
 

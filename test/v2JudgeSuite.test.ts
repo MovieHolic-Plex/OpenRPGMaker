@@ -13,8 +13,7 @@ import { worldForRequest, worldRequestWords } from "@/ai/v2/request/world";
 import { enableGenreLock } from "@/project/genreLock";
 import { createProjectStartSeed } from "@/editor/projectStartSeed";
 import { startScreenPrompt } from "@/editor/startScreenPrompt";
-import { titleMismatch, offPremiseArt, openingWithoutPlace } from "@/ai/v2/judge/shipArtChecks";
-import { requestedTitle } from "@/ai/v2/request/title";
+import { titleMismatch, endingsOnDefaultTitleArt, openingWithoutPlace } from "@/ai/v2/judge/shipArtChecks";
 import { editorDefaultsLeft, endingClosureProblems, shipBlockers, titleSpoilers } from "@/ai/v2/judge/shipChecks";
 import { wantsWholeGame } from "@/ai/v2/request/readers";
 import { declareTurn } from "@/ai/v2/request/declaration";
@@ -177,21 +176,16 @@ describe("shipArtChecks", () => {
   describe("aiV2RequestedTitle", () => {
     isolateTimers();
     describe("J71/J73 requested title", () => {
-      it("reads a bracketed title from the request", () => {
-        expect(requestedTitle("짧은 공포 탐험 게임. 제목은 「검은 장미 저택」. 주인공…")).toBe("검은 장미 저택");
-        expect(requestedTitle("타이틀: 『별의 끝』")).toBe("별의 끝");
-        expect(requestedTitle("밤의 학교 공포 게임을 만들어 줘")).toBeUndefined();
-        expect(requestedTitle("부제목은 「A」")).toBeUndefined();
-        expect(requestedTitle("책 제목은 「일기」")).toBeUndefined();
-        expect(requestedTitle("제목은 「A」 말고 다른 걸로")).toBeUndefined();
-      });
-      it("blocks a different title and passes the requested one", () => {
+      it("blocks a placeholder title when the blueprint has a title, and leaves a model-chosen title alone", () => {
         const p = createBlankProject();
         const sys = p.system as unknown as { titleScreen: Record<string, unknown> };
+        sys.titleScreen = { ...sys.titleScreen, title: "새 게임" };
+        p.meta.title = "새 게임";
+        expect(titleMismatch(p)).toEqual([]);
+        p.gameBlueprint = { title: "검은 장미 저택" } as never;
+        expect(titleMismatch(p).map((b) => b.id)).toEqual(["title-not-requested"]);
         sys.titleScreen = { ...sys.titleScreen, title: "검은 장미의 비밀" };
-        expect(titleMismatch(p, "제목은 「검은 장미 저택」").map((b) => b.id)).toEqual(["title-not-requested"]);
-        sys.titleScreen = { ...sys.titleScreen, title: "검은 장미  저택" };
-        expect(titleMismatch(p, "제목은 「검은 장미 저택」")).toEqual([]);
+        expect(titleMismatch(p)).toEqual([]);
       });
     });
   });
@@ -271,15 +265,13 @@ describe("shipArtChecks", () => {
         expect(openingWithoutPlace(p)).toEqual([]);
       });
 
-      it("flags endings that fall back to the snowy factory title art in a story with no snow", () => {
+      it("flags endings with no picture over the factory title art (data only — art vs story is VQA's job)", () => {
         const p = createBlankProject() as Project;
+        (p.system as unknown as { titleScreen: Record<string, unknown> }).titleScreen.backgroundResourceId = "oprn-title-field";
         p.endings = [{ id: "e1", name: "나란히 내리는 역", conditions: [], priority: 1, epilogue: [] }];
-        expect(offPremiseArt(p, "서울 지하철 연애 게임 만들어 줘").map((b) => b.id)).toContain("ending-off-premise");
+        expect(endingsOnDefaultTitleArt(p).map((b) => b.id)).toContain("ending-off-premise");
         p.endings[0]!.presentation = { backgroundResourceId: "oprn-pack-still-modern-01" };
-        expect(offPremiseArt(p, "서울 지하철 연애 게임 만들어 줘").map((b) => b.id)).not.toContain("ending-off-premise");
-        p.endings[0]!.presentation = { backgroundResourceId: "oprn-still-snow-village" };
-        expect(offPremiseArt(p, "서울 지하철 연애 게임 만들어 줘").map((b) => b.id)).toContain("ending-off-premise");
-        expect(offPremiseArt(p, "눈 내리는 겨울 마을 연애 게임 만들어 줘").map((b) => b.id)).not.toContain("ending-off-premise");
+        expect(endingsOnDefaultTitleArt(p)).toEqual([]);
       });
     });
   });

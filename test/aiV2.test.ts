@@ -1349,7 +1349,7 @@ describe("aiV2EnemyChecks", () => {
     all.forEach(([name, skills, isBoss], i) => {
       const skillIds = ["skill_attack", ...skills.map((s) => { mkSkill(`skill_x_${s}`, s); return `skill_x_${s}`; })];
       const enemyId = isBoss ? `enemy_boss_${i}` : `enemy_foe_${i}`;
-      p.database.enemies.push({ ...base, id: enemyId, name, skillIds, actions: skillIds.map((skillId) => ({ skillId, priority: 5, condition: { kind: "always" } })) } as never);
+      p.database.enemies.push({ ...base, id: enemyId, name, skillIds, actions: skillIds.map((skillId) => ({ skillId, priority: 5, condition: { kind: "always" } })), ...(isBoss ? { role: "boss" } : {}) } as never);
       p.database.troops.push({ id: `troop_${i}`, name: isBoss ? `${name} 보스` : name, enemyIds: [enemyId], autoAlign: true, battleEventPages: [] } as never);
       map.events.push({ id: `ev_fight_${i}`, name: `전투 ${i}`, x: 2 + i, y: 3, pages: [{ ...structuredClone(map.events[0]?.pages?.[0] ?? {}), conditions: [], trigger: { kind: "action" }, commands: [{ kind: "battleProcessing", troopId: `troop_${i}`, canEscape: true, canLose: false }] }] } as never);
     });
