@@ -25,9 +25,6 @@ const AS_LOCATION = new RegExp(`(?:${PLACE_NOUNS})[^.!?\\n을를,]{0,8}?에(?:�
 /** 일할 곳·바뀔 맵으로만 나온 장소 낱말을 가리고도 장소를 짓는 말이 남는가 — 장치 하나를 있는 맵에 더하는 요청을 장소 짓기와 가른다(intent.ts). */
 export const buildsPlaceBeyondWhere = (topic: string): boolean => PLACE_BUILD_WORDS.test(topic.replace(BECOMES_A_MAP, "□를$1□로").replace(AS_LOCATION, "□에"));
 
-/** 실내 칸 배치용 칩셋 목록 카드(영어, 만든 것) — 실내 요청이거나 지금 맵이 손 도트 실내일 때만 싣는다(약 4k 토큰). */
-export const INTERIOR_WORDS = new RegExp(String.raw`실내|${ROOM_WORD}|방\s*탈출|밀실|여관|주점|선술집|객잔|(?<!로\s)가게|상점|잡화|서재|도서|서고|감옥|뇌옥|감방|교회|성당|예배당|대장간|길드|집\s*안|부엌|연구실|\b(?:inn|tavern|shop|store|library|study|jail|prison|room|interior|chapel|forge|guild|kitchen)\b`, "iu");
-
 /** 이미 있는 맵에 물길·다리·작은 물건을 덧그리는 요청(맵을 새로 짓지 않는다) — v1 결정론 덧그리기 도구 셋. */
 export const TERRAIN_WORDS = /다리\s*(를|가|위|에|앞|옆|건너|밑|아래|목)|돌다리|나무다리|(?<![가-힣])강(?:을|이|물)|강 상류|강 하류|개울|냇물|시냇|연못을|물길|폭포|레버|팻말|표지판|간판|bridge|lever|signpost/iu;
 

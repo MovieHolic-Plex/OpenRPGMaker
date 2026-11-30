@@ -1397,34 +1397,34 @@ def build_apt_balcony_a(pb: PaletteBank) -> Canvas:
     cv.hline(2, 92, 1, pb.c("cream", 6))
     cv.hline(2, 92, 2, pb.c("brick", 5))
     cv.vline(2, 1, 34, pb.c("cream", 5))
-    cv.vline(3, 2, 34, pb.c("brick", 4))
-    cv.vline(91, 2, 34, pb.c("brick", 4))
-    cv.vline(92, 1, 34, pb.c("brick", 2))
-    # Terracotta inner parapet drop wall (y=3..6)
-    cv.rect(4, 3, 90, 6, pb.c("brick", 2))
-    # Concrete/gravel roof slab (x=4..90, y=7..33)
+    cv.vline(3, 2, 34, pb.c("steel", 4))
+    cv.vline(91, 2, 34, pb.c("steel", 4))
+    cv.vline(92, 1, 34, pb.c("kuro", 2))
+    # Slate inner parapet drop wall (y=3..6)
+    cv.rect(4, 3, 90, 6, pb.c("kuro", 2))
+    # Cool concrete/gravel roof slab (x=4..90, y=7..33)
     for y in range(7, 34):
         for x in range(4, 91):
             if (x - 4) % 14 == 0 or (y - 7) % 6 == 0:
-                col = pb.c("pavement", 3)
+                col = pb.c("pavement", 2)
             else:
-                col = pb.c("stone", 4 if coprime_hash(x, y, 7) < 3 else 5)
+                col = pb.c("steel", 3 if coprime_hash(x, y, 7) < 3 else 4)
             cv.set(x, y, col)
-    cv.hline(2, 92, 34, pb.c("cream", 5))
-    cv.hline(1, 93, 35, pb.c("brick", 2))
+    cv.hline(2, 92, 34, pb.c("coolwhite", 5))
+    cv.hline(1, 93, 35, pb.c("kuro", 2))
 
     # Central Elevator Penthouse (x=34..61, y=0..24)
-    cv.rect(38, 6, 65, 26, pb.c("pavement", 1))  # cast shadow
-    cv.rect(34, 0, 61, 5, pb.c("brick", 1))
-    cv.rect(35, 0, 60, 4, pb.c("brick", 4))
-    cv.hline(35, 60, 0, pb.c("brick", 6))
-    cv.rect(36, 5, 59, 24, pb.c("stone", 1))
-    cv.rect(37, 6, 58, 23, pb.c("cream", 5))
-    cv.vline(37, 6, 23, pb.c("cream", 6))
+    cv.rect(38, 6, 65, 26, pb.c("pavement", 1))
+    cv.rect(34, 0, 61, 5, pb.c("kawara", 1))
+    cv.rect(35, 0, 60, 4, pb.c("kawara", 4))
+    cv.hline(35, 60, 0, pb.c("coolwhite", 5))
+    cv.rect(36, 5, 59, 24, pb.c("kuro", 1))
+    cv.rect(37, 6, 58, 23, pb.c("coolwhite", 4))
+    cv.vline(37, 6, 23, pb.c("white", 6))
     # Penthouse steel door + vent louver
     cv.rect(40, 11, 46, 23, pb.c("steel", 1))
     cv.rect(41, 12, 45, 22, pb.c("steel", 3))
-    cv.set(44, 17, pb.c("yellow", 5))
+    cv.set(44, 17, pb.c("white", 6))
     cv.rect(49, 10, 56, 15, pb.c("steel", 1))
     cv.hline(50, 55, 11, pb.c("steel", 4))
     cv.hline(50, 55, 13, pb.c("steel", 4))
@@ -1449,38 +1449,36 @@ def build_apt_balcony_a(pb: PaletteBank) -> Canvas:
         cv.hline(84, 86, vy + 1, pb.c("white", 6))
         cv.vline(85, vy + 1, vy + 4, pb.c("steel", 3))
 
-    # --- Terracotta Cornice Band (y=36..38) ---
-    cv.hline(0, 94, 36, pb.c("cream", 6))
-    cv.hline(0, 94, 37, pb.c("brick", 4))
-    cv.hline(1, 93, 38, pb.c("brick", 1))
+    # --- Slate-Blue Architectural Cornice Band (y=36..38) ---
+    cv.hline(0, 94, 36, pb.c("white", 6))
+    cv.hline(0, 94, 37, pb.c("kawara", 4))
+    cv.hline(1, 93, 38, pb.c("kawara", 1))
 
-    # --- 6 Upper Residential Balcony Floors (y=39..146: 6 floors x 18px) ---
-    # Warm sandstone piers (x=1..4, x=37..39, x=56..58, x=91..93)
+    # --- 6 Upper Modern Korean Painted Cool-White Residential Floors (y=39..146: 6 floors x 18px) ---
     for y in range(39, 147):
         for x in range(1, 94):
             if x in (1, 93):
-                cv.set(x, y, pb.c("cha", 1))
+                cv.set(x, y, pb.c("kuro", 1))
             else:
                 hval = coprime_hash(x, y, 11)
-                cv.set(x, y, pb.c("cream", 5 if hval < 6 else 4) if hval < 9 else pb.c("kinari", 4))
+                cv.set(x, y, pb.c("coolwhite", 4 if hval < 6 else 3) if hval < 9 else pb.c("white", 5))
 
-    # Central Terracotta Brick Stairwell Core (x=40..55, y=39..146)
+    # Central Slate-Blue Architectural Stairwell Core (x=40..55, y=39..146)
     for y in range(39, 147):
         stag = 3 if (y // 3) % 2 else 0
         for x in range(40, 56):
             if x in (40, 55):
-                cv.set(x, y, pb.c("brick", 1))
+                cv.set(x, y, pb.c("kawara", 1))
             elif y % 3 == 0 or (x + stag) % 6 == 0:
-                cv.set(x, y, pb.c("brick", 2))
+                cv.set(x, y, pb.c("kawara", 2))
             else:
                 hval = coprime_hash(x, y, 7)
-                cv.set(x, y, pb.c("brick", 5 if hval < 2 else (4 if hval < 5 else 3)))
+                cv.set(x, y, pb.c("kawara", 5 if hval < 2 else (4 if hval < 5 else 3)))
 
     # Crisp Apartment Building Number Plaque '105' on stairwell top (x=41..54, y=41..53)
-    cv.rect(41, 41, 54, 53, pb.c("brick", 0))
-    cv.hline(41, 54, 41, pb.c("cream", 6))
-    cv.hline(41, 54, 53, pb.c("brick", 4))
-    # Draw '1' '0' '5' centered at x=42..53, y=44..50
+    cv.rect(41, 41, 54, 53, pb.c("navy", 0))
+    cv.hline(41, 54, 41, pb.c("coolwhite", 5))
+    cv.hline(41, 54, 53, pb.c("steel", 4))
     dx_cur = 42
     for dch in ("1", "0", "5"):
         w_d = cv.bitmap(dx_cur, 44, DIGITS_7[dch], fg=pb.c("white", 6))
@@ -1488,40 +1486,36 @@ def build_apt_balcony_a(pb: PaletteBank) -> Canvas:
 
     # Stairwell horizontal landing windows on floors 6F..2F
     for sw_y in (61, 79, 97, 115, 133):
-        cv.rect(42, sw_y, 53, sw_y + 5, pb.c("brick", 1))
-        cv.frame(43, sw_y + 1, 52, sw_y + 4, pb.c("cream", 6))
+        cv.rect(42, sw_y, 53, sw_y + 5, pb.c("kawara", 1))
+        cv.frame(43, sw_y + 1, 52, sw_y + 4, pb.c("coolwhite", 5))
         cv.rect(44, sw_y + 2, 51, sw_y + 3, pb.c("glass", 5))
         cv.set(45, sw_y + 2, pb.c("white", 6))
 
     # 12 Deeply Recessed 3D Residential Balconies (Left x=5..36, Right x=59..90 across 6 floors)
     lit_matrix = (
-        ("warm", "cool"),   # 7F
-        ("cool", "warm2"),  # 6F
-        ("warm2", "warm"),  # 5F
+        ("cool", "soft"),   # 7F
+        ("cool", "cool"),   # 6F
+        ("soft", "cool"),   # 5F
         ("cool", "cool"),   # 4F
-        ("warm", "warm2"),  # 3F
-        ("warm2", "cool"),  # 2F
+        ("cool", "soft"),   # 3F
+        ("cool", "cool"),   # 2F
     )
     for fl_idx in range(6):
         fy = 39 + fl_idx * 18
-        # Floor slab & terracotta trim band (fy+16 .. fy+17)
-        cv.hline(2, 39, fy + 16, pb.c("cream", 6))
-        cv.hline(56, 92, fy + 16, pb.c("cream", 6))
-        cv.hline(2, 39, fy + 17, pb.c("brick", 4))
-        cv.hline(56, 92, fy + 17, pb.c("brick", 4))
+        cv.hline(2, 39, fy + 16, pb.c("white", 6))
+        cv.hline(56, 92, fy + 16, pb.c("white", 6))
+        cv.hline(2, 39, fy + 17, pb.c("kawara", 4))
+        cv.hline(56, 92, fy + 17, pb.c("kawara", 4))
 
         for side_i, (bx0, bx1) in enumerate(((5, 36), (59, 90))):
             mode = lit_matrix[fl_idx][side_i]
-            # Deep 3D recessed balcony cavity (fy+1 .. fy+15)
-            cv.rect(bx0, fy + 1, bx1, fy + 15, pb.c("cha", 1))
-            # Top soffit shadow (2px) & left side return wall (3px) inside balcony!
-            cv.rect(bx0 + 1, fy + 1, bx1 - 1, fy + 2, pb.c("wood", 1))
-            cv.rect(bx0 + 1, fy + 3, bx0 + 3, fy + 14, pb.c("stone", 3))
-            cv.vline(bx1 - 1, fy + 3, fy + 14, pb.c("cream", 4))
+            cv.rect(bx0, fy + 1, bx1, fy + 15, pb.c("kuro", 1))
+            cv.rect(bx0 + 1, fy + 1, bx1 - 1, fy + 2, pb.c("kuro", 2))
+            cv.rect(bx0 + 1, fy + 3, bx0 + 3, fy + 14, pb.c("steel", 3))
+            cv.vline(bx1 - 1, fy + 3, fy + 14, pb.c("coolwhite", 3))
 
-            # 3-pane sliding balcony glass door set back inside cavity (bx0+4 .. bx1-2, fy+3 .. fy+14)
             sx0, sx1 = bx0 + 4, bx1 - 2
-            cv.rect(sx0, fy + 3, sx1, fy + 14, pb.c("white", 5))
+            cv.rect(sx0, fy + 3, sx1, fy + 14, pb.c("white", 6))
             pw = (sx1 - sx0) // 3
             for p in range(3):
                 px0 = sx0 + 1 + p * pw
@@ -1529,18 +1523,11 @@ def build_apt_balcony_a(pb: PaletteBank) -> Canvas:
                 for gy in range(fy + 4, fy + 14):
                     for gx in range(px0, px1 + 1):
                         d = (gx - px0) + (gy - (fy + 4))
-                        if mode == "warm":
-                            if p == 0 or gx == px0:
-                                gcol = pb.c("orange", 4)  # warm drape
-                            elif d in (2, 3):
-                                gcol = pb.c("yellow", 5)
-                            else:
-                                gcol = pb.c("yellow", 4 if gy < fy + 10 else 5)
-                        elif mode == "warm2":
+                        if mode == "soft":
                             if p == 2:
-                                gcol = pb.c("pink", 4)
+                                gcol = pb.c("teal", 4)
                             else:
-                                gcol = pb.c("cream", 6 if d in (2, 3) else 5)
+                                gcol = pb.c("coolwhite", 5 if d in (2, 3) else 4)
                         else:
                             if d in (2, 3):
                                 gcol = pb.c("glass", 6)
@@ -1550,12 +1537,11 @@ def build_apt_balcony_a(pb: PaletteBank) -> Canvas:
                                 gcol = pb.c("glass", 2)
                         cv.set(gx, gy, gcol)
 
-            # Potted plant or laundry hint behind iron railing on select floors
             if (fl_idx + side_i) % 2 == 0:
                 px_pot = bx0 + 9 + (fl_idx % 3) * 6
                 cv.rect(px_pot, fy + 11, px_pot + 3, fy + 12, pb.c("foliage", 4))
                 cv.set(px_pot + 1, fy + 10, pb.c("foliage", 5))
-                cv.hline(px_pot, px_pot + 3, fy + 13, pb.c("brick", 4))
+                cv.hline(px_pot, px_pot + 3, fy + 13, pb.c("steel", 4))
 
             # Dark-Iron Balcony Railing in foreground (fy+10 .. fy+15)
             cv.hline(bx0, bx1, fy + 10, pb.c("kuro", 2))
@@ -1572,64 +1558,62 @@ def build_apt_balcony_a(pb: PaletteBank) -> Canvas:
                 cv.rect(ac_x + 2, ac_y + 2, ac_x + 3, ac_y + 3, pb.c("kuro", 1))
                 cv.set(ac_x + 5, ac_y + 2, pb.c("steel", 3))
 
-    # --- 1F Stone Piloti Communal Entrance Canopy & Planted Shrubs (y=147..175) ---
-    cv.hline(1, 93, 147, pb.c("cream", 6))
-    cv.hline(1, 93, 148, pb.c("stone", 4))
+    # --- 1F Cool Granite Piloti Communal Entrance Canopy & Planted Shrubs (y=147..175) ---
+    cv.hline(1, 93, 147, pb.c("white", 6))
+    cv.hline(1, 93, 148, pb.c("steel", 4))
     for y in range(149, 176):
         stag = 5 if ((y - 149) // 5) % 2 else 0
         for x in range(1, 94):
             if x in (1, 93):
-                cv.set(x, y, pb.c("stone", 1))
+                cv.set(x, y, pb.c("kuro", 1))
             elif (y - 149) % 5 == 0 or (x + stag) % 10 == 0:
-                cv.set(x, y, pb.c("stone", 3))
+                cv.set(x, y, pb.c("steel", 3))
             else:
-                cv.set(x, y, pb.c("stone", 5 if coprime_hash(x, y, 7) < 4 else 4))
+                cv.set(x, y, pb.c("coolwhite", 3 if coprime_hash(x, y, 7) < 4 else 2))
 
-    # Stone Piloti Communal Entrance Canopy & Glass Doors (x=34..61 inside dx=2..3 x=32..63)
-    cv.rect(32, 149, 63, 154, pb.c("brick", 1))
-    cv.hline(32, 63, 149, pb.c("cream", 6))
-    cv.rect(33, 150, 62, 152, pb.c("brick", 4))
-    cv.hline(33, 62, 153, pb.c("cream", 5))
-    cv.hline(45, 50, 154, pb.c("yellow", 5))  # warm entrance light
+    # Slate-Blue & Chrome Piloti Communal Entrance Canopy (x=32..63)
+    cv.rect(32, 149, 63, 154, pb.c("kawara", 1))
+    cv.hline(32, 63, 149, pb.c("white", 6))
+    cv.rect(33, 150, 62, 152, pb.c("kawara", 3))
+    cv.hline(33, 62, 153, pb.c("coolwhite", 5))
+    cv.hline(45, 50, 154, pb.c("white", 6))
 
-    # Stone piloti piers + glass lobby doors (x=34..61, y=155..173)
-    cv.rect(34, 155, 61, 173, pb.c("stone", 2))
-    cv.rect(34, 155, 37, 173, pb.c("stone", 5))
-    cv.rect(58, 155, 61, 173, pb.c("stone", 5))
-    # Security keypad on right pier
+    # Granite piloti piers + glass lobby doors (x=34..61, y=155..173)
+    cv.rect(34, 155, 61, 173, pb.c("kuro", 2))
+    cv.rect(34, 155, 37, 173, pb.c("coolwhite", 4))
+    cv.rect(58, 155, 61, 173, pb.c("coolwhite", 4))
     cv.rect(59, 162, 60, 165, pb.c("kuro", 1))
     cv.set(59, 163, pb.c("blue", 4))
 
     # Double glass communal entrance doors (x=38..57, y=156..172)
-    cv.rect(38, 156, 57, 172, pb.c("cha", 1))
-    cv.frame(39, 157, 56, 171, pb.c("steel", 4))
+    cv.rect(38, 156, 57, 172, pb.c("kuro", 1))
+    cv.frame(39, 157, 56, 171, pb.c("steel", 5))
     for y in range(158, 171):
         for x in range(40, 56):
             if x in (47, 48):
-                cv.set(x, y, pb.c("cha", 1))
+                cv.set(x, y, pb.c("kuro", 1))
                 continue
             d = (x - 40) + (y - 158)
             if d in (2, 3, 9):
                 cv.set(x, y, pb.c("glass", 6))
             elif y >= 166:
-                cv.set(x, y, pb.c("yellow", 5 if (x + y) % 2 == 0 else 4))
+                cv.set(x, y, pb.c("coolwhite", 5 if (x + y) % 2 == 0 else 4))
             else:
                 cv.set(x, y, pb.c("glass", 3))
-    cv.vline(46, 163, 166, pb.c("yellow", 5))
-    cv.vline(49, 163, 166, pb.c("yellow", 5))
-    # Granite entrance steps (x=33..62, y=173..175)
-    cv.rect(33, 173, 62, 175, pb.c("stone", 6))
-    cv.hline(33, 62, 174, pb.c("stone", 4))
-    cv.hline(33, 62, 175, pb.c("stone", 2))
+    cv.vline(46, 163, 166, pb.c("white", 6))
+    cv.vline(49, 163, 166, pb.c("white", 6))
+    cv.rect(33, 173, 62, 175, pb.c("coolwhite", 5))
+    cv.hline(33, 62, 174, pb.c("steel", 4))
+    cv.hline(33, 62, 175, pb.c("kuro", 2))
 
-    # Flanking Planted Shrubs in terracotta brick planters (x=4..30 and x=65..91)
-    for sx0, sx1, fl_col in ((4, 30, "orange"), (65, 91, "pink")):
+    # Flanking Planted Shrubs in granite planters (x=4..30 and x=65..91)
+    for sx0, sx1, fl_col in ((4, 30, "pink"), (65, 91, "blue")):
         draw_shrub_cluster(cv, pb, sx0, 160, sx1 - sx0 + 1, 10, flower_ramp=fl_col)
-        cv.rect(sx0, 170, sx1, 175, pb.c("brick", 1))
-        cv.hline(sx0, sx1, 170, pb.c("cream", 5))
+        cv.rect(sx0, 170, sx1, 175, pb.c("kuro", 2))
+        cv.hline(sx0, sx1, 170, pb.c("coolwhite", 4))
         for y in range(171, 175):
             for x in range(sx0 + 1, sx1):
-                cv.set(x, y, pb.c("brick", 4 if (x + y) % 4 else 2))
+                cv.set(x, y, pb.c("steel", 4 if (x + y) % 4 else 3))
 
     return cv
 
@@ -1641,119 +1625,114 @@ def build_hotel_a(pb: PaletteBank) -> Canvas:
     w, h = 112, 176
     cv = Canvas(w, h)
 
-    draw_side_return(cv, pb, 110, 10, 175, "cha", 1, 0)
+    draw_side_return(cv, pb, 110, 10, 175, "kuro", 1, 0)
 
-    # --- 3/4 Recessed Rooftop Terrace Deck (y=0..35: 36 rows >= 20%) ---
-    cv.rect(1, 0, 109, 35, pb.c("cha", 1))
-    cv.hline(2, 108, 1, pb.c("cream", 6))
-    cv.hline(2, 108, 2, pb.c("cream", 5))
-    cv.vline(2, 1, 34, pb.c("cream", 6))
-    cv.vline(3, 2, 34, pb.c("cream", 4))
-    cv.vline(107, 2, 34, pb.c("cream", 4))
-    cv.vline(108, 1, 34, pb.c("cream", 2))
-    cv.rect(4, 3, 106, 5, pb.c("cream", 2))
-    # Rooftop cedar terrace deck (center) + stone pavers (sides)
+    # --- 3/4 Recessed Silver-Granite & Slate Rooftop Terrace (y=0..35: 36 rows >= 20%) ---
+    cv.rect(1, 0, 109, 35, pb.c("kuro", 1))
+    cv.hline(2, 108, 1, pb.c("white", 6))
+    cv.hline(2, 108, 2, pb.c("coolwhite", 4))
+    cv.vline(2, 1, 34, pb.c("white", 6))
+    cv.vline(3, 2, 34, pb.c("coolwhite", 3))
+    cv.vline(107, 2, 34, pb.c("steel", 4))
+    cv.vline(108, 1, 34, pb.c("steel", 2))
+    cv.rect(4, 3, 106, 5, pb.c("kuro", 2))
+    # Rooftop blue-slate lounge deck (center) + silver-granite pavers (sides)
     for y in range(6, 34):
         for x in range(4, 107):
             if 34 <= x <= 77:
-                col = pb.c("cedar", 3 if (y % 3 == 0) else (5 if (x + y) % 5 == 0 else 4))
+                col = pb.c("kawara", 3 if (y % 3 == 0) else (5 if (x + y) % 5 == 0 else 4))
             else:
-                col = pb.c("stone", 4 if ((x % 8 == 0) or (y % 4 == 0)) else 5)
+                col = pb.c("steel", 3 if ((x % 8 == 0) or (y % 4 == 0)) else 4)
             cv.set(x, y, col)
-    # Brass terrace railing along front parapet (y=31..33)
-    cv.hline(34, 77, 31, pb.c("yellow", 4))
+    # Chrome terrace railing along front parapet (y=31..33)
+    cv.hline(34, 77, 31, pb.c("coolwhite", 5))
     for rx in range(35, 77, 3):
-        cv.vline(rx, 32, 33, pb.c("cha", 1))
-    cv.hline(2, 108, 34, pb.c("cream", 5))
-    cv.hline(1, 109, 35, pb.c("cha", 2))
+        cv.vline(rx, 32, 33, pb.c("kuro", 1))
+    cv.hline(2, 108, 34, pb.c("coolwhite", 5))
+    cv.hline(1, 109, 35, pb.c("kuro", 2))
 
     # Left Boutique Elevator Penthouse (x=7..30, y=0..24)
-    cv.rect(10, 5, 33, 26, pb.c("stone", 2))
-    cv.rect(6, 0, 31, 3, pb.c("cream", 6))
-    cv.hline(6, 31, 3, pb.c("yellow", 3))
-    cv.rect(7, 4, 30, 24, pb.c("cha", 1))
-    cv.rect(8, 5, 29, 23, pb.c("cream", 5))
-    cv.rect(12, 10, 19, 23, pb.c("cha", 2))
-    cv.frame(12, 10, 19, 23, pb.c("yellow", 4))
-    cv.rect(14, 12, 17, 16, pb.c("yellow", 5))  # warm glass door light
-    cv.set(22, 12, pb.c("yellow", 5))  # terrace wall sconce
+    cv.rect(10, 5, 33, 26, pb.c("kuro", 2))
+    cv.rect(6, 0, 31, 3, pb.c("white", 6))
+    cv.hline(6, 31, 3, pb.c("steel", 4))
+    cv.rect(7, 4, 30, 24, pb.c("kuro", 1))
+    cv.rect(8, 5, 29, 23, pb.c("coolwhite", 4))
+    cv.rect(12, 10, 19, 23, pb.c("kuro", 2))
+    cv.frame(12, 10, 19, 23, pb.c("steel", 5))
+    cv.rect(14, 12, 17, 16, pb.c("glass", 5))
+    cv.set(22, 12, pb.c("white", 6))
 
-    # Center Timber/Bronze Rooftop Pergola (x=37..74, y=6..28)
-    # Corner posts
+    # Center Dark-Steel & Chrome Rooftop Pergola (x=37..74, y=6..28)
     for px in (38, 55, 72):
-        cv.vline(px, 8, 28, pb.c("cha", 1))
-        cv.vline(px + 1, 8, 28, pb.c("cha", 3))
-    # Overhead pergola beams & rafters
-    cv.hline(37, 74, 7, pb.c("cha", 4))
-    cv.hline(37, 74, 8, pb.c("cha", 2))
-    cv.hline(37, 74, 23, pb.c("cha", 4))
+        cv.vline(px, 8, 28, pb.c("kuro", 1))
+        cv.vline(px + 1, 8, 28, pb.c("steel", 4))
+    cv.hline(37, 74, 7, pb.c("steel", 5))
+    cv.hline(37, 74, 8, pb.c("kuro", 2))
+    cv.hline(37, 74, 23, pb.c("steel", 4))
     for rx in range(39, 73, 4):
-        cv.vline(rx, 7, 23, pb.c("cha", 4))
-        cv.vline(rx + 1, 9, 22, pb.c("cedar", 2))  # rafter shadow on deck
-    # Warm rooftop bistro string lights + corner greenery
+        cv.vline(rx, 7, 23, pb.c("steel", 4))
+        cv.vline(rx + 1, 9, 22, pb.c("kawara", 2))
     for lx in range(41, 72, 6):
-        cv.set(lx, 9, pb.c("yellow", 5))
+        cv.set(lx, 9, pb.c("white", 6))
     draw_shrub_cluster(cv, pb, 35, 25, 6, 5)
     draw_shrub_cluster(cv, pb, 70, 25, 6, 5)
 
     # Right Rooftop Chillers (x=81..104)
-    draw_hvac_chiller(cv, pb, 81, 9, 22, 16, pb.c("stone", 2))
+    draw_hvac_chiller(cv, pb, 81, 9, 22, 16, pb.c("kuro", 2))
 
-    # --- Champagne & Bronze Classical Entablature Cornice (y=36..38) ---
-    cv.hline(0, 110, 36, pb.c("cream", 6))
+    # --- Silver-Granite & Navy Classical Entablature Cornice (y=36..38) ---
+    cv.hline(0, 110, 36, pb.c("white", 6))
     for x in range(1, 110):
-        cv.set(x, 37, pb.c("yellow", 4 if x % 3 != 0 else 2))
-    cv.hline(1, 109, 38, pb.c("cha", 2))
+        cv.set(x, 37, pb.c("coolwhite", 4 if x % 3 != 0 else 2))
+    cv.hline(1, 109, 38, pb.c("kuro", 2))
 
-    # --- 6 Upper Boutique Guestroom Floors (y=39..140: 6 floors x 17px) ---
+    # --- 6 Upper Silver-Granite Boutique Guestroom Floors (y=39..140: 6 floors x 17px) ---
     for y in range(39, 141):
         for x in range(1, 110):
             if x in (1, 109):
-                cv.set(x, y, pb.c("cha", 1))
+                cv.set(x, y, pb.c("kuro", 1))
             elif (y - 39) % 6 == 0:
-                cv.set(x, y, pb.c("cream", 3))
+                cv.set(x, y, pb.c("coolwhite", 2))
             else:
                 hval = coprime_hash(x, y, 13)
-                cv.set(x, y, pb.c("cream", 5 if hval < 6 else 6) if hval < 10 else pb.c("kinari", 4))
+                cv.set(x, y, pb.c("coolwhite", 4 if hval < 6 else 5) if hval < 10 else pb.c("white", 5))
 
-    # 5 Rhythmic Fluted Champagne Pilasters framing 4 guestroom bays
+    # 5 Rhythmic Fluted Silver-Granite Pilasters framing 4 guestroom bays
     for px0, px1 in ((2, 7), (28, 32), (53, 57), (78, 82), (103, 108)):
         for y in range(39, 141):
             for x in range(px0, px1 + 1):
                 if x == px0:
-                    cv.set(x, y, pb.c("cream", 6))
+                    cv.set(x, y, pb.c("white", 6))
                 elif x == px1:
-                    cv.set(x, y, pb.c("cream", 2))
+                    cv.set(x, y, pb.c("steel", 3))
                 elif (x - px0) % 2 == 1:
-                    cv.set(x, y, pb.c("cream", 4))
+                    cv.set(x, y, pb.c("coolwhite", 3))
                 else:
-                    cv.set(x, y, pb.c("cream", 5))
+                    cv.set(x, y, pb.c("coolwhite", 4))
 
     guest_bays = ((9, 26), (34, 51), (59, 76), (84, 101))
     lamp_map = (
-        (True, False, True, True),
-        (False, True, True, False),
-        (True, True, False, True),
-        (True, False, True, False),
-        (False, True, True, True),
-        (True, True, False, True),
+        (True, False, False, True),
+        (False, True, False, False),
+        (False, False, True, False),
+        (True, False, False, False),
+        (False, True, False, True),
+        (False, False, True, False),
     )
     for fl_idx in range(6):
         fy = 39 + fl_idx * 17
-        # Molded bronze/limestone floor band (fy+15 .. fy+16)
-        cv.hline(2, 108, fy + 15, pb.c("cream", 6))
-        cv.hline(2, 108, fy + 16, pb.c("cream", 3))
+        cv.hline(2, 108, fy + 15, pb.c("white", 6))
+        cv.hline(2, 108, fy + 16, pb.c("steel", 3))
 
         for b_i, (wx0, wx1) in enumerate(guest_bays):
             lit = lamp_map[fl_idx][b_i]
-            # Stone lintel & keystone
-            cv.hline(wx0, wx1, fy + 1, pb.c("cream", 6))
+            cv.hline(wx0, wx1, fy + 1, pb.c("white", 6))
             mid_w = (wx0 + wx1) // 2
             cv.rect(mid_w - 1, fy, mid_w + 1, fy + 1, pb.c("white", 6))
-            # Bronze double-casement guestroom window (fy+2 .. fy+13)
-            cv.rect(wx0 + 1, fy + 2, wx1 - 1, fy + 13, pb.c("cha", 1))
-            cv.vline(mid_w, fy + 2, fy + 13, pb.c("yellow", 3))
-            cv.hline(wx0 + 1, wx1 - 1, fy + 5, pb.c("yellow", 3))
+            # Chrome double-casement guestroom window (fy+2 .. fy+13)
+            cv.rect(wx0 + 1, fy + 2, wx1 - 1, fy + 13, pb.c("kuro", 1))
+            cv.vline(mid_w, fy + 2, fy + 13, pb.c("steel", 5))
+            cv.hline(wx0 + 1, wx1 - 1, fy + 5, pb.c("steel", 5))
 
             for p_x0, p_x1 in ((wx0 + 2, mid_w - 1), (mid_w + 1, wx1 - 2)):
                 for gy in range(fy + 3, fy + 13):
@@ -1761,44 +1740,41 @@ def build_hotel_a(pb: PaletteBank) -> Canvas:
                         continue
                     for gx in range(p_x0, p_x1 + 1):
                         if gx in (wx0 + 2, wx1 - 2) and gy > fy + 5:
-                            cv.set(gx, gy, pb.c("maple", 4 if lit else 2))  # velvet hotel drapes
+                            cv.set(gx, gy, pb.c("blue", 4 if lit else 2))
                         elif lit and gy >= fy + 8:
-                            # Warm golden bedside lamp glow
                             dist_lamp = abs(gx - (p_x0 + p_x1) // 2) + abs(gy - (fy + 9))
                             if dist_lamp <= 1:
-                                cv.set(gx, gy, pb.c("cream", 6))
+                                cv.set(gx, gy, pb.c("white", 6))
                             elif dist_lamp <= 3:
-                                cv.set(gx, gy, pb.c("yellow", 5))
+                                cv.set(gx, gy, pb.c("coolwhite", 5))
                             else:
-                                cv.set(gx, gy, pb.c("orange", 4))
+                                cv.set(gx, gy, pb.c("glass", 5))
                         else:
                             d = (gx - p_x0) + (gy - (fy + 3))
                             if d in (2, 3):
-                                cv.set(gx, gy, pb.c("glass", 5))
+                                cv.set(gx, gy, pb.c("glass", 6))
                             else:
-                                cv.set(gx, gy, pb.c("navy", 2 if gy > fy + 8 else 3))
+                                cv.set(gx, gy, pb.c("tile", 3 if gy <= fy + 8 else 2))
 
-            # Ornate French-balcony railing (fy+9 .. fy+13) + brass top rail + stone sill
-            cv.hline(wx0, wx1, fy + 9, pb.c("yellow", 4))
+            # French-balcony railing (fy+9 .. fy+13) + chrome top rail + granite sill
+            cv.hline(wx0, wx1, fy + 9, pb.c("coolwhite", 5))
             for rx in range(wx0 + 1, wx1, 2):
                 cv.vline(rx, fy + 10, fy + 12, pb.c("kuro", 1))
             cv.hline(wx0, wx1, fy + 13, pb.c("kuro", 1))
-            cv.hline(wx0, wx1, fy + 14, pb.c("cream", 6))
+            cv.hline(wx0, wx1, fy + 14, pb.c("white", 6))
 
-    # --- Bold 14px Burgundy & Gold Framed Fascia Canopy (y=141..154) ---
-    cv.rect(2, 141, 108, 154, pb.c("maple", 0))
-    # Sculpted brass & gold bezel
-    cv.hline(3, 107, 141, pb.c("yellow", 5))
-    cv.hline(3, 107, 154, pb.c("yellow", 4))
-    cv.vline(3, 141, 154, pb.c("yellow", 5))
-    cv.vline(107, 141, 154, pb.c("yellow", 3))
-    # 12px royal burgundy field (y=142..153)
+    # --- Bold 14px Midnight-Navy & Brushed-Chrome Framed Fascia Canopy (y=141..154) ---
+    cv.rect(2, 141, 108, 154, pb.c("navy", 0))
+    cv.hline(3, 107, 141, pb.c("white", 6))
+    cv.hline(3, 107, 154, pb.c("steel", 4))
+    cv.vline(3, 141, 154, pb.c("coolwhite", 5))
+    cv.vline(107, 141, 154, pb.c("steel", 3))
     for y in range(142, 154):
         m_idx = 2 if y <= 144 else (1 if y <= 150 else 0)
-        cv.hline(4, 106, y, pb.c("maple", m_idx))
-    cv.hline(4, 106, 142, pb.c("maple", 3))
+        cv.hline(4, 106, y, pb.c("navy", m_idx))
+    cv.hline(4, 106, 142, pb.c("blue", 3))
 
-    # Left Gold Star Emblem (center x=16, y=147)
+    # Left Silver Star Emblem (center x=16, y=147)
     sx, sy = 16, 147
     star_rows = (
         "000010000",
@@ -1811,92 +1787,88 @@ def build_hotel_a(pb: PaletteBank) -> Canvas:
         "011000110",
         "110000011",
     )
-    cv.bitmap(sx - 4, sy - 4, star_rows, fg=pb.c("yellow", 5), shadow=pb.c("maple", 0), top_glint=pb.c("cream", 6))
+    cv.bitmap(sx - 4, sy - 4, star_rows, fg=pb.c("coolwhite", 5), shadow=pb.c("navy", 0), top_glint=pb.c("white", 6))
 
     # Crisp 9w x 10h Hangul: 서울호텔 (x=31..72, y=143..152 + 1px shadow y=153)
     cv.text_hangul(
         31,
         143,
         [GLYPHS_10["서"], GLYPHS_10["울"], GLYPHS_10["호"], GLYPHS_10["텔"]],
-        fg=pb.c("cream", 6),
-        shadow=pb.c("maple", 0),
+        fg=pb.c("coolwhite", 5),
+        shadow=pb.c("navy", 0),
         gap=2,
-        top_glint=pb.c("yellow", 5),
+        top_glint=pb.c("white", 6),
     )
 
-    # Right 3 Boutique Rating Diamonds/Stars (x=81..101, y=146..150)
+    # Right 3 Silver Rating Diamonds (x=81..101, y=146..150)
     for dx_s in (83, 90, 97):
         for r_dy in range(-2, 3):
             sp = 2 - abs(r_dy)
-            cv.hline(dx_s - sp, dx_s + sp, 148 + r_dy, pb.c("yellow", 5 if r_dy <= 0 else 4))
+            cv.hline(dx_s - sp, dx_s + sp, 148 + r_dy, pb.c("white", 6 if r_dy <= 0 else 5))
 
-    # --- 1F Brass-Framed Lobby Entrance & Potted Topiaries (y=155..175) ---
+    # --- 1F Chrome-Framed Dark-Granite Lobby Entrance & Potted Topiaries (y=155..175) ---
     for y in range(155, 176):
         for x in range(1, 110):
             if x in (1, 109):
-                cv.set(x, y, pb.c("cha", 1))
+                cv.set(x, y, pb.c("kuro", 1))
             elif y >= 173:
-                cv.set(x, y, pb.c("cha", 1 if y >= 174 else 2))
+                cv.set(x, y, pb.c("pavement", 1 if y >= 174 else 2))
             else:
-                cv.set(x, y, pb.c("stone", 6 if coprime_hash(x, y, 7) < 3 else 5))
+                cv.set(x, y, pb.c("kuro", 4 if coprime_hash(x, y, 7) < 3 else 3))
 
-    # Scalloped burgundy-and-gold marquee valence over entrance (x=34..77, y=155..158)
-    cv.rect(34, 155, 77, 157, pb.c("maple", 2))
-    cv.hline(34, 77, 155, pb.c("maple", 0))
+    # Navy & silver marquee valence over entrance (x=34..77, y=155..158)
+    cv.rect(34, 155, 77, 157, pb.c("navy", 2))
+    cv.hline(34, 77, 155, pb.c("navy", 0))
     for x in range(34, 78):
-        cv.set(x, 158, pb.c("yellow", 5 if x % 2 == 0 else 3))
+        cv.set(x, 158, pb.c("white", 6 if x % 2 == 0 else 4))
 
-    # Brass-Framed Grand Lobby Entrance at x=36..75 (dx=2..4 x=32..79)
-    cv.rect(36, 159, 75, 173, pb.c("cha", 1))
-    cv.frame(37, 159, 74, 172, pb.c("yellow", 4))
-    cv.vline(45, 159, 172, pb.c("yellow", 4))
-    cv.vline(66, 159, 172, pb.c("yellow", 4))
+    # Chrome-Framed Grand Lobby Entrance at x=36..75 (dx=2..4 x=32..79)
+    cv.rect(36, 159, 75, 173, pb.c("kuro", 1))
+    cv.frame(37, 159, 74, 172, pb.c("coolwhite", 5))
+    cv.vline(45, 159, 172, pb.c("steel", 5))
+    cv.vline(66, 159, 172, pb.c("steel", 5))
     for y in range(160, 173):
         for x in range(38, 74):
             if x in (45, 66):
                 continue
             if x in (55, 56):
-                cv.set(x, y, pb.c("yellow", 4 if x == 55 else 5))
+                cv.set(x, y, pb.c("steel", 4 if x == 55 else 6))
                 continue
-            # Warm chandelier lobby glow inside
             if y <= 163 and 50 <= x <= 61:
-                cv.set(x, y, pb.c("cream", 6) if (x + y) % 2 == 0 else pb.c("yellow", 5))
+                cv.set(x, y, pb.c("white", 6) if (x + y) % 2 == 0 else pb.c("glass", 6))
             elif y >= 168:
-                cv.set(x, y, pb.c("orange", 4 if (46 <= x <= 65) else 3))
+                cv.set(x, y, pb.c("coolwhite", 4 if (46 <= x <= 65) else 3))
             else:
-                cv.set(x, y, pb.c("yellow", 4) if (46 <= x <= 65 and (x + y) % 3 == 0) else pb.c("cha", 3))
-    # Brass door handles
-    cv.vline(53, 165, 168, pb.c("cream", 6))
-    cv.vline(58, 165, 168, pb.c("cream", 6))
-    # Burgundy & gold VIP carpet runner across threshold (x=47..64, y=173..175)
-    cv.rect(34, 173, 77, 175, pb.c("stone", 5))
-    cv.rect(47, 173, 64, 175, pb.c("maple", 2))
-    cv.vline(47, 173, 175, pb.c("yellow", 4))
-    cv.vline(64, 173, 175, pb.c("yellow", 4))
+                cv.set(x, y, pb.c("glass", 5) if (46 <= x <= 65 and (x + y) % 3 == 0) else pb.c("glass", 3))
+    cv.vline(53, 165, 168, pb.c("white", 6))
+    cv.vline(58, 165, 168, pb.c("white", 6))
+    # Royal-navy & silver VIP carpet runner across threshold (x=47..64, y=173..175)
+    cv.rect(34, 173, 77, 175, pb.c("coolwhite", 4))
+    cv.rect(47, 173, 64, 175, pb.c("navy", 2))
+    cv.vline(47, 173, 175, pb.c("coolwhite", 5))
+    cv.vline(64, 173, 175, pb.c("coolwhite", 5))
 
-    # Flanking Warm Lounge Windows (x=9..25 and x=86..102)
+    # Flanking Lounge Windows (x=9..25 and x=86..102)
     for wx0, wx1 in ((9, 25), (86, 102)):
-        cv.rect(wx0, 158, wx1, 170, pb.c("cha", 1))
-        cv.frame(wx0 + 1, 159, wx1 - 1, 169, pb.c("yellow", 4))
+        cv.rect(wx0, 158, wx1, 170, pb.c("kuro", 1))
+        cv.frame(wx0 + 1, 159, wx1 - 1, 169, pb.c("steel", 5))
         for y in range(160, 169):
             for x in range(wx0 + 2, wx1 - 1):
                 if x == (wx0 + wx1) // 2:
-                    cv.set(x, y, pb.c("yellow", 3))
+                    cv.set(x, y, pb.c("steel", 4))
                 elif y >= 165:
-                    cv.set(x, y, pb.c("yellow", 5 if (x + y) % 4 == 0 else 4))
+                    cv.set(x, y, pb.c("coolwhite", 5 if (x + y) % 4 == 0 else 4))
                 else:
-                    cv.set(x, y, pb.c("cha", 3))
+                    cv.set(x, y, pb.c("glass", 3))
 
-    # 4 Sculpted Potted Topiaries flanking lobby & outer corners
+    # 4 Sculpted Potted Topiaries in silver-granite urns
     for tx in (3, 28, 79, 104):
-        # Upper & lower sculpted foliage tiers (multi-lobed, non-circular)
         draw_shrub_cluster(cv, pb, tx, 161, 5, 4)
-        cv.vline(tx + 2, 165, 166, pb.c("wood", 3))
+        cv.vline(tx + 2, 165, 166, pb.c("kuro", 2))
         draw_shrub_cluster(cv, pb, tx - 1 if tx > 3 else tx, 166, 6 if tx > 3 and tx < 104 else 5, 5)
-        # Ornate brass/travertine urn pot
-        cv.rect(tx, 171, tx + 4, 175, pb.c("cha", 2))
-        cv.hline(tx, tx + 4, 171, pb.c("yellow", 4))
-        cv.rect(tx + 1, 172, tx + 3, 174, pb.c("yellow", 3))
+        cv.rect(tx, 171, tx + 4, 175, pb.c("kuro", 2))
+        cv.hline(tx, tx + 4, 171, pb.c("white", 6))
+        cv.rect(tx + 1, 172, tx + 3, 174, pb.c("coolwhite", 4))
 
     return cv
 
@@ -2053,12 +2025,12 @@ def build_office_wide_c(pb: PaletteBank) -> Canvas:
     cv.hline(1, 125, 136, pb.c("stone", 5))
     cv.hline(1, 125, 137, pb.c("kuro", 2))
 
-    # --- Bold 14px Charcoal-and-Brass Architectural Fascia (y=138..151) ---
+    # --- Bold 14px Charcoal-and-Chrome Architectural Fascia (y=138..151) ---
     cv.rect(2, 138, 124, 151, pb.c("kuro", 0))
-    cv.hline(3, 123, 138, pb.c("yellow", 5))
-    cv.hline(3, 123, 151, pb.c("yellow", 3))
-    cv.vline(3, 138, 151, pb.c("yellow", 4))
-    cv.vline(123, 138, 151, pb.c("yellow", 3))
+    cv.hline(3, 123, 138, pb.c("white", 6))
+    cv.hline(3, 123, 151, pb.c("steel", 4))
+    cv.vline(3, 138, 151, pb.c("coolwhite", 5))
+    cv.vline(123, 138, 151, pb.c("steel", 3))
     for y in range(139, 151):
         k_idx = 2 if y <= 141 else 1
         for x in range(4, 123):
@@ -2068,35 +2040,34 @@ def build_office_wide_c(pb: PaletteBank) -> Canvas:
                 cv.set(x, y, pb.c("kuro", k_idx))
     cv.hline(4, 122, 139, pb.c("kuro", 3))
 
-    # Left Corporate Interlocking Brass Diamond Monogram (x=14..26, y=140..149, zero letters)
+    # Left Corporate Interlocking Chrome Diamond Monogram (x=14..26, y=140..149, zero letters)
     mcx, mcy = 20, 144
     for dy in range(-4, 5):
         sp = 4 - abs(dy)
         for dx in range(-sp, sp + 1):
             d = abs(dx) + abs(dy)
             if d in (3, 4):
-                cv.set(mcx + dx, mcy + dy, pb.c("yellow", 5 if dx + dy <= 0 else 3))
+                cv.set(mcx + dx, mcy + dy, pb.c("coolwhite", 5 if dx + dy <= 0 else 3))
             elif d == 1:
-                cv.set(mcx + dx, mcy + dy, pb.c("white", 6))
+                cv.set(mcx + dx, mcy + dy, pb.c("blue", 4))
 
     # Crisp 9w x 10h Hangul: 대한빌딩 centered at x=43..84, y=140..149 (+ 1px shadow y=150)
     cv.text_hangul(
         43,
         140,
         [GLYPHS_10["대"], GLYPHS_10["한"], GLYPHS_10["빌"], GLYPHS_10["딩"]],
-        fg=pb.c("white", 6),
+        fg=pb.c("coolwhite", 5),
         shadow=pb.c("kuro", 0),
         gap=2,
-        top_glint=pb.c("cream", 6),
+        top_glint=pb.c("white", 6),
     )
 
-    # Right Brushed Brass Architectural Louver Bars (x=98..116, y=142..148)
+    # Right Brushed Chrome Architectural Louver Bars (x=98..116, y=142..148)
     for ly in (142, 145, 148):
-        cv.hline(98, 116, ly, pb.c("yellow", 4))
-    cv.hline(102, 116, 142, pb.c("yellow", 5))
+        cv.hline(98, 116, ly, pb.c("steel", 5))
+    cv.hline(102, 116, 142, pb.c("white", 6))
 
-    # --- 1F Wide Stone Colonnade Lobby Showcase & Centered Entrance (y=152..175) ---
-    # Colonnade granite piers (x=1..8, x=42..48, x=79..85, x=119..125)
+    # --- 1F Wide Silver-Granite Colonnade Lobby Showcase & Centered Entrance (y=152..175) ---
     for y in range(152, 176):
         for x in range(1, 126):
             if x in (1, 125):
@@ -2104,20 +2075,20 @@ def build_office_wide_c(pb: PaletteBank) -> Canvas:
             elif y >= 172:
                 cv.set(x, y, pb.c("pavement", 1 if y >= 174 else 2))
             else:
-                cv.set(x, y, pb.c("stone", 6 if coprime_hash(x, y, 7) < 4 else 5))
+                cv.set(x, y, pb.c("coolwhite", 4 if coprime_hash(x, y, 7) < 4 else 3))
 
     for px0, px1 in ((2, 8), (42, 48), (79, 85), (119, 124)):
         for y in range(152, 172):
             cv.set(px0, y, pb.c("white", 6))
-            cv.set(px1, y, pb.c("stone", 3))
+            cv.set(px1, y, pb.c("steel", 3))
             if px1 - px0 >= 5:
-                cv.set(px0 + 2, y, pb.c("stone", 4))
-                cv.set(px0 + 4, y, pb.c("stone", 4))
+                cv.set(px0 + 2, y, pb.c("coolwhite", 3))
+                cv.set(px0 + 4, y, pb.c("coolwhite", 3))
 
     # Left & Right Corporate Atrium Lobby Showcases (x=9..41 and x=86..118, y=154..171)
     for wx0, wx1 in ((9, 41), (86, 118)):
         cv.rect(wx0, 154, wx1, 171, pb.c("kuro", 1))
-        cv.frame(wx0 + 1, 155, wx1 - 1, 170, pb.c("steel", 4))
+        cv.frame(wx0 + 1, 155, wx1 - 1, 170, pb.c("steel", 5))
         m1 = wx0 + 11
         m2 = wx0 + 21
         for y in range(156, 170):
@@ -2125,30 +2096,28 @@ def build_office_wide_c(pb: PaletteBank) -> Canvas:
                 if x in (m1, m2):
                     cv.set(x, y, pb.c("steel", 4))
                 elif y == 157 and (x - wx0) % 5 != 0:
-                    cv.set(x, y, pb.c("cream", 6))  # atrium cove lighting
+                    cv.set(x, y, pb.c("white", 6))
                 elif y >= 166:
-                    # Warm marble concierge desk / indoor planter inside lobby
                     if wx0 + 8 <= x <= wx1 - 8 and y <= 168:
-                        cv.set(x, y, pb.c("cedar", 5))
+                        cv.set(x, y, pb.c("steel", 4))
                     else:
-                        cv.set(x, y, pb.c("cream", 5))
+                        cv.set(x, y, pb.c("coolwhite", 4))
                 elif (x + y) % 13 in (0, 1):
-                    cv.set(x, y, pb.c("glass", 5))
+                    cv.set(x, y, pb.c("glass", 6))
                 else:
                     cv.set(x, y, pb.c("tile", 2 if y < 162 else 3))
-        # Indoor lobby greenery silhouette
         draw_shrub_cluster(cv, pb, wx0 + 3, 165, 5, 4)
 
-    # Centered Charcoal-and-Brass Canopy & Double Glass Entrance at x=50..77 (dx=3..4 x=48..79)
+    # Centered Charcoal-and-Chrome Canopy & Double Glass Entrance at x=50..77 (dx=3..4 x=48..79)
     cv.rect(47, 152, 80, 155, pb.c("kuro", 1))
-    cv.hline(48, 79, 152, pb.c("yellow", 5))
+    cv.hline(48, 79, 152, pb.c("white", 6))
     cv.hline(48, 79, 153, pb.c("kuro", 3))
-    cv.hline(48, 79, 154, pb.c("yellow", 3))
+    cv.hline(48, 79, 154, pb.c("steel", 4))
     for lx in (51, 59, 67, 75):
-        cv.hline(lx, lx + 1, 155, pb.c("yellow", 5))
+        cv.hline(lx, lx + 1, 155, pb.c("white", 6))
 
     cv.rect(50, 156, 77, 173, pb.c("kuro", 1))
-    cv.frame(51, 157, 76, 172, pb.c("yellow", 4))
+    cv.frame(51, 157, 76, 172, pb.c("steel", 5))
     cv.vline(56, 157, 172, pb.c("steel", 4))
     cv.vline(71, 157, 172, pb.c("steel", 4))
     for y in range(158, 172):
@@ -2156,24 +2125,22 @@ def build_office_wide_c(pb: PaletteBank) -> Canvas:
             if x in (56, 71):
                 continue
             if x in (63, 64):
-                cv.set(x, y, pb.c("yellow", 3 if x == 63 else 5))
+                cv.set(x, y, pb.c("steel", 3 if x == 63 else 5))
                 continue
             d = (x - 52) + (y - 158)
             if y == 165 and 57 <= x <= 70:
-                cv.set(x, y, pb.c("yellow", 4))
+                cv.set(x, y, pb.c("steel", 4))
             elif d in (3, 4, 12):
                 cv.set(x, y, pb.c("glass", 6))
             elif y >= 168:
-                cv.set(x, y, pb.c("cream", 6 if (x + y) % 2 == 0 else 5))
+                cv.set(x, y, pb.c("coolwhite", 5 if (x + y) % 2 == 0 else 4))
             else:
                 cv.set(x, y, pb.c("glass", 3 if y < 164 else 2))
-    # Brass push handles
     cv.vline(61, 163, 168, pb.c("white", 6))
     cv.vline(66, 163, 168, pb.c("white", 6))
-    # Wide polished granite steps across dx=3..4 (x=48..79, y=173..175)
-    cv.rect(48, 173, 79, 175, pb.c("stone", 5))
+    cv.rect(48, 173, 79, 175, pb.c("coolwhite", 4))
     cv.hline(48, 79, 173, pb.c("white", 6))
-    cv.hline(48, 79, 175, pb.c("stone", 2))
+    cv.hline(48, 79, 175, pb.c("steel", 2))
 
     return cv
 

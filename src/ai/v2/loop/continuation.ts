@@ -54,6 +54,8 @@ export class TodoLoop {
   total = 0;
   /** 모델이 부른 쓰기 도구 수(성공·실패 모두) — 끝맺음의 «아무것도 안 바뀜» 판정이 요청 낱말 대신 읽는다. */
   writeCalls = 0;
+  /** 부른 쓰기 도구 이름 — 끝맺음이 «설정·스토어 도구만 불렀나» 를 본다(요청 낱말 대신). */
+  readonly writeTools = new Set<string>();
   private lastSig: string | undefined;
   private openAtLast: number | undefined;
   private readonly effects: string[] = [];

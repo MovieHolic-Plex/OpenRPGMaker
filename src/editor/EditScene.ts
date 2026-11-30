@@ -160,7 +160,6 @@ import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
 import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOverlayView";
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
-import { notifyRightDragRegionSelected } from "@/editor/selectionChipHint";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
   focusSelectionActionPrompt,
@@ -1727,11 +1726,10 @@ export class EditScene extends PhaserRuntime.Scene {
     const screen = this.pointerScreenPosition(ptr);
     if (significant && rect) {
       // 우클릭 드래그 → **영역을 잡는 동작**이다. 놓은 자리에 선택 액션 바가 뜨고,
-      // AI 작업은 그 바의 첫 버튼이다.
-      // 한동안은 여기서 영역 작업 창을 바로 열었는데(우클릭 드래그의 목적이 사실상 AI라는
-      // 전제), 그러면 복사·붙여넣기·지우기·구조물 저장이 전부 창 뒤로 밀려 Esc(취소
-      // 어포던스)를 거쳐야 닿았다. 실수로 드래그해도 큰 창이 떴다. 제스처는 선택까지만 하고
-      // 무엇을 할지는 바에서 고른다.
+      // 입력창이 먼저 열려 바로 지시할 수 있다. 빠른 동작 버튼은 그 아래 보조 줄이다.
+      // 한동안은 여기서 영역 작업 창을 바로 열었는데, 그러면 복사·붙여넣기·지우기·
+      // 구조물 저장이 전부 창 뒤로 밀려 Esc 를 거쳐야 닿았다. 실수로 드래그해도 큰 창이
+      // 떴다. 제스처는 선택까지만 하고, 바의 입력창에 초점을 둔다.
       this.lastRightDragScreen = screen;
       selectTileRegion(gesture.mapId, {
         mapId: gesture.mapId,
@@ -1744,7 +1742,6 @@ export class EditScene extends PhaserRuntime.Scene {
       // 갈아 끼우고(입력해 둔 지시문은 따라온다) 칩 바나 첫사용 힌트는 띄우지 않는다 —
       // 창이 이미 그 자리에 있고, 칩 바는 창이 열려 있는 동안 물러나 있다.
       if (retargetRegionTaskModal(rect, screen)) return;
-      notifyRightDragRegionSelected();
       // 같은 영역을 다시 잡으면 selectTileRegion 은 통지 없이 끝난다.
       // 그래도 놓는 순간 바와 입력 초점은 다시 나타나야 한다.
       this.focusSelectionPromptOnRender = true;
@@ -2860,6 +2857,10 @@ export class EditScene extends PhaserRuntime.Scene {
         this.syncStructureObjectOverlay();
         this.renderBuildPaletteOverlay();
         requestEditRenderFrame(this.game);
+      },
+      onRegionSelectionCommitted: () => {
+        this.focusSelectionPromptOnRender = true;
+        this.flushDomOverlayLayout();
       },
     });
     return this.dragOperationHandler;
@@ -4073,7 +4074,7 @@ export class EditScene extends PhaserRuntime.Scene {
           popupSize,
           canvasSize,
           // lastRightDragScreen 은 viewport 좌표 — 캔버스 내 좌표로 변환해 전달.
-          // 선택 칩을 드래그 놓은 자리(context-menu 처럼)에 띄운다.
+          // 가로는 놓은 점에 가깝게, 위치는 선택 영역을 가리지 않게 고른다.
           pointer: this.lastRightDragScreen
             ? {
                 x: this.lastRightDragScreen.x - canvasRect.left,

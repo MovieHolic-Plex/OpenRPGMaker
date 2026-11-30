@@ -1,0 +1,579 @@
+{
+  "format": "battle-gen-jrpg-core-22/1",
+  "generatedAt": "2026-11-30",
+  "count": 22,
+  "items": [
+    {
+      "slug": "bone-archer",
+      "resourceId": "generated-enemy-bone-archer",
+      "sheetSha256": "876c98274d836bf2dd3ca0cadb48b00e9adb71de97ef57f3650339809ddbad1b",
+      "portraitSha256": "31101e555b818136dea6d7eb762bf8325886f10843e1d5c2ed30bea2c500473e",
+      "cell": 96,
+      "wolf": {
+        "colors": 14,
+        "outlineColors": 12,
+        "smallSpecksPer100": 26.0,
+        "uniform2x2": 0.18,
+        "outlineInner": 0.91,
+        "lumLevels": 11,
+        "w": 54,
+        "h": 61
+      },
+      "review": {
+        "batch": "wave1b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The hooded skeleton with orange eye sockets draws the dark bow to the right in move and attack, and the olive cloak has crisp hand-placed folds. In hit it slumps back with its skull turned, and dead lies face-down in the cloak."
+      }
+    },
+    {
+      "slug": "grave-ghoul",
+      "resourceId": "generated-enemy-grave-ghoul",
+      "sheetSha256": "ad1274c5010872fb9938c72fced137ae7ebe510190abf099325239199b51cfa8",
+      "portraitSha256": "76f0d52ee4888e2a6a69f284184de48019b0497ba4f4c5e4d66a7ffa01274baa",
+      "cell": 96,
+      "wolf": {
+        "colors": 13,
+        "outlineColors": 12,
+        "smallSpecksPer100": 29.9,
+        "uniform2x2": 0.18,
+        "outlineInner": 0.93,
+        "lumLevels": 12,
+        "w": 65,
+        "h": 56
+      },
+      "review": {
+        "batch": "wave1a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4.5,
+        "v": "pass",
+        "failed": [],
+        "why": "The grey-green ghoul's open-jawed skull and long pale claws point right, and the attack is a low lunge with the claws fully stretched right, while hit rears back upright to the left. Its brown rag cape has hand-placed tattered edges and banded shading equal to the R1 fur, and the dead cell lies face-down on the red line."
+      }
+    },
+    {
+      "slug": "mummy-priest",
+      "resourceId": "generated-enemy-mummy-priest",
+      "sheetSha256": "4f503f27e1bf485e5627dcb682992bef21d30fc3b7c51970241c54b2ad33dae2",
+      "portraitSha256": "d5c91adc9d9516d3ec592d3e8e719c312bea96b3d4326b7bd9141990aa8d422d",
+      "cell": 96,
+      "wolf": {
+        "colors": 14,
+        "outlineColors": 12,
+        "smallSpecksPer100": 32.1,
+        "uniform2x2": 0.15,
+        "outlineInner": 0.87,
+        "lumLevels": 11,
+        "w": 53,
+        "h": 61
+      },
+      "review": {
+        "batch": "wave1a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The striped nemes headdress, turquoise collar and gold crook face right, and in the attack cell the arm is thrust out right with a cyan-green burst clearly separate from the backward-leaning hit pose. The dead cell is the mummy lying flat with its crook on the ground; hard bandage shading bands come close to the wolves."
+      }
+    },
+    {
+      "slug": "lich-sovereign",
+      "resourceId": "generated-enemy-lich-sovereign",
+      "sheetSha256": "350572e68739a945ded5b1ee0f976f9867ede2eaf1c9eb1b033300687b56a6bb",
+      "portraitSha256": "51cb64e8ae24b85aa6c0a3768c713900ef3e8ab41e76e8332bf6dafb82238167",
+      "cell": 128,
+      "wolf": {
+        "colors": 16,
+        "outlineColors": 15,
+        "smallSpecksPer100": 28.9,
+        "uniform2x2": 0.17,
+        "outlineInner": 0.91,
+        "lumLevels": 13,
+        "w": 81,
+        "h": 88
+      },
+      "review": {
+        "batch": "wave1a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4.5,
+        "v": "pass",
+        "failed": [],
+        "why": "The horned gold crown, cyan forehead gem and cyan orb staff point right, and the attack and cast_release cells fire a cyan bolt to the right that stays inside the cell. The charcoal robe hem floats above the red line, hit tilts back left, and dead collapses into a robe heap with the orb rolled away."
+      }
+    },
+    {
+      "slug": "imp-trickster",
+      "resourceId": "generated-enemy-imp-trickster",
+      "sheetSha256": "16a5fffd95582c86c06b6138d8ae8b185c3c7b66755c79267518c064c94bb96f",
+      "portraitSha256": "cbbf49ca9f2fdd33dfe8ec72acef8022b6c5466500c17a2dcd362a088e19d68f",
+      "cell": 64,
+      "wolf": {
+        "colors": 14,
+        "outlineColors": 12,
+        "smallSpecksPer100": 35.0,
+        "uniform2x2": 0.17,
+        "outlineInner": 0.75,
+        "lumLevels": 12,
+        "w": 43,
+        "h": 39
+      },
+      "review": {
+        "batch": "wave1a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The red imp with yellow eyes, small horns and purple bat wings faces right, and in the attack cell it stretches horizontally to jab the dark pitchfork right. The hit cell shows it pushed upright and back to the left, and dead lies flat with the wings folded."
+      }
+    },
+    {
+      "slug": "gargoyle-sentinel",
+      "resourceId": "generated-enemy-gargoyle-sentinel",
+      "sheetSha256": "a5e0b5a18669d491b72618d78da86ea36907a4e867a05ff5eb1f57846bda09d3",
+      "portraitSha256": "8a00208d9877d7024f59d87622f78fc2660cf96bdea98b82715a769fbc887ee2",
+      "cell": 96,
+      "wolf": {
+        "colors": 16,
+        "outlineColors": 12,
+        "smallSpecksPer100": 30.9,
+        "uniform2x2": 0.15,
+        "outlineInner": 0.95,
+        "lumLevels": 14,
+        "w": 71,
+        "h": 66
+      },
+      "review": {
+        "batch": "wave1b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4.5,
+        "v": "pass",
+        "failed": [],
+        "why": "The grey-blue gargoyle has amber eyes on the right side of its head, shaded stone with hard bands and a lunge that drives its claws right in attack. In hit it reels back left with both wings flared, and dead lies flat."
+      }
+    },
+    {
+      "slug": "hex-witch",
+      "resourceId": "generated-enemy-hex-witch",
+      "sheetSha256": "6daa86a278a928ff23b8a030b9b4f5a62bc9b33df678535f6c4536a2c4e97228",
+      "portraitSha256": "6f59ac4239158a9777f535f4fbca2804dd0be62568d48308b5ee3b5750db73a8",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 12,
+        "smallSpecksPer100": 31.3,
+        "uniform2x2": 0.17,
+        "outlineInner": 0.95,
+        "lumLevels": 15,
+        "w": 53,
+        "h": 67
+      },
+      "review": {
+        "batch": "wave3a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "Witch in a crooked hat with an orange band and dark green robes holds a skull staff with green flame, and fires a green bolt to the right in attack and cast_release. Hit hunches back to the left and dead lies flat with the hat and skull on the ground; the pale face with its nose is readable in idle_a."
+      }
+    },
+    {
+      "slug": "archdemon",
+      "resourceId": "generated-enemy-archdemon",
+      "sheetSha256": "5a23c201bab166639136562e2d595ca3ed23fa0f63dfd2625bc7450ed20c4a33",
+      "portraitSha256": "54b2585c38de3fc432ac95d61593112919d791dc4a32b3a35c73dddb8e80dcd8",
+      "cell": 128,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 14,
+        "smallSpecksPer100": 27.5,
+        "uniform2x2": 0.17,
+        "outlineInner": 0.89,
+        "lumLevels": 13,
+        "w": 96,
+        "h": 84
+      },
+      "review": {
+        "batch": "wave1b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4.5,
+        "v": "pass",
+        "failed": [],
+        "why": "The crimson horned demon in bronze-trimmed armor with bat wings brings the flaming greatsword down to the right in attack, with a fire burst at the blade tip. In hit it leans back left, and dead lies sprawled with the sword on the ground."
+      }
+    },
+    {
+      "slug": "bandit-archer",
+      "resourceId": "generated-enemy-bandit-archer",
+      "sheetSha256": "4467a03f6ab90d81d2f3ad6b7f2d9c58abbbabc6e7fea0bf63d8affa7bfba96d",
+      "portraitSha256": "475b12726868f0b258ec5269bd39ee27ecac85bd0b79a97526b031683fd2dd0b",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 12,
+        "smallSpecksPer100": 29.8,
+        "uniform2x2": 0.19,
+        "outlineInner": 0.94,
+        "lumLevels": 12,
+        "w": 54,
+        "h": 69
+      },
+      "review": {
+        "batch": "wave2a1",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The green-hooded masked archer holds the shortbow on the right and looses an arrow to the right in attack. In hit he leans back to the left, and in dead he lies prone with a clean ground contact."
+      }
+    },
+    {
+      "slug": "battle-mage",
+      "resourceId": "generated-enemy-battle-mage",
+      "sheetSha256": "fcd26f0d1e8e418f44788d84859813396ef05daf6ccb1fd2ca903de351beef41",
+      "portraitSha256": "7624942e39f0fd485849887b3759b48dfa05850fcd0beaae35441749f1ea10d7",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 13,
+        "smallSpecksPer100": 29.9,
+        "uniform2x2": 0.15,
+        "outlineInner": 0.88,
+        "lumLevels": 15,
+        "w": 62,
+        "h": 69
+      },
+      "review": {
+        "batch": "wave2a2",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "A blue-hooded mage with a red sash and white plate pieces holds a flame in the right hand and thrusts an open palm to the right in attack. In hit the torso tips back to the left, and dead is a flat robe heap; the shading bands and outline are close to the wolves."
+      }
+    },
+    {
+      "slug": "assassin",
+      "resourceId": "generated-enemy-assassin",
+      "sheetSha256": "488cb3861994d0893740530e172c1f84937bb3ad94bcddfc698f27b98d439ff0",
+      "portraitSha256": "c143a52daa1efbe7d790e2b4edb2a5166f25d27fdc10c9828995d52ec8284a40",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 13,
+        "smallSpecksPer100": 29.4,
+        "uniform2x2": 0.16,
+        "outlineInner": 0.97,
+        "lumLevels": 12,
+        "w": 64,
+        "h": 69
+      },
+      "review": {
+        "batch": "wave2a2",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The masked purple-hooded assassin with a crimson sash lunges low to the right in attack, with a reverse-grip curved dagger thrust forward. In hit it straightens up and leans back left, and dead lies flat; the hard purple shading bands and uneven outline are close to wolf level."
+      }
+    },
+    {
+      "slug": "fallen-commander",
+      "resourceId": "generated-enemy-fallen-commander",
+      "sheetSha256": "809b8c590521ec8f2aa9ff10a3b3d060cbc538fc6d9cce5aa5119d15e7348432",
+      "portraitSha256": "4d56b54326789416cfaa9be65853acb203d537484ce9e77d5a65e66105b17248",
+      "cell": 128,
+      "wolf": {
+        "colors": 14,
+        "outlineColors": 12,
+        "smallSpecksPer100": 27.1,
+        "uniform2x2": 0.21,
+        "outlineInner": 0.88,
+        "lumLevels": 12,
+        "w": 88,
+        "h": 86
+      },
+      "review": {
+        "batch": "wave2b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4.5,
+        "v": "pass",
+        "failed": [],
+        "why": "The dark-gold plate knight has hard bronze shading bands and a ragged crimson cape, and its greatsword sweeps low to the right in attack. In hit it hunches back with the helm pulled left, and dead lies flat with the cape spread over the blade."
+      }
+    },
+    {
+      "slug": "orc-warrior",
+      "resourceId": "generated-enemy-orc-warrior",
+      "sheetSha256": "2fe10895570684f5749f95e19f405ad70494833cdd9cdd457a54b2d00a67e16c",
+      "portraitSha256": "09eb05f68fbecc81c885424bb563d2b5f21aee555e89749c834af78aae15a14d",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 12,
+        "smallSpecksPer100": 32.6,
+        "uniform2x2": 0.17,
+        "outlineInner": 0.95,
+        "lumLevels": 15,
+        "w": 70,
+        "h": 70
+      },
+      "review": {
+        "batch": "wave2a1",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The tusked orc in iron pauldrons faces right, raises the battleaxe in windup and chops it down to the right in attack. In hit he arches back to the left, and in dead he lies slumped on the ground."
+      }
+    },
+    {
+      "slug": "troll-cave",
+      "resourceId": "generated-enemy-troll-cave",
+      "sheetSha256": "5f7185f617f1c8f5c51e5390f42a2806ace8981ae85caa4d41fe9f42ce51bec4",
+      "portraitSha256": "2eb68233d842f1dc7b43feb8ee04b03f6f8e112edb11d285fcb67b1e73782a13",
+      "cell": 128,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 13,
+        "smallSpecksPer100": 30.2,
+        "uniform2x2": 0.15,
+        "outlineInner": 0.97,
+        "lumLevels": 12,
+        "w": 80,
+        "h": 80
+      },
+      "review": {
+        "batch": "wave3c",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The grey-teal tusked troll with a pink-tipped tusk muzzle faces right in every cell, and the attack cell drives the banded wooden club down onto the ground on the right. In hit it rears back toward the left, and in dead it lies flat with the club beside it, all with hand-placed hide and hard shading close to the wolves."
+      }
+    },
+    {
+      "slug": "basilisk",
+      "resourceId": "generated-enemy-basilisk",
+      "sheetSha256": "a4e03e5cec65966b4ac15292ce95ececaa793b94d0c6c2f7422cac3e4d8a0b7d",
+      "portraitSha256": "9621fcc7302ee998d1135c998939dae9bdd2184554bb096f7fd549e2af57f109",
+      "cell": 96,
+      "wolf": {
+        "colors": 14,
+        "outlineColors": 12,
+        "smallSpecksPer100": 25.4,
+        "uniform2x2": 0.22,
+        "outlineInner": 0.9,
+        "lumLevels": 10,
+        "w": 76,
+        "h": 54
+      },
+      "review": {
+        "batch": "wave2a1",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The dark-green basilisk with the orange spike crest and yellow eye faces right and lunges low with its red maw open to the right in attack. In hit it rears up and back, and in dead it lies flat; hard banded shading on the cream belly."
+      }
+    },
+    {
+      "slug": "kraken",
+      "resourceId": "generated-enemy-kraken",
+      "sheetSha256": "1712d323a4767873b6fd742ce1b20bf9db61683cd90bd027c477b82f8bc578d1",
+      "portraitSha256": "632d5cf91163dd8217a8af97c18e2d9714d63fc8b020d3ca06735170520aa254",
+      "cell": 128,
+      "wolf": {
+        "colors": 14,
+        "outlineColors": 12,
+        "smallSpecksPer100": 28.8,
+        "uniform2x2": 0.16,
+        "outlineInner": 0.89,
+        "lumLevels": 13,
+        "w": 102,
+        "h": 83
+      },
+      "review": {
+        "batch": "wave3a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "Dark-red kraken with yellow eyes and a spiked mantle lashes one long suckered tentacle to the right in attack and cast_release, and draws back in hit. Dead slumps flat on the ground line; suckers and mantle plates are dithered by hand, not airbrushed."
+      }
+    },
+    {
+      "slug": "dokkaebi-club",
+      "resourceId": "generated-enemy-dokkaebi-club",
+      "sheetSha256": "c92f9a147a3362d4538f259fec81ca78ac8c1192ccfe9df00020031fe0766bec",
+      "portraitSha256": "7049242d5a220f4d965b0dd0801fd4c4de9392630dbe1384cef3c3e69fbbe220",
+      "cell": 96,
+      "wolf": {
+        "colors": 16,
+        "outlineColors": 12,
+        "smallSpecksPer100": 32.2,
+        "uniform2x2": 0.18,
+        "outlineInner": 0.92,
+        "lumLevels": 12,
+        "w": 58,
+        "h": 57
+      },
+      "review": {
+        "batch": "wave2b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The red dokkaebi has a single cream horn, purple wild hair and a yellow tiger-stripe loincloth, and the attack slams its spiked club into the ground on the right. In hit it rears back with its free arm flung out, and dead lies prone with the club to the left."
+      }
+    },
+    {
+      "slug": "gumiho",
+      "resourceId": "generated-enemy-gumiho",
+      "sheetSha256": "e3465e6d9fc13f0bfadef4024d34152b0264da561ee3a54aeb337f5d17bbe51c",
+      "portraitSha256": "38ab7fff1271cff44d9a9bf11857418cd23fa92e0ea419bde158bad60dcd2608",
+      "cell": 96,
+      "wolf": {
+        "colors": 16,
+        "outlineColors": 13,
+        "smallSpecksPer100": 26.6,
+        "uniform2x2": 0.19,
+        "outlineInner": 0.89,
+        "lumLevels": 12,
+        "w": 76,
+        "h": 64
+      },
+      "review": {
+        "batch": "wave3a",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "Charcoal fox with red ember-tipped tails, red ribbon and brass bell faces right with a clear rightward pounce in attack and a rear-up recoil in hit. Dead lies flat with tails splayed; hard-banded shading and an uneven dark outline are close to the wolves."
+      }
+    },
+    {
+      "slug": "jiangshi",
+      "resourceId": "generated-enemy-jiangshi",
+      "sheetSha256": "d989f44e67fa6e4eec7e29081725f88741a9ba720efe25f2491e663f879dd367",
+      "portraitSha256": "904211ba4c900c9d3bf6f7d5bfc196dcb763d3d3a219733b35025a869270c609",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 12,
+        "smallSpecksPer100": 31.5,
+        "uniform2x2": 0.15,
+        "outlineInner": 0.95,
+        "lumLevels": 12,
+        "w": 51,
+        "h": 67
+      },
+      "review": {
+        "batch": "wave2b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The chibi jiangshi wears a navy Qing robe with a gold chest panel, a red-tasselled hat and an orange talisman strip over its grey face, and its stiff arms stretch out to the right in attack with a forward stride. In hit it leans back, and dead lies face-down with the hat on the right."
+      }
+    },
+    {
+      "slug": "clockwork-soldier",
+      "resourceId": "generated-enemy-clockwork-soldier",
+      "sheetSha256": "d81b14e413e0d093bccbd51b7a6c3d5035c9f8bb477c3ab70b47ff40fe731c33",
+      "portraitSha256": "810c561a8ce88c00df962a75e36f94feecdcfa054ea74dd25869fe488b54f2a4",
+      "cell": 96,
+      "wolf": {
+        "colors": 15,
+        "outlineColors": 12,
+        "smallSpecksPer100": 26.4,
+        "uniform2x2": 0.18,
+        "outlineInner": 0.91,
+        "lumLevels": 14,
+        "w": 39,
+        "h": 67
+      },
+      "review": {
+        "batch": "wave2c",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The red-shako brass toy soldier has a gold windup key on its back and fires its rifle to the right in the attack cells, with an orange muzzle flash. Its hit cell leans back with the rifle raised, it lies flat in the dead cell, and the hard-banded brass and crimson shading comes close to the wolves."
+      }
+    },
+    {
+      "slug": "steam-golem",
+      "resourceId": "generated-enemy-steam-golem",
+      "sheetSha256": "91a9a22c331759f502c63ac893ae0e4c9a2e2ed3373cb9924697edc40f23c057",
+      "portraitSha256": "22a3330cc8ac51cd8846c70e175f4e997ae1eedf71461d55f1ccfab1ab47d078",
+      "cell": 128,
+      "wolf": {
+        "colors": 16,
+        "outlineColors": 12,
+        "smallSpecksPer100": 26.7,
+        "uniform2x2": 0.18,
+        "outlineInner": 0.87,
+        "lumLevels": 14,
+        "w": 83,
+        "h": 83
+      },
+      "review": {
+        "batch": "wave2b",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The copper boiler golem has a crosshair porthole eye on the right of its dome, twin smoking stacks and a glowing orange furnace grille, and its piston fist slams down on the right with a dust puff in attack. In hit it tilts back to the left, and dead is a flattened copper heap."
+      }
+    },
+    {
+      "slug": "security-bot",
+      "resourceId": "generated-enemy-security-bot",
+      "sheetSha256": "ac7966b11ea9d707e260e757e33c0c7adb16b6ab55c46becf962506d1e23e124",
+      "portraitSha256": "58ebc224ca40d30cb01afd167c5fbc1ac39c8b1e78581b5703c32e0f1ae0821f",
+      "cell": 128,
+      "wolf": {
+        "colors": 16,
+        "outlineColors": 13,
+        "smallSpecksPer100": 24.2,
+        "uniform2x2": 0.17,
+        "outlineInner": 0.89,
+        "lumLevels": 14,
+        "w": 90,
+        "h": 76
+      },
+      "review": {
+        "batch": "wave3d",
+        "reviewer": "claude-opus-5-5 (antigravity, thought_level=medium)",
+        "faces": "right",
+        "score": 4,
+        "v": "pass",
+        "failed": [],
+        "why": "The yellow-and-gunmetal robot faces right with its red visor bar and arm cannon, and the attack and cast_release cells show an orange muzzle flash firing right. In the hit cell the torso tilts back to the left, and the dead cell is a flat heap of armor plates. Shading bands and the dark outline are close to the wolves' level."
+      }
+    }
+  ]
+}

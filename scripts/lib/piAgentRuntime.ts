@@ -2129,6 +2129,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 미노출 툴 호출 구제 — 축소 노출(core+도메인) 아래서 모델이 find_tools 없이 곧바로 이름을
   // 쳐도, 레지스트리에 있고 실행 경계(readOnly·toolNames) 안이면 실제로 실행된다.
   // 경계 밖 이름은 undefined → 평범한 "tool not found" 결과가 모델의 자가수정을 돌린다.
+  const fallbackWrapped = new Map<string, PiToolShape>();
   const resolveFallbackTool = (name: string) => {
     // 완성 뒤 윤문 차례에는 윤문 도구 밖의 이름을 풀지 않는다(dialoguePolishHook.ts — 그 차례는 글만 고친다).
     if (polishBudget && !DIALOGUE_POLISH_TOOLS.includes(name)) return undefined;
@@ -2137,7 +2138,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       const lazy = options.v2.lazyTool?.(name);
       if (lazy) { ensureV2Tool(name); return tools.find((tool) => tool.name === name); }
       const v1 = shapeFor(name);
-      if (v1) { if (!exposed.has(name)) declare(v1); return v1; }
+      if (v1) {
+        // 할 일 감싸개로 한 번만 싼다 — call_tool 로 부른 옛 도구도 writeTools 에 실제 이름으로 남는다.
+        const shaped = fallbackWrapped.get(name) ?? options.v2.wrapFallback?.(v1) ?? v1;
+        fallbackWrapped.set(name, shaped);
+        if (!exposed.has(name)) declare(shaped);
+        return shaped;
+      }
       const text = options.v2.unknownToolText?.(name);
       return text ? { name, label: name, description: text, parameters: { type: "object", additionalProperties: true }, async execute() { throw new Error(text); } } as PiToolShape : undefined;
     }

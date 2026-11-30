@@ -429,7 +429,7 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     execute: async (id: string, rawParams: unknown, signal?: AbortSignal): Promise<PiToolExecResult> => {
       state.callNo += 1;
       const write = !isReadVerb(tool.name);
-      if (write && tool.name !== "load_tools") loop.writeCalls += 1;
+      if (write && tool.name !== "load_tools") { loop.writeCalls += 1; loop.writeTools.add(tool.name); }
       // todoId 는 감싸개 몫이다 — 동사에는 넘기지 않는다.
       const { params, todoId } = splitTodoId(rawParams);
       if (write && writeRequest && !store.initialized && !skipTodo) {
