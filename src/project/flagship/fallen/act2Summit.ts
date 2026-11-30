@@ -131,8 +131,8 @@ function summitData(project: Project, exec: Exec): void {
   };
   const BOSS_CC_IMMUNE: Rec = { state_sleep: "E", state_stop: "E", state_paralysis: "E", state_silence: "E", state_fs_pierced: "E" };
   const PART_CC_RESIST: Rec = { state_sleep: "E", state_stop: "D", state_paralysis: "D", state_silence: "D" };
-  // 몸통 — 큰 재 두건. 불은 안 듣고(삼킨다) 얼음·빛에 약하다. 「불 거두기」는 거두는 눈, 「재의 회수」는 태우는 눈이 살아 있어야 쓴다.
-  foe({ id: E_COLLECTOR, name: "재의 회수자", art: "generated-enemy-wraith-dark", level: 15, scale: 190, hideHp: true,
+  // 몸통 — 눈 없는 칠흑 두건과 대낫의 최종보스 전용 5×4 시트. 불은 안 듣고(삼킨다) 얼음·빛에 약하다. 「불 거두기」는 거두는 눈, 「재의 회수」는 태우는 눈이 살아 있어야 쓴다.
+  foe({ id: E_COLLECTOR, name: "재의 회수자", art: "generated-enemy-ash-collector", level: 15, scale: 190, hideHp: true,
     stats: { maxHp: 4600, maxMp: 200, attack: 124, defense: 60, mind: 108, agility: 50 },
     actions: [actRow("skill_attack", 4), actRow(SK_ASH_SCATTER, 5), { ...actRow(SK_GATHER_FIRE, 5), requiresPart: "grab" }, { ...actRow(SK_RECALL, 4), requiresPart: "furnace" }],
     rates: { fire: "E", ice: "A", holy: "A", dark: "D" }, stateRates: BOSS_CC_IMMUNE, exp: 1800, gold: 600,

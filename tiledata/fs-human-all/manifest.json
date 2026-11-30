@@ -143,5 +143,57 @@
    "wolfLevel": 4,
    "pass": true
   }
+ },
+ "valen": {
+  "resourceId": "generated-enemy-valen",
+  "name": "심문관 발렌",
+  "cell": 96,
+  "hover": 0,
+  "try": 2,
+  "gifSha": "364f79ac1d1b3e4e98bc09c5361922e7464715e7d3e0a144bf2b46d1f3356373",
+  "sheetSha": "c8dba39bcc1bca43bfc49dee9307725e6f549e39b5be4a9eee014fe896107b9b",
+  "pixelSha": "0bbb2301a05bfae464e14f3ab69aaacecb5fc1ec4d271c115a14ae1272bd0ea8",
+  "metrics": {
+   "colors": 16,
+   "outlineInner": 0.88,
+   "outlineColors": 15,
+   "smallSpecksPer100": 31.6,
+   "uniform2x2": 0.16,
+   "lumLevels": 15
+  },
+  "judge": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "effort": "medium",
+   "wolfLevel": 4,
+   "pass": true
+  }
+ },
+ "ash-collector": {
+  "resourceId": "generated-enemy-ash-collector",
+  "name": "재의 회수자",
+  "cell": 128,
+  "hover": 22,
+  "try": 9,
+  "gifSha": "7f2c13d666662e048784020a24cf29ac6f65b1e86183a6a855f306c1cff4e3a2",
+  "sheetSha": "310944ae1743d2d825cfd1d5e4514b9204dcab2bf1c354ca9f0df00c3d1a86a1",
+  "pixelSha": "c19c01c6099f09194140867a10a4d45bcdc3eb53901497716451a74fd6f2ee6b",
+  "metrics": {
+   "colors": 13,
+   "outlineInner": 0.91,
+   "outlineColors": 13,
+   "smallSpecksPer100": 32.0,
+   "uniform2x2": 0.19,
+   "lumLevels": 12
+  },
+  "judge": {
+   "model": [
+    "claude-opus-5-5"
+   ],
+   "effort": "medium",
+   "wolfLevel": 4,
+   "pass": true
+  }
  }
 }

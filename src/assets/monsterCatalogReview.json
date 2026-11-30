@@ -637,6 +637,18 @@
       "nativeSheet": "assets/generated/pixel-enemies/yeti-frost.png",
       "sha256": "1556186a4945bdf428ba11ce7cf65667745ab56aac4a0f1baba397fe42722bc4",
       "grid": "5x4"
+    },
+    "generated-enemy-valen": {
+      "url": "/assets/generated/pixel-enemy-portraits/valen.png",
+      "nativeSheet": "assets/generated/pixel-enemies/valen.png",
+      "sha256": "1b8ae33697cd35e8de87e164adf61f8eabadf3fab7887b46870f3b90b46becc4",
+      "grid": "5x4"
+    },
+    "generated-enemy-ash-collector": {
+      "url": "/assets/generated/pixel-enemy-portraits/ash-collector.png",
+      "nativeSheet": "assets/generated/pixel-enemies/ash-collector.png",
+      "sha256": "a06918776313e9833f1a6c0abd339cec623b04a4af3de817ee18d7e1be76b2b9",
+      "grid": "5x4"
     }
   },
   "nativeArtCommits": [

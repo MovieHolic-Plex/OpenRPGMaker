@@ -1,0 +1,149 @@
+{
+ "kind": "motion20",
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "facts": {
+  "size": [
+   480,
+   384
+  ],
+  "cell": 96,
+  "hover": 0,
+  "colours": 16,
+  "bottoms": [
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92
+  ],
+  "idleShiftPx": {
+   "01": 5,
+   "12": 6,
+   "02": 11
+  },
+  "idleXorPx": {
+   "01": 710,
+   "12": 609,
+   "02": 1073
+  },
+  "attackVsHitXor": 1496,
+  "deadHeight": [
+   23,
+   71
+  ],
+  "wolf": {
+   "colors": 16,
+   "outlineColors": 15,
+   "smallSpecksPer100": 31.6,
+   "uniform2x2": 0.16,
+   "outlineInner": 0.88,
+   "lumLevels": 15,
+   "w": 74,
+   "h": 72
+  }
+ },
+ "pixelSha": "0bbb2301a05bfae464e14f3ab69aaacecb5fc1ec4d271c115a14ae1272bd0ea8",
+ "convert": {
+  "th": 67,
+  "ncol": 16,
+  "key": "magenta",
+  "flip": true,
+  "scale": 4.463,
+  "idleBRebuilt": false,
+  "downscaler": "vendor/unfake (unfake-cli 1.4.0) downscale -m mode --no-elastic"
+ },
+ "tried": [
+  {
+   "th": 63,
+   "ncol": 16,
+   "ok": false,
+   "errors": [
+    "wolf range: uniform2x2 0.11 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 63,
+   "ncol": 14,
+   "ok": false,
+   "errors": [
+    "wolf range: uniform2x2 0.1 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 63,
+   "ncol": 13,
+   "ok": false,
+   "errors": [
+    "wolf range: colors 12 (wolves 13-18)",
+    "wolf range: uniform2x2 0.12 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 63,
+   "ncol": 17,
+   "ok": false,
+   "errors": [
+    "17 colours on the sheet (max 16)",
+    "wolf range: uniform2x2 0.12 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 59,
+   "ncol": 16,
+   "ok": false,
+   "errors": [
+    "wolf range: uniform2x2 0.1 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 59,
+   "ncol": 14,
+   "ok": false,
+   "errors": [
+    "wolf range: uniform2x2 0.11 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 59,
+   "ncol": 13,
+   "ok": false,
+   "errors": [
+    "wolf range: colors 12 (wolves 13-18)",
+    "wolf range: uniform2x2 0.13 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 59,
+   "ncol": 17,
+   "ok": false,
+   "errors": [
+    "17 colours on the sheet (max 16)",
+    "wolf range: outlineColors 16 (wolves 12-15)",
+    "wolf range: uniform2x2 0.11 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 67,
+   "ncol": 16,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}
