@@ -466,8 +466,9 @@ export function repairProjectReferences(project: Project): void {
   }
   // 존재하지 않는 속성을 가리키는 스킬 elementId는 로드 실패 대신 제거한다 — 타입 상성(9b) 검증
   // 추가로 기존 저장본(skill_leaf 등)이 열리지 않던 사고의 재발 방지.
+  const validElementIds = elementIds(project);
   for (const skill of project.database.skills) {
-    if (skill.elementId && !elementIdExists(project, skill.elementId)) {
+    if (skill.elementId && !validElementIds.has(skill.elementId)) {
       noteLoadRepair("removed", "skill-missing-element", "없는 속성을 가리키던 스킬 속성", skill.id);
       delete skill.elementId;
     }
@@ -678,10 +679,12 @@ function validateClassRecords(
 }
 
 function validateSkillRecords(project: Project, skillIds: ReadonlySet<string>, animationIds: ReadonlySet<string>, context: ReferenceContext, issues: string[]): void {
+  const validElementIds = elementIds(project);
+  const validStateIds = stateIds(project);
   for (const skill of project.database.skills) {
     if (skill.animationId && !animationIds.has(skill.animationId)) issues.push(`skill ${skill.id}: animationId does not exist.`);
-    if (skill.elementId && !elementIdExists(project, skill.elementId)) issues.push(`skill ${skill.id}: elementId does not exist.`);
-    for (const effect of skill.stateEffects ?? []) if (!stateIdExists(project, effect.stateId)) issues.push(`skill ${skill.id}: stateId does not exist.`);
+    if (skill.elementId && !validElementIds.has(skill.elementId)) issues.push(`skill ${skill.id}: elementId does not exist.`);
+    for (const effect of skill.stateEffects ?? []) if (!validStateIds.has(effect.stateId)) issues.push(`skill ${skill.id}: stateId does not exist.`);
     if (skill.effect.kind === "switch" && skill.effect.switchId && !context.switchIds.has(skill.effect.switchId)) issues.push(`skill ${skill.id}: switchId does not exist.`);
     capture(issues, () => validateSkillResources(skill, context.resourceIds));
   }
@@ -699,6 +702,8 @@ function validateItemRecords(
   switchIds: ReadonlySet<string>,
   issues: string[]
 ): void {
+  const validStateIds = stateIds(project);
+  const validElementIds = elementIds(project);
   for (const item of project.database.items) {
     if (item.skillId && !skillIds.has(item.skillId)) issues.push(`item ${item.id}: skillId does not exist.`);
     if (item.learnedSkillId && !skillIds.has(item.learnedSkillId)) issues.push(`item ${item.id}: learnedSkillId does not exist.`);
@@ -706,14 +711,14 @@ function validateItemRecords(
     if (item.animationId && !animationIds.has(item.animationId)) issues.push(`item ${item.id}: animationId does not exist.`);
     if (item.switchId && !switchIds.has(item.switchId)) issues.push(`item ${item.id}: switchId does not exist.`);
     capture(issues, () => validateItemResources(item, resourceIds));
-    for (const effect of item.stateEffects) if (!stateIdExists(project, effect.stateId)) issues.push(`item ${item.id}: stateId does not exist.`);
-    collectExistingIdIssues(`item ${item.id}: healState`, item.healStateIds, stateIds(project), issues);
+    for (const effect of item.stateEffects) if (!validStateIds.has(effect.stateId)) issues.push(`item ${item.id}: stateId does not exist.`);
+    collectExistingIdIssues(`item ${item.id}: healState`, item.healStateIds, validStateIds, issues);
     collectExistingIdIssues(`item ${item.id}: usableActor`, item.usableActorIds, actorIds, issues);
     collectExistingIdIssues(`item ${item.id}: usableClass`, item.usableClassIds, classIds, issues);
     collectExistingIdIssues(`item ${item.id}: equipment class`, item.equipmentProfile.equippableClassIds, classIds, issues);
     collectExistingIdIssues(`item ${item.id}: equipment actor`, item.equipmentProfile.equippableActorIds, actorIds, issues);
-    collectExistingIdIssues(`item ${item.id}: equipment state`, [...item.equipmentProfile.stateInflictIds, ...item.equipmentProfile.stateDefenseIds], stateIds(project), issues);
-    collectExistingIdIssues(`item ${item.id}: equipment element`, [...item.equipmentProfile.attackElementIds, ...item.equipmentProfile.elementalDefenseIds], elementIds(project), issues);
+    collectExistingIdIssues(`item ${item.id}: equipment state`, [...item.equipmentProfile.stateInflictIds, ...item.equipmentProfile.stateDefenseIds], validStateIds, issues);
+    collectExistingIdIssues(`item ${item.id}: equipment element`, [...item.equipmentProfile.attackElementIds, ...item.equipmentProfile.elementalDefenseIds], validElementIds, issues);
   }
 }
 
@@ -725,6 +730,8 @@ function validateEquipmentRecords(
   resourceIds: ReadonlySet<string>,
   issues: string[]
 ): void {
+  const validStateIds = stateIds(project);
+  const validElementIds = elementIds(project);
   for (const equipment of project.database.equipment) {
     if (!hasEquipmentSlot(project, equipment.slot)) issues.push(`equipment ${equipment.id}: slot does not exist: ${equipment.slot}`);
     if (equipment.skillId && !skillIds.has(equipment.skillId)) issues.push(`equipment ${equipment.id}: skillId does not exist.`);
@@ -732,8 +739,8 @@ function validateEquipmentRecords(
     capture(issues, () => validateEquipmentResources(equipment, resourceIds));
     collectExistingIdIssues(`equipment ${equipment.id}: actor`, equipment.equippableActorIds, actorIds, issues);
     collectExistingIdIssues(`equipment ${equipment.id}: class`, equipment.equippableClassIds, classIds, issues);
-    collectExistingIdIssues(`equipment ${equipment.id}: state`, [...equipment.stateInflictIds, ...equipment.stateDefenseIds], stateIds(project), issues);
-    collectExistingIdIssues(`equipment ${equipment.id}: element`, [...equipment.attackElementIds, ...equipment.elementalDefenseIds], elementIds(project), issues);
+    collectExistingIdIssues(`equipment ${equipment.id}: state`, [...equipment.stateInflictIds, ...equipment.stateDefenseIds], validStateIds, issues);
+    collectExistingIdIssues(`equipment ${equipment.id}: element`, [...equipment.attackElementIds, ...equipment.elementalDefenseIds], validElementIds, issues);
   }
 }
 
@@ -1539,10 +1546,6 @@ function validateActorEquipment(
   }
 }
 
-function stateIdExists(project: Project, stateId: string): boolean {
-  return stateId === "state_death" || project.database.states.some((state) => state.id === stateId);
-}
-
 function collectExistingIdIssues(label: string, ids: readonly string[], knownIds: ReadonlySet<string>, issues: string[]): void {
   for (const id of ids) if (!knownIds.has(id)) issues.push(`${label} does not exist: ${id}`);
 }
@@ -1564,10 +1567,6 @@ function elementIds(project: Project): ReadonlySet<string> {
     ...(project.database.elements ?? []).map((element) => element.id),
     ...(project.system.typeChart?.types ?? []),
   ]);
-}
-
-function elementIdExists(project: Project, elementId: string): boolean {
-  return elementIds(project).has(elementId);
 }
 
 // elementRates 키 공간은 database.elements[].id 만이다 — 에디터가 database.elements 순회로

@@ -1032,7 +1032,7 @@ class ProjectStore {
     if (options.adoptWorkingEvents?.length && hasChangedWorkingEventDraft(this.current, options.adoptWorkingEvents)) return this.current;
     assertCanonicalReplacement(project, this.writeAuthority);
     ensureSwitchVariableSlots(project);
-    const legacyMutated = removeLegacySpriteReferences(project);
+    const legacyMutated = removeLegacySpriteReferences(project, this.currentValue ?? undefined);
     if (options.preserveEventDrafts === false || options.change?.projectSwitch === true) {
       this.contentLineage += 1;
       this.lastPersistenceReceipt = null;

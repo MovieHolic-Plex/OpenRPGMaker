@@ -396,11 +396,16 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   const skipValidatedTilesetIds = new Set<string>();
   const baselineTilesets = unchangedBaseline?.tilesets as Record<string, unknown> | undefined;
   let reusedBattleAnimations: unknown[] | null = null;
+  let reusedResourceProfiles: unknown[] | null = null;
   const parts: string[] = [];
   for (const key of Object.keys(view)) {
     const value = view[key];
     let piece: string | undefined;
-    if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
+    if (key === "resourceProfiles" && Array.isArray(value) && unchangedBaseline && value === (unchangedBaseline.resourceProfiles as unknown) && value.length > 0) {
+      // resourceProfiles is read-only during deserialize/validateResourceProfiles/collectResourceIds.
+      reusedResourceProfiles = value;
+      piece = "[]";
+    } else if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
       const animations = value.battleAnimations;
       const baselineAnimations = (unchangedBaseline.database as unknown as Record<string, unknown> | undefined)?.battleAnimations;
       if (Array.isArray(animations) && animations === baselineAnimations && animations.length > 0) {
@@ -469,6 +474,9 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   }
   const raw = `{${parts.join(",")}}`;
   const parsed = JSON.parse(raw) as Record<string, unknown>;
+  if (reusedResourceProfiles) {
+    parsed.resourceProfiles = reusedResourceProfiles;
+  }
   if (reusedBattleAnimations && isPlainRecord(parsed.database)) {
     (parsed.database as Record<string, unknown>).battleAnimations = reusedBattleAnimations;
   }

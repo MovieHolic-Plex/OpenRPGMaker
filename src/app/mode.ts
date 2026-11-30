@@ -724,7 +724,10 @@ export function currentProject(): Project {
 export function syncBattleModelAttribute(project: Project): void {
   if (typeof document === "undefined") return;
   const value = project.system.battleModel ?? "rm2k3";
-  document.body.setAttribute("data-battle-model", value);
+  // Skip redundant body attribute writes — setAttribute on <body> triggers a full-document style invalidation.
+  if (document.body.getAttribute("data-battle-model") !== value) {
+    document.body.setAttribute("data-battle-model", value);
+  }
 }
 
 // 모드 전환 토글.

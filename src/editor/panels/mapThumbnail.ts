@@ -6,10 +6,12 @@
 // 로 두면 재렌더마다 이미지 디코드를 기다려야 해서 행이 한 번 비어 보인다.
 import { drawMapTileLayers, loadTilesetImage } from "@/editor/mapTileDraw";
 import { drawMapTileLayer } from "@/editor/mapTileDrawCore";
+import { isMapGestureActive, waitForMapGestureIdle } from "@/editor/mapGestureState";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { store } from "@/project/store";
 import type { GameMap, MapId, Project, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
-import { yieldToTask } from "@/util/yieldToTask";
+import { yieldToIdleSlice, yieldToTask } from "@/util/yieldToTask";
 
 export const MAP_THUMB_WIDTH = 40;
 export const MAP_THUMB_HEIGHT = 30;
@@ -48,8 +50,10 @@ const STAGE_MAX_EDGE = 512;
 const CACHE_PIXEL_BUDGET = 4_000_000;
 /** Shared intermediate stage cache (content-only, independent of target thumbnail size). */
 const STAGE_CACHE_MAX = 16;
-/** Row chunk size for yielding on large maps so thumbnail rasterization never blocks input frames. */
-const STAGE_ROW_CHUNK = 16;
+/** Max rows per slice check so large-map thumbnail rasterization never produces Long Tasks. */
+const STAGE_ROW_CHUNK = 8;
+/** Max main-thread budget per slice (ms) before yielding to user input / browser frames. */
+const STAGE_SLICE_BUDGET_MS = 4;
 
 const renderedCache = new Map<string, HTMLCanvasElement>();
 const stageCache = new Map<string, HTMLCanvasElement>();
@@ -59,10 +63,32 @@ const stickyInFlightStages = new Set<string>();
 const mapContentHashes = new WeakMap<GameMap, number>();
 const pendingTestIdsByKey = new Map<string, Set<string>>();
 const pendingTimersByKey = new Map<string, number>();
+const pendingStartsByKey = new Map<string, () => void>();
 const pendingKeyByTestId = new Map<string, string>();
 const UPDATE_COALESCE_MS = 220;
+/** Longer trailing coalesce while AI background runs are actively emitting checkpoints. */
+const AI_UPDATE_COALESCE_MS = 900;
+let aiIdleFlushArmed = false;
 let active = 0;
 const waiting: (() => void)[] = [];
+
+function armAiIdleThumbnailFlush(): void {
+  if (aiIdleFlushArmed) return;
+  aiIdleFlushArmed = true;
+  onAiBackgroundActivityIdle(() => {
+    aiIdleFlushArmed = false;
+    if (pendingStartsByKey.size === 0) return;
+    for (const [key, start] of [...pendingStartsByKey]) {
+      const timer = pendingTimersByKey.get(key);
+      if (timer !== undefined && typeof window !== "undefined") {
+        window.clearTimeout(timer);
+        pendingTimersByKey.delete(key);
+      }
+      pendingStartsByKey.delete(key);
+      start();
+    }
+  });
+}
 
 export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = {}): HTMLElement {
   const width = Math.max(1, Math.round(options.width ?? MAP_THUMB_WIDTH));
@@ -113,12 +139,19 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
     // (paint drags, back-to-back checkpoints) instead of rasterizing thousands of tiles per event.
     const start = (): void => {
       pendingTimersByKey.delete(key);
+      pendingStartsByKey.delete(key);
       void paintFromMap(project, map, key, width, height);
     };
     if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
-      const delay = renderedMapIds.has(mapId) && map.width * map.height > 1024 ? UPDATE_COALESCE_MS : 0;
+      const largeRendered = renderedMapIds.has(mapId) && map.width * map.height > 1024;
+      const aiActive = largeRendered && isAiBackgroundActivityActive();
+      const delay = aiActive ? AI_UPDATE_COALESCE_MS : largeRendered ? UPDATE_COALESCE_MS : 0;
       const timer = window.setTimeout(start, delay);
       pendingTimersByKey.set(key, timer);
+      if (aiActive) {
+        pendingStartsByKey.set(key, start);
+        armAiIdleThumbnailFlush();
+      }
     } else {
       start();
     }
@@ -203,6 +236,7 @@ function releasePendingTestId(testId: string, nextKey?: string): void {
       window.clearTimeout(priorTimer);
       pendingTimersByKey.delete(priorKey);
     }
+    pendingStartsByKey.delete(priorKey);
   }
 }
 
@@ -214,6 +248,7 @@ function clearPendingKey(key: string): void {
     }
   }
   pendingTestIdsByKey.delete(key);
+  pendingStartsByKey.delete(key);
   const timer = pendingTimersByKey.get(key);
   if (timer !== undefined && typeof window !== "undefined") {
     window.clearTimeout(timer);
@@ -328,8 +363,14 @@ export function renderSharedMapStage(
     if (!shouldSlice) {
       drawMapTileLayers(fullContext, image, map, tileset, stageScale);
     } else {
+      const now = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
+      let sliceStart = now();
       for (const layer of ["lower", "upper"] as const) {
         for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
+          if (isMapGestureActive()) {
+            await waitForMapGestureIdle(undefined, 900);
+            sliceStart = now();
+          }
           // Abort superseded thumbnail snapshots mid-render unless a snapshot caller (e.g. inline minimap) still needs this stage.
           if (isStageSuperseded()) {
             if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
@@ -337,7 +378,11 @@ export function renderSharedMapStage(
           }
           const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
           drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
-          if (end < map.height || layer === "lower") await yieldToTask();
+          if ((end < map.height || layer === "lower") && now() - sliceStart >= STAGE_SLICE_BUDGET_MS) {
+            if (isAiBackgroundActivityActive()) await yieldToIdleSlice();
+            else await yieldToTask();
+            sliceStart = now();
+          }
         }
       }
     }

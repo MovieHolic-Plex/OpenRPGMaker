@@ -52,13 +52,16 @@ export function setRestoreButtonState(
   label: string,
   pendingCount: number,
 ): void {
-  button.dataset.aiState = state;
+  if (button.dataset.aiState !== state) button.dataset.aiState = state;
   const stateNode = button.querySelector<HTMLElement>(".ai-collapsed-restore-state");
-  if (stateNode) stateNode.textContent = state === "idle" ? "" : label;
+  const nextStateText = state === "idle" ? "" : label;
+  if (stateNode && stateNode.textContent !== nextStateText) stateNode.textContent = nextStateText;
   const countNode = button.querySelector<HTMLElement>(".ai-collapsed-restore-count");
   if (countNode) {
-    countNode.hidden = pendingCount <= 0;
-    countNode.textContent = pendingCount > 0 ? String(pendingCount) : "";
+    const nextHidden = pendingCount <= 0;
+    if (countNode.hidden !== nextHidden) countNode.hidden = nextHidden;
+    const nextCountText = pendingCount > 0 ? String(pendingCount) : "";
+    if (countNode.textContent !== nextCountText) countNode.textContent = nextCountText;
   }
 }
 

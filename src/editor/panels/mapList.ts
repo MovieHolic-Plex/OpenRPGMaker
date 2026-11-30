@@ -160,6 +160,7 @@ function mapThreadBadgeElements(
 // Navigation notifies editor-state subscribers synchronously. Track the actual
 // container render so subscribed panes and standalone switchers both refresh once.
 const mapListRenderVersions = new WeakMap<HTMLElement, number>();
+const mapListLastScrolledActiveId = new WeakMap<HTMLElement, string>();
 
 /** 방향 C: 「맵」 머리의 검색 단추가 왼쪽 열 검색칸을 여닫는다(aiSidebarWorkspace 가 듣는다). */
 export const LEFT_MAP_SEARCH_TOGGLE_EVENT = "oprn:left-map-search-toggle";
@@ -334,12 +335,17 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
   container.append(section);
   renderedMapFilterQuery = mapFilterQuery;
   mapListRenderVersions.set(container, (mapListRenderVersions.get(container) ?? 0) + 1);
-  if (typeof globalThis.requestAnimationFrame === "function") {
-    globalThis.requestAnimationFrame(() => {
-      if (!tree.isConnected || tree.scrollHeight <= tree.clientHeight) return;
-      const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
-      if (row) scrollWithinScroller(row, tree, "nearest");
-    });
+  // Only measure scrollHeight / scroll active row into view when the active map actually changed;
+  // tile/checkpoint refreshes of the same map don't need a forced layout pass.
+  if (mapListLastScrolledActiveId.get(container) !== activeId) {
+    mapListLastScrolledActiveId.set(container, activeId);
+    if (typeof globalThis.requestAnimationFrame === "function") {
+      globalThis.requestAnimationFrame(() => {
+        if (!tree.isConnected || tree.scrollHeight <= tree.clientHeight) return;
+        const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
+        if (row) scrollWithinScroller(row, tree, "nearest");
+      });
+    }
   }
 }
 

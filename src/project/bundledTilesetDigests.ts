@@ -41,5 +41,27 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
   }
 }
 
+/** 프로젝트의 번들 타일셋 항목에 구운 요약을 시간 조각(12ms)으로 양보하며 심는다. 이미 신뢰된 항목·지연 항목은 건너뛴다. */
+export async function seedBundledTilesetDigestsSliced(
+  tilesets: Readonly<Record<string, unknown>> | undefined,
+  yieldNow: () => Promise<void>,
+): Promise<void> {
+  if (!tilesets) return;
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  let sliceStart = now();
+  for (const id of Object.keys(tilesets)) {
+    if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
+    const entry = tilesets[id];
+    if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
+    if (isTrustedSharedEntry(entry) || checked.has(entry) || !baked[id]) continue;
+    seedBundledTilesetDigests({ tilesets: { [id]: entry } as Project["tilesets"] });
+    if (now() - sliceStart >= 12) {
+      await yieldNow();
+      sliceStart = now();
+    }
+  }
+}
+
 /** 시험·굽기용: 구운 표. */
 export const bakedBundledTilesetDigests = baked;

@@ -67,6 +67,7 @@ import { composePiTask } from "@/ai/piAgent/executionRoute";
 import { isAssistantV2Enabled } from "@/ai/v2/shared/switch";
 import { buildPiRunRequest, buildUltrabrainPlanRequest, needsUltrabrainPlanTurn, prefersCallerThinking, withUltrabrainPlan } from "@/ai/piAgent/plainTurn";
 import { primeSharedEntryDigests } from "@/project/persistence/core/contentDigest";
+import { seedBundledTilesetDigestsSliced } from "@/project/bundledTilesetDigests";
 import { yieldToTask } from "@/util/yieldToTask";
 import { applyProposedProject, captureApplyAuthority } from "@/editor/tools/applyChangesetToStore";
 import { mapLossConfirmRequest } from "@/ai/mapDestructionConfirm";
@@ -446,6 +447,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 미리 하는 사이 항목이 늘었으면(큰 업로드 등) 새 문서로 한 번 더 — 믿은 항목은 그대로 지나 싸다. 몇 번이면 충분하다.
   for (let round = 0; round < 3; round += 1) {
     const primed = store.getCurrent();
+    // 구운 번들 요약을 먼저 심어 미수정 번들 타일셋 49개의 노드 62만 개 NodeMemo(~260MB) 할당과 장시간 GC 를 피한다.
+    await seedBundledTilesetDigestsSliced(primed.tilesets as unknown as Readonly<Record<string, unknown>>, yieldToTask);
     await primeSharedEntryDigests(primed, yieldToTask);
     if (store.getCurrent() === primed) break;
   }

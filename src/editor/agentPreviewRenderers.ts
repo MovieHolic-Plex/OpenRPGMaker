@@ -167,7 +167,9 @@ export class AgentGhostPreviewRenderer {
     readonly hostOffsetX: number;
     readonly hostOffsetY: number;
   } | null = null;
-  private cachedChipSize: { readonly key: string; readonly width: number; readonly height: number } | null = null;
+  private cachedChipSize: { readonly width: number; readonly height: number } | null = null;
+  private chipObserver: ResizeObserver | null = null;
+  private observedChip: HTMLElement | null = null;
   private geomObserver: ResizeObserver | null = null;
   private geomObservedCanvas: HTMLCanvasElement | null = null;
   private geomObservedHost: HTMLElement | null = null;
@@ -178,8 +180,12 @@ export class AgentGhostPreviewRenderer {
     this.geomObserver = null;
     this.geomObservedCanvas = null;
     this.geomObservedHost = null;
+    this.chipObserver?.disconnect();
+    this.chipObserver = null;
+    this.observedChip = null;
     if (typeof window !== "undefined") window.removeEventListener("resize", this.onWindowResize);
     this.cachedCanvasGeom = null;
+    this.cachedChipSize = null;
     this.geomTeardownBound = false;
   };
   private tileLayerKey = "";
@@ -688,7 +694,7 @@ export class AgentGhostPreviewRenderer {
     const contentKey = `${info.text}|${info.spinner}`;
     if (contentKey !== this.phaseChipContentKey) {
       this.phaseChipContentKey = contentKey;
-      this.cachedChipSize = null;
+      if (typeof ResizeObserver !== "function") this.cachedChipSize = null;
     }
     const view = this.scene.cameras.main.worldView;
     const region = this.previewBoundingRegion(previews);
@@ -755,17 +761,40 @@ export class AgentGhostPreviewRenderer {
     if (!chip || !canvas) return;
     const host = canvas.parentElement;
     const geom = this.measureCanvasGeom(canvas, host);
+    if (typeof ResizeObserver === "function" && (!this.chipObserver || this.observedChip !== chip)) {
+      this.chipObserver?.disconnect();
+      this.observedChip = chip;
+      this.chipObserver = new ResizeObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        const box = entry.borderBoxSize?.[0];
+        const width = Math.max(1, box ? box.inlineSize : entry.contentRect.width);
+        const height = Math.max(1, box ? box.blockSize : entry.contentRect.height);
+        const prev = this.cachedChipSize;
+        this.cachedChipSize = { width, height };
+        if (prev && (Math.abs(prev.width - width) >= 2 || Math.abs(prev.height - height) >= 2) && this.phaseChip) {
+          this.phaseChipKey = "";
+          this.schedulePositionPhaseChip(this.pendingPhaseChipPreviews);
+        }
+      });
+      this.chipObserver.observe(chip);
+    }
     let chipWidth: number;
     let chipHeight: number;
-    if (this.cachedChipSize && this.cachedChipSize.key === this.phaseChipContentKey) {
+    if (this.cachedChipSize) {
       chipWidth = this.cachedChipSize.width;
       chipHeight = this.cachedChipSize.height;
+    } else if (typeof ResizeObserver === "function") {
+      // Avoid a synchronous forced layout right after updating chip text; ResizeObserver
+      // delivers exact dimensions on the very next browser layout pass.
+      chipWidth = 180;
+      chipHeight = 32;
     } else {
       const chipRect = chip.getBoundingClientRect();
       chipWidth = Math.max(1, chipRect.width || chip.offsetWidth);
       chipHeight = Math.max(1, chipRect.height || chip.offsetHeight);
-      if (chipRect.width > 0 && chipRect.height > 0 && this.phaseChipContentKey) {
-        this.cachedChipSize = { key: this.phaseChipContentKey, width: chipWidth, height: chipHeight };
+      if (chipRect.width > 0 && chipRect.height > 0) {
+        this.cachedChipSize = { width: chipWidth, height: chipHeight };
       }
     }
     const placement = placeAiActivityChip({
@@ -810,6 +839,9 @@ export class AgentGhostPreviewRenderer {
     this.pendingPhaseChipPreviews = [];
     // Keep `cachedCanvasGeom` + `geomObserver` alive across ghost clear/recreate cycles on the
     // same canvas/host so consecutive AI tool calls do not force a `getBoundingClientRect` layout.
+    this.chipObserver?.disconnect();
+    this.chipObserver = null;
+    this.observedChip = null;
     this.cachedChipSize = null;
     this.phaseChipContentKey = "";
     this.phaseChip?.remove();

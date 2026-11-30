@@ -3,7 +3,7 @@ import { eventDraftHasUserChanges, eventWithoutDraft, rebaseOpenEditDraft } from
 import type { GameEvent, MapId, Project } from "@/project/types";
 import { projectRepository } from "@/project/persistence/repository";
 import { shareContentDigests } from "@/project/persistence/core/contentDigest";
-import { shareUploadedAssets, withoutSharedDictionaries } from "@/project/projectClone";
+import { isStoreOwnedEntry, shareUploadedAssets, withoutSharedDictionaries } from "@/project/projectClone";
 import { copyTilesetDictionaryPreservingLazy } from "@/project/defaults/lazyDefaultTilesets";
 import { randomUuid } from "@/util/id";
 
@@ -18,7 +18,13 @@ import { randomUuid } from "@/util/id";
  */
 function cloneKeepingDigests(project: Project): Project {
   // 키 순서를 지키려고 빈 사전을 같은 자리에 두고 복제한 뒤 갈아 끼운다(직렬화 바이트가 같아야 한다).
-  const next = structuredClone(withoutSharedDictionaries(project)) as Project;
+  const shell = withoutSharedDictionaries(project);
+  const shareBattleAnimations = Array.isArray(project.database?.battleAnimations) && isStoreOwnedEntry(project.database.battleAnimations);
+  const cloneInput = shareBattleAnimations
+    ? { ...shell, database: { ...project.database, battleAnimations: [] } }
+    : shell;
+  const next = structuredClone(cloneInput) as Project;
+  if (shareBattleAnimations) next.database.battleAnimations = project.database.battleAnimations;
   next.tilesets = copyTilesetDictionaryPreservingLazy(project.tilesets);
   shareUploadedAssets(project, next);
   shareContentDigests(project, next);
