@@ -268,7 +268,8 @@ function rebuildTopbar(topbar: HTMLElement): void {
   trailing.append(
     toolButton({ testId: "toolbar-database", icon: "database", label: headerLabel("databaseShort"), title: headerLabel("database"), onClick: () => openDatabaseModalLazy() }),
     hiddenTopbarControl(toolButton({ testId: "toolbar-resource-manager", icon: "image", label: headerLabel("resources"), title: headerLabel("resourceLibrary"), onClick: () => openResourceModal() })),
-    toolButton({ testId: "topbar-assistant", icon: TOPBAR_ICONS.sparkle, label: "조수", title: "조수 열기", onClick: () => openAssistantDock() }),
+    // 방향 C(2026-11-30): 조수 입구는 아래 한 줄 바의 ✦ 다 — 톱바 「조수」 는 DOM 에만 남는다.
+    hiddenTopbarControl(toolButton({ testId: "topbar-assistant", icon: TOPBAR_ICONS.sparkle, label: "조수", title: "조수 열기", onClick: () => openAssistantDock() })),
     ...(mode === "edit" ? [renderHostConnectionIndicator()] : []),
   );
   if (mode === "edit") trailing.append(renderTestPlayButton());
