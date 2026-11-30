@@ -54,7 +54,37 @@ function rampForLegacy(map: GameMap, cells: readonly number[], reached: Uint8Arr
   return null;
 }
 
-function stairForFlat(map: GameMap, tileset: TilesetDef, box: Box, reached: Uint8Array): { x: number; y: number } | null {
+function planConnectsReachedToRegion(
+  map: GameMap,
+  planCells: readonly { x: number; y: number }[],
+  reached: Uint8Array,
+  regionCells: ReadonlySet<number>,
+): boolean {
+  let touchesReached = false;
+  let touchesRegion = false;
+  for (const c of planCells) {
+    const ci = c.y * map.width + c.x;
+    if (regionCells.has(ci)) touchesRegion = true;
+    for (const [dx, dy] of N4) {
+      const nx = c.x + dx;
+      const ny = c.y + dy;
+      if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) continue;
+      const ni = ny * map.width + nx;
+      if (reached[ni] === 1) touchesReached = true;
+      if (regionCells.has(ni)) touchesRegion = true;
+    }
+    if (touchesReached && touchesRegion) return true;
+  }
+  return touchesReached && touchesRegion;
+}
+
+function stairForFlat(
+  map: GameMap,
+  tileset: TilesetDef,
+  box: Box,
+  regionCells: ReadonlySet<number>,
+  reached: Uint8Array,
+): { x: number; y: number } | null {
   const [x0, y0, x1, y1] = box;
   const midX = Math.floor((x0 + x1) / 2);
   // 1. 남쪽 절벽 중앙 우선(고원 남쪽 끝 y1 아래 1~2줄이 2단 흙절벽, y1+3 이 아래 땅)
@@ -69,18 +99,28 @@ function stairForFlat(map: GameMap, tileset: TilesetDef, box: Box, reached: Uint
       if (y < 0 || y >= map.height) continue;
       const plan = planFlatStairOnDraft(map, tileset, { x, y }, 2);
       if (!plan.ok || !plan.cells.length) continue;
+      if (!planConnectsReachedToRegion(map, plan.cells, reached, regionCells)) continue;
       const bottomY = Math.max(...plan.cells.map((c) => c.y));
-      const touchesReached = plan.cells.some((c) => {
-        const below = bottomY + 1;
-        return below < map.height && reached[below * map.width + c.x] === 1;
-      });
-      if (touchesReached) return { x: plan.cells[0]!.x, y: bottomY };
+      return { x: plan.cells[0]!.x, y: bottomY };
     }
   }
-  // 2. 남쪽이 막혀 있으면 북·동·서 테두리 탐색
-  for (let x = x0; x <= x1; x += 1) {
-    const plan = planFlatStairOnDraft(map, tileset, { x, y: Math.max(0, y0 - 1) }, 2);
-    if (plan.ok && plan.cells.length) return plan.cells[0]!;
+  // 2. 남쪽이 막혀 있으면 북·서·동 테두리 탐색(실제로 reached 와 해당 regionCells 를 잇는 자리만 채택)
+  const rimProbes: { x: number; y: number }[] = [];
+  if (y0 > 0) {
+    for (let x = x0; x <= x1; x += 1) rimProbes.push({ x, y: y0 - 1 });
+  }
+  if (x0 > 0) {
+    for (let y = y0; y <= y1; y += 1) rimProbes.push({ x: x0 - 1, y });
+  }
+  if (x1 + 1 < map.width) {
+    for (let y = y0; y <= y1; y += 1) rimProbes.push({ x: x1 + 1, y });
+  }
+  for (const probe of rimProbes) {
+    const plan = planFlatStairOnDraft(map, tileset, probe, 2);
+    if (!plan.ok || !plan.cells.length) continue;
+    if (planConnectsReachedToRegion(map, plan.cells, reached, regionCells)) {
+      return plan.cells[0]!;
+    }
   }
   return null;
 }
@@ -128,7 +168,7 @@ export function reliefAccess(project: Project, map: GameMap): ReliefAccessReport
   for (const entry of found.slice(0, 5)) {
     entry.region.ramp = isLegacy
       ? rampForLegacy(map, entry.cells, reached)
-      : (tileset ? stairForFlat(map, tileset, entry.region.rect, reached) : null);
+      : (tileset ? stairForFlat(map, tileset, entry.region.rect, new Set(entry.cells), reached) : null);
   }
   const regions = found.map((entry) => entry.region);
   const top = regions.slice(0, 5);

@@ -7,6 +7,7 @@ import { planTerrainFeature, terrainFeatureCell } from "@/editor/terrainFeatures
 import { planReliefRamp } from "@/editor/reliefRampPlan";
 import { planQuickHouse, planQuickHouseDrag, quickHouseCatalog, quickHouseStyles, quickHouseStyleName, quickHouseKit, type QuickHouseOptions } from "@/editor/quickHouse";
 import { compactMapLayers, setLayerTileAt, setShadowAt } from "@/project/mapLayers";
+import { reliefIsFlat } from "@/project/relief/edit";
 import { inspectTerrainRoute, type TerrainRoutePoint } from "@/project/terrainRoute";
 import { terrainHeight } from "@/project/terrainGameplay";
 import { hasRelief, reliefSlopes } from "@/project/relief/walk";
@@ -16,6 +17,7 @@ import { structurePlacementsOf } from "@/project/structurePlacements";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { genId } from "@/util/id";
 import { requireMap } from "./mapHelpers";
+import { commitWorkedMap, validateBakedStructures } from "./reliefTools";
 import { ToolError, type JsonSchema, type ToolDefinition } from "./types";
 
 const point: JsonSchema = { type: "object", properties: { x: { type: "integer", minimum: 0 }, y: { type: "integer", minimum: 0 } }, required: ["x", "y"], additionalProperties: false };
@@ -45,9 +47,20 @@ function effectiveCellLevel(map: GameMap, _tileset: TilesetDef, x: number, y: nu
 function sameFeatureCell(a: TerrainStampCell, b: TerrainStampCell): boolean {
   return a.layers.every((t, n) => t === b.layers[n]) && a.shadow === b.shadow && a.level === b.level && a.ramp === b.ramp && a.depth === b.depth;
 }
-function restoreFlatFeatureCell(map: GameMap, i: number, c: TerrainStampCell): void {
+function restoreFeatureCell(map: GameMap, i: number, c: TerrainStampCell): void {
   c.layers.forEach((t, n) => setLayerTileAt(map, (n + 1) as 1 | 2 | 3 | 4, i, t));
   setShadowAt(map, i, c.shadow);
+  if (c.level > 0 || c.ramp > 0 || map.relief) {
+    const total = map.width * map.height;
+    const relief = map.relief ?? { width: map.width, height: map.height, levels: new Array<number>(total).fill(0) };
+    map.relief = relief;
+    relief.levels[i] = c.level;
+    if (c.ramp > 0 || relief.ramps) {
+      relief.ramps ??= new Array<number>(total).fill(0);
+      relief.ramps[i] = c.ramp;
+    }
+    if (reliefIsFlat(relief)) delete map.relief;
+  }
   if (c.depth > 0 || map.terrainDesign?.waterDepth) {
     map.terrainDesign ??= {};
     map.terrainDesign.waterDepth ??= new Array<number>(map.width * map.height).fill(0);
@@ -83,6 +96,26 @@ function houseApproachCells(map: GameMap, tileset: TilesetDef): Set<number> {
   }
   return cells;
 }
+function validateFeatureOptions(options: TerrainDesignOptions, mapId: string): void {
+  if (!Number.isFinite(options.width) || options.width < 1 || options.width > 15) {
+    throw new ToolError("width 는 1~15 사이 정수여야 합니다", { code: "invalid-args", mapId });
+  }
+  if (!Number.isFinite(options.shallowWidth) || options.shallowWidth < 0 || options.shallowWidth > 8) {
+    throw new ToolError("shallowWidth 는 0~8 사이 정수여야 합니다", { code: "invalid-args", mapId });
+  }
+  if (!Number.isFinite(options.density) || options.density < 1 || options.density > 100) {
+    throw new ToolError("density 는 1~100 사이 정수여야 합니다", { code: "invalid-args", mapId });
+  }
+  if (!Number.isFinite(options.maxDepth) || options.maxDepth < 1 || options.maxDepth > 14) {
+    throw new ToolError("maxDepth 는 1~14 사이 정수여야 합니다", { code: "invalid-args", mapId });
+  }
+  if (!Number.isFinite(options.waterLevel) || options.waterLevel < 0 || options.waterLevel > 14) {
+    throw new ToolError("waterLevel 은 0~14 사이 정수여야 합니다", { code: "invalid-args", mapId });
+  }
+  if (!Number.isFinite(options.delta) || Math.abs(options.delta) > 14) {
+    throw new ToolError("delta 는 -14~14 사이 정수여야 합니다", { code: "invalid-args", mapId });
+  }
+}
 function commitFlatFeature(
   map: GameMap,
   base: GameMap,
@@ -103,7 +136,10 @@ function commitFlatFeature(
     features: [...(map.terrainDesign?.features ?? []).filter(f => f.id !== old?.id), feature],
   };
   const norm = normalizeTerrainDesign(map.terrainDesign, map.width * map.height);
-  if (norm) map.terrainDesign = norm;
+  if (!norm?.features?.some(f => f.id === feature.id)) {
+    throw new ToolError("지형 설정이 저장 규격(width 1~15, shallowWidth 0~8, density 1~100, 점 2~256개)을 벗어나 저장할 수 없습니다", { code: "invalid-args", mapId: map.id });
+  }
+  map.terrainDesign = norm;
   compactMapLayers(map);
   return feature.id;
 }
@@ -113,11 +149,11 @@ const designTool: ToolDefinition = {
   name: "design_terrain", mode: "write", domains: ["map", "tile"],
   description: "1:1 평지 격자 언덕(0~3단, map.relief 들어올림 없음) 윤곽·능선·계곡·호수·재질 혼합·군집·잠금을 저작한다. 높이는 delta로 현재 단(0~3)에 더한다(음수는 내림). contour/lake/lock은 polygon 점 3개 이상 또는 areaShape:rect의 대각점 2개. ridge/valley는 선 점 2개 이상. mix/mixedCluster는 점 1개 이상. 집터 평탄화는 sculpt_relief rect를 쓴다. 기존 집은 보호한다. inspect_terrain.features의 editId로 윤곽·능선·계곡·호수를 재편집하며 생략한 tool,points,설정은 기존 값을 유지한다. 도로는 lay_terrain_road의 editId를 쓴다.",
   parameters: { type: "object", properties: { mapId, tool: { type: "string", enum: ["contour", "ridge", "valley", "lake", "mix", "mixedCluster", "lock"] }, points: { type: "array", items: point },
-    delta: { type: "integer", minimum: -14, maximum: 14 }, width: { type: "integer", minimum: 1, maximum: 24 },
+    delta: { type: "integer", minimum: -14, maximum: 14 }, width: { type: "integer", minimum: 1, maximum: 15 },
     areaShape: { type: "string", enum: ["polygon", "rect", "line"] }, seed: { type: "integer" },
     symmetry: { type: "string", enum: ["none", "mirrorX", "mirrorY", "both", "rotate2", "rotate4"] },
-    waterLevel: { type: "integer", minimum: 0, maximum: 14 }, maxDepth: { type: "integer", minimum: 1, maximum: 14 }, shallowWidth: { type: "integer", minimum: 0, maximum: 12 },
-    density: { type: "integer", minimum: 0, maximum: 100 }, weights: { type: "array", items: { type: "integer", minimum: 0, maximum: 100 } }, unlock: { type: "boolean" }, editId: { type: "string" },
+    waterLevel: { type: "integer", minimum: 0, maximum: 14 }, maxDepth: { type: "integer", minimum: 1, maximum: 14 }, shallowWidth: { type: "integer", minimum: 0, maximum: 8 },
+    density: { type: "integer", minimum: 1, maximum: 100 }, weights: { type: "array", items: { type: "integer", minimum: 0, maximum: 100 } }, unlock: { type: "boolean" }, editId: { type: "string" },
   }, required: ["mapId"], additionalProperties: false },
   run(project, args) {
     const map = requireMap(project, args.mapId as string), ts = tilesetFor(project, map);
@@ -139,6 +175,7 @@ const designTool: ToolDefinition = {
       if (map.terrainDesign?.frameLock === true) {
         throw new ToolError(`${map.name}(${map.id}): 땅 모양 잠금이 켜져 있어 언덕·호수 지형을 바꿀 수 없습니다`, { code: "terrain-frame-locked", mapId: map.id });
       }
+      validateFeatureOptions(options, map.id);
       const polygon = (selectedTool === "contour" && options.areaShape !== "line") || selectedTool === "lake";
       if (shape.length < (polygon ? 3 : 2)) {
         throw new ToolError(polygon ? "외곽 점을 세 개 이상 찍으세요" : "시작·끝 점을 찍으세요", { code: "terrain-placement", mapId: map.id });
@@ -151,7 +188,7 @@ const designTool: ToolDefinition = {
         if (old.patches.some(p => terrainLocked(map.terrainDesign, p.index) || !sameFeatureCell(terrainFeatureCell(map, p.index), p.after))) {
           throw new ToolError("이 지형 위에 다른 편집이나 잠금이 있습니다. 해당 편집을 되돌리거나 잠금을 해제한 뒤 재편집하세요", { code: "terrain-placement", mapId: map.id });
         }
-        for (const patch of old.patches) restoreFlatFeatureCell(work, patch.index, patch.before);
+        for (const patch of old.patches) restoreFeatureCell(work, patch.index, patch.before);
       }
       const base = copiedTerrainMap(work);
       const variants = symmetryVariants(options.symmetry, work.width, work.height);
@@ -171,7 +208,7 @@ const designTool: ToolDefinition = {
         const res = applyFlatWaterToDraft(work, ts, cells, { maxDepth: options.maxDepth, shallowWidth: options.shallowWidth });
         if (!res.ok) throw new ToolError(res.reason, { code: "terrain-placement", mapId: map.id });
         const featureId = commitFlatFeature(work, base, "lake", points, options, old);
-        Object.assign(map, work);
+        commitWorkedMap(map, work);
         return { summary: res.reason, data: { mapId: map.id, terrainMode: "flat-grid", affectedCells: res.changed, featureId } };
       }
 
@@ -195,8 +232,20 @@ const designTool: ToolDefinition = {
       if (!modified) throw new ToolError("변경되는 높이 칸이 없습니다. 영역이나 delta 값을 확인하세요", { code: "terrain-placement", mapId: map.id });
       const res = applyFlatHillGridToDraft(work, ts, grid);
       if (!res.ok) throw new ToolError(res.reason, { code: "terrain-placement", mapId: map.id });
+      if (res.changed === 0) {
+        const changedVsLive = old
+          ? old.patches.some(p => !sameFeatureCell(terrainFeatureCell(work, p.index), terrainFeatureCell(map, p.index)))
+          : false;
+        if (!changedVsLive) {
+          throw new ToolError("영역이 너무 좁아 1:1 언덕(최소 폭 3×높이 4칸)이 형성되지 않았습니다. 영역을 넓히거나 delta 값을 확인하세요", { code: "terrain-placement", mapId: map.id });
+        }
+      }
+      const structureIssue = validateBakedStructures(base, work, ts, res.levels);
+      if (structureIssue) {
+        throw new ToolError(structureIssue, { code: "terrain-house-foundation", mapId: map.id });
+      }
       const featureId = commitFlatFeature(work, base, selectedTool as "contour" | "ridge" | "valley", points, options, old);
-      Object.assign(map, work);
+      commitWorkedMap(map, work);
       const label = selectedTool === "contour" ? "절벽 윤곽" : selectedTool === "ridge" ? "능선" : "계곡";
       return {
         summary: `${label} ${res.changed}칸 · 최대 ${res.maxTier}단 (1:1 평지 격자)`,
@@ -256,18 +305,22 @@ const roadTool: ToolDefinition = {
     const roadOptions: TerrainDesignOptions = { ...designDefaults, ...old?.options, width, flattenRoad: args.flattenRoad === undefined ? old?.options.flattenRoad ?? false : args.flattenRoad === true };
 
     if (!hasRelief(map.relief)) {
+      if (roadOptions.flattenRoad) {
+        throw new ToolError("1:1 평지 격자 도로에서는 flattenRoad:true 를 지원하지 않습니다. flattenRoad:false 로 두면 절벽에 돌계단이 자동 시공되며, 평탄화가 필요하면 sculpt_relief 로 먼저 높이를 맞추세요", { code: "invalid-args", mapId: map.id });
+      }
+      validateFeatureOptions(roadOptions, map.id);
       const work = copiedTerrainMap(map);
       if (old) {
         if (old.patches.some(p => terrainLocked(map.terrainDesign, p.index) || !sameFeatureCell(terrainFeatureCell(map, p.index), p.after))) {
           throw new ToolError("이 도로 위에 다른 편집이나 잠금이 있습니다. 해당 편집을 되돌리거나 잠금을 해제한 뒤 재편집하세요", { code: "terrain-road-placement", mapId: map.id });
         }
-        for (const patch of old.patches) restoreFlatFeatureCell(work, patch.index, patch.before);
+        for (const patch of old.patches) restoreFeatureCell(work, patch.index, patch.before);
       }
       const base = copiedTerrainMap(work);
       const res = applyFlatRoadToDraft(work, ts, points, width, roadOptions.symmetry);
       if (!res.ok) throw new ToolError(res.reason, { code: "terrain-road-placement", mapId: map.id });
       const featureId = commitFlatFeature(work, base, "road", points, roadOptions, old);
-      Object.assign(map, work);
+      commitWorkedMap(map, work);
       const route = inspectTerrainRoute(project, map, points[0]!, points.at(-1)!, width);
       return {
         summary: `${res.reason} · ${route.reason}`,

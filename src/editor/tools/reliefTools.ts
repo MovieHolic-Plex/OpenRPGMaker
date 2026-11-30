@@ -5,10 +5,14 @@
 // 대신 flatGridTerrain.ts 가 칩셋의 원본 풀 테두리·2단 절벽·돌계단 타일을 1:1 정위치 격자에 직접 굽는다(0~3단 적층).
 // ops DSL(@/project/relief/ops)로 산·능선·골짜기·계단식 단을 한 번에 빚고, 통행은 돌계단(place_terrain_ramp·lay_terrain_road)으로 잇는다.
 
-import { applyFlatHillGridToDraft, flatHillStats, MAX_FLAT_HILL_TIER } from "@/editor/flatGridTerrain";
+import { applyFlatHillGridToDraft, flatHillStats, MAX_FLAT_HILL_TIER, resolveFlatCliffSpec } from "@/editor/flatGridTerrain";
+import { copiedTerrainMap } from "@/editor/terrainDesignPlans";
+import { cellPassability } from "@/project/collision";
+import { layerTileAt } from "@/project/mapLayers";
 import { checkRelief, reliefMatrixText } from "@/project/relief/check";
 import { buildReliefOps, type ReliefOpsSpec } from "@/project/relief/ops";
 import { gridFromRelief, type HeightGrid } from "@/project/relief/types";
+import { hasRelief } from "@/project/relief/walk";
 import type { GameMap, TilesetDef } from "@/project/types";
 import { requireMap } from "./mapHelpers";
 import { reliefAccess } from "./reliefAccess";
@@ -49,28 +53,173 @@ function emptyGrid(width: number, height: number): HeightGrid {
   return Array.from({ length: height }, () => new Array<number>(width).fill(0));
 }
 
+/** 작업본 맵의 변경(삭제된 선택 필드 포함)을 원본 맵에 그대로 반영한다. */
+export function commitWorkedMap(target: GameMap, work: GameMap): void {
+  const dst = target as unknown as Record<string, unknown>;
+  const src = work as unknown as Record<string, unknown>;
+  for (const key of Object.keys(dst)) {
+    if (!(key in src)) delete dst[key];
+  }
+  Object.assign(target, work);
+}
+
+/** 1:1 평지 격자 굽기 뒤 기존 집터와 문 앞이 절벽 테두리·충돌 덧씌움으로 훼손되지 않았는지 검증한다. */
+export function validateBakedStructures(
+  beforeMap: GameMap,
+  afterMap: GameMap,
+  tileset: TilesetDef,
+  afterLevels: Uint8Array,
+): string | null {
+  const placements = beforeMap.structurePlacements;
+  if (!placements?.length) return null;
+  const spec = resolveFlatCliffSpec(tileset);
+  const w = afterMap.width;
+  const h = afterMap.height;
+  for (const p of placements) {
+    const door = tileset.structureKits?.find((k) => k.id === p.kitId)?.parts?.find((part) => part.kind === "entrance");
+    const cells: { x: number; y: number }[] = [];
+    for (let y = p.y; y < p.y + p.h; y += 1) {
+      for (let x = p.x; x < p.x + p.w; x += 1) {
+        if (x >= 0 && y >= 0 && x < w && y < h) cells.push({ x, y });
+      }
+    }
+    const doorFront = door
+      ? { x: p.x + door.dx, y: p.y + door.dy + door.h }
+      : null;
+    if (doorFront && doorFront.x >= 0 && doorFront.y >= 0 && doorFront.x < w && doorFront.y < h) {
+      cells.push(doorFront);
+    }
+    if (!cells.length) continue;
+
+    const levels = new Set<number>();
+    for (const c of cells) levels.add(afterLevels[c.y * w + c.x] ?? 0);
+    const anyTileChanged = cells.some((c) => {
+      const i = c.y * w + c.x;
+      return layerTileAt(beforeMap, 1, i) !== layerTileAt(afterMap, 1, i)
+        || layerTileAt(beforeMap, 2, i) !== layerTileAt(afterMap, 2, i);
+    });
+    if (anyTileChanged && levels.size > 1) {
+      return `구조물 ${p.id}의 집터와 문 앞 높이가 어긋납니다. 집터 rect:[${p.x},${p.y},${p.x + p.w - 1},${p.y + p.h - 1}] 전체와 문 앞을 같은 높이로 유지하세요`;
+    }
+    if (spec) {
+      for (const c of cells) {
+        const i = c.y * w + c.x;
+        const b1 = layerTileAt(beforeMap, 1, i);
+        const b2 = layerTileAt(beforeMap, 2, i);
+        const a1 = layerTileAt(afterMap, 1, i);
+        const a2 = layerTileAt(afterMap, 2, i);
+        if (a1 === b1 && a2 === b2) continue;
+        if (spec.borderAndStairSet.has(a1) || (spec.solidOverlayTile >= 0 && a2 === spec.solidOverlayTile)) {
+          return `구조물 ${p.id}의 집터 또는 문 앞 (${c.x},${c.y})이 절벽 테두리로 깎여 집을 보존할 수 없습니다. 집 둘레에 여유를 두고 지형을 빚으세요`;
+        }
+      }
+    }
+    if (doorFront && doorFront.x >= 0 && doorFront.y >= 0 && doorFront.x < w && doorFront.y < h) {
+      const di = doorFront.y * w + doorFront.x;
+      const bp = cellPassability(tileset, beforeMap, di);
+      const ap = cellPassability(tileset, afterMap, di);
+      const wasOpen = bp.up && bp.down && bp.left && bp.right;
+      const nowOpen = ap.up && ap.down && ap.left && ap.right;
+      if (wasOpen && !nowOpen) {
+        return `구조물 ${p.id}의 문 앞 (${doorFront.x},${doorFront.y}) 통행이 막힙니다. 문 앞 고원 여유를 확보하세요`;
+      }
+    }
+  }
+  return null;
+}
+
+const VALID_SCULPT_OPS = new Set(["fill", "rect", "plateau", "mountain", "ridge", "canyon", "terraces", "rough", "smooth"]);
+
+function isFiniteNum(v: unknown): v is number {
+  return typeof v === "number" && Number.isFinite(v);
+}
+
+function isRectTuple(v: unknown): boolean {
+  return Array.isArray(v) && v.length === 4 && v.every(isFiniteNum);
+}
+
+function isPointTuple(v: unknown): boolean {
+  return Array.isArray(v) && v.length === 2 && v.every(isFiniteNum);
+}
+
+function validateSculptOps(ops: unknown[], mapId: string): void {
+  for (let idx = 0; idx < ops.length; idx += 1) {
+    const o = ops[idx] as Record<string, unknown>;
+    const op = typeof o.op === "string" ? o.op : "";
+    if (!VALID_SCULPT_OPS.has(op)) {
+      throw new ToolError(`ops[${idx}]: 지원하지 않는 op(${op})입니다`, { code: "invalid-args", mapId });
+    }
+    if (op === "fill" || op === "rect" || op === "plateau" || op === "ridge") {
+      if (!isFiniteNum(o.h)) {
+        throw new ToolError(`ops[${idx}](${op}): 유한한 숫자 h(0~${MAX_FLAT_HILL_TIER})가 필요합니다`, { code: "invalid-args", mapId });
+      }
+    }
+    if (op === "mountain") {
+      if (!isFiniteNum(o.peak)) {
+        throw new ToolError(`ops[${idx}](mountain): 유한한 숫자 peak 가 필요합니다`, { code: "invalid-args", mapId });
+      }
+      if (!isPointTuple(o.at)) {
+        throw new ToolError(`ops[${idx}](mountain): at:[x,y] 좌표가 필요합니다`, { code: "invalid-args", mapId });
+      }
+    }
+    if ((op === "rect" || op === "plateau" || op === "terraces") && !isRectTuple(o.rect)) {
+      throw new ToolError(`ops[${idx}](${op}): rect:[x0,y0,x1,y1] 이 필요합니다`, { code: "invalid-args", mapId });
+    }
+    if ((op === "ridge" || op === "canyon") && (!Array.isArray(o.path) || o.path.length === 0 || !o.path.every(isPointTuple))) {
+      throw new ToolError(`ops[${idx}](${op}): path:[[x,y],...] 좌표 배열이 필요합니다`, { code: "invalid-args", mapId });
+    }
+    if (op === "canyon" && o.h !== undefined && !isFiniteNum(o.h)) {
+      throw new ToolError(`ops[${idx}](canyon): h 는 유한한 숫자여야 합니다`, { code: "invalid-args", mapId });
+    }
+    if (op === "terraces") {
+      if (o.from !== undefined && !isFiniteNum(o.from)) {
+        throw new ToolError(`ops[${idx}](terraces): from 은 유한한 숫자여야 합니다`, { code: "invalid-args", mapId });
+      }
+      if (o.to !== undefined && !isFiniteNum(o.to)) {
+        throw new ToolError(`ops[${idx}](terraces): to 는 유한한 숫자여야 합니다`, { code: "invalid-args", mapId });
+      }
+    }
+    if ((op === "rough" || op === "smooth") && o.rect !== undefined && !isRectTuple(o.rect)) {
+      throw new ToolError(`ops[${idx}](${op}): rect 는 [x0,y0,x1,y1] 숫자 네 개여야 합니다`, { code: "invalid-args", mapId });
+    }
+  }
+}
+
 function currentFlatOrLegacyGrid(map: GameMap, tileset: TilesetDef | undefined): {
   grid: HeightGrid;
   mode: "flat-grid" | "legacy-relief" | "flat";
   maxTier: number;
   stairCells: number;
+  rampCells: number;
+  mixedFlatMaxTier: number;
 } {
   const flat = flatHillStats(map, tileset);
+  // reliefAccess·inspect_terrain 과 동일한 판별 우선순위: 구 map.relief 가 남아 있으면 이를 우선 보고한다.
+  if (hasRelief(map.relief) && map.relief) {
+    const grid = gridFromRelief(map.relief);
+    const maxTier = Math.max(0, ...map.relief.levels);
+    const stairCells = map.relief.ramps?.filter((v) => v >= 5 && v <= 8).length ?? 0;
+    const rampCells = map.relief.ramps?.filter((v) => v >= 1 && v <= 4).length ?? 0;
+    return {
+      grid,
+      mode: "legacy-relief",
+      maxTier,
+      stairCells,
+      rampCells,
+      mixedFlatMaxTier: flat?.maxTier ?? 0,
+    };
+  }
   if (flat && flat.maxTier > 0) {
     return {
       grid: levelsToGrid(flat.levels, map.width, map.height),
       mode: "flat-grid",
       maxTier: flat.maxTier,
       stairCells: flat.stairCells,
+      rampCells: 0,
+      mixedFlatMaxTier: 0,
     };
   }
-  if (map.relief?.levels.some((v) => v > 0)) {
-    const grid = gridFromRelief(map.relief);
-    const maxTier = Math.max(0, ...map.relief.levels);
-    const stairCells = map.relief.ramps?.filter((v) => v >= 1 && v <= 8).length ?? 0;
-    return { grid, mode: "legacy-relief", maxTier, stairCells };
-  }
-  return { grid: emptyGrid(map.width, map.height), mode: "flat", maxTier: 0, stairCells: 0 };
+  return { grid: emptyGrid(map.width, map.height), mode: "flat", maxTier: 0, stairCells: 0, rampCells: 0, mixedFlatMaxTier: 0 };
 }
 
 function protectHeightEdits(
@@ -115,8 +264,9 @@ const readRelief: ToolDefinition = {
     const tileset = draft.tilesets[map.tilesetId];
     const cur = currentFlatOrLegacyGrid(map, tileset);
     const access = reliefAccess(draft, map);
+    const mixedNote = cur.mixedFlatMaxTier > 0 ? ` (혼합 지형: 1:1 격자 ${cur.mixedFlatMaxTier}단 공존)` : "";
     const baseCheck = cur.mode === "legacy-relief"
-      ? `${checkRelief(cur.grid, map.relief?.style).text}\n주의: 구 렌더링 들어올림(map.relief) 지형입니다. sculpt_relief 로 다시 빚으면 1:1 평지 격자 타일 언덕으로 전환됩니다.`
+      ? `${checkRelief(cur.grid, map.relief?.style).text}\n주의: 구 렌더링 들어올림(map.relief) 지형입니다${mixedNote}. sculpt_relief(reset:true) 로 다시 빚으면 잠기지 않은 구 들어올림을 1:1 평지 격자 타일 언덕으로 전환합니다.`
       : cur.maxTier > 0
         ? `1:1 평지 격자 언덕 최대 ${cur.maxTier}단 · 돌계단 ${cur.stairCells}칸 (렌더링 들어올림 없음)`
         : "평지(전부 0단)";
@@ -130,6 +280,8 @@ const readRelief: ToolDefinition = {
         terrainMode: cur.mode,
         maxTier: cur.maxTier,
         stairCells: cur.stairCells,
+        ...(cur.rampCells > 0 ? { rampCells: cur.rampCells } : {}),
+        ...(cur.mixedFlatMaxTier > 0 ? { mixedFlatMaxTier: cur.mixedFlatMaxTier } : {}),
         matrix: reliefMatrixText(cur.grid),
         check: checkText,
       },
@@ -173,26 +325,61 @@ const sculptRelief: ToolDefinition = {
     if (!Array.isArray(ops) || ops.length === 0 || ops.some((o) => typeof o !== "object" || o === null || typeof (o as { op?: unknown }).op !== "string")) {
       throw new ToolError(`ops 는 {op:...} 객체 배열이어야 합니다. 예: ${JSON.stringify(SCULPT_EXAMPLE)}`, { code: "invalid-args", mapId: map.id });
     }
+    validateSculptOps(ops, map.id);
     const seed = typeof args.seed === "number" && Number.isInteger(args.seed) ? args.seed : 1;
     const prev = currentFlatOrLegacyGrid(map, tileset);
+    const prevFlat = prev.mixedFlatMaxTier > 0 ? flatHillStats(map, tileset)?.levels : null;
+    const prevEffectiveGrid = prev.grid.map((row, y) =>
+      row.map((v, x) => {
+        const flatV = prevFlat ? (prevFlat[y * map.width + x] ?? 0) : 0;
+        return Math.min(MAX_FLAT_HILL_TIER, Math.max(0, Math.round(Math.max(v, flatV))));
+      }),
+    );
     const base = args.reset === true
       ? emptyGrid(map.width, map.height)
-      : prev.grid.map((row) => row.map((v) => Math.min(MAX_FLAT_HILL_TIER, Math.max(0, Math.round(v)))));
+      : prevEffectiveGrid.map((row) => row.slice());
     const { h, log } = buildReliefOps({ seed, ops: ops as ReliefOpsSpec["ops"] }, base);
-    protectHeightEdits(map, tileset, prev.grid, h);
+    if (h.some((row) => row.some((v) => !Number.isFinite(v)))) {
+      throw new ToolError("ops 계산 결과에 유한하지 않은 높이 값이 포함되었습니다. 인자를 확인하세요", { code: "invalid-args", mapId: map.id });
+    }
+    protectHeightEdits(map, tileset, prevEffectiveGrid, h);
 
-    const applied = applyFlatHillGridToDraft(map, tileset, h, { reset: args.reset === true });
+    // 구 relief 칸을 0으로 명시적으로 낮춘 경우 해당 칸만 구 relief 정리 대상에 포함한다.
+    const loweredLegacy: number[] = [];
+    if (map.relief && args.reset !== true) {
+      for (let y = 0; y < map.height; y += 1) {
+        for (let x = 0; x < map.width; x += 1) {
+          const i = y * map.width + x;
+          if ((map.relief.levels[i] ?? 0) > 0 && Math.max(0, Math.round(h[y]?.[x] ?? 0)) === 0) {
+            loweredLegacy.push(i);
+          }
+        }
+      }
+    }
+
+    // 분리된 작업본에 먼저 굽고 집터·문 앞이 온전한지 확인한 뒤에만 커밋한다.
+    const work = copiedTerrainMap(map);
+    const applied = applyFlatHillGridToDraft(work, tileset, h, {
+      reset: args.reset === true,
+      ...(loweredLegacy.length ? { clearLegacyCells: loweredLegacy } : {}),
+    });
     if (!applied.ok) throw new ToolError(applied.reason, { code: "terrain-flat-spec-missing", mapId: map.id });
+    const structureIssue = validateBakedStructures(map, work, tileset, applied.levels);
+    if (structureIssue) {
+      throw new ToolError(structureIssue, { code: "terrain-house-foundation", mapId: map.id });
+    }
+    commitWorkedMap(map, work);
 
     const access = reliefAccess(draft, map);
-    const checkSummary = `${applied.reason} · 돌계단 ${applied.stairCells}칸 (map.relief 들어올림 없음)`;
+    const finalMode = hasRelief(map.relief) ? "legacy-relief" : "flat-grid";
+    const checkSummary = `${applied.reason} · 돌계단 ${applied.stairCells}칸 (${finalMode === "flat-grid" ? "map.relief 들어올림 없음" : "잠긴 구 map.relief 칸 일부 보존"})`;
     const warnings = [...log, ...(access && access.unreachableHigh > 0 ? [access.text] : [])];
     return {
       summary: `${map.name} 1:1 격자 언덕 ${ops.length}개 op 적용 — 최대 ${applied.maxTier}단, 변경 ${applied.changed}칸`
         + (access ? `, 도달 못 하는 높은 땅 ${access.unreachableHigh}칸` : ""),
       ...(warnings.length ? { warnings } : {}),
       data: {
-        terrainMode: "flat-grid",
+        terrainMode: finalMode,
         maxTier: applied.maxTier,
         maxLevel: MAX_FLAT_HILL_TIER,
         changedCells: applied.changed,
@@ -219,12 +406,14 @@ const checkReliefTool: ToolDefinition = {
     const access = reliefAccess(draft, map);
     if (cur.mode === "legacy-relief") {
       const check = checkRelief(cur.grid, map.relief?.style);
+      const mixedNote = cur.mixedFlatMaxTier > 0 ? `\n주의: 1:1 격자 언덕(${cur.mixedFlatMaxTier}단)과 구 map.relief 가 혼재되어 있습니다.` : "";
       return {
         summary: `${map.name} 구 relief 검사 — 가려진 칸 ${check.hidden}, 깎인 칸 ${check.cut}`
           + (access ? `, 도달 못 하는 높은 땅 ${access.unreachableHigh}칸` : ""),
         data: {
           terrainMode: "legacy-relief",
-          text: access ? `${check.text}\n${access.text}` : check.text,
+          ...(cur.mixedFlatMaxTier > 0 ? { mixedFlatMaxTier: cur.mixedFlatMaxTier } : {}),
+          text: (access ? `${check.text}\n${access.text}` : check.text) + mixedNote,
           hidden: check.hidden,
           cut: check.cut,
           hiddenRegions: check.hiddenRegions,
