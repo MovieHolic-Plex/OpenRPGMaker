@@ -17,7 +17,7 @@ import type { AiWorkCard } from "./aiWorkStrip";
  */
 export function createInlineWorkCard(input: { title: string; onStop: () => void; ownerless?: boolean; projectId?: string }): AiWorkCard {
   let trace = createActivityTrace(input.title, input.projectId);
-  const activity = createActivityView();
+  const activity = createActivityView({ archive: !input.ownerless });
   let hasBoard = false;
   let hasExtraProcess = false;
   let writes = 0;
@@ -67,7 +67,7 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
   const finish = (result: { readonly ok: boolean; readonly message?: string }): void => {
     trace = activityPhase(trace, result.ok ? "완료" : /중단|중지/.test(result.message ?? "") ? "중단" : "실패", Date.now(), result.ok ? undefined : result.message);
     if (!hasBoard) {
-      retainActivityTrace(trace);
+      if (!input.ownerless) retainActivityTrace(trace);
       activity.update(trace);
     }
     root.dataset.state = result.ok ? "done" : "failed";
@@ -87,7 +87,7 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     recordActivity: (event) => {
       if (trace.phase === "준비") trace = activityPhase(trace, "실행 중");
       trace = recordActivityEvent(trace, event);
-      if (!hasBoard) retainActivityTrace(trace);
+      if (!hasBoard && !input.ownerless) retainActivityTrace(trace);
       activity.update(trace);
     },
     setTitle: (text) => { title.setAttribute("title", text); },
