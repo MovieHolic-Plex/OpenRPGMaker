@@ -203,6 +203,8 @@ describe("aiV2LayRefusals", () => {
       expect(nextAfterFailure("place_npc", {}, refusal, project, withGraphics)!.args).toEqual({ query: "여관 안주인 아주머니" });
       // 그림 목록이 모르는 역할 낱말이면 생김새(graphic.query)로 찾는다 — 빈 목록을 돌려주는 검색을 시키지 않는다.
       expect(nextAfterFailure("place_npc", { role: "xyzzy", graphic: { query: "merchant" } }, refusal, project, withGraphics)!.args).toEqual({ query: "merchant" });
+      // 다 맞는 칸이 없어도 목록이 부분 맞춤으로 보여 줄 생김새가 있으면 그 말로 — 거절된 칩 이름은 마지막이다.
+      expect(nextAfterFailure("place_npc", { role: "xyzzy", graphic: { query: "하얀 드레스 여자 유령" } }, refusal, project, withGraphics)!.args).toEqual({ query: "하얀 드레스 여자 유령" });
     });
   });
   describe("깔기 요청의 도구 층 — 거절이 다음 길을 막지 않는다", () => {
