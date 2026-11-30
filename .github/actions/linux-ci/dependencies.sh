@@ -21,7 +21,13 @@ key=$( { sha256sum package.json package-lock.json; node -p '[process.version, pr
 slot="$cache/deps-$IGNORE_SCRIPTS"
 if [[ $(cat "$slot/key" 2>/dev/null || true) == "$key" && -d "$slot/node_modules" ]]; then
   echo "mdc2 node_modules cache hit ($key)"
-  cp -a --reflink=auto "$slot/node_modules" .
+  # ext4 does not support --reflink; hardlink immutable package files (~1s vs 10-28s physical copy)
+  # and recreate ephemeral cache dirs so Vite/Vitest writes never touch the cached slot.
+  if ! cp -al "$slot/node_modules" . 2>/dev/null; then
+    cp -a --reflink=auto "$slot/node_modules" .
+  fi
+  rm -rf node_modules/.vite node_modules/.cache
+  mkdir -p node_modules/.vite node_modules/.cache
 else
   echo "mdc2 node_modules cache miss ($key)"
   npm "${install_args[@]}"
@@ -30,6 +36,7 @@ else
   staging=$(mktemp -d "$cache/.deps.XXXXXX")
   trap 'rm -rf -- "$staging"' EXIT
   cp -a --reflink=auto node_modules "$staging/"
+  rm -rf "$staging/node_modules/.vite" "$staging/node_modules/.cache"
   printf '%s\n' "$key" > "$staging/key"
   rm -rf -- "$slot"
   mv -T "$staging" "$slot"
