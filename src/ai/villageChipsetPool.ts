@@ -111,14 +111,14 @@ export function villagePoolEntryByStyle(style: string | undefined): VillagePoolE
 /**
  * v2 make_place 명세: 모델이 마을 화풍(style)을 비워 두면 게임이 고른다 — 풀이 이 프로젝트의 칩셋을 style 로 박는다(씨앗은 hints.poolSeed).
  * 2026-11-30 오너 「정규식 말고 LLM 이 judge」: 예전에는 사용자 요청 문장의 낱말(테마 없는 마을 요청인가)로 정하고 모델이 적은 style 을 덮었다.
- * 이제는 명세만 본다 — style 을 적었으면(fantasy 포함) 그대로, 마을 종류(hints.kind)를 골랐으면 버들항 그대로. 카드가 «style 을 비우면 게임이 칩셋을 고른다» 고 알린다.
+ * 이제는 명세만 본다 — style 을 적었으면(fantasy 포함) 그대로, 테마(theme)나 마을 종류(hints.kind)를 골랐으면 버들항 그대로. 카드가 «style 을 비우면 게임이 칩셋을 고른다» 고 알린다.
  */
 export function localizeVillagePoolSpec<T extends { readonly type: string; readonly style?: string; readonly theme?: string; readonly hints?: Readonly<Record<string, unknown>> }>(
   spec: T,
   project: Pick<Project, "tilesets" | "maps">,
   projectKey: string | undefined,
 ): T {
-  if (spec.type !== "village" || spec.style?.trim() || (typeof spec.hints?.kind === "string" && spec.hints.kind.trim())) return spec;
+  if (spec.type !== "village" || spec.style?.trim() || spec.theme?.trim() || (typeof spec.hints?.kind === "string" && spec.hints.kind.trim())) return spec;
   const pick = pickPoolChipset(project, projectKey);
   if (!pick) return spec;
   return { ...spec, style: pick.entry.v2Style, hints: { ...(spec.hints ?? {}), poolSeed: pick.seed } };

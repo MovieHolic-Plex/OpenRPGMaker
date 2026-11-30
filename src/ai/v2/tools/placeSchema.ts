@@ -170,7 +170,7 @@ export const LAYOUT_PATCH_SCHEMA = { type: "object", description: "applied to yo
 } };
 
 /** 화풍 — 모델이 고른다(코드는 이름·낱말로 고르지 않는다). 구조 있는 값(world:…·pool:…)도 받아 enum 대신 설명으로 준다. */
-export const PLACE_STYLE_SCHEMA = { type: "string", description: `style id, you choose it: ${PLACE_STYLES.map((st) => `${st.id} (${st.about})`).join(" · ")}; or world:<world>:<kind> from the world card. Omit for fantasy (a village with no style lets the game pick its chipset). Never inferred from the name.` };
+export const PLACE_STYLE_SCHEMA = { type: "string", description: `style id, you choose it: ${PLACE_STYLES.map((st) => `${st.id} (${st.about})`).join(" · ")}; or world:<world>:<kind> from the world card. Omit for fantasy (a village with no style, theme or hints.kind lets the game pick its chipset). Never inferred from the name.` };
 /** 그 화풍의 미리 짜인 판 — 화풍 카드의 id. */
 export const PLACE_PRESET_SCHEMA = { type: "string", description: "prepared layout id of the chosen style (from that style's card: e.g. joseon gungnae · inn, wizarding quidditch · dorm, kr-modern district or program id, jp-modern region · shotengai · program id). Omit for the style's default. Never inferred from the name." };
 

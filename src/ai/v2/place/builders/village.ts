@@ -64,7 +64,7 @@ export function namedVillageSpec(spec: PlaceSpec): PlaceSpec | undefined {
   if (site.theme !== undefined && site.theme !== "river" && site.theme !== "coast") return undefined;
   const coast = site.theme === undefined && site.water === undefined && kind.fit.water.length === 1 && kind.fit.water[0] === "sea";
   if (!coast) return spec;
-  return { ...spec, ...(coast ? { theme: "coast" } : {}), hints: { ...spec.hints, kind: kind.id } };
+  return { ...spec, theme: "coast", hints: { ...spec.hints, kind: kind.id } };
 }
 
 /** 명세가 적은 kind 가 표에 없는 이름이면 그 이름(빈 값·글자가 아닌 값은 안 준 것). */
