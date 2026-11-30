@@ -4,10 +4,11 @@
 // 않고 맵 id 해시로 만든 대체 무늬를 남긴다. 캐시 키는 맵 내용 시그니처라서 타일을
 // 고치면 자동으로 다시 렌더된다. 캐시는 렌더된 캔버스를 그대로 들고 있는다 — data URL
 // 로 두면 재렌더마다 이미지 디코드를 기다려야 해서 행이 한 번 비어 보인다.
-import { drawMapTileLayers, loadTilesetImage } from "@/editor/mapTileDraw";
+import { drawMapTileLayer, loadTilesetImage } from "@/editor/mapTileDraw";
 import { store } from "@/project/store";
 import type { GameMap, MapId, Project, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
+import { yieldToTask } from "@/util/yieldToTask";
 
 export const MAP_THUMB_WIDTH = 40;
 export const MAP_THUMB_HEIGHT = 30;
@@ -44,10 +45,16 @@ const STAGE_MAX_EDGE = 512;
  * 행 썸네일 한 장은 80×60 = 4,800화소라 이 예산은 행 썸네일 약 830장(약 16MB)이다.
  */
 const CACHE_PIXEL_BUDGET = 4_000_000;
+/** Shared intermediate stage cache (content-only, independent of target thumbnail size). */
+const STAGE_CACHE_MAX = 16;
+/** Row chunk size for yielding on large maps so thumbnail rasterization never blocks input frames. */
+const STAGE_ROW_CHUNK = 16;
 
 const renderedCache = new Map<string, HTMLCanvasElement>();
+const stageCache = new Map<string, HTMLCanvasElement>();
+const inFlightStages = new Map<string, Promise<HTMLCanvasElement | null>>();
 const mapContentHashes = new WeakMap<GameMap, number>();
-const pendingKeys = new Set<string>();
+const pendingTestIdsByKey = new Map<string, Set<string>>();
 let active = 0;
 const waiting: (() => void)[] = [];
 
@@ -72,7 +79,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
     return canvas;
   }
 
-  const key = thumbnailKey(mapId, map, width, height);
+  const key = thumbnailKey(mapId, map, width, height, project.tilesets[map.tilesetId]);
   // 렌더 완료 시 이 키의 캔버스에만 그린다 — 같은 testid 를 쓰는 다른 맵·옛 내용 캔버스를 덮지 않게.
   canvas.dataset.thumbKey = key;
   const cached = renderedCache.get(key);
@@ -86,31 +93,59 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
 
   if (options.seedFrom && options.seedFrom.width > 0 && options.seedFrom.height > 0) blit(canvas, options.seedFrom, "pending");
   else paintFallback(canvas, mapId);
-  if (!pendingKeys.has(key)) {
-    pendingKeys.add(key);
+  const waitingTestIds = pendingTestIdsByKey.get(key);
+  if (waitingTestIds) {
+    // Another thumbnail with a different testId (e.g. a second agent viewing the same map) is already rendering this key; register so we also receive the completed blit.
+    waitingTestIds.add(testId);
+  } else {
+    pendingTestIdsByKey.set(key, new Set([testId]));
     // Let the editor canvas paint once before thumbnail rasterization starts. Canvas previews are
     // intentionally asynchronous, but a resolved Promise still runs before the browser gets a
     // paint opportunity and can make opening a large map feel frozen.
-    const start = (): void => { void paintFromMap(project, map, key, width, height, testId); };
+    const start = (): void => { void paintFromMap(project, map, key, width, height); };
     if (typeof window !== "undefined" && typeof window.setTimeout === "function") window.setTimeout(start, 0);
     else start();
   }
   return canvas;
 }
 
-/** 썸네일 캐시 키 — 같은 값이면 createMapThumbnail 이 같은 그림을 낸다. 호출자가 다시 만들지 판단할 때 쓴다. */
-export function mapThumbnailKey(mapId: MapId, map: GameMap, width: number, height: number): string {
-  return thumbnailKey(mapId, map, Math.max(1, Math.round(width)), Math.max(1, Math.round(height)));
+const tilesetIdentityIds = new WeakMap<TilesetDef, number>();
+let nextTilesetIdentityId = 1;
+
+function tilesetRenderRevision(tileset: TilesetDef | undefined): string {
+  if (!tileset) return "";
+  let id = tilesetIdentityIds.get(tileset);
+  if (id === undefined) {
+    id = nextTilesetIdentityId++;
+    tilesetIdentityIds.set(tileset, id);
+  }
+  const imageKey = JSON.stringify(tileset.image);
+  const grafts = tileset.tileGrafts?.length ?? 0;
+  return `${id}:${imageKey}:${tileset.transparentColor ?? ""}:${tileset.tileSize}:${tileset.tilesPerRow}:${grafts}`;
 }
 
-/** 캐시 키에 목표 크기가 들어가야 한다 — 안 넣으면 40×30 스테이지가 큰 미리보기로 확대된다. */
-function thumbnailKey(mapId: MapId, map: GameMap, width: number, height: number): string {
+/** 썸네일 캐시 키 — 같은 값이면 createMapThumbnail 이 같은 그림을 낸다. 호출자가 다시 만들지 판단할 때 쓴다. */
+export function mapThumbnailKey(mapId: MapId, map: GameMap, width: number, height: number): string {
+  const tileset = store.getCurrent().tilesets[map.tilesetId];
+  return thumbnailKey(mapId, map, Math.max(1, Math.round(width)), Math.max(1, Math.round(height)), tileset);
+}
+
+function mapContentHash(map: GameMap): number {
   let hash = mapContentHashes.get(map);
   if (hash === undefined) {
     hash = hashMapContent(map);
     mapContentHashes.set(map, hash);
   }
-  return `${mapId}:${map.tilesetId}:${width}x${height}:${(hash >>> 0).toString(36)}`;
+  return hash;
+}
+
+/** 캐시 키에 목표 크기와 타일셋 렌더 입력이 들어가야 한다 — 안 넣으면 크기/타일셋 변경 시 옛 스테이지를 재사용한다. */
+function thumbnailKey(mapId: MapId, map: GameMap, width: number, height: number, tileset?: TilesetDef): string {
+  return `${mapId}:${map.tilesetId}:${tilesetRenderRevision(tileset)}:${width}x${height}:${(mapContentHash(map) >>> 0).toString(36)}`;
+}
+
+function stageCacheKey(map: GameMap, tileset: TilesetDef, stageMaxEdge: number): string {
+  return `${map.id}:${tileset.id}:${tilesetRenderRevision(tileset)}:${stageMaxEdge}:${(mapContentHash(map) >>> 0).toString(36)}`;
 }
 
 function hashMapContent(map: GameMap): number {
@@ -144,23 +179,112 @@ async function paintFromMap(
   key: string,
   width: number,
   height: number,
-  testId: string,
 ): Promise<void> {
+  const liveTargets = (): HTMLCanvasElement[] => {
+    const testIds = pendingTestIdsByKey.get(key);
+    if (!testIds) return [];
+    const targets: HTMLCanvasElement[] = [];
+    for (const id of testIds) targets.push(...liveCanvasesFor(id, key));
+    return targets;
+  };
   const tileset = project.tilesets[map.tilesetId];
-  if (!tileset) return;
+  if (!tileset) {
+    pendingTestIdsByKey.delete(key);
+    return;
+  }
+  // If every canvas waiting on this key has already been unmounted or superseded by a newer checkpoint, skip work.
+  if (liveTargets().length === 0) {
+    pendingTestIdsByKey.delete(key);
+    return;
+  }
   await acquire();
   try {
+    if (liveTargets().length === 0) return;
     const stage = await renderStage(map, tileset, width, height);
     if (!stage) return;
     renderedCache.set(key, stage);
     evictOverflow();
-    for (const live of liveCanvasesFor(testId, key)) blit(live, stage, "map");
+    for (const live of liveTargets()) blit(live, stage, "map");
   } catch {
     // 대체 무늬가 이미 그려져 있다 — 목록 렌더가 썸네일 하나 때문에 멈추면 안 된다.
   } finally {
-    pendingKeys.delete(key);
+    pendingTestIdsByKey.delete(key);
     release();
   }
+}
+
+/**
+ * Shared 512px intermediate map stage canvas keyed by map content only.
+ * mapList (40x30), floatingMinimapHud (180x150), aiTeamWing, and aiActivityTelemetry
+ * all blit from the same stage instead of rasterizing thousands of tiles separately.
+ */
+export function renderSharedMapStage(
+  map: GameMap,
+  tileset: TilesetDef,
+  maxEdge = STAGE_MAX_EDGE,
+): Promise<HTMLCanvasElement | null> {
+  const stageMaxEdge = Math.max(STAGE_MAX_EDGE, maxEdge);
+  const sKey = stageCacheKey(map, tileset, stageMaxEdge);
+  const cached = stageCache.get(sKey);
+  if (cached) {
+    stageCache.delete(sKey);
+    stageCache.set(sKey, cached);
+    return Promise.resolve(cached);
+  }
+  const existing = inFlightStages.get(sKey);
+  if (existing) return existing;
+
+  const task = (async (): Promise<HTMLCanvasElement | null> => {
+    const tile = map.tileSize || tileset.tileSize || 16;
+    const pixelWidth = map.width * tile;
+    const pixelHeight = map.height * tile;
+    if (pixelWidth <= 0 || pixelHeight <= 0) return null;
+
+    const image = await loadTilesetImage(tileset);
+    if (typeof document === "undefined") return null;
+    if ("complete" in image && (!image.complete || image.naturalWidth === 0)) return null;
+
+    const stageScale = Math.min(1, stageMaxEdge / Math.max(pixelWidth, pixelHeight));
+    const stageWidth = Math.max(1, Math.floor(pixelWidth * stageScale));
+    const stageHeight = Math.max(1, Math.floor(pixelHeight * stageScale));
+    const full = document.createElement("canvas");
+    full.width = stageWidth;
+    full.height = stageHeight;
+    const fullContext = full.getContext("2d", { alpha: false });
+    if (!fullContext) return null;
+    fullContext.imageSmoothingEnabled = false;
+    fullContext.fillStyle = "#1b2430";
+    fullContext.fillRect(0, 0, stageWidth, stageHeight);
+
+    const shouldSlice = typeof window !== "undefined" && map.width * map.height > 1024;
+    for (const layer of ["lower", "upper"] as const) {
+      if (!shouldSlice) {
+        drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale);
+        continue;
+      }
+      for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
+        const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
+        drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
+        if (end < map.height || layer === "lower") await yieldToTask();
+      }
+    }
+
+    stageCache.set(sKey, full);
+    while (stageCache.size > STAGE_CACHE_MAX) {
+      const oldest = stageCache.keys().next();
+      if (oldest.done) break;
+      stageCache.delete(oldest.value);
+    }
+    return full;
+  })();
+
+  inFlightStages.set(sKey, task);
+  const cleanup = (): void => {
+    if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
+  };
+  // Attach resolving handlers so a rejected `task` does not create a second unhandled rejection.
+  void task.then(cleanup, cleanup);
+  return task;
 }
 
 async function renderStage(
@@ -169,31 +293,11 @@ async function renderStage(
   targetWidth: number,
   targetHeight: number,
 ): Promise<HTMLCanvasElement | null> {
-  const tile = map.tileSize || tileset.tileSize || 16;
-  const pixelWidth = map.width * tile;
-  const pixelHeight = map.height * tile;
-  if (pixelWidth <= 0 || pixelHeight <= 0) return null;
-
-  const image = await loadTilesetImage(tileset);
-  if ("complete" in image && (!image.complete || image.naturalWidth === 0)) return null;
-
-  // 타일을 곧바로 2px 로 그리면 소스 사각형이 서브픽셀이 되어 격자가 뭉개진다.
-  // 중간 캔버스에 정수 배율로 그린 뒤 한 번만 축소한다. 큰 미리보기(상세 칸)는 목표가
-  // 512px 상한보다 클 수 있으므로 상한을 목표 백킹 크기까지 올린다 — 안 올리면
-  // 512px 스테이지를 확대하게 되어 큰 칸에서 흐려진다.
   const stageMaxEdge = Math.max(STAGE_MAX_EDGE, targetWidth * BACKING_SCALE, targetHeight * BACKING_SCALE);
-  const stageScale = Math.min(1, stageMaxEdge / Math.max(pixelWidth, pixelHeight));
-  const stageWidth = Math.max(1, Math.floor(pixelWidth * stageScale));
-  const stageHeight = Math.max(1, Math.floor(pixelHeight * stageScale));
-  const full = document.createElement("canvas");
-  full.width = stageWidth;
-  full.height = stageHeight;
-  const fullContext = full.getContext("2d", { alpha: false });
-  if (!fullContext) return null;
-  fullContext.imageSmoothingEnabled = false;
-  fullContext.fillStyle = "#1b2430";
-  fullContext.fillRect(0, 0, stageWidth, stageHeight);
-  drawMapTileLayers(fullContext, image, map, tileset, stageScale);
+  const full = await renderSharedMapStage(map, tileset, stageMaxEdge);
+  if (!full || typeof document === "undefined") return null;
+  const stageWidth = full.width;
+  const stageHeight = full.height;
 
   const target = document.createElement("canvas");
   target.width = targetWidth * BACKING_SCALE;
@@ -222,6 +326,7 @@ async function renderStage(
  * 그 사이 맵 B 로 바뀐 같은 testid 캔버스(플로팅 미니맵)에 A 그림을 덮어썼다.
  */
 function liveCanvasesFor(testId: string, key: string): HTMLCanvasElement[] {
+  if (typeof document === "undefined") return [];
   return Array.from(document.querySelectorAll<HTMLCanvasElement>(`canvas[data-testid="${testId}"]`))
     .filter((canvas) => canvas.dataset.thumbKey === key);
 }

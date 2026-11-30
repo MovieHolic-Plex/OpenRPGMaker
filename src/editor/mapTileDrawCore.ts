@@ -38,18 +38,23 @@ export function drawMapTileLayers(
 export function drawMapTileLayer(
   context: CanvasRenderingContext2D, image: TilesetCanvasImage, map: GameMap,
   tileset: TilesetDef, layer: "lower" | "upper", scale: number,
+  rowRange?: { readonly start: number; readonly end: number },
 ): void {
-  drawLayer(context, image, map, tileset, layer === "lower" ? map.lowerTiles : map.upperTiles, scale);
-  drawStackLayer(context, image, map, tileset, layer, scale);
+  const startRow = Math.max(0, rowRange?.start ?? 0);
+  const endRow = Math.min(map.height, rowRange?.end ?? map.height);
+  const startIndex = startRow * map.width;
+  const endIndex = endRow * map.width;
+  drawLayer(context, image, map, tileset, layer === "lower" ? map.lowerTiles : map.upperTiles, scale, startIndex, endIndex);
+  drawStackLayer(context, image, map, tileset, layer, scale, startIndex, endIndex);
   // 2층(lower)·4층(upper)은 합성·받침 없이 칩 그대로. 옛 맵에는 칸이 없어 아무것도 안 그린다.
   const overlayLayer = layer === "lower" ? 2 : 4;
-  for (let index = 0; index < map.width * map.height; index += 1) {
+  for (let index = startIndex; index < endIndex; index += 1) {
     const overlay = layerTileAt(map, overlayLayer, index);
     if (overlay >= 0) drawRawTile(context, image, tileset, overlay, index % map.width, Math.floor(index / map.width), scale);
   }
   if (layer !== "lower" || !map.shadowBits) return;
   const size = tileset.tileSize * scale;
-  for (let index = 0; index < map.width * map.height; index += 1) {
+  for (let index = startIndex; index < endIndex; index += 1) {
     drawShadowQuarters(context, index % map.width, Math.floor(index / map.width), size, shadowAt(map, index));
   }
 }
@@ -83,8 +88,10 @@ function drawStackLayer(
   tileset: TilesetDef,
   layer: "lower" | "upper",
   scale: number,
+  startIndex: number,
+  endIndex: number,
 ): void {
-  for (let index = 0; index < map.width * map.height; index += 1) {
+  for (let index = startIndex; index < endIndex; index += 1) {
     const x = index % map.width;
     const y = Math.floor(index / map.width);
     for (const tile of tileStackAt(map, layer, index)) drawRawTile(context, image, tileset, tile, x, y, scale);
@@ -98,8 +105,11 @@ function drawLayer(
   tileset: TilesetDef,
   tiles: readonly number[],
   scale: number,
+  startIndex: number,
+  endIndex: number,
 ): void {
-  for (let index = 0; index < tiles.length; index += 1) {
+  const limit = Math.min(tiles.length, endIndex);
+  for (let index = startIndex; index < limit; index += 1) {
     drawBaseTile(context, image, map, tileset, tiles, index, scale);
   }
 }

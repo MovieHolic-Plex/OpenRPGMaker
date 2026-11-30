@@ -89,6 +89,7 @@ import { isWorldPaceMap, WORLD_MAP_STEP_FRAMES } from "@/project/worldMapPace";
 import { tryBoardVehicle, tryGetOffVehicle } from "@/player/playSceneVehicles";
 import { applySideViewLanding, isSideViewMap, planSideViewTick, resolveSideViewSettings, sideViewGridFor, sideViewStateFor } from "@/player/sideViewPhysics";
 import { playProjectSeCue } from "@/player/seCuePlayback";
+import { applyPlayerHopAutoPose, restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
 
 type ActionEventSceneContext = Pick<
   PlaySceneContext,
@@ -265,6 +266,7 @@ function tickPlayerMovement(scene: PlaySceneContext, input: InputState, cutscene
   } else if (scene.playerHop) {
     advancePlayerStationaryHopFrame(scene);
   } else if (!doorWalkInActive(scene)) {
+    restorePlayerBasePose(scene);
     // 문간으로 걸어 들어가는 동안은 그 걸음 그림을 덮지 않는다(playSceneDoorEntry.walkIntoDoorway).
     scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
     // 걷기 주기는 **멈출 때** 처음으로 돌아간다. 걸음마다 되돌리면 160ms 걸음에서 패턴 0·1 만 반복돼
@@ -272,6 +274,7 @@ function tickPlayerMovement(scene: PlaySceneContext, input: InputState, cutscene
     scene.walkFrame = 0;
     scene.walkTimer = 0;
   }
+  syncPlayerAutoPose(scene);
 }
 
 /**
@@ -357,6 +360,7 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     if (hopState) {
       // 착지(land 자리) — 자리가 비면 무음. 낙하 등장(countsAsStep:false)도 땅에 닿으면 같은 소리.
       playProjectSeCue("land", project);
+      restorePlayerBasePose(scene);
       scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
       finishHop(scene, PLAYER_SHADOW_KEY, scene.player, scene.player.x, scene.player.y, hopState.hop);
       scene.playerHop = null;
@@ -381,7 +385,9 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
   updateCharacterDepth(scene.player, "same");
   if (hopState) {
     // 공중에서는 걸음을 젓지 않는다. 리프트는 setFrame 뒤에 얹어야 원점이 살아남는다.
-    scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    if (!applyPlayerHopAutoPose(scene, scene.moveProgress)) {
+      scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    }
     applyHopFrame(
       scene,
       PLAYER_SHADOW_KEY,
@@ -394,6 +400,7 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     return;
   }
   if (pushFrames && scene.moveElapsedFrames <= 2) {
+    restorePlayerBasePose(scene);
     scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
     return;
   }
@@ -405,6 +412,7 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     scene.walkTimer -= walkFrameMs;
     scene.walkFrame = (scene.walkFrame + 1) % scene.playerSprite.walkFrameCount;
   }
+  restorePlayerBasePose(scene);
   scene.player.setFrame(scene.playerSprite.walkFrameFor(scene.facing, scene.walkFrame));
 }
 
@@ -420,11 +428,16 @@ function advancePlayerStationaryHopFrame(scene: PlaySceneContext): void {
   scene.player.x = groundX;
   scene.player.y = groundY;
   updateCharacterDepth(scene.player, "same");
-  scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
   if (hopState.elapsedFrames < totalFrames) {
-    applyHopFrame(scene, PLAYER_SHADOW_KEY, scene.player, groundX, groundY, hopState.hop, hopState.elapsedFrames / totalFrames);
+    const progress = hopState.elapsedFrames / totalFrames;
+    if (!applyPlayerHopAutoPose(scene, progress)) {
+      scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    }
+    applyHopFrame(scene, PLAYER_SHADOW_KEY, scene.player, groundX, groundY, hopState.hop, progress);
     return;
   }
+  restorePlayerBasePose(scene);
+  scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
   finishHop(scene, PLAYER_SHADOW_KEY, scene.player, groundX, groundY, hopState.hop);
   scene.playerHop = null;
 }

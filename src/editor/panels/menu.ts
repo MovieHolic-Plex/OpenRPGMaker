@@ -60,8 +60,9 @@ import { downloadBlob } from "@/util/downloadBlob";
 import { clearChildren, el } from "@/util/dom";
 import { createLogger } from "@/util/logger";
 import { toast } from "@/util/toast";
-import { appUpdateMenuLabel, renderAppUpdateChip, triggerAppUpdateCheck } from "@/app/appUpdateChip";
+import { appUpdateMenuLabel, renderAppUpdateCheckIconButton, renderAppUpdateChip, triggerAppUpdateCheck } from "@/app/appUpdateChip";
 import { editorAppUpdateAssistantWork, prepareEditorForAppUpdateRestart } from "@/editor/appUpdateRestart";
+import { mountCanvasToolbarSlot } from "./editorZoomToolbar";
 import { beginGameExport, endGameExport } from "./gameExportNotice";
 import { projectRepository } from "@/project/persistence/repository";
 import { sameProjectTarget } from "@/project/persistence/target";
@@ -174,6 +175,7 @@ let disposeProjectLabel: (() => void) | null = null;
 let disposeMapCrumb: (() => void) | null = null;
 let disposeStatusStrip: (() => void) | null = null;
 let disposeAppUpdateChip: (() => void) | null = null;
+let disposeAppUpdateCheckButton: (() => void) | null = null;
 let paintStripSave: ((state: AutoSaveState) => void) | null = null;
 let lastLoggedAutoSaveKind: AutoSaveState["kind"] | null = null;
 // 실패 에피소드가 진행 중인가. error 로 켜지고 saved/idle 로 꺼진다 — 재시도 중(saving)에도
@@ -213,6 +215,9 @@ function rebuildTopbar(topbar: HTMLElement): void {
   disposeMapCrumb = null;
   disposeAppUpdateChip?.();
   disposeAppUpdateChip = null;
+  disposeAppUpdateCheckButton?.();
+  disposeAppUpdateCheckButton = null;
+  mountCanvasToolbarSlot(null);
   installTopbarChords();
   while (topbar.firstChild) topbar.removeChild(topbar.firstChild);
   const mode = getMode();
@@ -238,9 +243,14 @@ function rebuildTopbar(topbar: HTMLElement): void {
   );
   menuBar.append(lead);
 
-  // 가운데 — 편집 칸 한 분절: 지형 · 바닥 · 상위 · 기물 · 이벤트. 「지형」은 레이어가 아니라 붓(토글)이라 radiogroup 밖 첫 칸이다.
+  // 가운데 — 도구 트레이(칠하기·영역·자동 채우기·↶↷) + 편집 칸 한 분절(지형·바닥·상위·기물·이벤트).
   const center = el("div", { class: "studio-bar-center", dataset: { testid: "studio-bar-center" } });
+  let toolTraySlot: HTMLElement | null = null;
   if (mode === "edit") {
+    toolTraySlot = el("div", {
+      class: "studio-tool-tray-slot canvas-header-tray-slot",
+      dataset: { testid: "studio-tool-tray-slot" },
+    });
     const [relief, layers] = makeLeftLayerSwitcher(editorState.get());
     layers.classList.add("header-layer-switcher");
     let painted = `${editorState.get().layer}|${editorState.get().upperEditUnit}|${editorState.get().tool === "relief"}`;
@@ -251,45 +261,60 @@ function rebuildTopbar(topbar: HTMLElement): void {
       painted = key;
       paintLayerSwitcher(relief, layers, state);
     });
-    center.append(el("div", {
-      class: "studio-layer-segment",
-      attrs: { role: "group", "aria-label": "편집 칸" },
-      dataset: { testid: "studio-layer-segment" },
-      children: [relief, layers],
-    }));
+    center.append(
+      toolTraySlot,
+      el("div", {
+        class: "studio-layer-segment",
+        attrs: { role: "group", "aria-label": "편집 칸" },
+        dataset: { testid: "studio-layer-segment" },
+        children: [relief, layers],
+      }),
+    );
   }
   menuBar.append(center);
 
-  // 오른쪽 — 자료 · 조수 · 저장 · 실행 · 더 보기.
+  // 오른쪽 — 아이콘 유틸(자료집·소재·⌘K·AI 설정 | 업데이트 확인) · 실행.
   const trailing = el("div", {
     class: "editor-topbar-trailing studio-bar-trailing",
     dataset: { testid: "editor-topbar-trailing" },
   });
-  trailing.append(
-    toolButton({ testId: "toolbar-database", icon: "database", label: headerLabel("databaseShort"), title: headerLabel("database"), onClick: () => openDatabaseModalLazy() }),
-    hiddenTopbarControl(toolButton({ testId: "toolbar-resource-manager", icon: "image", label: headerLabel("resources"), title: headerLabel("resourceLibrary"), onClick: () => openResourceModal() })),
-    // 방향 C(2026-11-30): 조수 입구는 아래 한 줄 바의 ✦ 다 — 톱바 「조수」 는 DOM 에만 남는다.
-    hiddenTopbarControl(toolButton({ testId: "topbar-assistant", icon: TOPBAR_ICONS.sparkle, label: "조수", title: "조수 열기", onClick: () => openAssistantDock() })),
-    ...(mode === "edit" ? [renderHostConnectionIndicator()] : []),
-  );
-  if (mode === "edit") trailing.append(renderTestPlayButton());
-  // 앱 업데이트 녹색 아이콘 — 새 버전이 있을 때만 오른쪽 상단에 보인다(데스크톱 앱만, src/app/appUpdateChip.ts).
+  const updateCheck = renderAppUpdateCheckIconButton({
+    className: "studio-icon-button studio-bar-update-check",
+    beforeRestart: prepareEditorForAppUpdateRestart,
+  });
+  disposeAppUpdateCheckButton = updateCheck.dispose;
   const updateChip = renderAppUpdateChip({
     className: "studio-icon-button",
     beforeRestart: prepareEditorForAppUpdateRestart,
     assistantWork: editorAppUpdateAssistantWork,
   });
-  if (updateChip) {
-    disposeAppUpdateChip = updateChip.dispose;
-    trailing.append(updateChip.element);
-  }
-  // ⋯ 더 보기 — 도움말·언어·AI 설정의 화면 입구. ⌘K 만으로는 초보가 찾지 못한다(editor-main-ui-vqa 6번, 2026-11-23).
-  // 버튼 줄이기 2회차: 같은 항목을 왼쪽 프로젝트 메뉴가 함께 든다 — 메뉴 단추가 둘이면 어느 쪽에 무엇이 있는지 헷갈렸다.
-  // ⋯ 는 DOM 에만 남긴다(단축·시험이 testid 로 닿는다).
+  if (updateChip) disposeAppUpdateChip = updateChip.dispose;
+
+  trailing.append(
+    toolButton({ testId: "toolbar-database", icon: "database", title: headerLabel("database"), onClick: () => openDatabaseModalLazy() }),
+    toolButton({ testId: "toolbar-resource-manager", icon: "image", title: headerLabel("resourceLibrary"), onClick: () => openResourceModal() }),
+    toolButton({
+      testId: "workspace-command-palette-button",
+      icon: "command",
+      title: "명령 팔레트 — 명령 실행 · 맵 이동 (Ctrl+K)",
+      keys: "Control+K",
+      onClick: () => requestCommandPalette(),
+    }),
+    toolButton({ testId: "studio-ai-settings", icon: "gear", title: "AI 설정", onClick: () => openAiSettingsModal() }),
+    // 방향 C(2026-11-30): 조수 입구는 아래 한 줄 바의 ✦ 다 — 톱바 「조수」 는 DOM 에만 남는다.
+    hiddenTopbarControl(toolButton({ testId: "topbar-assistant", icon: TOPBAR_ICONS.sparkle, label: "조수", title: "조수 열기", onClick: () => openAssistantDock() })),
+    el("span", { class: "studio-bar-trailing-divider", attrs: { "aria-hidden": "true" } }),
+    updateCheck.element,
+    ...(updateChip ? [updateChip.element] : []),
+    ...(mode === "edit" ? [renderHostConnectionIndicator()] : []),
+  );
+  if (mode === "edit") trailing.append(renderTestPlayButton());
+  // ⋯ 더 보기 — DOM 에만 남긴다(단축·시험이 testid 로 닿는다).
   trailing.append(hiddenTopbarControl(renderMoreMenu(topbar)));
   menuBar.append(trailing);
 
   topbar.append(menuBar);
+  if (toolTraySlot) mountCanvasToolbarSlot(toolTraySlot);
   disposeTopbarFit = installTopbarFit(menuBar);
   restoreFocus(topbar, focusSnapshot);
   installDelayedTooltips(topbar);

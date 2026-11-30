@@ -124,8 +124,9 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
   let lastRender: { trace: ActivityTrace; actor?: string; level: string; shown: number; severity: string; selectedActor: string; query: string; failed: boolean; length: number } | undefined;
   function render(): void {
     const level = getActivityLevel();
-    root.dataset.level = level;
-    root.hidden = level === "none" || !trace;
+    if (root.dataset.level !== level) root.dataset.level = level;
+    const shouldHideRoot = level === "none" || !trace;
+    if (root.hidden !== shouldHideRoot) root.hidden = shouldHideRoot;
     if (!trace || level === "none") return;
     const current = trace;
     const failed = activityArchiveFailed(current.id);
@@ -143,9 +144,14 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
       if (!actors.includes(selectedActor)) selectedActor = "";
       actorFilter.value = selectedActor;
     }
-    actorFilter.hidden = Boolean(actor) || actors.length < 2;
-    meta.hidden = level !== "trace"; controls.hidden = level !== "trace"; columns.hidden = level !== "trace";
-    root.dataset.member = String(Boolean(actor));
+    const hideActorFilter = Boolean(actor) || actors.length < 2;
+    if (actorFilter.hidden !== hideActorFilter) actorFilter.hidden = hideActorFilter;
+    const hideTraceChrome = level !== "trace";
+    if (meta.hidden !== hideTraceChrome) meta.hidden = hideTraceChrome;
+    if (controls.hidden !== hideTraceChrome) controls.hidden = hideTraceChrome;
+    if (columns.hidden !== hideTraceChrome) columns.hidden = hideTraceChrome;
+    const nextMember = String(Boolean(actor));
+    if (root.dataset.member !== nextMember) root.dataset.member = nextMember;
     // 팀원 상세에서도 4단계 파이프라인 머리를 보인다 — 그 팀원의 기록만으로 단계를 센다.
     pipeline.update(actor ? { ...current, entries: index.byActor.get(actor) ?? [] } : current);
     const metaText = `실행 기록 · ${current.entries.length}건 · ${current.phase}`;
@@ -237,7 +243,8 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     const soloActor = actor ? true : actors.filter(id => id !== "system").length <= 1;
     const total = rows.length;
     if (level !== "brief") rows = rows.slice(-shown);
-    more.hidden = level === "brief" || total <= shown;
+    const hideMore = level === "brief" || total <= shown;
+    if (more.hidden !== hideMore) more.hidden = hideMore;
     const rowSignature = (entry: ActivityEntry): string => JSON.stringify([level, soloActor, entry.status, entry.endedAt, entry.summary, entry.at, entry.durationMs, entry.name, actorLabel(current, entry.actor), entry.visuals?.map(v => v.id)]);
     const rowsSignature = JSON.stringify([current.id, current.startedAt, rows.length ? rows.map(entry => [entry.id, rowSignature(entry)]) : [current.phase, query, severity]]);
     if (rowsSignature !== lastRowsSignature) {
@@ -330,7 +337,8 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     if (level === "brief" && recent && ["turn", "delta", "heartbeat"].includes(recent.kind) && !["완료", "적용됨", "검토 대기", "실패", "중단", "버림"].includes(current.phase)) warnings.unshift("생각하는 중…");
     const warningText = warnings.filter(Boolean).join(" ");
     if (notice.textContent !== warningText) notice.textContent = warningText;
-    notice.hidden = !warningText;
+    const hideNotice = !warningText;
+    if (notice.hidden !== hideNotice) notice.hidden = hideNotice;
   }
   search.addEventListener("input", () => { query = search.value.toLowerCase(); render(); });
   actorFilter.addEventListener("change", () => { selectedActor = actorFilter.value; render(); });

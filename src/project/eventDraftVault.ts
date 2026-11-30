@@ -225,6 +225,7 @@ export function preserveEventDraftsOnProject(
   incoming: Project,
   live: Project,
   refreshCleanDrafts: readonly { readonly mapId: MapId; readonly eventId: string }[] = [],
+  options?: { readonly reuseIncomingIfNoDrafts?: boolean },
 ): Project {
   // Refresh vault from live first so in-flight editor edits win over stale vault rows.
   for (const [mapId, map] of Object.entries(live.maps)) {
@@ -233,7 +234,7 @@ export function preserveEventDraftsOnProject(
       rememberEventDraftVaultEntry(mapId, event);
     }
   }
-  const withLiveDrafts = projectWithLiveDrafts(incoming, live, refreshCleanDrafts);
+  const withLiveDrafts = projectWithLiveDrafts(incoming, live, refreshCleanDrafts, options);
   return applyEventDraftVault(withLiveDrafts);
 }
 
@@ -241,7 +242,18 @@ function projectWithLiveDrafts(
   incoming: Project,
   live: Project,
   refreshCleanDrafts: readonly { readonly mapId: MapId; readonly eventId: string }[],
+  options?: { readonly reuseIncomingIfNoDrafts?: boolean },
 ): Project {
+  if (options?.reuseIncomingIfNoDrafts) {
+    let hasLiveDraft = false;
+    for (const liveMap of Object.values(live.maps)) {
+      if (liveDrafts(liveMap.events).length > 0) {
+        hasLiveDraft = true;
+        break;
+      }
+    }
+    if (!hasLiveDraft) return incoming;
+  }
   const next = cloneKeepingDigests(incoming);
   for (const [mapId, liveMap] of Object.entries(live.maps)) {
     const targetMap = next.maps[mapId];

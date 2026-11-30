@@ -154,6 +154,8 @@ export class AgentGhostPreviewRenderer {
   /** 이미 내려앉아 보이는 칸의 다음 인덱스. 프레임은 이 앞을 다시 건드리지 않는다. */
   private paintedThrough = 0;
   private phaseChipKey = "";
+  private phaseChipPositionFrame = 0;
+  private pendingPhaseChipPreviews: readonly AgentGhostPreview[] = [];
   private tileLayerKey = "";
   private currentToolName: string = "";
   private tileLayerParent: Phaser.GameObjects.Container | null = null;
@@ -658,7 +660,20 @@ export class AgentGhostPreviewRenderer {
     const key = `${info.text}|${info.spinner}|${isAgentGhostPreviewHidden()}|${view.x}|${view.y}|${view.width}|${view.height}|${this.scene.cameras.main.zoom}|${region ? `${region.x},${region.y},${region.width},${region.height}` : ""}`;
     if (key === this.phaseChipKey) return;
     this.phaseChipKey = key;
-    this.positionPhaseChip(previews);
+    this.schedulePositionPhaseChip(previews);
+  }
+
+  private schedulePositionPhaseChip(previews: readonly AgentGhostPreview[]): void {
+    this.pendingPhaseChipPreviews = previews;
+    if (typeof requestAnimationFrame !== "function") {
+      this.positionPhaseChip(previews);
+      return;
+    }
+    if (this.phaseChipPositionFrame) return;
+    this.phaseChipPositionFrame = requestAnimationFrame(() => {
+      this.phaseChipPositionFrame = 0;
+      this.positionPhaseChip(this.pendingPhaseChipPreviews);
+    });
   }
 
   private positionPhaseChip(previews: readonly AgentGhostPreview[]): void {
@@ -703,6 +718,11 @@ export class AgentGhostPreviewRenderer {
   }
 
   private clearPhaseChip(): void {
+    if (this.phaseChipPositionFrame && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(this.phaseChipPositionFrame);
+    }
+    this.phaseChipPositionFrame = 0;
+    this.pendingPhaseChipPreviews = [];
     this.phaseChip?.remove();
     this.phaseChip = null;
     this.phaseChipKey = "";
