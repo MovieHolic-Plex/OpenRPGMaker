@@ -276,6 +276,14 @@ export function markTeamBoardFailed(state: TeamBoardState, message: string): Tea
   return { ...state, phase: "실패", error: message };
 }
 
+/** 「실패」로 접힌 까닭 — 판의 오류, 없으면 실패한 구성원의 마지막 말. 실패가 아니면 undefined. */
+export function teamBoardFailureReason(state: TeamBoardState): string | undefined {
+  if (state.phase !== "실패") return undefined;
+  return state.error
+    || state.agents.filter(agent => agent.state === "실패").map(agent => `${agent.roleLabel}: ${agent.summary || agent.lastLine}`).join("\n")
+    || undefined;
+}
+
 export function teamBoardTotals(state: TeamBoardState): { agents: number; toolCalls: number; toolErrors: number; running: number } {
   return state.agents.reduce(
     (acc, agent) => ({

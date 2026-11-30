@@ -94,7 +94,8 @@ function put(trace: ActivityTrace, entry: ActivityEntry, replace = -1): Activity
 export function activityNote(trace: ActivityTrace, name: string, summary: string, status: ActivityEntry["status"] = "info", data?: unknown, at = Date.now()): ActivityTrace {
   return put(trace, { id: `${trace.id}:${trace.serial}`, at, actor: "system", kind: "status", name, status, summary: activityText(summary), output: data === undefined ? undefined : activityPayload(data) });
 }
-export function activityPhase(trace: ActivityTrace, phase: string, at = Date.now()): ActivityTrace {
+/** `reason` — 「실패」·「중단」으로 접힌 까닭. 없으면 복사한 로그만으로는 어느 갈래에서 멈췄는지 알 수 없다(2026-11-30). */
+export function activityPhase(trace: ActivityTrace, phase: string, at = Date.now(), reason?: string | null): ActivityTrace {
   if (trace.phase === phase) return trace;
   let next = trace;
   if (["완료", "적용됨", "버림", "중단", "실패", "검토 대기"].includes(phase)) {
@@ -104,7 +105,8 @@ export function activityPhase(trace: ActivityTrace, phase: string, at = Date.now
       if (entry.status === "running") next = put(next, { ...entry, status: "info", endedAt: at, summary: `${entry.summary} · 종료 응답 없음` }, i);
     }
   }
-  return { ...activityNote(next, "run.phase", phase, phase === "실패" ? "error" : "info", undefined, at), phase };
+  const why = reason?.trim();
+  return { ...activityNote(next, "run.phase", why ? `${phase} — ${why}` : phase, phase === "실패" ? "error" : "info", why ? { reason: why } : undefined, at), phase };
 }
 function lastIndex(entries: readonly ActivityEntry[], match: (entry: ActivityEntry) => boolean): number {
   for (let i = entries.length - 1; i >= 0; i--) if (match(entries[i]!)) return i;

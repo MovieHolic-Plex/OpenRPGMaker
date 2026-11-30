@@ -1,6 +1,6 @@
 import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 import { BLIND_MODEL_FINDING, isBlindImageStatus } from "../scripts/lib/piTeamRuntime";
-import { createTeamBoardState, reduceTeamBoard, markTeamBoardReview, type TeamBoardState } from "@/ai/piAgent/teamBoardState";
+import { createTeamBoardState, reduceTeamBoard, markTeamBoardFailed, markTeamBoardReview, teamBoardFailureReason, type TeamBoardState } from "@/ai/piAgent/teamBoardState";
 import { teamActivityAge, teamObservation } from "@/editor/panels/aiTeamObservation";
 import { activityPhase } from "@/ai/activityTrace";
 import { Window } from "happy-dom";
@@ -96,6 +96,16 @@ describe("aiTeam", () => {
         const interrupted = teamObservation(state.agents[0], activityPhase(state.trace!, "실패", 4000));
         expect(interrupted.result).toContain("종료 응답 없음");
         expect(interrupted.result).not.toContain("칠했어요");
+      });
+
+      // 2026-11-30: 「실패」 행만 남아 어느 갈래에서 멈췄는지 로그로 알 수 없었다.
+      it("records why a run was marked failed on the run.phase entry", () => {
+        const failed = markTeamBoardFailed(team(), "검수 문제 미해결 · 적용 보류");
+        const trace = activityPhase(failed.trace!, failed.phase, 5000, teamBoardFailureReason(failed));
+        const phase = trace.entries.at(-1)!;
+        expect(phase).toMatchObject({ name: "run.phase", status: "error", summary: "실패 — 검수 문제 미해결 · 적용 보류", output: { reason: "검수 문제 미해결 · 적용 보류" } });
+        expect(teamBoardFailureReason(markTeamBoardReview(team(), []))).toBeUndefined();
+        expect(activityPhase(team().trace!, "완료", 5000).entries.at(-1)).toMatchObject({ summary: "완료", output: undefined });
       });
 
       it("orders overlapping tool receipts by completion time", () => {
