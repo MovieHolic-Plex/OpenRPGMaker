@@ -94,7 +94,7 @@ const ACTOR1_POSE_PROFILES: readonly ActorPoseProfile[] = [
     sourceTag: "Actor1:6",
     gender: "male",
     summary: "검은 단발과 은색 이마띠·황금장식 파란 로브의 남성 마법사(Actor1:6)",
-    charTags: ["마법사", "파란로브", "흑발", "남성", "Actor1", "Actor1:6"],
+    charTags: ["마법사", "파란로브", "흑발", "검은 머리", "남성", "Actor1", "Actor1:6"],
   },
   {
     actorIndex: 7,
@@ -105,7 +105,7 @@ const ACTOR1_POSE_PROFILES: readonly ActorPoseProfile[] = [
     gender: "female",
     age: "youth",
     summary: "주황 띠 파란 챙모자와 검은 긴 머리·황금장식 파란 로브의 여성 마법사(Actor1:7)",
-    charTags: ["마법사", "파란모자", "파란로브", "흑발", "여성", "Actor1", "Actor1:7"],
+    charTags: ["마법사", "파란모자", "파란로브", "흑발", "검은 머리", "여성", "Actor1", "Actor1:7"],
   },
 ];
 
