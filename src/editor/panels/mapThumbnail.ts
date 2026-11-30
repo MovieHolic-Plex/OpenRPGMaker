@@ -4,7 +4,8 @@
 // 않고 맵 id 해시로 만든 대체 무늬를 남긴다. 캐시 키는 맵 내용 시그니처라서 타일을
 // 고치면 자동으로 다시 렌더된다. 캐시는 렌더된 캔버스를 그대로 들고 있는다 — data URL
 // 로 두면 재렌더마다 이미지 디코드를 기다려야 해서 행이 한 번 비어 보인다.
-import { drawMapTileLayer, drawMapTileLayers, loadTilesetImage } from "@/editor/mapTileDraw";
+import { drawMapTileLayers, loadTilesetImage } from "@/editor/mapTileDraw";
+import { drawMapTileLayer } from "@/editor/mapTileDrawCore";
 import { store } from "@/project/store";
 import type { GameMap, MapId, Project, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
@@ -303,7 +304,7 @@ export function renderSharedMapStage(
     fullContext.fillStyle = "#1b2430";
     fullContext.fillRect(0, 0, stageWidth, stageHeight);
 
-    const shouldSlice = typeof window !== "undefined" && typeof drawMapTileLayer === "function" && map.width * map.height > 1024;
+    const shouldSlice = typeof window !== "undefined" && map.width * map.height > 1024;
     if (!shouldSlice) {
       drawMapTileLayers(fullContext, image, map, tileset, stageScale);
     } else {
