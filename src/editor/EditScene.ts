@@ -1060,7 +1060,7 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     // Relief paging also follows small/non-lazy maps. Its page-window key
     // avoids work while the camera remains inside the same resident page range.
-    this.reliefStrips?.syncView();
+    if (this.reliefStrips?.syncView()) this.requestRenderFrame();
     syncTileCulling(this, view, this.activeTileSize());
   }
 

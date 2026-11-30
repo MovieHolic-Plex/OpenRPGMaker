@@ -52,9 +52,13 @@ const STAGE_ROW_CHUNK = 16;
 
 const renderedCache = new Map<string, HTMLCanvasElement>();
 const stageCache = new Map<string, HTMLCanvasElement>();
+const latestStageByMapId = new Map<MapId, HTMLCanvasElement>();
 const inFlightStages = new Map<string, Promise<HTMLCanvasElement | null>>();
 const mapContentHashes = new WeakMap<GameMap, number>();
 const pendingTestIdsByKey = new Map<string, Set<string>>();
+const pendingTimersByKey = new Map<string, number>();
+const pendingKeyByTestId = new Map<string, string>();
+const UPDATE_COALESCE_MS = 220;
 let active = 0;
 const waiting: (() => void)[] = [];
 
@@ -91,20 +95,44 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
     return canvas;
   }
 
+  const previousStage = latestStageByMapId.get(mapId);
   if (options.seedFrom && options.seedFrom.width > 0 && options.seedFrom.height > 0) blit(canvas, options.seedFrom, "pending");
+  else if (previousStage && previousStage.width > 0 && previousStage.height > 0) blit(canvas, previousStage, "pending");
   else paintFallback(canvas, mapId);
+  const priorKey = pendingKeyByTestId.get(testId);
+  if (priorKey && priorKey !== key) {
+    const priorSet = pendingTestIdsByKey.get(priorKey);
+    priorSet?.delete(testId);
+    if (priorSet && priorSet.size === 0) {
+      pendingTestIdsByKey.delete(priorKey);
+      const priorTimer = pendingTimersByKey.get(priorKey);
+      if (priorTimer !== undefined && typeof window !== "undefined") {
+        window.clearTimeout(priorTimer);
+        pendingTimersByKey.delete(priorKey);
+      }
+    }
+  }
+  pendingKeyByTestId.set(testId, key);
   const waitingTestIds = pendingTestIdsByKey.get(key);
   if (waitingTestIds) {
     // Another thumbnail with a different testId (e.g. a second agent viewing the same map) is already rendering this key; register so we also receive the completed blit.
     waitingTestIds.add(testId);
   } else {
     pendingTestIdsByKey.set(key, new Set([testId]));
-    // Let the editor canvas paint once before thumbnail rasterization starts. Canvas previews are
-    // intentionally asynchronous, but a resolved Promise still runs before the browser gets a
-    // paint opportunity and can make opening a large map feel frozen.
-    const start = (): void => { void paintFromMap(project, map, key, width, height); };
-    if (typeof window !== "undefined" && typeof window.setTimeout === "function") window.setTimeout(start, 0);
-    else start();
+    // Let the editor canvas paint once before thumbnail rasterization starts.
+    // When this map already has a rendered preview on screen, coalesce rapid edits/AI checkpoints
+    // (paint drags, back-to-back checkpoints) instead of rasterizing thousands of tiles per event.
+    const start = (): void => {
+      pendingTimersByKey.delete(key);
+      void paintFromMap(project, map, key, width, height);
+    };
+    if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+      const delay = previousStage && map.width * map.height > 1024 ? UPDATE_COALESCE_MS : 0;
+      const timer = window.setTimeout(start, delay);
+      pendingTimersByKey.set(key, timer);
+    } else {
+      start();
+    }
   }
   return canvas;
 }
@@ -208,6 +236,12 @@ async function paintFromMap(
   } catch {
     // 대체 무늬가 이미 그려져 있다 — 목록 렌더가 썸네일 하나 때문에 멈추면 안 된다.
   } finally {
+    const doneIds = pendingTestIdsByKey.get(key);
+    if (doneIds) {
+      for (const id of doneIds) {
+        if (pendingKeyByTestId.get(id) === key) pendingKeyByTestId.delete(id);
+      }
+    }
     pendingTestIdsByKey.delete(key);
     release();
   }
@@ -263,6 +297,8 @@ export function renderSharedMapStage(
         continue;
       }
       for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
+        // Abort superseded map snapshots mid-render so rapid checkpoints/paints never finish dead work.
+        if (store.getCurrent().maps[map.id] !== map) return null;
         const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
         drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
         if (end < map.height || layer === "lower") await yieldToTask();
@@ -270,6 +306,7 @@ export function renderSharedMapStage(
     }
 
     stageCache.set(sKey, full);
+    latestStageByMapId.set(map.id, full);
     while (stageCache.size > STAGE_CACHE_MAX) {
       const oldest = stageCache.keys().next();
       if (oldest.done) break;

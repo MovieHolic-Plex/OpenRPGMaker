@@ -703,9 +703,11 @@ export class AgentGhostPreviewRenderer {
     });
     const hostOffsetX = hostRect ? canvasRect.left - hostRect.left : 0;
     const hostOffsetY = hostRect ? canvasRect.top - hostRect.top : 0;
-    chip.style.left = `${Math.round(hostOffsetX + placement.left)}px`;
-    chip.style.top = `${Math.round(hostOffsetY + placement.top)}px`;
-    chip.dataset.chipMode = placement.mode;
+    const nextLeft = `${Math.round(hostOffsetX + placement.left)}px`;
+    const nextTop = `${Math.round(hostOffsetY + placement.top)}px`;
+    if (chip.style.left !== nextLeft) chip.style.left = nextLeft;
+    if (chip.style.top !== nextTop) chip.style.top = nextTop;
+    if (chip.dataset.chipMode !== placement.mode) chip.dataset.chipMode = placement.mode;
   }
 
   private previewBoundingRegion(previews: readonly AgentGhostPreview[]): AgentGhostBounds | null {
@@ -733,7 +735,7 @@ export class AgentGhostPreviewRenderer {
     if (this.animGroup && this.schedule.length) this.update();
     if (typeof document === "undefined") return;
     this.clearDomMarkers();
-    this.positionPhaseChip(previews);
+    this.schedulePositionPhaseChip(previews);
     if (previews.length === 0) return;
     const host = this.scene.game.canvas.parentElement;
     if (!host) return;
