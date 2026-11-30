@@ -24,6 +24,8 @@ type QueuedImageRequest = {
 
 type DeferredLoaderQueue = {
   waiting: boolean;
+  startScheduled: boolean;
+  pendingStartCount: number;
   readonly items: QueuedImageRequest[];
 };
 
@@ -40,48 +42,36 @@ function sceneStillAlive(scene: SceneImageHost): boolean {
   return scene.sys?.isActive ? scene.sys.isActive() : true;
 }
 
-function startOrDeferImageRequest(
+function getLoaderQueue(scene: SceneImageHost): DeferredLoaderQueue {
+  let queue = deferredQueues.get(scene);
+  if (!queue) {
+    queue = { waiting: false, startScheduled: false, pendingStartCount: 0, items: [] };
+    deferredQueues.set(scene, queue);
+  }
+  return queue;
+}
+
+function attachAndEnqueueImage(
   scene: SceneImageHost,
   inFlight: Map<string, Promise<string | undefined>>,
   request: QueuedImageRequest,
-): void {
+): boolean {
   if (!sceneStillAlive(scene)) {
     deferredQueues.delete(scene);
     inFlight.delete(request.textureKey);
     request.resolve(undefined);
-    return;
+    return false;
   }
   if (scene.textures.exists(request.textureKey)) {
     inFlight.delete(request.textureKey);
     request.resolve(request.textureKey);
-    return;
+    return false;
   }
-  // Phaser LoaderPlugin 은 LOADING/PROCESSING 중에 넣은 파일이 loadComplete() 의 list.clear() 로
-  // 증발하거나 start() 가 무시될 수 있다. 진행 중인 배치가 끝난 직후 새 배치로 안전하게 시작한다.
-  if (typeof scene.load.isLoading === "function" && scene.load.isLoading()) {
-    let queue = deferredQueues.get(scene);
-    if (!queue) {
-      queue = { waiting: false, items: [] };
-      deferredQueues.set(scene, queue);
-    }
-    queue.items.push(request);
-    if (!queue.waiting) {
-      queue.waiting = true;
-      scene.load.once("complete", () => {
-        queue!.waiting = false;
-        const batch = queue!.items.splice(0, queue!.items.length);
-        if (batch.length === 0) return;
-        for (const item of batch) {
-          startOrDeferImageRequest(scene, inFlight, item);
-        }
-      });
-    }
-    return;
-  }
-
   const finish = (): void => {
     scene.load.off(`filecomplete-image-${request.textureKey}`, onComplete);
     scene.load.off("loaderror", onError);
+    const queue = deferredQueues.get(scene);
+    if (queue && queue.pendingStartCount > 0) queue.pendingStartCount -= 1;
   };
   const onComplete = (): void => {
     finish();
@@ -105,7 +95,70 @@ function startOrDeferImageRequest(
   scene.load.once(`filecomplete-image-${request.textureKey}`, onComplete);
   scene.load.on("loaderror", onError);
   scene.load.image(request.textureKey, request.url);
-  if (typeof scene.load.isLoading !== "function" || !scene.load.isLoading()) scene.load.start();
+  getLoaderQueue(scene).pendingStartCount += 1;
+  return true;
+}
+
+function scheduleBatchStart(scene: SceneImageHost): void {
+  const queue = getLoaderQueue(scene);
+  if (queue.startScheduled) return;
+  queue.startScheduled = true;
+  queueMicrotask(() => {
+    queue.startScheduled = false;
+    if (!sceneStillAlive(scene)) {
+      deferredQueues.delete(scene);
+      return;
+    }
+    if (queue.pendingStartCount === 0) return;
+    if (typeof scene.load.isLoading !== "function" || !scene.load.isLoading()) {
+      scene.load.start();
+    }
+  });
+}
+
+function startOrDeferImageRequest(
+  scene: SceneImageHost,
+  inFlight: Map<string, Promise<string | undefined>>,
+  request: QueuedImageRequest,
+): void {
+  if (!sceneStillAlive(scene)) {
+    deferredQueues.delete(scene);
+    inFlight.delete(request.textureKey);
+    request.resolve(undefined);
+    return;
+  }
+  if (scene.textures.exists(request.textureKey)) {
+    inFlight.delete(request.textureKey);
+    request.resolve(request.textureKey);
+    return;
+  }
+  // Phaser LoaderPlugin 은 LOADING/PROCESSING 중에 넣은 파일이 loadComplete() 의 list.clear() 로
+  // 증발하거나 start() 가 무시될 수 있다. 진행 중인 배치가 끝난 직후 한 배치로 묶어 시작한다.
+  if (typeof scene.load.isLoading === "function" && scene.load.isLoading()) {
+    const queue = getLoaderQueue(scene);
+    queue.items.push(request);
+    if (!queue.waiting) {
+      queue.waiting = true;
+      scene.load.once("complete", () => {
+        queue.waiting = false;
+        const batch = queue.items.splice(0, queue.items.length);
+        if (batch.length === 0) return;
+        let queuedAny = false;
+        for (const item of batch) {
+          if (attachAndEnqueueImage(scene, inFlight, item)) queuedAny = true;
+        }
+        if (queuedAny && (typeof scene.load.isLoading !== "function" || !scene.load.isLoading())) {
+          scene.load.start();
+        }
+      });
+    }
+    return;
+  }
+
+  // 같은 동기 루프에서 들어온 여러 이미지 요청을 한 배치에 모아 병렬 다운로드하도록 마이크로태스크에서 1회 시작한다.
+  if (attachAndEnqueueImage(scene, inFlight, request)) {
+    scheduleBatchStart(scene);
+  }
 }
 
 /** 성공하면 그 텍스처 키를, 로드 실패면 `undefined` 를 돌려준다(예외를 던지지 않는다). */

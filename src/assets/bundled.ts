@@ -1044,9 +1044,37 @@ export function ensureBundledProjectTextures(
   scene.load.start();
 }
 
+function removeAnimationsForTexture(scene: Phaser.Scene, textureKey: string): void {
+  const anims = scene.anims as unknown as {
+    remove?: (key: string) => unknown;
+    anims?: { entries?: Record<string, unknown> };
+  } | undefined;
+  if (!anims || typeof anims.remove !== "function") return;
+  const prefix = `${textureKey}:`;
+  const keys = new Set<string>();
+  const entries = anims.anims?.entries;
+  if (entries && typeof entries === "object") {
+    for (const key of Object.keys(entries)) {
+      if (key.startsWith(prefix) || (textureKey === TEX_TILESET && CHIPSET_ANIMATION_STRIPS.some((s) => key === s.key || key.startsWith(`${s.key}_`)))) {
+        keys.add(key);
+      }
+    }
+  }
+  for (const strip of CHIPSET_ANIMATION_STRIPS) {
+    keys.add(chipsetAnimationKey(textureKey, strip.key));
+    for (const quarter of TILE_QUARTERS) {
+      keys.add(chipsetAnimationKey(textureKey, `${strip.key}_${quarter.name}`));
+    }
+  }
+  for (const key of keys) {
+    if (scene.anims.exists(key)) anims.remove(key);
+  }
+}
+
 /**
  * preload 단계에서 일시적 네트워크/429 오류로 실패해 플레이스홀더로 대체된 번들 칩셋을 복구한다.
- * 플레이스홀더 텍스처를 먼저 지우고 `ensureBundledProjectTextures` 의 재시도 경로로 다시 받아 프레임·애니메이션을 복원한다.
+ * 플레이스홀더 텍스처와 그 프레임을 붙잡고 있는 애니메이션을 먼저 지우고 `ensureBundledProjectTextures` 의
+ * 재시도 경로로 다시 받아 프레임·애니메이션을 복원한다.
  * `onRecovered` 에는 이번 복구에서 실제로 텍스처가 복원된 번들 칩셋 키(원본·raw loadKey 포함) 집합이 전달된다.
  */
 export function recoverFailedBundledChipsets(
@@ -1066,6 +1094,7 @@ export function recoverFailedBundledChipsets(
     const asset = byLoadKey.get(failedKey);
     if (!asset || seenTextureKeys.has(asset.textureKey)) continue;
     seenTextureKeys.add(asset.textureKey);
+    removeAnimationsForTexture(scene, asset.textureKey);
     const loadKey = chipsetLoadTextureKey(asset.textureKey);
     if (scene.textures.exists(loadKey)) scene.textures.remove(loadKey);
     if (loadKey !== asset.textureKey && scene.textures.exists(asset.textureKey)) scene.textures.remove(asset.textureKey);
