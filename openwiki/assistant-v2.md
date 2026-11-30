@@ -972,13 +972,15 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   - 빈 시작 맵 치환 시 요청·제목의 장소 낱말 정규식(`PLACE_NOUN`) 고르기를 지우고 정해진 이름 「방」(겹치면 「방 2」…)으로 바꾼다.
 
 
-## 마을 빌더는 이름을 읽지 않는다 — `spec.theme` · `spec.features` id (2026-12-01, AUDIT §7 · §10-9)
+## 마을·던전 빌더는 이름을 읽지 않는다 — `spec.theme` · `spec.features` id (2026-12-01, AUDIT §7 · §10-9)
 
 - `villageArgs`(`src/ai/v2/place/builders/village.ts`)가 장소 이름·특징·구역 글에서 테마·꼴·숲·성벽·포구·어촌·밭·헛간 낱말을 찾던 것을 지웠다.
   - 테마: `spec.theme`(또는 `hints.theme`)이 `VILLAGE_THEMES`(river · coast · desert · snow · swamp) id 일 때만. 모르는 값은 알리고 버린다.
   - 특징: `spec.features` 의 `VILLAGE_FEATURES` id(plaza · riverbank · scatter · harbour · walls · forest · dense forest · conifer · broadleaf · fishing · fields · barn)만. `harbor`·`dense` 는 같은 id 로 읽는다. 모르는 값은 알린다. 밭·헛간 덧붙이기(`farmAddons`)도 이 id 를 본다.
   - 이름에 땅 모양 낱말이 없으면 모델이 적은 `landform`·`terrain`·`tiers`·`high`·`settle` 힌트를 버리던 덮어쓰기와, 무협·여관 낱말 알림을 지웠다.
-- 마을 카드(`VILLAGE_CARD`)가 두 id 목록을 싣는다. 시험 `test/villageSpecFields.test.ts`.
+- 마을 카드(`VILLAGE_CARD`)가 두 id 목록을 싣는다.
+- 던전(`dungeonArgs`): 여러 층의 방향은 이름의 «탑·지하» 낱말이 아니라 종류(tower = 위, 나머지 = 아래)와 `hints.direction`, 적 없는 던전은 이름의 «빈 던전» 이 아니라 `features:["empty"]`(또는 `hints.populate:false`). 문·횃불 낱말 알림은 지웠다. 적·보스 종은 전처럼 features 에서 읽는다.
+- 시험 `test/builderSpecFields.test.ts`.
 
 
 ## 켜는 법
