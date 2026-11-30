@@ -6,6 +6,7 @@ import type { AudioAsk } from "./audio";
 import type { CombatAsk } from "./combat";
 import { DEFAULT_TURN, declaredTurn, type RequestScope, type TurnDeclaration } from "./declaration";
 import { isFreshProject } from "./scope";
+import { isStartScreenRequest } from "@/ai/genrePresetBrief";
 import { userText } from "./text";
 import { declaredToolGroups, type ToolGroups } from "./toolGroups";
 import { smallJobTools, type GameTopic, type JobFacets } from "./topics";
@@ -116,15 +117,18 @@ export function classifyRequest(task: string | undefined, project: Pick<Project,
   const key = [task ?? "", JSON.stringify(text.turn), fresh ? 1 : 0, blueprint ? 1 : 0].join("\u0000");
   return remember(INTENT_MEMO, key, () => {
     const inherits = text.scope === "continue" && !!blueprint;
-    const wholeGame = text.scope === "wholeGame" || inherits;
-    const why = inherits ? `${text.why}; continues a whole-game blueprint` : text.why;
+    // 빈 프로젝트의 첫 화면 요청(앱이 붙인 봉투 «사용자 의도:»)은 선언 전에도 게임 하나의 첫 판이다 — 낱말이 아니라 앱 표지다.
+    // 지시문·세계·변주 카드가 턴 시작에 정해지므로 여기서 정한다. 모델이 다른 범위를 선언하면 그 선언을 따른다.
+    const startScreen = fresh && !text.declared && isStartScreenRequest(task);
+    const wholeGame = text.scope === "wholeGame" || inherits || startScreen;
+    const why = inherits ? `${text.why}; continues a whole-game blueprint` : startScreen ? "start-screen request on an empty project (app marker) — a first whole game until declared otherwise" : text.why;
     // 빈 프로젝트에서 선언 전(턴 시작의 지시문·처음 목록)은 첫 장소를 짓는 차림이다. 모델이 edit·question 등을 선언하면 그 선언을 따른다.
     const freshBuild = fresh && !text.declared;
     const editOnly = !!text.own.trim() && text.scope !== "wholeGame" && text.scope !== "place" && !freshBuild;
     // 지은 것을 고치는 작은 일·게임 하나를 잇는 «계속» 은 게임 도구 묶음을 받는다 — 이벤트를 찾고 고칠 도구가 있어야 한다.
     const editsBuilt = editOnly && !text.audio.only;
-    const tools = !text.tools.game && (inherits || editsBuilt)
-      ? declaredToolGroups({ wholeGame: inherits, editsBuilt, audio: text.audio, combat: text.combat, kits: text.turn.kits ?? [], topics: text.topics, sells: text.job.sells })
+    const tools = !text.tools.game && (inherits || startScreen || editsBuilt)
+      ? declaredToolGroups({ wholeGame: inherits || startScreen, editsBuilt, audio: text.audio, combat: text.combat, kits: text.turn.kits ?? [], topics: text.topics, sells: text.job.sells })
       : text.tools;
     return { ...text, why, wholeGame, fresh, tools, editOnly };
   });
