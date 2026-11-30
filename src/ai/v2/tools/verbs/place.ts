@@ -11,6 +11,7 @@ import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
 import { effectiveSpec, findPieces, gameInteriorTable, interiorTilesetFor } from "../../place/interiorCatalog";
 import { HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
 import { builderFor } from "../../place/builders";
+import { PLACE_STYLE_IDS, unknownPlaceStyle } from "../../place/placeStyles";
 import { isComposedWorld, parseWorldStyle, pickWorld, spareKind, worldKind, worldOf, worldPlaceSpec } from "../../place/world";
 import type { GameBlueprintPlace } from "@/project/gameBlueprint";
 import { villageLayoutGuide, cleanLayoutHint, villageArgs, villageMapSize, villageKindsLine, fixUnknownVillageKind, COAST_TERRAIN_NOTE, WALLED_BUILDINGS_LINE, VILLAGE_BUILDINGS_LINE, askedBuildingWords } from "../../place/builders/village";
@@ -32,9 +33,9 @@ import { dungeonArgs } from "../../place/builders/dungeon";
 import { buildsHandInterior, designMissingRooms } from "../../place/designRooms";
 import { dropModelSeed } from "../../place/modelSeed";
 import { V2_MAX_REPAIR_ROUNDS } from "../../turn/session";
-import { SIZE, ROOM_DESIGN_SCHEMA, ZONE_SCHEMA, CONNECTIONS_SCHEMA, HINTS_SCHEMA, LAYOUT_SCHEMA, LAYOUT_PATCH_SCHEMA, PLACE_SPEC_SCHEMA, POINT } from "../placeSchema";
+import { SIZE, ROOM_DESIGN_SCHEMA, ZONE_SCHEMA, CONNECTIONS_SCHEMA, HINTS_SCHEMA, LAYOUT_SCHEMA, LAYOUT_PATCH_SCHEMA, PLACE_SPEC_SCHEMA, PLACE_STYLE_SCHEMA, PLACE_PRESET_SCHEMA, POINT } from "../placeSchema";
 import { authorWorldMap } from "@/project/authorWorldMap";
-import { OPP_SIDE, LAYOUT_BOUNCES, repairCap, HAND_LAYOUT_ROOM_TAG, text, INTERIOR_PLACE, CLEAR_DUNGEON, renderMap, recordWrite, adoptInterior, applyPatch, dropPatchFill, withSetupDefaults, placeVariety } from "../support";
+import { OPP_SIDE, LAYOUT_BOUNCES, repairCap, HAND_LAYOUT_ROOM_TAG, text, renderMap, recordWrite, adoptInterior, applyPatch, dropPatchFill, withSetupDefaults, placeVariety } from "../support";
 import { PAST_DESIGN_NOTE, composedRefusal, layoutPatchRefusal, noDesignRefusal, notRelaidRefusal } from "../placeMemory";
 import { runTodoItemCheck } from "../../judge/todoChecks";
 import { COVERABLE } from "../../loop/builderCover";
@@ -49,7 +50,7 @@ import { assignStoreBgmToNewMaps, type AutoStoreBgmMapHint } from "../../place/a
 
 /** createV2Tools 에서 뗀 것 — buildWorldPlaces · buildWorld · makePlace · editPlace · reviewLayout · findPiecesVerb. (placeVerbs) */
 export function placeVerbs(c: VerbContext) {
-  const { env, session, task, run, localizeNewPlace, freshStart, lean, specShown, specGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, blueprintGate, interiorCardShown, showInteriorCard } = c;
+  const { env, session, task, run, localizeNewPlace, freshStart, lean, specShown, specGate, styleGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, blueprintGate, interiorCardShown, showInteriorCard } = c;
   // 세계 짓기(world.ts): 청사진 장소 목록을 그 세계의 구성기로 한 번에 짓고 잇는다 — 모델은 장소 이름·종류만 정한다.
   // add 로 장소를 더할 수 있다(세는 맵이 모자랄 때). 종류를 못 읽으면 아직 덜 쓴 종류를 준다(막다른 길을 만들지 않는다).
   const buildWorldPlaces = async (toolCallId: string, verb: string, args: unknown, add: readonly { name?: unknown; kind?: unknown; from?: unknown; indoor?: boolean; danger?: boolean }[]): Promise<PiToolExecResult> => {
@@ -166,10 +167,10 @@ export function placeVerbs(c: VerbContext) {
         if (stands && lived && (standsAs ? layoutGiven(asked?.layout) || styled : styled && stands.tilesetId === lived.tilesetId)) return text({ ok: true, mapIds: [stands.id], summary: `«${stands.name}» already stands${standsAs ? ` as the «${standsAs.kind.id}» kind of ${standsAs.world.name}` : ` in ${lived.name}`} (${stands.id}, ${stands.width}×${stands.height}). ${layoutGiven(asked?.layout) ? "The cell layout you sent was not used: this project's maps use that chipset and cell layouts belong to another one." : "It is laid by a composer in one pass and is not rebuilt as another kind — for a place of another kind call make_place with another place name and that style."} Put single things in it with place_object, add_people or move_event.` });
         if (world && asked?.name && !blueprintMapFor(env.ctx.project, asked.name) && !(asked.mapId && env.ctx.project.maps[asked.mapId])) {
           const want = styled ? { indoor: true, danger: !!styled.kind.danger } : { indoor: asked.type === "interior" || asked.type === "house", danger: asked.type === "dungeon" || asked.type === "cave" };
-          // 종류: 장소 이름·테마가 그 세계 종류의 이름을 말하면 그것, 실내면 그 세계의 살림집(home)이나 가장 작은 방(오두막·선실 — 누구의 집·가게로도 읽힌다), 아니면 덜 쓴 종류.
-          const said = `${asked.name} ${asked.theme ?? ""}`.toLowerCase();
+          // 종류: 모델이 style world:<세계>:<종류> 로 고른 것, 아니면 실내는 그 세계의 살림집(home)이나 가장 작은 방(오두막·선실 — 누구의 집·가게로도 읽힌다), 바깥은 덜 쓴 종류.
+          // 장소 이름·테마 낱말로 종류를 고르지 않는다(2026-11-30) — 결과 끝에 다른 종류의 style 값을 알려 모델이 고르게 한다.
           const fits = world.kinds.filter((k) => !!k.indoor === want.indoor && !!k.danger === want.danger);
-          const named = styled?.kind ?? fits.find((k) => said.includes(k.id.replace(/-/gu, " ")) || k.ko.split(/\s+/u).some((w) => w.length >= 2 && said.includes(w)));
+          const named = styled?.kind;
           // 실내 종류가 없는 세계(전국·SF 정거장)의 실내 요청을 바깥 종류로 짓지 않는다 — «촌장 집» 이 농촌 마을 한 장으로 서고 장소 확인은 ✓ 였다.
           if (want.indoor && !fits.length) {
             recordArtGaps(session, [{ chipset: world.tilesetId, want: "indoor-kind", wanted: "실내 종류", where: asked.name, standIn: "none", by: "make_place" }]);
@@ -195,6 +196,8 @@ export function placeVerbs(c: VerbContext) {
       }
       const specFirst = specGate("make_place", placeSpecKindOf((params as { spec?: PlaceSpec })?.spec?.type));
       if (specFirst) return specFirst;
+      const styleFirst = styleGate("make_place", (params as { spec?: PlaceSpec })?.spec?.style?.trim().toLowerCase());
+      if (styleFirst) return styleFirst;
       // 같은 요청 → 같은 맵을 막는다(2026-10-23 다양성: 역전 상점가가 v1·v2·4차·5차 모두 화소까지 같았다). 고치기는 기록된 명세의 salt 를 물려받는다.
       // 씨앗은 모델이 정하지 않는다 — 요청·게임 열쇠(variety)로 빌더가 정한다(2026-10-29: terra 가 seed 0·1·2 를 채워 동굴 8장이 세 무리로 같았다).
       const raw0 = (params as { spec: PlaceSpec }).spec;
@@ -207,16 +210,8 @@ export function placeVerbs(c: VerbContext) {
       // 없는 맵 id 는 버리고 새 맵에 짓는다 — flash 가 타일셋 id(beodeul_city)를 mapId 로 보내 「맵이 없습니다」로 한 채도 못 지었다(2026-10-29 b5 강가 마을).
       // 빈 mapId("" — 엄격 스키마가 채운 칸)도 «안 줬다» 다: 그대로 두면 같은 방을 다시 보낼 때마다 같은 이름의 새 맵이 생겼다(2026-11-11 map-vqa 깔기 재생: 「무기 가게」 5장).
       if (spec.mapId !== undefined && !run.ctx.project.maps[spec.mapId]) { const { mapId: _gone, ...rest } = spec; spec = rest; }
-      // 실내형 장소(감옥·여관·가게·서재…)는 요청이 던전을 분명히 말하지 않으면 실내 칸 배치 길로 짓는다(2026-10-31 감독 결정 — 성 지하 감옥 4판이
-      // 모두 던전 경로로 지어져 실내 안내가 닿지 않았다). 던전·미궁·동굴 낱말이 요청에 있거나 모델이 dungeonDesign 을 쓴 판은 그대로 둔다.
-      if ((spec.type === "dungeon" || spec.type === "cave") && !spec.dungeonDesign && !spec.floorDesigns?.length) {
-        const req = String(task ?? "");
-        const placeText = `${spec.name} ${spec.theme ?? ""}`;
-        if (INTERIOR_PLACE.test(`${placeText} ${req}`) && !CLEAR_DUNGEON.test(req) && !CLEAR_DUNGEON.test(placeText)) {
-          spec = { ...spec, type: "interior" };
-          keptNoteEarly = `"${spec.name}" is an interior place (not a dungeon crawl), so it is built on the interior path — write spec.layout for it.`;
-        }
-      }
+      // 장소 종류(type)·화풍(style)·판(preset)은 모델이 적은 그대로 짓는다 — 예전에는 이름·요청 낱말(감옥·여관…)로 던전을 실내로 바꿨다(2026-11-30 걷어냄).
+      { const unknown = unknownPlaceStyle(spec); if (unknown) keptNoteEarly = `style «${unknown}» is not a style id — built as fantasy. Style ids: ${PLACE_STYLE_IDS.join(", ")} (or world:<world>:<kind> · pool:<chipset>).`; }
       // 이 장소로 청한 명세를 적어 둔다(거절돼도 남는다) — 끝맺음이 이 장소를 대신 지을 때 종류를 이름으로 추측하지 않고 이것을 쓴다(place/placeGuess.placeSpecFor).
       session.notePlaceFact(spec.name ?? "", { asked: spec });
       // A layout for a unique blueprint place can replace the assistant's existing
@@ -467,7 +462,7 @@ export function placeVerbs(c: VerbContext) {
     description: "Rebuild a built (or existing) place with the same builder, changing only part of its spec. Pass critic-major coordinates as addAnchors.near. 1 round per map (interiors laid from spec.layout: several rounds — layoutPatch or set.layout). For a room you designed with design, put the whole fixed design in patch.design (dressing is not for designed rooms).",
     parameters: { type: "object", properties: { patch: { type: "object", properties: {
       mapId: { type: "string", description: "map id to fix (inside patch)" },
-      set: { type: "object", properties: { layout: LAYOUT_SCHEMA, name: { type: "string" }, style: { type: "string" }, theme: { type: "string" }, size: SIZE, floors: { type: "number" }, features: { type: "array", items: { type: "string" } }, exits: { type: "array", items: { type: "string", enum: ["south", "north", "east", "west"] } }, hints: HINTS_SCHEMA, dungeonDesign: DUNGEON_DESIGN_SCHEMA, connections: CONNECTIONS_SCHEMA, entrance: { type: "string", description: "(interior room graph) entrance room id" }, ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}) } },
+      set: { type: "object", properties: { layout: LAYOUT_SCHEMA, name: { type: "string" }, style: PLACE_STYLE_SCHEMA, preset: PLACE_PRESET_SCHEMA, theme: { type: "string" }, size: SIZE, floors: { type: "number" }, features: { type: "array", items: { type: "string" } }, exits: { type: "array", items: { type: "string", enum: ["south", "north", "east", "west"] } }, hints: HINTS_SCHEMA, dungeonDesign: DUNGEON_DESIGN_SCHEMA, connections: CONNECTIONS_SCHEMA, entrance: { type: "string", description: "(interior room graph) entrance room id" }, ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}) } },
       zones: { type: "array", items: ZONE_SCHEMA, description: "(interior) the whole new zone list for this floor — replaces the old rooms (use it to re-plan a room graph; send set.connections with it)" },
       ...(bboxPlacesOn() ? { layoutReview: { type: "string", description: "(place laid from your cell layout) finish one self-critique round without changes: what you checked and why it is good" } } : {}),
       addZones: { type: "array", items: ZONE_SCHEMA },

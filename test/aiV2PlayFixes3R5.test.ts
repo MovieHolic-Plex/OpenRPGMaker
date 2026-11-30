@@ -20,7 +20,7 @@ import { objectiveCommand } from "@/ai/v2/judge/objectiveCommand";
 import { createZoneFeedbackModel, currentObjectiveText, updateZoneFeedback } from "@/player/zoneFeedback";
 import { blockCutsPath } from "@/editor/tools/dungeonTools";
 import { sceneCraftFindings } from "@/ai/v2/judge/sceneCraft";
-import { localizeCultureSpec } from "@/ai/v2/place/builders/joseon";
+import { builderFor } from "@/ai/v2/place/builders";
 import { sayAs } from "@/ai/v2/story/playerLines";
 
 type Obj = Record<string, unknown>;
@@ -221,19 +221,11 @@ describe("레버 관문의 자리 — 확인 빌드 r5", () => {
 });
 
 // 실내 이름 «물레강 주막» 이 조선 주막을 가져오려다 거절됐다.
+// 2026-11-30 부터 화풍은 모델이 고른 style 로만 정한다 — 이름의 «주막» 도, 요청의 «조선» 도 낱말로 읽지 않는다.
 describe("장소 이름의 낱말과 문화권 — 확인 빌드 r5", () => {
-  const inn = { type: "interior", name: "물레강 주막" } as never;
-  const built = (): Project => {
-    const project = createBlankProject() as Project;
-    project.maps[project.startMapId]!.events = [event("ev_well", "우물", 3, 3, [page([], [])])] as never;
-    return project;
-  };
-
-  it("다른 칩셋으로 이미 지은 게임에서는 이름의 «주막» 이 조선 장소로 바꾸지 않는다 — 요청이 조선을 말하면 따른다", () => {
-    expect((localizeCultureSpec(inn, "강가 마을 게임", built()) as { style?: string }).style).toBeUndefined();
-    expect((localizeCultureSpec(inn, "조선 시대 사극 게임", built()) as { style?: string }).style).toBe("joseon");
-    // 아직 지은 맵이 없으면 종전대로 이름으로 고른다.
-    expect((localizeCultureSpec(inn, "강가 마을 게임", createBlankProject() as Project) as { style?: string }).style).toBe("joseon");
+  it("이름의 «주막» 은 조선 장소로 바꾸지 않는다 — style:joseon 일 때만 조선 빌더다", () => {
+    expect(builderFor({ type: "interior", name: "물레강 주막" } as never)?.id).not.toBe("joseon");
+    expect(builderFor({ type: "interior", name: "물레강 주막", style: "joseon" } as never)?.id).toBe("joseon");
   });
 });
 

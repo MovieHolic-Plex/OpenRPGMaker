@@ -175,7 +175,7 @@ BFS 는 `save-joseon-baram.mjs` 가 **엔진 `canMove`** 로 돌린다(`storage-
 
 ## 조수 v2 가 짓는 길 (2026-10-28)
 
-조수 v2 `make_place` 는 조선 낱말(조선·한양·사극·고려·한옥·저잣거리·포도청·주막…)이 요청이나 명세에 있으면 이 칩셋의 등록 장소를 가져온다(`src/ai/v2/place/builders/joseon.ts`): 마을 → 마을 20호(+저잣거리·장터면 `dress_joseon_market`), 실내 → 이름 낱말로 방 6·궁 4 중 하나, 동굴·사냥터. 새 판을 짓지 않고 등록 장소를 그대로 쓰므로 같은 마을이 판마다 같다. 자세한 규칙은 `openwiki/assistant-v2.md`.
+조수 v2 `make_place` 는 모델이 `spec.style:"joseon"` 을 적으면 이 칩셋의 등록 장소를 가져온다(`src/ai/v2/place/builders/joseon.ts`). **2026-11-30(#5563)부터 이름·요청 낱말(조선·한양·주막…)로 고르지 않는다** — 화풍도 판도 모델이 명세 필드로 고른다. 판은 `spec.preset`: 바깥(village·street) → 마을 20호·국내성 등(없으면 요청 열쇠 해시로 하나, `features:["market"]` 면 `dress_joseon_market`), 실내 → 방 6·궁 4 판 id(없으면 민가, 둘째 방부터 `zones[].kind`), 동굴·던전 → 동굴·사냥터(없으면 동굴). 모르는 판 id 는 기본으로 짓고 판 목록을 경고로 돌려준다. 판 목록 카드(`JOSEON_CARD`)는 그 화풍을 처음 쓸 때 화풍 관문(`tools/context.ts` `styleGate`)이 준다. 새 판을 짓지 않고 등록 장소를 그대로 쓰므로 같은 마을이 판마다 같다. 자세한 규칙은 `openwiki/assistant-v2.md`.
 
 ## 건물 문 ↔ 방 잇기 `link_joseon_interior` (2026-10-30)
 

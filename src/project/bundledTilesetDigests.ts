@@ -11,7 +11,7 @@
 import BAKED from "@/assets/bundledTilesetDigests.json" with { type: "json" };
 import { bundledTilesetById, bundledTilesetDefinitionReady } from "@/project/defaults/defaultAssets";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
-import { seedTrustedEntryDigest } from "@/project/persistence/core/contentDigest";
+import { hasSharedEntryDigest, seedTrustedEntryDigest } from "@/project/persistence/core/contentDigest";
 import { jsonEqual } from "@/util/structuralJson";
 import type { Project } from "@/project/types";
 
@@ -29,6 +29,8 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
     const entry = tilesets[id];
     const bake = baked[id];
     if (!bake || entry === null || typeof entry !== "object" || checked.has(entry)) continue;
+    // 이미 요약된 항목(한가할 때 미리 요약한 것 등)은 심을 일이 없다 — 정의를 만들고 값을 비교하는 비용(항목당 수~수십 ms)을 치르지 않는다.
+    if (hasSharedEntryDigest(entry)) continue;
     checked.add(entry);
     if ((entry as { count?: unknown }).count !== bake.count) continue;
     if (bundledTilesetDefinitionReady(id) === false) continue;

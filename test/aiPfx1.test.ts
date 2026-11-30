@@ -42,8 +42,7 @@ import { requestSkeleton } from "@/ai/v2/loop/requestSkeleton";
 import { questPresetIssue } from "@/project/quest/questPresets";
 import { validateQuestReferences } from "@/project/quest/questValidation";
 import { depthNeed, mapsNeed, smallGame } from "@/ai/v2/judge/blueprintScale";
-import { shipBlockers, sizeNotices } from "@/ai/v2/judge/shipChecks";
-import { sizeNoticeOnce } from "@/ai/v2/judge/sizeNotice";
+import { shipBlockers } from "@/ai/v2/judge/shipChecks";
 import { findBarSpot } from "@/ai/v2/place/barSpot";
 import { anchorsOf, blockersOf, bodyReached, eventBlocks, reachFrom } from "@/ai/v2/judge/eventReach";
 import { chainFightStepsIn, endAfterFinalFightIn } from "@/ai/v2/story/fightStepChain";
@@ -746,23 +745,9 @@ describe("aiV2PlayFixes4", () => {
       expect(mapsNeed(full, 6)).toBe(6);
       expect(depthNeed(full, 5)).toBe(5);
     });
-    it("맵 · 퀘스트 · 진행 깊이의 모자람은 출하 차단이 아니라 알림이다", () => {
+    it("맵 · 퀘스트 · 진행 깊이의 모자람은 출하 차단도 알림도 아니다(2026-11-30 크기 알림 삭제 — 게임 크기는 모델이 정한다)", () => {
       const full = withBlueprint({});
       expect(shipBlockers(full, STREET).some((b) => /-min$/u.test(b.id))).toBe(false);
-      expect(sizeNotices(full, STREET).map((b) => b.id)).toEqual(["maps-min", "quests-min", "act-depth-min"]);
-      // 작은 게임에는 곁 퀘스트를 알리지도 않는다.
-      expect(sizeNotices(withBlueprint({ scale: "small" }), STREET).map((b) => [b.id, b.evidence])).toEqual([["maps-min", "counted=0 need=2 uncounted=1"], ["act-depth-min", "small depth=0 need=3"]]);
-      // 게임을 만드는 요청이 아니면 알릴 것도 없다.
-      expect(sizeNotices(createBlankProject() as Project, "촌장을 광장으로 옮겨 줘")).toEqual([]);
-    });
-    it("알림은 실행 하나에 한 번, 영어로, 거절이 아니라고 적어 준다", () => {
-      const full = withBlueprint({});
-      const store = {};
-      const first = sizeNoticeOnce(store, full, STREET);
-      expect(first).toContain("[Size notice — not a requirement, nothing is blocked.");
-      expect(first).toContain("[ship maps-min]");
-      expect(sizeNoticeOnce(store, full, STREET)).toBe("");
-      expect(sizeNoticeOnce({}, createBlankProject() as Project, "촌장을 광장으로 옮겨 줘")).toBe("");
     });
   });
   // #6 · 플레이 a3 · a5: «길목을 막고 선 해골 병사» 가 폭 8칸 홀에 서서 옆으로 지나 보스에게 갔다.

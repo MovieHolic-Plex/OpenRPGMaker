@@ -8,17 +8,14 @@
 import { prepareTool } from "@/editor/tools/asyncToolRunner";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
+import { placeStyleOf } from "../placeStyles";
 
 export const MONSTER_TOWN_CARD =
   "Monster-collecting (Pokémon-like) town: make_place {type:'village', style:'monster', name:town name, theme?:'meadow'|'desert'|'snow'|'coast'|'volcano', hints?:{title:game title (invent one if the project title is still «새 프로젝트» or a test name), region:region name, professor:professor name, firstRoute:first route name, gymCount:number of gyms — leave it out for the first playable version (5 maps: town, lab, Route 1, next town, its gym; the first badge is where the first version stops — no ending); set it only when the user asks for that many gyms or a full campaign, townSize:small|medium|large, streets:cross|ladder (two cross streets)|loop (ring road)|jog (bent main road), pond:true|false — set these only when the request named size, streets or a pond. Otherwise leave them empty (empty = a different town each run, filled = always the same town)}}. " +
   "Works only in an empty project — the monster game generator builds the first town (hero's house, own room upstairs, professor's lab, monster center, item shop), Route 1 to the north (tall grass, wild encounters, trainers) and (by default) the next town with one gym whose first badge is where the 5-map first version stops (no ending) (hero's house, center and shop interiors come only with gymCount), and locks the chipset to the monster family. " +
   "The generator's default residents are left out, so place townspeople with add_people (mapId = town map), as many as requested (where: 광장 square · 입구 entrance · 가운데 center…). Rebuilding or fixing (edit_place) is not possible.";
 
-const MONSTER_STYLE = /monster|몬스터|포켓|pokemon|pokémon/iu;
 const THEMES = ["desert", "snow", "coast", "volcano"] as const;
-const THEME_WORDS: readonly (readonly [RegExp, (typeof THEMES)[number]])[] = [
-  [/desert|사막|오아시스/iu, "desert"], [/snow|눈|설원|겨울/iu, "snow"], [/coast|harbou?r|sea|바닷|해안|항구|포구|섬/iu, "coast"], [/volcan|화산|용암/iu, "volcano"],
-];
 /** 생성기의 기본 주민(안내원·주민·떠도는 주민) — 요청한 마을 사람만 서게 뺀다. 표지판·오프닝·문은 그대로. */
 const DEFAULT_RESIDENT = /_(guide|local|ambient_resident_\d+)$/u;
 
@@ -41,9 +38,9 @@ function str(v: unknown): string | undefined {
 }
 
 function themeOf(spec: PlaceSpec): (typeof THEMES)[number] | undefined {
-  const t = `${spec.theme ?? ""} ${(spec.features ?? []).join(" ")}`;
-  if ((THEMES as readonly string[]).includes(spec.theme ?? "")) return spec.theme as (typeof THEMES)[number];
-  return THEME_WORDS.find(([re]) => re.test(t))?.[1];
+  // 시작 마을 바탕은 모델이 고른 theme 값 그대로(meadow = 기본 풀밭) — 테마·특징 낱말로 고르지 않는다.
+  const theme = (spec.theme ?? "").trim().toLowerCase();
+  return (THEMES as readonly string[]).includes(theme) ? (theme as (typeof THEMES)[number]) : undefined;
 }
 
 function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
@@ -69,7 +66,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     seed: typeof hints.seed === "number" ? Math.max(0, Math.floor(hints.seed)) : (spec.salt ?? Math.floor(Math.random() * 90000)) % 90000,
     ...(["small", "medium", "large"].includes(String(hints.townSize)) ? { size: hints.townSize } : spec.size ? { size: spec.size } : {}),
     ...(["cross", "ladder", "loop", "jog"].includes(String(hints.streets)) ? { streets: hints.streets } : {}),
-    ...(typeof hints.pond === "boolean" ? { pond: hints.pond } : /pond|연못|호수|lake/iu.test(`${(spec.features ?? []).join(" ")}`) ? { pond: true } : {}),
+    ...(typeof hints.pond === "boolean" ? { pond: hints.pond } : {}),
   };
   const res = run.call("build_monster_game", { mode: "create", ...(gymCount === undefined ? { scale: "mvp" } : { gymCount }), names, startLayout, ...(title ? { title } : {}), ...(theme ? { startTheme: theme } : {}) });
   if (!res.ok) {
@@ -129,7 +126,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const MONSTER_TOWN_BUILDER: PlaceBuilder = {
   id: "monster-town",
-  accepts: (spec) => spec.type === "village" && MONSTER_STYLE.test(`${spec.style ?? ""} ${spec.theme ?? ""}`),
+  accepts: (spec) => spec.type === "village" && placeStyleOf(spec) === "monster",
   prepare: () => prepareTool("build_monster_game", { mode: "create" }),
   build,
 };

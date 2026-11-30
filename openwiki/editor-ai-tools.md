@@ -130,7 +130,7 @@ v2 는 로직 낱말(`SCRIPT_TIER`)이 맞으면 네 도구를 처음부터 싣�
 
 사용자: 「저 윤문을 ai 조수가, 게임을 완성한다고 판단한 이후의 hook 으로 넣어서 잘 윤문하게끔 했음 좋겠거든?」 지시문 한 줄이 아니라 **실행기 단계**다(모델이 안 불러도 돈다).
 
-- **자리**: `scripts/lib/piAgentRuntime.ts` `runPiAgent` 의 본 시도(try) 맨 끝 — 게임 전체 이어 짓기(`whole_game_rekick`)·v2 끝맺음/화면 검수(`options.v2.afterMain`)·오프닝/게임 시스템 완료 검사·1배 특징 확인·배치 권고·실내 완료 검사가 **다 끝난 뒤**(그 단계들도 글을 쓴다). 클로저 `runDialoguePolishHook`, 판정·글은 `src/ai/piAgent/dialoguePolishHook.ts`, 린트는 `src/editor/dialogue/dialoguePolishLint.ts`(`lint_dialogue` 와 같은 린터·같은 줄 매기기).
+- **자리**: `scripts/lib/piAgentRuntime.ts` `runPiAgent` 의 본 시도(try) 맨 끝 — v2 끝맺음/화면 검수(`options.v2.afterMain`)·오프닝/게임 시스템 완료 검사·1배 특징 확인·배치 권고·실내 완료 검사가 **다 끝난 뒤**(그 단계들도 글을 쓴다). 클로저 `runDialoguePolishHook`, 판정·글은 `src/ai/piAgent/dialoguePolishHook.ts`, 린트는 `src/editor/dialogue/dialoguePolishLint.ts`(`lint_dialogue` 와 같은 린터·같은 줄 매기기).
 - **언제 도나**: 설정 켬(기본) · 읽기 전용 아님 · 팀원 하위 실행 아님(`subscribeTeamMessages`) · 다듬기 모드(`request.polish`) 아님 · 앞에서 실행이 끊기지 않음. 그리고 «이번 실행이 쓴 줄» 이 있을 때 — 게임 전체 요청(`wantsWholeGame`)이면 1줄 이상, 아니면 `DIALOGUE_POLISH_MIN_NEW_LINES`(12) 이상(큰 덩어리). 팀 모드 팀장 마무리(`piTeamRuntime` finish)에는 아직 붙이지 않았다.
 - **«이번 실행이 쓴 줄»**: 대사 색인 `collectDialogueLines(includeDescriptions)`(「대사」 탭·`list_dialogue` 와 같은 색인 — 대사·선택지·자막·퀘스트·엔딩·아이템/장비/스킬 설명)에서 **실행 시작 프로젝트의 어떤 줄과도 글이 다른 줄**. 줄 id 는 명령 경로라 명령을 끼우면 밀리므로 id 가 아니라 펼친 글로 가른다.
 - **글 앞 「이름: 」 라벨은 실행기가 처리(2026-10-30 2차)**: 린트 전에 `src/editor/dialogue/dialogueSpeakerLabel.ts` 가 이번 실행이 쓴 줄 맨 앞의 「이름: 」(배우·이벤트 이름·이미 쓰인 화자, 또는 8자 이하 이름 — 「주의:」「힌트:」 같은 머리말 제외)을 찾아, 그 자리에 대화창 이름표 칸(`text` 명령 `speaker`, 에필로그 say `speaker`)이 비었거나 같은 이름이면 **이름을 화자 칸으로 옮기고 글에서 뗀다**. 내부 도구 `liftDialogueSpeakerLabelsTool` 을 `runToolDefinition` 으로 불러 다른 쓰기와 같은 초안·적용 검증을 지난다(레지스트리에 없음 — 모델에게 안 보인다). 화자 칸이 없는 자리(선택지·설명·퀘스트)나 다른 이름이 있는 줄은 그대로 두고, 그 콜론 적중(`typo-colon-line`)은 세지 않는다. 상태 `dialogue_polish.speaker_labels`, 쌍 `how:"label"`. 1차 실측에서 모델에게 맡기니 Opus 는 라벨을 지우기만 해 화자가 사라졌고 terra 는 「직원이 말한다. …」 서술로 바꿔 글이 나빠졌다. 윤문 차례 지시에도 «대사를 3인칭 서술·지문으로 바꾸지 않는다» 를 넣었다.
@@ -1039,7 +1039,7 @@ GitHub 출처 6건), `find_tools` 발견 후 다음 턴 실행까지 실측했�
 
 게임 하나를 만드는 요청(`wantsWholeGame`)이면 v2 조수는 짓기 전에 청사진 한 장을 쓴다. 청사진에는 새 플레이어 목표 한 줄(`playerGoal`), 시작부터 엔딩까지의 핵심 경로 `steps`(장소·이벤트·할 일·조건·결과·느낌), 엔딩이 들어간다.
 - 저장: `project.gameBlueprint`(`src/project/gameBlueprint.ts`, 로더 `io/shape.ts` 가 정규화). SQLite `current_json` 에 함께 저장되고 내보내기에도 실린다. 옛 프로젝트는 이 필드가 없고 동작도 그대로다.
-- 강제: 청사진 없이 `make_place`·`make_game` 을 부르면 「먼저 write_blueprint」라며 거절한다(`verbs.ts` `blueprintGate`).
+- 강제: 청사진 없이 `make_place`·`make_game` 을 부르면 「먼저 write_blueprint」라며 거절한다(`src/ai/v2/tools/context.ts` `blueprintGate` — 2026-11-30 코드 대조: 예전 `verbs.ts` 에서 옮겨 갔다).
 - 고정: `buildV2SystemPrompt` 가 핵심 지시 바로 뒤에 청사진 글(`gameBlueprintText`)을 박아 매 차례 대조한다. 카드 `BLUEPRINT_CARD` 는 게임 요청이거나 청사진이 있을 때만 싣는다.
 - 출하 검사(`src/ai/v2/story/blueprint.ts` `walkBlueprint` → `shipBlockers`): 다섯 가지를 데이터로 걷는다.
   1. 단계마다 맵·이벤트가 있나(이름 또는 id, 한쪽이 다른 쪽을 품으면 같다고 본다)

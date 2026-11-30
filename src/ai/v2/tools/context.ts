@@ -9,15 +9,15 @@ import { buildsWholeGame } from "../request/readers";
 import { applyBlueprintAssembly } from "@/project/blueprintAssembly";
 import { designBlueprint, walkBlueprint } from "../story/blueprint";
 import { blueprintDesignerFromEnv } from "../shared/env";
-import { smallJobCardKinds } from "../prompt/systemPrompt";
+import { smallJobCardKinds, stylePromptCards } from "../prompt/systemPrompt";
 import { projectBrief } from "../prompt/projectBrief";
-import { placeSpecCards, type PlaceSpecKind } from "../prompt/placeSpecs";
+import { placeSpecCards, STYLE_SPEC_KINDS, type PlaceSpecKind } from "../prompt/placeSpecs";
 import { leanPromptFor } from "../request/readers";
 import { createBuildRun } from "../shared/buildRun";
 import { localizeVillagePoolSpec } from "../../villageChipsetPool";
 import { builderFor } from "../place/builders";
-import { localizeCultureSpec } from "../place/builders/joseon";
-import { localizePlaceSpec, MODERN_KR_BUILDER } from "../place/builders/modernCity";
+import { stableHash } from "../place/builders/joseon";
+import { placeStyleOf } from "../place/placeStyles";
 import { namedVillageSpec } from "../place/builders/village";
 import { layoutGiven } from "../place/interiorLayout";
 import { parseWorldStyle, type WorldSetting } from "../place/world";
@@ -60,14 +60,17 @@ import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const task = env.request.task;
   const run = createBuildRun(env.ctx);
+  // 새 장소 명세 다듬기 — 모델이 고른 화풍·판(style·preset·hints.kind)은 그대로 두고, 요청·이름 낱말로 화풍을 덧붙이지 않는다(2026-11-30 오너 «LLM 이 judge»).
+  // 하는 일: 조선·마법 학교 판에 요청 열쇠(같은 요청 = 같은 판), 버들항 마을 종류의 바닷가 맞춤, 화풍을 비운 마을의 칩셋 풀.
   const localizeNewPlace = (spec: PlaceSpec): PlaceSpec => {
     const taskText = String(task ?? "");
-    const localized = localizeCultureSpec(localizePlaceSpec(spec, taskText), taskText, run.ctx.project);
-    if (localized.type !== "village") return localized;
-    // A village spec with a Korean city style can fall through to the village builder, which only knows the Beodeul catalog.
-    const beodeul = builderFor(localized)?.id === "village" && !MODERN_KR_BUILDER.accepts({ ...localized, type: "street" });
-    const named = beodeul ? namedVillageSpec(localized) : undefined;
-    return named ?? localizeVillagePoolSpec(localized, run.ctx.project, String(env.request.projectKey ?? env.ctx.project.meta.title ?? ""), taskText);
+    const style = placeStyleOf(spec);
+    const keyed = style === "joseon" || style === "wizarding" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
+    if (keyed.type !== "village") return keyed;
+    // 한국 현대 화풍 마을은 버들항 종류 표를 쓰지 않는다(마을 빌더가 받아도 버들항 종류 이름을 붙이지 않는다).
+    const beodeul = builderFor(keyed)?.id === "village" && style !== "kr-modern";
+    const named = beodeul ? namedVillageSpec(keyed) : undefined;
+    return named ?? localizeVillagePoolSpec(keyed, run.ctx.project, String(env.request.projectKey ?? env.ctx.project.meta.title ?? ""));
   };
   // 이 게임의 세계(world.ts) — 청사진이 있으면 청사진이 정한 것, 없으면 요청·프로젝트 열쇠로 고른 것. 지시문(prompt.ts)의 세계 카드와 같은 답이다.
   const requestWorld = (): WorldSetting | undefined => worldForRequest(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, String(task ?? ""));
@@ -102,6 +105,16 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const specGate = (verb: string, kind: PlaceSpecKind | undefined) => {
     if (!kind || specShown(kind)) return undefined;
     return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} for «${kind}» in this conversation, so its spec follows. Read it, then call ${verb} again following it. Next time read specs up front with read_specs.` }, showSpecs([kind]));
+  };
+  // 화풍 관문: 모델이 조선·마법 학교 화풍을 처음 고르면 그 화풍의 판 목록(preset id)을 먼저 준다 — 판을 고르는 것은 모델이고, 목록은 낱말이 아니라 고른 화풍이 부른다.
+  // 지시문이 이미 실었으면(지금 맵이 그 칩셋) 준 것으로 센다. 대화 번호를 주는 실행기에서만 막는다(모델 없는 시험은 바로 짓는다).
+  const promptStyles = stylePromptCards(env.ctx.project, env.ctx.currentMapId);
+  const styleGate = (verb: string, style: string | undefined) => {
+    const kind = STYLE_SPEC_KINDS.find((k) => k === style);
+    // 한국·일본 현대 판 목록은 street 카드(read_specs·specGate)에도 들어 있다 — 그걸 받았으면 준 것으로 센다.
+    const viaStreet = (kind === "kr-modern" || kind === "jp-modern") && session.specsShown.get("street") === epoch();
+    if (!kind || !env.contextEpoch || (promptStyles as ReadonlySet<string>).has(kind) || viaStreet || session.specsShown.get(kind) === epoch()) return undefined;
+    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. Pick spec.preset (and zones[].kind) from them, then call ${verb} again.` }, showSpecs([kind]));
   };
   const problemCount = (seen: Seen | undefined, mapIds: readonly string[], reviewLayoutSpace: boolean) => !seen ? Infinity
     : seen.checks.filter((c) => !c.ok && mapIds.includes(c.mapId) && (!reviewLayoutSpace || c.id !== "bare-floor")).length
@@ -451,7 +464,7 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
         }
     return notes.join(" / ");
   };
-  return { env, session, task, run, localizeNewPlace, requestWorld, freshStart, lean, interiorCardShown, showInteriorCard, specShown, showSpecs, withSpecText, specGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, designed, noteAssembly, blueprintGate, wantsBattle, runBlueprintPath, linkChild };
+  return { env, session, task, run, localizeNewPlace, requestWorld, freshStart, lean, interiorCardShown, showInteriorCard, specShown, showSpecs, withSpecText, specGate, styleGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, designed, noteAssembly, blueprintGate, wantsBattle, runBlueprintPath, linkChild };
 }
 
 export type VerbContext = ReturnType<typeof makeVerbContext>;

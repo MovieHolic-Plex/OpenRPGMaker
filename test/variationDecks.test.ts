@@ -11,8 +11,8 @@ import { VARIATION_CARD_MAX, VARIATION_MARK, buildPath, variationCard } from "@/
 import { WORLDS } from "@/ai/v2/place/world";
 import { gameVariation } from "@/ai/v2/request/world";
 import { INTERIOR_CARD } from "@/ai/v2/place/builders/interior";
-import { MODERN_KR_CARD } from "@/ai/v2/place/builders/modernCity";
-import { JP_CITY_CARD } from "@/ai/v2/place/builders/jpCity";
+import { MODERN_KR_CARD, MODERN_KR_PRESETS_CARD } from "@/ai/v2/place/builders/modernCity";
+import { JP_CITY_CARD, JP_CITY_PRESETS_CARD } from "@/ai/v2/place/builders/jpCity";
 import { VILLAGE_CARD } from "@/ai/v2/place/builders/village";
 import { FACILITY_CATALOG } from "@/editor/handInterior/facilityVenues";
 import { KR_DISTRICT_KINDS } from "@/project/modernCityDistrictKinds";
@@ -37,10 +37,10 @@ describe("variation decks — every place has a build path that exists in code",
         break;
       }
       case "interior": expect(new RegExp(`\\b${b.room}\\b`, "u").test(INTERIOR_CARD), `interior room ${b.room}`).toBe(true); break;
-      case "house": expect(MODERN_KR_CARD.includes(b.word) || FACILITY_CATALOG.some((f) => f.ko === b.word || f.aliases?.includes(b.word)), `house ${b.word}`).toBe(true); break;
+      case "house": expect(MODERN_KR_CARD.includes(b.word) || MODERN_KR_PRESETS_CARD.includes(b.word) || FACILITY_CATALOG.some((f) => f.ko === b.word || f.aliases?.includes(b.word)), `house ${b.word}`).toBe(true); break;
       case "street":
         if (b.style === "kr-modern") expect(KR_DISTRICT_KINDS.map((k) => k.id), `district ${b.hint}`).toContain(b.hint);
-        else expect(JP_CITY_CARD.includes(b.hint), `jp district ${b.hint}`).toBe(true);
+        else expect(JP_CITY_CARD.includes(b.hint) || JP_CITY_PRESETS_CARD.includes(b.hint), `jp district ${b.hint}`).toBe(true);
         break;
       case "village": expect(VILLAGE_CARD.includes(b.theme), `village theme ${b.theme}`).toBe(true); break;
       case "dungeon": expect(DUNGEON_TYPES as readonly string[], `dungeon theme ${b.theme}`).toContain(b.theme); break;

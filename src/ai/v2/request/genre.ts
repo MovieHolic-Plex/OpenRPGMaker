@@ -27,6 +27,11 @@ export const CHOICE_SCENE_WORDS = /대화 ?장면|선택지|고백|속마음|연
 export const WASTELAND_WORDS = /좀비|아포칼립스|종말|황무지|폐허\s*도시|포스트\s*아포|\b(?:zombies?|apocalypse|wasteland|post[-\s]?apocalyptic)\b/iu;
 
 export const BEODEUL_WORDS = /버들\s*항|beodeul/iu;
+/**
+ * 게임 하나 만들기 요청이 조선 세계를 말하나(place/world.ts 세계 고르기 — 지시문을 짜기 전에 정한다). 장소 빌더·화풍은 이 낱말을 읽지 않는다 —
+ * 장소 하나의 화풍은 모델이 spec.style 로 고른다(place/placeStyles.ts).
+ */
+export const JOSEON_WORLD_WORDS = /joseon|조선|한양|사극|고려|삼국\s*시대|한옥|양반|저잣거리|포도청|포졸|관아|동헌|사또|주막|암행어사|바람의\s*나라/iu;
 
 export const FANTASY_WORDS = /판타지|용사|마왕|기사|왕국|검과|드래곤|\b(?:fantasy|hero|knight|dragon|kingdom)\b/iu;
 

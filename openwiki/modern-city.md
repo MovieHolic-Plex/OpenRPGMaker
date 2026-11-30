@@ -55,6 +55,7 @@ modern-chipset 하네스가 합성한 도시(건물·도로·소품·차량)를 
 
 - **연구:** `tiledata/modern-city/research-kr/README.md` — 한국 거리로 읽히는 신호 열 가지, 지구 종류별 길·건물·기물.
 - **지구 종류 여덟(자료 `src/project/modernCityDistrictKinds.json`):** `sangga-alley` 상가 골목 · `villa-town` 빌라촌 · `apt-complex` 아파트 단지 · `blvd-office` 대로변 업무 지구 · `market` 재래시장 · `campus-town` 대학가 · `riverside` 천변 산책로 · `station-front` 역 앞. 종류마다 길 줄(위→아래), 세로 길 뼈대 후보, 건물 섞기, 빈 필지 쓰임, 기물 장면, 바닥 그림, 쓰는 기물 묶음을 갖는다.
+- **v2 에서 지구·실내 판은 모델이 고른다(2026-11-30, #5563):** `make_place` 의 `spec.style:"kr-modern"` 이 이 빌더(`src/ai/v2/place/builders/modernCity.ts`)를 부르고, 거리는 `spec.preset` = 지구 id(없으면 `district:"auto"`, 예전 이름 `hints.district`), 집은 `spec.preset` = program id(없으면 apartment, 예전 `hints.program`). 맵 이름 낱말(«아파트 단지»·«PC방»)로 고르지 않는다 — 아래 2026-11-28 항목의 `PROGRAM_RULES` 라우팅은 v2 에서는 program id 표(`KR_HOUSE_PROGRAMS`)로 바뀌었다. 판 id 목록(`MODERN_KR_PRESETS_CARD`)은 화풍 관문이 처음 쓸 때 주거나 `read_specs{names:["street"]}` 에 든다.
 - **고르기(`pickDistrictKind`):** `district:"auto"` 면 요청 사실(맵 크기·바란 가게 수)에 맞는 종류 가운데 게임 열쇠(`activeKitLook`)와 씨앗으로 고르고, 그 게임의 다른 거리 맵이 이미 쓴 종류(장소 태그 `kr-district:<id>`)는 건너뛴다 — 한 게임의 거리 세 장은 세 종류다. 이름(`district:"market"`)을 주면 그 종류. 요청 낱말 목록은 없다. v2 장소 명세에서는 `hints.district`.
 - **길 위계:** 대로는 많아야 하나(차도 4~6칸·중앙선·넓은 보도) · 이면도로는 차선 2칸 일방(주차 띠가 붙으면 아스팔트 두 줄 더 — 달리는 차선이 아니다) · 골목 3~4칸은 차도가 아니다(걷는 바닥). 낮은 맵(40줄 미만)에는 대로를 두지 않는다.
 - **세로 길 뼈대:** 종류의 후보에서 씨앗이 고른다 — `through` 맵을 꿰는 이면도로 · `t-up`/`t-down` 한 길에서 끝나는 T자 · `stagger` 어긋난 두 T자 · `lane` 차 없는 보행 통로(재래시장) · `none`(골목 틈으로만 잇는다). 빌라촌·대학가·상가 골목은 골목 하나를 울타리로 막아 막다른 골목을 만든다(모든 문이 여전히 닿을 때만).
