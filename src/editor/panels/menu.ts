@@ -225,7 +225,7 @@ function rebuildTopbar(topbar: HTMLElement): void {
   const lead = el("div", { class: "studio-bar-lead", dataset: { testid: "studio-bar-lead" } });
   const projectLabel = projectMenuLabel();
   // 프로젝트 이름 ▾ 이 톱바의 메뉴 하나다 — 소재·도움말·언어·AI 설정(예전 ⋯)도 이 안에 둔다(버튼 줄이기 2회차).
-  const projectButton = renderMenu("project", projectLabel, () => menuCommands("project", topbar), { className: "studio-project-button", chevron: true, title: `프로젝트 메뉴 — ${projectLabel}` });
+  const projectButton = renderMenu("project", projectCrumbLabel(projectLabel), () => menuCommands("project", topbar), { className: "studio-project-button", chevron: true, title: `프로젝트 메뉴 — ${projectLabel}` });
   disposeProjectLabel = watchProjectMenuLabel(projectButton);
   // 방향 C(2026-11-30): 왼쪽 끝은 왼쪽 열 접기 단추다(예전 미니맵 머리의 ◧). 상품 점은 DOM 에만 남긴다.
   // 저장 상태는 경로 바로 뒤의 옅은 글자다(맥의 「— 편집됨」 자리). 맵 이름은 맵 메뉴(설정·분위기·월드 보드·미니맵)다.
@@ -416,6 +416,15 @@ export function projectMenuLabel(): string {
 }
 
 /**
+ * 경로에 보일 짧은 프로젝트 이름(방향 C, 시안 mock-C) — 「아스트라 호라이즌: 다우닝 시티와 여명의 날개」 처럼 부제가 붙은
+ * 이름은 앞 이름만 보인다. 전체 이름은 단추 title(올리면 보임)·aria-label 과 프로젝트 메뉴가 그대로 말한다.
+ */
+export function projectCrumbLabel(full: string): string {
+  const match = /^(.{2,}?)\s*(?::|：| — | – | - | \| )\s*\S/.exec(full);
+  return match ? match[1]!.trim() : full;
+}
+
+/**
  * 자료집 「게임 타이틀」처럼 프로젝트 이름만 바뀌는 편집은 편집 기록 이벤트를 매 글자마다
  * 내지 않는다. 톱바를 통째로 다시 그리지 않고, 이름이 달라질 때만 이 단추의 글자를 바꾼다.
  */
@@ -426,7 +435,7 @@ function watchProjectMenuLabel(button: HTMLElement): () => void {
     if (next === shown || !button.isConnected) return;
     shown = next;
     const label = button.querySelector(".oprn-menu-item-label");
-    if (label) label.textContent = next;
+    if (label) label.textContent = projectCrumbLabel(next);
     button.setAttribute("title", `프로젝트 메뉴 — ${next}`);
   });
 }
@@ -473,9 +482,13 @@ function renderSaveButton(): HTMLElement {
     // 저장하지 않는 세션은 실패가 아니다 — 빨간 「저장 실패」 대신 회색 「저장 안 됨 · 이 탭만」.
     button.dataset.autosaveKind = notPersisted ? "unsaved-session" : state.kind;
     button.classList.toggle("is-failing", saveFailureEpisode);
-    const text = blocked ? "저장 실패" : notPersisted && flagshipDemoIdForLocation() !== null ? t("예제 · 저장 안 됨") : autosaveStripText(state);
+    // 방향 C(시안 mock-C): 평소에는 옅은 「저장됨」 한 낱말 — 시각은 올렸을 때(title)만. 예제는 「예제」 한 낱말이고,
+    // 이 탭에만 있어 저장되지 않는다는 말은 title · aria-label · 상태 줄(toolbar-save-autosave)이 그대로 한다.
+    const demo = notPersisted && !blocked && flagshipDemoIdForLocation() !== null;
+    const text = blocked ? "저장 실패" : demo ? t("예제") : state.kind === "saved" ? "저장됨" : autosaveStripText(state);
     if (label.textContent !== text) label.textContent = text;
-    const actionLabel = failureDetail === null ? saveLabel : "저장 실패 상세";
+    const quietDetail = demo ? t("예제 · 저장 안 됨") : state.kind === "saved" && !blocked ? autosaveStripText(state) : null;
+    const actionLabel = failureDetail !== null ? "저장 실패 상세" : quietDetail ? `${quietDetail} — ${saveLabel}` : saveLabel;
     button.title = actionLabel;
     button.setAttribute("aria-label", actionLabel);
     retry.textContent = blocked ? "복구" : "다시 저장";
