@@ -14,6 +14,7 @@ import { sendAiBootIntent, setPendingAiBootIntent } from "@/editor/aiBootIntent"
 import { editorState } from "@/editor/editorState";
 import { store } from "@/project/store";
 import { el } from "@/util/dom";
+import { toast } from "@/util/toast";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -94,7 +95,7 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     children: [sparkIcon()],
     attrs: { type: "button", "aria-label": "조수 대화 열기", title: "조수 대화 열기" },
     dataset: { testid: "canvas-command-open-assistant" },
-    on: { click: () => { openAiAssistantPanel(); } },
+    on: { click: () => { if (!openAiAssistantPanel()) toast("조수 패널을 아직 불러오는 중입니다", "info"); } },
   });
   const slot = el("div", { class: "canvas-command-selection-slot", dataset: { testid: "canvas-command-selection-slot" } });
   const composer = el("div", {

@@ -323,11 +323,12 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     expect(mocks.openResourceModal).toHaveBeenCalledTimes(1);
   });
 
-  it("조수 단추가 조수 도크를 펼친다", () => {
-    // Break: 시안의 「조수」 단추가 장식으로만 남는다(눌러도 아무 일 없음).
+  it("조수 단추(DOM 에만 — 방향 C 입구는 아래 바 ✦)가 여전히 조수 도크를 펼친다", () => {
+    // Break: 숨긴 「조수」 단추가 장식으로만 남는다(⌘K·테스트 경로가 눌러도 아무 일 없음).
     const topbar = render();
     const assistant = findByTestId(topbar, "topbar-assistant");
     expect(assistant?.textContent).toContain("조수");
+    expect(assistant?.getAttribute("aria-hidden")).toBe("true");
     assistant?.click();
     expect(mocks.openAiAssistantPanel).toHaveBeenCalledTimes(1);
   });
@@ -370,8 +371,8 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     const shown = ["toolbar-database", "toolbar-resource-manager", "topbar-assistant", "topbar-test-play", "menu-more-tools"];
     expect(order.filter((id) => shown.includes(id))).toEqual(shown);
     // 버튼 줄이기 2회차: 소재·⋯ 는 DOM 에만 남고 보이지 않는다 — 둘 다 왼쪽 프로젝트 메뉴 항목이 맡는다.
-    for (const moved of ["toolbar-resource-manager", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
-    for (const kept of ["toolbar-database", "topbar-assistant", "topbar-test-play"]) expect(findByTestId(topbar, kept)?.getAttribute("aria-hidden"), kept).not.toBe("true");
+    for (const moved of ["toolbar-resource-manager", "topbar-assistant", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
+    for (const kept of ["toolbar-database", "topbar-test-play"]) expect(findByTestId(topbar, kept)?.getAttribute("aria-hidden"), kept).not.toBe("true");
     // ⌘K 로만 닿는 것 — 톱바 어디에도 단추가 없다.
     for (const gone of [
       "toolbar-world", "toolbar-sound-test", "toolbar-search", "topbar-battle-test", "topbar-ai-studio",

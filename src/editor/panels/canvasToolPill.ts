@@ -185,7 +185,7 @@ export function renderCanvasToolPill(container: HTMLElement): void {
   undo.disabled = !canUndo;
   const history = getMapEditHistoryState();
   const pendingRedo = pendingHistoryLabels().redo;
-  const redoName = history.canRedo && pendingRedo ? `다시 하기: ${pendingRedo}` : "다시 하기";
+  const redoName = history.canRedo && pendingRedo ? `다시 실행: ${pendingRedo}` : "다시 실행";
   const redo = el("button", {
     class: "canvas-tool-pill-button",
     children: [pillIcon("redo")],

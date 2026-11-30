@@ -574,7 +574,7 @@ describe("editorCanvasToolbarBasicZoom", () => {
     restoreDom = null;
   });
   describe("canvas tool pill", () => {
-    it("keeps canvas tools, history and the contextual small task together (zoom lives in the bottom-right pill)", () => {
+    it("keeps canvas tools and undo · redo together (zoom lives in the bottom-right pill, small task in ⌘K)", () => {
       const fake = render();
       expect(fake.classList.contains("canvas-tool-pill")).toBe(true);
       expect(ids(fake)).toEqual([
@@ -583,8 +583,10 @@ describe("editorCanvasToolbarBasicZoom", () => {
         "tool-wfc",
         "canvas-tool-pill-divider",
         "canvas-tool-undo",
-        "small-task-open",
+        "canvas-tool-redo",
       ]);
+      // 방향 C: 작은 일 창은 ⌘K 「조수: 작은 일 맡기기」가 연다 — 알약에는 단추가 없다.
+      expect(fake.querySelector('[data-testid="small-task-open"]')).toBeNull();
       expect(fake.querySelector('[data-testid="editor-zoom-group"]')).toBeNull();
       for (const gone of [
         "editor-canvas-toolbar-expand",
