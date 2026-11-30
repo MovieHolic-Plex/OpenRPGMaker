@@ -19,7 +19,7 @@ import { V2_TOOL_EN, type ToolTextEn } from "./toolTextEn";
 import { classifyRequest, describeIntent } from "../request/intent";
 import { resolveOpeningPolicy } from "../request/openingPolicy";
 import { PLACE_BUILD_VERBS } from "../prompt/placeSpecs";
-import { composedWorldFor, gameVariation } from "../request/world";
+import { composedWorldFor, gameVariation, worldForRequest } from "../request/world";
 import { leanPromptFor } from "../request/readers";
 import { REGION_PLACE_NOTE_MARK } from "@/ai/intentDeclaration";
 import { fastApplyTurn } from "../turn/fastApply";
@@ -254,7 +254,7 @@ function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOO
 }
 
 /** 선언이 바랄 때만 처음부터 싣는 v2 동사 — 동사는 늘 지어지고(verbs.ts), 선언이 없거나 바라지 않으면 필요할 때 싣는다. */
-export const DECLARED_VERBS: ReadonlySet<string> = new Set(["make_game", "add_boss_encounter", "add_ending_scene", "author_puzzle_chain", "generate_art", "read_specs"]);
+export const DECLARED_VERBS: ReadonlySet<string> = new Set(["make_game", "add_boss_encounter", "add_ending_scene", "author_puzzle_chain", "generate_art", "read_specs", "build_places"]);
 /** 이 선언(과 프로젝트 상태)이 그 동사를 처음부터 바라나 — 노출 단계와 선언 뒤 싣기(turn/declare.ts)가 같은 답을 쓴다. */
 export function declaredVerbWanted(name: string, intent: ReturnType<typeof classifyRequest>, project: Project, projectKey: string | undefined, task: string, lean: boolean, openingCg: boolean): boolean {
   switch (name) {
@@ -265,6 +265,8 @@ export function declaredVerbWanted(name: string, intent: ReturnType<typeof class
     case "author_puzzle_chain": return intent.puzzle || (gameVariation(project, projectKey, task).variation?.structure?.tools ?? []).includes(name);
     case "generate_art": return intent.wholeGame || (openingCg && intent.topics.includes("opening"));
     case "read_specs": return lean;
+    // 세계 짓기는 이 게임에 세계가 있을 때만 처음부터 — 선언 전에는 세계를 고르지 않는다(request/world.ts), 선언 뒤 다시 잴 때 든다.
+    case "build_places": return !!worldForRequest(project, projectKey, task);
     default: return true;
   }
 }
@@ -303,7 +305,9 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
     : undefined;
   // 작은 일(고치기·질문·게임 하나를 잇지 않는 이어 하기): 그 일이 쓸 도구만 처음부터 싣는다(request/topics.ts smallJobTools). 청사진·장소 짓기·오프닝·엔딩 도구는 필요할 때.
   // 실측(2026-11-11): 「이 NPC를 두 칸 왼쪽으로 옮겨 줘」에 도구 43개·9.7만 자가 처음부터 실렸고 첫 도구가 write_blueprint 였다.
-  const orderedNames = regionNames ?? (lean && !intent.wholeGame && intent.scope !== "audio" ? intent.smallTools : undefined);
+  // 소리만 바라는 선언(scope audio): 맵 보기·묻기와 소리 묶음만 처음부터 — 맵·이벤트 쓰기 동사는 필요할 때 싣는다(동사는 늘 지어진다).
+  const audioNames = intent.audio.only && !intent.wholeGame ? ["inspect", "ask_user", ...intent.tools.extra] : undefined;
+  const orderedNames = regionNames ?? audioNames ?? (lean && !intent.wholeGame && intent.scope !== "audio" ? intent.smallTools : undefined);
   const order = orderedNames ? new Map(orderedNames.map((name, i) => [name, i] as const)) : undefined;
   if (order) tools = [...tools].sort((x, y) => (order.get(x.name) ?? order.size) - (order.get(y.name) ?? order.size));
   const small = order && withinSmallBudget(tools.filter((t) => order.has(t.name) && !hideForOpeningPolicy(t.name)), fastRegion ? FAST_REGION_TOOL_CHARS : SMALL_TOOL_CHARS);
