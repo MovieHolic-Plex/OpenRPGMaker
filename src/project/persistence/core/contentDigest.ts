@@ -149,23 +149,77 @@ export function sharedEntryDigest(entry: unknown, key = ""): string | undefined 
 }
 
 /**
- * 프로젝트 보기(저장 형식)의 타일셋·업로드 자산 항목 요약을 하나씩 양보하며 미리 만든다. 첫 화면 뒤 한가한 일이 쓴다.
- * 문서 전체를 한 번에 요약하면 98MB 타일셋 프로젝트에서 메인 스레드가 5~8s 멈췄다(2026-10-14 실측) — 항목 하나(최대 약 0.4s)씩 끊으면
- * 입력이 사이사이 끼어든다. 끝낸 항목은 믿은 공유 항목이 되어 그 뒤의 문서 요약(withTrustedSharedEntries)이 O(1) 로 지난다.
- * `view` 는 뒤에 요약할 것과 **같은 보기 객체**여야 한다(요약 기억은 객체 정체로 붙는다).
+ * 프로젝트 보기(저장 형식)의 타일셋·업로드 자산 항목 요약을 양보하며 미리 만든다. 첫 화면 뒤 한가한 일과 조수 전송이 쓴다.
+ * 문서 전체를 한 번에 요약하면 98MB 타일셋 프로젝트에서 메인 스레드가 5~8s 멈췄다(2026-10-14 실측). 끝낸 항목은 믿은 공유 항목이 되어
+ * 그 뒤의 문서 요약(withTrustedSharedEntries)이 O(1) 로 지난다. `view` 는 뒤에 요약할 것과 **같은 보기 객체**여야 한다(요약 기억은 객체 정체로 붙는다).
+ *
+ * 항목 하나도 한 덩어리로 세지 않는다 — 큰 번들 타일셋 하나가 약 0.55s 였다(2026-11-30 실측, 조수 첫 전송). 항목 아래 가지(필드 → 배열 원소)를
+ * 먼저 하나씩 요약하고, 쉬지 않고 `PRIME_SLICE_MS` 를 넘게 일했으면 양보한다. 공유 항목은 제자리에서 고치지 않으므로(projectClone 계약)
+ * 이렇게 미리 센 가지도 항목과 같이 믿는다(primedShared) — 양보 사이에 값이 바뀔 수 있는 가지가 아니다.
  */
 export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Promise<void>, isStale: () => boolean = () => false): Promise<void> {
   if (!isObject(view)) return;
   const record = view as { tilesets?: unknown; assets?: { uploaded?: unknown } };
+  const clock = { start: nowMs(), yieldNow };
   for (const dictionary of [record.tilesets, record.assets?.uploaded]) {
     if (!isObject(dictionary)) continue;
-    for (const [id, entry] of Object.entries(dictionary as Record<string, unknown>)) {
+    const dict = dictionary as Record<string, unknown>;
+    const hasPending = hasPendingDefaultTilesets(dict);
+    for (const id of Object.keys(dict)) {
+      // 아직 깨어나지 않은 지연 번들 타일셋은 읽지 않는다 — 읽으면 정의를 통째로 만든다. 그 자리는 요약이 구운 값으로 O(1) 에 지난다.
+      if (hasPending && pendingDefaultTilesetBuilder(dict, id)) continue;
+      const entry = dict[id];
       if (!isObject(entry)) continue;
+      if (trustedShared.has(entry) && memos.has(entry)) continue;
+      if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
       sharedEntryDigest(entry, id);
-      await yieldNow();
-      if (isStale()) return;
+      if (!(await sliceBreak(clock, isStale))) return;
     }
   }
+}
+
+const PRIME_SLICE_MS = 12;
+/** 항목(0) → 필드(1) → 배열 원소(2) 까지 먼저 센다. 그 아래는 원소 하나 안에서 한 번에 센다(작다). */
+const PRIME_DEPTH = 2;
+/** 공유 항목 아래에서 미리 센 가지. 항목과 같이 믿음 안에서만 대조 없이 쓰인다. */
+let primedShared = new WeakSet<object>();
+
+interface SliceClock { start: number; readonly yieldNow: () => Promise<void> }
+function nowMs(): number {
+  return typeof performance !== "undefined" ? performance.now() : Date.now();
+}
+/** 한 조각의 시간을 다 썼으면 양보한다. 계속해도 되면 true. */
+async function sliceBreak(clock: SliceClock, isStale: () => boolean): Promise<boolean> {
+  if (nowMs() - clock.start < PRIME_SLICE_MS) return true;
+  await clock.yieldNow();
+  clock.start = nowMs();
+  return !isStale();
+}
+
+/** `node` 의 자식 가지를 깊이 PRIME_DEPTH 까지 먼저 요약한다(node 자신은 부르는 쪽이 센다). 끊겼으면 false. */
+async function primeSharedBranches(node: object, depth: number, clock: SliceClock, isStale: () => boolean): Promise<boolean> {
+  if (depth >= PRIME_DEPTH || hasJsonOverride(node)) return true;
+  const record = node as Record<string, unknown>;
+  const keys = Array.isArray(node) ? null : Object.keys(record);
+  const items = keys ? null : (node as unknown[]);
+  const length = keys ? keys.length : items!.length;
+  for (let index = 0; index < length; index++) {
+    const key = keys ? keys[index]! : String(index);
+    const child = keys ? record[key] : items![index];
+    if (!isObject(child) || hasJsonOverride(child) || primedShared.has(child) || trustedShared.has(child)) continue;
+    if (!(await primeSharedBranches(child, depth + 1, clock, isStale))) return false;
+    const wasTrusting = trustingShared;
+    trustingShared = true;
+    try { tokenOf(child, key); } finally { trustingShared = wasTrusting; }
+    if (memos.has(child)) primedShared.add(child);
+    if (!(await sliceBreak(clock, isStale))) return false;
+  }
+  return true;
+}
+
+/** tokenOf 가 왕복으로 JSON 의미를 얻는 값(toJSON·상자 원시값) — 그 아래 가지의 기억은 쓰이지 않는다. */
+function hasJsonOverride(value: object): boolean {
+  return typeof (value as { toJSON?: unknown }).toJSON === "function" || value instanceof Number || value instanceof String || value instanceof Boolean;
 }
 
 /**
@@ -181,9 +235,15 @@ export function seedTrustedEntryDigest(entry: object, digest: string): void {
   trustedShared.add(entry);
 }
 
+/** 이 공유 항목의 요약 기억이 이미 있는가 — 구운 요약 심기(bundledTilesetDigests)가 값 비교를 건너뛸 때 쓴다. */
+export function hasSharedEntryDigest(entry: object): boolean {
+  return memos.has(entry);
+}
+
 /** 믿은 공유 항목 기록을 모두 버린다 — 항목을 제자리에서 고칠 수 있는 구간(로드 정규화 등) 앞뒤에서 부른다. 이후 첫 요약은 끝까지 대조한다. */
 export function forgetTrustedSharedEntries(): void {
   trustedShared = new WeakSet<object>();
+  primedShared = new WeakSet<object>();
 }
 
 /** JSON 값의 토큰. 원시값·짧은 노드는 글 그대로, 긴 객체·배열은 `#` + 글의 요약. JSON 값이 없으면 undefined. */
@@ -213,7 +273,7 @@ function nodeToken(node: Record<string, unknown>): string {
   const items = keys ? null : (node as unknown as unknown[]);
   const length = keys ? keys.length : items!.length;
   const memo = memos.get(node);
-  if (memo && (verifiedInEpoch?.has(node) || (trustingShared && trustedShared.has(node)))) return memo.token;
+  if (memo && (verifiedInEpoch?.has(node) || (trustingShared && (trustedShared.has(node) || primedShared.has(node))))) return memo.token;
   if (memo && memo.length === length && isFresh(node, keys, items, length, memo)) {
     verifiedInEpoch?.add(node);
     return memo.token;
