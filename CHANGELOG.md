@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.470.0 — 2026-11-30
+
+### 주요 변경
+
+- **charsets** — add EasyRPG zombie & undead 16-character pack (Undead1~2) (#5547) (`73fcee6`)
+
+### 기능
+
+- **charsets** — add EasyRPG zombie & undead 16-character pack (Undead1~2) (#5547) (`73fcee6`)
+
 ## 0.469.0 — 2026-11-30
 
 ### 주요 변경
