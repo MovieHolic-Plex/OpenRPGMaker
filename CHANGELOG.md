@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.462.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+### 기능
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+
+### 수정
+
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
 ## 0.461.0 — 2026-11-30
 
 ### 주요 변경
