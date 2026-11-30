@@ -99,10 +99,10 @@ export function parkCar(b: Board, r: () => number, x: number, baseY: number, all
 }
 function parkCarSpan(b: Board, r: () => number, x: number, x1: number, baseY: number, allow: readonly Use[], recent?: string[]): number {
   const maxW = x1 - x + 1;
-  const all = [...new Set(slotKits(b, "parked"))].filter((id) => b.kit(id).width <= maxW);
+  const all = [...new Set(slotKits(b, "parked"))].filter((id) => b.kit(id).width <= maxW && canUseVeh(b, id));
   if (!all.length) return 0;
-  const fresh = all.filter((id) => !(recent ?? []).includes(id) && canUseVeh(b, id));
-  const nonAdj = fresh.length ? fresh : all.filter((id) => id !== recent?.[recent.length - 1] && canUseVeh(b, id));
+  const fresh = all.filter((id) => !(recent ?? []).includes(id));
+  const nonAdj = fresh.length ? fresh : all.filter((id) => id !== recent?.[recent.length - 1]);
   const id = pick(r, nonAdj.length ? nonAdj : all), k = b.kit(id);
   if (!b.fits(id, x, baseY - k.height + 1, allow)) return 0;
   b.stamp(id, x, baseY - k.height + 1, "veh"); b.props.push({ kit: id, x, y: baseY - k.height + 1 });
@@ -137,9 +137,11 @@ function noseCars(b: Board, r: () => number, x0: number, x1: number, topY: numbe
     const marked = putDecal(b, first && !park && b.pal.kit("mc-prop-kr-bay-disabled") ? "mc-prop-kr-bay-disabled" : "mc-prop-kr-bay-nose", x, topY, ["walk", "yard"]);
     first = false;
     if (!park) continue;
-    const fresh = ids.filter((id) => !recent.includes(id) && canUseVeh(b, id));
-    const nonAdj = fresh.length ? fresh : ids.filter((id) => id !== recent[recent.length - 1]);
-    const id = pick(r, nonAdj.length ? nonAdj : ids), k = b.kit(id), cx = x + Math.ceil((3 - k.width) / 2), cy = topY + 3 - k.height;
+    const uncapped = ids.filter((id) => canUseVeh(b, id));
+    if (!uncapped.length) continue;
+    const fresh = uncapped.filter((id) => !recent.includes(id));
+    const nonAdj = fresh.length ? fresh : uncapped.filter((id) => id !== recent[recent.length - 1]);
+    const id = pick(r, nonAdj.length ? nonAdj : uncapped), k = b.kit(id), cx = x + Math.ceil((3 - k.width) / 2), cy = topY + 3 - k.height;
     if (!marked && !b.fits(id, cx, cy, ["walk", "yard"])) continue;
     b.stamp(id, cx, cy, "veh"); b.props.push({ kit: id, x: cx, y: cy });
     noteVeh(b, id, recent, 3);

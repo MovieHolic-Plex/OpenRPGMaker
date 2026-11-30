@@ -2627,6 +2627,122 @@
       "description": "언덕 석축 옹벽 위를 따라 이어지는 파란·하얀 2단 철제 안전난간 2×1 기물."
     },
     {
+      "id": "mc-prop-kr-pave-eupnae",
+      "name": "한국 읍내 담회색 줄눈 시멘트 보도블록",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 2,
+      "h": 2,
+      "block": [],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 읍내 담회색 줄눈 시멘트 보도블록",
+        "mc-prop-kr-pave-eupnae"
+      ],
+      "description": "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥."
+    },
+    {
+      "id": "mc-prop-kr-quay-stone",
+      "name": "한국 항구 부두 화강석·콘크리트 안벽 바닥",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 2,
+      "h": 2,
+      "block": [],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 항구 부두 화강석·콘크리트 안벽 바닥",
+        "mc-prop-kr-quay-stone"
+      ],
+      "description": "염분에 강한 청회색 화강석·콘크리트 슬래브를 깐 저대비 2×2 항구 부두 바닥."
+    },
+    {
+      "id": "mc-prop-kr-sea-water",
+      "name": "한국 남항 짙은 코발트 바닷물 지형",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 남항 짙은 코발트 바닷물 지형",
+        "mc-prop-kr-sea-water"
+      ],
+      "description": "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘).",
+      "passage": "blocked"
+    },
+    {
+      "id": "mc-prop-kr-hill-wall",
+      "name": "한국 산복도로 화강석 메쌓기 옹벽 지형",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 산복도로 화강석 메쌓기 옹벽 지형",
+        "mc-prop-kr-hill-wall"
+      ],
+      "description": "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘).",
+      "passage": "blocked"
+    },
+    {
       "id": "mc-prop-kr-ev-silver-r",
       "name": "한국 은색 크로스오버 전기자동차(오른쪽 향함)",
       "type": "prop",
@@ -3172,122 +3288,6 @@
         "mc-prop-kr-wire-span"
       ],
       "description": "전신주 사이를 포물선으로 잇는 3상 고압 배전선과 광접속함·여장 코일 통신선 4×2 공중 가선(밑으로 통행)."
-    },
-    {
-      "id": "mc-prop-kr-pave-eupnae",
-      "name": "한국 읍내 담회색 줄눈 시멘트 보도블록",
-      "type": "terrain",
-      "place": "ground",
-      "repeatability": "repeat",
-      "w": 2,
-      "h": 2,
-      "block": [],
-      "tags": [
-        "country:kr",
-        "한국",
-        "ground"
-      ],
-      "words": [
-        "한국 읍내 담회색 줄눈 시멘트 보도블록",
-        "mc-prop-kr-pave-eupnae"
-      ],
-      "description": "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥."
-    },
-    {
-      "id": "mc-prop-kr-quay-stone",
-      "name": "한국 항구 부두 화강석·콘크리트 안벽 바닥",
-      "type": "terrain",
-      "place": "ground",
-      "repeatability": "repeat",
-      "w": 2,
-      "h": 2,
-      "block": [],
-      "tags": [
-        "country:kr",
-        "한국",
-        "ground"
-      ],
-      "words": [
-        "한국 항구 부두 화강석·콘크리트 안벽 바닥",
-        "mc-prop-kr-quay-stone"
-      ],
-      "description": "염분에 강한 청회색 화강석·콘크리트 슬래브를 깐 저대비 2×2 항구 부두 바닥."
-    },
-    {
-      "id": "mc-prop-kr-sea-water",
-      "name": "한국 남항 짙은 코발트 바닷물 지형",
-      "type": "terrain",
-      "place": "ground",
-      "repeatability": "repeat",
-      "w": 2,
-      "h": 2,
-      "block": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ],
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "tags": [
-        "country:kr",
-        "한국",
-        "ground"
-      ],
-      "words": [
-        "한국 남항 짙은 코발트 바닷물 지형",
-        "mc-prop-kr-sea-water"
-      ],
-      "description": "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘).",
-      "passage": "blocked"
-    },
-    {
-      "id": "mc-prop-kr-hill-wall",
-      "name": "한국 산복도로 화강석 메쌓기 옹벽 지형",
-      "type": "terrain",
-      "place": "ground",
-      "repeatability": "repeat",
-      "w": 2,
-      "h": 2,
-      "block": [
-        [
-          0,
-          0
-        ],
-        [
-          1,
-          0
-        ],
-        [
-          0,
-          1
-        ],
-        [
-          1,
-          1
-        ]
-      ],
-      "tags": [
-        "country:kr",
-        "한국",
-        "ground"
-      ],
-      "words": [
-        "한국 산복도로 화강석 메쌓기 옹벽 지형",
-        "mc-prop-kr-hill-wall"
-      ],
-      "description": "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘).",
-      "passage": "blocked"
     },
     {
       "id": "mc-prop-kr-road-4lane",

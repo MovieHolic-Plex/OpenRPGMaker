@@ -471,6 +471,7 @@ KSC = kit_street_check()
 print('kit street check', KSC)
 assert KSC['mismatched'] == 0, KSC
 ROAD_KITS = ['mc-road-ew-2lane', 'mc-road-ns-2lane', 'mc-street-ew-section', 'mc-street-ns-section', 'mc-crosswalk-on-ew-road', 'mc-crosswalk-on-ns-road', 'mc-intersection-6x6', 'mc-intersection-12x12']
+KR_ROAD_KITS = ['mc-prop-kr-road-6lane', 'mc-prop-kr-road-4lane', 'mc-prop-kr-road-2lane-ew', 'mc-prop-kr-road-2lane-ns']
 
 
 def kit_tiles(kid, layer='tiles'):
@@ -1423,6 +1424,12 @@ sys.path.insert(0, os.path.join(ROOT, 'scripts/content/modern-city-street'))
 import refs_story
 story_reference = refs_story.references(ROOT)
 if story_reference: CATS_OUT.append(story_reference)
+# 한국 다차선 도색 차도 키트 4종(KR_ROAD_KITS)을 mc-road-assembly 에 합친다(시트에 구워져 있을 때).
+sys.path.insert(0, os.path.join(ROOT, 'scripts/content/ogv2-kr-regional-w1'))
+import refs_kr_roads
+if refs_kr_roads.apply_to_cats(CATS_OUT, refs_kr_roads.Path(ROOT)):
+    _ra_md = next(d['markdown'] for c in CATS_OUT if c['id'] == 'mc-assemble' for d in c['documents'] if d['id'] == 'mc-road-assembly')
+    MD_FILES = [('road-assembly.md', _ra_md) if fn == 'road-assembly.md' else (fn, md) for fn, md in MD_FILES]
 os.makedirs(MD_DIR, exist_ok=True)
 for fn in os.listdir(MD_DIR):
     if fn.endswith('.md'): os.remove(os.path.join(MD_DIR, fn))

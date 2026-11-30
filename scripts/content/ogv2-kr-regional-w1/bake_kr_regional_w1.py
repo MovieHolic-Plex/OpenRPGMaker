@@ -106,7 +106,11 @@ REGIONAL_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, 
      "한국 항구 방파제 빨간 원통 등대", "팔각 콘크리트 기단 위에 진홍색 원통 탑신과 백색 등롱실을 갖춘 2×4 방파제 등대."),
     ("mc-prop-kr-hill-railing", "structure", "solid_all", None, 2, 1, ["slot:hillEdge", "set:hillside", "max:40"],
      "한국 산복도로 청백색 강관 안전난간", "언덕 석축 옹벽 위를 따라 이어지는 파란·하얀 2단 철제 안전난간 2×1 기물."),
-    # VQA Fleet Expansion: 5 Side-Parked Korean Vehicles + 5 Nose/Rear Parked Korean Vehicles + 1 Overhead Utility Wire Span
+]
+
+# VQA Fleet Expansion: 5 Side-Parked Korean Vehicles + 5 Nose/Rear Parked Korean Vehicles + 1 Overhead Utility Wire Span
+# Kept separate from BASE_REGIONAL_PROPS so pack_batch() emits the original 30 items first (preserving local tile indices 0..542).
+VQA_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, str]] = [
     ("mc-prop-kr-ev-silver-r", "structure", "solid_all", "car-side", 4, 2, ["slot:parked", "set:common", "max:3"],
      "한국 은색 크로스오버 전기자동차(오른쪽 향함)", "파노라마 글라스 루프와 사선 캐릭터 라인, 픽셀 램프와 하늘색 전기차 번호판을 갖춘 4×2 차량."),
     ("mc-prop-kr-sedan-silver-l", "structure", "solid_all", "car-side", 4, 2, ["slot:parked", "set:common", "max:3"],
@@ -131,8 +135,11 @@ REGIONAL_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, 
      "한국 전신주 가공 배전선·광케이블 연결 경간", "전신주 사이를 포물선으로 잇는 3상 고압 배전선과 광접속함·여장 코일 통신선 4×2 공중 가선(밑으로 통행)."),
 ]
 
+BASE_REGIONAL_PROPS = REGIONAL_PROPS
+REGIONAL_PROPS = [*BASE_REGIONAL_PROPS, *VQA_PROPS]
+
 # (id, w, h, blocked, is_road, ko_name, desc)
-REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
+BASE_REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
     ("mc-prop-kr-pave-eupnae", 2, 2, False, False, "한국 읍내 담회색 줄눈 시멘트 보도블록",
      "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥."),
     ("mc-prop-kr-quay-stone", 2, 2, False, False, "한국 항구 부두 화강석·콘크리트 안벽 바닥",
@@ -141,6 +148,9 @@ REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
      "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘)."),
     ("mc-prop-kr-hill-wall", 2, 2, True, False, "한국 산복도로 화강석 메쌓기 옹벽 지형",
      "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘)."),
+]
+
+VQA_ROAD_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
     ("mc-prop-kr-road-4lane", 2, 4, False, True, "한국 왕복 4차선 아스팔트 차도 단면",
      "백색 점선 차선 분리선과 황색 복선 중앙선이 도색된 왕복 4차선 아스팔트 간선 차도(2×4 반복)."),
     ("mc-prop-kr-road-6lane", 2, 6, False, True, "한국 왕복 6차선 아스팔트 대로 차도 단면",
@@ -150,6 +160,8 @@ REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
     ("mc-prop-kr-road-2lane-ns", 2, 2, False, True, "한국 남북향 2차선 아스팔트 차도 단면",
      "백색 점선 중앙 차선이 도색된 남북향 왕복 2차선 아스팔트 이면 차도(2×2 반복)."),
 ]
+
+REGIONAL_GROUND_TILES = [*BASE_REGIONAL_GROUND_TILES, *VQA_ROAD_TILES]
 
 
 def assert_no_pure_black(im: Image.Image, label: str) -> None:
@@ -167,6 +179,64 @@ def building_solid_cells(im: Image.Image, w: int, h: int) -> list[list[int]]:
         for x in range(w)
         if im.crop((x * T, y * T, (x + 1) * T, (y + 1) * T)).getbbox()
     ]
+
+
+def _prop_pack_entry(row: tuple[str, str, str, str | None, int, int, list[str], str, str]) -> dict:
+    pid, _gk, mode, ucls, w, h, xtags, ko, desc = row
+    assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+    im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
+    if mode == "overhead":
+        block = []
+    elif mode == "solid_all":
+        block = [
+            [x, y]
+            for y in range(h)
+            for x in range(w)
+            if im.crop((x * T, y * T, (x + 1) * T, (y + 1) * T)).getbbox()
+        ]
+    else:
+        block = [
+            [x, h - 1]
+            for x in range(w)
+            if im.crop((x * T, (h - 1) * T, (x + 1) * T, h * T)).getbbox()
+        ]
+    entry: dict = {
+        "id": pid,
+        "name": ko,
+        "type": "prop",
+        "place": "prop",
+        "w": w,
+        "h": h,
+        "block": block,
+        "tags": ["country:kr", "한국", *xtags],
+        "words": [ko, pid],
+        "description": desc,
+    }
+    if ucls:
+        entry["urbanClass"] = ucls
+    return entry
+
+
+def _ground_pack_entry(row: tuple[str, int, int, bool, bool, str, str]) -> dict:
+    gid, w, h, blocked, is_road, ko, desc = row
+    assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+    g_tags = ["country:kr", "한국", "ground"] + (["road", "차도", "아스팔트"] if is_road else [])
+    g_entry: dict = {
+        "id": gid,
+        "name": ko,
+        "type": "terrain",
+        "place": "ground",
+        "repeatability": "repeat",
+        "w": w,
+        "h": h,
+        "block": [[x, y] for y in range(h) for x in range(w)] if blocked else [],
+        "tags": g_tags,
+        "words": [ko, gid],
+        "description": desc,
+    }
+    if blocked:
+        g_entry["passage"] = "blocked"
+    return g_entry
 
 
 def pack_batch() -> None:
@@ -188,58 +258,12 @@ def pack_batch() -> None:
             "words": [ko, bid],
             "description": desc,
         })
-    for pid, _gk, mode, ucls, w, h, xtags, ko, desc in REGIONAL_PROPS:
-        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
-        im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
-        if mode == "overhead":
-            block = []
-        elif mode == "solid_all":
-            block = [
-                [x, y]
-                for y in range(h)
-                for x in range(w)
-                if im.crop((x * T, y * T, (x + 1) * T, (y + 1) * T)).getbbox()
-            ]
-        else:
-            block = [
-                [x, h - 1]
-                for x in range(w)
-                if im.crop((x * T, (h - 1) * T, (x + 1) * T, h * T)).getbbox()
-            ]
-        entry: dict = {
-            "id": pid,
-            "name": ko,
-            "type": "prop",
-            "place": "prop",
-            "w": w,
-            "h": h,
-            "block": block,
-            "tags": ["country:kr", "한국", *xtags],
-            "words": [ko, pid],
-            "description": desc,
-        }
-        if ucls:
-            entry["urbanClass"] = ucls
-        items.append(entry)
-    for gid, w, h, blocked, is_road, ko, desc in REGIONAL_GROUND_TILES:
-        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
-        g_tags = ["country:kr", "한국", "ground"] + (["road", "차도", "아스팔트"] if is_road else [])
-        g_entry: dict = {
-            "id": gid,
-            "name": ko,
-            "type": "terrain",
-            "place": "ground",
-            "repeatability": "repeat",
-            "w": w,
-            "h": h,
-            "block": [[x, y] for y in range(h) for x in range(w)] if blocked else [],
-            "tags": g_tags,
-            "words": [ko, gid],
-            "description": desc,
-        }
-        if blocked:
-            g_entry["passage"] = "blocked"
-        items.append(g_entry)
+    # Emit original 30 items first (14 buildings + 12 props + 4 ground tiles) so local tile indices 0..542 stay fixed.
+    items.extend(_prop_pack_entry(row) for row in BASE_REGIONAL_PROPS)
+    items.extend(_ground_pack_entry(row) for row in BASE_REGIONAL_GROUND_TILES)
+    # Append 15 new VQA items (11 vehicles/wires + 4 multi-lane roads) at indices >= 543.
+    items.extend(_prop_pack_entry(row) for row in VQA_PROPS)
+    items.extend(_ground_pack_entry(row) for row in VQA_ROAD_TILES)
     assert len(items) == 45, len(items)
     spec = {
         "packId": "ogv2-kr-regional-w1",
@@ -669,6 +693,8 @@ def bake(dry: bool = False) -> None:
     TS_PATH.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     SH_PATH.write_text(f'{{"count": {count},"tilesPerRow": {cols}}}\n', encoding="utf-8")
     REPORT_PATH.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    import refs_kr_roads  # noqa: PLC0415
+    refs_kr_roads.main()
     print("BAKED KR REGIONAL W1 30 OK:", json.dumps(report, ensure_ascii=False))
 
 

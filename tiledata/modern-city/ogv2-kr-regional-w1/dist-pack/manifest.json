@@ -18,7 +18,7 @@
         "id": "tex_ogv2-kr-regional-w1",
         "name": "ogv2-kr-regional-w1.png",
         "kind": "tileset",
-        "blob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+        "blob": "5e43552354173f2c146e6f02410c694da7252c80063f6588c6ec28994156f6ac",
         "mime": "image/png",
         "meta": {
           "width": 320,
@@ -3210,6 +3210,102 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -3700,102 +3796,6 @@
             "down": true,
             "left": true,
             "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
           },
           {
             "up": true,
@@ -4568,6 +4568,22 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -4576,22 +4592,6 @@
           "upper",
           "upper",
           "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
           "lower",
           "lower",
           "lower",
@@ -13710,6 +13710,230 @@
             "confidence": "high"
           },
           {
+            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (1,1)",
+            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (2,1)",
+            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (1,2)",
+            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (2,2)",
+            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 남항 짙은 코발트 바닷물 지형 (1,1)",
+            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 남항 짙은 코발트 바닷물 지형 (2,1)",
+            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 남항 짙은 코발트 바닷물 지형 (1,2)",
+            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 남항 짙은 코발트 바닷물 지형 (2,2)",
+            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (1,1)",
+            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (2,1)",
+            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (1,2)",
+            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (2,2)",
+            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "한국 은색 크로스오버 전기자동차(오른쪽 향함) (1,1)",
             "description": "Part of kit mc-prop-kr-ev-silver-r. Stamp as a whole kit.",
             "role": "prop",
@@ -15017,230 +15241,6 @@
               "slot:wire",
               "set:common",
               "max:40"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (1,1)",
-            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (2,1)",
-            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (1,2)",
-            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 읍내 담회색 줄눈 시멘트 보도블록 (2,2)",
-            "description": "Part of kit mc-prop-kr-pave-eupnae. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (1,1)",
-            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (2,1)",
-            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (1,2)",
-            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 항구 부두 화강석·콘크리트 안벽 바닥 (2,2)",
-            "description": "Part of kit mc-prop-kr-quay-stone. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "walkable",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 남항 짙은 코발트 바닷물 지형 (1,1)",
-            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 남항 짙은 코발트 바닷물 지형 (2,1)",
-            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 남항 짙은 코발트 바닷물 지형 (1,2)",
-            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 남항 짙은 코발트 바닷물 지형 (2,2)",
-            "description": "Part of kit mc-prop-kr-sea-water. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (1,1)",
-            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (2,1)",
-            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (1,2)",
-            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "한국 산복도로 화강석 메쌓기 옹벽 지형 (2,2)",
-            "description": "Part of kit mc-prop-kr-hill-wall. Stamp as a whole kit.",
-            "role": "terrain",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "country:kr",
-              "한국",
-              "ground"
             ],
             "source": "authored",
             "confidence": "high"
@@ -18330,6 +18330,214 @@
             }
           },
           {
+            "id": "mc-prop-kr-pave-eupnae",
+            "kind": "section",
+            "name": "한국 읍내 담회색 줄눈 시멘트 보도블록",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  527,
+                  528
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  529,
+                  530
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 읍내 담회색 줄눈 시멘트 보도블록",
+                "mc-prop-kr-pave-eupnae"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-quay-stone",
+            "kind": "section",
+            "name": "한국 항구 부두 화강석·콘크리트 안벽 바닥",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  531,
+                  532
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  533,
+                  534
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "염분에 강한 청회색 화강석·콘크리트 슬래브를 깐 저대비 2×2 항구 부두 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 항구 부두 화강석·콘크리트 안벽 바닥",
+                "mc-prop-kr-quay-stone"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-sea-water",
+            "kind": "section",
+            "name": "한국 남항 짙은 코발트 바닷물 지형",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  535,
+                  536
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  537,
+                  538
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘).",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 남항 짙은 코발트 바닷물 지형",
+                "mc-prop-kr-sea-water"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-hill-wall",
+            "kind": "section",
+            "name": "한국 산복도로 화강석 메쌓기 옹벽 지형",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  539,
+                  540
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  541,
+                  542
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘).",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 산복도로 화강석 메쌓기 옹벽 지형",
+                "mc-prop-kr-hill-wall"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
             "id": "mc-prop-kr-ev-silver-r",
             "kind": "section",
             "name": "한국 은색 크로스오버 전기자동차(오른쪽 향함)",
@@ -18345,10 +18553,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  527,
-                  528,
-                  529,
-                  530
+                  543,
+                  544,
+                  545,
+                  546
                 ]
               },
               {
@@ -18359,10 +18567,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  531,
-                  532,
-                  533,
-                  534
+                  547,
+                  548,
+                  549,
+                  550
                 ]
               }
             ],
@@ -18407,10 +18615,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  535,
-                  536,
-                  537,
-                  538
+                  551,
+                  552,
+                  553,
+                  554
                 ]
               },
               {
@@ -18421,10 +18629,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  539,
-                  540,
-                  541,
-                  542
+                  555,
+                  556,
+                  557,
+                  558
                 ]
               }
             ],
@@ -18469,10 +18677,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  543,
-                  544,
-                  545,
-                  546
+                  559,
+                  560,
+                  561,
+                  562
                 ]
               },
               {
@@ -18483,10 +18691,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  547,
-                  548,
-                  549,
-                  550
+                  563,
+                  564,
+                  565,
+                  566
                 ]
               }
             ],
@@ -18532,11 +18740,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  551,
-                  552,
-                  553,
-                  554,
-                  555
+                  567,
+                  568,
+                  569,
+                  570,
+                  571
                 ]
               },
               {
@@ -18548,11 +18756,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  556,
-                  557,
-                  558,
-                  559,
-                  560
+                  572,
+                  573,
+                  574,
+                  575,
+                  576
                 ]
               }
             ],
@@ -18598,11 +18806,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  561,
-                  562,
-                  563,
-                  564,
-                  565
+                  577,
+                  578,
+                  579,
+                  580,
+                  581
                 ]
               },
               {
@@ -18614,11 +18822,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  566,
-                  567,
-                  568,
-                  569,
-                  570
+                  582,
+                  583,
+                  584,
+                  585,
+                  586
                 ]
               }
             ],
@@ -18661,8 +18869,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  571,
-                  572
+                  587,
+                  588
                 ]
               },
               {
@@ -18671,8 +18879,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  573,
-                  574
+                  589,
+                  590
                 ]
               },
               {
@@ -18681,8 +18889,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  575,
-                  576
+                  591,
+                  592
                 ]
               }
             ],
@@ -18725,8 +18933,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  577,
-                  578
+                  593,
+                  594
                 ]
               },
               {
@@ -18735,8 +18943,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  579,
-                  580
+                  595,
+                  596
                 ]
               },
               {
@@ -18745,8 +18953,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  581,
-                  582
+                  597,
+                  598
                 ]
               }
             ],
@@ -18789,8 +18997,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  583,
-                  584
+                  599,
+                  600
                 ]
               },
               {
@@ -18799,8 +19007,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  585,
-                  586
+                  601,
+                  602
                 ]
               },
               {
@@ -18809,8 +19017,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  587,
-                  588
+                  603,
+                  604
                 ]
               }
             ],
@@ -18853,8 +19061,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  589,
-                  590
+                  605,
+                  606
                 ]
               },
               {
@@ -18863,8 +19071,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  591,
-                  592
+                  607,
+                  608
                 ]
               },
               {
@@ -18873,8 +19081,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  593,
-                  594
+                  609,
+                  610
                 ]
               }
             ],
@@ -18917,8 +19125,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  595,
-                  596
+                  611,
+                  612
                 ]
               },
               {
@@ -18927,8 +19135,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  597,
-                  598
+                  613,
+                  614
                 ]
               },
               {
@@ -18937,8 +19145,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  599,
-                  600
+                  615,
+                  616
                 ]
               }
             ],
@@ -18983,10 +19191,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  601,
-                  602,
-                  603,
-                  604
+                  617,
+                  618,
+                  619,
+                  620
                 ]
               },
               {
@@ -18997,10 +19205,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  605,
-                  606,
-                  607,
-                  608
+                  621,
+                  622,
+                  623,
+                  624
                 ]
               }
             ],
@@ -19025,214 +19233,6 @@
               "snap": "floor",
               "anchor": {
                 "dx": 2,
-                "dy": 1
-              }
-            }
-          },
-          {
-            "id": "mc-prop-kr-pave-eupnae",
-            "kind": "section",
-            "name": "한국 읍내 담회색 줄눈 시멘트 보도블록",
-            "width": 2,
-            "height": 2,
-            "tileSize": 16,
-            "rows": [
-              {
-                "tiles": [
-                  609,
-                  610
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  611,
-                  612
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              }
-            ],
-            "learnedFrom": "pack-preset",
-            "ai": {
-              "description": "담회색 장방형 시멘트 판석을 엇갈려 시공한 저대비 2×2 읍내 거리 보도 바닥.",
-              "placementRules": "",
-              "tags": [
-                "country:kr",
-                "한국",
-                "ground",
-                "한국 읍내 담회색 줄눈 시멘트 보도블록",
-                "mc-prop-kr-pave-eupnae"
-              ],
-              "role": "terrain",
-              "repeatability": "repeat",
-              "layerHome": "lower",
-              "origin": "ai",
-              "confidence": "high",
-              "snap": "floor",
-              "anchor": {
-                "dx": 1,
-                "dy": 1
-              }
-            }
-          },
-          {
-            "id": "mc-prop-kr-quay-stone",
-            "kind": "section",
-            "name": "한국 항구 부두 화강석·콘크리트 안벽 바닥",
-            "width": 2,
-            "height": 2,
-            "tileSize": 16,
-            "rows": [
-              {
-                "tiles": [
-                  613,
-                  614
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  615,
-                  616
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              }
-            ],
-            "learnedFrom": "pack-preset",
-            "ai": {
-              "description": "염분에 강한 청회색 화강석·콘크리트 슬래브를 깐 저대비 2×2 항구 부두 바닥.",
-              "placementRules": "",
-              "tags": [
-                "country:kr",
-                "한국",
-                "ground",
-                "한국 항구 부두 화강석·콘크리트 안벽 바닥",
-                "mc-prop-kr-quay-stone"
-              ],
-              "role": "terrain",
-              "repeatability": "repeat",
-              "layerHome": "lower",
-              "origin": "ai",
-              "confidence": "high",
-              "snap": "floor",
-              "anchor": {
-                "dx": 1,
-                "dy": 1
-              }
-            }
-          },
-          {
-            "id": "mc-prop-kr-sea-water",
-            "kind": "section",
-            "name": "한국 남항 짙은 코발트 바닷물 지형",
-            "width": 2,
-            "height": 2,
-            "tileSize": 16,
-            "rows": [
-              {
-                "tiles": [
-                  617,
-                  618
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  619,
-                  620
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              }
-            ],
-            "learnedFrom": "pack-preset",
-            "ai": {
-              "description": "잔잔한 청색 물결이 일렁이는 저대비 2×2 항구 깊은 바닷물 아래층 지형(통행 막힘).",
-              "placementRules": "",
-              "tags": [
-                "country:kr",
-                "한국",
-                "ground",
-                "한국 남항 짙은 코발트 바닷물 지형",
-                "mc-prop-kr-sea-water"
-              ],
-              "role": "terrain",
-              "repeatability": "repeat",
-              "layerHome": "lower",
-              "origin": "ai",
-              "confidence": "high",
-              "snap": "floor",
-              "anchor": {
-                "dx": 1,
-                "dy": 1
-              }
-            }
-          },
-          {
-            "id": "mc-prop-kr-hill-wall",
-            "kind": "section",
-            "name": "한국 산복도로 화강석 메쌓기 옹벽 지형",
-            "width": 2,
-            "height": 2,
-            "tileSize": 16,
-            "rows": [
-              {
-                "tiles": [
-                  621,
-                  622
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  623,
-                  624
-                ],
-                "upperTiles": [
-                  -1,
-                  -1
-                ]
-              }
-            ],
-            "learnedFrom": "pack-preset",
-            "ai": {
-              "description": "청회색 화강암 마름돌을 단정히 쌓아 올린 저대비 2×2 산복도로 단차 옹벽(통행 막힘).",
-              "placementRules": "",
-              "tags": [
-                "country:kr",
-                "한국",
-                "ground",
-                "한국 산복도로 화강석 메쌓기 옹벽 지형",
-                "mc-prop-kr-hill-wall"
-              ],
-              "role": "terrain",
-              "repeatability": "repeat",
-              "layerHome": "lower",
-              "origin": "ai",
-              "confidence": "high",
-              "snap": "floor",
-              "anchor": {
-                "dx": 1,
                 "dy": 1
               }
             }
@@ -19522,18 +19522,18 @@
     }
   },
   "previews": [
-    "a13e877f9bd2a81054d2563566d5276fabb73723684a1838ee35f4300cf140c5"
+    "19895c4ed240cfb221daba421865fbb0f06bdf221c902dc9aa17106075d67e30"
   ],
   "blobs": [
     {
-      "sha256": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+      "sha256": "5e43552354173f2c146e6f02410c694da7252c80063f6588c6ec28994156f6ac",
       "mime": "image/png",
-      "bytes": 90008
+      "bytes": 90201
     },
     {
-      "sha256": "a13e877f9bd2a81054d2563566d5276fabb73723684a1838ee35f4300cf140c5",
+      "sha256": "19895c4ed240cfb221daba421865fbb0f06bdf221c902dc9aa17106075d67e30",
       "mime": "image/png",
-      "bytes": 110561
+      "bytes": 110619
     }
   ]
 }

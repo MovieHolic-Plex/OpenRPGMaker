@@ -1,12 +1,18 @@
 // 한국 도시 지구 구성기(modernCityKoreanDistrict) — 지구 종류 여덟, 길 위계, 벽을 맞댄 건물 줄, 필지 쓰임, 종류 고르기.
 // 도쿄풍 길(district 없이 부른 compose_modern_city_street)은 이 구성기를 타지 않는다.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { initLocalProjectStore, openLocalProjectStore } from "../electron/local-store/store";
 import { createBuildRun } from "@/ai/v2/shared/buildRun";
 import { MODERN_KR_BUILDER } from "@/ai/v2/place/builders/modernCity";
 import { Board } from "@/project/modernCityBoard";
 import { koreanGround } from "@/project/modernCityKoreanGround";
 import { freshBlankProject as createBlankProject } from "./support/blankProject";
+import { ensureBundledTilesets } from "@/project/defaults/defaultAssets";
 import { MODERN_CITY_ID, createModernCityTileset } from "@/project/defaults/modernCity";
+import { deserialize, serialize } from "@/project/io/serialize";
 import { isPassable } from "@/project/collision";
 import { runTool } from "@/editor/tools";
 import { carLaneCells, walkerRoute } from "@/editor/tools/streetWalkersTool";
@@ -308,6 +314,79 @@ describe("한국 도시 지구 구성기", () => {
       project = ctx.project;
     });
   }, 60_000);
+
+  it("차량 상한(max:N)은 모든 폴백에서도 지켜지며 상한 도달 시 빈 주차면으로 남긴다", () => {
+    const cappedTs = createModernCityTileset();
+    for (const k of cappedTs.structureKits ?? []) {
+      if (k.id.startsWith("mc-prop-kr-") && /(sedan|suv|ev|hatch|van|porter|bongo|taxi|truck|bus)/.test(k.id)) {
+        k.ai = { ...(k.ai ?? {}), tags: [...(k.ai?.tags ?? []).filter((t) => !t.startsWith("max:")), "max:1"] };
+      }
+    }
+    const cappedPal = modernCityPaletteFromTileset(cappedTs);
+    for (const kind of ["eupnae", "sangga-alley", "apt-complex"] as const) {
+      const r = composeModernCityStreet({ width: W, height: H, seed: 2, district: { korean: true, kind } }, cappedPal);
+      const counts = new Map<string, number>();
+      for (const p of r.props) {
+        if (p.kit.startsWith("mc-prop-kr-") && /(sedan|suv|ev|hatch|van|porter|bongo|taxi|truck|bus)/.test(p.kit)) {
+          counts.set(p.kit, (counts.get(p.kit) ?? 0) + 1);
+        }
+      }
+      for (const [kitId, cnt] of counts) expect(cnt, `${kind} ${kitId}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("기존 프로젝트 SQLite 재로드 시 mc-road-assembly 에 한국 다차선 차도 키트 4종이 반영된다", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "oprn-kr-road-ref-"));
+    try {
+      const proj = fresh();
+      const staleTs = createModernCityTileset();
+      staleTs.referenceDocuments = (staleTs.referenceDocuments ?? []).map((cat) =>
+        cat.id === "mc-assemble"
+          ? {
+              ...cat,
+              documents: cat.documents.map((doc) =>
+                doc.id === "mc-road-assembly"
+                  ? { ...doc, markdown: "# 구버전 도로 문서\n한국 차도 키트 없음" }
+                  : doc,
+              ),
+              images: cat.images.filter((im) => !im.id.startsWith("mc-img-kr-road-")),
+            }
+          : cat,
+      );
+      staleTs.referenceDocuments.push({ id: "authored-note", name: "저자 메모", description: "보존 확인", documents: [], images: [] });
+      proj.tilesets[MODERN_CITY_ID] = staleTs;
+
+      const store = await initLocalProjectStore({ projectDir: tmpDir });
+      try {
+        const saved = await store.saveProject(proj);
+        expect(saved.kind).toBe("saved");
+      } finally {
+        store.close();
+      }
+
+      const reopened = await openLocalProjectStore({ projectDir: tmpDir });
+      try {
+        const snap = reopened.loadSnapshot();
+        expect(snap).toBeTruthy();
+        const reloaded = deserialize(serialize(snap!.project));
+        ensureBundledTilesets(reloaded);
+        const mcTs = reloaded.tilesets[MODERN_CITY_ID]!;
+        const asm = mcTs.referenceDocuments?.find((c) => c.id === "mc-assemble");
+        const roadDoc = asm?.documents.find((d) => d.id === "mc-road-assembly");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-6lane");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-4lane");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-2lane-ew");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-2lane-ns");
+        expect(asm?.images.some((i) => i.id === "mc-img-kr-road-example")).toBe(true);
+        expect(asm?.images.some((i) => i.id === "mc-img-kr-road-errors")).toBe(true);
+        expect(mcTs.referenceDocuments?.some((c) => c.id === "authored-note")).toBe(true);
+      } finally {
+        reopened.close();
+      }
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
 
   // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.
   describe("한국 건물 키트가 시트에 있을 때", () => {

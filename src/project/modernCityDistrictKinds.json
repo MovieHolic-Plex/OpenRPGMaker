@@ -1724,8 +1724,8 @@
    "strips": [
     {
      "t": "B",
-     "min": 6,
-     "max": 8,
+     "min": 8,
+     "max": 10,
      "mix": "eupnae",
      "anchor": [
       "kr-guncheong",
@@ -1737,8 +1737,8 @@
     },
     {
      "t": "B",
-     "min": 6,
-     "max": 8,
+     "min": 7,
+     "max": 9,
      "mix": "eupnae",
      "anchor": [
       "kr-nonghyup"
@@ -1746,26 +1746,17 @@
     },
     {
      "t": "alley",
-     "h": 3,
+     "h": 4,
      "stalls": true
     },
     {
      "t": "B",
-     "min": 6,
-     "max": 8,
+     "min": 7,
+     "max": 9,
      "mix": "eupnae"
     },
     {
      "t": "sidep"
-    },
-    {
-     "t": "B",
-     "min": 6,
-     "max": 7,
-     "mix": "eupnae"
-    },
-    {
-     "t": "alley"
     }
    ],
    "ns": [
