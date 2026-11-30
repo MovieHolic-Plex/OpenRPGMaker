@@ -218,6 +218,21 @@ describe("mapDelta", () => {
         expect(levels[9]).toBe(1);
       });
 
+      it("옛 맵에 없던 2층을 이 실행이 만들었어도 남이 그 층에 놓은 칸은 기준선으로 간다", () => {
+        const { base } = scenario();
+        const cells = base.maps.map_east!.width * base.maps.map_east!.height;
+        delete (base.maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles;
+        const sent = clone(base);
+        const layer = new Array(cells).fill(-1);
+        layer[5] = 12;
+        (sent.maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles = layer;
+        const ack = clone(sent);
+        (ack.maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles![9] = 13;
+        const absorbed = (absorbForeignChanges(base, sent, ack).maps.map_east as { lowerOverlayTiles?: number[] }).lowerOverlayTiles!;
+        expect(absorbed[9]).toBe(13);
+        expect(absorbed[5]).toBe(-1);
+      });
+
       it("이 실행이 만든 맵에 남의 손이 닿아도 그 맵은 기준선에 들어가지 않는다", () => {
         const { base, sent } = scenario();
         sent.maps.map_new = { ...clone(base.maps.map_west!), id: "map_new", name: "새 맵", events: [event("ev_903", "이 실행의 사람", 2)] } as GameMap;

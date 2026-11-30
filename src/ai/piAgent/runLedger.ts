@@ -48,6 +48,9 @@ function absorbCells(target: unknown, sent: readonly unknown[], ack: readonly un
   return out;
 }
 
+/** 선택 층의 빈칸 값(mapLayers.ts·mapDelta.ts 와 같다 — 타일 층 -1, 그림자 0). */
+const OPTIONAL_LAYER_EMPTY: Readonly<Record<string, number>> = { lowerOverlayTiles: -1, upperOverlayTiles: -1, shadowBits: 0 };
+
 const REMOVE = Symbol("remove");
 /**
  * 값 하나를 흡수한다: 칸 배열은 칸 단위(absorbCells), 사전은 열쇠마다 다시 이 규칙(맵 칸 안의 relief.levels·ramps 같은 칸 배열도 칸 단위),
@@ -112,7 +115,10 @@ function absorbMap(target: GameMap, sent: GameMap, ack: GameMap): GameMap | unde
     }
     // 크기 칸 자체는 이 실행의 몫이다(이 실행이 크기를 바꿨으면 기준선 크기를 지킨다) — 남의 크기 변경은 위에서 맵째 받았다.
     if (key === "width" || key === "height") continue;
-    const next = absorbValue(current, before, after, grids);
+    // 옛 맵에 없던 선택 층(2·4층·그림자)을 이 실행이 만들었으면 기준선 쪽은 빈 층이다 — 빈칸 값으로 채운 배열에 남의 칸만 얹는다.
+    const blank = current === undefined && key in OPTIONAL_LAYER_EMPTY && isCells(before)
+      ? new Array(target.width * target.height).fill(OPTIONAL_LAYER_EMPTY[key]) : current;
+    const next = absorbValue(blank, before, after, grids);
     if (next === REMOVE) write(key, undefined); else if (next !== undefined) write(key, next);
   }
   return out as GameMap | undefined;
