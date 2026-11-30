@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.482.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,objects** — pair house builds with interiors, bind transfers to real doors, and unify agent-readable kit semantics (#5584) (`0bce94a`)
+- **editor** — eliminate boot sync XHR, canvas GC, main-thread ImageBitmap, and background digest stalls (Phase 3) (#5620) (`a320b20`)
+
+### 기능
+
+- **ai,objects** — pair house builds with interiors, bind transfers to real doors, and unify agent-readable kit semantics (#5584) (`0bce94a`)
+
+### 성능
+
+- **editor** — eliminate boot sync XHR, canvas GC, main-thread ImageBitmap, and background digest stalls (Phase 3) (#5620) (`a320b20`)
+
 ## 0.481.1 — 2026-11-30
 
 ### 주요 변경
