@@ -45,7 +45,9 @@ jobs:
             /tiledata/gen-kits.lock.json
             !/harness-data/*
             /harness-data/game-concepts/
-            !/public/assets/
+            !/public/assets/**
+            /public/assets/**/*.json
+            !/public/assets/region-references/**
             !/assets/source/
             !/assets/emerald-monster-v2/
             !/openwiki/
