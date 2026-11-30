@@ -48,40 +48,40 @@
         "count": 543,
         "passability": [
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -300,28 +300,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -420,28 +420,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -564,28 +564,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -684,34 +684,34 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -894,46 +894,46 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1230,28 +1230,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1350,46 +1350,46 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1644,34 +1644,34 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1854,28 +1854,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1974,34 +1974,34 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2154,46 +2154,46 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2490,28 +2490,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2610,28 +2610,28 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -3307,12 +3307,6 @@
           }
         ],
         "priority": [
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3349,10 +3343,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3369,10 +3359,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3393,10 +3379,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3413,11 +3395,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3448,13 +3425,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3504,10 +3474,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3524,13 +3490,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3573,11 +3532,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3608,10 +3562,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3628,11 +3578,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3658,13 +3603,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3714,10 +3652,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -3734,10 +3668,76 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -4401,7 +4401,7 @@
             "label": "한국 읍내 한솔농협 하나로마트 (1,1)",
             "description": "Part of kit mc-bld-kr-nonghyup. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -4417,7 +4417,7 @@
             "label": "한국 읍내 한솔농협 하나로마트 (2,1)",
             "description": "Part of kit mc-bld-kr-nonghyup. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -4433,7 +4433,7 @@
             "label": "한국 읍내 한솔농협 하나로마트 (3,1)",
             "description": "Part of kit mc-bld-kr-nonghyup. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -4449,7 +4449,7 @@
             "label": "한국 읍내 한솔농협 하나로마트 (4,1)",
             "description": "Part of kit mc-bld-kr-nonghyup. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -4465,7 +4465,7 @@
             "label": "한국 읍내 한솔농협 하나로마트 (5,1)",
             "description": "Part of kit mc-bld-kr-nonghyup. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -4481,7 +4481,7 @@
             "label": "한국 읍내 한솔농협 하나로마트 (6,1)",
             "description": "Part of kit mc-bld-kr-nonghyup. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5073,7 +5073,7 @@
             "label": "한국 읍내 풍년 종묘·농약사 (1,1)",
             "description": "Part of kit mc-bld-kr-seedshop. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5089,7 +5089,7 @@
             "label": "한국 읍내 풍년 종묘·농약사 (2,1)",
             "description": "Part of kit mc-bld-kr-seedshop. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5105,7 +5105,7 @@
             "label": "한국 읍내 풍년 종묘·농약사 (3,1)",
             "description": "Part of kit mc-bld-kr-seedshop. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5121,7 +5121,7 @@
             "label": "한국 읍내 풍년 종묘·농약사 (4,1)",
             "description": "Part of kit mc-bld-kr-seedshop. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5393,7 +5393,7 @@
             "label": "한국 읍내 2층 청솔다방 상가 (1,1)",
             "description": "Part of kit mc-bld-kr-dabang. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5409,7 +5409,7 @@
             "label": "한국 읍내 2층 청솔다방 상가 (2,1)",
             "description": "Part of kit mc-bld-kr-dabang. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5425,7 +5425,7 @@
             "label": "한국 읍내 2층 청솔다방 상가 (3,1)",
             "description": "Part of kit mc-bld-kr-dabang. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5441,7 +5441,7 @@
             "label": "한국 읍내 2층 청솔다방 상가 (4,1)",
             "description": "Part of kit mc-bld-kr-dabang. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5777,7 +5777,7 @@
             "label": "한국 터미널 앞 장터국밥 식당 (1,1)",
             "description": "Part of kit mc-bld-kr-gukbap. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5793,7 +5793,7 @@
             "label": "한국 터미널 앞 장터국밥 식당 (2,1)",
             "description": "Part of kit mc-bld-kr-gukbap. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5809,7 +5809,7 @@
             "label": "한국 터미널 앞 장터국밥 식당 (3,1)",
             "description": "Part of kit mc-bld-kr-gukbap. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -5825,7 +5825,7 @@
             "label": "한국 터미널 앞 장터국밥 식당 (4,1)",
             "description": "Part of kit mc-bld-kr-gukbap. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6097,7 +6097,7 @@
             "label": "한국 역전 3층 대성여관 (1,1)",
             "description": "Part of kit mc-bld-kr-yeogwan. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6113,7 +6113,7 @@
             "label": "한국 역전 3층 대성여관 (2,1)",
             "description": "Part of kit mc-bld-kr-yeogwan. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6129,7 +6129,7 @@
             "label": "한국 역전 3층 대성여관 (3,1)",
             "description": "Part of kit mc-bld-kr-yeogwan. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6145,7 +6145,7 @@
             "label": "한국 역전 3층 대성여관 (4,1)",
             "description": "Part of kit mc-bld-kr-yeogwan. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6161,7 +6161,7 @@
             "label": "한국 역전 3층 대성여관 (5,1)",
             "description": "Part of kit mc-bld-kr-yeogwan. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6657,7 +6657,7 @@
             "label": "한국 지방 버들군청 본관 청사 (1,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6673,7 +6673,7 @@
             "label": "한국 지방 버들군청 본관 청사 (2,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6689,7 +6689,7 @@
             "label": "한국 지방 버들군청 본관 청사 (3,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6705,7 +6705,7 @@
             "label": "한국 지방 버들군청 본관 청사 (4,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6721,7 +6721,7 @@
             "label": "한국 지방 버들군청 본관 청사 (5,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6737,7 +6737,7 @@
             "label": "한국 지방 버들군청 본관 청사 (6,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -6753,7 +6753,7 @@
             "label": "한국 지방 버들군청 본관 청사 (7,1)",
             "description": "Part of kit mc-bld-kr-guncheong. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7553,7 +7553,7 @@
             "label": "한국 읍내 현대이발관 상가 (1,1)",
             "description": "Part of kit mc-bld-kr-barber. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7569,7 +7569,7 @@
             "label": "한국 읍내 현대이발관 상가 (2,1)",
             "description": "Part of kit mc-bld-kr-barber. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7585,7 +7585,7 @@
             "label": "한국 읍내 현대이발관 상가 (3,1)",
             "description": "Part of kit mc-bld-kr-barber. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7601,7 +7601,7 @@
             "label": "한국 읍내 현대이발관 상가 (4,1)",
             "description": "Part of kit mc-bld-kr-barber. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7873,7 +7873,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (1,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7889,7 +7889,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (2,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7905,7 +7905,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (3,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7921,7 +7921,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (4,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7937,7 +7937,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (5,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7953,7 +7953,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (6,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -7969,7 +7969,7 @@
             "label": "한국 항구 갈매기지붕 남항수산시장 (7,1)",
             "description": "Part of kit mc-bld-kr-fishmarket. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8657,7 +8657,7 @@
             "label": "한국 해안 3층 부산활어횟집 (1,1)",
             "description": "Part of kit mc-bld-kr-hoehouse. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8673,7 +8673,7 @@
             "label": "한국 해안 3층 부산활어횟집 (2,1)",
             "description": "Part of kit mc-bld-kr-hoehouse. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8689,7 +8689,7 @@
             "label": "한국 해안 3층 부산활어횟집 (3,1)",
             "description": "Part of kit mc-bld-kr-hoehouse. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8705,7 +8705,7 @@
             "label": "한국 해안 3층 부산활어횟집 (4,1)",
             "description": "Part of kit mc-bld-kr-hoehouse. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -8721,7 +8721,7 @@
             "label": "한국 해안 3층 부산활어횟집 (5,1)",
             "description": "Part of kit mc-bld-kr-hoehouse. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9217,7 +9217,7 @@
             "label": "한국 부두 남포건어물·어구 상회 (1,1)",
             "description": "Part of kit mc-bld-kr-driedfish. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9233,7 +9233,7 @@
             "label": "한국 부두 남포건어물·어구 상회 (2,1)",
             "description": "Part of kit mc-bld-kr-driedfish. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9249,7 +9249,7 @@
             "label": "한국 부두 남포건어물·어구 상회 (3,1)",
             "description": "Part of kit mc-bld-kr-driedfish. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9265,7 +9265,7 @@
             "label": "한국 부두 남포건어물·어구 상회 (4,1)",
             "description": "Part of kit mc-bld-kr-driedfish. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9537,7 +9537,7 @@
             "label": "한국 해변 루프탑 바다카페 (1,1)",
             "description": "Part of kit mc-bld-kr-oceancafe. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9553,7 +9553,7 @@
             "label": "한국 해변 루프탑 바다카페 (2,1)",
             "description": "Part of kit mc-bld-kr-oceancafe. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9569,7 +9569,7 @@
             "label": "한국 해변 루프탑 바다카페 (3,1)",
             "description": "Part of kit mc-bld-kr-oceancafe. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9585,7 +9585,7 @@
             "label": "한국 해변 루프탑 바다카페 (4,1)",
             "description": "Part of kit mc-bld-kr-oceancafe. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -9601,7 +9601,7 @@
             "label": "한국 해변 루프탑 바다카페 (5,1)",
             "description": "Part of kit mc-bld-kr-oceancafe. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10017,7 +10017,7 @@
             "label": "한국 항구 연안부두 여객터미널 (1,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10033,7 +10033,7 @@
             "label": "한국 항구 연안부두 여객터미널 (2,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10049,7 +10049,7 @@
             "label": "한국 항구 연안부두 여객터미널 (3,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10065,7 +10065,7 @@
             "label": "한국 항구 연안부두 여객터미널 (4,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10081,7 +10081,7 @@
             "label": "한국 항구 연안부두 여객터미널 (5,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10097,7 +10097,7 @@
             "label": "한국 항구 연안부두 여객터미널 (6,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10113,7 +10113,7 @@
             "label": "한국 항구 연안부두 여객터미널 (7,1)",
             "description": "Part of kit mc-bld-kr-ferryterm. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10913,7 +10913,7 @@
             "label": "한국 산복도로 하늘색 슬래브 단독주택 (1,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-A. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10929,7 +10929,7 @@
             "label": "한국 산복도로 하늘색 슬래브 단독주택 (2,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-A. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10945,7 +10945,7 @@
             "label": "한국 산복도로 하늘색 슬래브 단독주택 (3,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-A. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -10961,7 +10961,7 @@
             "label": "한국 산복도로 하늘색 슬래브 단독주택 (4,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-A. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -11233,7 +11233,7 @@
             "label": "한국 산복도로 민트 2층 외벽계단 주택 (1,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-B. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -11249,7 +11249,7 @@
             "label": "한국 산복도로 민트 2층 외벽계단 주택 (2,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-B. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -11265,7 +11265,7 @@
             "label": "한국 산복도로 민트 2층 외벽계단 주택 (3,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-B. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",
@@ -11281,7 +11281,7 @@
             "label": "한국 산복도로 민트 2층 외벽계단 주택 (4,1)",
             "description": "Part of kit mc-bld-kr-hillhouse-B. Stamp as a whole kit.",
             "role": "building",
-            "passage": "overhead",
+            "passage": "blocked",
             "defaultLayer": "upper",
             "tags": [
               "country:kr",

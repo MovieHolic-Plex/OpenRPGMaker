@@ -1,14 +1,14 @@
 {
  "schema": "oprn-object-gate-owner-waiver/1",
  "id": "owner-ogv2-kr-regional-w1-2026-11-30",
- "owner": "「구워도 되고 앞으로는 전부 오너 면제다」(오너 상시 지시 2026-11-12, AGENTS.md) · 「원하시면 바로 Wave 1 (지방 읍내 + 부산 항구, 약 30개 + 신규 지구 구성기 연결)부터 착수할까요? → 그래 / 아 또 너무 노란색 위주로 하는거아니냐 ?」(쿨톤 팔레트 Wave 1 30종 직접 지시, 2026-11-30)",
+ "owner": "「야 잠깐만 이 허접한 오브젝트들은 어딨던거냐 ? 누가만든거임 ?」 → (5개 전담 Carbon 워커 재작화 후 보정된 Opus 프로필 부재 상태에서 판정 없이 owner-waive 갱신·modern_city 번들 재굽기 제안) → 「그래」(오너 직접 지시·승인, 2026-11-30)",
  "decidedAt": "2026-11-30",
- "recordedBy": "Antigravity (gemini-4-carbon) — 오너 상시 면제 지시(2026-11-12) 및 사용자 Wave 1 직접 승인(2026-11-30)",
+ "recordedBy": "Antigravity (gemini-4-carbon) — 사용자 재작화·오너 면제 번들 재굽기 계획 직접 승인 (2026-11-30)",
  "contexts": [
   "bundle",
   "shared"
  ],
- "note": "object-gen-v2 한국 지역 도시 Wave 1 30종(지방 읍내 12 · 부산 항구·산복도로 18, 쿨화이트·화강석·마린블루 팔레트) modern_city 번들 굽기 (3/4 관문 미통과 — 오너 면제)",
+ "note": "object-gen-v2 한국 지역 도시 Wave 1 30종 고밀도 재작화본 modern_city 번들 굽기 (3/4 관문 미통과 — 오너 면제)",
  "items": [
   {
    "pixelSha256": "7e7d91b24f88e71ff73684bf97a8445a6e286f993db3d05d385921733d5b13bc",
