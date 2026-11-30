@@ -26,7 +26,7 @@ describe("authorWorldMap", () => {
     const blank = createBlankProject();
     const unrelated = buildV2SystemPrompt(blank, undefined, "상자를 하나 놓아 줘").join("\n");
     const asked = buildV2SystemPrompt(blank, undefined, "지역 이동 월드맵을 만들어라").join("\n");
-    expect(unrelated).toContain("[World map] tool: author_world_map");
+    expect(unrelated).toContain("[World map] author_world_map");
     // 개념 전체는 요청 낱말로 싣지 않는다 — 월드맵이 있는 프로젝트이거나 모델이 read_specs world_map 으로 읽을 때만(게임 하나 지시문 상한 aiPfx10).
     expect(unrelated).not.toContain("Map hierarchy");
     expect(asked).not.toContain("Map hierarchy");
