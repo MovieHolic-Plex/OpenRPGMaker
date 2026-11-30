@@ -7,8 +7,9 @@
 // 못 노는지에 대한 타입 있는 보고서**로 바꿔 둔다. 어떤 입력에도 던지지 않는다.
 
 import { inBounds, isPassable } from "./collision";
-import { repairMapTreeOrphans } from "./mapTree";
-import type { GameMap, MapId, Project } from "./types";
+import { collectMapIdsInTree, isMapTreeFolder, repairMapTreeOrphans } from "./mapTree";
+import { cloneProjectSharingSharedDictionaries } from "./projectClone";
+import type { GameMap, MapId, MapTreeNode, Project } from "./types";
 
 export type PlayPreflightRepair = { readonly code: string; readonly detail: string };
 export type PlayPreflightBlocker = { readonly code: string; readonly detail: string };
@@ -21,10 +22,66 @@ export type PlayPreflightResult = {
 /** 통행 가능한 칸을 찾을 때 바깥으로 훑는 최대 반경. 맵 최대 변보다 크면 더 볼 것이 없다. */
 const MAX_SCAN_RADIUS = 512;
 
+/** 트리 노드에 죽은 자식이나 고아 맵이 있는지 읽기 전용으로 검사한다. */
+function mapTreeNeedsRepair(project: Project, mapIds: readonly string[]): boolean {
+  const maps = project.maps;
+  const tree = project.mapTree;
+  if (!tree?.mapId || !maps[tree.mapId]) return true;
+  const hasDeadChild = (node: MapTreeNode): boolean => {
+    for (const child of node.children) {
+      if (!maps[child.mapId] && !isMapTreeFolder(child)) return true;
+      if (hasDeadChild(child)) return true;
+    }
+    return false;
+  };
+  if (hasDeadChild(tree)) return true;
+  const inTree = collectMapIdsInTree(tree);
+  for (const id of mapIds) {
+    if (!inTree.has(id)) return true;
+  }
+  return false;
+}
+
+/** 파티에 수리가 필요한지 읽기 전용으로 검사한다. */
+function partyNeedsRepair(project: Project): boolean {
+  const actors = project.database?.actors ?? [];
+  const actorIds = new Set(actors.map((actor) => actor.id).filter(Boolean));
+  const current = project.session?.partyActorIds ?? [];
+  const keptCount = current.filter((id) => actorIds.has(id)).length;
+  if (keptCount === current.length && keptCount > 0) return false;
+  if (keptCount === 0) return actors.some((actor) => Boolean(actor.id));
+  return true;
+}
+
 export function preflightProjectForPlay(
   project: Project,
   startOverride?: { mapId: string; x: number; y: number },
 ): PlayPreflightResult {
+  // Fast path(Copy-on-Write): 수리도 차단도 필요 없는 건강한 프로젝트는 전체 복제를 건너뛴다.
+  // 대형 프로젝트(40+ 맵·대형 타일셋)에서 테스트 실행마다 0.5~1.5s 걸리던 3중 structuredClone 제거.
+  const sourceMaps = project.maps ?? {};
+  const sourceMapIds = Object.keys(sourceMaps);
+  const sourceTilesetIds = Object.keys(project.tilesets ?? {});
+  if (
+    sourceMapIds.length > 0 &&
+    sourceTilesetIds.length > 0 &&
+    !partyNeedsRepair(project) &&
+    !mapTreeNeedsRepair(project, sourceMapIds)
+  ) {
+    const reqMapId = startOverride ? startOverride.mapId : project.startMapId;
+    const startMap = reqMapId ? sourceMaps[reqMapId] : undefined;
+    if (startMap && project.tilesets[startMap.tilesetId]) {
+      const reqPos = requestedStartPos(project, startOverride);
+      const sameStart =
+        reqMapId === project.startMapId &&
+        reqPos.x === project.startPos?.x &&
+        reqPos.y === project.startPos?.y;
+      if (sameStart && isStartCell(project, startMap, reqPos.x, reqPos.y)) {
+        return { project, repairs: [], blockers: [] };
+      }
+    }
+  }
+
   const draft = cloneProject(project);
   const repairs: PlayPreflightRepair[] = [];
   const blockers: PlayPreflightBlocker[] = [];
@@ -106,7 +163,8 @@ export function preflightProjectForPlay(
 }
 
 function cloneProject(project: Project): Project {
-  return structuredClone(project);
+  // 타일셋·업로드 자산 사전 항목은 예비검사가 변형하지 않으므로 공유 사본으로 복제 비용을 크게 줄인다.
+  return cloneProjectSharingSharedDictionaries(project);
 }
 
 function requestedStartPos(

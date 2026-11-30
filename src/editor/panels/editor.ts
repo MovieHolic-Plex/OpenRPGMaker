@@ -61,6 +61,7 @@ import {
   openSelectedEventTestModal,
   openTestPlayModal,
   openTroopBattleTestModal,
+  scheduleTestPlayWarmup,
 } from "@/editor/panels/testPlayModal";
 // 좌측 패널 본문(팔레트·맵 트리)은 이제 패널 레지스트리가 그린다 — 여기서 직접 import 하지 않는다.
 // 선택 타일만 바뀐 경우는 시트를 다시 그리지 않도록 팔레트가 활성 칸만 옮긴다.
@@ -399,6 +400,7 @@ export function renderEditor(main: HTMLElement): void {
   window.addEventListener("resize", onWindowResize);
   window.addEventListener(TEMPORARY_SESSION_EXPORTED_EVENT, paintPersistenceBanner);
   window.addEventListener("oprn:test-play-window", onTestPlayWindowRequest);
+  scheduleTestPlayWarmup();
   window.addEventListener(AUTHORING_TEST_BOOT_SUCCESS_EVENT, onAuthoringTestBootSuccess);
   window.addEventListener(OPEN_AUTHORING_JOURNEY_EVENT, onOpenAuthoringJourney);
   bindMapSurfaceFocusHandoff(phaserContainer);
@@ -1347,6 +1349,10 @@ export function normalizeAiDockButtonChrome(panel: HTMLElement): void {
 
 function onTestPlayWindowRequest(event: Event): void {
   const detail = event instanceof CustomEvent ? event.detail : undefined;
+  if (isHereTestRequest(detail)) {
+    void openTestPlayModal({ mapId: detail.mapId, x: detail.x, y: detail.y });
+    return;
+  }
   if (isMapTestRequest(detail)) {
     selectEditorMap(detail.mapId);
     void openTestPlayModal();
@@ -1365,6 +1371,15 @@ function onTestPlayWindowRequest(event: Event): void {
     return;
   }
   void openTestPlayModal();
+}
+
+function isHereTestRequest(value: unknown): value is { readonly kind: "here"; readonly mapId: string; readonly x: number; readonly y: number } {
+  if (typeof value !== "object" || value === null) return false;
+  return "kind" in value &&
+    value.kind === "here" &&
+    "mapId" in value && typeof value.mapId === "string" &&
+    "x" in value && typeof value.x === "number" &&
+    "y" in value && typeof value.y === "number";
 }
 
 function isMapTestRequest(value: unknown): value is { readonly kind: "map"; readonly mapId: string } {

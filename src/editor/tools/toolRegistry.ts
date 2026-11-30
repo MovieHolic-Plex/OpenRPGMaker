@@ -107,6 +107,7 @@ import { GENRE_LOCK_TOOLS } from "./genreLockTools";
 import { WILD_ROUTE_TOOLS } from "./wildRouteTool";
 import { PALETTE_PRESET_TOOLS } from "./palettePresetTools";
 import { PLAY_TOOLS } from "./playTools";
+import { QA_TOOLS } from "./qaTools";
 import { PLACEMENT_TOOLS } from "./placementTools";
 import { QUERY_TOOLS } from "./queryTools";
 import { QUEST_TOOLS } from "./questTools";
@@ -516,6 +517,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(ORIGINAL_MUSIC_TOOLS, 'system'),
   ...withDomain(EXPORT_TOOLS, "system"),
   ...withDomain(PLAY_TOOLS, "system"),
+  ...withDomain(QA_TOOLS, "system"),
   ...withDomain(QUERY_TOOLS, "map"),
   ...MAP_EMPTINESS_TOOLS,
   // Documentation tools belong to the system domain for explicitly scoped callers.

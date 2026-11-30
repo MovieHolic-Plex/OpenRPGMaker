@@ -13,7 +13,7 @@ import { isTouchDevice } from "@/player/touchPad";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { nextSessionRandom, startSession, type PlaySession } from "@/project/session";
 import { renderRuntimeDebugPanel } from "@/player/runtimeDebugPanel";
-import { projectWithoutEventDrafts } from "@/project/eventDrafts";
+import { projectWithoutEventDraftsSharingSharedDictionaries } from "@/project/eventDrafts";
 import { store } from "@/project/store";
 import { openingAuthoringStatus } from "@/project/openingAuthoringStatus";
 import type { GameEvent, MapId, Project } from "@/project/types";
@@ -21,6 +21,25 @@ import { el } from "@/util/dom";
 import { setImageWarmQueueSuspended } from "@/assets/imageWarmQueue";
 import { editorPlayBootDiagnosticSink } from "@/app/editorPlayBootDiagnostics";
 import { preloadRuntimeStyles } from "@/app/runtimeStyles";
+import { warmPlayGameRuntime } from "@/player/createPlayGame";
+import {
+  getQaQuickSaveSlot,
+  getQaRuntimeState,
+  resetTransientQaControls,
+  setQaCollisionOverlay,
+  setQaCtrlNoclipHeld,
+  setQaGodMode,
+  setQaNoclip,
+  setQaNoEncounters,
+  setQaQuickSaveSlot,
+  setQaSpeedMultiplier,
+  subscribeQaRuntimeState,
+  type QaRuntimeState,
+  type QaSaveSlotIndex,
+  type QaSpeedMultiplier,
+} from "@/player/qaRuntimeControls";
+import type { RuntimeDebugHook } from "@/player/playSceneTestHooks";
+import { focusPlayCanvas } from "@/player/focusGuard";
 import { validateEventDraft } from "@/editor/eventDraftValidator";
 import { prepareEnemyBattleTest } from "@/editor/enemyBattleTest";
 import { registerModal, unregisterModal } from "@/editor/ui/modalStack";
@@ -80,6 +99,25 @@ let skipOpeningCheckbox: HTMLInputElement | null = null;
 let releaseBackgroundInert: (() => void) | null = null;
 // 게임 메뉴가 열려 있는 동안 제목 막대에 「일시 정지」 상태를 띄우는 관찰자.
 let stopPauseWatch: (() => void) | null = null;
+// QA 툴바 상태 구독 해제.
+let unsubscribeQaBar: (() => void) | null = null;
+// 테스트 실행 중 뷰포트 크기 프리셋(기본 / HD / 레트로 / 모바일).
+type QaViewportPreset = "auto" | "1280x720" | "640x480" | "390x844";
+let activeViewportPreset: QaViewportPreset = "auto";
+let warmupScheduled = false;
+
+/** 편집기 유휴 시간에 플레이 런타임 청크·CSS 를 미리 데워 첫 테스트 실행 지연을 줄인다. */
+export function scheduleTestPlayWarmup(): void {
+  if (warmupScheduled || typeof window === "undefined") return;
+  warmupScheduled = true;
+  const run = (): void => {
+    void warmPlayGameRuntime().catch(() => undefined);
+    void preloadRuntimeStyles().catch(() => undefined);
+  };
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+  if (typeof ric === "function") ric(run, { timeout: 2500 });
+  else window.setTimeout(run, 1200);
+}
 
 /** 작업자가 마지막으로 고른 자동 시작 여부. 기본값은 ON — 편집→테스트 왕복에서 타이틀 걷기를 없앤다. */
 const AUTO_START_STORAGE_KEY = `${STORAGE_PREFIX}test-play-auto-start`;
@@ -154,14 +192,15 @@ export async function openTestPlayModal(
     await store.whenBootNormalized();
     if (generation !== openGeneration || !body.isConnected) return;
     if (store.hasUnsavedChanges()) {
-      loading.setStage("saving");
-      await store.flush();
-      if (generation !== openGeneration || !body.isConnected) return;
-      loading.setStage("preparing");
+      // 테스트 실행은 메모리 스냅샷으로 즉시 시작하고 디스크/호스트 저장은 백그라운드로 진행한다.
+      void store.flush().catch((flushError) => {
+        console.warn("[test-play] background flush failed:", flushError);
+      });
     }
-    const project = projectWithoutEventDrafts(store.getCurrent());
+    // 타일셋·업로드 자산 사전을 공유하는 경량 사본 + owned:true 로 3중 structuredClone 을 제거한다.
+    const project = projectWithoutEventDraftsSharingSharedDictionaries(store.getCurrent());
     const projectFingerprint = authoringProjectFingerprint(project);
-    releaseEventTestSnapshot = store.beginReadOnlyProjectSnapshot(project);
+    releaseEventTestSnapshot = store.beginReadOnlyProjectSnapshot(project, { owned: true });
     // Phaser preload 가 같은 그림을 바로 읽는다. 여기서 미리 받으면 연결 6개를 워밍이
     // 먼저 차지하고, dev 서버는 no-cache 라 같은 파일을 한 번 더 받는다.
     // Give the browser a paint before heavy player bootstrap.
@@ -397,6 +436,9 @@ export function closeTestPlayModal(): void {
   releaseBackgroundInert = null;
   stopPauseWatch?.();
   stopPauseWatch = null;
+  unsubscribeQaBar?.();
+  unsubscribeQaBar = null;
+  resetTransientQaControls();
   document.body.classList.remove("is-test-play-open");
   if (returnFocusAfterEnemyTest) {
     const target = returnFocusAfterEnemyTest.isConnected ? returnFocusAfterEnemyTest
@@ -531,7 +573,9 @@ function openTestPlayShell(
     dataset: { testid: "test-play-window-body" },
   });
 
-  windowNode.append(titlebar, body, renderRuntimeDebugPanel(body));
+  const qaBar = shellOptions.runControls ? renderTestPlayQaBar(windowNode, body) : null;
+  if (qaBar) windowNode.dataset.hasQaBar = "true";
+  windowNode.append(titlebar, ...(qaBar ? [qaBar] : []), body, renderRuntimeDebugPanel(body));
   backdrop.append(windowNode);
   document.body.append(backdrop);
   // 코치마크 숨김 CSS 가 body:has() 로 문서 전체를 훑지 않게 상태를 body 에 직접 둔다.
@@ -645,6 +689,18 @@ function setTestPlayWindowMode(windowNode: HTMLElement, mode: TestPlayWindowMode
 
 function bindPlayWindowHotkeys(windowNode: HTMLElement, runControls: boolean): () => void {
   const onKeyDown = (event: KeyboardEvent): void => {
+    if (runControls && event.key === "Control") {
+      setQaCtrlNoclipHeld(true);
+    }
+    // F1~F4 즉시 상태 저장(Shift+F1..F4) / 불러오기(F1..F4)
+    if (runControls && !event.ctrlKey && !event.altKey && !event.metaKey && /^F[1-4]$/u.test(event.key)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const slot = Number(event.key.slice(1)) as QaSaveSlotIndex;
+      const body = windowNode.querySelector<HTMLElement>("[data-testid='test-play-window-body']") ?? undefined;
+      handleQuickSaveSlotAction(slot, event.shiftKey, body);
+      return;
+    }
     // F5 는 열린 테스트 플레이 창에서만 잡는다(리스너는 창을 닫을 때 해지된다).
     // preventDefault 없이 두면 브라우저가 편집기를 새로고침해 작업 중 상태가 날아간다.
     if (runControls && event.key === "F5" && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -658,8 +714,272 @@ function bindPlayWindowHotkeys(windowNode: HTMLElement, runControls: boolean): (
     event.stopImmediatePropagation();
     setTestPlayWindowMode(windowNode, nextTestPlayWindowMode(windowNode.dataset.windowMode));
   };
+  const onKeyUp = (event: KeyboardEvent): void => {
+    if (event.key === "Control") setQaCtrlNoclipHeld(false);
+  };
+  const onBlur = (): void => setQaCtrlNoclipHeld(false);
   document.addEventListener("keydown", onKeyDown);
-  return () => document.removeEventListener("keydown", onKeyDown);
+  document.addEventListener("keyup", onKeyUp);
+  window.addEventListener("blur", onBlur);
+  return () => {
+    document.removeEventListener("keydown", onKeyDown);
+    document.removeEventListener("keyup", onKeyUp);
+    window.removeEventListener("blur", onBlur);
+    setQaCtrlNoclipHeld(false);
+  };
+}
+
+function runtimeDebugHook(): RuntimeDebugHook | undefined {
+  return (window as Window & { __oprnDebug?: RuntimeDebugHook }).__oprnDebug;
+}
+
+function handleQuickSaveSlotAction(slot: QaSaveSlotIndex, forceSave: boolean, playBody?: HTMLElement): void {
+  const hook = runtimeDebugHook();
+  if (!hook) return;
+  const existing = getQaQuickSaveSlot(slot);
+  if (forceSave || !existing) {
+    const snapshot = hook.captureSave?.();
+    if (!snapshot) return;
+    const state = hook.readLive?.() ?? hook.readState();
+    const mapName = store.getCurrent().maps[state.currentMapId]?.name || state.currentMapId;
+    setQaQuickSaveSlot({
+      slot,
+      savedAt: new Date().toLocaleTimeString("ko-KR", { hour12: false }),
+      mapId: state.currentMapId,
+      mapName,
+      x: state.x,
+      y: state.y,
+      snapshot,
+    });
+    toast(`상태 S${slot} 저장 (${mapName} ${state.x},${state.y})`, "info");
+  } else {
+    const ok = hook.applySnapshot?.(existing.snapshot) ?? false;
+    if (ok) toast(`상태 S${slot} 즉시 복원 (${existing.mapName} ${existing.x},${existing.y})`, "info");
+  }
+  if (playBody) focusPlayCanvas(playBody);
+}
+
+function ensureQaBarStyles(): void {
+  if (typeof document === "undefined" || document.getElementById("test-play-qa-bar-style")) return;
+  const style = document.createElement("style");
+  style.id = "test-play-qa-bar-style";
+  style.textContent = `
+.test-play-qa-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 32px;min-height:32px;
+  padding:3px 10px;background:var(--bg-elevated,var(--bg-surface,#1a1e2a));border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08));
+  color:var(--text-1,#e9ecf3);font:600 11px/1 var(--font-ui,system-ui,sans-serif);overflow-x:auto;scrollbar-width:none;z-index:29}
+.test-play-window[data-has-qa-bar="true"][data-window-mode="windowed"] .test-play-modal-body,
+.test-play-window[data-has-qa-bar="true"][data-window-mode="fullscreen"] .test-play-modal-body{height:calc(100% - 68px)}
+.test-play-window[data-has-qa-bar="true"] > .runtime-debug-panel[open]{top:68px}
+.test-play-qa-group{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.test-play-qa-sep{width:1px;height:16px;background:var(--border-default,rgba(255,255,255,.12));margin:0 3px;flex-shrink:0}
+.test-play-qa-seg{display:inline-flex;border:1px solid var(--border-default,rgba(255,255,255,.12));border-radius:var(--radius-s,6px);overflow:hidden;background:var(--bg-inset,#0c0e14)}
+.test-play-qa-btn{appearance:none;background:transparent;color:var(--text-2,#a6b0c3);border:1px solid var(--border-default,rgba(255,255,255,.11));
+  border-radius:var(--radius-s,6px);padding:3px 7px;min-height:22px;cursor:pointer;font:600 11px/1 var(--font-ui,system-ui,sans-serif);
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .12s,color .12s,border-color .12s}
+.test-play-qa-seg .test-play-qa-btn{border:0;border-radius:0;min-height:20px;padding:2px 7px}
+.test-play-qa-btn:hover{background:var(--control-bg-hover,rgba(255,255,255,.08));color:var(--text-1,#e9ecf3)}
+.test-play-qa-btn[aria-pressed="true"],.test-play-qa-btn.is-active{background:var(--accent,#6c79f2);color:#fff;border-color:var(--accent,#6c79f2)}
+.test-play-qa-btn.is-filled{border-color:color-mix(in srgb,var(--accent,#6c79f2) 55%,transparent);color:var(--text-1,#e9ecf3);background:color-mix(in srgb,var(--accent,#6c79f2) 18%,transparent)}
+.test-play-qa-select{background:var(--bg-inset,#0c0e14);color:var(--text-1,#e9ecf3);border:1px solid var(--border-default,rgba(255,255,255,.12));
+  border-radius:var(--radius-s,6px);padding:2px 6px;min-height:22px;font:600 11px/1 var(--font-ui,system-ui,sans-serif);cursor:pointer}
+.test-play-qa-metric{font-family:var(--font-mono,monospace);font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;
+  background:color-mix(in srgb,#16a34a 15%,var(--bg-surface,#1a1e2a));color:var(--status-ok,#15803d);border:1px solid color-mix(in srgb,#16a34a 42%,transparent);white-space:nowrap}
+.test-play-qa-metric[data-boot-kind="cold"]{background:color-mix(in srgb,var(--accent,#6c79f2) 14%,var(--bg-surface,#1a1e2a));color:var(--text-1,#1f2328);border-color:color-mix(in srgb,var(--accent,#6c79f2) 38%,transparent)}
+.test-play-modal-body[data-qa-viewport="preset"]{display:flex;align-items:center;justify-content:center;background:#07080d;overflow:auto}
+.test-play-modal-body[data-qa-viewport="preset"] > .player-layout{flex:0 0 auto;border:1px solid var(--border-strong,rgba(255,255,255,.22));border-radius:8px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.55)}
+`;
+  document.head.append(style);
+}
+
+function applyQaViewportPreset(body: HTMLElement, preset: QaViewportPreset): void {
+  activeViewportPreset = preset;
+  const layout = body.querySelector<HTMLElement>(".player-layout");
+  if (preset === "auto") {
+    delete body.dataset.qaViewport;
+    if (layout) {
+      layout.style.width = "";
+      layout.style.height = "";
+    }
+    window.dispatchEvent(new Event("resize"));
+    return;
+  }
+  const [wStr, hStr] = preset.split("x");
+  body.dataset.qaViewport = "preset";
+  if (layout && wStr && hStr) {
+    layout.style.width = `${wStr}px`;
+    layout.style.height = `${hStr}px`;
+  }
+  window.dispatchEvent(new Event("resize"));
+}
+
+function renderTestPlayQaBar(_windowNode: HTMLElement, playBody: HTMLElement): HTMLElement {
+  ensureQaBarStyles();
+  const speedButtons = new Map<QaSpeedMultiplier, HTMLButtonElement>();
+  const speedSeg = el("div", { class: "test-play-qa-seg", attrs: { role: "group", "aria-label": "실행 배속" } });
+  for (const mult of [1, 2, 4] as const) {
+    const btn = el("button", {
+      class: "test-play-qa-btn",
+      text: `${mult}×`,
+      attrs: { type: "button", title: `게임 속도 ${mult}배`, "aria-pressed": "false" },
+      dataset: { testid: `qa-speed-${mult}` },
+      on: {
+        click: () => {
+          setQaSpeedMultiplier(mult);
+          focusPlayCanvas(playBody);
+        },
+      },
+    }) as HTMLButtonElement;
+    speedButtons.set(mult, btn);
+    speedSeg.append(btn);
+  }
+
+  const noclipBtn = el("button", {
+    class: "test-play-qa-btn",
+    text: "벽통과",
+    attrs: { type: "button", title: "벽·NPC 통과 이동 (플레이 중 Ctrl 키를 누르고 있어도 적용)", "aria-pressed": "false" },
+    dataset: { testid: "qa-toggle-noclip" },
+    on: {
+      click: () => {
+        setQaNoclip(!getQaRuntimeState().noclip);
+        focusPlayCanvas(playBody);
+      },
+    },
+  }) as HTMLButtonElement;
+
+  const godBtn = el("button", {
+    class: "test-play-qa-btn",
+    text: "무적",
+    attrs: { type: "button", title: "파티 HP/MP 자동 회복 및 지형 피해 무시", "aria-pressed": "false" },
+    dataset: { testid: "qa-toggle-god" },
+    on: {
+      click: () => {
+        setQaGodMode(!getQaRuntimeState().godMode);
+        focusPlayCanvas(playBody);
+      },
+    },
+  }) as HTMLButtonElement;
+
+  const noEncBtn = el("button", {
+    class: "test-play-qa-btn",
+    text: "조우 OFF",
+    attrs: { type: "button", title: "랜덤 인카운터 비활성화", "aria-pressed": "false" },
+    dataset: { testid: "qa-toggle-no-encounters" },
+    on: {
+      click: () => {
+        setQaNoEncounters(!getQaRuntimeState().noEncounters);
+        focusPlayCanvas(playBody);
+      },
+    },
+  }) as HTMLButtonElement;
+
+  const overlayBtn = el("button", {
+    class: "test-play-qa-btn",
+    text: "충돌·이벤트",
+    attrs: { type: "button", title: "통행 불가 타일(빨강)과 활성 이벤트 범위·트리거 표시", "aria-pressed": "false" },
+    dataset: { testid: "qa-toggle-overlay" },
+    on: {
+      click: () => {
+        setQaCollisionOverlay(!getQaRuntimeState().collisionOverlay);
+        focusPlayCanvas(playBody);
+      },
+    },
+  }) as HTMLButtonElement;
+
+  const slotButtons = new Map<QaSaveSlotIndex, HTMLButtonElement>();
+  const slotGroup = el("div", { class: "test-play-qa-group", attrs: { role: "group", "aria-label": "즉시 상태 저장 슬롯" } });
+  for (const slot of [1, 2, 3, 4] as const) {
+    const btn = el("button", {
+      class: "test-play-qa-btn",
+      text: `S${slot}`,
+      attrs: { type: "button", title: `F${slot}: 빈 칸이면 저장 / 저장됐으면 즉시 복원 · Shift+클릭 또는 우클릭으로 덮어쓰기` },
+      dataset: { testid: `qa-save-slot-${slot}` },
+      on: {
+        click: (ev) => handleQuickSaveSlotAction(slot, (ev as MouseEvent).shiftKey, playBody),
+        contextmenu: (ev) => {
+          ev.preventDefault();
+          handleQuickSaveSlotAction(slot, true, playBody);
+        },
+      },
+    }) as HTMLButtonElement;
+    slotButtons.set(slot, btn);
+    slotGroup.append(btn);
+  }
+
+  const viewportSelect = el("select", {
+    class: "test-play-qa-select",
+    attrs: { title: "테스트 화면 크기 프리셋", "aria-label": "테스트 화면 크기 프리셋" },
+    dataset: { testid: "qa-viewport-preset" },
+    children: [
+      el("option", { value: "auto", text: "화면: 기본" }),
+      el("option", { value: "1280x720", text: "1280×720 HD" }),
+      el("option", { value: "640x480", text: "640×480 4:3" }),
+      el("option", { value: "390x844", text: "모바일 390×844" }),
+    ],
+  }) as HTMLSelectElement;
+  viewportSelect.value = activeViewportPreset;
+  viewportSelect.addEventListener("change", () => {
+    applyQaViewportPreset(playBody, viewportSelect.value as QaViewportPreset);
+    focusPlayCanvas(playBody);
+  });
+
+  const metricPill = el("span", {
+    class: "test-play-qa-metric",
+    text: "⚡ 준비 중…",
+    dataset: { testid: "qa-boot-metric" },
+  });
+
+  const sync = (qa: QaRuntimeState): void => {
+    for (const [mult, btn] of speedButtons) {
+      btn.setAttribute("aria-pressed", String(qa.speedMultiplier === mult));
+    }
+    const noclipOn = qa.noclip || qa.ctrlNoclipHeld;
+    noclipBtn.setAttribute("aria-pressed", String(noclipOn));
+    noclipBtn.textContent = qa.ctrlNoclipHeld && !qa.noclip ? "벽통과 (Ctrl)" : "벽통과";
+    godBtn.setAttribute("aria-pressed", String(qa.godMode));
+    noEncBtn.setAttribute("aria-pressed", String(qa.noEncounters));
+    overlayBtn.setAttribute("aria-pressed", String(qa.collisionOverlay));
+    for (const [slot, btn] of slotButtons) {
+      const saved = qa.saveStates[slot];
+      btn.classList.toggle("is-filled", Boolean(saved));
+      btn.textContent = saved ? `S${slot}●` : `S${slot}`;
+      btn.title = saved
+        ? `F${slot} 즉시 복원 (${saved.mapName} ${saved.x},${saved.y} · ${saved.savedAt}) · Shift+클릭/우클릭으로 덮어쓰기`
+        : `F${slot} 클릭해 현재 상태 저장`;
+    }
+    if (qa.bootElapsedMs !== null) {
+      const kindLabel = qa.bootKind === "hot-reset" ? "F5 핫리셋" : qa.bootKind === "quick-load" ? "즉시 복원" : "부팅";
+      metricPill.textContent = `⚡ ${qa.bootElapsedMs}ms (${kindLabel})`;
+      metricPill.dataset.bootKind = qa.bootKind ?? "cold";
+    }
+  };
+
+  sync(getQaRuntimeState());
+  unsubscribeQaBar?.();
+  unsubscribeQaBar = subscribeQaRuntimeState(sync);
+
+  return el("div", {
+    class: "test-play-qa-bar",
+    dataset: { testid: "test-play-qa-bar" },
+    children: [
+      el("div", {
+        class: "test-play-qa-group",
+        children: [
+          speedSeg,
+          el("span", { class: "test-play-qa-sep" }),
+          noclipBtn,
+          godBtn,
+          noEncBtn,
+          overlayBtn,
+          el("span", { class: "test-play-qa-sep" }),
+          slotGroup,
+        ],
+      }),
+      el("div", {
+        class: "test-play-qa-group",
+        children: [viewportSelect, metricPill],
+      }),
+    ],
+  });
 }
 
 function isPlayWindowFullscreenHotkey(event: KeyboardEvent): boolean {
