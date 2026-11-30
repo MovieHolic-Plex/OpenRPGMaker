@@ -378,10 +378,12 @@ function splitTodoId(raw: unknown): { params: unknown; todoId?: string } {
  * v2 동사 목록에 todo 를 더하고 나머지를 감싼다. loop 는 진척 판정용(성공한 쓰기 결과 지문).
  * 쓰기 요청인데 목록 없이 쓰기 동사를 부르면 두 번 되돌리고, 세 번째에는 요청 한 줄로 목록을 대신 적고 진행한다.
  */
-export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: TodoLoop, tools: readonly PiToolShape[], hooks: HookStats = new HookStats(), options?: { readonly skipTodo?: boolean }): PiToolShape[] {
+export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: TodoLoop, tools: readonly PiToolShape[], hooks: HookStats = new HookStats(), options?: { readonly skipTodo?: boolean | (() => boolean) }): PiToolShape[] {
   hooks.emit = env.emit;
-  const writeRequest = isWriteRequest(env.request);
-  const skipTodo = options?.skipTodo === true;
+  // 쓰기 요청·직행 턴은 이 턴의 선언(declare_turn)이 오면 바뀐다 — 부를 때마다 읽는다. 함수로 받은 skipTodo 는 할 일 도구를 늘 짓는다(선언이 게임 하나면 쓴다).
+  const writeRequest = (): boolean => isWriteRequest(env.request);
+  const skipNow = (): boolean => typeof options?.skipTodo === "function" ? options.skipTodo() : options?.skipTodo === true;
+  const skipTodo = skipNow();
   const state: TodoToolsState = { failures: [], calledAt: new Map(), callNo: 0 };
   const verbNames = new Set(tools.map((t) => t.name));
   let firstWriteBounces = 0;
@@ -432,7 +434,7 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
       if (write && tool.name !== "load_tools") loop.writeCalls += 1;
       // todoId 는 감싸개 몫이다 — 동사에는 넘기지 않는다.
       const { params, todoId } = splitTodoId(rawParams);
-      if (write && writeRequest && !store.initialized && !skipTodo) {
+      if (write && writeRequest() && !store.initialized && !skipNow()) {
         if (firstWriteBounces < 2) {
           firstWriteBounces += 1;
           env.emit({ type: "execution_status", name: "v2.todo.first", ok: false, summary: `할 일 목록 없이 ${tool.name} — 되돌림(${firstWriteBounces}/2)` });
@@ -615,5 +617,5 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     },
   });
   loop.wrapLate = (tool) => { verbNames.add(tool.name); return wrap(tool); };
-  return skipTodo ? tools.map(wrap) : [createTodoTool(env, store, state, verbNames, hooks), ...tools.map(wrap)];
+  return skipTodo && typeof options?.skipTodo !== "function" ? tools.map(wrap) : [createTodoTool(env, store, state, verbNames, hooks), ...tools.map(wrap)];
 }

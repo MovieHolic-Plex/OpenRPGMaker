@@ -91,10 +91,12 @@ function smallJobCards(intent: RequestIntent): string[] {
 
 const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
 
-export function buildV2SystemPrompt(project: Project, currentMapId?: string, task?: string, todo?: TodoStore, projectKey?: string, options?: V2PromptOptions): string[] {
+/**
+ * 지식 카드 — 청사진 쓰는 법·세계·변주·요청 종류별 카드·조건 카드. 지시문(buildV2SystemPrompt)과 선언 뒤 카드(turn/declare.ts)가 같은 함수를 쓴다:
+ * 지시문은 턴 시작(선언 전)에 한 번 지어지므로, 선언 뒤 이 목록에 새로 든 카드는 declare_turn 결과로 간다(하네스 걷기 3.5).
+ */
+export function knowledgeCards(project: Project, currentMapId?: string, task?: string, projectKey?: string, options?: V2PromptOptions): string[] {
   const intent = classifyRequest(task, project);
-  // «계속» 요청이 앞 실행의 할 일을 이어 받았으면 그 목록을 싣는다 — init 하지 말고 이어서 진행한다.
-  const carried = todo?.initialized && todo.items.length ? [`[Todo carried over from the previous run — do not todo init; continue from the open items]\n${todo.view(40, true)}`] : [];
   const lean = leanPromptFor(project, task);
   // 이 게임의 세계(게임마다 다른 칩셋 한 벌) — 청사진 카드 바로 뒤에 싣는다. 구성기 세계면 장소 설계 카드는 싣지 않는다.
   const world = worldForRequest(project, projectKey, task);
@@ -105,12 +107,30 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.
   const picked = intent.wholeGame ? gameVariation(project, projectKey, task).variation : undefined;
   const variation = picked ? variationCard(picked, { lang: "en" }) : undefined;
-  const core = !todo?.initialized && fastApplyTurn(task, project)
+  return [...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options)];
+}
+
+/** 선언을 부르는 한 줄 — 지시문(선택 영역 직행 턴 밖)과 declare_turn 설명이 같은 뜻을 쓴다. */
+export const DECLARE_TURN_LINE = "First call: declare_turn{scope, …} — say what this request is. The tools and knowledge cards for it load from that declaration (nothing is guessed from the request words); undeclared means scope edit with a small tool set.";
+
+export function buildV2SystemPrompt(project: Project, currentMapId?: string, task?: string, todo?: TodoStore, projectKey?: string, options?: V2PromptOptions): string[] {
+  // «계속» 을 선언해 앞 실행의 할 일을 이어 받았으면 그 목록을 싣는다 — init 하지 말고 이어서 진행한다.
+  const carried = todo?.initialized && todo.items.length ? [`[Todo carried over from the previous run — do not todo init; continue from the open items]\n${todo.view(40, true)}`] : [];
+  const fast = !todo?.initialized && fastApplyTurn(task, project);
+  const core = fast
     ? V2_FAST_REGION_CORE_PROMPT
     : !todo?.initialized && directV2Turn(project, task)
       ? V2_DIRECT_CORE_PROMPT
       : V2_CORE_PROMPT;
+  // 앞 실행이 남긴 열린 할 일 — «계속» 은 낱말로 알아보지 않는다. 이어 하는 요청이면 모델이 scope continue 를 선언하고, 그때 목록이 되살아난다.
+  const offer = !fast && !todo?.initialized && hasOpenPriorTodo(project) ? ["[Unfinished list from the previous run] If this request carries on that work, declare scope continue — the open items come back."] : [];
   // 월드맵 개념 전체는 월드맵을 말한 요청이나 월드맵이 있는 프로젝트에만 — 그 밖에는 한 줄(core.ts WORLD_MAP_LINE).
   const worldMap = WORLD_MAP_WORDS.test(task ?? "") || Object.values(project.maps ?? {}).some(isWorldPaceMap) ? WORLD_MAP_CONCEPT : WORLD_MAP_LINE;
-  return [core, worldMap, ...carried, ...blueprintPin(project), "[Knowledge cards]", ...(blueprintCard ? [BLUEPRINT_CARD] : []), ...(world ? [worldCard(world)] : []), ...(variation ? [variation] : []), ...cards, ...conditionalCards(project, currentMapId, task, lean || composed, projectKey ?? "", options), projectBrief(project, currentMapId)];
+  return [core, ...(fast ? [] : [DECLARE_TURN_LINE]), worldMap, ...carried, ...offer, ...blueprintPin(project), "[Knowledge cards]", ...knowledgeCards(project, currentMapId, task, projectKey, options), projectBrief(project, currentMapId)];
+}
+
+/** 앞 실행이 열린(또는 막힌) 할 일을 남겼나 — 프로젝트 자료(assistantTodo)만 본다. */
+function hasOpenPriorTodo(project: Project): boolean {
+  const items = (project as { assistantTodo?: { items?: readonly { status?: string }[] } }).assistantTodo?.items;
+  return Array.isArray(items) && items.some((i) => i?.status === "pending" || i?.status === "in_progress" || i?.status === "blocked");
 }

@@ -44,7 +44,7 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
         if (store.items.length || /통과|없음|다\s*됐|완료/u.test(state.draft) || !state.draft) options.onEvent?.({ type: "assistant", text: shown });
       } else if (!(options.signal?.aborted) && !session.questions.length && directNoTodo) {
         const complete = state.directClean === true && leftovers.length === 0 && !state.loopStop && !done.stoppedEarly && (done as { ok?: boolean }).ok !== false;
-        if (writeRequest) {
+        if (writeRequest()) {
           options.onEvent?.({
             type: "execution_status",
             name: "v2.todo.final",
