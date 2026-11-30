@@ -2,7 +2,7 @@
 // 그림 원본: scripts/content/wizarding/pieces/characters_*.py·creatures.py(python3 손 도트) + 슈퍼하네스 데모에서 승인된 native 걷기 시트 5명.
 // 시트와 명단(src/assets/wizardingCharsets.json)은 scripts/content/wizarding/bake_wz.py 가 검수 통과분만 굽는다. 명단의 desc 가 조수가 찾는 외형 문장이다.
 import type { EasyRpgCharsetAsset } from "@/assets/easyrpgRtp";
-import type { CharsetSemanticEntry } from "@/assets/charsetSemantics";
+import type { CharsetAge, CharsetGender, CharsetSemanticEntry } from "@/assets/charsetSemantics";
 import roster from "@/assets/wizardingCharsets.json" with { type: "json" };
 
 interface WizardingCharacter { id: string; name: string; space: string; spaceName: string; desc: string; sheet: number; index: number; source: string }
@@ -41,17 +41,64 @@ const EXTRA_TAGS: Readonly<Record<string, readonly string[]>> = {
   "성 관리인": ["관리인", "수위", "성 관리자"],
   "교수": ["마법 학교 교수", "선생님"],
 };
+const WIZARDING_META: Readonly<Record<string, { readonly gender?: CharsetGender; readonly age?: CharsetAge }>> = {
+  "wz-chr-elder-wandmaker": { gender: "male", age: "elder" },
+  "wz-chr-trial-student": { gender: "male", age: "youth" },
+  "wz-chr-potions-master": { gender: "male", age: "middle" },
+  "wz-chr-potions-student": { gender: "female", age: "youth" },
+  "wz-chr-potions-assistant": { gender: "female", age: "youth" },
+  "wz-chr-student-gryffindor": { gender: "male", age: "youth" },
+  "wz-chr-student-slytherin": { gender: "male", age: "youth" },
+  "wz-chr-student-ravenclaw": { gender: "female", age: "youth" },
+  "wz-chr-student-hufflepuff": { gender: "female", age: "youth" },
+  "wz-chr-professor": { gender: "male", age: "elder" },
+  "wz-chr-caretaker": { gender: "male", age: "elder" },
+  "wz-chr-librarian": { gender: "female", age: "middle" },
+  "wz-chr-owlpost-student": { gender: "female", age: "youth" },
+  "wz-chr-winter-postman": { gender: "male", age: "middle" },
+  "wz-chr-potions-apron": { gender: "male", age: "youth" },
+  "wz-chr-gear-mechanic": { gender: "male", age: "youth" },
+  "wz-chr-carriage-guide": { gender: "male", age: "middle" },
+  "wz-chr-travel-student": { gender: "female", age: "youth" },
+  "wz-chr-earmuff-student": { gender: "female", age: "youth" },
+  "wz-chr-greenhouse-professor": { gender: "female", age: "middle" },
+  "wz-chr-night-healer": { gender: "female", age: "youth" },
+  "wz-chr-bandaged-patient": { gender: "male", age: "youth" },
+  "wz-chr-quidditch-gryffindor": { gender: "male", age: "youth" },
+  "wz-chr-quidditch-slytherin": { gender: "male", age: "youth" },
+  "wz-chr-quidditch-ravenclaw": { gender: "female", age: "youth" },
+  "wz-chr-quidditch-hufflepuff": { gender: "male", age: "youth" },
+  "wz-chr-boat-guide": { gender: "male", age: "middle" },
+  "wz-chr-rowing-student": { gender: "male", age: "youth" },
+  "wz-chr-honeydukes-packer": { gender: "female", age: "youth" },
+  "wz-chr-wand-clerk": { gender: "male", age: "youth" },
+  "wz-cre-owl-barn": { gender: "none" },
+  "wz-cre-owl-eagle": { gender: "none" },
+  "wz-cre-owl-snowy": { gender: "none" },
+  "wz-cre-mandrake": { gender: "none" },
+  "wz-cre-frog": { gender: "none" },
+};
+
 function wizardingTags(c: { readonly name: string; readonly spaceName: string; readonly id: string }): string[] {
   const words = [...c.name.split(/[\s()·]+/u), ...c.spaceName.split(/[\s()·]+/u)].filter((w) => w.length >= 2);
   const roles = words.flatMap((w) => ROLE_SYNONYMS[w] ?? []);
   const compound = words.filter((w) => !ROLE_SYNONYMS[w]).flatMap((w) => words.filter((r) => ROLE_SYNONYMS[r]).flatMap((r) => [`${w} ${r}`, ...(ROLE_SYNONYMS[r] ?? []).map((x) => `${w} ${x}`)]));
-  return [...new Set([c.name, "마법 학교", "해리포터풍", "호그와트", "마법사", "마녀", "wizard", "witch", c.spaceName, c.id, ...words, ...roles, ...compound, ...(EXTRA_TAGS[c.name] ?? [])])];
+  const isCreature = c.id.startsWith("wz-cre-");
+  const baseTags = isCreature
+    ? [c.name, "마법 학교", "해리포터풍", "호그와트", "마법 생물", "동물", c.spaceName, c.id]
+    : [c.name, "마법 학교", "해리포터풍", "호그와트", "마법사", "마녀", "wizard", "witch", c.spaceName, c.id];
+  return [...new Set([...baseTags, ...words, ...roles, ...compound, ...(EXTRA_TAGS[c.name] ?? [])])];
 }
 
-export const WIZARDING_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => ({
-  textureKey: `tex_oprn_charset_wizarding${c.sheet}`,
-  characterIndex: c.index,
-  label: c.name,
-  tags: wizardingTags(c),
-  appearance: c.desc,
-}));
+export const WIZARDING_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => {
+  const meta = WIZARDING_META[c.id];
+  return {
+    textureKey: `tex_oprn_charset_wizarding${c.sheet}`,
+    characterIndex: c.index,
+    label: c.name,
+    ...(meta?.gender ? { gender: meta.gender } : {}),
+    ...(meta?.age ? { age: meta.age } : {}),
+    tags: wizardingTags(c),
+    appearance: c.desc,
+  };
+});

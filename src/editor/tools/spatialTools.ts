@@ -28,6 +28,7 @@ import { SPATIAL_APPLY_SCHEMA, SPATIAL_BUILD_SCHEMA, SPATIAL_GET_SCHEMA, SPATIAL
 import { ToolError, type ToolDefinition } from "./types";
 import { referenceManifest, referenceOwnerManifest } from '@/project/tilesetReferences';
 import { readSpatialReferenceTool } from './spatialReferenceTools';
+import { storeAutoSearchActive } from "@/assetStore/storeAccess";
 
 function foldCatalogFor(project: Project, entry: { id: string; tilesetId?: string | null }): string | undefined {
   if (!entry.id.startsWith("kit:")) return undefined;
@@ -225,17 +226,26 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
         if (family === undefined) { family = tilesetFamily(project, entry.tilesetId); familyOf.set(entry.tilesetId, family); }
         return family;
       };
-      const affinityOf = (entry: { tilesetId: string | null }): number => wantFamily !== undefined || !inferredMap
-        ? 0
-        : eraAffinityRank({
-          mapTilesetId: inferredMap.tilesetId,
-          mapFamily,
-          mapEra,
-          mapNote: inferredMap.note,
-          entryTilesetId: entry.tilesetId,
-          entryFamily: entryFamily(entry),
-          query,
-        });
+      const isProjectCustomObject = (entry: { tilesetId: string | null }): boolean => {
+        if (!entry.tilesetId || entry.tilesetId.startsWith("world_structures_")) return false;
+        return entry.tilesetId.startsWith("store_") || project.tilesets[entry.tilesetId]?.image.type === "uploaded";
+      };
+      const affinityOf = (entry: { tilesetId: string | null }): number => {
+        const base = wantFamily !== undefined || !inferredMap
+          ? 0
+          : eraAffinityRank({
+            mapTilesetId: inferredMap.tilesetId,
+            mapFamily,
+            mapEra,
+            mapNote: inferredMap.note,
+            entryTilesetId: entry.tilesetId,
+            entryFamily: entryFamily(entry),
+            query,
+          });
+        // 사용자가 object-gen-v2 · 스토어 · 업로드로 프로젝트에 직접 넣은 커스텀 오브젝트 킷은
+        // 현재 맵 번들(3)보다 앞에 두어 번들 수천 건 아래에 묻히지 않게 한다.
+        return isProjectCustomObject(entry) ? Math.max(base, 4) : base;
+      };
       const filtered = candidates.filter(entry => (wantFamily === undefined || entryFamily(entry) === wantFamily)
         && matchesObjectFilter({ ...entry, width: entry.width ?? 0, height: entry.height ?? 0, surface: entry.kind === "object" ? entry.surface : undefined }, filter));
       const strict = filtered.filter(entry => matchesQuery(entry, query));
@@ -249,6 +259,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
             entry,
             index,
             placed: matchesPlace(entry, filter.place),
+            projectCustom: isProjectCustomObject(entry),
             rank: objectQueryRank({ ...entry, width: entry.width ?? 0, height: entry.height ?? 0 }, query, sheetTags),
             affinity: affinityOf(entry),
           };
@@ -256,6 +267,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
         .sort((a, b) => Number(b.placed) - Number(a.placed)
           || ((a.rank <= 2) === (b.rank <= 2) ? (b.affinity - a.affinity) : 0)
           || a.rank - b.rank
+          || Number(b.projectCustom) - Number(a.projectCustom)
           || b.affinity - a.affinity
           || (mapFamily === undefined ? 0 : Number(entryFamily(b.entry) === mapFamily) - Number(entryFamily(a.entry) === mapFamily))
           || Number(b.entry.tags.includes("사용자 선택")) - Number(a.entry.tags.includes("사용자 선택"))
@@ -268,7 +280,7 @@ export const SPATIAL_TOOLS: readonly ToolDefinition[] = [
         const words = OBJECT_QUERY_ALIASES.filter(([re]) => re.test(query)).flatMap(([, alts]) => alts);
         const alt = words.length ? filtered.filter(entry => words.some(word => matchesQuery(entry, word))) : [];
         if (alt.length) { shared.push(...alt); aliasNote = ` — 「${query}」 0건이라 ${words.join("·")} 로 찾음(search used ${words.join(", ")} for "${query}")`; }
-        else aliasNote = ` — no match for "${query}". Kit names are mostly English: try English words or a nearby object that stands in for it (corpse → coffin, notice → board/sign)`;
+        else aliasNote = ` — no match for "${query}". Kit names are mostly English: try English words or a nearby object that stands in for it (corpse → coffin, notice → board/sign)${storeAutoSearchActive() ? `, or search the asset store with store_search{query, kind:"tileset"}` : ""}`;
       }
       const sceneFound = kind === "place" ? undefined : findObjectScene(query, filter.place);
       const sceneKit = sceneFound && buildSceneKit(sceneFound,

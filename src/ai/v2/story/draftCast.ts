@@ -213,10 +213,11 @@ export function applyDraftCast(project: Project, request = ""): string[] {
       actor.name = person.name;
       actor.nickname = person.party ? roleOf(person, "동료") : "";
       actor.initialLevel = heroActor?.initialLevel ?? actor.initialLevel;
-      const pick = pickChip(`${person.name} ${person.looks ?? ""} ${person.role ?? ""}`, chips, project.charsetLabels);
+      const pick = pickChip(`${person.name} ${person.looks ?? ""} ${person.role ?? ""}`, chips, project.charsetLabels, project);
       if (pick) {
         actor.characterResourceId = pick.resourceId;
         actor.characterIndex = pick.index;
+        if (pick.appearanceId) actor.appearanceId = pick.appearanceId;
         chips.add(`${pick.resourceId}#${pick.index}`);
         if (pick.face) actor.faceResourceId = pick.face; else delete actor.faceResourceId;
         const battler = charsetBattlerForCharacter(pick.resourceId, pick.index);

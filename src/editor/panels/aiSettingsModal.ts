@@ -6,6 +6,7 @@ import { parseOhMyPiProvider } from "@/ai/ohMyPiProviders";
 import { DEFAULT_PI_APPLY } from "@/ai/piAgent/executionRoute";
 import { isLiveApplyMode, normalizePiApplyMode } from "@/ai/piAgent/applyMode";
 import { saveProviderPin } from "@/ai/providerPin";
+import { setStoreAutoSearch, storeAutoSearchEnabled } from "@/editor/assetStore/storeHint";
 import { formatEditorDate } from "@/i18n";
 import { saveEngineChoice } from "@/start/settings/localAgents";
 import {
@@ -301,6 +302,16 @@ export function renderAiSettingsForm(options: {
       patchConfig({ imagePlanBuild: checked ? undefined : false });
     },
   );
+  const storeAutoSearch = settingsSwitch(
+    "ai-config-store-auto-search",
+    "스토어 에셋 자동 검색",
+    "프로젝트에 맞는 캐릭터·오브젝트·타일셋이 없으면 에셋 스토어에서 자동으로 찾아봐요.",
+    storeAutoSearchEnabled(),
+    (checked) => {
+      setStoreAutoSearch(checked);
+      savedHint.textContent = savedAtText();
+    },
+  );
 
   const fontSizeSelect = el("select", {
     class: "ai-config-select",
@@ -331,6 +342,7 @@ export function renderAiSettingsForm(options: {
     applySwitch.row.setAttribute("aria-checked", String(live));
     dialoguePolish.row.setAttribute("aria-checked", String(latest.dialoguePolishAfterBuild !== false));
     imagePlan.row.setAttribute("aria-checked", String(latest.imagePlanBuild !== false));
+    storeAutoSearch.row.setAttribute("aria-checked", String(storeAutoSearchEnabled()));
   };
   const win = typeof window === "undefined" ? undefined : window;
   win?.addEventListener?.(AI_CONFIG_CHANGED_EVENT, syncBehaviorFromConfig);
@@ -339,7 +351,7 @@ export function renderAiSettingsForm(options: {
   const panes = {
     account: settingsPane("account", [threeProviders.element, primaryFeedback, disconnectError, customConnect]),
     work: settingsPane("work", [
-      settingsSection("behavior", "작업 방식", "", [applySwitch.row, dialoguePolish.row, imagePlan.row]),
+      settingsSection("behavior", "작업 방식", "", [applySwitch.row, dialoguePolish.row, imagePlan.row, storeAutoSearch.row]),
       settingsSection("display", "표시", "", [fontSizeRow]),
       ...(options.extraSections ?? []).map(section => settingsSection(section.id, section.title, section.description, [section.content])),
     ]),

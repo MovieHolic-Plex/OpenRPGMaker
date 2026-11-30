@@ -32,6 +32,10 @@ import { isWorldPaceMap } from "@/project/worldMapPace";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
+import { storeAutoSearchActive } from "@/assetStore/storeAccess";
+
+const STORE_AUTO_SEARCH_CARD =
+  "[Asset store auto-search: ON] When the project lacks a fitting character, portrait, object kit or tileset for the user's request, proactively search the asset store with store_search{query, kind} (load via load_tools or declare kit 'store_assets') before settling for an ill-fitting stand-in, and install a matching pack with store_install{slug} when appropriate.";
 export interface V2PromptOptions {
   readonly model?: string | null;
   readonly canGenerateImages?: boolean;
@@ -70,6 +74,7 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
     ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []), ...(steampunk ? [STEAMPUNK_CARD] : []), ...(cyberpunk ? [CYBERPUNK_CARD] : []),
     ...(contract ? [SCENE_CARD] : []), ...byRequest,
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
+    ...(storeAutoSearchActive() && !audio.only ? [STORE_AUTO_SEARCH_CARD] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),
     // 농사·낚시를 말한 요청 — 생활 시스템이 닫혀 있으면 흉내 내지 않고 알린다(editor/tools/lifeSimClosure.ts).
     ...lifeSimClosedCard(intent.topics),

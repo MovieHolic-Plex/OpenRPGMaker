@@ -29,6 +29,7 @@ const REQUIRED_TEST_IDS = [
   "ai-config-apply-immediately",
   "ai-config-dialogue-polish",
   "ai-config-image-plan",
+  "ai-config-store-auto-search",
   "ai-font-size",
   "ai-config-saved-hint",
 ] as const;
@@ -152,6 +153,17 @@ describe("AI 설정 모달 2탭 레이아웃", () => {
     expect(JSON.parse(storage.get("oprn:ai-config") ?? "{}")).toMatchObject({
       piApply: "step", dialoguePolishAfterBuild: false, imagePlanBuild: false,
     });
+
+    // 스토어 에셋 자동 검색은 기본 On(true)이며, 끄고 켤 수 있다.
+    const storeAutoSearch = findByTestId(modal, "ai-config-store-auto-search");
+    expect(storeAutoSearch?.getAttribute("role")).toBe("switch");
+    expect(storeAutoSearch?.getAttribute("aria-checked")).toBe("true");
+    storeAutoSearch?.click();
+    expect(storeAutoSearch?.getAttribute("aria-checked")).toBe("false");
+    expect(storage.get("oprn:store-auto-search")).toBe("0");
+    storeAutoSearch?.click();
+    expect(storeAutoSearch?.getAttribute("aria-checked")).toBe("true");
+    expect(storage.get("oprn:store-auto-search")).toBe("1");
   });
 
   it("글자 크기 설명을 화면 텍스트로 제공하고 변경 시 즉시 저장한다", async () => {

@@ -5,6 +5,7 @@
 // 표정은 대사 줄의 emotion 이 고른다(런타임 dialogueFaceForEmotion) — 함수가 기분을 아는 줄(싸우기 직전)에만 적는다.
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
+import { appearanceBustForFace, appearancePrimaryPortrait, findAppearanceForCharset, getCharacterAppearance } from "@/project/characterAppearances";
 import { sharedCharsetRow } from "@/project/sharedCharacterFaceResolver";
 import { findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitId } from "@/assets/sharedPortraitAssets";
 import { startStateOf } from "@/project/session";
@@ -13,16 +14,21 @@ import type { Command, EventPage, GameEvent, Project } from "@/project/types";
 type Obj = Record<string, unknown>;
 type FaceCmd = Extract<Command, { kind: "changeFace" }>;
 
-/** 얼굴(48px 낱장·흉상·전신) → 같은 인물의 흉상 기본 그림. 표정 세트가 없는 얼굴은 undefined. */
-export function bustOfFace(faceResourceId: string | undefined): string | undefined {
+/** 얼굴(48px 낱장·흉상·전신) → 같은 인물의 흉상 기본 그림. 프로젝트 외형(스토어·char-gen-v2) 먼저 확인하고, 없으면 공용 표정 세트. */
+export function bustOfFace(faceResourceId: string | undefined, project?: Pick<Project, "database">): string | undefined {
+  const fromAppearance = appearanceBustForFace(project, faceResourceId);
+  if (fromAppearance) return fromAppearance;
   const setId = sharedExpressionSetIdOf(faceResourceId);
   const id = setId ? sharedPortraitId(setId, "bust", "base") : undefined;
   return id && findSharedPortrait(id) ? id : undefined;
 }
 
-/** 걷기 칩 → 그 인물의 흉상. 짝 얼굴이 없거나 흉상이 안 그려진 칩은 undefined. */
-export function bustOfChip(textureKeyOrId: string | undefined, characterIndex = 0): string | undefined {
-  return textureKeyOrId ? bustOfFace(reviewedFaceIdForCharset(textureKeyOrId, characterIndex)) : undefined;
+/** 걷기 칩 → 그 인물의 흉상(또는 프로젝트 외형 대표 초상). 짝 얼굴이 없거나 흉상이 안 그려진 칩은 undefined. */
+export function bustOfChip(textureKeyOrId: string | undefined, characterIndex = 0, project?: Pick<Project, "database">): string | undefined {
+  if (!textureKeyOrId) return undefined;
+  const fromAppearance = appearancePrimaryPortrait(findAppearanceForCharset(project, textureKeyOrId, characterIndex), "bust")?.resourceId;
+  if (fromAppearance) return fromAppearance;
+  return bustOfFace(reviewedFaceIdForCharset(textureKeyOrId, characterIndex), project);
 }
 
 /**
@@ -34,17 +40,25 @@ export function lookOfChip(textureKeyOrId: string | undefined, characterIndex = 
   return a?.gender && a.age && a.hair ? `${a.gender}|${a.age}|${a.hair}` : undefined;
 }
 
-function bustOfGraphic(graphic: unknown): string | undefined {
-  const g = (graphic ?? {}) as { sprite?: { id?: unknown }; pattern?: unknown; transparent?: unknown };
-  if (g.transparent === true || typeof g.sprite?.id !== "string") return undefined;
-  return bustOfChip(g.sprite.id, decodeCharsetFrameIndex(typeof g.pattern === "number" ? g.pattern : 0).characterIndex);
+function bustOfGraphic(graphic: unknown, project?: Pick<Project, "database">): string | undefined {
+  const g = (graphic ?? {}) as { appearanceId?: unknown; sprite?: { id?: unknown }; pattern?: unknown; transparent?: unknown };
+  if (g.transparent === true) return undefined;
+  if (typeof g.appearanceId === "string" && project) {
+    const byAppearance = appearancePrimaryPortrait(getCharacterAppearance(project, g.appearanceId), "bust")?.resourceId;
+    if (byAppearance) return byAppearance;
+  }
+  if (typeof g.sprite?.id !== "string") return undefined;
+  return bustOfChip(g.sprite.id, decodeCharsetFrameIndex(typeof g.pattern === "number" ? g.pattern : 0).characterIndex, project);
 }
 
 /** 주인공(시작 파티 맨 앞)의 이름과 흉상. */
 function heroBust(project: Project): { readonly name: string; readonly bust: string } | undefined {
   const lead = startStateOf(project).partyActorIds[0];
   const actor = lead ? project.database.actors.find((a) => a.id === lead) : undefined;
-  const bust = actor ? bustOfChip(actor.characterResourceId, actor.characterIndex ?? 0) : undefined;
+  const bust = actor
+    ? (actor.appearanceId ? appearancePrimaryPortrait(getCharacterAppearance(project, actor.appearanceId), "bust")?.resourceId : undefined)
+      ?? bustOfChip(actor.characterResourceId, actor.characterIndex ?? 0, project)
+    : undefined;
   return actor && bust ? { name: actor.name.trim(), bust } : undefined;
 }
 
@@ -54,7 +68,7 @@ function castBusts(project: Project): Map<string, string> {
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
     const name = (ev.name ?? "").trim();
     if (!name || cast.has(name)) continue;
-    const bust = (ev.pages ?? []).map((page) => bustOfGraphic(page.graphic)).find(Boolean);
+    const bust = (ev.pages ?? []).map((page) => bustOfGraphic(page.graphic, project)).find(Boolean);
     if (bust) cast.set(name, bust);
   }
   const hero = heroBust(project);
@@ -72,15 +86,15 @@ function hasKind(list: readonly Command[], kind: string): boolean {
 }
 
 /** 이미 있는 얼굴 명령의 낱장 얼굴을 같은 인물의 흉상으로(모양을 직접 정한 명령은 그대로). 바뀐 수를 센다. */
-function upgradeFaces(list: readonly Command[], count: { n: number }): Command[] {
+function upgradeFaces(list: readonly Command[], count: { n: number }, project: Pick<Project, "database">): Command[] {
   return list.map((c) => {
     if (c.kind === "changeFace") {
-      const bust = !c.presentation && !c.appearanceId && c.resourceId ? bustOfFace(c.resourceId) : undefined;
+      const bust = !c.presentation && !c.appearanceId && c.resourceId ? bustOfFace(c.resourceId, project) : undefined;
       if (!bust || bust === c.resourceId) return c;
       count.n += 1;
       return { ...c, resourceId: bust };
     }
-    return nested(c, (branch) => upgradeFaces(branch, count));
+    return nested(c, (branch) => upgradeFaces(branch, count, project));
   });
 }
 
@@ -122,12 +136,12 @@ function placeBusts(list: readonly Command[], bustFor: (speaker: string | undefi
 }
 
 /** 이 페이지의 명령을 흉상 규칙으로 맞춘 사본(바뀐 것이 없으면 undefined). */
-function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, count: { n: number }): EventPage | undefined {
+function settlePage(page: EventPage, cast: ReadonlyMap<string, string>, count: { n: number }, project: Pick<Project, "database">): EventPage | undefined {
   const commands = (page.commands ?? []) as Command[];
   if (!commands.length) return undefined;
   const before = count.n;
   const next = hasKind(commands, "changeFace")
-    ? upgradeFaces(commands, count)
+    ? upgradeFaces(commands, count, project)
     : placeBusts(commands, (speaker) => cast.get((speaker ?? "").trim()) ?? "", "", true, count);
   return count.n === before ? undefined : { ...page, commands: next };
 }
@@ -148,7 +162,7 @@ export function settleSpeakerBustsIn(project: Project, only?: readonly { readonl
     const next = (map.events ?? []).map((ev): GameEvent => {
       if (wanted && !wanted.has(`${map.id}\u0000${ev.id}`)) return ev;
       let changed = false;
-      const pages = (ev.pages ?? []).map((page) => { const settled = settlePage(page, cast, count); if (settled) changed = true; return settled ?? page; });
+      const pages = (ev.pages ?? []).map((page) => { const settled = settlePage(page, cast, count, project); if (settled) changed = true; return settled ?? page; });
       if (!changed) return ev;
       touched = true; events += 1;
       return { ...ev, pages };
