@@ -450,6 +450,10 @@ export function removeLegacyRmTileset(project: { maps: Record<string, GameMap>; 
 
 /** removeLegacySpriteReferences 가 이미 깨끗하다고 확인한 공유 항목(타일셋·업로드 자산 객체). */
 const cleanSharedEntries = new WeakSet<object>();
+const LEGACY_SKIP_KEYS = new Set<string>([
+  "lowerTiles", "upperTiles", "lowerTileStacks", "upperTileStacks", "relief", "shadowTiles",
+  ...(EXTRA_LAYER_KEYS as readonly string[]),
+]);
 
 export function removeLegacySpriteReferences(project: unknown): boolean {
   let changed = false;
@@ -515,22 +519,25 @@ export function removeLegacySpriteReferences(project: unknown): boolean {
       }
     }
 
-    for (const key of Object.keys(value)) {
+    for (const key in value) {
+      if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
       // Tile grids are number arrays. Walking every cell looking for a sprite id
       // made heavy-project load scan millions of numbers for a match that cannot occur.
-      if (key === "lowerTiles" || key === "upperTiles" || key === "lowerTileStacks" || key === "upperTileStacks" || key === "relief") continue;
-      if ((EXTRA_LAYER_KEYS as readonly string[]).includes(key)) continue;
+      if (LEGACY_SKIP_KEYS.has(key)) continue;
       const item = value[key];
       if (isLegacySpriteReference(key)) {
         delete value[key];
         changed = true;
         continue;
       }
-      if (typeof item === "string" && isLegacySpriteReference(item)) {
-        value[key] = DEFAULT_EASYRPG_CHARSET_ID;
-        changed = true;
+      if (typeof item === "string") {
+        if (isLegacySpriteReference(item)) {
+          value[key] = DEFAULT_EASYRPG_CHARSET_ID;
+          changed = true;
+        }
         continue;
       }
+      if (item === null || typeof item !== "object") continue;
       if ((key === "tilesets" || key === "uploaded") && isRecord(item)) {
         visitSharedDictionary(item);
         continue;

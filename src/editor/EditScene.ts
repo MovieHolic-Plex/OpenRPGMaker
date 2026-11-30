@@ -245,7 +245,7 @@ const EVENT_LAYER_DOUBLE_CLICK_MS = 500;
  */
 const EVENT_LAYER_PAN_THRESHOLD_PX = 4;
 /** 캔버스·조수 가림 사각형을 재는 주기. 매 프레임 DOM 을 재면 레이아웃이 흔들린다. */
-const OVERLAY_GEOMETRY_TTL_MS = 250;
+const OVERLAY_GEOMETRY_TTL_MS = 1_000;
 /** 이 폭보다 좁은 화면에서는 영역 지시 줄이 캔버스가 아니라 화면 폭을 쓴다(inline-assist.css 의 같은 경계 미디어 쿼리). */
 const SELECTION_CHIPS_NARROW_VIEWPORT = 600;
 
@@ -3036,9 +3036,12 @@ export class EditScene extends PhaserRuntime.Scene {
     const mapId = this.mapId();
     const map = mapId ? store.getCurrent().maps[mapId] : undefined;
     // A full page bake can occupy the main thread for hundreds of milliseconds.
-    // Keep pointer samples cheap on authored terrain maps and draw the final
-    // state on release instead of starting a bake mid-stroke.
-    return this.isPainting && !!map && map.width * map.height >= 512;
+    // Keep pointer samples and camera pans cheap on authored terrain maps and draw
+    // the final state on release instead of starting a bake mid-gesture.
+    const gestureBusy = this.isPainting
+      || (this.cameraPanController?.active() ?? false)
+      || (this.dragOperationHandler?.busy() ?? false);
+    return gestureBusy && !!map && map.width * map.height >= 512;
   }
   private scheduleReliefRender(): void {
     if (this.reliefRenderQueued) return;
@@ -3710,9 +3713,9 @@ export class EditScene extends PhaserRuntime.Scene {
     if (wasPainting) this.tilePaintEngine?.endStroke();
     this.isPainting = false;
     this.lastPaintKey = "";
-    if (this.reliefRenderDeferred || (wasPainting && editorState.get().tool === "relief")) this.scheduleReliefRender();
     this.stopPan();
     this.syncMapGestureFlag();
+    if (this.reliefRenderDeferred || (wasPainting && editorState.get().tool === "relief")) this.scheduleReliefRender();
     return "gesture";
   }
 

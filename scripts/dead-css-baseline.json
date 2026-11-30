@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T15:11:55.493Z",
+  "generatedAt": "2026-11-30T18:06:23.787Z",
   "tokens": [
     "actor-command-row",
     "actor-face-image",
@@ -21,7 +21,6 @@
     "db-animation-stage-cell",
     "db-animation-target-silhouette",
     "db-battle-command-skill-select",
-    "db-battle-command-studio",
     "db-character-dialogue-color",
     "db-cinematic-presentation",
     "db-class-command-common-event",
@@ -125,6 +124,7 @@
     "oprn-boot-loader",
     "oprn-cloud-status",
     "oprn-load-slot-chapter",
-    "oprn-load-slot-head"
+    "oprn-load-slot-head",
+    "oprn-team-session-bar"
   ]
 }
