@@ -51,7 +51,7 @@ let installing = false;
 let checkInFlight = false;
 let manualCheckInFlight = false;
 let manualDownloadOwned = false;
-let preparedFallbackOnCheckError: Extract<AppUpdateState, { readonly kind: "ready" }> | null = null;
+let preparedFallbackOnCheckError: Extract<AppUpdateState, { readonly kind: "ready" | "available" }> | null = null;
 let readyRefreshInFlight: Promise<AppUpdateStatus> | null = null;
 /** 켜질 때의 경로 환경 변수. 이 모듈은 main.ts 가 import 할 때 평가되므로 startApp 이 값을 쓰기 전이다. */
 const launchEnv = snapshotLaunchEnv(process.env);
@@ -184,7 +184,7 @@ async function check(): Promise<void> {
       if (e2eLog()) return;
       const preparedVersion = state.version;
       const latest = await fetchLatestPublishedVersion();
-      if (installing || state.kind !== "ready" || state.version !== preparedVersion) return;
+      if (!prefs.enabled || installing || state.kind !== "ready" || state.version !== preparedVersion) return;
       if (!shouldRefreshPreparedUpdate(preparedVersion, latest)) return;
       clearStaleCachedBlockMap(updater);
     }
@@ -293,6 +293,7 @@ function hydrateReleaseNotes(version: string, existing: readonly string[]): void
 }
 
 async function checkViaGithubRelease(): Promise<void> {
+  const previousAvailable = state.kind === "available" ? state : null;
   setState({ kind: "checking" });
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10_000);
@@ -311,7 +312,7 @@ async function checkViaGithubRelease(): Promise<void> {
     const data = (await response.json()) as { tag_name?: unknown; html_url?: unknown; body?: unknown };
     const latest = typeof data.tag_name === "string" ? data.tag_name.replace(/^v/i, "").trim() : "";
     if (!latest) {
-      setState({ kind: "up-to-date", checkedAt: Date.now() });
+      setState(previousAvailable ?? { kind: "up-to-date", checkedAt: Date.now() });
       return;
     }
     if (compareSemver(latest, app.getVersion()) > 0) {
@@ -330,7 +331,11 @@ async function checkViaGithubRelease(): Promise<void> {
     }
   } catch (error) {
     console.warn("[update] 수동 확인 실패(GitHub):", error instanceof Error ? error.message : String(error));
-    setState({ kind: "error", message: friendlyUpdateError(error) });
+    if (previousAvailable) {
+      setState(previousAvailable);
+    } else {
+      setState({ kind: "error", message: friendlyUpdateError(error) });
+    }
   } finally {
     clearTimeout(timeout);
   }
@@ -405,7 +410,11 @@ async function attachUpdater(): Promise<void> {
     });
     autoUpdater.on("update-not-available", () => {
       manualDownloadOwned = false;
-      if (manualCheckInFlight || state.kind === "checking") {
+      const fallbackKnown = preparedFallbackOnCheckError;
+      preparedFallbackOnCheckError = null;
+      if (fallbackKnown?.kind === "ready") {
+        setState(fallbackKnown);
+      } else if (manualCheckInFlight || state.kind === "checking") {
         setState({ kind: "up-to-date", checkedAt: Date.now() });
       }
     });
@@ -481,7 +490,6 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
     await checkViaGithubRelease();
     return status();
   }
-  let previousReady: Extract<AppUpdateState, { readonly kind: "ready" }> | null = null;
   if (state.kind === "ready") {
     if (e2eLog() || !updater) return status();
     const prepared = state;
@@ -495,41 +503,41 @@ export async function checkForAppUpdateNow(): Promise<AppUpdateStatus> {
       }
       if (!updater) return status();
       clearStaleCachedBlockMap(updater);
-      previousReady = prepared;
-      return runManualUpdaterCheck(previousReady);
+      return runManualUpdaterCheck(prepared);
     })().finally(() => {
       if (readyRefreshInFlight === task) readyRefreshInFlight = null;
     });
     readyRefreshInFlight = task;
     return task;
   }
-  return runManualUpdaterCheck(null);
+  const previousAvailable = state.kind === "available" ? state : null;
+  return runManualUpdaterCheck(previousAvailable);
 }
 
 async function runManualUpdaterCheck(
-  previousReady: Extract<AppUpdateState, { readonly kind: "ready" }> | null,
+  previousKnown: Extract<AppUpdateState, { readonly kind: "ready" | "available" }> | null,
 ): Promise<AppUpdateStatus> {
   try {
     await attachUpdater();
   } catch (error) {
     console.warn("[update] 업데이트 모듈을 읽지 못했습니다:", error);
-    if (previousReady) {
-      setState(previousReady);
+    if (previousKnown) {
+      setState(previousKnown);
     } else {
       setState({ kind: "error", message: friendlyUpdateError(error) });
     }
     return status();
   }
   if (!updater) {
-    if (previousReady) {
-      setState(previousReady);
+    if (previousKnown) {
+      setState(previousKnown);
     } else {
       setState({ kind: "error", message: "업데이트 모듈을 초기화하지 못했어요." });
     }
     return status();
   }
   manualCheckInFlight = true;
-  preparedFallbackOnCheckError = previousReady;
+  preparedFallbackOnCheckError = previousKnown;
   setState({ kind: "checking" });
   let checkTimeout: ReturnType<typeof setTimeout> | null = null;
   try {
@@ -543,9 +551,9 @@ async function runManualUpdaterCheck(
     ]);
   } catch (error) {
     console.warn("[update] 수동 확인 실패:", error instanceof Error ? error.message : String(error));
-    if (state.kind === "checking" && previousReady) {
-      // 다운로드가 시작되기 전 확인 단계에서 실패했으면 이미 받아 둔 설치 파일을 보존한다.
-      setState(previousReady);
+    if (state.kind === "checking" && previousKnown) {
+      // 다운로드가 시작되기 전 확인 단계에서 실패했으면 이미 받아 둔 설치 파일이나 알려진 내려받기 링크를 보존한다.
+      setState(previousKnown);
     } else if (state.kind === "checking" || state.kind === "downloading") {
       setState({ kind: "error", message: friendlyUpdateError(error) });
     }
@@ -554,7 +562,7 @@ async function runManualUpdaterCheck(
     manualCheckInFlight = false;
     preparedFallbackOnCheckError = null;
     if (state.kind === "checking") {
-      setState(previousReady ?? { kind: "up-to-date", checkedAt: Date.now() });
+      setState(previousKnown ?? { kind: "up-to-date", checkedAt: Date.now() });
     }
   }
   return status();

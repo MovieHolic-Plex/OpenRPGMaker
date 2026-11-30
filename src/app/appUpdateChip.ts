@@ -1175,6 +1175,10 @@ export function renderAppUpdateChip(options: AppUpdateChipOptions): { readonly e
     }
     syncBadgeStyle();
     if (dialog) syncDialogContents();
+    // 「작업 마치고 업데이트」 예약 중 더 새 버전 다운로드가 끝나 ready 로 돌아왔고 이미 작업이 비어 있으면 바로 설치로 잇는다.
+    if (scheduledAfterWork && !busy && view.action === "install" && (options.assistantWork?.activeCount() ?? 0) === 0) {
+      startInstallFromDialog("wait");
+    }
   };
 
   const openFromExternal = (): boolean => {
