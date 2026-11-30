@@ -1012,6 +1012,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   `asked` 항목 자체는 선언으로 통과한다. `request/readers.ts` 의 원문 정규식 22개(`asksWorkingShop` … `requestedFeatureWord`)는 지웠다.
 - **«하나도 안 바뀜» 관문**(`judge/finishGate.ts`): 설정·스토어·질문 낱말(`asksSettingOnly`·`asksStoreOnly`·`asksToBeTold`)로 가르지 않는다. 이 턴이 부른 쓰기 도구(`loop.writeTools`) 중 설정·스토어 밖 도구가 있거나,
   모델이 할 일에 기계 확인 항목(none·asked 밖)을 적었는데 프로젝트가 그대로면 짚는다. 설정·스토어 도구만 부른 턴은 자동 플레이 검사도 걸지 않는다.
+  `call_tool`(로컬 CLI 목록 고정)·이름 직접 호출로 부른 도구도 실제 이름으로 남는다: v2 사본은 `loop.wrapLate` 로 싸여 있고, 옛(v1) 도구로만 풀린 이름은 실행기 `resolveFallbackTool` 이 `hooks.wrapFallback`(= `wrapLate`)으로 한 번 싸서 싣는다.
   `done` 은 확인을 다시 돌려 ✗ 면 끝내지 않는다(실패 1회). 진행 중은 하나, `block` 은 기대는(dependsOn) 열린 항목도 막힘으로 닫는다.
   `block` 이유가 도구 거절이고 그 거절 글이 아직 안 쓴 다른 동사 이름을 일렀으면 한 번 되돌린다(terra boss-room: edit_place 거절 글의 make_place).
 - **id 묶기**(`loop/refs.ts`, 이름 오인 대책): 실행 시작 때 `indexProject`(맵(이벤트 뺀)·이벤트·아이템·적 그룹 지문)를 `store.baseline` 에 뜨고, 판정마다 기준선 대비 새로 생기거나 바뀐 것(`changed`)을 넘긴다 — `fresh`(기본) 항목은 원래 있던 것으로 ✓ 가 안 난다.
