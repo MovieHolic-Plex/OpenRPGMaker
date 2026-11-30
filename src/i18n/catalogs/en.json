@@ -10933,6 +10933,7 @@
 "스토어 에셋 넣기":"Add store asset",
 "스토어 에셋 넣기: {0}":"Add store asset: {0}",
 "스토어 에셋 빼기: {0}":"Remove store asset: {0}",
+"스토어 에셋 자동 검색":"Auto-search asset store",
 "스토어 열기":"Open store",
 "스토어 옛 버전 정리: {0}":"Clean up old store version: {0}",
 "스토어 운영자가 검토해 올렸어요. 그림의 권리는 올린 사람이 책임져요.":"Reviewed by the store team. The uploader is responsible for the rights to the art.",
@@ -19179,6 +19180,7 @@
 "프로젝트에 넣지 못했어요.":"Couldn't add it to the project.",
 "프로젝트에 다시 넣기":"Add to project again",
 "프로젝트에 동영상 리소스가 없습니다 — 리소스 관리자에서 동영상을 올린 뒤 고르세요":"The project has no video resources: upload a video in the resource manager, then select it",
+"프로젝트에 맞는 캐릭터·오브젝트·타일셋이 없으면 에셋 스토어에서 자동으로 찾아봐요.":"Automatically search the asset store when matching characters, objects or tilesets are missing.",
 "프로젝트에 맵이 없습니다.":"The project has no maps.",
 "프로젝트에 묶이지 않은 기록입니다. 읽기만 되며 지금 대화로 이어가지 않습니다.":"This record is not linked to a project. Read-only and not continued in the current conversation.",
 "프로젝트에 묶이지 않은 옛 기록 — 읽기만":"Old record not linked to a project: read-only",
@@ -20359,7 +20361,5 @@
 "＋ 채집물 추가":"＋ Add gatherable",
 "＋ 추가":"＋ Add",
 "＋ 행동 추가":"＋ Add action",
-"＝ 대입":"＝ Assign",
-"스토어 에셋 자동 검색":"Auto-search asset store",
-"프로젝트에 맞는 캐릭터·오브젝트·타일셋이 없으면 에셋 스토어에서 자동으로 찾아봐요.":"Automatically search the asset store when matching characters, objects or tilesets are missing."
+"＝ 대입":"＝ Assign"
 }
