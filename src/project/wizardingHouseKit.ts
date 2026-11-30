@@ -20,6 +20,7 @@ export type WizardingRoofMaterial =
 
 export type WizardingHouseShape =
   | "rect"
+  | "gable"
   | "flush_gable"
   | "dutch_gable"
   | "twin_gable"
@@ -78,11 +79,12 @@ export interface WizardingCustomHouseSpec {
   readonly name?: string;
   readonly width: number;
   readonly height: number;
-  readonly shape?: "rect" | "dutch_gable" | "L_left" | "L_right" | "T_center" | "U_court" | "parapet_keep" | "conservatory";
+  readonly shape?: "rect" | "gable" | "dutch_gable" | "L_left" | "L_right" | "T_center" | "U_court" | "parapet_keep" | "conservatory";
   readonly wall: WizardingWallMaterial;
   readonly roof: WizardingRoofMaterial;
   readonly roofHeight?: number;
   readonly jettyRow?: number;
+  readonly postCols?: readonly number[];
   readonly snowForecourt?: boolean;
   readonly doorStamp?: "door-shop-wood" | "door-castle-single" | "door-gothic-double" | "door-conservatory";
   readonly doorDx?: number;
@@ -132,8 +134,9 @@ export const WIZARDING_ROOF_MATERIALS: readonly WizardingRoofMaterial[] = [
 export function assembleWizardingHouse(spec: WizardingCustomHouseSpec): StructureKitDef {
   const W = Math.max(4, Math.min(16, Math.floor(spec.width)));
   const H = Math.max(5, Math.min(12, Math.floor(spec.height)));
-  const shape = spec.shape ?? (spec.wall === "glass-conservatory" ? "conservatory" : "dutch_gable");
+  const shape = spec.shape ?? (spec.wall === "glass-conservatory" ? "conservatory" : "gable");
   const rh = Math.max(2, Math.min(4, spec.roofHeight ?? 3));
+  const postSet = new Set<number>(spec.postCols ?? []);
 
   const lower: number[][] = Array.from({ length: H }, () => new Array<number>(W).fill(-1));
   const upper: number[][] = Array.from({ length: H }, () => new Array<number>(W).fill(-1));
@@ -158,7 +161,7 @@ export function assembleWizardingHouse(spec: WizardingCustomHouseSpec): Structur
       for (let rx = 0; rx < bw; rx++) {
         const gx = x0 + rx;
         if (gx < 0 || gx >= W) continue;
-        const wCol = rx === 0 ? 0 : rx === bw - 1 ? 3 : (bw >= 6 && rx % 3 === 2 && rx < bw - 1 ? 2 : 1);
+        const wCol = rx === 0 ? 0 : rx === bw - 1 ? 3 : postSet.has(rx) ? 2 : 1;
         lower[gy]![gx] = wGrid[wRow]![wCol]!;
       }
     }
@@ -182,11 +185,17 @@ export function assembleWizardingHouse(spec: WizardingCustomHouseSpec): Structur
         }
       }
     }
+    // Always seat front gable flush on top of the front wall (`gy = y0 + rbh - 2 .. y0 + rbh - 1`)!
     if (withGable && rMat !== "glass-arch" && rw >= 3) {
       const gx0 = x0 + Math.floor((rw - 3) / 2);
+      const gy0 = y0 + rbh - 2;
       for (let dx = 0; dx < 3; dx++) {
-        if (y0 >= 0 && y0 < H) upper[y0]![gx0 + dx] = rGrid[0]![3 + dx]!;
-        if (y0 + 1 >= 0 && y0 + 1 < H) lower[y0 + 1]![gx0 + dx] = rGrid[1]![3 + dx]!;
+        if (gy0 === 0) {
+          upper[0]![gx0 + dx] = rGrid[0]![3 + dx]!;
+        } else if (gy0 > 0 && gy0 < H) {
+          upper[gy0]![gx0 + dx] = rGrid[0]![3 + dx]!;
+        }
+        if (gy0 + 1 >= 0 && gy0 + 1 < H) lower[gy0 + 1]![gx0 + dx] = rGrid[1]![3 + dx]!;
       }
     }
   };
@@ -231,34 +240,24 @@ export function assembleWizardingHouse(spec: WizardingCustomHouseSpec): Structur
   const isMultiWing = shape === "L_left" || shape === "L_right" || shape === "T_center" || shape === "U_court";
   const mainWallH = isMultiWing ? 3 : H - rh;
   putWallBox(spec.wall, 0, rh, W, mainWallH, spec.jettyRow);
-  putRoofBox(spec.roof, 0, 0, W, rh, shape === "dutch_gable" || (shape === "U_court" && W >= 9));
+  putRoofBox(spec.roof, 0, 0, W, rh, shape === "gable" || shape === "dutch_gable" || (shape === "U_court" && W >= 9));
 
   if (shape === "parapet_keep") {
     for (let rx = 0; rx < W; rx++) {
+      upper[0]![rx] = PARTS.parapet[rx === 0 ? 0 : rx === W - 1 ? 2 : 1]!;
       upper[rh - 1]![rx] = PARTS.parapet[rx === 0 ? 0 : rx === W - 1 ? 2 : 1]!;
     }
   } else if (isMultiWing) {
-    const fcTile = (spec.snowForecourt ?? spec.roof.startsWith("snow-"))
-      ? PARTS.forecourts.snow
-      : PARTS.forecourts.stone;
+    // Leave outside-polygon forecourt cells transparent (-1) so live map autotiles flow seamlessly!
     if (shape === "L_left") {
       putSouthWing(0, 3);
-      for (let fy = rh + mainWallH; fy < H; fy++) {
-        for (let fx = 3; fx < W; fx++) lower[fy]![fx] = fcTile;
-      }
     } else if (shape === "L_right") {
       putSouthWing(W - 3, 3);
-      for (let fy = rh + mainWallH; fy < H; fy++) {
-        for (let fx = 0; fx < W - 3; fx++) lower[fy]![fx] = fcTile;
-      }
     } else if (shape === "T_center") {
       putSouthWing(Math.floor((W - 3) / 2), 3);
     } else if (shape === "U_court") {
       putSouthWing(0, 3);
       putSouthWing(W - 3, 3);
-      for (let fy = rh + mainWallH; fy < H; fy++) {
-        for (let fx = 3; fx < W - 3; fx++) lower[fy]![fx] = fcTile;
-      }
     }
   }
 

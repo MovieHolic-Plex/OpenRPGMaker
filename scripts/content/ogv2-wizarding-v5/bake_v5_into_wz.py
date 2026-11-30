@@ -268,7 +268,7 @@ def bake_v5_sections(
                 if not np.asarray(cell)[:, :, 3].any():
                     continue
                 if (rx, ry) in ah.forecourt_cells:
-                    fkey = "snow" if recipe.snow_court else "stone"
+                    fkey = "snow" if recipe.roof.startswith("snow-") else "stone"
                     los[rx] = int(parts_export["forecourts"][fkey])  # type: ignore[index]
                     continue
                 is_over = ry in ah.overhead_rows
@@ -324,7 +324,7 @@ def bake_v5_sections(
                 "themes": ["마법 학교"],
                 "origin": "ai",
                 "confidence": "high",
-                "access": [{"dx": ah.door_dx + k, "dy": ah.door_dy + 1} for k in range(ah.door_w)],
+                "access": [{"dx": ah.door_dx + k, "dy": H if (ah.door_dy + 1 < H and not ah.forecourt_cells) else (ah.door_dy + 1)} for k in range(ah.door_w)],
             },
         })
         parts_export["houses"].append({  # type: ignore[attr-defined]
@@ -335,7 +335,7 @@ def bake_v5_sections(
             "height": H,
             "wall": recipe.wall,
             "roof": recipe.roof,
-            "snow": recipe.snow_court or recipe.roof.startswith("snow-"),
+            "snow": recipe.roof.startswith("snow-"),
             "doorDx": ah.door_dx,
             "doorDy": ah.door_dy,
             "doorW": ah.door_w,

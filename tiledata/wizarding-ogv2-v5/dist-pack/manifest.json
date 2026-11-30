@@ -18,14 +18,14 @@
         "id": "tex_wizarding-ogv2-v5",
         "name": "wizarding-ogv2-v5.png",
         "kind": "tileset",
-        "blob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+        "blob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
         "mime": "image/png",
         "meta": {
           "width": 256,
           "height": 256,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 251
+          "frameCount": 253
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 251,
+        "count": 253,
         "passability": [
           {
             "up": true,
@@ -1476,6 +1476,18 @@
             "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1793,6 +1805,8 @@
           "upper",
           "lower",
           "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -1808,6 +1822,8 @@
           "upper"
         ],
         "terrain": [
+          0,
+          0,
           0,
           0,
           0,
@@ -5617,7 +5633,37 @@
             "confidence": "high"
           },
           {
+            "label": "슬레이트 고깔 지붕 모서리 원형 포탑 (1,1)",
+            "description": "Part of kit wz-v5-turret-cone-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "포탑",
+              "고깔지붕",
+              "성탑",
+              "모듈집"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "슬레이트 고깔 지붕 모서리 원형 포탑 (2,1)",
+            "description": "Part of kit wz-v5-turret-cone-slate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "포탑",
+              "고깔지붕",
+              "성탑",
+              "모듈집"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "슬레이트 고깔 지붕 모서리 원형 포탑 (3,1)",
             "description": "Part of kit wz-v5-turret-cone-slate. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -7684,21 +7730,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
                   237,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   238,
-                  239,
-                  240
+                  239
                 ]
               },
               {
@@ -7708,9 +7742,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  240,
                   241,
-                  242,
-                  243
+                  242
                 ]
               },
               {
@@ -7720,9 +7754,21 @@
                   -1
                 ],
                 "upperTiles": [
+                  243,
                   244,
-                  245,
-                  246
+                  245
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  246,
+                  247,
+                  248
                 ]
               }
             ],
@@ -7765,9 +7811,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  247,
-                  248,
-                  249
+                  249,
+                  250,
+                  251
                 ]
               }
             ],
@@ -7808,7 +7854,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  250
+                  252
                 ]
               }
             ],
@@ -7841,18 +7887,18 @@
     }
   },
   "previews": [
-    "296b5e959cac752275705ebae6f5f06ae998ca097f6f3e9666fede43376e835c"
+    "f416ee4f14759237217cb6cea1b7bd9f2ddb4b48677384af828f7894397b7bf1"
   ],
   "blobs": [
     {
-      "sha256": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+      "sha256": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
       "mime": "image/png",
-      "bytes": 45765
+      "bytes": 44210
     },
     {
-      "sha256": "296b5e959cac752275705ebae6f5f06ae998ca097f6f3e9666fede43376e835c",
+      "sha256": "f416ee4f14759237217cb6cea1b7bd9f2ddb4b48677384af828f7894397b7bf1",
       "mime": "image/png",
-      "bytes": 56822
+      "bytes": 55281
     }
   ]
 }

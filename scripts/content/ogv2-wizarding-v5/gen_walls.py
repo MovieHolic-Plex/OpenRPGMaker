@@ -289,7 +289,7 @@ def build_gothic_ashlar() -> Image.Image:
 def build_tudor_cream() -> Image.Image:
     c = Canvas(64, 48, R("cream", 5))
 
-    # Base 16px-periodic warm lime plaster + horizontal oak bressummer beam along ty=15 & ty=0 (y=15..16 & y=31..32)
+    # Base 16px-periodic warm lime plaster (NO every-16px horizontal bressummer beam so tall multi-row storeys stay unbroken!)
     for y in range(40):
         ty = y % 16
         for x in range(64):
@@ -297,24 +297,12 @@ def build_tudor_cream() -> Image.Image:
             gh = hash2d(tx, ty, 211)
             patch = hash2d(tx // 2, ty // 2, 223)
 
-            if y == 39:
+            if y == 38:
+                # Sunlit top edge of bottom oak sill plate above stone plinth
+                c.set(x, y, R("wood", 4) if (gh % 2 == 0) else R("darkwood", 4))
+            elif y == 39:
                 # Bottom oak sill plate above stone plinth
                 c.set(x, y, R("darkwood", 2) if (gh % 3 == 0) else R("wood", 2))
-            elif ty == 15:
-                # Upper half of horizontal oak bressummer beam (sunlit top edge)
-                if tx in (3, 11):
-                    c.set(x, y, R("cedar", 4))
-                else:
-                    c.set(x, y, R("wood", 4) if (gh % 2 == 0) else R("darkwood", 4))
-            elif ty == 0:
-                # Lower half of horizontal oak bressummer beam
-                c.set(x, y, R("darkwood", 2) if (gh % 3 != 0) else R("darkwood", 3))
-            elif ty == 1:
-                # Soft cast shadow from bressummer onto cream plaster below
-                c.set(x, y, R("cream", 3) if (gh % 2 == 0) else R("kinari", 3))
-            elif ty == 14:
-                # Bright plaster catch-light above bressummer
-                c.set(x, y, R("cream", 6) if (gh % 3 != 0) else R("kinari", 5))
             else:
                 # Hand-troweled warm cream + kinari lime plaster
                 v = patch % 5
@@ -338,11 +326,11 @@ def build_tudor_cream() -> Image.Image:
         c.set(x, 2, R("darkwood", 2) if gh % 3 != 0 else R("wood", 2))
         c.set(x, 3, R("cream", 2) if gh % 2 == 0 else R("cream", 3))
 
-    # Vertical corner oak posts on col 0 (x=0..3) & col 3 (x=60..63) with wood-peg highlights & corner braces
+    # Vertical corner oak posts on col 0 (x=0..3) & col 3 (x=60..63) with wood-peg highlights & top-only corner braces
     for y in range(40):
         ty = y % 16
         gh = hash2d(2, y, 239)
-        is_peg = (y in (5, 13)) if y < 16 else (ty in (2, 13))
+        is_peg = (y in (6, 20, 34))
 
         # Left corner post
         c.set(0, y, R("darkwood", 0))
@@ -354,7 +342,7 @@ def build_tudor_cream() -> Image.Image:
             c.set(1, y, R("cedar", 4) if (gh % 4 == 0) else R("wood", 4))
             c.set(2, y, R("cedar", 5) if is_peg else (R("wood", 3) if gh % 2 == 0 else R("darkwood", 4)))
             c.set(3, y, R("darkwood", 2) if gh % 3 != 0 else R("darkwood", 1))
-            if ty not in (0, 15) and 3 < y < 39:
+            if 3 < y < 38:
                 c.set(4, y, R("cream", 3))
 
         # Right corner post
@@ -368,25 +356,23 @@ def build_tudor_cream() -> Image.Image:
             c.set(61, y, R("cedar", 5) if is_peg else (R("darkwood", 3) if gh % 2 == 0 else R("wood", 3)))
             c.set(62, y, R("darkwood", 1) if gh % 2 == 0 else R("darkwood", 2))
 
-        # Small corner oak knee-braces on col 0 (x=4..5) & col 3 (x=58..59) under each horizontal beam
-        brace_step = (y - 3) if (3 <= y <= 4) else ((ty - 1) if (y >= 16 and ty in (1, 2)) else -1)
+        # Small corner oak knee-braces ONLY under the top wall-plate (y=3..4)
+        brace_step = (y - 3) if (3 <= y <= 4) else -1
         if brace_step in (0, 1):
-            bw = 2 - brace_step  # 2px then 1px
+            bw = 2 - brace_step
             for d in range(bw):
                 c.set(4 + d, y, R("darkwood", 2) if d == bw - 1 else R("wood", 3))
                 c.set(59 - d, y, R("wood", 3) if d == bw - 1 else R("darkwood", 2))
             c.set(4 + bw, y, R("cream", 2))
 
-    # Col 2 (x=32..47): Vertical oak stud post at x=38..41 + drop shadow x=42 + curved knee-braces on all rows
+    # Col 2 (x=32..47): Centered vertical oak stud post at x=38..41 + drop shadow x=42 + top-only knee-braces
     for y in range(40):
-        ty = y % 16
         gh = hash2d(39, y, 251)
-        is_peg = (y in (5, 13)) if y < 16 else (ty in (2, 13))
+        is_peg = (y in (6, 20, 34))
 
-        # Curved oak knee-braces right below wall-plate (row 0 y=3..4) and below bressummers (row 1/2 ty=1..2)
-        brace_step = (y - 3) if (3 <= y <= 4) else ((ty - 1) if (y >= 16 and y < 38 and ty in (1, 2)) else -1)
+        brace_step = (y - 3) if (3 <= y <= 4) else -1
         if brace_step in (0, 1):
-            off = 2 - brace_step  # 2px out, then 1px out
+            off = 2 - brace_step
             lx = 38 - off
             rx = 41 + off
             c.set(lx, y, R("wood", 4) if off == 2 else R("darkwood", 3))
@@ -407,7 +393,7 @@ def build_tudor_cream() -> Image.Image:
             c.set(39, y, R("cedar", 5) if is_peg else (R("wood", 3) if gh % 2 == 0 else R("darkwood", 4)))
             c.set(40, y, R("darkwood", 3) if gh % 2 == 0 else R("darkwood", 2))
             c.set(41, y, R("darkwood", 1))
-            if ty not in (0, 15) and 2 < y < 39:
+            if 2 < y < 38:
                 c.set(42, y, R("cream", 2) if brace_step >= 0 else R("cream", 3))
 
     # Row 2 (y=40..47): Stone water-table sill (y=40) + rounded fieldstone plinth (y=41..46) + base (y=47)
@@ -1023,12 +1009,12 @@ def build_glass_conservatory() -> Image.Image:
             elif y == 22:
                 gcol = R("kuro", 1)
 
-            # Vertical iron muntin bar at tx == 7 and tx == 15
-            if sub_x == 7:
+            # Vertical 2px iron muntin bar at sub_x in (0, 7) — exact phase match with wz-v5-roof-glass-arch!
+            if sub_x in (0, 7):
                 if y in (6, 11, 17):
-                    gcol = R("steel", 3)
+                    gcol = R("steel", 4 if sub_x == 0 else 3)
                 else:
-                    gcol = R("kuro", 2) if (y % 4 == 0) else R("kuro", 1)
+                    gcol = R("steel", 3) if sub_x == 0 else R("kuro", 1)
 
             c.set(x, y, gcol)
 

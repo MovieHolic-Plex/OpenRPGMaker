@@ -439,15 +439,15 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
     b.reserve({ x: cx - 1, y: gateY, w: 2, h: 6 });
-    // Continuous south & side cloister framing around the Gothic courtyard terrace
+    // Continuous south cloister framing & symmetric courtyard hedges/lanterns (no isolated vertical cloister fragments)
     for (let x = 10; x + 4 <= cx - 3; x += 4) {
       b.placeProp("wz-v2-wall-cloister-h", x, gateY + 1, ["grass", "stone"], 0);
     }
     for (let x = cx + 3; x + 4 <= W - 10; x += 4) {
       b.placeProp("wz-v2-wall-cloister-h", x, gateY + 1, ["grass", "stone"], 0);
     }
-    b.placeProp("wz-v2-wall-cloister-v", 8, 14, ["grass", "stone"], 0);
-    b.placeProp("wz-v2-wall-cloister-v", W - 10, 14, ["grass", "stone"], 0);
+    b.placeProp("wz-v4-nat-courtyard-hedge", 11, 15, ["stone"], 0);
+    b.placeProp("wz-v4-nat-courtyard-hedge", W - 14, 15, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx - 8, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 5, 12, ["stone"], 0);
     b.placeProp("wz-v2-prop-courtyard-fountain", cx + 3, 15, ["stone"], 1);

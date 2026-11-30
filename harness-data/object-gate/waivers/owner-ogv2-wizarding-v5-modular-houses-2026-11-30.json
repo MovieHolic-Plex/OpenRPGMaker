@@ -53,7 +53,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "1d7b8d1d1f00ffad3ffa3c3c8a1e2327321a323887027417c3bac678e8a2c748",
+      "pixelSha256": "27ee3e5921155d8ed0e0c7424a8a8ccfc8213049b93c082301e09f09a17fe8ec",
       "kind": "structure",
       "label": "wizarding_world/v5/wz-v5-door-conservatory",
       "width": 32,
@@ -165,7 +165,7 @@
       "height": 16
     },
     {
-      "pixelSha256": "6e885d0f0006d21134df83abf98203df097760e082c3e88a7482b9247f249640",
+      "pixelSha256": "cfc6a6b83ce3ec133270c98605e7e2557f395c4965e1a3141ace9134115a8d97",
       "kind": "structure",
       "label": "wizarding_world/v5/wz-v5-turret-cone-slate",
       "width": 48,
@@ -179,7 +179,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "81d65106781c797860c24fdfbac5ec0bfe50a4a5d7e854a62cd4714985be14d6",
+      "pixelSha256": "b0607b10ab151909895cb48acac72a89c690127a813c76f98fcc70bd42f2236f",
       "kind": "structure",
       "label": "wizarding_world/v5/wz-v5-wall-glass-conservatory",
       "width": 64,
@@ -200,35 +200,35 @@
       "height": 48
     },
     {
-      "pixelSha256": "e95cf1c61b9d34b2759dd42904293ad790699fadf174a36ed32d3c9f4ddbffb2",
+      "pixelSha256": "91c31f81363c4072d6fa0017a08f471e8312497e52ef7d798eacfdf01418b4cf",
       "kind": "structure",
       "label": "wizarding_world/v5/wz-v5-wall-tudor-cream",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "79d8102a5a46c49f68978168d255d8dc82d0293b261a4ccd6fcf07f27263386b",
+      "pixelSha256": "3ce1af90bb7e46f0943adf31f7b9828da7c06ac10a7fe3523605f6ac7870782f",
       "kind": "front_prop",
       "label": "wizarding_world/v5/wz-v5-win-arched-stone",
       "width": 16,
       "height": 16
     },
     {
-      "pixelSha256": "379d5386ed103584afd66806ad2de3ff524bc1ec2f64c79d1028b42032b3baea",
+      "pixelSha256": "645c8579a753d5dcf1f82215b423a65e91904cd6e9e81ccfff2e140e71a830d3",
       "kind": "front_prop",
       "label": "wizarding_world/v5/wz-v5-win-gothic-lancet",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "7cb7a7e5dd2dcd0a03d57875625eaf0b12383ebeb4ca8a23a9bce8f466aa8064",
+      "pixelSha256": "62c8abd0250bb4f8dc9178b9f3c75a0a9949a751b414110ce783c83154e5060e",
       "kind": "front_prop",
       "label": "wizarding_world/v5/wz-v5-win-gothic-rose",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "2902877e95ba77d322b23ee0c7c8e7562950b25c486c2792fd847258b01b1fac",
+      "pixelSha256": "a79902cfd23677a7f729466046f66e22ab2fdcdb9adb85beff3e040db2c857f3",
       "kind": "front_prop",
       "label": "wizarding_world/v5/wz-v5-win-tudor-lattice",
       "width": 16,

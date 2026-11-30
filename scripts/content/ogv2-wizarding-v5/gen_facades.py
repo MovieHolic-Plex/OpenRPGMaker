@@ -88,386 +88,257 @@ def _draw_stone_threshold(cv: Canvas, x0: int, x1: int, y0: int = 29) -> None:
 
 # =============================================================================
 # 1. wz-v5-win-gothic-lancet.png (16x32)
+#    y=0..3 transparent (preserves eave shadow!), y=4..23 window+sill (stops ABOVE y=24..31 plinth!)
 # =============================================================================
 def gen_win_gothic_lancet() -> Canvas:
     cv = Canvas(16, 32)
-    # Pointed lancet silhouette per row y=2..26
     arch_bounds: dict[int, tuple[int, int]] = {
-        2: (7, 8),
-        3: (6, 9),
-        4: (5, 10),
-        5: (4, 11),
-        6: (3, 12),
-        7: (3, 12),
-        8: (2, 13),
-        9: (2, 13),
+        4: (7, 8),
+        5: (6, 9),
+        6: (5, 10),
+        7: (4, 11),
+        8: (3, 12),
+        9: (3, 12),
     }
-    for y in range(10, 27):
-        arch_bounds[y] = (2, 13)
+    for y in range(10, 22):
+        arch_bounds[y] = (3, 12)
 
     glass_bounds: dict[int, tuple[int, int]] = {
-        5: (7, 8),
-        6: (6, 9),
-        7: (5, 10),
-        8: (5, 10),
-        9: (4, 11),
+        7: (7, 8),
+        8: (6, 9),
+        9: (5, 10),
     }
-    for y in range(10, 27):
-        glass_bounds[y] = (4, 11)
+    for y in range(10, 22):
+        glass_bounds[y] = (5, 10)
 
-    # Stone arch & jambs with 3/4 top-left sunlight
     for y, (xl, xr) in arch_bounds.items():
         for x in range(xl, xr + 1):
-            if x == xl or x == xr or y == 2:
-                # Outer contour: sunlit dripstone on upper-left, dark stone on right
-                if y <= 7 and x == xl and y > 2:
+            if x == xl or x == xr or y == 4:
+                if y <= 8 and x == xl and y > 4:
                     cv.set(x, y, R("stone", 1))
                 else:
                     cv.set(x, y, R("stone", 0))
             elif x < 8:
-                # Sunlit left stone jamb / hoodmold
-                idx = 6 if (y <= 8 and x == xl + 1) else (5 if x == xl + 1 else 4)
-                if y >= 11 and (y % 5 == 0):
+                idx = 6 if (y <= 9 and x == xl + 1) else (5 if x == xl + 1 else 4)
+                if y >= 11 and (y % 4 == 0):
                     idx = 3
                 cv.set(x, y, _stone_tex(x, y, idx, seed=11))
             else:
-                # Shaded right stone jamb
                 idx = 3 if x < xr - 1 else 2
-                if y >= 11 and (y % 5 == 2):
+                if y >= 11 and (y % 4 == 2):
                     idx = 1
                 cv.set(x, y, _stone_tex(x, y, idx, seed=12))
 
-    # Carved keystone finial highlight at apex
-    cv.set(7, 3, R("stone", 6))
-    cv.set(8, 3, R("stone", 4))
+    cv.set(7, 5, R("stone", 6))
+    cv.set(8, 5, R("stone", 4))
 
-    # Stained glass fill: sapphire border + glowing amber/gold core + Gothic Y-tracery
     for y, (gl, gr) in glass_bounds.items():
         for x in range(gl, gr + 1):
-            # Inner stone 3/4 reveal on left edge & arch soffit
-            if x == gl and y >= 9:
-                cv.set(x, y, R("stone", 1))
-                continue
-            # Stained glass color pattern
-            is_lead = ((x + y) % 4 == 0 and y >= 12)
+            is_lead = ((x + y) % 4 == 0 and y >= 11)
             if y <= 9:
-                # Upper trefoil / quatrefoil oculus
-                if (x in (7, 8) and y in (6, 7)):
-                    c = R("yellow", 5)
-                elif (x in (6, 9) and y in (7, 8)):
-                    c = R("orange", 4)
-                else:
-                    c = R("blue", 4 if x < 8 else 3)
+                c = R("yellow", 5) if (x in (7, 8) and y == 8) else R("blue", 4 if x < 8 else 3)
             else:
-                # Twin lancet lights below y=10: sapphire outer margin, warm amber/gold center
-                if x in (5, 11) or y in (10, 25, 26):
+                if x in (5, 10) or y in (10, 21):
                     c = R("blue", 4 if (y % 3 != 0) else 5)
-                elif y in (15, 16, 21):
+                elif y in (14, 18):
                     c = R("glass", 5 if x in (6, 9) else 4)
                 else:
-                    c = R("yellow", 5 if y in (13, 14, 18, 19) else 4)
-                    if x in (6, 10) and (y % 2 == 1):
+                    c = R("yellow", 5 if y in (12, 13, 16, 17) else 4)
+                    if x in (6, 9) and (y % 2 == 1):
                         c = R("orange", 4)
                 if is_lead:
-                    c = R("blue", 2) if x in (5, 11) else R("orange", 2)
+                    c = R("blue", 2) if x in (5, 10) else R("orange", 2)
             cv.set(x, y, c)
 
-    # Central Gothic stone mullion & Y-tracery branches
-    for y in range(11, 27):
-        cv.set(8, y, R("kuro", 1))
-    cv.set(7, 10, R("kuro", 1))
-    cv.set(9, 10, R("kuro", 1))
+    # Central stone mullion & Y-tracery
+    for y in range(10, 22):
+        cv.set(7 if y == 10 else 8, y, R("kuro", 1))
     cv.set(6, 9, R("kuro", 1))
-    cv.set(10, 9, R("kuro", 1))
-    # Horizontal saddle bars
-    cv.hline(5, 11, 17, R("kuro", 2))
-    cv.hline(5, 11, 22, R("kuro", 2))
-    cv.set(8, 17, R("kuro", 1))
-    cv.set(8, 22, R("kuro", 1))
+    cv.set(9, 9, R("kuro", 1))
+    cv.hline(5, 10, 15, R("kuro", 2))
+    cv.set(8, 15, R("kuro", 1))
 
-    # Carved projecting 3/4 stone sill (y=27..29, x=1..14)
-    cv.set(1, 27, R("stone", 1))
-    cv.set(14, 27, R("stone", 0))
-    for x in range(2, 14):
-        cv.set(x, 27, R("stone", 6 if x < 10 else 5))
-    cv.set(1, 28, R("stone", 0))
-    cv.set(14, 28, R("stone", 0))
-    for x in range(2, 14):
-        cv.set(x, 28, R("stone", 4 if x < 9 else (3 if x < 12 else 2)))
-    cv.set(7, 28, R("stone", 2))
-    # Underside corbelled shadow (y=29, x=2..13)
-    for x in range(2, 14):
-        cv.set(x, 29, R("stone", 0) if x in (2, 13) else R("stone", 1 if x in (4, 11) else 0))
+    # Carved projecting 3/4 stone sill (y=22..23, x=2..13 — ends cleanly at y=23 ABOVE local y=8..15 plinth!)
+    cv.set(2, 22, R("stone", 1))
+    cv.set(13, 22, R("stone", 0))
+    for x in range(3, 13):
+        cv.set(x, 22, R("stone", 6 if x < 9 else 5))
+    cv.set(2, 23, R("stone", 0))
+    cv.set(13, 23, R("stone", 0))
+    for x in range(3, 13):
+        cv.set(x, 23, R("stone", 3 if x < 9 else 1))
     return cv
 
 
 # =============================================================================
 # 2. wz-v5-win-gothic-rose.png (32x32)
+#    Centered at (15.5, 13.5), r <= 10.2 -> y=3..23, x=5..26 (clears plinth & corner quoins!)
 # =============================================================================
 def gen_win_gothic_rose() -> Canvas:
     cv = Canvas(32, 32)
-    cx, cy = 15.5, 15.5
+    cx, cy = 15.5, 13.5
 
-    for y in range(2, 30):
-        for x in range(2, 30):
+    for y in range(3, 24):
+        for x in range(5, 27):
             dx = x - cx
             dy = y - cy
             r = math.hypot(dx, dy)
-            if r > 14.05:
+            if r > 10.35:
                 continue
 
-            ang = math.atan2(dy, dx)  # [-pi, pi], top-left is around -3*pi/4
+            ang = math.atan2(dy, dx)
             light_dot = (-dx * 0.72 - dy * 0.69) / max(0.001, r)
 
-            if r >= 13.15:
-                # Crisp dark stone outer boundary
+            if r >= 9.45:
                 cv.set(x, y, R("stone", 0))
-            elif r >= 10.65:
-                # Carved limestone outer ring (sunlit top-left, shaded bottom-right)
-                ring_band = r - 10.65
+            elif r >= 7.55:
+                ring_band = r - 7.55
                 if light_dot > 0.45:
-                    idx = 6 if ring_band > 1.1 else 5
+                    idx = 6 if ring_band > 0.8 else 5
                 elif light_dot > 0.0:
-                    idx = 5 if ring_band > 1.1 else 4
+                    idx = 5 if ring_band > 0.8 else 4
                 elif light_dot > -0.45:
                     idx = 3
                 else:
-                    idx = 2 if ring_band > 1.1 else 1
-                # Subtle radial stone joint ticks at 8 octants
-                oct_mod = abs(((ang / math.pi) * 4.0) - round((ang / math.pi) * 4.0))
-                if oct_mod < 0.055 and 11.2 <= r <= 12.8:
-                    idx = max(1, idx - 2)
+                    idx = 2 if ring_band > 0.8 else 1
                 cv.set(x, y, _stone_tex(x, y, idx, seed=21))
-            elif r >= 9.55:
-                # Deep 3/4 recessed stone inner reveal: dark shadow at top-left, sunlit sill at bottom-right!
+            elif r >= 6.65:
                 if light_dot > 0.15:
                     cv.set(x, y, R("ink", 0))
                 elif light_dot > -0.25:
                     cv.set(x, y, R("stone", 1))
                 else:
                     cv.set(x, y, R("stone", 5 if light_dot < -0.6 else 4))
-            elif r <= 2.35:
-                # Central golden-ruby rose hub
-                if r <= 1.15:
-                    cv.set(x, y, R("yellow", 5))
-                elif r <= 1.85:
-                    cv.set(x, y, R("red", 4))
-                else:
-                    cv.set(x, y, R("kuro", 1))
+            elif r <= 1.85:
+                cv.set(x, y, R("yellow", 5) if r <= 1.0 else R("red", 4))
             else:
-                # Perfectly symmetric 8-fold Gothic rose tracery & jewel petals
                 adx, ady = abs(dx), abs(dy)
-                on_cardinal = (adx < 0.55) or (ady < 0.55)
-                on_diag = abs(adx - ady) < 0.62
-                # Sector index 0..7 for jewel color assignment
+                on_cardinal = (adx < 0.52) or (ady < 0.52)
+                on_diag = abs(adx - ady) < 0.55
                 norm = (ang + math.pi) / (2.0 * math.pi)
                 sec = int(norm * 8.0) % 8
-                frac = (norm * 8.0) - math.floor(norm * 8.0)
-                cusp_r = 7.5 + 1.35 * math.sin(frac * math.pi)
-
-                is_tracery = (
-                    on_cardinal
-                    or (on_diag and r >= 3.2)
-                    or abs(r - 5.15) < 0.42
-                    or (cusp_r <= r <= cusp_r + 0.82)
-                )
-                if is_tracery:
-                    cv.set(x, y, R("stone", 2) if r > 7.6 and light_dot < 0 else R("kuro", 1))
+                if on_cardinal or (on_diag and r >= 2.6) or abs(r - 4.3) < 0.38:
+                    cv.set(x, y, R("kuro", 1))
                     continue
-
-                if r > cusp_r + 0.82:
-                    eye_cols = (R("yellow", 5), R("glass", 5), R("red", 4), R("green", 4))
-                    cv.set(x, y, eye_cols[sec % 4])
-                elif r < 5.15:
-                    inner_cols = (
-                        R("yellow", 5),
-                        R("red", 4),
-                        R("blue", 5),
-                        R("green", 5),
-                        R("orange", 4),
-                        R("red", 5),
-                        R("glass", 5),
-                        R("teal", 5),
-                    )
-                    cv.set(x, y, inner_cols[sec])
-                else:
-                    core = (0.24 < frac < 0.76) and (5.8 <= r <= 7.2)
-                    if sec in (0, 4):
-                        cv.set(x, y, R("red", 5 if core else 3))
-                    elif sec in (2, 6):
-                        cv.set(x, y, R("blue", 5 if core else 3))
-                    elif sec in (1, 5):
-                        cv.set(x, y, R("yellow", 5) if core else R("orange", 4))
-                    else:
-                        cv.set(x, y, R("green", 5 if core else 3))
-
-    # 4 subtle carved cardinal stone bosses at outer ring
-    for bx, by, idx in ((15, 2, 6), (16, 2, 5), (2, 15, 6), (2, 16, 5), (29, 15, 2), (29, 16, 1), (15, 29, 2), (16, 29, 1)):
-        cv.set(bx, by, R("stone", idx))
+                petal_cols = (
+                    R("yellow", 5), R("red", 4), R("blue", 5), R("green", 5),
+                    R("orange", 4), R("red", 5), R("glass", 5), R("teal", 5),
+                )
+                cv.set(x, y, petal_cols[sec])
     return cv
 
 
 # =============================================================================
 # 3. wz-v5-win-tudor-lattice.png (16x32)
+#    y=0..3 transparent, y=4..23 casement + carved oak sill (NO summer flowers, clears plinth!)
 # =============================================================================
 def gen_win_tudor_lattice() -> Canvas:
     cv = Canvas(16, 32)
-    # Carved dark oak cornice lintel (y=2..5, x=1..14)
-    cv.set(1, 2, R("darkwood", 0))
-    cv.set(14, 2, R("darkwood", 0))
-    for x in range(2, 14):
-        cv.set(x, 2, R("wood", 5 if x < 9 else 4))
-    cv.fill_rect(1, 3, 14, 2, R("darkwood", 2))
-    cv.hline(2, 11, 3, R("darkwood", 4))
-    cv.set(1, 3, R("darkwood", 0))
-    cv.set(14, 3, R("darkwood", 0))
-    cv.set(1, 4, R("darkwood", 0))
-    cv.set(14, 4, R("darkwood", 0))
-    # Oak dowel pegs
-    cv.set(3, 4, R("cedar", 5))
-    cv.set(12, 4, R("cedar", 4))
-    # Eave shadow bar under lintel
-    cv.hline(2, 13, 5, R("darkwood", 0))
+    # Carved dark oak cornice lintel (y=4..6, x=2..13)
+    cv.set(2, 4, R("darkwood", 0))
+    cv.set(13, 4, R("darkwood", 0))
+    for x in range(3, 13):
+        cv.set(x, 4, R("wood", 5 if x < 9 else 4))
+    cv.fill_rect(2, 5, 12, 2, R("darkwood", 2))
+    cv.hline(3, 11, 5, R("darkwood", 4))
+    cv.set(2, 5, R("darkwood", 0))
+    cv.set(13, 5, R("darkwood", 0))
+    cv.set(2, 6, R("darkwood", 0))
+    cv.set(13, 6, R("darkwood", 0))
+    cv.set(4, 5, R("cedar", 5))
+    cv.set(11, 5, R("cedar", 4))
 
-    # Outer dark oak window frame (y=6..23, x=2..13)
-    cv.fill_rect(2, 6, 12, 18, R("darkwood", 1))
-    cv.vline(2, 6, 23, R("darkwood", 0))
-    cv.vline(3, 6, 23, R("darkwood", 3))  # 3/4 sunlit left timber bevel
-    cv.vline(12, 6, 23, R("darkwood", 2))
-    cv.vline(13, 6, 23, R("darkwood", 0))
+    # Outer dark oak window frame (y=7..21, x=3..12)
+    cv.fill_rect(3, 7, 10, 15, R("darkwood", 1))
+    cv.vline(3, 7, 21, R("darkwood", 0))
+    cv.vline(12, 7, 21, R("darkwood", 0))
 
-    # Twin casement panes: x=4..6 and x=9..11, y=6..11 (upper) & y=13..22 (lower)
+    # Twin casement panes: x=4..6 and x=9..11, y=7..13 & y=15..20
     for px0, px1 in ((4, 6), (9, 11)):
-        for y in range(6, 23):
-            if y == 12:
+        for y in range(7, 21):
+            if y == 14:
                 continue
             for x in range(px0, px1 + 1):
-                # Warm candlelit gradient (brightest around y=16..20)
-                dist = abs(y - 18) + (0 if x == px0 + 1 else 1)
-                if y == 6:
-                    c = R("orange", 2)  # recessed top shadow
+                dist = abs(y - 16) + (0 if x == px0 + 1 else 1)
+                if y == 7:
+                    c = R("orange", 2)
                 elif dist <= 2:
-                    c = R("cream", 6) if (x == px0 + 1 and y == 18) else R("yellow", 5)
-                elif dist <= 5:
+                    c = R("cream", 6) if (x == px0 + 1 and y == 16) else R("yellow", 5)
+                elif dist <= 4:
                     c = R("yellow", 4)
-                elif dist <= 8:
-                    c = R("orange", 4)
                 else:
-                    c = R("orange", 3)
-                # Crisp diagonal diamond-lead lattice cames
-                if ((x + y) % 4 == 0) or ((x - y) % 4 == 0 and y % 2 == 1):
-                    c = R("orange", 2) if dist <= 5 else R("wood", 2)
+                    c = R("orange", 4 if y > 10 else 3)
+                if (x + y) % 3 == 0:
+                    c = R("orange", 2) if dist <= 4 else R("wood", 2)
                 cv.set(x, y, c)
 
-    # Central vertical oak mullion (x=7..8) & horizontal transom (y=12)
-    cv.vline(7, 6, 23, R("darkwood", 3))
-    cv.vline(8, 6, 23, R("darkwood", 1))
-    cv.hline(3, 12, 12, R("darkwood", 2))
-    cv.hline(3, 12, 23, R("darkwood", 2))
+    # Central vertical oak mullion (x=7..8) & horizontal transom (y=14)
+    cv.vline(7, 7, 21, R("darkwood", 3))
+    cv.vline(8, 7, 21, R("darkwood", 1))
+    cv.hline(4, 11, 14, R("darkwood", 2))
 
-    # Lush tiny greenery & blossoms in window sill box (y=22..25)
-    greenery_pts = [
-        (2, 24, R("foliage", 2)), (3, 23, R("foliage", 4)), (3, 24, R("foliage", 3)),
-        (4, 22, R("foliage", 5)), (4, 23, R("foliage", 4)), (4, 24, R("foliage", 2)),
-        (5, 23, R("foliage", 6)), (5, 24, R("foliage", 3)),
-        (6, 22, R("foliage", 5)), (6, 23, R("foliage", 3)), (6, 24, R("foliage", 1)),
-        (7, 23, R("foliage", 4)), (7, 24, R("foliage", 2)),
-        (8, 22, R("foliage", 5)), (8, 23, R("foliage", 4)), (8, 24, R("foliage", 2)),
-        (9, 23, R("foliage", 6)), (9, 24, R("foliage", 3)),
-        (10, 22, R("foliage", 4)), (10, 23, R("foliage", 3)), (10, 24, R("foliage", 1)),
-        (11, 23, R("foliage", 4)), (11, 24, R("foliage", 2)),
-        (12, 23, R("foliage", 3)), (12, 24, R("foliage", 1)),
-        (13, 24, R("foliage", 1)),
-    ]
-    for gx, gy, gc in greenery_pts:
-        cv.set(gx, gy, gc)
-    # Tiny herb blossoms
-    cv.set(5, 22, R("red", 4))
-    cv.set(9, 22, R("yellow", 5))
-    cv.set(11, 22, R("pink", 4))
-
-    # Carved wooden sill planter box (y=25..29, x=1..14)
-    cv.set(1, 25, R("darkwood", 0))
-    cv.set(14, 25, R("darkwood", 0))
-    for x in range(2, 14):
-        cv.set(x, 25, R("wood", 5 if x < 10 else 4))
-    for y in (26, 27):
-        cv.set(1, y, R("darkwood", 0))
-        cv.set(2, y, R("wood", 4))
-        for x in range(3, 12):
-            cv.set(x, y, R("darkwood", 3 if y == 26 else 2))
-        cv.set(12, y, R("darkwood", 1))
-        cv.set(13, y, R("darkwood", 1))
-        cv.set(14, y, R("darkwood", 0))
-    # Carved inset groove on box front
-    cv.hline(4, 6, 26, R("wood", 4))
-    cv.hline(9, 11, 26, R("wood", 3))
-    cv.hline(2, 13, 28, R("darkwood", 0))
-    # Twin carved wooden corbel brackets at y=29
+    # Carved 3/4 dark-oak & stone moulded sill (y=21..23, x=2..13 — NO summer greenery, clears plinth!)
+    cv.set(2, 21, R("darkwood", 0))
+    cv.set(13, 21, R("darkwood", 0))
+    for x in range(3, 13):
+        cv.set(x, 21, R("wood", 5 if x < 9 else 4))
+    cv.set(2, 22, R("darkwood", 0))
+    cv.set(13, 22, R("darkwood", 0))
+    for x in range(3, 13):
+        cv.set(x, 22, R("darkwood", 3 if x < 9 else 2))
     for bx in (3, 4, 11, 12):
-        cv.set(bx, 29, R("darkwood", 1 if bx in (3, 11) else 0))
+        cv.set(bx, 23, R("darkwood", 1 if bx in (3, 11) else 0))
     return cv
 
 
 # =============================================================================
 # 4. wz-v5-win-arched-stone.png (16x16)
+#    y=0..3 transparent (preserves 4px under-eave shadow!), y=4..15 compact arched casement!
 # =============================================================================
 def gen_win_arched_stone() -> Canvas:
     cv = Canvas(16, 16)
     arch_rows: dict[int, tuple[int, int]] = {
-        1: (6, 9),
-        2: (4, 11),
-        3: (3, 12),
+        5: (6, 9),
+        6: (4, 11),
+        7: (3, 12),
     }
-    for y in range(4, 12):
+    for y in range(8, 14):
         arch_rows[y] = (3, 12)
 
     for y, (xl, xr) in arch_rows.items():
         for x in range(xl, xr + 1):
-            if x in (xl, xr) or y == 1:
+            if x in (xl, xr) or y == 5:
                 cv.set(x, y, R("stone", 0))
             elif x < 8:
                 cv.set(x, y, R("stone", 5 if x == xl + 1 else 4))
             else:
                 cv.set(x, y, R("stone", 3 if x < xr - 1 else 2))
 
-    # Keystone highlight
-    cv.set(7, 2, R("stone", 6))
-    cv.set(8, 2, R("stone", 5))
+    cv.set(7, 6, R("stone", 6))
+    cv.set(8, 6, R("stone", 5))
 
-    # Arched warm mullioned glass (y=4..11, x=5..10)
-    for y in range(4, 12):
-        gl, gr = (6, 9) if y == 4 else (5, 10)
+    for y in range(8, 14):
+        gl, gr = (6, 9) if y == 8 else (5, 10)
         for x in range(gl, gr + 1):
-            if x == gl and y >= 5:
-                # Subtle 3/4 left reveal shadow on y=4..5, warm glow inside
-                pass
-            if y == 4:
+            if y == 8:
                 c = R("orange", 3)
-            elif y in (6, 9):
+            elif y in (10, 12):
                 c = R("yellow", 5) if x in (6, 9) else R("yellow", 4)
             else:
                 c = R("yellow", 4) if x < 8 else R("orange", 4)
             cv.set(x, y, c)
-    # 3/4 recessed top-left soffit shadow inside window
-    cv.set(5, 5, R("orange", 2))
-    cv.set(6, 4, R("orange", 2))
-    # Iron/wood cross mullions
-    cv.vline(7, 4, 11, R("darkwood", 1))
-    cv.hline(5, 10, 7, R("darkwood", 1))
-    cv.set(6, 5, R("cream", 6))  # warm glass glint
+    # Iron/wood cross mullions (y=8..13)
+    cv.vline(7, 8, 13, R("darkwood", 1))
+    cv.hline(5, 10, 11, R("darkwood", 1))
+    cv.set(6, 9, R("cream", 6))  # warm glass glint
 
-    # Projecting 3/4 stone sill (y=12..14, x=2..13)
-    cv.set(2, 12, R("stone", 1))
-    cv.set(13, 12, R("stone", 0))
+    # Projecting 3/4 stone sill (y=14..15, x=2..13)
+    cv.set(2, 14, R("stone", 1))
+    cv.set(13, 14, R("stone", 0))
     for x in range(3, 13):
-        cv.set(x, 12, R("stone", 6 if x < 9 else 5))
-    cv.set(2, 13, R("stone", 0))
-    cv.set(13, 13, R("stone", 0))
+        cv.set(x, 14, R("stone", 6 if x < 9 else 5))
     for x in range(3, 13):
-        cv.set(x, 13, R("stone", 4 if x < 9 else 2))
-    for x in range(4, 12):
-        cv.set(x, 14, R("stone", 0))
+        cv.set(x, 15, R("stone", 2 if x < 9 else 0))
     return cv
 
 
@@ -1345,6 +1216,23 @@ def gen_door_conservatory() -> Canvas:
                     c = R("glass", 5 if x < 16 else 4)
             cv.set(x, y, c)
 
+    # Full-width wrought-iron spandrel portal frame (x=0..31, y=0..10) so background wall mini-arches NEVER bleed!
+    for y in range(0, 11):
+        hw = 0 if y == 0 else arch_hw(y)
+        xl, xr = (99, -1) if y == 0 else (16 - hw, 15 + hw)
+        for x in range(0, 32):
+            if xl <= x <= xr:
+                continue
+            if y in (0, 1):
+                cv.set(x, y, R("steel", 3) if (x % 8 in (2, 3)) else R("kuro", 1 if y == 0 else 2))
+            elif x in (0, 31) or y == 2:
+                cv.set(x, y, R("kuro", 1))
+            elif (x in (4, 27) and 4 <= y <= 8) or (y == 5 and x in (3, 5, 26, 28)):
+                # Delicate wrought-iron rosette scrollwork in spandrels
+                cv.set(x, y, R("steel", 3 if x < 16 else 2))
+            else:
+                cv.set(x, y, R("kuro", 2 if (x + y) % 2 == 0 else 1))
+
     # Delicate iron cresting filigree buds along top of arch
     cv.set(15, 0, R("kuro", 1))
     cv.set(16, 0, R("steel", 4))
@@ -1651,141 +1539,91 @@ def gen_turret_cone_slate() -> Canvas:
     cv.set(23, 3, R("yellow", 5))
     cv.set(24, 3, R("orange", 3))
 
-    # 2. Steep conical blue-slate witch-hat roof (y=4..34), flaring out at y=30..34
-    def cone_half_w(y_f: float) -> float:
-        t = (y_f - 4.0) / 29.0  # [0..1] from y=4 to y=33
-        base = 1.6 + 17.6 * t
-        flare = 3.4 * max(0.0, (y_f - 26.0) / 7.0) ** 1.7
-        return base + flare  # reaches ~22.6 at y=33 -> x=1..46
-
-    for y in range(4, 35):
-        # Curved 3/4 eave bottom line: center dips down to y=34, outer tips end at y=32
-        hw = cone_half_w(min(33.0, float(y)))
-        xl = max(1, int(math.ceil(cx - hw)))
-        xr = min(46, int(math.floor(cx + hw)))
-        span = max(1.0, float(xr - xl))
+    # 2. Steep 3-face octagonal blue-slate Gothic spire roof (y=4..32) — NO smooth grain-silo cylinder!
+    for y in range(4, 33):
+        hw = 22 if y >= 30 else min(22, 2 + (y - 4) * 20 // 25)
+        xl = max(1, int(24 - hw))
+        xr = min(46, int(23 + hw))
+        span = max(1, xr - xl)
+        f1 = xl + span // 4
+        f2 = xr - span // 4
+        course = y // 4
+        in_seam = (y % 4) == 3
         for x in range(xl, xr + 1):
-            norm_x = (x - cx) / max(1.0, hw)  # [-1, 1]
-            eave_y = 32.2 + 2.1 * math.sqrt(max(0.0, 1.0 - norm_x * norm_x))
-            if y > eave_y:
-                continue
-
-            u = (x - xl) / span  # [0, 1] left-to-right
-            # Curved shingle courses dipping +1.6px toward center for 3/4 cone geometry
-            curve_y = y - 1.6 * math.sqrt(max(0.0, 1.0 - norm_x * norm_x))
-            course = int(math.floor(curve_y / 4.0))
-            in_course_seam = (curve_y - course * 4.0) < 0.85
-
-            if x in (xl, xr) or y >= eave_y - 0.85:
-                # Crisp dark slate silhouette & eave trim
-                if y >= eave_y - 0.85 and 0.12 < u < 0.55:
-                    cv.set(x, y, R("kawara", 2))
-                else:
-                    cv.set(x, y, R("kuro", 0 if u > 0.6 else 1))
-                continue
-
-            # Left-lit to right-shadowed conical blue-slate shading
-            if u < 0.14:
-                idx = 4
-            elif u < 0.36:
-                idx = 6 if (hash2d(x, y, 161) & 7) != 0 else 7
-            elif u < 0.58:
-                idx = 4 if (hash2d(x, y, 162) & 3) != 0 else 5
-            elif u < 0.78:
-                idx = 3 if u < 0.68 else 2
-            elif u < 0.90:
-                idx = 1
+            on_l_hip = (y < 30) and (x - xl <= 1)
+            on_r_hip = (y < 30) and (xr - x <= 1)
+            on_arris = (y > 9 and y < 30) and (x in (f1, f2))
+            if y == 32 or (x in (xl, xr)):
+                cv.set(x, y, R("kuro", 0))
+            elif on_l_hip:
+                cv.set(x, y, R("stone", 6))
+            elif on_r_hip:
+                cv.set(x, y, R("stone", 3))
+            elif on_arris:
+                cv.set(x, y, R("ibushi", 5 if x == f1 else 3))
             else:
-                idx = 2 if y < 30 else 1  # subtle sky bounce before dark rim
-
-            if in_course_seam and y > 7:
-                idx = max(1, idx - 2)
-            else:
-                # Staggered fish-scale vertical shingle divisions
-                shingle_w = max(2, int(round(3.5 - 1.2 * abs(norm_x))))
-                if ((x + (course % 2) * 2) % shingle_w == 0) and y > 9:
+                # 3 planar octagonal roof facets (left sunlit, center medium-bright, right shaded)
+                idx = 6 if x < f1 else (4 if x <= f2 else 2)
+                if in_seam and y > 7:
+                    idx = max(1, idx - 2)
+                elif ((x + (course % 2) * 2) % 4 == 0) and y > 8:
                     idx = max(1, idx - 1)
+                cv.set(x, y, R("kawara", idx))
 
-            cv.set(x, y, R("kawara", idx))
-
-    # Lead collar at cone apex (y=4..5)
+    # Lead collar at spire apex (y=4)
     cv.hline(22, 25, 4, R("ibushi", 5))
     cv.set(25, 4, R("ibushi", 2))
 
-    # 3. Cylindrical ashlar stone turret drum (y=34..55, x=6..41) + corbelled bracket base (y=55..63)
-    for y in range(34, 64):
-        if y <= 55:
-            hw_d = 17.5  # x=6..41 (36px wide drum)
+    # 3. Faceted 3-face Octagonal Gothic Stone Belfry + Corbelled Bracket Base (y=33..63)
+    for y in range(33, 64):
+        if y <= 54:
+            hw_d = 18  # x=6..41 (36px wide octagonal belfry: left chamfer 6..13, center 14..33, right chamfer 34..41)
+        elif y == 55:
+            hw_d = 17
         elif y == 56:
-            hw_d = 16.5  # x=7..40
+            hw_d = 15
         elif y == 57:
-            hw_d = 15.0  # x=9..38
+            hw_d = 13
         elif y == 58:
-            hw_d = 13.5  # x=10..37
+            hw_d = 11
         elif y == 59:
-            hw_d = 11.5  # x=12..35
+            hw_d = 9
         elif y == 60:
-            hw_d = 9.5   # x=14..33
+            hw_d = 7
         elif y == 61:
-            hw_d = 7.5   # x=16..31
-        elif y == 62:
-            hw_d = 5.0   # x=19..28
+            hw_d = 5
         else:
-            hw_d = 2.5   # x=21..26 carved pendant boss at y=63
+            hw_d = 3
 
-        xl = int(math.ceil(cx - hw_d))
-        xr = int(math.floor(cx + hw_d))
-        span = max(1.0, float(xr - xl))
+        xl = int(24 - hw_d)
+        xr = int(23 + hw_d)
+        f1 = max(xl + 2, 14)
+        f2 = min(xr - 2, 33)
 
         for x in range(xl, xr + 1):
-            # Do not overwrite the overhanging conical eave pixels at y=34
             if cv.get(x, y) != TRANSPARENT:
                 continue
-
-            norm_x = (x - cx) / max(1.0, hw_d)
-            u = (x - xl) / span
-
             if x in (xl, xr) or y == 63:
                 cv.set(x, y, R("stone", 0))
                 continue
-
-            # Eave cast shadow & corbel dentil frieze at top of drum (y=34..38)
-            eave_ref = 32.2 + 2.1 * math.sqrt(max(0.0, 1.0 - (norm_x * 0.8) ** 2))
-            dy_eave = y - eave_ref
-            if dy_eave < 2.2:
-                cv.set(x, y, R("stone", 0 if dy_eave < 1.2 else 1))
+            if y in (33, 34):
+                cv.set(x, y, R("stone", 0 if y == 33 else 1))
                 continue
-
-            # Cylindrical stone shading (sunlit left-front band, core shadow right)
-            if u < 0.12:
-                base = 4
-            elif u < 0.38:
-                base = 6 if (0.18 < u < 0.30) else 5
-            elif u < 0.62:
-                base = 4
-            elif u < 0.82:
-                base = 2
-            else:
-                base = 1
-
-            # Moulded corbel dentils at y=37..38
-            if 2.2 <= dy_eave < 3.6:
+            base = 5 if x < f1 else (4 if x <= f2 else 2)
+            if y in (35, 36):
                 dentil = ((x // 2) % 2 == 0)
-                idx = min(6, base + 1) if dentil else max(1, base - 2)
-                cv.set(x, y, R("stone", idx))
+                cv.set(x, y, R("stone", min(6, base + 1) if dentil else max(1, base - 2)))
                 continue
-
-            # Concentric corbel rings on tapered base (y=55..62)
             if y >= 55:
                 ring_hi = (y in (55, 57, 59, 61))
-                idx = min(6, base + 1) if ring_hi else max(1, base - 2)
-                cv.set(x, y, R("stone", idx))
+                cv.set(x, y, R("stone", min(6, base + 1) if ring_hi else max(1, base - 2)))
                 continue
-
-            # Curved horizontal ashlar courses on cylindrical drum
-            curve_stone_y = y - 1.2 * math.sqrt(max(0.0, 1.0 - norm_x * norm_x))
-            s_course = int(math.floor(curve_stone_y / 5.0))
-            is_h_mortar = (curve_stone_y - s_course * 5.0) < 0.85
+            if x in (f1, f2):
+                # Crisp octagonal vertical stone quoin arris seam!
+                cv.set(x, y, R("stone", 6 if (y // 4) % 2 == 0 else 4) if x == f1 else R("stone", 2))
+                continue
+            s_course = y // 4
+            is_h_mortar = (y % 4) == 3
             is_v_mortar = ((x + (s_course % 2) * 3) % 6 == 0)
             if is_h_mortar or is_v_mortar:
                 cv.set(x, y, R("stone", max(1, base - 2)))
@@ -1793,30 +1631,21 @@ def gen_turret_cone_slate() -> Canvas:
                 ramp = "concrete" if ((s_course + x // 6) % 3 == 0) else "stone"
                 cv.set(x, y, _stone_tex(x, y, base, seed=165, ramp=ramp))
 
-    # Two narrow lit lancet slit windows on drum: left-front (x=13..17) & right-front (x=29..33), y=41..51
-    for wx0, is_left_win in ((13, True), (29, False)):
-        # Pointed stone surround
-        for y in range(41, 52):
-            if y == 41:
-                cv.set(wx0 + 2, y, R("stone", 0))
-            elif y == 42:
-                for dx in range(1, 4):
-                    cv.set(wx0 + dx, y, R("stone", 0 if dx in (1, 3) else 1))
+    # Centered leaded Gothic belfry lancet window on central stone face (x=20..27, y=39..51)
+    for y in range(39, 52):
+        hw_w = 2 if y == 39 else (3 if y == 40 else 4)
+        wxl, wxr = 24 - hw_w, 23 + hw_w
+        for x in range(wxl, wxr + 1):
+            if y == 51:
+                cv.set(x, y, R("stone", 6 if x < 24 else 4))
+            elif x in (wxl, wxr) or y == 39:
+                cv.set(x, y, R("stone", 1))
+            elif x in (23, 24) and y == 45:
+                cv.set(x, y, R("kuro", 1))
+            elif x == 23 or y == 45:
+                cv.set(x, y, R("kuro", 1))
             else:
-                # Recessed left reveal shadow & right catchlight
-                cv.set(wx0, y, R("stone", 5 if is_left_win else 3))
-                cv.set(wx0 + 1, y, R("ink", 0))  # deep 3/4 slit reveal
-                # Glowing amber lancet slit (2px wide: wx0+2..wx0+3)
-                glow = R("yellow", 5 if 45 <= y <= 48 else 4) if wx0 == 13 else R("orange", 4 if 45 <= y <= 48 else 3)
-                if y == 47:
-                    glow = R("kuro", 2)  # iron saddle bar
-                cv.set(wx0 + 2, y, glow)
-                cv.set(wx0 + 3, y, R("orange", 4 if is_left_win else 3) if y != 47 else R("kuro", 2))
-                cv.set(wx0 + 4, y, R("stone", 4 if is_left_win else 2))
-        # Carved 3/4 stone sill under each lancet slit (y=51..52)
-        for dx in range(0, 5):
-            cv.set(wx0 + dx, 51, R("stone", 6 if is_left_win and dx < 4 else 4))
-            cv.set(wx0 + dx, 52, R("stone", 1 if dx in (0, 4) else 0))
+                cv.set(x, y, R("yellow", 5 if x < 23 else 4) if y < 45 else R("orange", 3))
 
     return cv
 

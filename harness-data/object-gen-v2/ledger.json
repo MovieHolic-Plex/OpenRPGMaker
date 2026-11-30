@@ -14738,7 +14738,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-band-jetty-beams"
           }
         },
@@ -14754,7 +14754,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-bay-artifacts"
           }
         },
@@ -14770,7 +14770,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-bay-potions"
           }
         },
@@ -14786,7 +14786,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-bay-sweets"
           }
         },
@@ -14802,7 +14802,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-bay-tomes"
           }
         },
@@ -14818,7 +14818,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-door-castle-single"
           }
         },
@@ -14827,14 +14827,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-door-conservatory.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "e0135674f58c90f12b8cb85eb5a38354b3554fff7b7b46c8d8c9b20782e3df29",
-          "fileSha256": "ae3454b7bf3b5e04407249a5be8910aa5a05c8e74a204f0b0e773b691d8216f7",
+          "pixelSha256": "cb8d50e5fa514027edc3c14acddde15060e72cbe4ead36d5308cca76dee03bb1",
+          "fileSha256": "07957a957c2c4ab2391a2aa94cb40bc22cffde1aa53c6dcf3f411da33867f341",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
           "promptBrief": "섬세한 연철 장식과 아치 유리창으로 제작된 2×2 온실 정문.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-door-conservatory"
           }
         },
@@ -14850,7 +14850,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-door-gothic-double"
           }
         },
@@ -14866,7 +14866,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-door-shop-wood"
           }
         },
@@ -14882,7 +14882,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-parapet-crenel"
           }
         },
@@ -14898,7 +14898,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-amethyst"
           }
         },
@@ -14914,7 +14914,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-chimney-brick"
           }
         },
@@ -14930,7 +14930,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-chimney-stone"
           }
         },
@@ -14946,7 +14946,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-crimson"
           }
         },
@@ -14962,7 +14962,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-dormer"
           }
         },
@@ -14978,7 +14978,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-glass-arch"
           }
         },
@@ -14994,7 +14994,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-mint"
           }
         },
@@ -15010,7 +15010,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-slate"
           }
         },
@@ -15026,7 +15026,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-snow-slate"
           }
         },
@@ -15042,7 +15042,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-snow-timber"
           }
         },
@@ -15058,7 +15058,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-roof-verdigris"
           }
         },
@@ -15074,7 +15074,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-sign-hanging-iron"
           }
         },
@@ -15083,14 +15083,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-turret-cone-slate.png",
           "width": 48,
           "height": 64,
-          "pixelSha256": "4ecf235278a18753a5e78bd9f901b05cf98281652f06234f3323cedadafe1e48",
-          "fileSha256": "c376d2c37ba5823484a60e6d6d658f83af3f50f68e72e7bea9a07afea68af76b",
+          "pixelSha256": "5aae14198d00c7c254ee342fda1fd0564e50f3457bc426d28c34a00a09590ec3",
+          "fileSha256": "1d3bc970ce2dcd819356a7ee0cd9d466a6fe7bebfcdda99349c28e06a61ebef0",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
           "promptBrief": "황동 풍향계 첨탑과 푸른 슬레이트 고깔 지붕·석조 원통 몸체로 이루어진 3×4 모서리 포탑.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-turret-cone-slate"
           }
         },
@@ -15106,7 +15106,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-wall-dark-brick"
           }
         },
@@ -15115,14 +15115,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-glass-conservatory.png",
           "width": 64,
           "height": 32,
-          "pixelSha256": "cacba59ef57ffede839da9e67ad6b095636b5519708c77b456837f906a43278d",
-          "fileSha256": "d9bf5fd491f82bf0001f336e86e8ef377f9269734fe3529ac44bd9250a69118e",
+          "pixelSha256": "0bd23d6983b26b72241a575defb06d0a9387a25fc5b5edc69551c8f1ae8005bc",
+          "fileSha256": "db1c3b617ad2c88bf0a8089d6cc520caeb958470a895874c1328573e16fff93d",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
           "promptBrief": "어두운 연철 기둥과 빛나는 식물원 유리창·벽돌 기단으로 구성된 온실 외벽 모듈.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-wall-glass-conservatory"
           }
         },
@@ -15138,7 +15138,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-wall-gothic-ashlar"
           }
         },
@@ -15154,7 +15154,7 @@
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-wall-slate-tower"
           }
         },
@@ -15163,14 +15163,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-wall-tudor-cream.png",
           "width": 64,
           "height": 48,
-          "pixelSha256": "ead13af2cd404bf2b12ced7a0aa87a746a4f2b37e6dd822a3116731b03005272",
-          "fileSha256": "7713580f1bfd45facc3587eb31cec034f854571583043dcc4b1981530a1c0506",
+          "pixelSha256": "8388caa920055902b75af37b91a22382fb868460ade58c6d463bc1b48672f6d6",
+          "fileSha256": "dfa57a0f268431a90c1e7c0570e1daa20dbfa48112323b030036d862c28b37cb",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_walls.py",
           "promptBrief": "따뜻한 크림 회벽과 어두운 참나무 골조·돌 기단으로 구성된 튜더 상점 외벽 모듈.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-wall-tudor-cream"
           }
         },
@@ -15179,14 +15179,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-arched-stone.png",
           "width": 16,
           "height": 16,
-          "pixelSha256": "94e9b60583e4e7f48bd800eb2d5679180393abab1d6dddf5b42757ad08598cee",
-          "fileSha256": "52c93e4dfaef1092c4654688c1fca8b0c0ce580c05a36944a80c8d2977955120",
+          "pixelSha256": "1b3f80ff99dbecdc33183fc200c616e8ab063cd616818a4c5911d9e9c04b320c",
+          "fileSha256": "254898c97e98ab79d8dec15614684e2716318cec22a4e7d368f90072974cec20",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
           "promptBrief": "다락층이나 좁은 벽 칸에 배치하는 1×1 석조 아치 창문.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-win-arched-stone"
           }
         },
@@ -15195,14 +15195,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-gothic-lancet.png",
           "width": 16,
           "height": 32,
-          "pixelSha256": "35a92b32ebfd2439f7d419e74f0501e53637c69ab17b2bc5340725cea4643606",
-          "fileSha256": "16a63d0b134299b9356b5f392298e3eb5fd106031c0f1ec5fd9185945cec91c0",
+          "pixelSha256": "f575d89b55dedea18f1c6deb9cb4c23d5b7500de72da2fd88d082142b9507ad1",
+          "fileSha256": "45c0e8a76d3b085e0571abf32781ca5890512dc058df5e27a8aeb5584dbef5ff",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
           "promptBrief": "어떤 외벽 위에도 겹쳐 찍는 뾰족 석조 아치 스테인드글라스 창문.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-win-gothic-lancet"
           }
         },
@@ -15211,14 +15211,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-gothic-rose.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "0201c66351d4fb6674db97f916ffa1374786b0c4217086f9ee2fe1654dd4ab74",
-          "fileSha256": "10640ffa59c2e4fc8bd109ccc762ca6d8d76f048e029171612db41065beffde1",
+          "pixelSha256": "09e766aa6affb715bbfc4c2677b185ba8e44bea380432f51ebe181f71b4cfed5",
+          "fileSha256": "b70c46b341ee3b95cc43ba20ea816f281316d98a4462b5d63010884f4deaaf53",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
           "promptBrief": "박공 아래나 성채 정면에 배치하는 보석빛 원형 석조 장미창.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-win-gothic-rose"
           }
         },
@@ -15227,14 +15227,14 @@
           "png": "tiledata/wizarding-ogv2-v5/pieces/wz-v5-win-tudor-lattice.png",
           "width": 16,
           "height": 32,
-          "pixelSha256": "b970c0fb8c8b4d28383de9bd7c2c8015c4d5cb12ca7a083f57bc662e52e353fd",
-          "fileSha256": "941e75512a8a8f505bff45f5a10266eed9747c3a5ab2a9bc3c84baaabb4fe24e",
+          "pixelSha256": "601f3a55181bdf7cc6d90a777aa164abf569c9d1e5dc775c4296290dafdb824d",
+          "fileSha256": "5ea962bd5b418c3935c0877252536abe0bf6a25d6259b2e3fe288598ec17ba3b",
           "generatorScript": "scripts/content/ogv2-wizarding-v5/gen_facades.py",
           "promptBrief": "따뜻한 촛불 빛이 비치는 참나무 틀 마름모 격자 창문과 창턱 화분.",
           "packRef": {
             "tilesetId": "ts_wizarding-ogv2-v5",
             "assetId": "tex_wizarding-ogv2-v5",
-            "sheetBlob": "2aaba49aa791fca8f8f1077f106babbdb23c14b029074981d88e7fdd106328e5",
+            "sheetBlob": "98bedb85f3a090d9ead692a8914c8b1282e10cea2ad99cdce3c474d759903b45",
             "kitId": "wz-v5-win-tudor-lattice"
           }
         }

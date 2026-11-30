@@ -1,16 +1,16 @@
 {
   "base_count": 2870,
-  "count": 5882,
-  "rows": 123,
+  "count": 6033,
+  "rows": 126,
   "sheetPx": [
     768,
-    1968
+    2016
   ],
   "v2_kits_added": 122,
   "v5_modular": {
     "v5_addon_kits": 18,
     "v5_houses": 42,
-    "v5_unique_house_cells": 527
+    "v5_unique_house_cells": 676
   },
   "total_kits": 770,
   "roomspec_floors": 9,
