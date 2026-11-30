@@ -972,6 +972,16 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   - 빈 시작 맵 치환 시 요청·제목의 장소 낱말 정규식(`PLACE_NOUN`) 고르기를 지우고 정해진 이름 「방」(겹치면 「방 2」…)으로 바꾼다.
 
 
+## 어느 맵에 어떤 크기로 짓나 — `spec.target` · `spec.mapSize` (2026-12-01, AUDIT §11)
+
+- 빈 프로젝트는 작은 자리표시 맵(`map_blank_start` 20×15)으로 열린다. 첫 장소는 그 맵을 키워 짓거나 새 맵에 짓고 빈 시작 맵을 치운다(`retireSeedStart`, 상태 규칙 그대로).
+- **한 규칙 (`src/ai/v2/place/placeTarget.ts`):** 빌더마다 따로 있던 «지금 맵이 빈 맵이면 그 맵» 고르기를 `blankCurrentMap` 하나로 모았다(village · dungeon · 칸 배치 · kr-modern · jp-city · 깎은 지형). joseon · wizarding · interior 는 `askedPlaceTarget` 으로 같은 칸을 읽는다.
+  - `spec.target`: `current`(지금 보는 빈 맵을 크기에 맞춰 그 위에) · `new`(새 맵). 안 적으면 상태 규칙 — 지금 맵이 빈 맵이면 current, 아니면 new(`defaultPlaceTarget`). `hints.newMap:true` 는 new 와 같다. 다시 짓기(이전 기록)·`spec.mapId` 가 먼저다.
+  - `spec.mapSize {w,h}`(10–200칸): make_place 공통 단계(`withPlaceTarget`)가 크기를 스스로 정하는 빌더(village · kr-modern · jp-city · sheer-terrain)에 `hints.width·height` 로 건넨다. 모델이 hints 에 직접 적은 크기가 먼저다. 실내·던전·조선·마법 학교·칩셋 풀 마을은 배치·판·구성기가 크기를 정해 쓰지 않고, 결과에 그렇다고 한 줄 알린다.
+  - 낱말로 고르지 않는다. 짓기 경로에 들어갈지는 §10-1 의 턴 선언(`declare_turn`) 몫이다.
+- 실측(모델 없음, 빈 프로젝트): fantasy 마을 기본 → 시작 맵을 42×42 로 키움 · `mapSize 60×46` → 60×46 · `target:"new"` → 새 맵 50×40, 빈 시작 맵 0 · kr-modern 거리 `mapSize 50×36` → 시작 맵 50×36 · 실내 `mapSize` → 배치 크기(16×11)와 알림 · 던전 `target:"new"` → 새 맵 39×57. 시험 `test/aiV2PlaceTarget.test.ts`.
+
+
 ## 켜는 법
 
 - **2026-11-24 부터 기본 켜짐**(`src/ai/v2/shared/switch.ts`). 끄려면 편집기 주소 `?assistant=v1` 또는 `localStorage['oprn:assistant-v2'] = '0'`, 다시 켜려면 `?assistant=v2` 또는 `'1'`.
