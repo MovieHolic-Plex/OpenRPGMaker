@@ -2,6 +2,7 @@
 // 어느 방·야외 판인지는 모델이 고른 spec.preset·zones[].kind(WIZARDING_ROOM_PRESETS·WIZARDING_OUTDOOR_PRESETS)로만 정한다(2026-11-30 낱말 고르기 걷어냄).
 // 모델이 spec.layout(wz-v2-in-wall-* 등 칸 배치)을 직접 적어 보낸 실내 요청은 accepts=false 로 넘겨 interiorBuilder 가 그대로 시공한다.
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { askedPlaceTarget } from "../placeTarget";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
@@ -98,7 +99,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const prevIds = (previous?.result.state as WizState | undefined)?.mapIds ?? previous?.result.mapIds ?? [];
   let mainTarget: string | undefined = prevIds[0] ?? spec.mapId;
   if (!mainTarget) {
-    for (const id of [spec.hints?.newMap === true ? undefined : run.ctx.currentMapId, project.startMapId]) {
+    for (const id of askedPlaceTarget(spec) === "new" ? [] : [run.ctx.currentMapId, project.startMapId]) {
       const map = id ? project.maps[id] : undefined;
       if (map && isBlankMap(map)) { mainTarget = map.id; break; }
     }

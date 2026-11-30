@@ -5,6 +5,7 @@
 // 모델은 칸·좌표를 쓰지 않는다. 도구가 못 하는 것은 missingArt 로 정직하게 보고한다(대체물을 지어내지 않는다).
 import { cityInteriorSeed } from "./cityInteriorSeed";
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { jpRegionById } from "@/editor/jpCity/japaneseRegionsCatalog";
 import { isPassable } from "@/project/collision";
 import { layerTileAt } from "@/project/mapLayers";
@@ -177,9 +178,7 @@ interface JpState { readonly kind: "street" | "region" | "house"; readonly baseS
 function targetMap(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0] && run.ctx.project.maps[previous.result.mapIds[0]]) return previous.result.mapIds[0];
   if (spec.mapId && run.ctx.project.maps[spec.mapId]) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec);
 }
 
 /** 거리 줄(walkRows) 위의 걸음 칸 — 가운데에 가까운 것. 없으면 가장 큰 걸음 덩이에서 가운데에 가까운 칸. */
