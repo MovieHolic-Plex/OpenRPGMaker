@@ -4,7 +4,7 @@
 // 가짜 퍼센트는 쓰지 않는다. store 의 gameDesignBrief.generationPending 과
 // teamActivity(TeamBoardState) 의 실제 실행 단계·도구 활동만으로 4단계를 계산한다.
 import { el } from "@/util/dom";
-import { store } from "@/project/store";
+import { isTileCellChange, store } from "@/project/store";
 import { subscribeTeamActivity } from "@/ai/piAgent/teamActivity";
 import type { TeamBoardState } from "@/ai/piAgent/teamBoardState";
 import { plainAction, stopAllPresences } from "./aiPresence";
@@ -380,7 +380,10 @@ export function mountFirstBuildTheater(
   };
 
   let initialized = false;
-  const unsubStore = store.subscribe(() => render());
+  const unsubStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    render();
+  });
   const unsubTeam = subscribeTeamActivity((next) => {
     latestBoard = next;
     if (!initialized) {
