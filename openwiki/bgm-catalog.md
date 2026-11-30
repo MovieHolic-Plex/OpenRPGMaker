@@ -26,9 +26,8 @@ map/battle/menu can each get a fitting cue without the author sourcing music the
   remains the producer's source and an optional explicit streaming override.
 - **Exception — three starter tracks are committed** (`public/assets/cc0/audio/catalog/`, ~10MB).
   The default map/battle BGM and a **new project's** title BGM (`cc0-bgm-rtp-ttl-001`) point at
-  starter tracks (`test/bgmCatalog.test.ts`, `test/titleScreenMusic.test.ts`; owner decision
-  2026-11-24 — a silent title read as "the default BGM doesn't play"). Saved projects keep whatever
-  they stored, including a title the author deliberately left empty.
+  starter tracks (owner decision 2026-11-24 — a silent title read as "the default BGM doesn't play").
+  Saved projects keep whatever they stored, including a title the author deliberately left empty.
   `.gitignore` ignores the catalog directory except those three files.
 - 273 MP3 (962,377,084 bytes) + 8 WAV (341,557,080 bytes). Original audio bytes and codecs
   are preserved in the release; there is no transcoding.
@@ -45,14 +44,13 @@ map/battle/menu can each get a fitting cue without the author sourcing music the
 | `src/assets/bgmCatalogResolver.ts` | id → URL glue used by the shared resource resolver. |
 | `src/assets/bgmStarterTracks.ts` | Hand-written. The three ids whose files are committed. |
 | `scripts/fetch-bgm-catalog.mjs` | Downloads the catalog + audio into a staging directory, verifies sha256. |
-| `scripts/build-bgm-catalog.mjs` | Staging `catalog.raw.json` → the two generated TS files. |
+| `scripts/build-bgm-catalog.mjs` | Staging raw catalog JSON → the two generated TS files. |
 | `scripts/upload-bgm-to-spaces.mjs` | Uploads staging audio to DigitalOcean Spaces (SigV4, no SDK). |
 | `scripts/build-bgm-release.mts` | Maintainer command: verified CDN cache → deterministic tar, manifest and checksums. |
 | `scripts/install-bgm.mjs` | Node 24 CLI: public-release/manual install and offline verification. |
 | `scripts/lib/bgm-release.mjs` | Strict manifest, streaming hashes, safe archive installation and cancellation. |
 | `assets/bgm-release-v1.json` | Committed installer trust manifest: archive identity and all 281 actual file hashes. |
 | `test/bgmReleasePack.test.mjs` | Real tar/filesystem/HTTP tests: roundtrip, corruption, links, locks, cancellation and final verification. |
-| `test/bgmCatalog.test.ts` | Guards track count, id uniqueness, URL rules, project-load safety, starter files. |
 
 Do **not** hand-edit the two generated files. Re-run the scripts.
 
@@ -91,7 +89,7 @@ An already verified complete installation returns without a download. To use the
 audio, leave `VITE_BGM_CDN_BASE` unset: an explicit CDN still wins. Restart dev after env
 changes. Install before `npm run build` or web export so portable/static output contains the
 pack. Vite dev/preview can also discover and serve a later install without rebuilding (below).
-Offline audio does not imply offline LegacyDb/AI.
+Offline audio does not imply offline AI.
 
 ## In-editor installation and live inventory (2026-09-09)
 
@@ -142,7 +140,7 @@ the 60 tracks without upstream hashes. These 60 are pinned observed bytes, not i
 upstream-verified content. It emits:
 
 - `artifacts/bgm-release/rpg-zzu-bgm-v1.tar` (uncompressed, sorted entries, fixed metadata)
-- `artifacts/bgm-release/bgm-release-v1.json` (identical to `assets/bgm-release-v1.json`)
+- release manifest JSON (identical to `assets/bgm-release-v1.json`)
 - `artifacts/bgm-release/SHA256SUMS`
 
 The committed manifest makes a different v1 rebuild fail. Keep original codecs/filenames and
@@ -230,8 +228,8 @@ The desktop app ships without the pack. Before this, Fallen Star played 3 of its
   `audioPlayback` resolver. Legacy rows/selected descriptions remain visible; opening, searching,
   or cancelling does not replace the saved ID. The command dialog can retain an unchanged legacy
   command, but cannot newly select MIDI. Supported audio and explicit clearing remain available.
-  Catalog enumeration, resource IDs, load repair and persistence are unchanged. Regression:
-  `test/unsupportedMidiAuthoring.test.ts`; native proof: `scripts/qa/issue693-midi-authoring.mjs`.
+  Catalog enumeration, resource IDs, load repair and persistence are unchanged. Native proof:
+  `scripts/qa/issue693-midi-authoring.mjs`.
   From the assigned worktree, use separate terminals (no remote content writes):
 
   ```sh
@@ -241,7 +239,7 @@ The desktop app ships without the pack. Before this, Fallen Star played 3 of its
   TMPDIR=/dev/shm/rpg-zzu-issue693-audio-r2/tmp VITE_CACHE_DIR=/dev/shm/rpg-zzu-issue693-audio-r2/vite node scripts/qa/issue693-midi-authoring.mjs
   ```
 
-- **AI 곡 고르기 (`recommend_bgm`, 2026-09-17):** 분위기/장면 질의 → 후보 10개(기본, 최대 20) + 전체 설명 1호출 읽기 툴. 제목만 보고 1등을 집는 버릇을 끊기 위해 `list_resources`(240자 잘림)+`get_audio_resource` N번을 하나로 합쳤다. 검색 0건은 빈 목록(엉뚱한 1등 금지). 시스템 프롬프트 RESOURCE_HINT가 BGM은 이 툴로 고르게 안내. 회귀: `test/recommendBgm.test.ts`.
+- **AI 곡 고르기 (`recommend_bgm`, 2026-09-17):** 분위기/장면 질의 → 후보 10개(기본, 최대 20) + 전체 설명 1호출 읽기 툴. 제목만 보고 1등을 집는 버릇을 끊기 위해 `list_resources`(240자 잘림)+`get_audio_resource` N번을 하나로 합쳤다. 검색 0건은 빈 목록(엉뚱한 1등 금지). 시스템 프롬프트 RESOURCE_HINT가 BGM은 이 툴로 고르게 안내.
 - **전투곡 장면 (`scene:battle|boss`, 2026-11-26):** OPRN BGM 8곡은 이름에 「전투·보스」가 없어 이름 바늘로 못 찾았다(후보 2곡). `oprnBgmAssets.ts` 의 곡마다 `scenes`(battle|boss)와 `brief`(분위기·어울리는 지역)를 들고, `recommend_bgm` 의 장면 판정과 곡 목록 설명이 그것을 읽는다. 「전투 전 마지막 확인」 같은 이름 오탐(승리·종료·전투 전·준비)은 뺀다. 전투 장면은 다른 맵의 `battleBgmResourceId` 로 이미 쓰는 곡을 뒤로 민다. 회귀: `test/recommendBgmBattleScene.test.ts`.
 - **지역·보스별 출하 전투곡 (2026-11-26):** `shipLookDefaults.fillBattleBgm` 이 프로젝트 전투곡(보스곡 제외, 같은 점수는 이야기 글 해시로 갈라 곡 하나로 쏠리지 않게)을 고른 뒤 `shipBattleMusic.fillRegionBattleBgm` 이 전투가 나는 맵이 둘 이상일 때 맵마다 `battleBgmResourceId` 를 건다(숲·눈·던전·사막은 `oprnBgmAssets` brief 에 맞는 곡, 모르는 지역은 맵 id 해시로 곡 목록을 돌려 씀). 이름·이벤트에 보스로 보이는 부대(`looksLikeBoss`)의 전투는 `set_game_audio role:boss` 와 같은 `setBossBattleMusic` 으로 보스곡(`마왕·최종` 이름은 최종 보스곡)을 감싼다. 저작자가 이미 건 맵 전투곡·보스 cue 는 건드리지 않고, 프로젝트 전투곡이 편집기 기본일 때 한 번만 돈다. 런타임은 원래 이벤트 덮어쓰기 > 맵 > 프로젝트 순으로 읽는다(`mapMusic.resolveBattleBgmResourceId`). 회귀: `test/shipBattleMusic.test.ts`.
 - **`searchResources("bgm", query)`** exposes the same catalog to AI tools (`list_resources`).
@@ -315,20 +313,16 @@ alone. The provider looks up only already-enumerated IDs; it cannot register orp
   independent command used `gemini-3.1-pro-high` (confirmed by lead); no timestamp is invented.
 - Slime8, carpet003 and ice9 replace original no-audio records with explicitly approved
   `gemini-3.1-pro-high` recovery drafts, still unverified.
-- Interface1 restores the original successful Flash smoke description verbatim from
-  `output/evidence/agy-interface-smoke-transcript.json`, because the prior phase deleted its
-  temporary JSONL. Two later Pro attempts (repository and isolated cwd) reported no audio;
-  neither is treated as a successful analysis. The restored record has no invented timestamp.
+- Interface1 restores the original successful Flash smoke description verbatim from the prior
+  smoke transcript; two later Pro attempts reported no audio and are not treated as successful
+  analyses.
 - Thirty MIDI failures retain metadata; no MIDI playback capability was added.
 
-The shipped set contains 1,016 drafts: 278 catalog BGM, 635 catalog SE, 103 other audio.
-The remaining 33 built-ins use fallback metadata (30 MIDI and the three withheld BGM).
-The JSON records exclusions separately from accepted replacements. Input hashes, status
-counts and failed recovery receipts are in `output/evidence/audio-ai-final/ingestion-report.json`.
-Tests compare effective values with shipped data, never pin descriptive prose. The old
-baseline-provider suites mock only the new provider to empty; the unmocked
-`test/audioAiDescriptions.test.ts` proves actual integration, search, source DOM,
-override/clear/reset, kind isolation, strict acceptance and absence from project serialization.
+The JSON records exclusions separately from accepted replacements (historical 2026-09-08 batch:
+278 catalog BGM, catalog SE, and built-in audio drafts; 30 MIDI and the three withheld BGM keep
+fallback metadata). Tests compare effective values with shipped data rather than pinning prose;
+unmocked audio-description tests verify integration, search, source DOM, override/clear/reset,
+kind isolation, strict acceptance, and absence from project serialization.
 
 ## Traps
 
@@ -339,8 +333,7 @@ override/clear/reset, kind isolation, strict acceptance and absence from project
 - **Do not put catalog metadata in the runtime module.** The 228KB metadata file reaches the player
   bundle through the resource resolver if the two are merged. The split exists for that reason.
 - **Do not point defaults at non-starter tracks** without also committing the audio and updating
-  `bgmStarterTracks.ts` — `test/bgmCatalog.test.ts` checks that every default id is a starter id
-  whose file exists under `public/`.
+  `bgmStarterTracks.ts` — every default id must be a starter id whose file exists under `public/`.
 - Tests must resolve local paths via `bgmTrackUrl(fileName, {})` (explicit empty env). Reading the
   ambient env makes the suite fail on any machine with `VITE_BGM_CDN_BASE` set.
 
@@ -378,4 +371,32 @@ and captures 1440x900/1024x768. No media play/fetch mocking or remote content mu
 - `generate_original_se`는 20ms~5초, 1~8층 wave/sweep/envelope/pan 패치로 stereo WAV를 만든다. UI는 조용한 30~100ms 커서와 짧은 서로 다른 확정/취소를 권한다. `set_title_screen.sounds`와 image `direction.soundResourceId`/컷신 se에 실제 연결한다. 생성 성공은 청취 증거가 아니다.
 - `get_soundtrack`은 맵 상속을 실제 `project/mapMusic.ts` 해석기로 계산해 유효 음악과 사용처를 돌려준다. `recommend_bgm`도 `usedOnMaps`를 보이고 동점에서 미사용 곡을 먼저 준다. 맵 생성 자동 선택은 임시값이며 조수 안내/모험 선노출 도구가 장소별 음악 변주·효과음 저작을 요청한다.
 - 같은 곡 반복 원인: 이 작업의 실제 정본 서재는 BGM 미지정으로 system 기본 `cc0-bgm-rtp-fld-003`을 상속했고 기억의 길도 그 id를 명시했다. 기존 작곡 안내는 오프닝 전용이었다. 카탈로그 설치가 작은 환경에서는 자동 선택 후보도 제한된다. 무관한 맵에 같은 기본 곡을 반복하는 것은 완료 기준이 아니다.
-- 원곡/효과음은 기존 uploaded music/sound+audioDescriptions 경로로 저장·내보낸다. 별도 음악 서버/계정은 필요 없다. 품질 범위는 합성 악기 연주이며 보컬/실제 오케스트라 녹음은 지원하지 않는다. 계약 `test/originalSoundtrack.test.ts`; 이번 작업의 로컬 Vitest/게이트는 실행 제한에 따라 돌리지 않는다.
+- 원곡/효과음은 기존 uploaded music/sound+audioDescriptions 경로로 저장·내보낸다. 별도 음악 서버/계정은 필요 없다. 품질 범위는 합성 악기 연주이며 보컬/실제 오케스트라 녹음은 지원하지 않는다.
+
+## Original symbolic music authoring (`compose_music`)
+
+The assistant can compose PCM WAV directly rather than only selecting a catalog track.
+`src/project/musicScore.ts` validates and renders an original score: quarter-note beat offsets,
+note lengths, MIDI pitch, velocity, gain, and stereo pan across 10 voices (pulse, triangle, flute,
+pad, bell, and synthetic percussion). This is local instrumental synthesis, not studio
+orchestration or vocal synthesis.
+
+- **Tools (`src/editor/tools/musicAuthoringTools.ts`):** `get_music_composer`, `compose_music`,
+  `get_music_score`, `set_game_audio`.
+- **Resource IDs & format:** IDs use the `composed_music_` prefix to avoid packaged resolver
+  precedence; replacing an existing ID requires explicit `replace: true`. Output is stereo
+  PCM16 / 22050 Hz WAV, peak-normalized to 0.78. Stored score metadata includes actual WAV SHA-256
+  (reads reject stale bytes); generic resource replacement/deletion invalidates score provenance.
+- **Bounds & loop behavior:** max 8 tracks, 2048 notes, 24 simultaneous voices (including release
+  tails), 90 seconds, 32 scores, and 48 MB total generated WAV bytes. Silent tracks/notes are
+  skipped; percussion uses onset/end envelopes. Loop release tails wrap; reported `joinStep` is a
+  measurement, not a guarantee of seamless browser looping.
+- **Audio bindings:** `set_game_audio` validates kind, resolver, supported audio MIME/header,
+  targets, and role before mutation (MIDI, empty uploads, and orphan profiles are rejected).
+  Supported roles: `title`, `opening`, `field-default`, `battle-default`, `victory`, `defeat`,
+  `cursor`, `confirm`, `cancel`, `maps`. Menu cues live in `meta.oprnMenuSounds` and `runtimeJuice`
+  resolves them with existing session override precedence; trainer-event/M2 battle cues still
+  override the battle default until authored directly.
+- **Evidence boundary:** Pi tool replies carry score data and numeric measurements, not audible
+  model input. Never claim to have heard a score; humans audition registered WAVs in the editor
+  picker or exported player.

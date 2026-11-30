@@ -10,11 +10,11 @@ Times are shot-local integer milliseconds. Stage geometry is pixels; anchors are
 
 `src/editor/tools/openingAnimaticTools.ts` registers capabilities, research/reference vision, entry configuration, shot/layer creation and removal, property tracks, motion presets, camera tracks/shake, transitions/letterbox, timed audio cues, retiming, inspection, real frame previews, and actual independent layer generation. `get_animatic_capabilities` returns the complete nested contract with an example rather than bloating every tool declaration.
 
-The real Pi runtime exposes this family for opening production. Generated layers use the real configured image provider: environment-only backgrounds; isolated actors/props/foreground use edge-connected magenta removal to produce PNG alpha. Failed removal is an error, not success. Existing transparent assets and crop/sheet poses are valid image layers. `preview_opening_reference` only loads bundled researched frames; those are research illustrations, not game resources. Provenance and observation limits live in [opening-reference-study.md](opening-reference-study.md).
+The real Pi runtime exposes this family for opening production. Generated layers use the real configured image provider: environment-only backgrounds; isolated actors/props/foreground use edge-connected magenta removal to produce PNG alpha. Failed removal is an error, not success. Existing transparent assets and crop/sheet poses are valid image layers. `preview_opening_reference` only loads bundled researched frames; those are research illustrations, not game resources.
 
 Production evidence requires a plan, current final configuration review, and actual rendered time samples for every animatic after its final changes. Editing assets or a timeline invalidates prior preview evidence. A model-supplied completed flag cannot satisfy this. Native playback and canonical save/reload remain separate checks.
 
-Research responses distinguish `conceptualRequirements` (study labels, never callable names) from `actualAuthoringTools` (registered tool names and field contracts). State approximations explicitly: seamless scrolling now exists as `region` loops (`scroll-x`/`scroll-y` with wrap, `palette-cycle`, `strip`) via `set_opening_region_loop`; older notes about duplicated-layer scrolling are historical. Native assistant dogfood revealed alias names being described as tools; the corrected response and a second actual UI query are recorded in `verify-shots/monster-opening-animatic-2026-10-03/`.
+Research responses distinguish `conceptualRequirements` (study labels, never callable names) from `actualAuthoringTools` (registered tool names and field contracts). State approximations explicitly: seamless scrolling exists as `region` loops (`scroll-x`/`scroll-y` with wrap, `palette-cycle`, `strip`) via `set_opening_region_loop`.
 
 ## Renderer and human editor
 
@@ -73,119 +73,13 @@ ends the sequence — no shot is authored for the start map. `OPENING_PRODUCTION
 and now states explicitly that a “새로하기 오프닝” request (without an explicit storybook/still-panel ask) must be a
 grid **animatic** shot list, not a montage of still plates with a camera push.
 
-### Root causes fixed after Iteration 2 (2026-10-16)
+### Pixel-opening invariants & completion gates (2026-10-16)
 
-Iteration 2 (`opencodex/gpt-5.6-sol`, see the Argon note below) produced six `kind:"image"` plates with camera pan/zoom
-and no animatic shot at all, so the reference's layered staging was absent. The runner-level defects that made the
-gap worse, all fixed and re-proved by `bun scripts/qa/opening-pixel-regress.mts`:
-
-| defect (measured) | fix |
-|---|---|
-| `prepareOpeningImageRequest` rejected `referenceResourceId: ""` (models fill every optional field) → run 2 spent 5 consecutive `generate_opening_image` calls on the error and generated nothing | `""`/whitespace/array holes are now “unset”, not invalid; non-string still rejects |
-| `list_opening_media(kind:"charset", query:"기사 마을 사람")` returned 0 because the catalog names are English → the assistant concluded there were no character chips and reached for its own stick figures | a zero-match query now returns the first page plus `queryMatchedNothing:true` and a summary that says so |
-| `configure_opening_entry({mode:"new-game", idleMs:500})` rejected the whole call even though `idleMs` only means anything for `attract` | idle arguments are validated and stored only for `attract`; other modes drop them |
-| `direction.transition.kind` accepted only `cut/dissolve/fade/flash` while the player already renders `dither` | `dither` is accepted, so a still-plate opening can use the pixel dissolve vocabulary |
-| image stills were pixelized to an arbitrary width (96-colour, `min(384, source.width)`) so palettes and pixel size drifted shot to shot | every backdrop is cover-cropped to **384×216** and reduced to a **40-colour** median-cut palette; isolated layers to 192 px / 24 colours |
-| the completion check said “max 16” but fired above 14, so a legal 16px chapter title was reported as a defect | the comparison matches the message |
-| `opening-pixel-record.mjs` crashed (`Cannot read properties of undefined`) on any opening whose scenes were not animatics | non-animatic scenes are drawn into the contact sheet from their decoded image + camera track, and `layers` defaults to `[]` |
-| the QA runner could not render character-chip candidates (`그림 데이터를 찾을 수 없습니다: undefined`, `list_resources` failed 3×) | the browser bridge exposes `/toolimage` → `renderPiToolImage` and the runner routes `charsetCandidates` through it |
-
-`PiOpeningProduction.inspect` additionally reports a story-driven opening that ends up with ≥3 still plates and **zero**
-animatic shots, with the concrete tool sequence to fix it.
-
-### Root causes fixed after Iteration 3 (2026-10-16)
-
-Iteration 3 (`opencodex/gpt-5.6-sol`, 35 turns / 178 tool calls) did produce six 384×216 grid animatic shots with
-letterbox 0.15, four to seven moving layers each, fourteen bundled 24×32 charset actors with stride-matched walk, and a
-2×dither / 2×flash / 2×fade transition plan — but the render exposed three defects that only *looking at the frames*
-reveals (a machine metric passed all three):
-
-| defect (seen in the render) | root cause | fix |
-|---|---|---|
-| every charset actor wore a teal key-colour box | the shared renderer drew the raw 288×256 sheet; the runtime **map** path removes the sheet's top-left key colour, the animatic path did not | `keyedCharset()` in `openingAnimaticRenderer.ts` keys the sheet once per resource (alpha sheets pass through unchanged) and both the sprite draw and region loops use that source |
-| all six backgrounds covered only the top-left quadrant, the rest fell back to the stage colour | layer `x,y` is the **anchor point's** position, the default anchor is 0.5/0.5, so the assistant's `x:0, y:0` put the background's *centre* at the corner | new `place_opening_background({shotId, layerId, resourceId})` places `x:0,y:0,width=384,height=216,anchorX/Y:0`, and `openingAnimaticMeasure` now reports the uncovered rect plus the exact numbers to correct |
-| four of six backgrounds were **bundled stills** (`oprn-still-*`, `battle-scenery-*`, `title_art_*`), not dot art made for this opening | the assistant reused whatever `list_opening_media` returned instead of generating empty dot backdrops | the measure now flags a non-`pixel-art` background that sits under dot actors, and the recipe says backgrounds must come from `generate_opening_image(role:"backdrop", cast:"nobody")` |
-| (worker only) generated art stayed a 861 KB JPEG — palettes and pixel sizes drifted again | `pixelizeOpeningImage` swallowed the error when `decodeImage` refused a JPEG in Node, returning the original bytes | it now transcodes by **magic bytes** (not the MIME label — one producer labelled JPEG data as `image/png`) through `jimp` and always lands on 384×216/40 colours, proved by `bun scripts/qa/opening-pixelize-probe.mts <file>` |
-
-The layer-anchor semantics are now stated in `get_animatic_capabilities` (`layer.anchors`) and in the `pixelOpening.stage`
-contract, and the measure probe for this class is `bun scripts/qa/opening-pixel-regress.mts`.
-
-### Provider availability during Iterations 2–4 (2026-10-16)
-
-- Chat: `google-antigravity/gemini-4-argon-high` is quota-exhausted until **2026-10-21T02:25Z** (Cloud Code Assist
-  `429 QUOTA_EXHAUSTED`, also surfaced by the local `argonproxy` on 127.0.0.1:8318); `gemini-3.7-flash-tiered` via
-  `cliproxy` reports `unknown provider`, `gpt-5.6-sol` via `cliproxy` reports an unparsable auth token, and
-  `zcode/glm-5.3-flash` has no balance. `opencodex/gpt-5.6-sol` (127.0.0.1:10200) was the only working chat lane.
-- Image: `google-antigravity/gemini-3.1-flash-image` generated fine through Iterations 2 and 3, then returned
-  `429 … exhausted your capacity on this model. Your quota will reset after 2h22m18s` during Iteration 4, so that run
-  could not generate new backgrounds. Runs 2 and 4 also ended early on upstream 500s (`stoppedEarly`), recorded in
-  `SUMMARY.json` rather than hidden.
-
-### Argon availability (2026-10-16)
-
-`google-antigravity/gemini-4-argon-high` returned Cloud Code Assist `429 QUOTA_EXHAUSTED`
-("Individual quota reached … Resets in 115h", `quotaResetTimeStamp 2026-10-21T02:25Z`) both directly and through the
-local `argonproxy` (127.0.0.1:8318). The same runner was therefore driven with `opencodex/gpt-5.6-sol`
-(local proxy 127.0.0.1:10200, `openai-completions`, vision input) while image generation stayed on
-`google-antigravity/gemini-3.1-flash-image`. Mid-run the runner also hit an upstream 500 and stopped early
-(`stoppedEarly`), which is recorded in `SUMMARY.json` rather than hidden.
-
-### OAuth client drift (2026-10-16)
-
-`scripts/lib/oauthClients.mjs` read the Antigravity OAuth client id/secret from
-`@oh-my-pi/pi-ai/src/registry/oauth/google-antigravity.ts` (`const CLIENT_ID = decode("…")`). The installed pi-ai
-(2026-10-12) moved those values into the compat rule file
-`@oh-my-pi/pi-catalog/src/compat/rules/auth/google-antigravity.kdl` as base64 `client-id`/`client-secret`, so the
-reader returned nothing and the headless runner died with `OPRN_ANTIGRAVITY_CLIENT_ID 가 설정되지 않았다` before the
-first turn. The reader now checks both locations (values are still never written into this repository).
-
-### Pixel-mode text sizing (defect fixed here)
-
-With a `pixelGrid`, `typography.fontSize` and `caption` sizes are measured in **grid pixels**, not stage pixels
-(`drawText`/`drawCaption` divide the size by the raster scale). Before this, a caption authored as "12" in a
-384×216 grid inside a 960×540 stage measured 12 *stage* pixels = 4.8 grid pixels and smeared across the
-nearest-neighbour upscale. Existing grid shots therefore read their captions at the intended size now; classic
-(non-grid) shots are unchanged because the scale is 1. Author a shot at `width/height == pixelGrid` so every
-number in the shot is already a grid pixel.
-
-### Assistant completion checks added
-
-`PiOpeningProduction.inspect` now also reports: grid-shot fractional geometry (existing), caption/text sizes
-outside the readable band (7..24 grid px), a sprite drawn at a non-integer multiple of its 24 px cell, a grid
-shot with nothing actually animating, and a pixel/dot opening request that produced no grid animatic shot at all.
-
-`requestsInGameOpening` narrowed: "맵에서" now needs an on-map actor/scene context ("맵 위에서 걸어"/"그 맵에서
-인물이 움직이는"). Previously the handoff sentence "끝나면 시작 맵에서 조작이 이어져야 해" classified an ordinary
-pixel-animatic request as an in-game cutscene request and sent the assistant to `script_cutscene_staged` instead.
-
-### Executable probes for this class
-
-- `bun scripts/qa/opening-pixel-assistant-run.mts --out <dir> --project-json <copy> --task-file <txt> --browser-url http://127.0.0.1:9904` —
-  real Pi assistant (default `google-antigravity/gemini-4-argon`), real image provider
-  (`google-antigravity/gemini-3.1-flash-image`; the ChatGPT image route returns prose for the opening prompt builders,
-  measured 2026-10-15), real dev-server render bridge for previews. Writes `activity.json`, `calls.log`,
-  `project.json`, `SUMMARY.json` into a private directory; never saves canonically.
-- `node scripts/qa/opening-pixel-measure.mjs <project.json> [out.json]` — objective axes for the same comparison
-  the reference capture uses: shot count/length, simultaneously animated layers per shot, region/glow/shaft/walk/emote
-  counts, caption characters and colours, sprite integer-scale violations, fractional geometry.
-- `node scripts/qa/opening-pixel-record.mjs <project.json> <outDir> [--dev-url …]` — renders every shot through the
-  real shared renderer at 12 fps into `contact-sheet.png` + `opening-animatic.mp4`, then drives the real
-  `player.html` bundle (title → opening → start map handoff, with real arrow-key input) into `opening-player.webm`
-  plus labelled step screenshots and `record.json`.
-- `node scripts/qa/opening-pixel-viewer.mjs <outDir> <name>` — one self-contained HTML (contact sheet, both videos,
-  shot table, handoff/issue record) written to `~/claude-viz/<name>.html` for a human to open.
-- `bun scripts/qa/opening-pixel-fixture.mts --in <copy.json> --out <copy.json> [--render <png>]` — repaints the fixture's
-  start map onto a bundled tileset (`beodeul_city`, window 78,13 of `tiledata/beodeul-city/map.json`) so the New Game
-  handoff lands on a real map instead of the missing-texture grid the retired `easyrpg_chipset_combined_town` produced.
-  Never writes to a live project.
-- `bun scripts/qa/opening-pixel-regress.mts` — one probe for the runner defects fixed on 2026-10-16: the Korean charset
-  query fallback, an empty `referenceResourceId`, `configure_opening_entry` with an `idleMs` outside `attract`,
-  `direction.transition.dither`, the 384×216/40-colour pixelize output, `place_opening_background` coverage, and the
-  review check that catches a quadrant-sized background.
-- `bun scripts/qa/opening-pixelize-probe.mts <image>` — reports the real output MIME/size/palette of
-  `pixelizeOpeningImage` for one file (also covers the JPEG-in-worker case).
-- `node scripts/qa/opening-pixel-compare.mjs <name> --ref <dir> --run <label>=<outDir> …` — one self-contained page with
-  the reference capture beside every iteration's contact sheet, both videos and shot table.
+- **Charset transparency & anchor rules:** `keyedCharset()` in `openingAnimaticRenderer.ts` strips the top-left key colour once per 288×256 sheet before drawing sprites or region loops (alpha sheets pass through). Layer `x,y` positions the **anchor point** (default 0.5/0.5), so full-stage backgrounds must use `place_opening_background` (or `anchorX/Y: 0`).
+- **Pixelize & colour lock:** `pixelizeOpeningImage` decodes by magic bytes (including mislabelled JPEGs) and always outputs a 384×216 / 40-colour median-cut backdrop (192 px / 24 colours for isolated layers), throwing `ImageGenerationError` on failure instead of returning raw bytes.
+- **Pixel-mode text sizing:** Under `pixelGrid`, `typography.fontSize` and `caption` sizes are measured in **grid pixels** (`drawText`/`drawCaption` divide by raster scale). Author a shot with `width/height == pixelGrid` so coordinates are already in grid pixels.
+- **Tool & completion guards:** `prepareOpeningImageRequest` treats empty-string `referenceResourceId` as unset; `list_opening_media` falls back to the first page with `queryMatchedNothing: true` on zero matches; `configure_opening_entry` validates `idleMs` only for `attract`; `direction.transition.kind` accepts `dither`; `requestsInGameOpening` requires on-map actor/scene context so normal handoff phrasing does not misroute to `script_cutscene_staged`. `PiOpeningProduction.inspect` flags fractional grid geometry, unreadable caption sizes (outside 7..24 grid px), non-integer 24 px sprite scales, static grid shots, and story-driven pixel openings with zero animatic shots.
+- **Executable probes:** `scripts/qa/opening-pixel-assistant-run.mts`, `opening-pixel-measure.mjs`, `opening-pixel-record.mjs`, `opening-pixel-viewer.mjs`, `opening-pixel-fixture.mts`, `opening-pixel-regress.mts`, `opening-pixelize-probe.mts`, `opening-pixel-compare.mjs`.
 
 ## Game map as the opening background (2026-10-25, Shitamachi)
 
@@ -230,9 +124,8 @@ Explicit progression:auto retains timed960×720 animatics and minimum reading ti
 (nonspace characters/5 seconds +700ms,2.2..15seconds); it clears stale book metadata.
 Repeated panel fades are not the narrative default. Existing entry/music persist.
 Opening production fingerprints include book metadata, so editing pacing/presentation
-invalidates old review evidence. Actual assistant dogfood made8 confirm pages from
-4 inspected existing paintings without changing maps/database/session; playback
-is verified separately in the exported player. Music: music-score-authoring.md.
+invalidates old review evidence. Playback is verified separately in the exported player.
+Music: [bgm-catalog.md](bgm-catalog.md).
 
 ## Drawn professor poses inside confirm pages (2026-10-04)
 
@@ -331,7 +224,7 @@ Default lanes are chosen with the repository's pure collision authority and avoi
 authored events. Dynamic NPCs can still block a lane; failures retain frame traces
 and a screenshot. `--walk-map`, `--walk-x` and `--walk-y` select explicit original
 map corridors. `--opening-only` skips walking and records that reduced scope.
-Read `SUMMARY.md` first, then the named screenshots/WebM and `record.json`.
+Read `SUMMARY.md` first, then the named screenshots/WebM and output JSON.
 
 ## Review includes authored layers
 
@@ -341,61 +234,12 @@ The real Pi dogfood runner decodes cinematicWire metadata before constructing it
 model baseline, matching editor deserialization. A raw older-host document otherwise
 hides the campaign and causes unrelated repair attempts in system tasks.
 
+## Save-path, sprite-state & colour guards (2026-10-16)
 
-## 2026-10-16 ultrabrain 반려 후 수정
-- 색 계약: 검증기가 받는 모든 CSS 색(hex 3/4/6/8·rgb[a]·hsl[a]·black/white/transparent)을 렌더러 `parseCssColor` 가 같이 읽는다(`withAlpha`·palette-cycle·캡션 대비). 읽지 못하는 값만 흰색/검정으로 떨어진다.
-- `pixelizeOpeningImage` 는 실패 시 원본을 돌려주지 않고 `ImageGenerationError` 를 던진다(384×216·40색 자물쇠가 조용히 꺼지지 않는다).
-- `place_opening_charset_actor` 는 번들 `easyrpg|wizarding/charset/*.png` 또는 업로드 kind:charset 만 받는다.
-- 자동 리뷰: 정적 카메라 값은 움직임이 아니고 키가 실제로 변할 때만 «움직임»으로 센다. 전환(dither/flash/3종) 규칙은 `pixelGrid` 샷이 있는 4샷 이상 오프닝에만 적용. 대비를 잴 수 없는 자막 색은 지적한다.
-- `scripts/build-electron.mjs`: OAuth 클라이언트 값은 `main.cjs` 에만 주입하고 preload·browser-bridge 에는 넣지 않으며, 그 번들에 값이 있으면 빌드가 실패한다.
-- legacy golden 은 origin/agent/opening-assistant 렌더러로 재생성해 6/6 해시 동일을 확인했다.
-
-## 2026-10-16 iteration 1: dedicated pixel opening contract
-
-- Every pixel-grid opening backdrop must be generated for its own shot. The
-  authoring guard rejects duplicate background resource IDs across animatic
-  shots, and rejects bundled painted stills once independent subjects are
-  present. Image-generation quota or provider failures are hard failures; the
-  runner must stop and report instead of substituting an `oprn-still`,
-  `battle-scenery`, or title still.
-- Pixel-grid frames are quantized in the shared renderer to a fixed 4x4x4
-  palette (64 RGB colours maximum), after the 384x216 low-resolution stage is
-  drawn and before integer nearest-neighbour upscale. Shaft feathering and
-  dust use the same grid cell and Bayer ordering as the dither transition.
-- Composition review now checks background opacity >=0.90, actor bounds against
-  the letterbox-safe area, and semantic `characterRole` tags. Cathedral actors
-  require `knight`; village actors require `villager`. Story-critical layers
-  named for crystal, eye, or sword cannot be low-opacity or flat shape layers.
-- `set_opening_sprite_states` connects at least two named states to existing
-  sprite-sheet/strip frames and writes `keys.frame` transitions. Use it for
-  `normal/cracked`, `closed/open`, and `sheathed/drawn` instead of ellipse
-  placeholders.
-- The `pixel-animatic-opening` recipe calls for dedicated 384x216 shots,
-  wide-to-close/crowd cuts within a beat, three concurrent moving regions
-  including a subject/background change, and a pixel-image title resource
-  rather than an anti-aliased system-font title.
-
-## 2026-10-16 iteration 2: save-path and completion gates
-
-- Backdrop uniqueness is enforced only when a mutation writes a background.
-  Editing/removing another layer on a shot with a conflicting backdrop cannot
-  deadlock the authoring session. Review still reports all duplicate backdrop
-  hashes.
-- `set_opening` accepts `composition: { shotId }` for an already-authored
-  animatic. When any animatic is saved, stale storybook/zero-duration scenes
-  are removed so the saved sequence remains the planned animatic set.
-- `create_opening_animatic_shot` refuses to erase an existing shot's layers
-  unless `clearLayers: true` is explicit. Image quota failures remain visible
-  and include unused dedicated-upload candidates; they never silently fall
-  back to bundled painted stills.
-- Review locks now require a caption, an independent subject layer, real
-  motion, and camera keys per pixel shot, plus dither and flash coverage
-  across the opening. The shared renderer preserves frequent source colours
-  and uses ordered Bayer palette selection before integer upscale.
-- Run 6 verified six native animatic shots, six distinct backdrop hashes, no
-  stale zero-duration scenes, and a real player handoff with input changing
-  the start-map position. Detailed shots still need neighbour-equality and
-  hue-error refinement before visual parity with the crimson-oath reference.
+- **CSS colour parity:** `parseCssColor` in the shared renderer accepts every CSS colour accepted by the validator (hex 3/4/6/8, rgb[a], hsl[a], black/white/transparent) for `withAlpha`, palette cycling, and caption contrast.
+- **Backdrop uniqueness & `set_opening` safety:** Backdrop uniqueness is checked on background writes (so editing other layers cannot deadlock); `set_opening` accepts `composition: { shotId }` and clears stale zero-duration storybook scenes when saving an animatic sequence; `create_opening_animatic_shot` preserves existing layers unless `clearLayers: true`.
+- **Sprite states:** `set_opening_sprite_states` wires named states (`normal`/`cracked`, `closed`/`open`, `sheathed`/`drawn`) to sprite-sheet/strip `keys.frame` transitions. `place_opening_charset_actor` accepts bundled `easyrpg|wizarding/charset/*.png` or uploaded `kind: charset`.
+- **Build secret boundary:** `scripts/build-electron.mjs` injects OAuth client values only into the Electron main bundle (never preload or browser-bridge) and fails the build if leaked.
 
 ## Fallen Star cinematic cold open (2026-10-24)
 
@@ -408,7 +252,7 @@ hides the campaign and causes unrelated repair attempts in system tasks.
 - **Crisp pixels per sequence.** Composition field `upscale: 'nearest'` sizes the playback canvas to the largest integer multiple of the stage that fits the displayed box (× devicePixelRatio) and sets `image-rendering: pixelated`, so nearest-sampled art keeps square pixels while text and glows render at that resolution. Default (`smooth`/absent) is unchanged: stage-sized canvas, browser upscale.
 - **Skip by tap.** The sequence's skip hint is now a `button` (`data-testid="cinematic-skip"`, `data-play-input-owner="play-ui"` so `installPlayPointerBlocker` lets it through); `pointerup` finishes the sequence as `skipped`, same as Esc. It is visible from the first frame (no delayed fade-in: the hint is re-created every shot, so the old 3 s delay hid it for 3 s of each shot).
 - **No black ground at handoff.** `PlayScene.update` returned early while `initialPresentationPending`, so the tile window (`syncRuntimeTileWindow` / `syncTileCulling`) was first built after the cover faded — sprites appeared over a black ground for ~0.6 s. The pending branch now builds the visible tile window (visual only; no time, events or input advance). The first movement after the handoff is the proclamation's authored pan to Valen (`chronoBell.ts`); at 0.7 s it read as a jump, now 1.4 s.
-- **Evidence.** `node scripts/qa/runtime/fallen-opening.capture.mjs <play.json> <out> --skip-test` boots the shipped `player.html`, starts a new game and writes `opening.webm`/`opening.mp4` (1x, trimmed to the opening), `timeline.json` and frames; `--skip-test` taps the skip button in a second boot and checks the map is reached. Playwright video has no audio.
+- **Evidence.** `node scripts/qa/runtime/fallen-opening.capture.mjs <play.json> <out> --skip-test` boots the shipped `player.html`, starts a new game and writes `opening.webm`/`opening.mp4` (1x, trimmed to the opening), a timeline JSON, and frames; `--skip-test` taps the skip button in a second boot and checks the map is reached. Playwright video has no audio.
 
 ## Title-intro track, silhouettes, meteors (2026-10-25)
 

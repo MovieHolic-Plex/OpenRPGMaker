@@ -7,7 +7,7 @@
 외부 DB URL·anon key·REST 게이트웨이를 설정하는 실행 경로는 제거했다.
 
 - 개인 실행: `npm run mac:launch` 또는 `Start RPG Maker.command`. 폴더를 선택하고,
-  SQLite 호스트가 시작된 뒤 브라우저를 연다. 개인 경로는 `.oprn-local.json`(0600).
+  SQLite 호스트가 시작된 뒤 브라우저를 연다. 개인 설정 파일(.oprn-local.json, 0600, 런타임 생성)에 경로를 둔다.
 - 팀 실행·백업: [team-project-host.md](team-project-host.md).
 - 오프라인 관리: `node scripts/oprn-store.mjs init|info|import-json|import-package|export-json|backup`.
 - 기록 조회: `node scripts/list-ai-activity.mjs --project-dir <folder>` 및
@@ -29,8 +29,8 @@
 
 ## 실제 데이터 보존
 
-개인 보존본과 이관 결과는 저장소 밖의 사용자 데이터 폴더에 있다. 상세 경로·건수는
-[reports/storage-transition-20260921.md](../reports/storage-transition-20260921.md)를 따른다.
+개인 보존본과 이관 결과는 저장소 밖의 사용자 데이터 폴더에 있다(당시 이관 보고서
+storage-transition-20260921.md 역시 저장소 외부 보존본으로 보관).
 권한으로 읽을 수 있는 프로젝트·이력 전체를 project id 제한 없이 보존했다.
 현재 형식에 맞지 않는 원본은 `unopened/`에 원문과 거부 사유를 함께 남긴다.
 이를 정상 프로젝트로 열었다고 보고하지 않는다.

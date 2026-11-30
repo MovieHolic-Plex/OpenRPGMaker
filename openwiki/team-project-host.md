@@ -61,128 +61,9 @@ SQLite 파일 위치와 브라우저 UI 위치는 독립적이다. 원격 접속
 높이/지형 도구 막대는 이 배지가 있으면 아래에서 64px 띄운다(2026-10-03).
 배지가 표면 모드의 높이 버튼을 가리던 실제 호스트 겹침을 막으며 팀 관리 링크는 유지한다.
 
-(@deprecated 2026-10-21 — 아래 메뉴는 `TEAM_COLLAB_ENABLED` 를 켜야 보인다.)
-Electron에서 프로젝트를 연 뒤 **파일 → 팀 협업 시작 / 관리**. 앱이 같은 session registry를
-사용하는 HTTP 호스트를 실행한다. 기본은 코드 없이 주소로 바로 접속한다.
+(@deprecated 2026-10-21 — 데스크톱 앱의 「팀 협업 시작 / 관리」·「팀에 참여…」·초대·권한 UI 는 `TEAM_COLLAB_ENABLED` 를 켜야 보인다. 과거 Tailscale/HTTP 다중 참여 실측 기록은 아카이브됨.)
 
-### 앱끼리 참여 (2026-09-28)
-
-참여하는 쪽도 앱이다. 팀원은 시작 화면 **팀에 참여**(또는 파일 → 팀에 참여…)에 호스트 주소나
-초대 링크를 넣는다. 주 프로세스(`electron/main/teamWindow.ts`)가 그 호스트 페이지를 **앱 창**으로 연다.
-창은 preload 없이 `persist:oprn-team` 파티션을 쓰고, 호스트가 주입한 `/__oprn/bridge.js` 가 HTTP 로
-`window.oprn` 을 만든다. 원격 페이지라 이 컴퓨터의 IPC·파일에는 닿지 않는다. 다른 출처로의 이동은 막고
-https 링크는 시스템 브라우저로 넘긴다. 첫 페이지 로드가 실패하면 창을 닫고 시작 화면에 이유를 보여 준다.
-참여한 주소는 `userData/recent-teams.json` 에 초대 비밀(`#join=`)을 뺀 채 남는다.
-
-호스트 쪽 두 가지를 같이 바꿨다(`electron/serve/localNetwork.ts`).
-
-- 예전: 네트워크 카드 목록의 **첫** IPv4 하나를 `publicOrigin` 으로 고정했다. Docker·VPN 이 있으면
-  그 주소가 `172.17.0.1` 같은 가상 브리지였고, 팀원이 실제 LAN 주소로 오면 Host 검사에서 403 이었다.
-  이제 앱 호스트는 `localNetwork: true` 로 뜨고, **이 컴퓨터가 실제로 가진 주소 전부**(IP·호스트 이름·`.local`)의
-  Host 를 받는다. 목록에 없는 Host 는 여전히 403 이라 DNS rebinding 방어는 유지된다. 안내 주소는 가상
-  인터페이스를 빼고 192.168 → 10 → 172.16/12 → 100.64/10(Tailscale) 순서로 보여 준다.
-- 예전: 포트 0(실행마다 바뀜)이라 받은 주소가 다음 실행에 틀렸다. 이제 9840~9849 를 차례로 시도하고
-  모두 쓰이면 임의 포트로 뜬다.
-
-호스트 대화상자의 **팀 관리 열기**도 브라우저 대신 앱 창으로 연다. 소유자 본인은 계속 IPC 로 편집한다.
-`serve:project` / `npm start` 의 프록시 경로는 그대로 `publicOrigin` 하나만 받는다.
-
-실측(2026-09-28, 이 서버): 외부 IPv4 13개 중 첫 번째가 가상 브리지가 아니었지만, `127.0.0.1`·LAN·Tailscale·
-Docker 주소 모두 200, 위조 Host(`evil.example`)·다른 포트 Host 는 403, 다른 Origin 의 RPC 는 403.
-두 번째 호스트가 9840 을 잡으면 `EADDRINUSE` 를 받고 다음 포트로 넘어간다.
-
-앱 두 개 실기: `xvfb-run -a node scripts/qa/electronTeamJoinProbe.mjs` (먼저 `npm run build:fast`·`npm run build:electron`).
-사용자 데이터를 나눈 Electron 두 개를 띄워 호스트 → 참여 → 참여 창 저장 → 호스트 재로드까지 10단계를 본다.
-증거는 `verify-shots/electron-team-join/`(steps.json·화면). 2026-09-28 실측 10/10 통과: 참여 창 첫 로드 34.9초(67MB 접힌 행),
-참여 창 `saveMapPatch` 로 호스트 `project.sqlite` revision 1 → 3, 호스트 IPC 재로드가 같은 제목을 읽었다.
-
-함정 두 가지(실측):
-
-- Electron 을 `dist-electron/main.cjs` 로 직접 띄우면 `app.getAppPath()` 가 `dist-electron/` 이 되어 팀 호스트가
-  `dist-electron/dist-electron/browser-bridge.js` 를 찾다 실패한다. 저장소 루트(package.json main)로 띄운다.
-  `electronAppBootProbe.mjs` 는 여전히 main.cjs 로 띄우므로 그 프로브로는 팀 호스트를 검증할 수 없다.
-- 이 픽스처(펼치면 수백 MB)에서 HTTP `project.load`(펼친 전체 글)를 부르면 **호스트 앱 메인 프로세스가 V8 OOM 으로 죽는다**.
-  편집기는 `loadFolded` 를 쓰므로 정상 경로는 아니지만, 접힌 행에 빠진 타일셋 본문이 있을 때의 폴백
-  (`electronRepository.ts` `loadSnapshotFromHost`)은 이 채널을 부른다. 별도 과제로 남긴다.
-
-두 컴퓨터 실기(2026-09-28, Tailscale): 호스트 mdc-server 에서
-`xvfb-run -a node scripts/qa/electronTeamJoinRemoteHost.mjs`, 참여 ai-server 에서 앱 번들(`dist`·`dist-electron`·`package.json`)과
-`electron`·`playwright`·`@playwright/test` 만 복사한 폴더로 `xvfb-run -a node electronTeamJoinRemoteMember.mjs --app . --url http://100.73.251.77:9840`.
-참여 5/5 · 호스트 PASS: ai-server 앱 창에 원격 편집기가 51.8초에 떴고, 참여 창 저장이 호스트 `project.sqlite` revision 3 으로 들어가
-호스트 앱 재로드가 같은 제목을 읽었다. 참여자가 맵 임대를 쥔 동안 호스트 편집기에는 「호스트님이 편집 중입니다」가 떴다(접속 코드가 꺼져
-있으면 참여자도 owner 이름으로 보인다). 증거: `verify-shots/electron-team-join-remote/`.
-
-### HTTP 참여의 지연 원인과 개선 (2026-09-28, Tailscale 실측)
-
-브리지 왕복 자체는 느리지 않다(`team.status` 10–50ms). 느린 것은 **같은 큰 덩어리를 매번 다시 보내거나 다시 계산하는 것**이었다.
-측정 도구: `scripts/qa/electronTeamJoinTraffic.mjs`(요청별 크기·시간), `electronTeamJoinEdit.mjs`(타일 한 칸 저장 왕복),
-`electronTeamJoinRefresh.mjs`(동료 저장이 보이기까지), 호스트는 `electronTeamJoinRemoteHost.mjs --serve-only [--project-dir] [--profile-at 지연,초]`.
-
-| 항목 | 전 | 후 |
-|---|---|---|
-| 두 번째 참여 받는 양 | 101.5MB | 19MB (코드·정적 그림 캐시만 남음) |
-| 첫 참여 받는 양 | 164.5MB | 126–131MB |
-| 참여 창 한 줄 저장 응답 | 4.7–8.6s | 0.8–0.9s |
-| 동료 저장 응답 | 7–8.6s | 0.8–1.2s |
-| 동료 저장 반영 시 받는 양 | 전체 행 45MB | 240KB |
-
-고친 것:
-
-- 업로드 자산 dataUrl 을 전송에서 뗀다(`electron/serve/assetBlobs.ts`, 채널 `project.assetBlobs`, HTTP 전용). 접힌 행 64MB 중 63MB 가
-  공용 자산 dataUrl 393개였다. 참여 창은 기기 캐시(`tilesetBlobCache`, 내용 주소)와 이미 받은 공용 카탈로그의 같은 그림
-  (`sharedDefaultAssetDataUrl`, 바이트 해시+머리 일치)로 채우고 없는 것만 받는다. 저장 행·문서 sha·로컬 IPC 는 그대로다.
-- `/__oprn/shared-tile-references` 에 ETag/304 와 IndexedDB 캐시(`sharedContent` 와 같은 계약). 304 판정은 판본만 읽고 본문(약 6s 호스트
-  메인 스레드)을 만들지 않는다.
-- 변경분 저장이 임대 충돌 검사로 문서 전체를 역직렬화하지 않게 했다(`dispatch.ts`): 기준이 저장 행 그대로이고 패치가 그 맵·DB 를
-  건드리지 않으면 건너뛴다. 건드리면 예전처럼 거절한다(`test/team/projectService.test.ts`).
-- 새 프로젝트는 부팅 정규화 저장이 공용 그림 85MB 를 dataUrl 로 문서에 넣는데, 여는 순간의 미디어 분리는 그 전에 돌아 한 세션 내내
-  저장마다 그 85MB 를 다시 해시했다. 저장 직후(세션당 처음 3번) 미디어 분리를 한 번 더 본다.
-- `removeLegacySpriteReferences` 는 얼린 가지(호스트가 저장 행에서 읽은 타일셋)를 건너뛴다.
-- 본문이 없을 때의 폴백이 펼친 전체 글(`project.load`)을 부르지 않는다 — 이 규모에서 호스트 메인 프로세스가 V8 OOM 으로 죽었다.
-
-### 동료 저장 반영·부팅·첫 참여 전송량 (2026-09-28 2차)
-
-앞 절에서 남겼던 세 가지를 고쳤다. 측정은 같은 픽스처(`life-full.reloaded`, 타일셋 368칸)로 한다.
-
-| 항목 | 전 | 후 |
-|---|---|---|
-| 동료 저장이 참여 창에 보이기까지 | 약 20s(1차 측정) · 5.9–7.1s(같은 기기 재측정) | 0.9–1.7s |
-| 첫 참여 공용 자료 | 111.7MB | 87.7MB (`shared-tile-references` 24.8MB → 0.8MB) |
-| 두 번째 참여 부팅(같은 기기) | 28.0s | 14.7–17.6s |
-
-고친 것:
-
-- **동료 저장 반영.** `refreshFromHost` 가 매번 문서 전체를 새로 풀고, 그 사본을 또 복제해 기준본으로 두었다.
-  - 참여 창 어댑터(`electronRepository.ts`)가 지난 로드에서 푼 타일셋 객체와 **그 순간의 내용 요약**을 기억한다. 다음 로드에서 본문 sha 가 같고
-    요약이 그대로인 칸은 파싱하지 않고 그 객체를 쓴다. 편집기가 제자리에서 고친 칸은 요약이 달라져 새로 푼다
-    (`test/persistence/electronRepository.test.ts` folded host loads).
-  - `refreshFromHost` 는 방금 받은 스냅숏을 기준본으로 그대로 쓴다(`baselineFrom(…, { owned: true })`) — 전에는 1.5s 복제.
-- **첫 참여 전송량.** `/__oprn/shared-tile-references` 의 82MB 가 전부 공용 카탈로그(`shared-content`)에 같은 글로 있었다.
-  이제 편집기 응답은 카탈로그에 있는 타일셋·그림·참고문서·구조 킷을 `{"$library":<id>}` / 항목의 `library` 로만 보내고, 편집기는
-  설치한 카탈로그 객체로 채운다(`sharedTileReferences.ts` `resolveLibraryRefs`). 가리키는 라이브러리가 아직 없으면 편집기가 뜬 뒤 받는
-  나머지 범위를 기다린다(`whenSharedLibrariesInstalled`). 작업자 경로(`piAgentRuntime`)는 예전처럼 전체 글을 읽는다. 형식이 바뀌어 ETag 에
-  형식 판(`w2`)을 넣었다 — 옛 형식을 캐시한 기기가 304 로 옛 글을 쓰지 않는다. 시험: `test/sharedTileReferenceLibraryRefs.test.ts`.
-- **부팅 CPU.**
-  - 공용 카탈로그 설치(`reviewedPlaceCatalog.installSharedReviewedPlaces`·`installSharedSpatialReferences`)가 받은 타일셋·그림 약 100MB 를
-    통째로 복제했다. 읽기 전용 투영이라 복제하지 않는다 — 프로젝트로 옮기는 쪽이 복제한다.
-  - 기본 자산 바이트 해시(HTTP 참여 창은 JS SHA)를 호스트가 판본마다 한 번 세어 응답에 싣는다(`assetBytesSha256`).
-  - 부팅 뒤 참고문서 보강(`applySharedReferenceRefresh`)은 바뀔 것이 없으면 문서를 복제하지 않는다(dry run).
-  - 기준본 한가할 때 요약은 current 의 요약 기억을 먼저 넘겨 받는다 — 같은 문서를 처음부터 다시 해시했다(4.4s).
-
-남은 것:
-
-- 첫 참여의 공용 카탈로그 87MB(defaults 55.6MB·rest 31.3MB) 중 약 65MB 는 기본 자산 그림 dataUrl 이다. 그림을 주소로 빼면 더 줄지만
-  프로젝트에 복사되는 공용 자산의 계약(`ensureSharedContent`)을 바꾸는 일이라 따로 한다.
-- 부팅 CPU 에서 가장 큰 것은 타일셋 368칸의 첫 내용 요약(약 4s, 통행 칸 28.8만 개)이다. 잎 배열을 글 한 번으로 세는 시도는 첫 요약을
-  5.9 → 4.1s 로 줄였지만 두 번째 요약이 0.5 → 1.0s 로 늘어 편집 중 저장이 느려져 되돌렸다.
-- 참여 창은 `crypto.subtle` 이 없는 HTTP 출처라 남은 SHA 도 JS 로 계산한다.
-**팀 관리 → 접속 설정 → 접속 코드 사용**을 켜면 로그인을 요구한다. **팀 관리**에서 편집자·읽기 전용 초대 링크를 만들거나 접근 권한을 취소할 수 있다.
-초대 비밀은 URL fragment로 전달하고 로그인 화면에서 주소에서 제거한다.
-팀원 목록·권한 선택·팀 이름 변경·백업·초대 복사를 한 관리 화면에서 제공한다.
-같은 LAN에서 접속하며 앱 종료/파일 메뉴의 팀 호스트 중지로 종료한다.
-인터넷 자동 중계/NAT 우회는 구현하지 않는다. 원격팀은 외부 호스트를 쓴다.
-
-서버 운영자가 쓰는 실행 경로:
+서버 운영자가 쓰는 SQLite 호스트 실행 경로:
 
 ```bash
 npm run build:packaged
@@ -287,11 +168,11 @@ UTF-8 JSON 요청이 1MiB를 초과하고 `CompressionStream`이 있으면 gzip�
    `refreshFromHost` 로 편집기 프로젝트를 통째로 바꿨다(자산 `dataUrl` → `ref`). 그 사이 시작된 조수 실행의 적용 기준(`captureApplyAuthority`)이
    달라져 시공 적용이 매번 `stale-base` 로 거부됐다 — 시공 7번 모두 실패, 맵 0개. 이제 로드 정규화가 파일 저장이 있는 저장소
    (`supportsAssetRefs`)면 인라인 업로드 자산을 먼저 `assets.put` 으로 옮기고 문서에는 `ref` 만 둔다
-   (`src/project/persistence/inlineMediaRefs.ts`, 회귀 `test/inlineMediaRefs.test.ts`). 호스트가 다시 쓸 것이 없어 첫 저장이 곧 최종 행이고,
+   (`src/project/persistence/inlineMediaRefs.ts`). 호스트가 다시 쓸 것이 없어 첫 저장이 곧 최종 행이고,
    첫 저장 본문도 85MB 줄었다. 호스트 쪽 저장 뒤 분리는 옛 클라이언트용 안전망으로 남긴다.
 
 세 수정 뒤 `scripts/qa/team-village-live.mjs`(빈 새 SQLite 호스트 + Firefox + 팀 「마을을 만들어줘」): 첫 저장 revision 1 뒤 다시 받기 없음,
-시공 적용마다 `saveMapPatch` 가 revision 을 올렸다. `SUMMARY.json` 의 `hostTrace` 가 저장·다시 받기·호스트 리비전 순서를 남긴다.
+시공 적용마다 `saveMapPatch` 가 revision 을 올렸다.
 
 새 프로젝트의 `oprn:start.createProject`도 전체 `seed` 안에 공용 자산·AI 문서를 담으므로
 `project.save`와 같은 상한을 적용한다(2026-09-24). 음식 자료 추가 뒤 실제 신규 생성에서
@@ -316,12 +197,6 @@ UTF-8 JSON 요청이 1MiB를 초과하고 `CompressionStream`이 있으면 gzip�
 회원 쿠키를 메모리로 얻은 뒤 Chromium을 닫는다. 같은 origin의 공식 HTTP dispatcher를
 Node에서 호출하며 토큰/쿠키를 로그나 파일에 기록하지 않는다. 협상된 gzip/채널별 한도와
 `expectedSha` CAS를 유지하고 실패한 저장을 자동 재시도하지 않는다. DB 직접 쓰기는 없다.
-`read-pixel-art-world-host.mjs`도 같은 클라이언트로 대용량 정본을 읽고 PAW 자산의
-ref SHA와 실제 바이트를 대조한 뒤 private portable/읽기 영수증을 만든다.
-`install-pixel-art-world-shared-host.mjs`는 설치 전 backup, 저장 후 실제 재로드,
-맵/spatial 해시 보존과 모든 대상 자산 바이트 비교를 완료해야 영수증을 작성한다.
-PAW의 기존 Chromium 설치는 `Target crashed` 후 저장되지 않았고 이 경로로 revision59에
-저장·재로드했다. 렌더러 충돌 원인은 확정하지 않았으며 편집기 UI의 메모리 문제 해결을 뜻하지 않는다.
 
 ## 백업과 이전
 
@@ -341,15 +216,6 @@ HTTP dispatch는 요청별 내부 context로 `.oprn-projects` 복구 루트를 �
 내보내기를 사용한다. 팀원이 2명 이상이면 보류 중인 에셋 참조 보호를 위해 서비스의 prune을
 막는다. 오프라인 공동 편집 후 병합, 실시간 동일 맵 공동 칠하기, S3는 이번 범위가 아니다.
 
-## 검증 근거
-
-- `test/team/projectService.test.ts`: stale full save, 다른 맵/루트 병합, lease, revoke,
-  viewer, DB 레코드 충돌, DB+에셋 백업.
-- `test/team/httpHost.test.ts`: 로그인/쿠키, 인증 전 리소스 차단, 회원 취소, origin 검사,
-  공유 호스트의 AI 경로 비공개.
-- `test/localStore/conflict.test.ts`: 변경 맵 힌트로 실제 변경을 숨길 수 없는 계약으로 갱신.
-- 테스트 실행은 AGENTS.md의 명시 요청 규칙을 따른다. 작성과 실행을 구분해서 보고한다.
-
 ## 호스트 페이지 CSP (2026-09-22)
 
 팀 호스트가 주는 HTML 은 응답마다 nonce 를 붙인 `script-src` 를 가진다. 로그인 실패(401)도
@@ -359,55 +225,13 @@ HTTP dispatch는 요청별 내부 context로 `.oprn-projects` 복구 루트를 �
 다. 에셋 응답에는 `sandbox` CSP 를 붙인다.
 루프백이든 `0.0.0.0` 이든 접속 코드는 기동 때 켜지 않는다. 팀 관리에서 켠 값만 유지된다.
 
-## 적대적 리뷰 수정 (2026-09-18)
+### 웹 새 프로젝트 생성 및 공용 기본 자료 보장 (2026-09-18~24)
 
-- 로그인 쿠키는 정규화된 프로젝트 폴더의 해시를 이름에 포함한다. 같은 호스트의 여러
-  포트에서 서로 다른 프로젝트에 접속해도 로그인/로그아웃이 다른 프로젝트를 끊지 않는다.
-- 편집기 부팅 전에 팀 권한을 조회한다. viewer와 권한 미확인 상태는 공통 store의
-  update/updateMap/replace/replaceProject/clearAll 및 저장·정규화 쓰기를 차단한다.
-  DB 저작 입력은 비활성화하지만 탐색·검색은 유지한다. 서버 권한 검사도 그대로 유지한다.
-- 맵 선택 상태와 실제 보유 lease를 분리한다. 전환 시 이전 lease를 갱신하고 저장 성공 후에만
-  해제한다. 저장 실패/충돌/disabled 결과에는 전환을 완료하지 않고 20초마다 전체 절차를
-  재시도한다. 연속 선택은 직렬화해 이전 응답이 최신 선택을 덮어쓰지 못하게 한다.
-- 회귀 계약: `test/team/httpHost.test.ts`, `test/team/readOnlyStore.test.ts`,
-  `test/team/lockRecovery.test.ts`. 테스트 실행은 명시 요청 규칙을 따른다.
-
-## 웹 새 프로젝트 생성 (2026-09-18)
-
-- 파일 → 새 프로젝트에서 이름과 장르를 고르면 HTTP `startCreateProject`가 새 UUID 폴더에
-  SQLite 문서를 저장하고, 행의 제목으로 성공을 확인한다. 시드 전체를 다시 파싱해 제목을 덮어쓰지
-  않는다. 서버가 경로를 정하며 클라이언트의 디스크 경로는 받지 않는다. 실패한 생성 폴더는 정리한다.
-  생성 권한은 팀 owner에게 있다.
-- 브리지는 `?hostProject=<uuid>` 주소를 기록하고 편집기는 새로고침한다. 프로젝트별 RPC 헤더와
-  에셋 URL로 기존 탭의 저장 대상을 보존한다. 주소를 북마크하면 서버 재시작 후에도 다시 연다.
-  로그인 후에도 해당 프로젝트 주소를 유지한다. 기본 프로젝트는 쿼리 없는 `/`이다.
-- 새 프로젝트는 기본 프로젝트의 팀 디렉터리를 빌려 쓰므로 기존 초대·취소·viewer 권한이
-  동일하게 적용된다. 추가 프로젝트 세션 종료는 공유 팀 연결을 닫지 않는다.
-- 기존 문서에 미저장 변경이 있으면 먼저 저장하고, 저장 실패 시 생성을 중단한다. 정적
-  `npm run preview`에는 저장 서버가 없어 생성할 수 없다.
-- 호스트 전체 이전 시 기본 폴더의 `.oprn-projects/`도 함께 옮겨야 한다. 기존 `store.backup()`은
-  선택한 프로젝트만 백업하며 추가 프로젝트 전체를 재귀 백업하지 않는다. 팀 정보는 기본 DB에 있다.
-- 회귀 계약: `test/team/webProjectCreation.test.ts` (독립 저장, 원본 보존, 재시작 후 로드,
-  로그인 리다이렉트, 잘못된 경로/시드, viewer 제한). 실행 여부는 완료 보고에서 구분한다.
-
-### 새 프로젝트의 공용 기본 자료 보장 (2026-09-24)
-
-부팅은 공용 catalog 로드를 기다렸지만, 동기 `createProjectWithMaps`는 설치된 snapshot을
-사용하지 않았고 새 폴더 생성은 정규화를 거치지 않은 seed를 바로 저장했다. 실측에서 같은
-9개 라이브러리를 로드한 상태로 기본 타일셋 25개만 생성됐으며, 수동 projection 후 49개가 됐다.
-경고가 없었으므로 이 누락을 timeout이나 HMR 문제로 분류하지 않는다.
-
-- `createProjectWithMaps`는 이미 설치된 `projectDefaults` 자료를 `ensureSharedContent`로 적용한다.
-  동기 factory는 네트워크를 하지 않으므로 headless 호출자는 먼저 `installSharedContent`를 해야 한다.
-- `createProjectFolderWithSeed`는 저장 직전에 공용 catalog를 다시 로드하고 seed에 적용한다.
-  HTTP(S) 호스트에서는 네트워크·HTTP(404 포함)·JSON/catalog 오류 시 생성 RPC를 호출하지 않는다.
-  기존 새 프로젝트 오류 toast가 이유를 표시하며 기존 폴더는 그대로다.
-- 59MB를 넘는 공용 catalog를 고려해 읽기 제한은 60초다. 기존 프로젝트 부팅의 선택적 로딩은
-  경고 후 진행하지만, 새 프로젝트는 실패한 로딩이나 오래된 snapshot으로 생성하지 않는다.
-- 배포 Electron의 `app://`도 `/__oprn/shared-content` 를 내부 응답으로 준다(`electron/main/protocols.ts`, 2026-09-26 이후). 옵션 로딩은 그대로다.
-  이 변경으로 데스크톱 공용 catalog 배포가 구현됐다고 간주하지 않는다.
-- 예약 `shared_` ID의 자료와 그림을 함께 적용한다. 사용자 독립 ID, 맵, 시작 장르와 설계 brief는
-  유지한다. SQLite 생성/재로드는 기존 호스트 경로가 담당한다.
+- 파일 → 새 프로젝트에서 이름과 장르를 고르면 HTTP `startCreateProject`가 새 UUID 폴더에 SQLite 문서를 저장하고 `?hostProject=<uuid>`로 이동한다. 기본 프로젝트는 쿼리 없는 `/`이며, 추가 프로젝트는 기본 폴더의 `.oprn-projects/` 아래에 놓인다.
+- `createProjectWithMaps`는 이미 설치된 `projectDefaults` 자료를 `ensureSharedContent`로 적용한다. 동기 factory는 네트워크를 하지 않으므로 headless 호출자는 먼저 `installSharedContent`를 해야 한다.
+- `createProjectFolderWithSeed`는 저장 직전에 공용 catalog를 다시 로드하고 seed에 적용한다(읽기 제한 60초, HTTP 오류 시 생성 중단).
+- 배포 Electron의 `app://`도 `/__oprn/shared-content` 를 내부 응답으로 준다(`electron/main/protocols.ts`, 2026-09-26 이후).
+- 예약 `shared_` ID의 자료와 그림을 함께 적용한다. SQLite 생성/재로드는 기존 호스트 경로가 담당한다.
 
 ## 운영 systemd가 Vite preview에 고정된 경우 (2026-09-18)
 
@@ -428,21 +252,6 @@ node scripts/install-project-host-service.mjs --project-dir /home/main/.local/sh
 `start-preview.mjs`로 교체하고 서비스를 재시작한다. 기존 unit과 프로젝트는 덮어쓰지 않는다.
 기존 drop-in은 타임스탬프 사본으로 남긴다. 로그인 코드는 작업실의 `.oprn-host-access`에서
 확인하며 채팅·Git·증거 파일에 복사하지 않는다. 첫 로그인에는 쿼리 없는 운영 주소를 사용한다.
-
-## 맵 편집 권한 가져오기 (2026-09-18)
-
-`team.lock({takeover:true})`는 owner 또는 기존 lease와 같은 member만 허용한다. viewer는
-항상 거절하며 다른 editor에게는 `canTakeover:false`를 돌려 버튼을 비활성화한다. 기존
-소유 세션은 다음 20초 갱신에서 잠김으로 전환되고, 그 전이라도 서버는 해당 맵 변경 저장을
-거절한다. 명시적 클릭의 첫 요청에만 takeover를 보내므로 탭끼리 자동으로 권한을 빼앗지 않는다.
-기존 안내만 있고 일반 checkout만 호출하던 버튼을 실제 takeover 요청으로 연결했다.
-
-2026-09-26 혼자 쓰는 팀 회수: 팀 구성원이 1명이고 요청자가 lease와 같은 member이면 takeover 없이도
-새 세션에 lease를 준다. 이전 탭이 pagehide 없이 죽으면(크래시·강제 종료·절전) 최대 90초 동안
-「호스트님이 편집 중입니다」로 칠하기가 막혔다(온보딩 저니 04, 토스트 4개 누적). 이렇게 밀려난 세션은
-그 자원을 자동 회수하지 않고 기존처럼 `locked`+`canTakeover`를 받는다(살아 있는 두 탭의 핑퐁 방지).
-구성원이 2명 이상이면 계약은 그대로다. 렌더러의 칠하기 거부 안내는 키 토스트 하나로 교체되어 쌓이지 않는다
-(`toastMapEditLockNotice`).
 
 ## 운영 AI와 로그인 유지 (2026-09-18)
 

@@ -1,5 +1,3 @@
-> 저장소 전환 안내(2026-09-21): 아래 옛 원격 DB·설정·명령은 과거 기록이다. 현재 저장·이관 지침은 [프로젝트 저장 전환](storage-retirement.md)과 AGENTS를 따른다.
-
 # 직업 승급 트리와 스킬 트리 (2026-09-05)
 
 ## 소유권과 데이터
@@ -51,7 +49,7 @@
 포인터 히트 테스트를 끄고 기존 180×98 노드, 선택, 포커스, 이동, 확대 계약을 유지한다.
 새 프리셋 UI·스키마·콘텐츠·원격 저장은 이 단계에 포함하지 않는다.
 
-회귀: `test/growthTreeArt.test.ts`(역할·효과·파라미터·커스텀/누락 레코드),
+회귀:
 `test/growthTreeArtSurfaces.test.ts`(실제 편집기 DOM·이미지 실패·플레이어 아이콘·인라인 해석).
 Phase 1 증거 위치: `output/evidence/growth-presets/p1`.
 
@@ -162,7 +160,7 @@ HP/MP는 하향 제한만 하며 회복하지 않는다. 기존 레벨업 회복
 - Native prerequisite Add and tree switching exclude self/dependent nodes using the same
   qualified graph as authoring validation. A cyclic first candidate cannot block access to
   valid other-tree selectors. Promotion gates (no dependent node) keep all candidates.
-- Regression seams: `test/growthIntegratedFixes.test.ts` and the R4 native-control cases in
+- Regression seams: and the R4 native-control cases in
   `test/growthIntegratedStudio.test.ts`. Preset files and `studio.ts` are not changed by this fix.
 
 ### 통합 API
@@ -220,7 +218,7 @@ HP/MP는 하향 제한만 하며 회복하지 않는다. 기존 레벨업 회복
   bounded deadline을 사용한다(일반 15초, cold Vite boot 120초).
   `.omo/evidence/growth-integrated/browser-presets/report.json`과 screenshots가 근거다.
   `applied-bundle.json`은 실제 UI 추가 결과이며 주인공을 자동 지정하지 않은 별도 QA 입력이다.
-  LegacyDb 별도 QA 프로젝트 저장/재로드와 출하 플레이어 최종 증거는 lead 소유다.
+  별도 QA 프로젝트 저장/재로드와 출하 플레이어 최종 증거는 lead 소유다.
   이미지 도구가 unsupported이므로 이 증거는 주관적 시각 승인으로 주장하지 않는다.
 
 ## 검증
@@ -228,21 +226,21 @@ HP/MP는 하향 제한만 하며 회복하지 않는다. 기존 레벨업 회복
 - `growth-connected-studio.mjs`는 전용 포트뿐 아니라 `VITE_CACHE_DIR`도 자신의
   증거 디렉터리 아래로 격리하고 `E2E_FREEZE_DEV_SERVER=1`로 실행한다. 공유
   `node_modules/.vite` 재최적화 때문에 다른 워크트리의 QA 기동이 멈추는 것을 피한다.
-- `test/databaseClassPromotionRequirements.test.ts`: 기존 직업 폼의 레거시 입력이
+-: 기존 직업 폼의 레거시 입력이
   현재 성장 조건을 보존하며, 변수 선택 전 임계값 입력과 변수 삭제/재선택도
   화면의 임계값을 함께 저장한다. 직렬화·실제 승급 판정 및 브라우저 QA로 검증한다.
-- `test/growthConnectedPresets.test.ts`: 연결/반복 적용의 모든 참조, 0 예산/기존 기록 보존,
+-: 연결/반복 적용의 모든 참조, 0 예산/기존 기록 보존,
   wire roundtrip, 실제 runtime 투자/승급으로 세 역할의 두 가지 경로 도달 가능성.
 - `test/growthConnectedStudio.test.ts`: 기본 노드, 꽉 찬 목적지에서도 분리 preview,
   단일 undo/탭 이동, qualified portal 및 실제 좌표 범위 보존.
 - 기존 `growthPresets`, `growthPresetStudio`, `growthTreeArtSurfaces`는 여섯 독립 preset 또는
   `.growth-body` 범위로 명시해 기존 동작 검증을 그대로 유지한다.
-- `test/growthIntegrated.test.ts`, `test/growthIntegratedBoundaries.test.ts`: 다이아몬드 실제 경로,
+-: 다이아몬드 실제 경로,
   고급 시작/옛 저장, 모든 새 gate 경계, 비활성 등급/실제 지불액, 순환/참조/형태 거부,
   전투 연속 승급 write-back, 메뉴 능력치, 원격 DB와 무관한 실제 세이브 슬롯 왕복.
 - `test/growthIntegratedStudio.test.ts`: native 입력→저작/undo, 실제 승급/전직 시뮬레이션,
   외부 참조 삭제 차단과 자기 참조 복제. 전체 gates/build와 실제 브라우저 표면 검증은 lead 소유다.
-- `test/growthTrees.test.ts`: 기존 v4 무변경 로드, 프로젝트/세이브 왕복, 잘못된 참조,
+-: 기존 v4 무변경 로드, 프로젝트/세이브 왕복, 잘못된 참조,
   순환, 등급/레벨/포인트/선행 조건, 다른 직업 비활성화, 실제 전투 스탯과 스킬, 독립 습득 보존.
 - `node scripts/qa/growth-tree-studio.mjs`: 실제 편집기 CRUD·연결·순환 거부·드래그·
   키보드 이동·미리보기·닫기 보호·탭 왕복·1600/1280/1024 화면 계측. `GROWTH_QA_BASE`로 전용 서버 지정.
@@ -252,6 +250,6 @@ HP/MP는 하향 제한만 하며 회복하지 않는다. 기존 레벨업 회복
   `ERR_NETWORK_CHANGED`로 실패할 수 있다(`openwiki/testing.md`의 기존 기록 참조).
   `GROWTH_QA_BROWSER=chromium`으로 변경 가능하며 DB 전체 계측은 `PROBE_BROWSER=firefox`를 지원한다.
 - 위 두 브라우저의 데이터는 기존 하네스를 확장한 최소 계약 fixture이며 제품 데모가 아니다.
-  사용자의 LegacyDb 프로젝트를 변경하지 않는다. 실제 게임 콘텐츠를 저작할 때는 기존 DB 저장 규칙을 따른다.
+  사용자 프로젝트를 변경하지 않는다. 실제 게임 콘텐츠를 저작할 때는 기존 DB 저장 규칙을 따른다.
 
 병합 검증 (2026-09-05): `growthTrees.test.ts`의 저장 슬롯 왕복은 성장 투자와 `horror` 추격·은신 상태를 한 세션에 넣어 실제 저장·파싱·복원 모두에서 두 확장을 보존하는지 확인한다.

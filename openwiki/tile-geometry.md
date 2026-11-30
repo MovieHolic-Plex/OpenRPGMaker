@@ -1,5 +1,3 @@
-> 저장소 전환 안내(2026-09-21): 아래 옛 원격 DB·설정·명령은 과거 기록이다. 현재 저장·이관 지침은 [프로젝트 저장 전환](storage-retirement.md)과 AGENTS를 따른다.
-
 # 맵별 타일 크기 (16×16 / 32×32 / 48×48)
 
 ## 좌표 계약
@@ -40,10 +38,7 @@
   맵의 캐릭터 마커와 몸 미리보기는 현재 맵 크기 및 같은 발밑·배율을 사용한다.
   충돌 몸 크기는 그림 배율과 별개로 유지한다.
 
-재현: `node scripts/qa/character-auto-scale.mjs` (전용 player.html),
-`TILE_EDITOR_URL=http://127.0.0.1:<port> node scripts/qa/character-auto-scale-editor.mjs`.
-근거는 `verify-shots/character-auto-scale/SUMMARY.md` 및 `editor-checks.json`.
-최소 엔진 계약 fixture만 사용하며 게임 콘텐츠를 저작하지 않는다.
+재현: `scripts/qa/character-auto-scale.mjs` · `character-auto-scale-editor.mjs` (근거 `verify-shots/character-auto-scale/`).
 
 ## 타일 크기가 섞인 프로젝트 (2026-09-24)
 
@@ -67,10 +62,6 @@
 한계: 점프 높이(px)·액션 전투 궤적·지면 표시 반지름 같은 세계 px 상수는 아직 세계 배율을 곱하지 않는다.
 native fit 배경은 세계 px 기준이라 기준보다 큰 칸의 맵에서 상대적으로 작게 보인다.
 
-재현: `MIXED_QA_LABEL=after node scripts/qa/mixed-tile-size-transition.mjs` (16px 공용 마을 → 문 → 32px Slates 초원,
-전용 player.html, 녹화 `verify-shots/mixed-tile-size/<label>/run.webm`, 수치 `checks.json`). 기준선은 같은 스크립트를 변경 전
-체크아웃에서 돌린다. `node scripts/qa/character-auto-scale.mjs` 는 16/32/48 각 1장(시작 32)이라 기준 32 로 0.5/1/1.5 를 본다.
-
 ## 원본 아틀라스와 표시 크기의 구분
 
 `TilesetDef.tileSize`, `tilesPerRow`, `count`가 원본 이미지 슬라이싱을 정한다.
@@ -80,9 +71,7 @@ native fit 배경은 세계 px 기준이라 기준보다 큰 칸의 맵에서 �
 칸마다 로드를 예약하거나 전역 로드 완료 이벤트를 발행하지 않는다.
 
 번들 기하는 `src/assets/bundledChipsetGeometry.ts`의 `bundledChipsetTileSize`/`bundledChipsetTilesPerRow`에서 읽는다.
-Castle/참고 이미지의 기하와 Slates 기하를 같은 경로로 유지한다. 액션 스킬의 지면 표시도 맵 크기로 좌표를 계산한다.
-Slates는 32px·56열·1232칸이다. 기존 RPG2K 쿼터 오토타일은 그 포맷에서만 동작하며,
-Slates에 기존 물/길 타일 번호나 애니메이션을 적용하지 않는다.
+액션 스킬의 지면 표시도 맵 크기로 좌표를 계산한다. 기존 RPG2K 쿼터 오토타일은 그 포맷에서만 동작한다.
 
 팔레트와 공간 미리보기의 **표시 칸**은 고정 크기여도 된다. 하지만 `drawImage`의 원본
 사각형은 반드시 `tileset.tileSize`를 쓴다 (`harnessSuggestion/kitRender.ts` 포함).
@@ -99,46 +88,4 @@ Slates에 기존 물/길 타일 번호나 애니메이션을 적용하지 않는
 클릭할 수 없다. `src/styles/resources/chipset-import.css`가 해당 창만 대상으로 고정 배치,
 겹침 순서, 크기와 버튼 스타일을 소유한다. DB를 먼저 열거나 강제 클릭하는 QA로 우회하지 않는다.
 
-재현: 보정된 워크트리에서 독립 `VITE_CACHE_DIR`로 `npm run dev:worktree`를 실행한 뒤
-`TILE_EDITOR_URL=http://127.0.0.1:<port> node scripts/qa/tile-size-support.mjs`.
-실제 PNG 가져오기·맵 적용·원본 프레임·포인터 칠하기·undo/redo·직렬화 왕복과
-전용 `player.html`의 이동·충돌·32→48→16→32 이벤트 전이를 assertion으로 검사한다.
-최신 결과와 한계는 `verify-shots/tile-size-support/SUMMARY.md`, 원시 관측은 `checks.json`.
-이 하네스는 엔진 계약용 최소 fixture이며 게임 콘텐츠 저작이나 원격 저장 증거가 아니다.
-
-## 브라우저 근거
-
-`verify-shots/tile-geometry/SUMMARY.md`에 편집기 포인터와 전용 `player.html` 경로의
-이동/충돌/32→16→32 전이 실측을 기록했다. `scripts/qa/tile-geometry-capture.mjs`와
-`tile-geometry-runtime-capture.mjs`는 최소 기하 픽스처용 캡처 스크립트다. 맵 전이는
-실제 action 이벤트로 실행한다 (`__oprnDebug.teleport`는 스프라이트 재배치를 하지 않음).
-전체 테스트/전체 타입 검사는 세션 규칙에 따라 실행하지 않았다.
-
-Slates 원본·변경·라이선스는 `public/assets/ATTRIBUTION.md`. 데모는 별도 LegacyDb
-프로젝트 `rpg-zzu-slates32-38e6`에 저장하며, 원격 재로드 영수증은
-`verify-shots/slates32/persistence.json`에 둔다. 현재 웹 저장소는 메모리 어댑터이므로
-브라우저 저장 버튼을 LegacyDb 저장 근거로 삼지 않는다.
-
-## Slates 참고 맵 3종
-
-`rpg-zzu-slates32-38e6`에는 기존 `slates_grove`와 별도로 `slates_harbor`,
-`slates_town`, `slates_castle`을 저장했다. 각 맵은 17×15칸, 32px이며 원본 작가의
-항구/도시/성 예시 배치를 참고했다. `slates_reference_32`는 원본 v2 1232칸과
-v1/v2 조각을 합친 조합 타일을 가진 업로드 칩셋이다. 반 칸 장식은 16px 원본 조각을
-32px 칸 안에 합성하며, 맵 자체의 격자·이동·충돌은 32px이다. 참조 PNG를 배경이나
-타일로 잘라 넣지 않는다. 하위 바닥과 상위 장식은 별도 타일 배열로 저장한다.
-
-- 원본 사각형/합성 순서: `public/assets/slates/slates-reference-recipes.json`.
-- 조합 타일별 출처: `slates-reference-tile-provenance.json`.
-- 재생성: `node scripts/content/build-slates-reference.mjs <source-project.json>`.
-  이 명령은 로컬 프로젝트 JSON과 조합 아틀라스만 만든다.
-- 원격 저장: `scripts/content/save-slates-reference.mjs`가 읽기 시점의 root SHA를
-  조건으로 PATCH하고 맵/타일셋 미러를 저장한 뒤 전체 문서와 미러를 재로드 비교한다.
-  `output/slates-reference/source-row.json`은 자격 증명 없는 작업 시작 스냅샷이다.
-  다른 세션이 수정한 SHA이면 덮어쓰지 않고 중단한다.
-- 근거: `verify-shots/slates-reference/SUMMARY.md`, `persistence.json`.
-  로컬 데스크톱 프로젝트 사본은 `output/slates32-project`에 import한다.
-- 세 맵은 독립적인 장면이다. NPC, 퀘스트, 맵 간 전이는 저작하지 않았다.
-
-원본 의미·연결 규칙과 학습 범위는 [slates-study.md](slates-study.md)에 기록했다.
-사람용 이미지 도감은 `reports/slates-study/index.html`, 추가 연구실은 `slates_study`다.
+재현: `TILE_EDITOR_URL=http://127.0.0.1:<port> node scripts/qa/tile-size-support.mjs` (`verify-shots/tile-size-support/SUMMARY.md`), `scripts/qa/tile-geometry-capture.mjs` · `tile-geometry-runtime-capture.mjs` (`verify-shots/tile-geometry/SUMMARY.md`, 맵 전이는 실제 action 이벤트 사용).

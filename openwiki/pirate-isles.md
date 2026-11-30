@@ -109,7 +109,7 @@
 | `pi-note` | 쪽지·보물 지도 조각(바닥) | 1×1 · decal | 1240 | 없음(밟고 지나감) | debris |
 | `pi-logbook-stand` | 항해 일지(통 위에 펼친 책) | 1×2 · tall | 1241~1242 | (0,1) | low_furniture |
 
-- 목록·그림: `tiledata/pirate-isles/objects/spec.json`(이름·크기·막힌 칸·찾는 낱말·놓는 규칙) · `pieces/pi-*.png`. **그림은 한 화소도 바꾸지 않는다** — 한 화소라도 바뀌면 면제가 풀려 굽기가 그 조각을 뺀다(검사 `test/pirateIslesStoryObjects.test.ts` 가 시트 칸과 원본을 대조한다).
+- 목록·그림: `tiledata/pirate-isles/objects/spec.json`(이름·크기·막힌 칸·찾는 낱말·놓는 규칙) · `pieces/pi-*.png`. **그림은 한 화소도 바꾸지 않는다** — 한 화소라도 바뀌면 면제가 풀려 굽기가 그 조각을 뺀다(검사 `test/projectDefaultsSuite8.test.ts` 가 시트 칸과 원본을 대조한다).
 - 등록: `pi_story.py`(`pi_all.py` MODS 끝)가 그 PNG 를 조각 등록부에 **그대로** 싣는다(코드 그림이 아니다). 굽기는 같은 `pi_bake.py` — 자리 키 핀 덧붙이기 전용. 조각이 놓는 규칙을 직접 준다(`piece(..., rule=)`), 놓는 법은 태그(`decal`·`tall`).
 - 출구 검사는 관문 자신의 규칙이다: `pi_core.status_of` 는 영수증 없는 그림을 `object_gate.refusal(context='bundle')`(= `fable_roofs.waived`)에 묻는다 — 굽기에 둘째 규칙을 더하지 않았다. 보고 `bake-report.json` 의 `owner_waiver`.
 - 조수가 찾는 길: 키트 태그(`spec.json` 의 `words` — 쪽지·보물 지도·항해 일지·항해일지·기록부…). v2 코드에 낱말 목록은 없다. 이 두 키트의 이름은 한국어다(다른 조각의 이름은 관문 판정자용 영어). `list_tileset_objects` 는 이 칩셋의 키트를 하나도 돌려주지 않는다(전부터 — «팩 물체» 만 본다). v2 `draw_object` 는 낱말로 짚는다.

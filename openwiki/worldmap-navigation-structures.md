@@ -1,6 +1,6 @@
 # 세계 지도 이동 구조 6종 (2026-10-05)
 
-[게임 조사](worldmap-game-research.md)의 여섯 이동 방식을 실제 맵·이벤트·플레이어 지도창으로 구현했다.
+여섯 가지 세계 지도 이동 방식을 실제 맵·이벤트·플레이어 지도창으로 구현했다.
 세계관 `theme`은 지형/그림의 선택이고 `structure`는 이동 방식의 선택이다.
 현재 저작 레시피는 새 공용 `atlas_cartography` 32px 지형과 사람이 승인한 기존 거점 아이콘을 사용한다. 옛 숲/던전/월드 지형 시트는 이 저작기에서 쓰지 않는다.
 
@@ -99,7 +99,7 @@ bun scripts/content/prepare-worldmap-structure-references.mts verify-shots/world
 
 create는 기존 project.sqlite가 있으면 덮지 않는다. images와 자료 재생성은 정본을 다시 읽는다.
 `--publish`는 `/home/main/.local/share/oprn/shared-content.sqlite`의 로컬 publication API만 사용한다.
-원격 LegacyDb/Supabase에 쓰지 않는다. 현재 revision/재로드 근거는
+현재 revision/재로드 근거는
 `verify-shots/worldmap-structures-v3/shared-library.json`. 정본 PNG 바이트도 이 pack의 previews에 함께 저장한다.
 
 ## 정본과 화면 근거
