@@ -1017,6 +1017,20 @@ const EXPRESSION_BASES: ReadonlyMap<string, string> = new Map([
   ["shared-mon-m5-4-expressions", "generated-faceset-missing-party-monster1-15"],
   ["shared-mon-m5-5-expressions", "generated-faceset-missing-party-monster2-00"],
   ["shared-mon-m6-0-expressions", "generated-faceset-missing-party-monster2-02"],
+  ["shared-mon-m3-7-expressions", "generated-faceset-missing-party-monster1-03"],
+  ["shared-mon-m4-0-expressions", "generated-faceset-missing-party-monster1-04"],
+  ["shared-mon-m4-5-expressions", "generated-faceset-missing-party-monster1-09"],
+  ["shared-mon-m4-7-expressions", "generated-faceset-missing-party-monster1-11"],
+  ["shared-mon-m5-3-expressions", "generated-faceset-missing-party-monster1-14"],
+  ["shared-mon-m5-6-expressions", "generated-faceset-missing-people-13"],
+  ["shared-mon-m5-7-expressions", "generated-faceset-missing-party-monster2-01"],
+  ["shared-mon-m6-1-expressions", "generated-faceset-missing-party-monster2-03"],
+  ["shared-mon-m6-2-expressions", "generated-faceset-missing-party-monster2-04"],
+  ["shared-mon-m6-3-expressions", "generated-faceset-missing-party-monster2-05"],
+  ["shared-mon-m6-4-expressions", "generated-faceset-missing-party-monster2-06"],
+  ["shared-mon-m6-5-expressions", "generated-faceset-missing-party-monster2-07"],
+  ["shared-mon-m6-6-expressions", "generated-faceset-missing-party-monster2-08"],
+  ["shared-mon-m6-7-expressions", "generated-faceset-missing-party-monster2-09"],
 ]);
 export function faceLookKey(resourceId: string): string {
   if (FACE_LOOKS[resourceId]) return resourceId;

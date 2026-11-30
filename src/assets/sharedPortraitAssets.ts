@@ -598,6 +598,20 @@ export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
   { stem: "mon-m5-4", name: "마도서 괴물", faceId: "generated-faceset-missing-party-monster1-15" },
   { stem: "mon-m5-5", name: "허수아비 괴물", faceId: "generated-faceset-missing-party-monster2-00" },
   { stem: "mon-m6-0", name: "예티", faceId: "generated-faceset-missing-party-monster2-02" },
+  { stem: "mon-m3-7", name: "보라 투구 마족", faceId: "generated-faceset-missing-party-monster1-03" },
+  { stem: "mon-m4-0", name: "트렌트", faceId: "generated-faceset-missing-party-monster1-04" },
+  { stem: "mon-m4-5", name: "이끼 골렘", faceId: "generated-faceset-missing-party-monster1-09" },
+  { stem: "mon-m4-7", name: "만드라고라", faceId: "generated-faceset-missing-party-monster1-11" },
+  { stem: "mon-m5-3", name: "저주 인형", faceId: "generated-faceset-missing-party-monster1-14" },
+  { stem: "mon-m5-6", name: "태엽 병정", faceId: "generated-faceset-missing-people-13" },
+  { stem: "mon-m5-7", name: "촛불 임프", faceId: "generated-faceset-missing-party-monster2-01" },
+  { stem: "mon-m6-1", name: "인어 전사", faceId: "generated-faceset-missing-party-monster2-03" },
+  { stem: "mon-m6-2", name: "사이클롭스", faceId: "generated-faceset-missing-party-monster2-04" },
+  { stem: "mon-m6-3", name: "나방 인간", faceId: "generated-faceset-missing-party-monster2-05" },
+  { stem: "mon-m6-4", name: "바실리스크", faceId: "generated-faceset-missing-party-monster2-06" },
+  { stem: "mon-m6-5", name: "지니", faceId: "generated-faceset-missing-party-monster2-07" },
+  { stem: "mon-m6-6", name: "키메라", faceId: "generated-faceset-missing-party-monster2-08" },
+  { stem: "mon-m6-7", name: "타락 천사", faceId: "generated-faceset-missing-party-monster2-09" },
 ];
 const pairedCharsetPortraits = PAIRED_CHARSET_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
