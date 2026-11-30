@@ -27,6 +27,7 @@ import { HEROES_CHARSET_RESOURCE_IDS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/fantasyPeopleCharsets";
 import { MODERN_CHARSET_RESOURCE_IDS } from "@/assets/modernCharsets";
 import { FALLEN_MIRROR_CHARSET_RESOURCE_IDS } from "@/assets/fallenMirrorCharsets";
+import { ACTOR_POSES_CHARSET_RESOURCE_IDS } from "@/assets/actorPosesCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/scarloxyPeopleCharsets";
 import { WIZARDING_CHARSET_RESOURCE_IDS } from "@/assets/wizardingCharsets";
 import { GENERATED_EFFECT_RESOURCE_IDS } from "@/assets/generatedEffectSheets";
@@ -101,6 +102,7 @@ export function collectResourceIds(project: Project): Set<string> {
   for (const id of FANTASY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of MODERN_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of FALLEN_MIRROR_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of ACTOR_POSES_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of SCARLOXY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
   // 절차 생성 전투 이펙트 시트. 기본 DB 가 이 id 를 참조하므로 빠지면 기본 프로젝트조차 역직렬화에서 던진다.
   for (const id of GENERATED_EFFECT_RESOURCE_IDS) ids.add(id);

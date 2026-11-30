@@ -27,6 +27,7 @@ import { resolveModernCharsetUrl } from "./modernCharsets";
 import { resolveScarloxyPeopleCharsetUrl } from "./scarloxyPeopleCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
+import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
 import { resolveGeneratedEffectAssetUrl } from "./generatedEffectSheets";
 import { resolveScarloxyAssetUrl } from "./scarloxyPack";
 import { resolveHarnessMonsterCharsetUrl, resolveHarnessMonsterUrl } from "./harnessMonsterArt";
@@ -298,6 +299,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveFantasyPeopleCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
     resolveFallenMirrorCharsetUrl(resourceId) ??
+    resolveActorPosesCharsetUrl(resourceId) ??
     resolveScarloxyPeopleCharsetUrl(resourceId) ??
     resolveCc0IconAssetUrl(resourceId) ??
     resolveOgaBackdropAssetUrl(resourceId) ??

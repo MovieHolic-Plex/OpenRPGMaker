@@ -16,7 +16,7 @@ import recipes as R
 CATALOG_FILES = ('charsetCatalog.ts', 'easyrpgRtp.ts', 'scarloxyPack.ts',
                  'farmingSprites.ts', 'oprnMonsterCharsets.ts', 'harnessMonsterArt.ts',
                  'harnessMonsterBundle.json', 'wizardingCharsets.ts',
-                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'sharedCharacterGraphics.json')
+                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
 WALKING_GROUPS = {'Actor', 'People', 'Monster', 'Animal', 'Scarloxy', 'Farm', 'Template'}
 
 
@@ -130,6 +130,37 @@ def fallen_mirror_catalog(directory):
     return [{k: entry[k] for k in ('id', 'name', 'path', 'textureKey', 'group')}]
 
 
+def actor_poses_catalog(directory):
+    """Baked char-gen-v2 Actor1 pose sheets (actorPosesCharsets.ts): daily + minigame sheets per profile."""
+    source = (directory / 'actorPosesCharsets.ts').read_text()
+    block = source.split('const ACTOR1_POSE_PROFILES', 1)
+    if len(block) != 2:
+        raise ValueError('Actor 포즈 캐릭터 원본 목록을 찾을 수 없습니다')
+    body = block[1].split('];', 1)[0]
+    group = re.search(r'group:\s*"([^"]+)"', source)
+    if not group:
+        raise ValueError('Actor 포즈 캐릭터 그룹을 찾을 수 없습니다')
+    rows = []
+    for daily, minigame, short_name in re.findall(
+        r'dailySheetNum:\s*(\d+),\s*minigameSheetNum:\s*(\d+),\s*shortName:\s*"([^"]+)"',
+        body,
+    ):
+        for number, kind_label in (
+            (int(daily), '포즈 8종 (수면·앉기·감정·부상·액션)'),
+            (int(minigame), '미니게임·생활 8종 (낚시·채광·농사·요리·퍼즐·춤)'),
+        ):
+            rows.append(dict(
+                id=f'oprn-charset-actor-poses{number}',
+                name=f'ActorPoses{number} · {short_name} {kind_label} · OPRN',
+                path=f'assets/generated/charsets/ActorPoses{number}.png',
+                textureKey=f'tex_oprn_charset_actor_poses{number}',
+                group=group[1],
+            ))
+    if not rows:
+        raise ValueError('Actor 포즈 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+    return rows
+
+
 def harness_monster_charsets(directory):
     """Walking chips baked from the species-harness bundle. Sheet count lives in the manifest."""
     count = json.loads((directory / 'harnessMonsterBundle.json').read_text()).get('fieldSheets') or 0
@@ -149,7 +180,7 @@ def editor_catalog():
     expected = {'EASYRPG_CHARSET_ASSETS', 'SCARLOXY_CHARSET_ASSETS',
                 'FARMING_ANIMAL_CHARSET_ASSETS', 'OPRN_MONSTER_CHARSET_ASSETS',
                 'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
-                'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS'}
+                'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS'}
     if set(providers) != expected:
         raise ValueError('에디터 캐릭터 카탈로그 공급자가 바뀌었습니다. 원본 목록 연결을 갱신하세요.')
     result = []
@@ -179,6 +210,7 @@ def editor_catalog():
     result.extend(modern_catalog(directory))
     result.extend(scarloxy_people_catalog(directory))
     result.extend(fallen_mirror_catalog(directory))
+    result.extend(actor_poses_catalog(directory))
     if len({r['id'] for r in result}) != len(result):
         raise ValueError('에디터 원본 ID가 중복됐습니다')
     return result
