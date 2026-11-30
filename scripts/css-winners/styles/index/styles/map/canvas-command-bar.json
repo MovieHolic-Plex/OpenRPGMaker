@@ -5,6 +5,7 @@
  "winners": {
   "012aa67fe6e6": "[map] 18px",
   "01bba1c7909f": "[map] color-mix(in srgb, var(--text-1) 10%, transparent)",
+  "025ad4cacdb7": "[map] 460px",
   "026cd5b43a0f": "[map] none",
   "03f0945a5176": "[map] 0",
   "04731057fd4b": "[map] 0",
@@ -238,6 +239,7 @@
   "c71631275d15": "[map] 0 5px",
   "c74e921ed660": "[map] flex",
   "c92cbb6e59c9": "[map] row",
+  "c986d646b173": "[map] 5px 6px 5px 10px",
   "ca210bd62073": "[map] 0",
   "ca8bcd347e67": "[map] 28px",
   "cb5cca40cb52": "[map] 18px",

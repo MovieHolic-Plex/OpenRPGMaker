@@ -363,7 +363,7 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     }
   });
 
-  it("오른쪽 묶음은 시안 순서다 — 자료집 · 소재 · 조수 · ▷ 테스트 실행 · ⋯", () => {
+  it("오른쪽 묶음은 아이콘 미니멀 순서다 — 자료집 · 소재 · ⌘K · AI 설정 · 업데이트 확인 · ▷ 테스트 실행", () => {
     // Break: 세션·디버그 단추가 다시 톱바에 늘어서 초보자의 첫 화면을 채운다.
     const topbar = render();
     const trailing = findByTestId(topbar, "editor-topbar-trailing") as FakeElement;
@@ -373,15 +373,26 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
       for (const child of node.children) walk(child);
     };
     walk(trailing);
-    const shown = ["toolbar-database", "toolbar-resource-manager", "topbar-assistant", "topbar-test-play", "menu-more-tools"];
+    const shown = [
+      "toolbar-database",
+      "toolbar-resource-manager",
+      "workspace-command-palette-button",
+      "studio-ai-settings",
+      "topbar-assistant",
+      "topbar-update-check",
+      "topbar-test-play",
+      "menu-more-tools",
+    ];
     expect(order.filter((id) => shown.includes(id))).toEqual(shown);
-    // 버튼 줄이기 2회차: 소재·⋯ 는 DOM 에만 남고 보이지 않는다 — 둘 다 왼쪽 프로젝트 메뉴 항목이 맡는다.
-    for (const moved of ["toolbar-resource-manager", "topbar-assistant", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
-    for (const kept of ["toolbar-database", "topbar-test-play"]) expect(findByTestId(topbar, kept)?.getAttribute("aria-hidden"), kept).not.toBe("true");
+    // 조수·⋯ 는 DOM 에만 남고 보이지 않는다 — 조수는 아래 입력 바, ⋯ 는 왼쪽 프로젝트 메뉴가 맡는다.
+    for (const moved of ["topbar-assistant", "menu-more-tools"]) expect(findByTestId(topbar, moved)?.getAttribute("aria-hidden"), moved).toBe("true");
+    for (const kept of ["toolbar-database", "toolbar-resource-manager", "workspace-command-palette-button", "studio-ai-settings", "topbar-update-check", "topbar-test-play"]) {
+      expect(findByTestId(topbar, kept)?.getAttribute("aria-hidden"), kept).not.toBe("true");
+    }
     // ⌘K 로만 닿는 것 — 톱바 어디에도 단추가 없다.
     for (const gone of [
       "toolbar-world", "toolbar-sound-test", "toolbar-search", "topbar-battle-test", "topbar-ai-studio",
-      "workspace-panels-button", "workspace-command-palette-button", "commit-history-toggle", "topbar-identity",
+      "workspace-panels-button", "commit-history-toggle", "topbar-identity",
       "window-fullscreen", "topbar-save-status", "studio-status-strip", "ai-connection-chip", "studio-run-group",
     ]) {
       expect(findByTestId(topbar, gone), gone).toBeNull();

@@ -47,6 +47,37 @@ export function renderCanvasToolbar(container: HTMLElement): void {
 }
 
 let zoomPillHost: HTMLElement | null = null;
+let canvasToolbarNode: HTMLElement | null = null;
+let canvasToolbarSlot: HTMLElement | null = null;
+
+function syncCanvasToolbarMount(): void {
+  if (!canvasToolbarNode || !canvasToolbarSlot) return;
+  if (canvasToolbarNode.closest?.(".ai-studio-monitor-chrome")) return;
+  if (canvasToolbarNode.parentElement !== canvasToolbarSlot) {
+    canvasToolbarSlot.append(canvasToolbarNode);
+  }
+}
+
+/**
+ * 캔버스 도구 알약(.canvas-toolbar · 붓·영역·자동 채우기·↶↷)을 등록한다.
+ * 상단 헤더 슬롯(.studio-tool-tray-slot)이 열려 있으면 그 자리로 바로 붙는다.
+ */
+export function registerCanvasToolbarNode(node: HTMLElement | null): void {
+  canvasToolbarNode = node;
+  if (node) {
+    renderCanvasToolPill(node);
+    syncCanvasToolbarMount();
+  }
+}
+
+/**
+ * 상단 헤더 중앙의 도구 트레이 슬롯을 연결한다(menu.ts).
+ * 톱바가 다시 그려져도 같은 .canvas-toolbar 노드를 그대로 옮겨 담아 testid·상태를 보존한다.
+ */
+export function mountCanvasToolbarSlot(slot: HTMLElement | null): void {
+  canvasToolbarSlot = slot;
+  if (slot) syncCanvasToolbarMount();
+}
 
 /** 배율은 오른쪽 아래 따로 떠 있는 알약이다(방향 C) — 편집기가 그 자리를 알려 준다. 도구 알약이 다시 그려질 때 같이 맞춘다. */
 export function setCanvasZoomPillHost(host: HTMLElement | null): void {

@@ -75,10 +75,11 @@ export interface CanvasCommandBar {
 }
 
 /**
- * 바를 캔버스 영역 아래 가운데에 단다. tools 는 예전 캔버스 알약 노드다(renderCanvasToolbar 가 계속 그린다).
+ * 바를 캔버스 영역 아래 가운데에 단다. tools 가 넘어오면(테스트·헤더 없는 환경) 왼쪽에 함께 두고,
+ * null 이면 도구 트레이가 상단 헤더로 올라간 슬림 입력 바(is-slim)로 그린다.
  * 진행 줄 자리(live)는 바 바로 위에 함께 단다.
  */
-export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElement, live: HTMLElement): CanvasCommandBar {
+export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElement | null, live: HTMLElement): CanvasCommandBar {
   const input = el("textarea", {
     class: "canvas-command-input",
     attrs: { rows: "1", spellcheck: "false", "aria-label": "조수에게 시킬 일", placeholder: `${currentMapLabel()}에 시키기…` },
@@ -103,12 +104,11 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     dataset: { testid: "canvas-command-composer" },
     children: [spark, input, send],
   });
-  const divider = el("span", { class: "canvas-command-divider", attrs: { "aria-hidden": "true" } });
   const root = el("div", {
-    class: "canvas-command-bar",
-    attrs: { role: "group", "aria-label": "도구와 조수" },
+    class: tools ? "canvas-command-bar" : "canvas-command-bar is-slim",
+    attrs: { role: "group", "aria-label": tools ? "도구와 조수" : "조수 입력" },
     dataset: { testid: "canvas-command-bar" },
-    children: [tools, divider, composer, slot],
+    children: tools ? [tools, el("span", { class: "canvas-command-divider", attrs: { "aria-hidden": "true" } }), composer, slot] : [composer, slot],
   });
   live.classList.add("canvas-live-line-host");
 
