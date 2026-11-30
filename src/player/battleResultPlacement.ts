@@ -12,6 +12,10 @@
 export function keepResultPanelOffParty(root: HTMLElement, panel: HTMLElement): void {
   if (root.dataset.battleUiStyle === "pokemon") return;
   panel.style.removeProperty("translate");
+  delete panel.dataset.resultAvoidsParty;
+  // 후퇴(escape)는 왼쪽에 살아 있는 적과 오른쪽 아군이 모두 서 있다 — 승리처럼 왼쪽으로 밀면
+  // 후퇴 창이 적 위로 치우쳐 겹친다. 도트 승리 창(.battle-result-pixel)도 이미 왼쪽 기둥을 쓴다.
+  if (panel.dataset.battleResult !== "victory" || panel.classList.contains("battle-result-pixel")) return;
   const scene = root.getBoundingClientRect();
   const box = panel.getBoundingClientRect();
   if (!(box.width > 0 && scene.width > 0)) return;
