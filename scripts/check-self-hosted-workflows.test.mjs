@@ -15,15 +15,18 @@ const heavyRunner = fastRunner.replace("mdc2-fast", "mdc2-heavy");
 const ciFastRunner = safeExpression
   .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci-fast"'))
   .replace("&& fromJSON", "&& vars.CI_MDC2 != 'off' && fromJSON");
+const ciChunkRunner = safeExpression
+  .replace(labels, labels.replace('"mdc2"', '"mdc2","mdc2-ci"'))
+  .replace("&& fromJSON", "&& matrix.mdc2 && fromJSON");
 const workflowSource = (name) => readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), "utf8");
 
-test("heavy Linux CI runs on GitHub-hosted runners while ci-fast and light/release jobs use guarded mdc2 lanes", () => {
+test("heavy Linux CI runs on GitHub-hosted runners while ci-fast and related-tests share guarded mdc2 lanes", () => {
   const hosted = "ubuntu-latest";
   for (const [workflow, jobs] of Object.entries({
     "ci-fast": { fast: ciFastRunner, "fast-parity": ciFastRunner, "fast-static": ciFastRunner },
     "ci-full": { static: hosted, "shard-plan": hosted, tests: hosted },
     "ci-vitest-files": { covered: hosted, vitest: hosted },
-    "ci-related-tests": { select: hosted, "related-tests": hosted },
+    "ci-related-tests": { select: hosted, "related-tests": ciChunkRunner },
     "ci-full-blame": { blame: hosted },
     "auto-release": { decide: fastRunner },
     "security-audit": { audit: fastRunner },
