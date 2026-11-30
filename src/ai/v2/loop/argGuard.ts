@@ -19,6 +19,7 @@ import { resolveObject } from "@/editor/tools/sharedObjectTools";
 import { isBuildingKit } from "@/editor/tools/buildingSite";
 import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
 import { PIXEL_ZOOM_SNAP_MAX_HEIGHT, pixelSnappedCameraZoom, resolveCameraZoom } from "@/project/cameraZoom";
+import { projectReferenceTileSize } from "@/project/mapViewScale";
 import { PLAY_RESOLUTION_LIMITS, resolvePlayResolution } from "@/project/playResolution";
 import { isEntranceArt } from "../place/entrances";
 import { nameScore } from "../todo/names";
@@ -438,9 +439,7 @@ const PRE_RULES: readonly PreRule[] = [
         const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
         if (lowResPixel) {
           const snapped = pixelSnappedCameraZoom(zoom, project.system);
-          const mapId = typeof next.mapId === "string" ? next.mapId : undefined;
-          const map = mapId ? project.maps[mapId] : undefined;
-          const tile = map?.tileSize && map.tileSize > 0 ? map.tileSize : 16;
+          const tile = projectReferenceTileSize(project);
           const maxSafe = maxSafePixelZoom(res, tile);
           if (snapped > maxSafe) {
             return {
@@ -448,6 +447,12 @@ const PRE_RULES: readonly PreRule[] = [
             };
           }
           if (Math.abs(snapped - zoom) > 1e-6) {
+            const globalZoom = resolveCameraZoom(project.system);
+            if (snapped === 1 && globalZoom !== 1) {
+              return {
+                reject: `zoom=${zoom} snaps to 1 on ${res.width}×${res.height}, which would clear the map override and inherit project cameraZoom=${globalZoom}. Send an explicit integer zoom (or change project cameraZoom if asked).`,
+              };
+            }
             next = { ...next, zoom: snapped };
             notes.push(`pixel-art screen (${res.width}×${res.height}) requires integer zoom — snapped ${zoom} → ${snapped}`);
           }
@@ -485,33 +490,33 @@ const PRE_RULES: readonly PreRule[] = [
         ...(nextResInput ? { playResolution: nextResInput } : {}),
         ...(nextDialogueStyle ? { dialogueStyle: nextDialogueStyle } : {}),
       };
+      const tile = projectReferenceTileSize(project);
+      const hasExplicitZoom = typeof args.cameraZoom === "number" && Number.isFinite(args.cameraZoom);
+      const effectiveZoom = hasExplicitZoom ? (args.cameraZoom as number) : resolveCameraZoom(nextSystem);
       if (rawRes) {
         const rh = rawRes.height as number;
         const rw = rawRes.width as number;
-        const effectiveZoom = typeof args.cameraZoom === "number" && Number.isFinite(args.cameraZoom)
-          ? args.cameraZoom
-          : resolveCameraZoom(nextSystem);
         if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && effectiveZoom <= 1.2) {
           return {
-            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (16 * effectiveZoom))}×${Math.round(rh / (16 * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
+            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
           };
         }
       }
-      if (typeof args.cameraZoom === "number" && Number.isFinite(args.cameraZoom) && args.cameraZoom > 1) {
+      if ((hasExplicitZoom || rawRes) && effectiveZoom > 1) {
         const res = resolvePlayResolution(nextSystem);
         const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
         if (lowResPixel) {
-          const snapped = pixelSnappedCameraZoom(args.cameraZoom, nextSystem);
-          const maxSafe = maxSafePixelZoom(res, 16);
+          const snapped = pixelSnappedCameraZoom(effectiveZoom, nextSystem);
+          const maxSafe = maxSafePixelZoom(res, tile);
           if (snapped > maxSafe) {
             return {
-              reject: `cameraZoom=${args.cameraZoom} on ${res.width}×${res.height} shrinks the global viewport to ${(res.width / (16 * snapped)).toFixed(1)}×${(res.height / (16 * snapped)).toFixed(1)} tiles. Keep global cameraZoom <= ${maxSafe} (or set zoom on a single small room with set_map_properties).`,
+              reject: `cameraZoom=${effectiveZoom} on ${res.width}×${res.height} (${tile}px tiles) shrinks the global viewport to ${(res.width / (tile * snapped)).toFixed(1)}×${(res.height / (tile * snapped)).toFixed(1)} tiles. Keep global cameraZoom <= ${maxSafe} (pass cameraZoom with playResolution when downsizing).`,
             };
           }
-          if (Math.abs(snapped - args.cameraZoom) > 1e-6) {
+          if (hasExplicitZoom && Math.abs(snapped - effectiveZoom) > 1e-6) {
             return {
               args: { ...args, cameraZoom: snapped },
-              note: `pixel-art screen (${res.width}×${res.height}) requires integer cameraZoom — snapped ${args.cameraZoom} → ${snapped}`,
+              note: `pixel-art screen (${res.width}×${res.height}) requires integer cameraZoom — snapped ${effectiveZoom} → ${snapped}`,
             };
           }
         }

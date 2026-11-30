@@ -94,5 +94,42 @@ describe("AI map resolution & zoom guard", () => {
     expect(hit).toBeDefined();
     expect(hit!.message).toContain("zoom:2");
     expect(hit!.message).not.toContain("방 맵의 cameraZoom");
+
+    project.system.playResolution = { width: 320, height: 240 };
+    const classicHit = lintScenePolish(project).find((issue) => issue.code === "scene-map-smaller-than-screen");
+    expect(classicHit).toBeDefined();
+    expect(classicHit!.message).not.toContain("zoom:2");
+  });
+
+  it("handles review edge cases: 32px tile global limit, zoom=1.4 under global=2, and stored zoom on downsize", () => {
+    const project32 = createBlankProject();
+    project32.maps = {
+      ...project32.maps,
+      [project32.startMapId]: { ...project32.maps[project32.startMapId]!, tileSize: 32 },
+    };
+    const tooClose32 = preCheck(
+      "set_project_settings",
+      projectSettingsSchema(),
+      { playResolution: { width: 480, height: 320 }, cameraZoom: 2 },
+      project32,
+    );
+    expect(tooClose32.kind).toBe("reject");
+
+    const global2 = createBlankProject();
+    global2.system.playResolution = { width: 480, height: 270 };
+    global2.system.cameraZoom = 2;
+    const clearRisk = preCheck("set_map_properties", mapPropsSchema(), { mapId: global2.startMapId, zoom: 1.4 }, global2);
+    expect(clearRisk.kind).toBe("reject");
+
+    const hd = createBlankProject();
+    hd.system.playResolution = { width: 1440, height: 1080 };
+    hd.system.cameraZoom = 4.5;
+    const downsizeWithoutZoom = preCheck(
+      "set_project_settings",
+      projectSettingsSchema(),
+      { playResolution: { width: 480, height: 270 } },
+      hd,
+    );
+    expect(downsizeWithoutZoom.kind).toBe("reject");
   });
 });
