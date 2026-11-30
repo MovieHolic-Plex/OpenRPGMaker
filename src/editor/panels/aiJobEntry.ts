@@ -3,6 +3,7 @@
 // 읽는 것은 요약(개수·가장 급한 상태) 하나뿐이다 — 행은 목록이 열릴 때만 만들어진다(aiJobList 의 구독 규칙).
 
 import { el } from "@/util/dom";
+import { deckIcon } from "./aiDeckIcons";
 import { subscribeJobSummary } from "./aiJobList";
 import { markJobListEntry, syncJobListEntry, toggleAiJobList } from "./aiJobListView";
 import type { JobSummary } from "./aiPresence";
@@ -31,9 +32,21 @@ export function createJobEntry(variant: "dock" | "rail"): JobEntry {
     const sig = `${summary.total}|${summary.review}|${summary.failed}|${summary.top}`;
     if (sig === lastSig) return;
     lastSig = sig;
+    button.dataset.top = summary.top ?? "";
+    if (variant === "dock") {
+      button.hidden = false;
+      const badge = summary.total > 0
+        ? el("span", { class: "ai-status-job-badge", text: String(summary.total), attrs: { "aria-hidden": "true" } })
+        : null;
+      button.replaceChildren(deckIcon("list"), ...(badge ? [badge] : []));
+      const pieces = [`작업 ${summary.total}개`];
+      if (summary.review > 0) pieces.push(`확인 필요 ${summary.review}`);
+      if (summary.failed > 0) pieces.push(`실패 ${summary.failed}`);
+      button.setAttribute("aria-label", summary.total > 0 ? pieces.join(", ") : "작업");
+      return;
+    }
     const show = summary.total > 0;
     button.hidden = !show;
-    button.dataset.top = summary.top ?? "";
     if (!show) { button.replaceChildren(); return; }
     if (variant === "rail") {
       const urgent = summary.review + summary.failed;

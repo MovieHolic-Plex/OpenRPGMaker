@@ -6,6 +6,294 @@
 
 <!-- releases -->
 
+## 0.462.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+### 기능
+
+- **ai,tools** — remove legacy era/genre catalog guards and unify same-style object stamping (#5517) (`5676d9e`)
+
+### 수정
+
+- **ai,wizarding** — route v2 wizarding builder to v3/v4 composers & filter retired kits (#5516) (`2353d94`)
+
+## 0.461.0 — 2026-11-30
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 18#5-22 (34 chars -> 175/200) (#5525) (`e974fc5`)
+
+## 0.460.0 — 2026-11-29
+
+### 주요 변경
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+### 기능
+
+- **monster,fallen-star** — add dedicated 5x4 pixel sheet for cult fanatic (#5522) (`ce53dc7`)
+
+## 0.459.0 — 2026-11-29
+
+### 주요 변경
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+### 기능
+
+- **cutscene,skills** — naturalize truck collision choreography and add 7 assistant directing skills (#5493) (`967cb7a`)
+
+## 0.458.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
+### 기능
+
+- **editor** — assistant face and bust portraits without a walk chip (#5512) (`573c795`)
+
+## 0.457.0 — 2026-11-29
+
+### 주요 변경
+
+- **world** — 월드맵은 절반 속도로 걷고, 조수가 지역 이동 지도를 짓는다 (#5458) (`542d82b`)
+
+### 기능
+
+- **world** — 월드맵은 절반 속도로 걷고, 조수가 지역 이동 지도를 짓는다 (#5458) (`542d82b`)
+
+## 0.456.0 — 2026-11-29
+
+### 주요 변경
+
+- 에디터 기물 단위 편집 — 바닥 / 기물 / 이벤트 (#5495) (`9bfb4e0`)
+
+### 기능
+
+- 에디터 기물 단위 편집 — 바닥 / 기물 / 이벤트 (#5495) (`9bfb4e0`)
+
+## 0.455.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+### 기능
+
+- **editor** — WFC region fill brush with forest density styles (#5443) (`5f5dcce`)
+
+### 수정
+
+- **fallen-star,runtime** — craft shop UI, facesets, dialogue registers, cult fanatic art, brazier quiz & flame animation (#5510) (`90d5240`)
+
+## 0.454.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+### 기능
+
+- **portraits** — add fp11_1 + FantasyPeople 15-18#4 (30 chars: 48px faces, 72px busts, 144px fulls) (#5508) (`88255b7`)
+- **editor** — 이벤트 내 AI 오른쪽 조수 분리·이벤트 왼쪽 위 숫자 아이콘 통일 및 병렬 실행 (#5507) (`3f78c08`)
+
+## 0.453.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+### 기능
+
+- **wizarding-world** — overhaul tileset, room architecture, and palettes to Beodeul standard (#5490) (`601c883`)
+- **ci,release** — PR 조건부 bake:demos 사전 차단 가드 및 실패 초안 자동 복구 디스패치 (#5501) (`c02b41a`)
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **event** — refresh portal surface baseline for the plugin command picker entry (#5511) (`dc6b5f9`)
+
+</details>
+
+## 0.452.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 11-14 (31 chars: 48px faces, 72px busts, 144px fulls) (#5505) (`e8c866d`)
+- **portraits** — add FantasyPeople 7-10 (32 chars: 48px faces, 72px busts, 144px fulls) (#5504) (`d46b5bb`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 11-14 (31 chars: 48px faces, 72px busts, 144px fulls) (#5505) (`e8c866d`)
+- **portraits** — add FantasyPeople 7-10 (32 chars: 48px faces, 72px busts, 144px fulls) (#5504) (`d46b5bb`)
+
+## 0.451.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add FantasyPeople 5-6 (16 chars: 48px faces, 72px busts, 144px fulls) (#5475) (`5da659b`)
+- **editor** — unify same-style prefabs across 2 art styles in tile palette (#5496) (`d5e81a5`)
+- **plugins** — OPRN 샌드박스 플러그인 시스템(Phase 1~4), 스타터 10종 및 게임 화풍 네이티브 UI 통합 (#5480) (`ce90e0e`)
+- **flagship** — recognize Beodeul v2 sand-path labels in forest trail guard (#5497) (`9caebb0`)
+- **editor** — make the states database show what each state does (#5462) (`2392df7`)
+
+### 기능
+
+- **portraits** — add FantasyPeople 5-6 (16 chars: 48px faces, 72px busts, 144px fulls) (#5475) (`5da659b`)
+- **editor** — unify same-style prefabs across 2 art styles in tile palette (#5496) (`d5e81a5`)
+- **plugins** — OPRN 샌드박스 플러그인 시스템(Phase 1~4), 스타터 10종 및 게임 화풍 네이티브 UI 통합 (#5480) (`ce90e0e`)
+
+### 수정
+
+- **flagship** — recognize Beodeul v2 sand-path labels in forest trail guard (#5497) (`9caebb0`)
+- **editor** — make the states database show what each state does (#5462) (`2392df7`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **readme** — document sandboxed plugin system across all four READMEs (#5498) (`bfd634b`)
+
+### 기타
+
+- **fallen-star,object-gen-v2** — remake all 132 low-quality objects (P0+P1+P2) via Carbon Medium (#5482) (`14aea19`)
+
+</details>
+
+## 0.450.0 — 2026-11-29
+
+### 주요 변경
+
+- **beodeul-city** — overhaul outdoor 11 & indoor 7 floor tilesets with 4x4 low-contrast textures and 47-blob autotiles (#5477) (`3d8a109`)
+- **release** — auto-release GitHub 5xx/504 일시 오류 재시도 및 라벨 실패 비치명화 (#5492) (`8c92de0`)
+- **ci** — resolve pre-existing related-tests NEW-FAILs at the source (#5483) (`0003259`)
+
+### 기능
+
+- **beodeul-city** — overhaul outdoor 11 & indoor 7 floor tilesets with 4x4 low-contrast textures and 47-blob autotiles (#5477) (`3d8a109`)
+
+### 수정
+
+- **release** — auto-release GitHub 5xx/504 일시 오류 재시도 및 라벨 실패 비치명화 (#5492) (`8c92de0`)
+- **ci** — resolve pre-existing related-tests NEW-FAILs at the source (#5483) (`0003259`)
+
+<details>
+<summary>개발</summary>
+
+### 문서
+
+- **charsets** — document char-gen-v2 seed-image and ref-check commands (#5489) (`c10be5c`)
+
+</details>
+
+## 0.449.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+### 수정
+
+- **editor,project,assets** — AI 출입구·문 연결 버그 11건 수정 및 beodeul_city 건물 문 좌표 14건 보정 (#5486) (`45d02f8`)
+- **editor** — accept Korean replace phrasing in the event line (#5453) (`707150e`)
+
+## 0.449.0 — 2026-11-29
+
+### 주요 변경
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+### 기능
+
+- **wizarding-world** — calibrate floors to Beodeul low-contrast standard and add object-gen-v2 terrain rules (#5479) (`4265cf0`)
+
+### 수정
+
+- **opening,battle** — blueprint camera drift, base-aware graft sources, boot warnings, restore backdrop fx frames (#5476) (`d4a7a73`)
+- **editor** — keep resource gallery scroll when selecting (#5467) (`5f720d4`)
+
+## 0.448.1 — 2026-11-29
+
+### 주요 변경
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
+### 수정
+
+- **editor** — remove the canvas status strip and style assistant choice buttons (#5449) (`c205ca4`)
+- **editor** — tidy the assistant header, menu, and error card (#5457) (`3f5222f`)
+- **battle** — overlap the intro with a shorter cover (#5468) (`d909c53`)
+
+## 0.448.0 — 2026-11-29
+
+### 주요 변경
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+### 기능
+
+- **editor,player** — 자료집 전투 화면 1스크린 컴팩트·보편화, 외부 브랜드명 제거 및 몬스터 대치 4종 테마 추가 (#5471) (`57cb66b`)
+- **portraits** — complete FantasyPeople 1-4 (21 remaining chars: FP2 #3-#7, FP3, FP4) (#5474) (`c01b359`)
+
+### 수정
+
+- **editor** — stop the map jump and the black strip above the canvas (#5464) (`e163005`)
+- **editor** — fill the left sidebar with the tile palette (#5460) (`5b19b7d`)
+
+## 0.447.0 — 2026-11-29
+
+### 주요 변경
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
+### 기능
+
+- **portraits** — add 48px face + 72px bust + 144px full pixel portraits for FantasyPeople1 (8/8) and FantasyPeople2 (#0-#2) (#5463) (`a9020b2`)
+- **wizarding-world** — overhaul floor tilesets with 4x4 calm textures and 47-blob autotiles (#5466) (`f44a6a4`)
+
+### 수정
+
+- **player,fallen-star** — fix indoor skirt ladder extension, mobile dialogue/hub UX, desktop skip click, and observatory/workshop collisions (#5470) (`267be01`)
+- **player** — opening VQA fixes — sharp upscale, aligned dither, median-cut palette, text fit, unskippable advance (#5465) (`e36b25c`)
+
+## 0.446.1 — 2026-11-29
+
+### 주요 변경
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
+### 수정
+
+- **ai** — AI 조수 NPC 얼굴·캐릭터칩 불일치 차단 및 공방 걷기 칩 실패·대조·UI 동기화 보강 (#5451) (`c5b4f1d`)
+- **editor** — release the assistant composer when a turn does not settle (#5456) (`c7119e4`)
+
 ## 0.446.0 — 2026-11-29
 
 ### 주요 변경

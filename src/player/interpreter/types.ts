@@ -174,8 +174,8 @@ export type StepResult =
   | { kind: "showAnimation"; target: ShowAnimationTarget; animationId: string; wait: boolean }
   | { kind: "showEmote"; target: EmoteTarget; emote: EmoteKind; durationMs: number }
   | { kind: "playMovie"; resourceId: string; wait: boolean; skippable: boolean }
-  | { kind: "flashScreen"; red: number; green: number; blue: number; durationMs: number }
-  | { kind: "shakeScreen"; intensity: number; durationMs: number; direction?: ShakeDirection }
+  | { kind: "flashScreen"; red: number; green: number; blue: number; durationMs: number; wait?: boolean }
+  | { kind: "shakeScreen"; intensity: number; durationMs: number; direction?: ShakeDirection; wait?: boolean }
   /** 한 자리·한 인물에 터지는 파티클. wait 가 아니면 흐름을 막지 않는다. */
   | { kind: "particleEffect"; preset: ParticlePreset; target: StagingTarget; durationMs: number; wait: boolean; sizePercent?: number }
   /** 캐릭터 모습 효과. 장면이 세션(m2Runtime.screen.spriteLooks)에 써서 매 프레임 그린다. */

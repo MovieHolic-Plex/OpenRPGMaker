@@ -405,7 +405,9 @@ export function sceneMapDoors(scene: Pick<PlaySceneContext, "map">, project: Pro
   const map = scene.map;
   if (!map) return [];
   const authored = map.doors ?? [];
-  const key = `${map.events.length}|${authored.length}|${map.tilesetId}`;
+  const evSig = map.events.map((e) => `${e.id}@${e.x},${e.y}`).join(";");
+  const doorSig = authored.map((d) => `${d.x},${d.y},${d.w}x${d.h},${d.style},${d.auto ? 1 : 0}`).join(";");
+  const key = `${evSig}|${doorSig}|${map.tilesetId}`;
   const cached = inferredDoors.get(map);
   if (cached?.key === key) return cached.doors;
   const doors: MapDoorDef[] = [...authored];

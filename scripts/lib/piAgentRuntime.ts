@@ -120,7 +120,10 @@ import type { ToolContext, ToolResult } from "../../src/editor/tools/types.ts";
 import { runTool } from '../../src/editor/tools/index.ts';
 import { ITEM_ICON_AUTO_WALL_MS, ITEM_ICON_MAX_ATTEMPTS, ITEM_ICON_RUN_BUDGET, ITEM_ICON_TOOL, iconRecordOf, livePlaceholderIcons, prepareItemIconTargets } from '../../src/editor/tools/itemIconTools.ts';
 import { drawItemIcons, itemIconSummary } from './piItemIcons.ts';
-import { APPEARANCE_GENERATION_TOOL, prepareAppearanceGeneration } from '../../src/editor/tools/characterAppearanceTools.ts';
+import { APPEARANCE_GENERATION_TOOL, linkActorsToAppearance, prepareOrCreateAppearanceGeneration } from '../../src/editor/tools/characterAppearanceTools.ts';
+import { defaultDialogueExpressions, inferAppearanceArtStyle, projectUsesExpressionSets } from '../../src/editor/appearanceArtStyle.ts';
+import { APPEARANCE_IMAGE_ASSET_HINT } from '../../src/editor/assistantPortraitPolicy.ts';
+import { pointPairedFacesAtAppearance } from '../../src/editor/characterAppearanceGeneration.ts';
 import { characterBrief, characterRoleOf } from '../../src/ai/characterFit.ts';
 import { CHARACTER_MAKE_WALL_MS, characterMakeSummary, drawFaces, eventsWearing, facelessFitCharacters, facelessNewAppearances, makeCharacters, misfitCharacters } from './piCharacterMaking.ts';
 import { runToolDefinition } from '../../src/editor/tools/toolRunner.ts';
@@ -1455,6 +1458,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           // 그림이 영영 오지 않는다는 사실을 바로 알리고 실제로 만드는 도구로 보낸다.
           const kind = (params as { kind?: unknown }).kind;
           const failure = { ok: false, summary: 'generate_image_asset 은 이 조수 실행에서 그림을 만들지 않습니다(아무것도 생성·등록되지 않았고 나중에 도착하지도 않습니다). '
+            + APPEARANCE_IMAGE_ASSET_HINT
             + (kind === 'backdrop' ? '맵 뒤 하늘·지평선 배경은 generate_map_background 로 만들어 바로 연결하세요. ' : '')
             + '타이틀 화면은 generate_title_art, 오프닝 그림은 generate_opening_image, 도트 아이콘·소품은 author_pixel_art 를 쓰세요. 그림이 없으면 없다고 보고하세요.' };
           recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
@@ -1533,36 +1537,98 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           if (!execution.ok) throw new Error(execution.summary);
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === APPEARANCE_GENERATION_TOOL) {
-          // 외형의 빈 얼굴·흉상 칸을 그려 바로 채운다. 레지스트리 run 은 ui-required 만 돌려주고 Pi 에서는 아무도 그리지 않았다(2026-11-05 레인 assistant-make-characters).
-          // 채운 칸은 바꾸지 않는다(prepareAppearanceGeneration 이 거부) — 교체는 사람만 한다.
-          const { record, slot } = prepareAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
-          if (slot !== 'face') throw new Error('이 조수 실행은 외형의 빈 얼굴(face) 칸만 그립니다 — slot 을 빼고 다시 부르세요. 흉상은 캐릭터 외형 DB 에서 사람이 그립니다.');
+          // 빈 얼굴·흉상 칸을 그려 바로 채운다. 외형이 없으면 name 으로 만든다. 채운 칸은 바꾸지 않는다.
+          const { record, slot, expressions, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
           if (!options.generateOpeningImage) throw new Error('그림 생성 경로가 없습니다(편집기 연결 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
           if (failedWalkChipAppearanceIds.has(record.id)) {
-            throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 얼굴을 붙이지 않았습니다.`);
+            throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 초상을 붙이지 않았습니다.`);
           }
-          if (portraitDraws >= PORTRAIT_RUN_BUDGET) throw new Error(`이번 실행에서 얼굴을 이미 ${PORTRAIT_RUN_BUDGET}장 그렸습니다(상한). 이 인물은 짝 얼굴로 두고 보고에 적으세요.`);
-          portraitDraws += 1;
-          const events = eventsWearing(ctx.project, base, record.id, { includeExisting: true });
-          // 걷기 칩 생성이 진행 중인 외형이면 임시 번들 칩을 참조 그림으로 넘기지 않는다(임시 칩과 다른 새 인물을 그리는 중이므로).
+          const requested = [...expressions];
+          if (requested.length === 0 && slot === 'face' && !record.face && projectUsesExpressionSets(ctx.project)) {
+            requested.push(...defaultDialogueExpressions());
+          }
+          const emotions: Array<string | undefined> = requested.length ? requested : [undefined];
           const useCharsetRef = Boolean(record.charset) && !startedWalkChipAppearanceIds.has(record.id);
           const charsetIds = useCharsetRef && record.charset?.resourceId ? [record.charset.resourceId] : [];
-          const [outcome] = await drawFaces([{
-            target: { mapId: events[0]?.mapId ?? '', eventId: events[0]?.eventId ?? '', name: record.name, role: { rule: { role: /$^/u, label: '인물', looks: [], brief: '' }, elder: false, child: false }, why: '' },
-            appearanceId: record.id,
-            description: record.description || record.name,
-            chipStarted: startedWalkChipAppearanceIds.has(record.id),
-            faceOnly: true,
-            ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
-            events,
-          }], {
-            ctx, runTool: (c, n, a) => runTool(c, n, a), drawFace: (args, s) => options.generateOpeningImage!(openingImageProject(ctx.project, charsetIds), args, s), ...(signal ?? options.signal ? { signal: signal ?? options.signal } : {}),
-          });
-          const execution = outcome?.faceResourceId
-            ? { ok: true, summary: `${record.name} 얼굴(${outcome.faceResourceId})을 그려 외형 ${record.id} 의 ${slot === 'face' ? '얼굴' : '얼굴(흉상 대신)'} 칸에 넣고, 이 외형을 쓰는 이벤트 대사 얼굴을 외형으로 돌렸습니다.`, data: { status: 'generated', appearanceId: record.id, resourceId: outcome.faceResourceId } }
-            : { ok: false, summary: `${record.name} 얼굴을 그리지 못했습니다: ${outcome?.reason ?? ''} 짝 얼굴이 그대로입니다.` };
-          const uploaded = outcome?.faceDataUrl ? await activityThumbnail(outcome.faceDataUrl).catch(() => undefined) : undefined;
-          recordCall({ toolCallId: id, name: tool.name, args: params, result: execution, ...(uploaded && outcome?.faceResourceId ? { visuals: [{ kind: 'asset' as const, title: `${record.name} 얼굴`, caption: '새로 그린 얼굴', phase: 'read' as const, target: `resource:${outcome.faceResourceId}`, resourceId: outcome.faceResourceId, uploaded }] } : {}) });
+          const style = inferAppearanceArtStyle(ctx.project);
+          const actorIds = Array.isArray((params as { actorIds?: unknown }).actorIds)
+            ? (params as { actorIds: unknown[] }).actorIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+            : [];
+          const made: { resourceId: string; emotion?: string; dataUrl?: string }[] = [];
+          const failures: string[] = [];
+          for (const emotion of emotions) {
+            const key = (emotion ?? 'base').toLowerCase();
+            const existingMap = slot === 'face' ? record.portraitExpressions?.face : record.portraitExpressions?.bust;
+            if (emotion && existingMap?.[emotion]) continue;
+            if (!emotion && record[slot] && requested.length > 0) continue;
+            if (portraitDraws >= PORTRAIT_RUN_BUDGET) {
+              failures.push(`이번 실행에서 얼굴·흉상을 이미 ${PORTRAIT_RUN_BUDGET}장 그렸습니다(상한).`);
+              break;
+            }
+            portraitDraws += 1;
+            let still: CinematicStillResult;
+            try {
+              still = await options.generateOpeningImage(openingImageProject(ctx.project, charsetIds), {
+                prompt: `${record.name} portrait`,
+                name: `${record.name} ${slot === 'bust' ? '상반신' : '얼굴'}`,
+                appearancePortrait: {
+                  name: record.name,
+                  description: record.description || record.name,
+                  slot,
+                  style,
+                  appearanceId: record.id,
+                  ...(emotion ? { emotion } : {}),
+                  ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
+                },
+              }, signal ?? options.signal);
+            } catch (error) {
+              if ((signal ?? options.signal)?.aborted) throw error;
+              still = { ok: false, code: 'image-generation-failed', summary: error instanceof Error ? error.message : String(error) };
+            }
+            const prefix = slot === 'bust' ? 'appearance-bust' : 'appearance-face';
+            if (!still.ok || !still.resourceId.startsWith(prefix) || !still.dataUrl?.startsWith('data:image/')) {
+              failures.push(still.ok ? '생성기가 초상 그림을 돌려주지 않았습니다' : (still.summary ?? '생성 실패'));
+              continue;
+            }
+            if (/^data:image\/svg/i.test(still.dataUrl)) {
+              failures.push('생성된 그림이 SVG 라서 등록하지 않았습니다');
+              continue;
+            }
+            const kind = slot === 'face' ? 'faceset' : 'picture';
+            const applied = runTool(ctx, 'upsert_resource', { resource: { id: still.resourceId, name: still.name, kind, dataUrl: still.dataUrl } });
+            if (!applied.ok) { failures.push(applied.summary); continue; }
+            const draft = cloneProjectSharingSharedDictionaries(ctx.project);
+            const live = draft.database.characterAppearances?.find((entry) => entry.id === record.id);
+            if (!live) { failures.push('그리는 동안 외형이 지워졌습니다'); continue; }
+            const isBase = !emotion || key === 'neutral' || key === 'base';
+            if (isBase && !live[slot]) live[slot] = { resourceId: still.resourceId };
+            if (emotion) {
+              const sets = live.portraitExpressions ?? (live.portraitExpressions = {});
+              const map = { ...(sets[slot] ?? {}), [emotion]: still.resourceId };
+              if (isBase) map.base = still.resourceId;
+              sets[slot] = map;
+            }
+            if (slot === 'face') pointPairedFacesAtAppearance(draft, record.id);
+            if (actorIds.length) linkActorsToAppearance(draft, record.id, actorIds);
+            ctx.project = draft;
+            Object.assign(record, live);
+            made.push({ resourceId: still.resourceId, emotion, dataUrl: still.dataUrl });
+          }
+          const slotLabel = slot === 'bust' ? '흉상' : '얼굴';
+          const execution = made.length
+            ? {
+                ok: true,
+                summary: `${record.name} ${slotLabel}${made.length > 1 ? ` ${made.length}장` : ''}을 그려 외형 ${record.id} 에 넣었습니다.${created ? ' 외형 레코드를 새로 만들었습니다.' : ''} 배우는 appearanceId 로 잇습니다.${failures.length ? ` 일부 실패: ${failures.join(' / ')}` : ''}`,
+                data: { status: failures.length ? 'partial' : 'generated', appearanceId: record.id, slot, resourceIds: made.map((item) => item.resourceId), expressions: made.map((item) => item.emotion ?? 'base') },
+              }
+            : { ok: false, summary: `${record.name} ${slotLabel}을 그리지 못했습니다: ${failures.join(' / ') || '산출이 없습니다'}. 임시 그림은 등록하지 않았습니다.` };
+          const visuals: ActivityVisual[] = [];
+          for (const item of made) {
+            if (!item.dataUrl) continue;
+            const uploaded = await activityThumbnail(item.dataUrl).catch(() => undefined);
+            if (uploaded) visuals.push({ kind: 'asset', title: `${record.name} ${slotLabel}${item.emotion ? ` (${item.emotion})` : ''}`, caption: '새로 그린 초상', phase: 'read', target: `resource:${item.resourceId}`, resourceId: item.resourceId, uploaded });
+          }
+          recordCall({ toolCallId: id, name: tool.name, args: params, result: execution, ...(visuals.length ? { visuals } : {}) });
           if (!execution.ok) throw new Error(execution.summary);
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === 'generate_walk_chip' && walkChipStarts >= WALK_CHIP_RUN_BUDGET) {
@@ -3006,7 +3072,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         } : undefined;
         const facesLeft = () => Math.max(0, PORTRAIT_RUN_BUDGET - portraitDraws);
         const countedDraw = (args: Record<string, unknown>, signal?: AbortSignal) => {
-          if (facesLeft() <= 0) return Promise.resolve({ ok: false as const, code: 'budget', summary: `이번 실행의 얼굴 상한 ${PORTRAIT_RUN_BUDGET}장을 다 썼다` });
+          if (facesLeft() <= 0) return Promise.resolve({ ok: false as const, code: 'budget', summary: `이번 실행의 얼굴·흉상 상한 ${PORTRAIT_RUN_BUDGET}장을 다 썼다` });
           portraitDraws += 1;
           return deps.drawFace(args, signal);
         };

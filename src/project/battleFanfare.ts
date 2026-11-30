@@ -9,9 +9,9 @@ export type BattleFanfareStyle = "burst" | "classic" | "minimal";
 export const BATTLE_FANFARE_STYLES: readonly BattleFanfareStyle[] = ["burst", "classic", "minimal"];
 
 export const BATTLE_FANFARE_STYLE_LABELS: Readonly<Record<BattleFanfareStyle, string>> = {
-  burst: "화려하게(빛줄기·파티클)",
-  classic: "고전(창만 크게)",
-  minimal: "간단히(창만)",
+  burst: "화려하게",
+  classic: "표준",
+  minimal: "간단히",
 };
 
 export interface BattleFanfareSettings {

@@ -151,4 +151,25 @@ describe("ESC 허브 메뉴", () => {
     // Mobile portrait windowPanel: 320×panelH 그대로
     expect(hubBoardFor(project, mkViewport(195, 230, 400))).toMatchObject({ w: 320, h: 400, zoom: 1, tall: true });
   });
+
+  it("터치 UI 호스트에서는 PC 단축키(Esc·Q/E·1~4) 대신 터치 안내(B 돌아가기)를 표시한다", () => {
+    const project = combatProject();
+    const session = startSession(project, 1);
+    const leadId = session.partyActorIds[0]!;
+    const hubPanel = renderHubMenu({
+      project, session, slots: [], mode: "main", selectedCommand: "items", actions: noop,
+      board: { w: 320, h: 360, zoom: 1, tall: true, touch: true }, hubSel: 0, hubCand: -1,
+      hubActions: { focus: () => undefined, openPage: () => undefined, back: () => undefined },
+    });
+    expect(hubPanel.querySelector("[data-testid='hub-tile-items'] .k")).toBeNull();
+    const skillsPanel = renderHubMenu({
+      project, session, slots: [], mode: "detail", selectedCommand: "skills", skillActorId: leadId, actions: noop,
+      board: { w: 320, h: 360, zoom: 1, tall: true, touch: true }, hubSel: 0, hubCand: -1,
+      hubActions: { focus: () => undefined, openPage: () => undefined, back: () => undefined },
+    });
+    const headText = skillsPanel.querySelector(".hub-head")?.textContent ?? "";
+    expect(headText).toContain("B 돌아가기");
+    expect(headText).not.toContain("Esc 돌아가기");
+    expect(skillsPanel.querySelector(".hub-head .kb")).toBeNull();
+  });
 });

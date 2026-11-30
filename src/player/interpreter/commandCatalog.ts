@@ -1,4 +1,6 @@
 import { applyJournalLine } from "./journalCommands";
+import { executePluginCommand } from "./pluginCommand";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { normalizeLiftRide } from "@/project/eventCommands/liftRide";
 import { isParticlePreset, normalizeParticleDurationMs, normalizeParticleSizePercent, normalizeShakeDirection } from "@/project/eventCommands/cinematicStaging";
 import { playerChoiceText } from "@/project/choiceText";
@@ -369,15 +371,18 @@ function executeM2Command(
     return pause("wait", { kind: "wait", ms: HIDE_SHOW_SCREEN_FADE_MS });
   }
 
-  // 일회성 화면 효과: 상태 기록(executeM2RuntimeCommand) 후 블로킹 pause 로 플레이어에 위임.
+  // 일회성 화면 효과: 상태 기록(executeM2RuntimeCommand) 후 플레이어에 위임.
+  // wait:false(컷신 동시 연출 등)이면 화면을 막지 않고 바로 다음 명령과 함께 돈다.
   if (entry.title === "Flash Screen" && executeM2RuntimeCommand(state.session, entry, command, m2Context)) {
     const rgb = screenColorToRgb(fieldString(command.fields, "color", "white"));
+    const wait = fieldBoolean(command.fields, "wait", true);
     return pause("flashScreen", {
       kind: "flashScreen",
       red: rgb.red,
       green: rgb.green,
       blue: rgb.blue,
       durationMs: clampMs(fieldNumber(command.fields, "durationMs", 300)),
+      ...(wait ? {} : { wait: false }),
     });
   }
 
@@ -394,22 +399,26 @@ function executeM2Command(
     );
     if (plan.kind !== "flash") return resumeNext(frame);
     const rgb = screenColorToRgb(plan.color);
+    const wait = fieldBoolean(command.fields, "wait", true);
     return pause("flashScreen", {
       kind: "flashScreen",
       red: rgb.red,
       green: rgb.green,
       blue: rgb.blue,
       durationMs: clampMs(plan.durationMs),
+      ...(wait ? {} : { wait: false }),
     });
   }
 
   if (entry.title === "Shake Screen" && executeM2RuntimeCommand(state.session, entry, command, m2Context)) {
     const direction = normalizeShakeDirection(command.fields.direction);
+    const wait = fieldBoolean(command.fields, "wait", true);
     return pause("shakeScreen", {
       kind: "shakeScreen",
       intensity: fieldNumber(command.fields, "intensity", 3),
       durationMs: clampMs(fieldNumber(command.fields, "durationMs", 400)),
       ...(direction !== "both" ? { direction } : {}),
+      ...(wait ? {} : { wait: false }),
     });
   }
 
@@ -544,6 +553,7 @@ function triggerEnding(
   }
 
   state.session.flags[`ending:${ending.id}`] = true;
+  getSessionPluginHost(state.session)?.dispatchHook("onEnding", { endingId: ending.id });
   const clear = { endingId: ending.id };
   const finalCommand: Command = { kind: "ending", title: ending.name, message: "", ...(ending.presentation ? { presentation: ending.presentation } : {}) };
   ENDING_CLEAR_COMMANDS.set(finalCommand, ending.id);
@@ -1314,6 +1324,8 @@ export function executeCommand(
     }
     case "script":
       return executeScriptCommand(state, frame, command, executeCommand);
+    case "pluginCommand":
+      return executePluginCommand(state, frame, command, executeCommand);
     default:
       console.warn("[interpreter] 알 수 없는 command kind, 이벤트 중단");
       return { kind: "done" };

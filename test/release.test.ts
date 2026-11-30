@@ -7,8 +7,12 @@ import {
   decideAutoRelease,
   diffFailedFiles,
   evaluateAppUpdateE2eNeed,
+  evaluateDraftRecovery,
+  evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
+  isTransientGhError,
   layerBaselines,
+  parseRecoveryAttemptedShas,
   runCompleteness,
   selectUserFacingCommits,
   summarizeShardReports,
@@ -19,6 +23,7 @@ import {
   normalizePackageLockForHash,
   prunePerDemoCache,
   resolveDemoCacheScope,
+  shouldRunPrDemoBake,
   sortDemosByWeight,
 } from "../scripts/content/bake-demos-lib.mjs";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from "node:fs";
@@ -567,10 +572,10 @@ describe("releaseTooling", () => {
       holdPrs: [],
       draftTags: [],
       openReleasePr: null,
-      now: "2026-11-28T00:15:00Z",
+      now: "2026-11-28T00:10:00Z",
     });
 
-    it("조건과 하루 상한이 다 맞으면 ci-full 없이도 발행한다(15분 경계 포함)", () => {
+    it("조건과 하루 상한이 다 맞으면 ci-full 없이도 발행한다(10분 경계 포함)", () => {
       const decision = decideAutoRelease(passing());
       expect(decision.release).toBe(true);
       expect(decision.reasons).toEqual([]);
@@ -579,9 +584,9 @@ describe("releaseTooling", () => {
     it("하나라도 안 맞으면 넘어가고 안 맞는 것마다 이유를 남긴다", () => {
       const cases = [
         [{ userCommits: [] }, "user-commits"],
-        [{ now: "2026-11-28T00:14:00Z" }, "since-publish"],
+        [{ now: "2026-11-28T00:09:00Z" }, "since-publish"],
         [{ holdPrs: [{ number: 5040 }] }, "hold-label"],
-        [{ recentReleaseTags: Array.from({ length: 48 }, (_, index) => `v0.4${10 + index}.0`) }, "daily-cap"],
+        [{ recentReleaseTags: Array.from({ length: 72 }, (_, index) => `v0.4${10 + index}.0`) }, "daily-cap"],
         [{ draftTags: ["v0.430.0"] }, "no-draft"],
         [{ openReleasePr: { number: 5041, auto: true } }, "no-open-release-pr"],
       ];
@@ -669,6 +674,232 @@ describe("releaseTooling", () => {
     });
   });
 
+  describe("release/next ci-fast 초록 재사용 판정 (releaseGate)", () => {
+    const shaA = "a".repeat(40);
+    const shaB = "b".repeat(40);
+    const green = { missing: [], pending: [], failed: [] };
+    const base = {
+      baseSha: shaA,
+      currentMainSha: shaA,
+      prParentSha: shaA,
+      changedFiles: ["package.json", "package-lock.json", "CHANGELOG.md"],
+      packageManifestDiffOnlyVersion: true,
+      lockfileDiffOnlyVersion: true,
+      baseChecksEvaluation: green,
+    };
+
+    it("버전·CHANGELOG 만 바뀌고 origin/main 이 이미 ci-fast 초록이면 재사용한다", () => {
+      expect(evaluateReleaseCiFastReuse(base)).toMatchObject({ reuse: true, waitForBase: false });
+    });
+
+    it("origin/main 의 ci-fast 가 진행 중이면 중복 디스패치 대신 그 판을 기다린다", () => {
+      expect(
+        evaluateReleaseCiFastReuse({
+          ...base,
+          baseChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+        }),
+      ).toMatchObject({ reuse: false, waitForBase: true });
+    });
+
+    it("main 이동·부모 불일치·코드 파일 변경·의존성 변경·체크 실패/누락은 보수적으로 재사용을 거부한다", () => {
+      const rejected = [
+        { currentMainSha: shaB },
+        { prParentSha: shaB },
+        { baseSha: "short" },
+        { changedFiles: ["package.json", "src/app/main.ts"] },
+        { changedFiles: [] },
+        { changedFiles: null },
+        { packageManifestDiffOnlyVersion: false },
+        { lockfileDiffOnlyVersion: false },
+        { baseChecksEvaluation: null },
+        { baseChecksEvaluation: { missing: ["fast"], pending: [], failed: [] } },
+        { baseChecksEvaluation: { missing: [], pending: [], failed: [{ name: "fast" }] } },
+      ];
+      for (const override of rejected) {
+        expect(evaluateReleaseCiFastReuse({ ...base, ...override })).toMatchObject({
+          reuse: false,
+          waitForBase: false,
+        });
+      }
+    });
+
+    it("isTransientGhError 는 GitHub 5xx/504 및 네트워크 일시 오류만 재시도 대상으로 본다", () => {
+      expect(isTransientGhError("HTTP 504: 504 Gateway Timeout (https://api.github.com/graphql)")).toBe(true);
+      expect(isTransientGhError("error fetching labels: non-200 OK status code: 504 Gateway Timeout body: <html>")).toBe(true);
+      expect(isTransientGhError("HTTP 502: Bad Gateway")).toBe(true);
+      expect(isTransientGhError("Post https://api.github.com/graphql: net/http: TLS handshake timeout")).toBe(true);
+      expect(isTransientGhError("HTTP 422: Validation Failed")).toBe(false);
+      expect(isTransientGhError("HTTP 403: Resource not accessible by integration")).toBe(false);
+      expect(isTransientGhError("")).toBe(false);
+    });
+
+    it("evaluateDraftRecovery 는 실패한 초안 뒤에 새 초록 origin/main 이 들어오면 SHA 당 1회 복구한다", () => {
+      const brokenSha = "1".repeat(40);
+      const fixedSha = "2".repeat(40);
+      const green = { missing: [], pending: [], failed: [] };
+      const draft = { tag: "v0.450.0", createdAt: "2026-11-29T14:17:06Z" };
+      const failedRun = {
+        id: 100,
+        status: "completed",
+        conclusion: "failure",
+        headSha: brokenSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-11-29T14:17:13Z",
+      };
+
+      // 실패 후 새 초록 main 커밋 → 복구 디스패치
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // 같은 실패 SHA 그대로이면 무한 재시도 금지
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 진행 중인 desktop-release 가 있으면 대기
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [{ ...failedRun, status: "in_progress", conclusion: null }],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // hold-release 활성 또는 main ci-fast 미통과면 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [{ number: 5501 }],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+          desktopRuns: [failedRun],
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 초안 직후(5분 미만) 실행 이력 없음 → 초기 디스패치와 경쟁하지 않고 대기
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [],
+          now: "2026-11-29T14:19:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 초안 후 5분 경과 + 디스패치 누락(이력 없음) → 복구 디스패치
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [],
+          now: "2026-11-29T14:23:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // API 조회 실패(desktopRuns=null 또는 attemptedSourceShas=null)는 빈 이력으로 오인하지 않고 보수적으로 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: null,
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [failedRun],
+          attemptedSourceShas: null,
+          now: "2026-11-29T14:30:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // schedule 이 fixedSha 위에서 돌았더라도 실제로는 깨진 태그(brokenSha)를 빌드했으므로 source_ref=fixedSha 복구를 막지 않는다
+      const scheduledFailAtFixed = {
+        id: 101,
+        status: "completed",
+        conclusion: "failure",
+        headSha: fixedSha,
+        event: "schedule",
+        createdAt: "2026-11-29T14:30:00Z",
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [scheduledFailAtFixed],
+          now: "2026-11-29T14:35:00Z",
+        }),
+      ).toMatchObject({ recover: true, tag: "v0.450.0", sourceRef: fixedSha });
+
+      // 외부 사용자가 위조한 코멘트 마커는 무시하고 자동화 계정(github-actions[bot]) 코멘트만 인정한다
+      const spoofedOnly = parseRecoveryAttemptedShas(
+        [{ author: "external-user", body: `<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->` }],
+        "v0.450.0",
+      );
+      expect(spoofedOnly.size).toBe(0);
+
+      // 이미 추적 이슈 마커로 (tag, source_ref=fixedSha) 복구를 시도한 경우 재시도 금지
+      const attempted = parseRecoveryAttemptedShas(
+        [{ author: "github-actions[bot]", body: `v0.450.0 초안 자동 복구\n<!-- draft-recovery tag=v0.450.0 source_ref=${fixedSha} -->` }],
+        "v0.450.0",
+      );
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: brokenSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [scheduledFailAtFixed],
+          attemptedSourceShas: attempted,
+          now: "2026-11-29T14:35:00Z",
+        }).recover,
+      ).toBe(false);
+    });
+  });
+
   describe("데모 굽기 캐시·병렬 도우미 (bake-demos-lib)", () => {
     it("normalizePackageLockForHash 는 루트 버전 범프를 무시하고 의존성 변경만 반영한다", () => {
       const v1 = JSON.stringify({ name: "oprn", version: "0.420.0", packages: { "": { version: "0.420.0" }, "node_modules/zod": { version: "4.6.7" } } });
@@ -706,6 +937,47 @@ describe("releaseTooling", () => {
       expect(isDemoCacheInputRelevant("assets/bgm-release-v1.json", "flagship")).toBe(true);
       expect(isDemoCacheInputRelevant("src/project/dialogueStyles.ts", "flagship")).toBe(false);
       expect(isDemoCacheInputRelevant("src/assets/sharedCharacterGraphics.json", "flagship")).toBe(false);
+    });
+
+    it("shouldRunPrDemoBake 는 데모·타일셋·코어 충돌 변경에만 true 를 돌려주고 일반 UI/문서 PR 은 건너뛴다", () => {
+      expect(shouldRunPrDemoBake(["src/editor/panels/database.ts", "README.md", "openwiki/release-and-version.md"])).toEqual({
+        run: false,
+        matchedFiles: [],
+      });
+      expect(shouldRunPrDemoBake(["src/assets/beodeulCityTileset.json"])).toEqual({
+        run: true,
+        matchedFiles: ["src/assets/beodeulCityTileset.json"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/flagship/fallen/forestMaps.ts", "src/editor/app.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/flagship/fallen/forestMaps.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/collision.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/collision.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/eventDrafts.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/eventDrafts.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/project/types/events.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/project/types/events.ts"],
+      });
+      expect(isDemoCacheInputRelevant("src/project/types/events.ts", "graph")).toBe(true);
+      expect(isDemoCacheInputRelevant("src/project/types/events.ts", "flagship")).toBe(true);
+      expect(shouldRunPrDemoBake(["src/project/types/database.ts", "src/project/persistence/electronRepository.ts"])).toEqual({
+        run: false,
+        matchedFiles: [],
+      });
+      expect(shouldRunPrDemoBake(["src/editor/tools/jrpgChapterTools.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/editor/tools/jrpgChapterTools.ts"],
+      });
+      expect(shouldRunPrDemoBake(["src/editor/lootFeedback.ts"])).toEqual({
+        run: true,
+        matchedFiles: ["src/editor/lootFeedback.ts"],
+      });
     });
 
     it("prunePerDemoCache 는 데모마다 최신 N개만 남기고 다른 데모의 항목은 지우지 않는다", () => {

@@ -7,14 +7,23 @@
 
 import type { GameMap, Project, SectionStructureKitDef, TilesetDef } from "@/project/types";
 import { isPassable } from "@/project/collision";
+import { preloadBundledJson } from "@/project/defaults/bundledJson";
+import { bundledTilesetById, preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import { readTileset } from "@/project/lazyTilesetRead";
 import { lookKit } from "@/project/kitLook";
 import { footprintFromUpper, footprintRefusal } from "@/project/objectFootprint";
 import { checkKitPlacement } from "@/project/kitPlacementRules";
+import {
+  findSharedPrefabSourceTilesetIds,
+  installSharedPrefabOnTileset,
+  querySharedPrefabsForTileset,
+  sharedPrefabCatalogReady,
+  type SharedPrefabEntry,
+} from "@/project/sharedPrefabCatalog";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
-import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts } from "./objectSearch";
+import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
 
@@ -49,6 +58,28 @@ function installFamilyObject(project: Project, map: GameMap, query: string): Sec
   return undefined;
 }
 
+function findSharedStylePrefab(tileset: TilesetDef | undefined, rawQuery: string): SharedPrefabEntry | undefined {
+  if (!tileset || !rawQuery || !sharedPrefabCatalogReady()) return undefined;
+  const q = rawQuery.trim();
+  const entries = querySharedPrefabsForTileset(tileset, { theme: "all" }).entries;
+  return entries.find((entry) =>
+    entry.installedKitId === q
+    || entry.kitId === q
+    || `kit:${entry.sourceTilesetId}/${entry.kitId}` === q
+    || entry.title === q,
+  );
+}
+
+/** 같은 화풍(버들류·몬스터 수집류)의 다른 시트 프리팹·건물도 id 나 정확한 이름으로 찾아 온디맨드 이식한다. */
+function installSameStylePrefab(project: Project, map: GameMap, query: string): SectionStructureKitDef | undefined {
+  const readonlyTileset = readTileset(project.tilesets, map.tilesetId);
+  const entry = findSharedStylePrefab(readonlyTileset, query);
+  if (!entry) return undefined;
+  const target = project.tilesets[map.tilesetId];
+  if (!target) return undefined;
+  return installSharedPrefabOnTileset(target, entry, (id) => readTileset(project.tilesets, id) ?? bundledTilesetById(id));
+}
+
 function objectKind(kit: SectionStructureKitDef): string {
   return kit.ai?.tags?.find((tag) => KIND_TAGS.has(tag)) ?? "prop";
 }
@@ -58,10 +89,10 @@ function growth(kit: SectionStructureKitDef): { x: boolean; y: boolean } {
   return { x: axis === "horizontal" || axis === "both", y: axis === "vertical" || axis === "both" };
 }
 
-/** 바로 깔기(`place_object`)가 id 로 짚는 물건 킷 — 팩 프리셋이 아닌 손 도트 실내·저작·차량 킷(8×8 이하)도 id 정확 일치로 찍는다. */
+/** 바로 깔기(`place_object`)·이식 프리팹이 id 로 짚는 구조 킷 — id 정확 일치면 크기 제한 없이 찍는다. */
 function objectKitById(tileset: TilesetDef | undefined, id: string): SectionStructureKitDef | undefined {
   const kit = (tileset?.structureKits ?? []).find((candidate) => candidate.id === id);
-  if (!kit || kit.width > 8 || kit.height > 8 || kit.width * kit.height > 64 || !kit.rows?.length) return undefined;
+  if (!kit || kit.kind !== "section" || !kit.rows?.length) return undefined;
   return kit;
 }
 
@@ -182,27 +213,34 @@ function centerLineWarning(project: Project, map: GameMap, objectId: string, x: 
 const listTilesetObjects: ToolDefinition = {
   name: "list_tileset_objects",
   description:
-    "현재 타일셋의 여러 칸 물체 목록 — 버들항 기본 기물, 설치한 팩 프리셋의 가로등·신호등·자판기·벤치·창문·문·차선·횡단보도 등. "
-    + "손 도트 실내 칩셋에서는 사용자가 공방에서 그려 넣은 기물(id workshop:…)이 나온다. "
-    + "같은 그림체 계열 칩셋(예: 버들항과 실내 v5) 맵에서는 계열 기물 묶음(버들항풍 기물, source:family)도 나온다 — 찍으면 그 칸만 이 타일셋에 이식된다. "
+    "현재 타일셋과 같은 화풍(버들류 16px 3/4 · 몬스터 수집류 GBA풍)의 여러 칸 물체·건물 프리팹 목록 — 버들항 기본 기물, 팩 프리셋의 가로등·신호등·자판기·벤치·창문·문·차선·횡단보도, 공방 기물(workshop:…), 같은 화풍의 다른 시트 건물·소품까지 이름으로 찾는다. "
+    + "scope:'style' 을 주거나 현재 시트에 맞는 낱말이 0건이면 같은 화풍의 전체 시트 프리팹(source:'style', sourceTilesetId)까지 함께 보여 주며, 찍을 때 그 칸만 현재 맵 타일셋에 자동 이식된다. "
     + "id·이름·크기·태그·놓는 면·종류(decal 바닥 표시/prop 막힘/tall 밑줄만 막힘/wallmount 벽·옥상 부착/door 문/overhead 머리 위)·이어 찍기 축. "
     + "place(장소·용도)·surface(floor/water/wall)·maxWidth·maxHeight 로 거르고, 이름·태그가 질의와 정확히 같은 물체부터 보여 준다. "
+    + "같은 이름(또는 이름 A·B·C) 변형은 한 행으로 접고 variantIds 에 남긴다. 행 id 를 지정 없이 찍으면 도구가 프로젝트 열쇠와 자리로 변형을 고른다. "
     + "응답 = 요약(총 수·많은 태그) + 앞 limit 개(기본 40) + nextOffset. 놓을 때는 stamp_tileset_object.",
   mode: "read",
   parameters: {
     type: "object",
     properties: {
       mapId: { type: "string" },
-      query: { type: "string", description: "선택. 이름·id·설명·태그에 든 낱말로 거른다. 사용자가 말한 물건 이름을 그대로 넣는다." },
+      query: { type: "string", description: "선택. 이름·id·설명·태그에 든 낱말로 거른다. 사용자가 말한 물건·건물 이름을 그대로 넣는다." },
+      scope: { type: "string", enum: ["map", "style"], description: "선택. map(기본: 현재 맵 시트 + 계열 기본 기물, 0건이면 자동으로 같은 화풍 전체 검색) · style(같은 화풍의 다른 모든 시트 건물·프리팹까지 통합 검색)" },
       ...OBJECT_FILTER_PROPERTIES,
       limit: { type: "integer", minimum: 1, maximum: 200, description: "선택. 한 번에 보일 개수(기본 40)" },
       offset: { type: "integer", minimum: 0, description: "선택. 건너뛸 개수(data.nextOffset)" },
     },
     required: ["mapId"],
   },
+  prepare(args) {
+    const wantsStyle = args.scope === "style" || (typeof args.query === "string" && args.query.trim().length > 0);
+    return wantsStyle ? preloadBundledJson(["sharedPrefabCatalog"]) : Promise.resolve();
+  },
   run(project, args): ToolExecResult {
     const map = requireMap(project, args.mapId as string);
+    const tileset = readTileset(project.tilesets, map.tilesetId);
     const query = typeof args.query === "string" ? args.query.trim() : "";
+    const scope = args.scope === "style" ? "style" : "map";
     const filter = parseObjectFilter(args);
     const limit = args.limit === undefined ? 40 : Math.max(1, Math.min(200, Number(args.limit)));
     const offset = args.offset === undefined ? 0 : Math.max(0, Number(args.offset));
@@ -218,8 +256,24 @@ const listTilesetObjects: ToolDefinition = {
         return words.every(word => fields.some(field => field.includes(word))) && matchesObjectFilter(searchable, filter);
       })
       .sort((a, b) => Number(b.placed) - Number(a.placed) || a.rank - b.rank || a.index - b.index);
-    const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId })));
-    const objects = collapsed.slice(offset, offset + limit).map(({ kit, source, searchable, variantIds }) => {
+    const collapsed = collapseVariants(ranked.map(entry => ({ ...entry, id: entry.kit.id, name: entry.kit.name ?? entry.kit.id, tilesetId: map.tilesetId, foldCatalog: variantFoldCatalog(entry.kit.ai?.description, entry.kit.ai?.tags) })));
+    const ownIds = new Set(collapsed.map((row) => row.id));
+    const includeStyle = (scope === "style" || (collapsed.length === 0 && query.length > 0)) && sharedPrefabCatalogReady() && Boolean(tileset);
+    const styleEntries = includeStyle && tileset
+      ? querySharedPrefabsForTileset(tileset, { theme: "all", ...(query ? { query } : {}) }).entries.filter((entry) => {
+        if (ownIds.has(entry.installedKitId) || ownIds.has(entry.kitId)) return false;
+        const searchable = {
+          id: entry.installedKitId,
+          name: entry.title,
+          tags: [entry.sourceTilesetName, entry.theme],
+          width: entry.width,
+          height: entry.height,
+          surface: "floor" as const,
+        };
+        return matchesObjectFilter(searchable, filter);
+      })
+      : [];
+    const ownRows = collapsed.map(({ kit, source, searchable, variantIds }) => {
       const axes = growth(kit);
       return {
         id: kit.id,
@@ -235,7 +289,20 @@ const listTilesetObjects: ToolDefinition = {
         ...(kit.ai?.description ? { description: kit.ai.description } : {}),
       };
     });
-    const total = collapsed.length;
+    const styleRows = styleEntries.map((entry) => ({
+      id: entry.installedKitId,
+      name: `${entry.title} [${entry.sourceTilesetName}]`,
+      width: entry.width,
+      height: entry.height,
+      kind: entry.use === "structure" ? "tall" : "prop",
+      surface: "floor" as const,
+      source: "style" as const,
+      sourceTilesetId: entry.sourceTilesetId,
+      tags: [entry.sourceTilesetName, entry.theme],
+    }));
+    const allRows = [...ownRows, ...styleRows];
+    const objects = allRows.slice(offset, offset + limit);
+    const total = allRows.length;
     const folded = ranked.length - collapsed.length;
     const placedCount = filter.place === undefined ? 0 : ranked.filter(entry => entry.placed).length;
     const label = [query && `"${query}"`, describeObjectFilter(filter)].filter(Boolean).join(" · ");
@@ -246,8 +313,8 @@ const listTilesetObjects: ToolDefinition = {
     const familyCount = ranked.filter(({ source }) => source === "family").length;
     return {
       summary: total === 0
-        ? `${map.name} 타일셋(${map.tilesetId})에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없을 때만 generate_missing_object.`
-        : `${map.name} 타일셋의 물체 ${total}개${label ? `(${label})` : ""}${familyCount ? ` — 계열 묶음 ${familyCount}개 포함` : ""}${folded ? ` · 변형 ${folded}개는 variantIds 로 접음` : ""}${filter.place !== undefined ? ` · 장소 맞음 ${placedCount}개가 앞` : ""}`
+        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없을 때만 generate_missing_object.`
+        : `${map.name} 타일셋의 물체 ${total}개${label ? `(${label})` : ""}${familyCount ? ` — 계열 묶음 ${familyCount}개 포함` : ""}${styleRows.length ? ` · 같은 화풍 타 시트 ${styleRows.length}개 포함` : ""}${folded ? ` · 변형 ${folded}개는 variantIds 로 접음` : ""}${filter.place !== undefined ? ` · 장소 맞음 ${placedCount}개가 앞` : ""}`
           + `${total > objects.length ? ` · ${offset + 1}~${offset + objects.length}번째` : ""}${tagCounts.length ? ` · 많은 태그: ${formatCounts(tagCounts)}` : ""}`,
       data: { tilesetId: map.tilesetId, total, objects, ...(offset + limit < total ? { nextOffset: offset + limit } : {}),
         ...(tagCounts.length ? { topTags: tagCounts } : {}) },
@@ -258,7 +325,7 @@ const listTilesetObjects: ToolDefinition = {
 const stampTilesetObject: ToolDefinition = {
   name: "stamp_tileset_object",
   description:
-    "버들항 기본 기물이나 팩 프리셋 물체 하나를 at(왼쪽 위 칸) 또는 base(땅에 닿는 맨 아래 줄 왼쪽 칸)에 원형 그대로 찍는다(위층). objectId = list_tileset_objects 의 id(또는 정확한 이름). "
+    "버들항 기본 기물·팩 프리셋 물체·같은 화풍(버들류/몬스터 수집류)의 다른 시트 건물·프리팹 하나를 at(왼쪽 위 칸) 또는 base(땅에 닿는 맨 아래 줄 왼쪽 칸)에 원형 그대로 찍는다(위층). objectId = list_tileset_objects 의 id(예: 'shared:beodeul_city:bd-house-cafe', 'bd-object:…') 또는 정확한 이름. "
     + "막힌 밑칸(발)이 옥상·외벽·벽·천장·허공·물 위거나 그림이 다른 물체와 겹치면 거부하고 가장 가까운 빈 바닥 자리(at·base)를 알려 준다 — 그 자리로 다시 부른다. 한 줄 높이 소품은 탁자·카운터·상자 같은 다른 물체 위에 올릴 수 있다(자동으로 4층). "
     + "repeat {x,y} 는 이어 찍을 수 있는 물체(차선·횡단보도·벤치·울타리)만 — 그 축으로 물체 크기만큼 붙여 반복한다. "
     + "이미 위층 타일이 있는 칸은 overwrite:true 가 없으면 거부한다. 문(door)은 외벽 맨 아래 줄에, 창·간판(wallmount)은 외벽·옥상 안에만(밖에 걸치면 거부) 찍는다. "
@@ -269,7 +336,7 @@ const stampTilesetObject: ToolDefinition = {
     type: "object",
     properties: {
       mapId: { type: "string" },
-      objectId: { type: "string", description: "물체 id(예: \"street_lamp_left\", \"mc-veh-police-a\", \"mc-veh-police-a-l\") 또는 정확한 이름" },
+      objectId: { type: "string", description: "물체 id(예: \"street_lamp_left\", \"mc-veh-police-a\", \"shared:beodeul_city:bd-house-cafe\") 또는 정확한 이름" },
       direction: { type: "string", enum: ["right", "left", "down", "up"], description: "선택. 차량(mc-veh-*) 방향: right(오른쪽 →), left(왼쪽 ←, -l 키트), down(남향 ↓), up(북향 ↑)" },
       at: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], description: "물체 왼쪽 위 칸. at 대신 base 를 줘도 된다" },
       base: {
@@ -287,13 +354,31 @@ const stampTilesetObject: ToolDefinition = {
     required: ["mapId", "objectId"],
   },
   invalidArgsExample: { mapId: "city", objectId: "street_lamp_left", base: { x: 4, y: 11 } },
+  async prepare(args) {
+    const raw = String(args.objectId ?? "").trim();
+    if (!raw) return;
+    await preloadBundledJson(["sharedPrefabCatalog"]);
+    const sharedMatch = /^shared:([^:]+):/u.exec(raw) ?? /^kit:([^/]+)\//u.exec(raw);
+    const sourceIds = sharedMatch?.[1] ? [sharedMatch[1]] : findSharedPrefabSourceTilesetIds(raw);
+    if (sourceIds.length > 0) {
+      await preloadBundledTilesetDefinitions(sourceIds);
+    }
+  },
   run(draft, args): ToolExecResult {
     const map = requireMap(draft, args.mapId as string);
-    const familyInstalled = installFamilyObject(draft, map, String(args.objectId ?? "").trim());
+    const rawObjectId = String(args.objectId ?? "").trim();
+    const localTileset = readTileset(draft.tilesets, map.tilesetId);
+    const localQuery = resolveVehicleDirectionQuery(rawObjectId, args.direction);
+    const localExact = objectKitById(localTileset, localQuery) !== undefined
+      || packObjects(localTileset).some((kit) => kit.id === localQuery || kit.name === localQuery);
+    const familyInstalled = localExact
+      ? undefined
+      : (installFamilyObject(draft, map, rawObjectId) ?? installSameStylePrefab(draft, map, rawObjectId));
+    const effectiveObjectId = familyInstalled?.id ?? rawObjectId;
     const tileset = readTileset(draft.tilesets, map.tilesetId);
     // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸) — 이름으로 찾은 «우물» 도 그 게임의 우물이 된다. 사람 편집은 고른 킷 그대로.
     const spot = (args.at ?? args.base) as { x?: unknown; y?: unknown } | undefined;   // 집 벌의 집마다 변형을 고르는 씨(자리)
-    const kit = lookKit(tileset, findObject(tileset, String(args.objectId ?? ""), args.direction), undefined, `${map.id}|${String(spot?.x)}|${String(spot?.y)}`) as SectionStructureKitDef;
+    const kit = lookKit(tileset, findObject(tileset, effectiveObjectId, args.direction), undefined, `${map.id}|${String(spot?.x)}|${String(spot?.y)}`) as SectionStructureKitDef;
     const base = args.base as { x?: unknown; y?: unknown } | undefined;
     const at = base !== undefined && args.at === undefined
       ? { x: base.x, y: Number.isInteger(base.y) ? (base.y as number) - kit.height + 1 : base.y }

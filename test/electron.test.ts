@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { shouldBlockBrowserAppCommand } from "../electron/shared/appCommand";
 import { allowFolderSwitch, folderSwitchFlushOk, isAppRendererFrame } from "../electron/shared/folderSwitch";
 import { planWindowReload, reloadFlushAllowsReload } from "../electron/shared/reloadFlow";
 import { isolateTimers } from "./mergedTeardown";
@@ -43,6 +44,17 @@ describe("electronFolderSwitch", () => {
       expect(isAppRendererFrame("http://127.0.0.1:9999/", undefined)).toBe(false);
       expect(isAppRendererFrame("not a url", "http://[")).toBe(false);
     });
+  });
+});
+
+describe("editor mouse app-command", () => {
+  it("blocks browser back and forward only while a project is open", () => {
+    expect(shouldBlockBrowserAppCommand("browser-backward", true)).toBe(true);
+    expect(shouldBlockBrowserAppCommand("browser-forward", true)).toBe(true);
+    expect(shouldBlockBrowserAppCommand("browser-backward", false)).toBe(false);
+    expect(shouldBlockBrowserAppCommand("browser-forward", false)).toBe(false);
+    expect(shouldBlockBrowserAppCommand("browser-home", true)).toBe(false);
+    expect(shouldBlockBrowserAppCommand("media-play", true)).toBe(false);
   });
 });
 

@@ -18,6 +18,7 @@ import { bgmCatalogResourceIds } from "@/assets/bgmCatalogRuntime";
 import { CC0_ICON_ASSETS } from "@/assets/cc0IconAssets";
 import { CC0_AUDIO_ASSETS } from "@/assets/cc0AudioAssets";
 import { OPRN_BGM_ASSETS } from "@/assets/oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import { EASYRPG_RTP_ASSETS } from "@/assets/easyrpgRtp";
 import { FACESET_FACE_ASSETS } from "@/assets/facesetFaceAssets";
 import { FARMING_RESOURCE_IDS } from "@/assets/farmingSprites";
@@ -72,6 +73,7 @@ export function collectResourceIds(project: Project): Set<string> {
   for (const face of FACESET_FACE_ASSETS) ids.add(face.id);
   for (const asset of CC0_AUDIO_ASSETS) ids.add(asset.id);
   for (const asset of OPRN_BGM_ASSETS) ids.add(asset.id);
+  for (const asset of WORLDMAP_BGM_ASSETS) ids.add(asset.id);
   // 281곡 BGM 카탈로그. 여기서 빠지면 이 곡을 지정한 프로젝트가 **역직렬화 자체에 실패**한다
   // (validateOptionalResource 가 알려진 id 집합에 없다며 assert 로 던진다).
   for (const id of bgmCatalogResourceIds()) ids.add(id);

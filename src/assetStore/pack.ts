@@ -28,7 +28,11 @@ import {
   type StorePackCharacter,
   type StorePackManifest,
   type StorePackObject,
+  type StorePackPlugin,
 } from "./format";
+import { PLUGIN_API_VERSION, PLUGIN_LIMITS, type PluginManifest, type PluginPermission, type ProjectPlugin } from "../project/plugins/types";
+import { coercePluginParams, diffPluginPermissions, validatePluginManifest } from "../project/plugins/validate";
+import { scriptSourceHash } from "../project/script/types";
 import { validateObjectSpec } from "../project/objectSpec";
 import { base64ToBytes, bytesToBase64, dataUrlParts, pngSize, sniffMime } from "./sniff";
 import { WORKSHOP_ASSET_PREFIX } from "../project/workshopTiles";
@@ -47,7 +51,11 @@ export interface PackMeta {
   credits: string;
 }
 
-export interface PackSelection { readonly tilesetIds: readonly string[]; readonly assetIds: readonly string[] }
+export interface PackSelection {
+  readonly tilesetIds: readonly string[];
+  readonly assetIds: readonly string[];
+  readonly pluginIds?: readonly string[];
+}
 
 export interface PackBuildIo {
   /** 업로드 에셋의 바이트. dataUrl 이면 풀고, 내용 주소(ref)면 저장소에서 읽는다. */
@@ -73,6 +81,16 @@ export function closeSelection(project: Project, selection: PackSelection): { ti
   }
   const uploaded = new Set(Object.keys(project.assets.uploaded));
   const assetIds = new Set<string>(selection.assetIds);
+  for (const pid of selection.pluginIds ?? []) {
+    const plugin = (project.plugins ?? []).find((p) => p.id === pid);
+    if (!plugin) { missing.push(`플러그인 ${pid}`); continue; }
+    for (const bundledId of plugin.manifest.bundledAssetIds ?? []) {
+      if (uploaded.has(bundledId)) assetIds.add(bundledId);
+    }
+    for (const mappedId of Object.values(plugin.bundledAssetMap ?? {})) {
+      if (uploaded.has(mappedId)) assetIds.add(mappedId);
+    }
+  }
   for (const id of tilesetIds) for (const assetId of tilesetUploadedAssetIds(project.tilesets[id]!, uploaded)) assetIds.add(assetId);
   // 몬스터 초상의 전투 도트 시트(meta.pixelEnemySheet)는 meta 로만 이어진 그림이라 따로 딸려 보낸다.
   for (const id of [...assetIds]) {
@@ -201,6 +219,29 @@ export async function buildPack(project: Project, selection: PackSelection, meta
   }
   const characters = packCharacters(project, assets);
   const objects = packObjects(tilesets);
+  const plugins: StorePackPlugin[] = [];
+  for (const pid of selection.pluginIds ?? []) {
+    const found = (project.plugins ?? []).find((p) => p.id === pid);
+    if (!found) continue;
+    const exportedAliases: Record<string, string> = {};
+    for (const [authoredId, installedId] of Object.entries(found.bundledAssetMap ?? {})) {
+      if (
+        authoredId !== "__proto__"
+        && authoredId !== "constructor"
+        && authoredId !== "prototype"
+        && Object.hasOwn(assets, installedId)
+      ) {
+        exportedAliases[authoredId] = installedId;
+      }
+    }
+    // Security L1: ship TS source + manifest only (NEVER precompiled JS).
+    plugins.push({
+      id: found.id,
+      source: found.source,
+      manifest: structuredClone(found.manifest),
+      ...(Object.keys(exportedAliases).length > 0 ? { bundledAssetMap: exportedAliases } : {}),
+    });
+  }
   const previewShas: string[] = [];
   for (const bytes of previews) previewShas.push((await addBlob(bytes, "미리보기")).sha);
   if (previewShas.length === 0) {
@@ -217,7 +258,13 @@ export async function buildPack(project: Project, selection: PackSelection, meta
     license: meta.license,
     aiGenerated: meta.aiGenerated || closed.assetIds.some((id) => aiMaker(project.assets.uploaded[id]!) !== null),
     credits: meta.credits.trim(),
-    content: { assets, tilesets, ...(characters.length > 0 ? { characters } : {}), ...(objects.length > 0 ? { objects } : {}) },
+    content: {
+      assets,
+      tilesets,
+      ...(characters.length > 0 ? { characters } : {}),
+      ...(objects.length > 0 ? { objects } : {}),
+      ...(plugins.length > 0 ? { plugins } : {}),
+    },
     previews: previewShas.slice(0, 6),
     blobs: [...blobs].map(([sha256, blob]) => ({ sha256, mime: blob.mime, bytes: blob.bytes.byteLength })),
   };
@@ -279,6 +326,14 @@ export function basicTilesetFor(assetId: string, name: string, width: number, he
   };
 }
 
+export interface CompiledPackPlugin {
+  readonly ok: boolean;
+  readonly compiled: string;
+  readonly manifest?: PluginManifest;
+  readonly sourceHash: string;
+  readonly error?: string;
+}
+
 export interface ApplyContext {
   readonly slug: string;
   readonly version: number;
@@ -294,6 +349,26 @@ export interface ApplyContext {
   readonly storedRefs?: ReadonlyMap<string, NonNullable<UploadedAsset["ref"]>>;
   /** 같은 blob 을 두 번 base64 인코딩하지 않도록 공유하는 캐시. */
   readonly restoredDataUrls?: Map<string, string>;
+  /**
+   * 보안 L1: 팩에 `content.plugins[]` 가 있으면 호스트 컴파일러가 TS source 를 직접 컴파일해 검증한다.
+   * 생략되면 플러그인은 `compiled: ""` / `enabled: false` 상태로 보류 설치된다.
+   */
+  readonly compilePluginSource?: (
+    source: string,
+    existingPermissions?: readonly PluginPermission[],
+  ) => CompiledPackPlugin;
+  /**
+   * 준비 단계에서 이미 컴파일·검증한 플러그인 결과(plugin id -> CompiledPackPlugin).
+   * 제공되면 재컴파일하지 않고 이 결과를 그대로 사용해 준비→설치 간 권한 변조(TOCTOU)를 막는다.
+   */
+  readonly precompiledPlugins?: ReadonlyMap<string, CompiledPackPlugin>;
+  /** 업데이트 시 권한 상승이 감지될 때 사용자가 명시 승인했는가. 기본 false(상승 시 거부). */
+  readonly allowPermissionEscalation?: boolean;
+  /**
+   * 신규 플러그인 설치 시 사용자가 명시 승인한 권한 집합(plugin id -> 승인된 권한 목록).
+   * 지정된 경우 최종 컴파일 권한이 승인 집합과 정확히 일치할 때만 활성화한다(불일치 시 거부).
+   */
+  readonly approvedNewPluginPermissions?: ReadonlyMap<string, readonly PluginPermission[]>;
 }
 
 export interface ApplyResult {
@@ -302,6 +377,8 @@ export interface ApplyResult {
   /** 팩의 전투 애니메이션이 프로젝트에서 받은 id(이미 있던 것 포함 — 이번에 새로 넣은 것은 addedAnimationIds). */
   readonly animationIds?: string[];
   readonly addedAnimationIds?: string[];
+  /** 팩이 설치한 플러그인 id 목록. */
+  readonly pluginIds?: string[];
   /** 이미 넣은 판본을 새 판본으로 바꿨으면 true. */
   readonly replaced: boolean;
 }
@@ -370,6 +447,8 @@ export function applyPackToProject(project: Project, manifest: StorePackManifest
       throw new Error(`타일셋 ${tileset.name}: 칸 수(${tileset.count}칸, 한 줄 ${tileset.tilesPerRow}칸)가 그림 ${size.width}×${size.height} 보다 큽니다.`);
     }
   }
+  // 플러그인 충돌·상한·컴파일·권한 검증을 프리플라이트로 먼저 완료해, 거부 시 에셋/타일셋 부분 쓰기가 남지 않게 한다.
+  const preparedPlugins = preparePackPlugins(project, manifest, context, assetIdMap);
   for (const [id, packAsset] of Object.entries(manifest.content.assets)) {
     const bytes = context.blob(packAsset.blob);
     const mime = sniffMime(bytes);
@@ -449,10 +528,160 @@ export function applyPackToProject(project: Project, manifest: StorePackManifest
     project.tilesets[tileset.id] = tileset;
   }
   const animations = applyPackBattleAnimations(project, manifest, slug, assetIdMap);
+  if (preparedPlugins.installedIds.length > 0) {
+    project.plugins = preparedPlugins.nextPlugins;
+  }
+  const pluginIds = preparedPlugins.installedIds;
   return {
     assetIds: [...assetIdMap.values()], tilesetIds: [...tilesetIdMap.values()], replaced,
     ...(animations.animationIds.length ? animations : {}),
+    ...(pluginIds.length ? { pluginIds } : {}),
   };
+}
+
+function preparePackPlugins(
+  project: Project,
+  manifest: StorePackManifest,
+  context: ApplyContext,
+  assetIdMap: ReadonlyMap<string, string>,
+): { readonly nextPlugins: ProjectPlugin[]; readonly installedIds: string[] } {
+  const incoming = manifest.content.plugins ?? [];
+  if (incoming.length === 0) return { nextPlugins: [...(project.plugins ?? [])], installedIds: [] };
+  const list: ProjectPlugin[] = [...(project.plugins ?? [])];
+  const installedIds: string[] = [];
+
+  const newIds = new Set<string>();
+  for (const packPlugin of incoming) {
+    const validated = validatePluginManifest(packPlugin.manifest);
+    if (validated.ok && !list.some((p) => p.id === validated.manifest.id)) {
+      newIds.add(validated.manifest.id);
+    }
+  }
+  if (list.length + newIds.size > PLUGIN_LIMITS.maxPluginsPerProject) {
+    throw new Error(`플러그인 ${newIds.size}개를 추가하면 프로젝트 플러그인 상한(${PLUGIN_LIMITS.maxPluginsPerProject}개)을 넘습니다.`);
+  }
+
+  for (const packPlugin of incoming) {
+    const validated = validatePluginManifest(packPlugin.manifest);
+    if (!validated.ok) {
+      throw new Error(`플러그인 ${packPlugin.id}: 매니페스트 검증 실패 (${validated.problems[0]})`);
+    }
+    const existingIdx = list.findIndex((p) => p.id === validated.manifest.id);
+    const existing = existingIdx >= 0 ? list[existingIdx] : undefined;
+
+    // CWE-863: Reject cross-origin same-ID plugin replacement so a store pack cannot silently
+    // hijack permissions/enabled status granted to a local, template, assistant, or other-pack plugin.
+    if (existing) {
+      const sameStoreOrigin = Boolean(context.slug)
+        && existing.origin?.source === "store"
+        && existing.origin.slug === context.slug;
+      if (!sameStoreOrigin) {
+        const existingOriginDesc = existing.origin?.source === "store"
+          ? `스토어(${existing.origin.slug ?? "알 수 없음"})`
+          : (existing.origin?.source ?? "로컬");
+        throw new Error(
+          `플러그인 ${validated.manifest.id}: 다른 출처(${existingOriginDesc})의 동일 ID 플러그인이 이미 설치되어 있어 스토어 팩(${context.slug})으로 덮어쓸 수 없습니다.`,
+        );
+      }
+    }
+
+    let finalManifest: PluginManifest = validated.manifest;
+    let compiled = "";
+    const expectedSourceHash = scriptSourceHash(packPlugin.source);
+    let sourceHash = expectedSourceHash;
+    let enabled = false;
+
+    const precompiled = context.precompiledPlugins?.get(validated.manifest.id);
+    const res = precompiled ?? (context.compilePluginSource
+      ? context.compilePluginSource(packPlugin.source, existing?.manifest.permissions)
+      : undefined);
+
+    if (res) {
+      if (!res.ok || !res.manifest) {
+        throw new Error(`플러그인 ${packPlugin.id}: 소스 컴파일 검증 실패 (${res.error ?? "컴파일 오류"})`);
+      }
+      if (res.manifest.id !== validated.manifest.id) {
+        throw new Error(`플러그인 ${packPlugin.id}: 컴파일된 ID(${res.manifest.id})가 팩 매니페스트 ID(${validated.manifest.id})와 다릅니다.`);
+      }
+      if (res.sourceHash !== expectedSourceHash) {
+        throw new Error(`플러그인 ${packPlugin.id}: 컴파일된 소스 해시가 팩 소스와 일치하지 않습니다.`);
+      }
+      finalManifest = res.manifest;
+      compiled = res.compiled;
+      sourceHash = res.sourceHash;
+      if (existing) {
+        enabled = existing.enabled;
+      } else if (finalManifest.permissions.length === 0) {
+        enabled = true;
+      } else {
+        // CWE-863: Enable a newly installed store plugin with permissions only when the exact
+        // compiled permission set matches what the user explicitly approved.
+        const approved = context.approvedNewPluginPermissions?.get(finalManifest.id);
+        if (approved !== undefined) {
+          const approvedSet = new Set(approved);
+          const actualSet = new Set(finalManifest.permissions);
+          const samePermissions = approvedSet.size === actualSet.size
+            && [...actualSet].every((perm) => approvedSet.has(perm));
+          if (!samePermissions) {
+            throw new Error(
+              `플러그인 ${packPlugin.id}: 최종 컴파일 권한(${finalManifest.permissions.join(", ")})이 승인된 권한(${approved.join(", ")})과 달라 설치를 거부했습니다.`,
+            );
+          }
+          enabled = true;
+        } else {
+          enabled = false;
+        }
+      }
+    }
+
+    if (existing) {
+      const diff = diffPluginPermissions(existing.manifest.permissions, finalManifest.permissions);
+      if (diff.escalated && !context.allowPermissionEscalation) {
+        throw new Error(`플러그인 ${packPlugin.id}: 새 권한(${diff.added.join(", ")})이 추가되어 재승인이 필요합니다.`);
+      }
+    }
+
+    const remappedAssets = finalManifest.bundledAssetIds?.map((id) => assetIdMap.get(id) ?? id);
+    const manifestWithAssets: PluginManifest = remappedAssets?.length
+      ? { ...finalManifest, bundledAssetIds: remappedAssets }
+      : finalManifest;
+    const bundledAssetMap: Record<string, string> = {};
+    for (const [origId, installedId] of assetIdMap.entries()) {
+      if (origId !== installedId) bundledAssetMap[origId] = installedId;
+    }
+    // Preserve prior authored -> packAssetId aliases across re-shared packs by composing through assetIdMap.
+    for (const [authoredId, packAssetId] of Object.entries(packPlugin.bundledAssetMap ?? {})) {
+      if (authoredId === "__proto__" || authoredId === "constructor" || authoredId === "prototype") continue;
+      const installedId = assetIdMap.get(packAssetId);
+      if (installedId && authoredId !== installedId) {
+        bundledAssetMap[authoredId] = installedId;
+      }
+    }
+
+    const record: ProjectPlugin = {
+      id: manifestWithAssets.id,
+      enabled,
+      order: existing?.order ?? list.length,
+      source: packPlugin.source,
+      compiled,
+      sourceHash,
+      apiVersion: manifestWithAssets.apiVersion ?? PLUGIN_API_VERSION,
+      manifest: manifestWithAssets,
+      params: coercePluginParams(manifestWithAssets.params, existing?.params),
+      origin: {
+        source: "store",
+        slug: context.slug,
+        version: String(context.version),
+        license: manifest.license,
+        author: context.author,
+      },
+      ...(Object.keys(bundledAssetMap).length > 0 ? { bundledAssetMap } : {}),
+    };
+    if (existingIdx >= 0) list[existingIdx] = record;
+    else list.push(record);
+    installedIds.push(record.id);
+  }
+  return { nextPlugins: list, installedIds };
 }
 
 /** 팩 전투 애니메이션이 프로젝트에서 받는 id. 에셋 id 와 섞이지 않게 anim- 을 붙인다. */

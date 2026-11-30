@@ -8,6 +8,7 @@ import type { Command } from "@/project/types";
 import { AUDIO_TEST_CONFIG, audioPromptProject, parseAudioPrompt, uploadId } from "./support/audioPrompt";
 import { audioDescriptionToolProject, MUSIC_ID, SOUND_ID } from "./support/audioDescriptionToolProject";
 import { applyBlueprintOpening } from "@/editor/tools/blueprintOpening";
+import { animaticCameraMoves, assessOpeningQuality } from "@/project/openingQuality";
 import { freshBlankProject as createBlankProject } from "./support/blankProject";
 import { isolateTimers } from "./mergedTeardown";
 
@@ -28,7 +29,7 @@ describe("audioDescriptionPromptTransport", () => {
       assert.ok(commands, "Unexpected additional HTTP request");
       return new Response(JSON.stringify({
         choices: [{
-          message: { role: "assistant", content: JSON.stringify(commands) },
+          message: { role: "assistant", content: JSON.stringify({ intent: "append", remove: [], commands }) },
           finish_reason: "stop",
         }],
       }), { status: 200, headers: { "Content-Type": "application/json" } });
@@ -308,6 +309,18 @@ describe("blueprintOpeningCast", () => {
       // 마지막 장면에는 주인공이 시작 칸에 선다.
       const last = scenes[scenes.length - 1]!.composition.layers;
       expect(last.some((l) => l.id === "hero" && l.role === "actor")).toBe(true);
+    }, 60_000);
+
+    it("맵 장면마다 느린 줌이 걸려 오프닝 완성도 검사(움직이는 그림 샷)를 통과한다", () => {
+      const project = fixture();
+      applyBlueprintOpening(project);
+      const scenes = (project.system.opening?.scenes ?? []) as unknown as Scene[];
+      for (const scene of scenes) {
+        expect(animaticCameraMoves(scene.composition as never), scene.id).toBe(true);
+        const zoom = (scene.composition as { camera?: { keys?: { zoom?: { value: number }[] } } }).camera?.keys?.zoom ?? [];
+        expect(Math.min(...zoom.map((k) => k.value)), scene.id).toBeGreaterThanOrEqual(1); // 1 밑으로 빠지면 맵 가장자리가 드러난다
+      }
+      expect(assessOpeningQuality(project.system.opening).shortfalls.filter((s) => s.includes("움직이는 그림 샷"))).toEqual([]);
     }, 60_000);
   });
 });

@@ -231,7 +231,7 @@ const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
-  "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
+  "fill_region_wfc", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
   "fill_region", "tile_erase", "list_tileset_references", "read_tileset_reference",
   "place_npc", "add_people", "add_event", "upsert_event", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];
@@ -242,6 +242,7 @@ function parseArchetypeRecommendedTools(task: string): string[] {
 /** 드래그 선택 영역 자유 지시의 JRPG 핵심 의도 도구 — load_tools 왕복 0회로 첫 턴부터 바로 쓸 수 있게 앞순위로 싣는다. */
 function regionIntentTools(task: string): string[] {
   const out: string[] = [];
+  if (/숲|마을|밭|논|연못|호수|수풀/u.test(task)) out.push("fill_region_wfc");
   if (/퀘스트|의뢰|부탁|심부름|토벌|quest/iu.test(task)) {
     out.push("create_quest", "declare_story_flag", "place_npc", "upsert_event");
   }

@@ -13,7 +13,7 @@
 //    퍼즐을 건너뛴다(transferReachability.sameMapPassages 와 같은 이유). 장치를 실제로 켤 수 있는지는 자동 플레이가 본다.
 import { canMove, isPassable } from "@/project/collision";
 import { readTileset } from "@/project/lazyTilesetRead";
-import { isCounterCell, MAX_COUNTER_REACH } from "@/project/counterTiles";
+import { counterApproachCells } from "@/project/counterTiles";
 import type { GameMap, Project } from "@/project/types";
 import { playerAnchors, sameMapPassages } from "./transferReachability";
 
@@ -109,14 +109,12 @@ export function npcStandReach(project: Project, map: GameMap): NpcStandReach | n
         const nx = x + dx, ny = y + dy;
         if (nx < 0 || ny < 0 || nx >= w || ny >= map.height) continue;
         if (reach[ny * w + nx]) { out = { x: nx, y: ny }; break; }
-        // 카운터 너머: 카운터 칸을 1~MAX_COUNTER_REACH 개 지나 닿는 칸.
-        let cx = nx, cy = ny;
-        for (let crossed = 0; crossed < MAX_COUNTER_REACH && isCounterCell(tileset, map, cx, cy); crossed++) {
-          cx += dx; cy += dy;
-          if (cx < 0 || cy < 0 || cx >= w || cy >= map.height) break;
-          if (reach[cy * w + cx]) { out = { x: cx, y: cy }; break; }
+      }
+      if (!out) {
+        // 카운터 너머: 막힌 카운터(+ 2행 카운터 윗줄 오버행)를 1~MAX_COUNTER_REACH 칸 지나 닿는 칸.
+        for (const spot of counterApproachCells(tileset, map, { x, y })) {
+          if (reach[spot.y * w + spot.x]) { out = { x: spot.x, y: spot.y }; break; }
         }
-        if (out) break;
       }
     }
     cache.set(i, out);

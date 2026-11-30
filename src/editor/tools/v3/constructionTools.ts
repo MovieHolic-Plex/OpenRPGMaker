@@ -623,10 +623,24 @@ function placeOnWall(kind: "door" | "window", draft: Project, args: Record<strin
   const edits = doorLikeEdits(tileset, group, at, home);
   const applied = applyEdits(map, edits);
   const label = kind === "door" ? "문" : "창문";
+  const front = { x: at.x, y: at.y + 1 };
+  const frontInBounds = inMapBounds(map, front.x, front.y);
+  const frontWalkable = frontInBounds && isPassable(draft, map, front.x, front.y);
+  const warnings: string[] = [];
+  if (kind === "door") {
+    if (!frontInBounds) {
+      warnings.push(`문 (${at.x},${at.y}) 아래 칸이 맵 밖이라 transferEndpoint 를 만들 수 없습니다 — 맵 끝에서 한 줄 이상 위 벽에 문을 두세요.`);
+    } else if (!frontWalkable) {
+      warnings.push(`문 (${at.x},${at.y}) 바로 아래 (${front.x},${front.y}) 가 통행 불가입니다(2줄 벽의 윗줄이거나 장애물). 벽 맨 아래 줄에 문을 두거나 앞 칸을 비운 뒤 create_transfer_pair 로 연결하세요.`);
+    }
+  }
   return withSoftConfirm({
     summary: `${map.name} (${at.x},${at.y}) 벽에 '${group.name}' ${label} ${applied}칸 설치.`,
+    ...(warnings.length ? { warnings } : {}),
     data: { at, cells: applied, groupId: group.id,
-      ...(kind === 'door' ? { front: { x: at.x, y: at.y + 1 }, transferEndpoint: { mapId: map.id, x: at.x, y: at.y + 1, doorAt: at } } : {}),
+      ...(kind === "door" && frontInBounds
+        ? { front, ...(frontWalkable ? { transferEndpoint: { mapId: map.id, x: front.x, y: front.y, doorAt: at } } : {}) }
+        : {}),
     },
   }, softConfirm);
 }
@@ -809,7 +823,7 @@ function bareBoardWarnings(map: GameMap, filledCells: number, layer: string): st
 const placeProps: ToolDefinition = {
   name: "place_props",
   description:
-    "소품을 area 안에 산포한다(v3). material=타일 라벨/설명(예: \"침엽수\", \"나무 상자\", \"과일박스\"). 그룹 id·vocabId 금지. 물·길·통행 불가·upper 점유 칸 스킵. 면 채우기는 fill_region.  밀도는 enum 으로 직접: 숲=density:\"dense\", 울창·빽빽·통행 불가=\"impassable\", 드문드문·가로수=\"sparse\"(코드가 문장을 읽지 않는다). 숲마을 칩(forest_harmony)에서 dense·impassable 은 침엽수 산포가 아니라 굽이숲 수관과 3줄 밑동을 깐다. 버들항(beodeul_city) 맵에서 material 나무·숲·활엽수·침엽수 + dense·impassable 은 area 안 둥근 숲 덩이를 이어진 수관 오토타일로 덮는다(길·집·물 칸은 건너뜀, area 는 4×4 이상 빈 풀밭). 같은 area 에 place_props 는 1회. 물·호수 칸 위 금지 — area 는 호수 바깥 육지만, 호수를 채운 뒤 둘레에 깔 것. 장식 박스·나무상자·나무박스는 material:\"나무 상자\"(count:N), 과일박스는 material:\"과일박스\" — small-props 가방이나 place_chest 로 대체 금지. 마을 규모 숲은 author_village({forestDensity}). 등불·장식 소품도 이 툴."
+    "사각형 전체의 숲·마을·밭·연못은 fill_region_wfc 한 번이다. 이 도구는 소품 몇 개만 산포하고 끝난다. 소품을 area 안에 산포한다(v3). material=타일 라벨/설명(예: \"침엽수\", \"나무 상자\", \"과일박스\"). 그룹 id·vocabId 금지. 물·길·통행 불가·upper 점유 칸 스킵. 면 채우기는 fill_region.  밀도는 enum 으로 직접: 숲=density:\"dense\", 울창·빽빽·통행 불가=\"impassable\", 드문드문·가로수=\"sparse\"(코드가 문장을 읽지 않는다). 숲마을 칩(forest_harmony)에서 dense·impassable 은 침엽수 산포가 아니라 굽이숲 수관과 3줄 밑동을 깐다. 버들항(beodeul_city) 맵에서 material 나무·숲·활엽수·침엽수 + dense·impassable 은 area 안 둥근 숲 덩이를 이어진 수관 오토타일로 덮는다(길·집·물 칸은 건너뜀, area 는 4×4 이상 빈 풀밭). 같은 area 에 place_props 는 1회. 물·호수 칸 위 금지 — area 는 호수 바깥 육지만, 호수를 채운 뒤 둘레에 깔 것. 장식 박스·나무상자·나무박스는 material:\"나무 상자\"(count:N), 과일박스는 material:\"과일박스\" — small-props 가방이나 place_chest 로 대체 금지. 마을 규모 숲은 author_village({forestDensity}). 등불·장식 소품도 이 툴."
     + "숲은 모델이 density:sparse|normal|dense|impassable 을 넣으면 count·packing을 면적에서 자동 계산한다"
     + "(sparse=15%, normal=40%, 숲=dense 80%, 울창/빽빽/통행 불가=impassable 100%). "
     + "사용자 문장을 코드가 읽지 않는다 — 밀도 enum을 생략하면 일반 산포(count 필수). "

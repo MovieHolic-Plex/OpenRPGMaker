@@ -144,15 +144,14 @@ describe("mvpFirstStart", () => {
       expect(splitNextSteps(text)).toEqual({ body: text, steps: [] });
     });
   });
-  // 2026-11-23 실측: 몬스터 수집 씨앗에 «몬스터를 모으며 모험하는 게임» 요청이 우주 정거장 세계를 골라 make_place 가 장르 잠금에 매번 막혔다(맵 1장).
-  // 세계는 사용자 글로만 고른다(아래 «world pick reads the user's words») — «몬스터» 는 테마 낱말이라 세계를 고르지 않으므로 잠금 시험은 «모험 게임» 으로 한다.
+  // @deprecated 2026-11-29: 구형 약한 모델용 장르 잠금 가드 해제로 세계 선택도 장르 잠금으로 막지 않는다.
   describe("world pick under a genre lock", () => {
     const task = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "모험 게임을 만들어 줘." })!;
-    it("picks a world for the unlocked adventure seed and none once the monster-collect lock forbids it", async () => {
+    it("still picks a world even if a legacy monster-collect genreLock field is present", async () => {
       const project = await createProjectStartSeed("adventure-jrpg", "새 프로젝트", "ai", "wide");
       expect(worldForRequest(project, "k", task)).toBeDefined();
       enableGenreLock(project, "monster-collect");
-      expect(worldForRequest(project, "k", task)).toBeUndefined();
+      expect(worldForRequest(project, "k", task)).toBeDefined();
     }, 60_000);
   });
   // 2026-11-23 mvp-map-quality: 첫 화면 지시문의 전투 화면 안내(«veil=SF·미니멀»)가 요청 글로 읽혀 판타지 JRPG·회상 스토리가 우주 정거장 세계로 지어졌다.

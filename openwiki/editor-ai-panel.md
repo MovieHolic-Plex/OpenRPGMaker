@@ -14,6 +14,10 @@
 - **오른쪽 조수 창과 트레이·인스펙터 정리**: 예전 「다른 스레드」 트레이(`aiSideThreads`)와 오른쪽 인스펙터(`rightInspector`)를 걷었다. 조수 레일 머리(`ai-thread-head`)는 `〈제목|새 스레드〉 · 〈집 맵|게임 전체〉`를 보여 주고, 입력창 안내는 빈 스레드면 `〈집 맵|게임 전체〉에 시키기…`, 말이 있으면 `이 스레드에 이어서 시키기…`가 된다. 집이 맵인 스레드를 보면서 다른 맵으로 이동하면 컴포저 바로 위에 불일치 줄(`ai-thread-elsewhere`, `〈집 맵〉 스레드에 보냄 · 지금 보는 곳: 〈현재 맵〉` + `〈현재 맵〉에서 새로 시키기`)이 뜬다. 오른쪽 아래 `✦ 조수` 알약(`aiSelectionContextStrip.ts`)은 그대로 유지한다. 좁은 창(`MIN_CANVAS_WIDTH_FOR_LEFT_COLUMN = 580`)에서는 조수 창보다 왼쪽 열을 먼저 12px 손잡이로 자동 접으며 사용자의 저장 선호는 덮어쓰지 않는다.
 - **되돌리기 보호 (`aiChangeSummaryCard.ts`)**: 다른 스레드가 지금 그 맵(또는 전체 배타 슬롯)에서 일하는 중이면 변경 카드의 항목 되돌리기(`undoChangeItem`)를 막고 어떤 스레드가 작업 중인지 알린다. 확인 대화창을 띄운 사이 다른 스레드가 시작됐을 때도 적용 직전에 다시 검사하며, 이후 변경 덮어쓰기 경고 문구는 직접 수정뿐 아니라 다른 스레드 변경까지 함께 안내한다.
 
+## 조수 창 머리 (2026-11-29)
+
+오른쪽 조수 창 머리는 제목, 작업 점검표(숫자 배지), ⋯, 접기 네 칸이다. 「작업 N개」 알약과 로그 단추는 머리에 두지 않는다. ⋯ 는 새 대화, 설정, AI가 기억한 취향, 로그만 보이고, 저장한 기획은 기획이 하나라도 있을 때만 붙는다. 설정 시트 맨 위는 모델 이름(예: GPT 6.2 Sol · 균형)이고, 그 아래 감독 지침·완료 기준·퀘스트/플레이 프리셋·프롬프트 라이브러리, 맨 아래 접힌 고급·진단이다. 대화가 길면 입력창 위에 「맥락 압축」 칩만 뜬다. 실패한 턴은 같은 문장을 본문과 「오류:」로 두 번 찍지 않고, 첫 문장 카드와 「다시」 하나, 원문·복사·설정은 그 카드의 ⋯ 에 둔다. 오류를 만드는 로직은 그대로다.
+
 ## 조수 v2 스위치 (2026-10-23, 2026-11-24 부터 기본 켜짐)
 
 2026-11-24 오너 결정(레인 fix1124-ai-gen)으로 기본이 v2 다. v1 기본이라 v2 다양화 수정(#4955·#4960~#4962)이 사용자 화면에 닿지 않았다.
@@ -197,7 +201,7 @@ B안 2단계. 드래그·팀·바로 깔기·이벤트·대화가 제각기 있�
 - **파일**: 모델 `panels/aiJobList.ts`(줄기 → `JobRow`), 화면 `panels/aiJobListView.ts`, 그 자리 동작 `panels/aiJobActions.ts`(`locateRow`·`stopRow`·`reviewButtons`), 번호 `editor/aiJobNumbers.ts`.
 - **번호 = 지도 상자 번호**: `aiJobNumbers.jobNumber(key)` 하나가 열쇠(`p:<presence id>` · `stamp:<주문 id>` · `event:<작업 id>`)마다 번호를 준다. 지도 위 영역 상자(`aiMapPresence` 의 `#N` 알약)·이벤트 핀·바로 깔기 주문 사각형·목록 행이 같은 번호·같은 색(`jobTone` = 번호에서 나옴, 4색 순환)을 쓴다. 살아 있는 열쇠가 하나도 없을 때만 1 부터 다시 센다.
 - **드래그 일 표시**: 드래그 AI 는 Pi 채팅 턴이라 `source: "chat"` 이다. `aiChatPanel.handleRegionHandoff` 가 `send()` 전에 `markDragOrigin` 으로 표시하고 `aiPresence` 가 `Presence.drag` 로 싣는다 → 행 종류 「드래그」.
-- **이벤트는 보이기만**: 이벤트 AI 작업함(`eventAiQueue`)은 행으로만 나온다(「열기」는 `openEventAiJob`). 우클릭 J/K 일괄 배치·별도 이벤트 패널·「적용 뒤 선택 유지」는 그대로.
+- **이벤트 내 AI 는 오른쪽 조수와 완전 분리(`eventAiStatus.ts`, `eventEditLine.ts`, `eventAiQueueView.ts`, `modal.ts`)**: 한 줄 고치기·경고 빠른 수리·⋯ 조수에게 맡기기·우클릭「AI로 여기에 이벤트」(`eventAiQueue`, 공용 큐 기본 `autoPlace: true`)는 오른쪽 조수 채팅/작업 목록에 뜨지 않고, 맵 위 이벤트(또는 생성 칸) 왼쪽 위와 열린 이벤트 편집기 헤더 왼쪽 위의 작은 숫자 아이콘(`.map-event-ai-badge`, `.event-editor-ai-badge`)으로만 표시된다. 서로 다른 이벤트는 같은 맵에서도 병렬 실행되고, 같은 이벤트의 연속 요청은 FIFO 로 차례대로 반영된다.
 
 ### 렉 방지 계약 (깨지 말 것)
 
@@ -806,6 +810,7 @@ x=8, y=278, 300×383으로 화면 안에 놓인다. 설정 변경·팀 메뉴 �
   열의 `[data-left-pane]` 단추(왼쪽 열·진행·기물)를 비춘다(`workspaceBar.syncPanelItems`).
 - 공방·스토어 큰 화면의 왼쪽 여백은 열의 실제 폭을 잰다(예전 고정 48px).
 - 스타일: 열 겉은 `18-assistant-deck.css` 「왼쪽 한 칸」 절(`left-column-*`), 두 섹션과 스레드 줄은 `map/left-column.css`.
+  높이(2026-11-29): 기본은 맵 트리가 내용 높이(최대 42%)이고 타일 팔레트가 나머지를 채운다. 경계(`left-palette-split`)를 드래그하면 팔레트 비율이 28–78%로 고정되고, 더블클릭하면 기본으로 돌아온다. 카드 칸은 그 높이를 얇은 스크롤로 쓴다. 맵 밑 스레드 줄은 들여쓴 제목과 상태 점이다.
 - 회귀: `test/leftActivityBar.test.ts` · `test/leftDockPanels.test.ts`(배치·서랍·⌘K·접힘·스레드 목록·좁은 창 자동 접기), e2e 는 붓 도구를 누르는 스펙이 `oprn:brush-settings-open=1` 로 시작한다.
 
 ## 오른쪽 AI 도크 + 왼쪽 활동 막대 (2026-09-26, 위 2026-11-03 절이 왼쪽을 대체)
@@ -1322,7 +1327,7 @@ import 하므로 베어 경로는 **다른 인스턴스**가 된다(실측: 게�
   `place_storage_chest`, `place_trap`, `place_battle_blocker`(troopId 는 `encounterTroops`=이 맵 조우 트룹만, 없는 id 는 이 맵 첫 트룹으로, 조우가 없으면 버림),
   `set_scene_mood`(날씨 none/rain/storm/snow/fog, applyMode map), `arrange_tall_grass`, `set_start_position`, `move_event`·`remove_event`(`occupied` 에 있는 id 만).
   `knownItemIds`·`itemPrices` 는 거르는 데만 쓰고 모델에게 보내지 않는다.
-- **맵 성격 (2026-09-27)**: `GameMap.mapRole`(town/dungeon/field/interior, 값·라벨은 `src/project/mapRole.ts`)을 맵 설정 → 기본 설정 「맵 성격」에서 고른다. 지정하면 `guessMapRole` 이 추정 없이 그 값을 쓴다(`explicit: true`, 이유 「맵 속성에서 지정」 — 조우가 있어도 이긴다). 「자동」은 필드를 지우고 추정 결과와 근거를 선택지에 보여 준다. 조수는 `set_map_properties {mapRole}`(`"auto"` 로 지움). 불러오기에서 모르는 값은 경고 후 버린다(프로젝트는 열린다). 런타임 동작은 바꾸지 않는다.
+- **맵 성격 (2026-09-27)**: `GameMap.mapRole`(town/dungeon/field/interior, 값·라벨은 `src/project/mapRole.ts`)을 맵 설정 → 기본 설정 「맵 성격」에서 고른다. 지정하면 `guessMapRole` 이 추정 없이 그 값을 쓴다(`explicit: true`, 이유 「맵 속성에서 지정」 — 조우가 있어도 이긴다). 「자동」은 필드를 지우고 추정 결과와 근거를 선택지에 보여 준다. 조수는 `set_map_properties {mapRole}`(`"auto"` 로 지움). 불러오기에서 모르는 값은 경고 후 버린다(프로젝트는 열린다). `world`(월드맵)만 런타임 걸음을 절반으로 한다(`worldMapPace.ts`). 나머지 값은 저작 보조 표지다.
 - **마을 (2026-09-27)**: `mapRole` 이 없으면 `guessMapRole`(`mapPlacementContext.ts`)이 신호로 추정한다 — 조우·필드 스폰이 있으면 던전/필드(이름이 「불타는 마을」이어도),
   없으면 레이아웃 종류(village/town/houses…) → 이름(마을·촌·시장·항구…) → 실내 설정/이름 → 상점·여관 수·주민 3명 이상·safeZones 순. 근거는 `role.reason` 에 남는다.
   마을·실내면: 상자 범위는 이 맵 기존 상자 → 이 맵 상점 물가 → **이웃 맵 기준의 1/4** → 프로젝트 기준의 절반(마을 상자에 던전급 금액 방지), 보상 후보에서 이웃 던전 드롭 제외,

@@ -10,8 +10,8 @@
 /* 왼쪽에서 밀려오는 판 — 막대가 왼쪽 끝에서 자란다(컨테이너 슬라이드는 배경이 없어 보이지 않았다). */
 .battle-transition-overlay.battle-transition--slide-pokemon .battle-transition-blind-bar { transform-origin: left; }
 
-/* 도트 측면 진입: 흰 번쩍임 두 번(340ms) → 교차 가로 줄 닫힘(260ms).
-   JS 타임라인 안에서 190 + 7×10ms에 모두 닫힌다. 전투 씬이 생기기 전의
+/* 도트 측면 진입: 흰 번쩍임 두 번(180ms) → 교차 가로 줄 닫힘(210ms).
+   막대는 150ms + 6ms×7 안에 닫힌다. 전투 씬이 생기기 전의
    오버레이이므로 전용 전환 클래스가 스코프다. */
 .battle-transition-overlay.battle-transition--shatter-2003[data-battle-transition="shatter-2003"] {
   --battle-transition-cover: #000;
@@ -19,7 +19,7 @@
 }
 .battle-transition-overlay.battle-transition--shatter-2003[data-battle-transition="shatter-2003"][data-battle-transition-phase="flash"] .battle-transition-flash {
   background: #fff;
-  animation: retro2003-entry-flash 340ms linear both;
+  animation: retro2003-entry-flash 180ms linear both;
 }
 .battle-transition-overlay.battle-transition--shatter-2003[data-battle-transition="shatter-2003"] .battle-transition-blind-bar {
   --retro-slide: -100%;
@@ -29,12 +29,12 @@
   --retro-slide: 100%;
 }
 .battle-transition-overlay.battle-transition--shatter-2003[data-battle-transition="shatter-2003"][data-battle-transition-phase="close"] .battle-transition-blind-bar {
-  animation: retro2003-stripe-close 190ms ease-in both;
-  animation-delay: calc(var(--blind-index) * 10ms);
+  animation: retro2003-stripe-close 150ms ease-in both;
+  animation-delay: calc(var(--blind-index) * 6ms);
 }
 .battle-transition-overlay.battle-transition--shatter-2003[data-battle-transition="shatter-2003"][data-battle-transition-phase="reveal"] .battle-transition-blind-bar {
-  animation: retro2003-stripe-open 230ms ease-out both;
-  animation-delay: calc((7 - var(--blind-index)) * 10ms);
+  animation: retro2003-stripe-open 180ms ease-out both;
+  animation-delay: calc((7 - var(--blind-index)) * 6ms);
 }
 @keyframes retro2003-entry-flash {
   0%, 38%, 100% { opacity: 0; }

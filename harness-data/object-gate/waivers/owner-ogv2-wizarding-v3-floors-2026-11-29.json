@@ -1,0 +1,154 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-wizarding-v3-floors-2026-11-29",
+  "owner": "버들항의 퀄리티를 스탠다드로 놓아야 / 저대비로 할걸 좀 프롬프팅을 해놓긴해야겠군. 그렇게 진행하도록 하고",
+  "decidedAt": "2026-11-29",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-11-29)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "마법 학교(wizarding_world) 버들항 스탠다드 저대비(dL<=18.7, adj<=3.2) 4x4(64px) 절차적 바닥·지형 15종 + 무후광 47모양 블롭 오토타일 5종 (fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "24c4d7632cf5b43558d2822212b763456dbc32558512c4a047d9675da57cec19",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-carpet-burgundy",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7ea90a7721fe9c0d1bd06d8f215a18d767141996a0c69c7f00d3442dfb63902c",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-dungeon-slate",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5d474f3d02943b9b7371f7442062a9464db040edfac1ed26ca3f0b2225627435",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-flagstone",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3c0e4a7546de115716a47041cfc26333f4955d50fdae0e5ff7daf53d9678ba2c",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-greenhouse-loam",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ea4681055b6f1c017b0975b4a82799302e2543baad154cf2b8b930ec06fc5e3a",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-infirmary-marble",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "dfb89b0de9342a5263a703c94985044d0edaac8b8434ffb0f9e85d6eb6cbb9e3",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-oak-wide",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b377da9a7a32d5a4ce483337aab649ef36897e8b39666d125fa05dd5afca6f52",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-sweet-terrazzo",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "069c62c69b9cad8a92f40537463a1cdcb7d34d46c251b2ff0875540980745058",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-in-floor-walnut-herringbone",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "43caf643e951476c4aa3539f14293dd5923c240e53b2c7ee9de89a595e284045",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-black-lake",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8711b73fd8cf5f757e5de136871d63eb8d3ad7d2993337aae6f1e033b449c7bf",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-flagstone-road",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a244d00b34e8c4203383ad9352609fe40596d08fb86d2f23c809a53e07db2441",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-forest-dirt",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bc7a15eef630758fce03e9e72323ce60fdd59d00e0fdccddbfd7a3ff275ebbc7",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-highland-grass",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ed0fea9605df8a9e32b70b5541f3c56aa16d2625d5839512e12652385c6d7620",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-quidditch-turf",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "fdadcec7b86f5d2a3d225d7efff4eabfe2cb4cd61c5a9916ff1bb5935bbae8a3",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-snow-cobble",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8ad0c55d7d9da944ea629d072ce2c92ce3dcb01900dcbe79cb981caf1ddccec8",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-ter-snowfield",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "952b9a72f3fc87b87702f6eca52cab4c5a89b5a33d723bf5937a143ef75c8ad2",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-at-black-lake",
+      "width": 288,
+      "height": 240
+    },
+    {
+      "pixelSha256": "8900923db5c86b7e916dd697f1eff663287339c177cab80584f61dda7e4d7de6",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-at-flagstone-road",
+      "width": 288,
+      "height": 240
+    },
+    {
+      "pixelSha256": "063b56c13240da096babfe7c794f2d53a951de9d94476a4480bfcff3a0d4a2a9",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-at-forest-dirt",
+      "width": 288,
+      "height": 240
+    },
+    {
+      "pixelSha256": "44dff3ecbdd2b78bb3a5fa6b96ac2d455f2b2b618e24a5be1069026ac789d2d7",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-at-quidditch-turf",
+      "width": 288,
+      "height": 240
+    },
+    {
+      "pixelSha256": "b8b43a8f35a5834593e31766aeb4416cf5b8326de6b9a23d10677e5dbaa42f1b",
+      "kind": "terrain",
+      "label": "wizarding_world/v3/wz-v3-at-snow-cobble",
+      "width": 288,
+      "height": 240
+    }
+  ]
+}

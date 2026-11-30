@@ -2,7 +2,7 @@
 // 에디터 단축키 매핑.
 // 도구/레이어/줌/저장/실행취소를 키보드로 조작한다.
 // F키 레이어 전환은 데스크톱 타일 에디터의 일반 관례를 웹 키보드 규칙에 맞게 재구성했다.
-//   - Shift+1/2/3: 바닥/상위/이벤트 레이어 (F7 = 이벤트 레이어도 남는다)
+//   - Shift+1/2/3/4: 바닥/상위/이벤트/기물 (F7 = 이벤트 레이어도 남는다)
 //     F5(새로고침)·F6(주소창·페이지 영역 이동)은 키보드·보조기기 사용자의 브라우저 키라 가로채지 않는다.
 //   - 1~7: 도구 순서 (연필/채우기/스포이트/이동/선택/통행/이벤트)
 //   - 숫자/+-: 정수 줌
@@ -11,6 +11,7 @@
 // 텍스트 입력 모달/폼이 포커스를 가지면 단축키가 텍스트를 가로채지 않도록
 // shouldIgnoreEditorShortcut() 로 가드한다.
 
+import { editSurfacePatch, type EditSurface } from "@/editor/objectEditMode";
 import { deleteSelectedEditorEvent } from "@/editor/eventDeletion";
 import { clearSelectionRegion } from "@/editor/mapClipboard";
 import { keyboardEventKey } from "@/player/keyBindings";
@@ -230,7 +231,7 @@ export function runUndoWithFeedback(): boolean {
   return true;
 }
 
-function runRedoWithFeedback(): boolean {
+export function runRedoWithFeedback(): boolean {
   const label = pendingHistoryLabels().redo;
   if (!redoMapEdit()) {
     toast("다시 실행할 작업이 없습니다", "info");
@@ -253,22 +254,25 @@ const TOOL_LETTER_HOTKEYS: Readonly<Record<string, Tool>> = {
   i: "eyedropper",
 };
 
-/** Shift+숫자 레이어 키(물리 키 code 기준). */
-const SHIFT_LAYER_KEYS: Readonly<Record<string, Layer>> = { Digit1: "lower", Digit2: "upper", Digit3: "event" };
+/** Shift+숫자 레이어 키(물리 키 code 기준). Shift+4 는 「기물」(upper 층의 기물 단위 보기). */
+const SHIFT_LAYER_KEYS: Readonly<Record<string, EditSurface>> = { Digit1: "lower", Digit2: "upper", Digit3: "event", Digit4: "objects" };
 
 /** 레이어 전환 시 이벤트 레이어면 도구를 event로, 나가면 paint로 되돌린다. */
-export function applyLayer(layer: Layer): void {
+export function applyLayer(surface: EditSurface): void {
+  const patch = editSurfacePatch(surface);
+  const layer: Layer = patch.layer;
   dismissLocationDrawModeForLayer(layer);
   const state = editorState.get();
   if (layer === "event") {
-    editorState.set({ layer, tool: "event" });
+    editorState.set({ ...patch, tool: "event" });
     return;
   }
-  if (state.tool === "event") {
-    editorState.set({ layer, tool: "paint", paintShape: "pen" });
+  // 지형 도구가 켜진 채로 바꾸면 스위처는 계속 「지형」을 고른다 — 사이드바 스위치처럼 칠하기로 되돌린다.
+  if (state.tool === "event" || state.tool === "relief") {
+    editorState.set({ ...patch, tool: "paint", paintShape: "pen" });
     return;
   }
-  editorState.set({ layer });
+  editorState.set(patch);
 }
 
 /** Ctrl 없이 누른 키에 대한 에디터 전역 단축키 처리. true=처리함. */

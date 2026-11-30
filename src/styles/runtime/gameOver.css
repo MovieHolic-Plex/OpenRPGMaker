@@ -94,6 +94,7 @@
   box-shadow: none;
   color: #99938c;
   font: 400 10px/1.5 var(--runtime-ui-font, sans-serif);
+  pointer-events: auto;
   text-align: left;
   white-space: normal;
   overflow-wrap: anywhere;

@@ -26,6 +26,7 @@ import { normalizeMapPlanningItems } from "../mapPlanningItems";
 import { normalizeWorldCanon } from "../world/canonNormalize";
 import { normalizeDialogueDesk } from "../dialogueDesk";
 import { normalizeScriptLibrary } from "../script/library";
+import { normalizePluginDataMap, normalizeProjectPlugins } from "../plugins/validate";
 import { normalizeWorld } from "../world/guards";
 import { normalizeProjectFactions } from "../factions";
 import type { ProjectWorld } from "../world/types";
@@ -236,6 +237,16 @@ function normalizeProjectV4(data: JsonRecord, adoptParsed = false): Project {
     const library = normalizeScriptLibrary(data.scriptLibrary);
     if (library) project.scriptLibrary = library;
     else delete project.scriptLibrary;
+  }
+  if (data.plugins !== undefined) {
+    const plugins = normalizeProjectPlugins(data.plugins);
+    if (plugins) project.plugins = plugins;
+    else delete project.plugins;
+  }
+  if (data.pluginData !== undefined) {
+    const pluginData = normalizePluginDataMap(data.pluginData);
+    if (pluginData) project.pluginData = pluginData;
+    else delete project.pluginData;
   }
   if (data.factions !== undefined) project.factions = normalizeProjectFactions(project.factions);
   if (data.worldGraph !== undefined) project.worldGraph = normalizeWorldGraph(data.worldGraph);

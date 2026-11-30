@@ -92,6 +92,9 @@ function schemasForIntent(intent: IntentDeclaration | null): OpenAiTool[] {
   if (names.some(n => ["create_quest", "define_quest", "verify_quest"].includes(n))) names.push("define_quest", "create_quest", "verify_quest", "find_quest_candidates", "register_quest_candidate");
   if (names.includes("stamp_object")) names.push("list_spatial_designs", "show_map_region");
   if (names.some(n => ["place_npc", "make_villager", "upsert_event", "list_npc_graphics"].includes(n))) names.push("place_npc", "list_npc_graphics");
+  if (names.some(n => ["generate_character_appearance", "upsert_character_appearance", "generate_walk_chip"].includes(n))) {
+    names.push("upsert_character_appearance", "generate_character_appearance", "upsert_actor", "list_resources", "list_assistant_skills", "read_assistant_skill");
+  }
   return toolSchemasForNames(names) as OpenAiTool[];
 }
 

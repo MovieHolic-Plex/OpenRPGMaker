@@ -340,7 +340,7 @@ const SKELETONS: Record<PlayableSegmentGenre, GenreSkeleton> = {
     epilogue: "첫 의뢰를 마쳤다. 다음 길은 이어서 만들 수 있다.",
   },
   "story-cutscene": {
-    routeName: "기억의 길",
+    routeName: "이어지는 길",
     paveRoute(ctx, tilesetId, route, plan) {
       // 버들항은 만남 광장이 있는 산책길(소품 포함)을 먼저 깐다. 다른 칩셋은 그 칩셋의 길·마당으로 깐다.
       if (plan && tilesetId !== DEFAULT_TILESET_ID) { paintRouteFor(ctx, tilesetId, route, plan); return; }
@@ -353,20 +353,20 @@ const SKELETONS: Record<PlayableSegmentGenre, GenreSkeleton> = {
       tool(ctx, "upsert_event", {
         mapId: at.mapId,
         event: {
-          id: SEGMENT_STARTER_EVENT_ID, name: "기억의 조각", x: at.x, y: at.y, trigger: { kind: "action" },
+          id: SEGMENT_STARTER_EVENT_ID, name: "첫 단서", x: at.x, y: at.y, trigger: { kind: "action" },
           pages: [
             page(SEGMENT_STARTER_EVENT_ID + "_look", [
-              { kind: "text", body: "낡은 물건을 만지자 오래된 기억이 떠오른다." },
+              { kind: "text", body: "앞으로 나아갈 단서를 발견했다." },
               { kind: "setSwitch", switchId: SEGMENT_KEY_SWITCH_ID, value: true },
             ]),
-            page(SEGMENT_STARTER_EVENT_ID + "_seen", [{ kind: "text", body: "동쪽 길 끝에 그날의 장소가 있다." }], [{ kind: "switch", switchId: SEGMENT_KEY_SWITCH_ID, value: true }]),
+            page(SEGMENT_STARTER_EVENT_ID + "_seen", [{ kind: "text", body: "동쪽 길 끝에 다음 장면이 이어진다." }], [{ kind: "switch", switchId: SEGMENT_KEY_SWITCH_ID, value: true }]),
           ],
         },
       });
     },
-    lockedLine: "아직 무엇을 찾아야 할지 모르겠다. 마을에서 단서를 찾아보자.",
-    endCommands: [{ kind: "text", body: "그날의 장소에 닿았다. 여기까지가 첫 구간이다." }],
-    epilogue: "첫 기억을 되찾았다. 다음 장면은 이어서 만들 수 있다.",
+    lockedLine: "아직 무엇을 찾아야 할지 모르겠다. 주변에서 단서를 찾아보자.",
+    endCommands: [{ kind: "text", body: "다음 장면의 끝에 닿았다. 여기까지가 첫 구간이다." }],
+    epilogue: "첫 구간을 마쳤다. 다음 장면은 이어서 만들 수 있다.",
   },
 };
 
@@ -660,19 +660,26 @@ export function stageStartOnModernKit(project: Project): Project | null {
 }
 
 /**
+ * 전용 저작 하네스(예: romance-scene 한 장면)만 초안을 심는다 — 일반 AI 첫 생성에 구형 2맵 뼈대(기억의 길·숲길·1번 길)를
+ * 미리 깔지 않는다. 일반 첫 생성은 빈 프로젝트에서 v2 청사진 또는 첫 MVP 경로로 요청한 게임을 직접 짓는다.
+ */
+export function seedAuthoringHarnessOnly(project: Project): Project | null {
+  const harness = authoringHarnessFor(project) ?? eligibleAuthoringHarnessFor(project);
+  if (!harness) return null;
+  const seeded = harness.seed(stageStartOnModernKit(project) ?? project);
+  if (!seeded) return null;
+  const verdict = harness.inspect(seeded, seeded, { allowDraft: true });
+  if (!verdict.ok) throw Error('첫 만남 초안 실행 실패: ' + verdict.blockers.join(' / '));
+  return seeded;
+}
+
+/**
  * 뼈대를 깔고 판정까지 통과한 프로젝트. 대상 장르가 아니거나, 이미 있거나, 깔다 실패하거나, 판정을 통과하지 못하면 null —
  * 호출부는 예전 흐름(AI 만)으로 진행한다. 실패는 코드 결함이므로 콘솔에 남긴다.
  */
 export function withVerifiedPlayableSegment(project: Project): Project | null {
-  const harness = authoringHarnessFor(project) ?? eligibleAuthoringHarnessFor(project);
-  if (harness) {
-    // 연애 첫 만남 같은 한 장면 하네스도 단색 잔디가 아니라 인터뷰가 고른 현대 무대(캠퍼스·거리)에서 시작한다 — 시작 맵 한 장을 그 구성기로 깐다.
-    const seeded = harness.seed(stageStartOnModernKit(project) ?? project);
-    if (!seeded) return null;
-    const verdict = harness.inspect(seeded, seeded, { allowDraft: true });
-    if (!verdict.ok) throw Error('첫 만남 초안 실행 실패: ' + verdict.blockers.join(' / '));
-    return seeded;
-  }
+  const harnessSeeded = seedAuthoringHarnessOnly(project);
+  if (harnessSeeded || authoringHarnessFor(project) || eligibleAuthoringHarnessFor(project)) return harnessSeeded;
   if (!supportsPlayableSegment(project) || hasPlayableSegmentSkeleton(project)) return null;
   // 기획 구상 뼈대 → 판정을 못 넘으면 옛 고정 뼈대로 물러난다(둘 다 못 넘을 때만 AI 만으로 진행).
   for (const legacy of [false, true]) {

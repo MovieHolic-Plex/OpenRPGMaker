@@ -433,7 +433,7 @@ function wireTitleSequenceSkip(title: HTMLElement, totalMs: number): void {
     if (!btn) return false;
     const view = title.ownerDocument?.defaultView;
     const op = view ? parseFloat(view.getComputedStyle(btn).opacity) : NaN;
-    return Number.isFinite(op) && op > 0.2;
+    return Number.isFinite(op) && op > 0.01;
   };
   const onPointer = (event: Event): void => {
     if (isVisibleMenuClick(event)) {

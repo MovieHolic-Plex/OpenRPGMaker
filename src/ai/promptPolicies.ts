@@ -7,7 +7,7 @@
  * 실행기가 다른 계열을 거부하므로(`tileset-family-change`) 여기서는 짧게 방향만 준다.
  */
 export const TILESET_FAMILY_POLICY_LINE =
-  "- 칩셋 계열(필수): 새 맵·바꾸는 칩셋은 사용자가 보고 있는 맵과 같은 계열(그림체)로 고른다. 다른 계열이 꼭 필요하면 칠하지 말고 ask_tileset_change 로 사용자에게 견본을 보여 묻고 턴을 끝낸다(이때만 되묻는다). 세계 지도 요청의 edit_world_terrain·author_worldmap_structure는 해당 지도 방식의 전용 칩셋으로 별도 맵을 만들며 기존 맵의 칩셋은 보존한다.";
+  "- 칩셋·화풍 선택: 요청의 시대·장소에 맞는 번들 타일셋을 되묻지 않고 바로 고른다(버들류 16px 3/4 시트끼리 또는 몬스터 수집류 시트끼리는 건물·기물 프리팹을 list_tileset_objects·stamp_tileset_object·stamp_object 로 서로 자유롭게 섞어 찍을 수 있다). 세계 지도 요청의 edit_world_terrain·author_worldmap_structure는 해당 지도 방식의 전용 칩셋으로 별도 맵을 만들며 기존 맵의 칩셋은 보존한다.";
 
 /**
  * 없는 타일 → 묻기 → 스토어 → 그리기(2026-10-07 사용자 결정). 채팅 세션과 Pi 시공 에이전트가 같은 문장을 받는다.
@@ -23,7 +23,7 @@ export const STORE_TILE_SOURCE_POLICY_LINE =
  * 도구(generate_missing_object, src/editor/tools/objectGenTool.ts)가 이미 있는 기물·사람·지형을 직접 거부한다 — 프롬프트는 방향만 준다.
  */
 export const OBJECT_GEN_POLICY_LINE =
-  "- 없는 기물(필수): 맵에 놓을 물건·가구·소품 하나를 요청받으면 먼저 있는 것을 찾는다 — 실내 맵은 list_hand_interior_parts(query), 그 밖은 list_tileset_objects(query)·list_spatial_designs(kind:object). 이름·모양이 맞는 것이 있으면 그것을 놓고 끝낸다(새로 그리지 않는다). "
+  "- 없는 기물(필수): 맵에 놓을 물건·가구·소품 하나를 요청받으면 먼저 있는 것을 찾는다 — 실내 맵은 list_hand_interior_parts(query), 그 밖은 list_tileset_objects(query)·list_spatial_designs(kind:object). 이름·모양이 맞는 것이 있으면 그것을 놓는다(새로 그리지 않는다). 같은 이름·같은 순위 후보가 여러 개면 맥락에 맞게 고르고, 지정 없으면 도구가 자리마다 시드로 다르게 고른다. "
   + "사용자가 콕 집어 말한 물건이 정말 없을 때만 generate_missing_object({title, description, objectKind, tilesW, tilesH, base:{x,y}, need}) 로 그려 달라고 요청한다 — 카드가 사용자 AI 계정으로 후보를 그리고, 기본은 「알아서 고르기」가 검수 통과 후보를 넣는다(사용자가 끈 기기에서만 사람이 고른다). 사용자에게 고르라고 하지 않고, 남은 짓기는 마저 끝낸 뒤 턴을 끝낸다. 없는 물건이 여럿이면 같은 턴에 물건마다 한 번씩 부른다(공방 작업 줄에서 동시에 그리고, 다 넣으면 후속 요청 하나로 온다). 그렸다·놓았다고 말하지 않는다. "
   + "기물의 id·이름이 정확히 같아 거부됐는데 돌려준 기물이 다른 물건이면 그 id 를 notThese 에 적어 다시 부른다. 이름이 비슷한 기물은 참고로 알려 준다. "
   + "「분위기 있게」「뭐 하나 놔 줘」처럼 무엇인지 정해지지 않은 요청은 그리지 말고 있는 기물에서 고른다. 사람·동물·캐릭터는 그리지 않는다(캐릭터 칩 이벤트로 놓는다). 바닥·벽·물·길 같은 칸 타일이 없으면 이 도구가 아니라 ask_missing_tiles. "

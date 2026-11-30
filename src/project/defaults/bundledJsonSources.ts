@@ -38,6 +38,7 @@ import beodeulReviewedCatalog from "@/assets/beodeulReviewedCatalog.json" with {
 import beodeulMassingCatalog from "@/assets/beodeulMassingCatalog.json" with { type: "json" };
 import beodeulNatureCatalog from "@/assets/beodeulNatureCatalog.json" with { type: "json" };
 import jpCityStreetCatalog from "@/assets/jpCityStreetCatalog.json" with { type: "json" };
+import sharedPrefabCatalog from "@/assets/sharedPrefabCatalog.json" with { type: "json" };
 
 const ALL = {
   jpCityTileset,
@@ -72,6 +73,7 @@ const ALL = {
   beodeulMassingCatalog,
   beodeulNatureCatalog,
   jpCityStreetCatalog,
+  sharedPrefabCatalog,
 };
 
 export type BundledJsonData = typeof ALL;

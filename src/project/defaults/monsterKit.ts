@@ -5,6 +5,7 @@
 import { bundledJson, type BundledJsonKey } from "./bundledJson";
 import monsterKitReferences from "@/assets/monsterKitReferences.json" with { type: "json" };
 import { monsterKitSheet } from "@/assets/monsterKitAssets";
+import { adoptBundleBeforeTail, settleLocalTail, type RelocationProject } from "./localTailRelocation";
 import type { AutotileGroup, PassFlag, StructureKitDef, TileAiMetadata, TilesetDef } from "../types";
 import type { TilesetReferenceCategory } from "../tilesetReferences";
 
@@ -100,9 +101,40 @@ function ensureMonsterKitReferences(tileset: TilesetDef, fresh: TilesetDef): boo
  * 기존 사본 맞추기. 칸 수가 다르면(시트를 다시 구웠다) 칸 표 전체를 번들 것으로 바꾼다 — 칸 번호가 그 시트의 것이다.
  * 같은 칸 수면 저자가 덧붙인 킷·그룹은 두고, 빠진 번들 킷(`mk-` id)만 더한다.
  */
-export function ensureMonsterKitTileset(tileset: TilesetDef): boolean {
+export function ensureMonsterKitTileset(tileset: TilesetDef, project?: RelocationProject): boolean {
   if (tileset.image.type !== "bundled" || !isMonsterKitTexture(tileset.image.id)) return false;
   const fresh = createMonsterKitTileset(tileset.image.id);
+  if (tileset.tilesPerRow === fresh.tilesPerRow && (tileset.tileGrafts ?? []).length > 0) {
+    const tail = settleLocalTail(tileset, fresh.count, project);
+    if (tail === "kept") {
+      const refs = ensureMonsterKitReferences(tileset, fresh);
+      const have = new Set((tileset.structureKits ?? []).map(kit => kit.id));
+      const missing = (fresh.structureKits ?? []).filter(kit => !have.has(kit.id));
+      if (missing.length) tileset.structureKits = [...(tileset.structureKits ?? []), ...missing];
+      return refs || missing.length > 0;
+    }
+    if (tail) {
+      const shippedIds = new Set([
+        ...(fresh.structureKits ?? []).map(kit => kit.id),
+        ...(fresh.autotileGroups ?? []).map(group => group.id),
+      ]);
+      const refs = ensureMonsterKitReferences(tileset, fresh);
+      const have = new Set((tileset.structureKits ?? []).map(kit => kit.id));
+      const missingKits = (fresh.structureKits ?? []).some(kit => !have.has(kit.id));
+      if (!tail.moved && !missingKits && tileset.family === MONSTER_KIT_FAMILY) return refs;
+      tileset.family = MONSTER_KIT_FAMILY;
+      if (fresh.ledgeDirections) tileset.ledgeDirections = structuredClone(fresh.ledgeDirections);
+      if (fresh.slideTiles) tileset.slideTiles = structuredClone(fresh.slideTiles);
+      adoptBundleBeforeTail(
+        tileset,
+        fresh,
+        tail.start,
+        (id) => shippedIds.has(id),
+        (id) => id.startsWith("mk:") || id.startsWith("mk-") || shippedIds.has(id),
+      );
+      return true;
+    }
+  }
   if (tileset.count !== fresh.count) {
     Object.assign(tileset, {
       count: fresh.count, tilesPerRow: fresh.tilesPerRow, passability: fresh.passability, priority: fresh.priority,

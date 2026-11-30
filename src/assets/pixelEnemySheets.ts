@@ -111,13 +111,14 @@ export const PIXEL_ENEMY_SHEETS: readonly PixelEnemySheet[] = [
   { resourceId: "generated-enemy-dragon-whelp", path: "assets/generated/pixel-enemies/dragon-whelp.png", cell: 96, grid: "5x4", motion: "breath", idleFrameMs: 200 },
   { resourceId: "generated-enemy-centipede-fire", path: "assets/generated/pixel-enemies/centipede-fire.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-bear-brown", path: "assets/generated/pixel-enemies/bear-brown.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 320 },
-  // 『폴른 스타』 인간형 적 6종
+  // 『폴른 스타』 인간형 적 7종
   { resourceId: "generated-enemy-inq-soldier", path: "assets/generated/pixel-enemies/inq-soldier.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-cult-preacher", path: "assets/generated/pixel-enemies/cult-preacher.png", cell: 96, grid: "5x4", motion: "shoot", idleFrameMs: 180 },
   { resourceId: "generated-enemy-inq-shield", path: "assets/generated/pixel-enemies/inq-shield.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-sarah", path: "assets/generated/pixel-enemies/sarah.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-inq-spearman", path: "assets/generated/pixel-enemies/inq-spearman.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-flagellant", path: "assets/generated/pixel-enemies/flagellant.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-cult-fanatic", path: "assets/generated/pixel-enemies/cult-fanatic.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
 ];
 
 /** 3×3 기본 시트(공방·파티원 9칸)의 칸 좌표. 확장 격자(4×4·5×4)는 `pixelEnemyFrame(sheet, cell)` 을 쓴다. */

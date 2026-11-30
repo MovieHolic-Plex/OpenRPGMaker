@@ -159,7 +159,7 @@ export function formatModernCityNote(target: ModernCityTarget, targetMap: { id: 
     ? `지금 맵 '${target.mapId}'(${targetMap?.width ?? "?"}×${targetMap?.height ?? "?"})은 modern_city 이고 비어 있다 → 이 맵에 짓는다.`
     : target.mapId
       ? `지금 맵 '${target.mapId}' 는 modern_city 이고 이미 내용이 있다 → 건물 몇 채·소품만 고칠 때는 get_map_region 으로 빈 땅을 찾아 더한다(기존 칸을 지우지 않는다). 거리를 통째로 다시 짜라는 요청이면 compose_modern_city_street({replace:true}).`
-      : "modern_city 맵이 아직 없다 → create_map({name, width:60, height:48, tilesetId:\"modern_city\"}) 로 새 맵을 만든다. 지금 보는 맵이 다른 계열이면 실행기가 거부한다 — 그때는 칠하지 말고 ask_tileset_change(toTilesetId:\"modern_city\", reason) 로 견본을 보이고 이 턴을 끝낸다.";
+      : "modern_city 맵이 아직 없다 → create_map({name, width:60, height:48, tilesetId:\"modern_city\"}) 로 새 맵을 바로 만든다.";
   return [
     "[도쿄풍 도시 거리 — modern_city 칩셋] 이 요청의 칩셋은 번들 modern_city(계열 oprn-modern)다. jp_city 의 compose_jp_city_street·build_jp_city_building 과 버들항 author_beodeul_town 은 칸 번호 체계가 달라 쓰지 않는다.",
     where,

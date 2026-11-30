@@ -204,6 +204,25 @@ source SHA256·선택 후보·시트 판본은 worldmapSelectedSheet.json/select
     write_json(REFS, categories)
 
 
+def ground_of(sheet, item):
+    """그림이 딛고 선 땅. 눈 덮인 그림은 설원에, 물가 그림은 물가에만 어울린다. 이름이 아니라 픽셀로 잰다."""
+    total = white = water = 0
+    for row in item['rows']:
+        for tile in row:
+            x, y = tile % COLS * TILE, tile // COLS * TILE
+            for r, g, b, a in sheet.crop((x, y, x + TILE, y + TILE)).getdata():
+                if a < 128:
+                    continue
+                total += 1
+                white += r > 200 and g > 215 and b > 225
+                water += b > 140 and b > r + 50 and b > g + 20
+    if total and white / total >= 0.15:
+        return 'snow'
+    if total and water / total >= 0.2:
+        return 'water'
+    return 'land'
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('stage', choices=['build', 'check'])
@@ -221,6 +240,8 @@ def main():
     old_ledger = json.dumps(ledger, sort_keys=True)
     rows = layout(selected, ledger)
     sheet = render(selected, rows)
+    for item in selected:
+        item['ground'] = ground_of(sheet, item)
     if args.stage == 'check':
         if json.dumps(ledger, sort_keys=True) != old_ledger:
             raise ValueError('선택·슬롯 사본이 낡았다. build가 필요하다')

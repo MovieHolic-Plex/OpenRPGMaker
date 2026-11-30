@@ -769,7 +769,7 @@ function vaultB2(project: Project, vault: GameMap): void {
   ];
   const ids = ambushFoes(vault, "b2_prisoner", SW_PRISONER_ON, SW_PRISONER_DONE, foes);
   const stage: AmbushStage = {
-    cue: [], bark: [PRISONER, "별지기 쥐새끼는 마음이 약해서 좋아.\n형제들, 문 막아!"], troopId: FS_VAULT_TROOPS.b2Prisoner,
+    cue: [], bark: [PRISONER, "별지기 쥐새끼들은 마음이 물러서 다루기 편하군.\n형제들, 문을 막아라!"], troopId: FS_VAULT_TROOPS.b2Prisoner,
     after: [say(IRIS, "그 사람… 처음부터 사슬이 헐거웠어요."), say(KAEL, "다음엔 사슬부터 볼게.")],
   };
   const turn: Command[] = [

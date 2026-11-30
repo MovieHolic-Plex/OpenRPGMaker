@@ -1,5 +1,6 @@
 import { AI_RUNTIME_UNAVAILABLE_SUMMARY, describeAiFailure, isAiRuntimeUnavailable } from "@/editor/panels/assistantErrorDetail";
 import { editorState } from "@/editor/editorState";
+import { registerEventAiRun, scheduleEventAiTurn, type EventAiRunHandle } from "@/editor/eventAiStatus";
 import { showConfirm } from "@/editor/ui/modal";
 import { isTopModal, registerModal, unregisterModal } from "@/editor/ui/modalStack";
 import { store } from "@/project/store";
@@ -97,8 +98,10 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
     if (eventHeader) resize.observe(eventHeader);
     owner.signal.addEventListener("abort", () => resize.disconnect(), { once: true });
   }
-  const close = (restoreFocus = true) => {
+  let activeRequestController: AbortController | null = null;
+  const close = (restoreFocus = true, cancelRunningRequest = false) => {
     if (owner.signal.aborted) return;
+    if (cancelRunningRequest) activeRequestController?.abort();
     owner.abort();
     unregisterModal(box);
     unsubscribe();
@@ -118,10 +121,10 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
       close(false);
     }
   }, { capture: true, signal: owner.signal });
-  registerModal(box, close);
-  const unsubscribe = store.subscribe((_project, change) => { if (change.projectSwitch) close(); });
+  registerModal(box, () => close(true, target?.kind !== "event"));
+  const unsubscribe = store.subscribe((_project, change) => { if (change.projectSwitch) close(false, true); });
   if (dialog) {
-    const observer = new MutationObserver(() => { if (!box.isConnected) close(); });
+    const observer = new MutationObserver(() => { if (!box.isConnected) close(false, target?.kind !== "event"); });
     // The host may remove the window or any of its overlay wrappers.
     for (let parent = dialog.parentNode; parent; parent = parent.parentNode) {
       observer.observe(parent, { childList: true });
@@ -129,7 +132,7 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
     owner.signal.addEventListener("abort", () => observer.disconnect(), { once: true });
   }
   dismiss = close;
-  closeButton.onclick = () => close();
+  closeButton.onclick = () => close(true, status.classList.contains("is-working"));
   input.disabled = !target;
   send.disabled = true;
   if (target) input.focus();
@@ -161,7 +164,7 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
       e.preventDefault();
     }
   });
-  function confirmPreview(summary: { headline: string; lines: string[] }): Promise<boolean> {
+  function confirmPreview(summary: { headline: string; lines: string[] }, requestSignal: AbortSignal): Promise<boolean> {
     title.setAttribute("data-i18n-skip", "");
     title.textContent = summary.headline;
     form.hidden = true;
@@ -173,17 +176,23 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
     status.replaceChildren(el("ul", { children: summary.lines.map(text => el("li", { text, attrs: { "data-i18n-skip": "" } })) }), actions);
     place();
     return new Promise(resolve => {
+      let settled = false;
       const finish = (approved: boolean) => {
+        if (settled) return;
+        settled = true;
         unregisterModal(actions);
         owner.signal.removeEventListener("abort", discard);
+        requestSignal.removeEventListener("abort", discard);
         resolve(approved);
       };
       const discard = () => finish(false);
+      if (owner.signal.aborted || requestSignal.aborted) { discard(); return; }
       cancel.onclick = discard;
       apply.onclick = () => finish(true);
       // Escape discards this preview layer first and leaves the request box open.
       registerModal(actions, discard);
       owner.signal.addEventListener("abort", discard, { once: true });
+      requestSignal.addEventListener("abort", discard, { once: true });
       cancel.focus();
     });
   }
@@ -192,71 +201,137 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
     e.preventDefault();
     if (!target || send.disabled || owner.signal.aborted) return;
     const request = input.value.trim();
-    const live = store.getCurrent();
     const shouldPreview = readSmallTaskPreviewPreference();
+    const requestController = new AbortController();
+    activeRequestController = requestController;
+    // 비-이벤트 작업은 캡슐 수명(owner)에 묶고, 이벤트 작업은 창을 닫아도 끝까지 완료되도록 별도 수명으로 돌린다.
+    const onOwnerAbort = () => { if (target.kind !== "event") requestController.abort(); };
+    owner.signal.addEventListener("abort", onOwnerAbort, { once: true });
+    const unsubProjectSwitch = store.subscribe((_project, change) => {
+      if (change.projectSwitch) requestController.abort();
+    });
     send.disabled = input.disabled = true;
     closeButton.textContent = "취소";
     status.textContent = "작업 중…";
     status.classList.add("is-working");
+    const eventRunHandle: EventAiRunHandle | null = target.kind === "event"
+      ? registerEventAiRun({
+          mapId: target.mapId,
+          eventId: target.eventId,
+          kind: "small-task",
+          prompt: request,
+          initialState: "queued",
+          stage: "차례를 기다리는 중…",
+          // 배지의 「중단」은 요청 컨트롤러만 끊고 캡슐 UI 소유자(owner)는 살려 둔다.
+          cancel: () => requestController.abort(),
+        })
+      : null;
     try {
-      const [{ runSmallTask }, { smallTaskBase, commitSmallTask }, { plainSummary }] = await Promise.all([
-        import("./run"), import("./history"), import("./plainSummary"),
-      ]);
-      owner.signal.throwIfAborted();
-      const before = smallTaskBase(live, target);
-      const after = await runSmallTask(before, target, request, owner.signal, live);
-      owner.signal.throwIfAborted();
-      if (!box.isConnected) { close(); return; }
-      const summary = plainSummary(before, after);
-      if (shouldPreview) {
-        if (!summary.lines.length) {
-          status.textContent = "바뀐 내용이 없어요.";
-          return;
-        }
-        const approved = await confirmPreview(summary);
-        owner.signal.throwIfAborted();
-        if (!approved) {
-          status.textContent = "취소했어요.";
-          return;
-        }
-      }
-      const receipt = commitSmallTask(live, before, after, target);
-      if (receipt) {
-        form.remove();
-        title.textContent = summary.headline;
-        title.setAttribute("data-i18n-skip", "");
-        const undo = el("button", { text: "되돌리기", attrs: { type: "button" } });
-        undo.onclick = async () => {
-          undo.disabled = true;
-          let message = "현재 편집을 유지했어요.";
-          // 기본 확인 창이 팝오버보다 앞에서 키보드와 포인터를 받게 한다.
-          const done = await receipt.undo(async () => {
-            confirmingUndo = true;
-            if (!eventHeader) box.hidePopover();
-            try {
-              return await showConfirm({ title: "뒤에 고친 내용이 있어요", message: "이 작업 뒤의 편집도 함께 되돌릴까요?",
-                confirmLabel: "함께 되돌리기", cancelLabel: "유지하기" });
-            } finally {
-              confirmingUndo = false;
-              if (!eventHeader && box.isConnected) box.showPopover();
+      const execute = async () => {
+        eventRunHandle?.setRunning("작업 중…");
+        const [{ runSmallTask }, { smallTaskBase, commitSmallTask }, { plainSummary }] = await Promise.all([
+          import("./run"), import("./history"), import("./plainSummary"),
+        ]);
+        requestController.signal.throwIfAborted();
+        const live = store.getCurrent();
+        const before = smallTaskBase(live, target);
+        const after = await runSmallTask(before, target, request, requestController.signal, live);
+        requestController.signal.throwIfAborted();
+        const summary = plainSummary(before, after);
+
+        // 이벤트 편집기가 닫혀 캡슐이 떨어진 뒤 결과가 돌아온 경우:
+        // 미리보기가 꺼져 있으면 자동 반영하고, 미리보기 확인이 필요하면 자동 적용하지 않고 알린다.
+        if (!box.isConnected) {
+          if (target.kind !== "event") {
+            eventRunHandle?.dismiss();
+            close();
+            return;
+          }
+          if (shouldPreview) {
+            if (!summary.lines.length) {
+              eventRunHandle?.dismiss();
+            } else {
+              eventRunHandle?.fail("편집 창이 닫혀 적용 확인을 기다릴 수 없어요. 창을 열어 다시 시도해 주세요.");
             }
-          }, () => {
-            message = "이 이벤트를 작업 뒤에 직접 고쳐서 되돌리지 않았어요. 창에서 먼저 저장하거나 취소해 주세요.";
-          });
-          if (done) status.replaceChildren("되돌렸어요.");
-          else { undo.disabled = false; status.querySelector("small")?.remove(); status.append(el("small", { text: message })); }
-        };
-        const details = summary.lines.length === 1 ? [] : summary.lines;
-        status.replaceChildren(...(details.length ? [el("ul", { children: details.map(text => el("li", { text, attrs: { "data-i18n-skip": "" } })) })] : []), undo);
-        undo.focus();
-        place();
-      } else status.textContent = "바뀐 내용이 없어요.";
+            return;
+          }
+          const detachedReceipt = commitSmallTask(live, before, after, target);
+          if (detachedReceipt) eventRunHandle?.succeed(summary.headline);
+          else eventRunHandle?.dismiss();
+          return;
+        }
+
+        if (shouldPreview) {
+          if (!summary.lines.length) {
+            eventRunHandle?.dismiss();
+            status.textContent = "바뀐 내용이 없어요.";
+            return;
+          }
+          eventRunHandle?.setStage("적용 확인 대기 중");
+          const approved = await confirmPreview(summary, requestController.signal);
+          requestController.signal.throwIfAborted();
+          if (!approved) {
+            eventRunHandle?.dismiss();
+            status.textContent = "취소했어요.";
+            return;
+          }
+        }
+        const receipt = commitSmallTask(live, before, after, target);
+        if (receipt) {
+          eventRunHandle?.succeed(summary.headline);
+          form.remove();
+          title.textContent = summary.headline;
+          title.setAttribute("data-i18n-skip", "");
+          const undo = el("button", { text: "되돌리기", attrs: { type: "button" } });
+          undo.onclick = async () => {
+            undo.disabled = true;
+            let message = "현재 편집을 유지했어요.";
+            // 기본 확인 창이 팝오버보다 앞에서 키보드와 포인터를 받게 한다.
+            const done = await receipt.undo(async () => {
+              confirmingUndo = true;
+              if (!eventHeader) box.hidePopover();
+              try {
+                return await showConfirm({ title: "뒤에 고친 내용이 있어요", message: "이 작업 뒤의 편집도 함께 되돌릴까요?",
+                  confirmLabel: "함께 되돌리기", cancelLabel: "유지하기" });
+              } finally {
+                confirmingUndo = false;
+                if (!eventHeader && box.isConnected) box.showPopover();
+              }
+            }, () => {
+              message = "이 이벤트를 작업 뒤에 직접 고쳐서 되돌리지 않았어요. 창에서 먼저 저장하거나 취소해 주세요.";
+            });
+            if (done) status.replaceChildren("되돌렸어요.");
+            else { undo.disabled = false; status.querySelector("small")?.remove(); status.append(el("small", { text: message })); }
+          };
+          const details = summary.lines.length === 1 ? [] : summary.lines;
+          status.replaceChildren(...(details.length ? [el("ul", { children: details.map(text => el("li", { text, attrs: { "data-i18n-skip": "" } })) })] : []), undo);
+          undo.focus();
+          place();
+        } else {
+          eventRunHandle?.dismiss();
+          status.textContent = "바뀐 내용이 없어요.";
+        }
+      };
+
+      if (target.kind === "event") {
+        await scheduleEventAiTurn(target.mapId, target.eventId, requestController.signal, execute);
+      } else {
+        await execute();
+      }
     } catch (error) {
-      if (!owner.signal.aborted) {
+      if (requestController.signal.aborted) {
+        eventRunHandle?.dismiss();
+        if (box.isConnected && !owner.signal.aborted) status.textContent = "취소했어요.";
+      } else {
         log.error("Request failed", error);
-        status.textContent = smallTaskErrorMessage(error);
+        const msg = smallTaskErrorMessage(error);
+        eventRunHandle?.fail(msg);
+        if (box.isConnected) status.textContent = msg;
       }
     } finally {
+      owner.signal.removeEventListener("abort", onOwnerAbort);
+      unsubProjectSwitch();
+      if (activeRequestController === requestController) activeRequestController = null;
       // 중단으로 상자가 남아 있으면 입력도 다시 연다. abort 면 잠금을 그대로 두던 경로가 있었다.
       if (box.isConnected) {
         status.classList.remove("is-working");

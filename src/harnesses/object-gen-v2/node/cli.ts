@@ -50,11 +50,13 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
+    const isTerrain = rest.includes("--terrain");
+    const defaultPal = isTerrain ? join(SUBREPO, "palettes/beodeul-ground.json") : DEFAULT_PALETTE;
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",
       ...rest,
-      ...(hasPal ? [] : ["--palette", DEFAULT_PALETTE]),
+      ...(hasPal ? [] : ["--palette", defaultPal]),
       ...(hasNoBlack ? [] : ["--no-pure-black"]),
     ]);
   }
@@ -99,26 +101,46 @@ for b in seed["batches"]:
         sys.stderr.write(f"[object-gen-v2 ledger] missing expected PNGs in {b['id']}: {missing_ids[:10]}\\n")
         raise SystemExit(1)
 
-# 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/assemble*/render_*/build_map* scripts)
-NON_GEN_PREFIXES = ("pack_", "bake_", "assemble", "build_map", "render_", "run_all")
+# 2) Map sprite stem -> actual PNG generator script (exclude pack_*/bake_*/apply_*/assemble*/render_*/build_map* scripts)
+import re
+
+NON_GEN_PREFIXES = ("pack_", "bake_", "apply_", "assemble", "build_map", "build_autotile", "autotile_", "render_", "run_all", "rebuild_", "verify_")
 script_candidates = []
 for sc_dir in sorted((root / "scripts/content").glob("*")):
     if not sc_dir.is_dir() or sc_dir.name in ("dungeon-pilot", "fable-vs-carbon"):
         continue
+    ver_m = re.search(r"-v(\\d+)\\b", sc_dir.name)
+    ver_num = int(ver_m.group(1)) if ver_m else 0
+    dir_tokens = {
+        tok for tok in re.split(r"[-_]", sc_dir.name)
+        if tok and tok not in ("ogv2", "bundle", "wave") and not re.fullmatch(r"v\\d+", tok)
+    }
     for py in sorted(sc_dir.rglob("*.py")):
-        if py.name.startswith(NON_GEN_PREFIXES):
+        if py.name in ("bake.py", "build_all.py") or py.name.startswith(NON_GEN_PREFIXES):
             continue
         txt = py.read_text(encoding="utf-8", errors="ignore")
         writes_png = (".save(" in txt) or ("save_png" in txt) or ("Image.fromarray" in txt)
-        script_candidates.append((0 if writes_png else 1, str(py.relative_to(root)), txt))
-script_candidates.sort(key=lambda t: (t[0], t[1]))
+        script_candidates.append((0 if writes_png else 1, ver_num, dir_tokens, str(py.relative_to(root)), txt))
 
 script_of = {}
 for b in seed["batches"]:
+    batch_tokens = {
+        tok for tok in re.split(r"[-_]", b["id"])
+        if tok and tok not in ("ogv2", "bundle", "wave") and not re.fullmatch(r"v\\d+", tok)
+    }
+    ranked = sorted(
+        script_candidates,
+        key=lambda t: (
+            t[0],
+            -len(batch_tokens & t[2]),
+            -t[1],
+            t[3],
+        ),
+    )
     pdir = root / b["piecesDir"]
     for png in sorted(pdir.glob("*.png")):
         key = f"{b['id']}:{png.stem}"
-        for _rank, rel_py, txt in script_candidates:
+        for _rank, _ver, _dtoks, rel_py, txt in ranked:
             if (png.name in txt) or (f'"{png.stem}"' in txt) or (f"'{png.stem}'" in txt):
                 script_of[key] = rel_py
                 break

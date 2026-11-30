@@ -39,7 +39,7 @@ export function odenVenomQuest(project: Project): void {
       { text: "다음에요", branch: [] },
     ]),
   ]);
-  const notYet = say(ODEN, "독 주머니는 숲 덤불거미한테서 나와.\n두 개야. 서두를 건 없고.");
+  const notYet = say(ODEN, "독 주머니는 숲 덤불거미에게서 나오네.\n두 개면 되네. 서두를 건 없지.");
   // 아이템 개수 조건이 없다 — 하나씩 받고, 둘째가 없으면 받은 하나를 돌려준다(townQuests 로한의 송곳니와 같은 꼴).
   const turnIn = fork(all(sw(Q4_ON), sw(Q4_DONE, false)), [
     fork(has(VENOM), [item(VENOM, -1), fork(has(VENOM), [

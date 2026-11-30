@@ -13,7 +13,6 @@ import { sharedCharsetRow } from "@/project/sharedCharacterFaceResolver";
 import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { activeMonsterTurn } from "@/project/genreLockMonsterAssets";
 import { monsterAssetCatalogFilters } from "@/project/genreLockMonsterAssetsDiff";
-import { genreLockCharsetCatalogFilter } from "@/project/genreLockCharsets";
 import type { BuildRun, ContentBuildResult, PersonSpec } from "../shared/types";
 import { exitThroats, laneCells, wanderReach } from "./placementRules";
 import { Cell, findMap, eventsOf, eventBlockers, walkStart, keepsMapConnected } from "./cells";
@@ -198,11 +197,6 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   const heroLooks = new Set(partyChips.map((chip) => lookOfChip(chip.id, chip.index)).filter((look): look is string => !!look));
   const heroBusts = new Set(partyChips.map((chip) => bustOfChip(chip.id, chip.index)).filter((bust): bust is string => !!bust));
   let best: (PersonGraphic & { score: number; generic: boolean }) | undefined;
-  // 장르 잠금(몬스터 수집·현대 연애)이 강제 중이면 허용 칩만 — 막힌 칩을 골라 place_npc 가 거부하던 길을 미리 막는다.
-  // 저절로 정해진 사람 칩 계열은 벽이 아니라 기본값이다 — 맵 화풍에 맞는 계열을 아래에서 먼저 고르고, 다른 계열의 꼭 맞는 칩(«어부»)도 본다. 장르 잠금과 사용자가 고른 계열만 거른다.
-  const allowed = genreLockCharsetCatalogFilter(project, true);
-  // 몬스터 수집 전용 칩(Scarloxy 트레이너·주민)은 몬스터 수집 게임이 아니면 고르지 않는다 — 도구 실행 구간 밖에서 부르면 카탈로그 필터가 없어
-  // 그 칩이 뽑혔고, 뒤이은 upsert_event 가 «몬스터 수집 잠금»으로 거절돼 청사진 경로가 통째로 안 지어졌다(2026-11-10 worldProbe «촌장 하르»).
   const monsterOk = monsterAssetCatalogFilters(project, activeMonsterTurn())?.charset;
   const genericTier = { from: Number.POSITIVE_INFINITY };
   const queries = graphicQueries(looks, role, genericTier);
@@ -239,13 +233,13 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 돌리기 전에 이 게임이 못 쓰는 칩(장르 잠금·몬스터 수집 전용)도 뺀다 — 넣고 돌리면 그 자리에 걸린 이름이 다음 칩으로 몰린다.
   // hasPlain: 이 화풍에 그냥 주민 칩이 있는가 — 있을 때만 말하지 않은 차림의 칩을 뒤로 민다(현대 칩처럼 주민 꼬리표가 없는 화풍은 순위 그대로).
   // 표 전체에서 고른다(자르지 않는다) — 사람 칩 계열이 검색을 좁히지 않게 된 뒤로는 앞쪽 예순 칸이 다른 화풍(REFMAP 변형 인물 2,567명)으로 찬다.
-  const townsfolk = findNpcGraphicMatches("마을 사람", overrides).filter((m) => (!allowed || allowed(m.entry)) && (!monsterOk || monsterOk(m.entry)));
+  const townsfolk = findNpcGraphicMatches("마을 사람", overrides).filter((m) => !monsterOk || monsterOk(m.entry));
   const fitsPerson = (m: (typeof townsfolk)[number]): boolean => !misfitFor(m.entry) && !oddFor(m.entry);
   const { pool: wide, plainFamily: hasPlain } = plainPeople(map, townsfolk, fitsPerson, (m) => native(m.entry));
   // 이름 있는 사람: 주민 꼬리표 칩 뒤에 꼬리표 없는 그냥 사람 칩(차림 꼬리표가 없는 «노파»)을 잇는다 — 주민 칩이 모두 선 뒤 같은 얼굴 둘이 되기 전에 그 칩이 선다.
   // 왜(2026-11-15 확인 빌드 r5): 역할을 못 알아들은 «회관 서기» 가 주민 넷이 다 선 뒤 «등대지기» 와 같은 콧수염 칩으로 섰다 — 안 선 노파 칩은 후보에도 없었다.
   // 이름으로 부른 다른 화풍의 칩은 이 맵의 기본 계열에 그 역할의 맞는 칩이 없을 때만 선다(«학생» 은 현대 칩에 남학생이 있다 — 중세 인형 학생을 세우지 않는다).
-  const usable = (e: Entry): boolean => (!allowed || allowed(e)) && (!monsterOk || monsterOk(e));
+  const usable = (e: Entry): boolean => !monsterOk || monsterOk(e);
   // 이름으로 부른 칩이 있을 때만 잰다(검색 한 번씩이 든다).
   let homeHasRole: boolean | undefined;
   const named = (e: Entry): boolean => namedBy(e) && !(homeHasRole ??= queries.slice(0, genericTier.from).some((q) => queryNpcGraphics(q, 120, overrides).some((m) => familyFits(map, m.entry.textureKey, hostileOk) && usable(m.entry) && !misfitFor(m.entry))));
@@ -270,7 +264,6 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
       // 「몬스터 수집」 장르 꼬리표가 붙은 사람 칩(Scarloxy 트레이너·주민)은 적이 아니다 — 그 낱말을 빼고 적 낱말을 본다.
       const hostileText = text.replace(/몬스터 ?수집|monster[- ]?collect(ion|ing)?/giu, "");
       if (!hostileOk && (HOSTILE.test(hostileText) || /monster/i.test(e.textureKey))) return;
-      if (allowed && !allowed(e)) return;
       if (monsterOk && !monsterOk(e)) return;
       const row = sharedCharsetRow(e.textureKey, e.characterIndex);
       const face = row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined;
@@ -306,10 +299,14 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   // 「한 게임 한 화풍」은 구성기가 스스로 고를 때의 기본값이다(2026-11-16 명세 은행: «농부»·«중년 여인 상인» 이 RTP 맵에 인형 화풍 칩으로 섞여 섰다).
   const free = (lookWanted.chips ?? []).filter((e) => usable(e) && !misfitFor(e) && !heroes.has(`${resKey(e.textureKey)}#${e.characterIndex}`)
     && (familyFits(map, e.textureKey, hostileOk) || named(e)));
-  const exact = free.find((e) => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`)) ?? free[0];
-  if (!exact) return { ...pick, wanted: lookWanted.label };
+  if (!free.length) return { ...pick, wanted: lookWanted.label };
+  // 바란 칩이 모두 이 게임에 이미 섰으면, 고른 칩이 아직 안 선 칩일 때는 그 칩을 둔다 — 이름 있는 두 사람이 한 칩으로 서지 않게.
+  // 왜(2026-11-29): FantasyPeople 칩에 얼굴이 생긴 뒤 사막 「낙타꾼(남자 상인)」이 이미 선 「여관 주인」 칩으로 shared 표시 없이 섰다.
+  const unused = free.find((e) => !used.has(`${e.textureKey}#${e.characterIndex}`) && !usedElsewhere.has(`${e.textureKey}#${e.characterIndex}`));
+  if (!unused && !pick.shared) return pick;
+  const exact = unused ?? free[0]!;
   const row = sharedCharsetRow(exact.textureKey, exact.characterIndex);
-  return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}) };
+  return { textureKey: exact.textureKey, characterIndex: exact.characterIndex, label: exact.label, query: pick.query, ...(row?.status === "mapped" && row.faceResourceId ? { faceResourceId: row.faceResourceId } : {}), ...(unused ? {} : { shared: true as const }) };
 }
 
 /** 같은 사람인지 견주는 이름 — 끝의 괄호는 그 사람이 선 자리일 뿐이다(«농부 말순 (집)» = «농부 말순»). */

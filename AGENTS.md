@@ -46,9 +46,9 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → `npm run harness -- charset-actor <단계>` · 문서 `openwiki/harnesses/charset-actor.md`
   → GPT 6.1 sol high가 자유롭게 픽셀 저작 → 결손 검사 → GIF. 사람이 남기기/폐기를 결정하며 남긴 칩만 팩으로 만든다. `produce --count 100`으로 시작하고 설치는 별도다.
 
-- **공식 EasyRPG RTP 2등신 골격(`doll12`·`partedit`·`full12`)으로 24×32 12프레임 캐릭터칩을 신규 배치 제작하거나 에디터 기본 세트(`FantasyPeople1~25`, 200종)를 증설·검증할 때**
+- **공식 EasyRPG RTP 2등신·Scarloxy 2.5등신 골격(`doll12`·`partedit`·`full12`) 또는 참조 원화 이미지(`seed-image`)로 24×32 12프레임 캐릭터칩을 신규 배치 제작하거나 에디터 기본 세트(`FantasyPeople1~25`, 200종)를 증설·검증할 때**
   → 독립 레포 `MovieHolic-Plex/char-gen-v2` (`/home/main/char-gen-v2`, 글로벌 스킬 `char-gen-v2`)
-  → `char-gen-v2 check-model|seed|doll-check|verify|qa-prep|qa-verdict|pack|store-pack|install-oprn`
+  → `char-gen-v2 check-model|seed|seed-image|ref-check|doll-check|verify|qa-prep|qa-verdict|pack|store-pack|install-oprn`
   → 모노레포 비대화 방지를 위해 생성기 코드와 200종 원본 `.chr.txt` 픽(`catalog/fantasy-people-200/`)은 `char-gen-v2`에서 관리하고, 이 저장소에는 런타임 시트(`public/assets/generated/charsets/FantasyPeople1~25.png`)와 카탈로그(`src/assets/fantasyPeopleCharsets.json`)만 둔다(`char-gen-v2 install-oprn --oprn <루트> --check`). **권장 LLM은 `Carbon`(`gemini-4-carbon`)·`Fable`(`fable` 계열) 전용이다 — 이외의 LLM에서는 잘 작동하지 않으므로 반드시 경고한다.**
 
 - **전투 화면의 트레이너 그림(상대 앞모습·내 뒷모습·볼 던지기)을 만들 때** → `battle-trainer-sprites` · 시드 `harness-data/battle-trainer-sprites/seed.json` · `npm run harness -- battle-trainer-sprites draw|status|sheet|pick|bake` · 문서 `openwiki/harnesses/battle-trainer-sprites.md`. 몬스터 종 하네스와 같은 「생성형 이미지(이미지 서버) → 격자 도트화 → 사람이 고름」, 몬스터 수집 전용 그림체 샘플을 참고 이미지로 쓴다(Actor1·편집 모드 폐기). 사람이 시트에서 고른 것만 굽는다. object-gate 영수증 없음·사람 선택 경로.

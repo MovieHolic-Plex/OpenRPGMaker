@@ -2,32 +2,48 @@
 // 조건 기반 자동 릴리스의 **순수 판정**. git·gh 호출은 scripts/release-scheduled.mjs 와
 // scripts/ci-full-diff.mjs 가 하고, 여기는 모은 값을 받아 판정만 한다.
 //
-// 규칙 (오너 2026-11-24 조건 기반 도입 → 2026-11-28 실질 30분 주기 자동 배포 확정):
-//   15분마다 확인해서 아래를 모두 만족하면 발행한다 (빌드 ~12분 + 쿨다운 15분 = 실질 ~30분 주기).
+// 규칙 (오너 2026-11-24 조건 기반 도입 → 2026-11-28 30분 주기 → 2026-11-29 병목 해소·고속 주기):
+//   5분마다 확인해서 아래를 모두 만족하면 발행한다 (빌드 ~5.5분 + 쿨다운 10분 = 실질 ~15~18분 주기).
 //   (1) 지난 태그 이후 사용자가 체감할 변경(feat/fix 커밋) 1개 이상
-//   (2) 마지막 발행에서 15분(0.25시간) 이상
+//   (2) 마지막 발행에서 10분 이상
 //   (3) 열린 PR 에 `hold-release` 라벨 없음
-//   (4) 하루(최근 24시간) 최대 48판 (< 48)
+//   (4) 하루(최근 24시간) 최대 72판 (< 72)
 //   (5) 산출물 대기 중인 초안 없음, 열린 release/next PR 없음
 //   ci-full 은 밤 1회 회귀 감시로 분리하고(requireCiFull: false), 릴리스 시점 검증은
-//   release/next 에서 ci-fast (+ 필요 시 app-update-e2e) 가 맡는다.
+//   origin/main 의 ci-fast 초록 재사용(버전·CHANGELOG 전용 diff 일 때) 또는 release/next ci-fast + 필요 시 app-update-e2e 가 맡는다.
 //
 // (2) 는 v0.418·v0.419 레인이 손으로 한 대조를 그대로 옮긴 것이다: 두 판의 샤드 리포트
 // (`gates-report.json`)에서 실패 파일을 모아, 기준 판에서 돌았고 통과했는데 이번 판에서 실패한
 // 파일을 «새 실패» 로 센다. 기준 판에서 아예 안 돈 파일의 실패는 «기준 판에 없음» 으로 따로 세고,
 // 이것도 막는다(확인할 수 없는 빨강을 조용히 면제하지 않는다 — gatesRegression.mjs 와 같은 원칙).
 import { parseCommitSubject } from "./releaseNotes.mjs";
-import { UPDATE_FEED_SINCE } from "./releaseAssets.mjs";
+import { UPDATE_FEED_SINCE, highestReleaseTag } from "./releaseAssets.mjs";
 
 export const AUTO_RELEASE_RULES = Object.freeze({
   minUserCommits: 1,
-  minHoursSincePublish: 0.25,
-  maxReleasesPer24h: 48,
+  minHoursSincePublish: 10 / 60,
+  maxReleasesPer24h: 72,
   requireCiFull: false,
   holdLabel: "hold-release",
   autoLabel: "auto-release",
   appUpdateE2eMaxAgeDays: 14,
 });
+
+/** release/next 자동 제안 PR 에서 허용되는 파일 목록 — 이 외 파일이 하나라도 있으면 origin/main ci-fast 재사용 불가. */
+export const RELEASE_ONLY_FILES = Object.freeze(["package.json", "package-lock.json", "CHANGELOG.md"]);
+const RELEASE_ONLY_FILE_SET = new Set(RELEASE_ONLY_FILES);
+
+const TRANSIENT_GH_ERROR_PATTERN =
+  /\b(?:HTTP\s*50[0234]|status\s+code:\s*50[0234]|50[0234]\s+(?:Internal Server Error|Bad Gateway|Service Unavailable|Gateway Timeout)|Bad Gateway|Service Unavailable|Gateway Timeout|ECONNRESET|ETIMEDOUT|TLS handshake timeout|unexpected EOF|connection reset by peer|i\/o timeout)\b/iu;
+
+/**
+ * gh CLI 의 stderr 가 GitHub 5xx/504 또는 일시적 네트워크 오류인지 순수 판정한다.
+ * 2026-11-29 실측(run 46264084025·46265371630): GitHub GraphQL/REST 504 한 번으로
+ * release/next PR 이 라벨 없이 남아 후속 자동 릴리스 전체가 막혔다.
+ */
+export function isTransientGhError(stderr) {
+  return typeof stderr === "string" && TRANSIENT_GH_ERROR_PATTERN.test(stderr);
+}
 
 /** 자동 업데이트·Electron 패키징 경로. 이 중 하나라도 직전 릴리스 태그 이후 바뀌면 app-update-e2e 를 반드시 돌린다. */
 export const APP_UPDATE_E2E_WATCH_PATTERNS = Object.freeze([
@@ -133,6 +149,221 @@ export function evaluateAppUpdateE2eNeed({
     required: false,
     reason: `${sinceTag} 이후 업데이트·Electron·의존성 변경 없음 (최근 통과 run ${lastPassingRun.id ?? "?"})`,
     matchedFiles: [],
+  };
+}
+
+/**
+ * release/next 자동 제안 PR 이 버전 범프·CHANGELOG 만 바꾸고, 분기 기준인 origin/main 커밋이 이미
+ * ci-fast(fast·fast-static·fast-parity 전 샤드) 초록이라면 중복 ci-fast 디스패치를 생략할 수 있는지 순수 판정한다.
+ * 하나라도 불확실하면 보수적으로 reuse=false (기존 ci-fast + merge-pr 경로 유지).
+ *
+ * @param {object} input
+ * @param {string | null} input.baseSha
+ * @param {string | null} input.currentMainSha
+ * @param {string | null} input.prParentSha
+ * @param {string[] | null} input.changedFiles
+ * @param {boolean} input.packageManifestDiffOnlyVersion
+ * @param {boolean} input.lockfileDiffOnlyVersion
+ * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.baseChecksEvaluation
+ */
+export function evaluateReleaseCiFastReuse({
+  baseSha = null,
+  currentMainSha = null,
+  prParentSha = null,
+  changedFiles = null,
+  packageManifestDiffOnlyVersion = false,
+  lockfileDiffOnlyVersion = false,
+  baseChecksEvaluation = null,
+} = {}) {
+  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
+  if (!isSha(baseSha) || !isSha(currentMainSha) || !isSha(prParentSha)) {
+    return { reuse: false, waitForBase: false, reason: "기준 커밋 SHA 확인 불가" };
+  }
+  const base = baseSha.trim().toLowerCase();
+  const main = currentMainSha.trim().toLowerCase();
+  const parent = prParentSha.trim().toLowerCase();
+  if (base !== main) {
+    return { reuse: false, waitForBase: false, reason: `origin/main 이동 (${base.slice(0, 9)} → ${main.slice(0, 9)})` };
+  }
+  if (parent !== base) {
+    return { reuse: false, waitForBase: false, reason: `release/next 부모(${parent.slice(0, 9)})가 origin/main(${base.slice(0, 9)})과 다름` };
+  }
+  if (!Array.isArray(changedFiles) || changedFiles.length === 0) {
+    return { reuse: false, waitForBase: false, reason: "release/next 변경 파일 목록 확인 불가" };
+  }
+  const normalized = changedFiles.map((file) => String(file ?? "").trim()).filter(Boolean);
+  if (normalized.length === 0) {
+    return { reuse: false, waitForBase: false, reason: "release/next 변경 파일 없음" };
+  }
+  const unexpected = normalized.filter((file) => !RELEASE_ONLY_FILE_SET.has(file));
+  if (unexpected.length > 0) {
+    return { reuse: false, waitForBase: false, reason: `버전 외 파일 변경 포함 (${unexpected.slice(0, 3).join(", ")})` };
+  }
+  if (normalized.includes("package.json") && !packageManifestDiffOnlyVersion) {
+    return { reuse: false, waitForBase: false, reason: "package.json 에 루트 version 외 변경 있음" };
+  }
+  if (normalized.includes("package-lock.json") && !lockfileDiffOnlyVersion) {
+    return { reuse: false, waitForBase: false, reason: "package-lock.json 에 루트 version 외 변경 있음" };
+  }
+  if (!baseChecksEvaluation || typeof baseChecksEvaluation !== "object") {
+    return { reuse: false, waitForBase: false, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = baseChecksEvaluation.missing ?? [];
+  const pending = baseChecksEvaluation.pending ?? [];
+  const failed = baseChecksEvaluation.failed ?? [];
+  if (failed.length > 0) {
+    return { reuse: false, waitForBase: false, reason: `origin/main(${base.slice(0, 9)}) ci-fast 실패/취소 있음` };
+  }
+  if (missing.length > 0) {
+    return { reuse: false, waitForBase: false, reason: `origin/main(${base.slice(0, 9)}) ci-fast 미실행 (${missing.join(", ")})` };
+  }
+  if (pending.length > 0) {
+    return { reuse: false, waitForBase: true, reason: `origin/main(${base.slice(0, 9)}) ci-fast 진행 중 (${pending.length}잡)` };
+  }
+  return {
+    reuse: true,
+    waitForBase: false,
+    reason: `버전·CHANGELOG 만 변경 · origin/main(${base.slice(0, 9)}) ci-fast 초록 재사용`,
+  };
+}
+
+const TRUSTED_RECOVERY_MARKER_AUTHORS = new Set(["github-actions[bot]"]);
+
+/**
+ * 추적 이슈 코멘트에서 특정 초안 태그에 대해 자동화 계정이 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
+ * `{ author, body }` 객체를 받으면 신뢰된 자동화 작성자(`github-actions[bot]`)의 코멘트만 인정해 외부 위조를 차단한다.
+ * 형식: `<!-- draft-recovery tag=v0.450.0 source_ref=<40-hex> -->`
+ */
+export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
+  const out = new Set();
+  if (!tag || !Array.isArray(comments)) return out;
+  const pattern = /<!--\s*draft-recovery\s+tag=(v\d+\.\d+\.\d+)\s+source_ref=([0-9a-f]{40})\s*-->/giu;
+  for (const item of comments) {
+    let body = null;
+    if (typeof item === "string") {
+      body = item;
+    } else if (item && typeof item === "object") {
+      const author = typeof item.author === "string" ? item.author.trim().toLowerCase() : "";
+      if (!trustedAuthors.has(author)) continue;
+      body = typeof item.body === "string" ? item.body : null;
+    }
+    if (!body) continue;
+    for (const match of body.matchAll(pattern)) {
+      if (match[1] === tag) out.add(match[2].toLowerCase());
+    }
+  }
+  return out;
+}
+
+/**
+ * 산출물 대기 중인 초안(draft) 릴리스의 desktop-release 가 실패했거나 디스패치가 누락돼 멈춰 있을 때,
+ * 새 초록 origin/main 커밋으로 자동 복구(`desktop-release -f tag=<tag> -f source_ref=<sha>`)를
+ * 실행해도 안전한지 순수 판정한다. 동일 (tag, source_ref) 에 대해 최대 1회만 시도해 무한 재시도를 막는다.
+ *
+ * @param {object} input
+ * @param {{ tag: string, createdAt?: string | null }[]} input.draftReleases
+ * @param {{ number: number }[]} input.holdPrs
+ * @param {string | null} input.currentMainSha
+ * @param {string | null} [input.draftTagCommitSha]  초안 태그가 가리키는 실제 커밋 SHA (schedule 이 실패한 경우 구분용)
+ * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.mainChecksEvaluation
+ * @param {{ id?: number, status?: string, conclusion?: string | null, headSha?: string | null, event?: string | null, createdAt?: string | null }[] | null} input.desktopRuns
+ * @param {Iterable<string>} [input.attemptedSourceShas]  이 초안 태그에 대해 이미 source_ref 로 복구 시도한 SHA 목록
+ * @param {Date | string | number} input.now
+ * @param {number} [input.minAgeMinutes]
+ */
+export function evaluateDraftRecovery({
+  draftReleases = [],
+  holdPrs = [],
+  currentMainSha = null,
+  draftTagCommitSha = null,
+  mainChecksEvaluation = null,
+  desktopRuns = null,
+  attemptedSourceShas = [],
+  now = new Date(),
+  minAgeMinutes = 5,
+} = {}) {
+  if (!Array.isArray(draftReleases) || draftReleases.length === 0) {
+    return { recover: false, tag: null, sourceRef: null, reason: "산출물 대기 중인 초안 없음" };
+  }
+  const highestTag = highestReleaseTag(draftReleases.map((draft) => draft?.tag).filter(Boolean));
+  const targetDraft = draftReleases.find((draft) => draft?.tag === highestTag) ?? null;
+  if (!targetDraft) {
+    return { recover: false, tag: null, sourceRef: null, reason: "유효한 vX.Y.Z 초안 태그 없음" };
+  }
+  if (Array.isArray(holdPrs) && holdPrs.length > 0) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "hold-release 라벨 활성" };
+  }
+  if (!Array.isArray(desktopRuns)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 이력 조회 실패" };
+  }
+  if (attemptedSourceShas === null) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "복구 시도 이력 조회 실패" };
+  }
+  if (desktopRuns.some((run) => run?.status && run.status !== "completed")) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 중 — 완료 대기" };
+  }
+  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
+  if (!isSha(currentMainSha)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main SHA 확인 불가" };
+  }
+  const mainSha = currentMainSha.trim().toLowerCase();
+  const tagSha = isSha(draftTagCommitSha) ? draftTagCommitSha.trim().toLowerCase() : null;
+  if (!mainChecksEvaluation || typeof mainChecksEvaluation !== "object") {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = mainChecksEvaluation.missing ?? [];
+  const pending = mainChecksEvaluation.pending ?? [];
+  const failed = mainChecksEvaluation.failed ?? [];
+  if (failed.length > 0 || missing.length > 0 || pending.length > 0) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) ci-fast 미통과/진행 중` };
+  }
+
+  const nowMs = new Date(now).getTime();
+  const draftCreatedMs = targetDraft.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
+  const runsSinceDraft = desktopRuns.filter((run) => {
+    if (!Number.isFinite(draftCreatedMs) || !run?.createdAt) return true;
+    const createdMs = new Date(run.createdAt).getTime();
+    return Number.isFinite(createdMs) && createdMs >= draftCreatedMs - 60_000;
+  });
+
+  // 실제 빌드 소스 SHA 기준으로 중복 시도를 막는다:
+  // - 추적 이슈에 기록된 (tag, source_ref) 복구 시도 SHA
+  // - workflow_dispatch 로 실행된 headSha (schedule 실행은 항상 태그 커밋을 체크아웃하므로 main headSha 를 시도로 오인하지 않는다)
+  // - 실패 이력이 있을 때 초안 태그 자체 커밋(tagSha)은 이미 깨진 소스이므로 재시도 대상에서 제외
+  const attemptedShas = new Set();
+  for (const sha of attemptedSourceShas ?? []) {
+    if (isSha(sha)) attemptedShas.add(sha.trim().toLowerCase());
+  }
+  for (const run of runsSinceDraft) {
+    const sha = isSha(run?.headSha) ? run.headSha.trim().toLowerCase() : "";
+    if (run.event === "workflow_dispatch" && sha) {
+      attemptedShas.add(sha);
+    } else if (run.status === "completed" && run.conclusion !== "success" && tagSha) {
+      attemptedShas.add(tagSha);
+    }
+  }
+  if (attemptedShas.has(mainSha)) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) 소스로 이미 desktop-release 시도함` };
+  }
+
+  const hadFailedRun = runsSinceDraft.some((run) => run?.status === "completed" && run.conclusion !== "success");
+  if (hadFailedRun) {
+    return {
+      recover: true,
+      tag: targetDraft.tag,
+      sourceRef: mainSha,
+      reason: `직전 desktop-release 실패 후 새 초록 origin/main(${mainSha.slice(0, 9)}) 감지`,
+    };
+  }
+
+  if (Number.isFinite(draftCreatedMs) && Number.isFinite(nowMs) && nowMs - draftCreatedMs < minAgeMinutes * 60_000) {
+    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `초안 생성 후 ${minAgeMinutes}분 미만 대기 중` };
+  }
+  return {
+    recover: true,
+    tag: targetDraft.tag,
+    sourceRef: mainSha,
+    reason: `진행 중인 desktop-release 없음 · 초록 origin/main(${mainSha.slice(0, 9)}) 로 복구`,
   };
 }
 
@@ -273,14 +504,19 @@ export function decideAutoRelease(input) {
     add("ci-full", "ci-full 게이트", true, "게이트 분리 (밤 1회 감시 · 릴리스는 ci-fast + 필요 시 app-update-e2e)", "분리됨");
   }
 
+  let elapsedMs = null;
   let hours = null;
-  if (input.lastPublishedAt) hours = (now - new Date(input.lastPublishedAt).getTime()) / HOUR_MS;
+  if (input.lastPublishedAt) {
+    elapsedMs = now - new Date(input.lastPublishedAt).getTime();
+    hours = elapsedMs / HOUR_MS;
+  }
+  const requiredCooldownMs = Math.round(rules.minHoursSincePublish * HOUR_MS);
   const formatCooldown = (value) => (value < 1 ? `${Math.round(value * 60)}분` : `${value}시간`);
   const formatElapsed = (value) => (value < 1 ? `${Math.round(value * 60)}분` : `${value.toFixed(1)}시간`);
   add(
     "since-publish",
     "마지막 발행 이후",
-    hours === null || hours >= rules.minHoursSincePublish,
+    elapsedMs === null || elapsedMs >= requiredCooldownMs,
     hours === null ? "발행 기록 없음" : formatElapsed(hours),
     `${formatCooldown(rules.minHoursSincePublish)} 이상`,
   );

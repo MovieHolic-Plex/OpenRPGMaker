@@ -1,4 +1,5 @@
 import { reliefClimbAt } from "@/project/relief/walk";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { spriteReliefStepMotion } from "@/player/playSceneRelief";
 import { IDENTITY_RELIEF_STEP_MOTION, type ReliefStepMotion } from "@/project/relief/screen";
 import { updateFieldEnemyClashes } from "@/player/playSceneFieldEnemyClash";
@@ -18,7 +19,7 @@ import { refreshRuntimeEntities } from "./playSceneMapRuntime";
 import { conditionWaitScenes } from "@/player/runtimeConditionWait";
 import { canMoveFootprint, inBounds, isPassable, ledgeDirectionAt } from "@/project/collision";
 import { slideAfterStep, slideRuleAt } from "@/project/slideTiles";
-import { counterReachTarget } from "@/project/counterTiles";
+import { findActionableEventAt, findActionEventAcrossCounter } from "@/player/counterActionTarget";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { loopStepTarget, wrapLoopPosition } from "@/project/mapLoop";
 // 경로 세팅은 잎 모듈에 있다(가벼운 소비자가 이 파일 전체를 끌어오지 않도록) — 기존
@@ -83,6 +84,7 @@ import { interactionPromptLabel } from "@/player/zoneFeedback";
 import { tryActionCombatSwing, tryActionSkillCast, updateActionSkillCharge } from "@/player/playSceneActionCombat";
 import { applyBattleDefeat } from "@/player/playSceneDefeat";
 import { boardedVehicleId, vehicleCanEnter, vehicleSpeedFactor } from "@/project/vehicles";
+import { isWorldPaceMap, WORLD_MAP_STEP_FRAMES } from "@/project/worldMapPace";
 import { tryBoardVehicle, tryGetOffVehicle } from "@/player/playSceneVehicles";
 import { applySideViewLanding, isSideViewMap, planSideViewTick, resolveSideViewSettings, sideViewGridFor, sideViewStateFor } from "@/player/sideViewPhysics";
 import { playProjectSeCue } from "@/player/seCuePlayback";
@@ -216,9 +218,12 @@ function framesForDuration(durationMs: number): number {
   return Math.max(1, Math.round(durationMs / LOGIC_TICK_MS));
 }
 
-function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
-  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session));
-  return durationFactor === 1 ? baseFrames : Math.max(1, Math.round(baseFrames * durationFactor));
+function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
+  const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
+  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
+  // 프레임을 먼저 자른 뒤 두 배로 늘린다. 160ms(10프레임)가 19프레임으로 줄어들지 않게.
+  const paced = isWorldPaceMap(scene.map) ? baseFrames * WORLD_MAP_STEP_FRAMES : baseFrames;
+  return durationFactor === 1 ? paced : Math.max(1, Math.round(paced * durationFactor));
 }
 
 function playerReliefStepMotion(
@@ -392,7 +397,8 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     return;
   }
   scene.walkTimer += LOGIC_TICK_MS;
-  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS / (scene.dashing ? DASH_SPEED_FACTOR : 1);
+  const worldPace = isWorldPaceMap(scene.map) ? WORLD_MAP_STEP_FRAMES / vehicleSpeedFactor(scene.session) : 1;
+  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS * worldPace / (scene.dashing ? DASH_SPEED_FACTOR : 1);
   while (scene.walkTimer >= walkFrameMs) {
     // 남은 시간을 버리지 않고 이월한다 — 프레임 길이와 무관하게 패턴 주기가 일정하다.
     scene.walkTimer -= walkFrameMs;
@@ -852,9 +858,17 @@ function performAction(
     return true;
   }
   const delta = directionDelta(scene.facing);
-  const tx = scene.tileX + delta.x;
-  const ty = scene.tileY + delta.y;
-  const event = findRuntimeEventInScene(scene, tx, ty, "action") ?? findEventAcrossCounter(scene, world.project, tx, ty, delta) ?? findWalkerLeaving(scene, world.project, tx, ty) ?? findEventOnFacedObject(scene, world.project, tx, ty) ?? findFieldFoeFacing(scene, tx, ty);
+  const playerBody = resolvePlayerBody(world.project, scene.session);
+  const playerRect = footprintBounds(scene.tileX, scene.tileY, playerBody.footprint);
+  // 1x1 에서는 (tileX + delta.x, tileY + delta.y) 와 항등이고, 2x2·3x3 큰 몸은 자기 몸 안쪽이 아닌 선행 모서리 앞 칸을 본다.
+  const tx = delta.x < 0 ? playerRect.left - 1 : delta.x > 0 ? playerRect.right + 1 : scene.tileX;
+  const ty = delta.y < 0 ? playerRect.top - 1 : delta.y > 0 ? playerRect.bottom + 1 : scene.tileY;
+  const event = findActionableEventAt(scene, world.project, tx, ty)
+    ?? findActionEventAcrossCounter(scene, world.project, tx, ty, delta)
+    ?? findRuntimeEventInScene(scene, tx, ty, "action")
+    ?? findWalkerLeaving(scene, world.project, tx, ty)
+    ?? findEventOnFacedObject(scene, world.project, tx, ty)
+    ?? findFieldFoeFacing(scene, tx, ty);
   if (event) {
     if (event.page?.interaction?.kind === 'hiding') {
       const hid = toggleHiding(world, event);
@@ -993,29 +1007,6 @@ function findEventOnFacedObject(
     if (view && d < bestD) { best = view; bestD = d; }
   }
   return best;
-}
-
-/**
- * RPG Maker 카운터 속성: 정면 칸이 카운터·탁자(tileset.counterTiles, 없으면 이름표 기본값)면 그 너머 칸의 조사 이벤트를 찾는다.
- * 카운터 뒤 상점 주인·식탁 건너편 사람에게 말을 거는 길이다. 연속 카운터는 최대 두 칸 넘는다(`@/project/counterTiles`).
- */
-function findEventAcrossCounter(
-  scene: ActionEventSceneContext,
-  project: ReturnType<typeof store.getCurrent>,
-  tx: number,
-  ty: number,
-  delta: { readonly x: number; readonly y: number },
-): RuntimeEventView | undefined {
-  const tileset = project.tilesets[scene.map.tilesetId];
-  let found: RuntimeEventView | undefined;
-  counterReachTarget(tileset, scene.map, { x: tx, y: ty }, delta, (x, y) => {
-    const view = findRuntimeEventInScene(scene, x, y, "action");
-    // 카운터 너머 손이 닿는 것은 사람뿐이다(상점 주인·식탁 건너편). 기물은 건너서 열리면 안 된다.
-    if (!view || !view.sprite) return false;
-    found = view;
-    return true;
-  });
-  return found;
 }
 
 function attemptLifeInteraction(scene: ActionEventSceneContext, x: number, y: number): boolean {

@@ -144,7 +144,8 @@ export const OPENING_STILL_MOODS: readonly OpeningStillMood[] = [
     description: "동굴 안 버섯집 사이에 황금색 꽃밭이 있고 작고 기묘한 인물들이 주변에 서 있다.",
     mood: ["동화적", "기묘함"],
     useCases: ["이세계 소개", "뜻밖의 만남"],
-    cautions: ["픽셀아트; 고정 캐릭터 다수 포함"],
+    // id 의 metropolis 는 웰컴 팩 파일명(mini-05-meta)에서 온 옛 이름이다. 도시·SF 장면이 아니다.
+    cautions: ["픽셀아트; 고정 캐릭터 다수 포함", "id 와 달리 도시·SF·미래 장면이 아님 — 동굴 버섯집"],
     suitableForOpening: true,
     series: "single-metropolis",
   },

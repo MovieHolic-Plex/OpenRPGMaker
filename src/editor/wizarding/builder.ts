@@ -10,6 +10,7 @@
 //         (조각 안에만 갇힌 ★ 칸 — 벽에 건 서가 윗줄 같은 것 — 은 덩이 수에서 뺀다.)
 //  오류가 하나라도 있으면 issues 에 담는다 — 도구는 그때 맵을 바꾸지 않는다.
 import spec from "@/assets/wizardingSpaceSpec.json" with { type: "json" };
+import { roomSpecOf } from "@/editor/handInterior/builder";
 import { passabilityOf } from "@/project/collision";
 import { stairContractForKit } from "@/project/stairs/contract";
 import type { AutotileGroup, TilesetDef } from "@/project/types";
@@ -115,17 +116,97 @@ export function resolveWizardingRecipe(space: string, variant?: string): { recip
 interface PieceCell { readonly dx: number; readonly dy: number; readonly lower: number; readonly upper: number }
 interface Piece { readonly id: string; readonly w: number; readonly h: number; readonly cells: readonly PieceCell[] }
 
+const LEGACY_AUTOTILE_ALIASES: Readonly<Record<string, string>> = {
+  "wz-castle-flag": "wz-v3-at-flagstone-road",
+  "wz-nat-forest-floor-a": "wz-v3-at-forest-dirt",
+  "wz-nat-forest-floor-b": "wz-v3-at-forest-dirt",
+  "wz-qd-grass-a": "wz-v3-at-quidditch-turf",
+  "wz-qd-grass-b": "wz-v3-at-quidditch-turf",
+  "wz-qd-flag": "wz-v3-at-flagstone-road",
+  "wz-lake-shore-sand": "wz-v3-at-forest-dirt",
+  "wz-lake-water-shallow": "wz-v3-at-black-lake",
+  "wz-lake-water-deep": "wz-v3-at-black-lake",
+};
+
+const LEGACY_ROOM_FLOOR_ALIASES: Readonly<Record<string, string>> = {
+  "wz-castle-floor-flag": "wz-v3-in-floor-flagstone",
+  "wz-castle-floor-oak": "wz-v3-in-floor-oak-wide",
+  "wz-clock-grate": "wz-v3-in-floor-dungeon-slate",
+  "wz-post-floor": "wz-v3-in-floor-oak-wide",
+  "wz-wand-floor-oak": "wz-v3-in-floor-walnut-herringbone",
+  "wz-hd-floor-sugar-a": "wz-v3-in-floor-sweet-terrazzo",
+  "wz-hd-floor-sugar-b": "wz-v3-in-floor-sweet-terrazzo",
+};
+
+const LEGACY_EDGE_ALIASES: Readonly<Record<string, { readonly ceil: string; readonly kind: "w" | "e" | "s" | "sw" | "se" | "nw" | "ne" }>> = {
+  "wz-castle-wall-w": { ceil: "default", kind: "w" },
+  "wz-castle-wall-e": { ceil: "default", kind: "e" },
+  "wz-castle-wall-s": { ceil: "default", kind: "s" },
+  "wz-castle-wall-sw": { ceil: "default", kind: "sw" },
+  "wz-castle-wall-se": { ceil: "default", kind: "se" },
+  "wz-castle-wall-nw": { ceil: "default", kind: "nw" },
+  "wz-castle-wall-ne": { ceil: "default", kind: "ne" },
+  "wz-inf-wall-w": { ceil: "default", kind: "w" },
+  "wz-inf-wall-e": { ceil: "default", kind: "e" },
+  "wz-inf-wall-s": { ceil: "default", kind: "s" },
+  "wz-inf-wall-sw": { ceil: "default", kind: "sw" },
+  "wz-inf-wall-se": { ceil: "default", kind: "se" },
+  "wz-inf-wall-nw": { ceil: "default", kind: "nw" },
+  "wz-inf-wall-ne": { ceil: "default", kind: "ne" },
+  "wz-owl-wall-w": { ceil: "default", kind: "w" },
+  "wz-owl-wall-e": { ceil: "default", kind: "e" },
+  "wz-owl-wall-s": { ceil: "default", kind: "s" },
+  "wz-gh-side-w": { ceil: "default", kind: "w" },
+  "wz-gh-side-e": { ceil: "default", kind: "e" },
+  "wz-gh-wall-s": { ceil: "default", kind: "s" },
+  "wz-gh-corner-sw": { ceil: "default", kind: "sw" },
+  "wz-gh-corner-se": { ceil: "default", kind: "se" },
+  "wz-gh-corner-nw": { ceil: "default", kind: "nw" },
+  "wz-gh-corner-ne": { ceil: "default", kind: "ne" },
+  "wz-post-ibeam": { ceil: "oak", kind: "w" },
+  "wz-post-wainscot": { ceil: "oak", kind: "s" },
+};
+
+function resolveLegacyEdgePiece(tileset: TilesetDef, id: string): Piece | null {
+  const alias = LEGACY_EDGE_ALIASES[id];
+  if (!alias) return null;
+  const spec = roomSpecOf(tileset);
+  const ceil = spec?.ceilings[alias.ceil] ?? spec?.ceilings.default;
+  if (!ceil) return null;
+  const corners = spec?.ceilingCorners?.[alias.ceil] ?? spec?.ceilingCorners?.default;
+  let lower = ceil[0]!;
+  if (alias.kind === "w") lower = ceil[8]!;
+  else if (alias.kind === "e") lower = ceil[4]!;
+  else if (alias.kind === "s") lower = ceil[2]!;
+  else if (alias.kind === "sw") lower = corners?.["0:8"] ?? ceil[0]!;
+  else if (alias.kind === "se") lower = corners?.["0:4"] ?? ceil[0]!;
+  else if (alias.kind === "nw") {
+    const top = corners?.["16:2"] ?? ceil[16]!;
+    const side = ceil[8]!;
+    return { id, w: 1, h: 4, cells: [{ dx: 0, dy: 0, lower: top, upper: -1 }, { dx: 0, dy: 1, lower: side, upper: -1 }, { dx: 0, dy: 2, lower: side, upper: -1 }, { dx: 0, dy: 3, lower: side, upper: -1 }] };
+  } else if (alias.kind === "ne") {
+    const top = corners?.["16:1"] ?? ceil[16]!;
+    const side = ceil[4]!;
+    return { id, w: 1, h: 4, cells: [{ dx: 0, dy: 0, lower: top, upper: -1 }, { dx: 0, dy: 1, lower: side, upper: -1 }, { dx: 0, dy: 2, lower: side, upper: -1 }, { dx: 0, dy: 3, lower: side, upper: -1 }] };
+  }
+  return { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower, upper: -1 }] };
+}
+
 function makeResolver(tileset: TilesetDef) {
   const kits = new Map((tileset.structureKits ?? []).map((k) => [k.id, k] as const));
   const groups = new Map<string, readonly number[]>();
   // `wz:floor:<id>`(마법 학교) · `gm:floor:<id>`(고딕 저택) — 같은 조립기를 다른 번들 사양으로 쓸 때도 1×1 반복 조각을 읽는다.
   for (const g of tileset.tileGroups ?? []) { const m = /^(?:wz|gm):floor:(.+)$/.exec(g.id); if (m) groups.set(m[1]!, g.tileIds); }
   const autos = new Map((tileset.autotileGroups ?? []).map((a) => [a.id, a] as const));
+  const roomFloors = roomSpecOf(tileset)?.floors ?? {};
+  const resolveAutotile = (id: string): AutotileGroup | undefined => autos.get(id) ?? autos.get(LEGACY_AUTOTILE_ALIASES[id] ?? "");
   const cache = new Map<string, Piece | null>();
   const resolve = (id: string): Piece | null => {
     if (cache.has(id)) return cache.get(id)!;
     let piece: Piece | null = null;
     const kit = kits.get(id);
+    const autoHit = !kit ? resolveAutotile(id) : undefined;
+    const floorAlias = !kit && !autoHit ? roomFloors[LEGACY_ROOM_FLOOR_ALIASES[id] ?? id] : undefined;
     if (kit) {
       const cells: PieceCell[] = [];
       kit.rows.forEach((row, dy) => {
@@ -139,15 +220,26 @@ function makeResolver(tileset: TilesetDef) {
       const t = groups.get(id)![0]!;
       const lower = tileset.tileMeta?.[t]?.defaultLayer === "lower";
       piece = { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower: lower ? t : -1, upper: lower ? -1 : t }] };
-    } else if (autos.has(id)) {
-      const a = autos.get(id)!;
-      const t = a.variantMap["255"] ?? a.memberTileIds[0] ?? -1;
+    } else if (autoHit) {
+      const t = autoHit.variantMap["255"] ?? autoHit.memberTileIds[0] ?? -1;
       piece = { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower: t, upper: -1 }] };
+    } else if (floorAlias?.tiles.length) {
+      piece = { id, w: 1, h: 1, cells: [{ dx: 0, dy: 0, lower: floorAlias.tiles[0]!, upper: -1 }] };
+    } else {
+      piece = resolveLegacyEdgePiece(tileset, id);
     }
     cache.set(id, piece);
     return piece;
   };
-  return { resolve, autotile: (id: string): AutotileGroup | undefined => autos.get(id) };
+  const floorTileAt = (id: string | undefined, x: number, y: number, fallback: number): number => {
+    if (!id) return fallback;
+    const fd = roomFloors[LEGACY_ROOM_FLOOR_ALIASES[id] ?? id];
+    if (fd && fd.cols > 0 && fd.rows > 0 && fd.tiles.length >= fd.cols * fd.rows * 4) {
+      return fd.tiles[(((y % fd.rows) * fd.cols) + (x % fd.cols)) * 4] ?? fallback;
+    }
+    return fallback;
+  };
+  return { resolve, autotile: resolveAutotile, floorTileAt };
 }
 
 // ───────────────────────────── 결정론 난수
@@ -277,7 +369,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     err(ISSUE.SIZE_OUT_OF_RANGE, `${recipe.ko} 크기 ${W}×${H} 는 범위 밖 — 최소 ${recipe.size.min.join("×")} · 기본 ${recipe.size.default.join("×")} · 최대 ${recipe.size.max.join("×")}`);
     return empty(0, 0, recipe.ko);
   }
-  const { resolve, autotile } = makeResolver(tileset);
+  const { resolve, autotile, floorTileAt } = makeResolver(tileset);
   const seed = Number.isInteger(input.seed) ? (input.seed as number) : 1;
   const rnd = mulberry32(seed ^ hashString(`${input.space}/${input.variant ?? ""}/${W}x${H}`));
   const density = DENSITY_F[input.density ?? "normal"] ?? 0.5;
@@ -299,6 +391,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
   const floorPiece = recipe.floor.tile ? need(recipe.floor.tile, "바닥") : null;
   const floorBase = floorAuto ? (floorAuto.variantMap["255"] ?? floorAuto.memberTileIds[0] ?? -1) : (floorPiece?.cells[0]?.lower ?? -1);
   if (floorBase < 0) { err(ISSUE.MISSING_PIECE, `${recipe.ko} 바닥 재료를 찾지 못했다`); return empty(W, H, recipe.ko); }
+  const floorAt = (x: number, y: number): number => floorAuto ? floorBase : floorTileAt(recipe.floor.tile, x, y, floorBase);
   const mixTiles = (recipe.floor.mix ?? []).map((id) => resolve(id)?.cells[0]?.lower ?? -1).filter((t) => t >= 0);
 
   // ── 찍기 (structure = 벽 고리처럼 자리를 통째로 바꾼다 / overlay = 가구 · 덧그림)
@@ -385,14 +478,12 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     if (!ws) { err(ISSUE.MISSING_PIECE, `${recipe.ko} 의 벽 묶음 "${recipe.wall}" 이 사양에 없다`); return empty(W, H, recipe.ko); }
     const pn = need(ws.n, "북벽"), pw = need(ws.w, "서벽"), pe = need(ws.e, "동벽"), ps = need(ws.s, "남벽");
     if (!pn || !pw || !pe || !ps) return empty(W, H, recipe.ko);
-    b.L[0].fill(floorBase);
-    const northFloor = ws.northFloor ? resolve(ws.northFloor)?.cells[0]?.lower ?? -1 : -1;
     for (let i = 0; i < W * H; i++) {
       const x = i % W, y = (i / W) | 0;
       const wall = y < NR || y >= H - SR || x === 0 || x === W - 1;
       b.kind[i] = wall ? K_WALL : K_FLOOR;
       if (!wall) floorRegion[i] = 1;
-      if (y < NR && northFloor >= 0) b.L[0][i] = northFloor;
+      b.L[0][i] = y < NR && ws.northFloor ? floorTileAt(ws.northFloor, x, y, resolve(ws.northFloor)?.cells[0]?.lower ?? floorAt(x, y)) : floorAt(x, y);
     }
     // 북벽: 문 자리 먼저, 그다음 리듬
     const taken = new Uint8Array(W);
@@ -429,7 +520,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     // 문
     const gap = (x: number, y: number) => {
       const i = y * W + x;
-      b.set(0, i, floorBase); b.set(2, i, -1); b.set(3, i, -1); b.kind[i] = K_PATH; floorRegion[i] = 1;
+      b.set(0, i, floorAt(x, y)); b.set(2, i, -1); b.set(3, i, -1); b.kind[i] = K_PATH; floorRegion[i] = 1;
     };
     for (const d of doors) {
       if (d.side === "n") {
@@ -490,7 +581,8 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     }
   } else if (recipe.layout === "forest") {
     const g = recipe.ground ?? {};
-    b.L[0].fill(floorBase); b.kind.fill(K_GROUND);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) b.L[0][y * W + x] = floorAt(x, y);
+    b.kind.fill(K_GROUND);
     const cw = Math.max(6, Math.round(W * 0.5)), ch = Math.max(5, Math.round(H * 0.45));
     const cx0 = Math.floor((W - cw) / 2), cy0 = Math.floor((H - ch) / 2);
     for (let y = cy0; y < cy0 + ch; y++) for (let x = cx0; x < cx0 + cw; x++) { b.kind[y * W + x] = K_FLOOR; floorRegion[y * W + x] = 1; }
@@ -517,7 +609,7 @@ function buildOnce(input: WizardingSpaceInput, tileset: TilesetDef, specIn: Wiza
     if (!shore || !shallow || !deep) { err(ISSUE.MISSING_PIECE, "호수 물·물가 조각이 없다"); return empty(W, H, recipe.ko); }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (y < Lr) { b.L[0][i] = floorBase; b.kind[i] = K_FLOOR; }
+      if (y < Lr) { b.L[0][i] = floorAt(x, y); b.kind[i] = K_FLOOR; }
       else if (y === Lr) { b.L[0][i] = shore.cells[0]!.lower; b.kind[i] = K_WALL; }
       else { b.L[0][i] = (y <= Lr + 2 ? shallow : deep).cells[0]!.lower; b.kind[i] = K_WATER; }
     }

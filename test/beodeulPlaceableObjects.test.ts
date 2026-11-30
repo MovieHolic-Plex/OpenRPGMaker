@@ -333,4 +333,28 @@ describe("bundled Beodeul placeable objects", () => {
     for (const dx of [0, 1]) expect(isPassable(ctx.project, painted, x + dx, y)).toBe(true);
     for (const dy of [1, 2]) expect(isPassable(ctx.project, painted, x, y + dy)).toBe(false);
   });
+
+  it("allows a modern_city map to discover and stamp Beodeul and Joseon buildings via list_tileset_objects and stamp_tileset_object", () => {
+    const project = createBlankProject();
+    const ctx = { project };
+    const created = runTool(ctx, "create_map", { id: "kr_city", name: "한국 도시", width: 24, height: 18, tilesetId: "modern_city" });
+    expect(created.ok, created.summary).toBe(true);
+
+    const listedCafe = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "포룸 카페" });
+    expect(listedCafe.ok, listedCafe.summary).toBe(true);
+    const cafeRow = (listedCafe.data as { objects: { id: string; source?: string; sourceTilesetId?: string }[] }).objects[0];
+    expect(cafeRow).toMatchObject({ source: "style", sourceTilesetId: "beodeul_city" });
+
+    const stampedCafe = runTool(ctx, "stamp_tileset_object", { mapId: "kr_city", objectId: cafeRow!.id, base: { x: 2, y: 10 } });
+    expect(stampedCafe.ok, stampedCafe.summary).toBe(true);
+
+    const listedHanok = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "기와집", scope: "style" });
+    expect(listedHanok.ok, listedHanok.summary).toBe(true);
+    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects.find(
+      (row) => row.sourceTilesetId === "joseon_baram",
+    );
+    expect(hanokRow).toBeDefined();
+    const stampedHanok = runTool(ctx, "stamp_tileset_object", { mapId: "kr_city", objectId: hanokRow!.id, base: { x: 11, y: 10 } });
+    expect(stampedHanok.ok, stampedHanok.summary).toBe(true);
+  });
 });

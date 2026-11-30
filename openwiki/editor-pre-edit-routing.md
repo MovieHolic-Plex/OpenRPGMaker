@@ -2,6 +2,39 @@
 
 # Editor Pre-edit Routing & Cautions
 
+## 기물 단위 편집 — 바닥 / 상위 / 기물 / 이벤트 (2026-11-29)
+
+레이어 줄은 [지형 | 바닥 | 상위 | 기물 | 이벤트] 다. 바닥·상위는 예전 그대로 칸마다 칠하는 타일 층이고 각자 팔레트를 가진다.
+「기물」은 저장 레이어가 아니라 **바닥·상위 타일의 묶음(찍힌 배치 하나)을 단위로** 고르는 보기다. 편집기 `Layer` 는
+`"upper"` 그대로 두고 `upperEditUnit`(기본 `"tile"` = 상위, `"object"` = 기물)이 둘을 가른다
+(`objectEditMode.ts` `editSurfaceOf`/`editSurfacePatch`, 단축키 Shift+2 상위 · Shift+4 기물, 명령 「레이어: 기물」).
+
+- **팔레트 맨 위 「기물 | 타일」**(`panels/paletteKindToggle.ts`, `palette-kind-toggle`): 따로 기억하는 상태가 없고 위 레이어 줄과 같은
+  `editSurfaceOf` 를 읽는다. 「타일」은 마지막으로 쓴 타일 층(바닥/상위, 기본 바닥)으로, 「기물」은 기물 보기로 간다. 이벤트·지형 붓에서는 숨는다.
+  `tilePalette.ts` 의 보조 자식(`isAuxiliaryPaletteChild`)이라 제자리 팔레트 재사용을 깨지 않는다.
+- **기물 보기**(`isObjectEditMode` = upper + object + 지형 붓·스포이트 아님): 팔레트는 기물 패널(`createLeftPropsPane`,
+  `palette-work-pane-objects`) — 검색 칸 하나와 종류 묶음뿐이다(칩셋 이름·탭·거르개·설명 글 없음). 접힌 묶음 머리에 앞 기물 세 개를
+  작은 그림으로 단다. 상호작용 프롭(멀티프레임)은 탭 대신 「상호작용」 묶음 하나로 같은 목록 끝에 있고 같은 검색을 쓴다. 기물을 무장하지 않은 클릭은 칠하지 않고
+  `structurePlacementAt` 으로 배치를 고른다(`selectedStructureId`). 끌면 통째로 옮기고(`structureMove`), 선택에는 경계 상자·
+  **구성 표시**(바닥 타일 칸 호박색·상위 타일 칸 보라 둘레선, 수는 이름 툴팁 「바닥 n칸 · 상위 n칸」)·막힌 칸 옅은 빗금
+  (실제 `collision.isPassable`)·작업 막대(짧은 이름 + 아이콘 단추: 복제·뒤집기·앞/뒤·타일로 풀기·삭제, 이름은 툴팁·aria-label)가 붙는다.
+  막대 자리는 `structureBarPosition`: 위·아래(가로로 캔버스를 훑는 자리 포함)와 좌우 후보 중 자기 상자·다른 기물을 하나도 안 덮는
+  자리를 「위 가운데」에 가장 가깝게 고르고, 그런 자리가 없으면 덮는 넓이가 가장 작은 곳에 선다. Delete/Backspace 삭제, Ctrl/⌘+D 복제, Esc 해제(끄는 중이면 이동 취소).
+- **바닥+상위 섞인 기물**: 킷 행렬이 `rows[].tiles`(바닥)와 `rows[].upperTiles`(상위)를 함께 실으므로 데이터 변경은 필요 없다.
+  예: `bd-garden-gate`(정원 정문, 바닥 6·상위 14) — 놓기·고르기·끌어 옮기기·복제·삭제 모두 두 층이 같이 움직이고, 옛 자리 바닥은 `before` 로 돌아온다.
+  캔버스 독의 「오브젝트」 단추는 「기물」로 부르고, 단추 안 단축키 글자(O)는 개수로 읽혀 뺐다(title·`aria-keyshortcuts` 에 남는다).
+- 기물 보기에서는 바닥 층을 흐리지 않는다(`applyEditTileLayerPresentation(..., objectsView)`) — 기물은 두 층의 묶음이다.
+- **데이터**: 새 표가 없다. 모든 작업은 `map.structurePlacements`(배열 순서 = 겹침 순서)와 킷 정의만 쓴다
+  (`structureObjectEdit.ts` 순수 계산, `structureObjectActions.ts` store 작업, 각각 Undo 한 번). 옮기기·앞/뒤는 기물이 칠한 칸·층만
+  `before` 로 되돌린 뒤(나중 배치가 실제로 칠한 칸·층 제외) 같은 페인트 경로로 다시 찍으므로, 찍은 뒤 둘레에 칠한 바닥은 남는다.
+  「타일로 풀기」는 기록만 지워 타일은 남기고, 이후로는 바닥·상위에서 칸 단위로 고친다.
+- **한계**: 배치 기록이 있는 기물(킷 스탬프)만 고를 수 있다. 타일 뒤집기 데이터가 없어 「뒤집기」는 비활성(툴팁으로 이유 표시).
+  찍은 뒤 킷 정의가 바뀌면 옮길 때 현재 킷 칸 기준이다. 삭제는 기존 `eraseStructurePlacement`(상자 전체 복원)를 쓴다.
+- **텍스처 교체 크래시·이식 소스 재요청**: 지연 칩셋 로드가 끝나 `bundled.ts` 가 `__grafts_`/`__look_` 텍스처를 지우면
+  `BAKED_TILE_TEXTURES_REMOVED_EVENT` 로 `EditScene` 이 같은 틱에 원본 없는 표시 객체를 치우고 다시 그린다. 이식 소스 싣기 요청은
+  타일셋이 아니라 소스 키(`unloadedGraftSourcesForMap`) 단위로 기억해, 두 번째로 찍은 기물의 소스도 싣는다.
+- 계약: `test/structureObjectEdit.test.ts`.
+
 ## 태양과 그림자 (2026-10-04)
 
 지형 막대 태양 아이콘 → 맵 설정. 선택적 `map.sunlight`는 기본 off다.
@@ -35,7 +68,7 @@ NPC/길찾기 비용은 여전히 맵 내용에 따라 늘어난다. 성능 증�
 
 ## 「지형」 도구 — 절벽 높이 지형 (2026-09-26, UI 명칭 2026-10-11)
 
-머리줄 레이어 줄 **맨 왼쪽** 「지형」(`layer-relief`, [지형 | 바닥 | 상위 | 이벤트])가 `tool: "relief"` 로 바꿔 `map.relief` 를 칠한다.
+머리줄 레이어 줄 **맨 왼쪽** 「지형」(`layer-relief`, [지형 | 바닥 | 상위 | 기물 | 이벤트])가 `tool: "relief"` 로 바꿔 `map.relief` 를 칠한다.
 높이는 레이어가 아니라 붓이므로 `leftLayerSwitcher.ts` 의 `LayerSwitcherKey = Layer | "relief"` 와 `layerSwitcherKey(state)`(tool 이 relief 면 "relief")로
 활성 표시를 가른다. 바닥·상위를 누르면 relief/event 도구에서 칠하기로 돌아온다.
 
@@ -944,7 +977,7 @@ authoring. Generic world CRUD and blanket lint/digests remain excluded.
 - **영역 작업 헤더는 2행이다:** `region-task-title-row`(제목 + 닫기) + `region-task-meta-row`(단계 세그먼트 + 좌표 칩 + 통계 칩). 카테고리 칩 줄(`region-task-categories`)은 `flex-wrap: nowrap` + 가로 스크롤 한 줄이다 — 줄바꿈으로 2~3행을 잡아대던 자리를 지운다.
 - **영역 작업 박스 고도화 A/E/F + 타일셋 필터링 (2026-07-20):** `regionTaskModal` 의 결과 검토/상호작용 고도화. **A 부분 적용** — pending 시 chunk tree(레이어+4-연결성 구역 덩어리). `groupRegionChanges`/`withChunkLabels`(`regionTask/regionChangeGroups.ts`)가 base↔clipped diff 청크 묶음. `[선택 N칸 적용]` → `composePartialProject`(`regionTask/partialApplyCompose.ts`)가 선택 청크만 병합 → `applyPartialProject(merged)`. **E 컨텍스트 인식 동적 추천** — `suggestRegionCommandsByContext`(`regionTask/regionContextSuggestions.ts`)가 영역 주변 1타일 두르레이트 분석. 물≥3→부두/다리, 길≥2→가로수/상가, 숲≥3→사냥터/캠프파이어, 건물≥2→울타리/정원. **타일셋 기반 필터링** — 코퍼스/동적 명령에 `tilesets: TilesetCategory[]` 태그("outdoor"|"dungeon"|"interior"). `categorizeTileset(tilesetId)` 판정, `commandFitsTileset` 로 부적합 명령 제거(던전에서 꽃밭/오두막/호수 제외). 알 수 없는 타일셋은 outdoor 폴백. **F 시각/접근성** — (1) 헤더 통계 칩. (2) 키보드 단축키(textarea 비포커스시): Enter/R. (3) 슬래시 자동완성(코퍼스+동적+최근 5개 localStorage). 테스트: `regionChangeGroups`, `partialApplyCompose`, `regionContextSuggestions`(던전/실내 필터링 케이스 포함), `regionTileStats`, `recentInstructions`, `regionTaskModalEnhancements`. 스펙: `docs/superpowers/specs/2026-07-20-region-task-enhancements-design.md`. **모던 UI 계약 (2026-08-26)** — `src/editor/panels/regionTaskModal.ts` 중심의 영역 작업 모달 계약. 모든 아이콘과 라벨은 이모지 없이 `src/editor/panels/tileToolbarIcons.ts` 의 `makeSvgIcon` 과 타입 지정된 `SvgIconName` 만 사용한다. `src/styles/editor/region-task.css` 는 hex 리터럴을 일체 포함하지 않으며 스크림, 그림자, 표면 색상을 `src/styles/tokens.css` 의 디자인 토큰(`var(--token)`)으로 가져온다. 프리뷰는 단일 캔버스 영역과 A/B 토글 구조(`data-testid="region-task-preview"`, 토글 버튼 `region-task-preview-ab-before`/`region-task-preview-ab-after`, 기본 뷰 `"after"`)로 동작하고 팝오버 `max-width` 는 380px 이다. 검토 하위 블록들은 단일 테두리 카드(`.region-task-review-card`)로 통합되며 하단 액션 행(`.region-task-compare-actions`)은 sticky 로 고정된다. 청크 트리 기반 부분 적용(`groupRegionChanges` in `src/editor/regionTask/regionChangeGroups.ts`, `composePartialProject` in `src/editor/regionTask/partialApplyCompose.ts`), 영역 주변 1타일 컨텍스트 동적 추천(`suggestRegionCommandsByContext` in `src/editor/regionTask/regionContextSuggestions.ts`), 타일셋 기반 필터링(`TilesetCategory`) 계약을 포함한다. 계약 테스트: `test/regionTaskIcons.test.ts`, `test/regionTaskCssTokens.test.ts`, `test/e2e/region-task-monochrome.spec.ts`.
 - **영역 작업 부분 적용 승인 지문 정합 (2026-09-07):** `composePartialProject` 는 base 복제본 위에 선택 청크의 authored 타일 셀만 덮어쓰지만, 승인 지문(`projectApprovalFingerprint`)은 프로젝트 전체를 비교한다. 세션 작업본은 시작 전 결정론적 하네스 파생 데이터(`ensureRegionPlacementHarness` → `ensureBuildPaletteTileGroups`, 멱등)를 품고 있어 합성 후보가 그대로는 지문이 어긋나 정당한 부분 적용이 거부됐다. 합성 후보의 대상 맵 타일셋에 같은 준비를 적용해 파생 데이터만 정합시킨다 — authored 셀 선택 범위·다른 authored 필드는 그대로이므로, 타일셋을 손댄 후보나 선택 밖 미검수 후보는 여전히 거부된다. 회귀 테스트: `test/regionTaskHouseProtection.test.ts` 의 부분 합성 승인 정합 2건(타일셋 변조 거부·미검수 분기 후보 거부).
-- **타일 팔레트 (브러시 / 낱장 타일(고급)):** 진입은 `src/editor/panels/tilePalette.ts`. 카탈로그는 `tilePaletteCatalog.ts`(autotileGroups · terrain 계열 tileGroups · structureKits → 용도 칩 전체/풀·흙/물/길·바닥/벽·지붕/장식/특수), 카드 DOM 은 `tilePaletteSmart.ts`. 메타데이터가 있으면 기본 화면은 타일셋 이름·검색·⋯ 와 자주 쓰는 칸, 브러시 카드다. 낱장·분류·즐겨찾기·타일셋·붓 설정은 ⋯ 안에 있다. 카드를 고르면 대표 칸과 기존 오토타일 엔진(`autoConnectMode`) 또는 `paletteStampFromKit` 이 칠한다. 뱃지는 오토타일 「경계 자동」, 킷 「한 번에 배치」. 브러시 카드 윗면은 풀 위에 오토타일 마스크(강은 십자, 길은 연석 난 띠)나 나무 킷 두 그루를 겹친 미리보기이고, 낱장 탭은 재료마다 대표 칸만(변형은 「변형」) 4열로 보여 준다. 왼쪽 열은 맵 목록과 팔레트를 드래그로 나누고, 팔레트는 내용 높이로 열 아래에 붙는다(더블클릭이 그 기본, 드래그는 28–78%). 우클릭은 선택·즐겨찾기·조수에게 선택 영역 채우기. 최근·즐겨찾기는 `oprn:tile-shortcuts:v1`. 그룹·킷이 없으면 탭 없이 그 격자로 떨어진다. 칸 그림은 32px 로 자른다(퍼센트 `background-position` 은 큰 시트에서 칸을 화면 밖으로 보낸다). 탭은 팔레트 격자의 전폭 행이다. 스타일은 `src/styles/map/tile-palette-smart.css`. 격자·스탬프·집기는 `tilePaletteGrid.ts`, `src/editor/tilePaletteStamp.ts`, `src/editor/chipsetTileRender.ts`.
+- **타일 팔레트 (브러시 / 낱장 타일(고급)):** 진입은 `src/editor/panels/tilePalette.ts`. 카탈로그는 `tilePaletteCatalog.ts`(autotileGroups · terrain 계열 tileGroups · structureKits → 용도 칩 전체/풀·흙/물/길·바닥/벽·지붕/장식/특수), 카드 DOM 은 `tilePaletteSmart.ts`. 메타데이터가 있으면 기본 화면은 타일셋 이름·검색·⋯ 와 자주 쓰는 칸, 브러시 카드다. 낱장·분류·즐겨찾기·타일셋·붓 설정은 ⋯ 안에 있다. 카드를 고르면 대표 칸과 기존 오토타일 엔진(`autoConnectMode`) 또는 `paletteStampFromKit` 이 칠한다. 뱃지는 오토타일 「경계 자동」, 킷 「한 번에 배치」. 브러시 카드 윗면은 풀 위에 오토타일 마스크(강은 십자, 길은 연석 난 띠)나 나무 킷 두 그루를 겹친 미리보기이고, 낱장 탭은 재료마다 대표 칸만(변형은 「변형」) 4열로 보여 준다. 왼쪽 열은 맵 목록과 팔레트를 드래그로 나눈다. 기본(auto)은 맵 트리가 행 높이만 쓰고(최대 42%, 넘치면 얇은 스크롤) 팔레트가 남은 높이를 채운다. 드래그하면 팔레트 높이를 열의 28–78%로 고정하고, 더블클릭하면 다시 auto다. 카드 목록은 그 높이 안에서 얇은 스크롤로 돈다(2줄 고정·176px 캡 없음). 우클릭은 선택·즐겨찾기·조수에게 선택 영역 채우기. 최근·즐겨찾기는 `oprn:tile-shortcuts:v1`. 그룹·킷이 없으면 탭 없이 그 격자로 떨어진다. 칸 그림은 32px 로 자른다(퍼센트 `background-position` 은 큰 시트에서 칸을 화면 밖으로 보낸다). 탭은 팔레트 격자의 전폭 행이다. 스타일은 `src/styles/map/tile-palette-smart.css`. 격자·스탬프·집기는 `tilePaletteGrid.ts`, `src/editor/tilePaletteStamp.ts`, `src/editor/chipsetTileRender.ts`.
 - **좌패널·캔버스 UI 감사 수정 (2026-10-21, UI-audit l2):** 스마트 팔레트 탭은 `flex: 1 1 auto` + 짧은 라벨(「타일」, 긴 이름은 title 「개별 타일 N」)로 영어에서도 잘리지 않는다. 탭은 roving tabindex·←/→/Home/End(초점만 이동, Enter·Space 로 고름)·`aria-controls="palette-smart-panel"` 이고, 그 id 는 카드 본문·검색 결과·개별 타일 시트가 갖는다. 타일 도구줄 스크롤 칸은 넘치면 **줄바꿈**한다(`overflow` 를 auto 로 바꾸면 자손 드롭다운이 잘린다). 개별 타일 검색 줄은 검색창 한 줄 + 분류 셀렉트·# 한 줄. 16열 이하 커스텀 시트(`CUSTOM_PALETTE_FIT_COLUMNS`, `.fits-panel`)는 최소 칸 16px 대신 `100cqi / 열` 로 패널 안쪽 폭에 맞춘다(더 넓은 시트는 그대로). 조합 붓 줄은 `max-width:100%` 로 패널 안에서 줄바꿈. 토스트 스택은 `--editor-left-safe` 만큼 오른쪽(캔버스 쪽)에 뜬다. 캔버스 배율 목록은 배율 그룹에 붙은 absolute 팝오버이고 Escape·바깥 누름으로 닫히며 그 바깥 누름은 캔버스에 전달되지 않는다(`editorZoomToolbar.ts` `openZoomMenu`). ⋯ 펼침 안에 격자 토글(`editor-grid-toggle` → `editorState.showGrid`, 기본 켜짐). 맵 설정 바로가기 초점(`mapPropertiesDialog.ts`)은 숨은 섹션을 먼저 열고 컨트롤에 초점을 준다.
 - **Custom atlas palette geometry (2026-09-19):** `makeCustomPalette` keeps every source cell and its authored tile id on both lower and upper editor layers, but the editor view uses the shared six-column rail and vertical scrolling. The authored `tilesPerRow` remains metadata for tile-image slicing and source inspection; it no longer controls the sidebar's visual column count. Palette drags and keyboard movement follow the six-column display order, while selecting a classified tile still switches to its authored layer through `selectPaletteTile`.
 
@@ -978,7 +1011,7 @@ authoring. Generic world CRUD and blanket lint/digests remain excluded.
 - **첫 방문 공용 데모 (2026-09-14, 위 2026-08-24 발급 경로의 후속):** 진짜 첫 방문은 빈 프로젝트 발급 + 「어떤 게임을 만들까요」 브리핑 대신 **읽기 전용 공용 데모 행** `rpg-zzu-first-visit-demo`(「큰 강호 장터 마을」 100×100, NPC 53, 이벤트 58, `src/editor/content/largeRiverMarketVillageBuild.ts` 산출물)을 바로 연다. 게이트는 `shouldOpenSharedDemoAtBoot`(`src/project/sharedDemoProject.ts`): `?project=` 딥링크 없음 + 저장된 작업 선택 없음 + LegacyDb env 있음 + 비자동화 + dev showcase 아님. `mode.ts` 가 부트에 `store.loadSharedDemo()` 를 호출하고, 행이 없거나 읽기 실패면 기존 `loadNewRemoteProject(createBlankProject())` 발급으로 폴백한다. 데모 세션은 `remotePersistenceDisabledReason === "shared-demo"` 라 웰컴 브리핑이 억제되고(`?forceWelcome=1` 리허설만 `isForcedWelcomeRehearsal()` 로 예외) 대신 안내 토스트(`presentSharedDemoIntro`) + 상시 배너(`shared-demo-banner`) + DB 칩 「공용 예제」 가 뜬다. 편집은 `forkSharedDemoToEditableCopy` → `loadNewRemoteProjectTransactionally`(데모 세션은 소스 flush 를 건너뛴다)로 새 project id 에만 가능하다. 상세 저장 계약은 `runtime-project-schema.md` 의 「공용 첫 방문 데모」 절. 데모 내용 갱신은 `scripts/publish-first-visit-demo.mts --apply` 만이 담당한다(저장·재로드 검증 포함, 증거 `output/evidence/first-visit-demo/`).
 - Team workflow visualization, mock editor login, topbar identity/history **icon** buttons (trailing cluster), commit-history panel (outside-click dismiss), and map-lock badges: start in `src/editor/teamWorkflowUi.ts`, `src/editor/panels/menu.ts`, `src/editor/panels/mapList.ts`, `src/editor/panels/editor.ts`, `src/project/editorIdentity.ts`, and `src/project/legacyDbProjectSync.ts`. Locked maps use the canvas-top badge with last activity plus a guarded edit-rights takeover action; there is no duplicate statusbar state. Login remains mock-only until Phase 8 auth switchover; do not add LegacyDb Auth calls here.
 
-- **맵 URL 동기화 + 뒤로가기 (2026-07-24):** `src/editor/mapUrlSync.ts` owns `?map=<mapId>` URL parameter sync. 맵 전환 시 `pushState`로 히스토리 기록, `popstate`으로 뒤로가기/앞으로가기 시 맵 복원. 부팅 시 `restoreMapFromUrl()` → `installMapUrlSync()` in `src/app/mode.ts`. `projectUrl.ts`의 `?project=` 파라미터와 공존.
+- **맵 URL 동기화 + 뒤로가기 (2026-07-24, 문서 이탈 차단 2026-11-29):** `src/editor/mapUrlSync.ts` owns `?map=<mapId>` URL parameter sync. 맵 전환 시 `pushState`로 히스토리 기록, `popstate`으로 뒤로가기/앞으로가기 시 맵 복원. 부팅 시 `restoreMapFromUrl()` → `installMapUrlSync()` in `src/app/mode.ts`. `projectUrl.ts`의 `?project=` 파라미터와 공존. 프로젝트가 열린 뒤에는 `src/editor/editorNavigationGuard.ts` 가 그 기록 위에 센티넬을 두고, 바닥(가장 오래된 편집기 칸)에 닿는 `popstate` 를 같은 문서로 되돌린다. 마우스 옆 단추·Alt+←·트랙패드 스와이프는 시작 화면으로 나가지 못한다. 옆 단추(pointer button 3/4)는 히스토리 대신 실행 취소/다시 실행이며, 글자 칸에 포커스가 있으면 그 동작은 빼앗지 않는다. 프로젝트 목록으로의 이동은 화면의 명시적 동작만 한다. 데스크톱은 `electron/main/main.ts` 의 `app-command`(`browser-backward`/`browser-forward`)를 프로젝트가 열린 창에서만 `preventDefault` 한다.
 - **RM2003 맵 속성 (2026-09-25):** `src/editor/panels/mapProps.ts` 는 항목 목록이다. 항목을 누르면 그 섹션만 같은 창 안에 열린다. 목록 줄에 현재 값 요약, 배경·전투 그림, 지정 곡 재생이 있다. 섹션 DOM 은 숨긴 채로 유지해서 다른 항목으로 갔다 와도 입력 초안이 남는다. 이전(2026-07-24)에는 한 스크롤에 일반/배경/BGM/전투/제한/인카운터/필드스폰을 쌓았다. New `GameMap` fields: `background?: MapBackground`, `bgm?: MapBgmSetting`, `battleBackground?: string`, `disableSave?`, `disableTeleport?`, `disableEscape?`. Actions: `setMapBackground`, `setMapBgm`, `setMapBattleBackground`, `setMapFlags` in `src/editor/actions.ts`. Types: `MapBackground`, `MapBgmSetting` in `src/project/types/project.ts`. CSS: `src/styles/editor/map-props.css`.
 - **맵 배경 탭 미리보기 (2026-09-14):** 「맵 배경」 탭에서 고른 그림을 `map-bg-preview` 로 보여준다
   (`mapProps.renderBackgroundTab`, `.map-bg-preview` 는 `src/styles/editor/map-props.css`).

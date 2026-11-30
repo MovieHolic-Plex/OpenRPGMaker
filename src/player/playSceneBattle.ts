@@ -5,6 +5,7 @@ import { recordBestiaryBattle } from "@/project/bestiary";
 import type { BattleResult, BattleRuntime } from "@/battle/runtime";
 import { BattleAdmissionError } from "@/project/battleAdmission";
 import { createBattleRuntime } from "@/battle/runtime";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import { getPlayerPreferences } from "@/player/playerPreferences";
 import type { StepResult } from "@/player/interpreter";
 import { exitBattleAudio, enterBattleAudio } from "@/player/battleAudio";
@@ -234,6 +235,16 @@ export async function playBattle(
         if (channel === undefined) stopAudioCommand();
         else stopAudioChannel(channel);
       },
+      pluginHooks: (() => {
+        const pluginHost = getSessionPluginHost(session);
+        if (!pluginHost) return undefined;
+        return {
+          onBattleStart: (troopId, bs) => pluginHost.withBattleStateOverride(bs, () => pluginHost.dispatchHook("onBattleStart", { troopId }, 100)),
+          onTurnStart: (turn, troopId, bs) => pluginHost.withBattleStateOverride(bs, () => pluginHost.dispatchHook("onTurnStart", { turn, troopId }, 100)),
+          onModifyDamage: (ctx) => pluginHost.modifyDamage(ctx),
+          onBattleEnd: (res, troopId) => pluginHost.dispatchHook("onBattleEnd", { result: res, troopId }, 100),
+        };
+      })(),
     });
     initializedRuntime = runtime;
     return await new Promise<BattleResult | null>((resolve, reject) => {
@@ -311,10 +322,17 @@ export async function playBattle(
       scene.events?.once("shutdown", onShutdown);
       scene.events?.once("destroy", onShutdown);
       scene.events?.on("update", checkOwner);
-      void fieldSnapshot.then(async (fieldBackdropUrl) => { await entryTransition.cover(); return fieldBackdropUrl; }).then(async (fieldBackdropUrl) => {
+      let entryStartedAt = 0;
+      void fieldSnapshot.then(async (fieldBackdropUrl) => {
+        entryStartedAt = performance.now();
+        await entryTransition.cover();
+        return fieldBackdropUrl;
+      }).then(async (fieldBackdropUrl) => {
         if (!current()) { abort(); return; }
         battleScene = mountBattleScene({
           host, runtime,
+          deferFocus: true,
+          introElapsedMs: () => entryStartedAt > 0 ? performance.now() - entryStartedAt : 0,
           onSnapshot: monsterDexSpeciesIds(project).length > 0 ? (snapshot) => {
             if (current()) recordEncounteredMonsters(project, session, snapshot.enemies);
           } : undefined,
@@ -429,6 +447,7 @@ export async function playBattle(
                   if (replaced.ok) session.monsterInstances[decision.instanceId] = replaced.instance;
                 }
                 appendBattleReport(session, project, snapshot, result);
+                getSessionPluginHost(session)?.dispatchHook("onBattleEnd", { result, troopId: step.troopId }, 100);
                 // 괴물 도감 — 만난 적·쓰러뜨린 적. 새로 열린 칸 알림은 필드로 돌아온 뒤(refreshRuntimeSurfaces) 띄운다.
                 recordBestiaryBattle(project, session, snapshot.enemies, result);
                 // 전투를 연 이벤트가 승리 뒤 명령(처치 스위치 등)을 마친 다음에 굽는다 — autosave.ts.
@@ -467,6 +486,8 @@ export async function playBattle(
         if (!current() || settled || battleScene !== mounted) { abort(); return; }
         markBattleEntry(startedAt);
         mounted.begin();
+        // 커버가 걷히기 직전. 마운트 중 포커스는 막대가 닫히는 동안 레이아웃을 강제했다.
+        if (entryRoot?.isConnected && !entryRoot.contains(document.activeElement)) entryRoot.focus({ preventScroll: true });
         // QA·VQA 가 「진입 막이 걷혀 전투 화면이 실제로 보이는가」를 읽는 표지(1.36 VQA #1 #2: 진입 중 검은 프레임을 진행 불가로 오판).
         // covering → revealed. 막이 닫힌 구간(overlay 가 없어도 첫 그림이 준비되기 전)의 프레임은 판정에서 뺀다.
         return entryTransition.reveal().then(() => { if (entryRoot) entryRoot.dataset.battleEntry = "revealed"; });

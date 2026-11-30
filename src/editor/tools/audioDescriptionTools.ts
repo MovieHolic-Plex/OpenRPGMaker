@@ -93,6 +93,7 @@ const BGM_SCENES = [
   "sad",
   "tense",
   "ending",
+  "world",
 ] as const;
 
 type BgmScene = (typeof BGM_SCENES)[number];
@@ -111,11 +112,12 @@ const BGM_SCENE_NEEDLES: Readonly<Record<BgmScene, readonly string[]>> = {
   sad: ["슬픔", "이별", "애도"],
   tense: ["긴장", "위기", "미스터리"],
   ending: ["엔딩", "결말", "에필로그"],
+  world: ["월드맵", "세계 지도", "오버월드"],
 };
 // 스토어 음악 팩 곡은 이름이 아니라 실은 장면(storeMusicMeta.ts)으로 맞춘다.
 const BGM_SCENE_STORE: Readonly<Record<BgmScene, readonly StoreMusicScene[]>> = {
   title: ["title"], battle: ["battle", "boss"], night: [], dungeon: ["dungeon"], village: ["town"], forest: ["field"], field: ["field"],
-  town: ["town"], boss: ["boss"], victory: ["victory"], sad: ["sad"], tense: ["tense", "chase"], ending: ["ending"],
+  town: ["town"], boss: ["boss"], victory: ["victory"], sad: ["sad"], tense: ["tense", "chase"], ending: ["ending"], world: [],
 };
 
 // 이름에 「전투」가 들어 있어도 전투 루프가 아닌 곡(「전투 전 마지막 확인」 같은 UI 곡·승리 징글).

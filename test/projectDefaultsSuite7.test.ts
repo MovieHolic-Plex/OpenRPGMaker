@@ -154,6 +154,7 @@ describe("mapRole", () => {
     describe("map role", () => {
       it("accepts only known kinds", () => {
         expect(isMapRoleKind("town")).toBe(true);
+        expect(isMapRoleKind("world")).toBe(true);
         expect(isMapRoleKind("castle")).toBe(false);
         expect(isMapRoleKind(undefined)).toBe(false);
       });
@@ -173,6 +174,9 @@ describe("mapRole", () => {
         expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "dungeon" }).ok).toBe(true);
         expect(ctx.project.maps[mapId]!.mapRole).toBe("dungeon");
         expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "castle" }).ok).toBe(false);
+        expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "world" }).ok).toBe(true);
+        expect(ctx.project.maps[mapId]!.mapRole).toBe("world");
+        expect(ctx.project.maps[mapId]!.bgm).toMatchObject({ mode: "custom", resourceId: "oprn-bgm-world-field" });
         expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "auto" }).ok).toBe(true);
         expect(ctx.project.maps[mapId]!.mapRole).toBeUndefined();
       });

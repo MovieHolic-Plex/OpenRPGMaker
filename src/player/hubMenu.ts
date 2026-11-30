@@ -18,6 +18,7 @@ import { createPlayerStatusMenuSnapshot, statusMenuCommandLabel, listStatusMenuC
 import { usesMonsterParty } from "@/player/playerMonsterPartyModel";
 import type { PlayerStatusMenuOptions } from "@/player/playerStatusMenuTypes";
 import { statusMenuDetailOptions } from "@/player/playerStatusMenu";
+import { isTouchUiHost } from "@/player/touchTap";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { usesRelationshipMenu } from "@/project/relationshipMenu";
 import { gameHasCombat } from "@/project/combatPresence";
@@ -30,9 +31,11 @@ import { resolvePlayResolution } from "@/project/playResolution";
 import { resolveTerms } from "@/project/terms";
 import type { PlaySession } from "@/project/session";
 import type { ActorInitialEquipment, ActorRecord, Project } from "@/project/types";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
+import { renderPluginUiNode } from "@/player/plugins/uiRenderer";
 
-/** 허브가 그리는 쪽. hub 는 첫 화면, generic 은 옛 상세 목록을 같은 틀에 담은 쪽. */
-export type HubPage = "hub" | "items" | "skills" | "equipment" | "status" | "generic";
+/** 허브가 그리는 쪽. hub 는 첫 화면, plugin 은 플러그인 커스텀 탭, generic 은 옛 상세 목록을 같은 틀에 담은 쪽. */
+export type HubPage = "hub" | "items" | "skills" | "equipment" | "status" | "plugin" | "generic";
 
 /** 허브 메뉴를 쓸 게임인가. 기본으로 켜진다(옛 프로젝트·내보낸 게임도) — 「옛 메뉴」(menuLayout legacy)를 고른 게임과
  *  배우 파티로 싸우지 않는 게임(몬스터 파티·연애·전투 없는 이야기)은 자기 메뉴(옛 틀)를 쓴다. */
@@ -68,6 +71,7 @@ export type HubBoard = {
   readonly h: number;
   readonly zoom: number;
   readonly tall: boolean;
+  readonly touch?: boolean;
   readonly offsetX?: number;
   readonly offsetY?: number;
 };
@@ -96,9 +100,11 @@ function liveStageLogicalSize(project: Project, viewport: HTMLElement | null): {
 }
 
 export function hubBoardFor(project: Project, viewport: HTMLElement | null): HubBoard {
+  const touch = isTouchUiHost(viewport);
+  const withTouch = (b: HubBoard): HubBoard => (touch ? { ...b, touch: true } : b);
   if (viewport?.dataset.windowPanel) {
     const h = Number.parseFloat(viewport.style.getPropertyValue("--panel-h")) || 300;
-    return { w: 320, h: Math.round(h), zoom: 1, tall: true, offsetX: 0, offsetY: 0 };
+    return withTouch({ w: 320, h: Math.round(h), zoom: 1, tall: true, offsetX: 0, offsetY: 0 });
   }
   const res = liveStageLogicalSize(project, viewport);
   const fit = Math.min(res.width / 480, res.height / 270);
@@ -111,40 +117,40 @@ export function hubBoardFor(project: Project, viewport: HTMLElement | null): Hub
     if (availW >= HUB_MIN_TALL_W && availH >= HUB_MIN_TALL_H) {
       const w = Math.min(420, availW);
       const h = Math.min(HUB_MAX_TALL_H, availH);
-      return {
+      return withTouch({
         w, h, zoom: intZoom, tall: true,
         offsetX: Math.floor((res.width - w * intZoom) / 2),
         offsetY: Math.floor((res.height - h * intZoom) / 2),
-      };
+      });
     }
     const s = Math.min(availW / HUB_MIN_TALL_W, availH / HUB_MIN_TALL_H);
     const w = HUB_MIN_TALL_W;
     const h = Math.min(HUB_MAX_TALL_H, Math.max(HUB_MIN_TALL_H, Math.round(availH / Math.max(s, 0.01))));
     const scale = Math.min(res.width / w, res.height / h);
-    return {
+    return withTouch({
       w, h, zoom: scale, tall: true,
       offsetX: Math.floor((res.width - w * scale) / 2),
       offsetY: Math.floor((res.height - h * scale) / 2),
-    };
+    });
   }
   if (availW >= HUB_MIN_LANDSCAPE_W && availH >= HUB_MIN_LANDSCAPE_H) {
     const w = Math.min(HUB_MAX_LANDSCAPE_W, availW);
     const h = Math.min(HUB_MAX_LANDSCAPE_H, availH);
-    return {
+    return withTouch({
       w, h, zoom: intZoom, tall: false,
       offsetX: Math.floor((res.width - w * intZoom) / 2),
       offsetY: Math.floor((res.height - h * intZoom) / 2),
-    };
+    });
   }
   const s = Math.min(availW / HUB_MIN_LANDSCAPE_W, availH / 240);
   const w = Math.min(HUB_MAX_LANDSCAPE_W, Math.max(HUB_MIN_LANDSCAPE_W, Math.round(availW / Math.max(s, 0.01))));
   const h = Math.min(HUB_MAX_LANDSCAPE_H, Math.max(240, Math.round(availH / Math.max(s, 0.01))));
   const scale = Math.min(res.width / w, res.height / h);
-  return {
+  return withTouch({
     w, h, zoom: scale, tall: false,
     offsetX: Math.floor((res.width - w * scale) / 2),
     offsetY: Math.floor((res.height - h * scale) / 2),
-  };
+  });
 }
 
 export type HubMenuOptions = PlayerStatusMenuOptions & {
@@ -157,11 +163,15 @@ export type HubMenuOptions = PlayerStatusMenuOptions & {
   readonly hubCand: number;
   /** 스킬·장비·상태 쪽이 보이는 동료. */
   readonly hubActorId?: string;
+  /** 열린 플러그인 메뉴 탭(Phase 2). */
+  readonly hubPluginTab?: { readonly pluginId: string; readonly tabId: string };
   readonly hubActions: {
     /** 칸을 누르면: 커서만 옮기는 칸(격자·후보)은 처음 누를 때 커서만, 같은 칸을 다시 누르면 실행. */
     readonly focus: (key: string) => void;
     readonly openPage: (command: StatusMenuCommandId, actorId?: string) => void;
+    readonly openPluginTab?: (pluginId: string, tabId: string) => void;
     readonly back: () => void;
+    readonly refresh?: () => void;
   };
 };
 
@@ -177,7 +187,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   const snapshot = createPlayerStatusMenuSnapshot(project, session, { waitModeEnabled: options.waitModeEnabled ?? true });
   const growthTabs = options.selectedCommand === "skills" && Boolean(options.skillActorId)
     && Boolean(createStatusMenuDetail(statusMenuDetailOptions(options, "skills")).tabs?.length);
-  const page = hubPageFor(options, growthTabs);
+  const page: HubPage = options.mode === "function" && options.hubPluginTab ? "plugin" : hubPageFor(options, growthTabs);
   const panel = document.createElement("div");
   panel.className = "main-menu hub-menu";
   panel.setAttribute("role", "dialog");
@@ -209,6 +219,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   else if (page === "skills") drawSkills(ctx);
   else if (page === "equipment") drawEquipment(ctx);
   else if (page === "status") drawStatus(ctx);
+  else if (page === "plugin") drawPluginTab(ctx);
   else drawGeneric(ctx);
 
   // 알림 줄 — 사용 결과·거절 사유(컨트롤러 rejectInput 도 이 칸에 쓴다).
@@ -385,10 +396,11 @@ function bind(node: HTMLElement | null, run: (() => void) | undefined): void {
 
 function drawHead(ctx: Ctx, title: string, actorKeys: boolean): void {
   const { board } = ctx;
+  const touch = Boolean(board.touch);
   box(ctx, "hub-head", M, M, board.w - 2 * M, 18,
     `<button type="button" class="ttl" data-hub-k="back" data-hub-back="true" data-testid="hub-back">‹ ${esc(title)}</button>`
-    + `<span class="sm faint hub-head-hint">Esc 돌아가기</span>`
-    + (actorKeys && ctx.options.session.partyActorIds.length > 1 ? `<span class="kb">Q</span><span class="kb">E</span><span class="sm faint">동료</span>` : ""));
+    + `<span class="sm faint hub-head-hint">${touch ? "B 돌아가기" : "Esc 돌아가기"}</span>`
+    + (!touch && actorKeys && ctx.options.session.partyActorIds.length > 1 ? `<span class="kb">Q</span><span class="kb">E</span><span class="sm faint">동료</span>` : ""));
 }
 
 type WhoRow = { readonly html?: string; readonly cls?: string; readonly run?: () => void; readonly reason?: string; readonly testId?: string };
@@ -420,9 +432,13 @@ function drawHub(ctx: Ctx): void {
   const commands = listStatusMenuCommandIds(project, session);
   const tiles = HUB_TILE_COMMANDS.filter((command) => commands.includes(command));
   const others = commands.filter((command) => !isHubTileCommand(command));
+  const pluginTabs = getSessionPluginHost(session)?.listMenuTabs() ?? [];
+  const totalSysBtns = others.length + pluginTabs.length;
   const party = snapshot.partyRows.slice(0, 4);
   const n = Math.max(1, party.length);
-  const sysH = tall ? (others.length > 5 ? 54 : 44) : (H < 252 ? (others.length > 5 ? 60 : 50) : (others.length > 5 ? 64 : 54));
+  const sysH = tall
+    ? (totalSysBtns > 5 ? 58 : 44)
+    : (H < 252 ? (totalSysBtns > 5 ? 64 : 50) : (totalSysBtns > 5 ? 68 : 54));
   let cx: number, cy: number, cw: number, ch: number, tx: number, ty: number, tw: number, th: number, sx: number, sy: number, sw: number, sh: number;
   if (!tall) {
     // 동료가 적으면 카드를 넓히지 않고(혼자면 판 절반이 빈다) 그 자리를 오른쪽 칸에 준다.
@@ -464,7 +480,8 @@ function drawHub(ctx: Ctx): void {
   });
 
   tiles.forEach((command, index) => {
-    const html = `<div class="t ttl"><span class="hand"></span>${esc(statusMenuCommandLabel(command, options.waitModeEnabled ?? true, project))}<span class="sm faint k">${index + 1}</span></div>${tileSummary(ctx, command)}`;
+    const keyHint = board.touch ? "" : `<span class="sm faint k">${index + 1}</span>`;
+    const html = `<div class="t ttl"><span class="hand"></span>${esc(statusMenuCommandLabel(command, options.waitModeEnabled ?? true, project))}${keyHint}</div>${tileSummary(ctx, command)}`;
     const tile = box(ctx, "hub-tile", tx + (index % 2) * (tw + G), ty + Math.floor(index / 2) * (th + G), tw, th, html, "button");
     tile.dataset.hubK = `t${index}`;
     tile.dataset.hubGo = command;
@@ -487,6 +504,18 @@ function drawHub(ctx: Ctx): void {
     button.dataset.testid = `hub-sys-${command}`;
     button.textContent = statusMenuCommandLabel(command, options.waitModeEnabled ?? true, project);
     if (command === "to-title") button.classList.add("destructive");
+    btns.append(button);
+  });
+  pluginTabs.forEach((entry, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.hubK = `p${index}`;
+    button.dataset.testid = `plugin-menu-tab-${entry.pluginId}-${entry.tab.id}`;
+    button.dataset.playInputOwner = "play-ui";
+    button.textContent = entry.tab.label;
+    button.style.boxShadow = "inset 0 0 0 1px var(--hub-accent-line)";
+    button.style.color = "var(--hub-accent)";
+    bind(button, () => options.hubActions.openPluginTab?.(entry.pluginId, entry.tab.id));
     btns.append(button);
   });
   sys.append(btns);
@@ -619,9 +648,10 @@ function itemDetailHtml(ctx: Ctx, entry: StatusMenuDetailEntry, targeting: boole
   const eligibility = entry.facts?.find((fact) => fact.id === "eligibility");
   const description = (entry.description ?? "").replace(/\n/g, " ");
   const reason = entry.unavailableReason;
+  const confirmKey = ctx.board.touch ? "A" : "Enter";
   const go = targeting
     ? `<span class="hand"></span>누구에게? 초록 테두리 = 효과 있음`
-    : reason ? `<span class="faint">${esc(reason)}</span>` : entry.onActivate ? `<span class="hand"></span>Enter 사용` : `<span class="faint">쓰는 물건이 아닙니다</span>`;
+    : reason ? `<span class="faint">${esc(reason)}</span>` : entry.onActivate ? `<span class="hand"></span>${confirmKey} 사용` : `<span class="faint">쓰는 물건이 아닙니다</span>`;
   void session;
   return `<div class="dh">${iconHtml(project, entry.icon?.resourceId, 32, entry.label)}<div><div class="ttl" data-testid="hub-item-name">${esc(entry.label)}</div><div class="sm dim">${esc(kind)} · ${esc(entry.value)}${price ? ` · ${price}${esc(resolveTerms(project).gold)}` : ""}</div></div></div>`
     + `<p class="sm wrap" data-testid="hub-item-description">${esc(description)}</p>`
@@ -653,15 +683,17 @@ function drawSkills(ctx: Ctx): void {
     return `<button type="button" class="sk sm${field ? "" : " off"}${i === sel ? " cur" : ""}" data-hub-k="k${i}" data-hub-preview="true" data-testid="hub-skill-${esc(entry.testId ?? String(i))}"${i === sel ? ' data-hub-default="true"' : ""}><span class="nw">${esc(entry.label)}</span><span class="dim nw">${esc(cost.replace(/^[^\d]*\s/, ""))}</span></button>`;
   }).join("")}</div>`;
   const field = s ? Boolean(skillOf(s)?.fieldCommonEventId) : false;
+  const confirmKey = board.touch ? "A" : "Enter";
   const det = s
-    ? `<div class="ttl">${esc(s.label)}</div><div class="sm dim">${esc(s.value)}</div><p class="sm wrap">${esc((s.description ?? "").replace(/\n/g, " "))}</p><div class="go sm">${s.unavailableReason ? `<span class="faint">${esc(s.unavailableReason)}</span>` : field ? `<span class="hand"></span>Enter 필드에서 사용` : `<span class="faint">전투에서 씁니다</span>`}</div>`
+    ? `<div class="ttl">${esc(s.label)}</div><div class="sm dim">${esc(s.value)}</div><p class="sm wrap">${esc((s.description ?? "").replace(/\n/g, " "))}</p><div class="go sm">${s.unavailableReason ? `<span class="faint">${esc(s.unavailableReason)}</span>` : field ? `<span class="hand"></span>${confirmKey} 필드에서 사용` : `<span class="faint">전투에서 씁니다</span>`}</div>`
     : `<span class="faint sm">${esc(d.emptyLabel ?? "기술이 없습니다")}</span>`;
   const lw = 124;
   if (board.tall) {
-    cycleActorWho(ctx, M, y0, board.w - 2 * M, 48, actorId, true);
-    const gh = Math.floor((hh - 52) * 0.6);
-    box(ctx, "hub-skills-grid", M, y0 + 52, board.w - 2 * M, gh, grid);
-    box(ctx, "hub-detail", M, y0 + 56 + gh, board.w - 2 * M, hh - 56 - gh, det);
+    const whoH = 54;
+    cycleActorWho(ctx, M, y0, board.w - 2 * M, whoH, actorId, true);
+    const gh = Math.floor((hh - (whoH + 4)) * 0.6);
+    box(ctx, "hub-skills-grid", M, y0 + whoH + 4, board.w - 2 * M, gh, grid);
+    box(ctx, "hub-detail", M, y0 + whoH + 8 + gh, board.w - 2 * M, hh - (whoH + 8) - gh, det);
   } else {
     const rx = M + lw + 4;
     const gw = Math.min(200, Math.floor((board.w - rx - M) * 0.58));
@@ -738,13 +770,15 @@ function drawEquipment(ctx: Ctx): void {
   }).join("")}</div>`;
   const title = cand ? (cand.testId === "status-menu-equipment-item-none" ? "벗기" : cand.label) : show?.name ?? slots[slotIndex]?.label ?? "";
   const sub = cand ? `${currentEq?.name ?? "없음"} → ${candEq?.name ?? "없음"}` : "지금 장비";
-  const det = `<div class="dh">${iconHtml(project, show?.iconResourceId ?? show?.imageResourceId, 32)}<div><div class="ttl">${esc(title)}</div><div class="sm dim">${esc(sub)}</div></div></div>${compare}${show?.description ? `<p class="sm wrap clamp" style="--clamp:${tall ? 3 : 6}">${esc(show.description.replace(/\n/g, " "))}</p>` : ""}${cand ? '<div class="go sm"><span class="hand"></span>Enter 장착</div>' : ""}`;
+  const confirmKey = board.touch ? "A" : "Enter";
+  const det = `<div class="dh">${iconHtml(project, show?.iconResourceId ?? show?.imageResourceId, 32)}<div><div class="ttl">${esc(title)}</div><div class="sm dim">${esc(sub)}</div></div></div>${compare}${show?.description ? `<p class="sm wrap clamp" style="--clamp:${tall ? 3 : 6}">${esc(show.description.replace(/\n/g, " "))}</p>` : ""}${cand ? `<div class="go sm"><span class="hand"></span>${confirmKey} 장착</div>` : ""}`;
 
   if (tall) {
-    cycleActorWho(ctx, M, y0, board.w - 2 * M, 48, actorId, true, (row) => (who && !who.has(row.actorId) ? { cls: "no" } : {}));
-    const dh = Math.min(150, Math.floor((hh - 52) * 0.5));
-    box(ctx, "hub-doll", M, y0 + 52, board.w - 2 * M, dh, doll);
-    box(ctx, "hub-detail", M, y0 + 56 + dh, board.w - 2 * M, hh - 56 - dh, det);
+    const whoH = 54;
+    cycleActorWho(ctx, M, y0, board.w - 2 * M, whoH, actorId, true, (row) => (who && !who.has(row.actorId) ? { cls: "no" } : {}));
+    const dh = Math.min(150, Math.floor((hh - (whoH + 4)) * 0.5));
+    box(ctx, "hub-doll", M, y0 + whoH + 4, board.w - 2 * M, dh, doll);
+    box(ctx, "hub-detail", M, y0 + whoH + 8 + dh, board.w - 2 * M, hh - (whoH + 8) - dh, det);
   } else {
     const rx = M + lw + 4;
     cycleActorWho(ctx, M, y0, lw, hh, actorId, false, (row) => (who && !who.has(row.actorId) ? { cls: "no" } : {}));
@@ -784,8 +818,9 @@ function drawStatus(ctx: Ctx): void {
     }).join("")}</div>`;
   const y0 = M + 22, hh = board.h - y0 - M;
   if (board.tall) {
-    cycleActorWho(ctx, M, y0, board.w - 2 * M, 48, row.actorId, true);
-    box(ctx, "hub-status", M, y0 + 52, board.w - 2 * M, hh - 52, main);
+    const whoH = 54;
+    cycleActorWho(ctx, M, y0, board.w - 2 * M, whoH, row.actorId, true);
+    box(ctx, "hub-status", M, y0 + whoH + 4, board.w - 2 * M, hh - (whoH + 4), main);
   } else {
     const lw = 124, rx = M + lw + 4;
     cycleActorWho(ctx, M, y0, lw, hh, row.actorId, false);
@@ -793,6 +828,51 @@ function drawStatus(ctx: Ctx): void {
   }
 }
 
+
+function drawPluginTab(ctx: Ctx): void {
+  const { options, board } = ctx;
+  const { project, session, hubPluginTab } = options;
+  const pluginHost = getSessionPluginHost(session);
+  const entry = hubPluginTab
+    ? pluginHost?.listMenuTabs().find((t) => t.pluginId === hubPluginTab.pluginId && t.tab.id === hubPluginTab.tabId)
+    : undefined;
+  drawHead(ctx, entry?.tab.label ?? "플러그인", false);
+  const y0 = M + 22;
+  const holder = box(ctx, "hub-plugin", M, y0, board.w - 2 * M, board.h - y0 - M);
+  holder.dataset.testid = "plugin-menu-tab-body";
+  holder.dataset.playInputOwner = "play-ui";
+  holder.style.padding = "6px 8px";
+  holder.style.overflowY = "auto";
+  holder.style.scrollbarWidth = "none";
+  if (!pluginHost || !entry) {
+    const empty = document.createElement("div");
+    empty.className = "sm faint";
+    empty.textContent = "표시할 플러그인 내용이 없습니다.";
+    holder.append(empty);
+    return;
+  }
+  const allowedAssets = new Set(Object.keys(project.assets.uploaded));
+  const node = pluginHost.renderMenuTab(entry.pluginId, entry.tab.id, allowedAssets);
+  if (!node) {
+    const empty = document.createElement("div");
+    empty.className = "sm faint";
+    empty.textContent = "표시할 플러그인 내용이 없습니다.";
+    holder.append(empty);
+    return;
+  }
+  holder.append(
+    renderPluginUiNode(node, {
+      surface: "hub",
+      project,
+      provenanceLabel: entry.pluginName,
+      resolveResourceUrl: (id) => project.assets.uploaded[id]?.dataUrl,
+      onAction: (actionId, payload) => {
+        pluginHost.dispatchMenuTabAction(entry.pluginId, entry.tab.id, actionId, payload);
+        options.hubActions.refresh?.();
+      },
+    }),
+  );
+}
 
 function drawGeneric(ctx: Ctx): void {
   const { options, board } = ctx;

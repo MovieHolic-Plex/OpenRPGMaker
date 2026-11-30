@@ -10,10 +10,11 @@ import { hasRelief } from "@/project/relief/walk";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import { readCanvasSurroundColor, watchCanvasSurroundColor } from "@/editor/canvasSurround";
 import {
+  BAKED_TILE_TEXTURES_REMOVED_EVENT,
   ensureBundledProjectTextures,
   ensureUploadedCharsetTextures,
   loadBundledAssets,
-  mapNeedsUnloadedGraftSources,
+  unloadedGraftSourcesForMap,
   registerBundledFrames,
   TILE_SIZE,
 } from "@/assets/bundled";
@@ -36,6 +37,7 @@ import {
   visibleTileRectFromViewport,
   type CanvasRect,
 } from "@/editor/cameraFocusViewport";
+import { screenStableScrollDelta } from "@/editor/cameraStability";
 import { subscribeAgentBlueprint } from "@/editor/agentBlueprint";
 import { AgentBlueprintRenderer } from "@/editor/agentBlueprintRenderer";
 import { isAgentGhostPreviewHidden, subscribeAgentGhostPreview } from "@/editor/agentGhostPreview";
@@ -179,6 +181,25 @@ import type { GameMap, MapId } from "@/project/types";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { prefersReducedMotion } from "@/util/reducedMotion";
 import { toast } from "@/util/toast";
+import { isObjectEditMode, objectModePointerIntent } from "@/editor/objectEditMode";
+import { findStructureKit } from "@/editor/structurePlacementActions";
+import {
+  deleteStructureObject,
+  duplicateStructureObject,
+  reorderStructureObject,
+  selectedStructurePlacement,
+  unpackStructureObject,
+  type StructureObjectResult,
+} from "@/editor/structureObjectActions";
+import {
+  drawStructureObjectSelection,
+  structureObjectBlockedCells,
+  structureObjectComposition,
+  StructureObjectActionBar,
+  type StructureObjectAction,
+} from "@/editor/structureObjectOverlay";
+import { structurePlacementAt, structurePlacementsOf } from "@/project/structurePlacements";
+import { structureReorderPlan } from "@/project/structureObjectEdit";
 import { bindReliefRevision } from "@/project/relief/revision";
 import { copyRelief, reliefIsFlat } from "@/project/relief/edit";
 import { cellLift, reliefCellLiftPx, reliefLiftField, reliefPickCell, reliefReadSignature as reliefSignature, reliefTileSlotChangedCells } from "@/project/relief/screen";
@@ -273,6 +294,9 @@ type HostGeometry = {
   readonly hostTop: number;
 };
 
+/** 기물 단축키가 이미 처리한 키 이벤트(중복 처리 방지). */
+const handledStructureKeyEvents = new WeakSet<KeyboardEvent>();
+
 export class EditScene extends PhaserRuntime.Scene {
   private tileLayer: Phaser.GameObjects.Container | null = null;
   /** 상위(덧그림) 타일 컨테이너 — tileLayer 뒤에 와서 upper가 항상 lower 위에 그려진다. */
@@ -280,6 +304,7 @@ export class EditScene extends PhaserRuntime.Scene {
   /** 높이(relief) 절벽 그림 — 하층 타일 위, 상층 타일 아래. 맵에 relief 가 없으면 비어 있다. */
   private reliefLayer: Phaser.GameObjects.Container | null = null;
   private reliefRenderKey = "";
+  private reliefGroundShown = false;
   private sunlightLayer: SunlightLayer | null = null;
   /** 절벽 띠 — 높이 붓이 바꾼 창만 다시 굽는다(reliefLiveStrips.ts). reliefLayer 를 만들 때 같이 만든다. */
   private reliefStrips: ReliefLiveStrips | null = null;
@@ -288,6 +313,11 @@ export class EditScene extends PhaserRuntime.Scene {
   private reliefDecorKey = "";
   private hoverPreviewLayer: Phaser.GameObjects.Container | null = null;
   private selectionLayer: Phaser.GameObjects.Container | null = null;
+  /** 고른 기물의 테두리 상자·막힌 칸(격자 위). */
+  private structureObjectLayer: Phaser.GameObjects.Container | null = null;
+  /** 기물을 끌어 옮기는 중의 미리보기 자리(칸). */
+  private structureDragOffset: { dx: number; dy: number } | null = null;
+  private structureObjectBar: StructureObjectActionBar | null = null;
   private overlayLayer: Phaser.GameObjects.Container | null = null;
   private agentBlueprintLayer: Phaser.GameObjects.Container | null = null;
   private agentGhostPreviewLayer: Phaser.GameObjects.Container | null = null;
@@ -595,6 +625,9 @@ export class EditScene extends PhaserRuntime.Scene {
     this.hoverPreviewLayer.setDepth(8);
     this.selectionLayer = this.add.container(0, 0);
     this.selectionLayer.setDepth(8.5);
+    // 기물 테두리는 격자(10) 위에 둔다 — 격자선이 상자 테두리를 끊어 읽히지 않았다.
+    this.structureObjectLayer = this.add.container(0, 0);
+    this.structureObjectLayer.setDepth(10.5);
     this.overlayLayer = this.add.container(0, 0);
     this.overlayLayer.setDepth(9);
     const gridGraphics = this.add.graphics();
@@ -859,6 +892,8 @@ export class EditScene extends PhaserRuntime.Scene {
       delete editWindow.__oprnEditHoverRects;
     }
     this.clearBuildPaletteOverlay();
+    this.structureObjectBar?.clear();
+    this.structureObjectBar = null;
     // 씬이 내려가는 중에 전환이 걸려 있으면 그 뒷정리(reveal)가 영영 오지 않는다 —
     // 다음 씬이 종이색 판에 덮인 채로 뜨는 것은 하드컷보다 나쁘다.
     clearMapDissolveVeil();
@@ -1029,19 +1064,26 @@ export class EditScene extends PhaserRuntime.Scene {
     syncTileCulling(this, view, this.activeTileSize());
   }
 
+  private fittingNavigationCanvas = false;
+
   private observeNavigationGeometry(): void {
     // 캔버스 크기만 즉시 무효화한다. AI 패널의 class/style/높이는 스트리밍 중 토큰마다 바뀌고,
     // 그때 시계를 0으로 돌리면 250ms TTL 이 풀려 매 프레임 getBoundingClientRect 가 편집을 막는다.
     // 조수 카드 가림은 update() 가 TTL 안에 다시 잰다.
+    // 버퍼 크기는 페인트 전에 맞춘다. CSS 가 먼저 100% 로 늘어난 뒤 다음 프레임에야 버퍼가 따라오면
+    // 한 프레임은 늘어나고, 그 다음 프레임에 스크롤이 다시 맞아 맵이 흔들린다.
     this.navigationResizeObserver = new ResizeObserver(() => {
       this.overlayGeometryReadAtMs = 0;
-      // 맞춤이 켜져 있으면 크기 변화 뒤 한 프레임은 돌아야 새 배율을 계산한다.
-      if (this.autoFit) markEditRenderActive(this.game);
+      this.hostGeometryCache = null;
+      markEditRenderActive(this.game);
+      this.syncNavigationGeometry();
     });
     this.navigationResizeObserver.observe(this.game.canvas);
   }
 
   private syncNavigationGeometry(): void {
+    // scale.resize 가 이 함수 안에서 RESIZE 를 다시 부른다. 그때 들어가면 같은 보정이 두 번 더해진다.
+    if (this.fittingNavigationCanvas) return;
     if (!this.cameraScrollbars) return;
     const camera = this.cameras.main;
     const mapId = this.mapId();
@@ -1068,18 +1110,40 @@ export class EditScene extends PhaserRuntime.Scene {
       this.lastNavGeometryKey = navKey;
       return;
     }
-    const offset = (geometry: { canvas: CanvasRect; unoccluded: CanvasRect }) => ({
-      x: geometry.unoccluded.x - geometry.canvas.x + (geometry.unoccluded.width - geometry.canvas.width) / 2,
-      y: geometry.unoccluded.y - geometry.canvas.y + (geometry.unoccluded.height - geometry.canvas.height) / 2,
-    });
-    const now = offset(area);
-    // Resize changes the camera width before this callback. Preserve the previous
-    // unobstructed world center, not the stale midpoint or the assistant's pixels.
+    // 카메라 버퍼가 CSS 상자를 따라잡기 전에는 스크롤을 건드리지 않는다. 반쪽짜리 보정이
+    // 다음 프레임의 보정과 겹치면 맵이 두 번 튄다. 이전 원점을 그때까지 유지한다.
+    const cssWidth = Math.round(area.canvas.width);
+    const cssHeight = Math.round(area.canvas.height);
+    if (
+      cssWidth > 1 && cssHeight > 1 && !this.fittingNavigationCanvas
+      && (Math.abs(camera.width - cssWidth) >= 1 || Math.abs(camera.height - cssHeight) >= 1)
+    ) {
+      this.fittingNavigationCanvas = true;
+      try {
+        this.scale.resize(cssWidth, cssHeight);
+      } finally {
+        this.fittingNavigationCanvas = false;
+      }
+    }
+    const cameraMatchesCss = Math.abs(camera.width - area.canvas.width) < 1 && Math.abs(camera.height - area.canvas.height) < 1;
+    if (!cameraMatchesCss) {
+      markEditRenderActive(this.game);
+      return;
+    }
+    // 같은 월드 점이 같은 화면 픽셀에 남도록 스크롤한다. 줌은 카메라 중심 기준이라 폭 변화도 넣는다.
     if (previous && !this.activeCameraFocus) {
-      const before = offset(previous);
-      const dx = (previous.canvas.width - area.canvas.width) / 2 + (before.x / previous.zoom - now.x / camera.zoom);
-      const dy = (previous.canvas.height - area.canvas.height) / 2 + (before.y / previous.zoom - now.y / camera.zoom);
-      if (dx !== 0 || dy !== 0) camera.setScroll(camera.scrollX + dx, camera.scrollY + dy);
+      const delta = screenStableScrollDelta({
+        previousX: previous.canvas.x,
+        previousY: previous.canvas.y,
+        previousWidth: previous.canvas.width,
+        previousHeight: previous.canvas.height,
+        nextX: area.canvas.x,
+        nextY: area.canvas.y,
+        nextWidth: area.canvas.width,
+        nextHeight: area.canvas.height,
+        zoom: camera.zoom,
+      });
+      if (delta.dx !== 0 || delta.dy !== 0) camera.setScroll(camera.scrollX + delta.dx, camera.scrollY + delta.dy);
     }
     this.navigationGeometry = { canvas: area.canvas, unoccluded: area.unoccluded, zoom: camera.zoom };
     const bounds = editorCameraBounds({
@@ -1106,6 +1170,9 @@ export class EditScene extends PhaserRuntime.Scene {
       this.autoFit = null;
       return false;
     }
+    // 한 번 놓은 뒤에는 패널·창 크기가 바뀌어도 배율과 가운데를 다시 잡지 않는다.
+    // 다시 맞추면 조수를 열 때마다 200% 가 100% 로 떨어지며 맵이 튄다. 화면 위치는 syncNavigationGeometry 가 지킨다.
+    if (fit.placed) return false;
     if (area.canvas.width <= 0 || area.unoccluded.width <= 0 || area.unoccluded.height <= 0) return false;
     // 크기 바뀜(resize) 알림 안에서는 카메라가 아직 옛 크기일 수 있다 — 그때 가운데를 잡으면 카메라가 줄어든 뒤 맵이 한쪽으로 밀린다.
     // 카메라가 새 게임 크기를 따라잡은 다음 프레임에 맞춘다.
@@ -1199,7 +1266,35 @@ export class EditScene extends PhaserRuntime.Scene {
   private initTextureRedraw(): void {
     this.cancelTextureRedraw();
     this.textureRedrawActive = true;
+    // 베이크 텍스처가 지워지면 같은 틱 안에 타일 객체를 다시 짓는다 — 다음 프레임 예약 전에 그리기가 먼저 돌면
+    // 원본 없는 프레임에서 렌더 루프가 멈춰, 그 뒤로 놓은 기물이 하나도 보이지 않았다.
+    // 씬 이벤트가 없는 시험용 가짜 씬에서도 안전하게.
+    this.events?.off(BAKED_TILE_TEXTURES_REMOVED_EVENT, this.redrawAfterBakedTextureRemoval);
+    this.events?.on(BAKED_TILE_TEXTURES_REMOVED_EVENT, this.redrawAfterBakedTextureRemoval);
   }
+
+  private readonly redrawAfterBakedTextureRemoval = (): void => {
+    if (!this.tileLayer) return;
+    // 지운 텍스처를 쥔 객체(타일·호버 스탬프 고스트·붙여넣기 고스트)를 그리기 전에 먼저 떼어 낸다 —
+    // 원본 없는 프레임 하나가 렌더 루프 전체를 멈춘다. 그 뒤 타일을 새 텍스처로 다시 짓는다.
+    const sweep = (list: readonly Phaser.GameObjects.GameObject[]): void => {
+      for (const child of [...list]) {
+        const frame = (child as { frame?: { source?: unknown } | null }).frame;
+        if (frame !== undefined && (frame === null || !frame.source)) {
+          child.destroy();
+          continue;
+        }
+        const nested = (child as { list?: Phaser.GameObjects.GameObject[] }).list;
+        if (Array.isArray(nested)) sweep(nested);
+      }
+    };
+    sweep(this.children.list);
+    // 쓸어 낸 벽 장식을 다시 짓도록 높이 키를 비운다 — 키가 그대로면 renderReliefLayer 가 일찍 돌아간다.
+    this.reliefRenderKey = "";
+    this.reliefDecorKey = "";
+    this.clearHoverPreviewLayer();
+    this.redraw();
+  };
 
   /** 로더 완료 묶음은 한 프레임에 한 번만 타일 객체를 재생성한다. */
   private scheduleTextureRedraw(): void {
@@ -1226,7 +1321,9 @@ export class EditScene extends PhaserRuntime.Scene {
   // 부팅은 맵이 쓰지 않는 이식 소스 칩셋을 싣지 않는다(bundled.ts unusedGraftSourceTextureKeys). 칠하기·맵 편집이 이식 칸을 처음 두면
   // 프레임당 한 번만 확인해 그때 싣는다. 싣는 동안 그 칸은 가져오기 길과 같이 바탕 시트로 그려지고, 끝나면 다시 굽는다.
   private graftSourceCheckQueued = false;
-  private readonly graftSourcesRequested = new WeakSet<object>();
+  // 이미 싣기를 부탁한 소스 칩셋 키. 타일셋 객체로 기억하면 같은 타일셋에서 두 번째로 새 소스가 필요해질 때
+  // (기물을 하나 더 찍을 때) 다시 부탁하지 않아 그 기물이 빈 칸으로 그려졌다 — 소스 키 단위로 기억한다.
+  private readonly graftSourcesRequested = new Set<string>();
   private queueGraftSourceCheck(): void {
     if (this.graftSourceCheckQueued) return;
     this.graftSourceCheckQueued = true;
@@ -1236,9 +1333,11 @@ export class EditScene extends PhaserRuntime.Scene {
       const mapId = this.mapId();
       const map = mapId ? project.maps[mapId] : undefined;
       const tileset = map ? project.tilesets[map.tilesetId] : undefined;
-      if (!map || !tileset || this.graftSourcesRequested.has(tileset)) return;
-      if (!mapNeedsUnloadedGraftSources(map, tileset, (key) => this.textures.exists(key))) return;
-      this.graftSourcesRequested.add(tileset);
+      if (!map || !tileset) return;
+      const missing = unloadedGraftSourcesForMap(map, tileset, (key) => this.textures.exists(key))
+        .filter((key) => !this.graftSourcesRequested.has(key));
+      if (missing.length === 0) return;
+      for (const key of missing) this.graftSourcesRequested.add(key);
       ensureBundledProjectTextures(this, project, this.requestTextureRedraw);
     });
   }
@@ -1413,7 +1512,7 @@ export class EditScene extends PhaserRuntime.Scene {
     const state = editorState.get();
     // Select's unoccupied outside-map target is neutral. Inside-map selection,
     // paint/event tools, existing selections and placement previews own their drag.
-    if (ptr.button !== 0 || state.tool !== "select" || state.selection || state.activePaletteStamp
+    if (ptr.button !== 0 || (state.tool !== "select" && state.tool !== "wfc") || state.selection || state.activePaletteStamp
       || shouldDeferCameraFocus(this.pointerGestureState())) return false;
     const mapId = this.mapId();
     const map = mapId && store.getCurrent().maps[mapId];
@@ -1895,10 +1994,135 @@ export class EditScene extends PhaserRuntime.Scene {
     const mapId = this.mapId();
     if (!layer || !mapId) return;
     syncSelectionOverlay(this, layer, mapId, this.rightRegionGesture?.preview ?? undefined);
+    this.syncStructureObjectOverlay();
+  }
+
+  /** 기물 단위 편집: 고른 기물의 테두리·막힌 칸을 그린다. 기물 모드가 아니거나 고른 것이 없으면 비운다. */
+  private syncStructureObjectOverlay(): void {
+    const layer = this.structureObjectLayer;
+    if (!layer) return;
+    const mapId = this.mapId();
+    const state = editorState.get();
+    const placement = isObjectEditMode(state) ? selectedStructurePlacement(mapId) : null;
+    if (!placement || !mapId) {
+      if (layer.length > 0) layer.removeAll(true);
+      return;
+    }
+    const project = store.getCurrent();
+    const map = project.maps[mapId];
+    if (!map) return;
+    const kit = findStructureKit(project.tilesets[map.tilesetId], placement.kitId);
+    drawStructureObjectSelection(this, layer, {
+      placement,
+      blocked: structureObjectBlockedCells(project, map, placement, kit),
+      composition: structureObjectComposition(project.tilesets[map.tilesetId], placement, kit),
+      tileSize: this.activeTileSize(),
+      ...(this.structureDragOffset ? { offset: this.structureDragOffset } : {}),
+    });
+  }
+
+  /** 기물 동작 바의 자리·상태. DOM 오버레이 배치(layoutDomOverlays)에서 함께 맞춘다. */
+  private layoutStructureObjectBar(): void {
+    const mapId = this.mapId();
+    const state = editorState.get();
+    const placement = isObjectEditMode(state) && !this.structureDragOffset ? selectedStructurePlacement(mapId) : null;
+    const host = this.game?.canvas?.parentElement;
+    const geometry = placement ? this.hostGeometry() : null;
+    if (!placement || !mapId || !host || !geometry) {
+      this.structureObjectBar?.clear();
+      return;
+    }
+    const project = store.getCurrent();
+    const map = project.maps[mapId];
+    if (!map) return;
+    const kit = findStructureKit(project.tilesets[map.tilesetId], placement.kitId);
+    const placements = structurePlacementsOf(map);
+    this.structureObjectBar ??= new StructureObjectActionBar((action, id) => this.runStructureObjectAction(action, id));
+    const camera = this.cameras.main;
+    const rect = tileRectToScreenRect(
+      { x: placement.x, y: placement.y, width: placement.w, height: placement.h },
+      { worldView: { x: camera.worldView.x, y: camera.worldView.y }, zoom: camera.zoom },
+      this.activeTileSize(),
+    );
+    const composition = structureObjectComposition(project.tilesets[map.tilesetId], placement, kit);
+    const toScreen = (entry: { x: number; y: number; w: number; h: number }) => {
+      const r = tileRectToScreenRect(
+        { x: entry.x, y: entry.y, width: entry.w, height: entry.h },
+        { worldView: { x: camera.worldView.x, y: camera.worldView.y }, zoom: camera.zoom },
+        this.activeTileSize(),
+      );
+      return { left: geometry.canvasLeft + r.x, top: geometry.canvasTop + r.y, width: r.width, height: r.height };
+    };
+    this.structureObjectBar.sync(
+      host,
+      {
+        placementId: placement.id,
+        label: kit?.name ?? placement.kitId,
+        hasKit: kit !== undefined,
+        groundCells: composition.lower.length,
+        upperCells: composition.upper.length,
+        canFront: structureReorderPlan(placements, placement.id, "front") !== null,
+        canBack: structureReorderPlan(placements, placement.id, "back") !== null,
+      },
+      { left: geometry.canvasLeft + rect.x, top: geometry.canvasTop + rect.y, width: rect.width, height: rect.height },
+      { left: geometry.canvasLeft, top: geometry.canvasTop, width: geometry.canvasWidth, height: geometry.canvasHeight },
+      placements.filter((entry) => entry.id !== placement.id).map(toScreen),
+    );
+  }
+
+  private runStructureObjectAction(action: StructureObjectAction, placementId: string): void {
+    const mapId = this.mapId();
+    if (!mapId) return;
+    let result: StructureObjectResult;
+    switch (action) {
+      case "duplicate": result = duplicateStructureObject(mapId, placementId); break;
+      case "front": result = reorderStructureObject(mapId, placementId, "front"); break;
+      case "back": result = reorderStructureObject(mapId, placementId, "back"); break;
+      case "unpack": result = unpackStructureObject(mapId, placementId); break;
+      case "delete": result = deleteStructureObject(mapId, placementId); break;
+      case "flip": return;
+    }
+    if (!result.ok) {
+      if (result.message) toast(result.message, "error");
+      return;
+    }
+    editorState.set({ selectedStructureId: result.placementId });
+    if (result.message) toast(result.message, "ok");
+  }
+
+  /** 기물 모드의 키: Delete·Backspace 지우기, Ctrl/⌘+D 복제, Esc 고르기 해제. 처리했으면 true. */
+  private handleStructureObjectKey(event: KeyboardEvent): boolean {
+    // 같은 키 이벤트가 두 번 들어와도(편집 씬이 둘 살아 있는 순간 등) 한 번만 — Ctrl+D 한 번에 복제가 둘 생겼다(실측).
+    if (handledStructureKeyEvents.has(event)) return true;
+    const state = editorState.get();
+    if (!isObjectEditMode(state) || !state.selectedStructureId) return false;
+    const key = keyboardEventKey(event);
+    const mod = event.ctrlKey || event.metaKey;
+    if (!mod && (key === "Delete" || key === "Backspace")) {
+      event.preventDefault();
+      handledStructureKeyEvents.add(event);
+      this.runStructureObjectAction("delete", state.selectedStructureId);
+      return true;
+    }
+    if (mod && !event.shiftKey && !event.altKey && (key === "d" || key === "D")) {
+      event.preventDefault();
+      handledStructureKeyEvents.add(event);
+      if (!event.repeat) this.runStructureObjectAction("duplicate", state.selectedStructureId);
+      return true;
+    }
+    if (!mod && key === "Escape") {
+      // 끄는 중이면 그 이동도 취소한다 — 손을 떼도 옮기지 않는다.
+      this.dragOperationHandler?.clear();
+      editorState.set({ selectedStructureId: null });
+      return true;
+    }
+    return false;
   }
 
   private shouldRenderPaintHover(): boolean {
     if (this.rightRegionGesture) return false;
+    // 기물 모드에서 놓을 것을 고르지 않았으면 클릭은 고르기다 — 고른 타일 미리보기를 띄우지 않는다.
+    if (objectModePointerIntent(editorState.get()) === "select") return false;
     if (editorState.get().pastePreview) return false;
     return shouldShowPaintHoverPreview({
       isPainting: this.isPainting,
@@ -2042,6 +2266,13 @@ export class EditScene extends PhaserRuntime.Scene {
     if (!this.keyboardCursor) this.moveKeyboardCursor(0, 0);
     const cell = this.keyboardCursor;
     if (!cell) return;
+    if (objectModePointerIntent(editorState.get()) === "select") {
+      // 기물 모드의 Space·Enter 는 커서 칸의 기물을 고른다(마우스 클릭과 같은 뜻).
+      const map = store.getCurrent().maps[mid];
+      const placement = map ? structurePlacementAt(map, cell.x, cell.y) : undefined;
+      editorState.set({ selectedStructureId: placement?.id ?? null });
+      return;
+    }
     const tile = this.activeTileSize();
     const world = { x: (cell.x + 0.5) * tile, y: (cell.y + 0.5) * tile };
     // 포인터 한 번 누름과 같은 경로를 쓴다 — 칸 좌표만 필요하므로 그 칸 가운데를 가리키는 포인터를 건넨다.
@@ -2061,6 +2292,8 @@ export class EditScene extends PhaserRuntime.Scene {
   }
 
   private applyAtPointer(ptr: Phaser.Input.Pointer): void {
+    // 기물 모드의 고르기 클릭은 DragOperationHandler 가 가져간다. 다른 길(키보드·재생)로 와도 칠하지 않는다.
+    if (objectModePointerIntent(editorState.get()) === "select") return;
     this.getTilePaintEngine().applyAtPointer(ptr);
   }
 
@@ -2094,6 +2327,7 @@ export class EditScene extends PhaserRuntime.Scene {
     // 텍스트 입력/모달이 포커스를 잡고 있으면 에디터 단축키를 끈다.
     if (shouldIgnoreEditorShortcut(event)) return;
     if (this.cameraPanController?.handleSpaceKeyDown(event)) return;
+    if (this.handleStructureObjectKey(event)) return;
     if (!(event.ctrlKey || event.metaKey) && this.panWithArrowKey(event)) return;
     if (!(event.ctrlKey || event.metaKey) && keyboardEventKey(event) === "Escape" && this.handleEscapeKey()) return;
     // RM2K3 스타일 단축키: F5/F6/F7 레이어, 1..7 도구, +/- 줌.
@@ -2618,6 +2852,15 @@ export class EditScene extends PhaserRuntime.Scene {
         if (state.isPainting !== undefined) this.isPainting = state.isPainting;
         if (state.lastPaintKey !== undefined) this.lastPaintKey = state.lastPaintKey;
       },
+      previewStructureMove: (offset) => {
+        const same = offset && this.structureDragOffset
+          && offset.dx === this.structureDragOffset.dx && offset.dy === this.structureDragOffset.dy;
+        if (same) return;
+        this.structureDragOffset = offset && (offset.dx !== 0 || offset.dy !== 0) ? { dx: offset.dx, dy: offset.dy } : null;
+        this.syncStructureObjectOverlay();
+        this.renderBuildPaletteOverlay();
+        requestEditRenderFrame(this.game);
+      },
     });
     return this.dragOperationHandler;
   }
@@ -2830,6 +3073,16 @@ export class EditScene extends PhaserRuntime.Scene {
    * 컨테이너에서 섞여(editSceneRender §addTileObject) 남쪽 절벽이 북쪽 고지대를 가린다. 벽면 장식도 여기서 그린다.
    * relief(단·경사로·벽면 장식)가 같으면(키) 다시 그리지 않는다. 띠는 ReliefLiveStrips 가 바뀐 창만 다시 굽고 올린다.
    */
+  /** 높이 바닥 띠의 흐림 — 상위 타일 칠하기·이벤트에서만 흐린다. 「기물」 보기는 두 층을 다 선명하게 둔다. */
+  private applyReliefGroundAppearance(): void {
+    const strips = this.reliefStrips;
+    if (!strips) return;
+    const state = editorState.get();
+    const active = isObjectEditMode(state) ? "objects" : state.layer;
+    const ground = this.reliefGroundShown;
+    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? 0xc8d9bf : null);
+  }
+
   private renderReliefLayer(forceFull = false): void {
     const layer = this.reliefLayer;
     const strips = this.reliefStrips;
@@ -2842,8 +3095,8 @@ export class EditScene extends PhaserRuntime.Scene {
     const tileset = map ? store.getCurrent().tilesets[map.tilesetId] : undefined;
     const textureKey = tileset ? ensureTilesetTexture(this, tileset) : null;
     const ground = map && tileset && relief && textureKey ? reliefGroundFromImage(map, tileset, reliefTilesetImage(this.textures, textureKey)) : undefined;
-    const active = editorState.get().layer;
-    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? 0xc8d9bf : null);
+    this.reliefGroundShown = !!ground;
+    this.applyReliefGroundAppearance();
     const key = relief ? `${mapId}|${tileSize}|${map?.tilesetId}|${reliefSignature(relief)}|${ground?.signature ?? "none"}` : "";
     if (!forceFull && key === this.reliefRenderKey) return;
     strips.sync(map && relief && !reliefIsFlat(relief) ? relief : undefined, tileSize, forceFull, ground);
@@ -3039,7 +3292,8 @@ export class EditScene extends PhaserRuntime.Scene {
     const map = store.getCurrent().maps[mapId];
     if (!map) return;
     const state = editorState.get();
-    applyEditTileLayerPresentation(this.tileIndex, state.layer);
+    applyEditTileLayerPresentation(this.tileIndex, state.layer, isObjectEditMode(state));
+    this.applyReliefGroundAppearance();
     refreshEditSceneOverlay({
       scene: this,
       tileLayer,
@@ -3085,6 +3339,7 @@ export class EditScene extends PhaserRuntime.Scene {
     return [
       state.tool,
       state.layer,
+      state.upperEditUnit,
       state.selectedEventId ?? "none",
       state.selectedEventPageId ?? "none",
       state.showGrid ? "grid" : "nogrid",
@@ -3676,6 +3931,7 @@ export class EditScene extends PhaserRuntime.Scene {
 
   private layoutDomOverlays(): void {
     if (typeof document === "undefined") return;
+    this.layoutStructureObjectBar();
     const selection = editorState.get().selection;
     const mapId = this.mapId();
     // 입력창 포커스는 우클릭 제스처가 요청한 이번 한 번만 — 다른 경로의 redraw 가 채팅 입력 등을 뺏지 않게.

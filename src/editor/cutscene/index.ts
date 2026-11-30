@@ -225,6 +225,7 @@ export type CutsceneFlashBeat = {
   readonly kind: "flash";
   readonly color?: string;
   readonly durationMs?: number;
+  readonly wait?: boolean;
 };
 
 /** 맵 칸 바꾸기 — 지나가는 대형 유닛이 부순 담장·깃발·지붕처럼 «세계가 반응»하는 연출(지형 변경 명령). 세션 동안 남는다. */
@@ -249,6 +250,7 @@ export type CutsceneShakeBeat = {
   readonly durationMs?: number;
   /** 흔들 축 — horizontal(부딪힘)·vertical(지진·쿵)·both(기본). */
   readonly axis?: ShakeDirection;
+  readonly wait?: boolean;
 };
 
 /**
@@ -736,9 +738,16 @@ function compileBeat(
     case "animation":
       return [{ kind: "showAnimation", target: !beat.target || beat.target === "player" ? "player" : { eventId: beat.target }, animationId: beat.animationId, wait: options.forceNonBlocking ? false : beat.wait ?? true } as Command];
     case "flash":
-      return [m2Command("Flash Screen", { color: beat.color ?? "white", durationMs: durationMs(beat.durationMs, 300) })];
+      return [m2Command("Flash Screen", {
+        color: beat.color ?? "white",
+        durationMs: durationMs(beat.durationMs, 300),
+        ...(options.forceNonBlocking || beat.wait === false ? { wait: false } : {}),
+      })];
     case "shake":
-      return [m2Command("Shake Screen", shakeFields(beat))];
+      return [m2Command("Shake Screen", {
+        ...shakeFields(beat),
+        ...(options.forceNonBlocking || beat.wait === false ? { wait: false } : {}),
+      })];
     case "changeTile": {
       const w = Math.max(1, Math.min(16, Math.trunc(beat.w ?? 1))), h = Math.max(1, Math.min(16, Math.trunc(beat.h ?? 1)));
       const cells: Command[] = [];
@@ -1129,6 +1138,8 @@ function parallelWaitMs(beat: CutsceneBeat): number {
   if (beat.kind === "picture" && (beat.wait === true || beat.waitForPicture === true)) return durationMs(beat.durationMs, 0);
   if (beat.kind === "camera" && beat.wait === true) return durationMs(beat.durationMs, 300);
   if (beat.kind === "fade" && beat.wait === true) return durationMs(beat.durationMs, 300);
+  if (beat.kind === "flash" && beat.wait !== false) return durationMs(beat.durationMs, 300);
+  if (beat.kind === "shake" && beat.wait !== false) return durationMs(beat.durationMs, 400);
   if (beat.kind === "tint" && beat.wait === true) return durationMs(beat.durationMs, 0);
   if (beat.kind === "distort" && beat.wait === true) return durationMs(beat.durationMs, 0);
   if (beat.kind === "letterbox" && beat.wait === true) return durationMs(beat.durationMs, 400);

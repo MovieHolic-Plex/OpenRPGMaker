@@ -15,8 +15,6 @@ import { CONFIGURE_OBJECT_BEHAVIOR, PURSUIT_SCHEMA, parsePursuit } from "./horro
 //              / duplicate_event / remove_event / move_event.
 
 import { findShadowedPages, shadowedPageWarnings } from "@/project/eventPageShadow";
-import { genreLockCharsetCatalogFilter, genreLockLimitsCharsets } from "@/project/genreLockCharsets";
-import { npcGraphicCatalogIsFiltered, withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
 import { EVENT_ANIMATION_TYPES } from "@/project/types";
 import { projectSetterShadowedPages } from "@/project/eventPageSetterShadow";
 import { nestedCommandLists } from "@/project/authoredCommandIndex";
@@ -74,7 +72,6 @@ import {
   resolveGraphicQuery,
   usedCharsetGraphicKeysOnMap,
   usedCharsetGraphicKeysOnMapCount,
-  usedCharsetGraphicKeysOnProject,
   type GraphicSpec,
 } from "./eventCompile";
 import { normalizeLowLevelCommandArray, validateLowLevelCommandArray } from "./commandArgs";
@@ -1729,29 +1726,16 @@ const placeNpc: ToolDefinition = {
     const specQuery = "query" in graphicSpec ? graphicSpec.query : undefined;
     const recurring = specQuery !== undefined && !('selectionId' in graphicSpec) ? recurringCharacterLook(draft, map.id, name) : undefined;
     if (recurring) normalizationWarnings.push(`같은 인물 '${name}' 이 ${recurring.mapId} 에 이미 있어 그 외형을 그대로 썼습니다(graphic.query "${specQuery}" 대신). 다른 모습이 의도라면 graphic 을 sprite 로 명시하세요.`);
-    // 허용 칩이 적은 장르 잠금 아래에서는 다른 맵에 선 다른 인물의 칩도 피한다(같은 사람은 recurring 이 같은 모습을 준다).
-    const avoidKeys = genreLockLimitsCharsets(draft) ? usedCharsetGraphicKeysOnProject(draft, name) : usedCharsetGraphicKeysOnMap(map);
-    // toolRunner(조수 경로) 밖에서 직접 place_npc 를 불러도 project.system.peopleChipLock / genreLock 이 걸려 있으면 허용 화풍 안에서 고른다.
-    const directStyleFilter = npcGraphicCatalogIsFiltered() ? undefined : genreLockCharsetCatalogFilter(draft);
-    const resolveDirectGraphic = () => resolveGraphic(graphicSpec, {
+    const avoidKeys = usedCharsetGraphicKeysOnMap(map);
+    const graphic = recurring?.graphic ?? resolveGraphic(graphicSpec, {
       avoidKeys,
       seed: `${map.id}:${name}:${x},${y}`,
       overrides: draft.charsetLabels,
     });
-    const graphic = recurring?.graphic ?? (directStyleFilter
-      ? withNpcGraphicCatalogFilter(directStyleFilter, resolveDirectGraphic)
-      : resolveDirectGraphic());
-    // 같은 칩이 한 맵에 3번째로 나오면 알린다(poke-adv-lock-1 #8: 허용 칩이 적은 잠금 아래에서 NPC 가 한 칩으로 몰렸다). 막지 않고, 다른 인물 칩을 고르게 한다.
+    // 같은 칩이 한 맵에 3번째로 나오면 알린다(poke-adv-lock-1 #8). 막지 않고, 다른 인물 칩을 고르게 한다.
     if (!graphic.transparent && graphic.sprite?.id) {
       const sameChip = usedCharsetGraphicKeysOnMapCount(map, graphic);
       if (sameChip >= 2) normalizationWarnings.push(`같은 걷기 칩(${graphic.sprite.id}#${decodeCharsetFrameIndex(typeof graphic.pattern === "number" ? graphic.pattern : 0).characterIndex})이 이 맵에 이미 ${sameChip}명 있어 ${sameChip + 1}번째가 됩니다 — 한 화면에 같은 얼굴이 셋 이상이면 어색합니다. list_npc_graphics 로 다른 인물 칩을 골라 graphic 으로 주세요(query 를 생략하거나 "villager" 로 두면 쓰이지 않은 칩이 먼저 골라집니다).`);
-    }
-    // 허용 칩이 적은 잠금(현대 연애): 다른 인물이 이미 쓴 칩을 직접 골랐으면(맵이 달라도) 알린다 — 칸이 모자라 어쩔 수 없을 때까지는 다른 칸을 쓰게 한다(2026-10-16 연애 첫 실측: 서로 다른 인물 셋이 같은 칩).
-    if (!graphic.transparent && graphic.sprite?.id && !recurring && genreLockLimitsCharsets(draft)) {
-      const key = `${graphic.sprite.id}#${decodeCharsetFrameIndex(typeof graphic.pattern === "number" ? graphic.pattern : 0).characterIndex}`;
-      if (usedCharsetGraphicKeysOnProject(draft, name).has(key)) {
-        normalizationWarnings.push(`이 칩(${key})은 이미 다른 인물이 쓰고 있어 '${name}' 이(가) 그 사람과 같은 얼굴이 됩니다 — list_npc_graphics 로 아직 안 쓴 허용 칩을 골라 graphic 으로 주세요(같은 사람이 다른 맵에 다시 나올 때만 같은 칩을 씁니다).`);
-      }
     }
     // 근접 유사 NPC: 상점 역할이면 id가 달라도 기존 이벤트로 합친다(상점 주인+상인 thrash).
     // 일반 NPC는 id 생략일 때만 병합 — 명시 id 2개는 의도적 복수 배치.
@@ -2652,6 +2636,7 @@ function transferEndpoint(
   maxRadius = 3,
   notes?: string[],
   fixed = false,
+  allowSelfLanding = false,
 ): { gate: Point; landing: Point } | null {
   const occupied = new Set(map.events.map((event) => `${event.x},${event.y}`));
   // 벽에서 1칸 안쪽·벽 칸 위 요청은 벽과 맞닿은 통행 칸으로 먼저 당긴다.
@@ -2703,7 +2688,7 @@ function transferEndpoint(
       }
     }
     for (const gate of [...flushGates, ...innerGates]) {
-      const landing = landingFree(gate);
+      const landing = landingFree(gate) ?? (allowSelfLanding ? gate : null);
       if (!landing) continue;
       choices.push({
         gate,
@@ -2772,7 +2757,9 @@ export function resolveTransferEndpoint(
       + `문이 (${door.x},${door.y}) 이면 {x:${door.x},y:${door.y + 1},doorAt:{x:${door.x},y:${door.y}}}, 문앞이 (${requested.x},${requested.y}) 이면 {x:${requested.x},y:${requested.y},doorAt:{x:${requested.x},y:${requested.y - 1}}}. 문 그림이 없으면 doorAt 을 빼세요.`, { code: 'transfer-door-mismatch', mapId: map.id });
   }
   const localNotes: string[] = [];
-  const endpoint = transferEndpoint(project, map, requested.x, requested.y, fixed ? 0 : 3, localNotes, fixed);
+  const onDoorSelf = Boolean(requested.triggerOnDoor && requested.doorAt
+    && !map.events.some((event) => event.x === requested.doorAt!.x && event.y === requested.doorAt!.y));
+  const endpoint = transferEndpoint(project, map, requested.x, requested.y, fixed ? 0 : 3, localNotes, fixed, onDoorSelf);
   const reach = walkableFromAnchors(project, map);
   // 앵커도 후보 시작점(원자리)도 없으면 후보를 지어내지 않는다 — 실패 원인 안내(A:/B:)를 유지.
   // 맵 밖 좌표(근처 반경에서도 자리를 못 찾은 경우)는 다른 칸으로 지어 옮기지 않는다 — 맵 크기 안내(A:/B:)로 실패시킨다.
@@ -2786,7 +2773,7 @@ export function resolveTransferEndpoint(
   // (2026-11-11 마을 문 앞 칸 탐침: 50번 가운데 5번, 문 28개 가운데 5개).
   const door = requested.triggerOnDoor ? requested.doorAt : undefined;
   const rejectReason = (candidate: { gate: Point; landing: Point }): string | null => {
-    if (reach && (!reached(candidate.gate) || !reached(candidate.landing))) return "reach";
+    if (reach && (!reached(candidate.gate) || (!door && !reached(candidate.landing)))) return "reach";
     if (door) {
       const front = candidate.gate.y * map.width + candidate.gate.x;
       // 막힌 문 그림 칸의 트리거는 부딪혀 열린다 — 걷는 칸을 하나도 차지하지 않으니 문앞이 방 바닥에 붙어 있기만 하면 된다.
@@ -3253,12 +3240,29 @@ const createTransferPair: ToolDefinition = {
     // 문 칸(doorAt)을 단 끝: doorAt 이 x,y 와 같은 칸이면 문앞만 준 것으로 읽고, 문앞이 막혀 그 자리에 못 잇으면 doorAt 없이
     // 가장 가까운 닿는 칸으로 옮겨 잇고 알린다 — 거절하면 모델이 같은 문앞으로 되풀이하다 이음이 막혔다.
     const relocated: string[] = [];
-    const resolveEnd = (map: GameMap, end: typeof a, label: "A" | "B") => {
+    const resolveEnd = (projectView: Project, map: GameMap, end: typeof a, label: "A" | "B") => {
       if (end.doorAt && end.doorAt.x === end.x && end.doorAt.y === end.y) delete end.doorAt;
+      // AI가 막힌 문 그림 칸 자체를 doorAt 없이 x,y 로 넘긴 경우: 바로 남쪽 문앞 칸 + doorAt 으로 먼저 풀어, 1칸 길목에서 옆 맨바닥으로 튕기지 않게 한다.
+      if (!end.doorAt && onDoor && inMapBounds(map, end.x, end.y) && !isPassable(projectView, map, end.x, end.y)
+        && isEntranceArt(roTilesets, map, end.x, end.y) && inMapBounds(map, end.x, end.y + 1)
+        && isPassable(projectView, map, end.x, end.y + 1)
+        && !map.events.some((ev) => (ev.x === end.x && ev.y === end.y) || (ev.x === end.x && ev.y === end.y + 1))) {
+        const doorCell = { x: end.x, y: end.y };
+        try {
+          const direct = resolveTransferEndpoint(projectView, map, { x: end.x, y: end.y + 1, doorAt: doorCell, triggerOnDoor: onDoor }, label, reachNotes);
+          if (direct) {
+            end.doorAt = doorCell;
+            end.y = end.y + 1;
+            return direct;
+          }
+        } catch (error) {
+          if (!(error instanceof ToolError)) throw error;
+        }
+      }
       const door = end.doorAt ?? doorAbove(map, end);
-      const loose = () => resolveTransferEndpoint(draft, map, { x: end.x, y: end.y }, label, reachNotes);
+      const loose = () => resolveTransferEndpoint(projectView, map, { x: end.x, y: end.y }, label, reachNotes);
       if (!door) return loose();
-      try { return resolveTransferEndpoint(draft, map, { x: end.x, y: end.y, doorAt: door, triggerOnDoor: onDoor }, label, reachNotes); }
+      try { return resolveTransferEndpoint(projectView, map, { x: end.x, y: end.y, doorAt: door, triggerOnDoor: onDoor }, label, reachNotes); }
       catch (error) {
         if (!(error instanceof ToolError)) throw error;
         const moved = loose();
@@ -3270,17 +3274,6 @@ const createTransferPair: ToolDefinition = {
         return moved;
       }
     };
-    const endpointA = resolveEnd(mapA, a, "A");
-    const endpointB = resolveEnd(mapB, b, "B");
-    if (!endpointA || !endpointB) {
-      // 어느 쪽 출입구가 왜 실패했는지 짚는다 — 종전에는 두 쪽을 뭉뚱그려 같은 안내만 냈다.
-      const failures = [
-        endpointA ? null : `A: ${transferEndpointFailure(draft, mapA, a.x, a.y)}`,
-        endpointB ? null : `B: ${transferEndpointFailure(draft, mapB, b.x, b.y)}`,
-      ].filter((entry): entry is string => entry !== null);
-      throw new ToolError(`출입구 자리를 찾지 못했습니다. ${failures.join(" / ")}`, { code: "transfer-no-landing" });
-    }
-    assertDoorExitWidths(draft, mapA, endpointA.gate, mapB, endpointB.gate, a.doorAt, b.doorAt);
     // 문 그림 칸이 트리거 칸이다(장면 다듬기 교훈: 문앞 보도에서 발동하면 «문에 닿기 전에 들어간다»).
     // 문앞 칸(원래 출입구 자리)은 반대쪽에서 오는 착지가 된다 — 문을 등지고 선다.
     // 3×3 지하철 계단처럼 큰 입구 그림의 가운데를 주면 착지점(가장 가까운 통행 칸)이 그림에서 두 칸 떨어져 문 칸 판정이 빠졌다 —
@@ -3317,8 +3310,33 @@ const createTransferPair: ToolDefinition = {
       if (map.events.some((event) => event.x === door.x && event.y === door.y)) return { ...endpoint, bump: false };
       return { gate: door, landing: endpoint.gate, bump: !isPassable(draft, map, door.x, door.y) };
     };
-    const { gate: gateA, landing: landingA, bump: bumpA } = onDoorCell(mapA, a, endpointA);
-    const { gate: gateB, landing: landingB, bump: bumpB } = onDoorCell(mapB, b, endpointB);
+    const endpointA = resolveEnd(draft, mapA, a, "A");
+    const boundA = endpointA ? onDoorCell(mapA, a, endpointA) : null;
+    // 같은 맵 안 양방향 출입구: A의 최종 gate/landing 칸만 임시 점유 처리해 B가 같은 칸이나 A 착지점에 겹치지 않게 한다(버려질 예비 착지 칸은 막지 않음).
+    const sameMapView = (): { project: Project; map: GameMap } => {
+      if (a.mapId !== b.mapId || !boundA) return { project: draft, map: mapB };
+      const pts = boundA.gate.x === boundA.landing.x && boundA.gate.y === boundA.landing.y
+        ? [boundA.gate]
+        : [boundA.gate, boundA.landing];
+      const reserve = pts.map((pt, idx) => ({
+        id: `__tmp_gate_a_${idx}`, x: pt.x, y: pt.y, trigger: { kind: "action" as const }, commands: [], pages: [],
+      } as unknown as GameEvent));
+      const reservedMap: GameMap = { ...mapB, events: [...mapB.events, ...reserve] };
+      return { project: { ...draft, maps: { ...draft.maps, [mapB.id]: reservedMap } }, map: reservedMap };
+    };
+    const bView = sameMapView();
+    const endpointB = resolveEnd(bView.project, bView.map, b, "B");
+    if (!endpointA || !boundA || !endpointB) {
+      // 어느 쪽 출입구가 왜 실패했는지 짚는다 — 종전에는 두 쪽을 뭉뚱그려 같은 안내만 냈다.
+      const failures = [
+        endpointA ? null : `A: ${transferEndpointFailure(draft, mapA, a.x, a.y)}`,
+        endpointB ? null : `B: ${transferEndpointFailure(draft, mapB, b.x, b.y)}`,
+      ].filter((entry): entry is string => entry !== null);
+      throw new ToolError(`출입구 자리를 찾지 못했습니다. ${failures.join(" / ")}`, { code: "transfer-no-landing" });
+    }
+    assertDoorExitWidths(draft, mapA, endpointA.gate, mapB, endpointB.gate, a.doorAt, b.doorAt);
+    const { gate: gateA, landing: landingA, bump: bumpA } = boundA;
+    const { gate: gateB, landing: landingB, bump: bumpB } = onDoorCell(bView.map, b, endpointB);
     const awayFrom = (gate: Point, landing: Point): Dir => {
       const dx = landing.x - gate.x, dy = landing.y - gate.y;
       if (Math.abs(dy) >= Math.abs(dx) && dy !== 0) return dy > 0 ? "down" : "up";
@@ -3360,10 +3378,10 @@ const createTransferPair: ToolDefinition = {
     upsertEventIntoMap(mapB, gate(idB, gateB.x, gateB.y, transferTo(a.mapId, landingA.x, landingA.y, awayFrom(gateA, landingA)), bumpB, kitDoorOpenCommands(draft, mapB, gateB)));
     // 문 종류(자동문·미닫이·셔터·두 짝 문)를 그림에서 추론해 적고, 넓은 문이면 발판을 문 폭만큼 넓힌다(mapDoorTools) — 외짝 여닫이·키트 문은 그대로.
     const doorNotes: string[] = [];
-    for (const [map, at] of (a.mapId === b.mapId ? [[mapA, gateA], [mapA, gateB]] : [[mapA, gateA], [mapB, gateB]]) as [GameMap, Point][]) {
-      const recorded = recordDoorForGate(draft, map, at);
-      if (recorded.door) doorNotes.push(`${map.name} 문 종류 ${doorLine(recorded.door)}${recorded.widened.length ? ` · 발판 ${recorded.widened.length}칸 더` : ""}`);
-    }
+    const recA = recordDoorForGate(draft, mapA, gateA);
+    if (recA.door) doorNotes.push(`${mapA.name} 문 종류 ${doorLine(recA.door)}${recA.widened.length ? ` · 발판 ${recA.widened.length}칸 더` : ""}`);
+    const recB = recordDoorForGate(draft, mapB, gateB);
+    if (recB.door) doorNotes.push(`${mapB.name} 문 종류 ${doorLine(recB.door)}${recB.widened.length ? ` · 발판 ${recB.widened.length}칸 더` : ""}`);
     // 배치가 끝난 뒤 두 맵의 모든 transfer 문이 방 바닥으로 열리는지 최종 점검(같은 맵 쌍·후보가
     // 없어 원자리를 쓴 경우 포함). 실패하면 toolRunner가 초안을 버려 두 맵 모두 보존한다.
     const sealedAfter: string[] = [];
@@ -3377,23 +3395,40 @@ const createTransferPair: ToolDefinition = {
     const stairMaps = a.mapId === b.mapId ? [mapA] : [mapA, mapB];
     const hasStairs = stairMaps.some((m) => findPlacedStairs(roTilesets, m).some((s) => s.contract.leads !== "same"));
     const stairNotes = hasStairs ? fitStairTransfers(roTilesets, a.mapId === b.mapId ? [a.mapId] : [a.mapId, b.mapId]) : [];
-    const stairPair = hasStairs ? stairPairMismatch(roTilesets, { mapId: a.mapId, ...gateA }, { mapId: b.mapId, ...gateB }) : undefined;
-    const adjustedA = gateA.x !== a.x || gateA.y !== a.y;
-    const adjustedB = gateB.x !== b.x || gateB.y !== b.y;
+    const finalEvA = mapA.events.find((e) => e.id === idA);
+    const finalEvB = mapB.events.find((e) => e.id === idB);
+    const finalGateA = finalEvA ? { x: finalEvA.x, y: finalEvA.y } : gateA;
+    const finalGateB = finalEvB ? { x: finalEvB.x, y: finalEvB.y } : gateB;
+    const finalTransferA = finalEvA?.pages?.[0]?.commands.find((c): c is Extract<Command, { kind: "transfer" }> => c.kind === "transfer");
+    const finalTransferB = finalEvB?.pages?.[0]?.commands.find((c): c is Extract<Command, { kind: "transfer" }> => c.kind === "transfer");
+    const finalLandingB = finalTransferA ? { x: finalTransferA.x, y: finalTransferA.y } : landingB;
+    const finalLandingA = finalTransferB ? { x: finalTransferB.x, y: finalTransferB.y } : landingA;
+    const stairPair = hasStairs ? stairPairMismatch(roTilesets, { mapId: a.mapId, ...finalGateA }, { mapId: b.mapId, ...finalGateB }) : undefined;
+    const adjustedA = finalGateA.x !== a.x || finalGateA.y !== a.y;
+    const adjustedB = finalGateB.x !== b.x || finalGateB.y !== b.y;
     const warnings = [
-      ...(adjustedA ? [`출입구 A 위치 자동 조정: (${a.x},${a.y}) → (${gateA.x},${gateA.y})`] : []),
-      ...(adjustedB ? [`출입구 B 위치 자동 조정: (${b.x},${b.y}) → (${gateB.x},${gateB.y})`] : []),
+      ...(adjustedA ? [`출입구 A 위치 자동 조정: (${a.x},${a.y}) → (${finalGateA.x},${finalGateA.y})`] : []),
+      ...(adjustedB ? [`출입구 B 위치 자동 조정: (${b.x},${b.y}) → (${finalGateB.x},${finalGateB.y})`] : []),
       ...reachNotes,
       ...relocated,
       ...stairNotes,
       ...(stairPair ? [stairPair] : []),
-      ...(sealedAfter.length > 0
-        ? [`봉쇄 위험 — ${sealedAfter.join(" / ")} — 그 문은 밟아도 아무 데도 못 간다(벽·가구·이웃 문이 접근을 막음). move_event 로 문 자리를 옮기거나 빈 자리로 좌표를 바꿔 다시 create_transfer_pair 하세요.`]
-        : []),
     ];
     return {
-      summary: `출입구 쌍 생성: ${mapA.name}(${gateA.x},${gateA.y}) ↔ ${mapB.name}(${gateB.x},${gateB.y})${doorNotes.length ? ` · ${doorNotes.join(" · ")}(틀리면 set_map_door)` : ""}`,
-      data: { eventIdA: idA, eventIdB: idB, gateA, gateB, landingA, landingB, adjustedA, adjustedB, ...(bumpA || bumpB ? { bumpDoor: { a: bumpA, b: bumpB } } : {}) },
+      summary: `출입구 쌍 생성: ${mapA.name}(${finalGateA.x},${finalGateA.y}) ↔ ${mapB.name}(${finalGateB.x},${finalGateB.y})${doorNotes.length ? ` · ${doorNotes.join(" · ")}(틀리면 set_map_door)` : ""}`,
+      data: {
+        eventIdA: idA,
+        eventIdB: idB,
+        ...(recA.widened.length ? { widenedEventIdsA: recA.widened } : {}),
+        ...(recB.widened.length ? { widenedEventIdsB: recB.widened } : {}),
+        gateA: finalGateA,
+        gateB: finalGateB,
+        landingA: finalLandingA,
+        landingB: finalLandingB,
+        adjustedA,
+        adjustedB,
+        ...(bumpA || bumpB ? { bumpDoor: { a: bumpA, b: bumpB } } : {}),
+      },
       ...(warnings.length > 0 ? { warnings } : {}),
     };
   },

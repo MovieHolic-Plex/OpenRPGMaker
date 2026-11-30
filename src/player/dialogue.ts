@@ -1192,15 +1192,21 @@ export function createDialogueUI(
         // offsetHeight 가 나오고, 줄 수를 세기 **전**이라야 그 줄 수가 실제 본문 칸을 본다.
         if (nameplate && !balloon) reserveSpeakerInset(box, nameplate);
         const measure = createDialogueTextMeasure(bodyEl);
+        const measuredWidth = measuredBodyContentWidth(bodyEl);
+        const docked = Boolean(host.closest("[data-dialogue-dock]")) && position !== "center";
         const baseWidth = balloon
           ? DIALOGUE_BALLOON_TEXT_WIDTH
           : overlay.dataset.monsterStyle === "emerald" && bodyEl.clientWidth > 0
             ? bodyEl.clientWidth
+            // 세로 폰 대사 독(data-dialogue-dock)은 무대 폭보다 넓은 화면 폭(--dock-width)으로 대사창을 펼치므로
+            // 무대 논리 폭(logicalHostWidth)으로 덮어 줄이면 대사가 절반 폭에서 조기 줄바꿈된다. 실측 폭을 바로 쓴다.
+            : docked && measuredWidth !== undefined
+              ? measuredWidth
             // 상수로 계산한 폭은 상자의 실제 안쪽 폭보다 몇 px 넓을 수 있다(jrpg-real-1 J07: 282 대 280).
             // 실제 레이아웃이 있으면 둘 중 좁은 쪽을 쓴다 — 넓게 재면 40자 줄이 DOM 에서 한 번 더 접혀 4번째 줄이 잘린다.
             : Math.min(
               dialogueBodyWidth({ ...request, face }, position, logicalHostWidth(host), Boolean(veilFaceEl), uiScale),
-              measuredBodyContentWidth(bodyEl) ?? Number.POSITIVE_INFINITY,
+              measuredWidth ?? Number.POSITIVE_INFINITY,
             );
         const maxLines = balloon ? DIALOGUE_BALLOON_MAX_LINES : dialogueMaxLines(bodyEl);
         pages = paginateDialogueSegments(segmentsAll, { maxWidth: baseWidth, measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
@@ -1618,12 +1624,22 @@ export function createDialogueUI(
           setHiddenState(false);
           scheduleReading();
           // 같은 누름의 click 이 게임(맵 터치 이동)에 닿지 않게 한 번 삼킨다.
+          // 다음 누름이 시작되면 잔여 삼키기를 즉시 해제해 방금 뜬 선택지 클릭이 먹히지 않게 한다.
+          let armed = true;
+          const disarm = (): void => {
+            if (!armed) return;
+            armed = false;
+            host.removeEventListener("click", swallowClick, true);
+            host.removeEventListener("pointerdown", disarm, true);
+            window.clearTimeout(timerId);
+          };
           const swallowClick = (clickEvent: Event): void => {
             swallow(clickEvent);
-            host.removeEventListener("click", swallowClick, true);
+            disarm();
           };
           host.addEventListener("click", swallowClick, true);
-          window.setTimeout(() => host.removeEventListener("click", swallowClick, true), 500);
+          host.addEventListener("pointerdown", disarm, true);
+          const timerId = window.setTimeout(disarm, 500);
         };
         const onHiddenKey = (event: KeyboardEvent): void => {
           if (event.key === "Control" || event.key === "Shift" || event.key === "Alt" || event.key === "Meta") return;
@@ -1884,6 +1900,8 @@ export function createDialogueUI(
       // 열린 직후, 이 선택지가 keydown 을 하나도 받지 않은 채 들어온 키보드발 클릭(detail 0)만 버린다.
       const openedAt = performance.now();
       let sawKeyDown = false;
+      let sawPointerDown = false;
+      choicesEl.addEventListener("pointerdown", () => { sawPointerDown = true; });
       const cleanup = (): void => {
         settled = true;
         document.removeEventListener("keydown", onKey);
@@ -2015,7 +2033,7 @@ export function createDialogueUI(
         btn.addEventListener("mouseenter", () => setSelected(idx));
         btn.addEventListener("focus", () => setSelected(idx));
         btn.addEventListener("click", (event) => {
-          if (event.isTrusted && event.detail === 0 && !sawKeyDown && performance.now() - openedAt < 400) return;
+          if (event.isTrusted && event.detail === 0 && !sawKeyDown && !sawPointerDown && performance.now() - openedAt < 400) return;
           pick(idx);
         });
         buttons.push(btn);

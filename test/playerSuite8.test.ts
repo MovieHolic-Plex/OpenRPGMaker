@@ -224,6 +224,25 @@ describe("playerSuite8", () => {
         expect(resolveMapBgm(p, "inn")).toEqual({ kind: "play", resourceId: "bgm-field" });
       });
 
+      it("곡을 안 정한 월드맵은 월드맵 기본곡이고 마을은 프로젝트 기본곡이다", () => {
+        const p = project([map("world"), map("town")], "bgm-default");
+        (p.maps.world as { mapRole?: string }).mapRole = "world";
+        expect(resolveMapBgm(p, "world")).toMatchObject({ kind: "play", resourceId: "oprn-bgm-world-field" });
+        expect(resolveMapBgm(p, "town")).toEqual({ kind: "play", resourceId: "bgm-default" });
+      });
+
+      it("월드맵이 none 이면 무음이고 parent 면 조상 곡을 따른다", () => {
+        const silent = project([map("world", { mode: "none" })]);
+        (silent.maps.world as { mapRole?: string }).mapRole = "world";
+        expect(resolveMapBgm(silent, "world")).toEqual({ kind: "silence" });
+        const inherited = project([
+          map("region", { mode: "custom", resourceId: "bgm-field" }),
+          map("inn", { mode: "parent" }),
+        ]);
+        (inherited.maps.inn as { mapRole?: string }).mapRole = "world";
+        expect(resolveMapBgm(inherited, "inn")).toEqual({ kind: "play", resourceId: "bgm-field" });
+      });
+
       it("조상 중 아무도 정하지 않으면 프로젝트 기본으로 떨어진다", () => {
         const p = project([map("inn", { mode: "parent" })], "bgm-default");
         expect(resolveMapBgm(p, "inn")).toEqual({ kind: "play", resourceId: "bgm-default" });

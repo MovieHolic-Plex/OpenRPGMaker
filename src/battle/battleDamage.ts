@@ -118,6 +118,8 @@ export interface SkillLikeEffect {
   // 무시된다 — Gen1 은 분산이 217~255/255 이고 크리티컬은 레벨 2배다.
   readonly gen1AttackerLevel?: number;
   readonly rng?: Rng;
+  /** Optional plugin damage modifier (`onModifyDamage`, openwiki/plugins.md). */
+  readonly modifyDamage?: (amount: number, critical: boolean) => number;
 }
 
 export type SkillApplyResult = { hit: boolean; amount: number; critical: boolean };
@@ -153,7 +155,11 @@ export function applySkillLike(user: MutableBattler, target: MutableBattler, spe
     else target.hp = Math.min(target.maxHp, target.hp + Math.abs(magnitude.amount));
     return { hit: true, amount: magnitude.amount, critical: false };
   }
-  const amount = formationDamage(magnitude.amount, user.row, target.row, spec.statistic, spec.effect);
+  let amount = formationDamage(magnitude.amount, user.row, target.row, spec.statistic, spec.effect);
+  if (spec.modifyDamage && amount > 0) {
+    const modified = spec.modifyDamage(amount, magnitude.critical);
+    if (Number.isFinite(modified)) amount = Math.max(0, Math.round(modified));
+  }
   const dealt = spec.affects === "mp" ? (target.mp = Math.max(0, target.mp - amount), amount) : applyDamage(target, amount);
   return { hit: true, amount: dealt, critical: magnitude.critical };
 }

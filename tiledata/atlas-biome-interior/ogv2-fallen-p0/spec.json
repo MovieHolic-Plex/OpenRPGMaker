@@ -1,0 +1,814 @@
+{
+  "packId": "ogv2-fallen-p0",
+  "title": "Fallen Star P0 Medieval Interior Furniture Remake (object-gen-v2 Carbon Medium)",
+  "summary": "36 high-frequency medieval fantasy RPG interior furniture & container remakes for atlas_biome_interior (Fallen Star P0).",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "fantasy",
+    "medieval",
+    "interior",
+    "fallen-star",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "items": [
+    {
+      "id": "fs-p0-barrel",
+      "replaces": "hand-interior:barrel",
+      "name": "통",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "창고",
+        "손질터(생선·고기)",
+        "찬 창고",
+        "대장간 작업장"
+      ]
+    },
+    {
+      "id": "fs-p0-quench-barrel",
+      "replaces": "hand-interior:quench barrel",
+      "name": "담금질 통",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "대장간",
+        "무기점",
+        "대장간 작업장"
+      ]
+    },
+    {
+      "id": "fs-p0-crate",
+      "replaces": "hand-interior:crate",
+      "name": "궤짝",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "창고",
+        "대장간 작업장",
+        "술 창고·양조실",
+        "감방"
+      ]
+    },
+    {
+      "id": "fs-p0-chest",
+      "replaces": "hand-interior:chest",
+      "name": "상자",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "침실",
+        "종탑",
+        "제의실",
+        "서고"
+      ]
+    },
+    {
+      "id": "fs-p0-cupboard",
+      "replaces": "hand-interior:cupboard",
+      "name": "서랍장",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "집",
+        "침실",
+        "거실"
+      ]
+    },
+    {
+      "id": "fs-p0-apothecary-drawers",
+      "replaces": "hand-interior:apothecary drawers",
+      "name": "약재 서랍장",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "약국",
+        "조제실",
+        "조제실·연금술 방",
+        "약국 가게"
+      ]
+    },
+    {
+      "id": "fs-p0-stool",
+      "replaces": "hand-interior:stool",
+      "name": "스툴",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "선술집 홀·바",
+        "거실·응접실",
+        "근위대 방·간수실",
+        "분장실"
+      ]
+    },
+    {
+      "id": "fs-p0-chair-n",
+      "replaces": "hand-interior:chair N",
+      "name": "의자 N",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "침실",
+        "서재",
+        "선술집 홀·바",
+        "식당"
+      ]
+    },
+    {
+      "id": "fs-p0-chair-s",
+      "replaces": "hand-interior:chair S",
+      "name": "의자 S",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "선술집 홀·바",
+        "식당",
+        "도박장"
+      ]
+    },
+    {
+      "id": "fs-p0-chair-w",
+      "replaces": "hand-interior:chair W",
+      "name": "의자 W",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "약국 가게",
+        "부엌",
+        "서고",
+        "선술집 홀·바"
+      ]
+    },
+    {
+      "id": "fs-p0-chair-e",
+      "replaces": "hand-interior:chair E",
+      "name": "의자 E",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "약국 가게",
+        "서고",
+        "선술집 홀·바",
+        "식당"
+      ]
+    },
+    {
+      "id": "fs-p0-armchair",
+      "replaces": "hand-interior:armchair",
+      "name": "안락의자",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "서고",
+        "선술집 홀·바",
+        "거실·응접실",
+        "복도"
+      ]
+    },
+    {
+      "id": "fs-p0-bench-2",
+      "replaces": "hand-interior:bench 2",
+      "name": "벤치 2칸",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "예배당 본당",
+        "탈의실",
+        "선술집 홀·바",
+        "복도"
+      ]
+    },
+    {
+      "id": "fs-p0-bench-3",
+      "replaces": "hand-interior:bench 3",
+      "name": "벤치 3칸",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "예배당 본당",
+        "탈의실",
+        "선술집 홀·바",
+        "복도"
+      ]
+    },
+    {
+      "id": "fs-p0-sofa",
+      "replaces": "hand-interior:sofa",
+      "name": "소파",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "거실·응접실"
+      ]
+    },
+    {
+      "id": "fs-p0-child-bed",
+      "replaces": "hand-interior:child bed",
+      "name": "아이 침대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "아이 방"
+      ]
+    },
+    {
+      "id": "fs-p0-bed-blue",
+      "replaces": "hand-interior:bed blue",
+      "name": "침대 파랑",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "침실",
+        "여관 객실"
+      ]
+    },
+    {
+      "id": "fs-p0-bed-green",
+      "replaces": "hand-interior:bed green",
+      "name": "침대 초록",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "침실",
+        "여관 객실"
+      ]
+    },
+    {
+      "id": "fs-p0-bed-red",
+      "replaces": "hand-interior:bed red",
+      "name": "침대 빨강",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "침실",
+        "여관 객실",
+        "근위대 방·간수실"
+      ]
+    },
+    {
+      "id": "fs-p0-bunk-bed",
+      "replaces": "hand-interior:bunk bed",
+      "name": "2층 침대",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "여관",
+        "병영",
+        "배"
+      ]
+    },
+    {
+      "id": "fs-p0-bookshelf-3w",
+      "replaces": "hand-interior:bookshelf 3w",
+      "name": "책장 3w",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "서재",
+        "도서관",
+        "서고"
+      ]
+    },
+    {
+      "id": "fs-p0-wardrobe",
+      "replaces": "hand-interior:wardrobe",
+      "name": "옷장",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "침실",
+        "제의실",
+        "안방·왕의 침소",
+        "분장실"
+      ]
+    },
+    {
+      "id": "fs-p0-dresser",
+      "replaces": "hand-interior:dresser",
+      "name": "서랍장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "침실",
+        "귀족 방"
+      ]
+    },
+    {
+      "id": "fs-p0-clock",
+      "replaces": "hand-interior:clock",
+      "name": "괘종시계",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "거실·응접실"
+      ]
+    },
+    {
+      "id": "fs-p0-lectern",
+      "replaces": "hand-interior:lectern",
+      "name": "성경대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "예배당",
+        "신전",
+        "예배당 본당"
+      ]
+    },
+    {
+      "id": "fs-p0-counter-3x1",
+      "replaces": "hand-interior:counter 3x1",
+      "name": "카운터 3×1",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "빵집 가게",
+        "무기 가게",
+        "옷가게",
+        "도박장"
+      ]
+    },
+    {
+      "id": "fs-p0-counter-4x1",
+      "replaces": "hand-interior:counter 4x1",
+      "name": "카운터 4×1",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "약국 가게",
+        "선술집 홀·바"
+      ]
+    },
+    {
+      "id": "fs-p0-work-2x1",
+      "replaces": "hand-interior:work 2x1",
+      "name": "작업대 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "조제실·연금술 방",
+        "제의실",
+        "부엌",
+        "술 창고·양조실"
+      ]
+    },
+    {
+      "id": "fs-p0-work-3x1",
+      "replaces": "hand-interior:work 3x1",
+      "name": "작업대 3×1",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "빵 굽는 방",
+        "손질터(생선·고기)",
+        "대장간 작업장",
+        "재단 작업실"
+      ]
+    },
+    {
+      "id": "fs-p0-work-3x2",
+      "replaces": "hand-interior:work 3x2",
+      "name": "작업대 3×2",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "부엌",
+        "식료품 방",
+        "정비소",
+        "조제실·연금술 방"
+      ]
+    },
+    {
+      "id": "fs-p0-dining-1x1",
+      "replaces": "hand-interior:dining 1x1",
+      "name": "식탁 1×1",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "침실",
+        "부엌",
+        "서고",
+        "선술집 홀·바"
+      ]
+    },
+    {
+      "id": "fs-p0-dining-2x1",
+      "replaces": "hand-interior:dining 2x1",
+      "name": "식탁 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "서고",
+        "선술집 홀·바",
+        "근위대 방·간수실",
+        "쉼터"
+      ]
+    },
+    {
+      "id": "fs-p0-dining-3x1",
+      "replaces": "hand-interior:dining 3x1",
+      "name": "식탁 3×1",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "침실",
+        "부엌",
+        "서고",
+        "선술집 홀·바"
+      ]
+    },
+    {
+      "id": "fs-p0-desk-2x1",
+      "replaces": "hand-interior:desk 2x1",
+      "name": "책상 2×1",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "침실",
+        "서재",
+        "제어실"
+      ]
+    },
+    {
+      "id": "fs-p0-desk-3x1",
+      "replaces": "hand-interior:desk 3x1",
+      "name": "책상 3×1",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "서재"
+      ]
+    },
+    {
+      "id": "fs-p0-desk-3x2",
+      "replaces": "hand-interior:desk 3x2",
+      "name": "책상 3×2",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "침실",
+        "서재",
+        "제어실"
+      ]
+    }
+  ]
+}

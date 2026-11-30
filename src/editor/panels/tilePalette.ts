@@ -1,4 +1,8 @@
+import "@/styles/shell/object-palette.css";
 import { el } from "@/util/dom";
+import { isObjectEditMode } from "@/editor/objectEditMode";
+import { createLeftPropsPane } from "@/editor/panels/leftPropsPane";
+import { PALETTE_KIND_TOGGLE_TESTID, paletteKindToggle } from "@/editor/panels/paletteKindToggle";
 import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
@@ -130,7 +134,7 @@ interface InPlacePalette {
 function isAuxiliaryPaletteChild(node: Node): boolean {
   if (!(node instanceof HTMLElement)) return false;
   const testid = node.dataset.testid;
-  return testid === "relief-side-panel" || testid === "rule-audit-panel" || testid === "map-history-panel";
+  return testid === PALETTE_KIND_TOGGLE_TESTID || testid === "relief-side-panel" || testid === "rule-audit-panel" || testid === "map-history-panel";
 }
 
 function clearNonAuxiliaryChildren(container: HTMLElement): void {
@@ -141,7 +145,10 @@ function clearNonAuxiliaryChildren(container: HTMLElement): void {
 
 function mountPaletteShell(container: HTMLElement, shell: HTMLElement): void {
   clearNonAuxiliaryChildren(container);
-  const firstAux = Array.from(container.childNodes).find(isAuxiliaryPaletteChild) ?? null;
+  // 「기물 | 타일」 스위치는 늘 맨 위 — 셸은 그 뒤, 나머지 보조 패널 앞에 단다.
+  const kindToggle = paletteKindToggle();
+  if (container.firstChild !== kindToggle) container.prepend(kindToggle);
+  const firstAux = Array.from(container.childNodes).find((node) => node !== kindToggle && isAuxiliaryPaletteChild(node)) ?? null;
   if (firstAux) container.insertBefore(shell, firstAux);
   else container.append(shell);
   ensureReliefSidePanel(container);
@@ -211,7 +218,10 @@ function paletteRenderInputs(): readonly unknown[] | null {
   const map = project.maps[state.currentMapId ?? project.startMapId];
   const tileset = map ? project.tilesets[map.tilesetId] : undefined;
   if (!map || !tileset) return null;
+  // 기물 패널은 고른 기물·맵 내용을 스스로 따라간다 — 칸이 바뀔 이유는 맵·칩셋·모드뿐이다.
+  if (isObjectEditMode(state)) return ["objects", map.id, tileset];
   return [
+    state.upperEditUnit,
     // 맵 헤더는 맵 도크가 있는지에 따라 모양이 다르다(sidebarMapHeader.ts).
     document.querySelector('[data-testid="left-map-root"], [data-testid="map-sidebar-section"]') !== null,
     map.id,
@@ -331,6 +341,11 @@ export function renderTilePalette(container: HTMLElement): void {
     return;
   }
 
+  if (isObjectEditMode(state)) {
+    renderObjectPalette(container, focusSnapshot);
+    return;
+  }
+
   const previousPaletteScroll = inPlace ? null : readPaletteScroll(container);
   // event 분기 이후 타일 레이어로 좁힌다 (시트/클러스터 API가 lower|upper만 받음).
   const tileLayer: Exclude<Layer, "event"> = state.layer;
@@ -404,6 +419,33 @@ export function renderTilePalette(container: HTMLElement): void {
     const tile = state.selectedTile;
     window.requestAnimationFrame(() => revealChipsetTileInPalette(tile));
   }
+}
+
+/** 기물 칸 팔레트 — 기물 패널 하나. 사람이 고른 기물을 맵에 놓고, 놓인 기물은 캔버스에서 통째로 고친다. */
+let objectPalettePane: ReturnType<typeof createLeftPropsPane> | null = null;
+
+function renderObjectPalette(container: HTMLElement, focusSnapshot: ReturnType<typeof captureFocus>): void {
+  const project = store.getCurrent();
+  const state = editorState.get();
+  const map = project.maps[state.currentMapId ?? project.startMapId];
+  const shell = el("div", {
+    class: "panel-section palette-work-shell is-single-surface",
+    dataset: { testid: "palette-work-shell" },
+  });
+  const pane = el("div", {
+    class: "palette-work-pane is-objects",
+    dataset: { testid: "palette-work-pane-objects" },
+  });
+  if (map) appendStandaloneMapHeader(pane, map);
+  objectPalettePane ??= createLeftPropsPane();
+  pane.append(objectPalettePane.root);
+  shell.append(pane);
+  mountPaletteShell(container, shell);
+  objectPalettePane.show();
+  const inputs = paletteRenderInputs();
+  if (inputs) renderedPaletteInputs.set(container, { shell, inputs });
+  applyRovingTabindex(container);
+  restoreFocus(container, focusSnapshot);
 }
 
 /** 띠에는 타일 이름만 앞세운다 — 내부 번호(「360 …」)는 사람에게 뜻이 없고 좁은 폭에서 이름을 밀어낸다. */
@@ -1204,6 +1246,16 @@ function syncCustomPaletteSelectionFilter(
   }
   const status = root.querySelector<HTMLElement>('[data-testid="palette-filter-status"] span');
   if (status) setPaletteText(status, `${paletteMatchCount(tileset, layer, selectedTile, visibleTiles)}칸 표시`);
+  // 최근 목록은 고를 때마다 바뀐다. 결과 목록을 그대로 두면 밀려난 타일이 검색 결과에 남는다.
+  const bar = root.querySelector<HTMLElement>('[data-testid="palette-filter-bar"]');
+  if (bar) {
+    const focus = captureFocus(bar);
+    syncTileSearchResults(bar, tileset);
+    restoreFocus(bar, focus);
+    if (focus && document.activeElement === document.body) {
+      sheet.querySelector<HTMLElement>(`[data-tile-index="${selectedTile}"]`)?.focus();
+    }
+  }
   return true;
 }
 
@@ -1339,6 +1391,8 @@ export function selectPaletteTile(index: number): void {
     editorState.set({
       activePaletteStamp: null,
       layer: nextLayer,
+      // 칩셋 타일 하나를 고른 것은 칸 단위로 칠하겠다는 뜻이다 — 상위 타일이면 「상위」(칸 단위)로 연다.
+      ...(nextLayer === "upper" ? { upperEditUnit: "tile" as const, activeInteractivePropId: null } : {}),
       selectedTile: index,
       ...(switchToPaint ? { tool: "paint" as const } : {}),
     });

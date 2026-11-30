@@ -60,6 +60,7 @@ import { renderToolRegionPngBase64 } from "./render.mts";
 import { setCutsceneArtGenerator } from "../../src/editor/tools/cutsceneArtTools.ts";
 import { headlessFetchAsset, headlessGenerateImage } from "./lib/headlessImage.mts";
 import { generateOpeningStill } from "../../src/editor/openingImageGeneration.ts";
+import { generateAppearancePortraitStill } from "../../src/editor/characterAppearanceGeneration.ts";
 import { resolveAssetResourceUrl } from "../../src/assets/generatedAssetResourceResolver.ts";
 import { setCutsceneAssetFetcher } from "../../src/editor/cutsceneArt/charsetFrames.ts";
 import { setWorldmapBuilder } from "../../src/editor/worldmap/worldmapBuild.ts";
@@ -301,8 +302,14 @@ export async function genMain(argv: readonly string[] = process.argv.slice(2)): 
       // 넘기지 않으면 런타임이 「맵 이미지 전달 경로가 없습니다」로 호출을 실패시킨다.
       renderToolImage: async (project, toolName, data) => headlessToolImage(project, toolName, data),
       // 브라우저는 호스트가 오프닝 스틸을 그려 돌려준다(piRenderBroker). 헤드리스는 같은 함수에 이미지 제공자를 직접 건다.
-      generateOpeningImage: (project, args, signal) => generateOpeningStill(args, { project, signal, generateImage: headlessGenerateImage,
-        resolveReference: async (id) => `data:image/png;base64,${headlessToolImage(project, "show_opening_image", { resourceId: id })}` }),
+      generateOpeningImage: (project, args, signal) => {
+        const appearancePortrait = (args as { appearancePortrait?: import("../../src/editor/characterAppearanceGeneration.ts").AppearancePortraitTarget }).appearancePortrait;
+        if (appearancePortrait) {
+          return generateAppearancePortraitStill(appearancePortrait, { project, signal, generateImage: headlessGenerateImage });
+        }
+        return generateOpeningStill(args, { project, signal, generateImage: headlessGenerateImage,
+          resolveReference: async (id) => `data:image/png;base64,${headlessToolImage(project, "show_opening_image", { resourceId: id })}` });
+      },
       ...(readOnlyRun || applyMode === "review" ? {} : { onCheckpoint: (checkpoint) => publication.publish(checkpoint) }),
     });
     mark("build", t2);

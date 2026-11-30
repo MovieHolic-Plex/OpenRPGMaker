@@ -1,5 +1,9 @@
 # Asset Attribution
 
+## OPRN world-map BGM (2026-11-29)
+
+`oprn-worldmap-bgm/*.ogg` are twelve original overworld loops. Scores live in `scripts/content/render-worldmap-bgm.mts` and are rendered by the built-in synthesizer `src/assets/originalMusic.ts`. They are not third-party recordings and not Google Lyria. Terms: `oprn-worldmap-bgm/LICENSE.txt`. Registered in `src/assets/worldmapBgmAssets.ts`.
+
 ## OPRN BGM — Fallen Star battle music (2026-11-04)
 
 `oprn-bgm/fallen/*.ogg` are 8 battle/boss tracks from the OPRN BGM library, generated with Google Lyria 3.5 (Flow Music) and carrying an inaudible SynthID watermark. They are **not CC0**: they may be used, edited, looped and shipped in any game (free or commercial) without royalties, but the raw audio may not be resold or redistributed on its own. Full terms in `oprn-bgm/LICENSE.txt`. Credit line shown in the Fallen Star ending credits: "Music: OPRN BGM (AI-generated, Google Lyria)". Registered in `src/assets/oprnBgmAssets.ts` (ids `oprn-bgm-<file stem>`).
@@ -217,6 +221,20 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - Inputs: front-facing crops of bundled walking sprites (`Actor4`, `People2/4/5`, `Monster3/4/5/6`, `Vehicles`) as identity references and EasyRPG `Actor1`/`People1`/`Monster` + `missing-people`/`missing-monster` as style references.
 - Reduced masters: `generated/faceset/source/missing-party-people-master.png`, `missing-party-monster1-master.png`, `missing-party-monster2-master.png`, `missing-party-monster3-master.png`, `missing-party-vehicles-master.png`.
 - Runtime sheets: `generated/faceset/missing-party-people.png`, `missing-party-monster1.png`, `missing-party-monster2.png`, `missing-party-vehicles.png`; standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
+
+### FantasyPeople Paired Facesets & Pixel Portraits (2026-11-29)
+
+- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople22` (175/176, `FP22 #3` queued) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
+- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople22.png` plus the house pixel-art bust/full style sheet.
+- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people11.png` (175 active cells across 11 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
+- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (350 PNGs across 175 characters).
+- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..22`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+
+### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
+
+- 32 empty-handed 24×32 12-frame walking sprites (`generated/charsets/ScarloxyPeople15.png`–`ScarloxyPeople18.png`) authored via `char-gen-v2` (`gemini-4-carbon`, 2-stage mechanical + blind canary QA locked) on Scarloxy MPWSP01 CC-BY-4.0 proportions (Ismael Garcia).
+- Paired 5-expression 64×64 pixel-art dialogue busts (`shared/portraits/sc-*/bust-{base,happy,sad,angry,surprised}.png`, 160 PNGs; 16-color indexed quantize, binary alpha, Astra cast-portrait Stage-1 + blind canary VQA locked) and zero-resize 1:1 48×48 close-up faces (`generated/faceset/missing-scarloxy-people1.png` and `missing-scarloxy-people2.png`, `#82b9e4` backdrop, sliced via `node scripts/slice-faceset-sheets.mjs`).
+- Pairing: `src/assets/scarloxyPeopleCharsets.json`, `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_scarloxy_people15..18`), and `src/assets/sharedPortraitAssets.ts` (`CAST_PORTRAIT_SETS`).
 
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)

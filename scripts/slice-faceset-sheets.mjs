@@ -80,6 +80,84 @@ const MISSING_FACE_NAMES = {
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
     "빈 칸", "빈 칸", "빈 칸", "빈 칸",
   ],
+  "missing-fantasy-people1": [
+    "마을 대장장이 장인", "마법학회 우등생", "숲 엘프 궁수", "진홍 베레모 음유시인",
+    "태양성전 여기사", "철권 무도가 사부", "별빛 연금술사 소녀", "화염수염 룬 전사",
+    "달빛 신사 무녀", "태엽 거리 명탐정", "숲속 약초사 소년", "창해 해적 선장",
+    "장미 결투 펜서", "별지기 점성술사", "백은 성녀 클레릭", "교황청 대주교",
+  ],
+  "missing-fantasy-people2": [
+    "역병 의사 약제사", "등짐 보부상 행상인", "모험가 길드 접수원", "주점 간판 웨이트리스",
+    "왕실 주방장 셰프", "백수염 대현자", "은랑 수인 무사", "고양이 수인 의적",
+    "용인족 진홍 창기사", "칠흑 가면 마검사", "암흑 교단 사령술사", "탄광 곡괭이 광부",
+    "항구 노선원 어부", "황금 사자 국왕", "사파이어 왕비", "푸른 왕세자",
+  ],
+  "missing-fantasy-people3": [
+    "장미 에메랄드 왕녀", "왕국 근위대장", "왕국 재상", "성문 경비병",
+    "은발 저택 노집사", "홍련 화염 마도사", "빙결 수정 마녀", "뇌전 마도 술사",
+    "전통 뿔 소환사 소녀", "마법 도서관 사서", "성좌 연금술사", "그림자 암살 자객",
+    "방랑 카드 도박사", "황야 현상금 사냥꾼", "할리퀸 궁정 광대", "인자한 마을 촌장",
+  ],
+  "missing-fantasy-people4": [
+    "해바라기 빵집 소녀", "그리핀 기사단 성전사", "수도원 수련 수녀", "순례 수도승",
+    "대성당 종지기 소년", "제국 해군 제독", "산호 진주 잠수사", "조선소 선박 목수",
+    "비단길 대상인", "설원 부족 족장", "오로라 무희", "고원 매사냥꾼",
+    "설원 순록지기 소녀", "궁정 바이올린 연주가", "스테인드글라스 유리공예가", "청록 모자 유랑 음유시인",
+  ],
+  "missing-fantasy-people5": [
+    "왕실 조향사 숙녀", "고대 유적 고고학자", "진홍 마수 조련사", "비취 연꽃 권법가",
+    "약초 다관 여주인", "천공 비공정 함장", "비공정 항법사", "증기 기관 정비공",
+    "비공정 신호수 소년", "고대수 대드루이드", "꽃숲 수호 처녀", "황금벌꿀 양봉가",
+    "버섯 채집꾼 소녀", "사막 신기루 검무사", "오아시스 물의 무녀", "대상단 호위무사",
+  ],
+  "missing-fantasy-people6": [
+    "태양신전 서기관", "은화살 마녀사냥꾼", "진홍 밤의 귀족", "묘지 등불지기",
+    "오페라 프리마돈나", "왕립 학술원 학장", "왕립 구호 의무관", "혜성 관측소 천문학자",
+    "태엽 자동인형 집사", "풍차 방앗간 주인", "포도원 소믈리에", "목장 양치기 처녀",
+    "마을 우편배달 소년", "대투기장 검투사 챔피언", "창공 페가수스 여기사", "강철 포병대 사수",
+  ],
+  "missing-fantasy-people7": [
+    "마상시합 전령관", "주홍 단풍 낭인 검객", "청자 부채 가희", "화산 흑요석 대장장이",
+    "성운 신탁 예언자", "포구 청년 어부", "꽃바구니 꽃집 소녀", "벽난로 뜨개질 할머니",
+    "순백 레이스 드레스 숙녀", "어물전 여주인 상인", "방어구점 주인 장인", "만물상 도구점 주인",
+    "의상실 재단사 아가씨", "훈제 정육점 주인", "도자기 가마 도공", "가죽 구두 노수선공",
+  ],
+  "missing-fantasy-people8": [
+    "시계탑 노시계공", "여관 안주인 아주머니", "우물가 빨래터 아낙", "사과밭 과수원 농부",
+    "목장 치즈 아가씨", "약초방 산파 할머니", "장터 심부름꾼 소년", "글방 책가방 소녀",
+    "야경꾼 순찰 경비", "골동품 감정사 상인", "밀랍 양초 공방녀", "석조 다리 석공",
+    "약초원 원예 할아버지", "적창 기병대 기사", "은방패 구호기사", "청록 깃털 총사",
+  ],
+  "missing-fantasy-people9": [
+    "왕실 의전 시종관", "자수정 공작부인", "젊은 자작 도련님", "귀족 저택 가정교사",
+    "성채 저택 메이드", "저택 총괄 메이드장", "왕립 재무관 판관", "모험가 길드 총단장",
+    "왕립 지도제작사", "전서구 통신병 소녀", "왕실 숲 여사냥꾼", "지하감옥 철쇠 간수장",
+    "영지 징세관 집달관", "궁정 초상화 화가", "기사단 견습 종자 소년", "에메랄드 외교 특사",
+  ],
+  "missing-scarloxy-people1": [
+    "열혈 에이스 카이", "약초 원예사 플로라", "일렉트릭 보더 볼트", "몬스터 치유사 세레나",
+    "곤충채집 소년 레오", "몬스터 생태박사 시더", "설산 무녀 관장 유키", "고대유적 탐사가 바위",
+    "화염 관장 볼케이노", "심해 관장 코랄", "일렉트로 관장 비트", "격투 사범 강철",
+    "점성술 관장 루나", "강철 관장 아이언", "드래곤 관장 드레이크", "페어리 스타 리본",
+  ],
+  "missing-scarloxy-people2": [
+    "냉혹한 라이벌 실버", "명랑 라이벌 벨라", "네뷸라단 단원 남", "네뷸라단 단원 여",
+    "네뷸라단 간부 아레스", "몬스터 레인저 레온", "폭주 배틀러 스파크", "영계 영매사 미즈키",
+    "상점 점원 민트", "몬스터 브리더 하나", "배틀 카페 셰프 피에르", "항구 선원 마린",
+    "신사 수집가 아서", "트레이너 스쿨 유나", "박물관 학예사 올리비아", "마을 순찰경관 제니",
+  ],
+  "missing-fantasy-people10": [
+    "상아탑 연대기 사관", "현상수배소 기록 서기", "백전노장 방패 여전사", "왕실 온실 정원사",
+    "은퇴한 검성 노사부", "드워프 맥주 양조장인", "드워프 보석세공 여장인", "하이엘프 달빛 부여술사",
+    "우드엘프 약초 파수꾼", "하플링 파이 제빵사", "청랑 수인 정찰병", "여우 수인 영술사",
+    "황금갈기 수인 투사", "흑각 마족 계약술사", "별빛 룬 각인사", "연금 호문쿨루스 소녀",
+  ],
+  "missing-fantasy-people11": [
+    "결계 방호 마도사", "초록 온실 식물마녀", "태양신전 원로 성기사", "대성당 성가대 수녀",
+    "산사 종루 노승려", "수정구 점술사 여인", "마법 두루마리 필사가", "마법지팡이 세공 장인",
+    "마도 태엽 기공사", "해안 절벽 등대지기", "범선 일등 항해사", "빈 칸",
+    "부두 그물 직조 아낙", "사막 유목 풍수사", "오아시스 유리병 여상인", "황금 바자르 보석상",
+  ],
 };
 
 const SHEETS = [
@@ -99,6 +177,21 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-party-monster1.png", "generated-faceset-missing-party-monster1", "missing"),
   sheet("assets/generated/faceset/missing-party-monster2.png", "generated-faceset-missing-party-monster2", "missing"),
   sheet("assets/generated/faceset/missing-party-vehicles.png", "generated-faceset-missing-party-vehicles", "missing"),
+  // 2026-11-29: FantasyPeople 1~2 짝 얼굴 (48x48, 24색 도트화 — 흉상·전신 초상과 1:1 쌍).
+  sheet("assets/generated/faceset/missing-fantasy-people1.png", "generated-faceset-missing-fantasy-people1", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people2.png", "generated-faceset-missing-fantasy-people2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people3.png", "generated-faceset-missing-fantasy-people3", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people4.png", "generated-faceset-missing-fantasy-people4", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people5.png", "generated-faceset-missing-fantasy-people5", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people6.png", "generated-faceset-missing-fantasy-people6", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people7.png", "generated-faceset-missing-fantasy-people7", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people8.png", "generated-faceset-missing-fantasy-people8", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people9.png", "generated-faceset-missing-fantasy-people9", "missing"),
+  // 2026-11-29: ScarloxyPeople 15~18 짝 얼굴 (1:1 48x48 무왜곡 클로즈업, #82b9e4 배경 — 5표정 64px 흉상과 1:1 쌍).
+  sheet("assets/generated/faceset/missing-scarloxy-people1.png", "generated-faceset-missing-scarloxy-people1", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people2.png", "generated-faceset-missing-scarloxy-people2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people10.png", "generated-faceset-missing-fantasy-people10", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people11.png", "generated-faceset-missing-fantasy-people11", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

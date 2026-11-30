@@ -379,6 +379,9 @@ export function shouldRerenderCommandForm(prev: Command, next: Command): boolean
   if (prev.kind === "runControl" && next.kind === "runControl") {
     return prev.action !== next.action;
   }
+  if (prev.kind === "pluginCommand" && next.kind === "pluginCommand") {
+    return prev.pluginId !== next.pluginId || prev.command !== next.command;
+  }
   if (prev.kind === "fork" && next.kind === "fork") {
     return (
       prev.condition.kind !== next.condition.kind ||
