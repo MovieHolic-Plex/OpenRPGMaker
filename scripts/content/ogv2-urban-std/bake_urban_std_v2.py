@@ -238,6 +238,7 @@ def pack_batch() -> None:
             "name": ko,
             "type": "terrain",
             "place": "ground",
+            "repeatability": "repeat",
             "w": w,
             "h": h,
             "block": [],

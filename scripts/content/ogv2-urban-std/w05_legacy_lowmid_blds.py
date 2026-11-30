@@ -1384,7 +1384,13 @@ def build_shop_a(pb: PaletteBank) -> Canvas:
         cv.rect(mx, 89, mx + 3, 94, pb.c(top_col, 4))
         cv.vline(mx + 3, 89, 94, pb.c(top_col, 3))
         cv.hline(mx + 1, mx + 2, 89, pb.c("white", 6))
-        cv.rect(mx, 95, mx + 3, 99, pb.c(skirt_col, 4 if skirt_col != "coolwhite" else 5))
+        if skirt_col == "coolwhite":
+            cv.rect(mx, 95, mx + 3, 99, pb.c("white", 6))
+            cv.vline(mx, 95, 99, pb.c("steel", 4))
+            cv.vline(mx + 3, 95, 99, pb.c("steel", 3))
+            cv.hline(mx, mx + 3, 99, pb.c("steel", 3))
+        else:
+            cv.rect(mx, 95, mx + 3, 99, pb.c(skirt_col, 4))
         cv.vline(mx + 1, 100, 102, pb.c("kuro", 2))
         cv.hline(mx, mx + 3, 102, pb.c("steel", 5))
 

@@ -18,7 +18,7 @@
         "id": "tex_ogv2-urban-std-v2",
         "name": "ogv2-urban-std-v2.png",
         "kind": "tileset",
-        "blob": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+        "blob": "f5f0e4824d5bf61854f3059bf0bce6860b819799a71e38a30cf1d6e64d182bd0",
         "mime": "image/png",
         "meta": {
           "width": 320,
@@ -19112,7 +19112,7 @@
           {
             "label": "한국 도심 투톤 회색 투수 보도블록 (1,1)",
             "description": "Part of kit mc-prop-kr-pave-check. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19126,7 +19126,7 @@
           {
             "label": "한국 도심 투톤 회색 투수 보도블록 (2,1)",
             "description": "Part of kit mc-prop-kr-pave-check. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19140,7 +19140,7 @@
           {
             "label": "한국 도심 투톤 회색 투수 보도블록 (1,2)",
             "description": "Part of kit mc-prop-kr-pave-check. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19154,7 +19154,7 @@
           {
             "label": "한국 도심 투톤 회색 투수 보도블록 (2,2)",
             "description": "Part of kit mc-prop-kr-pave-check. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19168,7 +19168,7 @@
           {
             "label": "한국 회색 콘크리트 보도블록 (1,1)",
             "description": "Part of kit mc-prop-kr-pave-grey. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19182,7 +19182,7 @@
           {
             "label": "한국 회색 콘크리트 보도블록 (2,1)",
             "description": "Part of kit mc-prop-kr-pave-grey. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19196,7 +19196,7 @@
           {
             "label": "한국 회색 콘크리트 보도블록 (1,2)",
             "description": "Part of kit mc-prop-kr-pave-grey. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19210,7 +19210,7 @@
           {
             "label": "한국 회색 콘크리트 보도블록 (2,2)",
             "description": "Part of kit mc-prop-kr-pave-grey. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19224,7 +19224,7 @@
           {
             "label": "한국 포천석 은백색 화강암 판석 (1,1)",
             "description": "Part of kit mc-prop-kr-pave-granite. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19238,7 +19238,7 @@
           {
             "label": "한국 포천석 은백색 화강암 판석 (2,1)",
             "description": "Part of kit mc-prop-kr-pave-granite. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19252,7 +19252,7 @@
           {
             "label": "한국 포천석 은백색 화강암 판석 (1,2)",
             "description": "Part of kit mc-prop-kr-pave-granite. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19266,7 +19266,7 @@
           {
             "label": "한국 포천석 은백색 화강암 판석 (2,2)",
             "description": "Part of kit mc-prop-kr-pave-granite. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19280,7 +19280,7 @@
           {
             "label": "한국 고벽돌·화강암 경계 보도블록 (1,1)",
             "description": "Part of kit mc-prop-kr-pave-red. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19294,7 +19294,7 @@
           {
             "label": "한국 고벽돌·화강암 경계 보도블록 (2,1)",
             "description": "Part of kit mc-prop-kr-pave-red. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19308,7 +19308,7 @@
           {
             "label": "한국 고벽돌·화강암 경계 보도블록 (1,2)",
             "description": "Part of kit mc-prop-kr-pave-red. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19322,7 +19322,7 @@
           {
             "label": "한국 고벽돌·화강암 경계 보도블록 (2,2)",
             "description": "Part of kit mc-prop-kr-pave-red. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19336,7 +19336,7 @@
           {
             "label": "한국 광장 청회색·은백색 화강암 판석 (1,1)",
             "description": "Part of kit mc-prop-kr-plaza-stone. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19350,7 +19350,7 @@
           {
             "label": "한국 광장 청회색·은백색 화강암 판석 (2,1)",
             "description": "Part of kit mc-prop-kr-plaza-stone. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19364,7 +19364,7 @@
           {
             "label": "한국 광장 청회색·은백색 화강암 판석 (1,2)",
             "description": "Part of kit mc-prop-kr-plaza-stone. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19378,7 +19378,7 @@
           {
             "label": "한국 광장 청회색·은백색 화강암 판석 (2,2)",
             "description": "Part of kit mc-prop-kr-plaza-stone. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19392,7 +19392,7 @@
           {
             "label": "한국 전통시장 배수 트렌치 석재 바닥 (1,1)",
             "description": "Part of kit mc-prop-kr-market-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19406,7 +19406,7 @@
           {
             "label": "한국 전통시장 배수 트렌치 석재 바닥 (2,1)",
             "description": "Part of kit mc-prop-kr-market-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19420,7 +19420,7 @@
           {
             "label": "한국 전통시장 배수 트렌치 석재 바닥 (1,2)",
             "description": "Part of kit mc-prop-kr-market-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19434,7 +19434,7 @@
           {
             "label": "한국 전통시장 배수 트렌치 석재 바닥 (2,2)",
             "description": "Part of kit mc-prop-kr-market-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19448,7 +19448,7 @@
           {
             "label": "한국 화강암 보도 점자 유도블록 (1,1)",
             "description": "Part of kit mc-prop-kr-tactile-strip. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19462,7 +19462,7 @@
           {
             "label": "한국 화강암 보도 점자 유도블록 (2,1)",
             "description": "Part of kit mc-prop-kr-tactile-strip. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19476,7 +19476,7 @@
           {
             "label": "한국 어린이놀이터 청록 탄성 안전매트 (1,1)",
             "description": "Part of kit mc-prop-kr-play-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19490,7 +19490,7 @@
           {
             "label": "한국 어린이놀이터 청록 탄성 안전매트 (2,1)",
             "description": "Part of kit mc-prop-kr-play-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19504,7 +19504,7 @@
           {
             "label": "한국 어린이놀이터 청록 탄성 안전매트 (1,2)",
             "description": "Part of kit mc-prop-kr-play-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -19518,7 +19518,7 @@
           {
             "label": "한국 어린이놀이터 청록 탄성 안전매트 (2,2)",
             "description": "Part of kit mc-prop-kr-play-floor. Stamp as a whole kit.",
-            "role": "prop",
+            "role": "terrain",
             "passage": "walkable",
             "defaultLayer": "lower",
             "tags": [
@@ -23257,8 +23257,8 @@
                 "한국 도심 투톤 회색 투수 보도블록",
                 "mc-prop-kr-pave-check"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23309,8 +23309,8 @@
                 "한국 회색 콘크리트 보도블록",
                 "mc-prop-kr-pave-grey"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23361,8 +23361,8 @@
                 "한국 포천석 은백색 화강암 판석",
                 "mc-prop-kr-pave-granite"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23413,8 +23413,8 @@
                 "한국 고벽돌·화강암 경계 보도블록",
                 "mc-prop-kr-pave-red"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23465,8 +23465,8 @@
                 "한국 광장 청회색·은백색 화강암 판석",
                 "mc-prop-kr-plaza-stone"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23517,8 +23517,8 @@
                 "한국 전통시장 배수 트렌치 석재 바닥",
                 "mc-prop-kr-market-floor"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23559,8 +23559,8 @@
                 "한국 화강암 보도 점자 유도블록",
                 "mc-prop-kr-tactile-strip"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23611,8 +23611,8 @@
                 "한국 어린이놀이터 청록 탄성 안전매트",
                 "mc-prop-kr-play-floor"
               ],
-              "role": "prop",
-              "repeatability": "fixed",
+              "role": "terrain",
+              "repeatability": "repeat",
               "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
@@ -23628,18 +23628,18 @@
     }
   },
   "previews": [
-    "c95bc53f3621865632d7038d7405f45b4205ae51ef1b100d665f0c68d7f152f8"
+    "e93f7452c03a0b6b95f3c2e0a5acdefd52d52e2d92ba879cd62caf9c172419b7"
   ],
   "blobs": [
     {
-      "sha256": "96aefa0071761c800f1881c6f72aea836c84b465d4a27c3a8db420c7eabe5789",
+      "sha256": "f5f0e4824d5bf61854f3059bf0bce6860b819799a71e38a30cf1d6e64d182bd0",
       "mime": "image/png",
-      "bytes": 86569
+      "bytes": 86604
     },
     {
-      "sha256": "c95bc53f3621865632d7038d7405f45b4205ae51ef1b100d665f0c68d7f152f8",
+      "sha256": "e93f7452c03a0b6b95f3c2e0a5acdefd52d52e2d92ba879cd62caf9c172419b7",
       "mime": "image/png",
-      "bytes": 112658
+      "bytes": 112695
     }
   ]
 }
