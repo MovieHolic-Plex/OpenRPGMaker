@@ -342,7 +342,7 @@ v2 장소 낱말이 village·dungeon·cave·interior 넷뿐이었고, 테마 구
 | 무엇 | 어디 | 규칙 |
 |---|---|---|
 | 세계 표 `WORLDS` | `world.ts` | 세계 = 칩셋 하나 + 장소 종류 목록. 종류 하나 = 이미 있는 구성기 호출 하나(새 그림·새 시공기 없음). 버들항 세계만 종전 빌더(마을·던전)로 짓는다 |
-| 고르기 `pickWorld` | `world.ts`·`worldRequest.ts` | 요청이 세계를 말하면 그 세계(정책 파일의 `describes*` 를 그대로 쓴다) → 다른 테마·장르 낱말(`hasThemeWord`: 조선·현대·학교·연애·추리·숲…)이 있으면 고르지 않는다(종전 길) → 손댄 맵이 있으면 그 칩셋의 세계 → 낱말이 없으면 프로젝트 열쇠 해시로 풀에서 하나. 청사진이 생긴 뒤에는 `blueprint.setting` 이 정본이다(중간에 다시 고르지 않는다) |
+| 고르기 `pickWorld` | `world.ts`·`worldRequest.ts` | (게임 하나의 세계 고르기 — 장소 하나의 화풍은 아래 «장소 화풍·판은 모델이 고른다») 요청이 세계를 말하면 그 세계(정책 파일의 `describes*` 를 그대로 쓴다) → 다른 테마·장르 낱말(`hasThemeWord`: 조선·현대·학교·연애·추리·숲…)이 있으면 고르지 않는다(종전 길) → 손댄 맵이 있으면 그 칩셋의 세계 → 낱말이 없으면 프로젝트 열쇠 해시로 풀에서 하나. 청사진이 생긴 뒤에는 `blueprint.setting` 이 정본이다(중간에 다시 고르지 않는다) |
 | 청사진 `places[{name, kind, from?}]`·`setting` | `gameBlueprint.ts` | 모델은 장소 이름과 종류만 정한다. `worldPlaceProblems` 가 종류·장소 수(6~8)·서로 다른 종류 5개·한 종류 2번까지·단계가 장소 4곳 이상을 지나는지 본다. 두 번 돌려보낸 뒤에는 `repairWorldPlaces` 가 메워서 건다 |
 | 짓기 `build_places` | `verbs.ts` `session.buildPlaces` | 끝맺음 자동 짓기와 같은 함수다. 바깥 장소를 먼저 짓고 가장자리로 잇는다(막힌 변이면 다른 변). 실내는 그 종류의 집 문(`WorldKind.door` — 얼음 동굴 방 ↔ 얼음 동굴 입구, 묘실 ↔ 피라미드 입구)에 단다. `add:[{name, kind}]` 로 장소를 더한다 |
 | 빌더 | `builders/worldPlace.ts` | style `world:<세계>:<종류>`. 구성기가 씨앗에 따라 못 짜면 씨앗을 바꿔 4번까지. 결과에 들어오는 칸·집 문 앞 칸을 싣는다. 다시 짓기(edit_place)는 거절한다 |
@@ -385,6 +385,13 @@ v2 장소 낱말이 village·dungeon·cave·interior 넷뿐이었고, 테마 구
 ② 화면 검수의 «방이 휑하다» 결함이 손 도트 실내가 아닌 맵에도 `dress_room` 을 권했고 할 일 글이 220자에서 잘려 동사가 안 보였다(`vqaDefectLine(d, i, project)`·실행기 `clipDefectLine`).
 ③ 그 판들의 동사 이름은 `build_world` 였다 — v1 월드 그래프 도구와 같은 이름이라 노출 규칙(`toolExposure` 의 `getTool(name)` 판정)이 레지스트리 도구로 보고 «필요할 때 싣는 도구» 로 밀었고,
 네 판 모두 `load_tools{names:["build_world"]}` 를 먼저 불렀다. `build_places` 로 바꿨다(동작 같음). **새 v2 동사는 레지스트리 도구와 이름이 겹치면 안 된다** — 노출·실패 글(`todoTools`)·인자 지키개(`argGuard isRegistryTool`)가 이름으로 가른다.
+
+**장소 화풍·판은 모델이 고른다 — `spec.style` · `spec.preset` (2026-11-30, #5563).** 오너: «똑똑한 모델만 쓸 거라 정규식으로 고르지 않는다». 전에는 장소 이름·테마 낱말(「한양」「궁궐」「호그와트」「역 앞」「라멘」…)로 빌더·화풍·하위 배치를 골랐다(`builders/*` 의 `matches`·`namedVillageSpec`·지구 낱말 표).
+- `make_place`·`edit_place` 의 `spec.style` 은 enum(`place/placeStyles.ts` `PLACE_STYLES`): `fantasy`(기본 — 안 적으면 이것) · `joseon` · `kr-modern` · `jp-modern` · `wizarding` · `sengoku` · `modern` · `monster`, 그리고 구조값 `world:<세계>:<종류>`·`pool:<칩셋>`. 모르는 값은 거절 글로 목록을 돌려준다(`unknownPlaceStyle`).
+- `spec.preset` 은 화풍마다의 배치 id(`presetOf`, 모르는 id 는 `unknownPreset` 거절). 안 적으면 정해진 기본: joseon 은 종류에 따라 집·동굴·마을(이름 해시)/궁내, wizarding 은 대강당·안뜰, kr-modern 은 지구 `auto`·집 프로그램 apartment, jp-modern 은 상점가·집 1층.
+- 빌더는 이름을 읽지 않는다 — 화풍이 없으면 화풍 빌더(조선·마법 학교·한국 현대·몬스터 마을)는 받지 않는다. 거리·집의 기본 빌더는 일본 도시 그대로다.
+- 지시문: 늘 싣는 카드는 짧은 화풍 카드(`placeStyleCard` — id 만)다. 판 id 목록은 그 화풍을 처음 쓸 때 화풍 관문(`tools/context.ts` `styleGate`, 실패 아님)이 카드로 돌려준다. 한국·일본 현대 판 목록(`MODERN_KR_PRESETS_CARD`·`JP_CITY_PRESETS_CARD`)은 `read_specs{names:["street"]}` 에도 든다. `read_specs` 의 이름 목록에는 화풍 판 카드를 넣지 않는다(작은 일 도구 글 상한).
+- 마을 칩셋 풀(`villageChipsetPool.ts` `localizeVillagePoolSpec`)은 style·theme·`hints.theme`·`hints.kind` 가 모두 비었을 때만 건다 — 모델이 «해안 마을» 을 고르면 그대로 짓는다.
 
 ## 바깥 맵 사이 출구는 길 끝에 선다 — 칩셋 표면 계약 · 길 입구 잇기 (2026-11-11)
 
