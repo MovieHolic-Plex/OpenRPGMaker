@@ -71,6 +71,7 @@ export interface ViewedAiThreadInfo {
   readonly homeMapId: string | null;
   readonly homeDecided: boolean;
   readonly empty: boolean;
+  readonly role?: "lead" | "worker";
 }
 
 const EMPTY_VIEWED_THREAD: ViewedAiThreadInfo = {
@@ -78,6 +79,7 @@ const EMPTY_VIEWED_THREAD: ViewedAiThreadInfo = {
   homeMapId: null,
   homeDecided: false,
   empty: true,
+  role: "lead",
 };
 
 let viewedThreadInfo: ViewedAiThreadInfo = EMPTY_VIEWED_THREAD;
@@ -92,7 +94,8 @@ export function publishViewedAiThreadState(next: ViewedAiThreadInfo): void {
     viewedThreadInfo.id === next.id &&
     viewedThreadInfo.homeMapId === next.homeMapId &&
     viewedThreadInfo.homeDecided === next.homeDecided &&
-    viewedThreadInfo.empty === next.empty
+    viewedThreadInfo.empty === next.empty &&
+    viewedThreadInfo.role === next.role
   ) {
     return;
   }
@@ -120,6 +123,8 @@ export type AiAssistantBridgeHandlers = {
   readonly openPanel?: () => void;
   /** 지정한 스레드(대화 id)를 조수 창에 연다. */
   readonly openThread?: (id: string) => void;
+  /** 프로젝트 상주 리드 오케스트레이터 대화로 돌아간다. */
+  readonly openLead?: () => void;
   /** 지정한 집 맵(`null` = 게임 전체)에서 새 스레드를 시작한다. */
   readonly startThread?: (homeMapId: string | null, options?: StartAiThreadOptions) => void;
   /** 스레드 이름을 바꾼다(저장소 + 열린 대화 머리). */
@@ -226,6 +231,13 @@ export function openAiAssistantPanel(): boolean {
 export function openAiThread(id: string): boolean {
   if (!handlers?.openThread) return false;
   handlers.openThread(id);
+  return true;
+}
+
+/** 프로젝트 상주 리드 오케스트레이터 대화로 돌아간다. 패널 미마운트면 false. */
+export function openAiLead(): boolean {
+  if (!handlers?.openLead) return false;
+  handlers.openLead();
   return true;
 }
 

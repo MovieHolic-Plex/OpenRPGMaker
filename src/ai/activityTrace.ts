@@ -166,5 +166,11 @@ export function recordActivityEvent(trace: ActivityTrace, event: PiAgentEvent, a
     case "map_delta": return put(trace, { ...base, summary: `맵 ${event.maps.length}개 변경 신호`, output: activityPayload(event.maps) });
     case "team_start": return put(trace, { ...base, summary: "팀 작업 시작", output: activityPayload(event) });
     case "prompt_inspection": return put(trace, { ...base, summary: "프롬프트 점검", output: activityPayload(event.snapshot) });
+    case "lead_action": return put(trace, {
+      ...base,
+      name: event.action.kind === "delegate" ? "lead.delegate" : "lead.cancel",
+      summary: event.action.kind === "delegate" ? `워커 위임 · ${activityText(event.action.title)}` : `워커 중단 · ${event.action.workerId}`,
+      output: activityPayload(event.action),
+    });
   }
 }
