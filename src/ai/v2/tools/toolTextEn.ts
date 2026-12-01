@@ -234,6 +234,14 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
       "chapter.labels": "Value (integer string) → label, e.g. {\"1\":\"Chapter 1\"}.",
     },
   },
+  recommend_opening_engine: {
+    d: "Recommend the best OPRN opening engine from the 5 Core Engines (hd2d-diorama, 2d-animatic+depth-mesh-25d, ps1-retro-3d, pixelated-3d, voxel-baked-ao) for a game's genre, setting, mood, and style preference, returning bundled HD-2D sprite IDs and next authoring tool.",
+    p: { genre: "Game genre.", setting: "World/setting.", mood: "Atmosphere (dawn|dusk|noir|cozy|epic|horror).", stylePreference: "Explicit engine/style preference." },
+  },
+  compose_3d_opening: {
+    d: "Compose a declarative WebGL 3D/2.5D multi-shot opening in ONE call using hd2d-diorama, depth-mesh-25d, ps1-retro-3d, pixelated-3d, or voxel-baked-ao. Preserves author_opening_stage.",
+    p: { spec: "Declarative Opening3DEngineSpec with engine, title, subtitle, placements/modules, and 1..8 camera shots.", musicResourceId: "Looping BGM resourceId.", target: "opening (default) | title-intro." },
+  },
   compose_opening: {
     d: "Compose a full-bleed 480×270 cinematic opening in ONE call (full-color Ken Burns key-cg without 64-color posterization, live map-tour, beat-synced title-card, optional landscape parallax, captions, transitions, bundled SFX with BGM ducking). Preserves author_opening_stage.",
     p: { shots: "Ordered 2–6 shots with template (key-cg|map-tour|title-card|day-sky|sunset-sky|night-sky|cloud-sea|mountains|sea), mood (dark|noir|warm|dusk|bright for title-card), motion, fx[], sfx, transition, captions[], resourceId, mapId, focus, title, subtitle.", bpm: "Tempo for beat alignment (default 80).", musicResourceId: "Looping BGM for the opening.", letterbox: "Bar ratio 0..0.2 (default 0.12)." },

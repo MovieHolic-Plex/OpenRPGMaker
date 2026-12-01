@@ -117,16 +117,17 @@ export function recommendOpeningEngine(input: {
   const text = [input.genre, input.setting, input.mood, input.stylePreference].filter(Boolean).join(" ").toLowerCase();
 
   // Explicit user engine preference wins immediately.
-  if (/\b(ps1|psx|play\s*station|affine|gouraud|시그널리스|signalis)\b/iu.test(text)) {
+  // Note: JS RegExp `\b` is ASCII-only, so Korean keywords stay outside `\b...\b`.
+  if (/(\b(?:ps1|psx|play\s*station|affine|gouraud|signalis)\b|시그널리스)/iu.test(text)) {
     return { primary: "ps1-retro-3d", alternatives: ["2d-animatic", "pixelated-3d"], tool: "compose_3d_opening", reason: "PS1/PSX 레트로 3D 스타일이 명시되어 진정 Affine UV·Gouraud 엔진을 선택했습니다." };
   }
-  if (/\b(voxel|복셀|매지카|magicavoxel|미니어처|부유섬|floating\s*island)\b/iu.test(text)) {
+  if (/(\b(?:voxel|magicavoxel|floating\s*island)\b|복셀|매지카|미니어처|부유섬|하늘섬)/iu.test(text)) {
     return { primary: "voxel-baked-ao", alternatives: ["hd2d-diorama", "pixelated-3d"], tool: "compose_3d_opening", reason: "복셀·미니어처·부유섬 컨셉에 Ultra-HD 마이크로 복셀(Baked AO + 베벨) 엔진이 가장 잘 어울립니다." };
   }
-  if (/\b(hd-?2d|옥토패스|octopath|디오라마|diorama)\b/iu.test(text)) {
+  if (/(\b(?:hd-?2d|octopath|diorama)\b|옥토패스|디오라마)/iu.test(text)) {
     return { primary: "hd2d-diorama", alternatives: ["2d-animatic", "voxel-baked-ao"], tool: "compose_3d_opening", reason: "HD-2D 디오라마 스타일이 명시되어 실제 OPRN 에셋 기반 HD-2D Pro 엔진을 선택했습니다." };
   }
-  if (/\b(t3ssel8r|pixelated\s*3d|pixel\s*3d|픽셀\s*3d|renderpixelatedpass)\b/iu.test(text)) {
+  if (/(\b(?:t3ssel8r|pixelated\s*3d|pixel\s*3d|renderpixelatedpass)\b|픽셀\s*3d)/iu.test(text)) {
     return { primary: "pixelated-3d", alternatives: ["hd2d-diorama", "voxel-baked-ao"], tool: "compose_3d_opening", reason: "픽셀 3D 스타일이 명시되어 RenderPixelatedPass + 텍셀 스냅 엔진을 선택했습니다." };
   }
 
@@ -140,20 +141,20 @@ export function recommendOpeningEngine(input: {
       reason: "사이버펑크·SF 느와르·호러 분위기는 PS1/PSX 레트로 3D의 어파인 왜곡·네온 안개·타임코드 HUD가 가장 강렬합니다.",
     };
   }
+  if (/(동화|신사|벚꽃|풍차|srpg|택틱스|tactics|큐브|shrine|fairy|cozy|힐링|목장|농장)/iu.test(text)) {
+    return {
+      primary: "voxel-baked-ao",
+      alternatives: ["hd2d-diorama", "pixelated-3d"],
+      tool: "compose_3d_opening",
+      reason: "동화·신사·택틱스·아기자기한 미니어처 세계관은 Ultra-HD 마이크로 복셀 Pro v2의 Baked AO와 발광 창문 연출이 압도적입니다.",
+    };
+  }
   if (/(군도|섬|등대|바다|해양|비공정|탐험|모험|젤다|zelda|오픈월드|포켓몬|몬스터\s*수집|archipelago|lighthouse|island|airship|voyage)/iu.test(text)) {
     return {
       primary: "pixelated-3d",
       alternatives: ["hd2d-diorama", "voxel-baked-ao"],
       tool: "compose_3d_opening",
       reason: "해양·군도·등대·비공정 탐험 모험 장르는 RenderPixelatedPass 3D의 320×180 픽셀 3D 공간감이 가장 생동감 있습니다.",
-    };
-  }
-  if (/(동화|신사|벚꽃|풍차|srpg|택틱스|tactics|큐브|왕국|하늘섬|shrine|fairy|cozy|힐링|목장|농장)/iu.test(text)) {
-    return {
-      primary: "voxel-baked-ao",
-      alternatives: ["hd2d-diorama", "pixelated-3d"],
-      tool: "compose_3d_opening",
-      reason: "동화·신사·택틱스·아기자기한 미니어처 세계관은 Ultra-HD 마이크로 복셀 Pro v2의 Baked AO와 발광 창문 연출이 압도적입니다.",
     };
   }
   if (/(비주얼\s*노벨|visual\s*novel|연애|로맨스|romance|추리|미스터리|mystery|현대\s*일상|학원|편의점|드라마|일러스트|만화|웹툰|서사\s*중심)/iu.test(text)) {
