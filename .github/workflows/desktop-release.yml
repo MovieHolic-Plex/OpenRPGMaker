@@ -428,8 +428,11 @@ jobs:
 
           (
             t0=$SECONDS
-            OPRN_ASSUME_ALL_BGM_INSTALLED=1 npx --no-install vite build --configLoader runner
-            echo "[timing] vite build: $((SECONDS - t0))s"
+            # Vite 가 단일 스레드 JS 로 public/(19,000+파일·931MB)을 복사하는 대신 번들만 굽고,
+            # 네이티브 cp --reflink=auto 로 복사해 vite build 벽시계를 단축한다.
+            OPRN_SKIP_PUBLIC_COPY=1 OPRN_ASSUME_ALL_BGM_INSTALLED=1 npx --no-install vite build --configLoader runner
+            cp -a --reflink=auto public/. dist/
+            echo "[timing] vite build + public copy: $((SECONDS - t0))s"
           ) > "$RUNNER_TEMP/build-vite.log" 2>&1 &
           vite_pid=$!
 
@@ -486,14 +489,17 @@ jobs:
         if: steps.preflight.outputs.needed == 'true'
         env:
           # 고속 릴리스용: 레벨 1(고속 LZMA2) + 40코어 mdc2-heavy 단계별 최대 활용.
-          # 1단계(t=0~90s): win-nsis(24) + AppImage mksquashfs(16) = 40코어 정확 배분.
-          # 2단계(nsis 완료 후): win-portable 은 doPack 없이 7za 만 실행되므로 유휴 코어를 모아 32스레드로 단축.
+          # 1단계: win-nsis(24) + AppImage mksquashfs(16, gzip -1) = 40코어 정확 배분.
+          # AppImage(gzip -1)가 먼저 끝나면 win 패키징 완료를 기다리지 않고 Linux 자산 3개(1.47GB)를 즉시 백그라운드 업로드해 업로드 단계를 오버랩한다.
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           ELECTRON_BUILDER_COMPRESSION_LEVEL: 1
           SEVENZIP_MEMUSE: 4g
           SEVENZIP_THREADS: 24
           SEVENZIP_NSIS_THREADS: 24
           SEVENZIP_PORTABLE_THREADS: 32
-          MKSQUASHFS_GZIP_LEVEL: 3
+          MKSQUASHFS_GZIP_LEVEL: 1
           MKSQUASHFS_THREADS: 16
         run: |
           set -euo pipefail
@@ -656,6 +662,7 @@ jobs:
           # Windows 는 --win nsis portable 한 프로세스로 묶어 doPack(Electron zip·app.asar·rcedit·app-update.yml)을 1회만 수행하고,
           # 1단계 nsis(24스레드)+AppImage(16스레드)=40코어, 2단계 portable(32스레드)로 유휴 코어 없이 압축한다.
           rm -rf dist-packages dist-packages-linux dist-packages-win dist-packages-win-nsis dist-packages-win-portable
+          rm -f "$RUNNER_TEMP/preuploaded-assets.txt" "$RUNNER_TEMP/preupload-linux.log"
           mkdir -p "$RUNNER_TEMP/eb-linux" "$RUNNER_TEMP/eb-win"
 
           (
@@ -683,18 +690,63 @@ jobs:
 
           status=0
           wait "$pid_linux" || { echo "::error::Linux AppImage 패키징 실패"; status=1; }
+
+          # Linux AppImage 가 먼저 끝나면 Windows 패키징과 병렬로 Linux 자산 3개(1.47GB)를 즉시 사전 업로드한다.
+          # 실패해도 비치명 — 기록되지 않은 자산은 다음 '릴리스 자산 업로드' 스텝이 기존 3회 재시도로 마저 올린다.
+          pid_linux_upload=""
+          if (( status == 0 )) && [[ "$DRY_RUN" != "true" ]] && [[ -n "${TAG:-}" ]]; then
+            (
+              t_up=$SECONDS
+              shopt -s nullglob
+              appimages=( dist-packages-linux/*.AppImage )
+              if (( ${#appimages[@]} == 1 )); then
+                app="${appimages[0]}"
+                size=$(stat -c %s -- "$app")
+                if (( size > 0 && size < 2 * 1024 * 1024 * 1024 )); then
+                  ln -f -- "$app" dist-packages-linux/OPRN.Studio-linux.AppImage
+                  pre_assets=("$app" "dist-packages-linux/OPRN.Studio-linux.AppImage")
+                  if [[ -s dist-packages-linux/latest-linux.yml ]]; then
+                    pre_assets+=("dist-packages-linux/latest-linux.yml")
+                  fi
+                  up_pids=()
+                  for f in "${pre_assets[@]}"; do
+                    (
+                      if gh release upload "$TAG" "$f" --clobber; then
+                        echo "  pre-uploaded: $(basename "$f")"
+                        printf '%s\n' "$(basename "$f")" >> "$RUNNER_TEMP/preuploaded-assets.txt"
+                      fi
+                    ) &
+                    up_pids+=("$!")
+                  done
+                  for p in "${up_pids[@]}"; do wait "$p" || true; done
+                  echo "[timing] linux pre-upload: $((SECONDS - t_up))s"
+                fi
+              fi
+            ) > "$RUNNER_TEMP/preupload-linux.log" 2>&1 &
+            pid_linux_upload=$!
+          fi
+
           wait "$pid_win" || { echo "::error::Windows NSIS+Portable 패키징 실패"; status=1; }
+          if [[ -n "$pid_linux_upload" ]]; then
+            wait "$pid_linux_upload" || true
+          fi
 
           for target in linux win; do
             echo "::group::electron-builder ($target)"
             cat "$RUNNER_TEMP/eb-$target.log"
             echo "::endgroup::"
           done
+          if [[ -s "$RUNNER_TEMP/preupload-linux.log" ]]; then
+            echo "::group::linux 사전 업로드"
+            cat "$RUNNER_TEMP/preupload-linux.log"
+            echo "::endgroup::"
+          fi
           if (( status != 0 )); then exit "$status"; fi
 
           mkdir -p dist-packages
           shopt -s nullglob
           for f in dist-packages-linux/*.AppImage dist-packages-linux/latest-linux.yml; do
+            [[ "$(basename "$f")" == "OPRN.Studio-linux.AppImage" ]] && continue
             mv -- "$f" dist-packages/
           done
           for f in dist-packages-win/*.exe dist-packages-win/OPRN.Studio-Setup-*.exe.blockmap dist-packages-win/latest.yml; do
@@ -785,7 +837,14 @@ jobs:
           max_parallel=9
           pids=()
           upload_status=0
+          skipped_pre=0
           for asset in "${assets[@]}"; do
+            base_name="$(basename "$asset")"
+            if [[ -s "$RUNNER_TEMP/preuploaded-assets.txt" ]] && grep -Fxq -- "$base_name" "$RUNNER_TEMP/preuploaded-assets.txt"; then
+              echo "  already pre-uploaded: $base_name"
+              skipped_pre=$((skipped_pre + 1))
+              continue
+            fi
             upload_one "$asset" &
             pids+=("$!")
             if (( ${#pids[@]} >= max_parallel )); then
@@ -797,7 +856,7 @@ jobs:
             wait "$pid" || upload_status=1
           done
           if (( upload_status != 0 )); then exit "$upload_status"; fi
-          echo "업로드 완료: $TAG (총 ${#assets[@]}개, 업데이트 파일 ${#feed[@]}개)"
+          echo "업로드 완료: $TAG (총 ${#assets[@]}개 · 사전 업로드 ${skipped_pre}개 · 업데이트 파일 ${#feed[@]}개)"
 
       # ── ③ 검증 → 발행 ──────────────────────────────────────────────────────────
       # 이름·크기를 한 번 더 읽어 확인한다. 발행은 그 뒤에만. 검증에 실패하면 스텝이 실패해

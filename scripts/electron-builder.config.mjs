@@ -79,6 +79,10 @@ export default {
   nsis: {
     oneClick: true,
     perMachine: false,
+    // perMachine: false(사용자 폴더 무권한 설치)에서는 elevate.exe 가 불필요하다.
+    // 기본값 true 면 CopyElevateHelper 가 719MB .nsis.7z 아카이브에 105KB elevate.exe 를 끼워 넣기 위해
+    // nsis·portable 각각 7za a 를 다시 돌려 1.44GB 를 재작성한다(SEVENZIP_REUSE_NSIS_ARCHIVE reflink 도 깨짐).
+    packElevateHelper: false,
     runAfterFinish: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
@@ -88,6 +92,7 @@ export default {
     artifactName: "OPRN.Studio-Setup-${version}.${ext}",
   },
   portable: {
+    packElevateHelper: false,
     splashImage: "build/portable-splash.bmp",
   },
   // 자동 업데이트 공급자(2026-11-24, electron/main/appUpdate.ts). 패키지 안 app-update.yml 과 dist-packages 의

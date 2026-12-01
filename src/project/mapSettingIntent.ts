@@ -5,6 +5,7 @@
 //  - 대신 각 맵의 기본 칩셋 시대와 처음 기획 메모(map.note)를 프롬프트와 카탈로그 정렬의 **기본 나침반**으로 삼아,
 //    사용자가 순수 현대 맵을 기획한 뒤 「벤치랑 가로등 놓아 줘」처럼 일반 명사만 말했을 때 중세/판타지 소품으로 빗나가지 않게 유도한다.
 import type { Project, TilesetDef } from "./types";
+import { readMap, readTileset } from "./lazyTilesetRead";
 
 export type MapEraGroupId =
   | "modern"
@@ -195,7 +196,9 @@ export function interiorStyleBucketOf(
   tilesetId?: string | null,
 ): InteriorStyleBucket | undefined {
   if (!tilesetId) return undefined;
-  const ts = project.tilesets[tilesetId];
+  // 읽기 전용 메타 확인 — draft.tilesets 직접 인덱싱은 매 stamp_object 호출마다
+  // 지연 타일셋 전체를 structuredClone + 커밋 시 jsonEqual 시키므로 readTileset 으로 읽는다.
+  const ts = readTileset(project.tilesets, tilesetId);
   if (ts?.image?.type === "uploaded" && !ts.family) return undefined;
   if (/^joseon_baram/iu.test(tilesetId) || ts?.family === "oprn-joseon") return "joseon-trad";
   if (/^sengoku_edo/iu.test(tilesetId) || ts?.family === "oprn-sengoku") return "sengoku-jp";
@@ -352,7 +355,7 @@ export function resolveRecommendedInteriorGuide(
   houseKitIds: readonly (string | null | undefined)[] = [],
 ): RecommendedInteriorGuide | undefined {
   if (exteriorTilesetId) {
-    const extTs = project.tilesets[exteriorTilesetId];
+    const extTs = readTileset(project.tilesets, exteriorTilesetId);
     if (extTs?.image?.type === "uploaded" && !extTs.family) return undefined;
   }
   for (const kid of houseKitIds) {
@@ -374,7 +377,7 @@ export function formatEraGuidanceLine(
   houseKitIds: readonly (string | null | undefined)[],
   instruction: string,
 ): string | null {
-  const map = project.maps[mapId];
+  const map = readMap(project.maps, mapId);
   if (!map) return null;
   const guide = resolveRecommendedInteriorGuide(project, map.tilesetId, houseKitIds);
   if (!guide) return null;
