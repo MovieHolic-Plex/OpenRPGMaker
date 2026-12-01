@@ -406,7 +406,7 @@ export function renderTiles<
           leaders = new Map();
           for (const images of resident.cells.values()) for (const image of images) {
             const animation = (image as RenderedEventSprite).anims as TileAnimationState | undefined;
-            if (image.visible !== false && animation?.currentAnim) leaders.set(animation.currentAnim.key, animation);
+            if (image.visible !== false && animation?.currentAnim) leaders.set(tileAnimationLeaderKey(animation.currentAnim.key), animation);
           }
           tileAnimationLeaders.set(host, leaders);
         }
