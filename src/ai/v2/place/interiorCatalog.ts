@@ -207,6 +207,10 @@ export function resolveInteriorSpec(
   if (opts.style?.trim()) {
     const raw = opts.style.trim();
     const mapped = STYLE_TO_ROOM_TILESET[placeStyleOf({ style: raw }) ?? "fantasy"];
+    if (!HAND_INTERIOR_SPECS[raw] && mapped === HAND_INTERIOR_TILESET_ID) {
+      const gameTbl = gameInteriorTable(project, opts.currentMapId);
+      if (gameTbl) { const resolvedGame = byId(gameTbl); if (resolvedGame) return resolvedGame; }
+    }
     return byId(HAND_INTERIOR_SPECS[raw] ? raw : mapped);
   }
   const t = interiorTilesetFor(project, opts.currentMapId);

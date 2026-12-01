@@ -158,8 +158,12 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     const vertical = w.vert.has(i0) && !w.horiz.has(i0);
     const badLeaf = d.piece !== undefined && d.piece !== null && d.piece !== "" && !isDoorPiece(d.piece);
     const pieceDef = !badLeaf && d.piece ? S.objects[d.piece] : undefined;
-    const pieceW = !vertical && pieceDef?.kind === "door" ? Math.max(1, pieceDef.w) : 1;
-    const hWidth = Math.max(d.width ?? pieceW, pieceW);
+    const isCatalogDoor = !vertical && pieceDef?.kind === "door";
+    const pieceW = isCatalogDoor ? Math.max(1, pieceDef.w) : 1;
+    if (isCatalogDoor && d.width !== undefined && d.width !== pieceW) {
+      warnings.push(`adjusted — door ${P(d.x, d.y)} "${d.piece}" uses its exact ${pieceW}-cell piece width instead of width ${d.width}.`);
+    }
+    const hWidth = isCatalogDoor ? pieceW : Math.max(1, d.width ?? 1);
     const cells: number[] = [];
     if (!vertical) { for (let s = 0; s < hWidth; s++) for (let t = 0; t < w.thickness; t++) cells.push(idx(d.x + s, d.y + t)); }
     else for (let t = 0; t < w.thickness; t++) for (const dy of [0, -1, -2]) cells.push(idx(d.x + t, d.y + dy));
