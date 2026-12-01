@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "포스트 아포칼립스 황무지 Wave12 스토어 팩",
-  "summary": "Carbon Medium Gold-Standard 3/4 wasteland-ruins Wave 1+2 pack (36 sprites, wasteland-ruins.json)",
+  "summary": "Carbon Medium Gold-Standard 3/4 wasteland-ruins Wave 1+2 pack (37 sprites, wasteland-ruins.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_wasteland-ruins-ogv2-w12",
         "name": "wasteland-ruins-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "e8fe45ee12ee8fd89daff7f820180e3fbd68bc9dce5ac56b66073c2b2a0c3abe",
+        "blob": "3b20305a3de7df82023bd945a70dba39f8109bd549411af34cc46eab02ad6574",
         "mime": "image/png",
         "meta": {
           "width": 256,
           "height": 544,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 536
+          "frameCount": 539
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 536,
+        "count": 539,
         "passability": [
           {
             "up": true,
@@ -3262,6 +3262,24 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -3800,9 +3818,15 @@
           "lower",
           "lower",
           "lower",
-          "lower"
+          "lower",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -13454,6 +13478,51 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "황무지 주점 영문 네온 간판 (오버레이) (1,1)",
+            "description": "Part of kit wl-sign-en-saloon-bar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "영어",
+              "네온",
+              "BAR"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 주점 영문 네온 간판 (오버레이) (2,1)",
+            "description": "Part of kit wl-sign-en-saloon-bar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "영어",
+              "네온",
+              "BAR"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황무지 주점 영문 네온 간판 (오버레이) (3,1)",
+            "description": "Part of kit wl-sign-en-saloon-bar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "영어",
+              "네온",
+              "BAR"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -14319,7 +14388,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "핑크 네온 'BAR' 간판, 줄무늬 천막 차양, 프로판 가스통, 드럼통 야외 테라스를 갖춘 고철 주점.",
+              "description": "칵테일·번개·거품 맥주잔 네온 픽토그램 간판, 줄무늬 천막 차양, 프로판 가스통, 드럼통 야외 테라스를 갖춘 고철 주점.",
               "placementRules": "",
               "tags": [
                 "wasteland",
@@ -16549,24 +16618,69 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "wl-sign-en-saloon-bar",
+            "kind": "section",
+            "name": "황무지 주점 영문 네온 간판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  536,
+                  537,
+                  538
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황무지 생존자 고철 주점 픽토그램 본체의 sign 슬롯에 덧씌우는 영문('BAR') 네온 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "영어",
+                "네온",
+                "BAR",
+                "황무지 주점 영문 네온 간판 (오버레이)",
+                "wl-sign-en-saloon-bar"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "2bb0ee6bbb6b40f933c39882344aaf5222eb69c2997d65e063fd927403aff8eb"
+    "3a52d58727f98be21bd85545a91c273093a050c9dd6473dd0c3570eb4a0d283f"
   ],
   "blobs": [
     {
-      "sha256": "e8fe45ee12ee8fd89daff7f820180e3fbd68bc9dce5ac56b66073c2b2a0c3abe",
+      "sha256": "3b20305a3de7df82023bd945a70dba39f8109bd549411af34cc46eab02ad6574",
       "mime": "image/png",
-      "bytes": 104210
+      "bytes": 105341
     },
     {
-      "sha256": "2bb0ee6bbb6b40f933c39882344aaf5222eb69c2997d65e063fd927403aff8eb",
+      "sha256": "3a52d58727f98be21bd85545a91c273093a050c9dd6473dd0c3570eb4a0d283f",
       "mime": "image/png",
-      "bytes": 120823
+      "bytes": 121937
     }
   ]
 }

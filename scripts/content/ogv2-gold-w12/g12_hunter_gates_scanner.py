@@ -27,9 +27,9 @@ Produces ONLY these 6 authentic 16px-grid 3/4 top-down pixel-art sprites locked 
      windshield reflection, detailed wheel arches).
 
   5. hg-prop-control-barricade.png    (4x2 = 64x32px)
-     Heavy yellow-and-gunmetal Association blast barricade (`steel`/`yellow` hazard
-     stripes, blinking amber beacon lights `orange`, digital `출입통제` / warning
-     emblem & weighted rubber feet).
+     Heavy amber-gold & gunmetal Association blast barricade (`steel`/`orange` hazard
+     stripes, blinking amber beacon lights `orange`, universal `<< ! >>` warning
+     triangle + directional hazard chevrons & weighted rubber feet).
 
   6. hg-prop-portable-floodlight.png  (2x3 = 32x48px)
      Tactical yellow generator box (`yellow`/`steel`) supporting telescopic mast with
@@ -1565,67 +1565,39 @@ def gen_gate_scanner_truck(ramps: dict[str, list[tuple[int, int, int]]]) -> Canv
 
 # ==============================================================================
 # 5. hg-prop-control-barricade.png (4x2 = 64x32px)
-#    Heavy Yellow-and-Gunmetal Hunter Association Blast Barricade (`출입통제`)
+#    Heavy Amber-Gold & Gunmetal Hunter Association Blast Barricade (`<< ! >>`)
 # ==============================================================================
 
-BARRICADE_GLYPHS_10: dict[str, tuple[str, ...]] = {
-    # 7w x 10h '출': ㅊ (r0..2) + 1px gap + ㅜ (r4..5) + ㄹ (r5..9 with 's' subtone top)
-    "출": (
-        "0011100",
-        "0111110",
-        "0100010",
-        "0000000",
-        "1111111",
-        "0ss1ss0",
-        "0000010",
-        "0111110",
-        "0100000",
-        "0111110",
-    ),
-    # 7w x 10h '입': ㅇ+ㅣ (r0..4) + ㅂ (r5..9)
-    "입": (
-        "0111001",
-        "1000101",
-        "1000101",
-        "0111001",
-        "0000001",
-        "0100010",
-        "0100010",
-        "0111110",
-        "0100010",
-        "0111110",
-    ),
-    # 7w x 10h '통': ㅌ (r0..3 with 's' mid-stroke) + ㅗ (r4..5) + gap + ㅇ (r7..9)
-    "통": (
-        "0111110",
-        "01sss00",
-        "0100000",
-        "0111110",
-        "0001000",
-        "1111111",
-        "0000000",
-        "0011100",
-        "0100010",
-        "0011100",
-    ),
-    # 8w x 10h '제': ㅈ (cols 0..3) + ㅓ (cols 4..5) + 1px gap (col 6) + ㅣ (col 7)
-    "제": (
-        "11110101",
-        "00100101",
-        "01100101",
-        "01101101",
-        "10010101",
-        "10010101",
-        "10010101",
-        "00000101",
-        "00000101",
-        "00000101",
-    ),
-}
+def _draw_amber_hazard_band(
+    cv: Canvas,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
+    period: int = 6,
+    bright_top: bool = True,
+) -> None:
+    """45-degree high-visibility amber-yellow & gunmetal hazard stripe band."""
+    for y in range(y0, y1 + 1):
+        dy = y - y0
+        for x in range(x0, x1 + 1):
+            phase = (x - x0 + dy) % period
+            if phase < period // 2:
+                if bright_top and y == y0:
+                    cv.px(x, y, "orange", 5)
+                elif y == y1:
+                    cv.px(x, y, "orange", 3)
+                else:
+                    cv.px(x, y, "orange", 4)
+            else:
+                if bright_top and y == y0:
+                    cv.px(x, y, "steel", 2)
+                else:
+                    cv.px(x, y, "asphalt", 1)
 
 
 def _draw_amber_beacon_dome(cv: Canvas, x0: int, y0: int) -> None:
-    """Sculpt a 5x5 caged blinking amber strobe beacon (`orange`/`yellow`/`white`)."""
+    """Sculpt a 5x5 caged blinking amber strobe beacon (`orange`/`cha`/`white`)."""
     # Mounting collar at y0+4
     cv.hline(x0, x0 + 4, y0 + 4, "steel", 2)
     cv.px(x0 + 1, y0 + 4, "steel", 4)
@@ -1635,9 +1607,9 @@ def _draw_amber_beacon_dome(cv: Canvas, x0: int, y0: int) -> None:
         cv.px(x0, y0 + dy, "orange", 0)
         cv.px(x0 + 4, y0 + dy, "red", 0)
     cv.px(x0 + 1, y0 + 1, "white", 6)
-    cv.px(x0 + 2, y0 + 1, "yellow", 5)
+    cv.px(x0 + 2, y0 + 1, "orange", 5)
     cv.px(x0 + 3, y0 + 1, "orange", 4)
-    cv.px(x0 + 1, y0 + 2, "yellow", 5)
+    cv.px(x0 + 1, y0 + 2, "orange", 5)
     cv.px(x0 + 2, y0 + 2, "white", 6)
     cv.px(x0 + 3, y0 + 2, "orange", 5)
     cv.hline(x0 + 1, x0 + 3, y0 + 3, "orange", 3)
@@ -1663,12 +1635,12 @@ def gen_control_barricade(ramps: dict[str, list[tuple[int, int, int]]]) -> Canva
         cv.hline(fx0, fx1, 26, "asphalt", 3)
         cv.px(fx0, 26, "asphalt", 0)
         cv.px(fx1, 26, "asphalt", 0)
-        # Heavy front rubber block + yellow high-vis toe stripe (y=27..29)
+        # Heavy front rubber block + amber-gold high-vis toe stripe (y=27..29)
         cv.rect(fx0, 27, fx1, 28, "asphalt", 1)
         cv.hline(fx0, fx1, 29, "asphalt", 0)
         cv.px(fx0, 27, "asphalt", 0)
         cv.px(fx1, 27, "asphalt", 0)
-        cv.hline(fx0 + 3, fx1 - 3, 27, "yellow", 4)
+        cv.hline(fx0 + 3, fx1 - 3, 27, "orange", 5)
 
     # Horizontal steel under-truss bar linking the three weighted feet (y=25..26)
     cv.hline(14, 26, 25, "steel", 3)
@@ -1676,16 +1648,16 @@ def gen_control_barricade(ramps: dict[str, list[tuple[int, int, int]]]) -> Canva
     cv.hline(37, 49, 25, "steel", 3)
     cv.hline(37, 49, 26, "steel", 1)
 
-    # 3. 3/4 Sloped Gunmetal Blast Top Deck & Diagonal Yellow/Steel Hazard Lip (x=9..54, y=6..10)
+    # 3. 3/4 Sloped Gunmetal Blast Top Deck & Diagonal Amber/Steel Hazard Lip (x=9..54, y=6..10)
     cv.hline(9, 54, 6, "steel", 0)
     cv.hline(9, 54, 7, "steel", 6)          # Sunlit rear-top armor bevel
     cv.hline(9, 54, 8, "steel", 4)          # 3/4 top blast plate
     for rx in (16, 26, 37, 47):
         cv.px(rx, 8, "steel", 2)            # Top armor bolt rivets
-    # Beveled front-top 45-degree yellow/gunmetal hazard stripe band (y=9..10)
-    draw_hazard_chevron_band(cv, 10, 9, 53, 10, period=6, bright_top=True)
+    # Beveled front-top 45-degree amber-yellow/gunmetal hazard stripe band (y=9..10)
+    _draw_amber_hazard_band(cv, 10, 9, 53, 10, period=6, bright_top=True)
     # Subtle warm amber light spill from beacons onto outer ends of top deck
-    cv.hline(10, 12, 7, "yellow", 5)
+    cv.hline(10, 12, 7, "orange", 5)
     cv.hline(51, 53, 7, "orange", 4)
 
     # 4. Left & Right Heavy Octagonal Gunmetal End-Pylons (x=4..9 and x=54..59, y=6..25)
@@ -1711,54 +1683,79 @@ def gen_control_barricade(ramps: dict[str, list[tuple[int, int, int]]]) -> Canva
     _draw_amber_beacon_dome(cv, x0=5, y0=1)
     _draw_amber_beacon_dome(cv, x0=54, y0=1)
 
-    # 6. Recessed Armored Front Panel: Warning Emblem + Digital `출입통제` Matrix + Lower Stripes
-    # Structural bezel around front panel (x=10..53, y=11..24)
+    # 6. Recessed Armored Control Sign: Universal `<< ! >>` Warning Triangle + Hazard Chevrons
+    # Structural bezel around front sign (x=10..53, y=11..24)
     cv.hline(10, 53, 11, "steel", 2)
-    cv.rect(10, 12, 53, 21, "steel", 1)
+    cv.rect(10, 12, 53, 21, "kuro", 0)
+    # Crisp dark navy/slate LED matrix interior (x=11..52, y=12..21) with amber corner rivets
+    for y in range(12, 22):
+        for x in range(11, 53):
+            cv.px(x, y, "navy" if (x + y) % 4 != 0 else "kuro", 0)
+    for rx in (11, 52):
+        cv.px(rx, 12, "orange", 4)
+        cv.px(rx, 21, "orange", 3)
 
-    # Left Sub-Panel (x=11..18, y=12..21): High-Visibility Yellow Hazard Triangle Emblem (`!`)
-    cv.rect(11, 12, 18, 21, "asphalt", 1)
-    tri_rows = {
-        13: (14, 15),
-        14: (14, 15),
-        15: (13, 16),
-        16: (13, 16),
-        17: (12, 17),
-        18: (12, 17),
-        19: (11, 18),
-        20: (11, 18),
+    # Centered Bold Warning Exclamation Triangle (`!`) at x=26..37, y=12..21 (12w x 10h)
+    tri_spans = {
+        12: (31, 32),
+        13: (30, 33),
+        14: (29, 34),
+        15: (29, 34),
+        16: (28, 35),
+        17: (28, 35),
+        18: (27, 36),
+        19: (27, 36),
+        20: (26, 37),
     }
-    for ty, (lx, rx) in tri_rows.items():
-        cv.hline(lx, rx, ty, "yellow", 5 if ty <= 16 else 4)
-        cv.px(lx, ty, "yellow", 2)
-        cv.px(rx, ty, "orange", 3)
-    # Crisp dark exclamation mark inside hazard triangle
-    cv.vline(14, 15, 17, "asphalt", 0)
-    cv.vline(15, 15, 17, "asphalt", 0)
-    cv.px(14, 19, "asphalt", 0)
-    cv.px(15, 19, "asphalt", 0)
+    for ty, (lx, rx) in tri_spans.items():
+        # 1px dark drop shadow at right/bottom for crisp 3D depth
+        cv.px(rx + 1, ty + 1, "ink", 0)
+        for tx in range(lx, rx + 1):
+            if tx == lx or ty == 12:
+                cv.px(tx, ty, "orange", 5)
+            elif tx == rx or ty == 20:
+                cv.px(tx, ty, "orange", 3)
+            else:
+                cv.px(tx, ty, "orange", 5 if ty <= 16 else 4)
+    # Specular highlight on upper-left apex bevel
+    cv.px(31, 13, "white", 6)
+    cv.px(30, 14, "cha", 7)
+    # Bold 2px-wide dark exclamation mark (`!`) inside triangle
+    cv.rect(31, 14, 32, 17, "ink", 0)
+    cv.rect(31, 19, 32, 19, "ink", 0)
 
-    # Steel vertical mullion separating emblem from digital LED display (x=19)
-    cv.vline(19, 11, 22, "steel", 3)
+    # Flanking Directional Hazard Chevrons: Left `<<` (x=13..23) & Right `>>` (x=40..50), y=13..20
+    # Left chevrons pointing outward-left (`< <`): apex at y=16..17
+    for c_idx, base_x in enumerate((13, 19)):
+        tone_hi = 5 if c_idx == 0 else 4
+        for dy_arm in range(4):
+            y_up = 16 - dy_arm
+            y_dn = 17 + dy_arm
+            ax = base_x + dy_arm
+            # 2px thick crisp LED chevron stroke + subtle warm glow
+            for xx, ti in ((ax, tone_hi), (ax + 1, tone_hi), (ax + 2, 3)):
+                cv.px(xx, y_up, "orange", ti)
+                cv.px(xx, y_dn, "orange", ti)
+        # Hot core gleam at chevron tip
+        cv.px(base_x, 16, "white" if c_idx == 0 else "cha", 6 if c_idx == 0 else 7)
+        cv.px(base_x + 1, 16, "orange", 5)
 
-    # Right Main Panel (x=20..53, y=12..21): Dark LED Matrix Displaying `출입통제`
-    cv.rect(20, 12, 53, 21, "navy", 0)
-    # Render the 4 crisp Hangul glyphs: widths 7 + 1 + 7 + 1 + 7 + 1 + 8 = 32px (x=21..52, y=12..21)
-    gx = 21
-    for ch in ("출", "입", "통", "제"):
-        w_ch = cv.bitmap_glyph(
-            gx,
-            12,
-            BARRICADE_GLYPHS_10[ch],
-            fg=("yellow", 5),
-            sub=("orange", 4),
-            shadow=None,
-        )
-        gx += w_ch + 1
+    # Right chevrons pointing outward-right (`> >`): mirror-symmetric at x=40..50
+    for c_idx, tip_x in enumerate((50, 44)):
+        tone_hi = 5 if c_idx == 0 else 4
+        for dy_arm in range(4):
+            y_up = 16 - dy_arm
+            y_dn = 17 + dy_arm
+            ax = tip_x - dy_arm
+            for xx, ti in ((ax, tone_hi), (ax - 1, tone_hi), (ax - 2, 3)):
+                cv.px(xx, y_up, "orange", ti)
+                cv.px(xx, y_dn, "orange", ti)
+        cv.px(tip_x, 16, "white" if c_idx == 0 else "cha", 6 if c_idx == 0 else 7)
+        cv.px(tip_x - 1, 16, "orange", 5)
 
-    # Lower steel sill + Yellow-and-Gunmetal Hazard Kickplate (y=22..24)
+    # Lower steel sill + Amber-and-Gunmetal Hazard Kickplate (y=22..24)
     cv.hline(10, 53, 22, "steel", 4)
-    draw_hazard_chevron_band(cv, 10, 23, 53, 24, period=6, bright_top=False)
+    _draw_amber_hazard_band(cv, 10, 23, 53, 24, period=6, bright_top=False)
 
     return cv
 
@@ -1965,6 +1962,12 @@ def parse_args() -> argparse.Namespace:
         help="Locked palette JSON path (default: harness/object-gen-v2/palettes/hunter-gate.json)",
     )
     parser.add_argument(
+        "--only",
+        type=str,
+        default="",
+        help="Comma-separated filenames or stems to emit (empty = all 6).",
+    )
+    parser.add_argument(
         "--x4",
         action="store_true",
         help="Also emit *-x4.png nearest-neighbor previews alongside 1x PNGs",
@@ -1973,17 +1976,49 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> int:
+    import shutil
+    import sys
+    import tempfile
+
+    sys.path.insert(0, str(ROOT / "harness/object-gen-v2"))
+    from objectgen_v2.palette import load_palette, verify_sprite  # noqa: E402
+
     args = parse_args()
     ramps = load_ramps(args.palette)
+    allowed_rgb = load_palette(args.palette)
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    only_set = {s.strip().removesuffix(".png") for s in args.only.split(",") if s.strip()}
 
-    for filename, builder in SPRITE_BUILDERS:
-        cv = builder(ramps)
-        out_path = args.out_dir / filename
-        cv.save(out_path, also_x4=args.x4)
-        print(f"Wrote {out_path} ({cv.w}x{cv.h})")
+    failed = False
+    with tempfile.TemporaryDirectory(prefix="stage_g12_") as tmp_s:
+        stage_dir = Path(tmp_s)
+        staged: list[tuple[Path, Path]] = []
+        for filename, builder in SPRITE_BUILDERS:
+            if only_set and filename.removesuffix(".png") not in only_set:
+                continue
+            stg_path = stage_dir / filename
+            out_path = args.out_dir / filename
+            cv = builder(ramps)
+            cv.save(stg_path, also_x4=False)
+            rep = verify_sprite(stg_path, allowed_rgb, forbid_pure_black=True)
+            status = "PASS" if rep.ok else f"FAIL ({'; '.join(rep.errors)})"
+            print(
+                f"[{status}] {filename} ({rep.width}x{rep.height}) "
+                f"pv={rep.palette_violations} av={rep.alpha_violations} black={rep.pure_black_pixels}"
+            )
+            if not rep.ok:
+                failed = True
+            else:
+                staged.append((stg_path, out_path))
+                if args.x4:
+                    x4 = cv.im.resize((cv.w * 4, cv.h * 4), resample=Image.Resampling.NEAREST)
+                    x4.save(out_path.with_name(f"{out_path.stem}-x4.png"), format="PNG")
 
-    return 0
+        if not failed:
+            for stg_path, out_path in staged:
+                shutil.copy2(stg_path, out_path)
+
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

@@ -1,20 +1,17 @@
 #!/usr/bin/env python3
-"""OGv2 Gold Standard Wave-12 (G21) — Occult-Zombie Korean Buildings A.
+"""OGv2 Gold Standard Wave-12 (G21) — Occult-Zombie Korean Buildings A + KO Sign Overlays.
 
-Generates ONLY 4 Gold Standard 3/4 pixel-art Korean occult/apocalypse buildings
+Generates 4 Gold Standard 3/4 pixel-art occult/apocalypse base buildings (100% language-universal
+pictograms + Geneva-compliant emerald medical crosses) plus 3 modular Korean `sign_overlay` plates,
 strictly locked to `palettes/occult-zombie.json` (pv=0, av=0, zero #000000):
 
-  1. oz-bld-abandoned-hospital.png (144x144, 9x9) — Abandoned Korean General Hospital (`세광병원`)
-  2. oz-bld-shaman-shrine.png      (96x96,   6x6) — Eerie Korean Mudang Exorcism Shrine (`천지신당`)
-  3. oz-bld-looted-mart.png        (112x96,  7x6) — Ransacked Neighborhood Supermarket (`우리마트`)
-  4. oz-bld-old-redbrick-villa.png (96x112,  6x7) — Talisman-Sealed 1990s Red-Brick Villa (`적벽돌 다세대 빌라`)
-
-Strict Gold Standard Architectural Directives:
-  - Material-colored [0] ramp contours (`concrete[0]`, `stone[0]`, `brick[0]`, `kawara[0]`, `wood[0]`, `steel[0]`)
-  - Crisp, unmistakable 9x10 pixel Hangul glyph bitmaps + 1px drop shadow inside 14-16px framed fascia signboards
-  - Deep 3/4 rooftop planes (26-38% height) with authentic Korean rooftop water tanks, HVAC, kawara tile courses
-  - Rich interior depth behind shattered/lattice windows (zero lazy X-diagonals across panes)
-  - Centered bottom entrances (`dx = (w - 2) // 2`) with atmospheric occult & quarantine storytelling
+  1. oz-bld-abandoned-hospital.png (144x144, 9x9) — Abandoned General Hospital (Emerald Cross + ECG + Ward Bed; signSlot dx=2,dy=6,5x1)
+  2. oz-bld-shaman-shrine.png      (96x96,   6x6) — Mudang Exorcism Shrine (Golden Lotus / Samjoko / Bell Plaque; signSlot dx=2,dy=3,3x1)
+  3. oz-bld-looted-mart.png        (112x96,  7x6) — Ransacked Supermarket (Shopping Cart + Apple/Bottle Basket; signSlot dx=1,dy=3,5x1)
+  4. oz-bld-old-redbrick-villa.png (96x112,  6x7) — Talisman-Sealed 1990s Red-Brick Villa
+  5. oz-sign-ko-hospital.png       (80x16,   5x1) — Modular Korean Sign Overlay (`세광병원` + Emerald Cross)
+  6. oz-sign-ko-shaman-shrine.png  (48x16,   3x1) — Modular Korean Sign Overlay (`당산신당`)
+  7. oz-sign-ko-looted-mart.png    (80x16,   5x1) — Modular Korean Sign Overlay (`우리마트`)
 """
 from __future__ import annotations
 
@@ -267,6 +264,18 @@ GLYPHS_9X10: dict[str, list[str]] = {
         ".#.....#.",
         ".#.....#.",
         "..#####..",
+    ],
+    "산": [
+        "...#..#..",
+        "..#.#.#..",
+        "..#.#.###",
+        ".#..#.#..",
+        "#...#.#..",
+        "......#..",
+        ".#.......",
+        ".#.......",
+        ".#.......",
+        ".#######.",
     ],
     # 우리마트 (Woori Neighborhood Supermarket)
     "우": [
@@ -895,7 +904,7 @@ def build_abandoned_hospital() -> Canvas:
     draw_talisman(cv, 70, 77, w=4, h=9, tilted=0, aged=True)
 
     # ------------------------------------------------------------------
-    # 3) FRAMED MAIN HOSPITAL FASCIA SIGNBOARD (`세광병원`, y=96..111, 16px!)
+    # 3) FRAMED MAIN HOSPITAL FASCIA SIGNBOARD (Pictograms, y=96..111, signSlot dx=2,dy=6,5x1 -> x=32..111)
     # ------------------------------------------------------------------
     cv.bevel_box(
         3,
@@ -909,46 +918,81 @@ def build_abandoned_hospital() -> Canvas:
     )
     # Subtle medical teal bottom accent bar along fascia interior
     cv.hline(5, 137, 109, C("teal", 2))
-    for gx in range(28, 86):
+    for gx in range(34, 110):
         cv.p(gx, 109, C("teal", 4 if gx % 3 != 0 else 3))
 
-    # Left Backlit Hospital Red Cross Emblem (`적십자 마크`, x=9..23, y=98..109)
-    cv.bevel_box(9, 98, 23, 109, C("steel", 1), C("white", 6), C("coolwhite", 3), C("white", 5))
-    # Bold symmetrical crimson cross + 1px shadow
-    cv.rect(15, 100, 18, 108, C("red", 1))
-    cv.rect(12, 103, 21, 105, C("red", 1))
-    cv.rect(15, 100, 17, 107, C("red", 3))
-    cv.rect(12, 102, 20, 105, C("red", 3))
-    cv.p(15, 100, C("red", 4))
-    cv.p(12, 102, C("red", 4))
+    # Left Flank (`x=8..28, y=98..108`): Clinical Ward Bed + IV Drip Pole Pictogram (zero text, zero red!)
+    cv.box(8, 98, 28, 108, C("steel", 2), C("navy", 1))
+    # IV drip stand on left (x=11..13, y=100..106)
+    cv.vline(12, 100, 106, C("steel", 4))
+    cv.hline(11, 13, 100, C("steel", 5))
+    cv.rect(13, 101, 14, 102, C("teal", 5))  # glowing mint IV bag
+    # Hospital bed frame, pillow & patient blanket (x=15..26, y=101..106)
+    cv.vline(15, 101, 106, C("coolwhite", 5))  # headboard
+    cv.vline(26, 103, 106, C("coolwhite", 4))  # footboard
+    cv.rect(16, 102, 18, 103, C("white", 6))   # white pillow
+    cv.rect(19, 103, 25, 104, C("teal", 4))    # surgical-mint blanket
+    cv.hline(15, 26, 105, C("steel", 4))       # bed rail
 
-    # Crisp 9x10 Pixel Hangul `세광병원` (x=29..72, y=99..108)
-    draw_hangul_sign(
-        cv,
-        x0=29,
-        y0=99,
-        text="세광병원",
-        fg=C("white", 6),
-        shadow=C("teal", 0),
-        spacing=2,
-        dim_last_corner=C("coolwhite", 3),
-    )
+    # Central `signSlot` Module (`x=32..111, y=96..111`, 5x1 tiles):
+    # Subtle vertical modular seam dividers at x=32 & x=111 so `oz-sign-ko-hospital.png` swaps seamlessly
+    cv.vline(32, 97, 110, C("steel", 2))
+    cv.vline(111, 97, 110, C("steel", 2))
 
-    # Right Emergency Medical Sub-Sign (`응급 24시`, cracked corner exposing wires, x=82..135)
-    cv.box(82, 99, 135, 108, C("steel", 2), C("navy", 1))
-    # Red emergency pill badge on left of sub-sign
-    cv.rect(84, 101, 98, 106, C("red", 2))
-    cv.hline(85, 97, 101, C("red", 4))
-    # Stylized mini white `ER` pixel indicator inside red pill
-    for py, row in enumerate(["###.###", "#...#.#", "##..##.", "#...#.#", "###.#.#"]):
-        for px, ch in enumerate(row):
-            if ch == "#":
-                cv.p(88 + px, 101 + py, C("white", 6))
-    # Broken/shattered acrylic sub-panel on far right (x=108..134)
-    cv.rect(112, 100, 134, 107, C("kuro", 0))
-    cv.line(108, 100, 114, 107, C("coolwhite", 3))
-    cv.hline(115, 131, 103, C("steel", 2))  # exposed dead fluorescent tube
-    cv.line(126, 100, 129, 105, C("orange", 4))  # dangling copper wire
+    # (A) Geneva-Compliant Backlit Emerald Hospital Cross Emblem (`x=35..49, y=98..109`)
+    cv.bevel_box(35, 98, 49, 109, C("steel", 1), C("white", 6), C("coolwhite", 3), C("white", 5))
+    # Crisp 1px shadow + symmetrical emerald medical cross (`green[3..4]`)
+    cv.rect(41, 100, 44, 108, C("green", 1))
+    cv.rect(38, 103, 47, 105, C("green", 1))
+    cv.rect(41, 100, 43, 107, C("green", 3))
+    cv.rect(38, 102, 46, 105, C("green", 3))
+    cv.hline(41, 43, 100, C("green", 4))
+    cv.hline(38, 46, 102, C("green", 4))
+    cv.p(41, 100, C("green", 5))
+    cv.p(38, 102, C("green", 5))
+
+    # (B) Cyan/Mint ECG Lifeline Pulse Monitor Cartouche (`x=52..91, y=98..108`)
+    cv.box(52, 98, 91, 108, C("teal", 1), C("kuro", 0))
+    for gx in range(55, 89, 4):
+        for gy in (100, 103, 106):
+            cv.p(gx, gy, C("teal", 0))
+    # Baseline & crisp P-Q-R-S-T heartbeat spikes across x=54..89
+    ecg_pts = [
+        (54, 104), (57, 104), (59, 103), (61, 104),
+        (63, 106), (65, 99), (67, 107), (69, 102), (71, 104),
+        (75, 104), (77, 103), (79, 104),
+        (81, 106), (83, 100), (85, 107), (87, 103), (89, 104),
+    ]
+    for i in range(len(ecg_pts) - 1):
+        x0_p, y0_p = ecg_pts[i]
+        x1_p, y1_p = ecg_pts[i + 1]
+        cv.line(x0_p, y0_p + 1, x1_p, y1_p + 1, C("teal", 1))
+        cv.line(x0_p, y0_p, x1_p, y1_p, C("green", 4) if i < 8 else C("teal", 4))
+    for pkx, pky in ((65, 99), (83, 100)):
+        cv.p(pkx, pky, C("white", 6))
+        cv.p(pkx, pky + 1, C("green", 5))
+    cv.p(89, 104, C("green", 5))  # live scan cursor dot
+
+    # (C) Winged Caduceus / Medical Staff Emblem (`x=94..108, y=98..108`)
+    cv.box(94, 98, 108, 108, C("steel", 2), C("navy", 1))
+    # Central golden/white staff + emerald/mint twin wings & serpent curves
+    cv.vline(101, 99, 107, C("white", 6))
+    cv.p(101, 99, C("yellow", 5))
+    # Outspread wings at y=100..101
+    cv.hline(96, 100, 100, C("teal", 5))
+    cv.hline(102, 106, 100, C("teal", 5))
+    cv.hline(97, 99, 101, C("green", 4))
+    cv.hline(103, 105, 101, C("green", 4))
+    # Intertwined serpent figure-8 around staff (y=102..106)
+    for sy_c, lx_c, rx_c in ((102, 99, 103), (103, 100, 102), (104, 99, 103), (105, 100, 102), (106, 100, 102)):
+        cv.p(lx_c, sy_c, C("green", 4))
+        cv.p(rx_c, sy_c, C("teal", 4))
+
+    # Right Flank (`x=113..136, y=99..108`): Shattered dark acrylic sub-panel exposing dead tube & wires
+    cv.box(113, 99, 136, 108, C("steel", 2), C("kuro", 0))
+    cv.line(114, 100, 119, 107, C("coolwhite", 3))
+    cv.hline(118, 133, 103, C("steel", 2))  # exposed dead fluorescent tube
+    cv.line(127, 100, 130, 105, C("orange", 4))  # dangling copper wire
 
     # ------------------------------------------------------------------
     # 4) 1F GROUND FLOOR & SHATTERED ER ENTRANCE (dx=3..4 -> x=48..79)
@@ -1001,16 +1045,16 @@ def build_abandoned_hospital() -> Canvas:
     cv.p(129, 135, C("red", 3))
     cv.p(130, 136, C("kuro", 0))
 
-    # CENTERED ER ENTRANCE (`응급실`, centered across dx=3..4 -> x=48..79, spanning x=43..97)
-    # Projecting Red Emergency Canopy (x=42..98, y=113..119)
-    cv.bevel_box(42, 113, 98, 118, C("red", 0), C("red", 4), C("red", 1), C("red", 2))
-    # Left & right mini white crosses on red ER canopy + glowing soffit strip
+    # CENTERED ER ENTRANCE (centered across dx=3..4 -> x=48..79, spanning x=43..97)
+    # Projecting Clinical Teal/Emerald Emergency Canopy (Geneva-compliant, zero red cross, x=42..98, y=113..119)
+    cv.bevel_box(42, 113, 98, 118, C("teal", 0), C("teal", 4), C("teal", 1), C("teal", 2))
+    # Left & right mini emerald-on-white crosses + mint ECG soffit strip
     for cx in (46, 91):
         cv.rect(cx, 114, cx + 4, 117, C("white", 6))
-        cv.vline(cx + 2, 114, 117, C("red", 3))
-        cv.hline(cx + 1, cx + 3, 115, C("red", 3))
+        cv.vline(cx + 2, 114, 117, C("green", 3))
+        cv.hline(cx + 1, cx + 3, 115, C("green", 4))
     cv.hline(54, 86, 115, C("white", 6))
-    cv.hline(57, 83, 117, C("yellow", 4))
+    cv.hline(57, 83, 117, C("green", 4))
     cv.hline(43, 97, 119, C("kuro", 0))
 
     # Stainless-steel ER Door Frame & Breached Automatic Doors (x=45..95, y=120..138)
@@ -1269,49 +1313,74 @@ def build_shaman_shrine() -> Canvas:
         cv.p(x, 45, C("midori", 3) if (x // 6) % 2 == 0 else C("aka", 3))
 
     # ------------------------------------------------------------------
-    # 3) MAIN SHRINE SIGNBOARD (`천지신당` + Swastika-Free Taeguk/Lotus Crest, y=46..59)
+    # 3) MAIN SHRINE WOODEN PLAQUE (Pictogram Medallion, signSlot dx=2,dy=3,3x1 -> x=32..79, y=48..63)
     # ------------------------------------------------------------------
-    # Background upper plaster wall flanking signboard
-    cv.rect(13, 46, 88, 59, C("cream", 3))
-    cv.rect(13, 46, 17, 59, C("wood", 2))
-    cv.rect(84, 46, 88, 59, C("wood", 2))
+    # Background upper plaster wall & outer Hanok timber pillars (y=46..61)
+    cv.rect(13, 46, 88, 61, C("cream", 3))
+    cv.hline(18, 83, 46, C("wood", 1))
+    cv.hline(18, 83, 47, C("cream", 2))
+    cv.rect(13, 46, 17, 61, C("wood", 2))
+    cv.rect(84, 46, 88, 61, C("wood", 2))
     cv.vline(13, 46, 88, C("wood", 0))
     cv.vline(88, 46, 88, C("wood", 0))
 
-    # Carved dark lacquered wooden plaque (`현판`, x=19..82, y=46..59 -> 14px tall!)
+    # Left Upper Wall Ritual Brass Sun-Moon Mirror (`명두`) & Taeguk Crest (center 24, 54)
+    _draw_taeguk_lotus_crest(cv, 24, 54)
+
+    # Carved Dark Lacquered Wooden Plaque (`현판`, x=32..79, y=48..61 -> exact 48x14 inside signSlot dx=2,dy=3!)
     cv.bevel_box(
-        19,
-        46,
-        82,
-        59,
+        32,
+        48,
+        79,
+        61,
         outer=C("wood", 0),
         hi_tl=C("cedar", 5),
         sh_br=C("wood", 2),
         fill=C("kuro", 0),
     )
     # Brass corner bosses on wooden plaque
-    for bx, by in ((21, 48), (80, 48), (21, 57), (80, 57)):
+    for bx, by in ((34, 50), (77, 50), (34, 59), (77, 59)):
         cv.p(bx, by, C("yellow", 4))
 
-    # Left Swastika-Free Traditional Korean Red/Blue/White Taeguk-Lotus Crest (center 27, 52)
-    _draw_taeguk_lotus_crest(cv, 27, 52)
+    # Central Carved Golden Lotus & Three-Legged Samjoko Sun Medallion (`삼족오·금련 문양`, center x=55..56, y=54..55)
+    # Outer golden sun-lotus halo
+    for dy in range(-4, 5):
+        for dx in range(-5, 6):
+            d2 = dx * dx + dy * dy
+            px_m, py_m = 55 + dx, 54 + dy
+            if 15 <= d2 <= 22:
+                cv.p(px_m, py_m, C("yellow", 5 if (dx + dy) <= 0 else 3))
+            elif d2 < 15:
+                cv.p(px_m, py_m, C("red", 2 if dy > 0 else 3))
+    # Golden lotus cardinal petals + sacred Three-Legged Samjoko silhouette inside sun disc
+    for lx_p, ly_p in ((55, 50), (55, 59), (50, 54), (60, 54)):
+        cv.p(lx_p, ly_p, C("yellow", 5))
+    # Crisp golden Samjoko wings, head & 3 sacred legs
+    cv.p(55, 52, C("yellow", 5))                  # crown/head
+    cv.hline(52, 58, 53, C("yellow", 5))          # outspread sun-bird wings
+    cv.hline(53, 57, 54, C("orange", 5))          # body core
+    cv.p(55, 55, C("yellow", 4))                  # tail/torso
+    for leg_x in (53, 55, 57):                    # three sacred legs (`삼족`)
+        cv.p(leg_x, 56, C("yellow", 4))
+        cv.p(leg_x, 57, C("orange", 4))
 
-    # Crisp 9x10 Pixel Hangul `천지신당` (x=36..77, y=48..57)
-    draw_hangul_sign(
-        cv,
-        x0=36,
-        y0=48,
-        text="천지신당",
-        fg=C("cream", 6),
-        shadow=C("red", 1),
-        spacing=2,
-    )
+    # Flanking Left (`x=37..46`) & Right (`x=65..74`) Carved Ritual Shaman Bells (`무구 방울`) w/ Red Silk Tassels
+    for bcx in (41, 70):
+        cv.hline(bcx - 1, bcx + 1, 51, C("red", 3))       # crimson silk ribbon knot
+        cv.p(bcx, 50, C("red", 4))
+        cv.hline(bcx - 2, bcx + 2, 52, C("yellow", 5))    # brass bell crown
+        cv.rect(bcx - 3, 53, bcx + 3, 56, C("yellow", 4)) # golden ritual bell body
+        cv.vline(bcx - 2, 53, 55, C("yellow", 5))         # bell highlight
+        cv.vline(bcx + 2, 53, 56, C("orange", 3))         # bell shadow
+        cv.hline(bcx - 3, bcx + 3, 57, C("yellow", 3))    # flared bell lip
+        cv.p(bcx, 56, C("kuro", 0))                       # bell slit
+        cv.p(bcx, 58, C("yellow", 5))                     # clapper bead
 
     # ------------------------------------------------------------------
     # 4) 1F SHRINE FACADE, SACRED `금줄` ROPE, `청사초롱` & LATTICE DOORS (dx=2..3)
     # ------------------------------------------------------------------
-    # Traditional Korean lime-plaster walls (`회벽`, x=14..87, y=60..87)
-    for y in range(60, 88):
+    # Traditional Korean lime-plaster walls (`회벽`, x=14..87, y=62..87)
+    for y in range(62, 88):
         for x in range(14, 88):
             n = _hnoise(x, y, 89)
             if y >= 84:
@@ -1322,20 +1391,20 @@ def build_shaman_shrine() -> Canvas:
 
     # Heavy dark Hanok timber columns (`기둥`)
     for px0, px1 in ((13, 17), (30, 33), (62, 65), (84, 88)):
-        for y in range(60, 88):
+        for y in range(62, 88):
             cv.p(px0, y, C("wood", 0))
             for x in range(px0 + 1, px1):
                 cv.p(x, y, C("wood", 3 if x == px0 + 1 else 2))
             cv.p(px1, y, C("wood", 0))
-    # Horizontal wooden lintel beam (`인방`, y=60..62)
-    cv.hline(14, 87, 60, C("wood", 0))
-    cv.hline(14, 87, 61, C("wood", 3))
-    cv.hline(14, 87, 62, C("wood", 1))
+    # Horizontal wooden lintel beam (`인방`, y=62..64; sits cleanly at bottom 2px of dy=3 + top of dy=4)
+    cv.hline(14, 87, 62, C("wood", 0))
+    cv.hline(14, 87, 63, C("wood", 3))
+    cv.hline(14, 87, 64, C("wood", 1))
 
-    # CENTERED KOREAN LATTICE DOORS (`창호 격자문`, dx=2..3 -> x=32..63, inside x=34..61, y=63..87)
-    cv.box(34, 63, 61, 87, C("wood", 0), C("yellow", 4))
+    # CENTERED KOREAN LATTICE DOORS (`창호 격자문`, dx=2..3 -> x=32..63, inside x=34..61, y=65..87)
+    cv.box(34, 65, 61, 87, C("wood", 0), C("yellow", 4))
     # Warm eerie backlit hanji paper gradient + indoor shaman altar candle silhouette!
-    for y in range(64, 87):
+    for y in range(66, 87):
         for x in range(35, 61):
             dist = abs(x - 48) + abs(y - 77) // 2
             if dist <= 5:
@@ -1358,20 +1427,20 @@ def build_shaman_shrine() -> Canvas:
     cv.rect(47, 78, 48, 79, C("wood", 2))
 
     # 4-leaf lattice muntins (`띠살` vertical & horizontal wooden bars)
-    cv.vline(47, 63, 87, C("wood", 0))
-    cv.vline(48, 63, 87, C("wood", 1))
+    cv.vline(47, 65, 87, C("wood", 0))
+    cv.vline(48, 65, 87, C("wood", 1))
     for vx in (38, 42, 53, 57):
-        cv.vline(vx, 64, 86, C("wood", 2))
-    for hy in range(67, 86, 4):
+        cv.vline(vx, 66, 86, C("wood", 2))
+    for hy in range(69, 86, 4):
         cv.hline(35, 60, hy, C("wood", 2))
     # Brass ring pulls on central doors
     cv.p(46, 76, C("yellow", 5))
     cv.p(49, 76, C("yellow", 5))
 
-    # SACRED TWISTED STRAW ROPE (`금줄`) STRETCHED ACROSS EAVES (x=15..85, y=60..66)
+    # SACRED TWISTED STRAW ROPE (`금줄`) STRETCHED ACROSS LINTEL (x=15..85, y=62..67)
     for x in range(15, 86):
         t = (x - 15) / 70.0
-        ry = 60 + round(4.0 * t * (1.0 - t) * 3.2)  # natural catenary sag to y=63
+        ry = 62 + round(4.0 * t * (1.0 - t) * 3.0)  # natural catenary sag to y=65
         braid = (x % 2) == 0
         cv.p(x, ry, C("straw", 5 if braid else 3))
         cv.p(x, ry + 1, C("straw", 2 if braid else 4))
@@ -1379,7 +1448,7 @@ def build_shaman_shrine() -> Canvas:
     # Ritual attachments hanging from `금줄`: white `한지` paper tabs, red chili peppers (`고추`), black charcoal (`숯`)
     for hx, kind in ((22, "paper"), (29, "pepper"), (37, "paper"), (45, "charcoal"), (51, "pepper"), (59, "paper"), (67, "pepper"), (75, "paper")):
         t = (hx - 15) / 70.0
-        ry = 61 + round(4.0 * t * (1.0 - t) * 3.2)
+        ry = 63 + round(4.0 * t * (1.0 - t) * 3.0)
         if kind == "paper":
             # Crisp white folded Korean hanji streamer
             cv.vline(hx, ry + 1, ry + 5, C("white", 6))
@@ -1600,9 +1669,9 @@ def build_looted_mart() -> Canvas:
     cv.hline(3, 107, 28, C("pavement", 0))
 
     # ------------------------------------------------------------------
-    # 2) 2F STORAGE / OFFICE CLERESTORY BAND (y=29..42)
+    # 2) 2F STORAGE / OFFICE CLERESTORY BAND (y=29..47)
     # ------------------------------------------------------------------
-    for y in range(29, 43):
+    for y in range(29, 48):
         for x in range(3, 108):
             if x in (3, 107):
                 cv.p(x, y, C("stone", 0))
@@ -1610,206 +1679,218 @@ def build_looted_mart() -> Canvas:
                 rib = (x % 4) == 0
                 cv.p(x, y, C("cream", 3 if rib else 4))
 
-    # 3 Wide 2F Storage Windows showing stacked cardboard boxes & sale flyers
+    # 3 Wide 2F Storage Windows showing stacked cardboard boxes & sale posters (zero text!)
     for wx0, wx1, w_idx in ((8, 35, 0), (42, 69, 1), (76, 103, 2)):
-        cv.box(wx0, 31, wx1, 40, C("steel", 0), C("navy", 0))
-        cv.box(wx0 + 1, 32, wx1 - 1, 39, C("steel", 3))
+        cv.box(wx0, 32, wx1, 44, C("steel", 0), C("navy", 0))
+        cv.box(wx0 + 1, 33, wx1 - 1, 43, C("steel", 3))
         wmid = (wx0 + wx1) // 2
         # Stacked cardboard ramyeon/beverage boxes inside 2F storage
-        cv.rect(wx0 + 3, 35, wmid - 2, 38, C("cha", 4))
-        cv.hline(wx0 + 3, wmid - 2, 36, C("red", 3))
-        cv.rect(wx0 + 5, 33, wmid - 4, 35, C("cha", 5))
-        # Pasted yellow/red mart discount flyers (`특가`) on right pane
+        cv.rect(wx0 + 3, 38, wmid - 2, 42, C("cha", 4))
+        cv.hline(wx0 + 3, wmid - 2, 39, C("orange", 4))
+        cv.rect(wx0 + 5, 35, wmid - 4, 37, C("cha", 5))
         if w_idx != 1:
-            cv.rect(wmid + 3, 33, wmid + 9, 38, C("yellow", 4))
-            cv.hline(wmid + 4, wmid + 8, 34, C("red", 3))
-            cv.hline(wmid + 4, wmid + 7, 36, C("kuro", 1))
+            # Pictorial fruit/star promo poster (zero text!)
+            cv.rect(wmid + 3, 35, wmid + 9, 41, C("yellow", 4))
+            cv.rect(wmid + 5, 37, wmid + 7, 39, C("red", 3))
+            cv.p(wmid + 6, 36, C("green", 4))
         else:
-            # Middle window: crooked half-peeled poster + boarded crack
-            cv.rect(wmid + 3, 34, wmid + 8, 38, C("orange", 4))
-            cv.p(wmid + 8, 34, C("navy", 0))  # peeled corner
-            cv.line(wx0 + 3, 33, wx0 + 8, 38, C("glass", 4))
-        cv.vline(wmid, 32, 39, C("steel", 3))
+            # Middle window: crooked half-peeled poster + glass crack
+            cv.rect(wmid + 3, 36, wmid + 8, 41, C("orange", 4))
+            cv.p(wmid + 8, 36, C("navy", 0))
+            cv.line(wx0 + 3, 34, wx0 + 8, 40, C("glass", 4))
+        cv.vline(wmid, 33, 43, C("steel", 3))
 
     # ------------------------------------------------------------------
-    # 3) MAIN SUPERMARKET FASCIA SIGNBOARD (`우리마트`, y=43..57, 15px!)
+    # 3) MAIN SUPERMARKET FASCIA SIGNBOARD (Pictograms, y=48..62, signSlot dx=1,dy=3,5x1 -> x=16..95, y=48..63)
     # ------------------------------------------------------------------
-    cv.box(2, 43, 109, 57, C("green", 0), C("green", 1))
-    # Bright yellow Korean neighborhood mart top & bottom trim bars
-    cv.hline(3, 108, 44, C("yellow", 5))
-    cv.hline(3, 108, 45, C("green", 3))
-    cv.hline(3, 108, 56, C("yellow", 4))
+    cv.box(2, 48, 109, 62, C("green", 0), C("green", 1))
+    # Bright yellow neighborhood mart top & bottom trim bars
+    cv.hline(3, 108, 49, C("yellow", 5))
+    cv.hline(3, 108, 50, C("green", 3))
+    cv.hline(3, 108, 61, C("yellow", 4))
 
-    # Left Yellow Shopping-Cart Emblem Badge (x=7..21, y=46..55)
-    cv.bevel_box(7, 46, 21, 55, C("yellow", 1), C("yellow", 5), C("yellow", 3), C("yellow", 4))
-    # Crisp red shopping cart icon inside badge
-    cv.hline(10, 12, 48, C("red", 2))
-    cv.rect(12, 49, 18, 52, C("red", 3))
-    cv.hline(12, 18, 49, C("red", 4))
-    cv.p(13, 53, C("kuro", 0))
-    cv.p(17, 53, C("kuro", 0))
+    # Subtle modular signSlot seams at x=16 & x=95 + green[2] accent flanks (x=4..14 and x=97..107)
+    cv.rect(5, 52, 13, 59, C("green", 2))
+    cv.hline(6, 12, 53, C("yellow", 4))
+    cv.hline(6, 12, 57, C("green", 4))
+    cv.vline(16, 49, 61, C("green", 0))
+    cv.vline(95, 49, 61, C("green", 0))
 
-    # Crisp 9x10 Pixel Hangul `우리마트` (x=28..69, y=46..55)
-    draw_hangul_sign(
-        cv,
-        x0=28,
-        y0=46,
-        text="우리마트",
-        fg=C("white", 6),
-        shadow=C("kuro", 0),
-        spacing=2,
-    )
+    # Inside `signSlot` (`x=16..95, y=48..62`): 100% Universal Mart Pictograms!
+    # (A) Left Yellow Wire Shopping-Cart Emblem Badge (`x=20..37, y=51..60`)
+    cv.bevel_box(20, 51, 37, 60, C("yellow", 1), C("yellow", 5), C("yellow", 3), C("yellow", 4))
+    cv.hline(23, 25, 53, C("red", 3))           # red push handle
+    cv.vline(25, 53, 57, C("steel", 1))         # cart spine
+    cv.box(25, 54, 34, 57, C("steel", 1), C("white", 6))  # wire basket
+    for wx_c in (27, 30, 32):
+        cv.vline(wx_c, 55, 56, C("steel", 4))
+    cv.p(27, 58, C("kuro", 0))                  # left wheel
+    cv.p(33, 58, C("kuro", 0))                  # right wheel
 
-    # Right Fresh-Food Corner Badge — Cracked & Scorched (x=77..104, y=46..55)
-    cv.bevel_box(77, 46, 104, 55, C("orange", 1), C("yellow", 5), C("orange", 3), C("orange", 4))
-    # Mini red apple + green leaf & white price bars
-    cv.rect(80, 49, 84, 53, C("red", 3))
-    cv.p(81, 49, C("red", 4))
-    cv.p(82, 48, C("green", 4))
-    cv.hline(87, 96, 49, C("white", 6))
-    cv.hline(87, 94, 51, C("white", 6))
-    # Diagonal fracture crack splitting right corner of signboard
-    cv.line(94, 45, 103, 55, C("kuro", 0))
-    cv.line(95, 45, 104, 54, C("green", 0))
-    cv.p(99, 50, C("steel", 5))
+    # (B) Center Fresh Produce & Beverage Basket Emblem Cartouche (`x=41..70, y=51..60`)
+    cv.bevel_box(41, 51, 70, 60, C("green", 0), C("white", 6), C("cream", 3), C("cream", 5))
+    # Crisp Red Apple w/ Green Leaf (`x=44..50, y=52..58`)
+    cv.rect(45, 54, 49, 58, C("red", 3))
+    cv.hline(46, 48, 53, C("red", 4))
+    cv.p(46, 54, C("red", 5))
+    cv.p(47, 52, C("green", 3))
+    cv.p(48, 52, C("green", 4))
+    # Crisp Blue Milk/Water Bottle (`x=53..57, y=52..58`)
+    cv.hline(54, 56, 52, C("blue", 4))          # bottle cap
+    cv.rect(54, 53, 56, 54, C("glass", 5))      # bottle neck
+    cv.rect(53, 55, 57, 58, C("blue", 3))       # bottle body + label
+    cv.hline(54, 56, 56, C("white", 6))
+    # Woven Golden Bread/Grocery Basket (`x=60..67, y=53..58`)
+    cv.hline(61, 66, 53, C("orange", 5))        # baguette/fruit peeking out
+    cv.p(62, 52, C("yellow", 5))
+    cv.p(65, 52, C("foliage", 4))
+    cv.rect(60, 54, 67, 58, C("orange", 3))     # basket body
+    cv.hline(60, 67, 54, C("yellow", 4))
+    for bkx in (61, 63, 65):
+        cv.p(bkx, 56, C("orange", 1))           # woven lattice texture
+
+    # (C) Right Fresh-Fruit / Citrus Sunburst Badge (`x=74..91, y=51..60`)
+    cv.bevel_box(74, 51, 91, 60, C("orange", 1), C("yellow", 5), C("orange", 3), C("orange", 4))
+    # Golden citrus/sunburst + green leaf pair (zero text!)
+    cv.rect(79, 53, 84, 58, C("yellow", 5))
+    cv.rect(80, 54, 83, 57, C("orange", 5))
+    cv.hline(85, 87, 53, C("green", 4))
+    cv.hline(86, 88, 54, C("green", 3))
+
+    # Right Flank (`x=96..108, y=50..61`): Diagonal fracture crack splitting right corner of fascia
+    cv.line(97, 50, 106, 60, C("kuro", 0))
+    cv.line(98, 50, 107, 59, C("green", 0))
+    cv.p(102, 55, C("steel", 5))
 
     # ------------------------------------------------------------------
-    # 4) TORN GREEN-AND-CREAM STRIPED AWNING (`차양막`, y=58..63)
+    # 4) TORN GREEN-AND-CREAM STRIPED AWNING (`차양막`, y=63..68)
     # ------------------------------------------------------------------
-    cv.hline(2, 109, 58, C("green", 0))
+    cv.hline(2, 109, 63, C("green", 0))
     for x in range(2, 110):
         # Torn ragged gaps exposing dark steel awning frame at x=51..56 and x=90..94
         if 51 <= x <= 56 or 90 <= x <= 94:
-            cv.p(x, 59, C("steel", 2))
-            cv.p(x, 60, C("kuro", 0))
+            cv.p(x, 64, C("steel", 2))
+            cv.p(x, 65, C("kuro", 0))
             if x in (51, 56, 90, 94):
-                cv.vline(x, 59, 62, C("green", 2))  # tattered cloth edge
+                cv.vline(x, 64, 67, C("green", 2))  # tattered cloth edge
             continue
         is_green = ((x - 2) // 5) % 2 == 0
         ramp = "green" if is_green else "white"
-        cv.p(x, 59, C(ramp, 4 if is_green else 6))
-        cv.p(x, 60, C(ramp, 3 if is_green else 5))
-        cv.p(x, 61, C(ramp, 2 if is_green else 4))
+        cv.p(x, 64, C(ramp, 4 if is_green else 6))
+        cv.p(x, 65, C(ramp, 3 if is_green else 5))
+        cv.p(x, 66, C(ramp, 2 if is_green else 4))
         # Scalloped valance bottom edge
         if (x % 5) != 0:
-            cv.p(x, 62, C(ramp, 1 if is_green else 3))
-            cv.p(x, 63, C("green", 0))
+            cv.p(x, 67, C(ramp, 1 if is_green else 3))
+            cv.p(x, 68, C("green", 0))
 
     # ------------------------------------------------------------------
     # 5) 1F STOREFRONT: CENTERED SHUTTERED ENTRANCE (dx=2..3 -> x=32..63),
     #    SPILLED PRODUCE CRATES (LEFT), CRACKED SHOWCASE & CART (RIGHT)
     # ------------------------------------------------------------------
-    # Structural piers & base plinth (y=64..92)
-    cv.rect(3, 64, 107, 92, C("concrete", 3))
+    # Structural piers & base plinth (y=69..92)
+    cv.rect(3, 69, 107, 92, C("concrete", 3))
     for px0, px1 in ((3, 5), (30, 32), (63, 65), (105, 107)):
-        cv.rect(px0, 64, px1, 90, C("cream", 3))
-        cv.vline(px0, 64, 92, C("stone", 0))
+        cv.rect(px0, 69, px1, 90, C("cream", 3))
+        cv.vline(px0, 69, 92, C("stone", 0))
     cv.rect(3, 89, 107, 92, C("pavement", 2))
     cv.hline(3, 107, 89, C("pavement", 4))
 
     # A) CENTERED BREACHED ENTRANCE WITH HALF-LOWERED DENTED STEEL SHUTTER (dx=2..3 -> x=32..63)
-    # Dark breached mart interior behind shutter (x=33..62, y=64..90)
-    cv.rect(33, 64, 62, 90, C("kuro", 0))
+    # Dark breached mart interior behind shutter (x=33..62, y=69..90)
+    cv.rect(33, 69, 62, 90, C("kuro", 0))
     # Interior details glimpsed under jammed shutter: toppled checkout counter & spilled boxes
     cv.rect(36, 83, 47, 89, C("steel", 2))
     cv.hline(36, 47, 83, C("teal", 3))  # checkout belt counter
     cv.rect(51, 85, 57, 89, C("cha", 4))
-    cv.hline(51, 57, 86, C("red", 3))
-    cv.hline(43, 53, 79, C("teal", 2))  # dim interior emergency light reflection
+    cv.hline(51, 57, 86, C("orange", 4))
+    cv.hline(43, 53, 80, C("teal", 2))  # dim interior emergency light reflection
 
-    # Half-lowered dented corrugated steel roller shutter (`뒤틀린 셔터`, x=33..62, y=64..81)
+    # Half-lowered dented corrugated steel roller shutter (`뒤틀린 셔터`, x=33..62, y=69..82)
     for x in range(33, 63):
-        # Bottom rail jammed diagonally + buckled dent in center!
         rel = (x - 33) / 29.0
         dent = -2 if 44 <= x <= 50 else 0
-        bot_y = 76 + round(rel * 5) + dent
-        for y in range(64, bot_y + 1):
+        bot_y = 77 + round(rel * 5) + dent
+        for y in range(69, bot_y + 1):
             if y >= bot_y - 1:
-                c = C("steel", 4 if y == bot_y - 1 else 0)  # heavy bottom shutter bar
-            elif (y - 64) % 3 == 0:
+                c = C("steel", 4 if y == bot_y - 1 else 0)
+            elif (y - 69) % 3 == 0:
                 c = C("steel", 5 if x < 52 else 4)
-            elif (y - 64) % 3 == 1:
+            elif (y - 69) % 3 == 1:
                 c = C("steel", 3)
             else:
                 c = C("steel", 1)
             cv.p(x, y, c)
-    # Dented crease lines + red warning spray X / talisman on shutter
-    cv.line(43, 70, 48, 75, C("steel", 1))
-    cv.line(48, 75, 52, 71, C("steel", 5))
-    draw_talisman(cv, 38, 67, w=4, h=7, tilted=0)
-    # Torn white quarantine notice taped to shutter
-    cv.rect(53, 68, 58, 74, C("white", 5))
-    cv.hline(54, 57, 69, C("red", 3))
-    cv.hline(54, 57, 71, C("kuro", 1))
+    # Dented crease lines + talisman on shutter
+    cv.line(43, 72, 48, 76, C("steel", 1))
+    cv.line(48, 76, 52, 73, C("steel", 5))
+    draw_talisman(cv, 38, 70, w=4, h=7, tilted=0)
+    # Yellow hazard triangle placard taped to shutter (zero text!)
+    cv.rect(53, 71, 58, 76, C("yellow", 4))
+    cv.p(55, 72, C("kuro", 0))
+    cv.vline(55, 73, 74, C("kuro", 0))
+    cv.p(55, 75, C("red", 3))
 
     # Centered Entrance Threshold Step flush to dx=2..3 (x=32..63, y=90..93)
     cv.box(32, 90, 63, 93, C("pavement", 0), C("pavement", 3))
     cv.hline(33, 62, 91, C("pavement", 5))
-    draw_quarantine_tape(cv, 33, 82, 62, 85, sag=1)
+    draw_quarantine_tape(cv, 33, 83, 62, 85, sag=1)
 
-    # B) LEFT BAY (x=6..29, y=64..92): Shutter/Window + Spilled Produce Crates Outside!
-    cv.box(6, 64, 29, 88, C("steel", 0), C("steel", 2))
-    for sy in range(65, 79, 2):
+    # B) LEFT BAY (x=6..29, y=69..92): Shutter/Window + Spilled Produce Crates Outside!
+    cv.box(6, 69, 29, 88, C("steel", 0), C("steel", 2))
+    for sy in range(70, 80, 2):
         cv.hline(7, 28, sy, C("steel", 4))
         cv.hline(7, 28, sy + 1, C("steel", 1))
-    # Torn yellow `세일` banner taped on left shutter
-    cv.rect(11, 67, 23, 73, C("yellow", 4))
-    cv.hline(12, 22, 68, C("red", 3))
-    cv.hline(13, 20, 71, C("red", 3))
 
-    # Slanted outdoor metal produce display rack + stacked/overturned crates (x=4..30, y=77..93)
-    cv.rect(5, 78, 29, 89, C("green", 1))
-    cv.hline(5, 29, 78, C("green", 3))
+    # Slanted outdoor metal produce display rack + stacked/overturned crates (x=4..30, y=78..93)
+    cv.rect(5, 79, 29, 89, C("green", 1))
+    cv.hline(5, 29, 79, C("green", 3))
     _draw_produce_crate(cv, 5, 84, 10, 8, "green", fruit_ramp="foliage")  # cabbages
     _draw_produce_crate(cv, 15, 85, 10, 8, "orange", fruit_ramp="orange")  # tangerines
-    _draw_produce_crate(cv, 8, 77, 10, 7, "yellow", fruit_ramp="red")  # apples
-    # Overturned spilled red crate & loose fruit scattered on sidewalk!
+    _draw_produce_crate(cv, 8, 78, 10, 6, "yellow", fruit_ramp="red")  # apples
     cv.box(21, 80, 29, 86, C("cha", 1), C("cha", 4))  # cardboard box
     for fx, fy, fr in ((14, 93, "orange"), (17, 93, "red"), (25, 92, "orange"), (27, 93, "red"), (29, 93, "foliage")):
         cv.p(fx, fy, C(fr, 4))
         cv.p(fx + 1, fy, C(fr, 2))
 
-    # C) RIGHT BAY (x=66..104, y=64..90): Cracked 1F Glass + Toppled Snack Shelves + Cart!
-    cv.box(66, 64, 104, 88, C("steel", 0), C("navy", 0))
-    cv.box(67, 65, 103, 87, C("steel", 3))
+    # C) RIGHT BAY (x=66..104, y=69..90): Cracked 1F Glass + Toppled Snack Shelves + Cart!
+    cv.box(66, 69, 104, 88, C("steel", 0), C("navy", 0))
+    cv.box(67, 70, 103, 87, C("steel", 3))
 
-    # Upright flickering beverage cooler on far right inside store (x=94..102, y=67..86)
-    cv.box(94, 67, 102, 86, C("steel", 2), C("teal", 2))
-    cv.rect(95, 68, 101, 72, C("teal", 4))
-    cv.hline(95, 101, 73, C("steel", 4))
-    for cy in (75, 79, 83):
+    # Upright flickering beverage cooler on far right inside store (x=94..102, y=71..86)
+    cv.box(94, 71, 102, 86, C("steel", 2), C("teal", 2))
+    cv.rect(95, 72, 101, 74, C("teal", 4))
+    cv.hline(95, 101, 75, C("steel", 4))
+    for cy in (78, 81, 84):
         cv.hline(95, 101, cy, C("coolwhite", 4))
         cv.p(96, cy - 1, C("blue", 4))
         cv.p(98, cy - 1, C("red", 3))
         cv.p(100, cy - 1, C("green", 4))
 
-    # Toppled & tilted snack gondola shelves inside dark mart (x=69..92, y=69..86)
-    # Tilted gondola shelf unit leaning right!
-    cv.line(70, 69, 73, 86, C("steel", 3))
-    cv.line(90, 71, 92, 86, C("steel", 3))
-    for sy0, sy1 in ((72, 74), (77, 79), (82, 84)):
+    # Toppled & tilted snack gondola shelves inside dark mart (x=69..92, y=72..86)
+    cv.line(70, 72, 73, 86, C("steel", 3))
+    cv.line(90, 73, 92, 86, C("steel", 3))
+    for sy0, sy1 in ((74, 76), (78, 80), (82, 84)):
         cv.line(71, sy0, 91, sy1, C("steel", 4))
-    # Colorful snack bags clinging to tilted shelves
     for sx, sy, sr in (
-        (73, 71, "yellow"),
-        (76, 71, "red"),
-        (83, 72, "green"),
-        (74, 76, "orange"),
-        (79, 77, "blue"),
-        (85, 77, "yellow"),
+        (73, 73, "yellow"),
+        (76, 73, "red"),
+        (83, 74, "green"),
+        (74, 77, "orange"),
+        (79, 78, "blue"),
+        (85, 78, "yellow"),
         (76, 81, "red"),
         (82, 82, "pink"),
     ):
         cv.rect(sx, sy, sx + 2, sy + 1, C(sr, 4))
 
     # Jagged shattered plate-glass teeth around window perimeter & sill (NO X-lines!)
-    for gx, gy0, gy1 in ((68, 66, 71), (70, 66, 69), (73, 66, 68), (85, 66, 70), (88, 66, 68), (101, 66, 72)):
+    for gx, gy0, gy1 in ((68, 71, 74), (70, 71, 73), (73, 71, 72), (85, 71, 74), (88, 71, 73), (101, 71, 75)):
         cv.vline(gx, gy0, gy1, C("glass", 5 if gx % 2 == 0 else 4))
     for gx in range(69, 102, 3):
         shard_h = 1 + (_hnoise(gx, 86, 13) % 3)
         cv.vline(gx, 87 - shard_h, 86, C("glass", 5 if shard_h > 2 else 4))
-    # Center vertical aluminum mullion (bent slightly at break)
-    cv.vline(85, 65, 87, C("steel", 2))
+    cv.vline(85, 70, 87, C("steel", 2))
 
     # Overturned Supermarket Wire Shopping Cart in front of right window (x=74..94, y=83..93)
     _draw_toppled_shopping_cart(cv, 74, 83)
@@ -2176,6 +2257,124 @@ def build_old_redbrick_villa() -> Canvas:
 
 
 # ==============================================================================
+# 5–7. Modular Korean `sign_overlay` Plates (`oz-sign-ko-*.png`)
+# ==============================================================================
+def build_sign_ko_hospital() -> Canvas:
+    """80x16 (`5x1` tiles) Korean hospital signboard overlay (`세광병원` + Emerald Cross)."""
+    cv = Canvas(80, 16)
+    cv.bevel_box(
+        0,
+        0,
+        79,
+        15,
+        outer=C("steel", 0),
+        hi_tl=C("steel", 5),
+        sh_br=C("steel", 2),
+        fill=C("navy", 0),
+    )
+    cv.vline(0, 1, 14, C("steel", 2))
+    cv.vline(79, 1, 14, C("steel", 2))
+    for gx in range(2, 78):
+        cv.p(gx, 13, C("teal", 4 if gx % 3 != 0 else 3))
+
+    # Left Geneva-Compliant Backlit Emerald Cross Emblem (`x=3..17, y=2..13`)
+    cv.bevel_box(3, 2, 17, 13, C("steel", 1), C("white", 6), C("coolwhite", 3), C("white", 5))
+    cv.rect(9, 4, 12, 12, C("green", 1))
+    cv.rect(6, 7, 15, 9, C("green", 1))
+    cv.rect(9, 4, 11, 11, C("green", 3))
+    cv.rect(6, 6, 14, 9, C("green", 3))
+    cv.hline(9, 11, 4, C("green", 4))
+    cv.hline(6, 14, 6, C("green", 4))
+    cv.p(9, 4, C("green", 5))
+    cv.p(6, 6, C("green", 5))
+
+    # Center Crisp 9x10 Pixel Hangul `세광병원` (`x=21..62, y=3..12`)
+    draw_hangul_sign(
+        cv,
+        x0=21,
+        y0=3,
+        text="세광병원",
+        fg=C("white", 6),
+        shadow=C("teal", 0),
+        spacing=2,
+        dim_last_corner=C("coolwhite", 3),
+    )
+
+    # Right Mini Mint ECG Lifeline Pulse Monitor (`x=65..76, y=3..12`)
+    cv.box(65, 3, 76, 12, C("teal", 1), C("kuro", 0))
+    ecg_mini = [(66, 8), (68, 8), (69, 10), (71, 4), (72, 11), (73, 7), (75, 8)]
+    for i in range(len(ecg_mini) - 1):
+        cv.line(ecg_mini[i][0], ecg_mini[i][1], ecg_mini[i + 1][0], ecg_mini[i + 1][1], C("green", 4))
+    cv.p(71, 4, C("white", 6))
+    cv.p(75, 8, C("teal", 5))
+    return cv
+
+
+def build_sign_ko_shaman_shrine() -> Canvas:
+    """48x16 (`3x1` tiles) Korean shaman shrine plaque overlay (`당산신당`, y=0..13 opaque)."""
+    cv = Canvas(48, 16)
+    cv.bevel_box(
+        0,
+        0,
+        47,
+        13,
+        outer=C("wood", 0),
+        hi_tl=C("cedar", 5),
+        sh_br=C("wood", 2),
+        fill=C("kuro", 0),
+    )
+    for bx, by in ((2, 2), (45, 2), (2, 11), (45, 11)):
+        cv.p(bx, by, C("yellow", 4))
+
+    # Crisp 9x10 Hangul `당산신당` (`4*9 + 3*1 = 39px` -> `x=4..42, y=2..11`)
+    draw_hangul_sign(
+        cv,
+        x0=4,
+        y0=2,
+        text="당산신당",
+        fg=C("cream", 6),
+        shadow=C("red", 1),
+        spacing=1,
+    )
+    return cv
+
+
+def build_sign_ko_looted_mart() -> Canvas:
+    """80x16 (`5x1` tiles) Korean neighborhood mart signboard overlay (`우리마트`, y=0..14 opaque)."""
+    cv = Canvas(80, 16)
+    cv.box(0, 0, 79, 14, C("green", 0), C("green", 1))
+    cv.hline(1, 78, 1, C("yellow", 5))
+    cv.hline(1, 78, 2, C("green", 3))
+    cv.hline(1, 78, 13, C("yellow", 4))
+
+    # Left Yellow Shopping-Cart Badge (`x=3..17, y=3..12`)
+    cv.bevel_box(3, 3, 17, 12, C("yellow", 1), C("yellow", 5), C("yellow", 3), C("yellow", 4))
+    cv.hline(6, 8, 5, C("red", 3))
+    cv.rect(8, 6, 14, 9, C("steel", 1))
+    cv.hline(9, 13, 7, C("white", 6))
+    cv.p(9, 10, C("kuro", 0))
+    cv.p(13, 10, C("kuro", 0))
+
+    # Center Crisp 9x10 Hangul `우리마트` (`x=21..62, y=3..12`)
+    draw_hangul_sign(
+        cv,
+        x0=21,
+        y0=3,
+        text="우리마트",
+        fg=C("white", 6),
+        shadow=C("kuro", 0),
+        spacing=2,
+    )
+
+    # Right Fresh Apple Emblem Badge (`x=65..76, y=3..12`)
+    cv.bevel_box(65, 3, 76, 12, C("orange", 1), C("yellow", 5), C("orange", 3), C("orange", 4))
+    cv.rect(69, 6, 73, 10, C("red", 3))
+    cv.p(70, 6, C("red", 4))
+    cv.p(71, 5, C("green", 4))
+    return cv
+
+
+# ==============================================================================
 # Batch Entry Point & Programmatic Palette / Binary-Alpha Verification
 # ==============================================================================
 BUILDERS = [
@@ -2183,6 +2382,9 @@ BUILDERS = [
     ("oz-bld-shaman-shrine.png", build_shaman_shrine),
     ("oz-bld-looted-mart.png", build_looted_mart),
     ("oz-bld-old-redbrick-villa.png", build_old_redbrick_villa),
+    ("oz-sign-ko-hospital.png", build_sign_ko_hospital),
+    ("oz-sign-ko-shaman-shrine.png", build_sign_ko_shaman_shrine),
+    ("oz-sign-ko-looted-mart.png", build_sign_ko_looted_mart),
 ]
 
 

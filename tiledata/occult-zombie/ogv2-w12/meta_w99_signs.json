@@ -1,0 +1,77 @@
+[
+  {
+    "id": "oz-sign-ko-hospital",
+    "name": "세광병원 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 5,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "한국어",
+      "병원",
+      "세광병원"
+    ],
+    "description": "폐쇄된 종합병원 픽토그램 본체의 sign 슬롯(dx=2, dy=6)에 덧씌우는 한국어('세광병원' + 에메랄드 의료 십자) 간판 플레이트."
+  },
+  {
+    "id": "oz-sign-ko-shaman-shrine",
+    "name": "당산신당 한글 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "현판",
+      "한국어",
+      "당산신당"
+    ],
+    "description": "무당 점집 픽토그램 본체의 sign 슬롯(dx=2, dy=3)에 덧씌우는 한국어('당산신당') 목각 현판 플레이트."
+  },
+  {
+    "id": "oz-sign-ko-looted-mart",
+    "name": "우리마트 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 5,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "한국어",
+      "마트",
+      "우리마트"
+    ],
+    "description": "약탈당한 동네 마트 픽토그램 본체의 sign 슬롯(dx=1, dy=3)에 덧씌우는 한국어('우리마트') 간판 플레이트."
+  },
+  {
+    "id": "oz-sign-ko-checkpoint",
+    "name": "방역검문소 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 4,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "한국어",
+      "검문소",
+      "방역검문소"
+    ],
+    "description": "군 방역 검문소 픽토그램 본체의 sign 슬롯(dx=2, dy=1)에 덧씌우는 한국어('방역검문소') 갠트리 경고판 플레이트."
+  },
+  {
+    "id": "oz-sign-ko-subway-shelter",
+    "name": "지하대피소 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 4,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "한국어",
+      "대피소",
+      "지하대피소"
+    ],
+    "description": "지하철 대피소 계단 입구 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 한국어('지하대피소') 캐노피 간판 플레이트."
+  }
+]

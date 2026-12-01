@@ -1499,39 +1499,43 @@ def build_sword_graveyard(pal: Palette) -> PixelCanvas:
                 v = hnoise(x, y, 131) % 5
                 c.put(x, y, stone[5] if v < 3 else (concrete[5] if v == 3 else stone[4]))
 
-    # Crisp 11x9 Pixel Traditional Hanja `劍` (y=37..45) and `塚` (y=47..55) at x=35..45!
-    hanja_jian = [
-        "...#......#",
-        "..#.#.....#",
-        "#.###.#.#.#",
-        "###.###.#.#",
-        "#.#.#.#.#.#",
-        "###.###.#.#",
-        ".#...#....#",
-        "#.#.#.#...#",
-        "#..#..#..##",
+    # Chiseled Ancient Sword & Cloud-Qi Relief (`古劍浮雕`) on Weathered Granite Stele (x=35..45, y=37..56)
+    sword_relief = [
+        "....dYG....",  # y=37: archaic ring pommel top
+        "...dY.Gd...",  # y=38: hollow ring pommel
+        "....dYG....",  # y=39: cord-wrapped ancient grip + cinnabar trace
+        ".c..dRG..c.",  # y=40: grip + symmetrical cloud-qi curls
+        "ccyYYYYGg.c",  # y=41: winged archaic bronze crossguard (`劍格`)!
+        ".c.dYYYd.c.",  # y=42: guard collar
+        "...dWSsd...",  # y=43: chiseled upright jian blade + central fuller
+        ".c.dWRsd.c.",  # y=44: ancient cinnabar/blood-iron fuller groove
+        "c..dWSsd..c",  # y=45: sunlit left bevel + shaded right bevel
+        ".c.dWRsd.c.",  # y=46: fuller groove
+        "...dWSsd...",  # y=47: blade mid-lower
+        ".c.dWSsd.c.",  # y=48: cloud-qi engraving flanking blade
+        "cc.dWRsd.cc",  # y=49: lower fuller
+        "...dWSsd...",  # y=50: blade taper
+        "...dWSsd...",  # y=51: blade taper
+        "....dWsd...",  # y=52: narrowing ancient sword tip
+        "....dWd....",  # y=53: sharp chiseled jian point
+        "..ssddss...",  # y=54: carved lotus-rock pedestal wave at stele base
+        ".sSSSSSSs..",  # y=55: sunlit chisel relief sill
     ]
-    hanja_zhong = [
-        "....#######",
-        ".#..#.....#",
-        ".#...#####.",
-        "###....#...",
-        ".#...####..",
-        ".#..#..#.#.",
-        ".##..#.#..#",
-        "##..#..#.#.",
-        "......##..#",
-    ]
-    for ox_g, oy_g, glyph in ((35, 37, hanja_jian), (35, 47, hanja_zhong)):
-        for gy, row in enumerate(glyph):
-            for gx, ch in enumerate(row):
-                if ch != "#":
-                    continue
-                px, py = ox_g + gx, oy_g + gy
-                # Sunlit chisel bevel on bottom-right pixel if empty stroke neighbor
-                if c.get(px + 1, py + 1) in (stone[4], stone[5], concrete[5]):
-                    c.put(px + 1, py + 1, stone[6])
-                c.put(px, py, maple[1] if (gx + gy) % 3 == 0 else red[2])
+    relief_legend = {
+        "Y": orange[4],
+        "y": cha[6],
+        "G": cha[4],
+        "R": red[3],
+        "W": stone[6],
+        "S": steel[5],
+        "s": stone[3],
+        "d": stone[1],
+        "c": stone[2],
+    }
+    for gy, row in enumerate(sword_relief):
+        for gx, ch in enumerate(row):
+            if ch in relief_legend:
+                c.put(35 + gx, 37 + gy, relief_legend[ch])
 
     return c
 

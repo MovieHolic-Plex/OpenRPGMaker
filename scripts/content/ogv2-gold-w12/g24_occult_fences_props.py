@@ -269,7 +269,7 @@ SPRITE_MANIFEST: tuple[BuiltSpriteSpec, ...] = (
         filename="oz-str-chainlink-fence-h.png",
         expected_w=64,
         expected_h=32,
-        summary="Seamless horizontal quarantine chainlink fence with yellow 감염위험 Hangul sign",
+        summary="Seamless horizontal quarantine chainlink fence with Biohazard & Exclamation warning sign",
     ),
     BuiltSpriteSpec(
         filename="oz-str-chainlink-fence-v.png",
@@ -734,10 +734,10 @@ def build_oz_str_chainlink_fence_h(pal: FablePalette) -> PixelCanvas:
             cv.put(sx, cy, s5 if sx in (63, 0) else s2)
             cv.put(sx, cy + 1, s1)
 
-    # --- F. Seamless Fluttering Quarantine Caution Tape (`통제선`, `x=55..63` -> `x=0..6`) ---
+    # --- F. Seamless Fluttering Quarantine Caution Tape (`통제선`, `x=49..63` -> `x=0..12`) ---
     # Connects `x=63` at `y=17..18` straight into `x=0` at `y=17..18`!
-    tape_xs = [55, 56, 57, 58, 59, 60, 61, 62, 63, 0, 1, 2, 3, 4, 5, 6]
-    tape_ys = [16, 16, 17, 17, 18, 18, 18, 17, 17, 17, 17, 18, 18, 17, 16, 16]
+    tape_xs = [49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    tape_ys = [16, 16, 17, 17, 18, 18, 17, 16, 17, 17, 18, 18, 18, 17, 17, 17, 17, 18, 18, 17, 17, 18, 18, 17, 17, 16, 16, 16]
     for idx, (tx, ty) in enumerate(zip(tape_xs, tape_ys)):
         stripe_yel = (idx // 2) % 2 == 0
         cv.put(tx, ty, y4 if stripe_yel else k1)
@@ -747,8 +747,8 @@ def build_oz_str_chainlink_fence_h(pal: FablePalette) -> PixelCanvas:
     cv.put(56, 20, k1)
     cv.put(57, 21, y3)
 
-    # --- G. Bold Yellow `감염위험` Quarantine Warning Signboard (`x=7..54`, `y=10..24`) ---
-    sx0, sy0, sx1, sy1 = 7, 10, 54, 24
+    # --- G. Universal Quarantine Warning Signboard (`x=13..48`, `y=10..24`, zero Hangul/English!) ---
+    sx0, sy0, sx1, sy1 = 13, 10, 48, 24
 
     # Soft 1px drop shadow cast onto chainlink mesh behind bottom/right of sign
     for x in range(sx0 + 1, sx1 + 2):
@@ -758,68 +758,73 @@ def build_oz_str_chainlink_fence_h(pal: FablePalette) -> PixelCanvas:
         if cv.is_opaque(sx1 + 1, y):
             cv.put(sx1 + 1, y, s0)
 
-    # Outer material-colored frame (`red[1]` top/left/sides, `kuro[1]` bottom shadow edge)
-    cv.fill_rect(sx0, sy0, sx1, sy1, cw4)
-    cv.hline(sx0, sx1, sy0, r1)
+    # Outer material-colored hazard frame (`yellow[0]`/`kuro[1]`) + 45-degree yellow/black hazard trim
+    cv.fill_rect(sx0, sy0, sx1, sy1, y4)
+    cv.hline(sx0, sx1, sy0, y0)
     cv.hline(sx0, sx1, sy1, k1)
-    cv.vline(sx0, sy0, sy1, r1)
+    cv.vline(sx0, sy0, sy1, y0)
     cv.vline(sx1, sy0, sy1, k1)
+    for x in range(sx0 + 1, sx1):
+        cv.put(x, sy0 + 1, y5 if ((x // 2) % 2 == 0) else k0)
+        cv.put(x, sy1 - 1, y3 if (((x + 1) // 2) % 2 == 0) else k0)
 
     # Rounded-industrial corner bolt brackets clamping sign to mesh
     for bx, by in ((sx0, sy0 + 2), (sx0, sy1 - 2), (sx1, sy0 + 2), (sx1, sy1 - 2)):
         cv.put(bx, by, cw5)
         cv.put(bx + (-1 if bx == sx0 else 1), by, s2)
 
-    # Inner 3/4 crimson hazard border (`red[3]` sunlit top/left, `red[2]` shaded bottom/right)
-    cv.hline(sx0 + 1, sx1 - 1, sy0 + 1, r3)
-    cv.vline(sx0 + 1, sy0 + 1, sy1 - 1, r3)
-    cv.hline(sx0 + 1, sx1 - 1, sy1 - 1, r2)
-    cv.vline(sx1 - 1, sy0 + 2, sy1 - 1, r2)
-
-    # Cold clinical white enamel field (`x=9..52, y=12..22`)
+    # Warm vivid yellow hazard enamel field (`x=14..47, y=12..22`) with center divider at x=30..31
     for y in range(sy0 + 2, sy1 - 1):
-        for x in range(sx0 + 2, sx1 - 1):
-            if y <= sy0 + 4:
-                bg = cw5 if ((x + y) % 7 == 0) else cw4
-            elif y <= sy0 + 9:
-                bg = cw4
-            else:
-                bg = cw3 if ((x + y) % 3 == 0) else cw4
-            cv.put(x, y, bg)
+        for x in range(sx0 + 1, sx1):
+            cv.put(x, y, y5 if y <= sy0 + 4 else (y4 if y <= sy0 + 9 else y3))
+    cv.vline(30, sy0 + 2, sy1 - 2, y1)
 
-    # Stamp 4 crisp `9x10` Hangul syllables (`감`, `염`, `위`, `험`) at `y=12..21`
-    # Layout inside `x=9..52`:
-    #   감: 10..18 (9px), gap 19..20 (2px)
-    #   염: 21..29 (9px), gap 30..31 (2px)
-    #   위: 32..40 (9px), gap 41..42 (2px)
-    #   험: 43..51 (9px)
-    word = "감염위험"
-    glyph_positions: list[tuple[int, int]] = []
-    for idx, ch in enumerate(word):
-        gx = 10 + idx * 11
-        gy = 12
-        mat = HANGUL_9X10[ch]
-        for dy, row in enumerate(mat):
-            for dx, cell in enumerate(row):
-                if cell == "#":
-                    glyph_positions.append((gx + dx, gy + dy))
+    # (1) Left Emblem (`x=16..28, y=12..22`): Crisp Hazard Warning Triangle (`/!\`) w/ Bold `!`
+    tri_rows = [
+        (12, 22, 22),
+        (13, 21, 23),
+        (14, 21, 23),
+        (15, 20, 24),
+        (16, 19, 25),
+        (17, 19, 25),
+        (18, 18, 26),
+        (19, 17, 27),
+        (20, 17, 27),
+        (21, 16, 28),
+        (22, 16, 28),
+    ]
+    for ty_t, tx0_t, tx1_t in tri_rows:
+        for tx_t in range(tx0_t, tx1_t + 1):
+            on_border = ty_t in (12, 22) or tx_t in (tx0_t, tx1_t)
+            cv.put(tx_t, ty_t, k0 if on_border else (cw5 if ty_t <= 15 else pal.c("white", 6)))
+    # Bold exclamation mark `!` centered at x=22 inside white/yellow warning triangle
+    cv.vline(22, 15, 18, r3)
+    cv.put(22, 15, k0)
+    cv.vline(22, 16, 18, k0)
+    cv.put(22, 20, k0)
 
-    stroke_set = set(glyph_positions)
-    # Subtle warm-gold 1px bevel highlight/shadow ONLY where it won't clog 1px gaps or counters
-    for px, py in glyph_positions:
-        sx_sh, sy_sh = px + 1, py + 1
-        if (
-            (sx_sh, sy_sh) not in stroke_set
-            and (sx_sh + 1, sy_sh) not in stroke_set
-            and (sx_sh, sy_sh + 1) not in stroke_set
-            and sx0 + 2 <= sx_sh <= sx1 - 2
-            and sy0 + 2 <= sy_sh <= sy1 - 2
-        ):
-            cv.put(sx_sh, sy_sh, cw2)
-
-    # Crisp high-contrast `kuro[0]` (`#14121f`) Hangul strokes (zero #000000!)
-    for px, py in glyph_positions:
-        cv.put(px, py, k0)
+    # (2) Right Emblem (`x=33..45, y=12..22`): Crisp 3-Ring Biohazard Trefoil (`☣`)
+    # Top crescent ring (38..40, 13..15)
+    cv.hline(38, 40, 13, k0)
+    cv.put(37, 14, k0)
+    cv.put(41, 14, k0)
+    cv.put(38, 15, k0)
+    cv.put(40, 15, k0)
+    # Bottom-left crescent ring (35..38, 17..20)
+    cv.put(36, 17, k0)
+    cv.put(38, 17, k0)
+    cv.put(35, 18, k0)
+    cv.put(35, 19, k0)
+    cv.hline(36, 37, 20, k0)
+    # Bottom-right crescent ring (40..43, 17..20)
+    cv.put(40, 17, k0)
+    cv.put(42, 17, k0)
+    cv.put(43, 18, k0)
+    cv.put(43, 19, k0)
+    cv.hline(41, 42, 20, k0)
+    # Central biohazard core ring accent
+    cv.put(39, 16, r3)
+    cv.put(39, 18, k1)
 
     return cv
 
@@ -1020,6 +1025,8 @@ def build_oz_prop_shaman_bamboo_flags(pal: FablePalette) -> PixelCanvas:
     w0, w1, w2, w3, w4, w5, w6 = [pal.c("white", i) for i in range(7)]
     cw2, cw3, cw4 = pal.c("coolwhite", 2), pal.c("coolwhite", 3), pal.c("coolwhite", 4)
     r0, r1, r2, r3, r4, r5 = [pal.c("red", i) for i in range(6)]
+    gr3, gr4 = pal.c("green", 3), pal.c("green", 4)
+    tl3, tl4 = pal.c("teal", 3), pal.c("teal", 4)
     mp0, mp1, mp2, mp3 = [pal.c("maple", i) for i in range(4)]
     bl0, bl1, bl2, bl3, bl4, bl5 = [pal.c("blue", i) for i in range(6)]
     tl3, tl4 = pal.c("teal", 3), pal.c("teal", 4)
@@ -1359,6 +1366,8 @@ def build_oz_prop_looted_carts_trash(pal: FablePalette) -> PixelCanvas:
     nv0, nv1 = pal.c("navy", 0), pal.c("navy", 1)
     tl0, tl1, tl2, tl3, tl4, tl5 = [pal.c("teal", i) for i in range(6)]
     r0, r1, r2, r3, r4, r5 = [pal.c("red", i) for i in range(6)]
+    gr3, gr4 = pal.c("green", 3), pal.c("green", 4)
+    tl3, tl4 = pal.c("teal", 3), pal.c("teal", 4)
     or2, or3, or4, or5 = [pal.c("orange", i) for i in range(2, 6)]
     yl3, yl4, yl5 = pal.c("yellow", 3), pal.c("yellow", 4), pal.c("yellow", 5)
     w2, w3, w4, w5, w6 = [pal.c("white", i) for i in range(2, 7)]
@@ -1663,6 +1672,8 @@ def build_oz_prop_emergency_water_station(pal: FablePalette) -> PixelCanvas:
     wd0, wd1, wd2 = pal.c("wood", 0), pal.c("wood", 1), pal.c("wood", 2)
     st4, st5 = pal.c("straw", 4), pal.c("straw", 5)
     r0, r1, r2, r3, r4, r5 = [pal.c("red", i) for i in range(6)]
+    gr3, gr4 = pal.c("green", 3), pal.c("green", 4)
+    tl3, tl4 = pal.c("teal", 3), pal.c("teal", 4)
     yl0, yl2, yl3, yl4, yl5 = (
         pal.c("yellow", 0),
         pal.c("yellow", 2),
@@ -1704,7 +1715,7 @@ def build_oz_prop_emergency_water_station(pal: FablePalette) -> PixelCanvas:
     for y in range(25, 29):
         for x in range(26, 34):
             cv.put(x, y, cd3 if y < 27 else cd2)
-    cv.hline(28, 31, 26, r3)
+    cv.hline(28, 31, 26, tl3)
 
     # Front tubular galvanized steel folding legs (`x=5..7` and `x=40..42`, `y=24..30`)
     for fx in (5, 40):
@@ -1750,18 +1761,25 @@ def build_oz_prop_emergency_water_station(pal: FablePalette) -> PixelCanvas:
                 else:
                     cv.put(x, y, bl1 if not pleat else nv1)
 
-    # 3. Civil-Defense Front Banner (`민방위 급수·구호`, `x=11..37, y=19..23`)
+    # 3. Civil-Defense Front Relief Banner (`x=11..37, y=19..23`, Emerald Cross + Water Droplet + Shield, zero text!)
     cv.stroke_rect(11, 19, 37, 23, nv0)
     for y in range(20, 23):
         for x in range(12, 37):
             cv.put(x, y, yl5 if y == 20 else yl4)
-    # Central Red Cross emblem (`x=23..25, y=20..22`) on white square (`x=22..26`)
+    # Left: Geneva-Compliant Emerald Medical Cross (`green[3..4]`) on white square (`x=14..18, y=20..22`)
+    cv.fill_rect(14, 20, 18, 22, w6)
+    cv.hline(15, 17, 21, gr3)
+    cv.vline(16, 20, 22, gr4)
+    # Center: Crisp Potable Water Droplet Pictogram (`x=22..26, y=20..22`) on white square
     cv.fill_rect(22, 20, 26, 22, w6)
-    cv.hline(23, 25, 21, r3)
-    cv.vline(24, 20, 22, r4)
-    # Crisp dark pixel lettering ticks flanking cross (`비상급수` | `+` | `구호소`)
-    for tx in (13, 14, 16, 17, 19, 20, 28, 29, 31, 32, 34, 35):
-        cv.put(tx, 21, nv0)
+    cv.put(24, 20, gl6)
+    cv.hline(23, 25, 21, bl4)
+    cv.put(24, 21, gl5)
+    cv.hline(23, 25, 22, bl3)
+    # Right: Civil-Defense Shelter Triangle / Ration Shield (`x=30..34, y=20..22`)
+    cv.put(32, 20, bl3)
+    cv.hline(31, 33, 21, bl2)
+    cv.hline(30, 34, 22, nv1)
 
     # --- D. Left Side ON Table: Large Blue Emergency Water Dispenser Jug (`x=6..18, y=1..17`) ---
     # 1. White/Steel Cylindrical Dispenser Stand Base on Table (`x=7..17, y=13..17`)
@@ -1866,12 +1884,13 @@ def build_oz_prop_emergency_water_station(pal: FablePalette) -> PixelCanvas:
             else:
                 cv.put(x, y, cd4 if y < 14 else cd3)
 
-    # Crisp White Relief Patch w/ Red Cross `+` (`x=26..30, y=11..15`) + stencil bars (`x=31..33`)
+    # Crisp White Relief Patch w/ Emerald Cross `+` (`x=26..30, y=11..15`) + Water Droplet (`x=31..33`)
     cv.fill_rect(26, 11, 30, 15, w6)
-    cv.hline(27, 29, 13, r3)
-    cv.vline(28, 12, 14, r4)
-    cv.hline(31, 32, 12, wd1)
-    cv.hline(31, 32, 14, r3)
+    cv.hline(27, 29, 13, gr3)
+    cv.vline(28, 12, 14, gr4)
+    cv.put(32, 12, gl6)
+    cv.hline(31, 33, 13, bl4)
+    cv.hline(31, 33, 14, tl3)
 
     # 2. Upper Stacked 3/4 Corrugated Ration Carton (`x=26..38, y=3..10`)
     # 3/4 Top plane (`y=3..6`) + Front face (`y=6..9`) + Right side (`x=36..38`)
@@ -1896,22 +1915,22 @@ def build_oz_prop_emergency_water_station(pal: FablePalette) -> PixelCanvas:
                 cv.put(x, y, cd2 if y < 8 else cd1)
             else:
                 cv.put(x, y, cd4 if y == 6 else cd3)
-    # Red relief band + white cross dot on upper carton (`x=28..34, y=7..8`)
-    cv.hline(28, 34, 7, r3)
-    cv.put(29, 7, w6)
-    cv.put(29, 8, w5)
-    cv.hline(31, 33, 8, wd1)
+    # Emerald/teal relief band + water-droplet glint on upper carton (`x=28..34, y=7..8`)
+    cv.hline(28, 34, 7, tl3)
+    cv.put(29, 7, gl6)
+    cv.put(29, 8, bl4)
+    cv.hline(31, 33, 8, gr3)
 
     # 3. White Hard-Shell First-Aid / Hygiene Relief Case on Right End (`x=37..43, y=10..16`)
-    # Red carry handle on top (`x=39..41, y=9`)
-    cv.hline(39, 41, 9, r3)
+    # Teal carry handle on top (`x=39..41, y=9`)
+    cv.hline(39, 41, 9, tl3)
     cv.stroke_rect(37, 10, 43, 16, w0)
     for y in range(11, 16):
         for x in range(38, 43):
             cv.put(x, y, w6 if (y == 11 or x == 38) else (w4 if x == 42 else w5))
-    # Crisp 3x3 Red Cross `+` centered at `(40, 13)`
-    cv.hline(39, 41, 13, r3)
-    cv.vline(40, 12, 14, r4)
+    # Crisp 3x3 Geneva-Compliant Emerald Cross `+` centered at `(40, 13)`
+    cv.hline(39, 41, 13, gr3)
+    cv.vline(40, 12, 14, gr4)
 
     return cv
 

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""OGv2 Gold Standard Wave-12 (G13) — Hunter-Gate Major Korean Guild Buildings A.
+"""OGv2 Gold Standard Wave-12 (G13) — Hunter-Gate Major Guild Buildings A + Korean Sign Overlays.
 
-Generates 3 bespoke, high-detail 3/4 pixel-art Korean urban hunter buildings
-strictly locked to `palettes/hunter-gate.json` (zero pure black, binary alpha):
-  1. hg-bld-hunter-assoc-hq.png       (144x144, 9x9) — Korean Hunter Association HQ (헌터협회)
-  2. hg-bld-top-guild-tower.png       (128x144, 8x9) — Elite S-Rank Guild HQ Tower (백호길드)
-  3. hg-bld-mana-crystal-exchange.png (112x112, 7x7) — Mana-Stone Appraisal & Exchange Bank (마석거래소)
+Generates 3 bespoke, high-detail 3/4 pixel-art hunter buildings with 100% language-universal
+pictogram emblems on their fascia signboards (`signSlot`-aligned) PLUS 3 modular Korean
+signboard overlay plates (`hg-sign-ko-*.png`), strictly locked to `palettes/hunter-gate.json`:
+  1. hg-bld-hunter-assoc-hq.png       (144x144, 9x9, signSlot 5x1 @ dx=2,dy=6) + hg-sign-ko-assoc-hq.png       (80x16, 헌터협회)
+  2. hg-bld-top-guild-tower.png       (128x144, 8x9, signSlot 4x1 @ dx=2,dy=6) + hg-sign-ko-guild-tower.png    (64x16, 발할라길드)
+  3. hg-bld-mana-crystal-exchange.png (112x112, 7x7, signSlot 5x1 @ dx=1,dy=4) + hg-sign-ko-mana-exchange.png  (80x16, 마정석거래소)
 """
 from __future__ import annotations
 
@@ -215,31 +216,44 @@ GLYPH_HOE = [
     ".......##",
 ]
 
-# 2. "백 호 길 드" (White Tiger S-Rank Guild Tower)
-GLYPH_BAEK = [
-    "#..#..#.#",
-    "#..#..#.#",
+# 2. "발 할 라 길 드" (Valhalla S-Rank Guild Tower — Korean Overlay)
+GLYPH_BAL = [
+    "#..#..#..",
+    "#..#..#..",
     "####..###",
-    "#..#..#.#",
-    "####..#.#",
-    "......#.#",
-    ".........",
-    ".#######.",
-    "......##.",
-    "......##.",
+    "#..#..#..",
+    "####..#..",
+    ".######..",
+    ".....##..",
+    ".######..",
+    ".##......",
+    ".######..",
 ]
 
-GLYPH_HO_TIGER = [
-    "...##....",
-    ".#######.",
-    ".........",
-    "..#####..",
-    ".##...##.",
-    "..#####..",
-    ".........",
-    "...##....",
-    "...##....",
-    "#########",
+GLYPH_HAL = [
+    "..##..#..",
+    "#####.#..",
+    ".###..###",
+    "#...#.#..",
+    ".###..#..",
+    ".######..",
+    ".....##..",
+    ".######..",
+    ".##......",
+    ".######..",
+]
+
+GLYPH_RA = [
+    ".....##..",
+    "####.##..",
+    "...#.##..",
+    "...#.####",
+    "####.##..",
+    "#....##..",
+    "#....##..",
+    "####.##..",
+    ".....##..",
+    ".....##..",
 ]
 
 GLYPH_GIL = [
@@ -268,7 +282,7 @@ GLYPH_DEU = [
     "#########",
 ]
 
-# 3. "마 석 거 래 소" (Official Mana-Crystal Exchange Bank)
+# 3. "마 정 석 거 래 소" (Official Mana-Crystal Exchange Bank — Korean Overlay)
 GLYPH_MA = [
     ".....##..",
     "####.##..",
@@ -280,6 +294,19 @@ GLYPH_MA = [
     "####.##..",
     ".....##..",
     ".....##..",
+]
+
+GLYPH_JEONG = [
+    "#####..##",
+    "..#....##",
+    ".#.#.####",
+    "#...#..##",
+    "#...#..##",
+    ".......##",
+    "..#####..",
+    ".##...##.",
+    ".##...##.",
+    "..#####..",
 ]
 
 GLYPH_SEOK = [
@@ -525,15 +552,20 @@ def _draw_hq_roof_helipad(cv: Canvas, cx: int, cy: int) -> None:
             else:
                 cv.p(x, y, C("asphalt", 1))
 
-    # Crisp white "H" inside helipad (x = cx-6 .. cx+6, y = cy-5 .. cy+5)
-    # Shadow of painted marking edge
-    cv.rect(cx - 6, cy - 5, cx - 4, cy + 5, C("white", 6))
-    cv.rect(cx + 4, cy - 5, cx + 6, cy + 5, C("white", 6))
-    cv.rect(cx - 3, cy - 1, cx + 3, cy + 1, C("white", 6))
-    # Subtle top-left brightness vs lower edge of painted H
-    cv.hline(cx - 6, cx - 4, cy + 5, C("coolwhite", 4))
-    cv.hline(cx + 4, cx + 6, cy + 5, C("coolwhite", 4))
-    cv.hline(cx - 3, cx + 3, cy + 1, C("coolwhite", 4))
+    # Universal VTOL compass-diamond landing reticle inside helipad (zero Latin letters!)
+    for d in range(-7, 8):
+        cv.p(cx + d, cy, C("white", 6 if abs(d) <= 4 else 4))
+    for d in range(-5, 6):
+        cv.p(cx, cy + d, C("white", 6 if abs(d) <= 3 else 4))
+    # Inner painted octagonal landing target ring + cyan center beacon
+    for dy in range(-3, 4):
+        span = 5 - abs(dy)
+        cv.p(cx - span, cy + dy, C("orange", 5 if dy <= 0 else 4))
+        cv.p(cx + span, cy + dy, C("orange", 5 if dy <= 0 else 4))
+    cv.hline(cx - 2, cx + 2, cy - 3, C("orange", 5))
+    cv.hline(cx - 2, cx + 2, cy + 3, C("orange", 4))
+    cv.rect(cx - 1, cy - 1, cx + 1, cy + 1, C("teal", 5))
+    cv.p(cx, cy, C("white", 6))
 
     # Approach chevrons (west & east)
     for sgn in (-1, 1):
@@ -920,174 +952,211 @@ def build_hunter_assoc_hq() -> Canvas:
         cv.p(140, y, C("stone", 0))
 
     # ------------------------------------------------------------------
-    # 2. Monumental Granite & Navy Curtain-Wall Upper Facade (y=41..90)
+    # 2. Monumental Granite & Navy Curtain-Wall Upper Facade (y=41..95)
     # ------------------------------------------------------------------
     # Full stone backing
-    cv.rect(3, 41, 139, 90, C("stone", 4))
+    cv.rect(3, 41, 139, 95, C("stone", 4))
     cv.vline(3, 41, 141, C("stone", 0))
     cv.vline(139, 41, 141, C("stone", 0))
 
     # 4 Monumental Fluted Granite Pilasters framing 3 Curtain-Wall Bays
-    draw_granite_pilaster(cv, 4, 13, 41, 90, ramp="stone", course_h=5, fluted=True, seed=11)
-    draw_granite_pilaster(cv, 42, 47, 41, 90, ramp="stone", course_h=5, fluted=False, seed=12)
-    draw_granite_pilaster(cv, 95, 100, 41, 90, ramp="stone", course_h=5, fluted=False, seed=13)
-    draw_granite_pilaster(cv, 129, 138, 41, 90, ramp="stone", course_h=5, fluted=True, seed=14)
+    draw_granite_pilaster(cv, 4, 13, 41, 95, ramp="stone", course_h=5, fluted=True, seed=11)
+    draw_granite_pilaster(cv, 42, 47, 41, 95, ramp="stone", course_h=5, fluted=False, seed=12)
+    draw_granite_pilaster(cv, 95, 100, 41, 95, ramp="stone", course_h=5, fluted=False, seed=13)
+    draw_granite_pilaster(cv, 129, 138, 41, 95, ramp="stone", course_h=5, fluted=True, seed=14)
 
     # Architectural brass sconces on pilasters (y=43..45)
     for sx in (8, 44, 97, 133):
-        cv.rect(sx, 43, sx + 1, 44, C("yellow", 5))
-        cv.hline(sx - 1, sx + 2, 45, C("yellow", 3))
+        cv.rect(sx, 43, sx + 1, 44, C("orange", 5))
+        cv.hline(sx - 1, sx + 2, 45, C("orange", 3))
 
     # Left Wing Curtain Bay (x=14..41), Center Grand Bay (x=48..94), Right Wing (x=101..128)
-    _draw_hq_curtain_bay(cv, 14, 41, 42, 63, 68, 89, cols=2, bay_kind="left")
-    _draw_hq_curtain_bay(cv, 48, 94, 42, 63, 68, 89, cols=4, bay_kind="center")
-    _draw_hq_curtain_bay(cv, 101, 128, 42, 63, 68, 89, cols=2, bay_kind="right")
+    _draw_hq_curtain_bay(cv, 14, 41, 42, 65, 70, 94, cols=2, bay_kind="left")
+    _draw_hq_curtain_bay(cv, 48, 94, 42, 65, 70, 94, cols=4, bay_kind="center")
+    _draw_hq_curtain_bay(cv, 101, 128, 42, 65, 70, 94, cols=2, bay_kind="right")
 
     # ------------------------------------------------------------------
-    # 3. Grand Fascia Signboard (y=91..105, 15px tall! "헌터협회")
+    # 3. Grand Fascia Signboard (y=96..110 + shadow y=111 -> exact dy=6! signSlot dx=2,w=5 -> x=32..111)
+    #    100% Language-Universal Pictogram: Winged Hunter Star-Shield & Crossed Blades Crest
     # ------------------------------------------------------------------
-    # Outer projecting brass & dark-navy fascia casing (x=3..139, y=91..105)
-    cv.box(3, 91, 139, 105, C("navy", 0), C("navy", 0))
-    # Beveled burnished brass double frame
-    cv.bevel_box(4, 91, 138, 105, C("yellow", 5), C("yellow", 2), C("navy", 0))
-    cv.box(5, 92, 137, 104, C("yellow", 3))
+    cv.box(3, 96, 139, 110, C("navy", 0), C("navy", 0))
+    # Beveled platinum & warm-gold double frame
+    cv.bevel_box(4, 96, 138, 110, C("yellow", 5), C("yellow", 2), C("navy", 0))
+    cv.box(5, 97, 137, 109, C("orange", 4))
 
-    # Rich royal-navy interior signboard gradient with subtle pin-dots
-    for y in range(93, 104):
+    # Rich royal-navy interior signboard gradient with subtle pin-dots (y=98..108)
+    for y in range(98, 109):
         for x in range(6, 137):
-            if y == 93 and x % 4 == 0:
+            if y == 98 and x % 4 == 0:
                 col = C("navy", 2)
-            elif y == 103 and x % 4 == 2:
+            elif y == 108 and x % 4 == 2:
                 col = C("navy", 2)
             else:
-                col = C("navy", 1 if 95 <= y <= 100 else 0)
+                col = C("navy", 1 if 100 <= y <= 105 else 0)
             cv.p(x, y, col)
 
+    # Subtle architectural brass stiles demarcating the 5-tile signSlot (x=32..111)
+    for sx_div in (31, 112):
+        cv.vline(sx_div, 97, 109, C("orange", 3))
+
+    # Flanking Fascia Wings outside signSlot (Left x=8..28, Right x=115..135):
+    # Symmetric Non-Text Rank-Star & Laurel Chevron Plaques (ZERO English/Hangul!)
+    for wx0, wx1 in [(8, 28), (115, 135)]:
+        wcx = (wx0 + wx1) // 2
+        cv.bevel_box(wx0, 99, wx1, 107, C("yellow", 4), C("navy", 0), C("navy", 1))
+        # Horizontal platinum-gold wing molding bars
+        cv.hline(wx0 + 2, wcx - 4, 102, C("orange", 5))
+        cv.hline(wx0 + 3, wcx - 4, 104, C("yellow", 4))
+        cv.hline(wcx + 4, wx1 - 2, 102, C("orange", 5))
+        cv.hline(wcx + 4, wx1 - 3, 104, C("yellow", 4))
+        # Central 4-point cyan/gold compass star pip
+        cv.vline(wcx, 100, 106, C("orange", 5))
+        cv.hline(wcx - 2, wcx + 2, 103, C("orange", 5))
+        cv.p(wcx, 103, C("teal", 5))
+
     # Overhead warm fascia downlights along top rim
-    for lx in (22, 52, 71, 90, 118):
-        cv.hline(lx - 1, lx + 1, 91, C("white", 6))
-        cv.hline(lx - 2, lx + 2, 92, C("yellow", 5))
+    for lx in (18, 46, 71, 97, 125):
+        cv.hline(lx - 1, lx + 1, 96, C("white", 6))
+        cv.hline(lx - 2, lx + 2, 97, C("orange", 5))
 
-    # Left Emblem: Golden Winged-Sword Crest (x=10..32, y=93..103)
-    crest_map = {
-        "W": C("white", 6),
-        "S": C("coolwhite", 4),
-        "Y": C("yellow", 5),
-        "G": C("yellow", 4),
-        "O": C("orange", 4),
-        "T": C("teal", 5),
-    }
-    cv.sprite_map(11, 93, WINGED_SWORD_CREST, crest_map)
+    # CENTERED PICTOGRAM EMBLEM INSIDE signSlot (x=32..111, y=97..109, cx=71..72):
+    # Winged Hunter Star-Shield & Crossed Blades Crest!
+    # 1) Diagonal Crossed Platinum-Cyan Greatswords behind the shield (x=53..90, y=98..108)
+    for d in range(11):
+        # Left-to-right blade (top-left tip at 56,98 -> bottom-right hilt at 87,108)
+        bx_l = 58 + d * 2
+        by_l = 98 + d
+        cv.p(bx_l, by_l, C("white" if d < 4 else "steel", 6 if d < 4 else 5))
+        cv.p(bx_l + 1, by_l, C("glass", 5))
+        # Right-to-left blade (top-right tip at 85,98 -> bottom-left hilt at 56,108)
+        bx_r = 85 - d * 2
+        cv.p(bx_r, by_l, C("white" if d < 4 else "steel", 6 if d < 4 else 5))
+        cv.p(bx_r - 1, by_l, C("glass", 5))
+    # Sword tips & golden crossguards/pommels at outer corners
+    cv.p(57, 98, C("white", 6))
+    cv.p(86, 98, C("white", 6))
+    for hx, hy in [(58, 107), (59, 106), (60, 108), (85, 107), (84, 106), (83, 108)]:
+        cv.p(hx, hy, C("orange", 5))
+    cv.p(57, 108, C("teal", 5))
+    cv.p(86, 108, C("teal", 5))
 
-    # Crisp 9x10 Pixel Hangul: "헌 터 협 회" (x=42..93, y=93..102)
-    hangul_hq = [
-        (42, GLYPH_HEON),
-        (56, GLYPH_TEO),
-        (70, GLYPH_HYEOP),
-        (84, GLYPH_HOE),
+    # 2) Sweeping 3-Pinion Golden & Platinum Hunter Wings (Left x=42..63, Right x=80..101)
+    wing_tiers = [
+        (99, 42, 63, 80, 101, "orange", 5, "cha", 7),
+        (100, 44, 63, 80, 99, "cha", 7, "white", 6),
+        (101, 46, 63, 80, 97, "orange", 4, "orange", 5),
+        (102, 45, 63, 80, 98, "orange", 5, "cha", 7),
+        (103, 48, 63, 80, 95, "orange", 4, "orange", 5),
+        (104, 51, 64, 79, 92, "orange", 5, "yellow", 5),
+        (105, 55, 64, 79, 88, "orange", 3, "orange", 4),
     ]
-    for gx, glyph in hangul_hq:
-        cv.bitmap(gx, 93, glyph, C("white", 6), shadow=C("yellow", 0))
+    for wy, lx0, lx1, rx0, rx1, r_base, i_base, r_tip, i_tip in wing_tiers:
+        cv.hline(lx0, lx1, wy, C(r_base, i_base))
+        cv.hline(lx0, lx0 + 3, wy, C(r_tip, i_tip))
+        cv.hline(rx0, rx1, wy, C(r_base, i_base))
+        cv.hline(rx1 - 3, rx1, wy, C(r_tip, i_tip))
 
-    # Right Official Seal Plaque: Framed "KHA" + 3 Golden Stars (x=103..132, y=94..102)
-    cv.bevel_box(103, 94, 132, 102, C("yellow", 5), C("yellow", 2), C("navy", 0))
-    # Micro 5x5 "K H A" pixel letters at y=96..100
-    kha_rows = [
-        "#..#.#..#..##.",
-        "#.#..#..#.#..#",
-        "##...####.####",
-        "#.#..#..#.#..#",
-        "#..#.#..#.#..#",
-    ]
-    cv.bitmap(107, 96, kha_rows, C("yellow", 5))
-    # Vertical separator & 3 rank stars on right of badge
-    cv.vline(124, 95, 101, C("yellow", 3))
-    for sy in (96, 98, 100):
-        cv.p(127, sy, C("teal", 5) if sy == 98 else C("yellow", 5))
-        cv.p(129, sy, C("yellow", 4))
+    # 3) Central Royal Sapphire & Gold Hunter Heater-Shield (x=64..79, y=98..108, cx=71..72)
+    for sy in range(98, 109):
+        dy = sy - 98
+        half = 7 if dy <= 5 else max(2, 7 - (dy - 5))
+        sx0 = 71 - half
+        sx1 = 72 + half
+        for sx in range(sx0, sx1 + 1):
+            is_border = sx in (sx0, sx1) or sy == 98 or sy == 108 or (dy > 5 and sx in (sx0 + 1, sx1 - 1))
+            if is_border:
+                cv.p(sx, sy, C("orange", 5 if (sx + sy) < 172 else 4))
+            else:
+                cv.p(sx, sy, C("blue", 3 if sx <= 71 else 2))
+    # Blazing 4-Point Hunter Star Emblem at shield heart (cx=71..72, cy=102..103)
+    cv.rect(71, 100, 72, 106, C("teal", 5))
+    cv.rect(68, 102, 75, 103, C("teal", 5))
+    cv.rect(70, 101, 73, 104, C("glass", 6))
+    cv.rect(71, 102, 72, 103, C("white", 6))
+    # Crown gem above shield
+    cv.hline(70, 73, 98, C("cha", 7))
+    cv.rect(71, 97, 72, 98, C("white", 6))
 
-    # Cast shadow under projecting fascia onto 1F colonnade (y=106..107)
-    cv.hline(3, 139, 106, C("kuro", 0))
-    cv.hline(4, 138, 107, C("stone", 1))
+    # Cast shadow under projecting fascia (y=111 = bottom row of dy=6!)
+    cv.hline(3, 139, 111, C("kuro", 0))
 
     # ------------------------------------------------------------------
-    # 4. 1F Grand Colonnade Lobby & Centered Double Glass Doors (y=108..143)
+    # 4. 1F Grand Colonnade Lobby & Centered Double Glass Doors (y=112..143)
     # ------------------------------------------------------------------
-    cv.rect(4, 108, 138, 138, C("stone", 3))
+    cv.rect(4, 112, 138, 138, C("stone", 3))
+    cv.hline(4, 138, 112, C("stone", 1))
 
     # 4 Grand Fluted Colonnade Pillars with Brass Capitals & Carved Bases
     pillars = [(4, 13), (42, 49), (93, 100), (129, 138)]
     for px0, px1 in pillars:
-        draw_granite_pilaster(cv, px0, px1, 108, 137, ramp="stone", course_h=6, fluted=True, seed=31)
-        # Brass capital collar (y=108..109)
-        cv.hline(px0, px1, 108, C("yellow", 4))
-        cv.hline(px0 + 1, px1 - 1, 109, C("yellow", 2))
+        draw_granite_pilaster(cv, px0, px1, 112, 137, ramp="stone", course_h=6, fluted=True, seed=31)
+        # Brass capital collar (y=112..113)
+        cv.hline(px0, px1, 112, C("orange", 4))
+        cv.hline(px0 + 1, px1 - 1, 113, C("yellow", 3))
         # Stepped granite plinth base (y=135..137)
         cv.box(px0, 135, px1, 137, C("stone", 1), C("coolwhite", 4))
 
-    # --- LEFT 1F WINDOW: Gate Crisis Dispatch Board & Waiting Lounge (x=15..40, y=110..135) ---
-    cv.bevel_box(15, 110, 40, 135, C("steel", 2), C("coolwhite", 4), C("navy", 0))
-    cv.box(16, 111, 39, 134, C("steel", 4), C("navy", 1))
+    # --- LEFT 1F WINDOW: Gate Crisis Dispatch Board & Waiting Lounge (x=15..40, y=113..135) ---
+    cv.bevel_box(15, 113, 40, 135, C("steel", 2), C("coolwhite", 4), C("navy", 0))
+    cv.box(16, 114, 39, 134, C("steel", 4), C("navy", 1))
     # Warm lobby ceiling glow inside left window
-    cv.hline(18, 37, 113, C("cream", 6))
-    cv.hline(18, 37, 114, C("yellow", 4))
-    # Digital Gate Raid Status Board inside left lobby (x=18..31, y=116..126)
-    cv.box(18, 116, 31, 126, C("steel", 3), C("kuro", 0))
-    cv.hline(19, 30, 118, C("red", 4))      # S-Rank Red Gate row
-    cv.p(20, 118, C("orange", 5))
-    cv.hline(19, 28, 120, C("blue", 4))     # A-Rank Blue Gate row
-    cv.hline(19, 29, 122, C("teal", 4))     # B-Rank Gate row
-    cv.hline(19, 26, 124, C("yellow", 4))   # C-Rank Gate row
+    cv.hline(18, 37, 115, C("cream", 6))
+    cv.hline(18, 37, 116, C("orange", 4))
+    # Digital Gate Raid Status Board inside left lobby (x=18..31, y=118..127)
+    cv.box(18, 118, 31, 127, C("steel", 3), C("kuro", 0))
+    cv.hline(19, 30, 120, C("red", 4))      # S-Rank Red Gate row
+    cv.p(20, 120, C("orange", 5))
+    cv.hline(19, 28, 122, C("blue", 4))     # A-Rank Blue Gate row
+    cv.hline(19, 29, 124, C("teal", 4))     # B-Rank Gate row
+    cv.hline(19, 26, 125, C("orange", 4))   # C-Rank Gate row
     # Leather waiting sofa & potted plant visible at bottom of left window
     cv.rect(18, 129, 28, 133, C("cha", 3))
     cv.hline(18, 28, 129, C("cha", 5))
     cv.rect(33, 126, 37, 130, C("foliage", 4))
     cv.p(34, 127, C("foliage", 5))
     cv.rect(34, 131, 36, 133, C("brick", 4))
-    # Subtle glass corner reflection
-    for d in range(5):
-        cv.p(17 + d, 112 + (4 - d), C("glass", 5))
+    for d in range(4):
+        cv.p(17 + d, 115 + (3 - d), C("glass", 5))
 
-    # --- RIGHT 1F WINDOW: Mana-Rank Kiosk & Reception Lounge (x=102..127, y=110..135) ---
-    cv.bevel_box(102, 110, 127, 135, C("steel", 2), C("coolwhite", 4), C("navy", 0))
-    cv.box(103, 111, 126, 134, C("steel", 4), C("navy", 1))
-    cv.hline(105, 124, 113, C("cream", 6))
-    cv.hline(105, 124, 114, C("yellow", 4))
+    # --- RIGHT 1F WINDOW: Mana-Rank Kiosk & Reception Lounge (x=102..127, y=113..135) ---
+    cv.bevel_box(102, 113, 127, 135, C("steel", 2), C("coolwhite", 4), C("navy", 0))
+    cv.box(103, 114, 126, 134, C("steel", 4), C("navy", 1))
+    cv.hline(105, 124, 115, C("cream", 6))
+    cv.hline(105, 124, 116, C("orange", 4))
     # Two Self-Service Hunter License & Awakening Kiosks (x=106..112, x=115..121)
     for kx in (106, 115):
-        cv.box(kx, 118, kx + 6, 133, C("steel", 1), C("coolwhite", 3))
-        cv.rect(kx + 1, 120, kx + 5, 125, C("teal", 4))
-        cv.hline(kx + 2, kx + 4, 121, C("white", 6))
+        cv.box(kx, 119, kx + 6, 133, C("steel", 1), C("coolwhite", 3))
+        cv.rect(kx + 1, 121, kx + 5, 125, C("teal", 4))
+        cv.hline(kx + 2, kx + 4, 122, C("white", 6))
         cv.hline(kx + 1, kx + 5, 127, C("blue", 4))
-        cv.p(kx + 3, 119, C("yellow", 5))
-    for d in range(5):
-        cv.p(104 + d, 112 + (4 - d), C("glass", 5))
+        cv.p(kx + 3, 120, C("orange", 5))
+    for d in range(4):
+        cv.p(104 + d, 115 + (3 - d), C("glass", 5))
 
     # --- CENTERED GRAND ENTRANCE BAY (x=50..92, centered at x=71 -> dx=3..5!) ---
-    # Projecting 3/4 Brass & Navy Canopy Marquee (x=48..94, y=107..113)
-    cv.box(48, 107, 94, 112, C("navy", 0), C("navy", 2))
-    cv.hline(49, 93, 108, C("yellow", 5))
-    cv.hline(49, 93, 109, C("yellow", 4))
-    cv.hline(49, 93, 111, C("yellow", 3))
-    # Warm LED soffit spotlights under marquee (y=112..113)
-    cv.hline(49, 93, 113, C("kuro", 0))
+    # Projecting 3/4 Brass & Navy Canopy Marquee (x=48..94, y=112..116)
+    cv.box(48, 112, 94, 115, C("navy", 0), C("navy", 2))
+    cv.hline(49, 93, 113, C("orange", 5))
+    cv.hline(49, 93, 114, C("yellow", 4))
+    # Warm LED soffit spotlights under marquee (y=115..116)
+    cv.hline(49, 93, 116, C("kuro", 0))
     for sx in (55, 65, 77, 87):
-        cv.hline(sx - 1, sx + 1, 112, C("white", 6))
-        cv.hline(sx - 2, sx + 2, 113, C("yellow", 5))
+        cv.hline(sx - 1, sx + 1, 115, C("white", 6))
+        cv.hline(sx - 2, sx + 2, 116, C("orange", 5))
 
-    # Grand Lobby Recess & Glowing Warm Marble Reception Visible Inside (x=50..92, y=114..138)
-    cv.rect(50, 114, 92, 138, C("cream", 4))
+    # Grand Lobby Recess & Glowing Warm Marble Reception Visible Inside (x=50..92, y=117..138)
+    cv.rect(50, 117, 92, 138, C("cream", 4))
     # Side glazed sidelights (x=51..56 and x=86..91) showing warm lit columns & flags
     for sl_x0, sl_x1 in [(51, 56), (86, 91)]:
-        cv.box(sl_x0, 114, sl_x1, 137, C("steel", 1), C("glass", 2))
-        cv.vline(sl_x0 + 2, 116, 134, C("cream", 5))
+        cv.box(sl_x0, 117, sl_x1, 137, C("steel", 1), C("glass", 2))
+        cv.vline(sl_x0 + 2, 118, 134, C("cream", 5))
         cv.rect(sl_x0 + 1, 128, sl_x1 - 1, 136, C("red", 3))  # ceremonial banner/velvet
 
-    # Centered Brass-Framed Double Glass Entrance Doors (x=57..85, y=114..138)
-    # Transom window above doors (y=114..119) showing glowing reception chandelier!
-    cv.box(57, 114, 85, 119, C("yellow", 3), C("cream", 5))
-    cv.hline(63, 79, 116, C("white", 6))
-    cv.hline(65, 77, 117, C("yellow", 5))
+    # Centered Brass-Framed Double Glass Entrance Doors (x=57..85, y=117..138)
+    # Transom window above doors (y=117..120) showing glowing reception chandelier!
+    cv.box(57, 117, 85, 120, C("orange", 4), C("cream", 5))
+    cv.hline(63, 79, 118, C("white", 6))
+    cv.hline(65, 77, 119, C("orange", 5))
 
     # Double brass door leaves: Left leaf (x=58..70), Right leaf (x=72..84), center seam x=71
     cv.box(57, 120, 85, 138, C("yellow", 2), C("yellow", 4))
@@ -1118,14 +1187,14 @@ def build_hunter_assoc_hq() -> Canvas:
                     col = C("white", 6)
                 cv.p(x, y, col)
         # Brass kickplate at bottom of door leaf (y=136..137)
-        cv.hline(lx0, lx1, 136, C("yellow", 4))
+        cv.hline(lx0, lx1, 136, C("orange", 4))
         cv.hline(lx0, lx1, 137, C("yellow", 2))
 
     # Vertical ornate brass push bars near center seam
     cv.vline(68, 126, 132, C("white", 6))
-    cv.vline(69, 126, 132, C("yellow", 5))
+    cv.vline(69, 126, 132, C("orange", 5))
     cv.vline(73, 126, 132, C("white", 6))
-    cv.vline(74, 126, 132, C("yellow", 5))
+    cv.vline(74, 126, 132, C("orange", 5))
 
     # ------------------------------------------------------------------
     # 5. Stepped Civic Granite Plaza Stairs & Brass Security Bollards (y=138..142)
@@ -1147,6 +1216,53 @@ def build_hunter_assoc_hq() -> Canvas:
     # Brass-topped street security bollards flanking the plaza stairs
     for bx in (18, 33, 109, 124):
         draw_bollard(cv, bx, 141, h=7, body_ramp="navy", cap_gold=True)
+
+    return cv
+
+
+def build_sign_ko_assoc_hq() -> Canvas:
+    """Build 80x16 (5x1) Korean Signboard Overlay for Hunter Association HQ (`헌터협회`)."""
+    cv = Canvas(80, 16)
+    # Seamless match to x=32..111, y=96..111 of hg-bld-hunter-assoc-hq.png
+    cv.rect(0, 0, 79, 14, C("navy", 0))
+    cv.hline(0, 79, 0, C("yellow", 5))
+    cv.hline(0, 79, 14, C("yellow", 2))
+    cv.box(0, 1, 79, 13, C("orange", 4))
+    cv.hline(0, 79, 15, C("kuro", 0))
+
+    for y in range(2, 13):
+        for x in range(1, 79):
+            if y == 2 and x % 4 == 0:
+                col = C("navy", 2)
+            elif y == 12 and x % 4 == 2:
+                col = C("navy", 2)
+            else:
+                col = C("navy", 1 if 4 <= y <= 9 else 0)
+            cv.p(x, y, col)
+
+    # Downlights matching x=46, 71, 97 -> relative x=14, 39, 65
+    for lx in (14, 39, 65):
+        cv.hline(lx - 1, lx + 1, 0, C("white", 6))
+        cv.hline(lx - 2, lx + 2, 1, C("orange", 5))
+
+    # Left Mini Winged Hunter Star Emblem (x=4..16, y=3..11)
+    cv.hline(4, 8, 5, C("orange", 5))
+    cv.hline(5, 8, 7, C("orange", 4))
+    cv.hline(12, 16, 5, C("orange", 5))
+    cv.hline(12, 15, 7, C("orange", 4))
+    cv.box(8, 3, 12, 11, C("orange", 5), C("blue", 3))
+    cv.vline(10, 4, 10, C("teal", 5))
+    cv.hline(9, 11, 7, C("white", 6))
+
+    # Crisp 9x10 Hangul: "헌 터 협 회" (x=20..65, y=2..11, shadow y=3..12)
+    for gx, glyph in [(20, GLYPH_HEON), (32, GLYPH_TEO), (44, GLYPH_HYEOP), (56, GLYPH_HOE)]:
+        cv.bitmap(gx, 2, glyph, C("white", 6), shadow=C("ink", 0))
+
+    # Right 3-Star Rank Accent (x=70..75, y=4..10)
+    for sy in (4, 7, 10):
+        cv.p(71, sy, C("teal", 5) if sy == 7 else C("orange", 5))
+        cv.p(72, sy, C("white", 6) if sy == 7 else C("cha", 7))
+        cv.p(74, sy, C("orange", 4))
 
     return cv
 
@@ -1483,25 +1599,24 @@ def build_top_guild_tower() -> Canvas:
         cv.p(124, y, C("kuro", 0))
 
     # ------------------------------------------------------------------
-    # 2. Charcoal-Steel, Brass Fin & Sapphire Curtain-Wall Upper Facade (y=39..89)
+    # 2. Charcoal-Steel, Brass Fin & Sapphire Curtain-Wall Upper Facade (y=39..95)
     # ------------------------------------------------------------------
-    cv.rect(3, 39, 123, 89, C("asphalt", 1))
+    cv.rect(3, 39, 123, 95, C("asphalt", 1))
     cv.vline(3, 39, 141, C("kuro", 0))
     cv.vline(123, 39, 141, C("kuro", 0))
 
     # 4 Vertical Charcoal-Steel & Brushed-Brass Architectural Fins
     fins = [(4, 9), (40, 44), (82, 86), (117, 122)]
     for fx0, fx1 in fins:
-        for y in range(39, 90):
+        for y in range(39, 96):
             for x in range(fx0, fx1 + 1):
                 rx = x - fx0
                 if rx == 0:
                     col = C("asphalt", 3 if y % 8 != 0 else 1)
                 elif rx == 1:
-                    # Continuous vertical brushed-brass fin rib!
                     col = C("yellow", 5 if y % 12 < 8 else 4)
                 elif rx == 2:
-                    col = C("yellow", 3)
+                    col = C("orange", 4 if y % 12 < 4 else 3)
                 elif rx == fx1 - fx0:
                     col = C("kuro", 0)
                 else:
@@ -1509,206 +1624,209 @@ def build_top_guild_tower() -> Canvas:
                 cv.p(x, y, col)
 
     # Vertical sapphire mana-neon accent strips embedded in outer fins (x=6 and x=120)
-    for ny in range(41, 88):
+    for ny in range(41, 94):
         cv.p(6, ny, C("blue", 5 if ny % 4 != 0 else 3))
         cv.p(120, ny, C("blue", 5 if ny % 4 != 0 else 3))
 
     # 3 Sapphire Glass Curtain-Wall Columns (Left x=10..39, Center x=45..81, Right x=87..116)
-    _draw_guild_curtain_col(cv, 10, 39, 40, 62, 66, 88, role="left")
-    _draw_guild_curtain_col(cv, 45, 81, 40, 62, 66, 88, role="center")
-    _draw_guild_curtain_col(cv, 87, 116, 40, 62, 66, 88, role="right")
+    _draw_guild_curtain_col(cv, 10, 39, 40, 64, 69, 94, role="left")
+    _draw_guild_curtain_col(cv, 45, 81, 40, 64, 69, 94, role="center")
+    _draw_guild_curtain_col(cv, 87, 116, 40, 64, 69, 94, role="right")
 
     # ------------------------------------------------------------------
-    # 3. Elite S-Rank Fascia Signboard (y=90..104, 15px tall! "백호길드")
+    # 3. Elite S-Rank Fascia Signboard (y=96..110 + shadow y=111 -> exact dy=6! signSlot dx=2,w=4 -> x=32..95)
+    #    100% Language-Universal Pictogram: Crowned Golden Wyvern / Sword-Crest Medallion
     # ------------------------------------------------------------------
-    cv.box(3, 90, 123, 104, C("kuro", 0), C("kuro", 0))
-    # Heavy beveled brass-gold outer molding
-    cv.bevel_box(4, 90, 122, 104, C("yellow", 5), C("yellow", 2), C("kuro", 0))
-    # Sapphire mana-neon pin-lines inside brass frame (y=91 and y=103)
-    cv.hline(5, 121, 91, C("blue", 4))
-    cv.hline(5, 121, 103, C("blue", 3))
+    cv.box(3, 96, 123, 110, C("kuro", 0), C("kuro", 0))
+    # Heavy beveled platinum & gold outer molding
+    cv.bevel_box(4, 96, 122, 110, C("yellow", 5), C("yellow", 2), C("kuro", 0))
+    # Sapphire mana-neon pin-lines inside frame (y=97 and y=109)
+    cv.hline(5, 121, 97, C("blue", 4))
+    cv.hline(5, 121, 109, C("blue", 3))
 
-    # Obsidian brushed-steel background texture (y=92..102)
-    for y in range(92, 103):
+    # Obsidian brushed-steel background texture (y=98..108)
+    for y in range(98, 109):
         for x in range(5, 122):
-            col = C("kuro", 1 if (y in (94, 99) and (x + y) % 3 == 0) else 0)
+            col = C("kuro", 1 if (y in (100, 105) and (x + y) % 3 == 0) else 0)
             cv.p(x, y, col)
 
-    # Corner brass rivets
-    for rx, ry in [(6, 92), (120, 92), (6, 102), (120, 102)]:
-        cv.p(rx, ry, C("yellow", 5))
+    # Subtle gold stiles demarcating the 4-tile signSlot (x=32..95)
+    for sx_div in (31, 96):
+        cv.vline(sx_div, 97, 109, C("orange", 4))
 
-    # Left Emblem: Golden White-Tiger Heater Shield (x=10..24, y=92..102)
-    shield_map = {
+    # Corner brass rivets & Symmetric Non-Text Winged Diamond-Star Plaques on Left (x=8..27) & Right (x=99..118)
+    for rx, ry in [(6, 98), (120, 98), (6, 108), (120, 108)]:
+        cv.p(rx, ry, C("orange", 5))
+    for wx0, wx1 in [(8, 27), (99, 118)]:
+        wcx = (wx0 + wx1) // 2
+        cv.bevel_box(wx0, 99, wx1, 107, C("orange", 4), C("yellow", 2), C("navy", 0))
+        # Sapphire-cyan & gold diamond chevron molding (ZERO "S" text!)
+        cv.hline(wx0 + 2, wx1 - 2, 103, C("orange", 5))
+        for d in (-2, -1, 0, 1, 2):
+            span = 2 - abs(d)
+            cv.hline(wcx - span, wcx + span, 103 + d, C("teal" if abs(d) <= 1 else "orange", 5))
+        cv.p(wcx, 103, C("white", 6))
+
+    # CENTERED PICTOGRAM EMBLEM INSIDE signSlot (x=32..95, y=97..109, cx=63..64):
+    # Crowned Golden Wyvern / Sword-Crest Medallion!
+    wyvern_medallion = [
+        "..............O..WW..O..............",
+        ".............OOOWGGWOOO.............",
+        "...OOOO......OOOOOOOOOO......OOOO...",
+        "..OOOOOOO...YYBBBBBBBBYY...OOOOOOO..",
+        "...ccOOOOOOYYBBOWWWOBBYYOOOOOOcc....",
+        "....OOOOOOOYYBBOOWWOOBBYYOOOOOOO....",
+        ".....ccOOOO.YBBOOSSOOBBY.OOOOcc.....",
+        ".......OOOO..YBBOSSOOBBY..OOOO......",
+        ".........OO...YBBSSBBY...OO.........",
+        "...............YYYYYY...............",
+        "................OOOO................",
+    ]
+    medallion_map = {
+        "O": C("orange", 5),
+        "c": C("cha", 7),
         "Y": C("yellow", 5),
-        "B": C("blue", 2),
+        "B": C("blue", 3),
         "W": C("white", 6),
-        "T": C("teal", 5),
+        "G": C("teal", 5),
+        "S": C("glass", 6),
     }
-    cv.sprite_map(10, 92, TIGER_SHIELD_EMBLEM, shield_map)
+    # Width = 36px -> x0 = 64 - 18 = 46 .. 81, y0 = 98..108
+    cv.sprite_map(46, 98, wyvern_medallion, medallion_map)
+    # Flanking sapphire-gold filigree bars inside signSlot (x=35..43 and x=84..92)
+    for fx0, fx1 in [(35, 43), (84, 92)]:
+        cv.hline(fx0, fx1, 102, C("orange", 4))
+        cv.hline(fx0 + 1, fx1 - 1, 104, C("blue", 4))
+        cv.p((fx0 + fx1) // 2, 103, C("teal", 5))
 
-    # Crisp 9x10 Pixel Hangul: "백 호 길 드" (x=31..82, y=92..101)
-    hangul_guild = [
-        (31, GLYPH_BAEK),
-        (45, GLYPH_HO_TIGER),
-        (59, GLYPH_GIL),
-        (73, GLYPH_DEU),
-    ]
-    for gx, glyph in hangul_guild:
-        cv.bitmap(gx, 92, glyph, C("white", 6), shadow=C("yellow", 0))
-
-    # Right S-Rank Golden Plaque Badge (x=91..117, y=93..101)
-    cv.bevel_box(91, 93, 117, 101, C("yellow", 5), C("yellow", 2), C("navy", 0))
-    # Bold "S" + sharp 3-point royal S-Rank crown inside plaque
-    s_badge = [
-        ".####...#..#..#",
-        "#.......#.###.#",
-        ".###....#######",
-        "....#...##.#.##",
-        "####....#######",
-    ]
-    cv.bitmap(95, 95, s_badge, C("yellow", 5), shadow=C("yellow", 0))
-    cv.p(107, 98, C("teal", 5))
-
-    # Shadow cast under fascia onto 1F podium
-    cv.hline(3, 123, 105, C("kuro", 0))
-    cv.hline(4, 122, 106, C("asphalt", 0))
+    # Shadow cast under fascia onto 1F podium (y=111 = bottom row of dy=6!)
+    cv.hline(3, 123, 111, C("kuro", 0))
 
     # ------------------------------------------------------------------
-    # 4. 1F Lit Trophy Showroom & Centered Brass-Framed Entrance (y=107..143)
+    # 4. 1F Lit Trophy Showroom & Centered Brass-Framed Entrance (y=112..143)
     # ------------------------------------------------------------------
-    # Polished obsidian/charcoal granite 1F wall cladding
-    for y in range(107, 139):
+    for y in range(112, 139):
         for x in range(4, 123):
-            joint = (y - 107) % 6 == 0
+            joint = (y - 112) % 6 == 0
             cv.p(x, y, C("asphalt", 0 if joint else (2 if x in (5, 43, 83, 121) else 1)))
 
     # Vertical brushed-brass pilasters framing 1F entrance & showcases
     for bx in (5, 43, 83, 121):
-        cv.vline(bx, 107, 138, C("yellow", 4))
-        cv.vline(bx + 1, 107, 138, C("yellow", 2))
+        cv.vline(bx, 112, 138, C("yellow", 4))
+        cv.vline(bx + 1, 112, 138, C("orange", 3))
 
-    # --- LEFT 1F SHOWROOM WINDOW: S-Rank Silver & Sapphire Hunter Armor (x=9..40, y=109..136) ---
-    cv.bevel_box(9, 109, 40, 136, C("yellow", 4), C("yellow", 2), C("kuro", 0))
-    cv.box(10, 110, 39, 135, C("steel", 2), C("kuro", 0))
-    # Warm museum ceiling spotlight cone
-    cv.hline(16, 33, 111, C("white", 6))
-    cv.hline(14, 35, 112, C("yellow", 4))
-    for y in range(113, 133):
+    # --- LEFT 1F SHOWROOM WINDOW: S-Rank Silver & Sapphire Hunter Armor (x=9..40, y=113..136) ---
+    cv.bevel_box(9, 113, 40, 136, C("yellow", 4), C("yellow", 2), C("kuro", 0))
+    cv.box(10, 114, 39, 135, C("steel", 2), C("kuro", 0))
+    cv.hline(16, 33, 115, C("white", 6))
+    cv.hline(14, 35, 116, C("orange", 4))
+    for y in range(117, 133):
         cv.hline(17, 32, y, C("navy", 0))
 
-    # Royal-blue velvet cape behind armor (x=19..30, y=118..130)
-    cv.rect(19, 118, 30, 130, C("blue", 2))
-    cv.vline(19, 118, 130, C("blue", 3))
-    cv.vline(30, 118, 130, C("blue", 1))
-    # S-Rank Plate Armor Helmet (x=22..27, y=114..117)
-    cv.box(22, 114, 27, 117, C("steel", 2), C("steel", 5))
-    cv.hline(23, 26, 115, C("teal", 5))  # glowing visor slit!
-    cv.p(24, 113, C("yellow", 5))         # crest plume
-    cv.p(25, 113, C("yellow", 4))
-    # Pauldrons & Cuirass Breastplate (x=18..31, y=118..126)
-    cv.rect(18, 118, 21, 121, C("steel", 5))
-    cv.rect(28, 118, 31, 121, C("steel", 4))
-    cv.hline(18, 21, 118, C("yellow", 5))
-    cv.hline(28, 31, 118, C("yellow", 4))
-    cv.box(21, 118, 28, 126, C("steel", 2), C("coolwhite", 4))
-    cv.vline(24, 119, 125, C("white", 6))
-    # Glowing sapphire mana-heart core on chestplate
-    cv.rect(24, 120, 25, 122, C("teal", 5))
-    cv.hline(21, 28, 125, C("yellow", 4))  # golden belt
-    # Greaves & Brass Display Plinth (y=127..134)
-    cv.rect(22, 127, 23, 130, C("steel", 4))
-    cv.rect(26, 127, 27, 130, C("steel", 3))
-    cv.bevel_box(16, 131, 33, 134, C("yellow", 5), C("yellow", 2), C("asphalt", 2))
+    # Royal-blue velvet cape behind armor (x=19..30, y=120..130)
+    cv.rect(19, 120, 30, 130, C("blue", 2))
+    cv.vline(19, 120, 130, C("blue", 3))
+    cv.vline(30, 120, 130, C("blue", 1))
+    # S-Rank Plate Armor Helmet (x=22..27, y=116..119)
+    cv.box(22, 116, 27, 119, C("steel", 2), C("steel", 5))
+    cv.hline(23, 26, 117, C("teal", 5))
+    cv.p(24, 115, C("orange", 5))
+    cv.p(25, 115, C("orange", 4))
+    # Pauldrons & Cuirass Breastplate (x=18..31, y=120..127)
+    cv.rect(18, 120, 21, 123, C("steel", 5))
+    cv.rect(28, 120, 31, 123, C("steel", 4))
+    cv.hline(18, 21, 120, C("orange", 5))
+    cv.hline(28, 31, 120, C("orange", 4))
+    cv.box(21, 120, 28, 127, C("steel", 2), C("coolwhite", 4))
+    cv.vline(24, 121, 126, C("white", 6))
+    cv.rect(24, 122, 25, 123, C("teal", 5))
+    cv.hline(21, 28, 126, C("orange", 4))
+    # Greaves & Brass Display Plinth (y=128..134)
+    cv.rect(22, 128, 23, 130, C("steel", 4))
+    cv.rect(26, 128, 27, 130, C("steel", 3))
+    cv.bevel_box(16, 131, 33, 134, C("orange", 5), C("yellow", 2), C("asphalt", 2))
     cv.hline(19, 30, 132, C("white", 6))
-    # Showcase corner glass sheen
-    for d in range(5):
-        cv.p(11 + d, 111 + (4 - d), C("glass", 5))
+    for d in range(4):
+        cv.p(11 + d, 115 + (3 - d), C("glass", 5))
 
-    # --- RIGHT 1F SHOWROOM WINDOW: Crimson Dragon-Slayer Greatsword & Trophy (x=87..118, y=109..136) ---
-    cv.bevel_box(87, 109, 118, 136, C("yellow", 4), C("yellow", 2), C("kuro", 0))
-    cv.box(88, 110, 117, 135, C("steel", 2), C("kuro", 0))
-    cv.hline(93, 112, 111, C("white", 6))
-    cv.hline(91, 114, 112, C("orange", 4))
+    # --- RIGHT 1F SHOWROOM WINDOW: Crimson Dragon-Slayer Greatsword & Trophy (x=87..118, y=113..136) ---
+    cv.bevel_box(87, 113, 118, 136, C("yellow", 4), C("yellow", 2), C("kuro", 0))
+    cv.box(88, 114, 117, 135, C("steel", 2), C("kuro", 0))
+    cv.hline(93, 112, 115, C("white", 6))
+    cv.hline(91, 114, 116, C("orange", 4))
 
     # Left pedestal inside right window: Crimson Mana Greatsword levitating vertically!
-    #Pommel & golden crossguard (cx=98, y=114..130)
-    cv.p(98, 114, C("yellow", 5))
-    cv.vline(98, 115, 117, C("wood", 5))
-    cv.hline(94, 102, 118, C("yellow", 5))
-    cv.hline(95, 101, 119, C("yellow", 3))
-    cv.p(98, 118, C("teal", 5))
-    # Glowing crimson-orange runed blade (x=97..99, y=120..129)
-    for by in range(120, 129):
+    cv.p(98, 116, C("orange", 5))
+    cv.vline(98, 117, 118, C("wood", 5))
+    cv.hline(94, 102, 119, C("orange", 5))
+    cv.hline(95, 101, 120, C("yellow", 3))
+    cv.p(98, 119, C("teal", 5))
+    for by in range(121, 129):
         cv.p(97, by, C("orange", 5))
         cv.p(98, by, C("red", 4 if by % 2 == 0 else 5))
         cv.p(99, by, C("red", 2))
     cv.p(98, 130, C("white", 6))
-    # Floating fire-mana embers around blade
-    cv.p(95, 123, C("orange", 5))
-    cv.p(101, 125, C("yellow", 5))
-    cv.bevel_box(92, 131, 104, 134, C("yellow", 5), C("yellow", 2), C("red", 2))
+    cv.p(95, 124, C("orange", 5))
+    cv.p(101, 126, C("orange", 5))
+    cv.bevel_box(92, 131, 104, 134, C("orange", 5), C("yellow", 2), C("red", 2))
 
     # Right pedestal inside right window: Golden Boss-Monster Crown/Cup Trophy (x=107..114)
-    cv.hline(108, 113, 121, C("yellow", 5))
-    cv.rect(109, 122, 112, 126, C("yellow", 4))
-    cv.vline(110, 122, 126, C("white", 6))
-    cv.p(107, 122, C("yellow", 5))
-    cv.p(114, 122, C("yellow", 3))
-    cv.vline(110, 127, 129, C("yellow", 4))
-    cv.vline(111, 127, 129, C("yellow", 2))
-    cv.hline(108, 113, 130, C("yellow", 5))
-    cv.bevel_box(106, 131, 115, 134, C("yellow", 4), C("yellow", 1), C("asphalt", 2))
-    for d in range(5):
-        cv.p(89 + d, 111 + (4 - d), C("glass", 5))
+    cv.hline(108, 113, 122, C("orange", 5))
+    cv.rect(109, 123, 112, 126, C("orange", 4))
+    cv.vline(110, 123, 126, C("white", 6))
+    cv.p(107, 123, C("orange", 5))
+    cv.p(114, 123, C("orange", 3))
+    cv.vline(110, 127, 129, C("orange", 4))
+    cv.vline(111, 127, 129, C("orange", 2))
+    cv.hline(108, 113, 130, C("orange", 5))
+    cv.bevel_box(106, 131, 115, 134, C("orange", 4), C("yellow", 1), C("asphalt", 2))
+    for d in range(4):
+        cv.p(89 + d, 115 + (3 - d), C("glass", 5))
 
-    # --- CENTERED BRASS-FRAMED ENTRANCE (dx=3..4 -> x=48..79, portal x=46..81, y=106..140) ---
-    # Projecting Black-Steel & Brass Marquee Canopy (x=45..82, y=106..111)
-    cv.box(45, 106, 82, 111, C("kuro", 0), C("asphalt", 2))
-    cv.hline(46, 81, 107, C("yellow", 5))
-    cv.hline(46, 81, 109, C("blue", 5))
-    cv.hline(46, 81, 110, C("yellow", 4))
+    # --- CENTERED BRASS-FRAMED ENTRANCE (dx=3..4 -> x=48..79, portal x=46..81, y=112..140) ---
+    # Projecting Black-Steel & Brass Marquee Canopy (x=45..82, y=112..116)
+    cv.box(45, 112, 82, 116, C("kuro", 0), C("asphalt", 2))
+    cv.hline(46, 81, 113, C("orange", 5))
+    cv.hline(46, 81, 114, C("blue", 5))
+    cv.hline(46, 81, 115, C("yellow", 4))
     for sx in (52, 63, 75):
-        cv.hline(sx - 1, sx + 1, 111, C("white", 6))
+        cv.hline(sx - 1, sx + 1, 116, C("white", 6))
 
-    # Brass outer portal surround (x=46..81, y=112..140)
-    cv.bevel_box(46, 112, 81, 140, C("yellow", 5), C("yellow", 2), C("kuro", 0))
-    # Sapphire glass transom window above doors (x=48..79, y=113..118)
-    cv.box(48, 113, 79, 118, C("yellow", 3), C("navy", 1))
-    cv.hline(53, 74, 115, C("yellow", 5))
-    cv.hline(56, 71, 116, C("white", 6))
+    # Brass outer portal surround (x=46..81, y=117..140)
+    cv.bevel_box(46, 117, 81, 140, C("yellow", 5), C("yellow", 2), C("kuro", 0))
+    # Sapphire glass transom window above doors (x=48..79, y=118..120)
+    cv.box(48, 118, 79, 120, C("orange", 4), C("navy", 1))
+    cv.hline(54, 73, 119, C("white", 6))
 
-    # Centered Double Brass & Armored Sapphire Glass Doors (x=48..79, y=119..139)
-    # Left door leaf: x=49..62, Right door leaf: x=65..78, center brass stile x=63..64
-    cv.rect(63, 119, 64, 139, C("kuro", 0))
-    cv.vline(62, 119, 139, C("yellow", 5))
-    cv.vline(65, 119, 139, C("yellow", 3))
+    # Centered Double Brass & Armored Sapphire Glass Doors (x=48..79, y=121..139)
+    cv.rect(63, 121, 64, 139, C("kuro", 0))
+    cv.vline(62, 121, 139, C("yellow", 5))
+    cv.vline(65, 121, 139, C("yellow", 3))
 
     for lx0, lx1 in [(49, 61), (66, 78)]:
-        cv.box(lx0, 119, lx1, 139, C("yellow", 3))
-        for y in range(120, 137):
+        cv.box(lx0, 121, lx1, 139, C("yellow", 3))
+        for y in range(122, 137):
             for x in range(lx0 + 1, lx1):
-                # Lit VIP Guild Lobby visible through sapphire-tinted entrance glass
-                if y < 124:
+                if y < 125:
                     col = C("cream", 5)
                 elif y < 129:
-                    col = C("yellow", 4 if (x + y) % 3 == 0 else 3)
+                    col = C("orange", 4 if (x + y) % 3 == 0 else 3)
                 elif y < 133:
                     col = C("blue", 2)
                 else:
                     col = C("navy", 2)
-                if (x - lx0) + (y - 120) in (4, 5):
+                if (x - lx0) + (y - 122) in (4, 5):
                     col = C("glass", 6)
                 cv.p(x, y, col)
         # Brushed brass kickplate (y=137..138)
-        cv.hline(lx0 + 1, lx1 - 1, 137, C("yellow", 5))
+        cv.hline(lx0 + 1, lx1 - 1, 137, C("orange", 5))
         cv.hline(lx0 + 1, lx1 - 1, 138, C("yellow", 3))
 
     # Tall ornate brass pull handles
-    cv.vline(59, 125, 133, C("white", 6))
-    cv.vline(60, 125, 133, C("yellow", 5))
-    cv.vline(67, 125, 133, C("white", 6))
-    cv.vline(68, 125, 133, C("yellow", 5))
+    cv.vline(59, 126, 133, C("white", 6))
+    cv.vline(60, 126, 133, C("orange", 5))
+    cv.vline(67, 126, 133, C("white", 6))
+    cv.vline(68, 126, 133, C("orange", 5))
 
     # ------------------------------------------------------------------
     # 5. Polished Black Granite Plinth, Steps & Manicured Planters (y=139..142)
@@ -1718,7 +1836,7 @@ def build_top_guild_tower() -> Canvas:
     cv.hline(3, 123, 141, C("kuro", 1))
 
     # Entrance threshold steps with brass nosing (x=45..82, y=139..142)
-    cv.hline(46, 81, 139, C("yellow", 5))
+    cv.hline(46, 81, 139, C("orange", 5))
     cv.hline(45, 82, 140, C("coolwhite", 4))
     cv.hline(44, 83, 141, C("steel", 3))
     cv.hline(44, 83, 142, C("kuro", 1))
@@ -1731,6 +1849,42 @@ def build_top_guild_tower() -> Canvas:
                     continue
                 cv.p(fx, fy, C("foliage", 5 if fy == 133 else (4 if (fx + fy) % 2 == 0 else 2)))
         cv.bevel_box(px0, 137, px1, 141, C("yellow", 4), C("kuro", 0), C("asphalt", 2))
+
+    return cv
+
+
+def build_sign_ko_guild_tower() -> Canvas:
+    """Build 64x16 (4x1) Korean Signboard Overlay for Top Guild Tower (`발할라길드`)."""
+    cv = Canvas(64, 16)
+    # Seamless match to x=32..95, y=96..111 of hg-bld-top-guild-tower.png
+    cv.rect(0, 0, 63, 14, C("kuro", 0))
+    cv.hline(0, 63, 0, C("yellow", 5))
+    cv.hline(0, 63, 14, C("yellow", 2))
+    cv.hline(0, 63, 1, C("blue", 4))
+    cv.hline(0, 63, 13, C("blue", 3))
+    cv.vline(0, 1, 13, C("orange", 4))
+    cv.vline(63, 1, 13, C("orange", 3))
+    cv.hline(0, 63, 15, C("kuro", 0))
+
+    for y in range(2, 13):
+        for x in range(1, 63):
+            col = C("kuro", 1 if (y in (4, 9) and (x + y) % 3 == 0) else 0)
+            cv.p(x, y, col)
+
+    # Corner gold rivets
+    for rx, ry in [(2, 2), (61, 2), (2, 12), (61, 12)]:
+        cv.p(rx, ry, C("orange", 5))
+
+    # Crisp 9x10 Hangul: "발 할 라 길 드" (5 chars: x=5,16,27,38,49 -> ends at 57, shadow 58)
+    guild_glyphs = [
+        (5, GLYPH_BAL),
+        (16, GLYPH_HAL),
+        (27, GLYPH_RA),
+        (38, GLYPH_GIL),
+        (49, GLYPH_DEU),
+    ]
+    for gx, glyph in guild_glyphs:
+        cv.bitmap(gx, 2, glyph, C("white", 6), shadow=C("orange", 2))
 
     return cv
 
@@ -1988,16 +2142,15 @@ def build_mana_crystal_exchange() -> Canvas:
     cv.rect(97, 31, 99, 32, C("coolwhite", 5))
     cv.p(96, 32, C("kuro", 0))
 
-    # 3 Brass-Framed Emerald-Teal Security Windows (y=34..56)
-    _draw_exchange_2f_window(cv, 14, 33, 34, 56, variant=0)
-    _draw_exchange_2f_window(cv, 44, 67, 34, 56, variant=1)
-    _draw_exchange_2f_window(cv, 78, 97, 34, 56, variant=2)
+    # 3 Brass-Framed Emerald-Teal Security Windows (y=34..55)
+    _draw_exchange_2f_window(cv, 14, 33, 34, 55, variant=0)
+    _draw_exchange_2f_window(cv, 44, 67, 34, 55, variant=1)
+    _draw_exchange_2f_window(cv, 78, 97, 34, 55, variant=2)
 
-    # Live Digital Mana-Stone Exchange Rate Ticker Band (x=10..101, y=60..63)
-    cv.box(10, 60, 101, 63, C("yellow", 2), C("kuro", 0))
-    # Crisp ticker segments: S-Stone (gold), A-Stone (cyan), Red-Stone (crimson), Green up-ticks
+    # Live Digital Mana-Stone Exchange Rate Ticker Band (x=10..101, y=59..62)
+    cv.box(10, 59, 101, 62, C("yellow", 2), C("kuro", 0))
     ticker_segments = [
-        (13, 17, ("yellow", 5)),
+        (13, 17, ("orange", 5)),
         (19, 19, ("green", 5)),
         (23, 28, ("teal", 5)),
         (30, 31, ("green", 4)),
@@ -2006,7 +2159,7 @@ def build_mana_crystal_exchange() -> Canvas:
         (45, 51, ("white", 6)),
         (55, 59, ("teal", 5)),
         (61, 62, ("green", 5)),
-        (66, 71, ("yellow", 5)),
+        (66, 71, ("orange", 5)),
         (73, 73, ("green", 4)),
         (77, 82, ("blue", 5)),
         (86, 91, ("red", 4)),
@@ -2014,60 +2167,111 @@ def build_mana_crystal_exchange() -> Canvas:
         (97, 99, ("teal", 5)),
     ]
     for tx0, tx1, tc in ticker_segments:
-        cv.hline(tx0, tx1, 61, C(*tc))
+        cv.hline(tx0, tx1, 60, C(*tc))
         if (tx1 - tx0) >= 3:
-            cv.hline(tx0, tx1 - 1, 62, C(tc[0], max(1, tc[1] - 2)))
+            cv.hline(tx0, tx1 - 1, 61, C(tc[0], max(1, tc[1] - 2)))
 
     # ------------------------------------------------------------------
-    # 3. Official Bank Fascia Signboard (y=65..78, 14px tall! "마석거래소")
+    # 3. Official Bank Fascia Signboard (y=64..78 + shadow y=79 -> exact dy=4! signSlot dx=1,w=5 -> x=16..95)
+    #    100% Language-Universal Pictogram: Faceted Cyan Mana-Crystal Cluster & Balance Scale Icon
     # ------------------------------------------------------------------
-    cv.box(3, 65, 108, 78, C("teal", 0), C("navy", 0))
-    # Double burnished brass-gold frame
-    cv.bevel_box(4, 65, 107, 78, C("yellow", 5), C("yellow", 2), C("navy", 0))
-    cv.hline(5, 106, 66, C("teal", 2))
-    cv.hline(5, 106, 77, C("teal", 1))
+    cv.box(3, 64, 108, 78, C("teal", 0), C("navy", 0))
+    # Double burnished gold & platinum frame
+    cv.bevel_box(4, 64, 107, 78, C("yellow", 5), C("yellow", 2), C("navy", 0))
+    cv.box(5, 65, 106, 77, C("orange", 4))
+    cv.hline(6, 105, 66, C("teal", 2))
+    cv.hline(6, 105, 76, C("teal", 1))
 
-    # Deep emerald-navy bank signboard interior
-    for y in range(67, 77):
-        for x in range(5, 106):
+    # Deep emerald-navy bank signboard interior (y=67..75)
+    for y in range(67, 76):
+        for x in range(6, 106):
             col = C("teal", 0) if (x + y) % 5 == 0 else C("navy", 0)
             cv.p(x, y, col)
 
-    # Left Emblem: 3 Faceted Mana Crystals on Golden Appraisal Tray (x=8..21, y=67..75)
-    crystal_emblem_map = {
-        "W": C("white", 6),
-        "G": C("glass", 6),
-        "C": C("teal", 5),
-        "T": C("teal", 4),
-        "B": C("blue", 4),
-        "b": C("blue", 5),
-        "R": C("red", 5),
-        "O": C("orange", 5),
-        "Y": C("yellow", 5),
-    }
-    cv.sprite_map(8, 67, MANA_CRYSTAL_EMBLEM, crystal_emblem_map)
+    # Subtle gold stiles demarcating the 5-tile signSlot (x=16..95) + Corner Diamond Vault Rosettes
+    for sx_div in (15, 96):
+        cv.vline(sx_div, 65, 77, C("orange", 3))
+    for rcx in (10, 101):
+        for dy_r in (-2, -1, 0, 1, 2):
+            sp = 2 - abs(dy_r)
+            cv.hline(rcx - sp, rcx + sp, 71 + dy_r, C("orange", 5 if dy_r <= 0 else 4))
+        cv.p(rcx, 71, C("teal", 5))
 
-    # Crisp 9x10 Pixel Hangul: "마 석 거 래 소" (x=26..82, y=67..76)
-    hangul_exchange = [
-        (26, GLYPH_MA),
-        (38, GLYPH_SEOK),
-        (50, GLYPH_GEO),
-        (62, GLYPH_RAE),
-        (74, GLYPH_SO),
+    # CENTERED PICTOGRAM EMBLEM INSIDE signSlot (x=16..95, y=66..76, cx=55..56):
+    # Left-Center: Radiant 3-Spire Faceted Cyan Mana-Crystal Cluster (x=32..51, y=66..76)
+    crystal_cluster_rows = [
+        "........WW........",
+        ".......GWWC.......",
+        "..b...GGWWCC...g..",
+        ".BbB..GWWWTC..gGg.",
+        "BBbBB.GWTTTC.gGGGg",
+        "BBbBB.GWTTTC.gGGgg",
+        ".BbBB.GTTTTC.gGgg.",
+        "..bBB.GTTTTC.ggg..",
+        "OOOOOOOOOOOOOOOOOO",
+        ".OOOOccccOOOOOOcc.",
     ]
-    for gx, glyph in hangul_exchange:
-        cv.bitmap(gx, 67, glyph, C("cream", 6), shadow=C("yellow", 0))
+    cv.sprite_map(
+        33,
+        66,
+        crystal_cluster_rows,
+        {
+            "W": C("white", 6),
+            "G": C("glass", 6),
+            "C": C("teal", 5),
+            "T": C("teal", 4),
+            "B": C("blue", 4),
+            "b": C("blue", 5),
+            "g": C("green", 4),
+            "O": C("orange", 5),
+            "c": C("cha", 7),
+        },
+    )
+    #Mana sparkles around crystal cluster
+    cv.p(32, 67, C("white", 6))
+    cv.p(51, 67, C("teal", 5))
 
-    # Right Official Appraisal Seal: Golden Diamond Vault Crest (x=88..103, y=67..76)
-    cv.bevel_box(88, 68, 103, 75, C("yellow", 5), C("yellow", 2), C("teal", 0))
-    for dy in range(-2, 3):
-        span = 2 - abs(dy)
-        cv.hline(95 - span, 95 + span, 71 + dy, C("yellow", 5 if dy <= 0 else 4))
-    cv.p(95, 71, C("teal", 5))
-    cv.p(90, 70, C("yellow", 4))
-    cv.p(101, 70, C("yellow", 4))
+    # Center diamond divider pip at x=54..55
+    cv.rect(54, 70, 55, 72, C("orange", 5))
+    cv.p(54, 71, C("white", 6))
 
-    # Shadow under projecting signboard (y=79)
+    # Right-Center: Precision Golden Assay Balance Scale (x=58..79, y=66..76)
+    # Central pillar & crown finial (x=68..69, y=66..75)
+    cv.rect(68, 66, 69, 75, C("orange", 5))
+    cv.vline(68, 67, 74, C("cha", 7))
+    cv.p(68, 66, C("white", 6))
+    # Stepped golden base (x=64..73, y=75..76)
+    cv.hline(65, 72, 75, C("cha", 7))
+    cv.hline(64, 73, 76, C("orange", 4))
+    # Horizontal balance beam (x=60..77, y=68)
+    cv.hline(60, 77, 68, C("orange", 5))
+    cv.hline(62, 75, 67, C("cha", 7))
+    # Left scale pan (cx=61..62): chains + glowing cyan mana gem in pan!
+    cv.p(60, 69, C("yellow", 4))
+    cv.p(63, 69, C("yellow", 4))
+    cv.p(59, 70, C("yellow", 4))
+    cv.p(64, 70, C("yellow", 4))
+    cv.rect(60, 70, 63, 72, C("teal", 5))
+    cv.rect(61, 70, 62, 71, C("white", 6))
+    cv.hline(59, 64, 73, C("orange", 5))
+    cv.hline(60, 63, 74, C("orange", 3))
+    # Right scale pan (cx=75..76): chains + stacked gold bullion ingots in pan!
+    cv.p(74, 69, C("yellow", 4))
+    cv.p(77, 69, C("yellow", 4))
+    cv.p(73, 70, C("yellow", 4))
+    cv.p(78, 70, C("yellow", 4))
+    cv.rect(74, 71, 77, 72, C("orange", 5))
+    cv.hline(75, 76, 70, C("cha", 7))
+    cv.hline(73, 78, 73, C("orange", 5))
+    cv.hline(74, 77, 74, C("orange", 3))
+
+    # Flanking filigree molding inside signSlot (x=20..29 and x=82..91)
+    for fx0, fx1 in [(20, 29), (82, 91)]:
+        cv.hline(fx0, fx1, 70, C("orange", 4))
+        cv.hline(fx0 + 1, fx1 - 1, 72, C("teal", 4))
+        cv.p((fx0 + fx1) // 2, 71, C("white", 6))
+
+    # Shadow under projecting signboard (y=79 = bottom row of dy=4!)
     cv.hline(3, 108, 79, C("cream", 0))
 
     # ------------------------------------------------------------------
@@ -2257,13 +2461,46 @@ def build_mana_crystal_exchange() -> Canvas:
     return cv
 
 
+def build_sign_ko_mana_exchange() -> Canvas:
+    """Build 80x16 (5x1) Korean Signboard Overlay for Mana-Crystal Exchange (`마정석거래소`)."""
+    cv = Canvas(80, 16)
+    # Seamless match to x=16..95, y=64..79 of hg-bld-mana-crystal-exchange.png
+    cv.rect(0, 0, 79, 14, C("navy", 0))
+    cv.hline(0, 79, 0, C("yellow", 5))
+    cv.hline(0, 79, 14, C("yellow", 2))
+    cv.box(0, 1, 79, 13, C("orange", 4))
+    cv.hline(1, 78, 2, C("teal", 2))
+    cv.hline(1, 78, 12, C("teal", 1))
+    cv.hline(0, 79, 15, C("cream", 0))
+
+    for y in range(2, 13):
+        for x in range(1, 79):
+            if y not in (2, 12):
+                col = C("teal", 0) if (x + y) % 5 == 0 else C("navy", 0)
+                cv.p(x, y, col)
+
+    # Crisp 9x10 Hangul: "마 정 석 거 래 소" (6 chars: x=5,17,29,41,53,65 -> ends at 73, shadow 74)
+    exchange_glyphs = [
+        (5, GLYPH_MA),
+        (17, GLYPH_JEONG),
+        (29, GLYPH_SEOK),
+        (41, GLYPH_GEO),
+        (53, GLYPH_RAE),
+        (65, GLYPH_SO),
+    ]
+    for gx, glyph in exchange_glyphs:
+        cv.bitmap(gx, 2, glyph, C("white", 6), shadow=C("ink", 0))
+
+    return cv
+
+
 # ==============================================================================
 # CLI ENTRY POINT & MECHANICAL VERIFICATION
 # ==============================================================================
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate G13 Hunter-Gate Major Korean Guild Buildings A (3 PNGs)."
+        description="Generate G13 Hunter-Gate Major Guild Buildings A + Korean Sign Overlays (6 PNGs)."
     )
     parser.add_argument(
         "--out-dir",
@@ -2281,6 +2518,9 @@ def main() -> int:
         ("hg-bld-hunter-assoc-hq.png", build_hunter_assoc_hq),
         ("hg-bld-top-guild-tower.png", build_top_guild_tower),
         ("hg-bld-mana-crystal-exchange.png", build_mana_crystal_exchange),
+        ("hg-sign-ko-assoc-hq.png", build_sign_ko_assoc_hq),
+        ("hg-sign-ko-guild-tower.png", build_sign_ko_guild_tower),
+        ("hg-sign-ko-mana-exchange.png", build_sign_ko_mana_exchange),
     ]
 
     failed = False

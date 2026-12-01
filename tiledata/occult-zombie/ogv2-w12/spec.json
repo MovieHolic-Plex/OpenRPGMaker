@@ -1,7 +1,7 @@
 {
   "packId": "occult-zombie-ogv2-w12",
   "title": "K-오컬트 퇴마 & 도심 격리 서바이벌 정식 번들 팩",
-  "summary": "Carbon Medium Gold-Standard 3/4 occult-zombie Wave 1+2 pack (38 sprites, occult-zombie.json)",
+  "summary": "Carbon Medium Gold-Standard 3/4 occult-zombie Wave 1+2 pack (43 sprites, occult-zombie.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/object-gen-v2/palettes/occult-zombie.json",
@@ -201,7 +201,7 @@
     },
     {
       "id": "oz-bld-abandoned-hospital",
-      "name": "폐쇄된 세광병원 본관",
+      "name": "폐쇄된 종합병원 본관",
       "type": "building",
       "w": 9,
       "h": 9,
@@ -214,10 +214,10 @@
         "korean"
       ],
       "words": [
-        "폐쇄된 세광병원 본관",
+        "폐쇄된 종합병원 본관",
         "oz-bld-abandoned-hospital"
       ],
-      "description": "판자로 못질된 병실 창문과 붉은 부적, 파란 옥상 물탱크, 깨진 응급실 현관과 선명한 세광병원 간판이 있는 폐병원",
+      "description": "판자로 못질된 병실 창문과 부적, 파란 옥상 물탱크, 에메랄드 의료 십자·심전도(ECG)·병상 픽토그램 간판이 있는 폐병원 본관",
       "block": [
         [
           0,
@@ -511,7 +511,7 @@
     },
     {
       "id": "oz-bld-shaman-shrine",
-      "name": "천지신당 무당 점집",
+      "name": "당산 신당 무당 점집",
       "type": "building",
       "w": 6,
       "h": 6,
@@ -524,10 +524,10 @@
         "korean"
       ],
       "words": [
-        "천지신당 무당 점집",
+        "당산 신당 무당 점집",
         "oz-bld-shaman-shrine"
       ],
-      "description": "오색 만장기 대나무 장대와 붉은 만(卍)/태극 등롱, 장독대, 천지신당 한글 현판이 걸린 기와 점집",
+      "description": "오방기 대나무 신장대와 청사초롱, 장독대, 황금 연꽃·삼족오·무구 방울 목각 현판이 걸린 기와 점집",
       "block": [
         [
           0,
@@ -653,7 +653,7 @@
     },
     {
       "id": "oz-bld-looted-mart",
-      "name": "약탈당한 우리마트",
+      "name": "약탈당한 동네 마트",
       "type": "building",
       "w": 7,
       "h": 6,
@@ -666,10 +666,10 @@
         "korean"
       ],
       "words": [
-        "약탈당한 우리마트",
+        "약탈당한 동네 마트",
         "oz-bld-looted-mart"
       ],
-      "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 우리마트 한글 간판이 있는 약탈당한 동네 마트",
+      "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 카트·사과·음료병 바구니 픽토그램 간판이 있는 약탈당한 동네 마트",
       "block": [
         [
           0,
@@ -997,7 +997,7 @@
         "군 방역 격리구역 검문소",
         "oz-bld-military-checkpoint"
       ],
-      "description": "모래주머니 벙커와 위장막 초소, 적백 차단봉, 격리구역 한글 경고판이 설치된 군 방역 검문소",
+      "description": "모래주머니 벙커와 위장막 초소, 차단봉, 생물재해(☣)·정지 팔각 방패 픽토그램 갠트리가 설치된 군 방역 검문소",
       "block": [
         [
           0,
@@ -1131,7 +1131,7 @@
         "지하철 대피소 계단 입구",
         "oz-bld-subway-shelter-entrance"
       ],
-      "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 대피소 계단 캐노피와 선명한 대피소 한글 표지판",
+      "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 전동차·대피 방패·화살표 픽토그램 캐노피 계단 입구",
       "block": [
         [
           0,
@@ -1233,7 +1233,7 @@
         "야전 제독 방역 에어텐트",
         "oz-bld-decon-medical-tent"
       ],
-      "description": "공기주입식 노란 방역 에어텐트와 외부 고압 산소통, 생물재해(☣) 및 적십자 표식이 붙은 야전 진료소",
+      "description": "공기주입식 방역 에어텐트와 외부 고압 산소통, 생물재해(☣)·제독 샤워 물방울·에메랄드 의료 십자 표식이 붙은 야전 진료소",
       "block": [
         [
           0,
@@ -1746,7 +1746,7 @@
     },
     {
       "id": "oz-str-chainlink-fence-h",
-      "name": "감염위험 철망 가로 펜스",
+      "name": "생물재해 경고 철망 가로 펜스",
       "type": "structure",
       "w": 4,
       "h": 2,
@@ -1759,10 +1759,10 @@
         "outdoor"
       ],
       "words": [
-        "감염위험 철망 가로 펜스",
+        "생물재해 경고 철망 가로 펜스",
         "oz-str-chainlink-fence-h"
       ],
-      "description": "노란 감염위험 경고판과 통제선이 걸린 철망 가로 펜스",
+      "description": "생물재해(☣)·느낌표(!) 삼각 경고판과 통제선이 걸린 철망 가로 펜스",
       "block": [
         [
           0,
@@ -1916,7 +1916,7 @@
         "비상 급수통과 구호식량 배급대",
         "oz-prop-emergency-water-station"
       ],
-      "description": "파란 플라스틱 대형 급수통과 비상식량 배급 테이블",
+      "description": "파란 대형 급수통과 에메랄드 의료 십자·물방울 구호 픽토그램이 붙은 비상식량 배급 테이블",
       "block": [
         [
           0,
@@ -2498,6 +2498,101 @@
           1
         ]
       ]
+    },
+    {
+      "id": "oz-sign-ko-hospital",
+      "name": "세광병원 한글 간판 (오버레이)",
+      "type": "prop",
+      "w": 5,
+      "h": 1,
+      "tags": [
+        "간판",
+        "한국어",
+        "병원",
+        "세광병원"
+      ],
+      "words": [
+        "세광병원 한글 간판 (오버레이)",
+        "oz-sign-ko-hospital"
+      ],
+      "description": "폐쇄된 종합병원 픽토그램 본체의 sign 슬롯(dx=2, dy=6)에 덧씌우는 한국어('세광병원' + 에메랄드 의료 십자) 간판 플레이트.",
+      "block": []
+    },
+    {
+      "id": "oz-sign-ko-shaman-shrine",
+      "name": "당산신당 한글 현판 (오버레이)",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "간판",
+        "현판",
+        "한국어",
+        "당산신당"
+      ],
+      "words": [
+        "당산신당 한글 현판 (오버레이)",
+        "oz-sign-ko-shaman-shrine"
+      ],
+      "description": "무당 점집 픽토그램 본체의 sign 슬롯(dx=2, dy=3)에 덧씌우는 한국어('당산신당') 목각 현판 플레이트.",
+      "block": []
+    },
+    {
+      "id": "oz-sign-ko-looted-mart",
+      "name": "우리마트 한글 간판 (오버레이)",
+      "type": "prop",
+      "w": 5,
+      "h": 1,
+      "tags": [
+        "간판",
+        "한국어",
+        "마트",
+        "우리마트"
+      ],
+      "words": [
+        "우리마트 한글 간판 (오버레이)",
+        "oz-sign-ko-looted-mart"
+      ],
+      "description": "약탈당한 동네 마트 픽토그램 본체의 sign 슬롯(dx=1, dy=3)에 덧씌우는 한국어('우리마트') 간판 플레이트.",
+      "block": []
+    },
+    {
+      "id": "oz-sign-ko-checkpoint",
+      "name": "방역검문소 한글 간판 (오버레이)",
+      "type": "prop",
+      "w": 4,
+      "h": 1,
+      "tags": [
+        "간판",
+        "한국어",
+        "검문소",
+        "방역검문소"
+      ],
+      "words": [
+        "방역검문소 한글 간판 (오버레이)",
+        "oz-sign-ko-checkpoint"
+      ],
+      "description": "군 방역 검문소 픽토그램 본체의 sign 슬롯(dx=2, dy=1)에 덧씌우는 한국어('방역검문소') 갠트리 경고판 플레이트.",
+      "block": []
+    },
+    {
+      "id": "oz-sign-ko-subway-shelter",
+      "name": "지하대피소 한글 간판 (오버레이)",
+      "type": "prop",
+      "w": 4,
+      "h": 1,
+      "tags": [
+        "간판",
+        "한국어",
+        "대피소",
+        "지하대피소"
+      ],
+      "words": [
+        "지하대피소 한글 간판 (오버레이)",
+        "oz-sign-ko-subway-shelter"
+      ],
+      "description": "지하철 대피소 계단 입구 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 한국어('지하대피소') 캐노피 간판 플레이트.",
+      "block": []
     }
   ]
 }

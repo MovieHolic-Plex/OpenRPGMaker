@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""OGv2 Gold Standard Wave-12 (G42) — Wasteland-Ruins Post-Apocalyptic Landmark Buildings.
+"""OGv2 Gold Standard Wave-12 (G42) — Wasteland-Ruins Post-Apocalyptic Landmark Buildings & Sign Overlay.
 
-Generates 4 museum-grade 3/4 pixel-art post-apocalyptic landmark buildings
+Generates 5 museum-grade 3/4 pixel-art post-apocalyptic landmark buildings & modular sign plate
 strictly locked to `palettes/wasteland-ruins.json` (pv=0, av=0, zero #000000):
   1. wl-w12-vault-blast-gate.png     (128x112, 8x7) — Underground Vault Steel Blast-Gate Headhouse ('07')
   2. wl-w12-container-shanty-2f.png  (112x112, 7x7) — 2-Story Stacked Shipping-Container Shanty + Solar
-  3. wl-w12-scrap-saloon-bar.png     (112x96,  7x6) — Wasteland Survivor Scrap Saloon & Neon 'BAR'
+  3. wl-w12-scrap-saloon-bar.png     (112x96,  7x6) — Wasteland Survivor Scrap Saloon (Neon Mug/Chalice/Bolt Pictogram)
   4. wl-w12-water-purifier-tower.png (96x112,  6x7) — Settlement Riveted Water-Purifier Tower
+  5. wl-sign-en-saloon-bar.png       (48x16,   3x1) — Modular Glowing 'BAR' Neon Signboard Overlay Plate
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 from PIL import Image
 
@@ -266,51 +269,42 @@ STENCIL_GLYPHS_9X11: dict[str, list[str]] = {
     ],
 }
 
-NEON_GLYPHS_9X13: dict[str, list[str]] = {
+NEON_GLYPHS_8X10: dict[str, list[str]] = {
     "B": [
-        "#######..",
-        "########.",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "#######..",
-        "#######..",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "########.",
-        "#######..",
+        "######..",
+        "#######.",
+        "##....##",
+        "##....##",
+        "######..",
+        "#######.",
+        "##....##",
+        "##....##",
+        "#######.",
+        "######..",
     ],
     "A": [
-        "..#####..",
-        ".#######.",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "#########",
-        "#########",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "##.....##",
+        "..####..",
+        ".######.",
+        "##....##",
+        "##....##",
+        "########",
+        "########",
+        "##....##",
+        "##....##",
+        "##....##",
+        "##....##",
     ],
     "R": [
-        "#######..",
-        "########.",
-        "##.....##",
-        "##.....##",
-        "##.....##",
-        "########.",
-        "#######..",
-        "##...###.",
-        "##....##.",
-        "##....###",
-        "##.....##",
-        "##.....##",
-        "##.....##",
+        "######..",
+        "#######.",
+        "##....##",
+        "##....##",
+        "#######.",
+        "######..",
+        "##..###.",
+        "##...###",
+        "##....##",
+        "##....##",
     ],
 }
 
@@ -1276,6 +1270,146 @@ def draw_container_shanty_2f() -> Image.Image:
 # ==============================================================================
 
 
+def _draw_saloon_neon_sign_plate(
+    cv: Canvas, ox: int, oy: int, mode: str = "pictogram"
+) -> None:
+    """Draw the 3x1-tile (48x16px) Wasteland Saloon neon sign box at slot (ox, oy).
+
+    Frame occupies (ox+1 .. ox+46, oy+2 .. oy+15), leaving oy+0..1 transparent so
+    rooftop row ry=0 stays non-fully-opaque (`upper` + passable) in `bake_wave12_all.py`.
+      - mode="pictogram": Zero letters! Glowing Cyan/Pink Cocktail Chalice +
+        Electric Yellow-White Lightning Bolt + Neon Foaming Saloon Mug.
+      - mode="en": Modular English overlay plate with glowing Hot-Pink 'BAR' neon tubes.
+    """
+    # Welded iron sign backing frame (ox+1..ox+46, oy+2..oy+15 -> 46x14 px)
+    cv.box(ox + 1, oy + 2, ox + 46, oy + 15, C("kuro", 0), C("ink", 0))
+    cv.box(ox + 2, oy + 3, ox + 45, oy + 14, C("steel", 2))
+    cv.hline(ox + 2, ox + 44, oy + 3, C("steel", 4))
+
+    # Horizontal metal cage mesh lines inside backing rack (ox+3..ox+44)
+    for gy in (oy + 6, oy + 9, oy + 12):
+        cv.hline(ox + 3, ox + 44, gy, C("kuro", 1))
+
+    # Cyan/Teal Accent Neon Corner Brackets framing the dark sign board
+    for cx0, cx1 in ((ox + 3, ox + 6), (ox + 41, ox + 44)):
+        cv.hline(cx0, cx1, oy + 4, C("teal", 4))
+        cv.hline(cx0, cx1, oy + 13, C("teal", 4))
+    cv.vline(ox + 3, oy + 4, oy + 6, C("glass", 6))
+    cv.vline(ox + 3, oy + 11, oy + 13, C("teal", 4))
+    cv.vline(ox + 44, oy + 4, oy + 6, C("glass", 6))
+    cv.vline(ox + 44, oy + 11, oy + 13, C("teal", 4))
+
+    if mode == "pictogram":
+        # 1. Left (ox+7..ox+16, oy+4..oy+13): Glowing Cyan & Hot-Pink Cocktail Chalice
+        for hy in range(oy + 5, oy + 13):
+            half_w = max(1.2, float((oy + 9) - hy) + 1.0) if hy <= oy + 9 else 1.2
+            for hx in range(ox + 7, ox + 17):
+                if abs(hx - (ox + 11.0)) <= half_w:
+                    cv.p(hx, hy, C("teal", 1) if hy <= oy + 8 else C("pink", 1))
+        # Crisp V-shaped neon cyan chalice rim & bowl
+        cv.hline(ox + 7, ox + 15, oy + 5, C("glass", 6))
+        cv.line(ox + 7, oy + 5, ox + 11, oy + 9, C("teal", 5))
+        cv.line(ox + 15, oy + 5, ox + 11, oy + 9, C("teal", 4))
+        # Hot-pink glowing cocktail fill + green olive on golden pick
+        cv.hline(ox + 9, ox + 13, oy + 7, C("pink", 4))
+        cv.p(ox + 11, oy + 7, C("pink", 5))
+        cv.line(ox + 13, oy + 4, ox + 11, oy + 6, C("yellow", 5))
+        cv.p(ox + 12, oy + 5, C("green", 5))
+        # Glowing pink stem & chalice foot
+        cv.vline(ox + 11, oy + 9, oy + 12, C("pink", 5))
+        cv.hline(ox + 9, ox + 13, oy + 13, C("pink", 4))
+        cv.hline(ox + 10, ox + 12, oy + 13, C("white", 6))
+
+        # 2. Center (ox+19..ox+25, oy+4..oy+13): Blazing Electric Lightning Bolt
+        bolt_pts = [
+            (23, 4, "white", 6),
+            (24, 4, "yellow", 5),
+            (22, 5, "white", 6),
+            (23, 5, "yellow", 5),
+            (21, 6, "yellow", 5),
+            (22, 6, "orange", 4),
+            (20, 7, "white", 6),
+            (21, 7, "yellow", 5),
+            (20, 8, "yellow", 5),
+            (21, 8, "white", 6),
+            (22, 8, "white", 6),
+            (23, 8, "yellow", 5),
+            (24, 8, "orange", 4),
+            (22, 9, "yellow", 5),
+            (23, 9, "white", 6),
+            (21, 10, "white", 6),
+            (22, 10, "yellow", 5),
+            (20, 11, "yellow", 5),
+            (21, 11, "orange", 4),
+            (19, 12, "white", 6),
+            (20, 12, "yellow", 5),
+            (19, 13, "yellow", 5),
+        ]
+        # Warm electric amber halo around lightning bolt
+        for bx, by, _, _ in bolt_pts:
+            for ddx, ddy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                hx, hy = ox + bx + ddx, oy + by + ddy
+                if ox + 5 <= hx <= ox + 42 and oy + 4 <= hy <= oy + 13:
+                    cv.p(hx, hy, C("orange", 2))
+        for bx, by, bramp, bidx in bolt_pts:
+            cv.p(ox + bx, oy + by, C(bramp, bidx))
+
+        # 3. Right (ox+28..ox+40, oy+4..oy+13): Glowing Neon Foaming Saloon Mug
+        for hy in range(oy + 5, oy + 14):
+            for hx in range(ox + 28, ox + 40):
+                cv.p(hx, hy, C("pink", 1))
+        # Billowing snowy foam head overflowing mug rim (oy+4..oy+6)
+        cv.hline(ox + 30, ox + 35, oy + 4, C("white", 6))
+        cv.hline(ox + 29, ox + 36, oy + 5, C("white", 6))
+        cv.hline(ox + 29, ox + 36, oy + 6, C("coolwhite", 5))
+        cv.p(ox + 31, oy + 5, C("coolwhite", 4))
+        cv.p(ox + 30, oy + 7, C("white", 6))  # froth drip over rim
+        # Neon hot-pink tankard walls + glowing golden-amber brew interior (oy+7..oy+12)
+        cv.box(ox + 29, oy + 7, ox + 36, oy + 13, C("pink", 5), C("orange", 4))
+        cv.vline(ox + 31, oy + 7, oy + 12, C("yellow", 5))
+        cv.vline(ox + 32, oy + 8, oy + 11, C("white", 6))
+        cv.vline(ox + 34, oy + 7, oy + 12, C("pink", 3))
+        cv.hline(ox + 30, ox + 35, oy + 13, C("white", 6))
+        # Glowing cyan neon mug handle on right (ox+37..ox+39, oy+8..oy+11)
+        cv.hline(ox + 37, ox + 38, oy + 8, C("glass", 6))
+        cv.vline(ox + 39, oy + 8, oy + 11, C("teal", 5))
+        cv.hline(ox + 37, ox + 38, oy + 11, C("teal", 4))
+
+    elif mode == "en":
+        # Centered 8x10 Hot-Pink/Magenta 'BAR' Neon Tube Letters:
+        # 'B' at ox+9..16, 'A' at ox+20..27, 'R' at ox+31..38, oy+4..13
+        letter_specs = [("B", ox + 9, oy + 4), ("A", ox + 20, oy + 4), ("R", ox + 31, oy + 4)]
+        # Pass 1: Atmospheric magenta neon halo around tube strokes
+        for ch, lx0, ly0 in letter_specs:
+            rows = NEON_GLYPHS_8X10[ch]
+            for ry_i, row_str in enumerate(rows):
+                for rx_i, sym in enumerate(row_str):
+                    if sym == "#":
+                        for dy in (-1, 0, 1):
+                            for dx in (-1, 0, 1):
+                                if dx == 0 and dy == 0:
+                                    continue
+                                hx, hy = lx0 + rx_i + dx, ly0 + ry_i + dy
+                                if ox + 4 <= hx <= ox + 43 and oy + 4 <= hy <= oy + 13:
+                                    cv.p(hx, hy, C("pink", 1 if abs(dx) + abs(dy) == 2 else 2))
+
+        # Pass 2: Saturated hot-pink neon glass tube + blazing white-pink core!
+        for ch, lx0, ly0 in letter_specs:
+            rows = NEON_GLYPHS_8X10[ch]
+            for ry_i, row_str in enumerate(rows):
+                for rx_i, sym in enumerate(row_str):
+                    if sym == "#":
+                        px_x, px_y = lx0 + rx_i, ly0 + ry_i
+                        h_core = 0 < rx_i < 7 and row_str[rx_i - 1] == "#" and row_str[rx_i + 1] == "#"
+                        v_core = 0 < ry_i < 9 and rows[ry_i - 1][rx_i] == "#" and rows[ry_i + 1][rx_i] == "#"
+                        if h_core or v_core or (rx_i % 2 == 0 and ry_i in (0, 4, 9)):
+                            cv.p(px_x, px_y, C("white", 6) if (rx_i + ry_i) % 2 == 0 else C("pink", 5))
+                        else:
+                            cv.p(px_x, px_y, C("pink", 4) if ry_i < 7 else C("red", 3))
+    else:
+        raise ValueError(f"Unknown saloon sign mode: {mode}")
+
+
 def _draw_oil_drum_table(
     cv: Canvas, cx: int, y_bot: int, drum_ramp: str = "blue", mug_color: str = "yellow"
 ) -> None:
@@ -1440,88 +1574,28 @@ def draw_scrap_saloon_bar() -> Image.Image:
     cv.p(88, 7, C("orange", 5))
     cv.line(93, 25, 84, 30, C("kuro", 0))
 
-    # 5. Center Iron Roof Truss & Glowing Hot-Pink/Magenta Neon 'BAR' + Cocktail Sign (x=28..83, y=3..28)
-    # Rear diagonal iron support struts & roof shadow
-    cv.rect(29, 27, 83, 29, C("kuro", 0))
-    for strut_x in (31, 56, 80):
-        cv.vline(strut_x, 24, 29, C("steel", 1))
-        cv.line(strut_x, 12, strut_x + 3, 28, C("kuro", 1))
+    # 5. Center Iron Roof Truss & Glowing Neon Saloon Pictogram Sign inside signSlot
+    #    signSlot = {"dx": 2, "dy": 0, "w": 3, "h": 1} -> x=32..79, y=0..15
+    # Welded iron roof truss legs & cast shadow on corrugated roof (y=16..23)
+    cv.rect(34, 21, 77, 23, C("kuro", 0))
+    for strut_x in (36, 55, 75):
+        cv.vline(strut_x, 16, 22, C("steel", 3))
+        cv.vline(strut_x + 1, 16, 22, C("steel", 1))
+        cv.line(strut_x, 16, strut_x + 3, 22, C("kuro", 1))
 
-    # Welded iron sign backing frame (x=28..83, y=4..25)
-    cv.box(28, 4, 83, 25, C("kuro", 0), C("ink", 0))
-    cv.box(29, 5, 82, 24, C("steel", 2))
-    # Horizontal metal cage mesh lines inside backing rack
-    for gy in range(8, 23, 4):
-        cv.hline(30, 81, gy, C("kuro", 1))
+    # Rooftop Neon Pictogram Sign (Cocktail Chalice + Lightning Bolt + Foaming Mug, zero letters!)
+    _draw_saloon_neon_sign_plate(cv, ox=32, oy=0, mode="pictogram")
 
-    # Cyan/Teal Accent Neon Corner Brackets framing the dark sign board
-    for cx0, cx1 in ((30, 35), (76, 81)):
-        cv.hline(cx0, cx1, 6, C("teal", 4))
-        cv.hline(cx0, cx1, 23, C("teal", 4))
-    cv.vline(30, 6, 10, C("glass", 6))
-    cv.vline(30, 19, 23, C("teal", 4))
-    cv.vline(81, 6, 10, C("glass", 6))
-    cv.vline(81, 19, 23, C("teal", 4))
-
-    # Left Glowing Neon Cocktail / Martini Glass Icon (x=32..43, y=8..22)
-    # Soft teal/pink neon halo behind cocktail icon
-    for hy in range(8, 23):
-        for hx in range(32, 44):
-            if cv.get(hx, hy) in (C("ink", 0), C("kuro", 1)):
-                if 9 <= hy <= 15 and abs(hx - 37.5) <= (16 - hy):
-                    cv.p(hx, hy, C("teal", 1))
-    # Crisp V-shaped neon cyan glass bowl + pink liquid + green olive + pink stem/base
-    cv.hline(33, 42, 9, C("glass", 6))
-    cv.line(33, 9, 37, 15, C("teal", 4))
-    cv.line(42, 9, 38, 15, C("teal", 5))
-    cv.hline(35, 40, 12, C("pink", 4))
-    cv.p(37, 12, C("pink", 5))
-    # Olive on pick
-    cv.line(39, 7, 37, 11, C("yellow", 4))
-    cv.rect(38, 9, 39, 10, C("green", 5))
-    # Neon pink stem & base
-    cv.vline(37, 15, 20, C("pink", 4))
-    cv.vline(38, 15, 20, C("pink", 5))
-    cv.hline(34, 41, 21, C("pink", 4))
-    cv.hline(35, 40, 21, C("white", 6))
-
-    # Crisp Glowing Hot-Pink/Magenta 'BAR' Neon Tube Letters (9x13 each!)
-    # 'B' at x=46..54, 'A' at x=57..65, 'R' at x=68..76, y=8..20
-    letter_specs = [("B", 46, 8), ("A", 57, 8), ("R", 68, 8)]
-    # Pass 1: Atmospheric magenta/crimson neon halo around tube strokes
-    for ch, lx0, ly0 in letter_specs:
-        rows = NEON_GLYPHS_9X13[ch]
-        for ry_i, row_str in enumerate(rows):
-            for rx_i, sym in enumerate(row_str):
-                if sym == "#":
-                    for dy in (-1, 0, 1):
-                        for dx in (-1, 0, 1):
-                            if dx == 0 and dy == 0:
-                                continue
-                            hx, hy = lx0 + rx_i + dx, ly0 + ry_i + dy
-                            if 30 <= hx <= 81 and 6 <= hy <= 23:
-                                cv.p(hx, hy, C("pink", 1 if abs(dx) + abs(dy) == 2 else 2))
-
-    # Pass 2: Saturated hot-pink neon glass tube + blazing white-pink core!
-    for ch, lx0, ly0 in letter_specs:
-        rows = NEON_GLYPHS_9X13[ch]
-        for ry_i, row_str in enumerate(rows):
-            for rx_i, sym in enumerate(row_str):
-                if sym == "#":
-                    px_x, px_y = lx0 + rx_i, ly0 + ry_i
-                    # Core pixel if flanked horizontally or vertically by stroke
-                    h_core = 0 < rx_i < 8 and row_str[rx_i - 1] == "#" and row_str[rx_i + 1] == "#"
-                    v_core = 0 < ry_i < 12 and rows[ry_i - 1][rx_i] == "#" and rows[ry_i + 1][rx_i] == "#"
-                    if h_core or v_core or (rx_i % 2 == 0 and ry_i in (0, 6, 12)):
-                        cv.p(px_x, px_y, C("white", 6) if (rx_i + ry_i) % 3 == 0 else C("pink", 5))
-                    else:
-                        cv.p(px_x, px_y, C("pink", 4) if ry_i < 9 else C("red", 3))
-
-    # Pink/magenta neon bounce reflection across the corrugated tin roof directly in front of sign!
-    for y in range(29, 37):
+    # Pink/cyan neon bounce reflection across the corrugated tin roof directly in front of sign!
+    for y in range(24, 36):
         for x in range(34, 79):
             if (x - 7) % 4 == 0 and _hnoise(x, y, 401) > 75:
-                cv.p_if_opaque(x, y, C("pink", 3 if y < 33 else 2))
+                if 38 <= x <= 48:
+                    cv.p_if_opaque(x, y, C("teal", 3 if y < 29 else 2))
+                elif 51 <= x <= 59 and y < 30:
+                    cv.p_if_opaque(x, y, C("yellow", 3))
+                else:
+                    cv.p_if_opaque(x, y, C("pink", 3 if y < 30 else 2))
 
     # 6. Weathered Timber, Riveted Scrap-Steel & Corrugated Tin Saloon Facade (x=8..103, y=40..88)
     for y in range(40, 89):
@@ -2132,6 +2206,19 @@ def draw_water_purifier_tower() -> Image.Image:
 
 
 # ==============================================================================
+# 5. wl-sign-en-saloon-bar.png (3x1 tiles = 48x16 px)
+#    Modular English ('BAR') Neon Signboard Overlay Plate for wl-w12-scrap-saloon-bar
+#    Aligns 1:1 with signSlot: {"dx": 2, "dy": 0, "w": 3, "h": 1}
+# ==============================================================================
+
+
+def draw_sign_en_saloon_bar() -> Image.Image:
+    cv = Canvas(48, 16)
+    _draw_saloon_neon_sign_plate(cv, ox=0, oy=0, mode="en")
+    return cv.to_image()
+
+
+# ==============================================================================
 # Entry Point & Programmatic Palette / Binary-Alpha Verification
 # ==============================================================================
 
@@ -2140,18 +2227,19 @@ SPRITE_BUILDERS = [
     ("wl-w12-container-shanty-2f.png", (112, 112), draw_container_shanty_2f),
     ("wl-w12-scrap-saloon-bar.png", (112, 96), draw_scrap_saloon_bar),
     ("wl-w12-water-purifier-tower.png", (96, 112), draw_water_purifier_tower),
+    ("wl-sign-en-saloon-bar.png", (48, 16), draw_sign_en_saloon_bar),
 ]
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Generate 4 museum-grade wasteland-ruins landmark buildings (G42)."
+        description="Generate 5 museum-grade wasteland-ruins landmark buildings & sign overlay (G42)."
     )
     parser.add_argument(
         "--out",
         type=Path,
-        default=DEFAULT_STAGE_DIR,
-        help="Output staging directory for 1x PNG sprites.",
+        default=ROOT / "tiledata" / "wasteland-ruins" / "ogv2-w12" / "pieces",
+        help="Output directory for verified 1x PNG sprites.",
     )
     args = parser.parse_args()
 
@@ -2160,24 +2248,28 @@ def main() -> int:
     allowed = load_palette(PALETTE_PATH)
 
     all_ok = True
-    for filename, expected_size, builder in SPRITE_BUILDERS:
-        img = builder()
-        if img.size != expected_size:
-            print(f"[FAIL] {filename}: size {img.size} != expected {expected_size}")
-            all_ok = False
-            continue
-        out_path = out_dir / filename
-        img.save(out_path, format="PNG")
-        res = verify_sprite(out_path, allowed, forbid_pure_black=True)
-        pv = getattr(res, "palette_violations", 0)
-        av = getattr(res, "alpha_violations", 0)
-        pb = getattr(res, "pure_black_pixels", 0)
-        status = "PASS" if (pv == 0 and av == 0 and pb == 0) else "FAIL"
-        print(
-            f"[{status}] {filename} ({img.width}x{img.height}) -> pv={pv}, av={av}, pure_black={pb}"
-        )
-        if status != "PASS":
-            all_ok = False
+    with tempfile.TemporaryDirectory(prefix="ogv2_g42_") as tmp_dir:
+        stage_dir = Path(tmp_dir)
+        for filename, expected_size, builder in SPRITE_BUILDERS:
+            img = builder()
+            if img.size != expected_size:
+                print(f"[FAIL] {filename}: size {img.size} != expected {expected_size}")
+                all_ok = False
+                continue
+            staged_path = stage_dir / filename
+            img.save(staged_path, format="PNG")
+            res = verify_sprite(staged_path, allowed, forbid_pure_black=True)
+            pv = getattr(res, "palette_violations", 0)
+            av = getattr(res, "alpha_violations", 0)
+            pb = getattr(res, "pure_black_pixels", 0)
+            status = "PASS" if (pv == 0 and av == 0 and pb == 0 and res.ok) else "FAIL"
+            print(
+                f"[{status}] {filename} ({img.width}x{img.height}) -> pv={pv}, av={av}, pure_black={pb}"
+            )
+            if status != "PASS":
+                all_ok = False
+            else:
+                shutil.copy2(staged_path, out_dir / filename)
 
     return 0 if all_ok else 1
 

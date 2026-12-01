@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Gold Standard G03 generator for farm-valley Wave 1+2 Signature Buildings B & Creek Bridge.
+"""Gold Standard G03 generator for farm-valley Wave 1+2 Signature Buildings B, Creek Bridge & Sign Overlay.
 
-Produces ONLY these 4 handcrafted 3/4 pixel-art sprites locked to farm-valley.json:
+Produces ONLY these 5 handcrafted 3/4 pixel-art sprites locked to farm-valley.json:
   1. fm-bld-glass-greenhouse.png    (7x6 = 112x96 px)
-  2. fm-bld-farmers-market-hall.png (7x6 = 112x96 px)
+  2. fm-bld-farmers-market-hall.png (7x6 = 112x96 px — universal Harvest Pictogram Trio fascia sign)
   3. fm-bld-winery-brewery.png      (7x6 = 112x96 px)
   4. fm-str-creek-wood-bridge.png   (5x3 =  80x48 px)
+  5. fm-sign-ko-farmers-market.png  (5x1 =  80x16 px — modular Korean '직판장' signboard overlay)
 
 Art standards:
   - Material-colored [0] ramp contours (zero pure-black rectangular boxes)
@@ -18,10 +19,19 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import shutil
+import sys
+import tempfile
 from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 from PIL import Image
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+if str(REPO_ROOT / "harness" / "object-gen-v2") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "harness" / "object-gen-v2"))
+
+from objectgen_v2.palette import load_palette, verify_sprite  # noqa: E402
 
 Color = tuple[int, int, int, int]
 TRANSPARENT: Color = (0, 0, 0, 0)
@@ -845,6 +855,159 @@ def _draw_hangul_glyph(
                 cv.px(ox + dx, oy + dy, fg)
 
 
+def _draw_farmers_market_sign_plate(
+    cv: PixelCanvas,
+    ox: int,
+    oy: int,
+    mode: str = "pictogram",
+) -> None:
+    """Draw the 5x1-tile (80x16px) Farmers' Market fascia signboard at slot (ox, oy).
+
+    Board spans (ox+5 .. ox+74, oy+1 .. oy+15) with wrought-iron eave straps at oy+0,
+    so every pixel fits 100% inside the 80x16 `signSlot` (`dx=1, dy=2, w=5, h=1`).
+      - mode="pictogram": 100% language-universal Harvest Pictogram Trio
+        (Glossy Red Apple + Brass Balance Scale + Golden Wheat Sheaf).
+      - mode="ko": Modular Korean overlay ('직판장') + twin golden wheat flanking motifs.
+    """
+    # Forged iron eave suspension brackets at top of sign (oy+0 .. oy+1)
+    for bx in (ox + 13, ox + 65):
+        cv.px(bx, oy, cv.c("steel", 1))
+        cv.px(bx + 1, oy, cv.c("steel", 4))
+
+    # Outer dark walnut contour & warm sunlit cedar beveled molding (ox+5..ox+74, oy+1..oy+15)
+    cv.rect(ox + 5, oy + 1, ox + 74, oy + 15, cv.c("wood", 0))
+    cv.frame(ox + 6, oy + 2, ox + 73, oy + 14, cv.c("cedar", 5))
+    cv.hline(ox + 6, ox + 73, oy + 14, cv.c("cedar", 3))
+    cv.vline(ox + 73, oy + 2, oy + 14, cv.c("cedar", 3))
+
+    # Recessed dark walnut sign board interior (ox+7..ox+72, oy+3..oy+13 -> 66x11 px)
+    cv.rect(ox + 7, oy + 3, ox + 72, oy + 13, cv.c("darkwood", 0))
+    cv.frame(ox + 7, oy + 3, ox + 72, oy + 13, cv.c("darkwood", 2))
+    cv.hline(ox + 7, ox + 72, oy + 3, cv.c("darkwood", 1))
+
+    # Brass corner rivets
+    for rx_p, ry_p in (
+        (ox + 8, oy + 4),
+        (ox + 71, oy + 4),
+        (ox + 8, oy + 12),
+        (ox + 71, oy + 12),
+    ):
+        cv.px(rx_p, ry_p, cv.c("yellow", 5))
+
+    cmap = {
+        "k": cv.c("wood", 0),
+        "s": cv.c("cedar", 4),
+        "d": cv.c("foliage", 2),
+        "g": cv.c("foliage", 4),
+        "G": cv.c("foliage", 5),
+        "q": cv.c("red", 1),
+        "r": cv.c("red", 2),
+        "R": cv.c("red", 4),
+        "h": cv.c("red", 5),
+        "z": cv.c("cream", 6),
+        "c": cv.c("cream", 5),
+        "o": cv.c("orange", 2),
+        "O": cv.c("orange", 3),
+        "y": cv.c("yellow", 3),
+        "B": cv.c("yellow", 4),
+        "Y": cv.c("yellow", 5),
+        "w": cv.c("straw", 4),
+        "W": cv.c("straw", 5),
+        "m": cv.c("steel", 4),
+    }
+
+    if mode == "pictogram":
+        # 1. Left Emblem (ox+11..ox+21, oy+4..oy+12): Glossy Red Harvest Apple
+        cv.stamp(
+            ox + 11,
+            oy + 4,
+            [
+                "....sGG....",
+                "...sGgd....",
+                ".hhRRrRRq..",
+                "hRzzRRRRrq.",
+                "hRRRRRRRRqk",
+                "rRRRRRRRRqk",
+                ".rRRRRRRqk.",
+                "..qrRrrqk..",
+                "...kk.kk...",
+            ],
+            cmap,
+        )
+
+        # Ornamental brass diamond dividers flanking the center scale
+        for dx_div in (ox + 25, ox + 54):
+            cv.px(dx_div, oy + 7, cv.c("yellow", 3))
+            cv.px(dx_div - 1, oy + 8, cv.c("yellow", 3))
+            cv.px(dx_div, oy + 8, cv.c("yellow", 5))
+            cv.px(dx_div + 1, oy + 8, cv.c("orange", 3))
+            cv.px(dx_div, oy + 9, cv.c("yellow", 2))
+
+        # 2. Center Emblem (ox+30..ox+49, oy+3..oy+12 -> 20x10 px): Brass Balance Scale
+        cv.stamp(
+            ox + 30,
+            oy + 3,
+            [
+                ".........zY.........",
+                "..Y.....BYOB.....Y..",
+                ".YBYBBBBYzYBBBBBYBY.",
+                "..o..m...YO...m..o..",
+                "..m..m...YO...m..m..",
+                ".m....m..YO..m....m.",
+                ".m.hR.m..YO..m.YW.m.",
+                "YBBBBBBY.YO.YBBBBBBY",
+                ".oOOOOo.BYOB.oOOOOo.",
+                ".......YBBBBY.......",
+            ],
+            cmap,
+        )
+
+        # 3. Right Emblem (ox+58..ox+68, oy+4..oy+12): Golden Wheat Sheaf
+        cv.stamp(
+            ox + 58,
+            oy + 4,
+            [
+                "..Y..Y..Y..",
+                ".WYy.Yy.yYW",
+                ".YyB.YB.ByY",
+                "..yYYBYYy..",
+                "...hRRRq...",
+                "...rRRRk...",
+                "..yYWwwYy..",
+                "..yw.ww.wy.",
+                ".yw......wy",
+            ],
+            cmap,
+        )
+    elif mode == "ko":
+        # Left & right tiny golden wheat flanking motifs (ox+10..ox+16 and ox+63..ox+69, oy+4..oy+11)
+        wheat_mini = [
+            ".Y.Y.Y.",
+            "Yy.Y.yY",
+            ".yYYYB.",
+            "..hRr..",
+            "..rRk..",
+            ".yYwYy.",
+            ".yw.wy.",
+            "yw...wy",
+        ]
+        cv.stamp(ox + 10, oy + 4, wheat_mini, cmap)
+        cv.stamp(ox + 63, oy + 4, wheat_mini, cmap)
+
+        # Crisp 9x10 Hangul syllables '직판장' centered across ox+21..ox+57, oy+3..oy+12
+        _draw_hangul_glyph(
+            cv, ox + 21, oy + 3, HANGUL_JIK_PAN_JANG["직"], cv.c("cream", 6), cv.c("wood", 0)
+        )
+        _draw_hangul_glyph(
+            cv, ox + 35, oy + 3, HANGUL_JIK_PAN_JANG["판"], cv.c("cream", 6), cv.c("wood", 0)
+        )
+        _draw_hangul_glyph(
+            cv, ox + 49, oy + 3, HANGUL_JIK_PAN_JANG["장"], cv.c("cream", 6), cv.c("wood", 0)
+        )
+    else:
+        raise ValueError(f"Unknown signboard mode: {mode}")
+
+
 def _draw_produce_crate(
     cv: PixelCanvas,
     ox: int,
@@ -1056,80 +1219,18 @@ def build_farmers_market_hall(pal: PaletteBank) -> Image.Image:
         cv.hline(wx + 1, wx + 6, 44, cv.c("wood", 2))
         cv.hline(wx, wx + 7, 50, cv.c("cedar", 4))
 
-    # Grand Cedar & Dark-Walnut Signboard: [Apple] 직판장 [Wheat] (x=21..90, y=36..51)
-    cv.rect(20, 51, 91, 52, cv.c("wood", 0))  # drop shadow onto beam
-    cv.rect(21, 36, 90, 50, cv.c("wood", 0))
-    cv.frame(22, 37, 89, 49, cv.c("cedar", 5))
-    cv.hline(22, 89, 49, cv.c("cedar", 3))
-    cv.vline(89, 37, 49, cv.c("cedar", 3))
-    cv.rect(23, 38, 88, 48, cv.c("darkwood", 0))
-    cv.frame(23, 38, 88, 48, cv.c("darkwood", 2))
-
-    # Brass corner rivets on signboard
-    for rx_p, ry_p in ((24, 39), (87, 39), (24, 47), (87, 47)):
-        cv.px(rx_p, ry_p, cv.c("yellow", 4))
-
-    # Left carved Apple emblem (x=26..35, y=39..47)
-    emblem_cmap = {
-        "s": cv.c("cedar", 4),
-        "g": cv.c("foliage", 4),
-        "G": cv.c("foliage", 5),
-        "r": cv.c("red", 2),
-        "R": cv.c("red", 4),
-        "h": cv.c("red", 5),
-        "z": cv.c("cream", 6),
-        "y": cv.c("yellow", 3),
-        "Y": cv.c("yellow", 5),
-        "w": cv.c("straw", 4),
-    }
-    cv.stamp(
-        26,
-        39,
-        [
-            "....sG...",
-            "...sGg...",
-            ".hRRrRR..",
-            "hRzRRRRr.",
-            "RRRRRRRr.",
-            "rRRRRRRr.",
-            ".rRRRRr..",
-            "..rr.rr..",
-        ],
-        emblem_cmap,
-    )
-
-    # Crisp 9x10 Hangul syllables: 직 (x=39), 판 (x=51), 장 (x=63) at y=38..47
-    _draw_hangul_glyph(
-        cv, 39, 38, HANGUL_JIK_PAN_JANG["직"], cv.c("cream", 6), cv.c("wood", 0)
-    )
-    _draw_hangul_glyph(
-        cv, 51, 38, HANGUL_JIK_PAN_JANG["판"], cv.c("cream", 6), cv.c("wood", 0)
-    )
-    _draw_hangul_glyph(
-        cv, 63, 38, HANGUL_JIK_PAN_JANG["장"], cv.c("cream", 6), cv.c("wood", 0)
-    )
-
-    # Right carved Golden Wheat Sheaf emblem (x=76..85, y=39..47)
-    cv.stamp(
-        76,
-        39,
-        [
-            "..Y..Y..Y.",
-            ".Yy.Yy.yY.",
-            ".Yy.Yy.yY.",
-            "..yYyyYy..",
-            "...RRRR...",
-            "..yYwwYy..",
-            "..yw..wy..",
-            ".yw....wy.",
-        ],
-        emblem_cmap,
-    )
-
-    # Eave rafter tails under green shingle fascia
+    # Eave rafter tails under green shingle fascia (drawn before fascia signboard)
     for rx_tail in range(7, 105, 6):
         cv.rect(rx_tail, 36, rx_tail + 1, 37, cv.c("cedar", 5))
         cv.px(rx_tail + 2, 37, cv.c("wood", 0))
+
+    # Architectural drop shadow cast by signboard onto half-timbered cream wall (y=48..49)
+    cv.hline(21, 91, 48, cv.c("wood", 0))
+    cv.hline(22, 91, 49, cv.c("cream", 2))
+
+    # Grand Cedar & Dark-Walnut Signboard inside signSlot (dx=1, dy=2, w=5, h=1 -> x=16..95, y=32..47)
+    # Base sprite embeds universal Harvest Pictogram Trio: [Apple] + [Brass Balance Scale] + [Wheat Sheaf]
+    _draw_farmers_market_sign_plate(cv, ox=16, oy=32, mode="pictogram")
 
     # Horizontal timber bressummer beam above awning (y=51..52)
     cv.hline(5, 106, 51, cv.c("wood", 2))
@@ -2108,7 +2209,20 @@ def build_creek_wood_bridge(pal: PaletteBank) -> Image.Image:
 
 
 # ==============================================================================
-# CLI Entrypoint
+# 5. fm-sign-ko-farmers-market.png (5x1 = 80x16 px)
+#    Modular Korean ('직판장') Signboard Overlay Plate for fm-bld-farmers-market-hall
+#    Aligns 1:1 with signSlot: {"dx": 1, "dy": 2, "w": 5, "h": 1}
+# ==============================================================================
+
+
+def build_sign_ko_farmers_market(pal: PaletteBank) -> Image.Image:
+    cv = PixelCanvas(80, 16, pal)
+    _draw_farmers_market_sign_plate(cv, ox=0, oy=0, mode="ko")
+    return cv.img
+
+
+# ==============================================================================
+# CLI Entrypoint (Stages in tempfile.TemporaryDirectory + Verifies Palette/Alpha)
 # ==============================================================================
 
 
@@ -2116,32 +2230,50 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Generate G03 farm-valley Gold Standard sprites")
     ap.add_argument(
         "--palette",
-        default="harness/object-gen-v2/palettes/farm-valley.json",
+        default=str(REPO_ROOT / "harness" / "object-gen-v2" / "palettes" / "farm-valley.json"),
         help="Path to locked farm-valley.json palette",
     )
     ap.add_argument(
         "--out",
-        default="tiledata/farm-valley/ogv2-w12/_stage_g03",
-        help="Staging output directory for the 4 generated 1x PNGs",
+        default=str(REPO_ROOT / "tiledata" / "farm-valley" / "ogv2-w12" / "pieces"),
+        help="Output directory for the 5 verified 1x PNGs",
     )
     args = ap.parse_args()
 
-    pal = PaletteBank(Path(args.palette))
+    pal_path = Path(args.palette)
+    pal = PaletteBank(pal_path)
+    allowed = load_palette(pal_path)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     jobs = [
-        ("fm-bld-glass-greenhouse.png", build_glass_greenhouse),
-        ("fm-bld-farmers-market-hall.png", build_farmers_market_hall),
-        ("fm-bld-winery-brewery.png", build_winery_brewery),
-        ("fm-str-creek-wood-bridge.png", build_creek_wood_bridge),
+        ("fm-bld-glass-greenhouse.png", (112, 96), build_glass_greenhouse),
+        ("fm-bld-farmers-market-hall.png", (112, 96), build_farmers_market_hall),
+        ("fm-bld-winery-brewery.png", (112, 96), build_winery_brewery),
+        ("fm-str-creek-wood-bridge.png", (80, 48), build_creek_wood_bridge),
+        ("fm-sign-ko-farmers-market.png", (80, 16), build_sign_ko_farmers_market),
     ]
 
-    for fname, builder in jobs:
-        img = builder(pal)
-        dst = out_dir / fname
-        img.save(dst, format="PNG")
-        print(f"Wrote {dst} ({img.width}x{img.height})")
+    with tempfile.TemporaryDirectory(prefix="ogv2_g03_") as tmp_dir:
+        stage_dir = Path(tmp_dir)
+        for fname, expected_size, builder in jobs:
+            img = builder(pal)
+            if img.size != expected_size:
+                raise RuntimeError(f"{fname}: size {img.size} != expected {expected_size}")
+            staged = stage_dir / fname
+            img.save(staged, format="PNG")
+            rep = verify_sprite(staged, allowed, forbid_pure_black=True)
+            if not rep.ok:
+                raise RuntimeError(
+                    f"{fname} failed verify_sprite: pv={rep.palette_violations}, "
+                    f"av={rep.alpha_violations}, errors={rep.errors}"
+                )
+            dst = out_dir / fname
+            shutil.copy2(staged, dst)
+            print(
+                f"[PASS] {dst} ({img.width}x{img.height}) "
+                f"pv={rep.palette_violations} av={rep.alpha_violations} colors={rep.unique_colors}"
+            )
 
     return 0
 

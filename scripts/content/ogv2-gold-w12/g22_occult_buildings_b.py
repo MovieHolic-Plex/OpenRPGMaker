@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
-"""OGv2 Gold Standard Wave-12 (G22) — Occult-Zombie Quarantine & Shrine Structures B.
+"""OGv2 Gold Standard Wave-12 (G22) — Occult-Zombie Quarantine & Shrine Structures B + KO Sign Overlays.
 
-Generates ONLY 4 Gold Standard 3/4 pixel-art structures locked to `palettes/occult-zombie.json`:
-  1. oz-bld-military-checkpoint.png     (112x80, 7x5) — Korean Military Quarantine Checkpoint Gatehouse (`통제구역`)
-  2. oz-bld-subway-shelter-entrance.png (80x80,  5x5) — Korean Metro Civil-Defense Shelter Entrance (`대피소`)
-  3. oz-bld-decon-medical-tent.png      (96x80,  6x5) — Inflatable Yellow Hazmat Decontamination Air-Tent (`방역소`)
+Generates 4 Gold Standard 3/4 pixel-art base structures (100% language-universal pictograms +
+Geneva-compliant emerald medical crosses) plus 2 modular Korean `sign_overlay` plates,
+strictly locked to `palettes/occult-zombie.json` (`pv=0, av=0, pure_black=0`):
+  1. oz-bld-military-checkpoint.png     (112x80, 7x5) — Quarantine Checkpoint Gatehouse (Biohazard + Stop Shield; signSlot dx=2,dy=1,4x1)
+  2. oz-bld-subway-shelter-entrance.png (80x80,  5x5) — Metro Civil-Defense Shelter (Shelter Shield + Metro Train + Arrow; signSlot dx=1,dy=2,4x1)
+  3. oz-bld-decon-medical-tent.png      (96x80,  6x5) — Hazmat Decontamination Air-Tent (Emerald Cross + Decon Shower Droplets; zero text)
   4. oz-bld-sealed-ancestral-祠.png     (80x80,  5x5) — Cursed Mountain Ancestral Shrine (`봉인된 산속 폐사당`)
-
-Strict Gold Standard Art Rules:
-  - Material-colored `[0]` ramp outlines (`steel[0]`, `concrete[0]`, `yellow[0]`, `kawara[0]`, `wood[0]`, `midori[0]`)
-  - Zero `#000000` pure black (`pv=0`, `av=0`, `pure_black=0`), zero crude black boxes, zero fake squiggle text
-  - Crisp 9x11 / 9x12 pixel Hangul glyph bitmaps (`통제구역`, `대피소`, `방역소`) + 1px drop shadow
-  - 30–45% visible 3/4 roof/canopy planes, rich interior/surface micro-detail, and 2-tone ground contact shadows
+  5. oz-sign-ko-checkpoint.png          (64x16,  4x1) — Modular Korean Sign Overlay (`방역검문소`)
+  6. oz-sign-ko-subway-shelter.png      (64x16,  4x1) — Modular Korean Sign Overlay (`지하대피소`)
 """
 from __future__ import annotations
 
@@ -307,6 +305,118 @@ HANGUL_GLYPHS_11: dict[str, tuple[str, ...]] = {
 }
 
 
+HANGUL_GLYPHS_10: dict[str, tuple[str, ...]] = {
+    "방": (
+        "#...#.#..",
+        "#...#.#..",
+        "#####.###",
+        "#...#.#..",
+        "#####.#..",
+        ".........",
+        "..#####..",
+        ".#.....#.",
+        ".#.....#.",
+        "..#####..",
+    ),
+    "역": (
+        ".###....#",
+        "#...#.###",
+        "#...#...#",
+        "#...#.###",
+        ".###....#",
+        ".........",
+        ".#######.",
+        ".......#.",
+        ".......#.",
+        ".......#.",
+    ),
+    "검": (
+        "#####...#",
+        "....#...#",
+        "....#.###",
+        "...#....#",
+        ".##.....#",
+        ".........",
+        ".#######.",
+        ".#.....#.",
+        ".#.....#.",
+        ".#######.",
+    ),
+    "문": (
+        ".#######.",
+        ".#.....#.",
+        ".#######.",
+        ".........",
+        "#########",
+        "....#....",
+        "....#....",
+        ".#.......",
+        ".#.......",
+        ".#######.",
+    ),
+    "소": (
+        "....#....",
+        "...#.#...",
+        "..#...#..",
+        ".#.....#.",
+        "#.......#",
+        ".........",
+        "....#....",
+        "....#....",
+        "#########",
+        ".........",
+    ),
+    "지": (
+        "........#",
+        "######..#",
+        "...#....#",
+        "..#.#...#",
+        "..#.#...#",
+        ".#...#..#",
+        ".#...#..#",
+        "#.....#.#",
+        "#.....#.#",
+        "........#",
+    ),
+    "하": (
+        "..##..#..",
+        "#####.#..",
+        "......#..",
+        ".###..###",
+        "#...#.#..",
+        "#...#.#..",
+        "#...#.#..",
+        ".###..#..",
+        "......#..",
+        "......#..",
+    ),
+    "대": (
+        ".....#..#",
+        "####.#..#",
+        "#....#..#",
+        "#....#..#",
+        "#....####",
+        "#....#..#",
+        "#....#..#",
+        "#....#..#",
+        "####.#..#",
+        ".....#..#",
+    ),
+    "피": (
+        "........#",
+        "######..#",
+        ".#..#...#",
+        ".#..#...#",
+        ".#..#...#",
+        ".#..#...#",
+        ".#..#...#",
+        ".#..#...#",
+        "######..#",
+        "........#",
+    ),
+}
+
+
 def draw_hangul(
     cv: Canvas,
     text: str,
@@ -319,7 +429,7 @@ def draw_hangul(
     spacing: int = 1,
 ) -> int:
     """Render crisp pixel Hangul syllables with optional 1px bottom-right shadow."""
-    table = HANGUL_GLYPHS_12 if height == 12 else HANGUL_GLYPHS_11
+    table = HANGUL_GLYPHS_10 if height == 10 else (HANGUL_GLYPHS_12 if height == 12 else HANGUL_GLYPHS_11)
     cx = x
     for idx, ch in enumerate(text):
         rows = table[ch]
@@ -765,45 +875,113 @@ def build_military_checkpoint() -> Canvas:
     cv.hline(34, 42, 54, C("steel", 4))
 
     # ------------------------------------------------------------------
-    # C. Central Portal (x=44..85): 3/4 Steel Gantry + Crisp `통제구역` Sign + Boom Gate
+    # C. Central Portal (`signSlot` dx=2, dy=1, 4x1 -> x=32..95, y=16..31):
+    #    3/4 Overhead Steel Gantry + Biohazard (`☣`) & Octagonal Stop/Shield + Boom Gate
     # ------------------------------------------------------------------
-    # Right steel gantry column anchoring portal (x=80..84, y=18..66)
-    cv.box(80, 18, 84, 66, C("steel", 0), C("steel", 2))
-    cv.vline(81, 19, 65, C("steel", 4))
-    cv.vline(83, 19, 65, C("steel", 1))
+    # Right steel gantry column & diagonal gusset bracket anchoring x=80..95 portal
+    cv.box(80, 31, 84, 66, C("steel", 0), C("steel", 2))
+    cv.vline(81, 32, 65, C("steel", 4))
+    cv.vline(83, 32, 65, C("steel", 1))
+    cv.line(84, 35, 93, 31, C("steel", 3))
+    cv.line(84, 36, 94, 31, C("steel", 0))
+    # Armored sensor conduit running under gantry fascia from booth to right column
+    cv.hline(47, 80, 32, C("kuro", 1))
+    for cx_c in range(50, 79, 7):
+        cv.p(cx_c, 32, C("steel", 4))
 
-    # 3/4 Top Steel Gantry Truss Beam spanning from booth roof (x=45) to right column (x=84)
-    cv.box(44, 16, 85, 21, C("steel", 0), C("steel", 3))
-    cv.hline(45, 84, 17, C("steel", 5))  # sunlit 3/4 top flange
-    cv.hline(45, 84, 18, C("steel", 4))
-    cv.hline(45, 84, 19, C("steel", 2))
-    for tx in range(47, 83, 6):
-        cv.vline(tx, 18, 20, C("steel", 1))
-        cv.p(tx + 1, 17, C("steel", 6))
-    # Twin overhead down-lights above the `통제구역` sign
-    for lx in (53, 73):
-        cv.rect(lx, 14, lx + 3, 16, C("steel", 1))
-        cv.hline(lx + 1, lx + 2, 16, C("yellow", 5))
+    # 3/4 Overhead Steel Gantry Truss Crown (`x=45..94, y=11..15`, sits cleanly right of searchlight x=34..43)
+    cv.box(45, 11, 94, 15, C("steel", 0), C("steel", 3))
+    cv.hline(46, 93, 12, C("steel", 5))
+    cv.hline(46, 93, 13, C("steel", 4))
+    for tx in range(48, 92, 6):
+        cv.vline(tx, 13, 14, C("steel", 1))
+        cv.p(tx + 1, 12, C("steel", 6))
+    # Twin overhead down-lights above gantry signboard (`y=9..15`)
+    for lx in (53, 77):
+        cv.rect(lx, 9, lx + 3, 11, C("steel", 1))
+        cv.hline(lx + 1, lx + 2, 11, C("yellow", 5))
 
-    # Bold Hazard-Trimmed `통제구역` Fascia Signboard (x=43..85, y=21..39 -> 43w x 19h)
-    cv.box(43, 21, 85, 39, C("kuro", 0), C("kuro", 1))
-    # Top and bottom 45-degree yellow/black hazard trim strips
-    draw_hazard_stripes(cv, 44, 22, 84, 23, period=6, yellow_idx=4, dark_ramp="kuro", dark_idx=0)
-    draw_hazard_stripes(cv, 44, 37, 84, 38, period=6, yellow_idx=4, dark_ramp="kuro", dark_idx=0)
-    # Inner dark plate with subtle steel corner bolts
-    cv.rect(44, 24, 84, 36, C("kuro", 1))
-    cv.hline(44, 84, 24, C("kuro", 2))
-    # Render 4 crisp 9x12 Hangul syllables `통제구역` (9*4 + 3*1 = 39px -> x=45..83, y=24..35)
-    draw_hangul(
-        cv,
-        "통제구역",
-        45,
-        24,
-        fg=C("yellow", 5),
-        shadow=C("kuro", 0),
-        height=12,
-        spacing=1,
-    )
+    # 64x16 Modular Gantry Fascia Signboard (`x=32..95, y=16..31` = exact `signSlot` dx=2, dy=1, 4x1!)
+    cv.box(32, 16, 95, 31, C("kuro", 0), C("kuro", 1))
+    cv.hline(33, 94, 17, C("steel", 4))
+    cv.hline(33, 94, 30, C("steel", 2))
+    # Left (`x=33..37`) & Right (`x=90..94`) 45-degree yellow/black hazard chevron end-bars
+    draw_hazard_stripes(cv, 33, 17, 37, 30, period=6, yellow_idx=4, dark_ramp="kuro", dark_idx=0)
+    draw_hazard_stripes(cv, 90, 17, 94, 30, period=6, yellow_idx=4, dark_ramp="kuro", dark_idx=0)
+    cv.vline(38, 17, 30, C("steel", 0))
+    cv.vline(89, 17, 30, C("steel", 0))
+
+    # (1) Left-Center Pictogram: Vivid Yellow Biohazard Trefoil (`☣`) Plaque (`x=40..52, y=18..29`)
+    cv.bevel_box(40, 18, 52, 29, C("yellow", 0), C("yellow", 5), C("orange", 3), C("yellow", 4))
+    b_ink = C("kuro", 0)
+    # Crisp 3-ring Biohazard Trefoil centered at (46, 23..24)
+    cv.hline(45, 47, 20, b_ink)
+    cv.p(44, 21, b_ink)
+    cv.p(48, 21, b_ink)
+    cv.p(45, 22, b_ink)
+    cv.p(47, 22, b_ink)
+    cv.p(43, 24, b_ink)
+    cv.p(45, 24, b_ink)
+    cv.p(42, 25, b_ink)
+    cv.hline(43, 44, 26, b_ink)
+    cv.p(47, 24, b_ink)
+    cv.p(49, 24, b_ink)
+    cv.p(50, 25, b_ink)
+    cv.hline(48, 49, 26, b_ink)
+    cv.p(46, 23, C("orange", 3))
+
+    # (2) Center Pictogram: Octagonal Crimson STOP / Quarantine Barrier Icon (`x=56..71, y=18..29`, zero text!)
+    # Sculpted 12x12 beveled crimson octagon at x=58..69, y=18..29
+    oct_spans = [
+        (18, 61, 66),
+        (19, 60, 67),
+        (20, 59, 68),
+        (21, 58, 69),
+        (22, 58, 69),
+        (23, 58, 69),
+        (24, 58, 69),
+        (25, 58, 69),
+        (26, 58, 69),
+        (27, 59, 68),
+        (28, 60, 67),
+        (29, 61, 66),
+    ]
+    for oy, ox0, ox1 in oct_spans:
+        for ox in range(ox0, ox1 + 1):
+            is_rim = oy in (18, 29) or ox in (ox0, ox1)
+            is_inner_ring = (oy in (19, 28) and ox0 + 1 <= ox <= ox1 - 1) or (
+                20 <= oy <= 27 and ox in (ox0 + 1, ox1 - 1)
+            )
+            if is_rim:
+                cv.p(ox, oy, C("red", 1))
+            elif is_inner_ring:
+                cv.p(ox, oy, C("white", 6))
+            else:
+                cv.p(ox, oy, C("red", 4 if oy <= 22 else 3))
+    # Crisp white horizontal STOP / NO-ENTRY barrier bar inside octagon (zero cross stem, zero text!)
+    cv.rect(60, 23, 67, 24, C("white", 6))
+    cv.hline(61, 66, 25, C("red", 1))
+
+    # (3) Right-Center Pictogram: Tactical Emerald Quarantine Shield & Scanner Waves (`x=75..87, y=18..29`)
+    cv.box(75, 18, 87, 29, C("steel", 2), C("navy", 1))
+    # Emerald/teal quarantine crest shield centered at x=81, y=19..28
+    shield_rows = [
+        (20, 78, 84),
+        (21, 78, 84),
+        (22, 78, 84),
+        (23, 78, 84),
+        (24, 79, 83),
+        (25, 79, 83),
+        (26, 80, 82),
+        (27, 81, 81),
+    ]
+    for sy_s, sx0_s, sx1_s in shield_rows:
+        for sx_s in range(sx0_s, sx1_s + 1):
+            edge = sx_s in (sx0_s, sx1_s) or sy_s == 20
+            cv.p(sx_s, sy_s, C("teal", 5) if edge else C("green", 3))
+    # Crisp white check/cross-star glint inside shield
+    cv.vline(81, 22, 25, C("white", 6))
+    cv.hline(79, 83, 23, C("white", 6))
 
     # Motorized Yellow-and-Black Boom Gate Pedestal Housing (x=78..86, y=44..69)
     cv.box(78, 44, 86, 69, C("yellow", 0), C("yellow", 3))
@@ -964,17 +1142,17 @@ def build_subway_shelter_entrance() -> Canvas:
     cv.p(17, 2, C("yellow", 5))
     cv.p(16, 1, C("orange", 2))
 
-    # Sloped canopy trapezoid: rear x=9..70 at y=6 -> front x=5..74 at y=27
+    # Sloped canopy trapezoid: rear x=9..70 at y=6 -> front x=5..74 at y=31 (26px deep 3/4 glass roof!)
     rib_fracs = [0.0, 0.20, 0.40, 0.60, 0.80, 1.0]
-    for y in range(6, 28):
-        t = (y - 6) / 21.0
+    for y in range(6, 32):
+        t = (y - 6) / 25.0
         lx = int(round(9 - 4 * t))
         rx = int(round(70 + 4 * t))
         # Outer left & right steel canopy rafters
         cv.p(lx, y, C("steel", 0))
-        cv.p(lx + 1, y, C("steel", 3) if y < 20 else C("steel", 2))
+        cv.p(lx + 1, y, C("steel", 3) if y < 22 else C("steel", 2))
         cv.p(rx, y, C("steel", 0))
-        cv.p(rx - 1, y, C("steel", 2) if y < 20 else C("steel", 1))
+        cv.p(rx - 1, y, C("steel", 2) if y < 22 else C("steel", 1))
 
         # Fill 5 laminated skylight glass bays between ribs
         inner_l = lx + 2
@@ -988,24 +1166,22 @@ def build_subway_shelter_entrance() -> Canvas:
             for x in range(bx0, bx1 + 1):
                 if y == 6:
                     col = C("steel", 1)
-                elif y == 16:  # horizontal mid purlin bar across glass canopy
+                elif y == 18:  # horizontal mid purlin bar across glass canopy
                     col = C("steel", 2)
-                elif y == 17:
+                elif y == 19:
                     col = C("glass", 1)
-                elif y == 27:
+                elif y == 31:
                     col = C("steel", 1)
                 else:
-                    # Rich 3/4 sky-reflection vertical gradient + diagonal specular glints
-                    if y < 11:
+                    if y < 12:
                         col = C("glass", 3)
-                    elif y < 16:
+                    elif y < 18:
                         col = C("glass", 4)
-                    elif y < 22:
+                    elif y < 25:
                         col = C("glass", 3)
                     else:
                         col = C("glass", 2)
 
-                    # Crisp diagonal reflection bands inside each glass pane (like campus bus shelter!)
                     local_x = x - bx0
                     local_y = y - 7
                     diag = local_x + local_y
@@ -1013,7 +1189,7 @@ def build_subway_shelter_entrance() -> Canvas:
                         col = C("glass", 6) if diag == 7 else C("coolwhite", 5)
                     elif diag in (6, 9):
                         col = C("glass", 5)
-                    elif diag == 13:
+                    elif diag == 15:
                         col = C("glass", 5)
                     elif x == bx0 or y == 7:
                         col = C("glass", 1)
@@ -1023,9 +1199,8 @@ def build_subway_shelter_entrance() -> Canvas:
         for r_i in range(1, 5):
             rx_pos = rib_xs[r_i]
             cv.p(rx_pos - 1, y, C("steel", 1))
-            cv.p(rx_pos, y, C("steel", 4) if y < 18 else C("steel", 3))
-            # Spider-clamp stainless glazing brackets at top, mid purlin, and front eave
-            if y in (8, 16, 25):
+            cv.p(rx_pos, y, C("steel", 4) if y < 20 else C("steel", 3))
+            if y in (8, 18, 29):
                 cv.p(rx_pos - 1, y, C("steel", 5))
                 cv.p(rx_pos + 1, y, C("steel", 2))
 
@@ -1036,136 +1211,158 @@ def build_subway_shelter_entrance() -> Canvas:
     cv.p(62, 3, C("glass", 5))
 
     # ------------------------------------------------------------------
-    # C. Korean Metro + Civil-Defense `대피소` Fascia Signboard (y=28..42, x=5..74)
+    # C. Metro + Civil-Defense Shelter Pictogram Fascia (`y=32..47` = exact dy=2! `signSlot` dx=1,dy=2,4x1 -> x=16..79)
     # ------------------------------------------------------------------
-    # Brushed chrome drip molding at top of fascia (y=28..29)
-    cv.hline(5, 74, 28, C("steel", 5))
-    cv.hline(5, 74, 29, C("navy", 0))
-    # Main deep civil-defense navy fascia box (y=30..42)
-    cv.box(5, 29, 74, 42, C("navy", 0), C("navy", 1))
-    cv.hline(6, 73, 30, C("navy", 2))
-    # Metro green/blue horizontal line accent along bottom of fascia (y=41)
-    cv.hline(6, 73, 41, C("green", 3))
-    cv.hline(6, 24, 41, C("yellow", 4))
+    # Brushed chrome drip molding at top of fascia (`y=32`) + deep navy fascia (`y=33..46`) + soffit (`y=47`)
+    cv.hline(5, 74, 32, C("steel", 5))
+    cv.box(5, 33, 74, 46, C("navy", 0), C("navy", 1))
+    cv.hline(6, 73, 34, C("navy", 2))
+    # Metro green/yellow horizontal line accent along bottom of fascia (`y=45`)
+    cv.hline(6, 73, 45, C("green", 3))
+    cv.hline(6, 16, 45, C("yellow", 4))
+    # Subtle modular seam at x=16 separating left Civil-Defense shield (x=5..15) from 4-tile signSlot (x=16..74)
+    cv.vline(16, 33, 45, C("navy", 2))
 
-    # Left: Authentic Korean Civil-Defense (`민방위 대피소`) Shield Circle + Blue Shelter Triangle (x=8..18, y=31..40)
-    cv.disc(13, 35, 4.6, C("orange", 3))
-    cv.disc(13, 35, 3.8, C("yellow", 4))
-    cv.p(11, 32, C("yellow", 5))
-    cv.p(12, 32, C("yellow", 5))
-    # Crisp blue civil-defense shelter triangle inside yellow circle
-    cv.p(13, 33, C("blue", 3))
-    cv.hline(12, 14, 34, C("blue", 2))
-    cv.hline(11, 15, 35, C("blue", 2))
-    cv.hline(10, 16, 36, C("navy", 1))
-    cv.hline(11, 15, 37, C("yellow", 5))
+    # Left Fixed Badge (`x=7..15, y=35..43`): Civil-Defense Yellow Circle + Blue Shelter Triangle
+    cv.disc(11, 39, 4.2, C("orange", 3))
+    cv.disc(11, 39, 3.4, C("yellow", 4))
+    cv.p(10, 36, C("yellow", 5))
+    cv.p(11, 37, C("blue", 3))
+    cv.hline(10, 12, 38, C("blue", 2))
+    cv.hline(9, 13, 39, C("blue", 2))
+    cv.hline(8, 14, 40, C("navy", 1))
+    cv.hline(9, 13, 41, C("yellow", 5))
 
-    # Center: Crisp 9w x 11h Hangul `대피소` (3 syllables * 9 + 2 * 1 = 29px -> x=23..51, y=30..40)
-    draw_hangul(
-        cv,
-        "대피소",
-        23,
-        30,
-        fg=C("white", 6),
-        shadow=C("navy", 0),
-        height=11,
-        spacing=1,
-    )
+    # Inside `signSlot` (`x=16..74, y=32..46`, zero Hangul/English text on base building!):
+    # (1) Metro Train Front Car Pictogram (`x=20..35, y=34..44`)
+    # Overhead pantograph diamond (`x=26..29, y=34..35`)
+    cv.hline(26, 29, 34, C("steel", 5))
+    cv.p(25, 35, C("steel", 4))
+    cv.p(30, 35, C("steel", 4))
+    # Rounded silver-and-emerald metro cab body (`x=21..34, y=36..42`)
+    cv.box(21, 36, 34, 42, C("steel", 0), C("coolwhite", 5))
+    cv.hline(22, 33, 36, C("white", 6))
+    # Split panoramic cab windshield (`x=23..26` & `x=29..32, y=37..39`)
+    cv.rect(23, 37, 26, 39, C("glass", 1))
+    cv.rect(29, 37, 32, 39, C("glass", 1))
+    cv.p(24, 37, C("glass", 5))
+    cv.p(30, 37, C("glass", 5))
+    # Emerald metro line stripe (`y=40`) + glowing twin headlights (`y=41`)
+    cv.hline(22, 33, 40, C("green", 4))
+    cv.rect(23, 41, 24, 41, C("yellow", 5))
+    cv.rect(31, 41, 32, 41, C("yellow", 5))
+    # Twin steel rails & sleepers underneath (`y=43..44`)
+    cv.p(23, 43, C("steel", 5))
+    cv.p(32, 43, C("steel", 5))
+    cv.hline(20, 35, 44, C("steel", 3))
 
-    # Right: Metro Entrance Line-2 Green Circle + White Down-Arrow Badge (x=57..71, y=31..39)
-    cv.disc(61, 35, 3.6, C("green", 4))
-    cv.disc(61, 35, 2.2, C("navy", 1))
-    cv.p(60, 33, C("green", 5))
-    # Crisp white downward stairwell arrow at x=67..71, y=32..38
-    cv.vline(69, 32, 37, C("white", 6))
-    cv.hline(67, 71, 36, C("white", 6))
-    cv.hline(68, 70, 37, C("white", 6))
-    cv.p(69, 38, C("white", 6))
+    # (2) Underground Shelter Bunker Roof Chevron + Running-Person Emblem (`x=39..55, y=34..44`)
+    cv.box(39, 34, 55, 44, C("green", 1), C("green", 3))
+    cv.rect(40, 35, 54, 43, C("green", 4))
+    # Protective bunker roof chevron (`^`) at top of green plaque (`x=42..52, y=35..38`)
+    cv.hline(46, 48, 35, C("white", 6))
+    cv.hline(44, 46, 36, C("white", 6))
+    cv.hline(48, 50, 36, C("white", 6))
+    cv.hline(42, 44, 37, C("white", 6))
+    cv.hline(50, 52, 37, C("white", 6))
+    # Crisp white running-person evacuation figure underneath chevron (`x=45..50, y=38..43`)
+    cv.p(48, 38, C("white", 6))                  # head
+    cv.hline(46, 49, 39, C("white", 6))          # arms & shoulders
+    cv.hline(47, 48, 40, C("white", 6))          # torso
+    cv.p(46, 41, C("white", 6))                  # front knee
+    cv.p(49, 41, C("white", 6))                  # back leg
+    cv.p(45, 42, C("white", 6))
+    cv.p(50, 42, C("white", 6))
+
+    # (3) Metro Ring + Crisp White Downward Stairwell Arrow (`x=59..72, y=34..44`)
+    cv.disc(62, 39, 3.2, C("teal", 4))
+    cv.disc(62, 39, 1.8, C("navy", 1))
+    cv.p(61, 37, C("teal", 5))
+    # Bold downward stairwell arrow at x=67..71, y=35..42
+    cv.vline(69, 35, 41, C("white", 6))
+    cv.vline(70, 35, 40, C("coolwhite", 4))
+    cv.hline(67, 71, 39, C("white", 6))
+    cv.hline(68, 70, 40, C("white", 6))
+    cv.p(69, 41, C("white", 6))
 
     # ------------------------------------------------------------------
-    # D. Side Columns, Parapet Walls & Eerie Emergency-Lit Underground Stairwell
+    # D. Side Columns, Parapet Walls & Eerie Emergency-Lit Underground Stairwell (y=47..71)
     # ------------------------------------------------------------------
-    # Left (x=6..13) and Right (x=66..73) structural steel posts + concrete side curbs (y=43..71)
     for px0, px1 in ((6, 13), (66, 73)):
-        cv.box(px0, 43, px1, 71, C("steel", 0), C("concrete", 2))
-        # Upper side glass / information panel (y=44..56)
-        cv.box(px0 + 1, 44, px1 - 1, 56, C("steel", 1), C("glass", 2))
-        cv.line(px0 + 2, 52, px1 - 2, 46, C("glass", 4))
-        # Lower concrete parapet block (y=57..70)
-        cv.rect(px0 + 1, 57, px1 - 1, 70, C("concrete", 3))
-        cv.hline(px0 + 1, px1 - 1, 57, C("concrete", 5))
-        cv.vline(px0 + 1, 58, 70, C("concrete", 4))
-        cv.vline(px1 - 1, 58, 70, C("concrete", 1))
+        cv.box(px0, 47, px1, 71, C("steel", 0), C("concrete", 2))
+        cv.box(px0 + 1, 48, px1 - 1, 57, C("steel", 1), C("glass", 2))
+        cv.line(px0 + 2, 54, px1 - 2, 49, C("glass", 4))
+        cv.rect(px0 + 1, 58, px1 - 1, 70, C("concrete", 3))
+        cv.hline(px0 + 1, px1 - 1, 58, C("concrete", 5))
+        cv.vline(px0 + 1, 59, 70, C("concrete", 4))
+        cv.vline(px1 - 1, 59, 70, C("concrete", 1))
 
-    # Left column detail: Illuminated Metro Evacuation Route Map (`대피 안내도`, x=7..12, y=45..55)
-    cv.box(7, 45, 12, 55, C("steel", 1), C("white", 5))
-    cv.hline(8, 11, 46, C("orange", 4))  # orange map header bar (anchored to campus-bus-shelter!)
-    cv.p(8, 48, C("blue", 3))
-    cv.p(9, 49, C("blue", 3))
-    cv.p(10, 50, C("green", 4))
-    cv.p(11, 51, C("green", 4))
-    cv.p(9, 51, C("red", 3))  # 'You Are Here' red dot
-    cv.hline(8, 11, 53, C("coolwhite", 2))
+    # Left column detail: Illuminated Metro Evacuation Route Map (`x=7..12, y=48..56`)
+    cv.box(7, 48, 12, 56, C("steel", 1), C("white", 5))
+    cv.hline(8, 11, 49, C("orange", 4))
+    cv.p(8, 51, C("blue", 3))
+    cv.p(9, 52, C("blue", 3))
+    cv.p(10, 53, C("green", 4))
+    cv.p(11, 54, C("green", 4))
+    cv.p(9, 54, C("teal", 4))
+    cv.hline(8, 11, 55, C("coolwhite", 2))
 
-    # Right column detail: Red/White Emergency Gas-Mask Locker (`방독면 보관함`, x=67..72, y=45..55)
-    cv.box(67, 45, 72, 55, C("red", 1), C("white", 5))
-    cv.hline(68, 71, 46, C("red", 3))
-    cv.rect(68, 48, 71, 51, C("glass", 3))
-    cv.p(69, 49, C("kuro", 1))  # gas mask respirator silhouette inside glass window
-    cv.p(70, 50, C("kuro", 2))
-    cv.hline(68, 71, 53, C("red", 3))
+    # Right column detail: Teal/White Emergency Gas-Mask Locker (`x=67..72, y=48..56`, zero red cross!)
+    cv.box(67, 48, 72, 56, C("teal", 1), C("white", 5))
+    cv.hline(68, 71, 49, C("green", 3))
+    cv.rect(68, 51, 71, 53, C("glass", 3))
+    cv.p(69, 52, C("kuro", 1))
+    cv.p(70, 52, C("kuro", 2))
+    cv.hline(68, 71, 55, C("teal", 3))
 
-    # Vertical rainwater downspout pipes hugging outer steel columns (x=5 and x=74, y=43..70)
+    # Vertical rainwater downspout pipes hugging outer steel columns (x=5 and x=74, y=47..70)
     for dx_pipe, hi_c in ((5, C("steel", 3)), (74, C("steel", 2))):
-        cv.vline(dx_pipe, 43, 70, hi_c)
-        for py_clamp in (47, 55, 63):
+        cv.vline(dx_pipe, 47, 70, hi_c)
+        for py_clamp in (50, 57, 64):
             cv.p(dx_pipe, py_clamp, C("steel", 4))
 
     # Torn white quarantine evacuation flyer & fallen dry leaves on threshold concrete apron
     cv.rect(23, 74, 25, 75, C("white", 4))
-    cv.p(24, 74, C("red", 3))
+    cv.p(24, 74, C("teal", 3))
     cv.p(35, 74, C("orange", 3))
     cv.p(44, 75, C("straw", 3))
 
-    # Deep Stairwell Cavern Throat & Converging Tiled Subway Side Walls (x=14..65, y=43..70)
-    cv.rect(14, 43, 65, 70, C("ink", 0))
-    # Under-canopy soffit shadow + flickering broken fluorescent fixture (y=43..44)
-    cv.hline(14, 65, 43, C("kuro", 0))
-    cv.hline(49, 59, 44, C("steel", 2))
-    cv.hline(50, 56, 45, C("coolwhite", 4))
-    cv.p(58, 46, C("coolwhite", 2))  # dangling broken tube end
+    # Deep Stairwell Cavern Throat & Converging Tiled Subway Side Walls (x=14..65, y=47..70)
+    cv.rect(14, 47, 65, 70, C("ink", 0))
+    # Under-canopy soffit shadow (`y=47` closes dy=2 cleanly!) + broken fluorescent fixture (`y=48..49`)
+    cv.hline(5, 74, 47, C("kuro", 0))
+    cv.hline(49, 59, 48, C("steel", 2))
+    cv.hline(50, 56, 49, C("coolwhite", 4))
+    cv.p(58, 50, C("coolwhite", 2))
 
-    # Converging tiled subway side walls all the way from throat down to street curb (zero transparent gaps!)
-    for y in range(44, 71):
+    # Converging tiled subway side walls all the way from throat down to street curb
+    for y in range(48, 71):
         for lx in range(14, 24):
             mortar = ((lx + y) % 3 == 0) or (y % 4 == 0)
-            tone = 2 if y > 58 else 1
+            tone = 2 if y > 59 else 1
             cv.p(lx, y, C("tile", tone) if not mortar else C("tile", 0))
         for rx in range(56, 66):
             mortar = ((rx + y) % 3 == 0) or (y % 4 == 0)
-            tone = 2 if y > 58 else 1
+            tone = 2 if y > 59 else 1
             cv.p(rx, y, C("tile", tone) if not mortar else C("tile", 0))
 
-    # Glowing Green Korean `비상구` Emergency Exit Sign deep inside stairwell (x=35..44, y=45..49)
-    cv.rect(34, 44, 45, 50, C("teal", 1))  # eerie green wall glow halo
-    cv.box(35, 45, 44, 49, C("green", 1), C("green", 4))
-    cv.rect(36, 46, 43, 48, C("green", 5))
-    # Tiny white running-person exit pictogram inside green plaque
-    cv.p(39, 46, C("white", 6))
-    cv.hline(38, 41, 47, C("white", 6))
-    cv.p(38, 48, C("white", 6))
-    cv.p(41, 48, C("white", 6))
+    # Glowing Green Exit Pictogram Sign deep inside stairwell (`x=35..44, y=48..52`)
+    cv.rect(34, 48, 45, 53, C("teal", 1))
+    cv.box(35, 48, 44, 52, C("green", 1), C("green", 4))
+    cv.rect(36, 49, 43, 51, C("green", 5))
+    cv.p(39, 49, C("white", 6))
+    cv.hline(38, 41, 50, C("white", 6))
+    cv.p(38, 51, C("white", 6))
+    cv.p(41, 51, C("white", 6))
 
-    # Eerie Amber/Red Emergency Caged Bulkhead Lamp on left stairwell wall (x=18..21, y=47..50)
-    cv.rect(17, 46, 22, 51, C("orange", 0))
-    cv.rect(18, 47, 20, 49, C("orange", 4))
-    cv.p(19, 48, C("yellow", 5))
-    cv.p(21, 48, C("red", 3))
+    # Eerie Amber Emergency Caged Bulkhead Lamp on left stairwell wall (`x=18..21, y=49..52`)
+    cv.rect(17, 49, 22, 53, C("orange", 0))
+    cv.rect(18, 50, 20, 52, C("orange", 4))
+    cv.p(19, 51, C("yellow", 5))
+    cv.p(21, 51, C("red", 3))
 
-    # 8 Descending Concrete Steps (y=52..70, disappearing from street light into eerie underground glow)
+    # 7 Descending Concrete Steps (`y=54..70`)
     step_specs = [
-        # (y_tread, y_riser, x_inset, tread_col, riser_col, eerie_tint)
-        (52, 53, 8, C("ink", 2), C("ink", 0), C("teal", 1)),
         (54, 55, 7, C("pavement", 1), C("ink", 0), C("teal", 1)),
         (56, 57, 6, C("pavement", 2), C("pavement", 0), C("teal", 2)),
         (58, 59, 5, C("pavement", 2), C("pavement", 0), None),
@@ -1179,11 +1376,9 @@ def build_subway_shelter_entrance() -> Canvas:
         sx1 = 65 - ins
         cv.hline(sx0, sx1, y_tr, tr_c)
         if eerie is not None:
-            # Subtle eerie green emergency-sign reflection near center of deep steps
             cv.hline(35, 44, y_tr, eerie)
         for ry in range(y_tr + 1, y_ri + 1):
             cv.hline(sx0, sx1, ry, ri_c)
-        # Subtle anti-slip edge highlights & weathered scuff marks
         if y_tr >= 62:
             cv.p(sx0 + 3, y_tr, C("concrete", 5))
             cv.p(sx1 - 4, y_tr, C("concrete", 5))
@@ -1194,14 +1389,13 @@ def build_subway_shelter_entrance() -> Canvas:
     cv.hline(49, 51, 65, C("brick", 2))
 
     # Converging Left, Right & Central Stainless Steel Handrails
-    cv.line(15, 69, 22, 51, C("steel", 5))
-    cv.line(16, 69, 23, 51, C("steel", 2))
-    cv.line(64, 69, 57, 51, C("steel", 5))
-    cv.line(63, 69, 56, 51, C("steel", 2))
-    # Central divider handrail with stanchion posts
-    cv.vline(39, 50, 70, C("steel", 5))
-    cv.vline(40, 50, 70, C("steel", 2))
-    cv.hline(39, 40, 50, C("steel", 6))
+    cv.line(15, 69, 22, 53, C("steel", 5))
+    cv.line(16, 69, 23, 53, C("steel", 2))
+    cv.line(64, 69, 57, 53, C("steel", 5))
+    cv.line(63, 69, 56, 53, C("steel", 2))
+    cv.vline(39, 53, 70, C("steel", 5))
+    cv.vline(40, 53, 70, C("steel", 2))
+    cv.hline(39, 40, 53, C("steel", 6))
 
     # ------------------------------------------------------------------
     # E. Threshold Quarantine Sandbags, Yellow/Black Hazard Tape & Generator
@@ -1426,25 +1620,26 @@ def build_decon_medical_tent() -> Canvas:
     cv.p(20, 65, C("green", 4))
     cv.p(22, 65, C("yellow", 4))
 
-    # Right front panel (x=65..75): Crisp Medical Red Cross (`+`) Plaque (y=38..48) + Decon Hose Manifold
+    # Right front panel (x=65..75): Geneva-Compliant Emerald Medical Cross (`+`) Plaque (y=38..48) + Decon Hose Manifold
     cv.box(65, 38, 75, 48, C("steel", 1), C("white", 6))
     cv.hline(66, 74, 47, C("coolwhite", 3))
-    # Bold Red Cross (`+`) centered at (70, 43)
-    cv.rect(69, 40, 71, 46, C("red", 3))
-    cv.rect(67, 42, 73, 44, C("red", 3))
-    cv.hline(69, 71, 40, C("red", 4))
-    cv.hline(67, 68, 42, C("red", 4))
-    cv.hline(72, 73, 42, C("red", 4))
+    # Bold Emerald Medical Cross (`green[3..4]`) centered at (70, 43)
+    cv.rect(69, 40, 71, 46, C("green", 3))
+    cv.rect(67, 42, 73, 44, C("green", 3))
+    cv.hline(69, 71, 40, C("green", 4))
+    cv.hline(67, 68, 42, C("green", 4))
+    cv.hline(72, 73, 42, C("green", 4))
+    cv.p(69, 40, C("green", 5))
 
     # Stainless steel decon water/gas intake manifold port (x=66..74, y=53..64)
     cv.bevel_box(66, 53, 74, 64, C("steel", 0), C("steel", 5), C("steel", 1), C("steel", 3))
     cv.disc(70, 58, 2.1, C("teal", 2))
     cv.p(70, 58, C("teal", 5))
     cv.p(68, 62, C("yellow", 4))
-    cv.p(72, 62, C("red", 4))
+    cv.p(72, 62, C("green", 4))
 
     # ------------------------------------------------------------------
-    # D. Protruding Central Airlock Vestibule + Crisp `방역소` Sign (dx=2..3 -> x=29..62)
+    # D. Protruding Central Airlock Vestibule + Decon Shower/Droplet & Emerald Cross Pictogram (zero text!)
     # ------------------------------------------------------------------
     # Cast shadow on main tent behind protruding airlock collar
     cv.vline(63, 31, 71, C("coolwhite", 1))
@@ -1457,22 +1652,34 @@ def build_decon_medical_tent() -> Canvas:
     cv.hline(30, 61, 31, C("tile", 4))
     cv.hline(30, 61, 33, C("tile", 2))
 
-    # Crisp `방역소` Fascia Signboard (x=29..62, y=34..50 -> 34w x 17h, clean 1px pad around glyphs)
+    # Universal Decon Shower-Droplet & Bio-Shield Pictogram Fascia (`x=29..62, y=34..50`, zero Hangul/English text!)
     cv.box(29, 34, 62, 50, C("kuro", 0), C("navy", 1))
     cv.rect(30, 35, 61, 49, C("kuro", 1))
-    cv.hline(30, 61, 35, C("red", 3))  # crisp medical-quarantine red accent top bar
-    cv.hline(30, 61, 49, C("teal", 4))  # crisp clinical cyan bottom accent bar
-    # Render 3 crisp 9w x 12h Hangul syllables `방역소` (9*3 + 2*1 = 29px -> x=31..59, y=36..47)
-    draw_hangul(
-        cv,
-        "방역소",
-        31,
-        36,
-        fg=C("white", 6),
-        shadow=C("kuro", 0),
-        height=12,
-        spacing=1,
-    )
+    cv.hline(30, 61, 35, C("yellow", 4))  # hazmat amber top accent bar
+    cv.hline(30, 61, 49, C("teal", 4))    # clinical cyan bottom accent bar
+
+    # Left (`x=32..46, y=37..47`): Overhead Decon Shower Nozzle + Falling Aqua Spray Droplets!
+    cv.hline(35, 39, 37, C("steel", 4))         # overhead water pipe
+    cv.vline(39, 37, 38, C("steel", 5))         # down elbow
+    cv.hline(37, 41, 39, C("coolwhite", 5))     # flared showerhead disc
+    # Sparkling cyan/mint decontamination spray droplets fanning downward (y=41..47)
+    for dx_d, dy_d, col_d in (
+        (36, 41, C("glass", 6)), (39, 41, C("teal", 5)), (42, 41, C("glass", 6)),
+        (35, 43, C("teal", 4)),  (38, 43, C("glass", 5)), (40, 43, C("glass", 5)), (43, 43, C("teal", 4)),
+        (34, 45, C("glass", 6)), (37, 45, C("teal", 5)),  (41, 45, C("teal", 5)),  (44, 45, C("glass", 6)),
+        (36, 47, C("teal", 3)),  (39, 47, C("glass", 5)), (42, 47, C("teal", 3)),
+    ):
+        cv.p(dx_d, dy_d, col_d)
+
+    # Subtle vertical divider (`x=47, y=37..47`)
+    cv.vline(47, 37, 47, C("navy", 2))
+
+    # Right (`x=50..59, y=37..47`): Crisp Emerald Medical Shield + Large Water Droplet Badge
+    cv.bevel_box(50, 37, 59, 47, C("teal", 1), C("white", 6), C("coolwhite", 3), C("white", 5))
+    cv.rect(54, 39, 55, 45, C("green", 3))
+    cv.rect(52, 41, 57, 43, C("green", 3))
+    cv.hline(54, 55, 39, C("green", 4))
+    cv.hline(52, 57, 41, C("green", 4))
 
     # Zippered Airlock Entrance Frame & Translucent PVC Double Flaps (x=31..60, y=51..74)
     # Outer medical-blue inflatable door tube pillars (x=31..33 and x=58..60)
@@ -1973,6 +2180,66 @@ def build_sealed_ancestral_shrine() -> Canvas:
 
 
 # ==============================================================================
+# 5–6. Modular Korean `sign_overlay` Plates (`oz-sign-ko-checkpoint.png` & `oz-sign-ko-subway-shelter.png`)
+# ==============================================================================
+def build_sign_ko_checkpoint() -> Canvas:
+    """64x16 (`4x1` tiles) Korean quarantine checkpoint gantry overlay (`방역검문소`)."""
+    cv = Canvas(64, 16)
+    cv.box(0, 0, 63, 15, C("kuro", 0), C("kuro", 1))
+    cv.hline(1, 62, 1, C("steel", 4))
+    cv.hline(1, 62, 14, C("steel", 2))
+    # Left (`x=1..5`) & Right (`x=58..62`) 45-degree yellow/black hazard chevron end-bars
+    draw_hazard_stripes(cv, 1, 1, 5, 14, period=6, yellow_idx=4, dark_ramp="kuro", dark_idx=0)
+    draw_hazard_stripes(cv, 58, 1, 62, 14, period=6, yellow_idx=4, dark_ramp="kuro", dark_idx=0)
+    cv.vline(6, 1, 14, C("steel", 0))
+    cv.vline(57, 1, 14, C("steel", 0))
+
+    # Crisp 9x10 Hangul `방역검문소` (`5*9 + 4*1 = 49px` -> `x=7..55, y=3..12`)
+    draw_hangul(
+        cv,
+        "방역검문소",
+        7,
+        3,
+        fg=C("yellow", 5),
+        shadow=C("kuro", 0),
+        height=10,
+        spacing=1,
+    )
+    return cv
+
+
+def build_sign_ko_subway_shelter() -> Canvas:
+    """64x16 (`4x1` tiles) Korean underground metro shelter fascia overlay (`지하대피소`, x=0..58 opaque)."""
+    cv = Canvas(64, 16)
+    # Matches `oz-bld-subway-shelter-entrance.png` `signSlot` dx=1, dy=2 (`x=16..74` canopy, `x=75..79` air)
+    cv.hline(0, 58, 0, C("steel", 5))
+    cv.box(0, 1, 58, 14, C("navy", 0), C("navy", 1))
+    cv.vline(0, 1, 13, C("navy", 2))
+    cv.hline(1, 57, 2, C("navy", 2))
+    cv.hline(1, 57, 13, C("green", 3))
+    cv.hline(0, 58, 15, C("kuro", 0))
+
+    # Crisp 9x10 Hangul `지하대피소` (`5*9 + 4*1 = 49px` -> `x=3..51, y=2..11`)
+    draw_hangul(
+        cv,
+        "지하대피소",
+        3,
+        2,
+        fg=C("white", 6),
+        shadow=C("navy", 0),
+        height=10,
+        spacing=1,
+    )
+
+    # Right White Downward Stairwell Arrow (`x=53..57, y=4..11`)
+    cv.vline(55, 4, 10, C("white", 6))
+    cv.hline(53, 57, 8, C("white", 6))
+    cv.hline(54, 56, 9, C("white", 6))
+    cv.p(55, 10, C("white", 6))
+    return cv
+
+
+# ==============================================================================
 # Batch Entry Point & Strict Palette/Alpha Verification
 # ==============================================================================
 BUILDERS = [
@@ -1980,6 +2247,8 @@ BUILDERS = [
     ("oz-bld-subway-shelter-entrance.png", build_subway_shelter_entrance),
     ("oz-bld-decon-medical-tent.png", build_decon_medical_tent),
     ("oz-bld-sealed-ancestral-祠.png", build_sealed_ancestral_shrine),
+    ("oz-sign-ko-checkpoint.png", build_sign_ko_checkpoint),
+    ("oz-sign-ko-subway-shelter.png", build_sign_ko_subway_shelter),
 ]
 
 

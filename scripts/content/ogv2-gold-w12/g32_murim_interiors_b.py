@@ -905,39 +905,29 @@ def build_hidden_weapon_cabinet(pal: PaletteBank) -> PixelCanvas:
 # ===========================================================================
 
 
-# Hand-crafted 18x20 px calligraphic brushstroke bitmap for Traditional/Classical Hanja '武'
-# '#' = dense wet sumi ink core (kuro[0])
-# '+' = rich mid-ink brush edge / taper (kuro[1])
-# '*' = subtle dry-brush calligraphy tip (kuro[2])
-# Verified stroke-by-stroke:
-#   1. Upper-left short horizontal '一' (r=3, c=2..7)
-#   2. Sweeping main horizontal '一' (r=6, c=1..16) with clear 2px silk gap above & below
-#   3. Lower-left '止' radical (center stem c=5..6, right branch c=7..9 at r=11,
-#      left stem c=2..3, upward-sweeping '提' base r=17->15 across c=1..9)
-#   4. Right '弋' curved halberd spine (top head c=9..11 at r=0 -> curved belly c=15..16 at r=18..19
-#      -> sharp upward spear-hook at c=17, r=14..18)
-#   5. Upper-right brush teardrop dot '丶' (c=14..16, r=2..3)
-HANJA_WU_18X20: Tuple[str, ...] = (
-    ".........###+.....",  # r00: bold brush head of 弋 vertical spine
-    "..........##......",  # r01: 弋 spine
-    "..........##..##..",  # r02: 弋 spine + upper-right dot 丶
-    "..+#####+.##...#+.",  # r03: upper-left short 一 + 弋 spine + dot tail
-    "..........##......",  # r04: clean ivory silk breathing gap
-    "..........##..+#..",  # r05: 弋 spine + right brush press shoulder
-    ".###############+.",  # r06: bold full-width main horizontal 一
-    ".##+......##......",  # r07: left entry press + 弋 spine
-    ".....##...##......",  # r08: 止 center stem starts + 弋 spine
-    ".....##....##.....",  # r09: 止 center stem + 弋 curve
-    "..#+.##....##.....",  # r10: 止 left stem starts + center stem + 弋 curve
-    "..#..####+.##.....",  # r11: 止 left + center + horizontal tick + 1px gap + 弋
-    "..#..##.....##....",  # r12: 止 verticals + 弋 curve
-    "..#..##.....##....",  # r13: 止 verticals + 弋 curve
-    "..#..##......##..*",  # r14: 止 verticals + 弋 curve + spear-hook tip
-    "..#..###++...##..#",  # r15: 止 rising 提 right end + 弋 curve + hook
-    ".######+......##.#",  # r16: 止 rising 提 mid + 弋 curve + hook
-    ".###+.........####",  # r17: 止 rising 提 left press + 弋 belly & hook
-    "...............###",  # r18: 弋 bottom-right curve
-    "................##",  # r19: 弋 bottom-right spear-hook base
+# Hand-crafted 20x20 px Sumi-e Ink-Wash Painting (`수묵 쌍룡보검도` — Twin Soaring Dragons & Crossed Swords)
+# Zero Hanja/Hangul characters — 100% language-universal martial-hall scroll masterpiece!
+SCROLL_TWIN_DRAGONS_20X20: Tuple[str, ...] = (
+    "........rYYr........",  # r00: glowing crimson-gold flaming dragon pearl (`여의주`)
+    "...++..rYYYYr..++...",  # r01: pearl aura + twin dragon horn tips
+    "..+##+.+rRRr+.+##+..",  # r02: left & right horned ink-dragon heads facing pearl!
+    ".+####+..++..+####+.",  # r03: dragon snouts & glaring brows
+    ".##*+##......##+*##.",  # r04: open jaws & whiskers
+    "..+###+.*..*.+###+..",  # r05: arched dragon necks + ink-mist wisps
+    ".+###*..*..*..*###+.",  # r06: S-curving scaled sumi-ink bodies + crossed sword tips!
+    "+###+...S..S...+###+",  # r07: outer dragon coils + gleaming twin jian blades
+    "###*....*SS*....*###",  # r08: dragon claws + twin blades converging
+    "+##+.*...SS...*.+##+",  # r09: mist clouds + crossed immortal jian blades (`쌍검`)!
+    ".+###+..*SS*..+###+.",  # r10: inward coiling dragon bellies + blade intersection
+    "..*###+.S..S.+###*..",  # r11: lower dragon coils + diverging blades
+    "...*##+yY..Yy+##*...",  # r12: golden sword crossguards (`검격`)!
+    "..*+##*r....r*##+*..",  # r13: crimson-wrapped sword hilts + sweeping dragon tails
+    "..+##+........+##+..",  # r14: lower ink-wash dragon tail coils
+    "...+##+*....*+##+...",  # r15: tail fins rising through mountain mist
+    "....*###+..+###*....",  # r16: intertwined tail tips
+    "...**++*....*++**...",  # r17: dry-brush sumi cloud bank (`운해`)
+    ".....**......**.....",  # r18: trailing ink-wash mist
+    "....................",  # r19: clean silk bottom margin
 )
 
 
@@ -1151,17 +1141,22 @@ def build_calligraphy_wall(pal: PaletteBank) -> PixelCanvas:
                 col = pal.c("cream", 5)
             cv.px(x, y, col)
 
-    # --- 4. Stamp Exact 18x20 Brushed Hanja '武' at (x=24..41, y=6..25) ---
-    if len(HANJA_WU_18X20) != 20 or any(len(r) != 18 for r in HANJA_WU_18X20):
-        raise AssertionError("HANJA_WU_18X20 must be strictly 18x20")
+    # --- 4. Stamp 20x20 Twin Ink-Wash Soaring Dragons & Crossed Swords Painting at (x=22..41, y=6..25) ---
+    if len(SCROLL_TWIN_DRAGONS_20X20) != 20 or any(len(r) != 20 for r in SCROLL_TWIN_DRAGONS_20X20):
+        raise AssertionError("SCROLL_TWIN_DRAGONS_20X20 must be strictly 20x20")
     cv.stamp_rows(
-        24,
+        22,
         6,
-        HANJA_WU_18X20,
+        SCROLL_TWIN_DRAGONS_20X20,
         {
             "#": pal.c("kuro", 0),
-            "+": pal.c("kuro", 1),
-            "*": pal.c("kuro", 2),
+            "+": pal.c("kuro", 2),
+            "*": pal.c("kawara", 4),
+            "S": pal.c("steel", 3),
+            "Y": pal.c("orange", 5),
+            "y": pal.c("orange", 4),
+            "R": pal.c("red", 4),
+            "r": pal.c("red", 3),
         },
     )
 

@@ -49,6 +49,8 @@ OG_KIND_MAP = {
     "tall_furniture": "tall_furniture",
     "low_furniture": "low_furniture",
     "wall_mounted": "wall_mounted",
+    "sign_overlay": "wall_mounted",
+    "furniture": "tall_furniture",
     "organic": "organic",
     "container": "container",
 }

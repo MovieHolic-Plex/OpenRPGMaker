@@ -95,42 +95,42 @@
       "height": 32
     },
     {
-      "pixelSha256": "818110d43d689a6abfb83ee6a12552a8a30ddd9bd14ae403942ceb9158a1397f",
+      "pixelSha256": "925e436992dd229e424735087e528c0769024a92a5b4bcb7662cd0e31c42414c",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-escort-bureau",
       "width": 128,
       "height": 112
     },
     {
-      "pixelSha256": "1dec25d4d7eede90dedf40e81fb2fbf2e37c7fb0130004f38572d7e6b7a194e6",
+      "pixelSha256": "6c04297400b4280e3a117261557fcbee915297f95fdd3f6c928f96fa39ff603c",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-grand-inn-2f",
       "width": 128,
       "height": 128
     },
     {
-      "pixelSha256": "c62f29426458491ba594b85bd35760ebc1adcb8d261d9654891d947f539d7868",
+      "pixelSha256": "8756347727644e22ec9d7821dc987bdbae4fa80dc9477dea8155f6a183738072",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-courtesan-pavilion",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "021220eeb5e3527843a30e331ac7295d237cd5915e22cfc626fb114e4e6e4a0c",
+      "pixelSha256": "459660fec6f0ed68afd22018d9dcda405266878312e1c5fd6060f70c936fc2e2",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-black-market-den",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "84015cafd5ed3df25ea86c7408370945c589d594be12888c5dd4e2697e24c9c8",
+      "pixelSha256": "4ad0e61b7e1aa91dda6a21f49fd84e2e8637795828a7c365c1217d4f4c1038bc",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-herb-drying-pavilion",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "59bc747be491e86784bc6067d2fdcc3dbd333fd407204e33a45721f90f232037",
+      "pixelSha256": "73a1649568e7a68dc6711882be3f9c125dffde9d2a4e74e82bd3c5646bac1888",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-river-ferry-dock",
       "width": 96,
@@ -144,14 +144,14 @@
       "height": 64
     },
     {
-      "pixelSha256": "25275883fb514ab5e748f21a2ce162eb40a7b1e5142a4595de04518c35cfdf87",
+      "pixelSha256": "048b1d3729f6ae94809e9819d4efcd6f67f2dacf094218d3924513327a23cffd",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-tea-stall-canopy",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "76456cd56603fb734875cf20c9d1bb7575f60ba8786099f363ac72642dfbe3b6",
+      "pixelSha256": "5ba49aba6797a90e1c4dd6e075c0bcbbca3f4e7e95fb19e17ab3bf59de4a9ce0",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-diviner-stall",
       "width": 48,
@@ -165,7 +165,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "d46b889910d1983e359d445d16803f833a78128e2595c893b62dd61799aee5db",
+      "pixelSha256": "06d2de9ae694be01edaa2a63f61b64fb4931da4265e94405cf00d04300e775d3",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-wine-jar-pyramid",
       "width": 48,
@@ -179,7 +179,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "2d0cdb725862d0504b3f7c2b7748ffff2f51c2fafd0dfea35b8b38a3de559e75",
+      "pixelSha256": "bb5c4b345ff93545fd9c623eee31e3f005ff85f706483b2d1c37bf0e0eb59b5e",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-sutra-pagoda",
       "width": 96,
@@ -207,7 +207,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "1e4542021759d4822924eb0f91e930d1179d310c9383cb675f08773408743393",
+      "pixelSha256": "90dd42023ba4b28f849e9ae2523979ea8b56fcdf23c3640f4fa685354c919aab",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-sword-graveyard",
       "width": 80,
@@ -291,7 +291,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "4bda8ed765a4796a89afc573a72929a0095b28da89550b3ee8f4fde5aad68ea4",
+      "pixelSha256": "51868d705051e870c5c11650200f62dde249fc92a1cf6cc45117a81d148ac9c2",
       "kind": "wall_mounted",
       "label": "murim_wuxia/mu-w12-in-calligraphy-wall",
       "width": 64,
@@ -345,6 +345,48 @@
       "label": "murim_wuxia/mu-w12-in-incense-brazier-tall",
       "width": 32,
       "height": 48
+    },
+    {
+      "pixelSha256": "b33f198386ccc6ca903331903cb3a14a18baf98d9fd7eb20b144be068e10d826",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-sign-ko-escort-hq",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b015590b2de5fd5f4d867692f3144f6c8fb32378b1a0f67329b0d09d4ed04bbd",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-sign-ko-grand-inn",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "44b09e2c4cc6140d095c9ca66445991d654848b31e2ebf5e5a627c5655b8c662",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-sign-ko-courtesan-pavilion",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8d5ff36e2d84f392760cc45309812738f6b13d95a0efb4d781af9c7189432cc2",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-sign-ko-black-market",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ed5d73755f3b1044fa5ab5ad307b9d24170516c5f11492261efc6e31cafe7a5c",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-sign-ko-medicine-hall",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9fb2c480400c1a9b30714bd36b46c51d23229b473d3bd8b4be188aa744396d9e",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-sign-ko-shanmen",
+      "width": 48,
+      "height": 16
     },
     {
       "pixelSha256": "1bdd5a3c905fcb5a4406ff1beb1cc79e1b661e2f1c8ee63fc60be301f726e1ae",
@@ -641,7 +683,7 @@
       "height": 112
     },
     {
-      "pixelSha256": "348b4dda83d8d23bc0ff208ac264eed9c21fb5267607f5bf48ee839f9f422d69",
+      "pixelSha256": "122d1245611c5db6f326194d526d8162ea6aeaee80fe66b48f7089a90a64b691",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-scrap-saloon-bar",
       "width": 112,
@@ -732,7 +774,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "57f4f5b536ffd3c43b1ca7a89ef6010ac7601b5870012543b013e39ab2883c3a",
+      "pixelSha256": "7eafc60f876e4aec63ffe6a52056de9915d12ae02b72a1f58cc5a759458160af",
       "kind": "front_prop",
       "label": "wasteland_ruins/wl-w12-salvage-market-stall",
       "width": 64,
@@ -816,7 +858,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "29123f7425c96528b13e07b05264e9518a3630fae7e84f4ba1d5af1a84897840",
+      "pixelSha256": "731c6ab87b759de4c67acd50cc70e4c431072f1d34767909668c0c4969069506",
       "kind": "tall_furniture",
       "label": "wasteland_ruins/wl-w12-in-ration-shelf",
       "width": 48,
@@ -830,7 +872,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "1b3f01d252243ff224f9e75ebdb708348963d0f015e213428fc8049e52e648fe",
+      "pixelSha256": "bd888f9be737b4bd7dbfd703612fdfc8b90f8c6f6916cbe738ca749649bae74c",
       "kind": "low_furniture",
       "label": "wasteland_ruins/wl-w12-in-medbay-cot",
       "width": 48,
@@ -849,6 +891,13 @@
       "label": "wasteland_ruins/wl-w12-in-vault-overseer-desk",
       "width": 64,
       "height": 32
+    },
+    {
+      "pixelSha256": "e8f9dfa5036e1620e07b03948d7ddce1bca864fb9f2d8ab5c71c806d29232f69",
+      "kind": "wall_mounted",
+      "label": "wasteland_ruins/wl-sign-en-saloon-bar",
+      "width": 48,
+      "height": 16
     },
     {
       "pixelSha256": "23d9b441b5387a928a1a8598f1eb9d934af4635efb0bfbc60622e86665690423",
@@ -928,7 +977,7 @@
       "height": 96
     },
     {
-      "pixelSha256": "93dc6a0755754dd49da69266a3a7af23ecc0f6a221e0a95415456915b4169aaa",
+      "pixelSha256": "f5ff68f3b23ca90f1c7b012b567d1eadd4d7b91e5dc5ac420399cfe58130c56d",
       "kind": "structure",
       "label": "farm_valley/fm-bld-farmers-market-hall",
       "width": 112,
@@ -1215,6 +1264,13 @@
       "height": 32
     },
     {
+      "pixelSha256": "4080bd059b413b3a94e76572efa75f1f932a33becfee30b6b6ef411d90ae1c7a",
+      "kind": "wall_mounted",
+      "label": "farm_valley/fm-sign-ko-farmers-market",
+      "width": 80,
+      "height": 16
+    },
+    {
       "pixelSha256": "8e7f5301da64db0061f093ecebe32b9629af0433cd12f081ec93cf4349da7d50",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-shipping-bin",
@@ -1327,7 +1383,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "b14c73c55b77c9764e13e24dacb4b60b8882290bd3a68872329e7806bd28df8c",
+      "pixelSha256": "d9c83ca0abec616a039f3b338999c6bac5a82df6cd18d195241f319c08294a50",
       "kind": "structure",
       "label": "hunter_gate/hg-prop-control-barricade",
       "width": 64,
@@ -1341,42 +1397,42 @@
       "height": 48
     },
     {
-      "pixelSha256": "065bd04035c80aaaae39d67b4089299d7dfcd4595959e2c47f836aa595545018",
+      "pixelSha256": "d527245c40bac7470c962d66a8a38d5af5462f8d2c154e11e91bdd702fefe22c",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-hunter-assoc-hq",
       "width": 144,
       "height": 144
     },
     {
-      "pixelSha256": "ac4e55444b599eeb1106db7ace2cd89d90943d6ae7e4eeda215c13fdd7bb7565",
+      "pixelSha256": "794e60e252b2f8d3530baa623e74c0d2732e175fa283ad349b4504e0f97a8c5f",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-top-guild-tower",
       "width": 128,
       "height": 144
     },
     {
-      "pixelSha256": "c87412e0330d2d552ecae70bc686c61325b2929dc00df4667629cdc4fdc9edb4",
+      "pixelSha256": "683e2d408fa37abbbb11cf00052a8d0fb188260833f07b705af0dd4dfd22686a",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-mana-crystal-exchange",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "8c31c108e6570cc3cdd3a0a0d544a2bbdcb6689ed84a8350d4d7b9130d58e954",
+      "pixelSha256": "35ed8ebbbb9ee7b4fe28d00ee9f6bb0a219e6187643b30c13da924198537c9d1",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-artifact-armory-shop",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "7e442b2acd87e1826c2ee13bfbd1d11adbc2d011bb7673f4c0c250b13d76ab74",
+      "pixelSha256": "b23d6fa167144c942a02e403edd805cc88023f301b9793dce3efa61ff8ba0253",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-awakening-clinic",
       "width": 96,
       "height": 112
     },
     {
-      "pixelSha256": "d90b0e1c6a2a311b2b18c39e29b9c85d978af44fb2dc2ce5fbae8cdcf7427000",
+      "pixelSha256": "d5a026a8abab44516ca943e9c37f75c460c021b59f8a320b5ce60c631702a239",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-raid-outpost-bunker",
       "width": 96,
@@ -1404,7 +1460,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "31f2827e6a5da7bd558c0d42e3f2677b41d74484ce7fc508e3e9921a8a9a175d",
+      "pixelSha256": "a0ae611f787afd6448adeeb8a76316a9e98461df9c8b27ea03e47ca0777313f5",
       "kind": "container",
       "label": "hunter_gate/hg-prop-supply-crate-pallet",
       "width": 48,
@@ -1537,7 +1593,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "7c5bedfce68f58b284633c07335b553cf8e3dd00f2d6c41f6bacd35ba4fc2d38",
+      "pixelSha256": "08e4b43d6d44e034b08074ab54ac558a161d4c4ed47e09e0f41c866be2ed0f19",
       "kind": "tall_furniture",
       "label": "hunter_gate/hg-in-healing-pod",
       "width": 48,
@@ -1577,6 +1633,48 @@
       "label": "hunter_gate/hg-in-lounge-sofa-set",
       "width": 64,
       "height": 32
+    },
+    {
+      "pixelSha256": "01bfab58106400409ab3d8d5c78b892dbb464ee669b0aa42e45ab8e87065cbe2",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/hg-sign-ko-assoc-hq",
+      "width": 80,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e37bdbe9d3ef6d70a80a3edccf5beb161b6637457413b731c8c33dd93e80f3d9",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/hg-sign-ko-guild-tower",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "pixelSha256": "103546856a0fa61048201d696eb66bef96cbd62f43bd69e6b456163211c7787b",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/hg-sign-ko-mana-exchange",
+      "width": 80,
+      "height": 16
+    },
+    {
+      "pixelSha256": "110eca93bbf179eb1f0246273ffc39ff0308cee43eb6f9aabb2ebb44fa954acd",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/hg-sign-ko-artifact-shop",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a18f6a34ec4fc9cf86b40a51244e8d1b2223928bdac61db5d6ac700a8b4cdbd5",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/hg-sign-ko-awakening-clinic",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "pixelSha256": "97f3adeadeede3b870437f9870febde9ce414973c00a9617447a3eca346be6b7",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/hg-sign-ko-raid-outpost",
+      "width": 64,
+      "height": 16
     },
     {
       "pixelSha256": "943a4f117d4fd64a8d1c3a3de9eba216f241be767eca1d810eb8e6a47d1ffaff",
@@ -1621,21 +1719,21 @@
       "height": 64
     },
     {
-      "pixelSha256": "2aedf52925d8ff347788c247a68e22403ba94b251c8ae31b1ea71acef1ca561f",
+      "pixelSha256": "5c0c4072f9416637b580c663426331b30bf12b9cc24455bb1a0c6672c4e3926b",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-abandoned-hospital",
       "width": 144,
       "height": 144
     },
     {
-      "pixelSha256": "81b0511294133e115813319962f4c55de36c556e397783607ebcd78b33b6dd0b",
+      "pixelSha256": "8973dae0deefa85eaab6bd779c8af34fdffc8b607766bdfe12c044d2c22776a8",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-shaman-shrine",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "502feaafbb83f89481e8546f717b9996e1835dd505c545d27a150c6a717af601",
+      "pixelSha256": "973531dbbd600c879f206849512cd45111c75eb254fbb6a614e94b3c984bd19e",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-looted-mart",
       "width": 112,
@@ -1649,21 +1747,21 @@
       "height": 112
     },
     {
-      "pixelSha256": "3bf73a294caf4826411afe03ac97e4c2f66be8b150bb81da05bf2aed91027d53",
+      "pixelSha256": "4f591495e7163b4d3a5bb892a507f1e3f531395e806b05b2750c66bcbe24304b",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-military-checkpoint",
       "width": 112,
       "height": 80
     },
     {
-      "pixelSha256": "0d50ebc499d3ce115684d03e9f7c9be7ad148f61b39f2991cdb374877f8daa7e",
+      "pixelSha256": "703913649eafa660986433f563e81e29f0ae2f04b67ee760d996c3b35bb9a20f",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-subway-shelter-entrance",
       "width": 80,
       "height": 80
     },
     {
-      "pixelSha256": "a3eb9bd84a70ed1f60482bdacec6349db656334bc54fcb982e7d3369480ed5f5",
+      "pixelSha256": "e5391b2425362b280a60b7123c73fb795e383311fc63d98b990779f316666e1c",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-decon-medical-tent",
       "width": 96,
@@ -1684,7 +1782,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "878726abc46d98ccd5e4beaa55aa65bc8a813619d99a5b2703a4e539d6a5330f",
+      "pixelSha256": "b17e9d8f9501b2137b60a1b4ce37fab7b8e263af600a6caf012b031f1dab12b1",
       "kind": "structure",
       "label": "occult_zombie/oz-veh-quarantine-ambulance",
       "width": 80,
@@ -1726,7 +1824,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "10b5051061ef8b1cb94e2dda25f8c27807e0ccef38dac3c05743621a442e4720",
+      "pixelSha256": "87a016cf5b04b3fa0b93d9a8e37d5e32295764d9dc7a37b34a1cfd1fc0826f80",
       "kind": "structure",
       "label": "occult_zombie/oz-str-chainlink-fence-h",
       "width": 64,
@@ -1754,7 +1852,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "9e0fd09361d2d13f14dfbb99e75a48cf24cbc5db7f48574c6497b1f14114add1",
+      "pixelSha256": "c7bbfdf818d7115ab597089c0a8f762ec60b8b0839eaf86d77f3ba20fc3f9c9c",
       "kind": "front_prop",
       "label": "occult_zombie/oz-prop-emergency-water-station",
       "width": 48,
@@ -1803,7 +1901,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "7b177b9b5ae4b35c760a749207a366afaf886a15294059e8cb4031822614853b",
+      "pixelSha256": "622b61fac14e0a9e2aa2f0eab5836b4bdc7db81dcb2b9031d880ee1b814edd07",
       "kind": "tall_furniture",
       "label": "occult_zombie/oz-in-broken-med-cabinet",
       "width": 48,
@@ -1843,6 +1941,41 @@
       "label": "occult_zombie/oz-in-supply-water-stack",
       "width": 48,
       "height": 32
+    },
+    {
+      "pixelSha256": "e084b31ae4caef4d49772a362e8163dd6d3db296ca81145a0483d97372332d92",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/oz-sign-ko-hospital",
+      "width": 80,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c6a89632aea518e5848402ac2ab92b65091d26a33a441ba866d7afc079951d03",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/oz-sign-ko-shaman-shrine",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e65f9e246900fecabdcdc9d42963e2c70acf478d5314254302281ed656e43fee",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/oz-sign-ko-looted-mart",
+      "width": 80,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7a76d323746d0f1605acd4b43b309279bcf597a6c61dbce44ce105c8448b9acf",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/oz-sign-ko-checkpoint",
+      "width": 64,
+      "height": 16
+    },
+    {
+      "pixelSha256": "228ba0aa3fe72d97644ccc0ef180a2408225c2473df97f1d2416737d7db1f5c7",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/oz-sign-ko-subway-shelter",
+      "width": 64,
+      "height": 16
     },
     {
       "pixelSha256": "e97528c2e79440f7489ee981f60f5f5ad56de36c45a7f7386de0f4cdfe17d3a1",

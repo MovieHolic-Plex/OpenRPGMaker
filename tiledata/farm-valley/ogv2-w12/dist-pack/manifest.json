@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "농장·목장 힐링 라이프 정식 번들 팩",
-  "summary": "Carbon Medium Gold-Standard 3/4 farm-valley Wave 1+2 pack (52 sprites, farm-valley.json)",
+  "summary": "Carbon Medium Gold-Standard 3/4 farm-valley Wave 1+2 pack (53 sprites, farm-valley.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_farm-valley-ogv2-w12",
         "name": "farm-valley-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "e9233aaaae5686a3107eb6c1c2523ebd42bdcf0ff50a2f16e85d767be345cb3b",
+        "blob": "31833473c5bab2306ef33ad2f7f02c151817554a8508fb924424eba224fe6403",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 736,
+          "height": 752,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 732
+          "frameCount": 737
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 732,
+        "count": 737,
         "passability": [
           {
             "up": true,
@@ -4438,6 +4438,36 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -5172,9 +5202,19 @@
           "upper",
           "upper",
           "lower",
-          "lower"
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -17739,6 +17779,76 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "농산물 직판장 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit fm-sign-ko-farmers-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "직판장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "농산물 직판장 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit fm-sign-ko-farmers-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "직판장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "농산물 직판장 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit fm-sign-ko-farmers-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "직판장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "농산물 직판장 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit fm-sign-ko-farmers-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "직판장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "농산물 직판장 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit fm-sign-ko-farmers-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "직판장"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -19279,7 +19389,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "줄무늬 차양과 청과물 진열대가 펼쳐진 농산물 직판장 상점",
+              "description": "사과·저울·밀단 수확 픽토그램 간판과 줄무늬 차양·청과물 진열대가 펼쳐진 농산물 직판장 상점",
               "placementRules": "",
               "tags": [
                 "farm-valley",
@@ -22077,24 +22187,72 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "fm-sign-ko-farmers-market",
+            "kind": "section",
+            "name": "농산물 직판장 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  732,
+                  733,
+                  734,
+                  735,
+                  736
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "농산물 직판장 픽토그램 본체의 sign 슬롯에 덧씌우는 한국어('직판장') 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "한국어",
+                "직판장",
+                "농산물 직판장 한글 간판 (오버레이)",
+                "fm-sign-ko-farmers-market"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "6f2f2361cd1200b9f48468ddd6ae5122b1dc0c898e9b34c4685e68e2502fe693"
+    "cdfb77c329ebd3c4d689afe6e01b4925500e2ae76e13a9b4d4e4ea48d7b5cf4a"
   ],
   "blobs": [
     {
-      "sha256": "e9233aaaae5686a3107eb6c1c2523ebd42bdcf0ff50a2f16e85d767be345cb3b",
+      "sha256": "31833473c5bab2306ef33ad2f7f02c151817554a8508fb924424eba224fe6403",
       "mime": "image/png",
-      "bytes": 130236
+      "bytes": 131190
     },
     {
-      "sha256": "6f2f2361cd1200b9f48468ddd6ae5122b1dc0c898e9b34c4685e68e2502fe693",
+      "sha256": "cdfb77c329ebd3c4d689afe6e01b4925500e2ae76e13a9b4d4e4ea48d7b5cf4a",
       "mime": "image/png",
-      "bytes": 152226
+      "bytes": 153434
     }
   ]
 }

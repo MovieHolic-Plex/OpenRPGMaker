@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "헌터·현대 던전 게이트 정식 번들 팩",
-  "summary": "Carbon Medium Gold-Standard 3/4 hunter-gate Wave 1+2 pack (46 sprites, hunter-gate.json)",
+  "summary": "Carbon Medium Gold-Standard 3/4 hunter-gate Wave 1+2 pack (52 sprites, hunter-gate.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_hunter-gate-ogv2-w12",
         "name": "hunter-gate-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "9d7d508df772fc1eee920c35f73e4e95870b32e70b30a5d7a10103587d79b2ce",
+        "blob": "8cf7b4ae7c0c430005f81c46739baf1de6f2ea2c57bd7b48bc8d423d914e3b4b",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 816,
+          "height": 848,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 816
+          "frameCount": 842
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 816,
+        "count": 842,
         "passability": [
           {
             "up": true,
@@ -4942,6 +4942,162 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -5760,9 +5916,61 @@
           "lower",
           "lower",
           "lower",
-          "lower"
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -20346,6 +20554,422 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -21328,7 +21952,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "노란 통제선('출입통제')과 적·청 경광등이 달린 헌터 협회 방호 바리케이드.",
+              "description": "범용 경고 삼각형('!')과 양방향 해저드 셰브론('<< ! >>') 및 황색 스트로브 경광등이 달린 헌터 협회 방호 바리케이드.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -21642,7 +22266,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "옥상 헬리패드와 푸른 통유리 커튼월, 황금 엠블럼 및 선명한 헌터협회 한글 간판과 회전문 로비를 갖춘 대한헌터협회 본부 청사.",
+              "description": "옥상 착륙 패드와 푸른 통유리 커튼월, 날개 달린 헌터 성배·교차 대검 문장 픽토그램 파시아 간판과 로비를 갖춘 헌터협회 본부 청사.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -21875,7 +22499,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 선명한 성진길드 한글 파시아 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥.",
+              "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 왕관 황금 와이번·검장 메달리온 픽토그램 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22050,7 +22674,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "고전 화강석 기둥과 현대 보안 유리, 천창 돔, 선명한 마석거래소 한글 간판과 푸른 마정석 쇼윈도를 갖춘 거래소.",
+              "description": "고전 화강석 기둥과 천창 돔, 시안 마정석 군집·황금 천칭 픽토그램 파시아 간판과 마정석 쇼윈도를 갖춘 감정·환전 거래소.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22193,7 +22817,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "선명한 각성장비 한글 간판과 1층 발광 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 무구 상점.",
+              "description": "발광 룬 대검·카이트 실드 문장 픽토그램 간판과 1층 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 아티팩트 상점.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22354,7 +22978,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "녹색·청록 마력 십자 마크와 선명한 치유센터 한글 간판, 회복 캡슐 포드와 응급 슬라이딩 입구를 갖춘 치료 센터.",
+              "description": "에메랄드·청록 의료 십자와 심전도(ECG) 파형 픽토그램 간판(적십자 무사용), 마력 회복 캡슐 포드와 슬라이딩 입구를 갖춘 치유 센터.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22479,7 +23103,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "옥상 위성 안테나와 센서 마스트, 장갑 격벽 철문, 홀로그램 작전 테이블이 놓인 천막을 갖춘 게이트 현장 지휘 전초기지.",
+              "description": "옥상 위성 안테나와 센서 마스트, 전술 레이더 조준선·교차 소총 방패 픽토그램 간판과 방폭 격벽 철문을 갖춘 현장 지휘 전초기지.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -24637,24 +25261,316 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "hg-sign-ko-assoc-hq",
+            "kind": "section",
+            "name": "헌터협회 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  816,
+                  817,
+                  818,
+                  819,
+                  820
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대한헌터협회 본부 청사 픽토그램 본체의 sign 슬롯(dx=2, dy=6, 5x1)에 덧씌우는 한국어('헌터협회' + 황금 날개 성배 문장) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "헌터협회",
+                "본부",
+                "헌터협회 한글 간판 (오버레이)",
+                "hg-sign-ko-assoc-hq"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-guild-tower",
+            "kind": "section",
+            "name": "발할라길드 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  821,
+                  822,
+                  823,
+                  824
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대형 S급 길드 사옥 픽토그램 본체의 sign 슬롯(dx=2, dy=6, 4x1)에 덧씌우는 한국어('발할라길드') 흑요 스틸·청색 네온 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "길드",
+                "발할라길드",
+                "발할라길드 한글 간판 (오버레이)",
+                "hg-sign-ko-guild-tower"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-mana-exchange",
+            "kind": "section",
+            "name": "마정석거래소 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  825,
+                  826,
+                  827,
+                  828,
+                  829
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "마정석 감정·환전 거래소 픽토그램 본체의 sign 슬롯(dx=1, dy=4, 5x1)에 덧씌우는 한국어('마정석거래소') 황금 테두리 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "거래소",
+                "마정석거래소",
+                "마정석거래소 한글 간판 (오버레이)",
+                "hg-sign-ko-mana-exchange"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-artifact-shop",
+            "kind": "section",
+            "name": "아티팩트상점 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  830,
+                  831,
+                  832,
+                  833
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "각성자 전용 무구·포션 상점 픽토그램 본체의 sign 슬롯(dx=1, dy=3, 4x1)에 덧씌우는 한국어('아티팩트상점') 파시아 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "상점",
+                "아티팩트상점",
+                "아티팩트상점 한글 간판 (오버레이)",
+                "hg-sign-ko-artifact-shop"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-awakening-clinic",
+            "kind": "section",
+            "name": "각성치유센터 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  834,
+                  835,
+                  836,
+                  837
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이능력 치료·마력 회복 센터 픽토그램 본체의 sign 슬롯(dx=1, dy=4, 4x1)에 덧씌우는 한국어('각성치유센터' + 에메랄드 의료 십자, 적십자 무사용) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "병원",
+                "각성치유센터",
+                "각성치유센터 한글 간판 (오버레이)",
+                "hg-sign-ko-awakening-clinic"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-raid-outpost",
+            "kind": "section",
+            "name": "전초기지 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  838,
+                  839,
+                  840,
+                  841
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "게이트 앞 현장 지휘 컨테이너 전초기지 픽토그램 본체의 sign 슬롯(dx=1, dy=2, 4x1)에 덧씌우는 한국어('전초기지' + 전술 레이더 조준선) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "벙커",
+                "전초기지",
+                "전초기지 한글 간판 (오버레이)",
+                "hg-sign-ko-raid-outpost"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "2fe1f054a5ce0f1959643ece3f0941147287c04e4f54c3ba038b9acd3b63a258"
+    "b07cb197b3036321b0eddf6e4b1164601fcfc29047bc6c62fb4e116163aa0049"
   ],
   "blobs": [
     {
-      "sha256": "9d7d508df772fc1eee920c35f73e4e95870b32e70b30a5d7a10103587d79b2ce",
+      "sha256": "8cf7b4ae7c0c430005f81c46739baf1de6f2ea2c57bd7b48bc8d423d914e3b4b",
       "mime": "image/png",
-      "bytes": 119011
+      "bytes": 122556
     },
     {
-      "sha256": "2fe1f054a5ce0f1959643ece3f0941147287c04e4f54c3ba038b9acd3b63a258",
+      "sha256": "b07cb197b3036321b0eddf6e4b1164601fcfc29047bc6c62fb4e116163aa0049",
       "mime": "image/png",
-      "bytes": 142258
+      "bytes": 146625
     }
   ]
 }

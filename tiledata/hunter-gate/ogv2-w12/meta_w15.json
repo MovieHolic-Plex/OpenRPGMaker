@@ -5,6 +5,12 @@
     "type": "building",
     "w": 9,
     "h": 9,
+    "signSlot": {
+      "dx": 2,
+      "dy": 6,
+      "w": 5,
+      "h": 1
+    },
     "tags": [
       "hunter-gate",
       "building",
@@ -13,7 +19,7 @@
       "hq",
       "helipad"
     ],
-    "description": "옥상 헬리패드와 푸른 통유리 커튼월, 황금 엠블럼 및 선명한 헌터협회 한글 간판과 회전문 로비를 갖춘 대한헌터협회 본부 청사."
+    "description": "옥상 착륙 패드와 푸른 통유리 커튼월, 날개 달린 헌터 성배·교차 대검 문장 픽토그램 파시아 간판과 로비를 갖춘 헌터협회 본부 청사."
   },
   {
     "id": "hg-bld-top-guild-tower",
@@ -21,6 +27,12 @@
     "type": "building",
     "w": 8,
     "h": 9,
+    "signSlot": {
+      "dx": 2,
+      "dy": 6,
+      "w": 4,
+      "h": 1
+    },
     "tags": [
       "hunter-gate",
       "building",
@@ -29,7 +41,7 @@
       "tower",
       "s-rank"
     ],
-    "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 선명한 성진길드 한글 파시아 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥."
+    "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 왕관 황금 와이번·검장 메달리온 픽토그램 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥."
   },
   {
     "id": "hg-bld-mana-crystal-exchange",
@@ -37,6 +49,12 @@
     "type": "building",
     "w": 7,
     "h": 7,
+    "signSlot": {
+      "dx": 1,
+      "dy": 4,
+      "w": 5,
+      "h": 1
+    },
     "tags": [
       "hunter-gate",
       "building",
@@ -45,7 +63,7 @@
       "mana-crystal",
       "shop"
     ],
-    "description": "고전 화강석 기둥과 현대 보안 유리, 천창 돔, 선명한 마석거래소 한글 간판과 푸른 마정석 쇼윈도를 갖춘 거래소."
+    "description": "고전 화강석 기둥과 천창 돔, 시안 마정석 군집·황금 천칭 픽토그램 파시아 간판과 마정석 쇼윈도를 갖춘 감정·환전 거래소."
   },
   {
     "id": "hg-bld-artifact-armory-shop",
@@ -53,6 +71,12 @@
     "type": "building",
     "w": 6,
     "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
     "tags": [
       "hunter-gate",
       "building",
@@ -61,7 +85,7 @@
       "armory",
       "potion"
     ],
-    "description": "선명한 각성장비 한글 간판과 1층 발광 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 무구 상점."
+    "description": "발광 룬 대검·카이트 실드 문장 픽토그램 간판과 1층 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 아티팩트 상점."
   },
   {
     "id": "hg-bld-awakening-clinic",
@@ -69,6 +93,12 @@
     "type": "building",
     "w": 6,
     "h": 7,
+    "signSlot": {
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
     "tags": [
       "hunter-gate",
       "building",
@@ -77,7 +107,7 @@
       "hospital",
       "healing"
     ],
-    "description": "녹색·청록 마력 십자 마크와 선명한 치유센터 한글 간판, 회복 캡슐 포드와 응급 슬라이딩 입구를 갖춘 치료 센터."
+    "description": "에메랄드·청록 의료 십자와 심전도(ECG) 파형 픽토그램 간판(적십자 무사용), 마력 회복 캡슐 포드와 슬라이딩 입구를 갖춘 치유 센터."
   },
   {
     "id": "hg-bld-raid-outpost-bunker",
@@ -85,6 +115,12 @@
     "type": "building",
     "w": 6,
     "h": 5,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1
+    },
     "tags": [
       "hunter-gate",
       "building",
@@ -93,7 +129,7 @@
       "container",
       "raid"
     ],
-    "description": "옥상 위성 안테나와 센서 마스트, 장갑 격벽 철문, 홀로그램 작전 테이블이 놓인 천막을 갖춘 게이트 현장 지휘 전초기지."
+    "description": "옥상 위성 안테나와 센서 마스트, 전술 레이더 조준선·교차 소총 방패 픽토그램 간판과 방폭 격벽 철문을 갖춘 현장 지휘 전초기지."
   },
   {
     "id": "hg-veh-guild-suv-black",

@@ -1409,21 +1409,37 @@ def _draw_tea_stall_awning_and_pennant(cv: PixelCanvas, pal: PaletteBank) -> Non
             else:
                 cv.px(x, y, cream[6] if (dx < 5 and y < 19) else (cream[5] if dx < 7 else cream[4]))
 
-    # Crisp, unmistakable `茶` character (9x11px at ox=51, oy=11)
-    cha_glyph = [
-        "..#...#..",  # y=11: 艹 verticals
-        ".#######.",  # y=12: 艹 crossbar
-        "..#.#.#..",  # y=13: 艹 ticks + apex start
-        "...###...",  # y=14: 人 roof peak
-        "..##.##..",  # y=15: 人 diagonal spread
-        ".##.#.##.",  # y=16: 人 eaves + center stem
-        "#...#...#",  # y=17: wide 人 tips + stem
-        "..#####..",  # y=18: ホ horizontal bar
-        "....#....",  # y=19: ホ stem
-        "..#.#.#..",  # y=20: left/right strokes + stem
-        ".#..#..#.",  # y=21: crisp base hooks
+    # Crisp Steaming Celadon Teacup & Green Tea Leaf Pictogram (9x12px at ox=51, oy=10)
+    teal = pal.ramp("teal")
+    white = pal.ramp("white")
+    teacup_emblem = [
+        "...s..s..",  # y=10: curling steam wisps
+        "..S..S...",  # y=11: steam curls
+        "...s..s..",  # y=12: rising tea vapor
+        ".........",  # y=13: 1px clean air gap
+        ".nWWWWWWn",  # y=14: sunlit porcelain/celadon cup rim
+        ".nTTTTtTn",  # y=15: celadon teacup upper wall
+        ".ntTFFtTn",  # y=16: emerald tea leaf motif on cup belly
+        "..nTTTtn.",  # y=17: rounded celadon cup taper
+        "...nTTn..",  # y=18: cup foot
+        ".rrrrrrrr",  # y=19: crimson lacquered tea saucer!
+        "..nnnnnn.",  # y=20: saucer base shadow
     ]
-    cv.stamp_pattern(51, 11, cha_glyph, {"#": navy[0]})
+    cv.stamp_pattern(
+        51,
+        10,
+        teacup_emblem,
+        {
+            "s": navy[3],
+            "S": navy[1],
+            "n": teal[0],
+            "W": white[6],
+            "T": teal[4],
+            "t": teal[2],
+            "F": pal.c("foliage", 5),
+            "r": red[3],
+        },
+    )
 
 
 def build_tea_stall_canopy(pal: PaletteBank) -> Image.Image:
@@ -1527,25 +1543,27 @@ def _draw_diviner_pole_and_bagua_banner(cv: PixelCanvas, pal: PaletteBank) -> No
     cv.px(36, 39, yellow[4])
     cv.px(45, 39, yellow[3])
 
-    # Upper Banner Icon: Crisp 8x8 Yin-Yang Taiji & Bagua Octagon (x=37..44, y=9..16)
+    # Upper Banner Icon: Crisp 8x10 Octagonal Bagua & Yin-Yang Taiji Crest (x=37..44, y=8..17)
     taiji_rows = [
-        "..NNNN..",
-        ".NWWWWY.",
-        "NWWNNWWY",
-        "NWWWWWNY",
-        "NWNNNNNY",
-        "NYNNWWNN",
-        ".YNNNNN.",
-        "..YYYY..",
+        "..GGGG..",  # y=8: gilded octagonal Bagua top rim
+        ".GNNNNg.",  # y=9: upper trigram bezel
+        "GNWWWWNG",  # y=10: Yang white swirl
+        "GWWNNWWg",  # y=11: Yin eye in Yang
+        "GWWWWWNg",  # y=12: S-curve Taiji division
+        "GWNNNNNg",  # y=13: S-curve Taiji division
+        "gNNNWWNG",  # y=14: Yang eye in Yin
+        ".gNNNNg.",  # y=15: lower trigram bezel
+        "..gggg..",  # y=16: gilded octagonal Bagua bottom rim
     ]
     cv.stamp_pattern(
         37,
-        9,
+        8,
         taiji_rows,
         {
             "N": navy[0],
             "W": white[6],
-            "Y": yellow[4],
+            "G": pal.c("orange", 4),
+            "g": pal.c("cha", 5),
         },
     )
 
@@ -2194,7 +2212,7 @@ def _draw_shaoxing_wine_amphora(
             else:
                 cv.px(x, y, cha[1])
 
-    # 3) Crisp Rotated Red Diamond `酒` Label (`붉은 마름모 酒 표찰`, centered at cx, top_y+7)
+    # 3) Crisp Rotated Crimson Diamond Wine-Gourd Seal Emblem (zero text glyphs, centered at cx, top_y+7)
     ly_c = top_y + 7
     max_r = 3 if full_label else 2
     for ldy in range(-max_r, max_r + 1):
@@ -2204,20 +2222,12 @@ def _draw_shaoxing_wine_amphora(
             x = cx + ldx
             md = abs(ldx) + abs(ldy)
             if md == max_r:
-                # Crisp crimson paper diamond border
                 cv.px(x, y, red[4] if (ldx + ldy) <= 0 else red[2])
             else:
-                # Iconic gold/cream `酒` Radical/酉 glyph strokes inside crimson diamond!
-                if full_label:
-                    is_glyph = (
-                        (ldy == -1 and ldx in (-1, 0, 1))
-                        or (ldy == 0 and ldx in (-1, 1))
-                        or (ldy == 1 and ldx in (-1, 0, 1))
-                    )
-                else:
-                    is_glyph = (ldx == 0 and abs(ldy) <= 1)
-                if is_glyph:
-                    cv.px(x, y, cream[6] if (ldx + ldy) <= 0 else yellow[5])
+                # Tiny golden gourd-pearl emblem centered inside crimson diamond
+                is_gem = (ldx == 0 and ldy in (-1, 0, 1)) if full_label else (ldx == 0 and ldy == 0)
+                if is_gem:
+                    cv.px(x, y, pal.c("orange", 5) if ldy <= 0 else pal.c("cha", 6))
                 else:
                     cv.px(x, y, red[3] if ldx <= 0 else maple[2])
 

@@ -185,101 +185,122 @@ class Canvas:
 # Shared Authentic Murim Architectural & Calligraphic Helpers
 # ==============================================================================
 
-HANJA_GLYPHS: dict[str, list[str]] = {
-    # 藥 (9x9) — grass radical 艹 + 約/樂 middle + 木 herb-tree base
-    "藥": [
-        "..#...#..",
-        "#########",
-        ".#.###.#.",
-        "###.#.###",
-        "..#####..",
-        "....#....",
-        "#########",
-        "..#.#.#..",
-        ".#..#..#.",
-    ],
-    # 王 (9x9) — 3 regal horizontal strokes + central vertical spine
-    "王": [
-        ".#######.",
-        "....#....",
-        "....#....",
-        "....#....",
-        "..#####..",
-        "....#....",
-        "....#....",
-        "....#....",
-        "#########",
-    ],
-    # 津 (9x8) — 氵 3-dot water radical + 聿 ferry brush strokes
-    "津": [
-        ".#..####.",
-        "..#...#.#",
-        "#...#####",
-        "..#...#.#",
-        ".#..####.",
-        ".#....#..",
-        "#...#####",
-        "....#....",
-    ],
-    # 藏 (8x9) — 艹 crown + 爿/戈/臣 storehouse strokes
-    "藏": [
-        ".#.##.#.",
-        "########",
-        ".#....#.",
-        ".######.",
-        "##.##.#.",
-        ".#.####.",
-        "##.#..#.",
-        ".#.####.",
-        "#....###",
-    ],
-    # 經 (8x9) — 糸 silk left + 巠 classic warp right
-    "經": [
-        ".#..####",
-        "#.#.#..#",
-        ".#...#..",
-        "#.#.####",
-        "###..#..",
-        ".#...#..",
-        "#.#####.",
-        ".#...#..",
-        "#...####",
-    ],
-    # 閣 (8x9) — 門 twin gate leaves + 各 inside
-    "閣": [
-        "###..###",
-        "#.#..#.#",
-        "###..###",
-        "#..##..#",
-        "#.####.#",
-        "#..##..#",
-        "#.####.#",
-        "#.#..#.#",
-        "#.####.#",
-    ],
-}
+def draw_medicine_gourd_ginseng_plaque(cv: Canvas) -> None:
+    """Jade Medicine Gourd & 5-Leaf Ginseng Plaque Emblem (`x=34..61, y=28..40`)."""
+    cv.rect(34, 28, 61, 40, C("wood", 0))
+    cv.rect(35, 29, 60, 39, C("cha", 5))
+    cv.hline(35, 60, 29, C("orange", 5))
+    cv.vline(35, 29, 39, C("orange", 4))
+    cv.p(35, 29, C("orange", 5))
+    cv.p(60, 29, C("orange", 5))
+    cv.p(35, 39, C("orange", 4))
+    cv.p(60, 39, C("cha", 4))
+    cv.rect(36, 30, 59, 38, C("darkwood", 0))
 
-
-def draw_hanja_glyph(
-    cv: Canvas,
-    glyph_key: str,
-    x0: int,
-    y0: int,
-    fg: Color,
-    highlight: Color,
-    shadow: Color,
-) -> None:
-    """Render a crisp stroke-by-stroke Hanja bitmap with 1px relief shadow."""
-    rows = HANJA_GLYPHS[glyph_key]
+    # Inner field: x=36..59 (24px), y=30..38 (9px)
+    rows = [
+        "...yy........F..G..F....",  # y=30: gold gourd cork + 3 upper ginseng leaflet tips
+        "..tWTt......fFF.G.FFf...",  # y=31: upper jade gourd bulb + 5-leaflet ginseng fan
+        "...tTd.....fFFFGFFFFf...",  # y=32: gourd neck + lush emerald-jade ginseng canopy
+        "..rRRRr.....ffFGGGFff...",  # y=33: crimson waist tie + leaflet base
+        ".tWTTTt.......rYYYr.....",  # y=34: lower celadon-jade gourd shoulder + scarlet ginseng berries!
+        ".tTTTTTd.......cYc......",  # y=35: luminous jade belly + pale ginseng crown (`뇌두`)
+        ".tTTTTTd.......cYc......",  # y=36: lower jade belly + golden-cream taproot
+        "..tTTTd.......c..c......",  # y=37: gourd base + forked ginseng root legs
+        "...ddd.......c....c.....",  # y=38: shadow + root tips
+    ]
+    legend = {
+        "W": C("white", 6),
+        "T": C("teal", 4),
+        "t": C("teal", 5),
+        "d": C("teal", 2),
+        "Y": C("orange", 5),
+        "y": C("orange", 4),
+        "R": C("red", 4),
+        "r": C("red", 3),
+        "F": C("foliage", 6),
+        "f": C("foliage", 4),
+        "G": C("green", 5),
+        "c": C("cha", 7),
+    }
     for dy, row in enumerate(rows):
         for dx, ch in enumerate(row):
-            if ch == "#":
-                cv.p(x0 + dx + 1, y0 + dy + 1, shadow)
+            if ch in legend:
+                cv.p(36 + dx, 30 + dy, legend[ch])
+
+
+def draw_ferry_wave_oar_plaque(cv: Canvas) -> None:
+    """Carved Ferry Plaque with Diagonal Wooden Oar & Curling River Waves (`x=17..31, y=7..16`)."""
+    cv.rect(17, 7, 31, 16, C("wood", 0))
+    cv.hline(17, 31, 7, C("cedar", 4))
+    cv.rect(18, 8, 30, 15, C("darkwood", 0))
+    cv.hline(18, 30, 8, C("cha", 5))
+    # Inner 11x7 field (x=19..29, y=9..15): Ferryman's Oar crossing Curling White/Celadon Waves
+    rows = [
+        "........yY.",  # y=9: T-grip oar handle top-right
+        ".......yG..",  # y=10: oar shaft
+        "..WW..yG...",  # y=11: curling wave foam crest + oar shaft
+        ".WTtYyG.WW.",  # y=12: wave crest + oar throat + 2nd wave crest
+        "..yyGGtWTt.",  # y=13: wide flared golden-cedar oar blade dipping into wave!
+        ".tyyGTtttT.",  # y=14: oar blade tip + rolling celadon river swell
+        "ttttddttdd.",  # y=15: deep river wave trough
+    ]
+    legend = {
+        "Y": C("orange", 5),
+        "y": C("cha", 7),
+        "G": C("cha", 5),
+        "W": C("white", 6),
+        "T": C("glass", 6),
+        "t": C("teal", 4),
+        "d": C("teal", 2),
+    }
     for dy, row in enumerate(rows):
         for dx, ch in enumerate(row):
-            if ch == "#":
-                is_top_left = (dy == 0 or rows[dy - 1][dx] != "#") and dx < len(row) // 2 + 2
-                cv.p(x0 + dx, y0 + dy, highlight if is_top_left else fg)
+            if ch in legend:
+                cv.p(19 + dx, 9 + dy, legend[ch])
+
+
+def draw_pagoda_dharma_lotus_plaque(cv: Canvas) -> None:
+    """1F Royal-Indigo & Gold Plaque bearing Sacred Dharma Wheel & Twin Lotuses (`x=30..65, y=96..109`)."""
+    cv.rect(30, 96, 65, 109, C("wood", 0))
+    cv.rect(31, 97, 64, 108, C("cha", 5))
+    cv.hline(31, 64, 97, C("orange", 5))
+    cv.vline(31, 97, 108, C("orange", 4))
+    cv.hline(31, 64, 108, C("cha", 3))
+    cv.p(31, 97, C("orange", 5))
+    cv.p(64, 97, C("orange", 5))
+    cv.rect(32, 98, 63, 107, C("navy", 0))
+    cv.hline(32, 63, 98, C("navy", 1))
+
+    # Inner 32x10 field (x=32..63, y=98..107): Twin Sacred Lotuses flanking 8-Spoked Golden Dharma Wheel
+    rows = [
+        "..............yYYy..............",  # y=98: top Dharma finial spokes
+        "....W......y.yGGGGy.y......W....",  # y=99: lotus buds + wheel outer rim & diagonal spokes
+        "..pPWPp.....yGyYYyGg.....pPWPp..",  # y=100: blooming pink-white lotus crowns + wheel spokes
+        ".pPRYRPp...yGYy..yYGg...pPRYRPp.",  # y=101: lotus golden hearts + wheel rim
+        "..pPRPp...YGGyYYYYyGGY...pPRPp..",  # y=102: horizontal wheel axis & radiant golden hub
+        ".fFPPPff..YGGyYYYYyGGg..ffPPPFf.",  # y=103: jade lotus leaves + golden hub
+        "..ffFff....yGYy..yYGg....ffFff..",  # y=104: lotus leaf pads + lower wheel rim
+        "............yGyYYyGg............",  # y=105: lower spokes
+        "...........y.yGGGGg.g...........",  # y=106: lower wheel rim & diagonal finials
+        "..............gggg..............",  # y=107: gilded base bevel
+    ]
+    legend = {
+        "Y": C("orange", 5),
+        "y": C("orange", 4),
+        "G": C("cha", 6),
+        "g": C("cha", 4),
+        "W": C("white", 6),
+        "P": C("pink", 5),
+        "p": C("pink", 3),
+        "R": C("red", 4),
+        "F": C("teal", 5),
+        "f": C("foliage", 4),
+    }
+    for dy, row in enumerate(rows):
+        for dx, ch in enumerate(row):
+            if ch in legend:
+                cv.p(32 + dx, 98 + dy, legend[ch])
 
 
 def draw_bronze_wind_bell(cv: Canvas, cx: int, top_y: int) -> None:
@@ -783,7 +804,7 @@ def build_herb_drying_pavilion() -> Canvas:
     cv.p(49, 3, C("midori", 1))
     cv.hline(47, 48, 1, C("yellow", 5))
 
-    # Central Front Gablet & Carved Plaque `藥王` (`x=34..61, y=26..40`)
+    # Central Front Gablet & Carved Jade-Gourd + Ginseng Plaque (`x=34..61, y=28..40`)
     # Ornamental `kawara` gable arch over plaque
     for dy in range(0, 7):
         gx0 = 47 - dy * 2 - 1
@@ -791,15 +812,7 @@ def build_herb_drying_pavilion() -> Canvas:
         wy = 23 + dy
         cv.hline(gx0, gx1, wy, C("kawara", 0))
         cv.hline(gx0 + 1, gx1 - 1, wy, C("kawara", 5 if dy < 3 else 3))
-    # Framed carved wood plaque (`x=35..60, y=28..40`, inner `22x9`)
-    cv.rect(35, 28, 60, 40, C("wood", 0))
-    cv.rect(36, 29, 59, 39, C("yellow", 3))
-    cv.hline(36, 59, 29, C("yellow", 5))
-    cv.vline(36, 29, 39, C("yellow", 4))
-    cv.rect(37, 30, 58, 38, C("darkwood", 0))
-    # Genuine stroke-by-stroke Hanja `藥` (x=38, y=30) + `王` (x=49, y=30)
-    draw_hanja_glyph(cv, "藥", 38, 30, C("yellow", 4), C("yellow", 5), C("wood", 1))
-    draw_hanja_glyph(cv, "王", 49, 30, C("yellow", 4), C("yellow", 5), C("wood", 1))
+    draw_medicine_gourd_ginseng_plaque(cv)
 
     # 6. Forecourt Sloped Bamboo Sun-Drying Racks (`채반 가대`) Flanking Entrance Stairs!
     def draw_herb_tray(
@@ -1133,11 +1146,8 @@ def build_river_ferry_dock() -> Canvas:
         ridge_ornament=True,
         seed=523,
     )
-    # Carved Wooden Ferry Plaque `津` (`나루 진`, x=18..30, y=7..16 — preserves drip tiles at y=17!)
-    cv.rect(18, 7, 30, 16, C("wood", 0))
-    cv.rect(19, 8, 29, 15, C("darkwood", 1))
-    cv.hline(18, 30, 7, C("cedar", 4))
-    draw_hanja_glyph(cv, "津", 20, 8, C("yellow", 4), C("yellow", 5), C("wood", 0))
+    # Carved Wooden Ferry Plaque with Wave-Oar Pictogram (`x=17..31, y=7..16`)
+    draw_ferry_wave_oar_plaque(cv)
 
     # 6. South Mooring Bollards & Coiled Hemp Ropes (`삼베 계류 밧줄`, y=33..45)
     for bx in (45, 74):
@@ -1362,19 +1372,8 @@ def build_sutra_pagoda() -> Canvas:
     draw_bronze_wind_bell(cv, l1 + 1, 107)
     draw_bronze_wind_bell(cv, r1 - 1, 107)
 
-    # Grand Royal Plaque `藏經閣` (`장경각`, x=30..65, y=96..109) — REAL Stroke-by-Stroke Hanja!
-    cv.rect(30, 96, 65, 109, C("wood", 0))
-    cv.rect(31, 97, 64, 108, C("yellow", 3))
-    cv.hline(31, 64, 97, C("yellow", 5))
-    cv.vline(31, 97, 108, C("yellow", 4))
-    cv.hline(31, 64, 108, C("yellow", 1))
-    # Deep royal-indigo lacquered inner field (`32x9`, x=32..63, y=98..106 -> 10px tall y=98..107)
-    cv.rect(32, 98, 63, 107, C("navy", 0))
-    cv.hline(32, 63, 98, C("navy", 1))
-    # Three crisp 8x9 Hanja characters: 藏 (x=33), 經 (x=44), 閣 (x=55)
-    draw_hanja_glyph(cv, "藏", 33, 98, C("yellow", 4), C("yellow", 5), C("navy", 1))
-    draw_hanja_glyph(cv, "經", 44, 98, C("yellow", 4), C("yellow", 5), C("navy", 1))
-    draw_hanja_glyph(cv, "閣", 55, 98, C("yellow", 4), C("yellow", 5), C("navy", 1))
+    # Grand Royal Plaque bearing Sacred Dharma Wheel & Twin Lotuses (`x=30..65, y=96..109`)
+    draw_pagoda_dharma_lotus_plaque(cv)
 
     # Hanging Crimson Palace Lanterns flanking 1F Sanctuary Entrance (`x=33` & `x=62`, `y=111..117`)
     for lx in (33, 62):

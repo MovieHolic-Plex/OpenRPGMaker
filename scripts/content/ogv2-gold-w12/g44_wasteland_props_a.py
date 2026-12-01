@@ -1271,14 +1271,15 @@ def build_salvage_market_stall(pal: PaletteBank) -> Image.Image:
     cv.fill_rect(30, 20, 32, 21, yel[5])
     cv.px(31, 20, wht[6])
 
-    # Hanging rusty metal arrow/barter tag near right pole (x=46..53, y=18..22)
+    # Hanging brass cogwheel & bottle-cap charm near right pole (x=46..52, y=18..22 — zero pseudo-letters!)
     cv.vline(48, 17, 18, stl[3])
     cv.vline(51, 17, 18, stl[3])
-    cv.fill_rect(46, 19, 53, 22, ter[2])
-    cv.stroke_rect(46, 19, 53, 22, ter[0])
-    cv.hline(47, 51, 20, yel[5])
-    cv.px(52, 20, yel[5])
-    cv.px(51, 21, org[4])
+    cv.fill_ellipse(49.5, 20.5, 2.6, 2.1, brs[4])
+    cv.px(48, 20, brs[5])
+    cv.px(51, 20, brs[5])
+    cv.px(49, 19, brs[5])
+    cv.px(50, 22, brs[3])
+    cv.px(49, 20, kur[0])
 
     # 5. 3/4 Slanted Patchwork Tarp & Corrugated-Tin Canopy (x=3..60, y=2..18 — 17px tall!)
     # Sloped from rear ridge (x=7..56 at y=2) out to wide front eaves (x=3..60 at y=15)
@@ -1434,21 +1435,43 @@ def build_salvage_market_stall(pal: PaletteBank) -> Image.Image:
     cv.px(10, 41, stl[4])
     cv.px(17, 41, stl[4])
 
-    # Center Wooden Barter Signboard on Counter Front (x=21..43, y=35..43) — Crisp 4x5 "OPEN"
-    cv.fill_rect(21, 35, 43, 43, wood[0])
-    cv.fill_rect(22, 36, 42, 42, kur[1])
-    cv.hline(22, 42, 36, red[3])
-    open_rows = [
-        ".##..###..###.#..#",
-        "#..#.#..#.#...##.#",
-        "#..#.###..##..#.##",
-        "#..#.#....#...#..#",
-        ".##..#....###.#..#",
+    # Center Wooden Barter Signboard on Counter Front (x=20..44, y=34..43) — Zero letters!
+    # Universal Pictogram: Crossed Steel Pipe-Wrench & Brass Cogwheel + Crimped Bottle-Cap Coin
+    cv.fill_rect(20, 34, 44, 43, wood[0])
+    cv.hline(21, 43, 34, ced[4])
+    cv.fill_rect(21, 35, 43, 42, kur[0])
+    cv.px(21, 35, stl[4])
+    cv.px(43, 35, stl[4])
+
+    emblem_map = {
+        "y": brs[3],
+        "Y": brs[4],
+        "Z": brs[5],
+        "s": stl[3],
+        "S": stl[5],
+        "W": wht[6],
+        "c": cw[4],
+        "r": red[3],
+        "R": red[4],
+        "h": red[5],
+        "o": org[4],
+        "k": kur[0],
+    }
+    # 21x8 Pictogram: Left (13px) Crossed Wrench & Toothed Gear | Right (7px) Crimped Bottle-Cap
+    barter_emblem = [
+        "....Z.Z...SW...W.c.W.",
+        "...ZZYZZ.SWk..cRhRRrc",
+        "..ZYkkkYZWS...WRhZRrW",
+        ".ZZYkskYZZ....cRRZRrc",
+        "..ZYWkkYZ.....WRrRRrW",
+        "..SWZYZZs.....crrrrrc",
+        ".kWS.Z.Z.s.....W.c.W.",
+        ".WS..................",
     ]
-    for dy, rstr in enumerate(open_rows):
+    for dy, rstr in enumerate(barter_emblem):
         for dx, ch in enumerate(rstr):
-            if ch == "#":
-                cv.px(23 + dx, 37 + dy, wht[6] if dy < 3 else crm[5])
+            if ch in emblem_map:
+                cv.px(22 + dx, 35 + dy, emblem_map[ch])
 
     # 8. Hero Salvage Wares Displayed on the 3/4 Plank Counter (y=22..32):
     # (A) Olive Surplus Gas Mask (x=9..16, y=23..31)

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "pr-f18-prop-pterosaur-cliff-perch",
+    "name": "석회암 절벽 결속 통나무 익룡 둥지·바람 주술 횃대",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "landmark",
+      "pterosaur",
+      "perch",
+      "nest",
+      "limestone",
+      "fish-basket",
+      "wind-fetish"
+    ],
+    "description": "이끼 낀 석회암 암반 위에 생가죽으로 결속한 통나무 하늘기수 횃대 탑과 양치잎·익룡 알이 담긴 거대 나뭇가지 둥지, 먹이용 물고기 바구니, 깃털·뼈 바람 주술 장대를 갖춘 고지대 익룡 횃대."
+  },
+  {
+    "id": "pr-f18-prop-obsidian-sun-sundial",
+    "name": "현무암·흑요석 영침 12시간 조개·호박 태양력 해시계",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "landmark",
+      "sundial",
+      "sun-calendar",
+      "obsidian",
+      "basalt",
+      "amber",
+      "shell-inlay"
+    ],
+    "description": "적토 문양을 새긴 원형 현무암 기단 위에 12개의 흰 조개껍데기·황금 화석 호박 시간석을 상감하고, 태양 구멍이 뚫린 타제 흑요석 지느러미 영침이 그림자와 햇빛 점을 드리우는 고대 부족 태양력 해시계."
+  },
+  {
+    "id": "pr-f18-in-elder-council-ring",
+    "name": "모피 덮인 고목 그루터기·매머드 척추 원로 회의 반원석",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "interior",
+      "council",
+      "elder-seats",
+      "mammoth-vertebrae",
+      "tree-stump",
+      "fur-pelt",
+      "ember-bowl"
+    ],
+    "description": "엮은 갈대·적토 자리 위 붉게 타오르는 현무암 잉걸불 화로를 중심으로 눈표범·검치호·회색늑대 모피를 덮은 고목 그루터기와 거대 매머드 척추뼈 등받이 원로 좌석 4개를 반원형으로 배치한 부족 원로 회의석."
+  }
+]

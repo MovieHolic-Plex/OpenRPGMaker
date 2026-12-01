@@ -197,159 +197,328 @@ class Canvas:
 
 
 # ==============================================================================
-# Authentic Traditional / Wuxia Hanja Pixel-Calligraphy Glyphs
+# Language-Universal Carved Wuxia Pictogram Emblems (Multilingual Mode 1)
 # ==============================================================================
-# '2' = sunlit top-left gold chisel highlight, '1' = rich gold stroke body.
-GLYPH_LONG_11 = [  # 龍 (Dragon, 11x11)
-    "..2.....2..",
-    "22111.22111",
-    ".1.1..1....",
-    "21111.2111.",
-    ".211..1..1.",
-    ".1.1..2111.",
-    ".111..1....",
-    ".1.1..2111.",
-    ".1.1..1....",
-    "2..1..11111",
-    "...1...1111",
-]
+def draw_emblem_plaque_frame(
+    cv: Canvas,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
+    *,
+    frame_ramp: str = "red",
+    trim_ramp: str = "orange",
+    bg_ramp: str = "kuro",
+) -> None:
+    """Sculpt a carved Jianghu signboard (`匾額`) frame with gilded corner bosses."""
+    cv.rect(x0, y0, x1, y1, C(frame_ramp, 0))
+    cv.rect(x0 + 1, y0 + 1, x1 - 1, y1 - 1, C(frame_ramp, 3))
+    cv.hline(x0 + 1, x1 - 1, y0 + 1, C(trim_ramp, 4))
+    cv.hline(x0 + 1, x1 - 1, y1 - 1, C("cha", 4) if trim_ramp == "orange" else C(trim_ramp, 2))
+    cv.vline(x0 + 1, y0 + 1, y1 - 1, C(trim_ramp, 4))
+    cv.vline(x1 - 1, y0 + 1, y1 - 1, C("cha", 4) if trim_ramp == "orange" else C(trim_ramp, 2))
 
-GLYPH_MEN_11 = [  # 門 (Gate, 11x11)
-    "2211...2211",
-    "1..1...1..1",
-    "2111...2111",
-    "1..1...1..1",
-    "1111...1111",
-    "1.........1",
-    "1.........1",
-    "1.........1",
-    "1.........1",
-    "1........11",
-    "1.........1",
-]
+    for y in range(y0 + 2, y1 - 1):
+        for x in range(x0 + 2, x1 - 1):
+            cv.p(x, y, C(bg_ramp, 0 if (x + y) % 5 != 0 else 1))
 
-GLYPH_BIAO_11 = [  # 鏢 (Escort / Armed Dart, 11x11)
-    ".2...221111",
-    "2.1...1..1.",
-    "211..211111",
-    ".1...1.11.1",
-    "211..111111",
-    ".1....2111.",
-    "1.1..211111",
-    ".1.....1...",
-    ".1...2.1.1.",
-    "211.1..1..1",
-    "......11...",
-]
+    for sx in (x0 + 1, x1 - 1):
+        for sy in (y0 + 1, y1 - 1):
+            cv.p(sx, sy, C(trim_ramp, 5))
 
-GLYPH_KE_11 = [  # 客 (Guest / Traveler, 11x11)
-    ".....2.....",
-    ".221111111.",
-    ".1.......1.",
-    "...22111...",
-    "..1....1...",
-    "...11.1....",
-    "..2..111...",
-    ".11.1...11.",
-    "..2111111..",
-    "..1.....1..",
-    "..1111111..",
-]
 
-GLYPH_ZHAN_11 = [  # 棧 (Tavern / Wooden Inn, 11x11)
-    "..2....2.1.",
-    "..1....1..1",
-    "2211..2111.",
-    "..1....1.1.",
-    ".211..21111",
-    "1.1.1...1..",
-    "..1....2111",
-    "..1....1.1.",
-    "..1...11.1.",
-    "..1..1...11",
-    "..1........",
-]
+def draw_escort_dragon_dart_plaque(cv: Canvas, x0: int, y0: int, x1: int, y1: int) -> None:
+    """Gilded Coiled Dragon & Escort Dart-Flag Emblem inside darkwood/lacquer plaque (x=46..81, y=61..76)."""
+    draw_emblem_plaque_frame(cv, x0, y0, x1, y1, frame_ramp="red", trim_ramp="orange", bg_ramp="kuro")
+    # Inner field: x=48..79 (32px), y=63..74 (12px)
+    # Left-center (x=49..65, y=63..74): Gilded Coiled Dragon (`盤龍`) + Flaming Crimson Pearl
+    dragon_rows = [
+        "..hGGg...hh......",  # y=63: swept horns & dorsal crest
+        ".hGGGGg.hGGMR....",  # y=64: horned dragon head + jaws facing flaming pearl
+        "hGGd.dGghGGRYR...",  # y=65: fierce dragon brow & glowing crimson-gold pearl
+        "hGGgggGG..dMR....",  # y=66: whiskered jaw & pearl aura
+        ".dGGGGd...hGGg...",  # y=67: muscular S-neck & foreclaw reaching up
+        "..hGGGghhGGGGGg..",  # y=68: coiled scaled torso
+        ".hGGGGGGGGd.dGGg.",  # y=69: sunlit golden scales
+        "hGGd..dGGd...hGG.",  # y=70: coiled belly arch
+        "hGGg...hGg..hGGd.",  # y=71: lower coil & hind claw
+        ".dGGGGGGGghGGGg..",  # y=72: sweeping tail coil
+        "..ddgggggGGGGd...",  # y=73: gilded tail fin
+    ]
+    legend = {
+        "Y": C("orange", 5),
+        "h": C("orange", 5),
+        "G": C("orange", 4),
+        "g": C("cha", 6),
+        "d": C("cha", 3),
+        "R": C("red", 4),
+        "M": C("red", 2),
+    }
+    for ry, row in enumerate(dragon_rows):
+        for rx, ch in enumerate(row):
+            if ch in legend:
+                cv.p(x0 + 3 + rx, y0 + 2 + ry, legend[ch])
 
-GLYPH_JIU_9X10 = [  # 酒 (Wine, 9x10)
-    "2..221111",
-    ".1...1.1.",
-    "...221111",
-    "2..1.1.1.",
-    ".1.1.1.1.",
-    "...111111",
-    ".2.1...1.",
-    "1..211111",
-    "...1...1.",
-    "...111111",
-]
+    # Right (x=67..78, y=63..74): Gleaming Escort Spear-Dart & Notched Crimson-Gold Escort Flag (`鏢旗`)
+    dart_flag_rows = [
+        "..W........",  # y=63: gleaming steel spear-dart point
+        ".WSs.......",  # y=64: diamond dart blade
+        "..YRRRRyy..",  # y=65: gold collar + notched escort pennant top
+        "..cRRRRRRy.",  # y=66: crimson silk flag
+        "..cRRYYRR..",  # y=67: gold escort crest bar + swallowtail notch
+        "..cRRRRRRy.",  # y=68: crimson silk flag
+        "..cRRRRyy..",  # y=69: serrated lower pennant border
+        "..c.rr.....",  # y=70: red silk tassel + cedar shaft
+        "..c........",  # y=71: shaft
+        ".WcS.......",  # y=72: crossed secondary throwing dart glint!
+        "..c.s......",  # y=73: dart butt
+    ]
+    df_legend = {
+        "W": C("white", 6),
+        "S": C("steel", 5),
+        "s": C("steel", 3),
+        "Y": C("orange", 5),
+        "y": C("orange", 4),
+        "R": C("red", 4),
+        "r": C("red", 2),
+        "c": C("cha", 6),
+    }
+    for ry, row in enumerate(dart_flag_rows):
+        for rx, ch in enumerate(row):
+            if ch in df_legend:
+                cv.p(x0 + 21 + rx, y0 + 2 + ry, df_legend[ch])
 
-GLYPH_HONG_11 = [  # 紅 (Crimson / Rouge, 11x11)
-    "..2........",
-    ".1...221111",
-    "211....11..",
-    "..1.1..11..",
-    ".1.1...11..",
-    "21111..11..",
-    "..1....11..",
-    ".1.1...11..",
-    "1..1...11..",
-    "1....221111",
-    "...........",
-]
 
-GLYPH_LOU_11 = [  # 樓 (Pavilion / Tower, 11x11)
-    "..2....2...",
-    "..1..22111.",
-    "2211.1.1.1.",
-    "..1.2111111",
-    ".211.1.1.1.",
-    "1.1..11111.",
-    "..1....1...",
-    "..1..221111",
-    "..1...1..1.",
-    "..1....11..",
-    "..1..11..11",
-]
+def draw_escort_banner_dragon_crest(cv: Canvas, ox: int, oy: int) -> None:
+    """11x11 Gilded Dragon Crest inside the navy-and-gold flagpole medallion."""
+    crest_rows = [
+        "..hGGg.hR..",
+        ".hGGGGhRYR.",
+        "hGGd.GGhR..",
+        "hGGg..dGg..",
+        ".dGGGGGGg..",
+        "..hGGGGGGg.",
+        ".hGGd..hGG.",
+        "hGGg...hGG.",
+        "hGGg..hGGd.",
+        ".dGGGGGGd..",
+        "..ddggdd...",
+    ]
+    legend = {
+        "Y": C("orange", 5),
+        "h": C("orange", 5),
+        "G": C("orange", 4),
+        "g": C("cha", 6),
+        "d": C("cha", 3),
+        "R": C("red", 4),
+    }
+    for ry, row in enumerate(crest_rows):
+        for rx, ch in enumerate(row):
+            if ch in legend:
+                cv.p(ox + rx, oy + ry, legend[ch])
 
-GLYPH_GUI_9X10 = [  # 鬼 (Ghost / Phantom, 9x10)
-    "....2....",
-    ".2211111.",
-    ".1..1..1.",
-    ".2111111.",
-    ".1..1..1.",
-    ".1111111.",
-    "...1.1...",
-    "..2..1.1.",
-    ".1...1111",
-    "1........",
-]
 
-GLYPH_SHI_9X10 = [  # 市 (Market, 9x10)
-    "....2....",
-    "...21....",
-    "221111111",
-    "....1....",
-    ".2211111.",
-    ".1..1..1.",
-    ".1..1..1.",
-    ".1..1.11.",
-    "....1....",
-    "....1....",
-]
+def draw_inn_gourd_bowl_plaque(cv: Canvas, x0: int, y0: int, x1: int, y1: int) -> None:
+    """Golden Wine Gourd & Steaming Banquet Bowl Plaque Emblem (x=45..82, y=74..89)."""
+    draw_emblem_plaque_frame(cv, x0, y0, x1, y1, frame_ramp="red", trim_ramp="orange", bg_ramp="kuro")
+    # Left (x=49..60, y=76..87): Plump Tilted Golden Double-Bulb Wine Gourd (`金酒葫蘆`) with Red Ribbon
+    gourd_rows = [
+        "....rr.....",  # y=76: crimson stopper
+        "...hGGg....",  # y=77: upper gourd bulb
+        "..hWGGGg...",  # y=78: specular glint on upper bulb
+        "...hGGd....",  # y=79: upper taper
+        "..rRRRRrr..",  # y=80: tied scarlet silk waist ribbon + fluttering bow
+        "..hGGGGg.r.",  # y=81: lower plump gourd shoulder + ribbon tail
+        ".hWGGGGGg..",  # y=82: sunlit golden belly
+        ".hGGGGGGd..",  # y=83: warm bronze-gold belly
+        ".gGGGGGGd..",  # y=84: lower belly
+        "..gGGGGd...",  # y=85: rounded base
+        "...dddd....",  # y=86: gourd foot shadow
+    ]
+    g_legend = {
+        "W": C("white", 6),
+        "h": C("orange", 5),
+        "G": C("orange", 4),
+        "g": C("cha", 6),
+        "d": C("cha", 3),
+        "R": C("red", 4),
+        "r": C("red", 3),
+    }
+    for ry, row in enumerate(gourd_rows):
+        for rx, ch in enumerate(row):
+            if ch in g_legend:
+                cv.p(x0 + 4 + rx, y0 + 2 + ry, g_legend[ch])
 
-GLYPH_DANG_11 = [  # 當 (Pawnshop, 11x11)
-    "..2..2..1..",
-    "...1.1.1...",
-    ".221111111.",
-    ".1.......1.",
-    "...22111...",
-    "...11111...",
-    ".221111111.",
-    ".1...1...1.",
-    ".211111111.",
-    ".1...1...1.",
-    ".111111111.",
-]
+    # Right (x=62..77, y=76..87): Steaming Celadon Wine/Noodle Bowl + Golden Chopsticks
+    bowl_rows = [
+        "...s...S......",  # y=76: curling aromatic steam wisps
+        "..S...s..cc...",  # y=77: steam + angled golden chopsticks
+        "...s..S.cc....",  # y=78: steam + chopsticks
+        ".WWWWWWWWWWWW.",  # y=79: sunlit porcelain/celadon bowl lip
+        ".tTTTTTTTTTTd.",  # y=80: celadon upper band
+        ".tTTYYYYYYTTd.",  # y=81: golden key-fret band across bowl
+        "..tTTTTTTTTd..",  # y=82: rounded celadon belly
+        "...tTTTTTTd...",  # y=83: lower bowl taper
+        "....tTTTTd....",  # y=84: bowl base
+        "....yYYYYg....",  # y=85: gilded porcelain foot ring
+        ".....dddd.....",  # y=86: shadow
+    ]
+    b_legend = {
+        "S": C("white", 6),
+        "s": C("coolwhite", 4),
+        "c": C("cha", 7),
+        "W": C("white", 6),
+        "T": C("teal", 4),
+        "t": C("teal", 5),
+        "d": C("teal", 2),
+        "Y": C("orange", 4),
+        "y": C("orange", 5),
+        "g": C("cha", 5),
+    }
+    for ry, row in enumerate(bowl_rows):
+        for rx, ch in enumerate(row):
+            if ch in b_legend:
+                cv.p(x0 + 18 + rx, y0 + 2 + ry, b_legend[ch])
+
+
+def draw_inn_pennant_gourd_motif(cv: Canvas, ox: int, oy: int) -> None:
+    """9x13 Crimson-and-Gold Double-Gourd Motif on the swaying cream silk wine pennant."""
+    rows = [
+        "...rrr...",
+        "..bYYYb..",
+        "..bWYGbb.",
+        "...bYb...",
+        ".rrRRRrr.",
+        "..bYYYbr.",
+        ".bWYYYYb.",
+        ".bYYYYGb.",
+        ".bYYYGGb.",
+        "..bGGGb..",
+        "...bbb...",
+    ]
+    legend = {
+        "W": C("white", 6),
+        "Y": C("orange", 5),
+        "G": C("cha", 6),
+        "b": C("brick", 1),
+        "R": C("red", 4),
+        "r": C("red", 3),
+    }
+    for ry, row in enumerate(rows):
+        for rx, ch in enumerate(row):
+            if ch in legend:
+                cv.p(ox + rx, oy + ry, legend[ch])
+
+
+def draw_courtesan_peony_pipa_plaque(cv: Canvas, x0: int, y0: int, x1: int, y1: int) -> None:
+    """Crimson Peony-Lotus Blossom & Pipa Lute Plaque Emblem (x=37..74, y=64..79)."""
+    draw_emblem_plaque_frame(cv, x0, y0, x1, y1, frame_ramp="aka", trim_ramp="orange", bg_ramp="kuro")
+    # Left (x=40..54, y=66..77): Lush Multi-Petaled Crimson & Blush Peony-Lotus Blossom (`牡丹蓮花`)
+    peony_rows = [
+        "....pPPp..pPp..",  # y=66: upper peony crown petals
+        "..pPPWWPppPWPp.",  # y=67: blush-white sunlit inner petals
+        ".pPPRRRRPPRRRPp",  # y=68: rich crimson outer petals
+        ".pPRRYYYRPRRRp.",  # y=69: golden stamen heart (`花蕊`)
+        "..pPRYYYRPRRp..",  # y=70: golden heart & layered petals
+        ".fFPRRRRRRRPFf.",  # y=71: lush lower crimson lotus-peony bowl + jade leaves
+        "fFFf.pPRRPp.fFF",  # y=72: spreading jade-emerald calyx leaves
+        ".ff...pPPp...ff",  # y=73: lower petal tip & leaf tips
+    ]
+    p_legend = {
+        "W": C("white", 6),
+        "P": C("pink", 5),
+        "p": C("pink", 3),
+        "R": C("red", 4),
+        "Y": C("orange", 5),
+        "F": C("teal", 5),
+        "f": C("foliage", 4),
+    }
+    for ry, row in enumerate(peony_rows):
+        for rx, ch in enumerate(row):
+            if ch in p_legend:
+                cv.p(x0 + 3 + rx, y0 + 3 + ry, p_legend[ch])
+
+    # Right (x=56..71, y=66..77): Angled Carved Rosewood & Ivory Pipa Lute (`琵琶`) + Silk Ribbon
+    pipa_rows = [
+        "...........yYY.",  # y=66: scrolled golden pipa pegbox (`琴頭`)
+        "..........yGGr.",  # y=67: tuning pegs + fluttering red silk ribbon
+        ".........yGG..r",  # y=68: fretted pipa neck (`琴頸`) + ribbon
+        ".....aaayGG....",  # y=69: upper rosewood lute shoulder
+        "...aaCCCGGa....",  # y=70: pear-shaped ivory/paulownia soundboard
+        "..aCCsYssCa....",  # y=71: golden strings & bridge (`覆手`) across belly
+        "..aCCssYsCa....",  # y=72: sunlit soundboard & strings
+        "...aaCCCCa.....",  # y=73: rounded lower lute bout
+        "....aaaaa......",  # y=74: rosewood base contour
+    ]
+    l_legend = {
+        "Y": C("orange", 5),
+        "y": C("orange", 4),
+        "G": C("cha", 6),
+        "a": C("aka", 3),
+        "C": C("cha", 7),
+        "s": C("darkwood", 2),
+        "r": C("pink", 4),
+    }
+    for ry, row in enumerate(pipa_rows):
+        for rx, ch in enumerate(row):
+            if ch in l_legend:
+                cv.p(x0 + 19 + rx, y0 + 2 + ry, l_legend[ch])
+
+
+def draw_black_market_mask_coin_plaque(cv: Canvas, x0: int, y0: int, x1: int, y1: int) -> None:
+    """Shadow Mask & Square-Hole Bronze Coin Emblem (x=31..64, y=36..50)."""
+    draw_emblem_plaque_frame(cv, x0, y0, x1, y1, frame_ramp="darkwood", trim_ramp="cha", bg_ramp="kuro")
+    # Left (x=34..46, y=38..48): Horned Ghost-Market Shadow Mask (`鬼面`) with Jade-Fire Eyes
+    mask_rows = [
+        "h.........h",  # y=38: curved demon horn tips
+        "Hh..mmm..hH",  # y=39: swept horns + bone brow
+        ".HMMMMMMMm.",  # y=40: sculpted pale shadow-mask forehead
+        ".mMTTmTTMm.",  # y=41: glowing jade-fire eyes (`鬼火眼`)!
+        ".mMJTmTJMm.",  # y=42: bright emerald pupils
+        "..mMMMMMm..",  # y=43: sharp cheekbones
+        "..mWMWMWm..",  # y=44: bared ivory fangs!
+        "...mmmmm...",  # y=45: pointed chin
+    ]
+    m_legend = {
+        "H": C("cha", 6),
+        "h": C("cha", 4),
+        "M": C("ibushi", 6),
+        "m": C("ibushi", 3),
+        "T": C("teal", 5),
+        "J": C("foliage", 6),
+        "W": C("white", 6),
+    }
+    for ry, row in enumerate(mask_rows):
+        for rx, ch in enumerate(row):
+            if ch in m_legend:
+                cv.p(x0 + 4 + rx, y0 + 3 + ry, m_legend[ch])
+
+    # Right (x=49..60, y=38..48): Square-Hole Antique Bronze Coin (`方孔銅錢`) + Verdigris & Cord
+    coin_rows = [
+        "...hGGGh...",  # y=38: round bronze top rim
+        "..hGGtGGg..",  # y=39: bronze rim + verdigris speck
+        ".hGyyyyyGg.",  # y=40: raised square inner bezel top
+        ".GYy...yGd.",  # y=41: 3x3 square hole (`方孔`)!
+        "rGYy...yGdr",  # y=42: square hole + red silk cord
+        ".GYy...yGd.",  # y=43: square hole
+        ".gGyyyyyGd.",  # y=44: raised square inner bezel bottom
+        "..gGGtGGd..",  # y=45: lower bronze field
+        "...ggggd...",  # y=46: lower bronze rim
+    ]
+    c_legend = {
+        "Y": C("orange", 5),
+        "y": C("orange", 4),
+        "h": C("cha", 7),
+        "G": C("cha", 5),
+        "g": C("cha", 4),
+        "d": C("cha", 2),
+        "t": C("teal", 4),
+        "r": C("red", 3),
+    }
+    for ry, row in enumerate(coin_rows):
+        for rx, ch in enumerate(row):
+            if ch in c_legend:
+                cv.p(x0 + 18 + rx, y0 + 2 + ry, c_legend[ch])
 
 
 # ==============================================================================
@@ -1131,19 +1300,8 @@ def build_escort_bureau() -> Canvas:
     )
     draw_dougong_frieze(cv, 33, 94, 60, bracket_ramp="red", beam_ramp="teal", spacing=7)
 
-    # Grand Carved `龍門` Plaque (`x = 46..81`, `y = 61..76`) with breathing margin
-    draw_lacquer_plaque(
-        cv,
-        46,
-        61,
-        81,
-        76,
-        [GLYPH_LONG_11, GLYPH_MEN_11],
-        frame_ramp="red",
-        trim_ramp="yellow",
-        bg_ramp="kuro",
-        spacing=3,
-    )
+    # Grand Carved Coiled Dragon & Escort Dart-Flag Plaque (`x = 46..81`, `y = 61..76`)
+    draw_escort_dragon_dart_plaque(cv, 46, 61, 81, 76)
 
     # ------------------------------------------------------------------
     # F. Courtyard Props: Eighteen-Weapons Rack (`x=7..25`) & Escort Chests (`x=91..102`)
@@ -1257,14 +1415,7 @@ def build_escort_bureau() -> Canvas:
             elif dist < 6.4:
                 cv.p(x, y, C("navy", 0 if dist > 4.5 else 1))
 
-    cv.bitmap_glyph(
-        112,
-        20,
-        GLYPH_BIAO_11,
-        fg=C("yellow", 4),
-        bevel=C("yellow", 5),
-        shadow=C("red", 0),
-    )
+    draw_escort_banner_dragon_crest(cv, 112, 20)
 
     return cv
 
@@ -1493,14 +1644,7 @@ def build_grand_inn_2f() -> Canvas:
                 fold = (x + y) % 7
                 cv.p(x, y, C("cream", 6 if fold < 3 else (5 if fold < 6 else 4)))
 
-    cv.bitmap_glyph(
-        116,
-        52,
-        GLYPH_JIU_9X10,
-        fg=C("red", 2),
-        bevel=C("red", 3),
-        shadow=C("cream", 3),
-    )
+    draw_inn_pennant_gourd_motif(cv, 116, 51)
     # Crimson silk fringe tassels along bottom of wine banner (`y = 71..74`)
     for tx in range(114, 126, 2):
         cv.vline(tx, 71, 73 + (tx % 2), C("red", 3 if tx < 121 else 2))
@@ -1624,19 +1768,8 @@ def build_grand_inn_2f() -> Canvas:
     )
     cv.hline(6, 117, 74, C("wood", 0))
 
-    # Grand Carved Gold-on-Lacquer `客棧` Signboard (`x = 45..82`, `y = 74..89`)
-    draw_lacquer_plaque(
-        cv,
-        45,
-        74,
-        82,
-        89,
-        [GLYPH_KE_11, GLYPH_ZHAN_11],
-        frame_ramp="red",
-        trim_ramp="yellow",
-        bg_ramp="kuro",
-        spacing=3,
-    )
+    # Grand Carved Golden Wine Gourd & Steaming Bowl Signboard (`x = 45..82`, `y = 74..89`)
+    draw_inn_gourd_bowl_plaque(cv, 45, 74, 82, 89)
 
     # ------------------------------------------------------------------
     # G. Full-Width Raised Stone Terrace & Centered Approach Stairs (`y = 117..125`)
@@ -1973,19 +2106,8 @@ def build_courtesan_pavilion() -> Canvas:
         draw_ridge=False,
         seed=547,
     )
-    # Ornate Gilded Floral `紅樓` Signboard (`x = 37..74`, `y = 64..79`)
-    draw_lacquer_plaque(
-        cv,
-        37,
-        64,
-        74,
-        79,
-        [GLYPH_HONG_11, GLYPH_LOU_11],
-        frame_ramp="aka",
-        trim_ramp="yellow",
-        bg_ramp="kuro",
-        spacing=3,
-    )
+    # Ornate Gilded Crimson Peony-Lotus & Pipa Lute Signboard (`x = 37..74`, `y = 64..79`)
+    draw_courtesan_peony_pipa_plaque(cv, 37, 64, 74, 79)
     # Carved pink peony buds adorning left & right corners of `紅樓` plaque
     for px in (36, 75):
         cv.p(px, 70, C("pink", 4))
@@ -2054,29 +2176,32 @@ def _draw_bronze_pawn_coin_sign(cv: Canvas, x0: int, y0: int) -> None:
             else:
                 cv.p(x, y, C("navy", 1 if (x + y) % 5 != 0 else 2))
 
-    # Sculpted round antique bronze coin (`古銅錢`, `r = 8.2`) with verdigris patina
+    # Sculpted round antique square-hole bronze coin (`方孔古銅錢`, `r = 8.2`) with verdigris patina
     for y in range(mcy - 8, mcy + 9):
         for x in range(mcx - 8, mcx + 9):
             dist = math.hypot(x - mcx, y - mcy)
-            if 6.8 <= dist <= 8.3:
+            if 6.5 <= dist <= 8.3:
                 if dist > 7.6:
                     cv.p(x, y, C("darkwood", 0))
                 elif (x + y * 2) % 7 == 0:
-                    cv.p(x, y, C("teal", 3))  # Verdigris oxidation spot!
+                    cv.p(x, y, C("teal", 4))  # Verdigris oxidation spot!
                 else:
-                    cv.p(x, y, C("yellow", 4 if (x < mcx and y < mcy) else 2))
-            elif dist < 6.8:
-                cv.p(x, y, C("kuro", 0 if dist > 4.2 else 1))
+                    cv.p(x, y, C("orange", 4) if (x <= mcx and y <= mcy) else C("cha", 5))
+            elif dist < 6.5:
+                cv.p(x, y, C("cha", 3 if (x < mcx and y < mcy) else 2))
 
-    # Crisp 11x11 `當` (Pawn) embossed bronze-gold calligraphy inside coin medallion!
-    cv.bitmap_glyph(
-        mcx - 5,
-        mcy - 5,
-        GLYPH_DANG_11,
-        fg=C("yellow", 3),
-        bevel=C("yellow", 5),
-        shadow=C("darkwood", 0),
-    )
+    # Raised inner square bezel (`x=mcx-3..mcx+3, y=mcy-3..mcy+3`) & 5x5 dark square hole (`方孔`)
+    cv.rect(mcx - 3, mcy - 3, mcx + 3, mcy + 3, C("orange", 4))
+    cv.hline(mcx - 3, mcx + 3, mcy - 3, C("orange", 5))
+    cv.vline(mcx - 3, mcy - 3, mcy + 3, C("orange", 5))
+    cv.hline(mcx - 3, mcx + 3, mcy + 3, C("cha", 4))
+    cv.vline(mcx + 3, mcy - 3, mcy + 3, C("cha", 4))
+    cv.rect(mcx - 2, mcy - 2, mcx + 2, mcy + 2, C("navy", 0))
+    # Four archaic cardinal bronze studs around the square hole
+    cv.p(mcx, mcy - 5, C("orange", 5))
+    cv.p(mcx, mcy + 5, C("cha", 6))
+    cv.p(mcx - 5, mcy, C("orange", 5))
+    cv.p(mcx + 5, mcy, C("teal", 4))
 
     # Tattered crimson & verdigris-teal tassels dangling below (`y = y1+1 .. y1+4`)
     for tx in range(x0 + 2, x1 - 1, 3):
@@ -2302,21 +2427,8 @@ def build_black_market_den() -> Canvas:
     cv.p(84, 5, C("teal", 4))
     draw_dougong_frieze(cv, 7, 87, 36, bracket_ramp="darkwood", beam_ramp="teal", spacing=6)
 
-    # Tarnished Bronze & Charred-Wood `鬼市` Plaque (`x = 31..64`, `y = 36..50`)
-    draw_lacquer_plaque(
-        cv,
-        31,
-        36,
-        64,
-        50,
-        [GLYPH_GUI_9X10, GLYPH_SHI_9X10],
-        frame_ramp="darkwood",
-        trim_ramp="cha",
-        bg_ramp="kuro",
-        fg_col=C("yellow", 3),
-        bevel_col=C("teal", 4),
-        spacing=3,
-    )
+    # Tarnished Bronze & Charred-Wood Shadow Mask + Square-Hole Coin Plaque (`x = 31..64`, `y = 36..50`)
+    draw_black_market_mask_coin_plaque(cv, 31, 36, 64, 50)
 
     # ------------------------------------------------------------------
     # G. Weathered Stone Foundation & Centered Steps (`dx = 2..3`, `x = 32..63`)

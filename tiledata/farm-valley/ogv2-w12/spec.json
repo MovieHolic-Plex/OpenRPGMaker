@@ -1,7 +1,7 @@
 {
   "packId": "farm-valley-ogv2-w12",
   "title": "농장·목장 힐링 라이프 정식 번들 팩",
-  "summary": "Carbon Medium Gold-Standard 3/4 farm-valley Wave 1+2 pack (52 sprites, farm-valley.json)",
+  "summary": "Carbon Medium Gold-Standard 3/4 farm-valley Wave 1+2 pack (53 sprites, farm-valley.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/object-gen-v2/palettes/farm-valley.json",
@@ -1129,7 +1129,7 @@
         "농산물 직판장 상점",
         "fm-bld-farmers-market-hall"
       ],
-      "description": "줄무늬 차양과 청과물 진열대가 펼쳐진 농산물 직판장 상점",
+      "description": "사과·저울·밀단 수확 픽토그램 간판과 줄무늬 차양·청과물 진열대가 펼쳐진 농산물 직판장 상점",
       "block": [
         [
           0,
@@ -3075,6 +3075,24 @@
           1
         ]
       ]
+    },
+    {
+      "id": "fm-sign-ko-farmers-market",
+      "name": "농산물 직판장 한글 간판 (오버레이)",
+      "type": "prop",
+      "w": 5,
+      "h": 1,
+      "tags": [
+        "간판",
+        "한국어",
+        "직판장"
+      ],
+      "words": [
+        "농산물 직판장 한글 간판 (오버레이)",
+        "fm-sign-ko-farmers-market"
+      ],
+      "description": "농산물 직판장 픽토그램 본체의 sign 슬롯에 덧씌우는 한국어('직판장') 간판 플레이트.",
+      "block": []
     }
   ]
 }

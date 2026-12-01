@@ -1,0 +1,118 @@
+[
+  {
+    "id": "wl-f18-in-uv-hydroponic-planter",
+    "name": "청보라 UV 생장등 2단 아연도금 수경재배 랙과 양액 탱크",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "furniture",
+      "indoor",
+      "greenhouse",
+      "hydroponics",
+      "uv-lamp",
+      "lettuce",
+      "tomato",
+      "nutrient-tank"
+    ],
+    "description": "통풍 루버와 상태 LED가 달린 3/4 아연도금 철제 상단 후드 아래 청록·보라색 UV 생장등을 2단으로 켜고, 상단 수로에는 싱싱한 결구상추 5포기, 하단 수로에는 붉은 방울토마토 덩굴을 재배하며 우측 기포 에메랄드 양액 유리 실린더와 펌프를 연결한 실내 수경재배 설비"
+  },
+  {
+    "id": "wl-f18-in-rad-surgical-autodoc",
+    "name": "방사능 정화·외상 수술용 개조 구시대 오토닥 베드",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "furniture",
+      "indoor",
+      "clinic",
+      "autodoc",
+      "medical",
+      "surgical-bed",
+      "crt-monitor",
+      "emerald-cross"
+    ],
+    "description": "청록 방사능 정화제·호박색 킬레이트 혈청 용기와 녹색 형광 심전도 CRT 모니터 콘솔을 곁들이고, 상부 무영등 갠트리에 레이저 소작기·원형 골절단 서보 수술팔 한 쌍과 하부 백색 법랑 하우징의 에메랄드 의료 십자 배지를 갖춘 개조 구시대 자동 수술 침대"
+  },
+  {
+    "id": "wl-f18-in-warlord-scrap-throne",
+    "name": "트럭 배기관·V8 엔진블록·괴수 뿔해골 레이더 군주 폐철 왕좌",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "wasteland-ruins",
+      "furniture",
+      "indoor",
+      "raider",
+      "warlord",
+      "throne",
+      "v8-engine",
+      "exhaust-pipes",
+      "beast-skull",
+      "tire-dais"
+    ],
+    "description": "체크무늬 철판과 사슬 스파이크를 두른 대형 오프로드 타이어 연단 위에 양쪽 V8 실린더 블록 팔걸이와 기움 가죽 좌석을 얹고, 빗금 도로표지 철판과 6연장 디젤 트럭 배기관 등받이 정점에 거대한 뿔 달린 황무지 괴수 두개골을 씌운 레이더 족장 왕좌"
+  },
+  {
+    "id": "wl-f18-in-mushroom-protein-vat",
+    "name": "절단 스테인리스 발효조 발광 동굴버섯 배양통과 수확 상자",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "furniture",
+      "indoor",
+      "greenhouse",
+      "mushroom",
+      "protein-vat",
+      "bioluminescent",
+      "brewing-vat",
+      "harvest-crate"
+    ],
+    "description": "상단을 토치로 절단한 원통형 스테인리스 양조 탱크 속 균사 배지에서 담청록 발광 주름과 황갈색 갓을 지닌 식용 동굴버섯 군락을 재배하며, 전면 황동 습도계·구리 분무관과 갓 수확한 버섯이 담긴 목재 슬랫 상자를 곁들인 단백질 배양조"
+  },
+  {
+    "id": "wl-f18-in-salvage-electronics-desk",
+    "name": "녹색 CRT 오실로스코프·납땜 인두·확대경 램프 고물 전자 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "furniture",
+      "indoor",
+      "workbench",
+      "electronics",
+      "oscilloscope",
+      "soldering",
+      "circuit-board",
+      "tinkerer"
+    ],
+    "description": "폐목재 상판과 리벳 강철 앞치마 작업대 위에 녹색 파형이 떠 있는 CRT 오실로스코프, 정전기 방지 매트 위의 에칭 회로기판과 불꽃 튀는 인두기, 구리 코일 보빈 한 쌍과 관절형 링 확대경 램프를 올리고 하단 선반에 폐차 배터리와 부품함을 수납한 기술자 책상"
+  },
+  {
+    "id": "wl-f18-in-tire-chandelier-hang",
+    "name": "쇠사슬 트럭 타이어 림·5구 철망 필라멘트 전구 레이더 샹들리에",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": true,
+    "tags": [
+      "wasteland-ruins",
+      "furniture",
+      "indoor",
+      "raider",
+      "chandelier",
+      "lighting",
+      "tire-rim",
+      "cage-bulbs",
+      "hanging"
+    ],
+    "description": "천장 고정판에서 내려온 세 줄의 녹슨 쇠사슬과 피복 전선에 대형 트럭 타이어와 5스포크 강철 휠 림을 수평으로 매달고, 둘레에 다섯 개의 따뜻한 백열 철망 케이지 전구와 톱니형 폐철 칼날 장식을 용접한 천장 조명"
+  }
+]

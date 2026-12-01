@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "무림 강호 Wave12 대증설 스토어 팩",
-  "summary": "Carbon Medium Gold-Standard 3/4 murim-wuxia Wave 1+2 pack (36 sprites, murim-wuxia.json)",
+  "summary": "Carbon Medium Gold-Standard 3/4 murim-wuxia Wave 1+2 pack (42 sprites, murim-wuxia.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_murim-wuxia-ogv2-w12",
         "name": "murim-wuxia-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "33bf5d1f5fa3896aa42ce7eca5e98349ac16ea2e1471f1de97c139f0d803f1d3",
+        "blob": "07ed367204e63df123ce69b4d67891c19e69fc21047f3173718f31f74a39d8a8",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 688,
+          "height": 704,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 680
+          "frameCount": 698
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 680,
+        "count": 698,
         "passability": [
           {
             "up": true,
@@ -4126,6 +4126,114 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -4808,9 +4916,45 @@
           "lower",
           "lower",
           "lower",
-          "lower"
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -15653,7 +15797,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (1,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (1,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15662,7 +15806,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15670,7 +15815,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (2,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (2,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15679,7 +15824,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15687,7 +15833,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (3,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (3,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15696,7 +15842,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15704,7 +15851,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (4,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (4,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15713,7 +15860,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15721,7 +15869,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (1,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (1,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15730,7 +15878,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15738,7 +15887,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (2,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (2,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15747,7 +15896,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15755,7 +15905,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (3,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (3,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15764,7 +15914,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15772,7 +15923,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (4,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (4,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15781,7 +15932,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -16892,6 +17044,312 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "용문표국 한글 목각 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-escort-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "용문표국"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용문표국 한글 목각 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-escort-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "용문표국"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용문표국 한글 목각 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-escort-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "용문표국"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태백객잔 한글 목각 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-grand-inn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "태백객잔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태백객잔 한글 목각 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-grand-inn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "태백객잔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태백객잔 한글 목각 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-grand-inn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "태백객잔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취홍루 한글 화방 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-courtesan-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "취홍루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취홍루 한글 화방 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-courtesan-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "취홍루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취홍루 한글 화방 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-courtesan-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "취홍루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀시암방 한글 암시장 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-black-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "귀시암방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀시암방 한글 암시장 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-black-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "귀시암방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀시암방 한글 암시장 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-black-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "귀시암방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕당 한글 약방 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-medicine-hall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "약왕당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕당 한글 약방 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-medicine-hall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "약왕당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕당 한글 약방 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-medicine-hall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "약왕당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천하제일문 한글 산문 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-shanmen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "천하제일문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천하제일문 한글 산문 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-shanmen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "천하제일문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천하제일문 한글 산문 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-shanmen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "천하제일문"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -17062,7 +17520,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "용문표국 본채 대문·망루·청기와 겹처마·표기 깃발·백회벽과 주칠 기둥",
+              "description": "용문표국 본채 대문·망루·청기와 겹처마·황금 반룡 표기 문장 현판·용문장 깃발·백회벽과 주칠 기둥",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17272,7 +17730,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "용문객잔 이층 목조 대주루(2층 난간 홍등·청기와 용마루·1층 열린 주방/술독)",
+              "description": "용문객잔 이층 목조 대주루(황금 주호·김 나는 찻사발 픽토그램 현판·호리병 주렴기·2층 난간 홍등·1층 열린 주방)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17446,7 +17904,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "취홍루 강남 수변 화방 기루(분홍 비단 휘장·조각 난간·유리기와)",
+              "description": "취홍루 강남 수변 화방 기루(진홍 모란연화·비파 픽토그램 현판·분홍 비단 휘장·조각 난간·유리기와)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17588,7 +18046,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "귀시 암시장 비밀 전당포(검푸른 기와·해골 등롱·철창 창구)",
+              "description": "귀시 암시장 비밀 전당포(귀면·방공동전 픽토그램 현판·고동전 당포기·검푸른 기와·귀화 등롱·철창 창구)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17730,7 +18188,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "약왕곡 약초 건조 정자 공방(채반 위 오색 약재·호리병 간판)",
+              "description": "약왕곡 약초 건조 정자 공방(비취 약호리병·오엽산삼 픽토그램 현판·채반 위 오색 약재·호리병 간판)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -18471,7 +18929,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·장경각 현판)",
+              "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·금빛 팔정법륜 쌍연화 픽토그램 현판)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -19871,7 +20329,7 @@
           {
             "id": "mu-w12-in-calligraphy-wall",
             "kind": "section",
-            "name": "무관 '무(武)' 대자 족자와 쌍검 현판",
+            "name": "무관 수묵 쌍룡보검도 족자와 쌍검 현판",
             "width": 4,
             "height": 2,
             "tileSize": 16,
@@ -19907,16 +20365,17 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "무관 정면 '무(武)' 대자 족자와 쌍검 벽걸이 현판",
+              "description": "무관 정면 수묵 쌍룡희주·보검도 족자와 쌍검 벽걸이 현판 (무문자 만국공통 화폭)",
               "placementRules": "",
               "tags": [
                 "murim",
                 "indoor",
                 "wall",
-                "calligraphy",
+                "scroll",
+                "dragon",
                 "sword",
                 "dojo",
-                "무관 '무(武)' 대자 족자와 쌍검 현판",
+                "무관 수묵 쌍룡보검도 족자와 쌍검 현판",
                 "mu-w12-in-calligraphy-wall"
               ],
               "role": "prop",
@@ -20418,24 +20877,306 @@
                 "dy": 2
               }
             }
+          },
+          {
+            "id": "mu-sign-ko-escort-hq",
+            "kind": "section",
+            "name": "용문표국 한글 목각 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  680,
+                  681,
+                  682
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "용문표국 본채 대문 픽토그램 본체의 sign 슬롯(dx=2, dy=4)에 덧씌우는 주칠 금자 한국어('용문표국') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "용문표국",
+                "용문표국 한글 목각 현판 (오버레이)",
+                "mu-sign-ko-escort-hq"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-grand-inn",
+            "kind": "section",
+            "name": "태백객잔 한글 목각 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  683,
+                  684,
+                  685
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강호 이층 대주루 객잔 픽토그램 본체의 sign 슬롯(dx=2, dy=5)에 덧씌우는 삼나무 금자 한국어('태백객잔') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "태백객잔",
+                "태백객잔 한글 목각 현판 (오버레이)",
+                "mu-sign-ko-grand-inn"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-courtesan-pavilion",
+            "kind": "section",
+            "name": "취홍루 한글 화방 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  686,
+                  687,
+                  688
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강남 화방 기루 픽토그램 본체의 sign 슬롯(dx=2, dy=4)에 덧씌우는 자단목 모란 금자 한국어('취홍루') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "취홍루",
+                "취홍루 한글 화방 현판 (오버레이)",
+                "mu-sign-ko-courtesan-pavilion"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-black-market",
+            "kind": "section",
+            "name": "귀시암방 한글 암시장 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  689,
+                  690,
+                  691
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "귀시 암시장 비밀 전당포 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 초목 청동록 한국어('귀시암방') 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "귀시암방",
+                "귀시암방 한글 암시장 현판 (오버레이)",
+                "mu-sign-ko-black-market"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-medicine-hall",
+            "kind": "section",
+            "name": "약왕당 한글 약방 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  692,
+                  693,
+                  694
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "약왕곡 약초 공방 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 비취 금자 한국어('약왕당') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "약왕당",
+                "약왕당 한글 약방 현판 (오버레이)",
+                "mu-sign-ko-medicine-hall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-shanmen",
+            "kind": "section",
+            "name": "천하제일문 한글 산문 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  695,
+                  696,
+                  697
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "명문정파 산문·장경각 픽토그램 본체의 sign 슬롯(dx=1, dy=6)에 덧씌우는 군청 금자 한국어('천하제일문') 대현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "천하제일문",
+                "천하제일문 한글 산문 현판 (오버레이)",
+                "mu-sign-ko-shanmen"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "60ce05f50fceb3baa41fe40188eee1491ee4566beb7c6ed2c9d7ab90d2c43dff"
+    "b0f1196e07120cd7504e6da26f8db70f7ceb7309bd13c444b88fe309f1fd0a14"
   ],
   "blobs": [
     {
-      "sha256": "33bf5d1f5fa3896aa42ce7eca5e98349ac16ea2e1471f1de97c139f0d803f1d3",
+      "sha256": "07ed367204e63df123ce69b4d67891c19e69fc21047f3173718f31f74a39d8a8",
       "mime": "image/png",
-      "bytes": 128580
+      "bytes": 132645
     },
     {
-      "sha256": "60ce05f50fceb3baa41fe40188eee1491ee4566beb7c6ed2c9d7ab90d2c43dff",
+      "sha256": "b0f1196e07120cd7504e6da26f8db70f7ceb7309bd13c444b88fe309f1fd0a14",
       "mime": "image/png",
-      "bytes": 149469
+      "bytes": 154354
     }
   ]
 }
