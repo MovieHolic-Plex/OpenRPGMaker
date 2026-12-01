@@ -1235,7 +1235,6 @@ const fillRegion: ToolDefinition = {
         setLayerTileAt(map, layerNo, cell.y * map.width + cell.x, tile);
       }
     }
-    const mutatedCells = changedLayerCells(map, before);
     let appliedWaterPalette: { readonly id: string; readonly ko: string } | undefined;
     if (group.role === "water" && layerNo === 1 && exit.cells.length > 0 && args._exactCells !== true) {
       const matTrim = typeof args.material === "string" ? args.material.trim() : "";
@@ -1259,6 +1258,7 @@ const fillRegion: ToolDefinition = {
         featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });
       }
     }
+    const mutatedCells = changedLayerCells(map, before);
     compactMapLayers(map);
     const skippedAll = [...structure.skipped, ...events.skipped, ...filtered.skipped];
     const shapeNote = shape === "rect" ? "" : ` shape=${shape}`;
