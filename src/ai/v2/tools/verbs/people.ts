@@ -57,6 +57,7 @@ export function peopleVerbs(c: VerbContext) {
         do: { type: "string", enum: ["walk", "say", "appear", "face", "wait", "fade", "tint", "weather", "shake", "flash", "music", "emote", "camera", "look", "vanish", "choose", "clash", "particles"] },
         who: { type: "string" }, to: { type: "string", description: "spot word (or 'x,y')" }, text: { type: "string" },
         a: { type: "string", description: "clash: fighter A" }, b: { type: "string", description: "clash: fighter B" },
+        fighters: { type: "array", items: { type: "string" }, description: "clash: 3+ NPC simultaneous melee" },
         rounds: { type: "integer", description: "clash: 1–4 rounds (default 2)" },
         style: { type: "string", enum: ["duel", "brawl", "shove", "cross"], description: "clash: duel|brawl|shove|cross (standoff & dash-past)" },
         pace: { type: "string", enum: ["slow", "normal", "fast"], description: "clash: tempo" },

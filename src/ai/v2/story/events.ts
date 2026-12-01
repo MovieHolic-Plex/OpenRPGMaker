@@ -26,6 +26,7 @@ import type { BuildRun, ContentBuildResult, EventBeat, EventSpec } from "../shar
 import { Cell, PLAYER, WalkRecord, CutsceneStage, StageSim } from "./eventStage";
 import { ROAD, HERO_NEAR, MIN_WALK, roadsFor, planRoadWalk, approachSpot, approachSteps, towardSpot, arrivalCell, nearHero, dirTo } from "./eventWalks";
 import { AFTER_SCENE_LABEL, isHero, leaderCharset, npcFace, heroFace, defaultFollowUp, findNpcByName, afterPageChoice, CHOOSE_LABEL, chooseCommand } from "./eventCast";
+import { planClashBeat } from "./eventClash";
 
 export const EVENT_CARD =
   "Events spec: {kind:'cutscene'|'talk'|'trigger', when?:'game-start'|'enter'|'touch'|'talk', mapId?, where?, at?, after?, afterPage?, afterTalk?, beats:[…]}. " +
@@ -36,7 +37,7 @@ export const EVENT_CARD =
   "face{who,toward} / wait{ms} / fade{dir:'in'|'out'} / " +
   "tint{tone:'night'|'dusk'|'dawn'|'sepia'|'clear'} (persists until clear) / weather{weather:'rain'|'storm'|'snow'|'fog'|'none',intensity?:0~1} (real weather, not tint; persists) / shake{strength?,axis?,ms?} (vertical=quake/thud, horizontal=impact; not camera) / flash{color?,ms?} (not fade) / music{action:'bgm'|'se'|'bgs'|'stop'|'fade',query} (query = sound word; horror SFX synthesized) / emote{who,emote} (emotion icon over head, not a line) / camera{to} (spot/person/'x,y'/'back') / " +
   "look{who,as:'shadow'|'ghost'|'normal'} / vanish{who} = vanish like smoke (a «passing» shadow walks across and vanishes) / " +
-  "clash{a,b,rounds?,style?,pace?,mood?,finisher?} = two characters fight on the map (duel/brawl/shove/cross; slow/normal/fast; comic/serious/heavy/desperate; kneel/fall/knockback; works on any NPC) / " +
+  "clash{a,b,fighters?,rounds?,style?,pace?,mood?,finisher?} = 2-NPC or 3+ simultaneous melee on map (auto-approaches; duel/brawl/shove/cross; slow/normal/fast; comic/serious/heavy/desperate; kneel/fall/knockback; any NPC) / " +
   "particles{who?,preset,ms?} = burst particles / " +
   "choose{who,text?,options} = player choice branch (replies, gold, item; runs once with after:'<NPC>'; beats after choose play in every branch). " +
   "Town and person names in lines must be the ones already in map names and existing NPC lines (do not invent new ones). " +
@@ -116,7 +117,11 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   for (const b of spec.beats) {
     if (b.do === "appear") { noteName(b.who); if (!appearBeat.has(b.who)) appearBeat.set(b.who, b); }
     else if (b.do === "say" || b.do === "walk" || b.do === "face" || b.do === "look" || b.do === "vanish") noteName(b.who);
-    else if (b.do === "clash") { noteName(b.a); noteName(b.b); }
+    else if (b.do === "clash") {
+      noteName(b.a);
+      noteName(b.b);
+      for (const f of b.fighters ?? []) noteName(f);
+    }
     else if (b.do === "particles") noteName(b.who);
   }
   const knownName = (s: string): boolean => names.includes(s) || !!findNpcByName(map!, s);
@@ -516,20 +521,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         break;
       }
       case "clash": {
-        const keyA = keyOf(b.a) ?? ensureActor(b.a, i);
-        const keyB = keyOf(b.b) ?? ensureActor(b.b, i);
-        if (!keyA || !keyB) { warnings.push(`clash: 싸울 인물 '${b.a}' 또는 '${b.b}' 을(를) 찾지 못했다.`); break; }
-        const cellA = sim.actors.get(keyA)?.cell;
-        const cellB = sim.actors.get(keyB)?.cell;
-        const dir = cellA && cellB ? dirTo(cellA, cellB) : "right";
-        const rounds = Math.max(1, Math.min(4, Math.round(b.rounds ?? (b.style === "cross" ? 1 : 2))));
-        const style = b.style ?? "duel";
-        const pace = b.pace;
-        const mood = b.mood;
-        const finisher = b.finisher ?? "none";
-        out.push({ kind: "clash", a: idFor(keyA), b: idFor(keyB), rounds, style, ...(pace ? { pace } : {}), ...(mood ? { mood } : {}), finisher, dir });
-        effects.push(`${b.a} and ${b.b} clash (${style}/${mood ?? "default"}/${pace ?? "default"}, ${rounds} rounds${finisher !== "none" ? `, finisher ${finisher}` : ""})`);
-        sim.snapshot(`${b.a}↔${b.b} 충돌`);
+        planClashBeat(b, i, { sim, out, warnings, effects, keyOf, ensureActor, idFor });
         break;
       }
       case "particles": {
