@@ -1,4 +1,5 @@
 import { chatCompletion, type AiConfig, type ChatMessage, type ChatResult } from "@/ai/llmClient";
+import { CURRENT_MONSTER_ART_IDS } from "@/assets/currentMonsterArt";
 import { MONSTER_CATALOG } from "@/assets/monsterCatalog";
 import { PIXEL_ENEMY_PORTRAIT_URLS } from "@/assets/pixelEnemyPortraits";
 import { findWorldCanonAbsenceHits, worldCanonPromptSection } from "@/ai/worldCanonContext";
@@ -78,15 +79,43 @@ function pixelMonsterChoices(): string {
     .join("\n");
 }
 
-const FALLBACK_PIXEL_MONSTER_ID = "generated-enemy-slime-green";
+function stableHash(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i += 1) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 
-/** 목록 밖 id 는 id·이름 조각이 겹치는 도트 몬스터로, 못 찾으면 슬라임으로 맞춘다. */
-function pickPixelMonsterId(raw: string, name: string): string {
+/** 목록 밖 id 는 id·이름·태그 낱말이 겹치는 도트 몬스터로, 못 찾으면 이름 해시로 전체 도트 풀에서 결정적 분산 선택(단일 슬라임 폴백 금지). */
+export function pickPixelMonsterId(raw: string, name: string): string {
   if (PIXEL_ENEMY_PORTRAIT_URLS[raw]) return raw;
-  const words = `${raw} ${name}`.toLowerCase().split(/[^a-z0-9가-힣]+/u).filter((word) => word.length >= 2 && word !== "generated" && word !== "enemy");
+  const words = `${raw} ${name}`
+    .toLowerCase()
+    .split(/[^a-z0-9가-힣]+/u)
+    .filter((word) => word.length >= 2 && word !== "generated" && word !== "enemy" && word !== "id");
   const ids = Object.keys(PIXEL_ENEMY_PORTRAIT_URLS);
-  const hit = ids.find((id) => words.some((word) => id.includes(word) || (MONSTER_CATALOG[id]?.name ?? "").includes(word)));
-  return hit ?? FALLBACK_PIXEL_MONSTER_ID;
+  const hit = ids.find((id) => {
+    const meta = MONSTER_CATALOG[id];
+    const idTokens = new Set(id.toLowerCase().split(/[^a-z0-9]+/u).filter(Boolean));
+    const metaText = `${meta?.name ?? ""} ${(meta?.tags ?? []).join(" ")}`.toLowerCase();
+    const metaTokens = new Set(metaText.split(/[^a-z0-9가-힣]+/u).filter(Boolean));
+    return words.some((word) => {
+      if (/^[a-z0-9]+$/u.test(word)) return idTokens.has(word) || metaTokens.has(word);
+      return metaText.includes(word);
+    });
+  });
+  if (hit) return hit;
+  const standardNonSlime = CURRENT_MONSTER_ART_IDS.filter(
+    (id) => Boolean(PIXEL_ENEMY_PORTRAIT_URLS[id]) && !/(?:slime|ooze)/iu.test(id),
+  );
+  const nonSlime = standardNonSlime.length > 0
+    ? standardNonSlime
+    : ids.filter((id) => !/(?:slime|ooze)/iu.test(id));
+  const pool = nonSlime.length > 0 ? nonSlime : ids;
+  const key = `${name.trim()}|${raw.trim()}`;
+  return pool[stableHash(key || "monster") % pool.length] ?? ids[0]!;
 }
 
 function slugify(name: string): string {

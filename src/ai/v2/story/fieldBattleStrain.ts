@@ -2,6 +2,7 @@
 // 할 일 관문 «[게임 검사 전투 세기]» — 이번 실행에서 새로 둔 필드 전투(닿으면 싸우는 상징 적)를 시작 파티로 재 본다. 프로젝트는 바꾸지 않는다.
 // (pathBattleBudget.ts 에서 옮겼다 — 길 위 전투 맞추기와 재료만 같이 쓴다.)
 import { simulateBattle } from "@/battle/simulate";
+import { FIELD_BIOME_SPECS, biomeEnemyCandidates, inferFieldBiome, rankFieldTroopsForBiome } from "@/project/fieldMonsterBiome";
 import type { GameMap, Project } from "@/project/types";
 import { buildsWholeGame } from "../request/readers";
 import { WEAK_FOE_ASK } from "../request/combat";
@@ -39,7 +40,7 @@ export function fieldBattleStrain(before: Project, after: Project, task: string)
   };
   const troopName = (id: string) => after.database.troops.find((t) => t.id === id)?.name ?? id;
   const pct = (v: number) => `${Math.round(v * 100)}%`;
-  const perMap: { name: string; ids: string[]; lines: string[] }[] = [];
+  const perMap: { map: GameMap; name: string; ids: string[]; lines: string[] }[] = [];
   const bad = new Set<string>();
   for (const map of Object.values(after.maps)) {
     const prev = before.maps[map.id];
@@ -63,13 +64,24 @@ export function fieldBattleStrain(before: Project, after: Project, task: string)
     }
     const chain = fresh.reduce((sum, id) => sum + measure(id).loss, 0);
     if (fresh.length > 1 && chain > PRE_BOSS_BUDGET) problems.push(`${name}: 이 맵의 필드 적 ${fresh.length}무리를 이어 싸우면 HP 손실 합 ${pct(chain)}(예산 ${pct(PRE_BOSS_BUDGET)}) — 회복 없이 가면 전멸한다`);
-    if (problems.length) perMap.push({ name, ids, lines: problems });
+    if (problems.length) perMap.push({ map, name, ids, lines: problems });
   }
   if (!perMap.length) return [];
   const hp = (id: string) => (after.database.troops.find((t) => t.id === id)?.enemyIds ?? []).reduce((s, e) => s + (after.database.enemies.find((x) => x.id === e)?.stats.maxHp ?? 0), 0);
-  const easy = after.database.troops.filter((t) => !bad.has(t.id) && !t.id.startsWith(PATH_TROOP_PREFIX)).sort((a, b) => hp(a.id) - hp(b.id)).slice(0, 6)
-    .filter((t) => { const m = measure(t.id); return m.win >= 1 && m.loss >= 0.03 && m.loss <= WEAK_LOSS; }).map((t) => `${t.id}(${t.name ?? ""}, 손실 ${pct(measure(t.id).loss)})`);
-  const fix = ` 필드 적의 troopId 를 시작 파티가 이기는 무리로 바꾸거나(${easy.length ? `예: ${easy.join(", ")}` : "upsert_troop 으로 적 한두 마리 무리를 만들고 simulate_battle 로 승률 100%·손실 35% 이하 확인"}) 수를 줄인다 — 이야기상 강한 적이면 회복 지점을 앞에 두고 보고에 적는다.`;
-  // 맵마다 한 문제(이벤트 id 를 실어 기존 결함 가르기·관문 항목 열쇠가 맵 단위로 선다).
-  return perMap.map((m) => tagged("game", "전투 세기", `${m.lines.join(" / ")} (이벤트 ${m.ids.join(", ")}).${fix}`));
+  const passingIds = after.database.troops
+    .filter((t) => !bad.has(t.id) && !t.id.startsWith(PATH_TROOP_PREFIX))
+    .sort((a, b) => hp(a.id) - hp(b.id))
+    .slice(0, 20)
+    .filter((t) => { const m = measure(t.id); return m.win >= 1 && m.loss >= 0.03 && m.loss <= WEAK_LOSS; })
+    .map((t) => t.id);
+  // 맵마다 한 문제 — 해당 맵의 필드 바이옴(들판·숲·동굴·사막·설원·묘지…)에 어울리는 통과 무리와 적 후보를 안내한다.
+  return perMap.map((m) => {
+    const biome = inferFieldBiome(after, m.map);
+    const biomeLabel = FIELD_BIOME_SPECS[biome].label;
+    const ranked = rankFieldTroopsForBiome(after, passingIds, biome, { excludeBoss: true, uniqueArt: true }).slice(0, 4);
+    const easy = ranked.map((id) => `${id}(${troopName(id)}, 손실 ${pct(measure(id).loss)})`);
+    const biomeFoes = biomeEnemyCandidates(after, biome).slice(0, 3).map((e) => `${e.id}(${e.name})`).join(", ");
+    const fix = ` ${biomeLabel} 환경에 맞는 무리로 바꾸거나(${easy.length ? `통과 무리: ${easy.join(", ")}; ` : ""}${biomeFoes ? `${biomeLabel} 추천 적: ${biomeFoes} — ` : ""}upsert_troop·tune_enemy·simulate_battle 로 승률 100%·손실 35% 이하 확인, 슬라임만 반복 배치하지 말 것) 수를 줄인다 — 이야기상 강한 적이면 회복 지점을 앞에 두고 보고에 적는다.`;
+    return tagged("game", "전투 세기", `${m.lines.join(" / ")} (이벤트 ${m.ids.join(", ")}).${fix}`);
+  });
 }
