@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.497.0 — 2026-12-01
+
+### 주요 변경
+
+- **portraits,ai** — ship dual 144px pixel-hd + 256px smooth portraits for all 541 sets and add face-gen skill (#5655) (`54aae6f`)
+
+### 기능
+
+- **portraits,ai** — ship dual 144px pixel-hd + 256px smooth portraits for all 541 sets and add face-gen skill (#5655) (`54aae6f`)
+
 ## 0.496.0 — 2026-12-01
 
 ### 주요 변경
