@@ -675,6 +675,7 @@ export function placeVerbs(c: VerbContext) {
       let spec = applyPatch(record.spec, patch, floor);
       const effectiveBuilder = spec.type === "interior" && hasLayout(spec) ? interiorBuilder : builder;
       const prevForBuild = effectiveBuilder.id === record.builder ? record : undefined;
+      if (!prevForBuild) spec = { ...spec, mapId: patch.mapId };
       // 고치며 더한 구역·설계 없던 방도 모델이 설계한다(원래 방을 지키는 keep 구역은 빼고).
       const redesigned = onlyAnchors || effectiveBuilder.id !== interiorBuilder.id || hasLayout(spec) ? undefined : await designMissingRooms(env, spec, "edit_place 설계 빈 방");
       if (redesigned) spec = redesigned.spec;
@@ -682,7 +683,7 @@ export function placeVerbs(c: VerbContext) {
       if (hasLayout(spec)) spec = { ...spec, hints: { ...(spec.hints ?? {}), layoutRepairsLeft: 2 - layoutTries } };
       env.emit({ type: "execution_status", name: "v2.repair", ok: true, summary: `${spec.name} 고치는 중(${record.rounds + 1}바퀴)` });
       const before = { project: env.ctx.project, record, seen: new Map(record.result.mapIds.map((m) => [m, session.seen.get(m)!] as const).filter(([, v]) => !!v)) };
-      const built = onlyAnchors && effectiveBuilder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : effectiveBuilder.build(run, spec, prevForBuild);
+      const built = onlyAnchors && prevForBuild && effectiveBuilder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : effectiveBuilder.build(run, spec, prevForBuild);
       if (hasLayout(spec)) { if (!built.ok && /^Rejected:/u.test(built.summary)) session.layoutRejects.set(spec.name, layoutTries + 1); else if (built.ok) session.layoutRejects.delete(spec.name); }
       const rejectedLayout = (built.state as { bbox?: "dungeon" | "village"; rejected?: string[] } | undefined);
       if (!built.ok && rejectedLayout?.bbox && rejectedLayout.rejected) {
