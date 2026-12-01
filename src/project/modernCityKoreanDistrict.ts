@@ -3,8 +3,8 @@
 // 길 위계: 대로는 많아야 하나(차도 4~6칸·중앙선·횡단보도·넓은 보도) · 이면도로 2칸(일방, 중앙선 없음) · 골목 3~4칸(차선 없음, 골목 바닥 — 차도가 아니다).
 // 블록: 건물 줄은 남쪽 길로 문을 내고, 줄 사이 1~2칸 골목 틈이 위아래 길을 잇는다. 건물 뒤는 마당(뒤 주차·나무·잡동사니), 빈 필지는 주차장·쌈지 공원·놀이터·시장 통로·공사장.
 // 잔디밭은 쌈지 공원 가장자리와 천변 둑뿐이다. 순수 함수(프로젝트를 모른다) — 도달은 여기서 보수적으로 한 번 재고, 도구가 엔진 통행으로 다시 잰다.
-import { transitLane } from "./mapTransit";
-import { autoTrafficRoutes, DEFAULT_MODERN_CAR_MIX, type RoadBand, type StopAnchor } from "./transitAuto";
+import { transitLane, type MapTransitSignal, type MapTransitSlowZone } from "./mapTransit";
+import { autoTrafficRoutes, DEFAULT_KOREAN_CAR_MIX, straightPathIndex, type RoadBand, type StopAnchor } from "./transitAuto";
 import { BIG_STREET_TREES, Board, mulberry, pick, shuffle, type MCPalette } from "./modernCityBoard";
 import { KR_DISTRICT_DATA, pickDistrictKind, type KRDistrictKind, type KRStrip } from "./modernCityDistrictKinds";
 import { fillBuildingRow, koreanBuildingCatalog, type KRPlaced, type KRRowState } from "./modernCityKoreanBuildings";
@@ -570,12 +570,14 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   }
   // 바닥 표시: 과속방지턱·노면 글씨(이면도로), 버스 정차 칸, 횡단보도 앞 바닥 신호, 소방차 전용, 빗물받이·맨홀·얼룩·금·낙엽. 그림이 없으면 아무것도 놓지 않는다.
   const D2 = (id: string) => `mc-prop-kr-${id}`;
+  const speedBumps: Array<{ x: number; band: Band }> = [];
+  const schoolZones: Array<{ x: number; band: Band }> = [];
   for (const band of bands) {
     const t = band.s.t;
     if (t === "side" || t === "sidep") {
       const clear = (x: number) => !crossing(band).some((v) => x >= v.x - 2 && x < v.x + v.w + 2) && !crossings.some((c) => c.band === band && x >= c.x - 2 && x <= c.x + 3);
-      for (let x = 6 + Math.floor(r() * 10); x < W - 6; x += 18 + Math.floor(r() * 10)) if (clear(x) && putDecal(b, D2("speed-bump"), x, band.roadY!, ["road"]) && clear(x + 4)) putDecal(b, D2("road-slow"), x + 3, band.roadY!, ["road"]);
-      if (kind.schoolZone) for (let tr = 0; tr < 12; tr++) { const x = 3 + Math.floor(r() * (W - 8)); if (clear(x) && clear(x + 1) && putDecal(b, D2("road-school"), x, band.roadY!, ["road"])) break; }
+      for (let x = 6 + Math.floor(r() * 10); x < W - 6; x += 18 + Math.floor(r() * 10)) if (clear(x) && putDecal(b, D2("speed-bump"), x, band.roadY!, ["road"])) { speedBumps.push({ x, band }); if (clear(x + 4)) putDecal(b, D2("road-slow"), x + 3, band.roadY!, ["road"]); }
+      if (kind.schoolZone) for (let tr = 0; tr < 12; tr++) { const x = 3 + Math.floor(r() * (W - 8)); if (clear(x) && clear(x + 1) && putDecal(b, D2("road-school"), x, band.roadY!, ["road"])) { schoolZones.push({ x, band }); break; } }
       for (let x = 3 + Math.floor(r() * 8); x < W - 2; x += 11 + Math.floor(r() * 8)) putDecal(b, D2("drain-grate"), x, band.y0 + 1, ["walk"]);
     } else if (t === "blvd") {
       for (const c of crossings) if (c.band === band) { putDecal(b, D2("floor-signal"), c.x, band.y0 + 3, ["walk"]); putDecal(b, D2("floor-signal"), c.x, band.roadY! + band.roadW!, ["walk"]); }
@@ -596,16 +598,52 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   if (!reaches(b, start, [...b.buildings.flatMap((d) => d.access), ...subwayExits.map((e) => e.step)])) throw new Error("문 접근칸에 닿지 못하는 배치");
   const named = new Map<string, number>();
   const buildings = b.buildings.map((d) => { const k = (named.get(d.name) ?? 0) + 1; named.set(d.name, k); return k > 1 ? { ...d, name: `${d.name} ${k}` } : d; });
-  // 달리는 차: 대로는 두 방향 + 버스, 이면도로는 일방(승용·택시·승합·스쿠터만)
+  // 달리는 차: 대로는 두 방향 + 버스 + 교차로 회전, 이면도로는 일방(승용·택시·승합·스쿠터만). 긴급차는 기본 풀에서 제외.
   const seed = spec.seed ?? 0, grid = { width: W, height: H };
-  const mix = DEFAULT_MODERN_CAR_MIX.map((_, i) => DEFAULT_MODERN_CAR_MIX[(i + Math.abs(seed)) % DEFAULT_MODERN_CAR_MIX.length]!);
+  const mix = DEFAULT_KOREAN_CAR_MIX.map((_, i) => DEFAULT_KOREAN_CAR_MIX[(i + Math.abs(seed)) % DEFAULT_KOREAN_CAR_MIX.length]!);
   const civil = mix.filter((v) => /car2|sedan|taxi|van|scooter/.test(v));
   const main: RoadBand[] = bands.filter((x) => x.s.t === "blvd").map((x) => ({ axis: "ew", edge: x.roadY!, width: x.roadW!, from: 0, to: W - 1, edgeToEdge: true }));
-  const minor: RoadBand[] = [...bands.filter((x) => x.s.t === "side" || x.s.t === "sidep").map((x): RoadBand => ({ axis: "ew", edge: x.roadY!, width: 2, from: 0, to: W - 1, edgeToEdge: true })), ...vroads.filter((v) => v.through && !v.lane).map((v): RoadBand => ({ axis: "ns", edge: v.x + 1, width: 2, from: 0, to: H - 1, edgeToEdge: true }))];
-  const routes = [
+  const nsMinor: RoadBand[] = vroads.filter((v) => v.through && !v.lane).map((v): RoadBand => ({ axis: "ns", edge: v.x + 1, width: 2, from: 0, to: H - 1, edgeToEdge: true }));
+  const ewMinor: RoadBand[] = bands.filter((x) => x.s.t === "side" || x.s.t === "sidep").map((x): RoadBand => ({ axis: "ew", edge: x.roadY!, width: 2, from: 0, to: W - 1, edgeToEdge: true }));
+  const minor: RoadBand[] = [...ewMinor, ...nsMinor];
+  const turnRoutes = main.length && nsMinor.length
+    ? autoTrafficRoutes([...main, ...nsMinor], grid, { vehicles: civil.length ? civil : mix, drive: "right", headwaySec: 16, includeTurns: true }).routes.filter((rt) => rt.id.startsWith("turn-"))
+    : [];
+  const routes = spec.traffic === false ? [] : [
     ...autoTrafficRoutes(main, grid, { vehicles: mix, busVehicle: "mc-veh-bus-a", drive: "right", headwaySec: 14, busHeadwaySec: 40, busStops }).routes,
     ...autoTrafficRoutes(minor, grid, { vehicles: civil.length ? civil : mix, drive: "right", headwaySec: 22 }).routes,
+    ...turnRoutes,
   ];
+  // 단독 횡단보도 신호등·과속방지턱·어린이보호구역 연동: 대로 보행신호 정지선 + 이면도로 감속/바운스 구간 부착.
+  for (const rt of routes) {
+    if (rt.path.length !== 2 || rt.path[0]!.y !== rt.path[1]!.y) continue;
+    const laneY = rt.path[0]!.y;
+    const goRight = rt.path[1]!.x > rt.path[0]!.x;
+    const signals: MapTransitSignal[] = [];
+    for (const c of crossings) {
+      if (c.band.s.t !== "blvd" || c.band.roadY === undefined) continue;
+      if (laneY < c.band.roadY || laneY >= c.band.roadY + c.band.roadW!) continue;
+      const stopX = goRight ? c.x - 1 : c.x + 2;
+      const idx = straightPathIndex(rt.path, stopX, laneY);
+      if (idx === null) continue;
+      const crossCells: Array<{ x: number; y: number }> = [];
+      for (let x = c.x; x <= c.x + 1; x++) for (let y = c.band.roadY; y < c.band.roadY + c.band.roadW!; y++) crossCells.push({ x, y });
+      signals.push({ index: idx, axis: "ew", crossCells });
+    }
+    if (signals.length) rt.signals = signals;
+    const slowZones: MapTransitSlowZone[] = [];
+    for (const sb of speedBumps) {
+      if (sb.band.roadY === undefined || laneY < sb.band.roadY || laneY >= sb.band.roadY + sb.band.roadW!) continue;
+      const idx = straightPathIndex(rt.path, sb.x, laneY);
+      if (idx !== null) slowZones.push({ from: Math.max(0, idx - 1), to: idx + 1, speedMul: 0.46, bump: true });
+    }
+    for (const sz of schoolZones) {
+      if (sz.band.roadY === undefined || laneY < sz.band.roadY || laneY >= sz.band.roadY + sz.band.roadW!) continue;
+      const idx = straightPathIndex(rt.path, sz.x, laneY);
+      if (idx !== null) slowZones.push({ from: Math.max(0, idx - 3), to: idx + 5, speedMul: 0.62 });
+    }
+    if (slowZones.length) rt.slowZones = slowZones;
+  }
   if (uses.length) b.notes.push(`lots: ${uses.join(" · ")}`);
   return {
     lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props,
