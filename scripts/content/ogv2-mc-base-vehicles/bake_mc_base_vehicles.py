@@ -193,42 +193,90 @@ def bake(dry: bool = False) -> None:
 
     mine: dict[int, tuple[Image.Image, dict, str, dict | None]] = {}
 
-    # Deduplicate identical 16x16 RGBA tiles across the 191 vehicle recolors so sheet height stays compact!
+    # Pre-group existing pins by shared tile ID and current cell RGBA bytes so that if a
+    # future partial redraw changes one kit's cell while another kit sharing that tile ID
+    # stays unchanged, the unchanged pixel group keeps the existing tile ID and divergent
+    # groups split cleanly onto new (or matching deduplicated) tile IDs.
+    current_cell_bytes: dict[str, bytes] = {}
+    for orig_kit in ts["structureKits"]:
+        kid = orig_kit["id"]
+        if not kid.startswith("mc-veh-"):
+            continue
+        im = gated_images[kid]
+        for ry in range(orig_kit["height"]):
+            for rx in range(orig_kit["width"]):
+                cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
+                if cell.getbbox():
+                    current_cell_bytes[f"ogv2mcveh:{kid}:{rx},{ry}"] = cell.tobytes()
+
+    pins_by_tid: dict[int, list[str]] = {}
+    for pk, tid in list(own["cells"].items()):
+        if pk in current_cell_bytes:
+            pins_by_tid.setdefault(tid, []).append(pk)
+
     rgba_to_tid: dict[bytes, int] = {}
+    sheet_rows = sheet.height // T
+    for tid, pks in pins_by_tid.items():
+        by_bytes: dict[bytes, list[str]] = {}
+        for pk in pks:
+            by_bytes.setdefault(current_cell_bytes[pk], []).append(pk)
+        tx, ty = (tid % cols) * T, (tid // cols) * T
+        sheet_bytes = (
+            sheet.crop((tx, ty, tx + T, ty + T)).tobytes()
+            if (tid // cols) < sheet_rows
+            else None
+        )
+        keeper_bytes = (
+            sheet_bytes
+            if sheet_bytes in by_bytes
+            else max(by_bytes.items(), key=lambda kv: len(kv[1]))[0]
+        )
+        if keeper_bytes in rgba_to_tid and rgba_to_tid[keeper_bytes] != tid:
+            for pk in pks:
+                own["cells"].pop(pk, None)
+        else:
+            rgba_to_tid[keeper_bytes] = tid
+            for b_val, group_pks in by_bytes.items():
+                if b_val != keeper_bytes:
+                    for pk in group_pks:
+                        own["cells"].pop(pk, None)
 
     def alloc_slot(pin_key: str, cell_im: Image.Image, label: str, desc: str, ko_name: str) -> int:
         nonlocal count
         raw_bytes = cell_im.tobytes()
         if pin_key in own["cells"]:
             tid = own["cells"][pin_key]
+            pins["cells"][pin_key] = tid
         elif raw_bytes in rgba_to_tid:
             tid = rgba_to_tid[raw_bytes]
             own["cells"][pin_key] = tid
             pins["cells"][pin_key] = tid
-            return tid
+            if tid in mine:
+                return tid
         else:
             tid = count
             count += 1
             own["cells"][pin_key] = tid
             pins["cells"][pin_key] = tid
         rgba_to_tid[raw_bytes] = tid
-        mine[tid] = (
-            cell_im,
-            SOLID,
-            "upper",
-            {
-                "label": label,
-                "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
-                "role": "prop",
-                "passage": "solid",
-                "defaultLayer": "upper",
-                "tags": ["modern-city", "prop-vehicle", ko_name],
-                "source": "bundled-default",
-                "confidence": "high",
-                "repeatability": "fixed",
-                "layerBacking": "none",
-            },
-        )
+        if tid not in mine:
+            mine[tid] = (
+                cell_im,
+                SOLID,
+                "upper",
+                {
+                    "label": label,
+                    "description": f"{desc} (3/4 관문 미통과 — 오너 면제 {WAIVER_BATCH_ID})",
+                    "role": "prop",
+                    "passage": "solid",
+                    "defaultLayer": "upper",
+                    "tags": ["modern-city", "prop-vehicle", ko_name],
+                    "source": "bundled-default",
+                    "confidence": "high",
+                    "repeatability": "fixed",
+                    "layerBacking": "none",
+                },
+            )
         return tid
 
     updated_kits: list[dict] = []
