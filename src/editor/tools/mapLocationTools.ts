@@ -132,7 +132,7 @@ const resolveMapLocation: ToolDefinition = {
 const createMapLocation: ToolDefinition = {
   name: "create_map_location",
   description:
-    "맵에 이름 붙은 로케이션을 새로 만든다. 이후 이벤트 조건분기(구역 안/밖)와 랜덤 인카운터가 사각형을 복사하지 않고 이 ID 를 가리킬 수 있다. " +
+    "맵에 이름 붙은 로케이션을 새로 만든다. 이후 이벤트의 구역 진입·이탈 트리거(locationTransition / script_cutscene trigger:'locationEnter'), 조건분기(구역 안/밖), 랜덤 인카운터가 사각형을 복사하지 않고 이 ID 를 가리킬 수 있다. " +
     "겹침은 허용된다(상점가 안의 좌판처럼 포함 관계가 정상 저작이다).",
   mode: "write",
   parameters: {
