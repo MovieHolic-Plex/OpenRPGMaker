@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BEODEUL_CITY_TILE_COUNT, BEODEUL_TOWN_WALL_BASE, createBeodeulCityTileset, ensureBeodeulCityTileset, BEODEUL_CITY_BASE_COUNT, BEODEUL_PICK_KIT_PREFIX, ensureBeodeulCityReferences, BEODEUL_REF_BUILDING_KIT_PREFIX } from "@/project/defaults/beodeulCity";
+import { BEODEUL_CITY_TILE_COUNT, BEODEUL_TOWN_WALL_BASE, createBeodeulCityTileset, ensureBeodeulCityTileset, BEODEUL_CITY_BASE_COUNT, BEODEUL_PICK_KIT_PREFIX, ensureBeodeulCityReferences, BEODEUL_REF_BUILDING_KIT_PREFIX, BEODEUL_V3_TERRAIN_AUTOTILE_IDS, BEODEUL_V3_TERRAIN_GROUP_IDS } from "@/project/defaults/beodeulCity";
+import { paletteBrushCards } from "@/editor/panels/tilePaletteCatalog";
 import { townWallAvailable } from "@/editor/tools/beodeulTownWall";
 import type { StructureKitDef, TilesetDef } from "@/project/types";
 import catalog from "../tiledata/beodeul-ref-buildings/catalog.json";
@@ -228,5 +229,127 @@ describe("beodeulRefBuildings", () => {
     it("지붕 옆선은 수직이다(편차 1px 이하 — 탑 뾰족지붕은 세모라 재지 않는다)", () => {
       for (const b of catalog.buildings) expect(b.roofSideDeviationPx, b.id).toBeLessThanOrEqual(1);
     });
+  });
+});
+
+// 버들항 v3·v4 자연·세계관 지형(27종, 8~12프레임 수역 포함) + 생동·천년여정·괴물사냥꾼 기물 80종(`bd-v4-*`) 계약.
+describe("beodeulV3Terrains", () => {
+  isolateTimers();
+  const ts = createBeodeulCityTileset();
+
+  it("8~12프레임 수역·액체 10종, 자연·세계관 풀밭 7종·땅 10종 오토타일과 생동·세계관 기물 80종을 갖는다", () => {
+    const stripByBase = new Map((ts.animationStrips ?? []).map((s) => [s.baseTile, s]));
+    const canalBody = ts.autotileGroups!.find((g) => g.id === "beodeul_canal_lake_47")!.variantMap["255"]!;
+    const twelveFrameIds = new Set(["beodeul_water_hot_spring", "beodeul_water_starlight_mana"]);
+    const connectedOutdoorWaterIds = new Set([
+      "beodeul_water_clear_brook",
+      "beodeul_water_deep_sea",
+      "beodeul_water_jade_pond",
+      "beodeul_water_marsh_bog",
+      "beodeul_water_surf_foam",
+      "beodeul_water_mountain_rapid",
+    ]);
+
+    for (const id of BEODEUL_V3_TERRAIN_AUTOTILE_IDS) {
+      const group = ts.autotileGroups!.find((g) => g.id === id);
+      expect(group, id).toBeDefined();
+      if (
+        !id.startsWith("beodeul_water_") &&
+        !id.startsWith("beodeul_liquid_") &&
+        !id.startsWith("beodeul_grass_") &&
+        !id.startsWith("beodeul_ground_")
+      ) continue;
+      expect(group!.phaseVariants?.w, id).toBe(4);
+      expect(group!.phaseVariants?.h, id).toBe(4);
+      expect(group!.memberTileIds).toHaveLength(62);
+      const isLiquid = id.startsWith("beodeul_water_") || id.startsWith("beodeul_liquid_");
+      const expFrames = twelveFrameIds.has(id) ? 12 : 8;
+      for (const tid of group!.memberTileIds) {
+        const inV3 = tid >= 56704 && tid < 59776;
+        const inV4 = tid >= 38272 && tid < 46464;
+        expect(inV3 || inV4, `${id}:${tid}`).toBe(true);
+        const pass = ts.passability[tid]!;
+        expect(pass.up && pass.down && pass.left && pass.right, `${id}:${tid}`).toBe(!isLiquid);
+        if (isLiquid) {
+          const strip = stripByBase.get(tid);
+          expect(strip, `${id}:${tid}`).toMatchObject({ frames: expFrames, fps: 8 });
+          expect((tid % ts.tilesPerRow) + expFrames).toBeLessThanOrEqual(ts.tilesPerRow);
+        }
+      }
+      if (connectedOutdoorWaterIds.has(id)) {
+        expect(group!.connectTileIds).toContain(canalBody);
+      }
+    }
+    for (const tgId of BEODEUL_V3_TERRAIN_GROUP_IDS) {
+      expect(ts.tileGroups!.some((g) => g.id === tgId), tgId).toBe(true);
+    }
+    const v4Kits = (ts.structureKits ?? []).filter((k) => k.id.startsWith("bd-v4-"));
+    expect(v4Kits).toHaveLength(80);
+    const v5Kits = (ts.structureKits ?? []).filter((k) => k.id.startsWith("bd-v5-"));
+    expect(v5Kits).toHaveLength(50);
+    const v6Kits = (ts.structureKits ?? []).filter((k) => k.id.startsWith("bd-v6-"));
+    expect(v6Kits).toHaveLength(60);
+    expect(v6Kits.map((k) => k.id)).toEqual(
+      expect.arrayContaining([
+        "bd-v6-meteor-viewing-hill",
+        "bd-v6-demon-lord-broken-throne",
+        "bd-v6-split-boulder-target",
+        "bd-v6-bld-noble-ballroom-hall",
+        "bd-v6-obedience-scales-altar",
+        "bd-v6-bld-blizzard-log-shelter",
+        "bd-v6-sacred-cave-blade-shrine",
+        "bd-v6-bld-magic-association-hq",
+        "bd-v6-clone-mirror-chamber-core",
+        "bd-v6-ancient-elf-flower-throne",
+        "bd-v6-bld-golden-villa-manor",
+        "bd-v6-goddess-monument-obelisk",
+        "bd-v6-bld-imperial-palace-pavilion",
+        "bd-v6-soul-dialogue-gazebo",
+        "bd-v6-starry-reflection-bridge",
+      ]),
+    );
+    expect(v5Kits.map((k) => k.id)).toEqual(
+      expect.arrayContaining([
+        "bd-v5-bld-witch-atelier",
+        "bd-v5-bld-mercenary-guild",
+        "bd-v5-bld-frontier-inn",
+        "bd-v5-bld-mage-sanctum-tower",
+        "bd-v5-bld-ruined-keep-watch",
+        "bd-v5-bld-checkpoint-gate",
+        "bd-v5-earth-spears-crater",
+        "bd-v5-slain-behemoth-carcass",
+        "bd-v5-mercenary-twinblades-camp",
+        "bd-v5-witch-ash-atelier",
+        "bd-v5-magic-stone-scales",
+        "bd-v5-bridge-stone-ew",
+        "bd-v5-bridge-rope-ns",
+        "bd-v5-sleeping-stone-demon",
+        "bd-v5-travel-horse-tether",
+      ]),
+    );
+    expect(v4Kits.map((k) => k.id)).toEqual(
+      expect.arrayContaining([
+        "bd-v4-torch-iron-wall",
+        "bd-v4-mimic-chest",
+        "bd-v4-moonflower-clump",
+        "bd-v4-portal-rift",
+        "bd-v4-magic-circle-gold",
+        "bd-v4-barrier-hex",
+        "bd-v4-statue-hero-sword",
+        "bd-v4-sanctuary-arch",
+        "bd-v4-place-of-power",
+        "bd-v4-antler-spirit-totem",
+        "bd-v4-hunter-camp-alchemy",
+        "bd-v4-norse-longship-prow",
+      ]),
+    );
+    const brushes = paletteBrushCards(ts);
+    expect(brushes.every((b) => [...b.title].length <= 6)).toBe(true);
+    expect(brushes.filter((b) => b.use === "water").map((b) => b.title)).toEqual(
+      expect.arrayContaining(["강", "맑은 여울", "깊은 바다", "비취 연못", "늪지 물", "해안 파도", "계곡 급류", "노천 온천", "별빛 샘물", "독성 늪물", "용암 불길"]),
+    );
+    expect(brushes.filter((b) => b.use === "earth").map((b) => b.title)).toEqual(
+      expect.arrayContaining(["달맞이꽃밭", "하얀 꽃밭", "토끼풀밭", "우거진 풀", "이끼 풀밭", "마른 풀밭", "고원 들풀", "적토 땅", "진흙 땅", "해변 모래", "불탄 전장", "자갈 돌밭", "낙엽 흙", "석회암 땅", "북부 눈밭", "마족 독기땅"]),
+    );
   });
 });
