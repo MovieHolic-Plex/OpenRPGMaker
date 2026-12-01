@@ -2,6 +2,7 @@ import { projectCharsetAssets, type CharsetPickerAsset } from "@/assets/charsetC
 import { applyCharsetFrameCrop, charsetFrameCropPosition, type CharsetCellDimensions } from "@/assets/charsetFrameCrop";
 import { findCharsetSemantic, upsertCharsetLabelOverride } from "@/assets/charsetSemantics";
 import { findGiantBossCharsetAsset, findGiantBossCharsetSemantic, giantBossOccupiedSlots } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset, findGiantAirshipCharsetSemantic, giantAirshipOccupiedSlots } from "@/assets/giantAirshipCharsets";
 import {
   CHARSET_CHARACTER_COUNT,
   CHARSET_FRAME_HEIGHT,
@@ -192,12 +193,12 @@ export function renderNpcGraphicPicker(
       directInput.focus();
       return;
     }
-    const giantBoss = findGiantBossCharsetAsset(result.graphic.sprite?.id);
-    if (giantBoss) {
+    const giant = findGiantBossCharsetAsset(result.graphic.sprite?.id) ?? findGiantAirshipCharsetAsset(result.graphic.sprite?.id);
+    if (giant) {
       updateEventPage(mapId, eventId, page.id, {
         graphic: { ...result.graphic, scale: 1, scaleMode: "auto" },
-        footprint: giantBoss.footprint,
-        passRows: giantBoss.passRows,
+        footprint: giant.footprint,
+        passRows: giant.passRows,
       });
     } else {
       updateEventPage(mapId, eventId, page.id, { graphic: result.graphic });
@@ -214,7 +215,9 @@ export function renderNpcGraphicPicker(
     applyWalkPreviewStyle(walkPreview, selection);
     for (const button of slotButtons) {
       const slot = Number(button.dataset.slot ?? "-1");
-      const indices = sharedCharacterIndices(selection.asset.textureKey) ?? giantBossOccupiedSlots(selection.asset.textureKey);
+      const indices = sharedCharacterIndices(selection.asset.textureKey)
+        ?? giantBossOccupiedSlots(selection.asset.textureKey)
+        ?? giantAirshipOccupiedSlots(selection.asset.textureKey);
       button.hidden = indices !== undefined && !indices.includes(slot);
       setClass(button, "active", slot === selection.characterIndex);
       applyPreviewStyle(button, { ...selection, characterIndex: slot }, SLOT_SCALE);
@@ -318,7 +321,9 @@ function slotTeachState(textureKey: string, characterIndex: number): { label: st
       taught: true,
     };
   }
-  const bundled = findCharsetSemantic(textureKey, characterIndex) ?? findGiantBossCharsetSemantic(textureKey, characterIndex);
+  const bundled = findCharsetSemantic(textureKey, characterIndex)
+    ?? findGiantBossCharsetSemantic(textureKey, characterIndex)
+    ?? findGiantAirshipCharsetSemantic(textureKey, characterIndex);
   return {
     label: bundled?.label ?? `칸 ${characterIndex}`,
     tags: (bundled?.tags ?? []).filter((tag) => tag !== bundled?.label).join(", "),

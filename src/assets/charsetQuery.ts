@@ -8,6 +8,7 @@ import {
 import type { CharsetLabelOverride } from "@/project/types";
 import { sharedCharacterSemantics } from '@/project/sharedCharacters';
 import { GIANT_BOSS_CHARSET_SEMANTICS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_SEMANTICS } from "@/assets/giantAirshipCharsets";
 
 type CharsetCategory = "actor" | "animal" | "monster" | "object" | "people" | "vehicle" | "pose";
 
@@ -518,7 +519,7 @@ export function npcGraphicCatalogIsFiltered(): boolean {
 }
 
 function catalogFor(overrides?: readonly CharsetLabelOverride[]): readonly CharsetSemanticEntry[] {
-  const all = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...GIANT_BOSS_CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
+  const all = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...GIANT_BOSS_CHARSET_SEMANTICS, ...GIANT_AIRSHIP_CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
   return activeCatalogFilter ? all.filter(activeCatalogFilter) : all;
 }
 

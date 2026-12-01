@@ -21063,6 +21063,7 @@
    "event-graphic-resource-tex_oprn_charset_wizarding3",
    "event-graphic-resource-tex_oprn_charset_wizarding4",
    "event-graphic-resource-tex_oprn_charset_wizarding5",
+   "event-graphic-resource-tex_oprn_giant_airship1",
    "event-graphic-resource-tex_scarloxy_charset_people1",
    "event-graphic-resource-tex_scarloxy_charset_people2",
    "npc-direction-down",
@@ -21248,6 +21249,7 @@
    "event-graphic-resource-tex_oprn_charset_wizarding3": "button{}",
    "event-graphic-resource-tex_oprn_charset_wizarding4": "button{}",
    "event-graphic-resource-tex_oprn_charset_wizarding5": "button{}",
+   "event-graphic-resource-tex_oprn_giant_airship1": "button{}",
    "event-graphic-resource-tex_scarloxy_charset_people1": "button{}",
    "event-graphic-resource-tex_scarloxy_charset_people2": "button{}",
    "npc-direction-down>input#0": "input[radio]{}",
@@ -21381,6 +21383,7 @@
    "가운데",
    "거대 언데드 보스 1 (3×3)",
    "대상 이벤트",
+   "대형 비행선 1 (3×3)",
    "동물",
    "몬스터 1",
    "몬스터 2",
@@ -21409,7 +21412,7 @@
    "패턴"
   ],
   "tags": {
-   "button": 140,
+   "button": 141,
    "div": 15,
    "fieldset": 2,
    "input": 8,
@@ -21417,7 +21420,7 @@
    "legend": 2,
    "option": 2,
    "select": 1,
-   "span": 129
+   "span": 130
   },
   "tagByTestid": {
    "event-command-edit-summary": "div",
@@ -21567,6 +21570,7 @@
    "event-graphic-resource-tex_oprn_charset_wizarding3": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding4": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding5": "button",
+   "event-graphic-resource-tex_oprn_giant_airship1": "button",
    "event-graphic-resource-tex_scarloxy_charset_people1": "button",
    "event-graphic-resource-tex_scarloxy_charset_people2": "button",
    "npc-direction-down": "label",
@@ -21583,8 +21587,8 @@
    "event-command-edit-summary": "모습 바꾸기",
    "event-command-frame-walk-preview": ""
   },
-  "testidCount": 158,
-  "controlCount": 149
+  "testidCount": 159,
+  "controlCount": 150
  },
  "changeTile": {
   "testids": [

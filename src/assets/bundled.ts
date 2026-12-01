@@ -76,6 +76,7 @@ import {
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
 import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
 import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
 import { vehicleSheet } from "@/project/vehicles";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
@@ -325,6 +326,7 @@ const EXTRA_BUNDLED_IMAGE_ASSETS = [
   ...BUNDLED_REFERENCE_CHIPSET_ASSETS,
   ...BUNDLED_EASYRPG_CHARSET_ASSETS,
   ...GIANT_BOSS_CHARSET_ASSETS,
+  ...GIANT_AIRSHIP_CHARSET_ASSETS,
   ...PLACEABLE_OVERLAY_IMAGE_ASSETS,
 ] as const satisfies readonly BundledImageAsset[];
 
@@ -360,7 +362,7 @@ export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.Loa
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
   }
-  for (const asset of GIANT_BOSS_CHARSET_ASSETS) {
+  for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
   }
@@ -633,7 +635,7 @@ function registerTransparentChipsetTexture(scene: Phaser.Scene, asset: BundledIm
 }
 
 function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: ReadonlySet<string> | null = null): void {
-  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS]) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     if (scene.textures.exists(asset.textureKey)) continue;
     const rawKey = rawCharsetTextureKey(asset.textureKey);
@@ -884,7 +886,7 @@ export function ensureBundledProjectTextures(
     }
     chipsets.push(asset);
   }
-  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS]) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (!used.has(asset.textureKey) || scene.textures.exists(asset.textureKey)) continue;
     const loadKey = rawCharsetTextureKey(asset.textureKey);
     if (scene.textures.exists(loadKey)) continue;
@@ -1175,7 +1177,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
-  for (const asset of GIANT_BOSS_CHARSET_ASSETS) {
+  for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
   // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 해당 인물의 런타임 자동 포즈(액션 전투·점프·밀기·빙판 슬라이드) 시트를 함께 적재한다.
@@ -1214,7 +1216,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
     }
   }
   // 탈것 그림은 system.vehicles 가 있으면 쓴다(id 만 저장하므로 문자열 수집에 안 걸린다).
-  for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id).textureKey);
+  for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id, vehicle).textureKey);
   // 자동 배선된 작물 그래픽은 프로젝트 문자열에 없다(저장하지 않는다) — 그래서 해석해서 더한다.
   const cropAssetIds = new Set<string>();
   for (const crop of project.database.crops ?? []) {

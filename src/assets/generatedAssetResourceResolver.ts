@@ -27,6 +27,7 @@ import { resolveModernCharsetUrl } from "./modernCharsets";
 import { resolveScarloxyPeopleCharsetUrl } from "./scarloxyPeopleCharsets";
 import { resolveUndeadCharsetUrl } from "./undeadCharsets";
 import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
+import { resolveGiantAirshipCharsetUrl } from "./giantAirshipCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
 import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
@@ -302,6 +303,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveModernCharsetUrl(resourceId) ??
     resolveUndeadCharsetUrl(resourceId) ??
     resolveGiantBossCharsetUrl(resourceId) ??
+    resolveGiantAirshipCharsetUrl(resourceId) ??
     resolveFallenMirrorCharsetUrl(resourceId) ??
     resolveActorPosesCharsetUrl(resourceId) ??
     resolveScarloxyPeopleCharsetUrl(resourceId) ??

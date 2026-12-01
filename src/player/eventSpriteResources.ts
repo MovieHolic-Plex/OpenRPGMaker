@@ -3,6 +3,7 @@ import { BUNDLED_EASYRPG_CHARSET_ASSETS } from "@/assets/bundled";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
 import { findGiantBossCharsetAsset, isGiantBossCharsetTextureKey } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset, isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { isGeneratedMonsterSprite } from "@/assets/generatedMonsterSprites";
@@ -66,8 +67,8 @@ export function resolveEventSpriteTexture(
   const uploadedCharsetDefinition = spriteDef?.image.type === "uploaded"
     && project.assets.uploaded[spriteDef.image.id]?.kind === "charset";
   if (spriteDef?.image.type === "bundled") {
-    const giantBoss = findGiantBossCharsetAsset(spriteDef.image.id);
-    if (giantBoss) return { texture: giantBoss.textureKey, frame, charset: true, giantTileScale: true, ...anchored };
+    const giant = findGiantBossCharsetAsset(spriteDef.image.id) ?? findGiantAirshipCharsetAsset(spriteDef.image.id);
+    if (giant) return { texture: giant.textureKey, frame, charset: true, giantTileScale: true, ...anchored };
     return { texture: spriteDef.image.id, frame, ...anchored };
   }
   if (spriteDef) return { texture: spriteId, frame, ...anchored, ...(uploadedCharsetDefinition ? { charset: true } : {}) };
@@ -92,8 +93,8 @@ export function resolveEventSpriteTexture(
   if (uploadedKind === "monster") return { texture: spriteId, frame: "__BASE", fitSize: 32, monster: true };
   if (uploadedKind === "charset") return { texture: spriteId, frame, charset: true };
   if (isSpriteLikeUpload(uploadedKind)) return { texture: spriteId, frame };
-  const giantBoss = findGiantBossCharsetAsset(spriteId);
-  if (giantBoss) return { texture: giantBoss.textureKey, frame, charset: true, giantTileScale: true };
+  const giant = findGiantBossCharsetAsset(spriteId) ?? findGiantAirshipCharsetAsset(spriteId);
+  if (giant) return { texture: giant.textureKey, frame, charset: true, giantTileScale: true };
   const charset = findCharsetAsset(spriteId);
   if (charset) return { texture: charset.textureKey, frame };
   if (isBundledCharsetTexture(spriteId)) return { texture: spriteId, frame };
@@ -127,7 +128,7 @@ export function withDerivedFieldFoe(
 }
 
 export function isCharsetSpriteTexture(texture: EventSpriteTexture | null): boolean {
-  return !!texture && (texture.charset === true || !!findCharsetAsset(texture.texture) || isGiantBossCharsetTextureKey(texture.texture));
+  return !!texture && (texture.charset === true || !!findCharsetAsset(texture.texture) || isGiantBossCharsetTextureKey(texture.texture) || isGiantAirshipCharsetTextureKey(texture.texture));
 }
 
 export function eventSpriteScale(
@@ -140,7 +141,7 @@ export function eventSpriteScale(
   /** 맵 캐릭터 크기 배율(mapCharacterSizeFactor) — 캐릭터 칩에만 곱한다. 상자·그림 이벤트는 칸 크기 그대로. */
   mapCharacterFactor = 1,
 ): number {
-  if (texture?.giantTileScale || (texture && isGiantBossCharsetTextureKey(texture.texture))) {
+  if (texture?.giantTileScale || (texture && (isGiantBossCharsetTextureKey(texture.texture) || isGiantAirshipCharsetTextureKey(texture.texture)))) {
     return normalizeCharacterScale(authoredScale) * (tileSize / 16) * mapCharacterFactor;
   }
   if (isCharsetSpriteTexture(texture)) {
