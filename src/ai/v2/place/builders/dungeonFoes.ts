@@ -24,6 +24,10 @@ export const FOE_WORDS: readonly [RegExp, string][] = [
 
 /** 보스 낱말 → [적 id, 보스 이름]. 잡몹 낱말과 겹치지 않는 보스급만. 그림은 맵에서 잡몹과 구별되는 것으로 골랐다(1배 그림 대조, 2026-10-23). */
 export const BOSS_WORDS: readonly [RegExp, string, string][] = [
+  [/리치\s*(?:대군주|군주|마왕|보스|왕)|고위\s*리치|아크\s*리치|사령\s*대마도사|arch\s*-?\s*lich|lich\s*(?:over)?lord|lich\s*king/i, "enemy_lich_frost", "리치 대군주"],
+  [/고대\s*해골\s*(?:드래곤|용)|(?:해골|스켈레톤|언데드|사령)\s*(?:드래곤|용|와이엄)|골룡|드라코리치|skeleton\s*dragon|undead\s*dragon|dracolich/i, "enemy_dragon_bone", "고대 해골 드래곤"],
+  [/시체\s*(?:누더기\s*)?(?:괴수|거인)|누더기\s*(?:시체\s*)?괴수|어보미네이션|봉합\s*(?:시체\s*)?(?:괴수|거인)|살덩이\s*(?:괴수|거인)|좀비\s*(?:보스|군주|거인)|flesh\s*abomination|\babomination\b|corpse\s*giant/i, "enemy_behemoth_horn", "거대 시체 누더기 괴수"],
+  [/(?:심연\s*)?(?:사령|망자|해골|언데드|죽음의)\s*기마(?:왕|병|군주)|기마왕|데스\s*나이트|죽음의\s*(?:기사|기마\s*군주|군주)|death\s*-?\s*knight|death\s*-?\s*lord|dread\s*(?:death)?lord/i, "enemy_skeleton_knight", "심연 사령 기마왕"],
   [/히드라|hydra/, "enemy_hydra_three", "늪의 히드라"], [/얼음\s*용|빙룡|청룡|ice\s*dragon|frost\s*dragon|blue\s*dragon/, "enemy_dragon_blue", "빙굴의 얼음 용"],
   [/붉은\s*용|화룡|red\s*dragon|fire\s*dragon/, "enemy_dragon_red", "화산의 붉은 용"], [/본\s*드래곤|뼈\s*용|bone\s*dragon/, "enemy_dragon_bone", "본 드래곤"],
   // 피라미드 왕: 금빛 머리 장식의 본 드래곤 그림이 맵에서 파라오처럼 읽힌다(수정 골렘은 갈색 덩어리로 묘실 바닥에 묻혔다).

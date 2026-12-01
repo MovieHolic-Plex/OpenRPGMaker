@@ -132,3 +132,70 @@ export function findGiantBossCharsetSemantic(
     (entry) => entry.textureKey === textureKey && entry.characterIndex === characterIndex,
   );
 }
+
+/** 3×3 거대 보스 슬롯 → 대응 가능한 전투 적 도트 슬러그(`generated-enemy-<slug>`). */
+export const GIANT_BOSS_BATTLE_SLUGS: Readonly<Record<number, readonly string[]>> = {
+  0: ["lich-frost", "wraith-dark", "mage-rogue"],
+  1: ["dragon-bone", "dragon-blue", "dragon-whelp", "dragon-red"],
+  2: ["behemoth-horn", "golem-stone", "gargoyle-stone", "zombie-rot", "ghoul-grave", "golem-iron", "ghost-pale"],
+  3: ["skeleton-knight", "knight-fallen", "golem-iron", "wraith-dark", "armor-living"],
+};
+
+export interface GiantBossMatch {
+  readonly asset: GiantBossCharsetAsset;
+  readonly semantic: CharsetSemanticEntry;
+  readonly characterIndex: number;
+}
+
+const BONE_DRAGON_RE =
+  /고대\s*해골\s*(?:드래곤|용)|(?:해골|뼈|본|스켈레톤|언데드|사령)\s*(?:드래곤|용|와이엄)|골룡|드라코리치|bone\s*-?\s*dragon|skeleton\s*-?\s*dragon|undead\s*-?\s*dragon|dracolich/iu;
+const ABOMINATION_RE =
+  /시체\s*(?:누더기\s*)?(?:괴수|거인)|누더기\s*(?:시체\s*)?괴수|어보미네이션|봉합\s*(?:시체\s*)?(?:괴수|거인)|살덩이\s*(?:괴수|거인)|좀비\s*(?:보스|군주|거인)|flesh\s*-?\s*abomination|\babomination\b|corpse\s*-?\s*giant|stitched\s*(?:giant|behemoth|horror)/iu;
+const DEATHLORD_RE =
+  /(?:심연\s*)?(?:사령|망자|해골|언데드|죽음의)\s*기마(?:왕|병|군주)|기마왕|데스\s*나이트|죽음의\s*(?:기사|기마\s*군주|군주)|해골\s*기병\s*(?:왕|보스|군주)|death\s*-?\s*knight|death\s*-?\s*lord|dread\s*(?:death)?lord/iu;
+const ARCHLICH_EXPLICIT_RE =
+  /리치\s*(?:대군주|군주|마왕|보스|왕)|고위\s*리치|아크\s*리치|대리치|사령\s*대마도사|arch\s*-?\s*lich|lich\s*(?:over)?lord|lich\s*king/iu;
+const ARCHLICH_BOSS_CONTEXT_RE =
+  /리치|\blich\b|네크로맨서\s*(?:군주|마왕|보스)|사령술사\s*(?:군주|마왕|보스)|necromancer\s*(?:lord|boss)/iu;
+
+/**
+ * 자연어 이름·역할·외형 문자열에서 3×3 거대 보스 시트 슬롯을 찾는다.
+ * `bossContext: true`(보스전·던전 보스)일 때는 단독 `리치`/`lich` 요청도 리치 대군주(슬롯 0)로 매칭한다.
+ */
+export function matchGiantBossCharset(
+  text: string | undefined,
+  opts?: { readonly bossContext?: boolean },
+): GiantBossMatch | undefined {
+  const s = (text ?? "").trim();
+  if (!s) return undefined;
+  let slot: number | undefined;
+  if (BONE_DRAGON_RE.test(s)) slot = 1;
+  else if (ABOMINATION_RE.test(s)) slot = 2;
+  else if (DEATHLORD_RE.test(s)) slot = 3;
+  else if (ARCHLICH_EXPLICIT_RE.test(s) || (opts?.bossContext && ARCHLICH_BOSS_CONTEXT_RE.test(s))) slot = 0;
+  if (slot === undefined) return undefined;
+  const asset = GIANT_BOSS_CHARSET_ASSETS[0];
+  const semantic = asset ? findGiantBossCharsetSemantic(asset.textureKey, slot) : undefined;
+  if (!asset || !semantic) return undefined;
+  return { asset, semantic, characterIndex: slot };
+}
+
+export function giantBossPageGraphic(
+  characterIndex: number,
+  direction: "down" | "left" | "right" | "up" = "down",
+  textureKey = GIANT_BOSS_CHARSET_ASSETS[0]?.textureKey ?? "tex_oprn_boss_charset_undead1",
+): {
+  readonly sprite: { readonly type: "bundled"; readonly id: string };
+  readonly direction: "down" | "left" | "right" | "up";
+  readonly pattern: number;
+  readonly scale: 1;
+  readonly scaleMode: "auto";
+} {
+  return {
+    sprite: { type: "bundled", id: textureKey },
+    direction,
+    pattern: charsetFrameIndex({ characterIndex, direction, pattern: 1 }),
+    scale: 1,
+    scaleMode: "auto",
+  };
+}

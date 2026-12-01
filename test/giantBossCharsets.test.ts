@@ -4,12 +4,16 @@ import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
 import { projectCharsetAssets } from "@/assets/charsetCatalog";
 import { pickNpcGraphic, queryNpcGraphics } from "@/assets/charsetQuery";
-import { charsetFrameIndex } from "@/assets/easyrpgRtp";
+import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import {
   GIANT_BOSS_CHARSET_ASSETS,
   GIANT_BOSS_CHARSET_SEMANTICS,
   giantBossFrameSource,
 } from "@/assets/giantBossCharsets";
+import { enlargeBoss } from "@/ai/v2/place/builders/dungeon";
+import { buildPeople } from "@/ai/v2/place/people";
+import { createBuildRun } from "@/ai/v2/shared/buildRun";
+import { buildBossEncounter } from "@/ai/v2/story/sceneVerbs";
 import { resolveRegionEventSprites } from "@/ai/toolImageEventSprites";
 import { searchResources } from "@/assets/resourceSearch";
 import {
@@ -142,5 +146,97 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     }];
     store.replace(project);
     expect(derivedScaleForBody({ width: 3, height: 3 }, { appearanceId: "look_boss" })).toBe(1);
+  });
+
+  it("wires all 4 AI assistant placement paths (add_boss_encounter, dungeon enlargeBoss, place_field_enemy, add_people/place_npc)", () => {
+    const project = createBlankProject();
+    const mapId = project.startMapId;
+    const map = project.maps[mapId]!;
+    map.width = 20;
+    map.height = 16;
+    const ts = project.tilesets[map.tilesetId]!;
+    const walkTile = ts.passability.findIndex((p) => p && typeof p === "object" ? p.up && p.down && p.left && p.right : p === 15);
+    map.lowerTiles = new Array(20 * 16).fill(walkTile >= 0 ? walkTile : 0);
+    map.upperTiles = new Array(20 * 16).fill(-1);
+    map.name = "고대 지하묘지";
+    project.startPos = { x: 10, y: 14 };
+
+    // 1) v2 add_boss_encounter: keeps 3x3 UndeadBoss1#1 instead of overwriting with static battler
+    const run = createBuildRun({ project, currentMapId: mapId });
+    const bossRes = buildBossEncounter(run, {
+      mapId,
+      boss: { name: "고대 해골 드래곤", where: "북쪽" },
+      lines: ["산 자여, 내 뼈날개 앞에 꿇어라."],
+      afterWin: ["재로 돌아가마…"],
+    });
+    expect(bossRes.ok).toBe(true);
+    const placedBoss = run.ctx.project.maps[mapId]!.events.find((e) => e.id === bossRes.eventIds?.[0]?.eventId)!;
+    expect(placedBoss.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+    expect(decodeCharsetFrameIndex(placedBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(1);
+    expect(placedBoss.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
+    expect(placedBoss.pages?.[0]?.passRows).toBe(2);
+    expect(placedBoss.pages?.at(-1)?.footprint).toEqual({ width: 1, height: 1 });
+
+    // 2) v2 add_people / place_npc: picks UndeadBoss1#0 for 리치 대군주 & injects 3x3 footprint
+    const peopleRes = buildPeople(run, [{
+      mapId,
+      role: "리치 대군주",
+      name: "리치 대군주 말자하르",
+      at: { x: 4, y: 6 },
+      firstTalk: ["심연의 마도서를 보았느냐."],
+    }]);
+    expect(peopleRes.ok).toBe(true);
+    const lichEv = run.ctx.project.maps[mapId]!.events.find((e) => e.id === peopleRes.eventIds?.[0]?.eventId)!;
+    expect(lichEv.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+    expect(decodeCharsetFrameIndex(lichEv.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(0);
+    expect(lichEv.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
+    expect(lichEv.pages?.[0]?.passRows).toBe(2);
+
+    // 3) place_field_enemy: preserves explicit/query 3x3 boss instead of forcing 1x1 FIELD_CELL_BY_SLUG
+    const troopId = run.ctx.project.database.troops[0]!.id;
+    const fieldRes = run.call("place_field_enemy", {
+      mapId,
+      x: 15,
+      y: 6,
+      troopId,
+      graphic: { query: "심연 사령 기마왕" },
+      behavior: "stationary",
+      canEscape: false,
+    });
+    expect(fieldRes.ok).toBe(true);
+    const fieldEvId = (fieldRes.data as { eventId: string }).eventId;
+    const fieldEv = run.ctx.project.maps[mapId]!.events.find((e) => e.id === fieldEvId)!;
+    expect(fieldEv.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+    expect(decodeCharsetFrameIndex(fieldEv.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(3);
+    expect(fieldEv.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
+    expect(fieldEv.pages?.[0]?.passRows).toBe(2);
+
+    // 4) dungeon enlargeBoss: upgrades matching boss ("거대 시체 누더기 괴수") from 1x1 chip to 3x3 UndeadBoss1#2
+    run.ctx.project.maps[mapId]!.events.push({
+      id: `${mapId}_boss`,
+      name: "거대 시체 누더기 괴수",
+      x: 10,
+      y: 10,
+      trigger: { kind: "eventTouch" },
+      commands: [],
+      pages: [{
+        id: "p_boss",
+        name: "보스",
+        conditions: [],
+        graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" }, direction: "down", pattern: 1 },
+        trigger: { kind: "eventTouch" },
+        priority: "same",
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [{ kind: "battleProcessing", troopId, canEscape: false, canLose: false }],
+      }],
+    });
+    const warnings: string[] = [];
+    const bigSummary = enlargeBoss(run, mapId, undefined, /_boss$/, 2.5, warnings, true, "거대 시체 누더기 괴수");
+    expect(bigSummary).toContain("몸 3×3");
+    const dBoss = run.ctx.project.maps[mapId]!.events.find((e) => e.id === `${mapId}_boss`)!;
+    expect(dBoss.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+    expect(decodeCharsetFrameIndex(dBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(2);
+    expect(dBoss.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
+    expect(dBoss.pages?.[0]?.passRows).toBe(2);
   });
 });

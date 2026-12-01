@@ -59,6 +59,8 @@ import {
   type CutsceneBeat,
 } from "@/editor/cutscene";
 import { sharedFaceForCharset, sharedFaceFromEventGraphic } from "@/project/sharedCharacterFaceResolver";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -1763,8 +1765,23 @@ const placeNpc: ToolDefinition = {
     let event: GameEvent;
     let finalX = x;
     let finalY = y;
+    const giantPageAsset = pages.map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean);
     if (reused && similar) {
       event = structuredClone(similar);
+      if (giantPageAsset) {
+        const fit = fitGiantBossPlacement(draft, map, { x, y }, {
+          footprint: giantPageAsset.footprint,
+          passRows: giantPageAsset.passRows,
+          ignoreEventId: id,
+          allowMove: false,
+        });
+        for (const pg of pages) {
+          if (findGiantBossCharsetAsset(pg.graphic?.sprite?.id)) {
+            pg.footprint = fit.footprint;
+            pg.passRows = fit.passRows;
+          }
+        }
+      }
       event.pages = pages;
       event.x = x;
       event.y = y;
@@ -1772,7 +1789,24 @@ const placeNpc: ToolDefinition = {
       finalY = y;
       normalizationWarnings.push(`병합 → 기존 위치 (${finalX}, ${finalY}) 유지, schedule ${similar.schedule?.length ?? 0}개 보존`);
     } else {
-      event = { id, x, y, trigger: { kind: "action" }, commands: [], pages };
+      if (giantPageAsset) {
+        const fit = fitGiantBossPlacement(draft, map, { x, y }, {
+          footprint: giantPageAsset.footprint,
+          passRows: giantPageAsset.passRows,
+          ignoreEventId: id,
+          allowMove: true,
+          maxMoveDist: 4,
+        });
+        finalX = fit.x;
+        finalY = fit.y;
+        for (const pg of pages) {
+          if (findGiantBossCharsetAsset(pg.graphic?.sprite?.id)) {
+            pg.footprint = fit.footprint;
+            pg.passRows = fit.passRows;
+          }
+        }
+      }
+      event = { id, x: finalX, y: finalY, trigger: { kind: "action" }, commands: [], pages };
     }
     event.name = name;
     // 뒤 페이지가 「호감 >= 4」만으로 앞 페이지의 +2/+3을 덮으면, 엔딩 문턱 6에는 영영 못 닿는다.

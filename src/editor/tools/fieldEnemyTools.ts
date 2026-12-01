@@ -25,7 +25,15 @@ import { GRAPHIC_SPEC_SCHEMA } from './schemaShapes';
 import { battlersForFieldGraphic, fieldGraphicForBattler, fieldReadyBattlerIds } from './fieldEnemyGraphics';
 import { charsetGraphic } from './eventCompile';
 import { decodeCharsetFrameIndex } from '@/assets/easyrpgRtp';
+import {
+  GIANT_BOSS_BATTLE_SLUGS,
+  findGiantBossCharsetAsset,
+  giantBossPageGraphic,
+  matchGiantBossCharset,
+} from '@/assets/giantBossCharsets';
 import { isGeneratedMonsterSprite } from '@/assets/generatedMonsterSprites';
+import { fitGiantBossPlacement } from '@/project/giantBossPlacement';
+import type { CharacterFootprint } from '@/project/types';
 
 const DIRS: Record<Dir, readonly [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPPOSITE: Record<Dir, Dir> = { up: 'down', down: 'up', left: 'right', right: 'left' };
@@ -143,8 +151,10 @@ function fieldEnemyPages(input: {
   id: string; troopId: string; graphic: EventPageGraphic;
   clearSwitchId: string; movement: EventPage['movement']; alert: (typeof ALERTS)[number]; canEscape: boolean; respawnSec: number;
   appearSwitchId?: string; vanishSwitchId?: string;
+  footprint?: CharacterFootprint; passRows?: number;
 }): EventPage[] {
   const { id } = input;
+  const bodyShape = input.footprint ? { footprint: input.footprint, ...(input.passRows !== undefined ? { passRows: input.passRows } : {}) } : {};
   // 경보형: appearSwitchId 가 켜지기 전엔 없는 자리(빈 첫 페이지), vanishSwitchId 가 켜지면 다시 없다(마지막 페이지가 이긴다).
   const appear: Condition[] = input.appearSwitchId ? [{ kind: 'switch', switchId: input.appearSwitchId, value: true }] : [];
   const absent = (pageId: string, name: string, conditions: Condition[]): EventPage => ({
@@ -167,12 +177,14 @@ function fieldEnemyPages(input: {
     ...(input.appearSwitchId ? [absent(`${id}_waiting`, '경보 전(없음)', [])] : []),
     {
       id: `${id}_fight`, name: '필드 적', conditions: [...appear], graphic: structuredClone(input.graphic),
+      ...bodyShape,
       trigger: { kind: 'eventTouch' }, priority: 'same', overlapForbidden: true, animationType: input.movement.type === 'fixed' ? 'fixedGraphic' : 'normal',
       movement: input.movement, commands: fight,
     },
     // 도망 불가 전투(보스·수호자)에는 숨 고르기 페이지를 켤 곳이 없다 — 남기면 「셀프 스위치 B 를 켜는 곳이 없다」 경고가 된다.
     ...(input.canEscape ? [{
       id: `${id}_stun`, name: '도망 뒤 숨 고르기', conditions: [...appear, { kind: 'selfSwitch', key: 'B', value: true }], graphic: structuredClone(input.graphic),
+      ...bodyShape,
       trigger: { kind: 'parallel' }, priority: 'same', overlapForbidden: true, animationType: 'fixedGraphic',
       movement: { type: 'fixed', speed: 3, frequency: 3 },
       commands: [{ kind: 'wait', ms: STUN_MS }, { kind: 'setSelfSwitch', key: 'B', value: false }],
@@ -517,14 +529,21 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         if (!explicitGraphic) throw new ToolError('troopId 또는 graphic 이 필요합니다.', { code: 'invalid-args' });
         const wanted = resolveGraphic(explicitGraphic, { overrides: draft.charsetLabels });
         const wantedKey = graphicCellKey(wanted);
+        const [wantedTex, wantedIdxRaw] = wantedKey.split('#') as [string, string];
+        const wantedSlot = Number(wantedIdxRaw);
+        const giantSlugs = findGiantBossCharsetAsset(wantedTex) ? GIANT_BOSS_BATTLE_SLUGS[wantedSlot] : undefined;
         const match = draft.database.troops.find((entry) => {
           const leadEnemy = draft.database.enemies.find((enemy) => enemy.id === entry.enemyIds[0]);
+          if (giantSlugs && leadEnemy?.monsterResourceId) {
+            return giantSlugs.some((slug) => leadEnemy.monsterResourceId === `generated-enemy-${slug}`);
+          }
           const cell = fieldGraphicForBattler(leadEnemy?.monsterResourceId);
           return cell !== undefined && `${cell.textureKey}#${cell.characterIndex}` === wantedKey;
         });
         if (!match) {
-          const [textureKey, index] = wantedKey.split('#') as [string, string];
-          const battlers = battlersForFieldGraphic(textureKey, Number(index));
+          const battlers = giantSlugs
+            ? giantSlugs.map((slug) => `generated-enemy-${slug}`)
+            : battlersForFieldGraphic(wantedTex, wantedSlot);
           throw new ToolError(`graphic 「${wantedKey}」 과 같은 종류의 전투 적을 가진 적 그룹이 없습니다 — monsterResourceId 를 ${battlers.slice(0, 4).join(' | ') || '(이 그림에 대응하는 전투 시트 없음)'} 중 하나로 가진 적을 upsert_enemy·upsert_troop 한 뒤 다시 부르세요.`, { code: 'troop-not-found', mapId: map.id });
         }
         troopId = match.id;
@@ -588,16 +607,35 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       let graphic: EventPageGraphic | undefined;
       let graphicNote: string | undefined;
       // query 만 준 그림(「wolf」)은 전투 그림이 있으면 그 그림을 쓴다 — 걷기 칩 검색이 0개라 거절되거나 다른 칩으로 어긋나지 않게.
+      // 단, 3×3 거대 보스 시트(UndeadBoss1)를 가리키는 질의·명시 칩·보스 이름은 1칸 칩으로 되돌리지 않고 3×3 보스로 세운다.
       const queryOnly = !!explicitGraphic && Object.keys(explicitGraphic).length === 1 && "query" in explicitGraphic;
+      const queryGiant = queryOnly ? matchGiantBossCharset((explicitGraphic as { query: string }).query) : undefined;
+      const explicitEventName = typeof args.name === 'string' ? args.name.trim() : '';
+      const namedGiant = !explicitGraphic
+        ? (explicitEventName
+            ? matchGiantBossCharset(explicitEventName)
+            : (matchGiantBossCharset(troop.name) ?? matchGiantBossCharset(lead?.name)))
+        : undefined;
       const autoAvailable = !!expected || (!!lead?.monsterResourceId && isGeneratedMonsterSprite(lead.monsterResourceId));
-      if (explicitGraphic && !(queryOnly && autoAvailable)) {
+      if (queryGiant) {
+        graphic = giantBossPageGraphic(queryGiant.characterIndex);
+        graphicNote = `3×3 거대 보스 칩 「${queryGiant.semantic.label}」(${queryGiant.asset.textureKey}:${queryGiant.characterIndex}) 선택`;
+      } else if (explicitGraphic && !(queryOnly && autoAvailable)) {
         graphic = resolveGraphic(explicitGraphic, { overrides: draft.charsetLabels });
-        if (expected && graphicCellKey(graphic) !== `${expected.textureKey}#${expected.characterIndex}`) {
+        const explicitGiant = findGiantBossCharsetAsset(graphic.sprite?.id);
+        if (explicitGiant) {
+          graphic = { ...graphic, scale: graphic.scale ?? 1, scaleMode: graphic.scaleMode ?? 'auto' };
+          graphicNote = `3×3 거대 보스 칩(${explicitGiant.textureKey}) 지정`;
+        } else if (expected && graphicCellKey(graphic) !== `${expected.textureKey}#${expected.characterIndex}`) {
           // 필드 그림은 전투 그림을 따른다 — 다른 그림을 줬다고 거절하지 않고 전투 그림으로 놓고 알린다(같은 거절 두 번으로 전투 항목이 막혔다).
           graphic = charsetGraphic(expected.textureKey, expected.characterIndex);
           graphicNote = `The graphic you gave differs from the battle picture of '${lead?.name ?? troop.enemyIds[0]}', so the field sprite uses the battle picture 「${expected.label}」 (${expected.textureKey}:${expected.characterIndex}). To change how this enemy looks, change the enemy's battle picture.`;
+        } else if (!expected) {
+          graphicNote = `graphic 지정 — 이 적(${lead?.monsterResourceId ?? lead?.name ?? '?'})의 전투 그림과 같은 종류인지 검사할 수 없습니다(대응표에 없는 종).`;
         }
-        if (!expected) graphicNote = `graphic 지정 — 이 적(${lead?.monsterResourceId ?? lead?.name ?? '?'})의 전투 그림과 같은 종류인지 검사할 수 없습니다(대응표에 없는 종).`;
+      } else if (namedGiant) {
+        graphic = giantBossPageGraphic(namedGiant.characterIndex);
+        graphicNote = `보스 이름에 맞춰 3×3 거대 보스 칩 「${namedGiant.semantic.label}」(${namedGiant.asset.textureKey}:${namedGiant.characterIndex}) 자동 선택`;
       } else if (expected) {
         graphic = charsetGraphic(expected.textureKey, expected.characterIndex);
         graphicNote = `필드 그림 「${expected.label}」 — 전투 그림(${lead?.monsterResourceId})과 같은 종류로 자동 선택`;
@@ -620,7 +658,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       if ('transparent' in graphic && graphic.transparent) {
         throw new ToolError(`A visible field enemy cannot be transparent: graphic resolved to {transparent:true}, so the player would be chased by something they cannot see. Omit graphic (the tool then uses the battle sprite of '${lead?.name ?? troop.enemyIds[0]}') or pass a selectionId from list_npc_graphics.`, { code: 'field-enemy-invisible', mapId: map.id });
       }
-      if (queryOnly && autoAvailable) graphicNote = `${graphicNote ?? ""} (graphic.query 「${(explicitGraphic as { query: string }).query}」 대신 전투 그림을 따름)`.trim();
+      if (queryOnly && autoAvailable && !queryGiant) graphicNote = `${graphicNote ?? ""} (graphic.query 「${(explicitGraphic as { query: string }).query}」 대신 전투 그림을 따름)`.trim();
       if (troopFromGraphic) graphicNote = `troopId 생략 → graphic 과 같은 종류의 적 그룹 '${troopId}' 선택`;
       const clearSwitchId = typeof args.clearSwitchId === 'string' && args.clearSwitchId.trim() ? args.clearSwitchId.trim() : `sw_${id}_clear`;
       ensureNamedSwitch(draft, clearSwitchId, `필드 적 처치: ${id}`);
@@ -657,9 +695,36 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       }
       const fieldFactionId = explicitFaction ?? (lead?.factionId && declaredFactions.has(lead.factionId) ? lead.factionId : undefined);
       const eventName = typeof args.name === 'string' && args.name.trim() ? args.name.trim() : undefined;
+      const chosenGiant = findGiantBossCharsetAsset(graphic.sprite?.id);
+      let finalPos = start;
+      let bossFootprint: CharacterFootprint | undefined;
+      let bossPassRows: number | undefined;
+      if (chosenGiant) {
+        const unsafeSet = new Set<string>();
+        for (const p of protectedAt) {
+          for (let dy = -2; dy <= 2; dy++) {
+            for (let dx = -2; dx <= 2; dx++) {
+              if (Math.abs(dx) + Math.abs(dy) <= 2) unsafeSet.add(`${p.x + dx},${p.y + dy}`);
+            }
+          }
+        }
+        const fit = fitGiantBossPlacement(draft, map, start, {
+          footprint: chosenGiant.footprint,
+          passRows: chosenGiant.passRows,
+          ignoreEventId: id,
+          allowMove: behavior === 'stationary' && !patrol,
+          maxMoveDist: 4,
+          protectedCells: unsafeSet,
+        });
+        if (!reach || reach.has(fit.y * map.width + fit.x)) {
+          finalPos = { x: fit.x, y: fit.y };
+        }
+        bossFootprint = fit.footprint;
+        bossPassRows = fit.passRows;
+      }
       const event: GameEvent = {
-        id, ...(eventName ? { name: eventName } : {}), x: start.x, y: start.y, trigger: { kind: 'eventTouch' }, commands: [],
-        pages: fieldEnemyPages({ id, troopId, graphic, clearSwitchId, movement, alert, canEscape, respawnSec, appearSwitchId, vanishSwitchId }),
+        id, ...(eventName ? { name: eventName } : {}), x: finalPos.x, y: finalPos.y, trigger: { kind: 'eventTouch' }, commands: [],
+        pages: fieldEnemyPages({ id, troopId, graphic, clearSwitchId, movement, alert, canEscape, respawnSec, appearSwitchId, vanishSwitchId, footprint: bossFootprint, passRows: bossPassRows }),
         ...(fieldFactionId ? { fieldFactionId } : {}),
       };
       if (behavior === 'chase') {
@@ -673,7 +738,8 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       // 지면 게임 오버 → 「타이틀로」 하나뿐이면 저장 없는 판은 처음부터다(2026-10-27 폴른 독립 판정: 통금 순찰에 지고 1막부터 다시).
       const checkpointEventId = args.checkpointOnEntry === true ? ensureMapCheckpointEvent(draft, map) : undefined;
 
-      if (placement.adjusted) warnings.push(placementAdjustedWarning(`필드 적 '${troopId}'`, { x, y }, start));
+      const wasAdjusted = placement.adjusted || finalPos.x !== start.x || finalPos.y !== start.y;
+      if (wasAdjusted) warnings.push(placementAdjustedWarning(`필드 적 '${troopId}'`, { x, y }, finalPos));
       if (graphicNote) warnings.push(graphicNote);
       if (patrolIgnored) warnings.push(`patrol was not used — behavior is ${behavior}. For a walking enemy give behavior:"patrol" (or "chase") with patrol.length 2..8 or patrol.directions.`);
       if (draft.system.battleFormationRoll !== true) warnings.push('선제·기습(등 뒤 접촉 보정)은 꺼져 있습니다 — 켜려면 set_project_settings battle.formationRoll:true.');
@@ -684,8 +750,8 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       if (respawnSec > 0) warnings.push(`처치 ${respawnSec}초 뒤 같은 자리에 다시 나타납니다(그 맵에 머무는 동안). 영구 소멸이 필요하면 respawnSec 를 빼세요.`);
 
       return {
-        summary: `${map.name} (${start.x}, ${start.y}) 에 필드 적 '${troopId}' — ${behavior}${patrol ? ` ${patrol.dirs.length}걸음 왕복` : ''}${behavior === 'chase' ? ` 시야 ${sightRaw}칸${patrol ? '(시야 밖 순찰)' : ''}·놓치면 복귀` : ''}`,
-        data: { eventId: id, clearSwitchId, behavior, x: start.x, y: start.y, cells: patrol ? cells : undefined, adjusted: placement.adjusted, ...(fieldFactionId ? { factionId: fieldFactionId } : {}), ...(checkpointEventId ? { checkpointEventId } : {}) },
+        summary: `${map.name} (${finalPos.x}, ${finalPos.y}) 에 필드 적 '${troopId}' — ${behavior}${patrol ? ` ${patrol.dirs.length}걸음 왕복` : ''}${behavior === 'chase' ? ` 시야 ${sightRaw}칸${patrol ? '(시야 밖 순찰)' : ''}·놓치면 복귀` : ''}`,
+        data: { eventId: id, clearSwitchId, behavior, x: finalPos.x, y: finalPos.y, cells: patrol ? cells : undefined, adjusted: wasAdjusted, ...(fieldFactionId ? { factionId: fieldFactionId } : {}), ...(checkpointEventId ? { checkpointEventId } : {}) },
         ...(warnings.length > 0 ? { warnings } : {}),
       };
     },

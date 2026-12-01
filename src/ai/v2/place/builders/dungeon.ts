@@ -3,7 +3,7 @@
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
 import { blankCurrentMap } from "../placeTarget";
-import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { findGiantBossCharsetAsset, giantBossPageGraphic, matchGiantBossCharset } from "@/assets/giantBossCharsets";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
 import { isPassable } from "@/project/collision";
@@ -170,7 +170,7 @@ const isBoss = (id: string): boolean => /_boss$|_guardian$/.test(id);
  * 큰 몸이 벽을 뚫고 보이거나 플레이어가 몸 위를 걸어 지나가지 않게 한다. 몸 여섯 칸이 모두 걸을 수 있는 바닥이고 다른 이벤트가 없으며
  * 발밑 줄을 막아도 전에 닿던 칸이 모두 닿는 자리여야 한다 — 지금 자리가 안 되면 같은 방(없으면 4칸 안)에서 가장 가까운 자리로 옮긴다.
  */
-export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true): string | undefined {
+export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true, bossHint?: string): string | undefined {
   const project = run.ctx.project;
   const map = project.maps[mapId];
   const ev = map?.events.find((e) => eventRe.test(e.id));
@@ -189,7 +189,14 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
   const occupied = new Set(map.events.filter((e) => e.id !== ev.id).map((e) => e.y * w + e.x));
   const free = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < map.height && isPassable(project, map, x, y) && !occupied.has(y * w + x)
     && (map.upperTiles?.[y * w + x] ?? -1) < 0;
-  const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean);
+  const bossTroopId = JSON.stringify(ev).match(/troop_[a-z0-9_]+/)?.[0];
+  const bossTroopName = project.database.troops.find((t) => t.id === bossTroopId)?.name ?? "";
+  const genericEventName = /^(?:보스|던전\s*보스|수문장|중간\s*보스|필드\s*적|적|boss|guardian|enemy)$/iu;
+  const primaryBossLabel = (bossHint ?? "").trim()
+    || (ev.name && !genericEventName.test(ev.name.trim()) ? ev.name.trim() : "")
+    || bossTroopName.trim();
+  const matchedGiant = matchGiantBossCharset(primaryBossLabel, { bossContext: Boolean(bossHint) });
+  const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean) ?? matchedGiant?.asset;
   const bodyW = giantMeta ? giantMeta.footprint.width : 3;
   const bodyH = giantMeta ? giantMeta.footprint.height : 2;
   const stillConnected = (bx: number, by: number, blockRows: number): boolean => {
@@ -259,10 +266,15 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
   const cur = run.ctx.project.maps[mapId]!.events.find((e) => e.id === ev.id)!;
   (cur.pages ?? []).forEach((page, pageIndex) => {
     if (!page.graphic?.sprite) return;
-    const giantBoss = findGiantBossCharsetAsset(page.graphic.sprite.id);
+    const giantBoss = findGiantBossCharsetAsset(page.graphic.sprite.id) ?? matchedGiant?.asset;
+    const nextGraphic = findGiantBossCharsetAsset(page.graphic.sprite.id)
+      ? { ...page.graphic, scale: 1, scaleMode: "auto" }
+      : matchedGiant
+        ? giantBossPageGraphic(matchedGiant.characterIndex, page.graphic.direction ?? "down")
+        : { ...page.graphic, scale, scaleMode: "auto" };
     const patchSet = giantBoss
-      ? { graphic: { ...page.graphic, scale: 1, scaleMode: "auto" }, footprint: giantBoss.footprint, passRows: effPassRows }
-      : { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 };
+      ? { graphic: nextGraphic, footprint: giantBoss.footprint, passRows: effPassRows }
+      : { graphic: nextGraphic, footprint: { width: 3, height: 2 }, passRows: 1 };
     const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: patchSet });
     if (!res.ok) warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
   });
@@ -557,7 +569,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   // 16px 파티 옆에서 확대한 그림으로 읽혔다(2026-10-25 심사 J23 jrpg-herb 동굴 수문장).
   {
     const lastIdx = floors.length - 1;
-    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings);
+    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, plan.boss?.[1]);
     if (big) warnings.push(`보스를 크게: ${big}`);
   }
   // 보스 그림 확인: 보스가 잡몹·수문장과 같은 그림이면 보고한다.
