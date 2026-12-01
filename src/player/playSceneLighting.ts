@@ -24,6 +24,7 @@ import { isWaterTagged } from "@/project/vehicles";
 import { resolvePostFx } from "@/project/postFx";
 import { runtimeEventViewById } from "@/project/runtimeEventState"
 import { reliefTopOverhangPx } from "@/player/playSceneRelief";
+import { transitLightSources } from "@/player/playSceneTransit";
 import { normalizeVisualTopOverhangPx } from "@/project/mapVisualBounds";
 
 const LIGHTING_MASK_TEXTURE_KEY = "__oprn_lighting_mask";
@@ -128,7 +129,14 @@ export function syncLightingLayer(scene: PlaySceneContext): void {
       return !isWaterTagged(project, map, tx, ty);
     }
     : undefined;
-  const params = lightingGradientParams(lighting, {
+  const transitLights = transitLightSources(scene, isOpaqueTile);
+  const transitAnchors = transitLights.length > 0
+    ? new Map(transitLights.map((entry) => [entry.source.id, entry.anchor]))
+    : null;
+  const effectiveLighting = transitLights.length > 0
+    ? { ...lighting, sources: [...lighting.sources, ...transitLights.map((entry) => entry.source)] }
+    : lighting;
+  const params = lightingGradientParams(effectiveLighting, {
     viewportWidth: camera.width || PLAY_RESOLUTION.width,
     viewportHeight: camera.height || PLAY_RESOLUTION.height,
     tileSize: mapTileSize(scene.map),
@@ -136,7 +144,7 @@ export function syncLightingLayer(scene: PlaySceneContext): void {
     cameraY: camera.worldView?.y ?? camera.scrollY,
     zoom: camera.zoom,
     timeMs: scene.lightingClockMs ?? 0,
-    resolveAnchor: (anchor, source) => resolveLightAnchor(scene, anchor, source),
+    resolveAnchor: (anchor, source) => transitAnchors?.get(source.id) ?? resolveLightAnchor(scene, anchor, source),
     mapBounds: mapWorldBounds(scene),
     darkMargin: scene.map?.background?.showInEmptyCells === true,
     bleed: shakeBleedPx(camera),

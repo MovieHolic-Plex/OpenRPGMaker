@@ -81,6 +81,7 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
       subwayExits: { type: "integer", minimum: 1, maximum: 4, description: "지하철 출구 수(기본 1). 2 이상이면 출구마다 번호 표지(1·2·3…)를 세우고 data.subwayExits[{n, stair, step}] 를 준다 — stair 칸에 이동 이벤트, step 이 나오는 칸" },
       district: { type: "string", description: `Korean district kind. "auto" picks one by game and seed; or name one: ${KR_DISTRICT_KINDS.map((k) => k.id).join(" · ")}. Builds a road hierarchy (one boulevard at most, 2-cell side streets, alleys), wall-to-wall building rows and used lots instead of the Tokyo grid.` },
       korean: { type: "boolean", description: "한국 거리 단서: 보도 점자 블록 줄·가로수 보호판·버스 쉘터·자전거 거치대·가게 옆 한글 세로 입간판(지어낸 이름)" },
+      traffic: { type: "boolean", description: "도로에 움직이는 차량 노선(map.transit)을 자동 설치할지 여부(기본 true, 조용한 장면이면 false)" },
     },
     additionalProperties: false,
   },
@@ -108,7 +109,7 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
     if (typeof args.landmark === "string" && args.landmark.trim() && !landmark) throw new ToolError(`랜드마크 '${args.landmark}' 에 맞는 건물이 없다 — tower10·office-wide·hotel·dept 같은 종류나 「오피스 타워」를 준다`, { code: "invalid-args" });
     const district = { ...(landmark ? { landmark } : {}), ...(typeof args.subwayExits === "number" ? { subwayExits: args.subwayExits } : {}), ...(args.korean === true ? { korean: true } : {}),
       ...(typeof args.district === "string" && args.district.trim() ? { kind: args.district.trim(), key: activeKitLook(), used: usedDistrictKinds(draft, mapId) } : {}) };
-    try { r = composeModernCityStreet({ width: map.width, height: map.height, seed, shops, district }, pal); }
+    try { r = composeModernCityStreet({ width: map.width, height: map.height, seed, shops, district, ...(args.traffic === false ? { traffic: false } : {}) }, pal); }
     catch (e) { throw new ToolError(`거리를 짜지 못했다 — ${(e as Error).message}`, { code: "compose-failed", mapId }); }
     const next: Project = { ...draft, maps: { ...draft.maps, [mapId]: structuredClone(map) } };
     const target = next.maps[mapId]!;
@@ -137,7 +138,8 @@ export const COMPOSE_MODERN_CITY_STREET_TOOL: ToolDefinition = {
         // build_hand_interior_room replace:true 를 시켜 거리를 로비로 덮었다(2026-10-14 실조수 gpt-6.1-sol). 이름표가 있으면 그 권고에서 빠진다.
         tags: ["modern-city-building", COMPOSED_LAYOUT_TAG, d.kind, d.kit, ...(r.district ? [`${DISTRICT_TAG}${r.district.id}`] : [])] });
     }
-    target.transit = r.transit;
+    if (r.transit.routes.length) target.transit = r.transit;
+    else delete target.transit;
     const blocked = (target.events ?? []).filter((e) => !walkable(next, target, e.x, e.y)).map((e) => `${e.name ?? e.id}(${e.x},${e.y})`);
     draft.maps[mapId] = target;
     // 시작 위치: 이 맵이 시작 맵인데 시작 칸이 건물에 덮였거나, 시작 맵이 빈 기본 맵이면 거리 시작 칸으로(2026-10-14 실조수 argon:
