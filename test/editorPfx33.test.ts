@@ -932,6 +932,28 @@ describe("editorPanelsSuite", () => {
         expect(tech?.open).toBe(false);
         expect(stream.root.querySelector(".ai-run-row-name")?.textContent).not.toContain("fill_region");
       });
+
+      it("preserves disclosure open state and keyboard focus across live row rebuilds even before toggle fires", async () => {
+        const stream = createAiRunStream({ live: createAiLiveStatus({ baseProject: base }) });
+        document.body.append(stream.root);
+        try {
+          stream.event({ type: "agent_event", agentId: "map_1", event: { type: "tool_start", id: "t1", name: "fill_region", args: { mapId: "map_1" } } } as never);
+          await new Promise((resolve) => setTimeout(resolve, 60));
+          const beforeTech = stream.root.querySelector<HTMLDetailsElement>("[data-testid=ai-run-row-tech]")!;
+          const beforeToggle = beforeTech.querySelector<HTMLElement>(".ai-run-row-tech-toggle")!;
+          // Simulate a click setting open=true before the async toggle task runs, while focused.
+          beforeTech.open = true;
+          beforeToggle.focus();
+          stream.event({ type: "agent_event", agentId: "map_1", event: { type: "tool_end", id: "t1", name: "fill_region", ok: true, summary: "연못 12칸", durationMs: 320 } } as never);
+          stream.finish(true);
+          const afterTech = stream.root.querySelector<HTMLDetailsElement>("[data-testid=ai-run-row-tech]")!;
+          const afterToggle = afterTech.querySelector<HTMLElement>(".ai-run-row-tech-toggle")!;
+          expect(afterTech.open).toBe(true);
+          expect(document.activeElement).toBe(afterToggle);
+        } finally {
+          stream.root.remove();
+        }
+      });
     });
   });
   // ☰ 「사용 로그 내려받기」 계약: 텍스트 서식 + 두 표면의 항목 + 빈 로그일 때 파일을 만들지 않음.

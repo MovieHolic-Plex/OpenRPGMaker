@@ -119,7 +119,7 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     if (techParts.length > 0) {
       const td = el("details", {
         class: "ai-run-row-tech",
-        dataset: { testid: "ai-run-row-tech" },
+        dataset: { testid: "ai-run-row-tech", rowKey: row.key },
         children: [
           el("summary", { class: "ai-run-row-tech-toggle", text: "상세" }),
           el("div", { class: "ai-run-row-tech-body", children: techParts }),
@@ -281,11 +281,26 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     ]);
     if (bodySig !== lastBodySig) {
       lastBodySig = bodySig;
+      // 동기 open 상태(toggle 이벤트 도착 전 클릭 포함)와 현재 포커스된 상세 토글을 교체 전에 보존한다.
+      for (const existing of body.querySelectorAll<HTMLDetailsElement>("[data-row-key]")) {
+        const key = existing.dataset.rowKey;
+        if (!key) continue;
+        if (existing.open) openedRows.add(key);
+        else openedRows.delete(key);
+      }
+      const active = typeof document !== "undefined" ? document.activeElement : null;
+      const focusedRowKey = active && typeof (active as HTMLElement).closest === "function" && body.contains(active as Node)
+        ? (active as HTMLElement).closest<HTMLElement>("[data-row-key]")?.dataset.rowKey ?? null
+        : null;
       runningMsNodes = [];
       if (mode === "lanes") body.replaceChildren(...snap.lanes.map((lane) => laneBlock(lane, snap.rows, lanesById)));
       else {
         const all = visibleRows(snap.rows, TIME_ROW_LIMIT);
         body.replaceChildren(el("ul", { class: "ai-run-rows is-timeline", children: all.rows.map((row) => rowElement(row, lanesById, true)) }));
+      }
+      if (focusedRowKey) {
+        const match = Array.from(body.querySelectorAll<HTMLElement>("[data-row-key]")).find((node) => node.dataset.rowKey === focusedRowKey);
+        match?.querySelector<HTMLElement>(".ai-run-row-tech-toggle")?.focus?.({ preventScroll: true });
       }
     } else if (runningMsNodes.length > 0) {
       for (const entry of runningMsNodes) setText(entry.node, formatSeconds(at - entry.startedAt));
