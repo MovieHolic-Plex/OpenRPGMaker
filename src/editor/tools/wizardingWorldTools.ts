@@ -1,4 +1,5 @@
 // 마법 학교 · 호그스미드 (wizarding_world v2) 야외 구성 도구 — compose_wizarding_world_map, link_wizarding_world_interior.
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { canMove, isPassable } from "@/project/collision";
 import { isWizardingWorldTileset } from "@/project/defaults/wizardingWorld";
 import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
@@ -62,6 +63,7 @@ function writeAndCheck(next: Project, target: GameMap, r: WizardingResult): stri
   }
   target.lowerTiles = [...r.lower];
   target.upperTiles = [...r.upper];
+  applyComposerPlacements(target, next.tilesets[target.tilesetId], r.placements);
   const errs: string[] = [];
   const W = target.width;
   if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

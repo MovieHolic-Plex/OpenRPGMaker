@@ -10,6 +10,15 @@
 //   - 문 칸은 막힘, 바로 아래 접근칸과 그 아래 한 칸은 비운다. 소품 하나를 놓을 때마다 시작 칸 BFS 로 «이미 닿던 칸이 끊기지 않는지» 확인하고, 끊으면 되돌린다.
 // 순수 함수다(프로젝트를 모른다). 칸 번호·통행은 호출자가 준 사전(palette)에서 얻는다 — 도구(steampunkCityTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 
+import {
+  createComposerPlacementTracker,
+  createDeferredPlacementRecorder,
+  type ComposerPlacementTracker,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { StructurePlacement } from "./types";
+
 export type SteampunkOutdoorStyle = "street" | "industrial" | "dock";
 export type SteampunkRoomStyle = "boiler-room" | "engine-room" | "workshop" | "lab" | "inn" | "tavern";
 export type SteampunkStyle = SteampunkOutdoorStyle | SteampunkRoomStyle;
@@ -67,6 +76,8 @@ export interface SteampunkResult {
   /** 구역(이름·용도·사각형) — 도구가 맵 장소로 남긴다. */
   readonly zones: { name: string; use: string; rect: { x: number; y: number; w: number; h: number } }[];
   readonly notes: string[];
+  /** 에디터 기물 편집용 배치 목록(source: "ai"). */
+  readonly placements?: StructurePlacement[];
 }
 
 /** 최소 크기. */
@@ -113,6 +124,7 @@ class Board {
   readonly upper: number[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly tracker: ComposerPlacementTracker;
   readonly buildings: SteampunkBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: SteampunkResult["zones"] = [];
@@ -127,6 +139,7 @@ class Board {
     this.upper = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill(groundUse);
     this.reserved = new Array(W * H).fill(false);
+    this.tracker = createComposerPlacementTracker(W, H, { lower: this.lower, upper: this.upper });
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   t(piece: string): number {
@@ -179,19 +192,21 @@ class Board {
   stamp(kitId: string, x: number, y: number, use: Use): SteampunkKit {
     const kit = this.pal.kit(kitId);
     if (!kit) throw new Error(`스팀펑크 칩셋에 키트 ${kitId} 가 없다`);
-    kit.rows.forEach((row, r) => {
-      for (let c = 0; c < kit.width; c++) {
-        const X = x + c, Y = y + r;
-        if (!this.in(X, Y)) continue;
-        const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
-        if (lo < 0 && up < 0) continue;
-        if (lo >= 0) this.lower[k] = lo;
-        if (up >= 0) this.upper[k] = up;
-        // 소품의 별 칸(뒤로 지나가는 윗줄)은 바닥 용도를 그대로 둔다 — 막힌 칸·아래층 조각 칸만 «prop»
-        if (use !== "prop" || lo >= 0 || !this.pal.pass(up)) this.use[k] = use;
-      }
+    return this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      kit.rows.forEach((row, r) => {
+        for (let c = 0; c < kit.width; c++) {
+          const X = x + c, Y = y + r;
+          if (!this.in(X, Y)) continue;
+          const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
+          if (lo < 0 && up < 0) continue;
+          if (lo >= 0) this.lower[k] = lo;
+          if (up >= 0) this.upper[k] = up;
+          // 소품의 별 칸(뒤로 지나가는 윗줄)은 바닥 용도를 그대로 둔다 — 막힌 칸·아래층 조각 칸만 «prop»
+          if (use !== "prop" || lo >= 0 || !this.pal.pass(up)) this.use[k] = use;
+        }
+      });
+      return kit;
     });
-    return kit;
   }
   private reach(): Set<number> {
     const s = this.start;
@@ -229,12 +244,13 @@ class Board {
       if (!this.in(xx, yy)) continue;
       const k = yy * this.W + xx; saved.push([k, this.lower[k]!, this.upper[k]!, this.use[k]!]);
     }
+    const plLen = this.tracker.placements.length;
     this.stamp(kitId, x, y, "prop");
     if (before) {
       const after = this.reach();
       let cut = ring.some(([xx, yy, was]) => was >= 2 && this.walk(xx, yy) && this.exits(xx, yy) <= 1);
       for (const k of before) { if (!after.has(k) && this.walk(k % this.W, Math.floor(k / this.W))) { cut = true; break; } }
-      if (cut) { for (const [k, lo, up, u] of saved) { this.lower[k] = lo; this.upper[k] = up; this.use[k] = u; } return false; }
+      if (cut) { for (const [k, lo, up, u] of saved) { this.lower[k] = lo; this.upper[k] = up; this.use[k] = u; } this.tracker.truncate(plLen); return false; }
     }
     this.props.push({ kit: kitId, x, y });
     return true;
@@ -1048,6 +1064,7 @@ class V2Board {
   readonly fixedLower: boolean[];
   readonly use: V2Use[];
   readonly reserved: boolean[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: SteampunkBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: SteampunkResult["zones"] = [];
@@ -1069,6 +1086,7 @@ class V2Board {
     this.fixedLower = new Array<boolean>(W * H).fill(false);
     this.use = new Array<V2Use>(W * H).fill(baseMat);
     this.reserved = new Array<boolean>(W * H).fill(false);
+    this.recorder = createDeferredPlacementRecorder(W, H);
   }
 
   inBounds(x: number, y: number): boolean {
@@ -1170,6 +1188,7 @@ class V2Board {
   stampRaw(kitId: string, x: number, y: number, mark: V2Use): SteampunkKit | undefined {
     const kit = this.pal.kit(kitId);
     if (!kit) return undefined;
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
@@ -1184,9 +1203,13 @@ class V2Board {
           this.fixedLower[idx] = true;
         }
         if (up >= 0) this.upper[idx] = up;
-        if (lo >= 0 || up >= 0) this.use[idx] = mark;
+        if (lo >= 0 || up >= 0) {
+          this.use[idx] = mark;
+          cells.push({ idx, lo, up });
+        }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
 
@@ -1242,20 +1265,20 @@ class V2Board {
     return placed;
   }
 
-  finalizeGround(): void {
+  computeGroundLower(): number[] {
+    const out = new Array<number>(this.W * this.H);
     for (let y = 0; y < this.H; y++) {
       for (let x = 0; x < this.W; x++) {
         const idx = y * this.W + x;
-        if (this.fixedLower[idx]) continue;
         const mat = this.groundMat[idx]!;
         if (mat === "turf" || mat === "cinder" || mat === "cobbleBase") {
-          this.lower[idx] = this.baseTile(mat, x, y);
+          out[idx] = this.baseTile(mat, x, y);
           continue;
         }
         const atId = V2_AT_KEY[mat];
         const at = this.pal.autotiles?.[atId];
         if (!at) {
-          this.lower[idx] = this.baseTile(this.baseMat, x, y);
+          out[idx] = this.baseTile(this.baseMat, x, y);
           continue;
         }
         const sameAt = (nx: number, ny: number): boolean => {
@@ -1276,11 +1299,19 @@ class V2Board {
         if (sameAt(x - 1, y - 1)) mask |= 128;
         const cm = canonMask8(mask);
         if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
-          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+          out[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
         } else {
-          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.baseTile(this.baseMat, x, y);
+          out[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.baseTile(this.baseMat, x, y);
         }
       }
+    }
+    return out;
+  }
+
+  finalizeGround(): void {
+    const ground = this.computeGroundLower();
+    for (let i = 0; i < ground.length; i++) {
+      if (!this.fixedLower[i]) this.lower[i] = ground[i]!;
     }
   }
 
@@ -1364,6 +1395,7 @@ class V2Board {
     }
 
     const mark: V2Use = kitId.includes("arch") || kitId.includes("gate") ? "arch" : "prop";
+    const plLen = this.recorder.stamps.length;
     this.stampRaw(kitId, x, y, mark);
     if (!this.checkAllReachable()) {
       for (const s of snap) {
@@ -1372,6 +1404,7 @@ class V2Board {
         this.fixedLower[s.idx] = s.fl;
         this.use[s.idx] = s.u;
       }
+      this.recorder.truncate(plLen);
       return false;
     }
     this.props.push({ kit: kit.id, x, y });
@@ -1561,6 +1594,7 @@ function composeSteampunkV2Outdoor(
       props: b.props,
       zones: b.zones,
       notes: b.notes,
+      placements: b.recorder.build(b.computeGroundLower()),
     };
   }
 
@@ -1661,6 +1695,7 @@ function composeSteampunkV2Outdoor(
       props: b.props,
       zones: b.zones,
       notes: b.notes,
+      placements: b.recorder.build(b.computeGroundLower()),
     };
   }
 
@@ -1768,6 +1803,7 @@ function composeSteampunkV2Outdoor(
     props: b.props,
     zones: b.zones,
     notes: b.notes,
+    placements: b.recorder.build(b.computeGroundLower()),
   };
 }
 
@@ -1800,7 +1836,7 @@ export function composeSteampunkCity(spec: SteampunkSpec, pal: SteampunkPalette)
   const exits: SteampunkCell[] = [];
   if (indoor) { for (let x = 0; x < b.W; x++) if (b.walk(x, b.H - 1)) exits.push({ x, y: b.H - 1 }); }
   else exits.push(start);
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes, placements: b.tracker.placements };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `sp:sp-<조각>`, v2 4×4 바닥·47-블롭 오토타일·키트(출입구 dy 포함)·통행을 함께 뽑는다. */

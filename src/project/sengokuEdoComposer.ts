@@ -8,6 +8,9 @@
 //   - 소품은 맞는 바닥 위에만(노점·등은 길, 석등·고마이누는 참배길 옆, 볏단·우물은 마당). 빈 땅은 쓰임(숲 덩이·밭·정원)을 준다.
 // 순수 함수다(프로젝트를 모른다). 칸 번호는 호출자가 준 사전(palette)에서 얻는다 — 도구(sengokuEdoTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 
+import { createComposerPlacementTracker, type ComposerPlacementTracker } from "./composerPlacements";
+import type { StructurePlacement } from "./types";
+
 export type SengokuStyle = "castle_town" | "inn_street" | "samurai" | "castle" | "temple" | "village";
 export const SENGOKU_STYLES: readonly SengokuStyle[] = ["castle_town", "inn_street", "samurai", "castle", "temple", "village"];
 
@@ -33,6 +36,7 @@ export interface SengokuResult {
   readonly start: SengokuCell;
   readonly props: { kit: string; x: number; y: number }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 export const SENGOKU_MIN_SIZE: Readonly<Record<SengokuStyle, { w: number; h: number }>> = {
@@ -82,6 +86,7 @@ class Board {
   readonly upper: number[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly tracker: ComposerPlacementTracker;
   readonly buildings: SengokuBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly notes: string[] = [];
@@ -91,6 +96,7 @@ class Board {
     this.upper = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill("grass");
     this.reserved = new Array(W * H).fill(false);
+    this.tracker = createComposerPlacementTracker(W, H, { lower: this.lower, upper: this.upper });
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   u(x: number, y: number): Use | null { return this.in(x, y) ? this.use[y * this.W + x]! : null; }
@@ -131,18 +137,20 @@ class Board {
   stamp(id: string, x: number, y: number, use: Use): SengokuKit {
     const kit = this.pal.kit(k(id));
     if (!kit) throw new Error(`전국·에도 칩셋에 키트 ${k(id)} 가 없다`);
-    kit.rows.forEach((row, r) => {
-      for (let c = 0; c < kit.width; c++) {
-        const X = x + c, Y = y + r;
-        if (!this.in(X, Y)) continue;
-        const i = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
-        if (lo < 0 && up < 0) continue;
-        if (lo >= 0) this.lower[i] = lo;
-        if (up >= 0) this.upper[i] = up;
-        this.use[i] = use;
-      }
+    return this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      kit.rows.forEach((row, r) => {
+        for (let c = 0; c < kit.width; c++) {
+          const X = x + c, Y = y + r;
+          if (!this.in(X, Y)) continue;
+          const i = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
+          if (lo < 0 && up < 0) continue;
+          if (lo >= 0) this.lower[i] = lo;
+          if (up >= 0) this.upper[i] = up;
+          this.use[i] = use;
+        }
+      });
+      return kit;
     });
-    return kit;
   }
   /** 소품 하나: 발자국(+여백)이 맞는 바닥이고 비었을 때만. */
   prop(id: string, x: number, y: number, margin = 1, allow: readonly Use[] = ["grass"]): boolean {
@@ -710,7 +718,7 @@ export function composeSengokuEdo(spec: SengokuSpec, pal: SengokuPalette): Sengo
     : spec.style === "castle" ? composeCastle(b) : spec.style === "temple" ? composeTemple(b) : composeVillage(b);
   for (const d of b.buildings) b.connect(d, "road-b", "yard");
   b.finish(seed);
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, notes: b.notes };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, notes: b.notes, placements: b.tracker.placements };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `se:se-<조각>`, 키트는 structureKits(출입구 부품). */

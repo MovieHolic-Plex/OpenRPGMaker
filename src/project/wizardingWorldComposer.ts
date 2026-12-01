@@ -1,6 +1,11 @@
 // 마법 학교 · 호그스미드 (wizarding_world v3) 결정론 야외 작곡기 —
 // Carbon Medium 4x4(64px) 저대비 토로이달 심리스 바닥 + 47-모양 256-마스크 블롭 오토타일 + 6대 야외 스타일.
-import type { AutotileGroup, StructureKitDef, TilesetDef } from "./types";
+import {
+  createDeferredPlacementRecorder,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { AutotileGroup, StructureKitDef, StructurePlacement, TilesetDef } from "./types";
 
 export const WIZARDING_OUTDOOR_STYLES = [
   "castle_courtyard",
@@ -60,6 +65,7 @@ export interface WizardingResult {
   readonly buildings: WizardingPlacedBuilding[];
   readonly start: WizardingCell;
   readonly props: { readonly kit: string; readonly x: number; readonly y: number }[];
+  readonly placements?: StructurePlacement[];
 }
 
 export interface WizardingAutotilePalette {
@@ -152,6 +158,7 @@ class Board {
   readonly fixedLower: boolean[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: WizardingPlacedBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
 
@@ -171,6 +178,7 @@ class Board {
     this.fixedLower = new Array<boolean>(w * h).fill(false);
     this.use = new Array<Use>(w * h).fill(baseMat);
     this.reserved = new Array<boolean>(w * h).fill(false);
+    this.recorder = createDeferredPlacementRecorder(w, h);
   }
 
   inBounds(x: number, y: number): boolean {
@@ -270,6 +278,7 @@ class Board {
   stampRaw(kitId: string, x: number, y: number, mark: Use): StructureKitDef | undefined {
     const kit = this.pal.kit(kitId);
     if (!kit) return undefined;
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
@@ -284,9 +293,13 @@ class Board {
           this.fixedLower[idx] = true;
         }
         if (up >= 0) this.upper[idx] = up;
-        if (lo >= 0 || up >= 0) this.use[idx] = mark;
+        if (lo >= 0 || up >= 0) {
+          this.use[idx] = mark;
+          cells.push({ idx, lo, up });
+        }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
 
@@ -352,20 +365,20 @@ class Board {
     }
   }
 
-  finalizeGround(): void {
+  computeGroundLower(): number[] {
+    const out = new Array<number>(this.W * this.H);
     for (let y = 0; y < this.H; y++) {
       for (let x = 0; x < this.W; x++) {
         const idx = y * this.W + x;
-        if (this.fixedLower[idx]) continue;
         const mat = this.groundMat[idx]!;
         if (mat === "grass" || mat === "snowfield") {
-          this.lower[idx] = this.baseGroundTile(mat, x, y);
+          out[idx] = this.baseGroundTile(mat, x, y);
           continue;
         }
         const atId = AT_ID_OF[mat];
         const at = this.pal.autotiles?.[atId];
         if (!at) {
-          this.lower[idx] = this.fallbackTile(mat, x, y);
+          out[idx] = this.fallbackTile(mat, x, y);
           continue;
         }
         const sameAt = (nx: number, ny: number): boolean => {
@@ -383,12 +396,21 @@ class Board {
         if (sameAt(x - 1, y - 1)) mask |= 128;
         const cm = canonMask8(mask);
         if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
-          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+          out[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
         } else {
-          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
+          out[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
         }
       }
     }
+    return out;
+  }
+
+  finalizeGround(): number[] {
+    const ground = this.computeGroundLower();
+    for (let i = 0; i < ground.length; i++) {
+      if (!this.fixedLower[i]) this.lower[i] = ground[i]!;
+    }
+    return ground;
   }
 }
 
@@ -541,8 +563,8 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak"], 12);
   }
 
-  b.finalizeGround();
+  const baseLower = b.finalizeGround();
 
   const start: WizardingCell = { x: cx, y: H - 2 };
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, placements: b.recorder.build(baseLower) };
 }

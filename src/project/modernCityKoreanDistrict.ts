@@ -570,6 +570,7 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
     lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props,
     roads: { horizontal: bands.filter((x) => x.roadY !== undefined).map((x) => x.roadY!), vertical: vroads.filter((v) => !v.lane).map((v) => v.x + 1) },
     park: null, notes: b.notes, transit: { routes }, subwayExits, district: { id: kind.id, ko: kind.ko, en: kind.en },
+    placements: b.placements,
   };
 }
 

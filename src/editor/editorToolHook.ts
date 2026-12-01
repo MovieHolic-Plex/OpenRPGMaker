@@ -5,12 +5,16 @@
 
 import { editorState } from "@/editor/editorState";
 import {
+  footprintHouseBounds,
+  HOUSE_KITS,
+  rectHouseHeight,
   stampFootprintHouseKit,
   stampRectHouseKit,
   type FootprintHousePlan,
   type RectHousePlan,
   type RectHouseStampResult,
 } from "@/editor/houseKit";
+import { appendAssembledStructurePlacement, captureStructureTiles } from "@/project/structurePlacements";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { selectEditorMap } from "@/editor/mapSelection";
 import {
@@ -173,8 +177,20 @@ export function installEditorToolHook(): void {
     // 키트 벽 세트가 문/창 배치의 "승인된 벽 어휘" 검사를 통과하도록 프리셋/승인 상태를 보장.
     const tileset = draft.tilesets[draft.maps[mapId].tilesetId];
     if (tileset) ensureBuildPaletteTileGroups(tileset);
+    const previewRect = { x: plan.x, y: plan.y, w: plan.width, h: rectHouseHeight(plan) };
+    const before = captureStructureTiles(draft.maps[mapId], previewRect);
     const result = stampRectHouseKit(draft.maps[mapId], plan);
     if (!result.ok) return result;
+    const kitName = HOUSE_KITS[plan.kitId]?.name ?? plan.kitId;
+    if (result.rect) {
+      appendAssembledStructurePlacement(draft.maps[mapId], {
+        kitId: `assembled:house:${plan.kitId}`,
+        label: `${kitName} (${result.rect.w}×${result.rect.h})`,
+        rect: result.rect,
+        before,
+        source: "ai",
+      });
+    }
     const commit = commitChangeset(draft, current);
     if (!commit.ok) {
       const issue = commit.issues.find((entry) => entry.severity === "error");
@@ -191,8 +207,20 @@ export function installEditorToolHook(): void {
     const draft = structuredClone(current);
     const tileset = draft.tilesets[draft.maps[mapId].tilesetId];
     if (tileset) ensureBuildPaletteTileGroups(tileset);
+    const bounds = footprintHouseBounds(plan.wings);
+    const before = bounds ? captureStructureTiles(draft.maps[mapId], bounds) : null;
     const result = stampFootprintHouseKit(draft.maps[mapId], plan);
     if (!result.ok) return result;
+    const kitName = HOUSE_KITS[plan.kitId]?.name ?? plan.kitId;
+    if (result.rect && before) {
+      appendAssembledStructurePlacement(draft.maps[mapId], {
+        kitId: `assembled:footprint:${plan.kitId}`,
+        label: `${kitName} 조립 저택 (${result.rect.w}×${result.rect.h})`,
+        rect: result.rect,
+        before,
+        source: "ai",
+      });
+    }
     const commit = commitChangeset(draft, current);
     if (!commit.ok) {
       const issue = commit.issues.find((entry) => entry.severity === "error");

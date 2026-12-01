@@ -34,14 +34,31 @@ export function structureObjectComposition(
 ): StructureComposition {
   const lower: Cell[] = [];
   const upper: Cell[] = [];
-  if (!kit) return { lower, upper };
-  const seen = new Set<string>();
-  for (const cell of structureKitUnitCells(kit)) {
-    const layer = paintTargetLayer(tileset, cell.layer as "lower" | "upper", cell.tile);
-    const key = `${layer}:${cell.dx},${cell.dy}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    (layer === "lower" ? lower : upper).push({ x: placement.x + cell.dx, y: placement.y + cell.dy });
+  if (kit) {
+    const seen = new Set<string>();
+    for (const cell of structureKitUnitCells(kit)) {
+      const layer = paintTargetLayer(tileset, cell.layer as "lower" | "upper", cell.tile);
+      const key = `${layer}:${cell.dx},${cell.dy}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      (layer === "lower" ? lower : upper).push({ x: placement.x + cell.dx, y: placement.y + cell.dy });
+    }
+    return { lower, upper };
+  }
+  const tiles = placement.tiles;
+  if (!tiles) return { lower, upper };
+  const mask = tiles.mask;
+  for (let dy = 0; dy < placement.h; dy += 1) {
+    for (let dx = 0; dx < placement.w; dx += 1) {
+      const i = dy * placement.w + dx;
+      if (mask && mask[i] !== 1) continue;
+      if ((tiles.lower[i] ?? -1) >= 0 || (tiles.lowerOverlay?.[i] ?? -1) >= 0) {
+        lower.push({ x: placement.x + dx, y: placement.y + dy });
+      }
+      if ((tiles.upper[i] ?? -1) >= 0 || (tiles.upperOverlay?.[i] ?? -1) >= 0) {
+        upper.push({ x: placement.x + dx, y: placement.y + dy });
+      }
+    }
   }
   return { lower, upper };
 }
@@ -72,13 +89,59 @@ export function structureObjectBlockedCells(
   kit: SectionStructureKitDef | undefined,
 ): readonly { readonly x: number; readonly y: number }[] {
   const drawn = kit ? new Set(structureKitUnitCells(kit).map((cell) => `${cell.dx},${cell.dy}`)) : null;
+  const mask = !kit ? placement.tiles?.mask : undefined;
   return blockedCellsInRect(structureRectOf(placement), (x, y) => {
-    if (drawn && !drawn.has(`${x - placement.x},${y - placement.y}`)) return false;
+    const dx = x - placement.x;
+    const dy = y - placement.y;
+    if (drawn && !drawn.has(`${dx},${dy}`)) return false;
+    if (mask && mask[dy * placement.w + dx] !== 1) return false;
     return !isPassable(project, map, x, y);
   });
 }
 
-/** 테두리 상자 + 네 모서리 손잡이 + 막힌 칸 빗금. offset 은 끌어 옮기는 중의 미리보기 자리(칸). */
+/** 비정형 조립 기물(tiles.mask에 빈 칸이 있음)이면 실제 차지 칸만 돌려준다. 직사각형이면 null. */
+export function maskedCellsOf(placement: StructurePlacement, dx = 0, dy = 0): readonly Cell[] | null {
+  const mask = placement.tiles?.mask;
+  if (!mask || mask.length !== placement.w * placement.h) return null;
+  const cells: Cell[] = [];
+  for (let cy = 0; cy < placement.h; cy += 1) {
+    for (let cx = 0; cx < placement.w; cx += 1) {
+      if (mask[cy * placement.w + cx] === 1) {
+        cells.push({ x: placement.x + dx + cx, y: placement.y + dy + cy });
+      }
+    }
+  }
+  if (cells.length === 0 || cells.length === placement.w * placement.h) return null;
+  return cells;
+}
+
+/** 다각형 격자 칸 묶음의 볼록 바깥 꼭짓점(인접 4칸 중 정확히 1칸만 속한 격자점)을 돌려준다. */
+export function polygonOuterCorners(cells: readonly Cell[]): readonly { readonly vx: number; readonly vy: number }[] {
+  const keys = new Set(cells.map((cell) => `${cell.x},${cell.y}`));
+  const seen = new Set<string>();
+  const corners: { vx: number; vy: number }[] = [];
+  for (const cell of cells) {
+    for (const [vx, vy] of [
+      [cell.x, cell.y],
+      [cell.x + 1, cell.y],
+      [cell.x, cell.y + 1],
+      [cell.x + 1, cell.y + 1],
+    ] as const) {
+      const vkey = `${vx},${vy}`;
+      if (seen.has(vkey)) continue;
+      seen.add(vkey);
+      const count =
+        (keys.has(`${vx - 1},${vy - 1}`) ? 1 : 0)
+        + (keys.has(`${vx},${vy - 1}`) ? 1 : 0)
+        + (keys.has(`${vx - 1},${vy}`) ? 1 : 0)
+        + (keys.has(`${vx},${vy}`) ? 1 : 0);
+      if (count === 1) corners.push({ vx, vy });
+    }
+  }
+  return corners;
+}
+
+/** 테두리 상자 + 모서리 손잡이 + 막힌 칸 빗금. 비정형 조립 기물(mask)은 빈 마당을 빼고 다각형 외곽선을 그린다. */
 export function drawStructureObjectSelection(
   scene: Phaser.Scene,
   layer: Phaser.GameObjects.Container,
@@ -94,36 +157,62 @@ export function drawStructureObjectSelection(
   const { placement, tileSize } = input;
   const dx = input.offset?.dx ?? 0;
   const dy = input.offset?.dy ?? 0;
+  const maskedCells = maskedCellsOf(placement, dx, dy);
   const g = scene.add.graphics();
   layer.add(g);
   // 막힌 칸: 옅은 붉은 빗금 + 영역 둘레선. 끄는 중에는 원래 자리 기준이라 숨긴다(옮긴 자리의 통행은 놓은 뒤 다시 읽는다).
   if (dx === 0 && dy === 0) {
     const step = Math.max(3, Math.round(tileSize / 4));
     const edge = Math.max(1, tileSize / 16);
+    const fillAlpha = placement.tiles ? 0.05 : 0.1;
+    const lineAlpha = placement.tiles ? 0.22 : 0.35;
     // 막힌 칸: 옅은 붉은 빗금만 — 둘레선은 층(바닥·상위) 표시가 쓴다.
     for (const cell of input.blocked) {
       const x = cell.x * tileSize;
       const y = cell.y * tileSize;
-      g.fillStyle(BLOCKED, 0.1);
+      g.fillStyle(BLOCKED, fillAlpha);
       g.fillRect(x, y, tileSize, tileSize);
-      g.lineStyle(edge, BLOCKED, 0.35);
+      g.lineStyle(edge, BLOCKED, lineAlpha);
       for (let k = step; k < tileSize * 2; k += step) {
         g.lineBetween(x + Math.min(k, tileSize), y + Math.max(0, k - tileSize), x + Math.max(0, k - tileSize), y + Math.min(k, tileSize));
       }
     }
-    // 이 기물이 어느 칸에 바닥 타일, 어느 칸에 상위 타일을 두었는지 — 가는 둘레선 두 색. 상위는 한 겹 안쪽.
-    if (input.composition) {
+    // 이 기물이 어느 칸에 바닥 타일, 어느 칸에 상위 타일을 두었는지 — 가는 둘레선 두 색.
+    // 비정형 인라인 조립 기물은 바깥 파란 다각형 윤곽으로 충분히 경계가 보이므로 내부 칸 노이즈를 생략한다.
+    if (input.composition && !placement.tiles) {
       g.lineStyle(edge, STRUCTURE_GROUND_COLOR, 0.95);
       strokeCellsPerimeter(g, input.composition.lower, tileSize, edge * 1.5);
       g.lineStyle(edge, STRUCTURE_UPPER_COLOR, 0.95);
       strokeCellsPerimeter(g, input.composition.upper, tileSize, edge * 3.5);
     }
   }
+  const line = Math.max(1, tileSize / 8);
+  const handle = Math.max(3, tileSize / 3.5);
+  if (maskedCells) {
+    if (dx !== 0 || dy !== 0) {
+      g.fillStyle(ACCENT, 0.14);
+      for (const cell of maskedCells) {
+        g.fillRect(cell.x * tileSize, cell.y * tileSize, tileSize, tileSize);
+      }
+    }
+    g.lineStyle(line * 2.2, 0xffffff, 0.88);
+    strokeCellsPerimeter(g, maskedCells, tileSize, 0);
+    g.lineStyle(line, ACCENT, 1);
+    strokeCellsPerimeter(g, maskedCells, tileSize, 0);
+    for (const { vx, vy } of polygonOuterCorners(maskedCells)) {
+      const hx = vx * tileSize;
+      const hy = vy * tileSize;
+      g.fillStyle(0xffffff, 1);
+      g.fillRect(hx - handle / 2, hy - handle / 2, handle, handle);
+      g.lineStyle(line, ACCENT, 1);
+      g.strokeRect(hx - handle / 2, hy - handle / 2, handle, handle);
+    }
+    return;
+  }
   const x = (placement.x + dx) * tileSize;
   const y = (placement.y + dy) * tileSize;
   const w = placement.w * tileSize;
   const h = placement.h * tileSize;
-  const line = Math.max(1, tileSize / 8);
   // 바깥 흰 선이 어두운 타일 위에서도 파란 테두리를 떼어 낸다.
   g.lineStyle(line * 2.2, 0xffffff, 0.85);
   g.strokeRect(x, y, w, h);
@@ -133,7 +222,6 @@ export function drawStructureObjectSelection(
     g.fillStyle(ACCENT, 0.1);
     g.fillRect(x, y, w, h);
   }
-  const handle = Math.max(3, tileSize / 3.5);
   for (const [hx, hy] of [[x, y], [x + w, y], [x, y + h], [x + w, y + h]] as const) {
     g.fillStyle(0xffffff, 1);
     g.fillRect(hx - handle / 2, hy - handle / 2, handle, handle);
@@ -223,30 +311,47 @@ export function structureCompositionText(groundCells: number, upperCells: number
 }
 
 /**
- * 동작 바 자리. 후보: 상자 위·아래(가운데·왼끝·오른끝 맞춤과 캔버스 폭을 훑는 가로 자리), 상자 왼쪽·오른쪽.
- * 점수 = 자기 상자를 덮은 넓이 ×4 + 다른 기물을 덮은 넓이. 하나도 안 덮는 자리가 있으면 그중 「위 가운데」에 가장 가까운 곳,
- * 없으면 덮는 넓이가 가장 작은 곳. 모든 좌표는 뷰포트 px.
+ * 동작 바 자리. 후보: 상자 위·아래(가운데·왼끝·오른끝 맞춤과 캔버스 폭을 훑는 가로 자리), 상자 왼쪽·오른쪽,
+ * 그리고 HUD(줌 컨트롤·AI 입력창 등 `hardAvoid`) 바로 위 줄.
+ * 점수 = HUD 덮음 ×16 + 자기 상자 덮음 ×4 + 다른 기물 덮음 ×1.
+ * 하나도 안 덮는 자리가 있으면 그중 「위 가운데」에 가장 가까운 곳, 없으면 덮는 넓이가 가장 작은 곳. 모든 좌표는 뷰포트 px.
  */
 export function structureBarPosition(
   bar: { readonly width: number; readonly height: number },
   anchor: ScreenRect,
   canvas: ScreenRect,
   avoid: readonly ScreenRect[],
+  hardAvoid: readonly ScreenRect[] = [],
 ): { left: number; top: number } {
   const { width, height } = bar;
   const gap = 8;
   const clampLeft = (value: number): number => Math.round(Math.max(canvas.left + 6, Math.min(value, canvas.left + canvas.width - width - 6)));
   const clampTop = (value: number): number => Math.round(Math.max(canvas.top + 6, Math.min(value, canvas.top + canvas.height - height - 6)));
-  const centered = anchor.left + anchor.width / 2 - width / 2;
-  const preferred = { left: clampLeft(centered), top: clampTop(anchor.top - gap - height) };
-  const lefts = new Set<number>([centered, anchor.left, anchor.left + anchor.width - width]);
+  const visLeft = Math.max(canvas.left, anchor.left);
+  const visRight = Math.min(canvas.left + canvas.width, anchor.left + anchor.width);
+  const visTop = Math.max(canvas.top, anchor.top);
+  const visBottom = Math.min(canvas.top + canvas.height, anchor.top + anchor.height);
+  const visW = Math.max(1, visRight - visLeft);
+  const visH = Math.max(1, visBottom - visTop);
+  const centered = visLeft + visW / 2 - width / 2;
+  const preferred = { left: clampLeft(centered), top: clampTop(visTop - gap - height) };
+  const lefts = new Set<number>([centered, anchor.left, anchor.left + anchor.width - width, visLeft, visRight - width]);
   for (let x = canvas.left; x <= canvas.left + canvas.width - width; x += 24) lefts.add(x);
+  const tops = new Set<number>([
+    anchor.top - gap - height,
+    anchor.top + anchor.height + gap,
+    visTop - gap - height,
+    visBottom + gap,
+  ]);
+  for (const hud of hardAvoid) {
+    tops.add(hud.top - gap - height);
+  }
   const candidates: { left: number; top: number }[] = [];
-  for (const top of [anchor.top - gap - height, anchor.top + anchor.height + gap]) {
+  for (const top of tops) {
     for (const x of lefts) candidates.push({ left: clampLeft(x), top: clampTop(top) });
   }
-  for (const x of [anchor.left - gap - width, anchor.left + anchor.width + gap]) {
-    for (const y of [anchor.top, anchor.top + anchor.height / 2 - height / 2, anchor.top + anchor.height - height]) {
+  for (const x of [anchor.left - gap - width, anchor.left + anchor.width + gap, visLeft - gap - width]) {
+    for (const y of [anchor.top, anchor.top + anchor.height / 2 - height / 2, anchor.top + anchor.height - height, visTop, visTop + visH / 2 - height / 2]) {
       candidates.push({ left: clampLeft(x), top: clampTop(y) });
     }
   }
@@ -255,7 +360,8 @@ export function structureBarPosition(
   let bestDistance = Number.POSITIVE_INFINITY;
   for (const candidate of candidates) {
     const rect = { ...candidate, width, height };
-    const cost = overlapArea(rect, anchor) * 4 + avoid.reduce((sum, other) => sum + overlapArea(rect, other), 0);
+    const hudCost = hardAvoid.reduce((sum, hud) => sum + overlapArea(rect, hud), 0) * 16;
+    const cost = hudCost + overlapArea(rect, anchor) * 4 + avoid.reduce((sum, other) => sum + overlapArea(rect, other), 0);
     const distance = Math.hypot(candidate.left - preferred.left, candidate.top - preferred.top);
     if (cost < bestCost || (cost === bestCost && distance < bestDistance)) {
       best = candidate;
@@ -328,6 +434,8 @@ export class StructureObjectActionBar {
     canvas: ScreenRect,
     /** 피해야 할 다른 기물의 화면 사각형 — 위·아래 중 덜 가리는 쪽에 선다. */
     avoid: readonly ScreenRect[] = [],
+    /** 줌 바·AI 프롬프트 등 절대 덮으면 안 되는 캔버스 HUD 사각형. */
+    hardAvoid: readonly ScreenRect[] = [],
   ): void {
     if (!this.root || !this.root.isConnected || this.root.parentElement !== host) {
       this.root?.remove();
@@ -361,7 +469,7 @@ export class StructureObjectActionBar {
     }
     const width = root.offsetWidth || 240;
     const height = root.offsetHeight || 34;
-    const { left, top } = structureBarPosition({ width, height }, anchor, canvas, avoid);
+    const { left, top } = structureBarPosition({ width, height }, anchor, canvas, avoid, hardAvoid);
     const nextLeft = `${left}px`;
     const nextTop = `${top}px`;
     if (root.style.left !== nextLeft) root.style.left = nextLeft;

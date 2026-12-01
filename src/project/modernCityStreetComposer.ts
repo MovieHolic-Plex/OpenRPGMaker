@@ -11,6 +11,7 @@
 // 순수 함수다(프로젝트를 모른다). 칸 번호는 호출자가 준 사전(palette)에서 — 도구는 번들 정의에서 만든다(modernCityPaletteFromTileset).
 
 import type { MapTransit } from "./mapTransit";
+import type { StructurePlacement } from "./types";
 import { composeKoreanDistrict } from "./modernCityKoreanDistrict";
 import { autoTrafficRoutes, DEFAULT_MODERN_CAR_MIX, type RoadBand, type StopAnchor } from "./transitAuto";
 import { BIG_STREET_TREES, Board, lawnTile, MC_BUILDING_TYPES, mcBuildingType, mulberry, pick, shuffle, type MCBuilding, type MCCell, type MCKit, type MCPalette, type Use } from "./modernCityBoard";
@@ -48,6 +49,8 @@ export interface MCStreetResult {
   readonly subwayExits: MCSubwayExit[];
   /** 한국 지구 구성기가 지었으면 그 종류. */
   readonly district?: { readonly id: string; readonly ko: string; readonly en: string };
+  /** 거리 위에 배치된 건물·소품·차량의 기물 편집용 배치 기록. */
+  readonly placements?: readonly StructurePlacement[];
 }
 
 export const MODERN_CITY_STREET_MIN = { w: 40, h: 30 } as const;
@@ -507,7 +510,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
       busStops,
     }).routes,
   };
-  return { lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props, roads: { horizontal: hz, vertical: vt }, park: parkBlock ? { x: parkBlock.x0, y: parkBlock.y0, w: parkBlock.x1 - parkBlock.x0 + 1, h: parkBlock.y1 - parkBlock.y0 + 1 } : null, notes: b.notes, transit, subwayExits };
+  return { lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props, roads: { horizontal: hz, vertical: vt }, park: parkBlock ? { x: parkBlock.x0, y: parkBlock.y0, w: parkBlock.x1 - parkBlock.x0 + 1, h: parkBlock.y1 - parkBlock.y0 + 1 } : null, notes: b.notes, transit, subwayExits, placements: b.placements };
 }
 
 /** 번들 정의(또는 그 사본)에서 사전을 만든다. */

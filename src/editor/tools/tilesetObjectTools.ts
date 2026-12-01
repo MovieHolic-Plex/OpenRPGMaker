@@ -14,6 +14,7 @@ import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemant
 import { lookKit } from "@/project/kitLook";
 import { footprintFromUpper, footprintRefusal } from "@/project/objectFootprint";
 import { checkKitPlacement } from "@/project/kitPlacementRules";
+import { appendStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import {
   findSharedPrefabSourceTilesetIds,
   installSharedPrefabOnTileset,
@@ -572,8 +573,18 @@ const stampTilesetObject: ToolDefinition = {
         if (plain !== undefined) { map.lowerTiles[w.index] = plain; plainSwapped += 1; }
       }
     }
+    const placementUnits: { rect: { x: number; y: number; w: number; h: number }; before: ReturnType<typeof captureStructureTiles> }[] = [];
+    if (kit.kind === "section") {
+      for (let ry = 0; ry < repeatY; ry += 1) for (let rx = 0; rx < repeatX; rx += 1) {
+        const rect = { x: ox + rx * kit.width, y: oy + ry * kit.height, w: kit.width, h: kit.height };
+        if (structureRectFitsMap(rect, map)) placementUnits.push({ rect, before: captureStructureTiles(map, rect) });
+      }
+    }
     if (writes.some((w) => w.layer === "upperOverlayTiles") && !map.upperOverlayTiles) map.upperOverlayTiles = new Array(map.width * map.height).fill(-1);
     for (const w of writes) map[w.layer]![w.index] = w.tile;
+    for (const unit of placementUnits) {
+      appendStructurePlacement(map, { kitId: kit.id, rect: unit.rect, before: unit.before, source: "ai" });
+    }
     const cells = [...new Map(writes.map((w) => [w.index, w])).values()];
     const blockedCells = cells.filter((c) => !isPassable(draft, map, c.x, c.y)).map((c) => ({ x: c.x, y: c.y }));
     const resolvedParts = resolveKitParts(kit, { x: ox, y: oy }, repeatX, repeatY);

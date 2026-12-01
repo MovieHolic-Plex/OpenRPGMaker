@@ -12,9 +12,11 @@
 //               고철 더미·타이어·드럼통·급수탑·태양판·노점·모닥불) · 바깥은 고사목·잔해 더미·불탄 차.
 // 놓을 때마다 출발 칸에서 모든 문 앞·출구에 걸어 닿는지 검사하고 막으면 되돌린다. 이 파일은 순수 함수다(도구 compose_wasteland_map 이 복제본에서 부른다).
 
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { setLayerTileAt, layerTileAt } from "@/project/mapLayers";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
-import type { GameMap, StructureKitDef, TilesetDef } from "@/project/types";
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
+import type { GameMap, StructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 
 export type WastelandKind = "settlement" | "ruined-city" | "shanty";
 export const WASTELAND_KINDS: readonly WastelandKind[] = ["settlement", "ruined-city", "shanty"];
@@ -70,6 +72,7 @@ class Board {
   readonly keep: boolean[];
   private journal: { layer: 1 | 2 | 3; i: number; prev: number }[] | null = null;
   readonly placed: WlPlaced[] = [];
+  readonly placements: StructurePlacement[] = [];
   /** 판잣집 촌(r12 전 점검): 거처는 상한·같은 그림 간격을 따로 둔다 — 12칸 간격·상한 1~2로는 덩이가 «빈 흙에 흩어진 집»이었다. */
   denseIds: ReadonlySet<string> = new Set();
   skipped = 0;
@@ -231,6 +234,8 @@ class Board {
       if (this.keep[i] && (lo >= 0 || (up >= 0 && !this.isFlat(up)))) return false;
       if (up >= 0 && !this.isFlat(up) && this.taken[i]) return false;
     }
+    const rect = { x, y, w: k.width, h: k.height };
+    const before = structureRectFitsMap(rect, this.map) ? captureStructureTiles(this.map, rect) : undefined;
     for (let r = 0; r < k.height; r++) for (let c = 0; c < k.width; c++) {
       const lo = k.rows[r]!.tiles[c] ?? -1, up = k.rows[r]!.upperTiles?.[c] ?? -1;
       const i = this.idx(x + c, y + r);
@@ -240,6 +245,7 @@ class Board {
         else { this.put(3, i, up); this.taken[i] = true; }
       }
     }
+    if (before) this.placements.push(makeStructurePlacement(this.map, { kitId: k.id, rect, before, source: "ai" }));
     this.placed.push({ id, x, y });
     return true;
   }
@@ -247,6 +253,7 @@ class Board {
   stampSafe(id: string, x: number, y: number, start: Pt, must: readonly Pt[]): boolean {
     this.journal = [];
     const takenBefore = this.taken.slice();
+    const plLen = this.placements.length;
     const ok = this.stamp(id, x, y);
     const journal = this.journal;
     this.journal = null;
@@ -255,6 +262,7 @@ class Board {
     for (let j = journal.length - 1; j >= 0; j--) setLayerTileAt(this.map, journal[j]!.layer, journal[j]!.i, journal[j]!.prev);
     for (let i = 0; i < this.taken.length; i++) this.taken[i] = takenBefore[i]!;
     this.placed.pop();
+    this.placements.length = plLen;
     return false;
   }
 
@@ -1343,6 +1351,7 @@ export function composeWastelandMap(map: GameMap, tileset: TilesetDef, kind: Was
   finishSlab(b, out.road);
   wearPaths(b, out.areas, out.road);
   scatterDecals(b, kind === "ruined-city" ? 0.045 : 0.02, out.road);
+  applyComposerPlacements(map, tileset, b.placements);
   const counts = new Map<string, number>();
   for (const p of b.placed) counts.set(p.id, (counts.get(p.id) ?? 0) + 1);
   const top = [...counts.entries()].sort((a, c) => c[1] - a[1]).slice(0, 8).map(([id, n]) => `${id}×${n}`).join(", ");

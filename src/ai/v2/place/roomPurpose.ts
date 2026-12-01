@@ -110,10 +110,15 @@ const ROOM_PURPOSES: readonly RoomPurpose[] = [
     ],
     offProps: /침대|냉장고|욕조|\bbed\b|fridge|bathtub/iu,
   },
+  {
+    id: "bank", ko: "은행", words: /은행|창구|금융\s*지점|\bbank\b/iu,
+    kinds: { modern_city: ["bk-hall", "bk-office", "bk-vault", "bank"], jp_city: ["bank-hall", "bank-teller", "bank-atm", "bank-vault"], atlas_biome_interior: ["treasury", "general_store"] },
+    offProps: HOME_PROPS,
+  },
 ];
 
 /** 구역 낱말에서 쓰임 하나(앞이 먼저 — 장난감 가게가 가게보다, 무기점이 가게보다 앞). */
-const ORDER = ["chapel", "toyshop", "weaponshop", "workshop", "hospital", "classroom", "school", "library", "shop"];
+const ORDER = ["chapel", "toyshop", "weaponshop", "workshop", "hospital", "classroom", "school", "library", "bank", "shop"];
 export function purposeOf(text: string): RoomPurpose | undefined {
   for (const id of ORDER) { const p = ROOM_PURPOSES.find((q) => q.id === id)!; if (p.words.test(text)) return p; }
   return undefined;

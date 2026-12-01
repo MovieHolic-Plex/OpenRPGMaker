@@ -63,8 +63,9 @@ export function structureKitForPlacement(
   return findStructureKit(project.tilesets[map.tilesetId], placement.kitId);
 }
 
-/** 킷이 사라진 배치(고아). 지우기는 되고 재시공만 막힌다. */
+/** 킷이 사라진 배치(고아). 인라인 조립 기물(`placement.tiles`)은 자체 스냅샷을 가지므로 고아가 아니다. */
 export function structurePlacementIsOrphan(mapId: MapId, placement: StructurePlacement): boolean {
+  if (placement.tiles) return false;
   return structureKitForPlacement(store.getCurrent(), mapId, placement) === undefined;
 }
 

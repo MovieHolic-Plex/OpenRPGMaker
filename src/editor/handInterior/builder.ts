@@ -23,7 +23,8 @@ import cyberpunkSpec from "@/assets/cyberpunkRoomSpec.json" with { type: "json" 
 import beodeulSpec from "@/assets/beodeulInteriorSpec.json" with { type: "json" };
 import { passabilityOf } from "@/project/collision";
 import { stairArrivalFacing, stairContractForKit, stairContractForSpecObject, type StairContract } from "@/project/stairs/contract";
-import type { TilesetDef } from "@/project/types";
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
+import type { GameMap, SectionStructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 
 export const HAND_INTERIOR_TILESET_ID = "atlas_biome_interior";
 
@@ -190,6 +191,8 @@ export interface HandInteriorLayers {
   readonly start: { x: number; y: number }[];
   /** 벽면에 박은 엘리베이터 문·계단 앞 탈 자리(첫 바닥 줄, 조각 폭만큼) — 층 이동 출입구(create_transfer_pair)는 이 칸에 둔다. */
   readonly travel: HandInteriorTravelSpot[];
+  /** 에디터 기물 모드에서 선택·이동·삭제할 수 있도록 각 가구 오브젝트의 스탬프 배치를 함께 반환한다. */
+  readonly structurePlacements?: StructurePlacement[];
 }
 /**
  * 층 이동 탈 자리. 계단 입구 계약(project/stairs/contract.ts)이 있는 계단은 trigger(이동 이벤트를 다는 계단 그림 칸)·facing(도착 방향,
@@ -345,7 +348,134 @@ export function isFlushTravelPiece(d: Pick<SpecObject, "kind" | "use" | "up" | "
   return d.kind === "wall" && !!d.use?.includes("travel") && d.h === 1 && Math.ceil(d.up / 16) + d.h <= 2;
 }
 
-interface Entry { key: number; order: number; tile: number; layer: 2 | 3; label: string; /** 단 윗면 — 같은 칸의 다른 바닥 무늬(마법진·단 앞 턱)는 3층으로 올려 단 위에 얹는다 */ base?: true; /** 줄 자동 타일(깔개·난간) — 단 위로 올리지 않는다(예배당 깔개 끝이 서쪽 계단 단에 닿는 예제 그대로) */ line?: true }
+interface Entry { key: number; order: number; tile: number; layer: 2 | 3; label: string; /** 단 윗면 — 같은 칸의 다른 바닥 무늬(마법진·단 앞 턱)는 3층으로 올려 단 위에 얹는다 */ base?: true; /** 줄 자동 타일(깔개·난간) — 단 위로 올리지 않는다(예배당 깔개 끝이 서쪽 계단 단에 닿는 예제 그대로) */ line?: true; /** 이 조각이 속한 실내 오브젝트 배치 후보 번호(기물 편집용 structurePlacements 생성). */ placementIdx?: number }
+
+interface InteriorKitLookup {
+  readonly byId: ReadonlyMap<string, SectionStructureKitDef>;
+  readonly bySig: ReadonlyMap<string, string>;
+}
+const interiorKitLookupCache = new WeakMap<TilesetDef, InteriorKitLookup>();
+
+function interiorKitLookupOf(tileset: TilesetDef): InteriorKitLookup {
+  const cached = interiorKitLookupCache.get(tileset);
+  if (cached) return cached;
+  const byId = new Map<string, SectionStructureKitDef>();
+  const bySig = new Map<string, string>();
+  for (const kit of tileset.structureKits ?? []) {
+    if (kit.kind !== "section" || !kit.rows?.length) continue;
+    byId.set(kit.id, kit);
+    const sig = kit.rows.map((row) => (row.upperTiles ?? row.tiles).join(",")).join("|");
+    if (!bySig.has(sig)) bySig.set(sig, kit.id);
+  }
+  const built: InteriorKitLookup = { byId, bySig };
+  interiorKitLookupCache.set(tileset, built);
+  return built;
+}
+
+function resolveInteriorObjectKit(
+  tileset: TilesetDef | undefined,
+  objectId: string,
+  d: Pick<SpecObject, "cells">,
+): { readonly kitId: string; readonly minX: number; readonly minY: number; readonly w: number; readonly h: number } | undefined {
+  if (!tileset || !d.cells.length) return undefined;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const [dx, dy] of d.cells) {
+    if (dx < minX) minX = dx;
+    if (dx > maxX) maxX = dx;
+    if (dy < minY) minY = dy;
+    if (dy > maxY) maxY = dy;
+  }
+  const w = maxX - minX + 1;
+  const h = maxY - minY + 1;
+  if (w <= 0 || h <= 0) return undefined;
+  const lookup = interiorKitLookupOf(tileset);
+  const direct = lookup.byId.get(`hand-interior:${objectId}`) ?? lookup.byId.get(objectId);
+  if (direct && direct.width === w && direct.height === h) return { kitId: direct.id, minX, minY, w, h };
+  const grid = Array.from({ length: h }, () => new Array<number>(w).fill(-1));
+  for (const [dx, dy, tile] of d.cells) grid[dy - minY]![dx - minX] = tile;
+  const sig = grid.map((row) => row.join(",")).join("|");
+  const kitId = lookup.bySig.get(sig);
+  return kitId ? { kitId, minX, minY, w, h } : undefined;
+}
+
+function applyCellStack(entries: readonly Entry[]): { l2: number; l3: number; l4: number } {
+  const sorted = [...entries].sort((a, b) => a.key - b.key || a.order - b.order);
+  const base = sorted.filter((e) => e.base);
+  const lifted = base.length ? sorted.filter((e) => e.layer === 2 && !e.base && !e.line) : [];
+  const flats = base.length ? sorted.filter((e) => e.layer === 2 && !lifted.includes(e)) : sorted.filter((e) => e.layer === 2);
+  const rest = [...lifted, ...sorted.filter((e) => e.layer === 3)];
+  const keep = rest.slice(-2);
+  return {
+    l2: flats.length ? flats[flats.length - 1]!.tile : -1,
+    l3: keep[0]?.tile ?? -1,
+    l4: keep[1]?.tile ?? -1,
+  };
+}
+
+interface InteriorPlacementCandidate {
+  readonly idx: number;
+  readonly kitId: string;
+  readonly rect: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+  readonly key: number;
+  readonly order: number;
+  readonly cells: readonly number[];
+}
+
+function buildInteriorStructurePlacements(
+  W: number,
+  H: number,
+  lower: readonly number[],
+  per: ReadonlyMap<number, readonly Entry[]>,
+  candidates: readonly InteriorPlacementCandidate[],
+  passageCells: ReadonlySet<number>,
+): StructurePlacement[] {
+  if (!candidates.length) return [];
+  const simL2 = new Array<number>(W * H).fill(-1);
+  const simL3 = new Array<number>(W * H).fill(-1);
+  const simL4 = new Array<number>(W * H).fill(-1);
+  const simPer = new Map<number, Entry[]>();
+  const byCandidate = new Map<number, { index: number; entry: Entry }[]>();
+  for (const [index, list] of per) {
+    if (passageCells.has(index)) continue;
+    for (const entry of list) {
+      if (entry.placementIdx === undefined) {
+        (simPer.get(index) ?? simPer.set(index, []).get(index)!).push(entry);
+      } else {
+        (byCandidate.get(entry.placementIdx) ?? byCandidate.set(entry.placementIdx, []).get(entry.placementIdx)!).push({ index, entry });
+      }
+    }
+  }
+  for (const [index, list] of simPer) {
+    const { l2, l3, l4 } = applyCellStack(list);
+    simL2[index] = l2; simL3[index] = l3; simL4[index] = l4;
+  }
+  const simMap = {
+    width: W,
+    height: H,
+    lowerTiles: lower as number[],
+    lowerOverlayTiles: simL2,
+    upperTiles: simL3,
+    upperOverlayTiles: simL4,
+  } as GameMap;
+  const ordered = [...candidates].sort((a, b) => a.key - b.key || a.order - b.order);
+  const out: StructurePlacement[] = [];
+  for (const cand of ordered) {
+    const entries = byCandidate.get(cand.idx);
+    if (!entries?.length) continue;
+    const before = captureStructureTiles(simMap, cand.rect);
+    const touched = new Set<number>();
+    for (const { index, entry } of entries) {
+      (simPer.get(index) ?? simPer.set(index, []).get(index)!).push(entry);
+      touched.add(index);
+    }
+    for (const index of touched) {
+      const { l2, l3, l4 } = applyCellStack(simPer.get(index)!);
+      simL2[index] = l2; simL3[index] = l3; simL4[index] = l4;
+    }
+    out.push(makeStructurePlacement(simMap, { kitId: cand.kitId, rect: cand.rect, before, source: "ai" }));
+  }
+  return out;
+}
 
 /** 탁자 칸으로 치는 가구: 식탁·책상·회의 탁자(id 의 table·desk 또는 태그 식탁·탁자·책상·회의). 파일 캐비닛·협탁 같은 윗면 가구는 빠진다. */
 const TABLE_ID = /(^|-)(table|desk)(-|$)/u;
@@ -434,6 +564,7 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
   const objects = faceSeatsToTables(raw, tables, S);
   /** 벽면에 딱 맞춰 박은 탈것: 벽면 칸 → 이름표(걸이와 겹치면 안 된다), 탈 자리(그 앞 첫 바닥 줄 칸). */
   const flushFace = new Map<number, string>();
+  const placementCandidates: InteriorPlacementCandidate[] = [];
   const landings: { i: number; label: string; trigger?: number; facing?: HandInteriorTravelSpot["facing"]; leads?: StairContract["leads"]; mode?: StairContract["mode"]; stair?: string }[] = [];
   const stairLabels = new Map<string, { approach: string }>();
   const specTs = tileset ? (tileset.roomKit?.builtin ?? tileset.id) : specTilesetId(S);
@@ -531,8 +662,26 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     const lift = flush ? 1 : 0;
     const key = drawKey(d.kind, o.y - lift, d.h);
     const isSurfaceObj = Boolean(d.surface) || /counter|table|desk|booth|zashiki|kotatsu|chabudai|reception|teller/iu.test(o.id);
+    let placementIdx: number | undefined;
+    if (tileset && d.kind !== "door" && d.kind !== "sidedoor") {
+      const matched = resolveInteriorObjectKit(tileset, o.id, d);
+      if (matched) {
+        const rect = { x: o.x + matched.minX, y: o.y + matched.minY - lift, w: matched.w, h: matched.h };
+        if (structureRectFitsMap(rect, { width: W, height: H })) {
+          placementIdx = placementCandidates.length;
+          placementCandidates.push({
+            idx: placementIdx,
+            kitId: matched.kitId,
+            rect,
+            key,
+            order,
+            cells: d.cells.map(([dx, dy]) => (o.y + dy - lift) * W + (o.x + dx)),
+          });
+        }
+      }
+    }
     for (const [dx, dy, tile, layer] of d.cells) {
-      push(o.x + dx, o.y + dy - lift, { key, tile, layer: layer as 2 | 3, label });
+      push(o.x + dx, o.y + dy - lift, { key, tile, layer: layer as 2 | 3, label, ...(placementIdx !== undefined ? { placementIdx } : {}) });
       if (flush && inBounds(o.x + dx, o.y + dy - lift)) flushFace.set((o.y + dy - lift) * W + o.x + dx, label);
       const row = surfaceRowOf(o.id, d);
       if (row !== undefined) {
@@ -681,8 +830,13 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
       if (!ok) issues.push({ severity: "warning", code: "unreachable-piece", message: `${label} 옆에 닿는 칸이 없다 — 쓸 수 없는 가구` });
     }
   }
-  for (const p of input.passages ?? []) { const i = p.y * W + p.x; if (inBounds(p.x, p.y) && A.face[p.y]?.[p.x]) { L2[i] = -1; L3[i] = -1; L4[i] = -1; } }
+  const passageCells = new Set<number>();
+  for (const p of input.passages ?? []) { const i = p.y * W + p.x; if (inBounds(p.x, p.y) && A.face[p.y]?.[p.x]) { L2[i] = -1; L3[i] = -1; L4[i] = -1; passageCells.add(i); } }
+  const structurePlacements = tileset && placementCandidates.length
+    ? buildInteriorStructurePlacements(W, H, lower, per, placementCandidates, passageCells)
+    : undefined;
   return { width: W, height: H, lowerTiles: lower, lowerOverlayTiles: L2, upperTiles: L3, upperOverlayTiles: L4, issues, reachable, floorCells, unreachedFloor, start,
+    ...(structurePlacements?.length ? { structurePlacements } : {}),
     travel: landings.map((l) => ({ label: l.label, x: l.i % W, y: Math.floor(l.i / W),
       ...(l.trigger !== undefined ? { trigger: { x: l.trigger % W, y: Math.floor(l.trigger / W) } } : {}),
       ...(l.facing ? { facing: l.facing } : {}), ...(l.leads ? { leads: l.leads } : {}), ...(l.mode ? { mode: l.mode } : {}) })) };

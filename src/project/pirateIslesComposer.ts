@@ -17,9 +17,11 @@
 //   cave    보물 동굴 안(실내): 바위 벽 굴 + 안쪽 보물 방.
 // 이 파일은 순수 함수다: GameMap·TilesetDef 를 받아 칸을 쓴다(도구 compose_pirate_isles_map 이 복제본에서 부른다).
 
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { setLayerTileAt, layerTileAt } from "@/project/mapLayers";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
-import type { GameMap, StructureKitDef, TilesetDef } from "@/project/types";
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
+import type { GameMap, StructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 import { exitRoadCells, type ExitSide } from "./composerExitRoads";
 
 export type PirateMapKind = "harbor" | "beach" | "fort" | "wreck" | "ship" | "tavern" | "hut" | "cave" | "field";
@@ -132,6 +134,7 @@ class Board {
   readonly clear: boolean[];
   private journal: { layer: 1 | 2 | 3; i: number; prev: number }[] | null = null;
   readonly placed: PiratePlaced[] = [];
+  readonly placements: StructurePlacement[] = [];
   /** 이동 이벤트로 이어지는 두 칸(요새 대문 안팎 등) — 통행 검사에서 붙어 있다고 본다. */
   readonly portals: [Pt, Pt][] = [];
   /** 건물 키트를 고른 횟수(맵 전체) — 같은 건물이 되풀이되지 않게. */
@@ -289,6 +292,8 @@ class Board {
         }
       }
     }
+    const rect = { x, y, w: k.width, h: k.height };
+    const before = structureRectFitsMap(rect, this.map) ? captureStructureTiles(this.map, rect) : undefined;
     for (let r = 0; r < k.height; r++) for (let c = 0; c < k.width; c++) {
       const lo = k.rows[r]!.tiles[c] ?? -1, up = k.rows[r]!.upperTiles?.[c] ?? -1;
       const i = this.idx(x + c, y + r);
@@ -298,6 +303,7 @@ class Board {
         this.taken[i] = true;
       }
     }
+    if (before) this.placements.push(makeStructurePlacement(this.map, { kitId: k.id, rect, before, source: "ai" }));
     this.placed.push({ id, x, y });
     return true;
   }
@@ -307,6 +313,7 @@ class Board {
     const pocketsBefore = this.strandedCount(start);
     this.journal = [];
     const takenBefore = this.taken.slice();
+    const plLen = this.placements.length;
     const ok = this.stamp(id, x, y, ground);
     const journal = this.journal;
     this.journal = null;
@@ -316,6 +323,7 @@ class Board {
     for (let j = journal.length - 1; j >= 0; j--) setLayerTileAt(this.map, journal[j]!.layer, journal[j]!.i, journal[j]!.prev);
     for (let i = 0; i < this.taken.length; i++) this.taken[i] = takenBefore[i]!;
     this.placed.pop();
+    this.placements.length = plLen;
     return false;
   }
 
@@ -1453,6 +1461,7 @@ export function composePirateIslesMap(map: GameMap, tileset: TilesetDef, kind: P
   for (let i = 0; i < map.width * map.height; i++) { setLayerTileAt(map, 2, i, -1); setLayerTileAt(map, 3, i, -1); setLayerTileAt(map, 4, i, -1); }
   const out = kind === "harbor" ? composeHarbor(b) : kind === "beach" ? composeBeach(b) : kind === "fort" ? composeFort(b) : kind === "wreck" ? composeWreck(b)
     : kind === "field" ? composeField(b) : composeInterior(b, kind, plans[kind]);
+  applyComposerPlacements(map, tileset, b.placements);
   // 마지막 통행 검사: 출발점에서 문 앞 접근칸에 닿지 않는 곳을 센다(보고용)
   const seen = b.reach(out.spawn);
   const unreachable = out.areas.filter((a) => a.access && !seen[b.idx(a.access.x, a.access.y)]).length;

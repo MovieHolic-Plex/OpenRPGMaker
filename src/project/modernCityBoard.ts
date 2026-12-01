@@ -1,5 +1,7 @@
 // project/modernCityBoard.ts
 // modern_city 거리 구성기들이 같이 쓰는 판(Board)·사전 타입·씨앗 도구 — 도쿄풍 구성기와 한국 지구 구성기가 같은 규칙으로 찍는다.
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "./structurePlacements";
+import type { GameMap, StructurePlacement } from "./types";
 
 export interface MCKit {
   readonly id: string;
@@ -82,13 +84,16 @@ export const BIG_STREET_TREES = ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-pro
 export class Board {
   readonly lower: number[]; readonly upper: number[]; readonly upper2: number[]; readonly use: Use[]; readonly keep: boolean[];
   readonly buildings: MCBuilding[] = []; readonly props: { kit: string; x: number; y: number }[] = []; readonly notes: string[] = [];
+  readonly placements: StructurePlacement[] = [];
   /** 한국 지구 구성기: 이 지구가 쓰는 기물 묶음(set:<이름> 태그)과 자리별 기물 목록 캐시. */
   krSets?: readonly string[]; readonly krCache = new Map<string, string[]>(); readonly krCount = new Map<string, number>();
+  private readonly asMap: GameMap;
   constructor(readonly W: number, readonly H: number, readonly pal: MCPalette) {
     const walk = pal.group("mc:sidewalk")[0];
     if (walk === undefined) throw new Error("modern_city 칩셋에 보도(mc:sidewalk) 칸이 없다");
     this.lower = new Array(W * H).fill(walk); this.upper = new Array(W * H).fill(-1); this.upper2 = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill("ground"); this.keep = new Array(W * H).fill(false);
+    this.asMap = { width: W, height: H, lowerTiles: this.lower, upperTiles: this.upper, upperOverlayTiles: this.upper2 } as GameMap;
   }
   in(x: number, y: number) { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   k(x: number, y: number) { return y * this.W + x; }
@@ -121,6 +126,9 @@ export class Board {
   }
   stamp(id: string, x: number, y: number, use: Use) {
     const kit = this.kit(id);
+    const rect = { x, y, w: kit.width, h: kit.height };
+    const record = (use === "bld" || use === "prop" || use === "veh") && structureRectFitsMap(rect, this.asMap);
+    const before = record ? captureStructureTiles(this.asMap, rect) : undefined;
     kit.rows.forEach((row, r) => {
       for (let c = 0; c < kit.width; c++) {
         const X = x + c, Y = y + r; if (!this.in(X, Y)) continue;
@@ -129,6 +137,7 @@ export class Board {
         if (up >= 0) { if (this.upper[i] >= 0) this.upper2[i] = up; else this.upper[i] = up; this.use[i] = use; }
       }
     });
+    if (before) this.placements.push(makeStructurePlacement(this.asMap, { kitId: id, rect, before, source: "ai" }));
     return kit;
   }
   /** 키트 칸 종류(S·*·.) — 사전에 없으면 맨 아랫줄만 막힌 것으로 본다. */
@@ -159,6 +168,8 @@ export class Board {
   propOver(id: string, x: number, y: number, allow: readonly Use[]): boolean {
     if (!this.fitsOver(id, x, y, allow)) return false;
     const kit = this.kit(id);
+    const rect = { x, y, w: kit.width, h: kit.height };
+    const before = structureRectFitsMap(rect, this.asMap) ? captureStructureTiles(this.asMap, rect) : undefined;
     for (let r = 0; r < kit.height; r++) for (let c = 0; c < kit.width; c++) {
       const kind = this.cellKind(kit, c, r); if (kind === " ") continue;
       const i = this.k(x + c, y + r), lo = kit.rows[r]!.tiles[c] ?? -1, up = kit.rows[r]!.upperTiles?.[c] ?? -1;
@@ -166,6 +177,7 @@ export class Board {
       if (up >= 0) { if (this.upper[i] >= 0) this.upper2[i] = up; else this.upper[i] = up; }
       if (kind === "S" && this.use[i] !== "bld") this.use[i] = "prop";
     }
+    if (before) this.placements.push(makeStructurePlacement(this.asMap, { kitId: id, rect, before, source: "ai" }));
     this.props.push({ kit: id, x, y }); return true;
   }
   prop(id: string, x: number, y: number, allow: readonly Use[] = ["walk", "ground"], margin = 0): boolean {

@@ -72,16 +72,17 @@ export function structurePlacementMenuItems(
   placement: StructurePlacement,
 ): readonly MapContextMenuItem[] {
   const kit = kitFor(request.mapId, placement);
-  const orphan = kit === undefined;
-  const kitLabel = kit?.name ?? placement.kitId;
+  const assembled = placement.tiles !== undefined;
+  const orphan = kit === undefined && !assembled;
+  const kitLabel = placement.label ?? kit?.name ?? placement.kitId;
   return [
     {
       action: () => void runRestamp(request.mapId, placement),
-      disabled: orphan,
+      disabled: orphan || assembled,
       icon: "rectangle",
       id: "structure-restamp",
-      // 고아 배치는 재시공만 막고 지우기는 살려 둔다.
-      label: orphan ? "이 구조물 다시 찍기 (킷 없음)" : "이 구조물 다시 찍기",
+      // 고아·조립 배치는 재시공만 막고 지우기는 살려 둔다.
+      label: assembled ? "조립 기물 (타일로 풀어 수정)" : orphan ? "이 구조물 다시 찍기 (킷 없음)" : "이 구조물 다시 찍기",
       testId: "structure-placement-restamp",
     },
     {
@@ -93,10 +94,10 @@ export function structurePlacementMenuItems(
     },
     {
       action: () => void openKitEditor(request.mapId, placement),
-      disabled: orphan,
+      disabled: orphan || assembled,
       icon: "database",
       id: "structure-edit-kit",
-      label: orphan ? `킷 편집 (삭제됨: ${kitLabel})` : `킷 편집 — ${kitLabel}`,
+      label: assembled ? `조립 기물 — ${kitLabel}` : orphan ? `킷 편집 (삭제됨: ${kitLabel})` : `킷 편집 — ${kitLabel}`,
       separatorBefore: true,
       testId: "structure-placement-edit-kit",
     },
