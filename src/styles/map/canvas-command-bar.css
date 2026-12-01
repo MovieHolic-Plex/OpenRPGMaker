@@ -24,10 +24,50 @@
   z-index: var(--z-canvas-chip);
 }
 
-/* 도구 트레이가 상단 헤더로 올라간 슬림 AI 입력 바. */
+/* 안 D(퀵액션 + ⌘K 분리):
+   평상시에는 슬림 하단 바가 숨어 우하단 조수 패널과 입력창이 중복되지 않는다.
+   영역을 드래그(.has-selection)하거나 빠른 지시 스포트라이트(.is-quick-open)를 열었을 때만 등장한다. */
 .canvas-command-bar.is-slim {
   padding: 5px 6px 5px 10px;
   width: 460px;
+}
+
+.canvas-command-bar.is-slim:not(.has-selection):not(.is-quick-open) {
+  display: none;
+}
+
+.canvas-command-bar.is-slim.has-selection {
+  max-width: calc(100% - 48px);
+  padding: 5px 8px;
+  width: max-content;
+}
+
+.canvas-command-bar.is-slim.has-selection:has(.selection-action-chips.is-direct-prompt-open) {
+  width: min(520px, calc(100% - 48px));
+}
+
+.canvas-command-bar.is-slim.is-quick-open {
+  box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 14%, transparent), var(--shadow-pop);
+  max-width: calc(100% - 48px);
+  width: min(460px, calc(100% - 48px));
+}
+
+/* 우하단 조수 플로팅 카드(392px + 여백 24px, z-index 44)가 열려 있을 때는
+   열린 조수 왼쪽의 가시 캔버스 중앙에 배치해 퀵 액션 바·직접 지시 버튼이 가려지지 않게 한다. */
+@media (min-width: 961px) {
+  body.has-assistant-open .canvas-command-bar.is-slim,
+  body.has-assistant-open .canvas-live-line-host {
+    left: calc((100% - 416px) / 2);
+    max-width: calc(100% - 440px);
+  }
+}
+
+@media (max-width: 960px) {
+  .canvas-command-bar.is-slim.is-quick-open,
+  .canvas-command-bar.is-slim.has-selection {
+    max-width: calc(100% - 24px);
+    z-index: 46;
+  }
 }
 
 /* 영역을 끌어 막대가 들어오면 바 전체가 초점 고리를 두른다(시안 mock-C). */
@@ -175,8 +215,8 @@
   display: contents;
 }
 
-/* 꽂힌 선택 막대: 떠 있는 카드 모양을 벗고 바의 입력 칸이 된다.
-   빠른 동작 줄 · 서랍 · 더 보기는 바 위로 뜨는 판이다(「선택한 W×H」 조각을 누르면 빠른 동작 줄이 펼쳐진다). */
+/* 꽂힌 선택 막대(안 D): 기본은 원클릭 퀵 액션 한 줄로 뜨고, 「✦ 직접 지시」·아키타입 서랍·Ctrl+Shift+K 를 열었을 때만
+   인라인 입력창(.is-direct-prompt-open)으로 전환된다. 서랍·더 보기 팝오버는 바 위로 뜬다. */
 .canvas-command-bar .selection-action-chips.is-docked {
   animation: none;
   background: transparent;
@@ -188,18 +228,115 @@
   flex-direction: row;
   max-width: none;
   min-width: 0;
-  padding: 0 0 0 6px;
+  padding: 0 2px;
   position: static;
   width: auto;
 }
 
-.canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer-composer {
+.selection-action-docked-size,
+.selection-action-direct-prompt,
+.selection-action-back-quick {
+  display: none;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-drawer-composer {
+  display: none;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-compact-row {
+  align-items: center;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  padding: 0;
+  row-gap: 4px;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-docked-size {
+  align-items: center;
+  background: var(--accent-muted);
+  border-radius: 8px;
+  color: var(--accent);
+  display: inline-flex;
+  flex: none;
+  font: 600 12px/1 var(--font-ui);
+  gap: 5px;
+  height: 28px;
+  padding: 0 9px 0 7px;
+  white-space: nowrap;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-docked-size svg {
+  fill: none;
+  height: 13px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  width: 13px;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt {
+  align-items: center;
+  background: var(--accent);
+  border: 0;
+  border-radius: 9px;
+  color: var(--on-accent);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: 600 12px/1 var(--font-ui);
+  gap: 5px;
+  height: 28px;
+  margin-left: 2px;
+  padding: 0 10px 0 8px;
+  transition: filter 120ms ease;
+  white-space: nowrap;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt:hover {
+  filter: brightness(1.06);
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt:focus-visible,
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-back-quick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt svg {
+  height: 13px;
+  width: 13px;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-drawer-composer {
   align-items: center;
   background: transparent;
   border: 0;
   flex: 1 1 auto;
-  gap: 9px;
-  padding: 0;
+  gap: 8px;
+  padding: 0 0 0 4px;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-back-quick {
+  align-items: center;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  color: var(--text-2);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: 600 11.5px/1 var(--font-ui);
+  height: 28px;
+  padding: 0 9px;
+  white-space: nowrap;
+}
+
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-back-quick:hover {
+  color: var(--text-1);
 }
 
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer-composer > .selection-action-spark {
@@ -254,7 +391,7 @@
   color: var(--on-accent);
 }
 
-.canvas-command-bar .selection-action-chips.is-docked .selection-action-compact-row,
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-compact-row,
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer:not([hidden]),
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-reason:not(:empty) {
   backdrop-filter: var(--glass-blur-panel);
@@ -269,7 +406,7 @@
   position: absolute;
 }
 
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-actions-open) .selection-action-compact-row {
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open:not(.is-actions-open) .selection-action-compact-row {
   display: none;
 }
 
@@ -277,12 +414,12 @@
   right: 0;
 }
 
-.canvas-command-bar .selection-action-chips.is-docked.is-actions-open .selection-action-drawer:not([hidden]),
-.canvas-command-bar .selection-action-chips.is-docked.is-actions-open .selection-action-more-popover {
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open.is-actions-open .selection-action-drawer:not([hidden]),
+.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open.is-actions-open .selection-action-more-popover {
   bottom: calc(100% + 64px);
 }
 
-/* 진행 줄(바 바로 위 한 줄, 시안 mock-C-working) */
+/* 진행 줄(바 바로 위 한 줄 — 하단 바가 숨어 있으면 바닥에 바로 앉는다) */
 .canvas-live-line-host {
   bottom: 84px;
   display: flex;
@@ -292,7 +429,12 @@
   pointer-events: none;
   position: absolute;
   transform: translateX(-50%);
+  transition: bottom 140ms ease;
   z-index: var(--z-canvas-chip);
+}
+
+.canvas-area:has(> .canvas-command-bar.is-slim:not(.has-selection):not(.is-quick-open)) > .canvas-live-line-host {
+  bottom: 18px;
 }
 
 .canvas-live-line {
