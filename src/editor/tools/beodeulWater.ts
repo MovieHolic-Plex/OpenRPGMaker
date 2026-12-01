@@ -224,7 +224,12 @@ export function waterShoreTiles(tileset: TilesetDef): Set<number> {
  * 이미 지은 맵의 자연 물(1층 = 물 몸통 칸, 2층 = 옛 풀 둑 덧그림이거나 빈 칸)을 새 둑·깊이 띠로 다시 깐다 — 물을 스스로 칠하는 다른 시공기(숲길 연못·숲 던전 못)가
  * 끝난 뒤 부른다. 옛 풀 둑(자연 덧그림 bankGrass 이식 칸)만 걷어 낸다: 다리·그림자 같은 다른 2층 그림이 있는 물 칸은 그대로 둔다.
  */
-export function relayBeodeulWaterSurface(map: GameMap | undefined, tileset: TilesetDef | undefined, seed: number): WaterSurfaceResult | null {
+export function relayBeodeulWaterSurface(
+  map: GameMap | undefined,
+  tileset: TilesetDef | undefined,
+  seed: number,
+  lock?: { readonly mapId: string; readonly x: number; readonly y: number; readonly width: number; readonly height: number },
+): WaterSurfaceResult | null {
   const table = tileset ? tilesetWaterTableFor(tileset.id) : undefined;
   const body = tileset?.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
   if (!map || !tileset || !table || body === undefined) return null;
@@ -250,14 +255,19 @@ export function relayBeodeulWaterSurface(map: GameMap | undefined, tileset: Tile
     if (t === body || paletteModeByTile.has(t)) water.add(c);
   }
   if (!water.size) return null;
-  for (const c of water) if (old.has(layerTileAt(map, 2, c))) setLayerTileAt(map, 2, c, -1);
-  // 다리·널판처럼 물 위에 놓인 걷는 칸(1층이 물 몸통이 아닌 칸)은 물이 이어진 것으로 본다 — 둑이 그 밑에서 끊기지 않게: 양옆(또는 위아래)이 물인 칸
   const W = map.width, H = map.height;
+  const inLock = (c: number): boolean => {
+    if (!lock || lock.mapId !== map.id) return true;
+    const x = c % W, y = (c - x) / W;
+    return x >= lock.x && y >= lock.y && x < lock.x + lock.width && y < lock.y + lock.height;
+  };
+  for (const c of water) if (inLock(c) && old.has(layerTileAt(map, 2, c))) setLayerTileAt(map, 2, c, -1);
+  // 다리·널판처럼 물 위에 놓인 걷는 칸(1층이 물 몸통이 아닌 칸)은 물이 이어진 것으로 본다 — 둑이 그 밑에서 끊기지 않게: 양옆(또는 위아래)이 물인 칸
   const span = (c: number) => { const x = c % W, y = (c - x) / W; return (x > 0 && x < W - 1 && water.has(c - 1) && water.has(c + 1)) || (y > 0 && y < H - 1 && water.has(c - W) && water.has(c + W)); };
   return layBeodeulWaterSurface(map, tileset, {
     seed,
     wet: (c) => water.has(c) || span(c),
-    open: (c) => water.has(c) && layerTileAt(map, 2, c) < 0,
+    open: (c) => water.has(c) && inLock(c) && layerTileAt(map, 2, c) < 0,
     depthMode: (c) => paletteModeByTile.get(map.lowerTiles[c]!) ?? "full",
   });
 }

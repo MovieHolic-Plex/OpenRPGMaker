@@ -392,7 +392,10 @@ function carryCreatedGrafts(merged: Project, started: Project, result: Project):
     const newlyCreated = (resultTileset.tileGrafts ?? []).filter((graft) => !startedTargets.has(graft.targetTile));
     // 게임 겉모습(tileset.look): 묶음이 그 칩셋의 첫 맵을 지으며 고른 값 — 시작 때도 병합본에도 없을 때만 옮긴다(project/tilesetLook.ts).
     const look = !startedTileset.look && !target.look ? resultTileset.look : undefined;
-    if (newlyCreated.length === 0 && groups === targetGroups && !look) continue;
+    const startedStrips = new Set((startedTileset.animationStrips ?? []).map((s) => s.baseTile));
+    const existingStrips = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
+    const newlyCreatedStrips = (resultTileset.animationStrips ?? []).filter((s) => !startedStrips.has(s.baseTile));
+    if (newlyCreated.length === 0 && groups === targetGroups && !look && newlyCreatedStrips.length === 0) continue;
 
     // 병렬 워커 둘이 같은 출발 스냅샷에서 서로 다른 이식(예: 물가 둑 vs 나무 그림자)을 추가하면
     // 동일한 targetTile 번호에서 충돌할 수 있다(실측 2026-12-01). 충돌 슬롯을 버리지 않고
@@ -426,19 +429,44 @@ function carryCreatedGrafts(merged: Project, started: Project, result: Project):
       }
     }
     if (remap.size > 0) remaps.set(id, remap);
-    if (added.length === 0 && groups === targetGroups && !look) continue;
+    const addedStrips = newlyCreatedStrips
+      .map((s) => ({ ...clone(s), baseTile: remap.get(s.baseTile) ?? s.baseTile }))
+      .filter((s) => !existingStrips.has(s.baseTile));
+    if (added.length === 0 && groups === targetGroups && !look && addedStrips.length === 0) continue;
 
     const next = added.length === 0
       ? { ...target }
       : { ...target, tileGrafts: [...(target.tileGrafts ?? []), ...added.map((entry) => entry.graft)] };
-    if (groups !== targetGroups) next.autotileGroups = [...groups];
+    if (groups !== targetGroups) {
+      const remapTile = (tile: number) => remap.get(tile) ?? tile;
+      const remapRecord = (rec: Record<string, number>): Record<string, number> => {
+        const out: Record<string, number> = {};
+        for (const [k, v] of Object.entries(rec)) out[k] = remapTile(v);
+        return out;
+      };
+      const targetGroupIds = new Set(targetGroups.map((g) => g.id));
+      next.autotileGroups = groups.map((group) => {
+        if (remap.size === 0 || targetGroupIds.has(group.id)) return group;
+        const copy = clone(group);
+        copy.memberTileIds = copy.memberTileIds.map(remapTile);
+        if (copy.connectTileIds) copy.connectTileIds = copy.connectTileIds.map(remapTile);
+        if (copy.triggerTileIds) copy.triggerTileIds = copy.triggerTileIds.map(remapTile);
+        copy.variantMap = remapRecord(copy.variantMap);
+        if (copy.interiorVariants) copy.interiorVariants = copy.interiorVariants.map((row) => row.map(remapTile));
+        if (copy.phaseVariants) {
+          copy.phaseVariants = { ...copy.phaseVariants, maps: copy.phaseVariants.maps.map(remapRecord) };
+        }
+        if (copy.composer) {
+          copy.composer = {
+            ...copy.composer,
+            overhangOnTiles: copy.composer.overhangOnTiles.map(remapTile),
+            sprites: copy.composer.sprites.map((sp) => ({ ...sp, tiles: sp.tiles.map((t) => (t >= 0 ? remapTile(t) : t)) })),
+          };
+        }
+        return copy;
+      });
+    }
     if (look) next.look = clone(look);
-    const startedStrips = new Set((startedTileset.animationStrips ?? []).map((s) => s.baseTile));
-    const existingStrips = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
-    const addedStrips = (resultTileset.animationStrips ?? [])
-      .filter((s) => !startedStrips.has(s.baseTile))
-      .map((s) => ({ ...clone(s), baseTile: remap.get(s.baseTile) ?? s.baseTile }))
-      .filter((s) => !existingStrips.has(s.baseTile));
     if (addedStrips.length > 0) {
       next.animationStrips = [...(target.animationStrips ?? []), ...addedStrips];
     }

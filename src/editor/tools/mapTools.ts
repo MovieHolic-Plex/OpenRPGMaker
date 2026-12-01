@@ -2326,8 +2326,13 @@ const setMapProperties: ToolDefinition = {
       if (prevTilesetId !== tileset.id) {
         const prevBlank = blankFillTileFor(prevTilesetId, prevTileset && isCombinedTownCompatibleTileset(prevTileset) ? TILE.GRASS : TILE.EMPTY);
         const nextBlank = blankFillTileFor(tileset.id, isCombinedTownCompatibleTileset(tileset) ? TILE.GRASS : TILE.EMPTY);
-        if (nextBlank !== prevBlank && map.lowerTiles.every((t) => t === prevBlank || t === TILE.EMPTY)) {
-          map.lowerTiles.fill(nextBlank);
+        if (
+          nextBlank >= 0
+          && nextBlank !== prevBlank
+          && map.lowerTiles.some((t) => t === prevBlank)
+          && map.lowerTiles.every((t) => t === prevBlank || t === TILE.EMPTY)
+        ) {
+          map.lowerTiles = map.lowerTiles.map((t) => (t === prevBlank ? nextBlank : t));
           changed.push(`빈 바닥=${nextBlank}`);
         }
       }

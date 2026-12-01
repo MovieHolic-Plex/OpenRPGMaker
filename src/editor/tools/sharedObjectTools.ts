@@ -11,11 +11,10 @@ import { installStampAssets, stampPattern, translateTiles, type StampPattern } f
 import { readTileset } from "@/project/lazyTilesetRead";
 import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
-import { BEODEUL_NATURE, BEODEUL_NATURE_ID, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
+import { BEODEUL_NATURE, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
 import beodeulGroundCatalog from "@/assets/beodeulGroundCatalog.json" with { type: "json" };
-import { createBeodeulGroundTileset, ensureBeodeulGroundReferences } from "@/project/defaults/beodeulGround";
+import { createBeodeulGroundTileset } from "@/project/defaults/beodeulGround";
 import { standGrainTile } from "@/assets/tilesetStands";
-import { featherBeodeulGrassAround } from "./beodeulGrassGrain";
 import { catalogEntry, resolveObjectAlias, sharedObjectDef, sharedObjects, sharedPlaces } from "./sharedDesignCatalog";
 import { rejectSettlementPropOnRoute } from "./routePropPolicy";
 import { roadCutAt } from "./roadCutGuard";
@@ -79,6 +78,17 @@ function isStandingPropKit(kit: StructureKitDef, pattern: StampPattern): boolean
   return !/\bbridge\b|다리|wall|벽 걸이|벽걸이|벽면|torch|횃불|banner|현수막|sign-wall|창문|window|door|문짝|boat|나룻배|돛단배|어선|pier|부두|water|물 위|shadow|그림자|decal|wallmount|overhead/iu.test(label);
 }
 
+let cachedBeodeulGroundTs: TilesetDef | undefined;
+let cachedBeodeulNatureTs: TilesetDef | undefined;
+
+let suppressAutoShadowDepth = 0;
+
+/** 마을 시공기처럼 그림자·지형 단을 마지막에 일괄 배치하는 호출부에서 stamp_object 의 개별 자동 그림자를 잠시 끈다. */
+export function withoutAutoShadow<T>(fn: () => T): T {
+  suppressAutoShadowDepth += 1;
+  try { return fn(); } finally { suppressAutoShadowDepth -= 1; }
+}
+
 /**
  * 버들항(beodeul_city) 16px 맵에 나무·덤불·소품·건물 킷을 찍을 때 2층 저작 그림자를 자동으로 얹는다.
  * - 나무·덤불: BEODEUL_NATURE.shadows 는 원본 1종 실루엣을 오려낸 빈 껍질이라 겉모습(stand)이 수종을 바꾸면
@@ -118,9 +128,7 @@ function stampBeodeulObjectShadow(
     const recipeId = isTree && pattern.width >= 3 ? "bdg-light-tree-03a8f7" : "bdg-root-shadow";
     const recipe = beodeulGroundCatalog.recipes.find((r) => r.id === recipeId);
     if (!recipe || !recipe.rows.length) return 0;
-    const groundTs = (project.tilesets.beodeul_ground ??= createBeodeulGroundTileset());
-    ensureBeodeulGroundReferences(groundTs);
-    sourceTs = groundTs;
+    sourceTs = (cachedBeodeulGroundTs ??= createBeodeulGroundTileset());
     rows = recipe.rows;
     if (recipeId === "bdg-light-tree-03a8f7") {
       shDx = Math.floor((pattern.width - 3) / 2);
@@ -132,10 +140,7 @@ function stampBeodeulObjectShadow(
   } else {
     const sh = BEODEUL_NATURE.shadows[kitDef.id] ?? (kitDef.ai?.variantOf ? BEODEUL_NATURE.shadows[kitDef.ai.variantOf] : undefined);
     if (!sh || !sh.rows.length) return 0;
-    const existingNat = project.tilesets[BEODEUL_NATURE_ID];
-    sourceTs = existingNat && existingNat.count >= BEODEUL_NATURE.count
-      ? existingNat
-      : (project.tilesets[BEODEUL_NATURE_ID] = createBeodeulNatureTileset());
+    sourceTs = (cachedBeodeulNatureTs ??= createBeodeulNatureTileset());
     rows = sh.rows;
     shDx = sh.dx;
     shDy = sh.dy;
@@ -443,9 +448,8 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       let result;
       try { result = stampPattern(project, map, resolved.source, pattern, Number(args.x), Number(args.y)); }
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
-      if (layers !== "lower" && pattern.upper.some((t) => t >= 0)) {
+      if (layers !== "lower" && suppressAutoShadowDepth === 0 && pattern.upper.some((t) => t >= 0)) {
         stampBeodeulObjectShadow(project, map, kitDef, Number(args.x), Number(args.y), pattern, lock);
-        featherBeodeulGrassAround(project, map, stampBounds, { margin: 4, lock });
       }
       // 타 타일셋의 건물 킷(입구 부위 있음)을 찍었으면 이식된 타일 번호로 대상 타일셋 structureKits 에도 등록한다 —
       // 그래야 buildingEntrances · isEntranceArt · create_transfer_pair 가 이식된 집의 문을 진짜 문으로 알아보고 부딪힘 트리거를 단다.

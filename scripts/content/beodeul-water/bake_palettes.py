@@ -268,13 +268,13 @@ def synthesize_frame(style: dict[str, Any], f: int) -> np.ndarray:
     tile[:, :] = c_base
 
     # ── 1) 은은한 수중 수평 물결 결 (c_swell & c_trough) ─────────────────────────
-    # 쌍대 +1px/frame 레이어 (8px 간격 쌍으로 배치되어 8프레임 뒤 정확히 자리를 맞바꾸며 복귀!)
-    for pair_x, row_y, w1, w2 in ((1, 2, 5, 4), (5, 10, 4, 5)):
+    # 쌍대 +1px/frame 레이어 (8px 간격 쌍의 폭을 동일하게 맞춰 8프레임 뒤 0px 오차로 정확히 복귀)
+    for pair_x, row_y, w in ((1, 2, 4), (5, 10, 5)):
         bx1 = (ox + pair_x + f) % T
         bx2 = (ox + pair_x + 8 + f) % T
         by = (oy + row_y) % T
-        put_span(tile, bx1, by, w1, c_swell)
-        put_span(tile, bx2, by, w2, c_swell)
+        put_span(tile, bx1, by, w, c_swell)
+        put_span(tile, bx2, by, w, c_swell)
 
     # 비대칭 +2px/frame 수평 물결 베개 3곳 (서로 다른 길이·높이로 경계 x=15→0 을 자연스럽게 가로지름)
     swell_sites = (
@@ -615,9 +615,7 @@ def render_verify_sheet(sheet: np.ndarray, out_path: pathlib.Path) -> None:
                             for b, (dx, dy) in enumerate(n8):
                                 if is_inner(cx + dx, cy + dy):
                                     mask |= 1 << b
-                            ov = water_overlay_cell(int(w_table["deep"][0][mask])).copy()
-                            if dmode == "gentle":
-                                ov[..., 3] = (ov[..., 3].astype(np.uint16) * 65 // 100).astype(np.uint8)
+                            ov = water_overlay_cell(int(w_table["deep"][0][mask]))
                             cell = alpha_over(cell, ov)
                 patch[cy * T:(cy + 1) * T, cx * T:(cx + 1) * T] = cell
 

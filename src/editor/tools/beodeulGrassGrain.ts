@@ -57,11 +57,12 @@ const noise = (x: number, y: number, grid: number, seed: number): number => {
 const inArea = (area: Area | undefined, x: number, y: number): boolean => !area || (x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h);
 
 /** 풀 결을 걷는다(area 를 주면 그 안만). 걷은 칸 수. 다른 2층 그림(그림자·둑·풀밭 얼룩)은 건드리지 않는다. */
-export function clearBeodeulGrassGrain(project: Project, map: GameMap, area?: Area): number {
+export function clearBeodeulGrassGrain(project: Project, map: GameMap, area?: Area, shouldClear?: (cell: number) => boolean): number {
   const grain = standGrainTile(readTileset(project.tilesets, map.tilesetId));
   let n = 0;
   for (let c = 0; c < map.width * map.height; c += 1) {
     if (!inArea(area, c % map.width, Math.floor(c / map.width))) continue;
+    if (shouldClear && !shouldClear(c)) continue;
     if (grain(layerTileAt(map, 2, c))) { setLayerTileAt(map, 2, c, -1); n += 1; }
   }
   return n;
@@ -116,26 +117,31 @@ export function featherBeodeulGrassAround(
   const ts = project.tilesets[map.tilesetId];
   const table = ts ? tilesetStandTableFor(ts.id) : undefined;
   if (!ts || !table?.grain || ts.image.type !== "bundled" || ts.image.id !== table.image) return empty;
-  // lockRegion 이 없으면 맵 전체의 737 풀밭에 통칸 변형·결을 자연스럽게 입혀 사각 경계선 없이 이어지게 한다.
-  // 짙은 결·풀 무늬 무리는 여전히 나무·물가·기물 곁에만 서고, 열린 공간에는 같은 빛의 잔풀 변형만 깔려 16px 반복 격자를 푼다.
-  let area: Area | undefined;
-  if (options?.lock && options.lock.mapId === map.id) {
-    const margin = Math.max(1, Math.min(8, options?.margin ?? 4));
-    const x0 = Math.max(options.lock.x, Math.floor(bounds.x) - margin);
-    const y0 = Math.max(options.lock.y, Math.floor(bounds.y) - margin);
-    const x1 = Math.min(options.lock.x + options.lock.width, Math.ceil(bounds.x + bounds.w) + margin);
-    const y1 = Math.min(options.lock.y + options.lock.height, Math.ceil(bounds.y + bounds.h) + margin);
-    if (x1 <= x0 || y1 <= y0) return empty;
-    area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  }
   const look = activeTilesetLook(ts);
+  if (!look?.grain || !table.grains?.[look.grain]) return empty;
+  const margin = Math.max(1, Math.min(8, options?.margin ?? 4));
+  let x0 = Math.max(0, Math.floor(bounds.x) - margin);
+  let y0 = Math.max(0, Math.floor(bounds.y) - margin);
+  let x1 = Math.min(map.width, Math.ceil(bounds.x + bounds.w) + margin);
+  let y1 = Math.min(map.height, Math.ceil(bounds.y + bounds.h) + margin);
+  if (options?.lock && options.lock.mapId === map.id) {
+    x0 = Math.max(x0, options.lock.x);
+    y0 = Math.max(y0, options.lock.y);
+    x1 = Math.min(x1, options.lock.x + options.lock.width);
+    y1 = Math.min(y1, options.lock.y + options.lock.height);
+  }
+  if (x1 <= x0 || y1 <= y0) return empty;
+  const area: Area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   const ground = tilesetLookGround(ts.id, look);
-  const mixId = look?.grain && table.grains?.[look.grain]
-    ? look.grain
-    : GRAIN_MIXES[lookSeed(map.id) % Math.max(1, GRAIN_MIXES.length)];
   const seed = (map.width * 131 + map.height * 17) | 0;
-  clearBeodeulGrassGrain(project, map, area);
-  return layBeodeulGrassGrain(project, map, mixId, { seed, ...(area ? { area } : {}), ...(ground ? { ground } : {}) });
+  const W = map.width;
+  const ramps = map.relief?.ramps;
+  const excluded = new Set<number>(map.events.map((e) => e.y * W + e.x));
+  for (const cell of protectedHouseCells(map)) excluded.add(cell.y * W + cell.x);
+  const meta = (ts.tileMeta ?? []) as unknown as ({ tags?: string[] } | undefined)[];
+  const isStructureTag = (tile: number): boolean => tile >= 0 && (meta[tile]?.tags ?? []).some((t) => t === "building" || t === "door" || t === "wall" || t === "town_wall" || t === "bridge" || t === "cliff");
+  clearBeodeulGrassGrain(project, map, area, (c) => !ramps?.[c] && !excluded.has(c) && !isStructureTag(layerTileAt(map, 3, c)) && !isStructureTag(layerTileAt(map, 4, c)));
+  return layBeodeulGrassGrain(project, map, look.grain, { seed, area, ...(ground ? { ground } : {}) });
 }
 
 /**

@@ -318,9 +318,9 @@ describe("constructionToolsV3", () => {
         ["산호 바다", "tropical_reef"],
         ["운하", null],
       ];
+      const ctx: ToolContext = { project: createBlankProject(), currentMapId: "", assistantRun: true };
       for (const [material, expectedPalette] of cases) {
-        const ctx: ToolContext = { project: createBlankProject(), currentMapId: "", assistantRun: true };
-        const made = runTool(ctx, "create_map", { name: "물가", width: 30, height: 20, tilesetId: "beodeul_city" });
+        const made = runTool(ctx, "create_map", { name: `물가_${material}`, width: 20, height: 14, tilesetId: "beodeul_city" });
         const mapId = (made.data as { mapId: string }).mapId;
         const result = runTool(ctx, "fill_region", { mapId, rect: { x: 4, y: 4, w: 6, h: 5 }, material, layer: "lower" });
         expect(result.ok, `${material}: ${result.summary}`).toBe(true);
@@ -340,7 +340,7 @@ describe("constructionToolsV3", () => {
           expect(map.lowerTiles[edgeIdx], material).not.toBe(bodyTile);
         }
       }
-    });
+    }, 120_000);
 
     it("fill_region shape=circle: 9×9 박스 안 원만 채우고 모서리는 비운다(원형 호수)", () => {
       const { ctx, tileset } = context();

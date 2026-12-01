@@ -1237,7 +1237,7 @@ const fillRegion: ToolDefinition = {
     }
     const mutatedCells = changedLayerCells(map, before);
     let appliedWaterPalette: { readonly id: string; readonly ko: string } | undefined;
-    if (group.role === "water" && layerNo === 1 && mutatedCells > 0) {
+    if (group.role === "water" && layerNo === 1 && exit.cells.length > 0) {
       const matTrim = typeof args.material === "string" ? args.material.trim() : "";
       const isWalledCanal = /^(운하|수로|canal|버들항\s*물)$/iu.test(matTrim);
       if (group.id === "beodeul:water" && !isWalledCanal && tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city") {
@@ -1249,7 +1249,7 @@ const fillRegion: ToolDefinition = {
             setLayerTileAt(map, 1, cell.y * map.width + cell.x, bodyTile);
           }
           if (palette && paletteTile !== undefined) appliedWaterPalette = { id: palette.id, ko: palette.ko };
-          relayBeodeulWaterSurface(map, tileset, (map.width * 131 + map.height * 17) | 0);
+          relayBeodeulWaterSurface(map, tileset, (map.width * 131 + map.height * 17) | 0, lock);
         }
       }
       featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });

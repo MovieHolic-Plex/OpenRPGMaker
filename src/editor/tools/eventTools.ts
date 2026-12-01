@@ -4655,23 +4655,30 @@ const placeSavepoint: ToolDefinition = {
       // 오브젝트를 찍고, 바뀐 칸의 테두리에서 맨 아래 줄 가운데를 조사 칸으로 쓴다(그림은 칸이 맡고 이벤트는 투명).
       const stamp = SHARED_OBJECT_TOOLS.find((tool) => tool.name === "stamp_object");
       if (!stamp) throw new ToolError("stamp_object 도구가 없습니다.", { code: "savepoint-no-stamp", mapId: map.id });
-      const layers = ["lowerTiles", "lowerOverlayTiles", "upperTiles", "upperOverlayTiles"] as const;
-      const before = layers.map((key) => [...((map as unknown as Record<string, number[] | undefined>)[key] ?? [])]);
+      const bodyLayers = ["lowerTiles", "upperTiles", "upperOverlayTiles"] as const;
+      const overlayLayer = "lowerOverlayTiles" as const;
+      const allLayers = [...bodyLayers, overlayLayer] as const;
+      const before = allLayers.map((key) => [...((map as unknown as Record<string, number[] | undefined>)[key] ?? [])]);
       stamp.run(draft, { objectId: args.objectId, mapId: map.id, x: requestedX, y: requestedY });
       map = requireMap(draft, args.mapId as string);
-      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      layers.forEach((key, li) => {
-        const after = (map as unknown as Record<string, number[] | undefined>)[key] ?? [];
-        for (let i = 0; i < after.length; i += 1) {
-          if (after[i] === (before[li]![i] ?? -1)) continue;
-          const cx = i % map.width, cy = Math.floor(i / map.width);
-          minX = Math.min(minX, cx); maxX = Math.max(maxX, cx); minY = Math.min(minY, cy); maxY = Math.max(maxY, cy);
+      const scanBounds = (keys: readonly (typeof allLayers)[number][]) => {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        for (const key of keys) {
+          const li = allLayers.indexOf(key);
+          const after = (map as unknown as Record<string, number[] | undefined>)[key] ?? [];
+          for (let i = 0; i < after.length; i += 1) {
+            if (after[i] === (before[li]![i] ?? -1)) continue;
+            const cx = i % map.width, cy = Math.floor(i / map.width);
+            minX = Math.min(minX, cx); maxX = Math.max(maxX, cx); minY = Math.min(minY, cy); maxY = Math.max(maxY, cy);
+          }
         }
-      });
-      if (Number.isFinite(minX)) {
-        objectFootprint = { x: minX, y: minY, w: maxX - minX + 1, h: maxY - minY + 1 };
-        requestedX = Math.floor((minX + maxX) / 2);
-        requestedY = maxY;
+        return Number.isFinite(minX) ? { minX, minY, maxX, maxY } : undefined;
+      };
+      const bounds = scanBounds(bodyLayers) ?? scanBounds([overlayLayer]);
+      if (bounds) {
+        objectFootprint = { x: bounds.minX, y: bounds.minY, w: bounds.maxX - bounds.minX + 1, h: bounds.maxY - bounds.minY + 1 };
+        requestedX = Math.floor((bounds.minX + bounds.maxX) / 2);
+        requestedY = bounds.maxY;
       }
     }
     // heal = 회복만 하는 자리 — 저장·체크포인트 없음.
