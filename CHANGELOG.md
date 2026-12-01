@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.502.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai,editor** — persistent Lead orchestrator dock, async parallel worker delegation & Phase 1 presence badge fix (#5674) (`9c73237`)
+- **release,ci** — cut chrono-bell 3.4x, remove elevate 1.44GB 7z rewrite, mirror checkout & direct-main release (#5677) (`0d62e0c`)
+
+### 기능
+
+- **ai,editor** — persistent Lead orchestrator dock, async parallel worker delegation & Phase 1 presence badge fix (#5674) (`9c73237`)
+
+### 성능
+
+- **release,ci** — cut chrono-bell 3.4x, remove elevate 1.44GB 7z rewrite, mirror checkout & direct-main release (#5677) (`0d62e0c`)
+
 ## 0.501.0 — 2026-12-01
 
 ### 주요 변경
