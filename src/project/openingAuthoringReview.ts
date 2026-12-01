@@ -50,7 +50,7 @@ export function reviewOpeningAuthoring(project: Project) {
         : scene.durationMs > 0 ? "timer-or-confirm" : "confirm",
       ...(scene.kind === "video" ? { confirmAvailableWhilePlaying: false, confirmWhenMediaBlocked: true } : {}),
       motion: scene.kind === "image" ? scene.motion : null,
-      ...(scene.kind === "animatic" ? { layers: scene.composition.layers.map(l => ({ id: l.id, kind: l.kind, role: l.role, resourceId: l.resourceId, tracks: Object.keys(l.keys ?? {}), spriteLoop: !!l.sheet?.fps, region: l.region?.mode, walk: !!l.walk, captionCues: l.caption?.cues.length })), pixelGrid: scene.composition.pixelGrid ?? null, camera: scene.composition.camera, audioCueCount: scene.composition.audioCues?.length ?? 0 } : {}),
+      ...(scene.kind === "animatic" ? { engine3d: scene.composition.engine3d?.engine ?? null, layers: scene.composition.layers.map(l => ({ id: l.id, kind: l.kind, role: l.role, resourceId: l.resourceId, tracks: Object.keys(l.keys ?? {}), spriteLoop: !!l.sheet?.fps, region: l.region?.mode, walk: !!l.walk, captionCues: l.caption?.cues.length })), pixelGrid: scene.composition.pixelGrid ?? null, camera: scene.composition.camera, audioCueCount: scene.composition.audioCues?.length ?? 0 } : {}),
       narrationAudioResourceId: scene.narrationAudioResourceId ?? null,
     };
   });

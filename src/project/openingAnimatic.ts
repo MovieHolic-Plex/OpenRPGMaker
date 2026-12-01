@@ -1,4 +1,10 @@
-/** Authored 2D timeline. Times are shot-local milliseconds, geometry is stage pixels. */
+/** Authored 2D timeline (with optional declarative 3D/2.5D Pro engine). Times are shot-local milliseconds, geometry is stage pixels. */
+import {
+  opening3DCaptionText,
+  opening3DResourceIds,
+  validateOpening3DSpec,
+  type Opening3DEngineSpec,
+} from './openingEngineCatalog';
 export type AnimaticEase = 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'back-out' | 'step';
 export type AnimaticKey = { atMs: number; value: number; ease?: AnimaticEase };
 export type AnimaticProperty = 'x' | 'y' | 'scaleX' | 'scaleY' | 'rotation' | 'opacity' | 'frame';
@@ -152,6 +158,8 @@ export type OpeningAnimatic = {
   scanlines?: AnimaticScanlines;
   paper?: AnimaticPaper;
   ground?: AnimaticGround;
+  /** Optional declarative 3D/2.5D Pro opening engine (HD-2D, Depth-Mesh-2.5D, PS1, RenderPixelatedPass 3D, Ultra-HD Voxel). */
+  engine3d?: Opening3DEngineSpec;
 };
 /**
  * Seeded particle presets. petals = cherry-blossom petals drifting down and sideways while they tumble (two-tone flake, the flat
@@ -241,7 +249,7 @@ export function validateAnimaticTracks(value: unknown, properties: string[], dur
 /** Strict and additive: unsupported animation fields are errors, never silently discarded. */
 export function validateOpeningAnimatic(value: unknown, durationMs: number, path = 'animatic'): asserts value is OpeningAnimatic {
   number(durationMs, path + '.durationMs', 1, 120000, true);
-  const a = object(value, path); fields(a, ['width', 'height', 'background', 'letterbox', 'pixelGrid', 'upscale', 'layers', 'camera', 'audioCues', 'transition', 'vignette', 'grain', 'scanlines', 'paper', 'ground'], path);
+  const a = object(value, path); fields(a, ['width', 'height', 'background', 'letterbox', 'pixelGrid', 'upscale', 'layers', 'camera', 'audioCues', 'transition', 'vignette', 'grain', 'scanlines', 'paper', 'ground', 'engine3d'], path);
   option(a.upscale, ['smooth', 'nearest'], path + '.upscale');
   number(a.width, path + '.width', 64, ANIMATIC_LIMITS.dimension, true); number(a.height, path + '.height', 64, ANIMATIC_LIMITS.dimension, true);
   color(a.background, path + '.background'); if (a.letterbox !== undefined) number(a.letterbox, path + '.letterbox', 0, 0.25);
@@ -493,6 +501,7 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
     if (gr.speed !== undefined) number(gr.speed, path + '.ground.speed', -20, 20);
     option(gr.style, ANIMATIC_GROUND_STYLES, path + '.ground.style');
   }
+  if (a.engine3d !== undefined) validateOpening3DSpec(a.engine3d, path + '.engine3d');
   if (a.audioCues !== undefined) {
     if (!Array.isArray(a.audioCues) || a.audioCues.length > ANIMATIC_LIMITS.audioCues) throw Error(path + ': at most32 audio cues');
     const cueIds = new Set<string>();
@@ -509,11 +518,11 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
   }
 }
 export function animaticResourceIds(a: OpeningAnimatic): string[] {
-  return [...new Set([...a.layers.flatMap(l => l.kind === 'image' ? [l.resourceId!] : []), ...(a.audioCues ?? []).map(c => c.resourceId)])];
+  return [...new Set([...a.layers.flatMap(l => l.kind === 'image' ? [l.resourceId!] : []), ...(a.audioCues ?? []).map(c => c.resourceId), ...opening3DResourceIds(a.engine3d)])];
 }
 /** Caption cue text, which reading-time checks must count like narration. */
 export function animaticCaptionText(a: OpeningAnimatic): string[] {
-  return a.layers.flatMap(l => l.kind === 'caption' ? (l.caption?.cues ?? []).map(c => c.text) : []);
+  return [...a.layers.flatMap(l => l.kind === 'caption' ? (l.caption?.cues ?? []).map(c => c.text) : []), ...opening3DCaptionText(a.engine3d)];
 }
 export function sampleAnimaticTrack(keys: AnimaticKey[] | undefined, atMs: number, fallback: number): number {
   if (!keys?.length) return fallback;

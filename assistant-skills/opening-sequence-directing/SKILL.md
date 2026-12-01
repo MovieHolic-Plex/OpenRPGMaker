@@ -7,10 +7,16 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 
 반복 결함(그림 보행·64색 열화·끊기는 BGM·사분면 배경·소프트락·이중 발동) 방지(`read_assistant_skill({id:"opening-sequence-directing"})`).
 
-## 1. 경로 선택
+## 1. 경로 선택 (5대 핵심 엔진 × 14종 2D 양식 × 60기법)
 
-`get_opening`·`get_title_screen`·`list_opening_media` 확인 후 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
+`get_opening`·`get_title_screen`·`list_opening_media` 확인 후 **`recommend_opening_engine({genre, setting, mood, stylePreference?})`** 로 게임 장르에 맞는 핵심 오프닝 엔진을 먼저 고르고 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
 
+- **3D / 2.5D 프로 오프닝 (`compose_3d_opening`):** 선언형 JSON 1회 호출로 WebGL 프로 오프닝을 조립하고 `preview_opening_animatic`으로 2~3시각 검수한다(실제 게임 맵 보행이 필요하면 `author_opening_stage`와 결합).
+  1. **`hd2d-diorama` (HD-2D 디오라마 Pro — 정통 JRPG·판타지·마을/항구 기본 추천):** 실제 OPRN 건물(`church-native`·`brick-native`·`cream-native`·`ochre-native`·`cabin-native`)·나무(`tree-oak`·`birch_tree`)·소품(`bell_post_harbor`·`cart_with_hay` 등)·`FantasyPeople` 배우(`hero_boy`·`hero_girl`·`knight`·`mage` 등) + 페더링 자갈길 + 프레넬 수면 반사 + 실시간 새벽→골든아워 일출 + 원형 보케 DoF.
+  2. **`ps1-retro-3d` (PS1/PSX 레트로 3D Pro — 사이버펑크·SF 느와르·호러·메카):** 진정 Affine UV + Per-Vertex Gouraud + 정수 버텍스 스냅 + 5-bit Bayer(320×180). 모듈: `cyber-tower`·`neon-sign`·`monorail-viaduct`·`monolith-spire`·`hover-drone`·`orbital-planet`.
+  3. **`pixelated-3d` (RenderPixelatedPass 3D Pro — 오픈월드 모험·해양/군도·젤다/포켓몬류):** 320×180 RenderPixelatedPass + 카메라 텍셀 스냅 + 프레넬 등대 광선. 모듈: `cliff-island`·`lighthouse`·`cottage`·`stone-ruins`·`pine-grove`·`wooden-pier`·`sailboat`·`sky-airship`·`sky-lanterns`.
+  4. **`voxel-baked-ao` (Ultra-HD 마이크로 복셀 Pro v2 — 동화·부유섬·신사·SRPG):** 체적 8배 밀도 + 면별 베벨 하이라이트 + 4단계 Baked Corner AO + 1.5× SSAA + 4K 그림자. 모듈: `sky-island`·`river-waterfall`·`citadel-keep`·`torii-shrine`·`timber-forge`·`windmill`·`cherry-blossom`·`autumn-maple`·`emerald-pine`·`lantern-post`·`voxel-airship`.
+  5. **`depth-mesh-25d` (클린 도트 CG + 3D 깊이 메쉬):** 생성 CG `resourceId`(+선택 `depthResourceId`)를 3D 변위 메쉬·셔터 와이프·비·에디토리얼 챕터 콜아웃·금박 타이틀로 연출.
 - **인게임 무대 (`author_opening_stage`):** 인물 보행·대사 **기본**. 앞 `scenes` 직후 `mapId` 1회 재생, 끝(스킵 포함)에 `startMapId`·`startPos` 이동.
 - **시네마틱 (`compose_opening`):** **전 해상도 자동 맞춤**(`project.system.playResolution` — 4:3 `320×240`·`640×480`·`1024×768`, 16:9 `480×270`·`1280×720`·`1920×1080`, 세로·정사각, 또는 `width`/`height`/`pixelGrid` 직접 지정) 1회 조립(`vignette`·`grain`·`bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`).
   - **자유 창작 우선 (`template:"custom"` + `layers[]`):** 고정 템플릿에 종속되지 말고 게임 고유 메타포를 백지 무대에 직접 작곡한다. 생성 CG + `clip`(다각형·사각 분할 마스크) + `path`(점진 선화·균열·궤적·마법진 `drawMs`/`smooth`/`dash`) + `boil`(손그림 떨림) + `outline`(스티커 외곽선) + `back-out` 탄성 키 + `ground`(Mode-7 7종) + `paper`(질감 9종) + `scanlines` + `typography.style`(`cinematic|ink|neon`)를 자유 조합.

@@ -30,7 +30,7 @@ export function animaticCameraMoves(a: OpeningAnimatic): boolean {
 
 /** 샷 안에서 무엇이든 움직이는가 — 카메라, 키프레임, 스프라이트 루프·걷기, 입자·빛기둥·맥동 빛, 영역 루프. */
 export function animaticHasMotion(a: OpeningAnimatic): boolean {
-  if (animaticCameraMoves(a) || !!a.ground) return true;
+  if (a.engine3d || animaticCameraMoves(a) || !!a.ground) return true;
   return a.layers.some((l) =>
     Object.values(l.keys ?? {}).some((track) => changes(track))
     || (l.sheet ? l.sheet.fps > 0 && l.sheet.count > 1 : false)
@@ -46,7 +46,7 @@ export function animaticHasMotion(a: OpeningAnimatic): boolean {
 
 /** 그림이 있는 샷인가 — 검은 화면에 글자만 있는 카드는 아니다(순수 벡터·지평선·경로 연출은 포함). */
 export function animaticHasPicture(a: OpeningAnimatic): boolean {
-  if (a.ground) return true;
+  if (a.engine3d || a.ground) return true;
   if (a.layers.some((l) => l.kind === "image" || l.kind === "path")) return true;
   const graphicLayers = a.layers.filter((l) => l.kind === "shape" || l.kind === "glow" || l.kind === "shaft" || l.kind === "particles");
   return graphicLayers.length >= 3;
@@ -74,9 +74,12 @@ export function assessOpeningQuality(opening: CinematicSequence | undefined): Op
   const moving = scenes.filter(isMovingPictureShot);
   const hasStage = !!opening?.stage;
   const movingMs = moving.reduce((sum, s) => sum + Math.max(0, s.durationMs || 0), 0) + (hasStage ? STAGE_NOMINAL_MS : 0);
-  const units = moving.length + (hasStage ? 1 : 0);
+  const units = moving.reduce((sum, s) => sum + Math.max(1, s.composition.engine3d?.shots.length ?? 1), 0) + (hasStage ? 1 : 0);
   const hasStoryText = hasStage || scenes.some((s) => (s.narration ?? "").trim().length > 0
-    || (s.kind === "animatic" && s.composition.layers.some((l) => (l.kind === "caption" && (l.caption?.cues.length ?? 0) > 0) || (l.kind === "text" && (l.text ?? "").trim().length > 0))));
+    || (s.kind === "animatic" && (
+      Boolean(s.composition.engine3d?.shots.some((sh) => (sh.subtitle ?? "").trim().length > 0))
+      || s.composition.layers.some((l) => (l.kind === "caption" && (l.caption?.cues.length ?? 0) > 0) || (l.kind === "text" && (l.text ?? "").trim().length > 0))
+    )));
   const shortfalls: string[] = [];
   if (units < MIN_MOVING_OPENING_SHOTS) shortfalls.push(`움직이는 그림 샷이 ${units}개입니다(최소 ${MIN_MOVING_OPENING_SHOTS}개)`);
   if (movingMs < MIN_MOVING_OPENING_MS) shortfalls.push(`움직이는 샷 길이 합이 ${(movingMs / 1000).toFixed(1)}초입니다(최소 ${MIN_MOVING_OPENING_MS / 1000}초)`);
