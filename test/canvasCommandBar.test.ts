@@ -140,11 +140,13 @@ describe("아래 한 줄 바", () => {
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", isComposing: true, bubbles: true }));
     expect(root.classList.contains("is-quick-open")).toBe(true);
 
-    // 입력에 초점이 있어도 Ctrl+Shift+K 재입력으로 토글 닫기가 동작한다.
-    input.dispatchEvent(new KeyboardEvent("keydown", { key: "K", ctrlKey: true, shiftKey: true, bubbles: true }));
+    // 입력에 초점이 있어도 Ctrl+Shift+K 재입력으로 토글 닫기가 동작한다(비라틴 자판 code=KeyK 포함).
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ㅏ", code: "KeyK", ctrlKey: true, shiftKey: true, bubbles: true }));
     expect(root.classList.contains("is-quick-open")).toBe(false);
 
-    openCanvasQuickPrompt();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "ㅏ", code: "KeyK", ctrlKey: true, shiftKey: true, bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(true);
+
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(root.classList.contains("is-quick-open")).toBe(false);
 
@@ -198,8 +200,13 @@ describe("선택 막대의 「선택한 W×H」 조각과 안 D 직접 지시 �
     expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
     expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
 
-    q<HTMLButtonElement>(bar, "selection-chip-direct-prompt")!.click();
+    // 아키타입 서랍이 열린 상태에서 직접 지시 이벤트를 부르면 서랍을 접고 순수 입력 모드로 전환한다.
+    q<HTMLButtonElement>(bar, "selection-chip-quick-npc")!.click();
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
+    bar.dispatchEvent(new CustomEvent("oprn:open-selection-direct-prompt"));
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(true);
     expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
+
     q<HTMLButtonElement>(bar, "selection-chip-back-quick")!.click();
     expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
   });

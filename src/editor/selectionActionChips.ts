@@ -751,7 +751,8 @@ export function renderSelectionActionChips(
 
   const openDirectPrompt = (): void => {
     if (!morePopover.hidden) closeMorePopover();
-    if (drawerMode === "tag") setDrawerMode(null);
+    // 직접 지시는 순수 자연어 입력 진입점이므로 열려 있던 아키타입·구역 태그 서랍 컨텍스트를 모두 비운다.
+    if (drawerMode !== null) setDrawerMode(null);
     bar.classList.add("is-direct-prompt-open");
     bar.classList.remove("is-actions-open");
     sizeChip.setAttribute("aria-expanded", "false");

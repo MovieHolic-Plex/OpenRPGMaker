@@ -151,9 +151,10 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
   };
   send.addEventListener("click", submit);
   input.addEventListener("input", () => { autosize(); syncSend(); });
+  const isKKey = (event: KeyboardEvent): boolean => event.code === "KeyK" || event.key.toLowerCase() === "k";
   input.addEventListener("keydown", (event) => {
     const mod = event.ctrlKey || event.metaKey;
-    if (mod && !event.altKey && event.key.toLowerCase() === "k") {
+    if (mod && !event.altKey && isKKey(event)) {
       if (event.shiftKey && isSlim) {
         event.preventDefault();
         event.stopPropagation();
@@ -202,7 +203,7 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
   };
   const onQuickHotkey = (event: KeyboardEvent): void => {
     if (!isSlim) return;
-    if ((event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") {
+    if ((event.ctrlKey || event.metaKey) && event.shiftKey && !event.altKey && isKKey(event)) {
       if (hasOpenModalLayer()) return;
       event.preventDefault();
       if (root.classList.contains("is-quick-open") && !root.classList.contains("has-selection")) {
