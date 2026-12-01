@@ -17,7 +17,7 @@ export function mountAgentModeDock(host: HTMLElement): () => void {
       render();
     };
     const assistantTab = el("button", {
-      class: "agent-mode-tab", text: "조수", attrs: { type: "button", role: "tab" },
+      class: "agent-mode-tab", text: "리드", attrs: { type: "button", role: "tab" },
       dataset: { testid: "agent-mode-tab-assistant" }, on: { click: () => select(false) },
     });
     const setupLabel = el("span", { class: "agent-mode-tab-setup", text: "설정 필요", attrs: { hidden: "" } });

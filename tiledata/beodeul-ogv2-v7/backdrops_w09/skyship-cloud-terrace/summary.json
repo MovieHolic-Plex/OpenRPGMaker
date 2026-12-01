@@ -1,0 +1,280 @@
+{
+  "item": {
+    "key": "skyship-cloud-terrace",
+    "ko": "마도 비행정 구름 계류장",
+    "en": "Skyship Cloud Terrace",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "light": "dim",
+    "placeWords": [
+      "skyship mooring spire",
+      "limestone terrace",
+      "stone balustrade",
+      "golden sunset clouds",
+      "peach and lavender haze"
+    ],
+    "paletteHex": [
+      "#3a3452",
+      "#544c68",
+      "#706a80",
+      "#908a94",
+      "#b0aaa6",
+      "#cdc8ba",
+      "#e6e2d0",
+      "#4a3a52",
+      "#857466",
+      "#ab9a78",
+      "#cdbd92",
+      "#e4d6a8",
+      "#c47088",
+      "#e09aa8",
+      "#f4c8cc",
+      "#e8a448",
+      "#f6cc7c",
+      "#546a88",
+      "#8088a0"
+    ],
+    "candidates": 3,
+    "note": "Eye-level side view across a high open terrace. A slender low limestone balustrade spans the distant edge above the 45% canvas line. A distant mooring spire and layered golden sunset cloud banks carry all of the detail. Use middle tones in the sky and terrace. Below the railing, the entire lower half is a smooth, empty, matte limestone battler floor, horizontally filling the frame to all edges. Fill this floor with a uniform solid muted warm gray and at most one subtle broad horizontal tone band. Give it the simplicity of a flat painted color field. No tile joints, mottling, speckling, grain, shading texture, cast shadows, highlights, perspective lines, or objects anywhere on the floor."
+  },
+  "facts": {
+    "mapId": "map_skyship_cloud_terrace",
+    "mapName": "마도 비행정 구름 계류장",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "skyship mooring spire",
+      "limestone terrace",
+      "stone balustrade",
+      "golden sunset clouds",
+      "peach and lavender haze"
+    ],
+    "captureLuma": 0.42,
+    "palette": [
+      "#3a3452",
+      "#544c68",
+      "#706a80",
+      "#908a94",
+      "#b0aaa6",
+      "#cdc8ba",
+      "#e6e2d0",
+      "#4a3a52",
+      "#857466",
+      "#ab9a78",
+      "#cdbd92",
+      "#e4d6a8",
+      "#c47088",
+      "#e09aa8",
+      "#f4c8cc",
+      "#e8a448",
+      "#f6cc7c",
+      "#546a88",
+      "#8088a0"
+    ],
+    "note": "Eye-level side view across a high open terrace. A slender low limestone balustrade spans the distant edge above the 45% canvas line. A distant mooring spire and layered golden sunset cloud banks carry all of the detail. Use middle tones in the sky and terrace. Below the railing, the entire lower half is a smooth, empty, matte limestone battler floor, horizontally filling the frame to all edges. Fill this floor with a uniform solid muted warm gray and at most one subtle broad horizontal tone band. Give it the simplicity of a flat painted color field. No tile joints, mottling, speckling, grain, shading texture, cast shadows, highlights, perspective lines, or objects anywhere on the floor."
+  },
+  "passedCount": 3,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "9d1becce84e427e0fa68ed8dfd6471c869746892d9fafe5e2e5c4db19f4c6125",
+      "rawSha256": "7360cc879c1495a98a25a9d1e6b0007b9e5f90714ea929bb05239af40cf81d4e",
+      "nativePixelSha256": "2d21207eb93aae112d221ad15ca2a050db01367d8107c9869facd05b336b7e54",
+      "storedPixelSha256": "b1f4c55e162686e93b0d7b504786d7b33ad2611ab9add007dbefa0bda0b5e194",
+      "colors": 23,
+      "palette": [
+        "#3a3452",
+        "#544c68",
+        "#706a80",
+        "#908a94",
+        "#b0aaa6",
+        "#e6e2d0",
+        "#4a3a52",
+        "#857466",
+        "#ab9a78",
+        "#cdbd92",
+        "#e4d6a8",
+        "#c47088",
+        "#e09aa8",
+        "#e8a448",
+        "#f6cc7c",
+        "#91648c",
+        "#91658c",
+        "#9e698c",
+        "#9f6a8d",
+        "#a46b8c",
+        "#c38ca4",
+        "#f18e6b",
+        "#f6b88e"
+      ],
+      "extras": [
+        "#91648c",
+        "#91658c",
+        "#9e698c",
+        "#9f6a8d",
+        "#a46b8c",
+        "#c38ca4",
+        "#f18e6b",
+        "#f6b88e"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "23",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.046 / 위 0.311",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.54 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "cc79d4a8df4029f016cfa897b87d2692780e923cf3c41e9c5678e3fa082e5d54",
+      "rawSha256": "e963c8a86e427b522fce4dad9de0210d9993fa151a5a62d6af777460dec518a6",
+      "nativePixelSha256": "49faf548af1560de0a28235ab3bf376a42f1217ede38dbd9c495503373a80b42",
+      "storedPixelSha256": "fe7b257ec61192e49fca7b79e92ae98f77d977d6ef1a03e0374fbd4d6ffe78eb",
+      "colors": 23,
+      "palette": [
+        "#3a3452",
+        "#544c68",
+        "#706a80",
+        "#908a94",
+        "#b0aaa6",
+        "#e6e2d0",
+        "#4a3a52",
+        "#857466",
+        "#ab9a78",
+        "#cdbd92",
+        "#e4d6a8",
+        "#c47088",
+        "#e09aa8",
+        "#e8a448",
+        "#f6cc7c",
+        "#874154",
+        "#894356",
+        "#976e98",
+        "#986f99",
+        "#a47199",
+        "#e27a7b",
+        "#fb8f6c",
+        "#fb906c"
+      ],
+      "extras": [
+        "#874154",
+        "#894356",
+        "#976e98",
+        "#986f99",
+        "#a47199",
+        "#e27a7b",
+        "#fb8f6c",
+        "#fb906c"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "23",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.000 / 위 0.390",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.56 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "C",
+      "promptSha256": "a314fe6f5aefa6d00e2cabbcf7dfc09b881a62dc34add6c95ae85c9f3cd6fad3",
+      "rawSha256": "6fa780851b60c54d60faf2e73ae6b9e84b5e2a55beba4f2967d914066d20edac",
+      "nativePixelSha256": "17d0467119c1617f3f294593889ac74a9433868ede340d5f31f02d890c3d7c92",
+      "storedPixelSha256": "f7b04ed0b27b27a1750043f572a7916be6d87f78b6acfc53aae69a5bf215a130",
+      "colors": 20,
+      "palette": [
+        "#544c68",
+        "#706a80",
+        "#908a94",
+        "#b0aaa6",
+        "#857466",
+        "#ab9a78",
+        "#cdbd92",
+        "#e4d6a8",
+        "#c47088",
+        "#e09aa8",
+        "#e8a448",
+        "#f6cc7c",
+        "#9d77aa",
+        "#a076a6",
+        "#9e77a9",
+        "#a377a6",
+        "#a778a5",
+        "#f38f77",
+        "#f69073",
+        "#f99973"
+      ],
+      "extras": [
+        "#9d77aa",
+        "#a076a6",
+        "#9e77a9",
+        "#a377a6",
+        "#a778a5",
+        "#f38f77",
+        "#f69073",
+        "#f99973"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "20",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.036 / 위 0.387",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.56 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

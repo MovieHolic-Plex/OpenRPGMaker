@@ -25,6 +25,7 @@ import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
 import { eraAffinityRank, tilesetEraGroup } from "@/project/mapSettingIntent";
+import { BEODEUL_OBJECT_PACK_TAG } from "@/assets/beodeulPlaceableObjects";
 import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
@@ -254,6 +255,9 @@ const listTilesetObjects: ToolDefinition = {
         return { kit, source, searchable, index, rank: objectQueryRank(searchable, query), placed: matchesPlace(searchable, filter.place) };
       })
       .filter(({ kit, searchable }) => {
+        if (query.normalize("NFKC").toLocaleLowerCase().trim() === BEODEUL_OBJECT_PACK_TAG.normalize("NFKC").toLocaleLowerCase()) {
+          return (kit.ai?.tags ?? []).includes(BEODEUL_OBJECT_PACK_TAG) && matchesObjectFilter(searchable, filter);
+        }
         const fields = [kit.id, kit.name ?? "", kit.ai?.description ?? "", ...(kit.ai?.tags ?? [])].map(value => value.toLocaleLowerCase());
         return words.every(word => fields.some(field => field.includes(word))) && matchesObjectFilter(searchable, filter);
       })

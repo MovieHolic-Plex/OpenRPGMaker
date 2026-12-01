@@ -81,6 +81,7 @@ test("build/installer.nsh defines all recovery hooks and cleans protocol, update
     "customInit",
     "customUnInstallCheck",
     "customUnInstallCheckCurrentUser",
+    "customInstall",
     "customUnInit",
     "customUnInstall",
     "customRemoveFiles",
@@ -92,6 +93,37 @@ test("build/installer.nsh defines all recovery hooks and cleans protocol, update
   assert.match(nsh, /\/REBOOTOK/);
   assert.match(nsh, /--uninstall/);
   assert.doesNotMatch(nsh, /RMDir[^\n]*OPRN Games/i);
+});
+
+test("NSIS installer and standalone uninstaller prevent hang/self-kill regressions", () => {
+  for (const relPath of ["build/installer.nsh", "build/standalone-uninstaller.nsi"]) {
+    const src = readFileSync(resolve(ROOT, relPath), "utf8");
+    const codeLines = src.split(/\r?\n/).filter((line) => !line.trim().startsWith(";"));
+    const code = codeLines.join("\n");
+
+    // 1) Never use taskkill /T (tree kill kills the auto-update installer child spawned by OPRN Studio.exe)
+    assert.doesNotMatch(code, /taskkill\.exe[^\n]*\/T\b/i, `${relPath} must not use taskkill /T`);
+
+    // 2) Never call WMI Get-CimInstance (prone to indefinite hangs on Windows)
+    assert.doesNotMatch(code, /Get-CimInstance/i, `${relPath} must not use WMI Get-CimInstance`);
+
+    // 3) Every nsExec::Exec call must have a /TIMEOUT= guard
+    const execLines = codeLines.filter((line) => /nsExec::Exec\b/.test(line));
+    assert.ok(execLines.length > 0, `${relPath} should contain guarded nsExec::Exec calls`);
+    for (const line of execLines) {
+      assert.match(line, /nsExec::Exec\s+\/TIMEOUT=\d+/, `${relPath} has unbounded nsExec::Exec: ${line.trim()}`);
+    }
+
+    // 4) Prefer 64-bit Sysnative PowerShell so 32-bit NSIS can inspect 64-bit MainModule paths
+    assert.match(code, /Sysnative\\WindowsPowerShell/, `${relPath} should prefer 64-bit Sysnative PowerShell`);
+  }
+
+  const nsh = readFileSync(resolve(ROOT, "build/installer.nsh"), "utf8");
+  assert.match(nsh, /DeleteRegValue\s+SHELL_CONTEXT\s+"\$\{UNINSTALL_REGISTRY_KEY\}"\s+UninstallString/);
+  assert.match(nsh, /OPRN_STAGE_AND_CLEAN_DIR/);
+  assert.match(nsh, /\$\{DriveSpace\}/);
+  assert.match(nsh, /install\.log/);
+  assert.match(nsh, /OPRN_SET_BANNER_TEXT/);
 });
 
 test("standalone recovery uninstallers use matching APP_GUID and never delete user project directories", () => {

@@ -355,8 +355,8 @@ describe("AI 패널 크롬", () => {
     expect(panel.querySelectorAll(".ai-composer-chip")).toHaveLength(0);
     expect(findByTestId(panel, "ai-authoring-examples")).toBeNull();
     expect(findByTestId(panel, "ai-start-visual-gallery")).toBeNull();
-    const startMapName = store.getCurrent().maps[store.getCurrent().startMapId]?.name ?? "게임 전체";
-    expect(input?.getAttribute("placeholder")).toBe(formatComposerPlaceholder(true, { empty: true, homeLabel: startMapName }));
+    const startMapName = store.getCurrent().maps[store.getCurrent().startMapId]?.name ?? null;
+    expect(input?.getAttribute("placeholder")).toBe(formatComposerPlaceholder(true, { empty: true, homeLabel: "오케스트레이션", isLead: true, currentMapLabel: startMapName }));
   });
 
   it("복귀 타깃으로 펼치면 저장값이 0이 된다", () => {

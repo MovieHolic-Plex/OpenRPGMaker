@@ -126,6 +126,23 @@ export class EventPlacementAnalysis {
       && this.canTraverse({ ...event, x: event.x + dx, y: event.y + dy }));
   }
 
+  /** 구역 진입·이탈(locationTransition) 이벤트의 참조 구역 안에 플레이어가 도달 가능한 통행 칸이 하나 이상 있는지. */
+  hasReachableLocationCell(location: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }, eventId: string, from?: Point): boolean {
+    const seen = this.reachable(from);
+    for (let ly = Math.max(0, location.y); ly < Math.min(this.map.height, location.y + location.h); ly += 1) {
+      for (let lx = Math.max(0, location.x); lx < Math.min(this.map.width, location.x + location.w); lx += 1) {
+        if (
+          isPassable(this.project, this.map, lx, ly)
+          && (!seen || seen.has(`${lx},${ly}`))
+          && !this.occupied(lx, ly, eventId, "blockers")
+        ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   hasInteractionPosition(event: GameEvent, from?: Point): boolean {
     const body = eventBodyRect(event), seen = this.reachable(from);
     const open = (x: number, y: number): boolean => isPassable(this.project, this.map, x, y)

@@ -13261,7 +13261,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "정통 마법사의 기본 방어 마법처럼 육각형 마력 격자가 물결치듯 반짝이는 방어 결계(12프레임).",
+              "description": "정통 마법사의 육각 방어 마법처럼 육각형 마력 격자가 물결치듯 반짝이는 방어 결계(12프레임).",
               "placementRules": "",
               "tags": [
                 "prop",

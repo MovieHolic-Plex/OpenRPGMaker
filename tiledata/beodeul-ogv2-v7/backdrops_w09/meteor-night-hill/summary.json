@@ -1,0 +1,165 @@
+{
+  "item": {
+    "key": "meteor-night-hill",
+    "ko": "반세기 유성우 밤언덕",
+    "en": "Meteor Shower Night Hill",
+    "indoor": false,
+    "timeOfDay": "night",
+    "light": "dark",
+    "placeWords": [
+      "indigo night",
+      "silver-blue shooting stars",
+      "distant grassy ridgeline",
+      "dark grass"
+    ],
+    "paletteHex": [
+      "#0e1030",
+      "#181c4c",
+      "#262e6c",
+      "#3a468c",
+      "#5a68a8",
+      "#8690c4",
+      "#1c3068",
+      "#2c4c90",
+      "#4470b0",
+      "#6c98cc",
+      "#a0c0e0",
+      "#c4e0e4",
+      "#0e2024",
+      "#0e2a2c",
+      "#163428",
+      "#204c2c",
+      "#1c3638",
+      "#2a4e48"
+    ],
+    "candidates": 2,
+    "note": "Compose a wide eye-level side view from a level hilltop. Put the far grassy ridge at 44% canvas height beneath a deep indigo sky with a handful of thin silver-blue meteors. Keep stars and all silhouette details above the horizon. The full bottom 45% is uninterrupted matte deep blue-green turf, made of two or three broad near-value bands with a few subdued horizontal clusters along the far edge. Keep the floor clear to both side edges."
+  },
+  "facts": {
+    "mapId": "map_meteor_night_hill",
+    "mapName": "반세기 유성우 밤언덕",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "night",
+    "timeCertain": true,
+    "light": "dark",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "indigo night",
+      "silver-blue shooting stars",
+      "distant grassy ridgeline",
+      "dark grass"
+    ],
+    "captureLuma": 0.24,
+    "palette": [
+      "#0e1030",
+      "#181c4c",
+      "#262e6c",
+      "#3a468c",
+      "#5a68a8",
+      "#8690c4",
+      "#1c3068",
+      "#2c4c90",
+      "#4470b0",
+      "#6c98cc",
+      "#a0c0e0",
+      "#c4e0e4",
+      "#0e2024",
+      "#0e2a2c",
+      "#163428",
+      "#204c2c",
+      "#1c3638",
+      "#2a4e48"
+    ],
+    "note": "Compose a wide eye-level side view from a level hilltop. Put the far grassy ridge at 44% canvas height beneath a deep indigo sky with a handful of thin silver-blue meteors. Keep stars and all silhouette details above the horizon. The full bottom 45% is uninterrupted matte deep blue-green turf, made of two or three broad near-value bands with a few subdued horizontal clusters along the far edge. Keep the floor clear to both side edges."
+  },
+  "passedCount": 1,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "6c6ac166a6138e51f0853fef7f5b7db97cd0cf0b6f34990232ab01985f442cbe",
+      "rawSha256": "71b1360142d598cf18df3dcc2243afb4b6e82cc8bc4d7c8e828126d2c8249d28",
+      "nativePixelSha256": "3c3bda9cd369ab2267ca0b659198d7aaf0d87b2c0d7b5fb4b11e47b92ea58247",
+      "storedPixelSha256": "1501fb10cde6a8552c3b5a8e9afeda8d4b22430ac7276c2750c97ed61911f5cf",
+      "colors": 8,
+      "palette": [
+        "#0e1030",
+        "#181c4c",
+        "#0e2024",
+        "#0e2a2c",
+        "#1c3638",
+        "#2a4e48",
+        "#20615c",
+        "#24645d"
+      ],
+      "extras": [
+        "#20615c",
+        "#24645d"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "8",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.033 / 위 0.048",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.09 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "1d71177110e705b25b781f3413fd40db16821007e78821874525aa049c6c6d40",
+      "rawSha256": "ef4a712544f2543dac8957476aca700f9f2ae097c456026f19f286ff5da6e1f4",
+      "nativePixelSha256": "6f86fde87757f393d0e392ff0aece93dbdabfb792c3db4c777e7a88ac0a811e4",
+      "storedPixelSha256": "6b70577a3fb659cb20da7117ee808793c29dad9cc49fba899aa8fd9ac3215bd8",
+      "colors": 5,
+      "palette": [
+        "#0e1030",
+        "#181c4c",
+        "#0e2a2c",
+        "#1c3638",
+        "#2a4e48"
+      ],
+      "extras": [],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": false,
+          "value": "5",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.047 / 위 0.039",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.08 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": false
+    }
+  ]
+}

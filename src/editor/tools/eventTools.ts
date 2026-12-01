@@ -49,7 +49,9 @@ import { laneCells } from "@/ai/v2/place/placementRules";
 import { resolveWhere } from "@/ai/v2/place/where";
 import { noteToolChosenGraphic } from "./toolChosenGraphics";
 import { ensureHorrorSound, readFootstepsArg, resolveFootstepsSe } from "./horrorSoundAssets";
-import type { Command, Condition, Dir, EventPage, EventPageCondition, EventPageGraphic, FaceGraphic, GameEvent, GameMap, GiftPrefs, GiftResponses, MoveCommand, MoveRoute, NpcScheduleEntry, NpcScheduleWhen, Project, SelfSwitchKey, ShopStockEntry, TransferFade, Trigger } from "@/project/types";
+import type { Command, Condition, Dir, EventPage, EventPageCondition, EventPageGraphic, FaceGraphic, GameEvent, GameMap, GiftPrefs, GiftResponses, MapNamedLocation, MoveCommand, MoveRoute, NpcScheduleEntry, NpcScheduleWhen, Project, SelfSwitchKey, ShopStockEntry, TransferFade, Trigger } from "@/project/types";
+import { addMapLocation, findLocationById, mapLocations, pointInLocation, renameMapLocation, resizeMapLocation, resolveLocation } from "@/project/mapNamedLocations";
+import { collectMapLocationReferences } from "@/project/mapLocationReferences";
 import {
   canonicalizeSayBeatAliases,
   BEAT_KIND_INFERRED_WARNING,
@@ -59,6 +61,8 @@ import {
   type CutsceneBeat,
 } from "@/editor/cutscene";
 import { sharedFaceForCharset, sharedFaceFromEventGraphic } from "@/project/sharedCharacterFaceResolver";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -1616,6 +1620,108 @@ function findNearbySimilarNpc(
   return best;
 }
 
+function fitGiantNpcPages(
+  draft: Project,
+  map: GameMap,
+  eventId: string,
+  pos: { readonly x: number; readonly y: number },
+  pages: EventPage[],
+  opts: { readonly allowMove: boolean; readonly schedule?: NpcScheduleEntry[] },
+): { x: number; y: number } {
+  const giantPageAsset = pages
+    .map((pg) => (!pg.graphic.transparent ? findGiantBossCharsetAsset(pg.graphic.sprite?.id) : undefined))
+    .find(Boolean);
+  if (!giantPageAsset) return { x: pos.x, y: pos.y };
+  const lock = activeToolLockRegion(draft);
+  const boundsForMap = (targetMapId: string) =>
+    lock && lock.mapId === targetMapId
+      ? { left: lock.x, top: lock.y, right: lock.x + lock.width - 1, bottom: lock.y + lock.height - 1 }
+      : undefined;
+  const fit = fitGiantBossPlacement(draft, map, pos, {
+    footprint: giantPageAsset.footprint,
+    passRows: giantPageAsset.passRows,
+    ignoreEventId: eventId,
+    allowMove: opts.allowMove,
+    maxMoveDist: 4,
+    allowedBounds: boundsForMap(map.id),
+  });
+  let finalPos = { x: fit.x, y: fit.y };
+  let effFp = fit.footprint;
+  let effRows = fit.passRows;
+  let cutsPassage = Boolean(fit.cutsPassage);
+  if (opts.schedule?.length) {
+    const multiSchedule: NpcScheduleEntry[] = [];
+    let allMultiTile = effFp.width > 1 || effFp.height > 1;
+    let minMultiRows = effRows;
+    if (allMultiTile) {
+      for (const entry of opts.schedule) {
+        const destMap = draft.maps[entry.at.mapId];
+        const sFit = destMap
+          ? fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+              footprint: effFp,
+              passRows: minMultiRows,
+              ignoreEventId: eventId,
+              allowMove: true,
+              maxMoveDist: 3,
+              allowedBounds: boundsForMap(entry.at.mapId),
+            })
+          : undefined;
+        if (!sFit || (sFit.footprint.width === 1 && sFit.footprint.height === 1)) {
+          allMultiTile = false;
+          break;
+        }
+        multiSchedule.push({ ...entry, at: { ...entry.at, x: sFit.x, y: sFit.y } });
+        minMultiRows = Math.min(minMultiRows, sFit.passRows);
+      }
+    }
+    if (allMultiTile && multiSchedule.length === opts.schedule.length) {
+      effRows = minMultiRows;
+      opts.schedule.splice(0, opts.schedule.length, ...multiSchedule);
+    } else {
+      effFp = { width: 1, height: 1 };
+      effRows = 1;
+      const unitPosFit = fitGiantBossPlacement(draft, map, pos, {
+        footprint: effFp,
+        passRows: 1,
+        ignoreEventId: eventId,
+        allowMove: opts.allowMove,
+        maxMoveDist: 4,
+        allowedBounds: boundsForMap(map.id),
+      });
+      finalPos = { x: unitPosFit.x, y: unitPosFit.y };
+      cutsPassage = Boolean(unitPosFit.cutsPassage);
+      const unitSchedule: NpcScheduleEntry[] = opts.schedule.map((entry) => {
+        const destMap = draft.maps[entry.at.mapId];
+        if (!destMap) return entry;
+        const uFit = fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+          footprint: effFp,
+          passRows: 1,
+          ignoreEventId: eventId,
+          allowMove: true,
+          maxMoveDist: 3,
+          allowedBounds: boundsForMap(entry.at.mapId),
+        });
+        if (uFit.cutsPassage) cutsPassage = true;
+        return { ...entry, at: { ...entry.at, x: uFit.x, y: uFit.y } };
+      });
+      opts.schedule.splice(0, opts.schedule.length, ...unitSchedule);
+    }
+  }
+  for (const pg of pages) {
+    if (!pg.graphic.transparent && findGiantBossCharsetAsset(pg.graphic.sprite?.id)) {
+      pg.graphic = { ...pg.graphic, scale: pg.graphic.scale ?? 1, scaleMode: pg.graphic.scaleMode ?? "auto" };
+      const curW = pg.footprint?.width ?? effFp.width;
+      const curH = pg.footprint?.height ?? effFp.height;
+      const nextFp = { width: Math.min(curW, effFp.width), height: Math.min(curH, effFp.height) };
+      const curRows = pg.passRows ?? curH;
+      pg.footprint = nextFp;
+      pg.passRows = Math.min(curRows, effRows, nextFp.height);
+      if (cutsPassage) pg.overlapForbidden = false;
+    }
+  }
+  return finalPos;
+}
+
 const placeNpc: ToolDefinition = {
   name: "place_npc",
   description:
@@ -1765,6 +1871,7 @@ const placeNpc: ToolDefinition = {
     let finalY = y;
     if (reused && similar) {
       event = structuredClone(similar);
+      fitGiantNpcPages(draft, map, id, { x, y }, pages, { allowMove: false, schedule: event.schedule });
       event.pages = pages;
       event.x = x;
       event.y = y;
@@ -1772,7 +1879,10 @@ const placeNpc: ToolDefinition = {
       finalY = y;
       normalizationWarnings.push(`병합 → 기존 위치 (${finalX}, ${finalY}) 유지, schedule ${similar.schedule?.length ?? 0}개 보존`);
     } else {
-      event = { id, x, y, trigger: { kind: "action" }, commands: [], pages };
+      const fittedPos = fitGiantNpcPages(draft, map, id, { x, y }, pages, { allowMove: true });
+      finalX = fittedPos.x;
+      finalY = fittedPos.y;
+      event = { id, x: finalX, y: finalY, trigger: { kind: "action" }, commands: [], pages };
     }
     event.name = name;
     // 뒤 페이지가 「호감 >= 4」만으로 앞 페이지의 +2/+3을 덮으면, 엔딩 문턱 6에는 영영 못 닿는다.
@@ -1867,6 +1977,12 @@ const setNpcSchedule: ToolDefinition = {
     if (!event) throw new ToolError(`스케줄을 설정할 이벤트를 찾을 수 없습니다: ${args.eventId}`, { code: "event-not-found", mapId: map.id });
     const schedule = parseNpcSchedule(draft, args.schedule, "schedule");
     event.schedule = schedule.length > 0 ? schedule : undefined;
+    if (event.pages?.length) {
+      fitGiantNpcPages(draft, map, event.id, { x: event.x, y: event.y }, event.pages, {
+        allowMove: false,
+        schedule: event.schedule,
+      });
+    }
     return {
       summary: `${map.name} 이벤트 '${event.id}' 스케줄 ${schedule.length}개 설정`,
       warnings: timeSystemOffWarnings(draft, schedule.length),
@@ -2123,10 +2239,19 @@ const makeVillager: ToolDefinition = {
         for (const page of event.pages ?? []) page.movement = structuredClone(villagerMovement);
         warnings.push(`이동 갱신 → ${args.movement === "random" ? "random(배회)" : "fixed(제자리)"}`);
       }
+      if (event.pages?.length) {
+        fitGiantNpcPages(draft, map, id, { x: reusedEvent.x, y: reusedEvent.y }, event.pages, {
+          allowMove: false,
+          schedule: event.schedule,
+        });
+      }
       warnings.push(replacesDialoguePages
         ? `병합 → 기존 위치 (${reusedEvent.x}, ${reusedEvent.y}) 유지, 대사 페이지 갱신`
         : `병합 → 기존 위치 (${reusedEvent.x}, ${reusedEvent.y}) 및 생략한 대사 페이지 유지`);
     } else {
+      const fittedHome = fitGiantNpcPages(draft, map, id, home, pages, { allowMove: true, schedule });
+      home.x = fittedHome.x;
+      home.y = fittedHome.y;
       event = {
         id,
         // 이름이 없으면 HUD 호감 목록·ESC 관계 탭이 사람 이름 대신 characterId 를 보인다(place_npc 는 처음부터 이름을 단다).
@@ -3474,11 +3599,11 @@ const createTransferPair: ToolDefinition = {
       const houseOnA = findHouseAtGate(mapA, finalGateA);
       const houseOnB = findHouseAtGate(mapB, finalGateB);
       if (houseOnA) {
-        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA, mapB.name);
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA);
       } else if (houseOnB) {
-        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB, mapA.name);
+        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB);
       } else {
-        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, undefined, `${mapA.name} ${mapB.name}`);
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId);
       }
     }
     const warnings = [
@@ -4990,6 +5115,190 @@ function checkpointSpot(project: Project, map: GameMap, id: string): Point {
   return { x: 0, y: 0 };
 }
 
+const CUTSCENE_TRIGGER_TAG = "cutscene-trigger";
+
+interface CutsceneAreaInput {
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly name?: string;
+}
+
+function parseCutsceneArea(raw: unknown, map: GameMap): CutsceneAreaInput | undefined {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+  const obj = raw as Record<string, unknown>;
+  const rx = Number(obj.x);
+  const ry = Number(obj.y);
+  const rw = Number(obj.w);
+  const rh = Number(obj.h);
+  if (!Number.isFinite(rx) || !Number.isFinite(ry) || !Number.isFinite(rw) || !Number.isFinite(rh)) {
+    throw new ToolError("area 에는 정수 x, y, w, h 가 모두 필요합니다.", { code: "cutscene-area", mapId: map.id });
+  }
+  const ix = Math.trunc(rx);
+  const iy = Math.trunc(ry);
+  const iw = Math.trunc(rw);
+  const ih = Math.trunc(rh);
+  if (iw < 1 || ih < 1) {
+    throw new ToolError(`area 의 w, h 는 1 이상이어야 합니다: w=${iw}, h=${ih}`, { code: "cutscene-area", mapId: map.id });
+  }
+  if (ix >= map.width || iy >= map.height || ix + iw <= 0 || iy + ih <= 0) {
+    throw new ToolError(`컷신 구역이 맵(${map.width}×${map.height}) 범위 밖입니다: (${ix},${iy} ${iw}×${ih})`, { code: "cutscene-out-of-bounds", mapId: map.id });
+  }
+  const x1 = Math.max(0, ix);
+  const y1 = Math.max(0, iy);
+  const x2 = Math.min(map.width - 1, ix + iw - 1);
+  const y2 = Math.min(map.height - 1, iy + ih - 1);
+  const name = typeof obj.name === "string" && obj.name.trim() ? obj.name.trim() : undefined;
+  return { x: x1, y: y1, w: x2 - x1 + 1, h: y2 - y1 + 1, ...(name ? { name } : {}) };
+}
+
+function locationHasPassableCell(project: Project, map: GameMap, loc: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }): boolean {
+  for (let y = Math.max(0, loc.y); y < Math.min(map.height, loc.y + loc.h); y += 1) {
+    for (let x = Math.max(0, loc.x); x < Math.min(map.width, loc.x + loc.w); x += 1) {
+      if (isPassable(project, map, x, y)) return true;
+    }
+  }
+  return false;
+}
+
+function locationReferencedOutsideEventTrigger(project: Project, map: GameMap, locationId: string, exceptEventId: string): boolean {
+  for (const ref of collectMapLocationReferences(project)) {
+    if (ref.locationId !== locationId) continue;
+    const site = ref.site;
+    if (site.mapId !== map.id) continue;
+    if (site.kind === "trigger" && site.eventId === exceptEventId) continue;
+    return true;
+  }
+  return false;
+}
+
+function resolveCutsceneTrigger(
+  project: Project,
+  map: GameMap,
+  args: Record<string, unknown>,
+  existing: GameEvent | undefined,
+  mode: "replace" | "append",
+  eventId: string,
+): { readonly trigger: Trigger; readonly location?: MapNamedLocation; readonly locationCreated?: boolean } {
+  const rawTrigger = args.trigger;
+  const rawLocId = typeof args.locationId === "string" && args.locationId.trim() ? args.locationId.trim() : undefined;
+  const area = parseCutsceneArea(args.area, map);
+
+  const ensurePassableLocation = (loc: MapNamedLocation): void => {
+    if (!locationHasPassableCell(project, map, loc)) {
+      throw new ToolError(
+        `컷신 구역 '${loc.name}'(${loc.x},${loc.y} ${loc.w}×${loc.h})에 통행 가능한 칸이 하나도 없어 발동할 수 없습니다 — 길·바닥이 포함된 영역으로 지정하세요.`,
+        { code: "cutscene-impassable", mapId: map.id },
+      );
+    }
+  };
+
+  // 객체 형태 { kind: "locationTransition", locationId, transition } 도 수용한다.
+  if (rawTrigger && typeof rawTrigger === "object" && !Array.isArray(rawTrigger)) {
+    const tObj = rawTrigger as Record<string, unknown>;
+    if (tObj.kind === "locationTransition") {
+      const id = typeof tObj.locationId === "string" && tObj.locationId.trim() ? tObj.locationId.trim() : rawLocId;
+      const transition = tObj.transition === "leave" ? "leave" : "enter";
+      if (!id) throw new ToolError("locationTransition 트리거에는 locationId 가 필요합니다.", { code: "cutscene-trigger", mapId: map.id });
+      const loc = resolveLocation(map, id);
+      if (!loc) {
+        const known = mapLocations(map).map((l) => `${l.name}(${l.id})`).join(", ") || "(없음)";
+        throw new ToolError(`컷신 구역 '${id}' 을(를) 찾을 수 없습니다. 이 맵의 로케이션: ${known}`, { code: "location-not-found", mapId: map.id });
+      }
+      ensurePassableLocation(loc);
+      return { trigger: { kind: "locationTransition", locationId: loc.id, transition }, location: loc };
+    }
+  }
+
+  const wantsLocation =
+    rawTrigger === "locationEnter"
+    || rawTrigger === "locationLeave"
+    || (rawTrigger === undefined && (rawLocId !== undefined || area !== undefined));
+
+  if (!wantsLocation) {
+    return { trigger: triggerFromArg(rawTrigger) };
+  }
+
+  const transition: "enter" | "leave" = rawTrigger === "locationLeave" ? "leave" : "enter";
+  if (rawLocId) {
+    const loc = resolveLocation(map, rawLocId);
+    if (!loc) {
+      const known = mapLocations(map).map((l) => `${l.name}(${l.id})`).join(", ") || "(없음)";
+      throw new ToolError(`컷신 구역 '${rawLocId}' 을(를) 찾을 수 없습니다. 이 맵의 로케이션: ${known}`, { code: "location-not-found", mapId: map.id });
+    }
+    ensurePassableLocation(loc);
+    return { trigger: { kind: "locationTransition", locationId: loc.id, transition }, location: loc };
+  }
+  if (!area) {
+    throw new ToolError("trigger가 locationEnter/locationLeave일 때는 locationId 또는 area({x,y,w,h})가 필요합니다.", { code: "cutscene-trigger", mapId: map.id });
+  }
+  if (!locationHasPassableCell(project, map, area)) {
+    throw new ToolError(
+      `컷신 구역 (${area.x},${area.y} ${area.w}×${area.h})에 통행 가능한 칸이 하나도 없어 발동할 수 없습니다 — 길·바닥이 포함된 영역으로 지정하세요.`,
+      { code: "cutscene-impassable", mapId: map.id },
+    );
+  }
+
+  // 기존 컷신 이벤트를 교체할 때 이전 자동 생성 트리거 구역을 이 이벤트만 단독 참조 중이면 제자리 갱신한다.
+  if (existing && mode !== "append") {
+    const prevPage = (existing.pages ?? []).find((p) => p.name === "컷신");
+    if (prevPage?.trigger?.kind === "locationTransition") {
+      const prevLoc = findLocationById(map, prevPage.trigger.locationId);
+      if (prevLoc && (prevLoc.tags ?? []).includes(CUTSCENE_TRIGGER_TAG) && !locationReferencedOutsideEventTrigger(project, map, prevLoc.id, eventId)) {
+        const resized = resizeMapLocation(map, prevLoc.id, { x: area.x, y: area.y, w: area.w, h: area.h });
+        if (resized.ok) {
+          if (area.name && area.name !== prevLoc.name) renameMapLocation(map, prevLoc.id, area.name);
+          const updated = findLocationById(map, prevLoc.id) ?? resized.location;
+          return { trigger: { kind: "locationTransition", locationId: updated.id, transition }, location: updated };
+        }
+      }
+    }
+  }
+
+  // 같은 사각형의 기존 컷신 트리거 구역이 있고 다른 참조(타 이벤트 트리거·조건·인카운터)가 없는 경우에만 재사용한다(공유 변조 방지).
+  const sameRect = mapLocations(map).find(
+    (l) => (l.tags ?? []).includes(CUTSCENE_TRIGGER_TAG)
+      && l.x === area.x && l.y === area.y && l.w === area.w && l.h === area.h
+      && !locationReferencedOutsideEventTrigger(project, map, l.id, eventId),
+  );
+  if (sameRect) {
+    return { trigger: { kind: "locationTransition", locationId: sameRect.id, transition }, location: sameRect };
+  }
+
+  const created = addMapLocation(map, {
+    name: area.name ?? `컷신 구역 (${eventId})`,
+    x: area.x,
+    y: area.y,
+    w: area.w,
+    h: area.h,
+    tags: [CUTSCENE_TRIGGER_TAG],
+  });
+  if (!created.ok) throw new ToolError(`컷신 구역 생성 실패: ${created.error}`, { code: "cutscene-area", mapId: map.id });
+  return { trigger: { kind: "locationTransition", locationId: created.location.id, transition }, location: created.location, locationCreated: true };
+}
+
+function locationAnchorPoint(project: Project, map: GameMap, location: MapNamedLocation, ignoreEventId?: string): Point {
+  const cx = location.x + Math.floor(location.w / 2);
+  const cy = location.y + Math.floor(location.h / 2);
+  const occupied = new Set(map.events.filter((e) => e.id !== ignoreEventId).map((e) => `${e.x},${e.y}`));
+  const isFree = (x: number, y: number) => inMapBounds(map, x, y) && isPassable(project, map, x, y) && !occupied.has(`${x},${y}`);
+  if (isFree(cx, cy)) return { x: cx, y: cy };
+  let bestFree: Point | undefined;
+  let bestFreeDist = Infinity;
+  let bestPassable: Point | undefined;
+  let bestPassableDist = Infinity;
+  for (let y = location.y; y < location.y + location.h; y += 1) {
+    for (let x = location.x; x < location.x + location.w; x += 1) {
+      if (!inMapBounds(map, x, y) || !isPassable(project, map, x, y)) continue;
+      const d = Math.abs(x - cx) + Math.abs(y - cy);
+      if (!occupied.has(`${x},${y}`) && d < bestFreeDist) { bestFreeDist = d; bestFree = { x, y }; }
+      if (d < bestPassableDist) { bestPassableDist = d; bestPassable = { x, y }; }
+    }
+  }
+  return bestFree ?? bestPassable ?? { x: cx, y: cy };
+}
+
 function triggerFromArg(value: unknown): Trigger {
   switch (value) {
     case "auto":
@@ -5005,11 +5314,25 @@ function triggerFromArg(value: unknown): Trigger {
     case null:
       return { kind: "action" };
     default:
-      throw new ToolError("trigger는 action, auto, parallel, playerTouch, touch 중 하나여야 합니다.", { code: "cutscene-trigger" });
+      throw new ToolError("trigger는 action, auto, parallel, playerTouch, touch, locationEnter, locationLeave 중 하나여야 합니다.", { code: "cutscene-trigger" });
   }
 }
 
-function cutsceneEventPosition(project: Project, map: GameMap, args: Record<string, unknown>): Point {
+function cutsceneEventPosition(project: Project, map: GameMap, args: Record<string, unknown>, location?: MapNamedLocation, ignoreEventId?: string): Point {
+  const areaObj = args.area && typeof args.area === "object" && !Array.isArray(args.area) ? (args.area as Record<string, unknown>) : undefined;
+  // jsonSchema.flattenCoordinateWrapper 가 선언된 area.{x,y} 를 비어 있는 최상위 args.{x,y} 로 자동 복사한다.
+  // 그 경우 호출자가 호스트 칸을 따로 찍은 것이 아니므로 구역 안의 빈 통행 가능 칸(locationAnchorPoint)을 고른다.
+  const liftedFromArea = Boolean(
+    location
+    && areaObj
+    && typeof args.x === "number"
+    && typeof args.y === "number"
+    && args.x === Number(areaObj.x)
+    && args.y === Number(areaObj.y),
+  );
+  if (location && (liftedFromArea || (typeof args.x !== "number" && typeof args.y !== "number"))) {
+    return locationAnchorPoint(project, map, location, ignoreEventId);
+  }
   const x = typeof args.x === "number" ? args.x : map.id === project.startMapId ? project.startPos.x : 0;
   const y = typeof args.y === "number" ? args.y : map.id === project.startMapId ? project.startPos.y : 0;
   if (!inMapBounds(map, x, y)) throw new ToolError(`컷신 이벤트 위치가 맵 밖입니다: (${x}, ${y})`, { code: "cutscene-out-of-bounds", mapId: map.id, x, y });
@@ -5264,20 +5587,35 @@ const scriptCutscene: ToolDefinition = {
     "wait{ms}, parallel{beats}(동시에 — 예: 폭발 particles 와 shake 와 flash 를 한 번에), label, jump. 연출 조합 레시피는 read_directing_guide. " +
     "진행 비트 switch{switchId|key,value} · transfer{mapId,x,y,facing,fade} · ending{endingId} — 기억/장면 진입·다음 장면으로 넘어가는 문·엔딩 컷신도 이 툴 하나로 쓴다(Esc 건너뛰기로도 스위치·이동·엔딩은 빠지지 않는다). " +
     "맵에 들어오면 한 번 재생: trigger:'auto', once:true. 조건이 모이면 재생(메멘토 3개 등): trigger:'auto', requiresSwitches:[…], once:true. " +
-    "예: {mapId:'map1',eventId:'ev_memory',skippable:true,beats:[{kind:'camera',mode:'pan',x:8,y:6,durationMs:600},{kind:'say',speaker:'나',text:'그날을 기억한다.'},{kind:'camera',mode:'return'}]}",
+    "특정 영역에 접근 시 재생(가장 보편적): trigger:'locationEnter' + locationId(기존 로케이션 ID·이름) 또는 area:{x,y,w,h,name?}(구역 자동 생성, 기본 once:true). 넓은 길목·광장·방 입구는 단일 1칸 playerTouch 대신 영역 트리거를 쓴다. " +
+    "예: {mapId:'map1',eventId:'ev_memory',trigger:'locationEnter',area:{x:6,y:5,w:4,h:3,name:'광장 진입'},skippable:true,beats:[{kind:'camera',mode:'pan',x:8,y:6,durationMs:600},{kind:'say',speaker:'나',text:'그날을 기억한다.'},{kind:'camera',mode:'return'}]}",
   mode: "write",
   parameters: {
     type: "object",
     properties: {
       mapId: { type: "string" },
       eventId: { type: "string", description: "기존 이벤트 id. 없으면 새 투명 이벤트를 생성합니다." },
-      x: { type: "integer", description: "새 이벤트 생성 시 X. 생략 시 시작 맵은 시작 위치, 그 외는 0." },
-      y: { type: "integer", description: "새 이벤트 생성 시 Y. 생략 시 시작 맵은 시작 위치, 그 외는 0." },
-      trigger: { type: "string", enum: ["action", "auto", "parallel", "playerTouch", "touch"], description: "기본 action. playerTouch/touch 는 통행 가능 칸에 착지한다." },
+      x: { type: "integer", description: "새 이벤트 생성 시 X. 생략 시 locationEnter/locationLeave는 구역 안 통행 가능 칸, 시작 맵은 시작 위치, 그 외는 0." },
+      y: { type: "integer", description: "새 이벤트 생성 시 Y. 생략 시 locationEnter/locationLeave는 구역 안 통행 가능 칸, 시작 맵은 시작 위치, 그 외는 0." },
+      trigger: { type: "string", enum: ["action", "auto", "parallel", "playerTouch", "touch", "locationEnter", "locationLeave"], description: "기본 action(locationId/area를 주면 locationEnter). 특정 영역 접근 시 재생은 locationEnter + locationId 또는 area. playerTouch/touch 는 단일 1칸 밟기 전용." },
+      locationId: { type: "string", description: "trigger:'locationEnter'|'locationLeave'일 때 대상 명명 로케이션 ID 또는 이름(list_map_locations)." },
+      area: {
+        type: "object",
+        description: "trigger:'locationEnter'|'locationLeave'일 때 새 구역을 한 번에 만든다({x,y,w,h,name?}). 맵 경계로 자동 보정.",
+        properties: {
+          x: { type: "integer" },
+          y: { type: "integer" },
+          w: { type: "integer", minimum: 1 },
+          h: { type: "integer", minimum: 1 },
+          name: { type: "string" },
+        },
+        required: ["x", "y", "w", "h"],
+        additionalProperties: false,
+      },
       beats: { type: "array", description: "CutsceneBeat[]", items: CUTSCENE_BEAT_SCHEMA },
       skippable: { type: "boolean", description: "true면 컷신 잠금 중 Esc 두 번으로 cutscene_end 라벨로 점프" },
       mode: { type: "string", enum: ["replace", "append"], description: "기본 replace. 같은 이벤트에서 이름 컷신 페이지를 교체한다. append는 페이지를 쌓는다." },
-      once: { type: "boolean", description: "true면 셀프스위치 A가 꺼져 있을 때만 재생하고 끝나면 A를 켠다." },
+      once: { type: "boolean", description: "true면 셀프스위치 A가 꺼져 있을 때만 재생하고 끝나면 A를 켠다. locationEnter/locationLeave는 기본 true(반복하려면 false)." },
       requiresSwitches: {
         type: "array",
         items: { type: "string" },
@@ -5289,7 +5627,8 @@ const scriptCutscene: ToolDefinition = {
   invalidArgsExample: {
     mapId: "map1",
     eventId: "ev_memory",
-    trigger: "action",
+    trigger: "locationEnter",
+    area: { x: 6, y: 5, w: 4, h: 3, name: "광장 진입" },
     skippable: true,
     beats: [
       { kind: "camera", mode: "pan", x: 8, y: 6, durationMs: 600, wait: true },
@@ -5299,15 +5638,37 @@ const scriptCutscene: ToolDefinition = {
   },
   run(draft, args): ToolExecResult {
     const map = requireMap(draft, args.mapId as string);
-    const trigger = triggerFromArg(args.trigger);
+    const eventId = typeof args.eventId === "string" && args.eventId.trim() ? args.eventId.trim() : genId("ev_cutscene");
+    const existing = map.events.find((event) => event.id === eventId);
+    const mode = args.mode === "append" ? "append" : "replace";
+    const resolvedTrigger = resolveCutsceneTrigger(draft, map, args, existing, mode, eventId);
+    const trigger = resolvedTrigger.trigger;
     const warnings: string[] = [];
+    if (
+      trigger.kind !== "locationTransition"
+      && ((typeof args.locationId === "string" && args.locationId.trim().length > 0) || (args.area !== undefined && args.area !== null))
+    ) {
+      warnings.push(
+        `trigger:'${String(args.trigger)}' 와 함께 전달된 area/locationId 는 적용되지 않습니다 — 구역 진입·이탈 발동을 원하면 trigger:'locationEnter' 또는 'locationLeave' 를 지정하세요.`,
+      );
+    }
+    if (
+      resolvedTrigger.location
+      && trigger.kind === "locationTransition"
+      && trigger.transition === "enter"
+      && map.id === draft.startMapId
+      && pointInLocation(resolvedTrigger.location, draft.startPos)
+    ) {
+      warnings.push(
+        `컷신 진입 구역 '${resolvedTrigger.location.name}' 이(가) 플레이어 시작 위치 (${draft.startPos.x},${draft.startPos.y}) 를 포함합니다 — 새 게임 시작 시 즉시 발동하지 않고 구역 밖으로 나갔다 다시 들어와야 재생됩니다. 시작 즉시 재생하려면 trigger:'auto', 다가가서 재생하려면 구역을 시작 위치 밖으로 두세요.`,
+      );
+    }
     if (args._composedByStageTool !== true) { rejectHandMovedActorPictures(args.beats); rejectCharsetMonsterAttack(args.beats); }
     const aliased = canonicalizeSayBeatAliases(args.beats);
     if (aliased.moved > 0) warnings.push(SAY_BEAT_ALIAS_WARNING(aliased.moved));
     if (aliased.inferred > 0) warnings.push(BEAT_KIND_INFERRED_WARNING(aliased.inferred));
     const beats = reconcileCutsceneSayFaces(draft, map,
       resolveCutsceneActorTargets(map, resolveCutsceneMusicResources(draft, aliased.beats as CutsceneBeat[], warnings), warnings), warnings);
-    const eventId = typeof args.eventId === "string" && args.eventId.trim() ? args.eventId.trim() : genId("ev_cutscene");
     const eventIds = new Set(map.events.map((event) => event.id));
     eventIds.add(eventId);
     const switchIds = new Set(draft.switches.map((entry) => entry.id));
@@ -5340,9 +5701,7 @@ const scriptCutscene: ToolDefinition = {
       throw cause;
     }
     warnings.push(...cutsceneMoveWarnings(draft, map, beats));
-    const existing = map.events.find((event) => event.id === eventId);
-    const mode = args.mode === "append" ? "append" : "replace";
-    const once = args.once === true;
+    const once = args.once === true || (args.once !== false && trigger.kind === "locationTransition");
     if (once) {
       // 끝이 아니라 잠금 직후에 켠다 — 컷신이 다른 맵으로 옮기거나 엔딩으로 끝나면 끝줄까지 오지 않아 자동 재생이 되풀이된다.
       const beginIndex = commands.findIndex((command) => command.kind === "cutsceneControl");
@@ -5381,9 +5740,11 @@ const scriptCutscene: ToolDefinition = {
       existing.pages = mode === "append"
         ? [...pages, page]
         : [...pages.filter((entry) => entry.name !== "컷신"), page];
+      // 최상위 event.trigger 에 이전 locationTransition 유령 참조가 남지 않게 첫 페이지 트리거와 동기화한다.
+      existing.trigger = structuredClone(existing.pages[0]?.trigger ?? trigger);
       event = existing;
     } else {
-      const pos = cutsceneEventPosition(draft, map, args);
+      const pos = cutsceneEventPosition(draft, map, args, resolvedTrigger.location, eventId);
       const placement = resolveEventPlacement(draft, map, pos.x, pos.y, {
         kind: "interaction",
         steppable: isSteppableTrigger(trigger, page.priority),
@@ -5398,9 +5759,19 @@ const scriptCutscene: ToolDefinition = {
     assertEventShape(event);
     assertEventPartyActorReferences(draft, event);
     const unsupportedCommands = countLimitedRuntimeSupportCommandsForEvent(event);
+    const locNote = resolvedTrigger.location
+      ? ` · 구역 '${resolvedTrigger.location.name}'(${resolvedTrigger.location.x},${resolvedTrigger.location.y} ${resolvedTrigger.location.w}×${resolvedTrigger.location.h} ${trigger.kind === "locationTransition" && trigger.transition === "leave" ? "이탈" : "진입"})`
+      : "";
     return {
-      summary: `${map.name}에 컷신 '${eventId}' ${outcome === "added" ? "생성" : "페이지 추가"} — beat ${beats.length}개, 명령 ${commands.length}개, 런타임 제한 커맨드 ${unsupportedCommands}건`,
-      data: { eventId, pageId: page.id, commandCount: commands.length, unsupportedCommands },
+      summary: `${map.name}에 컷신 '${eventId}' ${outcome === "added" ? "생성" : "페이지 추가"}${locNote} — beat ${beats.length}개, 명령 ${commands.length}개, 런타임 제한 커맨드 ${unsupportedCommands}건`,
+      data: {
+        eventId,
+        pageId: page.id,
+        commandCount: commands.length,
+        unsupportedCommands,
+        ...(resolvedTrigger.location ? { locationId: resolvedTrigger.location.id } : {}),
+        ...(resolvedTrigger.locationCreated ? { locationCreated: true } : {}),
+      },
       ...(warnings.length > 0 ? { warnings } : {}),
     };
   },

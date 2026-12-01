@@ -1,0 +1,1227 @@
+{
+  "packId": "beodeul-ogv2-v7-modular",
+  "title": "버들항 v7 — 타일 모듈형 판타지 건물 파츠 64종 팩",
+  "summary": "Carbon Medium 1-Pass로 제작한 16px 타일 조립식 건물 벽체·지붕·박공·골이음·천구돔·종루·외벽 스탬프 64종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "OPRN-GAME",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "bd-v7-wall-halftimber-plaster",
+      "name": "버들항 모듈벽 · 목골 회벽",
+      "description": "목골 회벽",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-log-cabin",
+      "name": "버들항 모듈벽 · 통나무 산장벽",
+      "description": "통나무 산장벽",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-cream-limestone",
+      "name": "버들항 모듈벽 · 크림 석회암",
+      "description": "크림 석회암",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-red-shop-brick",
+      "name": "버들항 모듈벽 · 붉은 상가 벽돌",
+      "description": "붉은 상가 벽돌",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-gothic-blackstone",
+      "name": "버들항 모듈벽 · 고딕 흑회색 성채돌",
+      "description": "고딕 흑회색 성채돌",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-fortress-rubble",
+      "name": "버들항 모듈벽 · 산성 거친 막돌",
+      "description": "산성 거친 막돌",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-golden-relief",
+      "name": "버들항 모듈벽 · 순금 부조 석벽",
+      "description": "순금 부조 석벽",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-sanctuary-marble",
+      "name": "버들항 모듈벽 · 성소 백대리석",
+      "description": "성소 백대리석",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-imperial-bicolor",
+      "name": "버들항 모듈벽 · 제도 흑백 대리석",
+      "description": "제도 흑백 대리석",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-wall-glass-atelier",
+      "name": "버들항 모듈벽 · 청동 철골 유리온실벽",
+      "description": "청동 철골 유리온실벽",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "wall",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-band-jetty-oak",
+      "name": "버들항 모듈띠 · 2층 참나무 돌출보",
+      "description": "2층 참나무 돌출보",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "band",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-band-stone-cornice",
+      "name": "버들항 모듈띠 · 석조 층간 코니스",
+      "description": "석조 층간 코니스",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "band",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-parapet-crenel-dark",
+      "name": "버들항 모듈띠 · 성채 총안 흉벽",
+      "description": "성채 총안 흉벽",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "band",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-parapet-balustrade-white",
+      "name": "버들항 모듈띠 · 백석 난간 파라펫",
+      "description": "백석 난간 파라펫",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "band",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-arcade-stone",
+      "name": "버들항 모듈띠 · 석조 아치 주랑",
+      "description": "석조 아치 주랑",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "band",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-arcade-timber",
+      "name": "버들항 모듈띠 · 목조 기둥 회랑",
+      "description": "목조 기둥 회랑",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "band",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-thatch-straw",
+      "name": "버들항 모듈지붕 · 황금 초가지붕",
+      "description": "황금 초가지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-terracotta-tile",
+      "name": "버들항 모듈지붕 · 테라코타 기와지붕",
+      "description": "테라코타 기와지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-slate-bluegrey",
+      "name": "버들항 모듈지붕 · 청회색 슬레이트지붕",
+      "description": "청회색 슬레이트지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-snow-heavy",
+      "name": "버들항 모듈지붕 · 만년설 덮인 지붕",
+      "description": "만년설 덮인 지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-cobalt-academy",
+      "name": "버들항 모듈지붕 · 코발트 마도 기와지붕",
+      "description": "코발트 마도 기와지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-verdigris-atelier",
+      "name": "버들항 모듈지붕 · 청동 녹청 공방지붕",
+      "description": "청동 녹청 공방지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-gothic-obsidian",
+      "name": "버들항 모듈지붕 · 고딕 암자색 급경사지붕",
+      "description": "고딕 암자색 급경사지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-golden-gilded",
+      "name": "버들항 모듈지붕 · 순금 광택 지붕",
+      "description": "순금 광택 지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-mossy-ruin-slab",
+      "name": "버들항 모듈지붕 · 이끼 고대 석판지붕",
+      "description": "이끼 고대 석판지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-roof-glass-vault",
+      "name": "버들항 모듈지붕 · 청록 유리 아치지붕",
+      "description": "청록 유리 아치지붕",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "roof",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-cap-dome-lapis",
+      "name": "버들항 지붕상부 · 청금석 황금 대돔",
+      "description": "청금석 황금 대돔",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "cap",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-cap-dome-marble",
+      "name": "버들항 지붕상부 · 백옥 천문 관측돔",
+      "description": "백옥 천문 관측돔",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "cap",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-cap-spire-gothic",
+      "name": "버들항 지붕상부 · 고딕 세공 첨탑",
+      "description": "고딕 세공 첨탑",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 4,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "cap",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-cap-turret-slate",
+      "name": "버들항 지붕상부 · 슬레이트 원뿔 포탑",
+      "description": "슬레이트 원뿔 포탑",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "cap",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-cap-turret-terracotta",
+      "name": "버들항 지붕상부 · 테라코타 원뿔 포탑",
+      "description": "테라코타 원뿔 포탑",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "cap",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-cap-belfry-arch",
+      "name": "버들항 지붕상부 · 지붕 종루 흔들종",
+      "description": "지붕 종루 흔들종",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "frames": 8,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "cap",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-cottage-oak",
+      "name": "버들항 외벽부품 · 참나무 민가 문",
+      "description": "참나무 민가 문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-inn-arched",
+      "name": "버들항 외벽부품 · 여관 아치 목문",
+      "description": "여관 아치 목문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-shop-glazed",
+      "name": "버들항 외벽부품 · 상점 격자 유리문",
+      "description": "상점 격자 유리문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-fortress-iron",
+      "name": "버들항 외벽부품 · 요새 철징 쌍문",
+      "description": "요새 철징 쌍문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-cathedral-gothic",
+      "name": "버들항 외벽부품 · 고딕 대성당 쌍문",
+      "description": "고딕 대성당 쌍문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-golden-ornate",
+      "name": "버들항 외벽부품 · 황금 세공 대문",
+      "description": "황금 세공 대문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-arcane-seal",
+      "name": "버들항 외벽부품 · 마법진 결계 대문",
+      "description": "마법진 결계 대문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-door-portcullis-gate",
+      "name": "버들항 외벽부품 · 성문 쇠창살 통로문",
+      "description": "성문 쇠창살 통로문",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-win-wood-shutter",
+      "name": "버들항 외벽부품 · 덧창 달린 나무창",
+      "description": "덧창 달린 나무창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-win-warm-lantern",
+      "name": "버들항 외벽부품 · 불빛 일렁이는 격자창",
+      "description": "불빛 일렁이는 격자창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 8,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-win-stone-lancet",
+      "name": "버들항 외벽부품 · 석조 랜싯 아치창",
+      "description": "석조 랜싯 아치창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-win-gothic-rose",
+      "name": "버들항 외벽부품 · 스테인드글라스 장미창",
+      "description": "스테인드글라스 장미창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-win-atelier-round",
+      "name": "버들항 외벽부품 · 별자리 황동 원형창",
+      "description": "별자리 황동 원형창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-win-balcony-iron",
+      "name": "버들항 외벽부품 · 연철 난간 2층 발코니",
+      "description": "연철 난간 2층 발코니",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-bay-grimoire-shop",
+      "name": "버들항 외벽부품 · 마도서 진열 쇼윈도",
+      "description": "마도서 진열 쇼윈도",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-bay-alchemy-herbs",
+      "name": "버들항 외벽부품 · 연금 약초 쇼윈도",
+      "description": "연금 약초 쇼윈도",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-bay-bakery-bread",
+      "name": "버들항 외벽부품 · 빵집 오븐 쇼윈도",
+      "description": "빵집 오븐 쇼윈도",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-bay-armory-blades",
+      "name": "버들항 외벽부품 · 무구점 검·방패 쇼윈도",
+      "description": "무구점 검·방패 쇼윈도",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-roof-dormer-slate",
+      "name": "버들항 외벽부품 · 슬레이트 지붕창",
+      "description": "슬레이트 지붕창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-roof-dormer-terracotta",
+      "name": "버들항 외벽부품 · 테라코타 지붕창",
+      "description": "테라코타 지붕창",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-chimney-stone-smoke",
+      "name": "버들항 외벽부품 · 연기 나는 돌굴뚝",
+      "description": "연기 나는 돌굴뚝",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-chimney-brick-twin",
+      "name": "버들항 외벽부품 · 연기 나는 벽돌 쌍굴뚝",
+      "description": "연기 나는 벽돌 쌍굴뚝",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-addon-abyss-windmill",
+      "name": "버들항 외벽부품 · 탐굴 마을 대형 풍차날개",
+      "description": "탐굴 마을 대형 풍차날개",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-addon-gargoyle-eave",
+      "name": "버들항 외벽부품 · 처마 석조 가고일",
+      "description": "처마 석조 가고일",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-sign-inn-mug",
+      "name": "버들항 외벽부품 · 여관 맥주잔 간판",
+      "description": "여관 맥주잔 간판",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-sign-guild-swords",
+      "name": "버들항 외벽부품 · 용병길드 쌍검 간판",
+      "description": "용병길드 쌍검 간판",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-sign-magic-quill",
+      "name": "버들항 외벽부품 · 마법공방 깃펜 간판",
+      "description": "마법공방 깃펜 간판",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-sign-potion-flask",
+      "name": "버들항 외벽부품 · 연금약방 플라스크 간판",
+      "description": "연금약방 플라스크 간판",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-sign-smith-anvil",
+      "name": "버들항 외벽부품 · 대장간 모루 간판",
+      "description": "대장간 모루 간판",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-sign-bistro-pot",
+      "name": "버들항 외벽부품 · 미궁식당 냄비 간판",
+      "description": "미궁식당 냄비 간판",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 1,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-awning-stripe-red",
+      "name": "버들항 외벽부품 · 붉은 줄무늬 상점 차양",
+      "description": "붉은 줄무늬 상점 차양",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    },
+    {
+      "id": "bd-v7-stamp-awning-stripe-green",
+      "name": "버들항 외벽부품 · 초록 줄무늬 상점 차양",
+      "description": "초록 줄무늬 상점 차양",
+      "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 2,
+      "h": 1,
+      "frames": 1,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "modular",
+        "stamp",
+        "버들항",
+        "v7"
+      ]
+    }
+  ]
+}

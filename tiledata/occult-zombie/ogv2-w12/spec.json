@@ -1,0 +1,2503 @@
+{
+  "packId": "occult-zombie-ogv2-w12",
+  "title": "K-오컬트 퇴마 & 도심 격리 서바이벌 정식 번들 팩",
+  "summary": "Carbon Medium 1-Pass 3/4 occult-zombie Wave 1+2 expansion (38 sprites)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "oz-ter-alley-asphalt",
+      "name": "음산한 골목 젖은 아스팔트 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "occult-zombie",
+        "terrain",
+        "asphalt",
+        "alley",
+        "wet"
+      ],
+      "words": [
+        "음산한 골목 젖은 아스팔트 바닥",
+        "oz-ter-alley-asphalt"
+      ],
+      "description": "빗물 웅덩이와 미세 균열이 얽힌 음산한 뒷골목 젖은 아스팔트 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "oz-ter-quarantine-pave",
+      "name": "격리 구역 회색 보도블록 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "occult-zombie",
+        "terrain",
+        "pavement",
+        "quarantine",
+        "sidewalk"
+      ],
+      "words": [
+        "격리 구역 회색 보도블록 바닥",
+        "oz-ter-quarantine-pave"
+      ],
+      "description": "격리 통제선 아래 깔린 낡은 한국식 회색 인터로킹 보도블록 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "oz-ter-shrine-earth",
+      "name": "무당집 뒷산 황토 마당 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "occult-zombie",
+        "terrain",
+        "earth",
+        "shrine",
+        "courtyard"
+      ],
+      "words": [
+        "무당집 뒷산 황토 마당 바닥",
+        "oz-ter-shrine-earth"
+      ],
+      "description": "비질 자국과 잔자갈이 남은 무당집 뒷산 다져진 황토 마당 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "oz-ter-ward-tile",
+      "name": "폐병원 스산한 청회색 리놀륨 실내 타일",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "occult-zombie",
+        "terrain",
+        "indoor",
+        "hospital",
+        "linoleum"
+      ],
+      "words": [
+        "폐병원 스산한 청회색 리놀륨 실내 타일",
+        "oz-ter-ward-tile"
+      ],
+      "description": "들것 바퀴 흔적이 스민 폐병원의 스산한 청회색 리놀륨 실내 바닥 타일",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "oz-ter-shrine-wood",
+      "name": "신당 고목 마루 실내 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "occult-zombie",
+        "terrain",
+        "indoor",
+        "wood",
+        "shrine"
+      ],
+      "words": [
+        "신당 고목 마루 실내 바닥",
+        "oz-ter-shrine-wood"
+      ],
+      "description": "세월의 결과 촛농 그을음이 밴 신당 고목 우물마루 실내 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "oz-ter-stagnant-canal",
+      "name": "오염된 검푸른 배수로 물",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "occult-zombie",
+        "terrain",
+        "water",
+        "canal",
+        "blocked"
+      ],
+      "words": [
+        "오염된 검푸른 배수로 물",
+        "oz-ter-stagnant-canal"
+      ],
+      "description": "탁한 물결이 고여 흐르지 않는 오염된 검푸른 방역 배수로 물",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
+    },
+    {
+      "id": "oz-bld-abandoned-hospital",
+      "name": "폐쇄된 세광병원 본관",
+      "type": "building",
+      "w": 9,
+      "h": 9,
+      "tags": [
+        "occult-zombie",
+        "building",
+        "hospital",
+        "quarantine",
+        "talisman",
+        "korean"
+      ],
+      "words": [
+        "폐쇄된 세광병원 본관",
+        "oz-bld-abandoned-hospital"
+      ],
+      "description": "판자로 못질된 병실 창문과 붉은 부적, 파란 옥상 물탱크, 깨진 응급실 현관과 선명한 세광병원 간판이 있는 폐병원",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-shaman-shrine",
+      "name": "천지신당 무당 점집",
+      "type": "building",
+      "w": 6,
+      "h": 6,
+      "tags": [
+        "occult-zombie",
+        "building",
+        "shaman",
+        "shrine",
+        "occult",
+        "korean"
+      ],
+      "words": [
+        "천지신당 무당 점집",
+        "oz-bld-shaman-shrine"
+      ],
+      "description": "오색 만장기 대나무 장대와 붉은 만(卍)/태극 등롱, 장독대, 천지신당 한글 현판이 걸린 기와 점집",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-looted-mart",
+      "name": "약탈당한 우리마트",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "occult-zombie",
+        "building",
+        "mart",
+        "looted",
+        "zombie",
+        "korean"
+      ],
+      "words": [
+        "약탈당한 우리마트",
+        "oz-bld-looted-mart"
+      ],
+      "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 우리마트 한글 간판이 있는 약탈당한 동네 마트",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-old-redbrick-villa",
+      "name": "부적 봉인된 적벽돌 다세대 빌라",
+      "type": "building",
+      "w": 6,
+      "h": 7,
+      "tags": [
+        "occult-zombie",
+        "building",
+        "villa",
+        "redbrick",
+        "talisman",
+        "korean"
+      ],
+      "words": [
+        "부적 봉인된 적벽돌 다세대 빌라",
+        "oz-bld-old-redbrick-villa"
+      ],
+      "description": "옥상 녹색 우레탄 방수층과 빨래줄, 전기 계량기함, 방범창, 한 세대 창문을 노란 부적으로 겹겹이 봉인한 낡은 한국 다세대 적벽돌 빌라",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-military-checkpoint",
+      "name": "군 방역 격리구역 검문소",
+      "type": "structure",
+      "w": 7,
+      "h": 5,
+      "tags": [
+        "occult-zombie",
+        "structure",
+        "military",
+        "checkpoint",
+        "quarantine",
+        "korean"
+      ],
+      "words": [
+        "군 방역 격리구역 검문소",
+        "oz-bld-military-checkpoint"
+      ],
+      "description": "모래주머니 벙커와 위장막 초소, 적백 차단봉, 격리구역 한글 경고판이 설치된 군 방역 검문소",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-subway-shelter-entrance",
+      "name": "지하철 대피소 계단 입구",
+      "type": "structure",
+      "w": 5,
+      "h": 5,
+      "tags": [
+        "occult-zombie",
+        "structure",
+        "subway",
+        "shelter",
+        "quarantine",
+        "korean"
+      ],
+      "words": [
+        "지하철 대피소 계단 입구",
+        "oz-bld-subway-shelter-entrance"
+      ],
+      "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 대피소 계단 캐노피와 선명한 대피소 한글 표지판",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-decon-medical-tent",
+      "name": "야전 제독 방역 에어텐트",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "occult-zombie",
+        "building",
+        "tent",
+        "medical",
+        "decon",
+        "biohazard"
+      ],
+      "words": [
+        "야전 제독 방역 에어텐트",
+        "oz-bld-decon-medical-tent"
+      ],
+      "description": "공기주입식 노란 방역 에어텐트와 외부 고압 산소통, 생물재해(☣) 및 적십자 표식이 붙은 야전 진료소",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "oz-bld-sealed-ancestral-祠",
+      "name": "금줄과 부적으로 봉인된 산속 폐사당",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "tags": [
+        "occult-zombie",
+        "building",
+        "ancestral",
+        "shrine",
+        "talisman",
+        "sealed"
+      ],
+      "words": [
+        "금줄과 부적으로 봉인된 산속 폐사당",
+        "oz-bld-sealed-ancestral-祠"
+      ],
+      "description": "이끼 낀 기와지붕 아래 사당 목문이 굵은 금줄과 수십 장의 노란 부적으로 겹겹이 봉인된 산속 폐사당",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "oz-tree-sacred-dangsan",
+      "name": "당산나무와 돌탑 제단",
+      "type": "organic",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "occult",
+        "korean",
+        "tree",
+        "dangsan",
+        "shaman",
+        "altar",
+        "outdoor"
+      ],
+      "words": [
+        "당산나무와 돌탑 제단",
+        "oz-tree-sacred-dangsan"
+      ],
+      "description": "줄기에 금줄과 오색 비단 천이 묶인 거대 당산나무와 돌탑 제단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-veh-quarantine-ambulance",
+      "name": "방역 격리 구급차",
+      "type": "vehicle",
+      "w": 5,
+      "h": 2,
+      "tags": [
+        "quarantine",
+        "vehicle",
+        "ambulance",
+        "119",
+        "emergency",
+        "outdoor"
+      ],
+      "words": [
+        "방역 격리 구급차",
+        "oz-veh-quarantine-ambulance"
+      ],
+      "description": "경광등과 방역 마크가 붙은 119 격리 구급차",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-veh-police-barricade-car",
+      "name": "경찰 순찰차 바리케이드",
+      "type": "vehicle",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "quarantine",
+        "vehicle",
+        "police",
+        "barricade",
+        "korean",
+        "outdoor"
+      ],
+      "words": [
+        "경찰 순찰차 바리케이드",
+        "oz-veh-police-barricade-car"
+      ],
+      "description": "문이 열린 채 정차된 한국 백색/청색 경찰 순찰차 바리케이드",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-prop-jangseung-totem-pair",
+      "name": "천하대장군·지하여장군 목장승 쌍",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "occult",
+        "korean",
+        "jangseung",
+        "totem",
+        "shaman",
+        "outdoor"
+      ],
+      "words": [
+        "천하대장군·지하여장군 목장승 쌍",
+        "oz-prop-jangseung-totem-pair"
+      ],
+      "description": "천하대장군·지하여장군 목장승 한 쌍과 성황당 돌무더기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-prop-exorcism-ritual-table",
+      "name": "야외 굿판 제사상",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "occult",
+        "korean",
+        "ritual",
+        "shaman",
+        "table",
+        "exorcism",
+        "outdoor"
+      ],
+      "words": [
+        "야외 굿판 제사상",
+        "oz-prop-exorcism-ritual-table"
+      ],
+      "description": "돼지머리·삼색 과일·촛대·향로·무구 방울이 차려진 야외 굿판 제사상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-prop-talisman-sealed-well",
+      "name": "부적 봉인 흉가 우물",
+      "type": "structure",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "occult",
+        "korean",
+        "well",
+        "talisman",
+        "cursed",
+        "sealed",
+        "outdoor"
+      ],
+      "words": [
+        "부적 봉인 흉가 우물",
+        "oz-prop-talisman-sealed-well"
+      ],
+      "description": "붉은 주사 부적과 쇠사슬 나무 뚜껑으로 봉인된 흉가 우물",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-str-jersey-wire-wall-h",
+      "name": "콘크리트 철조망 가로 방호벽",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "quarantine",
+        "barricade",
+        "concrete",
+        "razor-wire",
+        "wall",
+        "outdoor"
+      ],
+      "words": [
+        "콘크리트 철조망 가로 방호벽",
+        "oz-str-jersey-wire-wall-h"
+      ],
+      "description": "콘크리트 저지 방호벽 위 원형 면도날 철조망 가로 바리케이드",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-str-chainlink-fence-h",
+      "name": "감염위험 철망 가로 펜스",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "quarantine",
+        "fence",
+        "chainlink",
+        "warning",
+        "barricade",
+        "outdoor"
+      ],
+      "words": [
+        "감염위험 철망 가로 펜스",
+        "oz-str-chainlink-fence-h"
+      ],
+      "description": "노란 감염위험 경고판과 통제선이 걸린 철망 가로 펜스",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-str-chainlink-fence-v",
+      "name": "철망 세로 펜스",
+      "type": "structure",
+      "w": 1,
+      "h": 4,
+      "tags": [
+        "quarantine",
+        "fence",
+        "chainlink",
+        "vertical",
+        "barricade",
+        "outdoor"
+      ],
+      "words": [
+        "철망 세로 펜스",
+        "oz-str-chainlink-fence-v"
+      ],
+      "description": "경고 표찰이 달린 철망 세로 펜스",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-prop-shaman-bamboo-flags",
+      "name": "점집 신장대 깃발과 청사초롱",
+      "type": "prop",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "occult",
+        "korean",
+        "shaman",
+        "bamboo",
+        "flag",
+        "lantern",
+        "outdoor"
+      ],
+      "words": [
+        "점집 신장대 깃발과 청사초롱",
+        "oz-prop-shaman-bamboo-flags"
+      ],
+      "description": "대나무 장대에 매단 붉고 흰 점집 신장대 깃발과 청사초롱",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-prop-looted-carts-trash",
+      "name": "쓰러진 마트 카트와 쓰레기 더미",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "quarantine",
+        "zombie",
+        "urban",
+        "cart",
+        "trash",
+        "looted",
+        "outdoor"
+      ],
+      "words": [
+        "쓰러진 마트 카트와 쓰레기 더미",
+        "oz-prop-looted-carts-trash"
+      ],
+      "description": "쓰러진 마트 쇼핑카트·종량제 쓰레기봉투·상자 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-prop-emergency-water-station",
+      "name": "비상 급수통과 구호식량 배급대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "quarantine",
+        "relief",
+        "water",
+        "ration",
+        "emergency",
+        "outdoor"
+      ],
+      "words": [
+        "비상 급수통과 구호식량 배급대",
+        "oz-prop-emergency-water-station"
+      ],
+      "description": "파란 플라스틱 대형 급수통과 비상식량 배급 테이블",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-wall-hospital",
+      "name": "폐병원 실내 벽체",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "hospital",
+        "wall",
+        "talisman",
+        "exit-sign"
+      ],
+      "words": [
+        "폐병원 실내 벽체",
+        "oz-in-wall-hospital"
+      ],
+      "description": "벗겨진 민트/백색 페인트와 부적·비상구 유도등이 붙은 폐병원 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-wall-shrine",
+      "name": "신당 실내 벽체",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "shrine",
+        "shaman",
+        "wall",
+        "taenghwa",
+        "obangsaek"
+      ],
+      "words": [
+        "신당 실내 벽체",
+        "oz-in-wall-shrine"
+      ],
+      "description": "오방색 비단 휘장과 십장생/신장 탱화가 걸린 신당 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-shaman-main-altar",
+      "name": "신당 본제단",
+      "type": "tall_furniture",
+      "w": 5,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "shrine",
+        "shaman",
+        "altar",
+        "screen",
+        "incense"
+      ],
+      "words": [
+        "신당 본제단",
+        "oz-in-shaman-main-altar"
+      ],
+      "description": "화려한 무속 신장도 병풍 앞 촛대·놋그릇 공양물·청동 향로가 차려진 신당 본제단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-talisman-desk",
+      "name": "부적 작화상",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "shrine",
+        "shaman",
+        "desk",
+        "talisman",
+        "ritual"
+      ],
+      "words": [
+        "부적 작화상",
+        "oz-in-talisman-desk"
+      ],
+      "description": "황색 부적 종이·붉은 경면주사 벼루·신칼·무당 방울이 놓인 부적 작화상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-cursed-jar-cabinet",
+      "name": "퇴마 봉인 수납장",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "shrine",
+        "exorcism",
+        "cabinet",
+        "onggi",
+        "effigy"
+      ],
+      "words": [
+        "퇴마 봉인 수납장",
+        "oz-in-cursed-jar-cabinet"
+      ],
+      "description": "금줄 감긴 봉인 옹기 단지와 짚인형·고서적이 든 퇴마 수납장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-operating-table-light",
+      "name": "폐병원 수술대와 무영등",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "hospital",
+        "surgery",
+        "operating-table",
+        "surgical-light"
+      ],
+      "words": [
+        "폐병원 수술대와 무영등",
+        "oz-in-operating-table-light"
+      ],
+      "description": "기울어진 무영등 아래 녹슨 수술 도구 트레이와 폐병원 수술대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-broken-med-cabinet",
+      "name": "깨진 약품 철제 캐비닛",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "hospital",
+        "cabinet",
+        "medicine",
+        "vaccine",
+        "broken-glass"
+      ],
+      "words": [
+        "깨진 약품 철제 캐비닛",
+        "oz-in-broken-med-cabinet"
+      ],
+      "description": "유리창이 반쯤 깨진 백신·항생제 약품 철제 캐비닛",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-gurney-iv-stand",
+      "name": "방치된 이송 침대와 링거·휠체어",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "hospital",
+        "gurney",
+        "stretcher",
+        "iv-stand",
+        "wheelchair"
+      ],
+      "words": [
+        "방치된 이송 침대와 링거·휠체어",
+        "oz-in-gurney-iv-stand"
+      ],
+      "description": "복도에 방치된 병원 이송 침대(스트레처)와 링거 거치대·휠체어",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-morgue-coolers",
+      "name": "영안실 안치 냉장고",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "hospital",
+        "morgue",
+        "cooler",
+        "stainless"
+      ],
+      "words": [
+        "영안실 안치 냉장고",
+        "oz-in-morgue-coolers"
+      ],
+      "description": "한 칸이 살짝 열린 스테인리스 영안실 안치 냉장고 벽장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-shelter-pop-tent",
+      "name": "지하철 재난 구호 텐트",
+      "type": "structure",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "subway",
+        "shelter",
+        "tent",
+        "relief",
+        "lantern"
+      ],
+      "words": [
+        "지하철 재난 구호 텐트",
+        "oz-in-shelter-pop-tent"
+      ],
+      "description": "지하철 대피소 바닥의 파란 재난 구호 텐트와 침낭·랜턴",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-survivor-radio-map",
+      "name": "생존자 상황실 무전 테이블",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "subway",
+        "shelter",
+        "table",
+        "map",
+        "radio",
+        "battery"
+      ],
+      "words": [
+        "생존자 상황실 무전 테이블",
+        "oz-in-survivor-radio-map"
+      ],
+      "description": "서울/도심 격리 구역 지도와 무전기·배터리가 놓인 생존자 상황실 테이블",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-in-supply-water-stack",
+      "name": "생수·컵라면 비축 더미",
+      "type": "container",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "occult-zombie",
+        "indoor",
+        "subway",
+        "shelter",
+        "supplies",
+        "water",
+        "ramen",
+        "stove"
+      ],
+      "words": [
+        "생수·컵라면 비축 더미",
+        "oz-in-supply-water-stack"
+      ],
+      "description": "생수 묶음·컵라면 박스·휴대용 가스버너 비축 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

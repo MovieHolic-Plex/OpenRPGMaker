@@ -1,15 +1,18 @@
 // 에이전트 모드 설치기 — 사용자가 터미널 없이 앱 안에서 코딩 에이전트를 설치·로그인·제거한다.
 //
 // 설치 위치: 앱 전용 폴더(윈도 %LOCALAPPDATA%\OPRN Studio\agents\<에이전트>). 시스템 node 가 필요 없다 —
-// 앱 실행 파일(Electron)을 ELECTRON_RUN_AS_NODE 로 node 처럼 돌리고, 앱에 같이 실은 npm(dist-electron/agent-npm)으로
-// 공식 npm 패키지를 받는다. 설치 스크립트(postinstall)는 돌리지 않는다: 필요한 실행 파일은 플랫폼 패키지에서 직접 찾는다.
+// 앱 실행 파일(Electron)을 ELECTRON_RUN_AS_NODE 로 node 처럼 돌리고, 앱에 같이 실은 npm 아카이브(dist-electron/agent-npm.tgz,
+// 첫 설치 시 agentsDir/.npm-runtime-<hash> 에 1회 압축 해제)로 공식 npm 패키지를 받는다.
+// 설치 스크립트(postinstall)는 돌리지 않는다: 필요한 실행 파일은 플랫폼 패키지에서 직접 찾는다.
 //
 // 로그인: 각 에이전트의 「공식」 로그인 명령(claude auth login · codex login)을 그대로 띄운다. 브라우저는 그 명령이 연다.
 // 이 모듈은 토큰·자격 증명을 읽거나 저장하지 않는다 — 명령이 출력한 로그인 주소만 패널에 옮기고, 명령이 「코드를 붙여 넣으라」고
 // 할 때만 사용자가 입력한 코드를 그 명령의 표준 입력에 그대로 흘려 보낸다. 로그인 상태는 공식 상태 명령으로만 묻는다.
 import { spawn, type ChildProcess } from "node:child_process";
-import { existsSync, readdirSync, rmSync, mkdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve, sep } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 export type InstallableAgent = "claude" | "codex" | "opencode";
 
@@ -27,6 +30,8 @@ export const AGENT_PACKAGES: Readonly<Record<InstallableAgent, { readonly packag
 export type InstallerPaths = {
   readonly agentsDir: string;
   readonly npmCli: string | null;
+  /** 단일 .tgz 번들(dist-electron/agent-npm.tgz). 첫 에이전트 설치 시 agentsDir/.npm-runtime-<hash> 에 1회만 푼다. */
+  readonly npmArchive?: string | null;
   /** 데스크톱은 Electron 바이너리 + ELECTRON_RUN_AS_NODE=1. */
   readonly nodeCommand: string;
   readonly nodeEnv: Readonly<Record<string, string>>;
@@ -121,6 +126,181 @@ export function extractLoginUrl(text: string): string | null {
   return match ? match[1]! : null;
 }
 
+function readTarString(buf: Buffer, start: number, end: number): string {
+  let stop = start;
+  while (stop < end && buf[stop] !== 0) stop += 1;
+  return buf.subarray(start, stop).toString("utf8");
+}
+
+function readTarSize(buf: Buffer, start: number, length: number): number {
+  const first = buf[start] ?? 0;
+  if ((first & 0x80) !== 0) {
+    let value = 0;
+    for (let i = 1; i < length; i += 1) value = value * 256 + (buf[start + i] ?? 0);
+    return value;
+  }
+  const raw = readTarString(buf, start, start + length).trim();
+  if (!raw) return 0;
+  const parsed = Number.parseInt(raw, 8);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+}
+
+function parsePaxHeaders(data: Buffer): Record<string, string> {
+  const out: Record<string, string> = {};
+  let pos = 0;
+  while (pos < data.length) {
+    const space = data.indexOf(0x20, pos);
+    if (space <= pos) break;
+    const recLen = Number.parseInt(data.subarray(pos, space).toString("ascii"), 10);
+    if (!Number.isFinite(recLen) || recLen <= 0 || pos + recLen > data.length) break;
+    const record = data.subarray(space + 1, pos + recLen).toString("utf8").replace(/\n$/u, "");
+    const eq = record.indexOf("=");
+    if (eq > 0) out[record.slice(0, eq)] = record.slice(eq + 1);
+    pos += recLen;
+  }
+  return out;
+}
+
+/**
+ * 순수 Node(node:zlib)로 .tgz(USTAR·PAX·GNU LongName)를 지정 폴더에 안전하게 푼다.
+ * 경로 탈출(`..`·절대 경로)은 즉시 거부한다.
+ */
+export function extractTgzArchive(archivePath: string, destDir: string, stripComponents = 1): void {
+  const tar = gunzipSync(readFileSync(archivePath));
+  const destRoot = resolve(destDir);
+  mkdirSync(destRoot, { recursive: true });
+  const createdDirs = new Set<string>([destRoot]);
+  const ensureDir = (dir: string): void => {
+    if (createdDirs.has(dir)) return;
+    mkdirSync(dir, { recursive: true });
+    createdDirs.add(dir);
+  };
+
+  let offset = 0;
+  let nextPax: Record<string, string> | null = null;
+  let nextLongName: string | null = null;
+
+  while (offset + 512 <= tar.length) {
+    const header = tar.subarray(offset, offset + 512);
+    let allZero = true;
+    for (let i = 0; i < 512; i += 1) {
+      if (header[i] !== 0) { allZero = false; break; }
+    }
+    if (allZero) break;
+
+    const typeFlag = header[156] ?? 0;
+    const baseName = readTarString(header, 0, 100);
+    const prefix = readTarString(header, 345, 500);
+    let size = readTarSize(header, 124, 12);
+    if (nextPax?.size) {
+      const paxSize = Number.parseInt(nextPax.size, 10);
+      if (Number.isFinite(paxSize) && paxSize >= 0) size = paxSize;
+    }
+
+    offset += 512;
+    const data = tar.subarray(offset, offset + size);
+    offset += Math.ceil(size / 512) * 512;
+
+    if (typeFlag === 0x78) { // 'x' PAX extended header
+      nextPax = parsePaxHeaders(data);
+      continue;
+    }
+    if (typeFlag === 0x67) { // 'g' PAX global header
+      continue;
+    }
+    if (typeFlag === 0x4c) { // 'L' GNU LongName
+      nextLongName = readTarString(data, 0, data.length);
+      continue;
+    }
+
+    const rawPath = nextPax?.path ?? nextLongName ?? (prefix ? `${prefix}/${baseName}` : baseName);
+    nextPax = null;
+    nextLongName = null;
+
+    const isFile = typeFlag === 0 || typeFlag === 0x30; // '\0' or '0'
+    const isDir = typeFlag === 0x35; // '5'
+    if (!isFile && !isDir) continue;
+
+    const normalized = rawPath.replace(/\\/gu, "/").replace(/^\/+/u, "");
+    const parts = normalized.split("/").filter((part) => part.length > 0 && part !== ".");
+    if (parts.some((part) => part === "..")) {
+      throw new Error(`Unsafe archive entry path: ${rawPath}`);
+    }
+    const stripped = parts.slice(stripComponents);
+    if (stripped.length === 0) continue;
+
+    const outPath = resolve(destRoot, ...stripped);
+    if (outPath !== destRoot && !outPath.startsWith(`${destRoot}${sep}`)) {
+      throw new Error(`Archive entry escapes destination: ${rawPath}`);
+    }
+
+    if (isDir) {
+      ensureDir(outPath);
+    } else {
+      ensureDir(dirname(outPath));
+      writeFileSync(outPath, data);
+    }
+  }
+}
+
+const NPM_RUNTIME_PREFIX = ".npm-runtime-";
+
+/**
+ * 번들된 npm 실행 경로를 반환한다.
+ * 이미 풀려 있는 `npmCli` 가 있으면 그대로 쓰고, 단일 `.tgz`(`npmArchive`)가 주어지면
+ * `agentsDir/.npm-runtime-<sha256-12>` 에 1회만 원자적으로 압축 해제해 재사용한다.
+ */
+export function ensureNpmCli(paths: Pick<InstallerPaths, "agentsDir" | "npmCli" | "npmArchive">): string | null {
+  if (paths.npmCli && existsSync(paths.npmCli)) return paths.npmCli;
+  if (!paths.npmArchive || !existsSync(paths.npmArchive)) return null;
+
+  const digest = createHash("sha256").update(readFileSync(paths.npmArchive)).digest("hex").slice(0, 12);
+  const runtimeDir = join(paths.agentsDir, `${NPM_RUNTIME_PREFIX}${digest}`);
+  const cli = join(runtimeDir, "bin", "npm-cli.js");
+  if (existsSync(cli)) return cli;
+
+  mkdirSync(paths.agentsDir, { recursive: true });
+  const staging = join(paths.agentsDir, `${NPM_RUNTIME_PREFIX}${digest}.tmp-${process.pid}-${Date.now()}`);
+  rmSync(staging, { recursive: true, force: true });
+  try {
+    extractTgzArchive(paths.npmArchive, staging, 1);
+    if (!existsSync(join(staging, "bin", "npm-cli.js"))) {
+      throw new Error("npm 아카이브에 bin/npm-cli.js 가 없습니다");
+    }
+    // 백신이 bin/npm-cli.js 만 지우고 나머지 파일을 남긴 불완전 런타임 폴더가 있으면 교체 전에 비운다.
+    if (existsSync(runtimeDir) && !existsSync(cli)) {
+      rmSync(runtimeDir, { recursive: true, force: true });
+    }
+    try {
+      renameSync(staging, runtimeDir);
+    } catch (error) {
+      if (existsSync(cli)) {
+        rmSync(staging, { recursive: true, force: true });
+      } else {
+        rmSync(runtimeDir, { recursive: true, force: true });
+        renameSync(staging, runtimeDir);
+      }
+    }
+  } catch (error) {
+    rmSync(staging, { recursive: true, force: true });
+    throw error;
+  }
+
+  // 이전 앱 버전이 남긴 구버전 .npm-runtime-* 폴더를 조용히 정리한다.
+  try {
+    const keepName = `${NPM_RUNTIME_PREFIX}${digest}`;
+    for (const entry of readdirSync(paths.agentsDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && entry.name.startsWith(NPM_RUNTIME_PREFIX) && entry.name !== keepName) {
+        rmSync(join(paths.agentsDir, entry.name), { recursive: true, force: true });
+      }
+    }
+  } catch {
+    // 정리 실패는 설치 동작에 영향 없음
+  }
+
+  return existsSync(cli) ? cli : null;
+}
+
 export function createAgentInstaller(paths: InstallerPaths, emit: (event: SetupEvent) => void) {
   const env = paths.env ?? process.env;
   const running = new Map<InstallableAgent, ChildProcess>();
@@ -170,7 +350,17 @@ export function createAgentInstaller(paths: InstallerPaths, emit: (event: SetupE
     async install(agent: InstallableAgent): Promise<boolean> {
       if (running.has(agent)) return false;
       const spec = AGENT_PACKAGES[agent];
-      if (!paths.npmCli || !existsSync(paths.npmCli)) {
+      let npmCli: string | null = null;
+      try {
+        if ((!paths.npmCli || !existsSync(paths.npmCli)) && paths.npmArchive && existsSync(paths.npmArchive)) {
+          emit({ agent, phase: "installing", message: "설치 도구(npm) 준비 중…", progress: 0.01 });
+        }
+        npmCli = ensureNpmCli(paths);
+      } catch (error) {
+        emit({ agent, phase: "install-failed", message: explainInstallError(error instanceof Error ? error.message : String(error), paths.platform) });
+        return false;
+      }
+      if (!npmCli || !existsSync(npmCli)) {
         emit({ agent, phase: "install-failed", message: "앱에 들어 있어야 할 설치 도구(npm)를 찾지 못했습니다. OPRN Studio 를 다시 내려받아 주세요." });
         return false;
       }
@@ -183,7 +373,7 @@ export function createAgentInstaller(paths: InstallerPaths, emit: (event: SetupE
       }
       const cache = join(paths.agentsDir, ".npm-cache");
       emit({ agent, phase: "installing", message: `내려받는 중… (약 ${spec.approxMb}MB)`, progress: 0.02 });
-      const args = [paths.npmCli, "install", "--prefix", dir, "--no-audit", "--no-fund", "--ignore-scripts", "--no-update-notifier", "--cache", cache, "--loglevel=http", ...spec.packages];
+      const args = [npmCli, "install", "--prefix", dir, "--no-audit", "--no-fund", "--ignore-scripts", "--no-update-notifier", "--cache", cache, "--loglevel=http", ...spec.packages];
       let output = "";
       let fetched = 0;
       const ok = await new Promise<boolean>((resolve) => {

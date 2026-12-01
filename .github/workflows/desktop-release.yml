@@ -187,8 +187,108 @@ jobs:
           set -euo pipefail
           find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 
+      # mdc2 공유 로컬 bare 미러로 고속 체크아웃(77~88초 → ~8~12초).
+      # 작업 폴더는 위 단계에서 비운 상태이며 alternates + 동일 sparse-checkout 규칙을 적용해
+      # 이전 잡의 sparse 오염이 섞일 수 없다. 실패하면 아래 actions/checkout 으로 자동 폴백하고,
+      # 직후 verify-desktop-dist.mjs --stage checkout 이 public/ 추적 파일 100% 실존을 검증한다.
+      - name: mdc2 로컬 git 미러 고속 체크아웃
+        id: mirror_checkout
+        if: runner.environment == 'self-hosted' && (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true')
+        env:
+          SOURCE_REF: ${{ steps.target.outputs.source_ref }}
+        run: |
+          set -uo pipefail
+          t0=$SECONDS
+          fallback() {
+            echo "로컬 미러 체크아웃 생략 ($1) — actions/checkout 으로 폴백"
+            find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + 2>/dev/null || true
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+          cache="$(dirname "$RUNNER_TEMP")/_tool/oprn-desktop"
+          shared="${HOME:-}/.cache/oprn-desktop"
+          if [[ -n "${HOME:-}" ]] && mkdir -p "$shared" 2>/dev/null \
+            && (( $(df -Pk "$shared" | awk 'NR == 2 {print $4}') > 20 * 1024 * 1024 )); then
+            cache="$shared"
+          fi
+          mkdir -p "$cache" || fallback "캐시 폴더 생성 실패"
+          mirror="$cache/repo-mirror.git"
+          lock="$cache/repo-mirror.lock"
+          repo_url="https://github.com/$GITHUB_REPOSITORY.git"
+          target_sha=""
+
+          (
+            exec 200>"$lock"
+            flock -w 300 200 || exit 2
+            if ! git -C "$mirror" rev-parse --is-bare-repository >/dev/null 2>&1; then
+              staging="$cache/.repo-mirror.staging.$$"
+              rm -rf "$staging" "$mirror"
+              git clone --bare --single-branch --branch main "$repo_url" "$staging" || { rm -rf "$staging"; exit 3; }
+              mv -T "$staging" "$mirror" || { rm -rf "$staging"; exit 4; }
+            fi
+            git -C "$mirror" fetch --no-tags origin "+refs/heads/main:refs/heads/main" || exit 5
+            if [[ "$SOURCE_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              git -C "$mirror" fetch --no-tags origin "+refs/tags/$SOURCE_REF:refs/tags/$SOURCE_REF" || exit 6
+              git -C "$mirror" rev-parse "refs/tags/$SOURCE_REF^{commit}" > "$RUNNER_TEMP/mirror-sha" || exit 7
+            else
+              git -C "$mirror" fetch --no-tags origin "$SOURCE_REF" || exit 8
+              git -C "$mirror" rev-parse "FETCH_HEAD^{commit}" > "$RUNNER_TEMP/mirror-sha" || exit 9
+            fi
+          ) || fallback "미러 갱신 실패($?)"
+
+          target_sha="$(cat "$RUNNER_TEMP/mirror-sha" 2>/dev/null || true)"
+          [[ "$target_sha" =~ ^[0-9a-f]{40}$ ]] || fallback "대상 SHA 확인 실패"
+
+          # upstream GitHub ref 와 독립 대조해 캐시 오염으로 다른 커밋을 체크아웃하는 일을 차단한다.
+          expected_sha=""
+          if [[ "$SOURCE_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            expected_sha="$(git ls-remote "$repo_url" "refs/tags/$SOURCE_REF^{}" "refs/tags/$SOURCE_REF" 2>/dev/null | awk 'NR==1{first=$1} /\^\{\}$/{peeled=$1} END{print (peeled ? peeled : first)}')"
+          elif [[ "$SOURCE_REF" =~ ^[0-9a-fA-F]{40}$ ]]; then
+            expected_sha="${SOURCE_REF,,}"
+          else
+            expected_sha="$(git ls-remote "$repo_url" "refs/heads/$SOURCE_REF" 2>/dev/null | awk 'NR==1{print $1}')"
+          fi
+          if [[ -z "$expected_sha" || "$target_sha" != "$expected_sha" ]]; then
+            fallback "upstream SHA 불일치 (mirror=${target_sha:0:9}, upstream=${expected_sha:0:9})"
+          fi
+
+          # || 왼쪽 서브셸에서는 bash 가 set -e 를 무시하므로 모든 단계를 명시적 && 로 연결한다.
+          (
+            git init -q \
+              && git remote add origin "$repo_url" \
+              && printf '%s\n' "$mirror/objects" > .git/objects/info/alternates \
+              && git config --local core.sparseCheckout true \
+              && git config --local core.sparseCheckoutCone false \
+              && cat > .git/info/sparse-checkout << 'EOF' \
+              && git fetch -q --no-tags "$mirror" "$target_sha" \
+              && git checkout -q --force FETCH_HEAD \
+              && [[ "$(git rev-parse HEAD)" == "$expected_sha" ]]
+          /*
+          !/tiledata/*
+          /tiledata/gen-kits.lock.json
+          /tiledata/worldmap-kit.lock.json
+          !/harness-data/*
+          /harness-data/game-concepts/
+          !/assets/source/
+          !/assets/emerald-monster-v2/
+          !/openwiki/
+          !/test/
+          !/report-assets/
+          !/verify-shots/
+          !/examples/
+          !/showcase/
+          !/docs/
+          !/qa-runs/
+          !/harness/
+          !/evals/
+          EOF
+          ) || fallback "워크스페이스 체크아웃 실패"
+
+          echo "[timing] mirror checkout ($SOURCE_REF @ ${target_sha:0:9}): $((SECONDS - t0))s"
+          echo "hit=true" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        if: steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true'
+        if: (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true') && steps.mirror_checkout.outputs.hit != 'true'
         with:
           # source_ref 는 빌드할 트리, tag 는 올릴 릴리스다.
           ref: ${{ steps.target.outputs.source_ref }}
@@ -342,8 +442,11 @@ jobs:
 
           (
             t0=$SECONDS
-            OPRN_ASSUME_ALL_BGM_INSTALLED=1 npx --no-install vite build --configLoader runner
-            echo "[timing] vite build: $((SECONDS - t0))s"
+            # Vite 가 단일 스레드 JS 로 public/(19,000+파일·931MB)을 복사하는 대신 번들만 굽고,
+            # 네이티브 cp --reflink=auto 로 복사해 vite build 벽시계를 단축한다.
+            OPRN_SKIP_PUBLIC_COPY=1 OPRN_ASSUME_ALL_BGM_INSTALLED=1 npx --no-install vite build --configLoader runner
+            cp -a --reflink=auto public/. dist/
+            echo "[timing] vite build + public copy: $((SECONDS - t0))s"
           ) > "$RUNNER_TEMP/build-vite.log" 2>&1 &
           vite_pid=$!
 
@@ -400,14 +503,17 @@ jobs:
         if: steps.preflight.outputs.needed == 'true'
         env:
           # 고속 릴리스용: 레벨 1(고속 LZMA2) + 40코어 mdc2-heavy 단계별 최대 활용.
-          # 1단계(t=0~90s): win-nsis(24) + AppImage mksquashfs(16) = 40코어 정확 배분.
-          # 2단계(nsis 완료 후): win-portable 은 doPack 없이 7za 만 실행되므로 유휴 코어를 모아 32스레드로 단축.
+          # 1단계: win-nsis(24) + AppImage mksquashfs(16, gzip -1) = 40코어 정확 배분.
+          # AppImage(gzip -1)가 먼저 끝나면 win 패키징 완료를 기다리지 않고 Linux 자산 3개(1.47GB)를 즉시 백그라운드 업로드해 업로드 단계를 오버랩한다.
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.target.outputs.tag }}
+          DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
           ELECTRON_BUILDER_COMPRESSION_LEVEL: 1
           SEVENZIP_MEMUSE: 4g
           SEVENZIP_THREADS: 24
           SEVENZIP_NSIS_THREADS: 24
           SEVENZIP_PORTABLE_THREADS: 32
-          MKSQUASHFS_GZIP_LEVEL: 3
+          MKSQUASHFS_GZIP_LEVEL: 1
           MKSQUASHFS_THREADS: 16
         run: |
           set -euo pipefail
@@ -432,16 +538,25 @@ jobs:
             # --win nsis portable 통합 실행에서 portable 이 동일 win-unpacked 를 다시 압축(-2.nsis.7z)할 때,
             # 직전 nsis 가 만든 동일 아키텍처 .nsis.7z(LZMA2+BCJ, portable.nsi 도 동일 Nsis7z 디코더 사용, 크기 차이 0.2%)를
             # reflink 복사해 약 68초짜리 중복 7za 압축을 생략한다.
+            # 또한 portable(무권한 자기 해제 exe)은 elevate.exe 가 불필요하므로, reflink 된 -2.nsis.7z 에
+            # CopyElevateHelper 가 resources/elevate.exe 만 추가하며 719MB 전체를 재작성하는 호출도 생략한다.
             if [ "$cmd" = "a" ] && [ "${SEVENZIP_REUSE_NSIS_ARCHIVE:-}" = "1" ]; then
               out_archive=""
               has_dot_src=0
+              has_elevate_only=0
+              non_opt_count=0
               for a in "$@"; do
                 case "$a" in
                   -*) ;;
-                  *-2.nsis.7z) [ -z "$out_archive" ] && out_archive="$a" ;;
-                  .) has_dot_src=1 ;;
+                  *-2.nsis.7z) [ -z "$out_archive" ] && out_archive="$a"; non_opt_count=$((non_opt_count + 1)) ;;
+                  .) has_dot_src=1; non_opt_count=$((non_opt_count + 1)) ;;
+                  resources/elevate.exe) has_elevate_only=1; non_opt_count=$((non_opt_count + 1)) ;;
+                  *) non_opt_count=$((non_opt_count + 1)) ;;
                 esac
               done
+              if [ -n "$out_archive" ] && [ "$has_elevate_only" = 1 ] && [ "$non_opt_count" = 2 ] && [ -s "$out_archive" ]; then
+                exit 0
+              fi
               if [ -n "$out_archive" ] && [ "$has_dot_src" = 1 ] && [ ! -e "$out_archive" ]; then
                 base_archive="${out_archive%-2.nsis.7z}.nsis.7z"
                 if [ -s "$base_archive" ]; then
@@ -570,6 +685,7 @@ jobs:
           # Windows 는 --win nsis portable 한 프로세스로 묶어 doPack(Electron zip·app.asar·rcedit·app-update.yml)을 1회만 수행하고,
           # 1단계 nsis(24스레드)+AppImage(16스레드)=40코어, 2단계 portable(32스레드)로 유휴 코어 없이 압축한다.
           rm -rf dist-packages dist-packages-linux dist-packages-win dist-packages-win-nsis dist-packages-win-portable
+          rm -f "$RUNNER_TEMP/preuploaded-assets.txt" "$RUNNER_TEMP/preupload-linux.log"
           mkdir -p "$RUNNER_TEMP/eb-linux" "$RUNNER_TEMP/eb-win"
 
           (
@@ -597,18 +713,63 @@ jobs:
 
           status=0
           wait "$pid_linux" || { echo "::error::Linux AppImage 패키징 실패"; status=1; }
+
+          # Linux AppImage 가 먼저 끝나면 Windows 패키징과 병렬로 Linux 자산 3개(1.47GB)를 즉시 사전 업로드한다.
+          # 실패해도 비치명 — 기록되지 않은 자산은 다음 '릴리스 자산 업로드' 스텝이 기존 3회 재시도로 마저 올린다.
+          pid_linux_upload=""
+          if (( status == 0 )) && [[ "$DRY_RUN" != "true" ]] && [[ -n "${TAG:-}" ]]; then
+            (
+              t_up=$SECONDS
+              shopt -s nullglob
+              appimages=( dist-packages-linux/*.AppImage )
+              if (( ${#appimages[@]} == 1 )); then
+                app="${appimages[0]}"
+                size=$(stat -c %s -- "$app")
+                if (( size > 0 && size < 2 * 1024 * 1024 * 1024 )); then
+                  ln -f -- "$app" dist-packages-linux/OPRN.Studio-linux.AppImage
+                  pre_assets=("$app" "dist-packages-linux/OPRN.Studio-linux.AppImage")
+                  if [[ -s dist-packages-linux/latest-linux.yml ]]; then
+                    pre_assets+=("dist-packages-linux/latest-linux.yml")
+                  fi
+                  up_pids=()
+                  for f in "${pre_assets[@]}"; do
+                    (
+                      if gh release upload "$TAG" "$f" --clobber; then
+                        echo "  pre-uploaded: $(basename "$f")"
+                        printf '%s\n' "$(basename "$f")" >> "$RUNNER_TEMP/preuploaded-assets.txt"
+                      fi
+                    ) &
+                    up_pids+=("$!")
+                  done
+                  for p in "${up_pids[@]}"; do wait "$p" || true; done
+                  echo "[timing] linux pre-upload: $((SECONDS - t_up))s"
+                fi
+              fi
+            ) > "$RUNNER_TEMP/preupload-linux.log" 2>&1 &
+            pid_linux_upload=$!
+          fi
+
           wait "$pid_win" || { echo "::error::Windows NSIS+Portable 패키징 실패"; status=1; }
+          if [[ -n "$pid_linux_upload" ]]; then
+            wait "$pid_linux_upload" || true
+          fi
 
           for target in linux win; do
             echo "::group::electron-builder ($target)"
             cat "$RUNNER_TEMP/eb-$target.log"
             echo "::endgroup::"
           done
+          if [[ -s "$RUNNER_TEMP/preupload-linux.log" ]]; then
+            echo "::group::linux 사전 업로드"
+            cat "$RUNNER_TEMP/preupload-linux.log"
+            echo "::endgroup::"
+          fi
           if (( status != 0 )); then exit "$status"; fi
 
           mkdir -p dist-packages
           shopt -s nullglob
           for f in dist-packages-linux/*.AppImage dist-packages-linux/latest-linux.yml; do
+            [[ "$(basename "$f")" == "OPRN.Studio-linux.AppImage" ]] && continue
             mv -- "$f" dist-packages/
           done
           for f in dist-packages-win/*.exe dist-packages-win/OPRN.Studio-Setup-*.exe.blockmap dist-packages-win/latest.yml; do
@@ -699,7 +860,14 @@ jobs:
           max_parallel=9
           pids=()
           upload_status=0
+          skipped_pre=0
           for asset in "${assets[@]}"; do
+            base_name="$(basename "$asset")"
+            if [[ -s "$RUNNER_TEMP/preuploaded-assets.txt" ]] && grep -Fxq -- "$base_name" "$RUNNER_TEMP/preuploaded-assets.txt"; then
+              echo "  already pre-uploaded: $base_name"
+              skipped_pre=$((skipped_pre + 1))
+              continue
+            fi
             upload_one "$asset" &
             pids+=("$!")
             if (( ${#pids[@]} >= max_parallel )); then
@@ -711,7 +879,7 @@ jobs:
             wait "$pid" || upload_status=1
           done
           if (( upload_status != 0 )); then exit "$upload_status"; fi
-          echo "업로드 완료: $TAG (총 ${#assets[@]}개, 업데이트 파일 ${#feed[@]}개)"
+          echo "업로드 완료: $TAG (총 ${#assets[@]}개 · 사전 업로드 ${skipped_pre}개 · 업데이트 파일 ${#feed[@]}개)"
 
       # ── ③ 검증 → 발행 ──────────────────────────────────────────────────────────
       # 이름·크기를 한 번 더 읽어 확인한다. 발행은 그 뒤에만. 검증에 실패하면 스텝이 실패해

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "mu-w12-in-banquet-roundtable",
+    "name": "무림맹 연회 회전 대원탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim",
+      "indoor",
+      "banquet",
+      "table",
+      "food",
+      "feast"
+    ],
+    "description": "무림맹 연회 회전 대원탁(북경오리·만두·청화백자 술병·둥근 걸상 6개)"
+  },
+  {
+    "id": "mu-w12-in-pill-alchemy-stove",
+    "name": "실내 팔괘 청동 연단로",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim",
+      "indoor",
+      "alchemy",
+      "cauldron",
+      "pill",
+      "bronze"
+    ],
+    "description": "실내 팔괘 청동 연단로(구름 문양 삼족 청동로·붉은 영약 화염·부채)"
+  },
+  {
+    "id": "mu-w12-in-escort-strongbox",
+    "name": "용문표국 철갑 봉인 금고궤",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim",
+      "indoor",
+      "escort",
+      "strongbox",
+      "chest",
+      "silver"
+    ],
+    "description": "용문표국 철갑 봉인 금고궤와 은자 마蹄銀 상자"
+  },
+  {
+    "id": "mu-w12-in-hidden-weapon-cabinet",
+    "name": "당문 암기·독약 진열 벽장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim",
+      "indoor",
+      "tang",
+      "weapon",
+      "poison",
+      "cabinet"
+    ],
+    "description": "당문 암기·독약 진열 벽장(표창·비도·비취 독병·기관 상자)"
+  },
+  {
+    "id": "mu-w12-in-calligraphy-wall",
+    "name": "무관 '무(武)' 대자 족자와 쌍검 현판",
+    "type": "wall_mounted",
+    "w": 4,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "murim",
+      "indoor",
+      "wall",
+      "calligraphy",
+      "sword",
+      "dojo"
+    ],
+    "description": "무관 정면 '무(武)' 대자 족자와 쌍검 벽걸이 현판"
+  },
+  {
+    "id": "mu-w12-in-bamboo-bath-tub",
+    "name": "약탕 목욕 삼나무 통",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim",
+      "indoor",
+      "bath",
+      "tub",
+      "herbal",
+      "cedar"
+    ],
+    "description": "약탕 목욕 삼나무 통(김이 오르는 약초탕·수건 걸이·나무 바가지)"
+  },
+  {
+    "id": "mu-w12-in-wine-cellar-rack",
+    "name": "주루 백년가주 대형 술독 선반",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim",
+      "indoor",
+      "tavern",
+      "wine",
+      "cellar",
+      "jar",
+      "rack"
+    ],
+    "description": "주루 지하 붉은 봉인 백년가주 대형 술독 선반"
+  },
+  {
+    "id": "mu-w12-in-demon-throne",
+    "name": "마교 교주 흑요 백골 보좌",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim",
+      "indoor",
+      "demon",
+      "throne",
+      "obsidian",
+      "skull",
+      "brazier"
+    ],
+    "description": "마교 교주 흑요 백골 보좌(검붉은 비단 단상·청동 해골 팔걸이·화염 등대)"
+  },
+  {
+    "id": "mu-w12-in-tea-ceremony-mat",
+    "name": "다관 좌식 다도 평상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim",
+      "indoor",
+      "tea",
+      "mat",
+      "platform",
+      "cushion"
+    ],
+    "description": "다관 좌식 다도 평상(대나무 돗자리·자사호 다기·화과자·방석 2개)"
+  },
+  {
+    "id": "mu-w12-in-prison-bamboo-cage",
+    "name": "사파 지하감옥 철목 수감 우리",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim",
+      "indoor",
+      "prison",
+      "cage",
+      "dungeon",
+      "chains"
+    ],
+    "description": "사파 지하감옥 철목 혼합 수감 우리와 쇠사슬"
+  },
+  {
+    "id": "mu-w12-in-map-strategy-table",
+    "name": "무림맹 중원 지형 사판 작전탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "murim",
+      "indoor",
+      "strategy",
+      "map",
+      "table",
+      "sandtable"
+    ],
+    "description": "정파 무림맹 중원 지형 사판 작전탁(산악 모형·깃발 말·영패)"
+  },
+  {
+    "id": "mu-w12-in-incense-brazier-tall",
+    "name": "대전 학 모양 청동 장신 향로",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "murim",
+      "indoor",
+      "incense",
+      "brazier",
+      "crane",
+      "bronze",
+      "hall"
+    ],
+    "description": "대전 실내 학 모양 청동 장신 향로"
+  }
+]

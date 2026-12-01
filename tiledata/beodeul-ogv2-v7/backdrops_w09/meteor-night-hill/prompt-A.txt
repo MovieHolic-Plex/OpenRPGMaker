@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Depict this original location: "반세기 유성우 밤언덕" (outdoor), seen from the side at eye level.
+
+Place words: "indigo night", "silver-blue shooting stars", "distant grassy ridgeline", "dark grass".
+
+Time and light: NIGHT (deep blue-black sky or dark windows, artificial lights only), dark scene, only a few glowing light sources.
+
+Composition: Wide view showing the whole place from the middle of the floor. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Compose a wide eye-level side view from a level hilltop. Put the far grassy ridge at 44% canvas height beneath a deep indigo sky with a handful of thin silver-blue meteors. Keep stars and all silhouette details above the horizon. The full bottom 45% is uninterrupted matte deep blue-green turf, made of two or three broad near-value bands with a few subdued horizontal clusters along the far edge. Keep the floor clear to both side edges.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

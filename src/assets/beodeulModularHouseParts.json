@@ -1,0 +1,2575 @@
+{
+  "version": 1,
+  "tilesetId": "beodeul_city",
+  "walls": {
+    "halftimber-plaster": [
+      [
+        61945,
+        61946,
+        61947,
+        61948
+      ],
+      [
+        61949,
+        61950,
+        61951,
+        63880
+      ],
+      [
+        63881,
+        63882,
+        63883,
+        63884
+      ]
+    ],
+    "log-cabin": [
+      [
+        63885,
+        63886,
+        63887,
+        63888
+      ],
+      [
+        63889,
+        63890,
+        63891,
+        63892
+      ],
+      [
+        63893,
+        63894,
+        63895,
+        63896
+      ]
+    ],
+    "cream-limestone": [
+      [
+        63897,
+        63898,
+        63899,
+        63900
+      ],
+      [
+        63901,
+        63902,
+        63903,
+        63904
+      ],
+      [
+        63905,
+        63906,
+        63907,
+        63908
+      ]
+    ],
+    "red-shop-brick": [
+      [
+        63909,
+        63910,
+        63911,
+        63912
+      ],
+      [
+        63913,
+        63914,
+        63915,
+        63916
+      ],
+      [
+        63917,
+        63918,
+        63919,
+        63920
+      ]
+    ],
+    "gothic-blackstone": [
+      [
+        63921,
+        63922,
+        63923,
+        63924
+      ],
+      [
+        63925,
+        63926,
+        63927,
+        63928
+      ],
+      [
+        63929,
+        63930,
+        63931,
+        63932
+      ]
+    ],
+    "fortress-rubble": [
+      [
+        63933,
+        63934,
+        63935,
+        63936
+      ],
+      [
+        63937,
+        63938,
+        63939,
+        63940
+      ],
+      [
+        63941,
+        63942,
+        63943,
+        63944
+      ]
+    ],
+    "golden-relief": [
+      [
+        63945,
+        63946,
+        63947,
+        63948
+      ],
+      [
+        63949,
+        63950,
+        63951,
+        63952
+      ],
+      [
+        63953,
+        63954,
+        63955,
+        63956
+      ]
+    ],
+    "sanctuary-marble": [
+      [
+        63957,
+        63958,
+        63959,
+        63960
+      ],
+      [
+        63961,
+        63962,
+        63963,
+        63964
+      ],
+      [
+        63965,
+        63966,
+        63967,
+        63968
+      ]
+    ],
+    "imperial-bicolor": [
+      [
+        63969,
+        63970,
+        63971,
+        63972
+      ],
+      [
+        63973,
+        63974,
+        63975,
+        63976
+      ],
+      [
+        63977,
+        63978,
+        63979,
+        63980
+      ]
+    ],
+    "glass-atelier": [
+      [
+        63981,
+        63982,
+        63983,
+        63984
+      ],
+      [
+        63985,
+        63986,
+        63987,
+        63988
+      ]
+    ]
+  },
+  "bands": {
+    "band-jetty-oak": [
+      [
+        63989,
+        63990,
+        63991
+      ]
+    ],
+    "band-stone-cornice": [
+      [
+        63992,
+        63993,
+        63994
+      ]
+    ],
+    "parapet-crenel-dark": [
+      [
+        63995,
+        63996,
+        63997
+      ]
+    ],
+    "parapet-balustrade-white": [
+      [
+        63998,
+        63999,
+        64000
+      ]
+    ],
+    "arcade-stone": [
+      [
+        64001,
+        64002,
+        64003,
+        64004
+      ],
+      [
+        64005,
+        64006,
+        64007,
+        64008
+      ]
+    ],
+    "arcade-timber": [
+      [
+        64009,
+        64010,
+        64011,
+        64012
+      ],
+      [
+        64013,
+        64014,
+        64015,
+        64016
+      ]
+    ]
+  },
+  "roofs": {
+    "thatch-straw": [
+      [
+        64017,
+        64018,
+        64019,
+        64020,
+        64021,
+        64022
+      ],
+      [
+        64023,
+        64024,
+        64025,
+        64026,
+        64027,
+        64028
+      ],
+      [
+        64029,
+        64030,
+        64031,
+        64032,
+        64033,
+        64034
+      ]
+    ],
+    "terracotta-tile": [
+      [
+        64035,
+        64036,
+        64037,
+        64038,
+        64039,
+        64040
+      ],
+      [
+        64041,
+        64042,
+        64043,
+        64044,
+        64045,
+        64046
+      ],
+      [
+        64047,
+        64048,
+        64049,
+        64050,
+        64051,
+        64052
+      ]
+    ],
+    "slate-bluegrey": [
+      [
+        64053,
+        64054,
+        64055,
+        64056,
+        64057,
+        64058
+      ],
+      [
+        64059,
+        64060,
+        64061,
+        64062,
+        64063,
+        64064
+      ],
+      [
+        64065,
+        64066,
+        64067,
+        64068,
+        64069,
+        64070
+      ]
+    ],
+    "snow-heavy": [
+      [
+        64071,
+        64072,
+        64073,
+        64074,
+        64075,
+        64076
+      ],
+      [
+        64077,
+        64078,
+        64079,
+        64080,
+        64081,
+        64082
+      ],
+      [
+        64083,
+        64084,
+        64085,
+        64086,
+        64087,
+        64088
+      ]
+    ],
+    "cobalt-academy": [
+      [
+        64089,
+        64090,
+        64091,
+        64092,
+        64093,
+        64094
+      ],
+      [
+        64095,
+        64096,
+        64097,
+        64098,
+        64099,
+        64100
+      ],
+      [
+        64101,
+        64102,
+        64103,
+        64104,
+        64105,
+        64106
+      ]
+    ],
+    "verdigris-atelier": [
+      [
+        64107,
+        64108,
+        64109,
+        64110,
+        64111,
+        64112
+      ],
+      [
+        64113,
+        64114,
+        64115,
+        64116,
+        64117,
+        64118
+      ],
+      [
+        64119,
+        64120,
+        64121,
+        64122,
+        64123,
+        64124
+      ]
+    ],
+    "gothic-obsidian": [
+      [
+        64125,
+        64126,
+        64127,
+        64128,
+        64129,
+        64130
+      ],
+      [
+        64131,
+        64132,
+        64133,
+        64134,
+        64135,
+        64136
+      ],
+      [
+        64137,
+        64138,
+        64139,
+        64140,
+        64141,
+        64142
+      ]
+    ],
+    "golden-gilded": [
+      [
+        64143,
+        64144,
+        64145,
+        64146,
+        64147,
+        64148
+      ],
+      [
+        64149,
+        64150,
+        64151,
+        64152,
+        64153,
+        64154
+      ],
+      [
+        64155,
+        64156,
+        64157,
+        64158,
+        64159,
+        64160
+      ]
+    ],
+    "mossy-ruin-slab": [
+      [
+        64161,
+        64162,
+        64163,
+        64164,
+        64165,
+        64166
+      ],
+      [
+        64167,
+        64168,
+        64169,
+        64170,
+        64171,
+        64172
+      ],
+      [
+        64173,
+        64174,
+        64175,
+        64176,
+        64177,
+        64178
+      ]
+    ],
+    "glass-vault": [
+      [
+        64179,
+        64180,
+        64181,
+        64182,
+        64183,
+        64184
+      ],
+      [
+        64185,
+        64186,
+        64187,
+        64188,
+        64189,
+        64190
+      ],
+      [
+        64191,
+        64192,
+        64193,
+        64194,
+        64195,
+        64196
+      ]
+    ]
+  },
+  "caps": {
+    "cap-dome-lapis": [
+      [
+        -1,
+        64197,
+        64198,
+        -1
+      ],
+      [
+        64199,
+        64200,
+        64201,
+        64202
+      ],
+      [
+        64203,
+        64204,
+        64205,
+        64206
+      ]
+    ],
+    "cap-dome-marble": [
+      [
+        -1,
+        64207,
+        64208,
+        -1
+      ],
+      [
+        64209,
+        64210,
+        64211,
+        64212
+      ],
+      [
+        64213,
+        64214,
+        64215,
+        64216
+      ]
+    ],
+    "cap-spire-gothic": [
+      [
+        64217,
+        64218
+      ],
+      [
+        64219,
+        64220
+      ],
+      [
+        64221,
+        64222
+      ],
+      [
+        64223,
+        64224
+      ]
+    ],
+    "cap-turret-slate": [
+      [
+        64225,
+        64226
+      ],
+      [
+        64227,
+        64228
+      ],
+      [
+        64229,
+        64230
+      ]
+    ],
+    "cap-turret-terracotta": [
+      [
+        64231,
+        64232
+      ],
+      [
+        64233,
+        64234
+      ],
+      [
+        64235,
+        64236
+      ]
+    ],
+    "cap-belfry-arch": [
+      [
+        64237,
+        64245
+      ],
+      [
+        64256,
+        64264
+      ],
+      [
+        64253,
+        64254
+      ]
+    ]
+  },
+  "stamps": {
+    "door-cottage-oak": [
+      [
+        64255
+      ],
+      [
+        64272
+      ]
+    ],
+    "door-inn-arched": [
+      [
+        64273
+      ],
+      [
+        64274
+      ]
+    ],
+    "door-shop-glazed": [
+      [
+        64275
+      ],
+      [
+        64276
+      ]
+    ],
+    "door-fortress-iron": [
+      [
+        64277,
+        64278
+      ],
+      [
+        64279,
+        64280
+      ]
+    ],
+    "door-cathedral-gothic": [
+      [
+        64281,
+        64282
+      ],
+      [
+        64283,
+        64284
+      ]
+    ],
+    "door-golden-ornate": [
+      [
+        64285,
+        64286
+      ],
+      [
+        64287,
+        64288
+      ]
+    ],
+    "door-arcane-seal": [
+      [
+        64289,
+        64297
+      ],
+      [
+        64305,
+        64313
+      ]
+    ],
+    "door-portcullis-gate": [
+      [
+        64321,
+        64322
+      ],
+      [
+        64323,
+        64324
+      ]
+    ],
+    "win-wood-shutter": [
+      [
+        64325
+      ]
+    ],
+    "win-warm-lantern": [
+      [
+        64326
+      ]
+    ],
+    "win-stone-lancet": [
+      [
+        64334
+      ],
+      [
+        64335
+      ]
+    ],
+    "win-gothic-rose": [
+      [
+        64336,
+        64337
+      ],
+      [
+        64338,
+        64339
+      ]
+    ],
+    "win-atelier-round": [
+      [
+        64340,
+        64341
+      ],
+      [
+        64342,
+        64343
+      ]
+    ],
+    "win-balcony-iron": [
+      [
+        64344,
+        64345
+      ],
+      [
+        64346,
+        64347
+      ]
+    ],
+    "bay-grimoire-shop": [
+      [
+        64348,
+        64349
+      ],
+      [
+        64350,
+        64351
+      ]
+    ],
+    "bay-alchemy-herbs": [
+      [
+        64352,
+        64353
+      ],
+      [
+        64354,
+        64355
+      ]
+    ],
+    "bay-bakery-bread": [
+      [
+        64356,
+        64357
+      ],
+      [
+        64358,
+        64359
+      ]
+    ],
+    "bay-armory-blades": [
+      [
+        64360,
+        64361
+      ],
+      [
+        64362,
+        64363
+      ]
+    ],
+    "roof-dormer-slate": [
+      [
+        64364
+      ],
+      [
+        64365
+      ]
+    ],
+    "roof-dormer-terracotta": [
+      [
+        64366
+      ],
+      [
+        64367
+      ]
+    ],
+    "chimney-stone-smoke": [
+      [
+        64368
+      ],
+      [
+        64376
+      ]
+    ],
+    "chimney-brick-twin": [
+      [
+        64384
+      ],
+      [
+        64377
+      ]
+    ],
+    "addon-abyss-windmill": [
+      [
+        64392,
+        64404,
+        64416
+      ],
+      [
+        64428,
+        64440,
+        64452
+      ],
+      [
+        64464,
+        64476,
+        64488
+      ]
+    ],
+    "addon-gargoyle-eave": [
+      [
+        64378
+      ]
+    ],
+    "sign-inn-mug": [
+      [
+        64379
+      ]
+    ],
+    "sign-guild-swords": [
+      [
+        64380
+      ]
+    ],
+    "sign-magic-quill": [
+      [
+        64381
+      ]
+    ],
+    "sign-potion-flask": [
+      [
+        64382
+      ]
+    ],
+    "sign-smith-anvil": [
+      [
+        64383
+      ]
+    ],
+    "sign-bistro-pot": [
+      [
+        64500
+      ]
+    ],
+    "awning-stripe-red": [
+      [
+        64501,
+        64502
+      ]
+    ],
+    "awning-stripe-green": [
+      [
+        64503,
+        64504
+      ]
+    ]
+  },
+  "houses": [
+    {
+      "id": "bd-v7-mod-01-thatch-farmhouse",
+      "name": "황금 초가 소농가",
+      "description": "목골 회벽에 황금 초가지붕과 연기 나는 돌굴뚝을 올린 소박한 변방 농가.",
+      "shape": "rect",
+      "width": 5,
+      "height": 5,
+      "wall": "halftimber-plaster",
+      "roof": "thatch-straw",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "halftimber-plaster",
+        "thatch-straw",
+        "소형",
+        "농가",
+        "초가",
+        "마을",
+        "민가"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-02-halftimber-cottage",
+      "name": "목골 박공 마을 민가",
+      "description": "좁은 골목에 세우는 4×5 목골 회벽·테라코타 박공 일반 주택.",
+      "shape": "gable",
+      "width": 4,
+      "height": 5,
+      "wall": "halftimber-plaster",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 1,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "halftimber-plaster",
+        "terracotta-tile",
+        "소형",
+        "민가",
+        "박공",
+        "목골",
+        "마을"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-03-mountain-log-cabin",
+      "name": "통나무 산장 오두막",
+      "description": "청회색 슬레이트 지붕과 돌굴뚝을 갖춘 숲속 통나무 산장.",
+      "shape": "gable",
+      "width": 5,
+      "height": 5,
+      "wall": "log-cabin",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "log-cabin",
+        "slate-bluegrey",
+        "소형",
+        "산장",
+        "통나무",
+        "숲",
+        "민가"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-04-snow-hunter-hut",
+      "name": "설산 사냥꾼 통나무집",
+      "description": "두꺼운 만년설 지붕 아래 따뜻한 등불 창이 켜진 북방 사냥꾼 오두막.",
+      "shape": "rect",
+      "width": 5,
+      "height": 5,
+      "wall": "log-cabin",
+      "roof": "snow-heavy",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 1,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "log-cabin",
+        "snow-heavy",
+        "소형",
+        "설원",
+        "사냥꾼",
+        "통나무",
+        "북방"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-05-village-bakery",
+      "name": "골목 화덕 빵집",
+      "description": "붉은 줄무늬 차양과 빵 오븐 쇼윈도, 연기 나는 벽돌 쌍굴뚝이 달린 동네 빵집.",
+      "shape": "gable",
+      "width": 5,
+      "height": 6,
+      "wall": "red-shop-brick",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "red-shop-brick",
+        "terracotta-tile",
+        "소형",
+        "상점",
+        "빵집",
+        "벽돌",
+        "마을"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-06-herb-apothecary",
+      "name": "초록 차양 약초방",
+      "description": "청동 녹청 지붕 아래 연금 약초 쇼윈도와 플라스크 간판을 단 약초 상점.",
+      "shape": "gable",
+      "width": 5,
+      "height": 6,
+      "wall": "halftimber-plaster",
+      "roof": "verdigris-atelier",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "halftimber-plaster",
+        "verdigris-atelier",
+        "소형",
+        "상점",
+        "약초방",
+        "연금",
+        "마을"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-07-grimoire-bookshop",
+      "name": "협소 마도서방",
+      "description": "코발트 마도 기와 아래 마도서 쇼윈도와 깃펜 간판이 걸린 골목 마법 서점.",
+      "shape": "gable",
+      "width": 5,
+      "height": 6,
+      "wall": "cream-limestone",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "cream-limestone",
+        "cobalt-academy",
+        "소형",
+        "상점",
+        "마도서점",
+        "마법",
+        "아카데미"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-08-village-smithy",
+      "name": "돌담 마을 대장간",
+      "description": "거친 막돌 벽에 검·방패 쇼윈도와 모루 간판, 돌굴뚝을 갖춘 대장간.",
+      "shape": "rect",
+      "width": 6,
+      "height": 6,
+      "wall": "fortress-rubble",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "fortress-rubble",
+        "slate-bluegrey",
+        "소형",
+        "대장간",
+        "무구점",
+        "상점",
+        "마을"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-09-dungeon-bistro",
+      "name": "미궁 입구 냄비 식당",
+      "description": "모험가들이 따뜻한 스튜를 먹으러 들르는 붉은 차양·냄비 간판 식당.",
+      "shape": "gable",
+      "width": 6,
+      "height": 6,
+      "wall": "halftimber-plaster",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "halftimber-plaster",
+        "terracotta-tile",
+        "소형",
+        "식당",
+        "주점",
+        "모험가",
+        "미궁"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-10-harbor-fisher-house",
+      "name": "항구 어부 석회암 집",
+      "description": "바닷바람을 막는 크림 석회암 벽과 슬레이트 지붕창이 달린 항구 민가.",
+      "shape": "rect",
+      "width": 5,
+      "height": 5,
+      "wall": "cream-limestone",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "cream-limestone",
+        "slate-bluegrey",
+        "소형",
+        "항구",
+        "어부",
+        "민가",
+        "석회암"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-11-frontier-watchpost",
+      "name": "변경 성채 경비 초소",
+      "description": "성채 총안 흉벽과 철징 쌍문으로 무장한 변경 검문 경비 초소.",
+      "shape": "parapet_keep",
+      "width": 5,
+      "height": 5,
+      "wall": "fortress-rubble",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-fortress-iron",
+      "doorDx": 1,
+      "doorDy": 4,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "parapet_keep",
+        "fortress-rubble",
+        "slate-bluegrey",
+        "소형",
+        "초소",
+        "성채",
+        "경비",
+        "변경"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-12-mini-glass-nursery",
+      "name": "약초사 소형 유리온실",
+      "description": "청동 철골 유리벽과 청록 유리 아치지붕으로 햇볕을 모으는 소형 온실.",
+      "shape": "atelier_glasshouse",
+      "width": 6,
+      "height": 5,
+      "wall": "glass-atelier",
+      "roof": "glass-vault",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 1,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "atelier_glasshouse",
+        "glass-atelier",
+        "glass-vault",
+        "소형",
+        "온실",
+        "약초",
+        "유리",
+        "아틀리에"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-13-ancient-ruin-shrine",
+      "name": "이끼 고대 석판 소사당",
+      "description": "오랜 이끼가 낀 석판 지붕과 석조 아치창이 고요한 숲속 고대 소사당.",
+      "shape": "rect",
+      "width": 5,
+      "height": 5,
+      "wall": "fortress-rubble",
+      "roof": "mossy-ruin-slab",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "fortress-rubble",
+        "mossy-ruin-slab",
+        "소형",
+        "유적",
+        "사당",
+        "고대",
+        "이끼"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-14-brick-corner-tavern",
+      "name": "적벽돌 동네 선술집",
+      "description": "맥주잔 간판과 테라코타 지붕창, 아치 목문이 반겨주는 아담한 선술집.",
+      "shape": "gable",
+      "width": 6,
+      "height": 6,
+      "wall": "red-shop-brick",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "red-shop-brick",
+        "terracotta-tile",
+        "소형",
+        "선술집",
+        "주점",
+        "벽돌",
+        "마을"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-15-limestone-townhouse",
+      "name": "석회암 2층 코니스 주택",
+      "description": "석조 층간 코니스와 덧창이 정갈한 상업도시 소형 타운하우스.",
+      "shape": "gable",
+      "width": 5,
+      "height": 6,
+      "wall": "cream-limestone",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "cream-limestone",
+        "terracotta-tile",
+        "소형",
+        "타운하우스",
+        "주택",
+        "2층",
+        "석회암"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-16-gothic-chapel-niche",
+      "name": "흑석 골목 기도 소예배당",
+      "description": "고딕 흑회색 돌벽과 급경사 암자색 지붕, 처마 가고일이 선 작은 기도소.",
+      "shape": "gable",
+      "width": 5,
+      "height": 6,
+      "wall": "gothic-blackstone",
+      "roof": "gothic-obsidian",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "gothic-blackstone",
+        "gothic-obsidian",
+        "소형",
+        "고딕",
+        "예배당",
+        "성당",
+        "흑석"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-17-snow-mountain-store",
+      "name": "설원 통나무 보급 상점",
+      "description": "만년설 지붕 아래 초록 차양과 빵·식량 쇼윈도를 둔 설산 마을 잡화점.",
+      "shape": "gable",
+      "width": 6,
+      "height": 6,
+      "wall": "log-cabin",
+      "roof": "snow-heavy",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "log-cabin",
+        "snow-heavy",
+        "소형",
+        "설원",
+        "상점",
+        "보급소",
+        "통나무"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-18-sanctuary-caretaker",
+      "name": "성소 묘지기 백석 오두막",
+      "description": "성소 백대리석과 백석 난간 파라펫을 두른 영혼 성소 관리인의 소주택.",
+      "shape": "rect",
+      "width": 5,
+      "height": 5,
+      "wall": "sanctuary-marble",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 2,
+      "doorDy": 4,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "sanctuary-marble",
+        "cobalt-academy",
+        "소형",
+        "성소",
+        "대리석",
+        "신전",
+        "관리사"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-19-gold-jeweler-booth",
+      "name": "귀족가 황금 세공 소공방",
+      "description": "순금 부조 석벽과 황금 광택 지붕, 별자리 원형창이 빛나는 소형 세공 공방.",
+      "shape": "gable",
+      "width": 5,
+      "height": 6,
+      "wall": "golden-relief",
+      "roof": "golden-gilded",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 1,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "golden-relief",
+        "golden-gilded",
+        "소형",
+        "귀족",
+        "황금",
+        "세공",
+        "상점"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-20-twin-artisan-cottage",
+      "name": "쌍박공 수공예 장인 연립집",
+      "description": "참나무 돌출보와 쌍박공 초가지붕 아래 두 세대가 나란히 사는 장인 연립 민가.",
+      "shape": "twin_gable",
+      "width": 6,
+      "height": 6,
+      "wall": "halftimber-plaster",
+      "roof": "thatch-straw",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "twin_gable",
+        "halftimber-plaster",
+        "thatch-straw",
+        "소형",
+        "쌍박공",
+        "연립집",
+        "초가",
+        "장인"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-21-lwing-traveler-inn",
+      "name": "ㄱ자 2층 여관과 마당",
+      "description": "참나무 돌출보와 ㄱ자 객실 날개가 아늑한 앞마당을 감싸는 2층 여행자 여관.",
+      "shape": "L_left",
+      "width": 9,
+      "height": 8,
+      "wall": "halftimber-plaster",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 5,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "L_left",
+        "halftimber-plaster",
+        "terracotta-tile",
+        "중형",
+        "여관",
+        "L자형",
+        "2층",
+        "마당"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-22-mercenary-guildhall",
+      "name": "용병 길드 쌍검 회관",
+      "description": "철징 쌍문과 쌍검 간판, 무구 쇼윈도, 연철 발코니를 갖춘 모험가·용병 길드 회관.",
+      "shape": "gable",
+      "width": 9,
+      "height": 7,
+      "wall": "cream-limestone",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-fortress-iron",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "cream-limestone",
+        "slate-bluegrey",
+        "중형",
+        "길드",
+        "용병",
+        "모험가",
+        "회관"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-23-quill-magic-atelier",
+      "name": "깃펜 마법 아틀리에 공방",
+      "description": "청동 녹청 지붕과 원뿔 포탑, 마법진 결계 대문이 반짝이는 연금·마법 아틀리에.",
+      "shape": "gable",
+      "width": 8,
+      "height": 7,
+      "wall": "cream-limestone",
+      "roof": "verdigris-atelier",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "cream-limestone",
+        "verdigris-atelier",
+        "중형",
+        "마법",
+        "아틀리에",
+        "공방",
+        "포탑"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-24-abyss-windmill-observatory",
+      "name": "대형 풍차 탐굴 관측소",
+      "description": "회전하는 대형 풍차날개와 돌굴뚝을 올린 수직 미궁 탐굴 기지 관측소.",
+      "shape": "rect",
+      "width": 8,
+      "height": 8,
+      "wall": "fortress-rubble",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-fortress-iron",
+      "doorDx": 3,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "fortress-rubble",
+        "slate-bluegrey",
+        "중형",
+        "풍차",
+        "탐굴",
+        "관측소",
+        "기지"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-25-twin-gable-market-row",
+      "name": "쌍박공 적벽돌 연립 상가",
+      "description": "빵집·약초방 쇼윈도와 빨강·초록 차양이 나란히 펼쳐진 쌍박공 상업 연립 상가.",
+      "shape": "twin_gable",
+      "width": 8,
+      "height": 7,
+      "wall": "red-shop-brick",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "twin_gable",
+        "red-shop-brick",
+        "terracotta-tile",
+        "중형",
+        "쌍박공",
+        "연립상가",
+        "상점가",
+        "벽돌"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-26-triple-gable-guild-row",
+      "name": "삼박공 상인 길드 연립관",
+      "description": "세 개의 목골 박공 아래 마도서·무구 상점이 이어진 번화가 상인 길드 연립관.",
+      "shape": "triple_gable",
+      "width": 10,
+      "height": 7,
+      "wall": "halftimber-plaster",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 4,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "triple_gable",
+        "halftimber-plaster",
+        "slate-bluegrey",
+        "중형",
+        "삼박공",
+        "연립상가",
+        "상인길드",
+        "번화가"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-27-witch-herb-greenhouse",
+      "name": "마녀의 약초 유리 온실",
+      "description": "백옥 관측돔과 청록 유리 아치지붕 아래 희귀 약초를 기르는 중형 유리 온실.",
+      "shape": "atelier_glasshouse",
+      "width": 8,
+      "height": 6,
+      "wall": "glass-atelier",
+      "roof": "glass-vault",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 3,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "atelier_glasshouse",
+        "glass-atelier",
+        "glass-vault",
+        "중형",
+        "온실",
+        "약초",
+        "마녀",
+        "유리"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-28-city-portcullis-gatehouse",
+      "name": "성벽 철창살 통과 문루",
+      "description": "양쪽 슬레이트 포탑과 총안 흉벽 아래 쇠창살 성문 통로가 뚫린 방어 문루.",
+      "shape": "parapet_keep",
+      "width": 8,
+      "height": 7,
+      "wall": "gothic-blackstone",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-portcullis-gate",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "parapet_keep",
+        "gothic-blackstone",
+        "slate-bluegrey",
+        "중형",
+        "성문",
+        "통과문",
+        "요새",
+        "문루"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-29-alpine-snow-lodge",
+      "name": "설산 대피소 ㄴ자 산장",
+      "description": "눈 덮인 지붕과 훈훈한 냄비 간판, 등불 창이 등산객을 맞는 ㄴ자 통나무 대피소.",
+      "shape": "L_right",
+      "width": 9,
+      "height": 8,
+      "wall": "log-cabin",
+      "roof": "snow-heavy",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 2,
+      "doorDy": 5,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "L_right",
+        "log-cabin",
+        "snow-heavy",
+        "중형",
+        "설산",
+        "대피소",
+        "산장",
+        "L자형"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-30-golden-noble-villa",
+      "name": "황금 부조 귀족 별장",
+      "description": "석조 아치 주랑과 순금 부조 벽, 백석 난간 파라펫이 호화로운 귀족 별장.",
+      "shape": "gable",
+      "width": 9,
+      "height": 7,
+      "wall": "golden-relief",
+      "roof": "golden-gilded",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "golden-relief",
+        "golden-gilded",
+        "중형",
+        "귀족",
+        "별장",
+        "황금",
+        "아케이드"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-31-belfry-village-chapel",
+      "name": "종루 달린 성소 중형 예배당",
+      "description": "지붕 종루의 흔들종과 스테인드글라스 장미창이 울려 퍼지는 백대리석 예배당.",
+      "shape": "gable",
+      "width": 8,
+      "height": 8,
+      "wall": "sanctuary-marble",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-cathedral-gothic",
+      "doorDx": 3,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "sanctuary-marble",
+        "cobalt-academy",
+        "중형",
+        "예배당",
+        "종루",
+        "성소",
+        "장미창"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-32-timber-arcade-bistro",
+      "name": "목조 회랑 미궁 여관 식당",
+      "description": "1층 목조 기둥 회랑 아래 술잔과 냄비 간판이 나란히 걸린 번화한 여관 식당.",
+      "shape": "arcade_hall",
+      "width": 8,
+      "height": 7,
+      "wall": "halftimber-plaster",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "arcade_hall",
+        "halftimber-plaster",
+        "terracotta-tile",
+        "중형",
+        "회랑",
+        "식당",
+        "여관",
+        "목조"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-33-tcenter-alchemist-manor",
+      "name": "T자형 연금술사 연구 저택",
+      "description": "중앙 돌출 현관에 마법진 결계 대문과 연금 약초 쇼윈도를 둔 T자형 연구 저택.",
+      "shape": "T_center",
+      "width": 10,
+      "height": 8,
+      "wall": "red-shop-brick",
+      "roof": "verdigris-atelier",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 4,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "T_center",
+        "red-shop-brick",
+        "verdigris-atelier",
+        "중형",
+        "T자형",
+        "연금술",
+        "저택",
+        "연구관"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-34-fortress-border-keep",
+      "name": "막돌 변경 요새 망루 보루",
+      "description": "산성 막돌과 총안 흉벽, 슬레이트 원뿔 포탑을 올린 견고한 변경 요새 보루.",
+      "shape": "parapet_keep",
+      "width": 7,
+      "height": 7,
+      "wall": "fortress-rubble",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-fortress-iron",
+      "doorDx": 2,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "parapet_keep",
+        "fortress-rubble",
+        "slate-bluegrey",
+        "중형",
+        "요새",
+        "보루",
+        "성채",
+        "망루"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-35-imperial-music-salon",
+      "name": "제도 흑백 대리석 소음악당",
+      "description": "흑백 대리석 벽과 석조 주랑, 백석 파라펫이 어우러진 제국 귀족 소음악당.",
+      "shape": "arcade_hall",
+      "width": 9,
+      "height": 7,
+      "wall": "imperial-bicolor",
+      "roof": "gothic-obsidian",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "arcade_hall",
+        "imperial-bicolor",
+        "gothic-obsidian",
+        "중형",
+        "제도",
+        "음악당",
+        "대리석",
+        "아케이드"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-36-mossy-ruin-library",
+      "name": "이끼 고대 석판 비술 서고",
+      "description": "이끼 낀 석판 지붕 위에 백옥 관측돔과 가고일을 얹은 고대 비술 도서관.",
+      "shape": "rect",
+      "width": 8,
+      "height": 7,
+      "wall": "fortress-rubble",
+      "roof": "mossy-ruin-slab",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "fortress-rubble",
+        "mossy-ruin-slab",
+        "중형",
+        "유적",
+        "서고",
+        "고대",
+        "관측돔"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-37-terracotta-turret-bank",
+      "name": "테라코타 포탑 상업 은행",
+      "description": "양쪽 테라코타 원뿔 포탑과 황금 세공 대문이 위엄을 드러내는 항구 상업 은행.",
+      "shape": "gable",
+      "width": 8,
+      "height": 7,
+      "wall": "cream-limestone",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 3,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "cream-limestone",
+        "terracotta-tile",
+        "중형",
+        "은행",
+        "상업",
+        "포탑",
+        "석회암"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-38-blackstone-inquisition-hall",
+      "name": "고딕 흑석 심문관 분소",
+      "description": "세공 고딕 첨탑과 스테인드글라스 장미창, 처마 가고일을 갖춘 흑석 교단 분소.",
+      "shape": "gable",
+      "width": 8,
+      "height": 8,
+      "wall": "gothic-blackstone",
+      "roof": "gothic-obsidian",
+      "doorStamp": "door-cathedral-gothic",
+      "doorDx": 3,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "gothic-blackstone",
+        "gothic-obsidian",
+        "중형",
+        "고딕",
+        "첨탑",
+        "교단",
+        "흑석"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-39-harvest-barn-mill",
+      "name": "초가지붕 풍차 방앗간",
+      "description": "황금 초가지붕 옆 대형 풍차날개가 돌아가는 통나무 농촌 대형 방앗간.",
+      "shape": "rect",
+      "width": 9,
+      "height": 7,
+      "wall": "log-cabin",
+      "roof": "thatch-straw",
+      "doorStamp": "door-cottage-oak",
+      "doorDx": 4,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "rect",
+        "log-cabin",
+        "thatch-straw",
+        "중형",
+        "방앗간",
+        "풍차",
+        "초가",
+        "농촌"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-40-ucourt-academy-dorm",
+      "name": "ㄷ자 마도 견습생 기숙사관",
+      "description": "코발트 기와 양 날개가 중정을 감싸고 마법진 대문이 중앙에 선 마도 기숙사.",
+      "shape": "U_court",
+      "width": 10,
+      "height": 8,
+      "wall": "cream-limestone",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 4,
+      "doorDy": 5,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "U_court",
+        "cream-limestone",
+        "cobalt-academy",
+        "중형",
+        "U자형",
+        "기숙사",
+        "아카데미",
+        "마법"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-41-royal-arcane-academy",
+      "name": "ㄷ자 중정 왕립 마도 아카데미",
+      "description": "청금석 대돔과 양익 포탑, 석조 주랑이 ㄷ자 대안뜰을 품은 왕립 마도 아카데미 본관.",
+      "shape": "U_court",
+      "width": 16,
+      "height": 10,
+      "wall": "cream-limestone",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 7,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "U_court",
+        "cream-limestone",
+        "cobalt-academy",
+        "대형",
+        "랜드마크",
+        "U자형",
+        "아카데미",
+        "마법학교",
+        "대돔"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-42-continental-mage-headquarters",
+      "name": "대륙 마법협회 청금석 대돔 본관",
+      "description": "백대리석 외벽과 백석 난간 파라펫 위에 청금석 황금 대돔이 솟은 대륙 마법협회 본부.",
+      "shape": "dome_palace",
+      "width": 14,
+      "height": 9,
+      "wall": "sanctuary-marble",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 6,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "dome_palace",
+        "sanctuary-marble",
+        "cobalt-academy",
+        "대형",
+        "랜드마크",
+        "마법협회",
+        "대돔",
+        "궁전"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-43-gothic-judgment-cathedral",
+      "name": "고딕 단죄 대성당 쌍첨탑",
+      "description": "좌우 고딕 세공 쌍첨탑과 거대 스테인드글라스 장미창, 가고일이 압도하는 대성당.",
+      "shape": "gable",
+      "width": 14,
+      "height": 10,
+      "wall": "gothic-blackstone",
+      "roof": "gothic-obsidian",
+      "doorStamp": "door-cathedral-gothic",
+      "doorDx": 6,
+      "doorDy": 9,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "gable",
+        "gothic-blackstone",
+        "gothic-obsidian",
+        "대형",
+        "랜드마크",
+        "대성당",
+        "쌍첨탑",
+        "고딕",
+        "장미창"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-44-hunter-order-citadel",
+      "name": "괴물사냥꾼 산성 교단 요새",
+      "description": "거친 산성 막돌과 총안 흉벽, 철창살 통과 성문과 쌍포탑으로 무장한 산성 요새.",
+      "shape": "parapet_keep",
+      "width": 14,
+      "height": 9,
+      "wall": "fortress-rubble",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-portcullis-gate",
+      "doorDx": 6,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "parapet_keep",
+        "fortress-rubble",
+        "slate-bluegrey",
+        "대형",
+        "랜드마크",
+        "요새",
+        "교단",
+        "성채",
+        "통과문"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-45-imperial-bicolor-ballroom",
+      "name": "북부 제국 흑백 대무도회장",
+      "description": "제도 흑백 대리석과 백옥 대돔, 연철 발코니와 석조 주랑이 장엄한 제국 대무도회장.",
+      "shape": "dome_palace",
+      "width": 15,
+      "height": 9,
+      "wall": "imperial-bicolor",
+      "roof": "gothic-obsidian",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 6,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "dome_palace",
+        "imperial-bicolor",
+        "gothic-obsidian",
+        "대형",
+        "랜드마크",
+        "제국",
+        "무도회장",
+        "대리석",
+        "대돔"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-46-sanctuary-grand-temple",
+      "name": "영혼 성소 백대리석 대신전",
+      "description": "순금 광택 지붕과 백옥 대돔, 양쪽 흔들종 종루가 울리는 영혼 성소 대신전.",
+      "shape": "dome_palace",
+      "width": 14,
+      "height": 10,
+      "wall": "sanctuary-marble",
+      "roof": "golden-gilded",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 6,
+      "doorDy": 9,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "dome_palace",
+        "sanctuary-marble",
+        "golden-gilded",
+        "대형",
+        "랜드마크",
+        "신전",
+        "성소",
+        "백대리석",
+        "종루"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-47-central-arcade-market-hall",
+      "name": "석조 아케이드 중앙 대시장홀",
+      "description": "빵집·약초방·무구점 쇼윈도와 알록달록 차양이 석조 아케이드에 늘어선 중앙 대시장.",
+      "shape": "arcade_hall",
+      "width": 14,
+      "height": 8,
+      "wall": "red-shop-brick",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-shop-glazed",
+      "doorDx": 6,
+      "doorDy": 7,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "arcade_hall",
+        "red-shop-brick",
+        "terracotta-tile",
+        "대형",
+        "랜드마크",
+        "시장",
+        "아케이드",
+        "상가"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-48-royal-botanical-palace",
+      "name": "황실 유리 아치 대온실 식물원",
+      "description": "청록 유리 아치지붕 중앙에 백옥 천문 관측돔이 솟은 14칸 황실 대식물원.",
+      "shape": "atelier_glasshouse",
+      "width": 14,
+      "height": 8,
+      "wall": "glass-atelier",
+      "roof": "glass-vault",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 6,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "atelier_glasshouse",
+        "glass-atelier",
+        "glass-vault",
+        "대형",
+        "랜드마크",
+        "식물원",
+        "유리온실",
+        "관측돔"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-49-grand-guild-inn-courtyard",
+      "name": "ㄷ자 대여관 겸 모험가 대길드",
+      "description": "목조 회랑과 참나무 돌출보, 양익 객실이 활기찬 ㄷ자 마당을 품은 모험가 대여관.",
+      "shape": "U_court",
+      "width": 13,
+      "height": 9,
+      "wall": "halftimber-plaster",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 6,
+      "doorDy": 6,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "U_court",
+        "halftimber-plaster",
+        "terracotta-tile",
+        "대형",
+        "랜드마크",
+        "U자형",
+        "대여관",
+        "모험가길드"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-50-sun-gold-throne-palace",
+      "name": "순금 부조 태양 왕궁 본전",
+      "description": "순금 부조 석벽과 청금석 대돔, 테라코타 쌍포탑이 찬란하게 빛나는 왕국 대궁전.",
+      "shape": "dome_palace",
+      "width": 16,
+      "height": 10,
+      "wall": "golden-relief",
+      "roof": "golden-gilded",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 7,
+      "doorDy": 9,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "dome_palace",
+        "golden-relief",
+        "golden-gilded",
+        "대형",
+        "랜드마크",
+        "왕궁",
+        "황금",
+        "대돔",
+        "궁전"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-51-triple-gable-merchant-exchange",
+      "name": "삼박공 대항구 무역 거래소",
+      "description": "청동 녹청 삼박공 지붕과 석조 주랑 아래 무역·금융이 모이는 대항구 거래소.",
+      "shape": "triple_gable",
+      "width": 13,
+      "height": 8,
+      "wall": "cream-limestone",
+      "roof": "verdigris-atelier",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 5,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "triple_gable",
+        "cream-limestone",
+        "verdigris-atelier",
+        "대형",
+        "삼박공",
+        "거래소",
+        "항구",
+        "아케이드"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-52-snow-citadel-command",
+      "name": "만년설 북방 방위 사령부 성채",
+      "description": "눈 덮인 흑석 ㄷ자 성채 양익에 슬레이트 포탑과 철징 쌍문을 세운 북방 사령부.",
+      "shape": "U_court",
+      "width": 14,
+      "height": 9,
+      "wall": "gothic-blackstone",
+      "roof": "snow-heavy",
+      "doorStamp": "door-fortress-iron",
+      "doorDx": 6,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "U_court",
+        "gothic-blackstone",
+        "snow-heavy",
+        "대형",
+        "랜드마크",
+        "설원",
+        "U자형",
+        "성채",
+        "북방"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-53-tcenter-star-observatory",
+      "name": "T자형 백옥 천문 대관측원",
+      "description": "중앙 T자 돌출 관측동과 백옥 관측돔, 별자리 원형창을 갖춘 성좌 관측 연구원.",
+      "shape": "T_center",
+      "width": 12,
+      "height": 9,
+      "wall": "sanctuary-marble",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 5,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "T_center",
+        "sanctuary-marble",
+        "cobalt-academy",
+        "대형",
+        "T자형",
+        "천문대",
+        "관측돔",
+        "아카데미"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-54-abyss-excavation-headquarters",
+      "name": "탐굴 본부 대형 풍차 기계관",
+      "description": "ㄱ자 벽돌 공장동과 녹청 지붕 위 대형 풍차날개·쌍굴뚝이 가동되는 탐굴 본부.",
+      "shape": "L_left",
+      "width": 12,
+      "height": 9,
+      "wall": "red-shop-brick",
+      "roof": "verdigris-atelier",
+      "doorStamp": "door-fortress-iron",
+      "doorDx": 6,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "L_left",
+        "red-shop-brick",
+        "verdigris-atelier",
+        "대형",
+        "L자형",
+        "풍차",
+        "탐굴",
+        "기계관"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-55-lright-imperial-chancellery",
+      "name": "ㄴ자 제도 흑백 총리 관저",
+      "description": "흔들종 종루와 석조 아치 주랑, ㄴ자 집무동이 정갈한 제국 행정 총리 관저.",
+      "shape": "L_right",
+      "width": 12,
+      "height": 9,
+      "wall": "imperial-bicolor",
+      "roof": "slate-bluegrey",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 4,
+      "doorDy": 6,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "L_right",
+        "imperial-bicolor",
+        "slate-bluegrey",
+        "대형",
+        "L자형",
+        "관저",
+        "제도",
+        "종루"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-56-ancient-monolith-abbey",
+      "name": "이끼 고대 석판 대수도원",
+      "description": "이끼 덮인 고대 석판 지붕과 종루, 장미창이 신비로운 T자형 산중 대수도원.",
+      "shape": "T_center",
+      "width": 13,
+      "height": 9,
+      "wall": "fortress-rubble",
+      "roof": "mossy-ruin-slab",
+      "doorStamp": "door-cathedral-gothic",
+      "doorDx": 5,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "T_center",
+        "fortress-rubble",
+        "mossy-ruin-slab",
+        "대형",
+        "T자형",
+        "수도원",
+        "유적",
+        "고대",
+        "종루"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-57-grand-fortress-gate-bastion",
+      "name": "12칸 대성문 철창살 이중 보루",
+      "description": "양쪽 고딕 쌍첨탑과 총안 흉벽 사이에 거대한 쇠창살 성문 통로가 열린 수도 대성문.",
+      "shape": "parapet_keep",
+      "width": 12,
+      "height": 8,
+      "wall": "gothic-blackstone",
+      "roof": "gothic-obsidian",
+      "doorStamp": "door-portcullis-gate",
+      "doorDx": 5,
+      "doorDy": 7,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "parapet_keep",
+        "gothic-blackstone",
+        "gothic-obsidian",
+        "대형",
+        "랜드마크",
+        "대성문",
+        "통과문",
+        "쌍첨탑",
+        "보루"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-58-timber-log-great-hall",
+      "name": "통나무 목조 회랑 대연회장",
+      "description": "황금 초가지붕과 목조 기둥 회랑, 쌍굴뚝에서 온기가 피어오르는 변경 족장 대연회장.",
+      "shape": "arcade_hall",
+      "width": 13,
+      "height": 8,
+      "wall": "log-cabin",
+      "roof": "thatch-straw",
+      "doorStamp": "door-inn-arched",
+      "doorDx": 6,
+      "doorDy": 7,
+      "doorW": 1,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "arcade_hall",
+        "log-cabin",
+        "thatch-straw",
+        "대형",
+        "연회장",
+        "통나무",
+        "초가",
+        "회랑"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-59-twin-gable-grand-library",
+      "name": "쌍박공 대륙 왕립 마도 대도서관",
+      "description": "쌍박공 코발트 지붕 중앙에 청금석 대돔과 마법진 대문, 장미창을 갖춘 대륙 대도서관.",
+      "shape": "twin_gable",
+      "width": 12,
+      "height": 9,
+      "wall": "cream-limestone",
+      "roof": "cobalt-academy",
+      "doorStamp": "door-arcane-seal",
+      "doorDx": 5,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "twin_gable",
+        "cream-limestone",
+        "cobalt-academy",
+        "대형",
+        "랜드마크",
+        "도서관",
+        "쌍박공",
+        "대돔",
+        "아카데미"
+      ]
+    },
+    {
+      "id": "bd-v7-mod-60-gilded-grand-opera-arcade",
+      "name": "황금 테라코타 대오페라 아케이드",
+      "description": "순금 부조 벽과 삼박공 테라코타 지붕, 양쪽 원뿔 포탑과 석조 주랑이 화려한 대극장.",
+      "shape": "triple_gable",
+      "width": 15,
+      "height": 9,
+      "wall": "golden-relief",
+      "roof": "terracotta-tile",
+      "doorStamp": "door-golden-ornate",
+      "doorDx": 6,
+      "doorDy": 8,
+      "doorW": 2,
+      "tags": [
+        "beodeul",
+        "beodeul-v7",
+        "building",
+        "modular-house",
+        "triple_gable",
+        "golden-relief",
+        "terracotta-tile",
+        "대형",
+        "랜드마크",
+        "오페라",
+        "삼박공",
+        "아케이드",
+        "황금"
+      ]
+    }
+  ]
+}

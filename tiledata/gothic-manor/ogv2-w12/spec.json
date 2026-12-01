@@ -1,0 +1,2584 @@
+{
+  "packId": "gothic-manor-ogv2-w12",
+  "title": "고딕 저택·추리 Wave12 리마스터 스토어 팩",
+  "summary": "Carbon Medium 1-Pass 3/4 gothic-manor Wave 1+2 expansion (36 sprites)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "gm-w12-ter-cobble-dark",
+      "name": "젖은 밤안개 성채 판석 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "terrain",
+        "cobble",
+        "stone",
+        "dark"
+      ],
+      "words": [
+        "젖은 밤안개 성채 판석 바닥",
+        "gm-w12-ter-cobble-dark"
+      ],
+      "description": "젖은 밤안개가 내려앉은 8px 엇갈림 고딕 성채 판석 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "gm-w12-ter-graveyard-soil",
+      "name": "묘지 다진 흙바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "terrain",
+        "soil",
+        "graveyard",
+        "earth"
+      ],
+      "words": [
+        "묘지 다진 흙바닥",
+        "gm-w12-ter-graveyard-soil"
+      ],
+      "description": "묘지 산책로와 봉분 주변의 습기 어린 다진 흙바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "gm-w12-ter-dead-lawn",
+      "name": "시든 저택 잔디밭",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "terrain",
+        "lawn",
+        "grass",
+        "withered"
+      ],
+      "words": [
+        "시든 저택 잔디밭",
+        "gm-w12-ter-dead-lawn"
+      ],
+      "description": "황록색 이끼와 시든 풀포기가 엉킨 고딕 대저택 잔디밭",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "gm-w12-ter-manor-parquet",
+      "name": "대저택 고목 헤링본 마루",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "terrain",
+        "floor",
+        "parquet",
+        "wood",
+        "indoor"
+      ],
+      "words": [
+        "대저택 고목 헤링본 마루",
+        "gm-w12-ter-manor-parquet"
+      ],
+      "description": "대저택 복도와 홀에 깔린 짙은 호두나무 헤링본 원목 마루",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "gm-w12-manor-main-wing",
+      "name": "폭풍의 고딕 대저택 본관",
+      "type": "building",
+      "w": 10,
+      "h": 8,
+      "tags": [
+        "gothic-manor",
+        "building",
+        "manor",
+        "mansion",
+        "exterior"
+      ],
+      "words": [
+        "폭풍의 고딕 대저택 본관",
+        "gm-w12-manor-main-wing"
+      ],
+      "description": "청회색 슬레이트 첨탑 지붕과 장미창, 촛불 비치는 아치창과 쌍문 현관 포치를 갖춘 고딕 대저택 본관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-crimson-chapel",
+      "name": "핏빛 스테인드글라스 고딕 예배당",
+      "type": "building",
+      "w": 8,
+      "h": 9,
+      "tags": [
+        "gothic-manor",
+        "building",
+        "chapel",
+        "church",
+        "stained-glass"
+      ],
+      "words": [
+        "핏빛 스테인드글라스 고딕 예배당",
+        "gm-w12-crimson-chapel"
+      ],
+      "description": "종탑 첨탑과 단차 석조 버트레스 기둥, 진홍·청색 장미 스테인드글라스와 아치 정문이 선명한 고딕 예배당",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-clock-belltower",
+      "name": "자정 괘종 종탑 별관",
+      "type": "building",
+      "w": 5,
+      "h": 9,
+      "tags": [
+        "gothic-manor",
+        "building",
+        "clocktower",
+        "belltower",
+        "gargoyle"
+      ],
+      "words": [
+        "자정 괘종 종탑 별관",
+        "gm-w12-clock-belltower"
+      ],
+      "description": "자정을 가리키는 로마 숫자 발광 시계판과 가고일 처마, 검푸른 뾰족 첨탑 지붕의 종탑 별관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-family-mausoleum",
+      "name": "귀족 가문 석조 영묘 납골당",
+      "type": "building",
+      "w": 5,
+      "h": 6,
+      "tags": [
+        "gothic-manor",
+        "building",
+        "mausoleum",
+        "crypt",
+        "graveyard"
+      ],
+      "words": [
+        "귀족 가문 석조 영묘 납골당",
+        "gm-w12-family-mausoleum"
+      ],
+      "description": "석관 지붕과 날개 해골 부조 박공, 쇠창살 석문을 갖춘 귀족 가문 석조 영묘",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-conservatory-glass",
+      "name": "독초가 자라는 깨진 유리 온실 별채",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "gothic-manor",
+        "building",
+        "conservatory",
+        "greenhouse",
+        "glass"
+      ],
+      "words": [
+        "독초가 자라는 깨진 유리 온실 별채",
+        "gm-w12-conservatory-glass"
+      ],
+      "description": "주철 아치 격자 지붕의 깨진 유리창 사이로 맹독성 덩굴과 독초가 삐져나온 고딕 온실 별채",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-caretaker-lodge",
+      "name": "묘지기 석조 오두막",
+      "type": "building",
+      "w": 5,
+      "h": 6,
+      "tags": [
+        "gothic-manor",
+        "building",
+        "cottage",
+        "lodge",
+        "caretaker"
+      ],
+      "words": [
+        "묘지기 석조 오두막",
+        "gm-w12-caretaker-lodge"
+      ],
+      "description": "밤연기 피어오르는 돌굴뚝과 어두운 목조 박공, 따뜻한 랜턴 현관을 지닌 묘지기 석조 오두막",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-wrought-iron-gate",
+      "name": "대저택 정문 주철 아치 대문과 가고일 석기둥",
+      "type": "structure",
+      "w": 6,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "structure",
+        "gate",
+        "iron",
+        "gargoyle"
+      ],
+      "words": [
+        "대저택 정문 주철 아치 대문과 가고일 석기둥",
+        "gm-w12-wrought-iron-gate"
+      ],
+      "description": "가고일 석조 조각상이 내려다보는 한 쌍의 교각과 뾰족 주철 창살 아치 정문",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-stone-iron-fence-h",
+      "name": "석조 기단 위 뾰족 주철 창살 가로 담장",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "gothic-manor",
+        "structure",
+        "fence",
+        "wall",
+        "iron"
+      ],
+      "words": [
+        "석조 기단 위 뾰족 주철 창살 가로 담장",
+        "gm-w12-stone-iron-fence-h"
+      ],
+      "description": "좌우 연속 배치가 가능한 3/4 석조 기단과 뾰족 창살 주철 가로 담장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-gargoyle-fountain",
+      "name": "붉은 물 고인 이끼 가고일 분수대",
+      "type": "structure",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "fountain",
+        "gargoyle",
+        "blood"
+      ],
+      "words": [
+        "붉은 물 고인 이끼 가고일 분수대",
+        "gm-w12-gargoyle-fountain"
+      ],
+      "description": "붉은 물이 고인 이끼 낀 가고일 삼단 석조 분수대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-weeping-angel-tomb",
+      "name": "통곡의 천사 대리석 묘비상",
+      "type": "structure",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "graveyard",
+        "angel",
+        "tomb",
+        "statue"
+      ],
+      "words": [
+        "통곡의 천사 대리석 묘비상",
+        "gm-w12-weeping-angel-tomb"
+      ],
+      "description": "날개 접은 대리석 통곡의 천사 묘비상과 석조 제단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-open-grave-coffin",
+      "name": "파헤친 무덤과 반열린 관",
+      "type": "structure",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "graveyard",
+        "grave",
+        "coffin",
+        "shovel"
+      ],
+      "words": [
+        "파헤친 무덤과 반열린 관",
+        "gm-w12-open-grave-coffin"
+      ],
+      "description": "파헤쳐진 흙무덤 구덩이와 반쯤 열린 마호가니 관·삽",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-tombstone-cluster",
+      "name": "고딕 묘비·켈트 석비 군락",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "gothic-manor",
+        "graveyard",
+        "tombstone",
+        "celtic-cross",
+        "candles"
+      ],
+      "words": [
+        "고딕 묘비·켈트 석비 군락",
+        "gm-w12-tombstone-cluster"
+      ],
+      "description": "기울어진 십자가 묘비·켈트 석비·꺼져가는 양초 무리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-dead-oak-ravens",
+      "name": "까마귀 앉은 뒤틀린 고목",
+      "type": "organic",
+      "w": 4,
+      "h": 5,
+      "tags": [
+        "gothic-manor",
+        "graveyard",
+        "courtyard",
+        "dead-tree",
+        "raven"
+      ],
+      "words": [
+        "까마귀 앉은 뒤틀린 고목",
+        "gm-w12-dead-oak-ravens"
+      ],
+      "description": "까마귀 두 마리가 앉은 뒤틀린 고목과 앙상한 가지·뿌리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-hearse-carriage",
+      "name": "빅토리아풍 검은 영구 마차",
+      "type": "vehicle",
+      "w": 5,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "graveyard",
+        "hearse",
+        "carriage"
+      ],
+      "words": [
+        "빅토리아풍 검은 영구 마차",
+        "gm-w12-hearse-carriage"
+      ],
+      "description": "검은 휘장과 황동 등불이 달린 빅토리아풍 영구 마차",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-gas-streetlamp",
+      "name": "창백한 주철 가스 가로등",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "streetlamp",
+        "gaslight",
+        "iron"
+      ],
+      "words": [
+        "창백한 주철 가스 가로등",
+        "gm-w12-gas-streetlamp"
+      ],
+      "description": "창백한 청록·호박 가스등이 켜진 주철 가로등",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-stone-iron-fence-v",
+      "name": "석조 기단 주철 세로 담장",
+      "type": "structure",
+      "w": 1,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "graveyard",
+        "fence",
+        "wrought-iron"
+      ],
+      "words": [
+        "석조 기단 주철 세로 담장",
+        "gm-w12-stone-iron-fence-v"
+      ],
+      "description": "석조 기단 위 주철 창살 세로 담장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-thorny-rose-hedge",
+      "name": "검붉은 가시 장미 생울타리",
+      "type": "organic",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "hedge",
+        "rose",
+        "thorns"
+      ],
+      "words": [
+        "검붉은 가시 장미 생울타리",
+        "gm-w12-thorny-rose-hedge"
+      ],
+      "description": "검붉은 장미가 핀 가시 덩굴 생울타리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-courtyard-well-cursed",
+      "name": "쇠사슬 봉인 이끼 돌우물",
+      "type": "structure",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "well",
+        "cursed",
+        "chains"
+      ],
+      "words": [
+        "쇠사슬 봉인 이끼 돌우물",
+        "gm-w12-courtyard-well-cursed"
+      ],
+      "description": "쇠사슬로 봉인된 저택 뒷마당 이끼 돌우물",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-gargoyle-plinth",
+      "name": "석조 가고일 수호상 좌대",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "graveyard",
+        "gargoyle",
+        "statue"
+      ],
+      "words": [
+        "석조 가고일 수호상 좌대",
+        "gm-w12-gargoyle-plinth"
+      ],
+      "description": "날개 달린 석조 가고일 수호상 좌대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-withered-bench-urn",
+      "name": "깨진 석조 화분과 정원 벤치",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "gothic-manor",
+        "courtyard",
+        "bench",
+        "urn",
+        "garden"
+      ],
+      "words": [
+        "깨진 석조 화분과 정원 벤치",
+        "gm-w12-withered-bench-urn"
+      ],
+      "description": "깨진 석조 화분과 이끼 낀 주철 정원 벤치",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-wall-wainscot",
+      "name": "고딕 다마스크 벽지·웨인스코팅 벽체",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "interior",
+        "wall",
+        "wainscot",
+        "damask",
+        "sconce"
+      ],
+      "words": [
+        "고딕 다마스크 벽지·웨인스코팅 벽체",
+        "gm-w12-in-wall-wainscot"
+      ],
+      "description": "촛대 벽등과 진홍 다마스크 벽지·어두운 참나무 웨인스코팅 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-crime-scene-rug",
+      "name": "페르시아 융단 사건 현장",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "detective",
+        "crime-scene",
+        "rug",
+        "clue",
+        "mystery"
+      ],
+      "words": [
+        "페르시아 융단 사건 현장",
+        "gm-w12-in-crime-scene-rug"
+      ],
+      "description": "진홍 페르시아 융단 위 사건 현장(쓰러진 촛대·열쇠·단서 편지·검붉은 얼룩)",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-detective-clue-board",
+      "name": "추리 사건 칠판과 책상",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "detective",
+        "clue-board",
+        "desk",
+        "mystery",
+        "investigation"
+      ],
+      "words": [
+        "추리 사건 칠판과 책상",
+        "gm-w12-in-detective-clue-board"
+      ],
+      "description": "붉은 실로 용의자 사진과 신문 스크랩을 연결한 추리 사건 칠판 & 책상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-secret-bookcase",
+      "name": "회전 비밀 통로 고서적 책장",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "detective",
+        "secret-passage",
+        "bookcase",
+        "stairs",
+        "library"
+      ],
+      "words": [
+        "회전 비밀 통로 고서적 책장",
+        "gm-w12-in-secret-bookcase"
+      ],
+      "description": "반쯤 회전해 어두운 비밀 통로 계단이 드러난 고서적 책장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-gothic-fireplace",
+      "name": "사슴 박제 고딕 대리석 벽난로",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "interior",
+        "fireplace",
+        "stag",
+        "marble",
+        "hearth"
+      ],
+      "words": [
+        "사슴 박제 고딕 대리석 벽난로",
+        "gm-w12-in-gothic-fireplace"
+      ],
+      "description": "사슴 박제 머리와 타오르는 장작불이 있는 대리석 벽난로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-vampire-sarcophagus",
+      "name": "벨벳 단상 뱀파이어 대리석 석관",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "horror",
+        "vampire",
+        "sarcophagus",
+        "crypt",
+        "candelabra"
+      ],
+      "words": [
+        "벨벳 단상 뱀파이어 대리석 석관",
+        "gm-w12-in-vampire-sarcophagus"
+      ],
+      "description": "붉은 벨벳 단상 위 부조가 새겨진 대리석 석관과 촛대 4기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-alchemy-autopsy-table",
+      "name": "연금술·해부 지하 실험 작업대",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "gothic-manor",
+        "horror",
+        "alchemy",
+        "autopsy",
+        "laboratory",
+        "workbench"
+      ],
+      "words": [
+        "연금술·해부 지하 실험 작업대",
+        "gm-w12-in-alchemy-autopsy-table"
+      ],
+      "description": "지하 실험실 해부·연금술 작업대(유리 증류기·녹색 시약병·고서)",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-cursed-mirror-vanity",
+      "name": "금 간 금장 거울 저주받은 화장대",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "horror",
+        "mirror",
+        "vanity",
+        "cursed",
+        "bedroom"
+      ],
+      "words": [
+        "금 간 금장 거울 저주받은 화장대",
+        "gm-w12-in-cursed-mirror-vanity"
+      ],
+      "description": "금이 간 금장 거울 화장대와 보석함",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-long-banquet-table",
+      "name": "대식당 만찬 긴 식탁",
+      "type": "low_furniture",
+      "w": 6,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "interior",
+        "banquet",
+        "dining-table",
+        "candelabra",
+        "feast"
+      ],
+      "words": [
+        "대식당 만찬 긴 식탁",
+        "gm-w12-in-long-banquet-table"
+      ],
+      "description": "대식당 만찬 긴 식탁(은촛대·와인잔·덮개 접시·벨벳 하이백 의자)",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-grandfather-clock",
+      "name": "마호가니 대형 황동 괘종시계",
+      "type": "tall_furniture",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "interior",
+        "clock",
+        "grandfather-clock",
+        "mahogany",
+        "pendulum"
+      ],
+      "words": [
+        "마호가니 대형 황동 괘종시계",
+        "gm-w12-in-grandfather-clock"
+      ],
+      "description": "황동 진자가 보이는 마호가니 대형 괘종시계",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-canopy-fourposter",
+      "name": "진홍 벨벳 천개 4주 침대",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "gothic-manor",
+        "interior",
+        "bed",
+        "four-poster",
+        "canopy",
+        "velvet"
+      ],
+      "words": [
+        "진홍 벨벳 천개 4주 침대",
+        "gm-w12-in-canopy-fourposter"
+      ],
+      "description": "검붉은 벨벳 천개 커튼이 드리운 귀족 침실 4주 침대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w12-in-suit-of-armor-pair",
+      "name": "중세 판금 갑옷 전시대 한 쌍",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "gothic-manor",
+        "interior",
+        "armor",
+        "halberd",
+        "knight",
+        "hallway"
+      ],
+      "words": [
+        "중세 판금 갑옷 전시대 한 쌍",
+        "gm-w12-in-suit-of-armor-pair"
+      ],
+      "description": "도끼창을 든 중세 판금 갑옷 전시대 한 쌍",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ]
+}

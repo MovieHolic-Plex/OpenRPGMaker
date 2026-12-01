@@ -12,8 +12,8 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "2b393c086c764a255032404905919fe4c075a71d0c1dcca8d48e3094acd3d827",
-    "count": 71040
+    "digest": "f2f95a45b5559d184560c8ec1132d2f3ecde664dfb6973ab614541e02b744197",
+    "count": 77568
   },
   "beodeul_door": {
     "digest": "d1e6862bfe6557d935e782e84774154eeccee78ea65fe822daacd4c34a532302",
@@ -91,9 +91,17 @@
     "digest": "dc21938f5ea72f3cdce1ce66a286931be36a6702d23f1471047582697fa2c217",
     "count": 2064
   },
+  "farm_valley": {
+    "digest": "2a0c9f21e0d898d994f4f6e053f75024acbef06b4a45dc01f1933f54ba8c8cf2",
+    "count": 951
+  },
   "gothic_manor": {
-    "digest": "e7fb7894b1f9376220f706be870351958595572c84d02a8a5c8d8215d2fb03c9",
-    "count": 1853
+    "digest": "d7d232819241d9994d0ac90537b8e8b51cb6dd733de738434c5e2436e8dfe136",
+    "count": 2476
+  },
+  "hunter_gate": {
+    "digest": "6858c57b8f9f440700e07a941d197d1a7e4b936d3a3af79f2e3ac81f58575c26",
+    "count": 953
   },
   "joseon_baram": {
     "digest": "dac0f704b470f494ec817118357f6409f406f1632caadf7e4e6e8531790c2fed",
@@ -140,8 +148,12 @@
     "count": 2064
   },
   "murim_wuxia": {
-    "digest": "fe40139908c60ce9943eacb906f54232c05692d41ddc6d5cfa5e67cd96a4a2ba",
-    "count": 1013
+    "digest": "ff4d1764a1289523f17557a9416ef8a4c8027500504be116e29e7a76c9ee99ce",
+    "count": 1931
+  },
+  "occult_zombie": {
+    "digest": "5d1b0b6b40b75ccd5be068e7a9e618fdca3725385bbcadab1d098945ef519c76",
+    "count": 755
   },
   "oprn_atlas_vehicles": {
     "digest": "5aaddb37d853b08d5e7a8c2b225262dd144a8900e22d781729e3af6e41a2b489",
@@ -188,8 +200,8 @@
     "count": 8263
   },
   "wasteland_ruins": {
-    "digest": "d36bf23053e8fec90fe55f6e030f7063ea30cf7e8902c18cec2c3940ce7ca905",
-    "count": 3098
+    "digest": "cf4c1d4a6a217022530c0238271d515b1068ebab22dc056666f6649c20b82f83",
+    "count": 3629
   },
   "wizarding_world": {
     "digest": "e40e9489edecd38c34ea7db5b0223f67a938ec10750ed07004e7d4297b15ee6d",

@@ -90,11 +90,13 @@ description: Use when directing picture-layer action cutscenes in OPRN Studio wi
 }
 ```
 
-### 레시피 B — 실제 맵 위 괴수 난입 + 지형 파괴 (`ghost` + `smash`)
-배경 그림을 깔지 않고 실제 맵 위에 대형 픽처 배우를 띄울 때는 주인공을 `ghost:true` + `tile:{x,y}` 로 등록한다.
+### 레시피 B — 실제 맵 위 괴수 난입 + 지형 파괴 (`ghost` + `smash`, 구역 진입 발동)
+배경 그림을 깔지 않고 실제 맵 위에 대형 픽처 배우를 띄울 때는 주인공을 `ghost:true` + `tile:{x,y}` 로 등록한다. 특정 구역에 접근할 때 발동하려면 `trigger:"locationEnter"` + `locationId` 또는 `area:{x,y,w,h,name}` 을 사용한다(기본 `once:true`).
 ```json
 {
   "mapId": "map_village",
+  "trigger": "locationEnter",
+  "area": { "x": 8, "y": 7, "w": 5, "h": 3, "name": "광장 입구" },
   "actors": [
     { "name": "주인공", "ghost": true, "tile": { "x": 10, "y": 8 } },
     { "name": "괴수", "resourceId": "scarloxy-monster-atrox", "facing": "left" }

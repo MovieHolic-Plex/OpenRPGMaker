@@ -98,6 +98,38 @@ export function firstPlayedMusic(event: GameEvent): string | undefined {
   return visit((event as { commands?: readonly Command[] }).commands);
 }
 
+/** 이벤트가 이동시키는 첫 대상 맵 ID(출입구 카드 이름용). */
+function firstTransferMapId(event: GameEvent): string | undefined {
+  const visit = (commands: readonly Command[] | undefined): string | undefined => {
+    for (const command of commands ?? []) {
+      if (command.kind === "transfer" && command.mapId) return command.mapId;
+      const nested = command as { branch?: readonly Command[]; then?: readonly Command[]; else?: readonly Command[]; options?: readonly { branch?: readonly Command[] }[] };
+      const inner = visit(nested.then) ?? visit(nested.else) ?? visit(nested.branch) ?? nested.options?.map((option) => visit(option.branch)).find(Boolean);
+      if (inner) return inner;
+    }
+    return undefined;
+  };
+  for (const page of event.pages ?? []) {
+    const found = visit(page.commands);
+    if (found) return found;
+  }
+  return visit((event as { commands?: readonly Command[] }).commands);
+}
+
+const INTERNAL_EVENT_ID_RE = /^ev_(?:gate|transfer|door|portal)_[\w-]+$/iu;
+
+function friendlyEventTitle(project: Project, event: GameEvent, fallbackId: string): string {
+  const raw = event.name?.trim() || "";
+  if (raw && !INTERNAL_EVENT_ID_RE.test(raw)) return raw;
+  const targetMapId = firstTransferMapId(event);
+  if (targetMapId) {
+    const targetName = project.maps[targetMapId]?.name?.trim();
+    return targetName ? `${targetName} 출입구` : "출입구";
+  }
+  if (INTERNAL_EVENT_ID_RE.test(raw || fallbackId)) return "출입구";
+  return raw || fallbackId;
+}
+
 function eventOf(project: Project, item: ChangeItem): GameEvent | undefined {
   return item.mapId ? project.maps[item.mapId]?.events.find((event) => event.id === item.id) : undefined;
 }
@@ -165,7 +197,7 @@ function baseCreationCardModel(project: Project, item: ChangeItem): CreationCard
       const speech = firstSpokenLine(event);
       const musicId = firstPlayedMusic(event);
       const track = musicId ? findBgmTrack(musicId) : undefined;
-      return { item, title: event.name?.trim() || item.id, kindLine: `${speech ? "대사" : "이벤트"} · ${mapName} (${event.x}, ${event.y})${verb}`,
+      return { item, title: friendlyEventTitle(project, event, item.id), kindLine: `${speech ? "대사" : "이벤트"} · ${mapName} (${event.x}, ${event.y})${verb}`,
         stats: musicId ? `♪ ${track?.title ?? musicId}` : "", ...(speech ? { speech } : {}), ...(musicId ? { musicId } : {}) };
     }
     case "music": {

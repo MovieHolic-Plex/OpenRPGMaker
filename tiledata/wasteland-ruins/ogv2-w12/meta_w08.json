@@ -1,0 +1,195 @@
+[
+  {
+    "id": "wl-w12-armored-rig-truck",
+    "name": "황무지 개조 장갑 화물트럭",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "urbanClass": "truck-side",
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "truck",
+      "armored",
+      "plow",
+      "barricade"
+    ],
+    "description": "철망 창문과 전방 배토판·장갑판을 용접한 3/4 황무지 개조 화물트럭"
+  },
+  {
+    "id": "wl-w12-rusted-bus-shelter",
+    "name": "녹슨 스쿨버스 바리케이드 거점",
+    "type": "vehicle",
+    "w": 6,
+    "h": 2,
+    "urbanClass": "bus-side",
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "bus",
+      "barricade",
+      "shelter",
+      "rusted"
+    ],
+    "description": "바퀴가 빠진 채 벽돌과 모래주머니로 보강된 녹슨 스쿨버스 바리케이드 거점"
+  },
+  {
+    "id": "wl-w12-wrecked-sedan",
+    "name": "보닛 열린 폐승용차 잔해",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "urbanClass": "car-side",
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "wreck",
+      "sedan",
+      "salvage"
+    ],
+    "description": "녹슨 엔진룸 보닛이 열리고 유리가 깨진 황무지 폐승용차 잔해"
+  },
+  {
+    "id": "wl-w12-sniper-watchtower",
+    "name": "철골 모래주머니 감시 망루",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "watchtower",
+      "sniper",
+      "sandbag",
+      "searchlight",
+      "defense"
+    ],
+    "description": "철골 비계 위 함석 지붕과 모래주머니 엄폐호·서치라이트가 달린 감시 망루"
+  },
+  {
+    "id": "wl-w12-rad-hazard-drums",
+    "name": "방사능 폐기물 드럼통 더미",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "hazard",
+      "radiation",
+      "drum",
+      "toxic"
+    ],
+    "description": "노란 삼엽 방사능 표식 드럼통 더미와 바닥으로 번진 녹색 발광 누출액"
+  },
+  {
+    "id": "wl-w12-burn-barrel-camp",
+    "name": "드럼통 화로 야영지",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "camp",
+      "fire",
+      "barrel",
+      "bench",
+      "tire"
+    ],
+    "description": "불타오르는 녹슨 드럼통 화로와 폐타이어·벽돌 나무 판자 걸상 야영지"
+  },
+  {
+    "id": "wl-w12-sandbag-mg-nest",
+    "name": "모래주머니 기관총 진지",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "barricade",
+      "sandbag",
+      "turret",
+      "barbed-wire",
+      "defense"
+    ],
+    "description": "삼각대 중기관총이 거치된 반원형 모래주머니 진지와 전방 가시철망 바리케이드"
+  },
+  {
+    "id": "wl-w12-salvage-market-stall",
+    "name": "고철 물물교환 노점",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "market",
+      "stall",
+      "salvage",
+      "barter",
+      "shop"
+    ],
+    "description": "기워 만든 천막 아래 고철 부품·방독면·통조림을 진열한 황무지 물물교환 노점"
+  },
+  {
+    "id": "wl-w12-mutant-egg-cluster",
+    "name": "발광 변이체 알 둥지",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "mutant",
+      "organic",
+      "egg",
+      "biohazard",
+      "glow"
+    ],
+    "description": "보라색 생체 점액질 덩굴 위에 자라난 청록색 발광 변이체 알 군락"
+  },
+  {
+    "id": "wl-w12-siren-radio-mast",
+    "name": "확성기 비상 무전 철탑",
+    "type": "prop",
+    "w": 2,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "radio",
+      "siren",
+      "antenna",
+      "tower",
+      "signal"
+    ],
+    "description": "쌍방향 확성기 사이렌과 적색 경광등이 달린 비상 단파 무전 안테나 철탑"
+  },
+  {
+    "id": "wl-w12-fuel-tank-skid",
+    "name": "녹슨 경유 저장 탱크와 수동 펌프",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "fuel",
+      "tank",
+      "diesel",
+      "pump",
+      "industrial"
+    ],
+    "description": "철제 스키드 위 녹슨 원통형 경유 저장 탱크와 유리 계량식 수동 주유 펌프"
+  },
+  {
+    "id": "wl-w12-dead-joshua-cactus",
+    "name": "황무지 고목과 해골 표지판",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "tree",
+      "desert",
+      "cairn",
+      "skull",
+      "signpost"
+    ],
+    "description": "백골화된 황무지 고목 조슈아트리와 사암 돌무더기·해골 경고 표지판"
+  }
+]

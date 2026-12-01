@@ -8,7 +8,7 @@ import { sharedFaceFromEventGraphic, sharedFaceForCharset } from "@/project/shar
 import { appearancePrimaryPortrait, findAppearanceForCharset, getCharacterAppearance, resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { EASYRPG_RTP_ASSETS, charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
-import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_BOSS_CHARSET_ASSETS, findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import {
   GIANT_AIRSHIP_CHARSET_ASSETS,
   GIANT_AIRSHIP_MAX_CHARACTER_INDEX,
@@ -826,11 +826,16 @@ export function compileSimplePage(
   const placed = faceCommand && !containsCommandKind(commands, "changeFace") ? placeSpeakerFace(commands, name, faceCommand) : commands;
   const priority = options.priority ?? "same";
   const pageName = typeof page.name === "string" && page.name.trim() ? page.name.trim() : name;
+  const giantBoss = !graphic.transparent ? findGiantBossCharsetAsset(graphic.sprite?.id) : undefined;
+  const compiledGraphic: EventPageGraphic = giantBoss
+    ? { ...graphic, scale: graphic.scale ?? 1, scaleMode: graphic.scaleMode ?? "auto" }
+    : graphic;
   return {
     id,
     name: pageName,
     conditions: normalizeConditions(page.conditions, `${path}.conditions`, options.warnings),
-    graphic,
+    graphic: compiledGraphic,
+    ...(giantBoss ? { footprint: giantBoss.footprint, passRows: giantBoss.passRows } : {}),
     trigger: { kind: "action" },
     priority,
     overlapForbidden: priority === "same",

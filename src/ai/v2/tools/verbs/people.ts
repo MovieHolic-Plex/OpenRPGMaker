@@ -93,7 +93,10 @@ export function peopleVerbs(c: VerbContext) {
     description: "Make a cutscene or dialogue event as a list of beats (walk/say/appear/face/wait/fade/tint/weather/shake/flash/music/emote/camera/look/vanish/choose/clash/particles). clash{a,b,style?,pace?,mood?,finisher?} stages two characters fighting/dueling on the map (works on any NPC). choose = branching player choice with replies/gold/item — use it instead of hand-writing choices with patch_event_page. Decides walkable paths and checks with a preview probe.",
     parameters: { type: "object", properties: { event: { type: "object", properties: {
       kind: { type: "string", enum: ["cutscene", "talk", "trigger"] }, mapId: { type: "string" },
-      when: { type: "string", enum: ["game-start", "enter", "touch", "talk"], description: "game-start = once when the game starts (start map) · enter = once when the player enters this map (arrival spot) · touch = when the player steps on the scene cell (where/at) · talk = when talked to" }, where: { type: "string" }, at: POINT,
+      when: { type: "string", enum: ["game-start", "enter", "area", "touch", "talk"], description: "game-start = once when the game starts (start map) · enter = once when the player enters this map (arrival spot) · area = once when the player approaches/enters a zone (location/area/where; preferred default for approach cutscenes) · touch = single-tile step trigger only · talk = when talked to" }, where: { type: "string" }, at: POINT,
+      location: { type: "string", description: "when:'area' — existing named location ID or name on this map" },
+      area: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" }, w: { type: "integer", minimum: 1 }, h: { type: "integer", minimum: 1 }, name: { type: "string" } }, required: ["x", "y", "w", "h"], description: "when:'area' — explicit trigger rectangle (auto-created as a map location)" },
+      radius: { type: "integer", minimum: 1, maximum: 4, description: "when:'area' — auto-zone half-extent around where/at (default 1 = 3×3+ or corridor width)" },
       after: { type: "string", description: "play right after talking with this NPC name ends (appended to the end of that NPC's talk, once only)" },
       afterTalk: { type: "array", items: { type: "string" }, description: "what that NPC says when talked to again after the after scene (if the situation changed, like night falling or after an incident). Omitted = the original lines" },
       afterPage: { type: "integer", description: "when the after NPC has several talk pages, the page number (from 0) to attach the scene to. If pages split like day/night, the page where the scene happens — if unsure leave it empty and the call returns the page list" },
@@ -111,22 +114,74 @@ export function peopleVerbs(c: VerbContext) {
       // 같은 장면을 다시 부르면(고치기) 그 자리 장면을 다시 쓴다 — 밟기·말 걸기 장면은 부를 때마다 새 이벤트가 생겨 같은 대사가 두 번 돌았다
       // (2026-10-31 씬 벤치 terra 회상·마왕 등장: 2칸 옆에 같은 장면 둘). 같은 맵·같은 언제·자리가 3칸 안이면 redo 로 본다.
       let redo = event.redo;
-      const when = event.when ?? (event.kind === "talk" ? "talk" : event.kind === "trigger" ? "touch" : "game-start");
-      if (!redo && !event.after && (when === "touch" || when === "talk")) {
+      const when = event.when ?? (event.location || event.area ? "area" : event.kind === "talk" ? "talk" : event.kind === "trigger" ? "area" : (event.where || event.at) ? "area" : "game-start");
+      const normArea = event.area
+        ? {
+            x: Math.trunc(event.area.x),
+            y: Math.trunc(event.area.y),
+            w: Math.max(1, Math.trunc(event.area.w)),
+            h: Math.max(1, Math.trunc(event.area.h)),
+          }
+        : undefined;
+      const areaCenter = normArea
+        ? { x: normArea.x + Math.floor(normArea.w / 2), y: normArea.y + Math.floor(normArea.h / 2) }
+        : undefined;
+      if (!redo && !event.after && (when === "area" || when === "touch" || when === "talk")) {
         const map = env.ctx.project.maps[mapId];
-        const prev = [...sceneHosts].reverse().find((h) => h.mapId === mapId && h.when === when && (map?.events ?? []).some((e) => e.id === h.eventId)
-          && (event.at ? Math.abs(event.at.x - h.x) + Math.abs(event.at.y - h.y) <= 3 : event.where ? event.where === h.where : true));
+        const prev = [...sceneHosts].reverse().find((h) => {
+          if (h.mapId !== mapId || h.when !== when || !(map?.events ?? []).some((e) => e.id === h.eventId)) return false;
+          if (when === "area") {
+            if (event.location) return h.location === event.location;
+            if (normArea) {
+              return h.area !== undefined
+                && h.area.x === normArea.x && h.area.y === normArea.y
+                && h.area.w === normArea.w && h.area.h === normArea.h;
+            }
+            if (event.at) return !h.area && !h.location && Math.abs(event.at.x - h.x) + Math.abs(event.at.y - h.y) <= 3;
+            if (event.where) return !h.area && !h.location && h.where === event.where;
+            return !h.location && !h.area && !h.where;
+          }
+          return event.at ? Math.abs(event.at.x - h.x) + Math.abs(event.at.y - h.y) <= 3 : event.where ? event.where === h.where : true;
+        });
         if (prev) redo = prev.eventId;
       }
       const result = buildEvent(run, { ...event, mapId, ...(redo ? { redo } : {}), beats });
       const host = result.ok ? result.eventIds?.[0] : undefined;
       const hostEv = host ? env.ctx.project.maps[host.mapId]?.events?.find((e) => e.id === host.eventId) : undefined;
-      if (host && hostEv && !event.after) sceneHosts.push({ mapId: host.mapId, when, eventId: host.eventId, x: hostEv.x, y: hostEv.y, ...(event.where ? { where: event.where } : {}) });
+      if (host && hostEv && !event.after) {
+        const prior = sceneHosts.find((h) => h.mapId === host.mapId && h.eventId === host.eventId);
+        for (let i = sceneHosts.length - 1; i >= 0; i--) {
+          if (sceneHosts[i]!.mapId === host.mapId && sceneHosts[i]!.eventId === host.eventId) {
+            sceneHosts.splice(i, 1);
+          }
+        }
+        const changedSelector = Boolean(event.location || normArea || event.where || event.at);
+        const liveTrig = hostEv.pages?.[0]?.trigger ?? hostEv.trigger;
+        const liveLoc = liveTrig?.kind === "locationTransition"
+          ? env.ctx.project.maps[host.mapId]?.locations?.find((l) => l.id === liveTrig.locationId)
+          : undefined;
+        const liveCenter = liveLoc
+          ? { x: liveLoc.x + Math.floor(liveLoc.w / 2), y: liveLoc.y + Math.floor(liveLoc.h / 2) }
+          : undefined;
+        const nextWhere = changedSelector ? event.where : prior?.where;
+        const nextLocation = changedSelector ? event.location : prior?.location;
+        const nextArea = changedSelector ? normArea : prior?.area;
+        sceneHosts.push({
+          mapId: host.mapId,
+          when,
+          eventId: host.eventId,
+          x: areaCenter?.x ?? event.at?.x ?? liveCenter?.x ?? (changedSelector ? hostEv.x : prior?.x ?? hostEv.x),
+          y: areaCenter?.y ?? event.at?.y ?? liveCenter?.y ?? (changedSelector ? hostEv.y : prior?.y ?? hostEv.y),
+          ...(nextWhere ? { where: nextWhere } : {}),
+          ...(nextLocation ? { location: nextLocation } : {}),
+          ...(nextArea ? { area: nextArea } : {}),
+        });
+      }
       const out = redo && !event.redo && result.ok ? { ...result, warnings: [...result.warnings, `같은 자리 장면(${redo})을 다시 불러 그 장면을 이 비트로 바꿨다(새 이벤트를 더 만들지 않았다).`] } : result;
       return finishContent(id, "add_event", params, out);
     },
   };
-  const sceneHosts: { mapId: string; when: string; eventId: string; x: number; y: number; where?: string }[] = [];
+  const sceneHosts: { mapId: string; when: string; eventId: string; x: number; y: number; where?: string; location?: string; area?: { x: number; y: number; w: number; h: number } }[] = [];
   const addScene: PiToolShape = {
     name: "add_scene", label: "두 선택 대화 장면", concurrency: "exclusive",
     description: "A short dialogue scene with one partner — opening lines, two choices with a reaction per choice, and what they say when talked to again. If a confirmed romance plan exists it follows that contract; the function stands the partner up with matching-face art and checks both choices in the real runtime.",

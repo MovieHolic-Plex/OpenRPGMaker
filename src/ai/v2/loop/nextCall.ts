@@ -79,7 +79,7 @@ export function skeletonFor(verb: string, mapId?: string, extra: Obj = {}): Obj 
     case "create_transfer_pair": return { a: { mapId: m, x: "<x>", y: "<y>" }, b: { mapId: "<destination mapId>", x: "<x>", y: "<y>" }, ...extra };
     case "make_place": return { type: "<interior|village|dungeon|cave>", name: "<place name>", ...extra };
     case "add_people": return { mapId: m, people: [{ role: "<role>", name: "<name>", where: "<spot word>", firstTalk: ["<line>"] }], ...extra };
-    case "add_event": return { event: { kind: "cutscene", mapId: m, when: "touch", beats: [{ do: "say", who: "<speaker>", text: "<line>" }] }, ...extra };
+    case "add_event": return { event: { kind: "cutscene", mapId: m, when: "area", where: "<zone or landmark>", beats: [{ do: "say", who: "<speaker>", text: "<line>" }] }, ...extra };
     case "get_event": return { mapId: m, eventId: "<eventId>", ...extra };
     case "inspect": return { mapId: m, ...extra };
     case "list_npc_graphics": return { query: "<the look you want, e.g. 'skeleton knight'>", ...extra };

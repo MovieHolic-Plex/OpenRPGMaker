@@ -613,3 +613,8 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 
 `generated/vehicles/GiantAirships1.png` (576×384 RGBA, 4 occupied 48×48 slots × 3 animation patterns × 4 directions: Grand Fantasy Airship, Victorian Steampunk Dirigible, Imperial Ironclad Dreadnought, Retro Sci-Fi Star Cruiser) is original OPRN artwork generated via Codex image generation + 16-bit EasyRPG palette/outline pixel bake (`pa=0`, `#000000=0`) and indexed in `src/assets/giantAirshipCharsets.json`.
 - License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
+
+## Beodeul Fantasy v7 — modular building parts, 18 terrains/liquids, 24 interiors & 66 world/dungeon kits (2026-12-01)
+
+`beodeul-fantasy/chipset.png` (2048×368 RGBA, 128 cols × 23 rows, 66 multi-frame fantasy world/dungeon/cooking/abyss kits `bd-v7-kit-*`) and the `beodeul_city` v7 extension (`beodeul-city/beodeul-city-chipset.png` rows up to 2048×8192: 18 terrain & 8f liquid autotiles, 64 tile-modular building parts assembling 60 `bd-v7-mod-*` recipes, and 24 indoor furniture kits `bd-v7-in-*`) are original OPRN pixel artwork authored via `object-gen-v2` (`gemini-4-carbon`, locked `fable-city.json` palette, `pv=0, av=0, #000000=0`, baked by `scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py` under owner waiver `owner-ogv2-beodeul-v7-fantasy-2026-12-01`). No EasyRPG RTP or third-party pixels are used in `beodeul-fantasy/chipset.png`.
+- License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).

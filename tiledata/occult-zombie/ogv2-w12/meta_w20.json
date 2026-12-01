@@ -1,0 +1,205 @@
+[
+  {
+    "id": "oz-in-wall-hospital",
+    "name": "폐병원 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "wall",
+      "talisman",
+      "exit-sign"
+    ],
+    "description": "벗겨진 민트/백색 페인트와 부적·비상구 유도등이 붙은 폐병원 실내 벽체"
+  },
+  {
+    "id": "oz-in-wall-shrine",
+    "name": "신당 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shrine",
+      "shaman",
+      "wall",
+      "taenghwa",
+      "obangsaek"
+    ],
+    "description": "오방색 비단 휘장과 십장생/신장 탱화가 걸린 신당 실내 벽체"
+  },
+  {
+    "id": "oz-in-shaman-main-altar",
+    "name": "신당 본제단",
+    "type": "tall_furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shrine",
+      "shaman",
+      "altar",
+      "screen",
+      "incense"
+    ],
+    "description": "화려한 무속 신장도 병풍 앞 촛대·놋그릇 공양물·청동 향로가 차려진 신당 본제단"
+  },
+  {
+    "id": "oz-in-talisman-desk",
+    "name": "부적 작화상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shrine",
+      "shaman",
+      "desk",
+      "talisman",
+      "ritual"
+    ],
+    "description": "황색 부적 종이·붉은 경면주사 벼루·신칼·무당 방울이 놓인 부적 작화상"
+  },
+  {
+    "id": "oz-in-cursed-jar-cabinet",
+    "name": "퇴마 봉인 수납장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shrine",
+      "exorcism",
+      "cabinet",
+      "onggi",
+      "effigy"
+    ],
+    "description": "금줄 감긴 봉인 옹기 단지와 짚인형·고서적이 든 퇴마 수납장"
+  },
+  {
+    "id": "oz-in-operating-table-light",
+    "name": "폐병원 수술대와 무영등",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "surgery",
+      "operating-table",
+      "surgical-light"
+    ],
+    "description": "기울어진 무영등 아래 녹슨 수술 도구 트레이와 폐병원 수술대"
+  },
+  {
+    "id": "oz-in-broken-med-cabinet",
+    "name": "깨진 약품 철제 캐비닛",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "cabinet",
+      "medicine",
+      "vaccine",
+      "broken-glass"
+    ],
+    "description": "유리창이 반쯤 깨진 백신·항생제 약품 철제 캐비닛"
+  },
+  {
+    "id": "oz-in-gurney-iv-stand",
+    "name": "방치된 이송 침대와 링거·휠체어",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "gurney",
+      "stretcher",
+      "iv-stand",
+      "wheelchair"
+    ],
+    "description": "복도에 방치된 병원 이송 침대(스트레처)와 링거 거치대·휠체어"
+  },
+  {
+    "id": "oz-in-morgue-coolers",
+    "name": "영안실 안치 냉장고",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "morgue",
+      "cooler",
+      "stainless"
+    ],
+    "description": "한 칸이 살짝 열린 스테인리스 영안실 안치 냉장고 벽장"
+  },
+  {
+    "id": "oz-in-shelter-pop-tent",
+    "name": "지하철 재난 구호 텐트",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "shelter",
+      "tent",
+      "relief",
+      "lantern"
+    ],
+    "description": "지하철 대피소 바닥의 파란 재난 구호 텐트와 침낭·랜턴"
+  },
+  {
+    "id": "oz-in-survivor-radio-map",
+    "name": "생존자 상황실 무전 테이블",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "shelter",
+      "table",
+      "map",
+      "radio",
+      "battery"
+    ],
+    "description": "서울/도심 격리 구역 지도와 무전기·배터리가 놓인 생존자 상황실 테이블"
+  },
+  {
+    "id": "oz-in-supply-water-stack",
+    "name": "생수·컵라면 비축 더미",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "shelter",
+      "supplies",
+      "water",
+      "ramen",
+      "stove"
+    ],
+    "description": "생수 묶음·컵라면 박스·휴대용 가스버너 비축 더미"
+  }
+]

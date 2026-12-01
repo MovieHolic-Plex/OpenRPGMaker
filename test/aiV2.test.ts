@@ -916,8 +916,8 @@ describe("aiV2DeclaredSpots", () => {
       expect(labels("desert_east")).toHaveLength(4);
       expect(labels("desert_east").every((l) => l.includes("돌계단 입구") && !l.includes("지구라트"))).toBe(true);
       expect(labels("modern_city").some((l) => l.includes("비상계단 아파트"))).toBe(false);
-      // 실내 계단 둘(오르는·내려가는 2×2) + 거리의 지하 입구 해치 2×2(2026-11-13 이야기 기물 — 역할 terrain·꼬리표 «계단»).
-      expect(labels("steampunk_city")).toHaveLength(12);
+      // 실내 계단 둘(오르는·내려가는 2×2) + 거리 해치 2×2 + v3 보일러 피트·고가 철도교·기차역 승강장 석조 계단(#5635).
+      expect(labels("steampunk_city")).toHaveLength(74);
       expect(labels("steampunk_city").every((l) => l.includes("계단"))).toBe(true);
       // 제 꼬리표를 쓰는 번들은 표면 계약에 적는다.
       expect(tilesetSurface(blank.tilesets.joseon_baram).stairs.size).toBeGreaterThan(20);
