@@ -3971,6 +3971,7 @@
    "event-graphic-resource-tex_oprn_charset_wizarding3",
    "event-graphic-resource-tex_oprn_charset_wizarding4",
    "event-graphic-resource-tex_oprn_charset_wizarding5",
+   "event-graphic-resource-tex_oprn_giant_airship1",
    "event-graphic-resource-tex_scarloxy_charset_people1",
    "event-graphic-resource-tex_scarloxy_charset_people2",
    "npc-character-slot-0",
@@ -4040,7 +4041,7 @@
    "primary"
   ],
   "tags": {
-   "button": 142,
+   "button": 143,
    "details": 2,
    "div": 16,
    "fieldset": 2,
@@ -4051,7 +4052,7 @@
    "p": 3,
    "path": 1,
    "section": 1,
-   "span": 131,
+   "span": 132,
    "summary": 2,
    "svg": 1
   },
@@ -4192,6 +4193,7 @@
    "event-graphic-resource-tex_oprn_charset_wizarding3": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding4": "button",
    "event-graphic-resource-tex_oprn_charset_wizarding5": "button",
+   "event-graphic-resource-tex_oprn_giant_airship1": "button",
    "event-graphic-resource-tex_scarloxy_charset_people1": "button",
    "event-graphic-resource-tex_scarloxy_charset_people2": "button",
    "npc-character-slot-0": "button",
@@ -4352,6 +4354,7 @@
    "event-graphic-resource-tex_oprn_charset_wizarding3": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_wizarding4": "button[button]{}",
    "event-graphic-resource-tex_oprn_charset_wizarding5": "button[button]{}",
+   "event-graphic-resource-tex_oprn_giant_airship1": "button[button]{}",
    "event-graphic-resource-tex_scarloxy_charset_people1": "button[button]{}",
    "event-graphic-resource-tex_scarloxy_charset_people2": "button[button]{}",
    "npc-character-slot-0": "button[button]{}",
@@ -4400,8 +4403,8 @@
    "태그, 쉼표로 구분",
    "패턴"
   ],
-  "testidCount": 162,
-  "controlCount": 152,
+  "testidCount": 163,
+  "controlCount": 153,
   "classCount": 39,
   "rootCount": 1
  },

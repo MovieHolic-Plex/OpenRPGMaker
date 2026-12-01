@@ -608,3 +608,8 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 - Final pixel grids: `harness-data/charset-actor/fantasy-people-picks/<key>/` (`chip.chr.txt`, `meta.json`); baked without redrawing by `src/harnesses/charset-actor/install_fantasy_people.py` into `src/assets/fantasyPeopleCharsets.json` (per-slot RGBA SHA-256 recorded).
 - Selection record: approved directly by the user across batches (`2026-11-27..28`, `selection.by: human`).
 - License: OPRN default-asset terms for the derived edits (`openwiki/licensing.md`); the RTP-derived parts keep CC BY 4.0.
+
+## GiantAirships1 — 3×3 native 48×48 giant airship vehicle & event charset (2026-12-01)
+
+`generated/vehicles/GiantAirships1.png` (576×384 RGBA, 4 occupied 48×48 slots × 3 animation patterns × 4 directions: Grand Fantasy Airship, Victorian Steampunk Dirigible, Imperial Ironclad Dreadnought, Retro Sci-Fi Star Cruiser) is original OPRN artwork generated via Codex image generation + 16-bit EasyRPG palette/outline pixel bake (`pa=0`, `#000000=0`) and indexed in `src/assets/giantAirshipCharsets.json`.
+- License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
