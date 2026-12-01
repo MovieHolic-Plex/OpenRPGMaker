@@ -88,6 +88,9 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   // 지금 보는 맵이 그 빈 맵이었으면 새 장소로 바꾼다(다음 짓기가 빈 맵이 아니라 그 장소와 이어지게).
   // 자리표시 맵은 «이 요청이 시작될 때 게임이 시작하던 빈 맵» 뿐이다 — 시작이 다른 맵에 있던 프로젝트의 빈 맵(이름 붙인 둘째 맵)은 그 프로젝트의 것이다.
   const settleSeedStart = async (result: PiToolExecResult): Promise<PiToolExecResult> => {
+    // 드래그 영역 작업(lockRegion) 중에는 다른 맵(map_blank_start) 삭제·startMapId 변경이 regionWriteGuard 에 막혀
+    // 정상 도구 호출까지 되돌리므로, 빈 시작 맵 자동 정리를 건너뛴다.
+    if (env.ctx.lockRegion) return result;
     let settled: ReturnType<typeof retireSeedStart>;
     try { settled = retireSeedStart(c.run, seedWasStart); } catch { return result; }
     if (!settled.notes.length) return result;

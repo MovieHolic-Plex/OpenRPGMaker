@@ -224,15 +224,17 @@ const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"])
 
 /** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 5천 자)을 더해 4만 자 안에 든다. */
 const SMALL_TOOL_CHARS = 34_000;
-const FAST_REGION_TOOL_CHARS = 58_000;
+const FAST_REGION_TOOL_CHARS = 72_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
-  "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
+  "tile_erase", "show_map_region", "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
-  "fill_region_wfc", "list_spatial_designs", "stamp_object", "create_transfer_pair", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
-  "fill_region", "tile_erase", "list_tileset_references", "read_tileset_reference",
-  "place_npc", "add_people", "add_event", "upsert_event", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
+  "list_spatial_designs", "stamp_object", "tile_erase", "show_map_region", "find_empty_ground", "furnish_outdoor_area",
+  "lay_beodeul_grass", "place_props", "paint_road", "fill_region", "fill_region_wfc", "create_transfer_pair",
+  "find_events", "upsert_event", "delete_event", "store_search", "store_install", "draw_object",
+  "move_object", "dress_room", "place_npc", "add_people", "add_event",
+  "list_tileset_references", "read_tileset_reference", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];
 function parseArchetypeRecommendedTools(task: string): string[] {
   const m = /\(권장 도구:\s*([^)\n]+)\)/u.exec(task);

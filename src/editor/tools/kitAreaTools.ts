@@ -46,16 +46,22 @@ export const KIT_AREA_TOOLS: readonly ToolDefinition[] = [{
     mapId: { type: "string" },
     limit: { type: "integer", minimum: 1, maximum: 8 },
     region: { type: "string", enum: [...REGIONS], description: "all|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right|center (기본 all)" },
+    area: { ...RECT_SCHEMA, description: "{x,y,w,h} 찾을 정확한 사각형(선택 영역 등). 주면 region 대신 이 사각형 안에서만 찾는다." },
   }, required: ["mapId"], additionalProperties: false },
   fillsCurrentMapId: true,
   run(project, args) {
     const map = project.maps[String(args.mapId)];
     if (!map) throw new ToolError(`맵을 찾을 수 없습니다: ${String(args.mapId)}`, { code: "map-not-found" });
+    const given = args.area as Rect | undefined;
+    if (given !== undefined && ![given?.x, given?.y, given?.w, given?.h].every(Number.isInteger)) {
+      throw new ToolError("area 는 정수 {x,y,w,h} 입니다.", { code: "invalid-args", mapId: map.id });
+    }
     const region = (REGIONS as readonly string[]).includes(String(args.region)) ? args.region as Region : "all";
-    const zone = regionRect(map, region);
-    const areas = findEmptyGround(project, map, Number.isInteger(args.limit) ? Number(args.limit) : 4, 6, region === "all" ? undefined : zone);
+    const zone = given ?? regionRect(map, region);
+    const scopedZone = given !== undefined || region !== "all";
+    const areas = findEmptyGround(project, map, Number.isInteger(args.limit) ? Number(args.limit) : 4, 6, scopedZone ? zone : undefined);
     const bare = measureBareGround(project, map, zone);
-    const head = `${map.name}${region === "all" ? "" : ` ${region} (${zone.x},${zone.y}) ${zone.w}×${zone.h}`} 맨땅 ${Math.round(bare.bareShare * 100)}%`;
+    const head = `${map.name}${!scopedZone ? "" : ` ${given ? "area" : region} (${zone.x},${zone.y}) ${zone.w}×${zone.h}`} 맨땅 ${Math.round(bare.bareShare * 100)}%`;
     // 이름표를 모르는 칩셋(OPEN_GROUND)이면 그 칩셋의 야외 소품 이름을 같이 준다 — furnish_outdoor_area 의 props 로 고를 수 있게.
     const tileset = project.tilesets[map.tilesetId];
     const props = tileset && areas.some(a => a.ground === OPEN_GROUND) ? openGroundProps(tileset) : undefined;

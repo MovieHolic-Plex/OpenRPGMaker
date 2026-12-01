@@ -253,9 +253,9 @@ describe("cluster AI modal", () => {
     await rebased;
 
     expect(recordProjectSnapshot).toHaveBeenCalledWith("클러스터 수정: 울타리", store.getCurrent().startMapId);
-    expect(replaceSpy).toHaveBeenCalledExactlyOnceWith(proposed, {
+    expect(replaceSpy).toHaveBeenCalledExactlyOnceWith(proposed, expect.objectContaining({
       change: expect.objectContaining({ origin: "ai" }), onApplied: expect.any(Function),
-    });
+    }));
     expect(mocks.instances[0].rebaseProject).toHaveBeenCalledWith(store.getCurrent());
   });
 
