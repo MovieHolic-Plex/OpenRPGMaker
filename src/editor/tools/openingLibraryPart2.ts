@@ -67,13 +67,14 @@ export function buildLibraryPart2(
 
     // 39. 1-Bit 맥/월드 오브 호러 레트로 OS 창
     case "rpg-boot-1bit": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const layers: AnimaticLayer[] = [
         { id: "os-shadow", kind: "shape", shape: "rect", role: "background", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX + 6, y: CY + 6, width: 300, height: 154, color: "#111111" },
         { id: "os-win", kind: "shape", shape: "rect", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 300, height: 154, color: "#f4f4f0", outline: { color: "#111111", width: 3 } },
         { id: "os-bar", kind: "shape", shape: "rect", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0, x: CX, y: CY - 77, width: 300, height: 22, color: "#111111" },
         { id: "os-meter", kind: "shape", shape: "rect", role: "effect", space: "screen", anchorX: 0, anchorY: 0.5, x: CX - 110, y: CY + 54, width: 220, height: 8, color: "#111111", keys: { scaleX: [{ atMs: 0, value: 0.05 }, { atMs: Math.round(d * 0.72), value: 1, ease: "ease-out" }] } },
-        { id: "os-bar-t", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY - 66, width: 280, height: 16, text: "SYSTEM ALERT // DOOM 14%", color: "#f4f4f0", typography: { fontSize: 10.5, align: "center", weight: 800, style: "ink" } },
-        { id: "os-body", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY - 2, width: 268, height: 76, text: sub || `${title}\n\n옛 신이 깨어날 징조가 감지되었습니다.\n계속하시겠습니까?  [ Y / N ]`, color: "#111111", typography: { fontSize: 12, align: "center", weight: 700, style: "ink", typewriterMs: Math.min(1400, Math.round(d * 0.65)) } },
+        { id: "os-bar-t", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY - 66, width: 280, height: 16, text: lb[0] || input.stampText || "SYSTEM // BOOT", color: "#f4f4f0", typography: { fontSize: 10.5, align: "center", weight: 800, style: "ink" } },
+        { id: "os-body", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY - 2, width: 268, height: 76, text: lb[1] || sub || `${title}\n\n[ Y / N ]`, color: "#111111", typography: { fontSize: 12, align: "center", weight: 700, style: "ink", typewriterMs: Math.min(1400, Math.round(d * 0.65)) } },
       ];
       return { layers, background: "#d4d4ce", defaultFx: [], paper: { kind: "halftone", opacity: 0.42 }, vignette: 0.25, suppressTitleOverlay: true };
     }
@@ -93,20 +94,24 @@ export function buildLibraryPart2(
     // 41. 평온함 오염 글리치 호러 (Doki Doki / Meta Horror)
     case "glitch-corrupt": {
       const corruptAt = Math.round(d * 0.5);
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
+      const calmLine = lb[0] || input.title || "평온한 하루가 시작된다.";
+      const errLine = lb[1] || input.stampText || sub || "MEMORY CORRUPTED";
       const layers: AnimaticLayer[] = [];
       if (hasImg(project, input.resourceId)) {
         layers.push({ id: "gc-bg", kind: "image", role: "background", resourceId: input.resourceId.trim(), anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: W, height: H, sampling: "linear" });
       }
       layers.push(
-        { id: "gc-calm", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 340, height: 36, text: "오늘도 평화로운 하루가 시작됩니다.", color: "#ffffff", typography: { fontSize: 16, align: "center", weight: 700 }, endMs: corruptAt },
+        { id: "gc-calm", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 340, height: 36, text: calmLine, color: "#ffffff", typography: { fontSize: 16, align: "center", weight: 700 }, endMs: corruptAt },
         { id: "gc-red", kind: "shape", shape: "rect", role: "effect", space: "screen", anchorX: 0, anchorY: 0, x: 0, y: 0, width: W, height: H, color: "#7f1d1d", blend: "multiply", startMs: corruptAt, opacity: 0.72 },
-        { id: "gc-err", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 380, height: 48, text: "D0 N0T L00K B4CK // 0xDEAD", color: "#f87171", typography: { fontSize: 22, align: "center", weight: 900, style: "neon" }, startMs: corruptAt, boil: { fps: 14, px: 3.5, seed: 99 } },
+        { id: "gc-err", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 380, height: 48, text: errLine, color: "#f87171", typography: { fontSize: 22, align: "center", weight: 900, style: "neon" }, startMs: corruptAt, boil: { fps: 14, px: 3.5, seed: 99 } },
       );
       return { layers, background: "#0a0406", defaultFx: [], scanlines: { opacity: 0.34, step: 3, glitch: 0.85, tint: "#ef4444" }, grain: 0.12, vignette: 0.56, suppressTitleOverlay: true, shakeAtMs: corruptAt };
     }
 
     // 42. 위성 궤도 타깃 락온 3단계 줌인 (현대 첩보/군사)
     case "satellite-zoom": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const layers: AnimaticLayer[] = [];
       if (hasImg(project, input.resourceId)) {
         layers.push({
@@ -120,7 +125,7 @@ export function buildLibraryPart2(
       }
       layers.push(
         { id: "sz-ring", kind: "shape", shape: "ring", role: "effect", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 136, height: 136, color: "#38bdf8", outline: { color: "#38bdf8", width: 2 }, keys: { scaleX: [{ atMs: 0, value: 1.7 }, { atMs: Math.round(d * 0.66), value: 0.72, ease: "back-out" }], scaleY: [{ atMs: 0, value: 1.7 }, { atMs: Math.round(d * 0.66), value: 0.72, ease: "back-out" }] } },
-        { id: "sz-lock", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY + 62, width: 220, height: 22, text: "TARGET LOCKED // 37.56°N 126.97°E", color: "#f87171", typography: { fontSize: 10.5, align: "center", weight: 800, style: "neon" }, startMs: Math.round(d * 0.64) },
+        { id: "sz-lock", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY + 62, width: 240, height: 22, text: lb[0] || input.stampText || "TARGET LOCKED", color: "#f87171", typography: { fontSize: 10.5, align: "center", weight: 800, style: "neon" }, startMs: Math.round(d * 0.64) },
       );
       return { layers, background: "#040b14", defaultFx: [], paper: { kind: "radar", opacity: 0.45 }, scanlines: { opacity: 0.26, step: 3, glitch: 0.3 }, vignette: 0.52, suppressTitleOverlay: true, shakeAtMs: Math.round(d * 0.66) };
     }
@@ -139,14 +144,26 @@ export function buildLibraryPart2(
 
     // 44. 탐정 증거 보드 + 붉은 수사 실 (Ace Attorney / Detective)
     case "evidence-board": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const pins: [number, number][] = [[104, 104], [242, 86], [374, 126], [192, 182], [336, 192]];
+      const cardImgs = [input.resourceId, input.afterResourceId, input.foregroundResourceId];
       const layers: AnimaticLayer[] = [
         ...pins.map(([px, py], i): AnimaticLayer => ({
-          id: `eb-note-${i}`, kind: "shape", shape: "rect", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: px, y: py, width: 78, height: 54, rotation: (i % 2 === 0 ? -4 : 5), color: i % 2 === 0 ? "#fef3c7" : "#f1f5f9", outline: { color: "#451a03", width: 1.5 },
+          id: `eb-note-${i}`, kind: "shape", shape: "rect", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: px, y: py, width: 82, height: 56, rotation: (i % 2 === 0 ? -4 : 5), color: i % 2 === 0 ? "#fef3c7" : "#f1f5f9", outline: { color: "#451a03", width: 1.5 },
         })),
+        ...pins.flatMap(([px, py], i): AnimaticLayer[] => {
+          const rid = cardImgs[i];
+          if (hasImg(project, rid)) {
+            return [{ id: `eb-img-${i}`, kind: "image", role: "foreground", space: "screen", resourceId: rid.trim(), anchorX: 0.5, anchorY: 0.5, x: px, y: py + 2, width: 70, height: 42, rotation: (i % 2 === 0 ? -4 : 5), sampling: "linear" }];
+          }
+          if (lb[i]) {
+            return [{ id: `eb-txt-${i}`, kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: px, y: py + 2, width: 72, height: 34, rotation: (i % 2 === 0 ? -4 : 5), text: lb[i]!, color: "#1c1917", typography: { fontSize: 8.5, align: "center", weight: 700, style: "ink" } }];
+          }
+          return [];
+        }),
         { id: "eb-string", kind: "path", role: "effect", space: "screen", anchorX: 0, anchorY: 0, x: 0, y: 0, width: W, height: H, color: "#dc2626", path: { points: [pins[0]!, pins[1]!, pins[2]!, pins[4]!, pins[3]!, pins[1]!], lineWidth: 2.2, drawMs: Math.round(d * 0.72) } },
         ...pins.map(([px, py], i): AnimaticLayer => ({
-          id: `eb-pin-${i}`, kind: "shape", shape: "ellipse", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: px, y: py - 18, width: 9, height: 9, color: "#ef4444", outline: { color: "#ffffff", width: 1.2 },
+          id: `eb-pin-${i}`, kind: "shape", shape: "ellipse", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: px, y: py - 20, width: 9, height: 9, color: "#ef4444", outline: { color: "#ffffff", width: 1.2 },
         })),
       ];
       return { layers, background: "#4a321e", defaultFx: ["dust"], paper: { kind: "parchment", opacity: 0.45 }, vignette: 0.55 };
@@ -155,10 +172,11 @@ export function buildLibraryPart2(
     // 45. 심전도(ECG) 박동 → 플랫라인 호러
     case "heartbeat-ecg": {
       const flatAt = Math.round(d * 0.62);
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const ecgPts: [number, number][] = [[16, CY], [90, CY], [110, CY - 12], [124, CY + 14], [142, CY - 56], [156, CY + 42], [174, CY], [230, CY], [248, CY - 12], [262, CY + 14], [278, CY - 46], [292, CY + 32], [308, CY], [464, CY]];
       const layers: AnimaticLayer[] = [
         { id: "hb-wave", kind: "path", role: "effect", space: "screen", anchorX: 0, anchorY: 0, x: 0, y: 0, width: W, height: H, color: "#22c55e", path: { points: ecgPts, lineWidth: 2.8, drawMs: Math.round(d * 0.78) } },
-        { id: "hb-warn", kind: "text", role: "credit", space: "screen", anchorX: 0, anchorY: 0, x: 300, y: 42, width: 158, height: 22, text: "BPM : 00 [FLATLINE]", color: "#ef4444", typography: { fontSize: 11, align: "right", weight: 800, style: "neon" }, startMs: flatAt },
+        { id: "hb-warn", kind: "text", role: "credit", space: "screen", anchorX: 0, anchorY: 0, x: 280, y: 42, width: 178, height: 22, text: lb[0] || input.stampText || "BPM : 00 [FLATLINE]", color: "#ef4444", typography: { fontSize: 11, align: "right", weight: 800, style: "neon" }, startMs: flatAt },
       ];
       return { layers, background: "#030906", defaultFx: [], scanlines: { opacity: 0.34, step: 3, glitch: 0.4, tint: "#22c55e" }, vignette: 0.62, suppressTitleOverlay: true, shakeAtMs: flatAt };
     }

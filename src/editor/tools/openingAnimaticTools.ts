@@ -2,6 +2,7 @@ import { retimeOpeningAnimatic, validateOpeningAnimatic, animaticResourceIds, AN
 import type { CinematicScene, CinematicSequence, Project } from '@/project/types';
 import { CINEMATIC_SCENE_LIMIT, keepOpeningStage } from '@/project/cinematicSettings';
 import { catalogLookup, characterSheetKind, hasOpeningImage } from './cinematicTools';
+import { resolveOpeningStageSize } from './openingStageAdapt';
 import { ToolError, type ToolDefinition, type JsonSchema, type ToolExecResult } from './types';
 import { unsuitableOpeningStillMessage } from '@/assets/openingStillMoods';
 import references from '@/assets/openingReferences.json' with { type: "json" };
@@ -256,15 +257,21 @@ function charsetActorLayer(project: Project, s: Shot, args: Record<string, unkno
 }
 
 export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
-  definition('get_animatic_capabilities', '시간축·레이어·카메라·큐 계약과 예시 조회.', 'read', schema({}), () => ({ summary: '애니메틱은 실제 시간 기반2D 합성입니다.', data: {
-    coordinates: 'stage px, anchors0..1, rotation degrees; all times shot-local milliseconds', limits: ANIMATIC_LIMITS,
-    easing: 'linear/ease-in/ease-out/ease-in-out/step; ease belongs to destination key; hold endpoint values outside range',
-    layer: { required: 'id,kind,x,y,width,height', kinds: 'image/text/shape/particles/shaft/glow/emote/caption', order: 'array back-to-front (caption overlays compose last, above the letterbox board)',
-      anchors: 'x,y is the position of the ANCHOR POINT, not the top-left corner. Default anchor is 0.5,0.5 = center, so a 384×216 background at x:0,y:0 covers only the top-left quadrant. For a full-stage background use place_opening_background (anchorX/Y:0, x:0, y:0, width/height = stage) or set anchorX:0, anchorY:0 explicitly.',
-      optional: 'role(background/actor/foreground/prop/effect/credit), resourceId(image), text(text), color, shape(rect/ellipse/line), anchorX/Y, scaleX/Y(negative mirrors), rotation,opacity,startMs,endMs,space(world/screen),parallax(0..2),blend(source-over/lighter/screen/multiply)',
+  definition('get_animatic_capabilities', '시간축·레이어·카메라·큐 계약과 예시 조회.', 'read', schema({}), (p) => ({ summary: '애니메틱은 실제 시간 기반 2D 합성입니다.', data: {
+    projectStageSize: resolveOpeningStageSize(p),
+    coordinates: 'stage px (any width×height 64..1920 — 4:3 320×240/640×480/1024×768, 16:9 480×270/1280×720/1920×1080, portrait, square), anchors 0..1, rotation degrees; all times shot-local milliseconds', limits: ANIMATIC_LIMITS,
+    easing: 'linear/ease-in/ease-out/ease-in-out/back-out/step; ease belongs to destination key; hold endpoint values outside range',
+    layer: { required: 'id,kind,x,y,width,height', kinds: 'image/text/shape/path/particles/shaft/glow/emote/caption', order: 'array back-to-front (caption overlays compose last, above the letterbox board)',
+      anchors: 'x,y is the position of the ANCHOR POINT, not the top-left corner. Default anchor is 0.5,0.5 = center, so a full-stage background at x:0,y:0 covers only the top-left quadrant. For a full-stage background use place_opening_background (anchorX/Y:0, x:0, y:0, width/height = stage) or set anchorX:0, anchorY:0 explicitly.',
+      optional: 'role(background/actor/foreground/prop/effect/credit), resourceId(image), text(text), color, shape(rect/ellipse/line/ring/diamond), anchorX/Y, scaleX/Y(negative mirrors), rotation,opacity,startMs,endMs,space(world/screen),parallax(0..2),blend(source-over/lighter/screen/multiply),clip,path,boil,outline',
       keys: '{x/y/scaleX/scaleY/rotation/opacity/frame:[{atMs,value,ease?}]}',
       sampling: 'nearest/linear; sheets default nearest, other images default linear', crop: '{x,y,width,height} source pixels', sheet: '{frameWidth,frameHeight,columns,count,fps,loop?}; frame keys select poses; crop and sheet exclusive',
-      typography: '{fontSize?,weight?,align:left/center/right,typewriterMs?}', particles: '{preset:rain/snow/sparks/dust/stars/petals/paper/meteors,count,seed,speed?,size?}; meteors = shooting stars that streak down-left across the box with a fading tail (speed = streak px/s, default 260; count 3..8 reads as an occasional meteor shower); petals = cherry-blossom petals drifting down and sideways (colour = petal pink), paper = fluttering paper sheets (colour = white)',
+      typography: '{fontSize?,weight?,align:left/center/right,typewriterMs?,style?:cinematic/ink/neon}',
+      clip: 'stage-space mask: {kind:"rect",x,y,width,height,borderColor?,borderWidth?} or {kind:"polygon",points:[[x,y],…],borderColor?,borderWidth?}; slices generated CGs into shards, comic panels, doorways, or irises',
+      path: 'kind:"path": {points:[[x,y],…],lineWidth?,drawMs?,dash?,arrowHead?,closed?,fillColor?,smooth?}; progressive vector draw-on (routes, cracks, constellations, magic circles, brush strokes, ECG waves)',
+      boil: '{fps?(2..24),px?(0.2..8),seed?}; deterministic hand-drawn line-boil jitter on any layer',
+      outline: '{color,width?(0.5..12)}; crisp 8-direction sticker/standee/border outline on image or shape layers',
+      particles: '{preset:rain/snow/sparks/dust/stars/petals/paper/meteors,count,seed,speed?,size?}; meteors = shooting stars that streak down-left across the box with a fading tail (speed = streak px/s, default 260; count 3..8 reads as an occasional meteor shower); petals = cherry-blossom petals drifting down and sideways (colour = petal pink), paper = fluttering paper sheets (colour = white)',
       tint: 'image-only {color, amount?(0..1, default 1)}: recolours the opaque pixels, alpha kept. amount 1 = solid silhouette (a legendary monster crossing the moon, a shadow sliding over the grass), 0.3..0.6 = night/sunset wash on one sprite',
       region: 'image-only masked loop: {x,y,width,height,mode:scroll-x/scroll-y/palette-cycle/strip,pixels?,everyTicks?,tickMs?,wrap?,colors?,frames?}; layer-local pixels, so with no crop they are source-image pixels; only that window animates',
       shaft: 'kind:shaft: {spread(0..0.95),softness(0..1),dust:{count,seed,speed?,size?},pulse}; angled beam drawn as dithered pixel cells, dust only inside the beam mask',
@@ -272,9 +279,9 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
       emote: 'kind:emote: {preset:exclaim/question/ellipsis/heart/sweat,tail:down/none,popMs?,outMs?}; procedural pixel bubble, no external image; box size is in stage px like every other layer',
       caption: 'kind:caption: {cues:[{atMs,text,color?,typewriterMs?}],safeArea?,fadeOutMs?}; bottom bar captions',
       walk: 'image+sheet only: {stride,frames[],holdFrame?,phase?}; the pose advances with travelled x, so feet do not slide',
-      type: 'text/caption font sizes are measured in GRID pixels when the shot has a pixelGrid (no grid: stage pixels). Recommend authoring the shot at width/height == pixelGrid size (e.g. 384×216) so every number in the shot is already a grid pixel.',
+      type: 'text/caption font sizes are measured in GRID pixels when the shot has a pixelGrid (no grid: stage pixels). Recommend authoring the shot at width/height == pixelGrid size (e.g. 384×216 or 320×240) so every number in the shot is already a grid pixel.',
       pulse: '{hz(0.05..20),amount(0..1),pattern:pulse/flicker,seed}; seeded, pure function of time' },
-    composition: 'width,height,layers; background?,letterbox(0..0.25)?, pixelGrid?, camera?, transition?, audioCues?',
+    composition: 'width,height,layers; background?,letterbox(0..0.25)?, pixelGrid?, upscale?(smooth/nearest), camera?, transition?, audioCues?, vignette?({strength,color?}), grain?({strength,seed?}), scanlines?({opacity?,step?,glitch?,tint?}), paper?({kind:parchment/notebook/woodcut/halftone/blueprint/film-sprocket/newspaper/hanji/radar,opacity?}), ground?({horizonY,colorA,colorB,fogColor?,speed?,style?:snow/desert/grid/water/road/ocean/starfield})',
     pixelGrid: '{width,height} stage integer resolution (e.g.384×216, must fit the stage). The shot rasterises there and upscales by the largest integer factor, letterboxed; layer/camera coordinates, image sizes and letterbox bars snap to it so sprites, backgrounds and particles share ONE pixel size. Omit for the classic smooth stage; pre-existing animatics are unchanged. Use it with set_opening_pixel_grid.',
     captionTrack: 'set_opening_caption places the line inside the letterbox band when letterbox is set (reference framing), otherwise safeArea above the bottom edge. Typewriter timing reuses typography.typewriterMs; a cue colour overrides the layer colour; only the last cue fades out, ending at the layer/shot end. Reading time counts these characters.',
     camera: '{x?,y?,zoom?,rotation?,keys:{x/y/zoom/rotation:[{atMs,value,ease?}]},shake:{atMs,durationMs,amplitude,frequency?,seed?}}',
@@ -389,7 +396,7 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
     else opening.musicResourceId = music;
     return { summary: `오프닝 음악: ${opening.musicResourceId ?? '없음'}.`, data: { musicResourceId: opening.musicResourceId ?? null } };
   }),
-  definition('create_opening_animatic_shot', '빈 합성 샷 추가. 교체는 replace:true와 clearLayers:true를 함께 명시해야 기존 레이어를 지웁니다. track:"title-intro" 면 게임을 켜면 타이틀 앞에 도는 인트로(opening=새 게임 뒤 장면과 따로).', 'write', schema({ shotId: str, durationMs: integer, width: integer, height: integer, background: str, index: integer, replace: { type: 'boolean' }, clearLayers: { type: 'boolean' }, narration: str, track: trackSchema }, ['shotId', 'durationMs']), (p, args) => {
+  definition('create_opening_animatic_shot', '빈 합성 샷 추가(해상도 생략 시 프로젝트 playResolution 자동 맞춤; 4:3·16:9·세로·도트 등 자유 지정). 교체는 replace:true와 clearLayers:true를 함께 명시해야 기존 레이어를 지웁니다. track:"title-intro" 면 게임을 켜면 타이틀 앞에 도는 인트로.', 'write', schema({ shotId: str, durationMs: integer, width: integer, height: integer, background: str, index: integer, replace: { type: 'boolean' }, clearLayers: { type: 'boolean' }, narration: str, track: trackSchema, paper: obj, ground: obj, scanlines: obj, vignette: obj, grain: obj }, ['shotId', 'durationMs']), (p, args) => {
     const track = trackArg(args.track), otherTrack = trackOfShot(p, String(args.shotId ?? '').trim());
     if (otherTrack && otherTrack !== track) throw new ToolError(`샷 ${String(args.shotId)} 은 이미 ${otherTrack} 트랙에 있습니다. 다른 shotId 를 쓰세요.`, { code: 'scene-exists' });
     const id = text(args.shotId, 'shotId'), duration = Number(args.durationMs), opening = structuredClone(trackSequence(p, track) ?? { enabled: true, skippable: true, scenes: [] });
@@ -398,7 +405,8 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
     if (!opening.scenes.some(sc => sc.kind === 'animatic') && opening.scenes.every(sc => (sc.kind === 'text' && isTitleCardNarration(sc.narration, p.system?.titleScreen?.title ?? p.meta?.title)) || isFactoryOpeningScene(sc))) {
       opening.scenes = [];
     }
-    const width = Number(args.width ?? 1280), height = Number(args.height ?? 720);
+    const defaultSize = p.system?.playResolution || p.system?.dialogueStyle === 'dual-fullbody-veil' ? resolveOpeningStageSize(p) : { width: 1280, height: 720 };
+    const width = Number(args.width ?? defaultSize.width), height = Number(args.height ?? defaultSize.height);
     const rawBg = typeof args.background === 'string' ? args.background.trim() : '';
     const bgIsResource = Boolean(rawBg && !rawBg.startsWith('#') && hasOpeningImage(p, rawBg));
     const shotIndex = existing >= 0 ? existing : (args.index === undefined ? opening.scenes.length : Number(args.index));
@@ -415,6 +423,11 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
         // 도트 격자는 저절로 켜지 않는다 — 레트로 화풍을 고른 때만 set_opening_pixel_grid 로 명시한다(2026-11-29 격자 강제 해제).
         ...(width === 384 && height === 216 ? { letterbox: 0.15 } : {}),
         ...(defaultTransition ? { transition: defaultTransition } : {}),
+        ...(args.paper && typeof args.paper === 'object' ? { paper: structuredClone(args.paper) as OpeningAnimatic['paper'] } : {}),
+        ...(args.ground && typeof args.ground === 'object' ? { ground: structuredClone(args.ground) as OpeningAnimatic['ground'] } : {}),
+        ...(args.scanlines && typeof args.scanlines === 'object' ? { scanlines: structuredClone(args.scanlines) as OpeningAnimatic['scanlines'] } : {}),
+        ...(args.vignette && typeof args.vignette === 'object' ? { vignette: structuredClone(args.vignette) as OpeningAnimatic['vignette'] } : {}),
+        ...(args.grain && typeof args.grain === 'object' ? { grain: structuredClone(args.grain) as OpeningAnimatic['grain'] } : {}),
         layers: initialLayers,
       },
     };
