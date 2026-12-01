@@ -614,34 +614,46 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
     ...autoTrafficRoutes(minor, grid, { vehicles: civil.length ? civil : mix, drive: "right", headwaySec: 22 }).routes,
     ...turnRoutes,
   ];
-  // 단독 횡단보도 신호등·과속방지턱·어린이보호구역 연동: 대로 보행신호 정지선 + 이면도로 감속/바운스 구간 부착.
+  // 단독 횡단보도 신호등·과속방지턱·어린이보호구역 연동: 직진 노선뿐 아니라 3점 회전 노선의 가로 구간에도 보행신호 정지선·감속 구간을 부착.
   for (const rt of routes) {
-    if (rt.path.length !== 2 || rt.path[0]!.y !== rt.path[1]!.y) continue;
-    const laneY = rt.path[0]!.y;
-    const goRight = rt.path[1]!.x > rt.path[0]!.x;
+    if (rt.path.length < 2) continue;
     const signals: MapTransitSignal[] = [];
-    for (const c of crossings) {
-      if (c.band.s.t !== "blvd" || c.band.roadY === undefined) continue;
-      if (laneY < c.band.roadY || laneY >= c.band.roadY + c.band.roadW!) continue;
-      const stopX = goRight ? c.x - 1 : c.x + 2;
-      const idx = straightPathIndex(rt.path, stopX, laneY);
-      if (idx === null) continue;
-      const crossCells: Array<{ x: number; y: number }> = [];
-      for (let x = c.x; x <= c.x + 1; x++) for (let y = c.band.roadY; y < c.band.roadY + c.band.roadW!; y++) crossCells.push({ x, y });
-      signals.push({ index: idx, axis: "ew", crossCells });
+    const slowZones: MapTransitSlowZone[] = [];
+    let segOffset = 0;
+    for (let si = 0; si + 1 < rt.path.length; si += 1) {
+      const a = rt.path[si]!, b = rt.path[si + 1]!;
+      const segLen = Math.abs(b.x - a.x) + Math.abs(b.y - a.y);
+      if (a.y === b.y && a.x !== b.x) {
+        const laneY = a.y;
+        const goRight = b.x > a.x;
+        const idxOnSeg = (x: number): number | null => {
+          const local = straightPathIndex([a, b], x, laneY);
+          return local === null ? null : segOffset + local;
+        };
+        for (const c of crossings) {
+          if (c.band.s.t !== "blvd" || c.band.roadY === undefined) continue;
+          if (laneY < c.band.roadY || laneY >= c.band.roadY + c.band.roadW!) continue;
+          const stopX = goRight ? c.x - 1 : c.x + 2;
+          const idx = idxOnSeg(stopX);
+          if (idx === null) continue;
+          const crossCells: Array<{ x: number; y: number }> = [];
+          for (let x = c.x; x <= c.x + 1; x++) for (let y = c.band.roadY; y < c.band.roadY + c.band.roadW!; y++) crossCells.push({ x, y });
+          signals.push({ index: idx, axis: "ew", crossCells });
+        }
+        for (const sb of speedBumps) {
+          if (sb.band.roadY === undefined || laneY < sb.band.roadY || laneY >= sb.band.roadY + sb.band.roadW!) continue;
+          const idx = idxOnSeg(sb.x);
+          if (idx !== null) slowZones.push({ from: Math.max(0, idx - 1), to: idx + 1, speedMul: 0.46, bump: true });
+        }
+        for (const sz of schoolZones) {
+          if (sz.band.roadY === undefined || laneY < sz.band.roadY || laneY >= sz.band.roadY + sz.band.roadW!) continue;
+          const idx = idxOnSeg(sz.x);
+          if (idx !== null) slowZones.push({ from: Math.max(0, idx - 3), to: idx + 5, speedMul: 0.62 });
+        }
+      }
+      segOffset += segLen;
     }
     if (signals.length) rt.signals = signals;
-    const slowZones: MapTransitSlowZone[] = [];
-    for (const sb of speedBumps) {
-      if (sb.band.roadY === undefined || laneY < sb.band.roadY || laneY >= sb.band.roadY + sb.band.roadW!) continue;
-      const idx = straightPathIndex(rt.path, sb.x, laneY);
-      if (idx !== null) slowZones.push({ from: Math.max(0, idx - 1), to: idx + 1, speedMul: 0.46, bump: true });
-    }
-    for (const sz of schoolZones) {
-      if (sz.band.roadY === undefined || laneY < sz.band.roadY || laneY >= sz.band.roadY + sz.band.roadW!) continue;
-      const idx = straightPathIndex(rt.path, sz.x, laneY);
-      if (idx !== null) slowZones.push({ from: Math.max(0, idx - 3), to: idx + 5, speedMul: 0.62 });
-    }
     if (slowZones.length) rt.slowZones = slowZones;
   }
   if (uses.length) b.notes.push(`lots: ${uses.join(" · ")}`);

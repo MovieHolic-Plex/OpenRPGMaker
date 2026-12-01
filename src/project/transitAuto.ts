@@ -241,25 +241,53 @@ export function autoTrafficRoutes(bands: readonly RoadBand[], grid: GridLike, op
             });
           }
         } else {
-          // 폭 2칸 일방 남북 이면도로(남쪽행) × 대로 교차로: 동행→남행 우회전 + 남행→동행 좌회전
-          routes.push({
-            id: `turn-ew${ew.edge}-ns${ns.edge}-down`,
-            name: `교차로 (${ns.edge},${ew.edge}) 동행→남행 우회전`,
-            kind: "road",
-            path: [{ x: loX, y: ewRightY }, { x: nsDownX, y: ewRightY }, { x: nsDownX, y: hiY }],
-            vehicles: rotate(mix, routes.length * 2),
-            headwaySec: Math.max(18, turnHeadway + 4),
-            ...(downShift ? { laneShift: downShift } : {}),
-          });
-          routes.push({
-            id: `turn-ns${ns.edge}-ew${ew.edge}-right`,
-            name: `교차로 (${ns.edge},${ew.edge}) 남행→동행 좌회전`,
-            kind: "road",
-            path: [{ x: nsDownX, y: loY }, { x: nsDownX, y: ewRightY }, { x: hiX, y: ewRightY }],
-            vehicles: rotate(mix, routes.length * 2 + 1),
-            headwaySec: Math.max(20, turnHeadway + 6),
-            ...(downShift ? { laneShift: downShift } : {}),
-          });
+          // 폭 2~3칸 일방 남북 이면도로 × 대로 교차로: narrowDir(ns)이 배정한 주행 방향에 맞춰 회전 노선 생성
+          const nsDir = narrowDir(ns);
+          if (nsDir === "up") {
+            const nsUpX = transitLane("up", ns.edge, ns.width, drive).lane;
+            const nsUpShift = shiftOf(ns, "up")?.ns;
+            const ewLeftY = transitLane("left", ew.edge, ew.width, drive).lane;
+            const ewLeftShift = shiftOf(ew, "left")?.ew;
+            const rightUpShift = ewShift || nsUpShift ? { ...(ewShift ? { ew: ewShift } : {}), ...(nsUpShift ? { ns: nsUpShift } : {}) } : undefined;
+            const leftUpShift = ewLeftShift || nsUpShift ? { ...(ewLeftShift ? { ew: ewLeftShift } : {}), ...(nsUpShift ? { ns: nsUpShift } : {}) } : undefined;
+            routes.push({
+              id: `turn-ew${ew.edge}-ns${ns.edge}-up`,
+              name: `교차로 (${ns.edge},${ew.edge}) 동행→북행 좌회전`,
+              kind: "road",
+              path: [{ x: loX, y: ewRightY }, { x: nsUpX, y: ewRightY }, { x: nsUpX, y: loY }],
+              vehicles: rotate(mix, routes.length * 2),
+              headwaySec: Math.max(18, turnHeadway + 4),
+              ...(rightUpShift ? { laneShift: rightUpShift } : {}),
+            });
+            routes.push({
+              id: `turn-ns${ns.edge}-ew${ew.edge}-left`,
+              name: `교차로 (${ns.edge},${ew.edge}) 북행→서행 좌회전`,
+              kind: "road",
+              path: [{ x: nsUpX, y: hiY }, { x: nsUpX, y: ewLeftY }, { x: loX, y: ewLeftY }],
+              vehicles: rotate(mix, routes.length * 2 + 1),
+              headwaySec: Math.max(20, turnHeadway + 6),
+              ...(leftUpShift ? { laneShift: leftUpShift } : {}),
+            });
+          } else {
+            routes.push({
+              id: `turn-ew${ew.edge}-ns${ns.edge}-down`,
+              name: `교차로 (${ns.edge},${ew.edge}) 동행→남행 우회전`,
+              kind: "road",
+              path: [{ x: loX, y: ewRightY }, { x: nsDownX, y: ewRightY }, { x: nsDownX, y: hiY }],
+              vehicles: rotate(mix, routes.length * 2),
+              headwaySec: Math.max(18, turnHeadway + 4),
+              ...(downShift ? { laneShift: downShift } : {}),
+            });
+            routes.push({
+              id: `turn-ns${ns.edge}-ew${ew.edge}-right`,
+              name: `교차로 (${ns.edge},${ew.edge}) 남행→동행 좌회전`,
+              kind: "road",
+              path: [{ x: nsDownX, y: loY }, { x: nsDownX, y: ewRightY }, { x: hiX, y: ewRightY }],
+              vehicles: rotate(mix, routes.length * 2 + 1),
+              headwaySec: Math.max(20, turnHeadway + 6),
+              ...(downShift ? { laneShift: downShift } : {}),
+            });
+          }
         }
         crossIdx += 1;
       }

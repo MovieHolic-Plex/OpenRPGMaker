@@ -911,8 +911,8 @@ export function stepTransitSim(sim: TransitSim, dtSec: number, isBlocked: (x: nu
   // 열린 노선: 간격마다 시작점에 새 차(시작 자리가 비었을 때만)
   sim.routes.forEach((r, ri) => {
     if (r.loop) return;
-    // 장면이 부르는 노선: 스위치가 꺼져 있으면 나오지 않고, 켜지는 걸음에 바로 나오도록 시계를 간격에 붙여 둔다.
-    if (r.callSwitch && !switchOn(r.callSwitch)) { sim.spawnClock[ri] = r.headwaySec; return; }
+    // 장면이 부르는 노선: 스위치가 꺼져 있으면 나오지 않고, 켜지는 걸음에 바로 나오도록 시계를 예정 간격에 붙여 둔다.
+    if (r.callSwitch && !switchOn(r.callSwitch)) { sim.spawnClock[ri] = sim.nextHeadway![ri] ?? r.headwaySec; return; }
     sim.spawnClock[ri] = (sim.spawnClock[ri] ?? 0) + dtSec;
     const targetHeadway = sim.nextHeadway![ri] ?? r.headwaySec;
     if (sim.spawnClock[ri]! < targetHeadway) return;
@@ -1021,6 +1021,12 @@ export function stepTransitSim(sim: TransitSim, dtSec: number, isBlocked: (x: nu
     else curVel = Math.min(desiredVel, curVel + accel * dtSec);
     if (hardSignalStop) curVel = 0;
     let next = v.pos + Math.max(0, curVel) * dtSec;
+    // 웜업 등 큰 dtSec 에서도 빨간불·횡단보도 정지선을 넘어가지 않도록 정지선에서 클램프한다.
+    if (sigDist !== null && next > v.pos + sigDist) {
+      next = v.pos + sigDist;
+      curVel = 0;
+      hardSignalStop = true;
+    }
     // 정류장: 이번에 지나칠 정류장이 있으면 거기서 선다(막히지 않았을 때만 확정)
     let reached: (typeof r.stops)[number] | null = null;
     for (const s of r.stops) {
