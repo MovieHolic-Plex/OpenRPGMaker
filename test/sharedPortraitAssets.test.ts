@@ -27,6 +27,7 @@ describe("공용 표정 세트 흉상·전신", () => {
       2432
       + MODERN_PORTRAIT_SETS.length * 2 * MODERN_PORTRAIT_EXPRESSIONS.length
       + CAST_PORTRAIT_SETS.length * SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.length
+      + CAST_PORTRAIT_SETS.filter((set) => set.hasFull).length
       + FANTASY_PEOPLE_PORTRAIT_SETS.length * 2
       + PAIRED_CHARSET_PORTRAIT_SETS.length * 2,
     );

@@ -561,6 +561,10 @@ export const FACE_LOOKS: Readonly<Record<string, FaceLook>> = {
   "generated-faceset-missing-undead1-13": m("부적 붙은 강시. 부적 붙은 강시, 동양·언데드, 동양 강시·요괴 망자, ud-cursed-jiangshi, 강시, 좀비, 언데드, 몬스터, 부적, 동양 호러, 무협, 요괴, 관복, jiangshi, hopping vampire, chinese zombie, talisman, undead"),
   "generated-faceset-missing-undead1-14": m("통곡의 밴시 망령. 통곡의 밴시 망령, 호러·언데드, 밴시·원령·유령, ud-weeping-banshee-wraith, 밴시, 망령, 유령, 원령, 언데드, 몬스터, 귀신, 호러, 성, 묘지, banshee, wraith, ghost, specter, undead"),
   "generated-faceset-missing-undead1-15": m("기워 만든 누더기 골렘. 기워 만든 누더기 골렘, 호러·언데드, 플레시 골렘·프랑켄슈타인 피조물, ud-patchwork-flesh-golem, 누더기 골렘, 플레시 골렘, 살점 골렘, 골렘, 언데드, 몬스터, 좀비, 프랑켄슈타인, 보스, 연구소, flesh golem, abomination, frankenstein, undead, golem"),
+  "generated-faceset-missing-undead-boss1-00": m("리치 대군주. 거대 언데드 보스 · 사령 대마도사. 리치, 리치 대군주, 대군주, 사령술사, 네크로맨서, 언데드, 해골, 마왕, 보스, 거대 보스"),
+  "generated-faceset-missing-undead-boss1-01": m("고대 해골 드래곤. 거대 언데드 보스 · 골룡. 고대 해골 드래곤, 해골 드래곤, 본 드래곤, 골룡, 스켈레톤 드래곤, 해골드래곤, 드래곤, 용, 언데드, 보스"),
+  "generated-faceset-missing-undead-boss1-02": m("거대 시체 누더기 괴수. 거대 언데드 보스 · 봉합 시체 거인. 거대 시체 누더기 괴수, 시체 괴수, 누더기 괴수, 어보미네이션, 봉합 괴수, 살덩이 거인, 시체괴수, 누더기괴수, 좀비 보스, 언데드"),
+  "generated-faceset-missing-undead-boss1-03": m("심연 사령 기마왕. 거대 언데드 보스 · 죽음의 기마 군주. 심연 사령 기마왕, 사령 기마왕, 기마왕, 데스나이트, 죽음의 기사, 죽음의기사, 망자 기사, 해골 기병, 언데드, 보스"),
 };
 
 const AGE_WORDS: Readonly<Record<FaceLookAge, string>> = { child: "어린이", youth: "청년·젊은", middle: "중년", elder: "노년·노인" };
@@ -1031,6 +1035,18 @@ const EXPRESSION_BASES: ReadonlyMap<string, string> = new Map([
   ["shared-mon-m6-5-expressions", "generated-faceset-missing-party-monster2-07"],
   ["shared-mon-m6-6-expressions", "generated-faceset-missing-party-monster2-08"],
   ["shared-mon-m6-7-expressions", "generated-faceset-missing-party-monster2-09"],
+  ["shared-ub-archlich-overlord-expressions", "generated-faceset-missing-undead-boss1-00"],
+  ["shared-ub-bone-dragon-expressions", "generated-faceset-missing-undead-boss1-01"],
+  ["shared-ub-flesh-abomination-expressions", "generated-faceset-missing-undead-boss1-02"],
+  ["shared-ub-dread-deathlord-expressions", "generated-faceset-missing-undead-boss1-03"],
+  ["shared-veh-raft-expressions", "generated-faceset-missing-party-vehicles-00"],
+  ["shared-veh-boat-expressions", "generated-faceset-missing-party-vehicles-01"],
+  ["shared-veh-ship-expressions", "generated-faceset-missing-party-vehicles-02"],
+  ["shared-veh-balloon-expressions", "generated-faceset-missing-party-vehicles-03"],
+  ["shared-veh-airship-expressions", "generated-faceset-missing-party-vehicles-04"],
+  ["shared-veh-tank-expressions", "generated-faceset-missing-party-vehicles-05"],
+  ["shared-veh-seaplane-expressions", "generated-faceset-missing-party-vehicles-06"],
+  ["shared-veh-spaceship-expressions", "generated-faceset-missing-party-vehicles-07"],
 ]);
 export function faceLookKey(resourceId: string): string {
   if (FACE_LOOKS[resourceId]) return resourceId;
