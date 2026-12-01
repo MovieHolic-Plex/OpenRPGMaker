@@ -183,10 +183,14 @@ function survey(project: Project, map: GameMap, ts: TilesetDef): Survey {
   for (let i = 0; i < N; i += 1) if (isLine(map.upperTiles[i] ?? -1) || isLine(map.upperOverlayTiles?.[i] ?? -1)) scene.add(i);
   const walk = new Uint8Array(N), road = new Uint8Array(N);
   const depth = map.terrainDesign?.waterDepth;
+  const lock = activeToolLockRegion(project);
+  const mapLock = lock && lock.mapId === map.id ? lock : null;
   for (let i = 0; i < N; i += 1) {
     const x = i % W, y = (i - x) / W;
     if (isRoadCell(project, map, x, y)) road[i] = 1;
     if (isPassable(project, map, x, y)) { walk[i] = 1; continue; }
+    // 드래그 선택 영역 잠금 밖의 소품은 clearBuildingSite 가 치우지 못하므로 치워서 통행 가능(walk=2) 후보에서 제외한다.
+    if (mapLock && (x < mapLock.x || y < mapLock.y || x >= mapLock.x + mapLock.width || y >= mapLock.y + mapLock.height)) continue;
     if (owned.has(i) || (depth?.[i] ?? 0) > 0) continue;
     if ((map.upperTiles[i] ?? -1) < 0 && (map.upperOverlayTiles?.[i] ?? -1) < 0) continue;
     const ground = passabilityOf(ts, map.lowerTiles[i] ?? -1, map.lowerOverlayTiles?.[i] ?? -1, -1, -1);

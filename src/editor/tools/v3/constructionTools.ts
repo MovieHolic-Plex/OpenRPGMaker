@@ -1460,6 +1460,9 @@ const tileErase: ToolDefinition = {
     if (includeHouses && (!lock || lock.mapId !== map.id)) {
       throw new ToolError("includeHouses:true 는 드래그로 선택한 영역 안에서만 기존 집을 철거할 수 있습니다.", { code: "protected-house-write", mapId: map.id });
     }
+    if (includeHouses && layer !== "both" && layer !== "all") {
+      throw new ToolError("includeHouses:true 로 기존 집을 철거할 때는 layer:\"both\"(기본값)로 전체 층을 정리해야 합니다.", { code: "protected-house-write", mapId: map.id });
+    }
     const allCells = cellsInRect(map, rect);
     if (kind === "market") {
       const marketLayer = layer === "all" ? "both" : layer;

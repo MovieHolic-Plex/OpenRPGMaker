@@ -100,18 +100,38 @@ function outsideEventChanges(before: GameMap, after: GameMap, region: MapRunLock
   return bad;
 }
 
-function leadsToTargets(value: unknown, targets: ReadonlySet<string>): boolean {
-  if (Array.isArray(value)) return value.some((item) => leadsToTargets(item, targets));
+function inRegionOrDoorFront(x: unknown, y: unknown, region: MapRunLockRegion): boolean {
+  const nx = Number(x);
+  const ny = Number(y);
+  if (!Number.isFinite(nx) || !Number.isFinite(ny)) return false;
+  return nx >= region.x
+    && nx < region.x + region.width
+    && ny >= region.y
+    && ny <= region.y + region.height;
+}
+
+function leadsToTargets(value: unknown, targets: ReadonlySet<string>, lockedRegion: MapRunLockRegion): boolean {
+  if (Array.isArray(value)) return value.some((item) => leadsToTargets(item, targets, lockedRegion));
   if (!value || typeof value !== "object") return false;
   const record = value as Record<string, unknown>;
   if (typeof record.mapId === "string" && targets.has(record.mapId)
     && (record.kind === "transfer" || record.kind === "timeGate" || "toX" in record || "x" in record)) {
+    if (record.mapId === lockedRegion.mapId) {
+      const tx = "toX" in record ? record.toX : record.x;
+      const ty = "toY" in record ? record.toY : record.y;
+      return inRegionOrDoorFront(tx, ty, lockedRegion);
+    }
     return true;
   }
-  return Object.values(record).some((item) => leadsToTargets(item, targets));
+  return Object.values(record).some((item) => leadsToTargets(item, targets, lockedRegion));
 }
 
-function isAllowedReturnDoorOnlyChange(prev: GameMap, next: GameMap, allowedTargets: ReadonlySet<string>): boolean {
+function isAllowedReturnDoorOnlyChange(
+  prev: GameMap,
+  next: GameMap,
+  allowedTargets: ReadonlySet<string>,
+  lockedRegion: MapRunLockRegion,
+): boolean {
   const { events: prevEvents, ...prevRest } = prev;
   const { events: nextEvents, ...nextRest } = next;
   if (!jsonEqual(prevRest, nextRest)) return false;
@@ -121,15 +141,15 @@ function isAllowedReturnDoorOnlyChange(prev: GameMap, next: GameMap, allowedTarg
   for (const [id, oldEv] of prevById) {
     const curEv = nextById.get(id);
     if (curEv && jsonEqual(oldEv, curEv)) continue;
-    // 기존 집 교체 시 기존 실내 맵의 복귀 문 이벤트(대상 맵으로 돌아오는 transfer)만 좌표 갱신·교체·정리를 허용한다.
-    const oldLeadsBack = leadsToTargets(oldEv.pages ?? oldEv.commands, allowedTargets);
+    // 기존 집 교체 시 선택 영역 안으로 복귀하는 기존 실내 맵의 복귀 문 이벤트만 좌표 갱신·교체·정리를 허용한다.
+    const oldLeadsBack = leadsToTargets(oldEv.pages ?? oldEv.commands, allowedTargets, lockedRegion);
     if (!oldLeadsBack) return false;
-    if (curEv && !leadsToTargets(curEv.pages ?? curEv.commands, allowedTargets)) return false;
+    if (curEv && !leadsToTargets(curEv.pages ?? curEv.commands, allowedTargets, lockedRegion)) return false;
     touchedReturnDoor = true;
   }
   for (const ev of nextEvents) {
     if (prevById.has(ev.id)) continue;
-    if (!leadsToTargets(ev.pages ?? ev.commands, allowedTargets)) return false;
+    if (!leadsToTargets(ev.pages ?? ev.commands, allowedTargets, lockedRegion)) return false;
     touchedReturnDoor = true;
   }
   return touchedReturnDoor;
@@ -232,7 +252,7 @@ export function findRegionWriteViolation(
     const next = after.maps[mapId];
     if (prev === next) continue;
     if (!prev && next) continue;
-    if (prev && next && isAllowedReturnDoorOnlyChange(prev, next, allowedDoorTargets)) continue;
+    if (prev && next && isAllowedReturnDoorOnlyChange(prev, next, allowedDoorTargets, region)) continue;
     if (!jsonEqual(prev, next)) touchedOtherMaps.push(`${prev?.name ?? next?.name ?? mapId}(${mapId})`);
   }
   if (touchedOtherMaps.length > 0) {

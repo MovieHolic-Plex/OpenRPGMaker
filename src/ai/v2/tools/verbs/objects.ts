@@ -32,20 +32,24 @@ export function objectVerbs(c: VerbContext) {
       const lock = env.ctx.lockRegion?.mapId === p.mapId ? env.ctx.lockRegion : null;
       const rawId = String(p.objectId ?? "").trim();
       const mapTileset = env.ctx.project.tilesets[map.tilesetId];
-      const matchedKit = mapTileset?.structureKits?.find((k) => k.id === rawId || k.id === `hand-interior:${rawId}`)
-        ?? mapTileset?.tileGroups?.find((g) => g.id === rawId || g.id === `hand-interior:${rawId}`);
-      const normalizedKitId = rawId.startsWith("kit:")
+      const matchedKit = mapTileset?.structureKits?.find((k) => k.id === rawId || k.id === `hand-interior:${rawId}`);
+      const matchedGroup = !matchedKit
+        ? mapTileset?.tileGroups?.find((g) => g.id === rawId || g.id === `hand-interior:${rawId}`)
+        : undefined;
+      const normalizedObjectId = rawId.startsWith("kit:") || rawId.startsWith("group:")
         ? rawId
         : matchedKit
           ? `kit:${map.tilesetId}/${matchedKit.id}`
-          : null;
+          : matchedGroup
+            ? `group:${map.tilesetId}/${matchedGroup.id}`
+            : null;
       // 다섯 칸 둘레까지 — 세 칸(49자리)으로는 건물이 들어찬 광장·성 안에서 큰 물건이 한 자리도 못 찾았다.
-      for (let r = 0; r <= 5 && !placed?.ok; r++) for (let dy = -r; dy <= r && !placed?.ok; dy++) for (let dx = -r; dx <= r && !placed?.ok; dx++) {
+      search: for (let r = 0; r <= 5 && !placed?.ok; r++) for (let dy = -r; dy <= r && !placed?.ok; dy++) for (let dx = -r; dx <= r && !placed?.ok; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
         const base = { x: first.x + dx, y: first.y + dy };
         if (lock && (base.x < lock.x || base.y < lock.y || base.x >= lock.x + lock.width || base.y >= lock.y + lock.height)) continue;
-        const res = normalizedKitId
-          ? run.call("stamp_object", { mapId: p.mapId, objectId: normalizedKitId, x: base.x, y: base.y, site: "exact", onOverlap: "reject" })
+        const res = normalizedObjectId
+          ? run.call("stamp_object", { mapId: p.mapId, objectId: normalizedObjectId, x: base.x, y: base.y, site: "exact", onOverlap: "refuse" })
           : run.call("stamp_tileset_object", { mapId: p.mapId, objectId: p.objectId, base });
         tried.push(`(${base.x},${base.y})`);
         if (res.ok) {
@@ -63,7 +67,7 @@ export function objectVerbs(c: VerbContext) {
           // 모델이 list_spatial_designs + stamp_object(kit:…)로 전환하게 한다.
           if (/팩 물체가 없습니다|물체를 찾지 못했습니다/.test(placed.summary)) {
             placed = { ok: false, summary: `${placed.summary} → list_spatial_designs({kind:"object", query:"...", mapId:"${p.mapId}"}) 로 실제 kit:id 를 찾아 stamp_object 로 배치하세요.` };
-            break;
+            break search;
           }
         }
       }

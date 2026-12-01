@@ -315,12 +315,30 @@ const EXPLICIT_STYLE_OVERRIDE_PATTERNS: readonly [InteriorStyleBucket, RegExp, s
   ["wizarding", /마법\s*학교|호그와트|wizarding_world/iu, "마법 학교(wizarding_world)"],
 ];
 
-/** 사용자 지시문에 명시된 타 시대/문화권 오버라이드 버킷을 감지한다. */
+const NEGATION_AFTER_RE = /^(?:풍|식|적|스타일|양식|분위기|느낌|실내|내부|오브젝트|소품|가구|칩셋)?(?:이|가|은|는|을|를|으로|로|은|는)?\s*(?:아니|말고|제외|금지|빼고|쓰지|넣지|없이|대신|피해)/u;
+const NEGATION_BEFORE_RE = /(?:no|not|without|avoid|instead\s+of)\s+$/iu;
+
+function hasPositiveStyleMention(instruction: string, re: RegExp): boolean {
+  const flags = re.flags.includes("g") ? re.flags : `${re.flags}g`;
+  const globalRe = new RegExp(re.source, flags);
+  let match: RegExpExecArray | null;
+  while ((match = globalRe.exec(instruction)) !== null) {
+    const start = match.index;
+    const end = start + match[0].length;
+    const before = instruction.slice(Math.max(0, start - 20), start);
+    const after = instruction.slice(end, end + 18);
+    if (NEGATION_BEFORE_RE.test(before) || NEGATION_AFTER_RE.test(after)) continue;
+    return true;
+  }
+  return false;
+}
+
+/** 사용자 지시문에 명시된 타 시대/문화권 오버라이드 버킷을 감지한다. 부정 표현("현대식이 아닌 …")은 제외한다. */
 export function detectExplicitInteriorOverrides(instruction?: string | null): { bucket: InteriorStyleBucket; label: string }[] {
   if (!instruction || !instruction.trim()) return [];
   const found: { bucket: InteriorStyleBucket; label: string }[] = [];
   for (const [bucket, re, label] of EXPLICIT_STYLE_OVERRIDE_PATTERNS) {
-    if (re.test(instruction) && !found.some((f) => f.bucket === bucket)) {
+    if (hasPositiveStyleMention(instruction, re) && !found.some((f) => f.bucket === bucket)) {
       found.push({ bucket, label });
     }
   }
@@ -333,6 +351,10 @@ export function resolveRecommendedInteriorGuide(
   exteriorTilesetId?: string | null,
   houseKitIds: readonly (string | null | undefined)[] = [],
 ): RecommendedInteriorGuide | undefined {
+  if (exteriorTilesetId) {
+    const extTs = project.tilesets[exteriorTilesetId];
+    if (extTs?.image?.type === "uploaded" && !extTs.family) return undefined;
+  }
   for (const kid of houseKitIds) {
     const originTs = inferKitOriginTilesetId(kid);
     const houseBucket = interiorStyleBucketOf(project, originTs);

@@ -20,9 +20,10 @@ function makeHouseTestProject(): { project: Project; mapId: string; interiorId: 
   const project = createBlankProject("영역 수정 테스트");
   const mapId = project.startMapId;
   const map = project.maps[mapId]!;
+  const baseGrass = map.lowerTiles[0] ?? TILE.GRASS;
   map.width = 24;
   map.height = 20;
-  map.lowerTiles = new Array(24 * 20).fill(TILE.GRASS);
+  map.lowerTiles = new Array(24 * 20).fill(baseGrass);
   map.upperTiles = new Array(24 * 20).fill(TILE.EMPTY);
   map.events = [];
 
@@ -150,6 +151,12 @@ describe("선택 영역 오브젝트 수정·교체·주변 꾸미기", () => {
     expect(refusedAccidental.ok).toBe(false);
     expect(refusedAccidental.issues?.map((i) => i.code)).toContain("protected-house-write");
 
+    // 2b) lockRegion + includeHouses:true 라도 layer:"upper" 부분 철거는 차단
+    const partialLayerCtx = { project: structuredClone(project), lockRegion };
+    const refusedPartialLayer = runTool(partialLayerCtx, "tile_erase", { mapId, rect: { x: 8, y: 6, w: 5, h: 4 }, layer: "upper", includeHouses: true });
+    expect(refusedPartialLayer.ok).toBe(false);
+    expect(refusedPartialLayer.issues?.map((i) => i.code)).toContain("protected-house-write");
+
     // 3) lockRegion + includeHouses:true 는 선택 집을 용마루까지 깔끔히 철거하고 기존 실내 연결 반환
     const demolishCtx = { project: structuredClone(project), lockRegion };
     const ok = runTool(demolishCtx, "tile_erase", { mapId, rect: { x: 8, y: 6, w: 5, h: 4 }, includeHouses: true });
@@ -213,8 +220,7 @@ describe("선택 영역 오브젝트 수정·교체·주변 꾸미기", () => {
   });
 
   it("시대·화풍 기본 안내와 비차단 소프트 경고는 초가집→현대/다다미 불일치는 짚고 명시 예외·커스텀 칩셋은 간섭하지 않는다", () => {
-    const project = makeProjectWithHouse();
-    const mapId = project.startMapId;
+    const { project, mapId } = makeHouseTestProject();
     // 1) 중세/초가집 기본 안내: 현대·일본 다다미 혼용 지양
     const lineDefault = formatEraGuidanceLine(project, mapId, ["jb-thatch_house_6"], "이 초가집 실내 만들어 줘");
     expect(lineDefault).toContain("전통 조선");
@@ -228,6 +234,16 @@ describe("선택 영역 오브젝트 수정·교체·주변 꾸미기", () => {
       "겉은 초가집 그대로 두고 내부는 최첨단 현대 연구실로 만들어 줘",
     );
     expect(lineOverride).toContain("예외(사용자 명시)");
+
+    // 2b) 부정 표현("현대식이 아닌 …")은 타 시대 오버라이드로 오인하지 않는다
+    const lineNegated = formatEraGuidanceLine(
+      project,
+      mapId,
+      ["jb-thatch_house_6"],
+      "현대식이 아닌 전통 양식으로 초가집 실내 만들어 줘",
+    );
+    expect(lineNegated).not.toContain("예외(사용자 명시)");
+    expect(lineNegated).toContain("전통 조선");
 
     // 3) 비차단 소프트 경고: 초가집 ↔ modern_city / sengoku_edo 는 경고, atlas_biome_interior 는 null
     expect(describeEraDriftWarning(project, "beodeul_city", "modern_city", "jb-thatch_house_6")).toContain("시대 참고");
@@ -244,6 +260,7 @@ describe("선택 영역 오브젝트 수정·교체·주변 꾸미기", () => {
       image: { type: "uploaded", src: "data:image/png;base64,AA==" },
     };
     expect(describeEraDriftWarning(project, "custom_uploaded", "modern_city")).toBeNull();
+    expect(describeEraDriftWarning(project, "custom_uploaded", "modern_city", "jb-thatch_house_6")).toBeNull();
     expect(describeObjectEraDriftWarning(project, "custom_uploaded", "modern_city", "자판기")).toBeNull();
     // 중세 맵에 현대 오브젝트는 소프트 경고
     expect(describeObjectEraDriftWarning(project, "beodeul_city", "modern_city", "자판기")).toContain("시대 참고");

@@ -289,6 +289,13 @@ function collectTransferCommands(commands: readonly unknown[] | undefined, out: 
     }
     if (Array.isArray(cmd.thenCommands)) collectTransferCommands(cmd.thenCommands, out);
     if (Array.isArray(cmd.elseCommands)) collectTransferCommands(cmd.elseCommands, out);
+    if (Array.isArray(cmd.options)) {
+      for (const option of cmd.options) {
+        if (option && typeof option === "object" && Array.isArray((option as Record<string, unknown>).branch)) {
+          collectTransferCommands((option as Record<string, unknown>).branch as readonly unknown[], out);
+        }
+      }
+    }
     if (Array.isArray(cmd.branches)) {
       for (const branch of cmd.branches) {
         if (branch && typeof branch === "object" && Array.isArray((branch as Record<string, unknown>).commands)) {
@@ -311,12 +318,12 @@ function eventTransfers(event: GameEvent): { mapId: string; x: number; y: number
 function findDoorTransfers(
   project: Project,
   map: GameMap,
-  searchBox: RegionBox,
+  searchBoxes: readonly RegionBox[],
 ): SelectedTransferLink[] {
   const out: SelectedTransferLink[] = [];
   const seen = new Set<string>();
   for (const ev of map.events ?? []) {
-    if (!inBox(ev.x, ev.y, searchBox)) continue;
+    if (!searchBoxes.some((box) => inBox(ev.x, ev.y, box))) continue;
     for (const tr of eventTransfers(ev)) {
       if (tr.mapId === map.id) continue;
       const key = `${ev.id}->${tr.mapId}`;
@@ -527,9 +534,12 @@ export function resolveEffectiveRegionScope(
     || effective.width !== selected.width
     || effective.height !== selected.height;
 
-  // 문 transfer 검색은 선택+겹친 집의 문 앞 1칸까지 포함한다.
-  const doorSearchBox = clampBox(padBox(working === selected ? selected : effective, 0, 0, 0, 1), map);
-  const doorTransfers = findDoorTransfers(project, map, doorSearchBox);
+  // 문 transfer 검색은 패딩된 작업 영역이 아니라 원본 선택 영역과 겹친 집 본체(+남쪽 문 앞 1칸)로만 제한해 이웃 집 출입구를 오인하지 않는다.
+  const doorSearchBoxes: RegionBox[] = [
+    clampBox(padBox(selected, 0, 0, 0, 1), map),
+    ...overlappingHouses.map((h) => clampBox(padBox({ x: h.rect.x, y: h.rect.y, width: h.rect.w, height: h.rect.h }, 0, 0, 0, 1), map)),
+  ];
+  const doorTransfers = findDoorTransfers(project, map, doorSearchBoxes);
   const insideEvents: SelectedEventBrief[] = (map.events ?? [])
     .filter((ev) => inBox(ev.x, ev.y, selected))
     .slice(0, 12)

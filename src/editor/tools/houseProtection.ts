@@ -261,9 +261,9 @@ export interface HouseProtectionOptions {
   readonly allowedDemolishRegion?: ToolLockRegion | null;
 }
 
-function houseIntersectsLockRegion(house: HouseSnapshot, region: ToolLockRegion): boolean {
-  if (house.mapId !== region.mapId) return false;
-  return house.cells.some(
+function houseContainedInLockRegion(house: HouseSnapshot, region: ToolLockRegion): boolean {
+  if (house.mapId !== region.mapId || house.cells.length === 0) return false;
+  return house.cells.every(
     (cell) => cell.x >= region.x && cell.y >= region.y
       && cell.x < region.x + region.width && cell.y < region.y + region.height,
   );
@@ -301,6 +301,13 @@ function collectTransferTargetsFromCommands(commands: readonly unknown[] | undef
     if (cmd.kind === "transfer" && typeof cmd.mapId === "string") out.push(cmd.mapId);
     if (Array.isArray(cmd.thenCommands)) collectTransferTargetsFromCommands(cmd.thenCommands, out);
     if (Array.isArray(cmd.elseCommands)) collectTransferTargetsFromCommands(cmd.elseCommands, out);
+    if (Array.isArray(cmd.options)) {
+      for (const option of cmd.options) {
+        if (option && typeof option === "object" && Array.isArray((option as Record<string, unknown>).branch)) {
+          collectTransferTargetsFromCommands((option as Record<string, unknown>).branch as readonly unknown[], out);
+        }
+      }
+    }
     if (Array.isArray(cmd.branches)) {
       for (const branch of cmd.branches) {
         if (branch && typeof branch === "object" && Array.isArray((branch as Record<string, unknown>).commands)) {
@@ -444,7 +451,7 @@ export function assertHouseProtection(
     const owner = owners[0];
     // 드래그 선택 영역 안의 기존 집이 명시적 철거(소유권 메타데이터 제거)를 거쳤으면 허용한다.
     // 메타데이터가 그대로 남아 있는데 타일만 훼손한 경우는 아래 셀 검사에서 여전히 차단한다.
-    if (owners.length === 0 && allowedDemolishRegion && houseIntersectsLockRegion(house, allowedDemolishRegion)) continue;
+    if (owners.length === 0 && allowedDemolishRegion && houseContainedInLockRegion(house, allowedDemolishRegion)) continue;
     if (owners.length === 1 && owner && isExactRoofResize(house, owner, project)) continue;
     if (owners.length !== 1 || !owner || !containsRect(owner.rect, house.rect)) rejectWrite(house);
     const covered = houseIndexOf(keys, owner).keys;
