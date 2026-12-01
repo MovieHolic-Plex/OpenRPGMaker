@@ -131,6 +131,7 @@ export const LEGACY_FACESET_SHEET_IDS: readonly string[] = [
   "generated-faceset-missing-scarloxy-people7",
   "generated-faceset-missing-scarloxy-people8",
   "generated-faceset-missing-undead1",
+  "generated-faceset-missing-undead-boss1",
 ];
 
 export const FACESET_FACE_ASSETS: readonly FacesetFaceAsset[] = [
@@ -1958,6 +1959,22 @@ export const FACESET_FACE_ASSETS: readonly FacesetFaceAsset[] = [
   { id: "generated-faceset-missing-undead1-13", name: "부적 붙은 강시 · 생성", path: "assets/generated/faceset/missing-undead1/13.png", sheetResourceId: "generated-faceset-missing-undead1", sheetIndex: 13 },
   { id: "generated-faceset-missing-undead1-14", name: "통곡의 밴시 망령 · 생성", path: "assets/generated/faceset/missing-undead1/14.png", sheetResourceId: "generated-faceset-missing-undead1", sheetIndex: 14 },
   { id: "generated-faceset-missing-undead1-15", name: "기워 만든 누더기 골렘 · 생성", path: "assets/generated/faceset/missing-undead1/15.png", sheetResourceId: "generated-faceset-missing-undead1", sheetIndex: 15 },
+  { id: "generated-faceset-missing-undead-boss1-00", name: "리치 대군주 · 생성", path: "assets/generated/faceset/missing-undead-boss1/00.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 0 },
+  { id: "generated-faceset-missing-undead-boss1-01", name: "고대 해골 드래곤 · 생성", path: "assets/generated/faceset/missing-undead-boss1/01.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 1 },
+  { id: "generated-faceset-missing-undead-boss1-02", name: "거대 시체 누더기 괴수 · 생성", path: "assets/generated/faceset/missing-undead-boss1/02.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 2 },
+  { id: "generated-faceset-missing-undead-boss1-03", name: "심연 사령 기마왕 · 생성", path: "assets/generated/faceset/missing-undead-boss1/03.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 3 },
+  { id: "generated-faceset-missing-undead-boss1-04", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/04.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 4 },
+  { id: "generated-faceset-missing-undead-boss1-05", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/05.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 5 },
+  { id: "generated-faceset-missing-undead-boss1-06", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/06.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 6 },
+  { id: "generated-faceset-missing-undead-boss1-07", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/07.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 7 },
+  { id: "generated-faceset-missing-undead-boss1-08", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/08.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 8 },
+  { id: "generated-faceset-missing-undead-boss1-09", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/09.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 9 },
+  { id: "generated-faceset-missing-undead-boss1-10", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/10.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 10 },
+  { id: "generated-faceset-missing-undead-boss1-11", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/11.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 11 },
+  { id: "generated-faceset-missing-undead-boss1-12", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/12.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 12 },
+  { id: "generated-faceset-missing-undead-boss1-13", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/13.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 13 },
+  { id: "generated-faceset-missing-undead-boss1-14", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/14.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 14 },
+  { id: "generated-faceset-missing-undead-boss1-15", name: "빈 칸 · 생성", path: "assets/generated/faceset/missing-undead-boss1/15.png", sheetResourceId: "generated-faceset-missing-undead-boss1", sheetIndex: 15 },
 ];
 
 /** 생성 시리즈(hero-XX-face) 낱장 얼굴 id. 저장본 해석·검증을 위해 FACESET_FACE_ASSETS 등록은
@@ -2034,6 +2051,18 @@ export const GENERATED_FACESET_FACE_IDS: ReadonlySet<string> = new Set([
   "generated-faceset-missing-wizarding3-15",
   "generated-faceset-missing-scarloxy-people8-14",
   "generated-faceset-missing-scarloxy-people8-15",
+  "generated-faceset-missing-undead-boss1-04",
+  "generated-faceset-missing-undead-boss1-05",
+  "generated-faceset-missing-undead-boss1-06",
+  "generated-faceset-missing-undead-boss1-07",
+  "generated-faceset-missing-undead-boss1-08",
+  "generated-faceset-missing-undead-boss1-09",
+  "generated-faceset-missing-undead-boss1-10",
+  "generated-faceset-missing-undead-boss1-11",
+  "generated-faceset-missing-undead-boss1-12",
+  "generated-faceset-missing-undead-boss1-13",
+  "generated-faceset-missing-undead-boss1-14",
+  "generated-faceset-missing-undead-boss1-15",
 ]);
 
 /** 저작 목록에 보이는 낱장 얼굴 — 생성 시리즈를 뺀 목록이다. */

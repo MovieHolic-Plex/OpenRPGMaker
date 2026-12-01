@@ -8485,6 +8485,58 @@
       "faceResourceId": "generated-faceset-missing-undead1-15",
       "quality": "exact",
       "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#7."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 0,
+      "label": "리치 대군주",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-00",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#0."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 1,
+      "label": "고대 해골 드래곤",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-01",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#1."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 2,
+      "label": "거대 시체 누더기 괴수",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-02",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#2."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 3,
+      "label": "심연 사령 기마왕",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-03",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#3."
     }
   ],
   "faces": [
@@ -14206,6 +14258,42 @@
       "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#7.",
       "attributes": {
         "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-00",
+      "label": "리치 대군주",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 사령 대마도사).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-01",
+      "label": "고대 해골 드래곤",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 골룡).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-02",
+      "label": "거대 시체 누더기 괴수",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 봉합 시체 거인).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-03",
+      "label": "심연 사령 기마왕",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 죽음의 기마 군주).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
       }
     }
   ]

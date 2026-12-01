@@ -224,6 +224,9 @@ const MISSING_FACE_NAMES = {
     "황갈 머리 소녀 · 연두 줄무늬 후드", "붉은 머리 · 초록 줄무늬 후드", "보라 올림머리 소녀 · 청록 상의", "적갈 머리 · 흰 탱크톱 보라 띠",
     "갈색 머리 · 보라 줄무늬 후드", "올리브 머리 · 붉은 재킷 흰 탱크톱", "파란 캡 · 올리브 십자 상의", "갈색 둥근 모자 · 연두 티셔츠",
   ],
+  "missing-undead-boss1": [
+    "리치 대군주", "고대 해골 드래곤", "거대 시체 누더기 괴수", "심연 사령 기마왕", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
   "missing-undead1": [
     "감염된 시민 좀비", "감염된 여학생 좀비", "감염된 직장인 좀비", "감염된 경찰관 좀비", "방호복 생물재해 좀비", "폐병원 간호사 좀비", "변이 거구 좀비", "굶주린 구울 추적자", "역병 걸린 마을 좀비", "타락한 망자 기사", "해골 보병 전사", "해골 숲 사수", "고대 사막 미라", "부적 붙은 강시", "통곡의 밴시 망령", "기워 만든 누더기 골렘",
   ],
@@ -280,6 +283,7 @@ const SHEETS = [
   sheet("assets/generated/faceset/missing-scarloxy-people7.png", "generated-faceset-missing-scarloxy-people7", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people8.png", "generated-faceset-missing-scarloxy-people8", "missing"),
   sheet("assets/generated/faceset/missing-undead1.png", "generated-faceset-missing-undead1", "missing"),
+  sheet("assets/generated/faceset/missing-undead-boss1.png", "generated-faceset-missing-undead-boss1", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {
