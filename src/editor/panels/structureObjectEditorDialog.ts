@@ -23,6 +23,7 @@ import { markUserTileRuntimeMetadata, setTileLayerOverride } from "@/editor/runt
 import {
   computePresetPassageTargets,
   countTileUsageInOtherKits,
+  countTwoLayerCells,
   firstOccupiedObjectCell,
   inspectObjectCell,
   kitUniqueTileIds,
@@ -37,8 +38,9 @@ import {
   type ObjectPointKind,
 } from "@/editor/structureObjectEditorModel";
 import { restampStructurePlacement } from "@/editor/structurePlacementActions";
+import { showConfirm } from "@/editor/ui/modal";
 import { currentDrawTarget } from "@/editor/workshop/mapObjectTarget";
-import { setCounterTile } from "@/project/counterTiles";
+import { isCounterTile, setCounterTile } from "@/project/counterTiles";
 import { TILE } from "@/project/defaults/constants";
 import { store } from "@/project/store";
 import { structurePlacementsOf } from "@/project/structurePlacements";
@@ -222,10 +224,16 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   let selected = firstOccupiedObjectCell(initialKit);
   let pointKind: ObjectPointKind = "interact";
   let layerDirtyOnMap = false;
-  let undoCount = 0;
+  /** 이 편집기 세션이 쌓은 히스토리 단계별 이전 sync 상태 — 되돌리기 시 버튼·반영 상태를 정확히 복원한다. */
+  const undoHistory: { readonly layerDirtyBefore: boolean }[] = [];
   let closeDialog: () => void = () => {};
 
   const shell = el("div", { class: "soe-shell" });
+
+  const recordEdit = (label: string): void => {
+    undoHistory.push({ layerDirtyBefore: layerDirtyOnMap });
+    recordProjectSnapshot(label, mapId);
+  };
 
   const requireState = (): { tileset: TilesetDef; kit: SectionStructureKitDef } | null => {
     const tileset = store.getCurrent().tilesets[tilesetId];
@@ -239,8 +247,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   };
 
   const applyTilePassageMark = (tile: number, mark: PassageMark): void => {
-    recordProjectSnapshot("기물 통행 변경", mapId);
-    undoCount += 1;
+    recordEdit("기물 통행 변경");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
@@ -255,8 +262,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     if (!state) return;
     const targets = computePresetPassageTargets(state.kit, preset);
     if (targets.length === 0) return;
-    recordProjectSnapshot("기물 통행 프리셋", mapId);
-    undoCount += 1;
+    recordEdit("기물 통행 프리셋");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
@@ -269,8 +275,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   };
 
   const toggleDirection = (tile: number, dir: keyof PassFlag): void => {
-    recordProjectSnapshot("기물 통행 방향", mapId);
-    undoCount += 1;
+    recordEdit("기물 통행 방향");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
@@ -282,8 +287,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   };
 
   const toggleCounter = (tile: number, nextOn: boolean): void => {
-    recordProjectSnapshot("기물 카운터 속성", mapId);
-    undoCount += 1;
+    recordEdit("기물 카운터 속성");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (target) setCounterTile(target, tile, nextOn);
@@ -296,8 +300,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     if (!state) return;
     const tiles = kitUniqueTileIds(state.kit);
     if (tiles.length === 0) return;
-    recordProjectSnapshot("기물 카운터 일괄 설정", mapId);
-    undoCount += 1;
+    recordEdit("기물 카운터 일괄 설정");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
@@ -311,9 +314,12 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     if (!state) return;
     const info = inspectObjectCell(state.tileset, state.kit, dx, dy);
     if (!info.hasTile) return;
+    if (info.kitLayer === "both") {
+      toast("바닥과 상위가 함께 있는 칸입니다. 타일이 유실되지 않도록 고급 타일 편집기에서 조정하세요.", "info");
+      return;
+    }
     const nextKit = setKitCellLayer(state.kit, dx, dy, targetLayer);
-    recordProjectSnapshot("기물 배치 층 변경", mapId);
-    undoCount += 1;
+    recordEdit("기물 배치 층 변경");
     replaceStructureKit(tilesetId, nextKit);
     // 칩셋 자동 레이어 판정이 사용자 의도를 덮지 않도록 타일 레이어 오버라이드도 맞춘다.
     store.update((project) => {
@@ -328,18 +334,33 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   const changeAllCellsLayer = (targetLayer: "lower" | "upper"): void => {
     const state = requireState();
     if (!state) return;
-    const tiles = kitUniqueTileIds(state.kit);
-    if (tiles.length === 0) return;
+    const twoLayerCount = countTwoLayerCells(state.kit);
     const nextKit = setKitAllCellsLayer(state.kit, targetLayer);
-    recordProjectSnapshot("기물 전체 배치 층 변경", mapId);
-    undoCount += 1;
+    // 단일 층 칸의 타일만 오버라이드한다(두 층 겹친 칸의 타일은 그대로 둔다).
+    const singleLayerTiles = new Set<number>();
+    for (let dy = 0; dy < state.kit.height; dy += 1) {
+      for (let dx = 0; dx < state.kit.width; dx += 1) {
+        const info = inspectObjectCell(state.tileset, state.kit, dx, dy);
+        if (info.hasTile && info.kitLayer !== "both") singleLayerTiles.add(info.activeTile);
+      }
+    }
+    if (singleLayerTiles.size === 0) {
+      if (twoLayerCount > 0) {
+        toast("모든 칸에 바닥·상위 타일이 겹쳐 있어 일괄 변경을 건너뛰었습니다.", "info");
+      }
+      return;
+    }
+    recordEdit("기물 전체 배치 층 변경");
     replaceStructureKit(tilesetId, nextKit);
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
-      for (const tile of tiles) setTileLayerOverride(target, tile, targetLayer);
+      for (const tile of singleLayerTiles) setTileLayerOverride(target, tile, targetLayer);
     }, { scope: "project", label: "기물 전체 타일 층 지정" });
     layerDirtyOnMap = true;
+    if (twoLayerCount > 0) {
+      toast(`단일 층 칸을 바꿨습니다 — 바닥·상위가 겹친 ${twoLayerCount}칸은 보존했습니다.`, "info");
+    }
     redraw();
   };
 
@@ -348,8 +369,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     if (!state) return;
     const nextKit = toggleObjectPoint(state.kit, dx, dy, kind, `pt_${randomUuid()}`);
     if (nextKit === state.kit) return;
-    recordProjectSnapshot("기물 기능 지점 편집", mapId);
-    undoCount += 1;
+    recordEdit("기물 기능 지점 편집");
     replaceStructureKit(tilesetId, nextKit);
     redraw();
   };
@@ -357,8 +377,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   const deletePartById = (partId: string): void => {
     const state = requireState();
     if (!state) return;
-    recordProjectSnapshot("기물 기능 지점 삭제", mapId);
-    undoCount += 1;
+    recordEdit("기물 기능 지점 삭제");
     replaceStructureKit(tilesetId, removePart(state.kit, partId));
     redraw();
   };
@@ -373,21 +392,47 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     const placements = placementsUsingKitOnMap(map, kitId);
     if (placements.length === 0) return;
     let updated = 0;
+    let skipped = 0;
     for (const placement of placements) {
       const res = await restampStructurePlacement(mapId, placement.id, {
-        confirmOverpaint: async () => true,
+        confirmOverpaint: ({ placement: target, kit: targetKit }) =>
+          showConfirm({
+            title: "기물 층 변경 반영",
+            message: [
+              `'${targetKit.name ?? targetKit.id}' 배치 (${target.x},${target.y}) 위에 덧칠된 타일이 있습니다.`,
+              "",
+              "그래도 변경된 층으로 덮어쓸까요? 취소하면 이 배치는 건너뜁니다.",
+            ].join("\n"),
+            confirmLabel: "덮어쓰기",
+          }),
       });
-      if (res.kind === "restamped") updated += 1;
+      if (res.kind === "restamped") {
+        // restampStructurePlacement 자체가 맵 스냅샷을 1건 추가하므로 세션 되돌리기에도 함께 기록한다.
+        undoHistory.push({ layerDirtyBefore: true });
+        updated += 1;
+      } else {
+        skipped += 1;
+      }
     }
-    layerDirtyOnMap = false;
-    toast(`이 맵의 기물 배치 ${updated}곳에 변경 사항을 반영했습니다.`, "ok");
+    if (skipped === 0 && updated > 0) {
+      layerDirtyOnMap = false;
+    }
+    if (updated > 0 && skipped > 0) {
+      toast(`기물 배치 ${updated}곳에 반영했고, ${skipped}곳은 건너뛰었습니다.`, "info");
+    } else if (updated > 0) {
+      toast(`이 맵의 기물 배치 ${updated}곳에 변경 사항을 반영했습니다.`, "ok");
+    } else if (skipped > 0) {
+      toast(`덧칠 보존 등으로 배치 ${skipped}곳을 건너뛰었습니다.`, "info");
+    }
     redraw();
   };
 
   const runSessionUndo = (): void => {
-    if (undoCount <= 0) return;
+    const entry = undoHistory[undoHistory.length - 1];
+    if (!entry) return;
     if (undoMapEdit()) {
-      undoCount = Math.max(0, undoCount - 1);
+      undoHistory.pop();
+      layerDirtyOnMap = entry.layerDirtyBefore;
       redraw();
     }
   };
@@ -409,8 +454,9 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     const mapPlacements = placementsUsingKitOnMap(map, kit.id);
     const otherKitUsage = countTileUsageInOtherKits(tileset, kit.id);
     const tilePx = kit.tileSize ?? tileset.tileSize ?? TILE_SIZE;
-    const scale = computeStageScale(kit, tilePx);
-    const cellPx = tilePx * scale;
+    // renderTileCellsToCanvas 는 항상 TILE_SIZE * scale 로 칸을 그리므로 스테이지·격자도 같은 단위를 쓴다.
+    const scale = computeStageScale(kit, TILE_SIZE);
+    const cellPx = TILE_SIZE * scale;
 
     if (selected.dx >= kit.width || selected.dy >= kit.height) {
       selected = firstOccupiedObjectCell(kit);
@@ -439,8 +485,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
           if (!(input instanceof HTMLInputElement)) return;
           const nextName = input.value.trim();
           if (!nextName || nextName === (kit.name ?? "")) return;
-          recordProjectSnapshot("기물 이름 변경", mapId);
-          undoCount += 1;
+          recordEdit("기물 이름 변경");
           renameStructureKit(tilesetId, kit.id, nextName);
           redraw();
         },
@@ -696,7 +741,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
         }),
         el("button", {
           class: "btn small",
-          attrs: undoCount > 0 ? { type: "button" } : { type: "button", disabled: "" },
+          attrs: undoHistory.length > 0 ? { type: "button" } : { type: "button", disabled: "" },
           text: "되돌리기",
           dataset: { testid: "structure-object-editor-undo" },
           on: { click: runSessionUndo },
@@ -773,11 +818,7 @@ function buildQuickPresets(
 
   if (tab === "layer") {
     const tiles = kitUniqueTileIds(kit);
-    const anyCounter = tiles.some((tile) =>
-      inspectObjectCell(tileset, kit, 0, 0).activeTile === tile
-        ? inspectObjectCell(tileset, kit, 0, 0).counter
-        : Boolean(tileset.counterTiles?.includes(tile)),
-    );
+    const anyCounter = tiles.some((tile) => isCounterTile(tileset, tile));
     return el("div", {
       class: "soe-presets",
       children: [
@@ -913,10 +954,13 @@ function buildLayerInspector(
     });
   }
 
+  const isTwoLayer = info.kitLayer === "both";
   const layerBtn = (layer: "lower" | "upper", label: string): HTMLElement =>
     el("button", {
-      class: `soe-seg-btn${info.effectiveLayer === layer ? " is-active" : ""}`,
-      attrs: { type: "button", "aria-pressed": String(info.effectiveLayer === layer) },
+      class: `soe-seg-btn${!isTwoLayer && info.effectiveLayer === layer ? " is-active" : ""}`,
+      attrs: isTwoLayer
+        ? { type: "button", disabled: "", "aria-pressed": "false" }
+        : { type: "button", "aria-pressed": String(info.effectiveLayer === layer) },
       text: label,
       dataset: { testid: `structure-object-editor-layer-${layer}` },
       on: { click: () => onSetLayer(info.dx, info.dy, layer) },
@@ -944,12 +988,17 @@ function buildLayerInspector(
           layerBtn("lower", "바닥 (지면 대체)"),
         ],
       }),
-      ...(info.isUpperOnlyTile
+      ...(isTwoLayer
         ? [el("p", {
             class: "soe-notice",
-            text: "투명 배경 기물 타일입니다. 보통 「상위」로 두어야 아래 바닥(잔디·마루)이 비칩니다.",
+            text: `이 칸은 바닥(#${info.lowerTile})과 상위(#${info.upperTile}) 타일이 겹쳐 있습니다. 한쪽이 사라지지 않도록 고급 타일 편집기에서 조정하세요.`,
           })]
-        : []),
+        : info.isUpperOnlyTile
+          ? [el("p", {
+              class: "soe-notice",
+              text: "투명 배경 기물 타일입니다. 보통 「상위」로 두어야 아래 바닥(잔디·마루)이 비칩니다.",
+            })]
+          : []),
       el("label", {
         class: "soe-toggle-row",
         children: [

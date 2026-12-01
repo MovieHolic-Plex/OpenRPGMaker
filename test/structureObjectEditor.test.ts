@@ -100,6 +100,23 @@ describe("structureObjectEditorModel", () => {
     expect(allLower.rows[0]!.tiles).toEqual([401, 402]);
     expect(allLower.rows[0]!.upperTiles).toBeUndefined();
 
+    // 바닥·상위 두 층이 모두 있는 칸은 층 이동 시 한쪽 타일을 버리지 않고 보존한다.
+    const twoLayerKit: SectionStructureKitDef = {
+      ...structuredClone(BREAD_RACK),
+      id: "kit_two_layer",
+      rows: [
+        { tiles: [10, -1], upperTiles: [20, 402] },
+        { tiles: [-1, -1], upperTiles: [411, 412] },
+      ],
+    };
+    const preservedCell = setKitCellLayer(twoLayerKit, 0, 0, "upper");
+    expect(preservedCell.rows[0]!.tiles[0]).toBe(10);
+    expect(preservedCell.rows[0]!.upperTiles?.[0]).toBe(20);
+    const preservedAll = setKitAllCellsLayer(twoLayerKit, "lower");
+    expect(preservedAll.rows[0]!.tiles[0]).toBe(10);
+    expect(preservedAll.rows[0]!.upperTiles?.[0]).toBe(20);
+    expect(preservedAll.rows[0]!.tiles[1]).toBe(402);
+
     const withPoint = toggleObjectPoint(BREAD_RACK, 1, 1, "interact", "pt_1");
     expect(withPoint.parts).toEqual([{ id: "pt_1", kind: "interact", dx: 1, dy: 1, w: 1, h: 1 }]);
     const withoutPoint = toggleObjectPoint(withPoint, 1, 1, "interact", "pt_2");
@@ -218,5 +235,38 @@ describe("structureObjectEditorDialog", () => {
     // 닫기
     (document.querySelector("[data-testid='structure-object-editor-close']") as unknown as FakeElement).click();
     expect(document.querySelector("[data-testid='structure-object-editor']")).toBeNull();
+  });
+
+  it("tracks map layer sync in undo history and restores pending sync button on undo", async () => {
+    const placement = stampKit(BREAD_RACK, 2, 2);
+    openStructureObjectEditor({
+      tilesetId,
+      kitId: BREAD_RACK.id,
+      mapId,
+      placementId: placement.id,
+      clickedCell: { x: 2, y: 2 },
+    });
+
+    (document.querySelector("[data-testid='structure-object-editor-tab-layer']") as unknown as FakeElement).click();
+    (document.querySelector("[data-testid='structure-object-editor-layer-all-lower']") as unknown as FakeElement).click();
+    expect(document.querySelector("[data-testid='structure-object-editor-sync-map']")).not.toBeNull();
+
+    // 맵 배치 반영 (pristine placement — 확인 창 없이 반영됨)
+    (document.querySelector("[data-testid='structure-object-editor-sync-map']") as unknown as FakeElement).click();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.querySelector("[data-testid='structure-object-editor-sync-map']")).toBeNull();
+
+    // 되돌리기 1회: 맵 배치 반영을 되돌리며, 미반영 버튼이 다시 살아나고 되돌리기도 여전히 활성 상태
+    const undoBtn = document.querySelector("[data-testid='structure-object-editor-undo']") as unknown as FakeElement;
+    expect(undoBtn.getAttribute("disabled")).toBeNull();
+    undoBtn.click();
+    expect(document.querySelector("[data-testid='structure-object-editor-sync-map']")).not.toBeNull();
+    const undoBtnAfterFirst = document.querySelector("[data-testid='structure-object-editor-undo']") as unknown as FakeElement;
+    expect(undoBtnAfterFirst.getAttribute("disabled")).toBeNull();
+
+    // 되돌리기 2회: 킷 층 변경까지 원복
+    undoBtnAfterFirst.click();
+    expect(document.querySelector("[data-testid='structure-object-editor-sync-map']")).toBeNull();
+    (document.querySelector("[data-testid='structure-object-editor-close']") as unknown as FakeElement).click();
   });
 });

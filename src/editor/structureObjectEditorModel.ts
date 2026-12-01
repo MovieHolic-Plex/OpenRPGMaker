@@ -198,7 +198,10 @@ export function firstOccupiedObjectCell(kit: SectionStructureKitDef): { readonly
   return { dx: 0, dy: 0 };
 }
 
-/** 킷의 (dx, dy) 칸 타일을 지정한 층(lower / upper)으로 옮긴 새 킷을 돌려준다. */
+/**
+ * 킷의 (dx, dy) 칸 타일을 지정한 층(lower / upper)으로 옮긴 새 킷을 돌려준다.
+ * 바닥·상위 두 층이 모두 채워진 칸(겹친 칸)은 한쪽 타일이 조용히 사라지지 않도록 그대로 보존한다.
+ */
 export function setKitCellLayer(
   kit: SectionStructureKitDef,
   dx: number,
@@ -210,11 +213,11 @@ export function setKitCellLayer(
   if (!row) return kit;
   const lower = row.tiles[dx] ?? TILE.EMPTY;
   const upper = row.upperTiles?.[dx] ?? TILE.EMPTY;
-  const tile = upper !== TILE.EMPTY && upper >= 0
-    ? upper
-    : lower !== TILE.EMPTY && lower >= 0
-      ? lower
-      : TILE.EMPTY;
+  const hasLower = lower !== TILE.EMPTY && lower >= 0;
+  const hasUpper = upper !== TILE.EMPTY && upper >= 0;
+  // 두 층 모두 타일이 있으면 어느 한쪽을 덮어쓰거나 버리지 않는다.
+  if (hasLower && hasUpper) return kit;
+  const tile = hasUpper ? upper : hasLower ? lower : TILE.EMPTY;
   if (tile < 0) return kit;
   const alreadyMatches = targetLayer === "upper"
     ? upper === tile && lower === TILE.EMPTY
@@ -242,7 +245,22 @@ export function setKitCellLayer(
   return { ...kit, rows: nextRows };
 }
 
-/** 킷의 모든 유타일 칸을 지정한 층으로 일괄 이동한다. */
+/** 킷에서 바닥·상위 두 층이 모두 채워진 칸 수를 센다. */
+export function countTwoLayerCells(kit: SectionStructureKitDef): number {
+  let count = 0;
+  for (let dy = 0; dy < kit.height; dy += 1) {
+    const row = kit.rows[dy];
+    if (!row) continue;
+    for (let dx = 0; dx < kit.width; dx += 1) {
+      const lower = row.tiles[dx] ?? TILE.EMPTY;
+      const upper = row.upperTiles?.[dx] ?? TILE.EMPTY;
+      if (lower !== TILE.EMPTY && lower >= 0 && upper !== TILE.EMPTY && upper >= 0) count += 1;
+    }
+  }
+  return count;
+}
+
+/** 킷의 단일 층 유타일 칸만 지정한 층으로 일괄 이동한다(두 층이 겹친 칸은 보존). */
 export function setKitAllCellsLayer(
   kit: SectionStructureKitDef,
   targetLayer: "lower" | "upper",
