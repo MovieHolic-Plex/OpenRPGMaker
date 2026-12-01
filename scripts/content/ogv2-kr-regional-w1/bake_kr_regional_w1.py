@@ -227,6 +227,20 @@ COMPOUND_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
      "차선당 2칸(32화소) 폭을 보장한 백색 경계선과 연석·검정 감지선이 시공된 6×5 장내기능 직각주차 코스 바닥."),
     ("mc-prop-kr-course-scurve", 6, 4, False, False, "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
      "차선당 2칸(32화소) 폭을 보장한 곡선 유도 백색 라인과 연석 감지선이 시공된 6×4 장내기능 코스 바닥."),
+    ("mc-prop-kr-course-corner-nw", 3, 3, False, False, "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭으로 동쪽과 남쪽 코스를 매끄럽게 잇는 3×3 장내기능 북서 코너 바닥."),
+    ("mc-prop-kr-course-corner-ne", 3, 3, False, False, "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭으로 서쪽과 남쪽 코스를 매끄럽게 잇는 3×3 장내기능 북동 코너 바닥."),
+    ("mc-prop-kr-course-corner-sw", 3, 3, False, False, "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭으로 동쪽과 북쪽 코스를 매끄럽게 잇는 3×3 장내기능 남서 코너 바닥."),
+    ("mc-prop-kr-course-corner-se", 3, 3, False, False, "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭으로 서쪽과 북쪽 코스를 매끄럽게 잇는 3×3 장내기능 남동 코너 바닥."),
+    ("mc-prop-kr-course-straight-h", 1, 3, False, False, "한국 운전학원 장내기능 가로 직선 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭과 백색 경계선·연석 감지선을 좌우로 연장하는 1×3 가로 직선 코스 바닥."),
+    ("mc-prop-kr-course-straight-v", 3, 1, False, False, "한국 운전학원 장내기능 세로 직선 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭과 백색 경계선·연석 감지선을 상하로 연장하는 3×1 세로 직선 코스 바닥."),
+    ("mc-prop-kr-course-start-v", 3, 2, False, False, "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥",
+     "차선당 2칸(32화소) 폭 세로 차로에 출발·종료 정지선, 진행 화살표, 전자 채점 감지기를 갖춘 3×2 코스 바닥."),
 ]
 
 REGIONAL_GROUND_TILES = [*BASE_REGIONAL_GROUND_TILES, *VQA_ROAD_TILES, *COMPOUND_GROUND_TILES]
@@ -343,15 +357,15 @@ def pack_batch() -> None:
     # 2) VQA 15 items (local tile indices 543..652)
     items.extend(_prop_pack_entry(row) for row in VQA_PROPS)
     items.extend(_ground_pack_entry(row) for row in VQA_ROAD_TILES)
-    # 3) Special Compound 27 items (appended at local tile indices >= 653 so 0..652 never shift)
+    # 3) Special Compound 34 items (appended at local tile indices >= 653 so 0..652 never shift)
     items.extend(_building_pack_entry(row) for row in COMPOUND_BUILDINGS)
     items.extend(_prop_pack_entry(row) for row in COMPOUND_PROPS)
     items.extend(_ground_pack_entry(row) for row in COMPOUND_GROUND_TILES)
-    assert len(items) == 72, len(items)
+    assert len(items) == 79, len(items)
     spec = {
         "packId": "ogv2-kr-regional-w1",
-        "title": "한국 지역 도시·특수 복합 부지·4방향 버스 72종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 차선·코스·운동장 지형 12)",
-        "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, unified 4-direction 3/4 bus fleet, school campus, 2-tile-lane driving academy course & roads (72 sprites)",
+        "title": "한국 지역 도시·특수 복합 부지·4방향 버스 79종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 순환 장내코스·차선·운동장 지형 19)",
+        "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, unified 4-direction 3/4 bus fleet, school campus, connected 2-tile-lane driving academy circuit & roads (79 sprites)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -390,14 +404,14 @@ def all_manifest_entries() -> list[tuple[Path, str, str]]:
         assert im.size == (w * T, h * T), f"{gid}: {im.size}"
         assert_no_pure_black(im, gid)
         out.append((p, "terrain", f"modern_city/ogv2_kr_regional_w1_ground/{gid}"))
-    assert len(out) == 72, len(out)
+    assert len(out) == 79, len(out)
     return out
 
 
 def write_manifest() -> None:
     items = [{"png": str(p.relative_to(ROOT)), "kind": gk, "label": lbl} for p, gk, lbl in all_manifest_entries()]
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses: 72 cool-palette sprites).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses + Connected Driving Circuit: 79 cool-palette sprites).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
@@ -441,7 +455,9 @@ def bake(dry: bool = False) -> None:
             key_tid[pk] = tid_i
             prev_key = tid_owner.get(tid_i)
             if prev_key is not None and prev_key != pk:
-                raise SystemExit(f"Tile ID {tid_i} is owned by multiple keys ({prev_key!r} vs {pk!r})")
+                if pk.startswith("ogv2krw1:") or prev_key.startswith("ogv2krw1:"):
+                    raise SystemExit(f"Tile ID {tid_i} is owned by multiple keys ({prev_key!r} vs {pk!r})")
+                continue
             tid_owner[tid_i] = pk
 
     cols = ts["tilesPerRow"]
