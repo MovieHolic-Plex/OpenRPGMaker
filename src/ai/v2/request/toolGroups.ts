@@ -156,10 +156,10 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
 ]);
 
 // tile_erase: 끝맺음 검사(gameChecks.ts «다리·출입구·방 쓰임»)가 «tile_erase 로 걷는다» 고 이르는데 v2 도구 풀에 없어 부를 수 없었다 — 이름으로 부르면 실린다.
-const V2_TERRAIN_TOOLS: readonly string[] = ["list_spatial_designs", "stamp_object", "fill_region", "tile_erase"];
+const V2_TERRAIN_TOOLS: readonly string[] = ["list_spatial_designs", "stamp_object", "fill_region", "tile_erase", "lay_beodeul_grass", "harmonize_beodeul_daylight"];
 
 /** 휑한 야외를 소품으로 채우는 도구(kit dress). */
-export const V2_DRESS_TOOLS: readonly string[] = ["find_empty_ground", "furnish_outdoor_area", "list_spatial_designs", "stamp_object"];
+export const V2_DRESS_TOOLS: readonly string[] = ["find_empty_ground", "furnish_outdoor_area", "list_spatial_designs", "stamp_object", "lay_beodeul_grass", "harmonize_beodeul_daylight"];
 
 /**
  * 스토어에 올린 내 게임의 평가·답글·소식(2026-10-25). 프로젝트를 바꾸지 않는 요청이라 게임 낱말과 따로 싣는다.

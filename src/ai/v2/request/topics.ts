@@ -110,7 +110,7 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const lists = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && !oneCall(key)).map((key) => SMALL_BY_TOPIC[key]!);
   const byTopic = [...(combat.encounters ? ["set_encounter_table"] : []), ...(facets.sells ? ["set_shop_stock"] : []), ...lists.flatMap((list) => list.slice(0, 1)), ...lists.flatMap((list) => list.slice(1))];
   const dress = groups.dress ? [...V2_DRESS_TOOLS, "move_object"] : [];
-  const terrain = groups.terrain ? ["list_spatial_designs", "stamp_object", "fill_region"] : [];
+  const terrain = groups.terrain ? ["list_spatial_designs", "stamp_object", "fill_region", "lay_beodeul_grass", "harmonize_beodeul_daylight"] : [];
   const sound = [...(audio.music ? ["recommend_bgm", "store_find_music", "store_install", "set_game_audio"] : []), ...(audio.sound ? ["store_find_sound", "store_install", "set_game_audio"] : [])];
   const store = groups.store ? groups.extra.filter((name) => name.startsWith("store_")) : [];
   const logic = facets.logic ? SMALL_LOGIC : [];

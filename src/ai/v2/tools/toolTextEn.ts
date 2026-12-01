@@ -372,7 +372,7 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     hide: ["onSolve.beats"],
   },
   make_gallery_room: { d: "Assemble an Ib-style gallery/examine room: N examine spots + an item-gate or switch-sequence puzzle + optional ending switch." },
-  fill_region: { d: "Fill a rect with a material (tile label, e.g. '물' water / '잔디' grass). On beodeul_city use material:'버들항 물' (Beodeul water) with referencePurpose:'beodeul-city-water'. shape:'ellipse' optional." },
+  fill_region: { d: "Fill a rect or path with a material (tile label, e.g. '연못' emerald pond / '강' crystal azure / '호수' cobalt lake / '샘물' spring mint / '노을' sunset amber / '달빛' moonlit indigo / '온천' milky onsen / '빙하' glacial ice / '늪' forest marsh / '별빛' starlight spring / '벚꽃 못' sakura pond / '바다' tropical reef / '운하' stone canal / '잔디' grass). On beodeul_city, natural waters automatically graft 8-frame seamless ripples + curved ground-matched shoreline banks and depth bands. shape:'ellipse'|'circle' optional." },
   store_game_reviews: { d: "Read player reviews of this game on the store: summary labels, recent reviews, complaint topics." },
   store_review_reply: { d: "Show an edit card with a reply to one review; the user posts it (this tool posts nothing)." },
   store_game_changes: { d: "Read material for an update post: changes against the store version, script changes, next version number, picture paths." },
