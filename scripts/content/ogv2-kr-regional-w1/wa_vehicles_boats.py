@@ -93,10 +93,40 @@ def _draw_coach_alloy_wheel(cv: Canvas, cx: int) -> None:
             cv.set(cx - 1 + dx, 24 + dy, col)
 
 
+def _draw_coach_hvac_3d(cv: Canvas, x0: int, x1: int) -> None:
+    """Sculpted 3/4 rooftop HVAC pod (`y=1..8`) with 3 overhead fan louvers & fleet accent bevel."""
+    cv.rect(x0 + 1, 3, x1 + 1, 9, PB.c("coolwhite", 2))   # Drop shadow on cool-silver roof
+    cv.frame(x0, 1, x1, 8, PB.c("steel", 2))
+    cv.hline(x0 + 1, x1 - 1, 2, PB.c("white", 6))         # Sunlit north top edge
+    cv.rect(x0 + 1, 3, x1 - 1, 6, PB.c("coolwhite", 5))   # Broad 3/4 top lid
+    # 3 recessed top condenser fan grilles visible from 3/4 overhead!
+    span = x1 - x0 - 4
+    step = max(5, span // 3)
+    for k in range(3):
+        fx = x0 + 2 + k * step
+        if fx + 3 <= x1 - 1:
+            cv.rect(fx, 3, fx + 3, 5, PB.c("navy", 1))
+            cv.hline(fx, fx + 2, 4, PB.c("steel", 4))
+            cv.set(fx + 1, 5, PB.c("kuro", 1))
+    # South vertical bevel of HVAC pod with crimson fleet stripe
+    cv.hline(x0 + 1, x1 - 1, 7, PB.c("red", 3))
+    cv.hline(x0 + 1, x1 - 1, 8, PB.c("steel", 3))
+    cv.vline(x1, 1, 2, PB.c("coolwhite", 4))              # Leading aerodynamic chamfer
+
+
+def _draw_coach_hatch_3d(cv: Canvas, x0: int) -> None:
+    """Sculpted 3/4 rooftop emergency escape hatch (`7x5`, `y=4..8`) on coach roof."""
+    cv.rect(x0 + 1, 5, x0 + 7, 9, PB.c("coolwhite", 2))
+    cv.frame(x0, 4, x0 + 6, 8, PB.c("steel", 3))
+    cv.rect(x0 + 1, 5, x0 + 5, 7, PB.c("coolwhite", 5))
+    cv.hline(x0 + 1, x0 + 5, 5, PB.c("white", 6))
+    cv.hline(x0 + 2, x0 + 4, 6, PB.c("steel", 4))
+
+
 def gen_intercity_bus_r() -> Canvas:
     cv = Canvas(96, 32)
 
-    # 1. Two-step opaque asphalt ground contact shadow (shifted +1px bottom-right)
+    # 1. Two-step opaque asphalt ground contact shadow (shifted +1px bottom-right, y=26..30)
     cv.hline(5, 91, 26, PB.c("asphalt", 1))
     cv.rect(4, 27, 92, 29, PB.c("asphalt", 0))
     cv.set(3, 28, PB.c("asphalt", 1))
@@ -105,68 +135,49 @@ def gen_intercity_bus_r() -> Canvas:
     cv.set(92, 29, PB.c("asphalt", 1))
     cv.hline(5, 91, 30, PB.c("asphalt", 1))
 
-    # 2. 3/4 Metallic Silver-White High-Decker Roof (30% depth: y=3..9, x=3..90)
-    cv.hline(7, 85, 3, PB.c("coolwhite", 1))          # Far roof cant-rail contour
-    cv.hline(5, 87, 4, PB.c("white", 6))              # Sunlit roof crown highlight
-    cv.hline(4, 88, 5, PB.c("coolwhite", 5))
-    cv.hline(3, 89, 6, PB.c("coolwhite", 4))
-    cv.hline(3, 89, 7, PB.c("coolwhite", 3))          # Longitudinal roof rib shade
-    cv.hline(3, 90, 8, PB.c("coolwhite", 4))
-    cv.hline(3, 90, 9, PB.c("white", 5))              # Near cant-rail specular lip
+    # 2. 10px True 3/4 Coach Cylindrical Cool-Silver Roof Top Plane (y=2..11, x=4..91)
+    # Matches wm_unified_buses_4dir.py: kuro[0] far contour, crimson/cobalt cant-rail borders,
+    # soft cool-silver cylindrical roof sheet, 2 3-louver HVAC pods & 2 escape hatches!
+    for y in range(2, 12):
+        lx = 6 if y in (2, 3) else (5 if y == 4 else 4)
+        rx = 87 if y == 2 else (89 if y in (3, 4) else (90 if y <= 7 else 91))
+        for x in range(lx, rx + 1):
+            if x in (lx, rx) or y == 2:
+                col = PB.c("kuro", 0) if y >= 5 else PB.c("navy", 1)
+            elif y == 3:
+                col = PB.c("red", 3 if x < 76 else 2)            # Rich crimson far cant-rail border
+            elif y == 4:
+                col = PB.c("white", 6) if 10 <= x <= 83 else PB.c("blue", 4)
+            elif y in (5, 6):
+                col = PB.c("coolwhite", 5)
+            elif y == 7:
+                col = PB.c("coolwhite", 4) if x not in (34, 68) else PB.c("coolwhite", 3)
+            elif y == 8:
+                col = PB.c("coolwhite", 3)
+            elif y == 9:
+                col = PB.c("blue", 4)                            # Near inner cobalt cant-rail border
+            elif y == 10:
+                col = PB.c("red", 3 if x < 76 else 2)            # Near outer crimson cant-rail border
+            else:
+                col = PB.c("white", 6)                           # Crisp cant-rail highlight above glass
+            cv.set(x, y, col)
 
-    # Rear aerodynamic roof spoiler wing + high-mount brake LED (x=3..6, y=3..6)
-    cv.rect(3, 3, 5, 5, PB.c("blue", 3))
-    cv.set(4, 3, PB.c("blue", 5))
-    cv.vline(3, 4, 5, PB.c("red", 5))                 # High-mount LED stop lamp
-    cv.set(6, 5, PB.c("coolwhite", 2))
+    # Rear aerodynamic roof spoiler wing + high-mount brake LED bar across 3/4 roof (x=3..6, y=3..10)
+    cv.vline(3, 4, 10, PB.c("kuro", 0))
+    cv.vline(4, 3, 10, PB.c("blue", 3))
+    cv.vline(4, 5, 8, PB.c("red", 5))                            # High-mount LED third brake bar
+    cv.set(5, 3, PB.c("blue", 5))
+    cv.set(5, 10, PB.c("navy", 2))
 
-    # 2 Rooftop Emergency Escape Hatches (x=10..15 and x=43..48, y=5..7)
-    for hx in (10, 43):
-        cv.hline(hx + 1, hx + 6, 7, PB.c("coolwhite", 2))  # Cast roof shadow
-        cv.rect(hx, 5, hx + 5, 6, PB.c("coolwhite", 5))
-        cv.hline(hx, hx + 5, 5, PB.c("white", 6))
-        cv.set(hx, 6, PB.c("steel", 4))
-        cv.set(hx + 5, 6, PB.c("steel", 3))
-        cv.set(hx + 2, 6, PB.c("steel", 2))                # Latch handle
+    # 2 Sculpted 3-Louver Rooftop HVAC Pods (x=18..38 & x=53..73, y=1..8) + 2 Escape Hatches (x=9, 43)
+    _draw_coach_hatch_3d(cv, 9)
+    _draw_coach_hvac_3d(cv, 18, 38)
+    _draw_coach_hatch_3d(cv, 43)
+    _draw_coach_hvac_3d(cv, 53, 73)
 
-    # 2 Sculpted Aerodynamic Rooftop HVAC Pods (x=18..39 and x=52..74, y=2..6)
-    for px0, px1 in ((18, 39), (52, 74)):
-        # Cast roof shadow (+1..2px right-down on roof deck)
-        cv.hline(px0 + 2, px1 + 2, 6, PB.c("coolwhite", 1))
-        cv.hline(px0 + 3, px1 + 1, 7, PB.c("coolwhite", 2))
-        cv.vline(px1 + 1, 4, 6, PB.c("coolwhite", 1))
-        # Tapered aerodynamic pod shell
-        cv.hline(px0 + 3, px1 - 3, 1, PB.c("coolwhite", 1))
-        cv.hline(px0 + 2, px1 - 2, 2, PB.c("white", 6))
-        cv.hline(px0 + 1, px1 - 1, 3, PB.c("coolwhite", 5))
-        cv.rect(px0, 4, px1, 5, PB.c("coolwhite", 4))
-        cv.hline(px0 + 1, px1, 5, PB.c("steel", 5))
-        # Tapered front/rear nose bevels
-        cv.set(px0, 3, PB.c("coolwhite", 2))
-        cv.set(px1, 3, PB.c("steel", 4))
-        # Louvered condenser fan grilles (3 bays per pod)
-        step = (px1 - px0 - 6) // 3
-        for gi in range(3):
-            gx = px0 + 3 + gi * (step + 1)
-            cv.rect(gx, 3, gx + 3, 4, PB.c("kuro", 1))
-            cv.set(gx + 1, 3, PB.c("steel", 4))
-            cv.set(gx + 2, 4, PB.c("steel", 2))
-
-    # 3. Curved Aerodynamic Front Nose Brow & LED Destination Header (x=84..92, y=5..10)
-    cv.hline(86, 89, 5, PB.c("coolwhite", 4))
-    cv.hline(87, 90, 6, PB.c("coolwhite", 3))
-    cv.hline(85, 91, 7, PB.c("kuro", 0))
-    # Recessed LED route header sign (blue / teal / white cool matrix)
-    cv.rect(85, 8, 91, 10, PB.c("kuro", 0))
-    cv.set(86, 9, PB.c("blue", 4))
-    cv.set(87, 9, PB.c("teal", 5))
-    cv.set(88, 9, PB.c("white", 6))
-    cv.set(89, 9, PB.c("teal", 4))
-    cv.set(90, 9, PB.c("white", 6))
-
-    # 4. Deep Tinted Panoramic Window Band (y=10..17, x=3..85)
-    cv.rect(4, 10, 85, 17, PB.c("kuro", 0))
-    cv.vline(3, 6, 17, PB.c("blue", 1))  # Rear C-pillar edge
+    # 3. Deep Tinted Panoramic Side Window Band (y=12..17, x=4..85)
+    cv.rect(4, 12, 85, 17, PB.c("kuro", 0))
+    cv.vline(3, 11, 17, PB.c("blue", 1))
 
     window_bays = [
         (8, 19, 11),
@@ -176,31 +187,30 @@ def gen_intercity_bus_r() -> Canvas:
         (63, 75, 66),
     ]
     for wx0, wx1, gx in window_bays:
-        for wy in range(11, 17):
-            dy = wy - 11
+        for wy in range(13, 17):
+            dy = wy - 13
             for wx in range(wx0, wx1 + 1):
-                # Base deep panoramic tint
-                col = PB.c("glass", 1 if wy <= 12 else 0)
+                col = PB.c("glass", 1 if wy <= 14 else 0)
                 if wy == 16:
                     col = PB.c("navy", 0)
 
                 # Gathered pleated curtains at left & right pillar edges
                 if wx in (wx0, wx1) and wy <= 15:
-                    col = PB.c("kawara", 5 if wy <= 13 else 4)
+                    col = PB.c("kawara", 5 if wy <= 14 else 4)
                 elif wx in (wx0 + 1, wx1 - 1) and wy <= 14:
                     col = PB.c("kawara", 3 if (wx + wy) % 2 == 0 else 4)
-                # Visible reclining blue seat headrests + white antimacassar tops
-                elif wy in (14, 15) and ((wx - wx0 - 3) % 4 in (0, 1)) and (wx0 + 2 <= wx <= wx1 - 2):
-                    col = PB.c("coolwhite", 3) if wy == 14 else PB.c("blue", 2)
+                # Reclining blue seat headrests + white antimacassar tops
+                elif wy in (15, 16) and ((wx - wx0 - 3) % 4 in (0, 1)) and (wx0 + 2 <= wx <= wx1 - 2):
+                    col = PB.c("coolwhite", 3) if wy == 15 else PB.c("blue", 2)
 
                 # Crisp diagonal sky reflections slicing across outer glass
                 rel = (wx - gx) + dy
                 if rel in (0, 1):
-                    col = PB.c("glass", 6 if (rel == 0 and wy <= 13) else 5)
+                    col = PB.c("glass", 6 if (rel == 0 and wy <= 14) else 5)
                 elif rel == 2:
                     col = PB.c("glass", 3)
                 elif rel == 5:
-                    col = PB.c("glass", 4 if wy <= 13 else 3)
+                    col = PB.c("glass", 4 if wy <= 14 else 3)
 
                 cv.set(wx, wy, col)
 
@@ -209,35 +219,37 @@ def gen_intercity_bus_r() -> Canvas:
     for lx, ccol in ((70, PB.c("teal", 5)), (71, PB.c("white", 6)), (73, PB.c("blue", 4)), (74, PB.c("teal", 4))):
         cv.set(lx, 15, ccol)
 
-    # 5. Raked Aerodynamic Front Windshield & Twin Cantilevered Side Mirrors (x=85..95)
+    # 4. Raked Aerodynamic Front Windshield, LED Route Header & Twin Rabbit-Ear Mirrors (x=85..95)
     for wy in range(10, 18):
         dy = wy - 10
-        rx = min(93, 90 + (dy + 1) // 2)  # Smooth raked curve x=90 -> 93
+        rx = min(93, 90 + (dy + 1) // 2)
         for wx in range(85, rx):
-            rel = (wx - 87) + dy
-            if rel in (1, 2):
-                cv.set(wx, wy, PB.c("glass", 6 if rel == 1 else 5))
-            elif wx >= rx - 2:
-                cv.set(wx, wy, PB.c("glass", 3))
+            if wy in (10, 11) and 86 <= wx <= 90:
+                # Recessed front LED destination header sign peek
+                col = PB.c("red", 5) if wx == 86 else (PB.c("teal", 5) if wx == 88 else (PB.c("white", 6) if wx == 89 else PB.c("kuro", 0)))
             else:
-                cv.set(wx, wy, PB.c("glass", 2 if wy <= 13 else 1))
+                rel = (wx - 87) + dy
+                if rel in (2, 3):
+                    col = PB.c("glass", 6 if rel == 2 else 5)
+                elif wx >= rx - 2:
+                    col = PB.c("glass", 3)
+                else:
+                    col = PB.c("glass", 2 if wy <= 14 else 1)
+            cv.set(wx, wy, col)
         cv.set(rx, wy, PB.c("kuro", 0))
 
-    # Twin cantilevered "rabbit-ear" express coach mirrors (far left peek + near right horn)
-    # Far (port) cantilevered mirror peeking ahead of brow (x=90..93, y=6..8)
-    cv.hline(90, 92, 6, PB.c("kuro", 1))
-    cv.rect(92, 7, 93, 8, PB.c("kuro", 0))
-    # Near (starboard) cantilevered mirror arm & housing (x=89..95, y=9..14)
-    cv.hline(89, 94, 9, PB.c("kuro", 0))
-    cv.set(93, 10, PB.c("steel", 3))
-    cv.rect(94, 10, 95, 14, PB.c("kuro", 0))
-    cv.vline(94, 11, 13, PB.c("steel", 5))  # Chrome/mirror aerodynamic cap back
+    # Twin cantilevered "rabbit-ear" express/intercity coach mirrors
+    cv.hline(90, 92, 8, PB.c("kuro", 1))
+    cv.rect(92, 9, 93, 10, PB.c("kuro", 0))
+    cv.hline(89, 94, 11, PB.c("white", 6))
+    cv.set(93, 12, PB.c("red", 4))
+    cv.rect(94, 12, 95, 15, PB.c("kuro", 0))
+    cv.vline(94, 12, 14, PB.c("steel", 5))
 
-    # 6. Brushed-Silver Flanks + Dynamic Diagonal Royal-Blue & Crimson Swooshes (y=18..25)
+    # 5. Brushed-Silver Flanks + Dynamic Diagonal Royal-Blue & Crimson Swooshes (y=18..25)
     for wy in range(18, 26):
         rx = 93 if wy <= 22 else 92
         for wx in range(3, rx + 1):
-            # Base metallic brushed-silver vertical cylinder gradient
             if wy == 18:
                 col = PB.c("white", 6) if wx < 86 else PB.c("coolwhite", 5)
             elif wy == 19:
@@ -253,12 +265,9 @@ def gen_intercity_bus_r() -> Canvas:
             else:
                 col = PB.c("steel", 1)
 
-            # Dynamic diagonal Express Coach Livery Swooshes!
-            # Primary rear-rising ribbon + sleek forward speed-lance toward front wheel
             s1 = (wx * 0.20) + (wy - 18) * 1.25
             s2 = ((84 - wx) * 0.22) + (wy - 18) * 1.15
             if 4.6 <= s1 < 7.8:
-                # Royal-blue main express ribbon (blue[4] -> blue[2] -> navy[2])
                 if wy <= 19 or s1 < 5.4:
                     col = PB.c("blue", 4)
                 elif wy <= 22:
@@ -268,10 +277,8 @@ def gen_intercity_bus_r() -> Canvas:
                 else:
                     col = PB.c("navy", 1)
             elif 7.8 <= s1 < 8.5:
-                # Crisp white pin-stripe separator
                 col = PB.c("white", 6) if wy <= 22 else PB.c("coolwhite", 4)
             elif 8.5 <= s1 < 11.0:
-                # Crimson express accent swoosh (red[4] -> red[3] -> aka[3] -> aka[2])
                 if wy <= 19 or s1 < 9.2:
                     col = PB.c("red", 4)
                 elif wy <= 22:
@@ -281,30 +288,28 @@ def gen_intercity_bus_r() -> Canvas:
                 else:
                     col = PB.c("aka", 2)
             elif 48 <= wx <= 85 and 4.2 <= s2 < 5.8 and wy in (19, 20, 21):
-                # Forward royal-blue express speed-lance tapering toward nose
                 col = PB.c("blue", 4 if wy == 19 else 3)
 
             cv.set(wx, wy, col)
 
-    # Soaring rear C-pillar livery fin extending up into window band (x=3..11, y=10..17)
-    for wy in range(10, 18):
-        fin_w = 5 + (wy - 10) // 2
+    # Soaring rear C-pillar livery fin extending up into window band (x=3..11, y=12..17)
+    for wy in range(12, 18):
+        fin_w = 5 + (wy - 12) // 2
         for wx in range(3, 3 + fin_w):
             if wx == 3:
                 cv.set(wx, wy, PB.c("navy", 1))
             elif wx <= 3 + fin_w - 3:
-                cv.set(wx, wy, PB.c("blue", 3 if wy > 12 else 4))
+                cv.set(wx, wy, PB.c("blue", 3 if wy > 14 else 4))
             elif wx == 3 + fin_w - 2:
                 cv.set(wx, wy, PB.c("white", 5))
             else:
-                cv.set(wx, wy, PB.c("red", 3 if wy <= 14 else 4))
+                cv.set(wx, wy, PB.c("red", 3 if wy <= 15 else 4))
 
     # 3 Recessed Underfloor Luggage Bay Doors (x=31..41, 42..52, 53..63, y=19..24)
-    cv.hline(31, 63, 19, PB.c("steel", 2))  # Upper luggage bay seam
-    cv.hline(31, 63, 24, PB.c("steel", 2))  # Lower luggage bay sill
+    cv.hline(31, 63, 19, PB.c("steel", 2))
+    cv.hline(31, 63, 24, PB.c("steel", 2))
     for bx in (31, 42, 53, 63):
         for wy in range(19, 25):
-            # Darken existing painted pixel along vertical recessed panel gap
             r, g, b, _ = cv.px[bx, wy]
             if b > r + 25:
                 cv.set(bx, wy, PB.c("navy", 1))
@@ -312,30 +317,28 @@ def gen_intercity_bus_r() -> Canvas:
                 cv.set(bx, wy, PB.c("aka", 1))
             else:
                 cv.set(bx, wy, PB.c("steel", 2))
-    # Chrome recessed paddle latches on each of the 3 luggage doors
     for lcx in (36, 47, 58):
         cv.rect(lcx - 1, 22, lcx + 1, 23, PB.c("kuro", 1))
         cv.hline(lcx - 1, lcx + 1, 22, PB.c("white", 6))
         cv.set(lcx, 23, PB.c("steel", 5))
 
-    # Front Swing Plug Coach Door ahead of front axle (x=77..83, y=11..25)
-    cv.frame(77, 11, 83, 25, PB.c("kuro", 0))
-    for wy in range(12, 19):
+    # Front Swing Plug Coach Door ahead of front axle (x=77..83, y=12..25)
+    cv.frame(77, 12, 83, 25, PB.c("kuro", 0))
+    for wy in range(13, 19):
         for wx in range(78, 83):
-            rel = (wx - 79) + (wy - 12)
+            rel = (wx - 79) + (wy - 13)
             if rel in (0, 1):
                 cv.set(wx, wy, PB.c("glass", 6 if rel == 0 else 5))
             else:
-                cv.set(wx, wy, PB.c("glass", 2 if wy <= 14 else 1))
-    # Lower coach door panel, grab rail peek, chrome handle & step-well
-    cv.hline(78, 82, 17, PB.c("steel", 6))  # Interior stainless handrail peek
+                cv.set(wx, wy, PB.c("glass", 2 if wy <= 15 else 1))
+    cv.hline(78, 82, 18, PB.c("steel", 6))
     cv.rect(78, 19, 82, 23, PB.c("coolwhite", 4))
     cv.hline(78, 82, 22, PB.c("blue", 3))
-    cv.set(79, 20, PB.c("kuro", 1))         # Door handle recess
+    cv.set(79, 20, PB.c("kuro", 1))
     cv.set(80, 20, PB.c("white", 6))
-    cv.hline(78, 82, 24, PB.c("kuro", 1))   # Step-well shadow
+    cv.hline(78, 82, 24, PB.c("kuro", 1))
 
-    # Rear engine louvers (x=6..14, y=20..23), rear LED tail-lamps & front projector headlamps
+    # Rear engine louvers, rear LED tail-lamps & front projector headlamps
     for ly in (20, 22):
         cv.hline(7, 14, ly, PB.c("steel", 1))
     cv.vline(3, 18, 21, PB.c("red", 5))
@@ -344,21 +347,19 @@ def gen_intercity_bus_r() -> Canvas:
     cv.set(3, 23, PB.c("white", 6))
     cv.vline(3, 24, 25, PB.c("kuro", 0))
 
-    # Swept-back projector LED headlamp cluster & front aerodynamic apron (x=88..93, y=19..25)
     cv.hline(88, 92, 20, PB.c("kuro", 1))
-    cv.set(88, 20, PB.c("orange", 4))       # Swept corner blinker
-    cv.hline(89, 92, 21, PB.c("white", 6))  # DRL & LED projector beam
+    cv.set(88, 20, PB.c("orange", 4))
+    cv.hline(89, 92, 21, PB.c("white", 6))
     cv.set(93, 21, PB.c("glass", 6))
     cv.hline(90, 93, 22, PB.c("glass", 5))
-    cv.hline(89, 92, 24, PB.c("kuro", 1))   # Lower air dam grille
-    cv.set(91, 24, PB.c("glass", 6))        # Cool fog projector
+    cv.hline(89, 92, 24, PB.c("kuro", 1))
+    cv.set(91, 24, PB.c("glass", 6))
     cv.vline(93, 18, 24, PB.c("kuro", 0))
 
-    # 4 Side Amber Marker Reflectors (single crisp pixels)
     for mx in (16, 33, 61, 75):
         cv.set(mx, 23, PB.c("orange", 4))
 
-    # 7. Sculpted Wheel Arches + 8px Tires + 5-Spoke Alloy Rims (rear cx=23, front cx=70)
+    # 6. Sculpted Wheel Arches + 8px Tires + 5-Spoke Alloy Rims (rear cx=23, front cx=70, y=22..29)
     _draw_coach_alloy_wheel(cv, 23)
     _draw_coach_alloy_wheel(cv, 70)
 

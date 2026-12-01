@@ -231,6 +231,13 @@
       "piecesDir": "tiledata/beodeul-ogv2-v6/pieces",
       "packDir": "tiledata/beodeul-ogv2-v6/dist-pack",
       "count": 60
+    },
+    {
+      "id": "ogv2-mc-base-vehicles",
+      "spec": "tiledata/modern-city/ogv2-mc-base-vehicles/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces",
+      "packDir": "tiledata/modern-city/ogv2-mc-base-vehicles/dist-pack",
+      "count": 191
     }
   ]
 }
