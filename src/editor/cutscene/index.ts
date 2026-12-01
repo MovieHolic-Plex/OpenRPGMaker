@@ -601,12 +601,13 @@ function clashVector(dir: Dir): { readonly dx: number; readonly dy: number } {
 }
 
 function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command[] {
+  const extraInput = Array.isArray(beat.extraPairs) ? beat.extraPairs : [];
   const rawPairs: ReadonlyArray<{ readonly a: string; readonly b: string; readonly dir: Dir }> = [
-    { a: beat.a, b: beat.b, dir: beat.dir ?? "right" },
-    ...(beat.extraPairs ?? [])
+    { a: beat.a.trim(), b: beat.b.trim(), dir: beat.dir ?? "right" },
+    ...extraInput
       .filter((p) => p && typeof p.a === "string" && p.a.trim() && typeof p.b === "string" && p.b.trim())
       .slice(0, 3)
-      .map((p) => ({ a: p.a, b: p.b, dir: p.dir ?? beat.dir ?? "right" })),
+      .map((p) => ({ a: p.a.trim(), b: p.b.trim(), dir: p.dir ?? beat.dir ?? "right" })),
   ];
   const pairs = rawPairs.map((p) => ({
     a: p.a,
@@ -731,14 +732,34 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
       }
     }
     for (let r = 0; r < rounds; r += 1) {
-      let touched = new Set<string>();
+      // 겹치는 인물이 있는 페어(예: 3인 난투 (A,B)+(C,B))는 역할(push/hurt)이 충돌하지 않도록 위상을 정렬한다.
+      const roles = new Map<string, "push" | "hurt">();
+      const roundPlans: Array<{ p: (typeof pairs)[number]; aPushes: boolean; swap: number }> = [];
       for (let pi = 0; pi < pairs.length; pi += 1) {
         const p = pairs[pi]!;
-        const rPair = r + pi;
-        const swap = rPair % 2 === 1 ? -1 : 1;
-        pushLookUnique(touched, p.a, { reset: true, pose: rPair % 2 === 0 ? "push" : "hurt", offsetX: p.vec.dx * 13 * swap, offsetY: p.vec.dy * 13 * swap, shiver: true, squash: 0.9, ...(rPair % 2 === 1 ? { tint: "white", tintFill: true } : {}) });
-        pushLookUnique(touched, p.b, { reset: true, pose: rPair % 2 === 0 ? "hurt" : "push", offsetX: -p.vec.dx * 13 * swap, offsetY: -p.vec.dy * 13 * swap, shiver: true, squash: 0.86, ...(rPair % 2 === 0 ? { tint: "white", tintFill: true } : {}) });
-        commands.push(particlesCmd(rPair % 2 === 0 ? p.b : p.a, "dust", 320, multi ? 65 : 85));
+        let aPushes = (r + pi) % 2 === 0;
+        const knownA = roles.get(p.a);
+        const knownB = roles.get(p.b);
+        if (knownA !== undefined && knownB !== undefined && knownA === knownB) {
+          // 두 인물이 이미 같은 역할이면 이 라운드에서 충돌하는 타격을 생략
+          continue;
+        }
+        if (knownA !== undefined) aPushes = knownA === "push";
+        else if (knownB !== undefined) aPushes = knownB === "hurt";
+        roles.set(p.a, aPushes ? "push" : "hurt");
+        roles.set(p.b, aPushes ? "hurt" : "push");
+        roundPlans.push({ p, aPushes, swap: aPushes ? 1 : -1 });
+      }
+      let touched = new Set<string>();
+      const dusted = new Set<string>();
+      for (const { p, aPushes, swap } of roundPlans) {
+        pushLookUnique(touched, p.a, { reset: true, pose: aPushes ? "push" : "hurt", offsetX: p.vec.dx * 13 * swap, offsetY: p.vec.dy * 13 * swap, shiver: true, squash: 0.9, ...(!aPushes ? { tint: "white", tintFill: true } : {}) });
+        pushLookUnique(touched, p.b, { reset: true, pose: aPushes ? "hurt" : "push", offsetX: -p.vec.dx * 13 * swap, offsetY: -p.vec.dy * 13 * swap, shiver: true, squash: 0.86, ...(aPushes ? { tint: "white", tintFill: true } : {}) });
+        const hitTarget = aPushes ? p.b : p.a;
+        if (!dusted.has(hitTarget)) {
+          dusted.add(hitTarget);
+          commands.push(particlesCmd(hitTarget, "dust", 320, multi ? 65 : 85));
+        }
       }
       commands.push(
         ...animCmd(r % 2 === 0 ? bTarget : aTarget),
@@ -747,10 +768,7 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
         { kind: "wait", ms: ms(90) },
       );
       touched = new Set<string>();
-      for (let pi = 0; pi < pairs.length; pi += 1) {
-        const p = pairs[pi]!;
-        const rPair = r + pi;
-        const swap = rPair % 2 === 1 ? -1 : 1;
+      for (const { p, swap } of roundPlans) {
         pushLookUnique(touched, p.a, { tint: "none", offsetX: p.vec.dx * 8 * swap, offsetY: p.vec.dy * 8 * swap, shiver: true });
         pushLookUnique(touched, p.b, { tint: "none", offsetX: -p.vec.dx * 8 * swap, offsetY: -p.vec.dy * 8 * swap, shiver: true });
       }
@@ -1646,12 +1664,19 @@ function validateKnownBeat(beat: CutsceneBeat, path: string, errors: string[]): 
   if ((beat.kind === "faceEachOther" || beat.kind === "clash") && (typeof beat.a !== "string" || !beat.a.trim() || typeof beat.b !== "string" || !beat.b.trim())) {
     errors.push(`${path}: ${beat.kind} 에는 두 인물 a·b('player' 또는 이벤트 id)가 필요합니다.`);
   }
-  if (beat.kind === "clash" && Array.isArray(beat.extraPairs)) {
-    beat.extraPairs.forEach((p, idx) => {
-      if (!isRecord(p) || typeof p.a !== "string" || !p.a.trim() || typeof p.b !== "string" || !p.b.trim()) {
-        errors.push(`${path}.extraPairs[${idx}]: 동시 난투 페어에는 두 인물 a·b가 필요합니다.`);
+  if (beat.kind === "clash" && beat.extraPairs !== undefined) {
+    if (!Array.isArray(beat.extraPairs)) {
+      errors.push(`${path}.extraPairs: 배열이어야 합니다(최대 3쌍).`);
+    } else {
+      if (beat.extraPairs.length > 3) {
+        errors.push(`${path}.extraPairs: 최대 3쌍까지 지정할 수 있습니다(현재 ${beat.extraPairs.length}쌍).`);
       }
-    });
+      beat.extraPairs.forEach((p, idx) => {
+        if (!isRecord(p) || typeof p.a !== "string" || !p.a.trim() || typeof p.b !== "string" || !p.b.trim()) {
+          errors.push(`${path}.extraPairs[${idx}]: 동시 난투 페어에는 두 인물 a·b가 필요합니다.`);
+        }
+      });
+    }
   }
   // fade 는 색을 못 고른다(검정뿐). 모델이 tint/fade/color 로 흰색을 요청하면 조용히 검정이 됐다.
   if (beat.kind === "fade") {
@@ -1717,7 +1742,7 @@ function referencedEventIds(beat: CutsceneBeat): readonly string[] {
   }
   if (beat.kind === "approach" || beat.kind === "faceToward" || beat.kind === "faceEachOther" || beat.kind === "clash" || beat.kind === "say" || beat.kind === "exitVia" || beat.kind === "enterVia") {
     const refs = beat.kind === "clash"
-      ? [beat.a, beat.b, ...(beat.extraPairs ?? []).flatMap((p) => [p?.a, p?.b])]
+      ? [beat.a, beat.b, ...(Array.isArray(beat.extraPairs) ? beat.extraPairs : []).flatMap((p) => (isRecord(p) ? [p.a, p.b] : []))]
       : beat.kind === "faceEachOther" ? [beat.a, beat.b]
       : beat.kind === "say" ? [beat.actor, beat.to]
       : beat.kind === "approach" || beat.kind === "faceToward" ? [beat.actor, beat.target]

@@ -249,9 +249,69 @@ describe("NPC 근접 다툼·결투 연출 (clash + SpriteLook 확장)", () => {
     expect(updatedMap.events.filter((e) => e.id.startsWith("ev_v2cut_a_"))).toHaveLength(0);
     const host = updatedMap.events.find((e) => e.id === "ev_v2cut_start")!;
     const cmds = host.pages[0]!.commands;
-    // 멀리 떨어져 있었으므로 충돌 전 이동(moveEvent / approach) 명령이 자동 삽입되어야 함
-    expect(cmds.some((c) => c.kind === "moveEvent")).toBe(true);
+    // 멀리 떨어져 있었으므로 첫 clash Sprite Look 이전에 실제 approach 이동이 자동 삽입되어야 함
+    const firstLookIdx = cmds.findIndex((c) => c.kind === "m2Command" && c.commandId === "m2-225-sprite-look");
+    expect(firstLookIdx).toBeGreaterThan(0);
+    const approachActors = cmds
+      .slice(0, firstLookIdx)
+      .filter((c): c is Extract<Command, { kind: "moveEvent" }> => c.kind === "moveEvent" && c.route.moves.some((m) => m.kind === "approach"))
+      .map((c) => c.eventId);
+    expect(approachActors).toEqual(expect.arrayContaining(["ev_f1", "ev_f3"]));
     const lookedIds = new Set(m2Of(cmds, "m2-225-sprite-look").map((c) => String(c.fields.eventId)));
     expect(lookedIds).toEqual(new Set(["ev_f1", "ev_f2", "ev_f3", "ev_f4"]));
+  });
+
+  it("extraPairs 비배열·상한(3쌍) 초과를 검증에서 거부하고, 3인 겹침 난투의 push/hurt 역할을 정렬한다", () => {
+    const nonArray = validateCutscene(
+      [{ kind: "clash", a: "ev_a", b: "ev_b", extraPairs: {} as unknown as [] }],
+      { eventIds: new Set(["ev_a", "ev_b"]) },
+    );
+    expect(nonArray.ok).toBe(false);
+
+    const overLimit = validateCutscene(
+      [{
+        kind: "clash",
+        a: "ev_a",
+        b: "ev_b",
+        extraPairs: [
+          { a: "ev_c", b: "ev_d" },
+          { a: "ev_e", b: "ev_f" },
+          { a: "ev_g", b: "ev_h" },
+          { a: "ev_i", b: "ev_j" },
+        ],
+      }],
+    );
+    expect(overLimit.ok).toBe(false);
+
+    // 3인 난투 (ev_a, ev_b) + (ev_c, ev_b): 1라운드에 ev_a·ev_c 둘 다 push, ev_b 만 hurt(충돌 역할 없음)
+    const cmds = compileCutscene([
+      { kind: "clash", a: "ev_a", b: "ev_b", extraPairs: [{ a: "ev_c", b: "ev_b" }], style: "brawl", rounds: 1 },
+    ]);
+    const firstWait = cmds.findIndex((c) => c.kind === "wait");
+    const round0Looks = m2Of(cmds.slice(0, firstWait), "m2-225-sprite-look");
+    const poseById = Object.fromEntries(round0Looks.map((c) => [String(c.fields.eventId), String(c.fields.pose)]));
+    expect(poseById).toEqual({ ev_a: "push", ev_b: "hurt", ev_c: "push" });
+  });
+
+  it("buildEvent clash 가 대소문자만 다른 중복 이름(Mira/mira)을 중복 생성하지 않는다", () => {
+    const project = createBlankProject();
+    const mapId = project.startMapId;
+    const map = project.maps[mapId]!;
+    map.events.push(
+      { id: "ev_mira", name: "Mira", x: 5, y: 5, trigger: { kind: "action" }, commands: [], pages: [{ id: "p1", name: "1", conditions: [], trigger: { kind: "action" }, priority: "sameAsPlayer", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [] }] },
+      { id: "ev_kai", name: "Kai", x: 6, y: 5, trigger: { kind: "action" }, commands: [], pages: [{ id: "p1", name: "1", conditions: [], trigger: { kind: "action" }, priority: "sameAsPlayer", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [] }] },
+    );
+    const run = createBuildRun({ project, currentMapId: mapId, assistantRun: true } as never);
+    const res = buildEvent(run, {
+      kind: "cutscene",
+      mapId,
+      beats: [{ do: "clash", fighters: ["Mira", "mira", "Kai"], style: "brawl" }],
+    });
+    expect(res.ok, res.summary).toBe(true);
+    const updatedMap = run.ctx.project.maps[mapId]!;
+    expect(updatedMap.events.filter((e) => e.id.startsWith("ev_v2cut_a_"))).toHaveLength(0);
+    const host = updatedMap.events.find((e) => e.id === "ev_v2cut_start")!;
+    const lookedIds = new Set(m2Of(host.pages[0]!.commands, "m2-225-sprite-look").map((c) => String(c.fields.eventId)));
+    expect(lookedIds).toEqual(new Set(["ev_mira", "ev_kai"]));
   });
 });

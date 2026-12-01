@@ -26,6 +26,7 @@ import type { BuildRun, ContentBuildResult, EventBeat, EventSpec } from "../shar
 import { Cell, PLAYER, WalkRecord, CutsceneStage, StageSim } from "./eventStage";
 import { ROAD, HERO_NEAR, MIN_WALK, roadsFor, planRoadWalk, approachSpot, approachSteps, towardSpot, arrivalCell, nearHero, dirTo } from "./eventWalks";
 import { AFTER_SCENE_LABEL, isHero, leaderCharset, npcFace, heroFace, defaultFollowUp, findNpcByName, afterPageChoice, CHOOSE_LABEL, chooseCommand } from "./eventCast";
+import { planClashBeat } from "./eventClash";
 
 export const EVENT_CARD =
   "Events spec: {kind:'cutscene'|'talk'|'trigger', when?:'game-start'|'enter'|'touch'|'talk', mapId?, where?, at?, after?, afterPage?, afterTalk?, beats:[…]}. " +
@@ -520,101 +521,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         break;
       }
       case "clash": {
-        const rawNames = [b.a, b.b, ...(b.fighters ?? [])]
-          .filter((n): n is string => typeof n === "string" && n.trim() !== "")
-          .map((n) => n.trim());
-        const uniqueNames: string[] = [];
-        for (const n of rawNames) {
-          if (!uniqueNames.includes(n)) uniqueNames.push(n);
-          if (uniqueNames.length >= 8) break;
-        }
-        if (uniqueNames.length < 2) { warnings.push("clash: 최소 2명의 인물이 필요하다(a·b 또는 fighters)."); break; }
-        const resolved = uniqueNames
-          .map((name) => ({ name, key: keyOf(name) ?? ensureActor(name, i) }))
-          .filter((r): r is { name: string; key: string } => Boolean(r.key));
-        if (resolved.length < 2) { warnings.push(`clash: 싸울 인물(${uniqueNames.join(", ")})을 찾지 못했다.`); break; }
-
-        // 2명 → 1쌍, 3명 → (0,1)+(2,1), 4~8명 → (0,1),(2,3),…(+홀수 꼬리는 0번과 연결)
-        const pairSpecs: Array<{ a: { name: string; key: string }; b: { name: string; key: string } }> = [];
-        if (resolved.length === 3) {
-          pairSpecs.push({ a: resolved[0]!, b: resolved[1]! }, { a: resolved[2]!, b: resolved[1]! });
-        } else {
-          for (let k = 0; k + 1 < resolved.length; k += 2) {
-            pairSpecs.push({ a: resolved[k]!, b: resolved[k + 1]! });
-          }
-          if (resolved.length % 2 === 1) {
-            pairSpecs.push({ a: resolved[resolved.length - 1]!, b: resolved[0]! });
-          }
-        }
-
-        // 1) 다인 난투에서 멀리 떨어진 추가 페어 기준 인물을 먼저 중심 페어 근처(거리 2)로 모은다.
-        const centerKey = pairSpecs[0]!.b.key;
-        const centerCell = sim.actors.get(centerKey)?.cell;
-        const gatherBeats: Record<string, unknown>[] = [];
-        const gatheredKeys = new Set<string>([pairSpecs[0]!.a.key, pairSpecs[0]!.b.key]);
-        if (centerCell && pairSpecs.length > 1) {
-          for (let pi = 1; pi < pairSpecs.length; pi += 1) {
-            const anchor = pairSpecs[pi]!.b;
-            if (gatheredKeys.has(anchor.key)) continue;
-            gatheredKeys.add(anchor.key);
-            const cell = sim.actors.get(anchor.key)?.cell;
-            if (cell && chebyshev(cell, centerCell) > 3) {
-              sim.walk(anchor.key, centerCell, 2);
-              gatherBeats.push({ kind: "approach", actor: idFor(anchor.key), target: idFor(centerKey), distance: 2, wait: true });
-            }
-          }
-        }
-        if (gatherBeats.length === 1) out.push(gatherBeats[0]!);
-        else if (gatherBeats.length > 1) out.push({ kind: "parallel", beats: gatherBeats });
-
-        // 2) 각 페어가 2칸 이상 떨어져 있으면 충돌 전 자동으로 1칸(바로 옆)까지 접근시킨다(허공 몸싸움 방지).
-        const approachBeats: Record<string, unknown>[] = [];
-        const approached = new Set<string>();
-        for (const p of pairSpecs) {
-          const cellA = sim.actors.get(p.a.key)?.cell;
-          const cellB = sim.actors.get(p.b.key)?.cell;
-          if (cellA && cellB && chebyshev(cellA, cellB) > 1) {
-            const mover = p.a.key === PLAYER && p.b.key !== PLAYER ? p.b : p.a;
-            const target = mover === p.a ? p.b : p.a;
-            if (!approached.has(mover.key)) {
-              approached.add(mover.key);
-              const tCell = sim.actors.get(target.key)?.cell;
-              if (tCell) sim.walk(mover.key, tCell, 1);
-              approachBeats.push({ kind: "approach", actor: idFor(mover.key), target: idFor(target.key), distance: 1, wait: true });
-            }
-          }
-        }
-        if (approachBeats.length === 1) out.push(approachBeats[0]!);
-        else if (approachBeats.length > 1) out.push({ kind: "parallel", beats: approachBeats });
-
-        // 3) 접근 후 실제 좌표로 페어별 충돌 방향(dir)을 계산해 한 번의 동시 clash 비트로 내보낸다.
-        const compiledPairs = pairSpecs.map((p) => {
-          const cellA = sim.actors.get(p.a.key)?.cell;
-          const cellB = sim.actors.get(p.b.key)?.cell;
-          return { a: idFor(p.a.key), b: idFor(p.b.key), dir: cellA && cellB ? dirTo(cellA, cellB) : ("right" as const) };
-        });
-        const primary = compiledPairs[0]!;
-        const extraPairs = compiledPairs.slice(1);
-        const rounds = Math.max(1, Math.min(4, Math.round(b.rounds ?? (b.style === "cross" ? 1 : 2))));
-        const style = b.style ?? (extraPairs.length > 0 ? "brawl" : "duel");
-        const pace = b.pace;
-        const mood = b.mood;
-        const finisher = b.finisher ?? "none";
-        out.push({
-          kind: "clash",
-          a: primary.a,
-          b: primary.b,
-          dir: primary.dir,
-          ...(extraPairs.length > 0 ? { extraPairs } : {}),
-          rounds,
-          style,
-          ...(pace ? { pace } : {}),
-          ...(mood ? { mood } : {}),
-          finisher,
-        });
-        const label = uniqueNames.join("·");
-        effects.push(`${label} clash simultaneously (${compiledPairs.length} pair${compiledPairs.length > 1 ? "s" : ""}, ${style}/${mood ?? "default"}/${pace ?? "default"}, ${rounds} rounds${finisher !== "none" ? `, finisher ${finisher}` : ""})`);
-        sim.snapshot(`${label} 충돌`);
+        planClashBeat(b, i, { sim, out, warnings, effects, keyOf, ensureActor, idFor });
         break;
       }
       case "particles": {

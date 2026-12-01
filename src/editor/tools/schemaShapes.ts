@@ -348,6 +348,7 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
     finisher: { type: "string", enum: ["none", "knockback", "kneelA", "kneelB", "fallA", "fallB"], description: "clash 비트: 마무리 동작(none·knockback·kneelA·kneelB·fallA·fallB)." },
     extraPairs: {
       type: "array",
+      maxItems: 3,
       description: "clash 비트: 동시 다인 난투용 추가 페어(최대 3쌍 추가 = 최대 8명 동시 격돌).",
       items: {
         type: "object",
