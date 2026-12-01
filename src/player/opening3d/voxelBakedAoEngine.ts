@@ -199,7 +199,12 @@ export async function createVoxelBakedAoEngine(spec: VoxelBakedAoSpec, W: number
 
   const depthTex = new THREE.DepthTexture(RW, RH);
   depthTex.type = THREE.UnsignedIntType;
-  const rt = new THREE.WebGLRenderTarget(RW, RH, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthTexture: depthTex });
+  const rt = new THREE.WebGLRenderTarget(RW, RH, {
+    type: THREE.HalfFloatType,
+    minFilter: THREE.LinearFilter,
+    magFilter: THREE.LinearFilter,
+    depthTexture: depthTex,
+  });
 
   const isSunset = spec.mood !== "day";
   const scene = new THREE.Scene();
@@ -333,7 +338,8 @@ export async function createVoxelBakedAoEngine(spec: VoxelBakedAoSpec, W: number
     const mz = Math.round((mod.z ?? 0) * SUB);
 
     if (mod.kind === "sky-island") {
-      const r0 = Math.round((mod.radius ?? 21) * SUB);
+      const clampedRad = Math.max(4, Math.min(32, Number.isFinite(Number(mod.radius)) ? Number(mod.radius) : 21));
+      const r0 = Math.round(clampedRad * SUB);
       for (let x = -r0 - 4; x <= r0 + 4; x++) {
         for (let z = -r0 - 4; z <= r0 + 4; z++) {
           const dist = Math.hypot(x, z);
@@ -643,6 +649,7 @@ export async function createVoxelBakedAoEngine(spec: VoxelBakedAoSpec, W: number
   const postScene = new THREE.Scene();
   const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const postMat = new THREE.ShaderMaterial({
+    toneMapped: true,
     uniforms: {
       tColor: { value: rt.texture },
       tDepth: { value: depthTex },
@@ -676,7 +683,7 @@ export async function createVoxelBakedAoEngine(spec: VoxelBakedAoSpec, W: number
           vec3 e = texture2D(tColor, vUv + vec2(texel.x, 0.0)).rgb;
           vec3 w = texture2D(tColor, vUv - vec2(texel.x, 0.0)).rgb;
           vec3 blur = (n + s + e + w) * 0.25;
-          col = clamp(col + (col - blur) * 0.32, 0.0, 1.0);
+          col = max(col + (col - blur) * 0.32, vec3(0.0));
         }
         vec3 bl = vec3(0.0);
         for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) {
@@ -685,6 +692,8 @@ export async function createVoxelBakedAoEngine(spec: VoxelBakedAoSpec, W: number
         }
         col += (bl / 25.0) * vec3(1.22, 0.96, 0.65) * 0.95;
         gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
       }
     `,
   });

@@ -43,6 +43,8 @@ export function playOpening3D(options: {
   readonly signal: AbortSignal;
   readonly reducedMotion?: boolean;
   readonly holdClockThroughStalls?: boolean;
+  readonly onPreload?: () => Promise<void>;
+  readonly onTick?: (clampedMs: number, ending: boolean, startedNow: number, effectiveDurationMs: number) => void;
   readonly onReady: () => void;
   readonly onError: (message: string) => void;
   readonly onDone: () => void;
@@ -82,7 +84,11 @@ export function playOpening3D(options: {
       const outCtx = canvas.getContext("2d");
       if (!outCtx) throw new Error("2D canvas context unavailable for 3D opening.");
 
-      instance = await createOpening3DInstance({ spec, project, width: targetW, height: targetH, signal: activeSignal });
+      const [created] = await Promise.all([
+        createOpening3DInstance({ spec, project, width: targetW, height: targetH, signal: activeSignal }),
+        options.onPreload ? options.onPreload() : Promise.resolve(),
+      ]);
+      instance = created;
       if (stopped || signal.aborted) {
         instance.dispose();
         instance = undefined;
@@ -90,14 +96,11 @@ export function playOpening3D(options: {
       }
 
       const effectiveDurationMs = Math.max(1000, durationMs || Math.round(instance.durationSec * 1000));
-      instance.render(outCtx, 0);
+      const initialSec = reducedMotion ? Math.max(0, Math.min(instance.durationSec, instance.durationSec * 0.72)) : 0;
+      instance.render(outCtx, initialSec);
       canvas.dataset.engine3d = spec.engine;
       canvas.dataset.timeMs = "0";
       options.onReady();
-
-      if (reducedMotion) {
-        instance.render(outCtx, Math.max(0, (effectiveDurationMs / 1000) * 0.72));
-      }
 
       let started = view.performance.now();
       let lastNow = started;
@@ -108,16 +111,20 @@ export function playOpening3D(options: {
           ? (clock += Math.min(STALL_FRAME_MS, Math.max(0, now - lastNow)), (lastNow = now), clock)
           : now - started;
         const clampedMs = Math.min(effectiveDurationMs, elapsedMs);
+        const ending = clampedMs >= effectiveDurationMs;
         canvas.dataset.timeMs = String(Math.round(clampedMs));
-        try {
-          const tSec = reducedMotion ? (effectiveDurationMs / 1000) * 0.72 : (clampedMs / effectiveDurationMs) * instance.durationSec;
-          instance.render(outCtx, tSec);
-        } catch (err) {
-          stop();
-          options.onError(err instanceof Error ? err.message : String(err));
-          return;
+        if (!reducedMotion) {
+          try {
+            const tSec = (clampedMs / effectiveDurationMs) * instance.durationSec;
+            instance.render(outCtx, tSec);
+          } catch (err) {
+            stop();
+            options.onError(err instanceof Error ? err.message : String(err));
+            return;
+          }
         }
-        if (clampedMs >= effectiveDurationMs) {
+        options.onTick?.(clampedMs, ending, started, effectiveDurationMs);
+        if (ending) {
           stop();
           options.onDone();
         } else {

@@ -6,10 +6,12 @@ import {
   HD2D_BUNDLED_ASSET_MAP,
   OPENING_2D_ARCHETYPES,
   OPENING_ENGINE_CATALOG,
+  opening3DBundledPublicPaths,
   recommendOpeningEngine,
   validateOpening3DSpec,
   type Opening3DEngineSpec,
 } from "@/project/openingEngineCatalog";
+import { collectWebExportAssets } from "@/project/webExportAssets";
 import { assessOpeningQuality, isMovingPictureShot } from "@/project/openingQuality";
 import { OPENING_3D_TOOLS } from "@/editor/tools/opening3dTools";
 import { getTool } from "@/editor/tools";
@@ -179,6 +181,45 @@ describe("OPRN Multi-Engine Opening System (5 Core Engines × 14 Archetypes)", (
         shots: [],
       }),
     ).toThrow(/1\.\.8 camera shots required/i);
+    expect(() =>
+      validateOpening3DSpec({
+        engine: "depth-mesh-25d",
+        title: "Bad Subtitle",
+        shots: [{ duration: 5, resourceId: "cg_1", subtitle: 42 }],
+      }),
+    ).toThrow(/subtitle/i);
+    expect(() =>
+      validateOpening3DSpec({
+        engine: "voxel-baked-ao",
+        title: "Huge Radius",
+        modules: [{ kind: "sky-island", radius: 100000 }],
+        shots: [{ duration: 5, camFrom: [0, 10, 20], lookFrom: [0, 0, 0] }],
+      }),
+    ).toThrow(/radius/i);
+  });
+
+  it("ships bundled HD-2D architecture sprites and FantasyPeople preset sheets in web exports", () => {
+    const project = createBlankProject() as Project;
+    compose3dTool.run(project, {
+      spec: {
+        ...sampleSpecs[0]!,
+        actors: [
+          { characterId: "hero_boy", from: [-4, 2], to: [4, 2] },
+          { characterId: "guard", from: [2, 2], to: [6, 2] },
+        ],
+      },
+    });
+    const bundledPaths = opening3DBundledPublicPaths(
+      project.system.opening?.scenes[0]?.kind === "animatic" ? project.system.opening.scenes[0].composition.engine3d : undefined,
+    );
+    expect(bundledPaths).toContain("assets/beodeul-architecture/church-native.png");
+    expect(bundledPaths).toContain("assets/generated/charsets/FantasyPeople1.png");
+    expect(bundledPaths).toContain("assets/generated/charsets/FantasyPeople3.png");
+
+    const exported = new Set(collectWebExportAssets(project).map((a) => a.zipPath));
+    expect(exported.has("assets/beodeul-architecture/church-native.png")).toBe(true);
+    expect(exported.has("assets/generated/charsets/FantasyPeople1.png")).toBe(true);
+    expect(exported.has("assets/generated/charsets/FantasyPeople3.png")).toBe(true);
   });
 
   it("returns engine recommendations and bundled HD-2D catalog from recommend_opening_engine", () => {

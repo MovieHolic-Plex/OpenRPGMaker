@@ -1692,31 +1692,6 @@ export function sharpCanvasScale(fit: number): { k: number; pixelated: boolean }
 
 export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCanvasElement; composition: OpeningAnimatic; durationMs: number; signal: AbortSignal; reducedMotion?: boolean; bottomInset?: () => number; holdClockThroughStalls?: boolean; softCutTails?: boolean; onReady: () => void; onError: (message: string) => void; onDone: () => void }): AnimaticPlayback {
   const { canvas, composition: a, signal } = options, view = canvas.ownerDocument.defaultView!;
-  if (a.engine3d) {
-    let delegateStop: (() => void) | undefined;
-    let abortedBeforeLoad = false;
-    const stop = () => { abortedBeforeLoad = true; delegateStop?.(); };
-    const ready = import('./opening3d/playOpening3D').then(({ playOpening3D }) => {
-      if (abortedBeforeLoad || signal.aborted) return;
-      const handle = playOpening3D({
-        project: options.project,
-        canvas,
-        composition: a,
-        durationMs: options.durationMs,
-        signal,
-        reducedMotion: options.reducedMotion,
-        holdClockThroughStalls: options.holdClockThroughStalls,
-        onReady: options.onReady,
-        onError: options.onError,
-        onDone: options.onDone,
-      });
-      delegateStop = handle.stop;
-      return handle.ready;
-    }).catch((error: unknown) => {
-      if (!abortedBeforeLoad && !signal.aborted) options.onError(error instanceof Error ? error.message : String(error));
-    });
-    return { ready, stop };
-  }
   const durationMs = Number.isFinite(options.durationMs) ? Math.max(0, options.durationMs) : 0;
   const draw: DrawOptions = { reducedMotion: options.reducedMotion, durationMs, bottomInset: options.bottomInset };
   const internalAbort = new AbortController();
@@ -1724,6 +1699,7 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
   let frame = 0, stopped = false, started = 0, clock = 0, lastNow = 0;
   let preloadTimer: number | undefined;
   let settlePreload: (() => void) | undefined;
+  let delegateStop: (() => void) | undefined;
   const elapsed = (now: number): number => {
     if (!options.holdClockThroughStalls) return now - started;
     clock += Math.min(STALL_FRAME_MS, Math.max(0, now - lastNow)); lastNow = now; return clock;
@@ -1769,9 +1745,41 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
     const retry = () => { retryArmed = false; for (const a of [...blocked]) { blocked.delete(a); if (!stopped && !a.paused) continue; if (!stopped) void a.play().catch(() => { blocked.add(a); armRetry(); }); } };
     for (const type of ['pointerdown', 'keydown', 'touchstart'] as const) doc.addEventListener(type, retry, { once: true, capture: true, signal: activeSignal });
   };
+  const stepAudioCues = (t: number, ending: boolean, clockStartedAt: number, totalMs: number): void => {
+    for (const cue of a.audioCues ?? []) {
+      if (skipped.has(cue.id)) continue;
+      let audio = cues.get(cue.id); const active = t >= cue.atMs && t < cue.atMs + cue.durationMs;
+      if (active && !audio) {
+        const url = resolveAssetResourceUrl(cue.resourceId, { project: options.project }); if (!url) { console.warn('[animatic] audio cue missing:', cue.resourceId); skipped.add(cue.id); continue; }
+        const warm = preloaded.get(cue.id); preloaded.delete(cue.id);
+        audio = warm ?? canvas.ownerDocument.createElement('audio'); if (!warm) audio.src = url; audio.loop = cue.loop ?? false; audio.dataset.testid = 'animatic-audio-cue'; audio.dataset.cueId = cue.id; audio.volume = animaticCueVolume(cue, t); canvas.parentElement?.append(audio); cues.set(cue.id, audio);
+        if (!audio.loop) canvas.dispatchEvent(new CustomEvent(ANIMATIC_CUE_EVENT, { bubbles: true, detail: { durationMs: cue.durationMs } }));
+        const seek = () => { if (!stopped && audio!.duration > 0 && Number.isFinite(audio!.duration)) { const now = options.holdClockThroughStalls ? Number(canvas.dataset.timeMs ?? 0) : view.performance.now() - clockStartedAt; const offset = (cue.offsetMs ?? 0) / 1000 + Math.max(0, now - cue.atMs) / 1000; audio!.currentTime = audio!.loop ? offset % audio!.duration : Math.min(offset, audio!.duration); } };
+        if (audio.readyState >= 1) seek(); else audio.addEventListener('loadedmetadata', seek, { once: true, signal: activeSignal });
+        audio.addEventListener('error', () => { if (!stopped) console.warn('[animatic] audio cue failed to load:', cue.resourceId); }, { once: true, signal: activeSignal });
+        void audio.play().catch((error: unknown) => {
+          // 짧은 큐(0.5초 시계 소리)는 play() 가 끝나기 전에 pause() 되어 AbortError 로 거절된다 — 정상이다(판정자 J26 근본 원인). 무시한다.
+          // 자동재생 막힘(NotAllowedError)만 첫 입력에 다시 튼다. 어떤 소리 실패도 그림을 멈추지 않는다.
+          if (!stopped && (error as { name?: string } | null)?.name === 'NotAllowedError') { blocked.add(audio!); armRetry(); }
+        });
+      }
+      // 컷 끝까지 울리던 소리는 끊지 않고 꼬리를 남긴다(아래). 그 밖의 소리는 제 구간이 끝나면 멈춘다.
+      const runsToCut = ending && !!options.softCutTails && !audio?.paused && cue.atMs + cue.durationMs >= totalMs - 1;
+      if (audio) { if (!runsToCut) audio.volume = animaticCueVolume(cue, t); if (!active && !runsToCut) audio.pause(); }
+    }
+    if (ending && options.softCutTails) {
+      for (const cue of a.audioCues ?? []) {
+        const audio = cues.get(cue.id);
+        if (!audio || audio.paused || cue.atMs + cue.durationMs < totalMs - 1) continue;
+        cues.delete(cue.id); fadeTail(view, audio, CUT_TAIL_MS, signal);
+      }
+    }
+  };
   const stop = () => {
     if (stopped) return;
     stopped = true;
+    delegateStop?.();
+    delegateStop = undefined;
     settlePreload?.();
     internalAbort.abort();
     if (preloadTimer !== undefined) { view.clearTimeout(preloadTimer); preloadTimer = undefined; }
@@ -1784,6 +1792,35 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
     preloaded.clear();
   };
   signal.addEventListener('abort', stop, { once: true });
+  if (a.engine3d) {
+    const ready = import('./opening3d/playOpening3D').then(({ playOpening3D }) => {
+      if (stopped || signal.aborted) return;
+      const handle = playOpening3D({
+        project: options.project,
+        canvas,
+        composition: a,
+        durationMs: options.durationMs,
+        signal,
+        reducedMotion: options.reducedMotion,
+        holdClockThroughStalls: options.holdClockThroughStalls,
+        onPreload: preloadCues,
+        onTick: (clampedMs, ending, clockStartedAt, effectiveDurationMs) => {
+          stepAudioCues(clampedMs, ending, clockStartedAt, effectiveDurationMs);
+        },
+        onReady: options.onReady,
+        onError: (msg) => { stop(); options.onError(msg); },
+        onDone: () => { stop(); options.onDone(); },
+      });
+      delegateStop = handle.stop;
+      return handle.ready;
+    }).catch((error: unknown) => {
+      if (!stopped && !signal.aborted) {
+        stop();
+        options.onError(error instanceof Error ? error.message : String(error));
+      }
+    });
+    return { ready, stop };
+  }
   const ready = (async () => {
     try {
       const [images] = await Promise.all([loadAnimaticImages(options.project, a, activeSignal), preloadCues()]); if (stopped || signal.aborted) return;
@@ -1825,34 +1862,7 @@ export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCan
         const ending = t >= durationMs;
         try { drawAnimaticFrame(canvas, a, images, t, draw); }
         catch (error) { stop(); options.onError(String(error)); return; }
-        for (const cue of a.audioCues ?? []) {
-          if (skipped.has(cue.id)) continue;
-          let audio = cues.get(cue.id); const active = t >= cue.atMs && t < cue.atMs + cue.durationMs;
-          if (active && !audio) {
-            const url = resolveAssetResourceUrl(cue.resourceId, { project: options.project }); if (!url) { console.warn('[animatic] audio cue missing:', cue.resourceId); skipped.add(cue.id); continue; }
-            const warm = preloaded.get(cue.id); preloaded.delete(cue.id);
-            audio = warm ?? canvas.ownerDocument.createElement('audio'); if (!warm) audio.src = url; audio.loop = cue.loop ?? false; audio.dataset.testid = 'animatic-audio-cue'; audio.dataset.cueId = cue.id; audio.volume = animaticCueVolume(cue, t); canvas.parentElement?.append(audio); cues.set(cue.id, audio);
-            if (!audio.loop) canvas.dispatchEvent(new CustomEvent(ANIMATIC_CUE_EVENT, { bubbles: true, detail: { durationMs: cue.durationMs } }));
-            const seek = () => { if (!stopped && audio!.duration > 0 && Number.isFinite(audio!.duration)) { const now = options.holdClockThroughStalls ? Number(canvas.dataset.timeMs ?? 0) : view.performance.now() - started; const offset = (cue.offsetMs ?? 0) / 1000 + Math.max(0, now - cue.atMs) / 1000; audio!.currentTime = audio!.loop ? offset % audio!.duration : Math.min(offset, audio!.duration); } };
-            if (audio.readyState >= 1) seek(); else audio.addEventListener('loadedmetadata', seek, { once: true, signal: activeSignal });
-            audio.addEventListener('error', () => { if (!stopped) console.warn('[animatic] audio cue failed to load:', cue.resourceId); }, { once: true, signal: activeSignal });
-            void audio.play().catch((error: unknown) => {
-              // 짧은 큐(0.5초 시계 소리)는 play() 가 끝나기 전에 pause() 되어 AbortError 로 거절된다 — 정상이다(판정자 J26 근본 원인). 무시한다.
-              // 자동재생 막힘(NotAllowedError)만 첫 입력에 다시 튼다. 어떤 소리 실패도 그림을 멈추지 않는다.
-              if (!stopped && (error as { name?: string } | null)?.name === 'NotAllowedError') { blocked.add(audio!); armRetry(); }
-            });
-          }
-          // 컷 끝까지 울리던 소리는 끊지 않고 꼬리를 남긴다(아래). 그 밖의 소리는 제 구간이 끝나면 멈춘다.
-          const runsToCut = ending && !!options.softCutTails && !audio?.paused && cue.atMs + cue.durationMs >= durationMs - 1;
-          if (audio) { if (!runsToCut) audio.volume = animaticCueVolume(cue, t); if (!active && !runsToCut) audio.pause(); }
-        }
-        if (ending && options.softCutTails) {
-          for (const cue of a.audioCues ?? []) {
-            const audio = cues.get(cue.id);
-            if (!audio || audio.paused || cue.atMs + cue.durationMs < durationMs - 1) continue;
-            cues.delete(cue.id); fadeTail(view, audio, CUT_TAIL_MS, signal);
-          }
-        }
+        stepAudioCues(t, ending, started, durationMs);
         if (ending) { stop(); options.onDone(); } else frame = view.requestAnimationFrame(tick);
       };
       frame = view.requestAnimationFrame(tick);

@@ -149,43 +149,61 @@ export async function createDepthMesh25DEngine(
   H: number,
   signal?: AbortSignal,
 ): Promise<Opening3DInstance> {
-  const glCanvas = document.createElement("canvas");
-  glCanvas.width = W;
-  glCanvas.height = H;
-  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setSize(W, H, false);
-  renderer.setPixelRatio(1);
-
-  const loadedShots = await Promise.all(
+  // Load and validate all shot images BEFORE allocating a WebGL context/textures so failed loads never leak GPU resources.
+  const rawShots = await Promise.all(
     spec.shots.map(async (sh) => {
       const colorUrl = resolveOpeningAssetUrl(sh.resourceId, project);
       if (!colorUrl) throw new Error(`Missing CG resource for depth-mesh-25d: ${sh.resourceId}`);
       const colorImg = await loadOpeningImage(colorUrl, signal);
-      const color = imageToColorTex(colorImg);
-      let depth: THREE.CanvasTexture;
+      let depthImg: HTMLImageElement | undefined;
       if (sh.depthResourceId) {
         const depthUrl = resolveOpeningAssetUrl(sh.depthResourceId, project);
-        depth = depthUrl ? imageToDepthTex(await loadOpeningImage(depthUrl, signal)) : synthesizeSmoothDepthTex(colorImg);
-      } else {
-        depth = synthesizeSmoothDepthTex(colorImg);
+        if (depthUrl) {
+          try {
+            depthImg = await loadOpeningImage(depthUrl, signal);
+          } catch (err) {
+            if (signal?.aborted || (err instanceof Error && err.name === "AbortError")) throw err;
+            // Optional depth map failed to fetch/decode: gracefully fall back to smooth synthetic depth.
+            depthImg = undefined;
+          }
+        }
       }
-      return { ...sh, color, depth };
+      return { sh, colorImg, depthImg };
     }),
   );
 
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x080e1a);
-  const camera = new THREE.PerspectiveCamera(36, W / H, 0.5, 60);
+  signal?.throwIfAborted();
 
-  const baseDepthScale = Math.max(0.5, Math.min(3.0, Number(spec.displacementScale) || 1.85));
-  const meshMat = new THREE.ShaderMaterial({
-    uniforms: {
-      uColor: { value: loadedShots[0]!.color },
-      uDepth: { value: loadedShots[0]!.depth },
-      uDepthScale: { value: baseDepthScale },
-      uTime: { value: 0 },
-    },
-    vertexShader: `
+  const glCanvas = document.createElement("canvas");
+  glCanvas.width = W;
+  glCanvas.height = H;
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+  const scene = new THREE.Scene();
+  const createdTextures: THREE.Texture[] = [];
+
+  try {
+    renderer.setSize(W, H, false);
+    renderer.setPixelRatio(1);
+
+    const loadedShots = rawShots.map(({ sh, colorImg, depthImg }) => {
+      const color = imageToColorTex(colorImg);
+      const depth = depthImg ? imageToDepthTex(depthImg) : synthesizeSmoothDepthTex(colorImg);
+      createdTextures.push(color, depth);
+      return { ...sh, color, depth };
+    });
+
+    scene.background = new THREE.Color(0x080e1a);
+    const camera = new THREE.PerspectiveCamera(36, W / H, 0.5, 60);
+
+    const baseDepthScale = Math.max(0.5, Math.min(3.0, Number(spec.displacementScale) || 1.85));
+    const meshMat = new THREE.ShaderMaterial({
+      uniforms: {
+        uColor: { value: loadedShots[0]!.color },
+        uDepth: { value: loadedShots[0]!.depth },
+        uDepthScale: { value: baseDepthScale },
+        uTime: { value: 0 },
+      },
+      vertexShader: `
       uniform sampler2D uDepth; uniform float uDepthScale;
       varying vec2 vUv;
       void main() {
@@ -197,7 +215,7 @@ export async function createDepthMesh25DEngine(
         gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
       }
     `,
-    fragmentShader: `
+      fragmentShader: `
       uniform sampler2D uColor; uniform float uTime;
       varying vec2 vUv;
       void main() {
@@ -205,9 +223,10 @@ export async function createDepthMesh25DEngine(
         float vig = 1.0 - smoothstep(0.52, 1.14, length((vUv - 0.5) * vec2(1.20, 1.0)));
         col *= mix(0.80, 1.04, vig);
         gl_FragColor = vec4(col, 1.0);
+        #include <colorspace_fragment>
       }
     `,
-  });
+    });
   const aspect = W / Math.max(1, H);
   const planeH = 9;
   const planeW = planeH * aspect;
@@ -369,7 +388,13 @@ export async function createDepthMesh25DEngine(
       drawFade(outCtx, W, H, fade);
     },
     dispose() {
+      for (const tex of createdTextures) tex.dispose();
       disposeThreeResources(renderer, [scene]);
     },
   };
+  } catch (err) {
+    for (const tex of createdTextures) tex.dispose();
+    disposeThreeResources(renderer, [scene]);
+    throw err;
+  }
 }

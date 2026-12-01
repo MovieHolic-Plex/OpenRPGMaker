@@ -484,6 +484,12 @@ function checkShots3D(shots: unknown, path: string): void {
   }
 }
 
+function checkFiniteRange(v: unknown, path: string, min: number, max: number): void {
+  if (typeof v !== "number" || !Number.isFinite(v) || v < min || v > max) {
+    throw Error(`${path}: finite number ${min}..${max} required`);
+  }
+}
+
 export function validateOpening3DSpec(value: unknown, path = "animatic.engine3d"): asserts value is Opening3DEngineSpec {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw Error(`${path}: object required`);
   const s = value as Record<string, unknown>;
@@ -506,7 +512,10 @@ export function validateOpening3DSpec(value: unknown, path = "animatic.engine3d"
         if (!item || typeof item !== "object") throw Error(`${path}.placements[${i}]: object required`);
         const pl = item as Record<string, unknown>;
         if (typeof pl.assetId !== "string" || !pl.assetId.trim()) throw Error(`${path}.placements[${i}].assetId: required`);
-        if (typeof pl.x !== "number" || typeof pl.z !== "number") throw Error(`${path}.placements[${i}]: x and z numbers required`);
+        checkFiniteRange(pl.x, `${path}.placements[${i}].x`, -200, 200);
+        checkFiniteRange(pl.z, `${path}.placements[${i}].z`, -200, 200);
+        if (pl.y !== undefined) checkFiniteRange(pl.y, `${path}.placements[${i}].y`, -50, 100);
+        if (pl.scale !== undefined) checkFiniteRange(pl.scale, `${path}.placements[${i}].scale`, 0.1, 10);
       }
       checkShots3D(s.shots, `${path}.shots`);
       return;
@@ -516,12 +525,26 @@ export function validateOpening3DSpec(value: unknown, path = "animatic.engine3d"
         throw Error(`${path}.shots: 1..8 depth-mesh shots required`);
       }
       for (const [i, item] of s.shots.entries()) {
-        if (!item || typeof item !== "object") throw Error(`${path}.shots[${i}]: object required`);
+        if (!item || typeof item !== "object" || Array.isArray(item)) throw Error(`${path}.shots[${i}]: object required`);
         const sh = item as Record<string, unknown>;
-        if (typeof sh.duration !== "number" || sh.duration < 1 || sh.duration > 30) throw Error(`${path}.shots[${i}].duration: 1..30s required`);
+        if (typeof sh.duration !== "number" || !Number.isFinite(sh.duration) || sh.duration < 1 || sh.duration > 30) {
+          throw Error(`${path}.shots[${i}].duration: 1..30s required`);
+        }
         if (typeof sh.resourceId !== "string" || !sh.resourceId.trim()) throw Error(`${path}.shots[${i}].resourceId: required`);
         if (sh.depthResourceId !== undefined && (typeof sh.depthResourceId !== "string" || !sh.depthResourceId.trim())) {
           throw Error(`${path}.shots[${i}].depthResourceId: non-empty string`);
+        }
+        if (sh.subtitle !== undefined && (typeof sh.subtitle !== "string" || sh.subtitle.length > 200)) {
+          throw Error(`${path}.shots[${i}].subtitle: string <= 200 chars`);
+        }
+        if (sh.chapter !== undefined && (typeof sh.chapter !== "string" || sh.chapter.length > 80)) {
+          throw Error(`${path}.shots[${i}].chapter: string <= 80 chars`);
+        }
+        if (sh.chapterTitle !== undefined && (typeof sh.chapterTitle !== "string" || sh.chapterTitle.length > 120)) {
+          throw Error(`${path}.shots[${i}].chapterTitle: string <= 120 chars`);
+        }
+        if (sh.chapterCoords !== undefined && (typeof sh.chapterCoords !== "string" || sh.chapterCoords.length > 80)) {
+          throw Error(`${path}.shots[${i}].chapterCoords: string <= 80 chars`);
         }
       }
       return;
@@ -534,10 +557,28 @@ export function validateOpening3DSpec(value: unknown, path = "animatic.engine3d"
         throw Error(`${path}.modules: 1..80 modules required`);
       }
       for (const [i, item] of s.modules.entries()) {
-        if (!item || typeof item !== "object") throw Error(`${path}.modules[${i}]: object required`);
+        if (!item || typeof item !== "object" || Array.isArray(item)) throw Error(`${path}.modules[${i}]: object required`);
         const m = item as Record<string, unknown>;
         if (typeof m.kind !== "string" || !allowed.has(m.kind)) {
           throw Error(`${path}.modules[${i}].kind: invalid kind "${String(m.kind)}" for ${s.engine}`);
+        }
+        if (m.x !== undefined) checkFiniteRange(m.x, `${path}.modules[${i}].x`, -300, 300);
+        if (m.y !== undefined) checkFiniteRange(m.y, `${path}.modules[${i}].y`, -200, 200);
+        if (m.z !== undefined) checkFiniteRange(m.z, `${path}.modules[${i}].z`, -300, 300);
+        if (s.engine === "voxel-baked-ao") {
+          if (m.radius !== undefined) checkFiniteRange(m.radius, `${path}.modules[${i}].radius`, 4, 32);
+        } else if (s.engine === "pixelated-3d") {
+          if (m.radius !== undefined) checkFiniteRange(m.radius, `${path}.modules[${i}].radius`, 1, 40);
+          if (m.height !== undefined) checkFiniteRange(m.height, `${path}.modules[${i}].height`, 1, 30);
+          if (m.scale !== undefined) checkFiniteRange(m.scale, `${path}.modules[${i}].scale`, 0.1, 10);
+          if (m.count !== undefined) checkFiniteRange(m.count, `${path}.modules[${i}].count`, 1, 120);
+        } else {
+          if (m.w !== undefined) checkFiniteRange(m.w, `${path}.modules[${i}].w`, 1, 80);
+          if (m.h !== undefined) checkFiniteRange(m.h, `${path}.modules[${i}].h`, 1, 80);
+          if (m.d !== undefined) checkFiniteRange(m.d, `${path}.modules[${i}].d`, 1, 80);
+          if (m.radius !== undefined) checkFiniteRange(m.radius, `${path}.modules[${i}].radius`, 1, 80);
+          if (m.scale !== undefined) checkFiniteRange(m.scale, `${path}.modules[${i}].scale`, 0.1, 10);
+          if (m.speed !== undefined) checkFiniteRange(m.speed, `${path}.modules[${i}].speed`, -100, 100);
         }
       }
       checkShots3D(s.shots, `${path}.shots`);
@@ -563,12 +604,35 @@ export function opening3DResourceIds(spec: Opening3DEngineSpec | undefined): str
   return [...new Set(ids)];
 }
 
+/**
+ * Extracts all bundled `public/assets/...` paths required by an engine3d spec at runtime
+ * so web/desktop exports ship HD-2D buildings, ground tiles, and FantasyPeople charset sheets.
+ */
+export function opening3DBundledPublicPaths(spec: Opening3DEngineSpec | undefined): string[] {
+  if (!spec || spec.engine !== "hd2d-diorama") return [];
+  const paths = new Set<string>();
+  const groundKey = spec.world?.groundTile ?? "hamlet-meadow-0";
+  if (HD2D_BUNDLED_ASSET_MAP[groundKey]) paths.add(HD2D_BUNDLED_ASSET_MAP[groundKey]!);
+  if (HD2D_BUNDLED_ASSET_MAP["hamlet-stone-0"]) paths.add(HD2D_BUNDLED_ASSET_MAP["hamlet-stone-0"]!);
+  for (const pl of spec.placements) {
+    const mapped = HD2D_BUNDLED_ASSET_MAP[pl.assetId];
+    if (mapped) paths.add(mapped);
+  }
+  const presetById = new Map(HD2D_CHARACTER_PRESETS.map((c) => [c.id, c]));
+  for (const ac of spec.actors ?? []) {
+    const info = presetById.get(ac.characterId) ?? HD2D_CHARACTER_PRESETS[0]!;
+    const sheet = Math.max(1, Math.min(3, Number(info.sheet) || 1));
+    paths.add(`assets/generated/charsets/FantasyPeople${sheet}.png`);
+  }
+  return [...paths];
+}
+
 /** Extracts all caption/subtitle strings inside an engine3d spec for reading-time & review checks. */
 export function opening3DCaptionText(spec: Opening3DEngineSpec | undefined): string[] {
   if (!spec) return [];
   const out: string[] = [];
   for (const sh of spec.shots) {
-    if (sh.subtitle?.trim()) out.push(sh.subtitle.trim());
+    if (typeof sh.subtitle === "string" && sh.subtitle.trim()) out.push(sh.subtitle.trim());
   }
   return out;
 }

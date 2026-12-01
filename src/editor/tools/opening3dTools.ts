@@ -128,7 +128,7 @@ export const compose3DOpeningTool: ToolDefinition = {
       throw new ToolError(err instanceof Error ? err.message : String(err), { code: "INVALID_ARGS" });
     }
 
-    const firstSubtitle = spec.shots.find((s) => s.subtitle?.trim())?.subtitle?.trim() ?? spec.title;
+    const firstSubtitle = spec.shots.find((s) => typeof s.subtitle === "string" && s.subtitle.trim())?.subtitle?.trim() ?? spec.title;
     const scene: CinematicScene = {
       id: shotId,
       kind: "animatic",
