@@ -650,21 +650,17 @@
 .editor-layout .map-sidebar-section .map-tree-panel .map-tree-name-line .map-tree-ai-badge + .ai-thread-map-badge { margin-left: 6px; }
 .editor-layout .map-sidebar-section .map-tree-panel .map-item .map-tree-name-line :is(.map-tree-ai-badge, .ai-thread-map-badge) ~ .map-tree-thread-count { margin-left: 6px; }
 /* 작업 중인 대화 줄 — 제목 앞 점 대신 도는 고리, 끝의 때 대신 파란 「작업 중」(시안 mock-C-working). */
-.editor-layout .map-sidebar-section .ai-thread-row.is-working,
-.ai-thread-popover .ai-thread-row.is-working { color: var(--accent); font-weight: 550; }
-.editor-layout .map-sidebar-section .ai-thread-row.is-working::before,
-.ai-thread-popover .ai-thread-row.is-working::before {
+.editor-layout .map-sidebar-section .ai-thread-row.is-working { color: var(--accent); font-weight: 550; }
+.editor-layout .map-sidebar-section .ai-thread-row.is-working::before {
   content: ""; flex: none; box-sizing: border-box; width: 12px; height: 12px; margin: 0 8px 0 -3px; border-radius: 50%;
   border: 1.8px solid color-mix(in srgb, var(--accent) 22%, transparent); border-top-color: var(--accent);
   animation: ai-thread-row-spin 0.9s linear infinite;
 }
-.editor-layout .map-sidebar-section .ai-thread-row.is-working .ai-thread-row-badge.is-working,
-.ai-thread-popover .ai-thread-row.is-working .ai-thread-row-badge.is-working {
+.editor-layout .map-sidebar-section .ai-thread-row.is-working .ai-thread-row-badge.is-working {
   order: 3; width: auto; height: auto; margin: 0 0 0 8px; overflow: visible; border-radius: 0; background: transparent;
   color: var(--accent); font: 500 var(--font-12)/1 var(--font-ui);
 }
-.editor-layout .map-sidebar-section .ai-thread-row.is-working .ai-thread-row-when,
-.ai-thread-popover .ai-thread-row.is-working .ai-thread-row-when { display: none; }
+.editor-layout .map-sidebar-section .ai-thread-row.is-working .ai-thread-row-when { display: none; }
 @keyframes ai-thread-row-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .editor-layout .map-sidebar-section .ai-thread-row.is-working::before,
@@ -803,13 +799,14 @@
 .ai-thread-popover .ai-thread-row {
   width: 100%;
   margin-left: 0;
-  min-height: 30px;
-  padding: 0 10px 0 8px;
+  min-height: 32px;
+  padding: 0 10px 0 9px;
   border-radius: var(--radius-2);
   gap: 0;
   color: var(--text-2);
   font: 400 var(--font-12)/1.35 var(--font-ui);
 }
+/* 완료(열람 완료) 대화 — 흐린 회색 작은 점 + 차분한 글자색. */
 .ai-thread-popover .ai-thread-row:not(.ai-thread-echo):not(:has(.ai-thread-row-badge))::before {
   content: "";
   flex: none;
@@ -817,16 +814,110 @@
   height: 6px;
   margin: 0 10px 0 0;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--text-3) 55%, transparent);
+  background: color-mix(in srgb, var(--text-3) 38%, transparent);
 }
 .ai-thread-popover .ai-thread-row .ai-thread-row-badge { margin-right: 10px; }
+/* 미열람 완료(새로·바뀜) — 회색 덮어쓰기 없이 초록/파랑 7px 점 + 진한 제목으로 완료(열람됨)와 구분. */
 .ai-thread-popover .ai-thread-row .ai-thread-row-badge:is(.is-new, .is-changed) {
-  background: color-mix(in srgb, var(--text-3) 55%, transparent);
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
 }
-.ai-thread-popover .ai-thread-row:is(.is-new, .is-changed) { color: var(--text-1); }
+.ai-thread-popover .ai-thread-row .ai-thread-row-badge.is-new {
+  background: var(--success);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 18%, transparent);
+}
+.ai-thread-popover .ai-thread-row .ai-thread-row-badge.is-changed {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.ai-thread-popover .ai-thread-row:is(.is-new, .is-changed) {
+  color: var(--text-1);
+  font-weight: var(--font-weight-medium);
+}
+/* 진행 중 대화(작업 중 · 확인 필요 · 기다림) — 왼쪽 상태 아이콘 + 오른쪽 알약 배지(시간 대신 상태). */
+.ai-thread-popover .ai-thread-row.is-working {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent);
+  font-weight: var(--font-weight-semibold);
+}
+.ai-thread-popover .ai-thread-row.is-working::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  margin: 0 8px 0 -2px;
+  border-radius: 50%;
+  border: 1.8px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-top-color: var(--accent);
+  animation: ai-thread-row-spin 0.9s linear infinite;
+}
+.ai-thread-popover .ai-thread-row.is-needs-answer {
+  background: color-mix(in srgb, var(--warning) 9%, transparent);
+  color: var(--text-1);
+  font-weight: var(--font-weight-semibold);
+}
+.ai-thread-popover .ai-thread-row.is-needs-answer::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 9px 0 0;
+  border-radius: 50%;
+  background: var(--warning);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--warning) 20%, transparent);
+}
+.ai-thread-popover .ai-thread-row.is-waiting {
+  color: var(--text-1);
+  font-weight: var(--font-weight-medium);
+}
+.ai-thread-popover .ai-thread-row.is-waiting::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  margin: 0 8px 0 -1px;
+  border-radius: 50%;
+  border: 1.8px solid var(--warning);
+  background: transparent;
+}
+.ai-thread-popover .ai-thread-row:is(.is-working, .is-needs-answer, .is-waiting) .ai-thread-row-when {
+  display: none;
+}
+.ai-thread-popover .ai-thread-row .ai-thread-row-badge:is(.is-working, .is-needs-answer, .is-waiting) {
+  order: 3;
+  width: auto;
+  height: 20px;
+  margin: 0 0 0 8px;
+  padding: 0 7px;
+  overflow: visible;
+  border-radius: var(--radius-pill);
+  font: 600 var(--font-12)/1 var(--font-ui);
+}
+.ai-thread-popover .ai-thread-row .ai-thread-row-badge.is-working {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+.ai-thread-popover .ai-thread-row .ai-thread-row-badge.is-needs-answer {
+  background: var(--warning-muted);
+  color: var(--warning);
+}
+.ai-thread-popover .ai-thread-row .ai-thread-row-badge.is-waiting {
+  background: var(--bg-inset);
+  color: var(--text-2);
+}
 .ai-thread-popover .ai-thread-row:hover {
   background: var(--bg-hover);
   color: var(--text-1);
+}
+.ai-thread-popover .ai-thread-row.is-working:hover {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+}
+.ai-thread-popover .ai-thread-row.is-needs-answer:hover {
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
 }
 .ai-thread-popover .ai-thread-row.is-selected {
   background: var(--accent-muted);
@@ -844,6 +935,16 @@
   padding: 8px 8px 4px;
   font: 600 var(--font-12)/1.2 var(--font-ui);
   color: var(--text-3);
+  letter-spacing: 0.01em;
+}
+.ai-thread-popover-section-label.is-in-progress {
+  padding-top: 4px;
+  color: var(--accent);
+}
+.ai-thread-popover-section-label.is-completed {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
 }
 .ai-thread-popover-empty {
   padding: 18px 12px;

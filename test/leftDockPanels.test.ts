@@ -401,6 +401,39 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     }
   });
 
+  it("separates in-progress and completed threads in popover and excludes unread completed threads from 진행", async () => {
+    const { root, workspace } = await setupSidebarWithThreads([
+      { id: "t_done", title: "열람 완료 대화", savedAt: 600, homeMapId: null },
+      { id: "t_new", title: "미열람 새 결과", savedAt: 550, homeMapId: null, freshness: "new" },
+      { id: "t_changed", title: "미열람 바뀜 결과", savedAt: 520, homeMapId: null, freshness: "changed" },
+      { id: "t_waiting", title: "차례 대기 작업", savedAt: 500, homeMapId: null, state: "waiting" },
+      { id: "t_needs", title: "확인 기다리는 작업", savedAt: 400, homeMapId: null, state: "needs-answer" },
+      { id: "t_working", title: "지금 도는 작업", savedAt: 300, homeMapId: null, state: "working" },
+    ]);
+    try {
+      const gamewide = findByTestId(root, "ai-thread-gamewide")!;
+      findByTestId(gamewide, "ai-thread-gamewide-count")!.click();
+      const popover = findByTestId(fake(document.body), "ai-thread-popover")!;
+
+      expect(findByTestId(popover, "ai-thread-popover-filter-all")?.textContent).toBe("전체 6");
+      expect(findByTestId(popover, "ai-thread-popover-filter-active")?.textContent).toBe("진행 3");
+      expect(findByTestId(popover, "ai-thread-popover-section-active")?.textContent).toBe("진행 중 (3)");
+      expect(findByTestId(popover, "ai-thread-popover-section-completed")?.textContent).toBe("완료 (3)");
+
+      const orderedIds = Array.from(popover.querySelectorAll(".ai-thread-row"))
+        .map((node) => (node as unknown as HTMLElement).dataset.threadId);
+      expect(orderedIds).toEqual(["t_working", "t_needs", "t_waiting", "t_done", "t_new", "t_changed"]);
+
+      findByTestId(popover, "ai-thread-popover-filter-active")!.click();
+      const activeIds = Array.from(popover.querySelectorAll(".ai-thread-row"))
+        .map((node) => (node as unknown as HTMLElement).dataset.threadId);
+      expect(activeIds).toEqual(["t_working", "t_needs", "t_waiting"]);
+      expect(findByTestId(popover, "ai-thread-popover-section-completed")).toBeNull();
+    } finally {
+      workspace.dispose();
+    }
+  });
+
   it("echo row appears inside the map thread popover and opens the original thread", async () => {
     const project = createBlankProject();
     const mapA = project.startMapId;
