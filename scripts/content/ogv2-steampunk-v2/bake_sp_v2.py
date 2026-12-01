@@ -28,6 +28,7 @@ TPR = 48
 WAIVER_ID = "owner-ogv2-steampunk-v2-2026-11-30"
 WAIVER_PATH = ROOT / "harness-data" / "object-gate" / "waivers" / f"{WAIVER_ID}.json"
 OGV2_V3_DIR = ROOT / "tiledata" / "steampunk-city" / "ogv2-v3-fullspectrum"
+OGV2_V4_DIR = ROOT / "tiledata" / "steampunk-city" / "ogv2-v4-viaduct-boiler"
 
 PATHS = dict(
     png=ROOT / "public/assets/steampunk-city/steampunk-city-chipset.png",
@@ -167,6 +168,17 @@ def write_and_verify_waiver() -> tuple[int, int, int]:
             else:
                 k = "front_prop"
             all_pngs.append((p, k, f"steampunk_city/v3/{p.stem}"))
+
+    v4_pieces_dir = OGV2_V4_DIR / "pieces"
+    if v4_pieces_dir.exists():
+        for p in sorted(v4_pieces_dir.glob("sp-v4-*.png")):
+            if any(tok in p.stem for tok in ("boiler", "shed", "canteen", "station", "rowhouse", "pumpworks", "perim", "viaduct")):
+                k = "structure"
+            elif "-tree-" in p.stem:
+                k = "organic"
+            else:
+                k = "front_prop"
+            all_pngs.append((p, k, f"steampunk_city/v4/{p.stem}"))
 
     waiver_items = []
     for p, k, label in all_pngs:
@@ -563,7 +575,7 @@ def bake(dry: bool = False) -> dict:
             w, h = int(item["w"]), int(item["h"])
             itype = item.get("type", "prop")
             is_over_span = item.get("place") == "roof"
-            is_tree = item.get("urbanClass") == "tree-boulevard"
+            is_tree = item.get("urbanClass") == "tree-boulevard" or "tree-planter" in pid
             door_meta = item.get("door")
             im = Image.open(png_p).convert("RGBA")
             assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
@@ -645,6 +657,115 @@ def bake(dry: bool = False) -> dict:
                 "tileIds": sorted(set(v3_tids)),
                 "description": "Carbon Medium object-gen-v2 정밀 조형 건물 6종·포터급 차량 6종·노점/테라스 6종·점포클러터 6종·가로수/공중스팬 6종.",
                 "placementRules": "키트(sp-ogv2-v3-*) 단위로 배치한다.",
+                "source": "bundled-default",
+                "confidence": "high",
+            })
+
+    # ── C3) 33 Steampunk v4 Connected Boiler Compound & Railway Viaduct Kits (`sp-v4-*`) ──
+    v4_spec_path = OGV2_V4_DIR / "spec.json"
+    if v4_spec_path.exists():
+        v4_spec = json.loads(v4_spec_path.read_text(encoding="utf-8"))
+        v4_pieces = OGV2_V4_DIR / v4_spec.get("piecesDir", "pieces")
+        v4_tids: list[int] = []
+        for item in v4_spec.get("items", []):
+            pid = item["id"]
+            png_p = v4_pieces / f"{pid}.png"
+            if not png_p.exists():
+                raise FileNotFoundError(f"Missing v4 piece: {png_p}")
+            ko = item["name"]
+            w, h = int(item["w"]), int(item["h"])
+            itype = item.get("type", "prop")
+            all_pass = bool(item.get("allPass")) or item.get("place") == "roof"
+            pass_cols = set(item["passCols"]) if "passCols" in item else None
+            is_tree = item.get("urbanClass") == "tree-boulevard" or "tree-planter" in pid
+            door_meta = item.get("door")
+            is_stairs = "stairs" in pid
+            im = Image.open(png_p).convert("RGBA")
+            assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
+            assert_clean_sprite(im, pid)
+            expected_kits[pid] = im
+            krows = []
+            for ry in range(h):
+                los = [-1] * w
+                ups = [-1] * w
+                for rx in range(w):
+                    cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
+                    if not np.asarray(cell)[:, :, 3].any():
+                        continue
+                    if all_pass:
+                        is_pass = True
+                    elif pass_cols is not None:
+                        is_pass = rx in pass_cols
+                    elif itype == "building":
+                        is_pass = ry == 0
+                    elif is_tree:
+                        is_pass = ry < max(1, h - 2)
+                    else:
+                        is_pass = False
+                    # Walkable stairs cells go on `lower` (so player walks ON top of the steps, while balustrades stay `upper` SOLID!);
+                    # Wait — keep all cells in `upper` EXCEPT walkable stair treads? Wait: check_definition expects a group's layerHome to match tile defaultLayer!
+                    # Keeping `upper` with `PASS` renders identically in `renderMapPng` & keeps `sp:sp-v4-viaduct-boiler` 100% `upper` (`0` group-layer violations!).
+                    _ = is_stairs
+                    tid = alloc_slot(
+                        f"spv4:ogv2:{pid}:{rx},{ry}",
+                        cell,
+                        PASS if is_pass else SOLID,
+                        "upper",
+                        {
+                            "label": f"{ko} ({rx+1},{ry+1})",
+                            "description": f"{ko} — 스팀펑크 v4 고가 철도교·보일러 배관 복합단지 에셋. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
+                            "role": "building" if itype == "building" else "prop",
+                            "passage": "passable" if is_pass else "solid",
+                            "defaultLayer": "upper",
+                            "tags": ["steampunk", "ogv2-v4", *item.get("tags", []), ko],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                            "layerBacking": "none",
+                        },
+                    )
+                    v4_tids.append(tid)
+                    ups[rx] = tid
+                krows.append({"tiles": los, "upperTiles": ups})
+            kit_role = "building" if itype == "building" else "prop"
+            kit_obj = {
+                "id": pid,
+                "kind": "section",
+                "name": ko,
+                "width": w,
+                "height": h,
+                "tileSize": 16,
+                "rows": krows,
+                "learnedFrom": "db-authored",
+                "ai": {
+                    "description": f"{ko} ({w}×{h}칸) — 스팀펑크 v4 고가 아치교·보일러 배관망 에셋. 3/4 관문 미통과 — 오너 면제({WAIVER_ID}).",
+                    "placementRules": "고가 아치교·외벽·배관은 인접 모듈과 맞물려 배치하고, 통로·계단 열은 보행 동선과 정렬한다.",
+                    "tags": ["steampunk", "ogv2-v4", *item.get("tags", []), ko],
+                    "role": kit_role,
+                    "repeatability": "fixed",
+                    "layerHome": "upper",
+                    "themes": ["스팀펑크"],
+                    "origin": "ai",
+                    "confidence": "high",
+                },
+            }
+            if itype == "building" and door_meta:
+                ddx = int(door_meta.get("dx", w // 2))
+                ddy = int(door_meta.get("dy", h - 1))
+                dw = int(door_meta.get("w", 1))
+                kit_obj["parts"] = [{"id": "door", "kind": "entrance", "dx": ddx, "dy": ddy, "w": dw, "h": 1, "note": "출입구"}]
+                kit_obj["ai"]["access"] = [{"dx": ddx + k, "dy": h} for k in range(dw)]
+            new_kits.append(kit_obj)
+        if v4_tids:
+            new_groups.append({
+                "id": "sp:sp-v4-viaduct-boiler",
+                "name": "스팀펑크 v4 적동 보일러 배관망·고가 철도 아치교·연립 타운하우스 33종",
+                "role": "prop",
+                "defaultLayer": "upper",
+                "layerHome": "upper",
+                "tileIds": sorted(set(v4_tids)),
+                "description": "대형 적동 증기 보일러·밸브 배관망·석탄 호퍼·연속 공장 외벽·고가 철도 아치교 3종·대형 계단·연립 타운하우스·증기 펌프장.",
+                "placementRules": "키트(sp-v4-*) 단위로 배치한다.",
                 "source": "bundled-default",
                 "confidence": "high",
             })

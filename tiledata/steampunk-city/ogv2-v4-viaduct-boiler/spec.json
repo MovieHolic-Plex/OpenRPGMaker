@@ -1,0 +1,290 @@
+{
+  "packId": "sp-ogv2-v4-viaduct-boiler",
+  "title": "Steampunk City v4 — Connected Boiler Compound & Multi-Tier Railway Viaduct",
+  "version": "1.0.0",
+  "theme": "steampunk",
+  "palette": "../steampunk-fable-master.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "sp-v4-grand-copper-boiler",
+      "name": "중앙 대형 적동 증기 보일러와 쌍굴뚝",
+      "w": 10,
+      "h": 8,
+      "type": "building",
+      "door": { "dx": 4, "dy": 7, "w": 2 },
+      "tags": ["boiler", "copper", "furnace", "landmark"]
+    },
+    {
+      "id": "sp-v4-pit-stairs-l",
+      "name": "보일러 피트 좌측 석조 계단",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "passCols": [1],
+      "tags": ["stairs", "pit", "industrial"]
+    },
+    {
+      "id": "sp-v4-pit-stairs-r",
+      "name": "보일러 피트 우측 석조 계단",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "passCols": [0],
+      "tags": ["stairs", "pit", "industrial"]
+    },
+    {
+      "id": "sp-v4-sub-boiler-shed",
+      "name": "배관 연결형 부속 화로 공방동",
+      "w": 7,
+      "h": 5,
+      "type": "building",
+      "door": { "dx": 4, "dy": 4, "w": 2 },
+      "tags": ["workshop", "boiler", "brick", "slate"]
+    },
+    {
+      "id": "sp-v4-pipe-h-2w",
+      "name": "고가 적동 주증기 수평 배관",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "place": "roof",
+      "allPass": true,
+      "tags": ["pipe", "copper", "manifold"]
+    },
+    {
+      "id": "sp-v4-pipe-v-2h",
+      "name": "적동 주증기 수직 매니폴드 배관",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["pipe", "copper", "manifold"]
+    },
+    {
+      "id": "sp-v4-pipe-tee-valve",
+      "name": "황동 핸드휠 밸브 분기 배관(T자)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "tags": ["pipe", "valve", "copper"]
+    },
+    {
+      "id": "sp-v4-pipe-elbow-se",
+      "name": "적동 배관 상단 엘보 조인트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["pipe", "elbow", "copper"]
+    },
+    {
+      "id": "sp-v4-pipe-elbow-ne",
+      "name": "황동 밸브 하단 엘보 조인트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "tags": ["pipe", "valve", "elbow"]
+    },
+    {
+      "id": "sp-v4-perim-factory-seg",
+      "name": "연속형 적벽돌·청슬레이트 공장 북측 외벽",
+      "w": 6,
+      "h": 6,
+      "type": "prop",
+      "tags": ["perimeter", "factory", "wall", "brick"]
+    },
+    {
+      "id": "sp-v4-perim-factory-arch",
+      "name": "공장 외벽 아치 터널 출입문",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "passCols": [1, 2],
+      "tags": ["perimeter", "arch", "tunnel", "brick"]
+    },
+    {
+      "id": "sp-v4-perim-east-wing",
+      "name": "4층 적벽돌 공장 동측 L자 윙",
+      "w": 5,
+      "h": 10,
+      "type": "prop",
+      "tags": ["perimeter", "wing", "factory", "brick"]
+    },
+    {
+      "id": "sp-v4-coal-hopper-conveyor",
+      "name": "목재 트레슬 석탄 호퍼와 컨베이어 슈트",
+      "w": 7,
+      "h": 6,
+      "type": "prop",
+      "tags": ["coal", "hopper", "conveyor", "industrial"]
+    },
+    {
+      "id": "sp-v4-coal-mound-pair",
+      "name": "야적장 무연탄 더미 쌍",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["coal", "mound", "industrial"]
+    },
+    {
+      "id": "sp-v4-foreman-canteen",
+      "name": "적벽돌 현장감독 사무소·식당동",
+      "w": 7,
+      "h": 5,
+      "type": "building",
+      "door": { "dx": 3, "dy": 4, "w": 1 },
+      "tags": ["canteen", "office", "brick"]
+    },
+    {
+      "id": "sp-v4-green-notice-board",
+      "name": "청록 함석 지붕 공장 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "tags": ["notice", "sign", "courtyard"]
+    },
+    {
+      "id": "sp-v4-viaduct-grand-stairs",
+      "name": "고가 철도교 대형 화강암 계단",
+      "w": 5,
+      "h": 8,
+      "type": "prop",
+      "passCols": [1, 2, 3],
+      "tags": ["viaduct", "stairs", "elevation"]
+    },
+    {
+      "id": "sp-v4-viaduct-wall-ivy",
+      "name": "담쟁이 낀 적벽돌 고가교 옹벽 기둥",
+      "w": 3,
+      "h": 8,
+      "type": "prop",
+      "tags": ["viaduct", "wall", "ivy", "brick"]
+    },
+    {
+      "id": "sp-v4-viaduct-arch-workshop",
+      "name": "고가교 아치 하부 보일러·기중기 수리공방",
+      "w": 9,
+      "h": 8,
+      "type": "prop",
+      "tags": ["viaduct", "arch", "workshop", "undercroft"]
+    },
+    {
+      "id": "sp-v4-viaduct-arch-passage",
+      "name": "고가교 중앙 석조 아치 관통 대로",
+      "w": 8,
+      "h": 8,
+      "type": "prop",
+      "passCols": [2, 3, 4, 5],
+      "tags": ["viaduct", "arch", "passage", "tunnel"]
+    },
+    {
+      "id": "sp-v4-viaduct-arch-depot",
+      "name": "고가교 아치 하부 광차·화물 하역고",
+      "w": 9,
+      "h": 8,
+      "type": "prop",
+      "tags": ["viaduct", "arch", "depot", "minecart"]
+    },
+    {
+      "id": "sp-v4-viaduct-station",
+      "name": "고가 승강장 빅토리아 적벽돌 기차역사",
+      "w": 10,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 4, "dy": 5, "w": 2 },
+      "tags": ["station", "railway", "viaduct", "brick"]
+    },
+    {
+      "id": "sp-v4-platform-stairs",
+      "name": "기차역 승강장 진입 돌계단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "passCols": [1],
+      "tags": ["stairs", "platform", "station"]
+    },
+    {
+      "id": "sp-v4-rail-semaphore",
+      "name": "증기 철도 완목 신호기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "tags": ["railway", "signal", "semaphore"]
+    },
+    {
+      "id": "sp-v4-rowhouse-terrace-a",
+      "name": "연립 적벽돌 노동자 타운하우스 A동(슬레이트·청록동)",
+      "w": 8,
+      "h": 7,
+      "type": "building",
+      "door": { "dx": 1, "dy": 6, "w": 1 },
+      "tags": ["rowhouse", "terrace", "brick", "workers"]
+    },
+    {
+      "id": "sp-v4-rowhouse-terrace-b",
+      "name": "연립 적벽돌 노동자 타운하우스 B동(다락·부속채)",
+      "w": 8,
+      "h": 7,
+      "type": "building",
+      "door": { "dx": 3, "dy": 6, "w": 1 },
+      "tags": ["rowhouse", "terrace", "brick", "workers"]
+    },
+    {
+      "id": "sp-v4-steam-pumpworks",
+      "name": "황동 기어 박공 적벽돌 증기 펌프장",
+      "w": 10,
+      "h": 8,
+      "type": "building",
+      "door": { "dx": 4, "dy": 7, "w": 2 },
+      "tags": ["pumpworks", "steam", "brick", "gear"]
+    },
+    {
+      "id": "sp-v4-verdigris-tank-rig",
+      "name": "철골 가대 쌍둥이 청록 압력탱크와 상부 배관",
+      "w": 6,
+      "h": 7,
+      "type": "prop",
+      "tags": ["tank", "verdigris", "pipe", "pumpworks"]
+    },
+    {
+      "id": "sp-v4-compound-wall-4w",
+      "name": "담쟁이 석조 갓돌·적벽돌 기둥 담장(4칸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "fence", "ivy", "embankment"]
+    },
+    {
+      "id": "sp-v4-iron-gear-gate",
+      "name": "황동 톱니바퀴 아치 무쇠 정문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "passCols": [1, 2],
+      "tags": ["gate", "iron", "gear", "compound"]
+    },
+    {
+      "id": "sp-v4-rose-tree-planter",
+      "name": "석조 경계석 장미 화단 가로수",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "tags": ["tree", "planter", "rose", "street"]
+    },
+    {
+      "id": "sp-v4-banner-gaslamp",
+      "name": "붉은 휘장 무쇠 가스 가로등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "tags": ["gaslamp", "banner", "streetlamp"]
+    },
+    {
+      "id": "sp-v4-laundry-picket",
+      "name": "목책 앞마당과 빨랫줄 소품",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "tags": ["laundry", "fence", "rowhouse"]
+    }
+  ]
+}

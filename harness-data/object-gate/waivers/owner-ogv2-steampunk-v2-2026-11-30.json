@@ -802,7 +802,7 @@
       "height": 64
     },
     {
-      "pixelSha256": "6f55d0dd7cdb31e11cf64dc5bb689e2bdd79aa2d22f3860d9c94caf7930e2d31",
+      "pixelSha256": "aec4e1d5937301522a4af2760687ffc73c15b7d59c51e6071b62da4ea7eb3065",
       "kind": "organic",
       "label": "steampunk_city/v2/sp-v2-nat-brass-conservatory-urn",
       "width": 16,
@@ -823,7 +823,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "e010a3ab927ad3d61cbedf81106c4ae52eb195e0a775f564a8777f00976be22c",
+      "pixelSha256": "dd28598500f47bcc58906cad334dea2e4a3ca42240631a42eaeed6fa99232dcd",
       "kind": "organic",
       "label": "steampunk_city/v2/sp-v2-nat-soot-dead-tree",
       "width": 48,
@@ -837,7 +837,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "763bc80d93958b204febc35b5bc1676868ede09e03f8a1207799941d0da6cb91",
+      "pixelSha256": "46b563c6a4041c9c15449d0dfd37b25f7ee4ef381061cf820121f45758a5903d",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-automaton-sentinel",
       "width": 32,
@@ -900,14 +900,14 @@
       "height": 80
     },
     {
-      "pixelSha256": "dfe7be2b220c522acec8efd83ef944ac17ea0a5c9185f7a8837503189d9491d3",
+      "pixelSha256": "6392098e33bc7d6dd6f4b092fb3e42240457cc07021d1e90d52e4d6e6b3ecb7e",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-gaslight-double",
       "width": 16,
       "height": 48
     },
     {
-      "pixelSha256": "a9200fea67f7307e0b088386ca85877d2d5a7c1cb0341d9d5fa2c492df36310a",
+      "pixelSha256": "3b82d3b0b8fccfb05617344fa0e64b092956d627468f4003beb27ab8b424dccf",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-gaslight-single",
       "width": 16,
@@ -942,14 +942,14 @@
       "height": 48
     },
     {
-      "pixelSha256": "0d411e8f9c0e9c5bd9a6f38afc636cdfe86ef829658ef4b791fb162544ee02f9",
+      "pixelSha256": "1b6aaa21d27f341c870c1a8d3ce5cce8ce25b19f12628a6025ee8145fea6ab5b",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-market-roast-stall",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "5a51d9aa80303c1621a2269d99719c0a9a98c4e1217a8ec35b3a8d585222bdb4",
+      "pixelSha256": "b85913c1ebae9d0ff156ceaffcc2c2b94217cc110d7433549b35c4aec1bda15e",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-newsstand-kiosk",
       "width": 48,
@@ -1005,14 +1005,14 @@
       "height": 48
     },
     {
-      "pixelSha256": "c8d62930c04f8143454c9628e5ce0b3d2a419096c47e77757e554aa52e27d4ed",
+      "pixelSha256": "4056ea8f57026dbd952268eec8fe84109cb8b2d0dcb1457593b936211cf73266",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-coupe-n",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "8639de898bd3370c7b869b373ae1ce4b8394bdd1729e35be09ba404e5ffde906",
+      "pixelSha256": "79eedd361875663cbc733fd21a333c728128a1844b6e135549e697d424cd2c3c",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-coupe-r",
       "width": 64,
@@ -1026,14 +1026,14 @@
       "height": 48
     },
     {
-      "pixelSha256": "18f7df53600fa1f2e9ba3ea28ef2edb1d7e7546bc29f95c16bd16f5f2888c642",
+      "pixelSha256": "f23944c08e8e095864233b3f0447b7bd760e60b462b9db6399b325a34f24b084",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-lorry-n",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "d7f3f6056125e0aa7be0a930ad94ffad7f9884fbd02fe0026ccf10bd8ce8e68f",
+      "pixelSha256": "f9cad05a90309e2cc2ee26f830132660092ac34b91866f86dde9c97ef839a05c",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-lorry-r",
       "width": 80,
@@ -1047,7 +1047,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "f94fc2f23bc33e7ba5398ede2f75cd7ec013d5e17ba46a84bfcb1be2c5fc889c",
+      "pixelSha256": "9e96eaf5f606e10a578207e167353677ae06bc6958a188b404e25e86637bf005",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-vent-grate",
       "width": 32,
@@ -1276,6 +1276,237 @@
       "label": "steampunk_city/v3/sp-ogv2-v3-tree-copper-beech",
       "width": 48,
       "height": 64
+    },
+    {
+      "pixelSha256": "a9509b33b9d05498100bf65c16246f6d8cf32cfd7364f3dca1dae0ba1c973909",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-banner-gaslamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "976c517f830c25a9c3d96a43997dabad438334550daa46879a1875117e12424b",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-coal-hopper-conveyor",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "01509c403dd524fcb5ce312b40cc3ceed747907089dbc31905a0d22ee3fa5e45",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-coal-mound-pair",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "068401132e2c5c51c3e9da2a9d66095c1008a93ed92c38329d0c1f960c98a211",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-compound-wall-4w",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "86b08fa3bbba91b9930502d558e2fce5b2e9eb8c11b47bba9a229535e726b031",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-foreman-canteen",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "30e12ee414919a7a346577fc8fb099e1f8c0edcf5c80bdcae06b0e8c6f2a3bb8",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-grand-copper-boiler",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "e0107a58f866c250edd93eb5d0756f772b0ebe2601f2c1871b35a9a5f5f07775",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-green-notice-board",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "12317a7d879f4a37c162df9152a84a03ae61fbce536f0dda4e1c6c7dc8dddc99",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-iron-gear-gate",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "253cf083370310f816b1b9df700fcfea9ff915c45d9db1c47f44dbb2496f1dc0",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-laundry-picket",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2ad1448b34a6ef103f9b3dcc8af90d75d38f4fb99510a82835e013723d052b6e",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-perim-east-wing",
+      "width": 80,
+      "height": 160
+    },
+    {
+      "pixelSha256": "1d719dda6a5147fbc1e780d9565afd23e8e3958c06a144592f81b88f4ae6d4be",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-perim-factory-arch",
+      "width": 64,
+      "height": 96
+    },
+    {
+      "pixelSha256": "07784bf78197b16e4c0d3f90a4cf2b35b9f21c766dcce792c2a222b6d8fcaabb",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-perim-factory-seg",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "289f43646fe8f0e38a64998a13f462fea3a0155a37bee61d034beacba92769c2",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pipe-elbow-ne",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "05dc23eb37c93c8efc6ad880eea8872580783604fc3e7142e94d4772384cb67f",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pipe-elbow-se",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "321a51272d327193061319d23d9c254697ffca560195623acd0275b3b36bbc6e",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pipe-h-2w",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "544caf347b5cd60f75343c74853bff24082b3fc0eea5d3c0a23c2039a4e932bf",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pipe-tee-valve",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d7e60bb23e18ecbe37febff998bc070106a4c6cd2e9548c7a3e2c10a1cab8757",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pipe-v-2h",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c716923e67a3a08a5eadfdda623b98c5331d9425b1eee981a83811b7579fbbbf",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pit-stairs-l",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3894f86b72ef7410a5c4bdaecdf305e4d882c038c456ef029988d821794105c8",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pit-stairs-r",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "837a8590ea8aba43146feea62a6eb4c32a366fa7394f94ce9ed7fb2a3f2254a1",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-platform-stairs",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6a8fb4fd5121e9c200d1e6b64d041740f414a724b89bebaf57f7a32df78cad5a",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-rail-semaphore",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "efb51d26bbeb7c6b349f6f7371a52126b1943e5edf2cb93be21da9cf0d236e31",
+      "kind": "organic",
+      "label": "steampunk_city/v4/sp-v4-rose-tree-planter",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "3892cecd887e2a50dd6da9e2e934b1aa356ba2179e27b66ae09835a6fbb9d902",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-rowhouse-terrace-a",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "258f6deaadc61e1f104c0f78d9277840ec9d74432e64521333495f0204795bf2",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-rowhouse-terrace-b",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "d549eb119c1bc676181c1fb179cffd04f9169e9e4d5a07911b13632a8fdf37bd",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-steam-pumpworks",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "1f505fe7b0b79d844275148d7c10ef488e856834eb36b0da1d149ac3d03cb71a",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-sub-boiler-shed",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "11aaaa545e0b24eb25e043a5bff34178b3b2ef1ed4e1e0f33ccd2436d35655ac",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-verdigris-tank-rig",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "pixelSha256": "da8bf1b3a170c6dd52bd1006c82733bf49aa48cd4fa2cab5ae6316938496c367",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-viaduct-arch-depot",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "e484733d0a7fdd42acadc7803bc6159a0429a1637334029da2e72844fa66f5fb",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-viaduct-arch-passage",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "12eb4bd2f5b121162525386fb21d1d82b063aa030c429d348c28dd652490d901",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-viaduct-arch-workshop",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "315b3370fc6a66be2221ecb334c5f1168a65a1f83536194db0aff3fe0d6254c0",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-viaduct-grand-stairs",
+      "width": 80,
+      "height": 128
+    },
+    {
+      "pixelSha256": "563628c6881aeb8e1e2686822b75e9c930273a92820a8daeaff7bebe4b8d8d0d",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-viaduct-station",
+      "width": 160,
+      "height": 96
+    },
+    {
+      "pixelSha256": "bde0f81181052f95ef7413e5a7ba473ef7ed602411700261000a159a5fae9dde",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-viaduct-wall-ivy",
+      "width": 48,
+      "height": 128
     }
   ]
 }

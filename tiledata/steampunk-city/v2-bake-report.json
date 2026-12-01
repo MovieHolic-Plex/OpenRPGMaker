@@ -1,23 +1,23 @@
 {
   "base_count": 1662,
-  "count": 6837,
-  "rows": 143,
+  "count": 7775,
+  "rows": 162,
   "sheetPx": [
     768,
-    2288
+    2592
   ],
   "autotiles": 6,
-  "total_kits": 309,
-  "v2_kits_added": 168,
+  "total_kits": 342,
+  "v2_kits_added": 201,
   "v2_houses": 40,
   "roomspec_floors": 8,
   "roomspec_walls": 6,
   "roomspec_objects": 38,
   "gate": {
-    "checked": 181,
+    "checked": 214,
     "passed": 0,
     "provisional": 0,
-    "owner_waived": 181,
+    "owner_waived": 214,
     "status": "3/4 관문 미통과 — 오너 면제"
   },
   "definition_violations": 23,

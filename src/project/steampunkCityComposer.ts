@@ -1001,27 +1001,27 @@ const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
   "shop-gears": ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-02", "sp-v2-house-03"],
   "shop-apoth": ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-37"],
   "shop-bakery": ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-05", "sp-v2-house-10"],
-  "row-3": ["sp-v2-house-11", "sp-v2-house-14", "sp-v2-house-17"],
-  "row-flush-3": ["sp-v2-house-14", "sp-v2-house-11", "sp-v2-house-17"],
-  "row-4": ["sp-v2-house-12", "sp-v2-house-15", "sp-v2-house-18"],
-  "row-soot-3": ["sp-v2-house-13", "sp-v2-house-09", "sp-v2-house-16"],
-  "row-soot-4": ["sp-v2-house-16", "sp-v2-house-13", "sp-v2-house-20"],
+  "row-3": ["sp-v4-rowhouse-terrace-a", "sp-v2-house-11", "sp-v2-house-14"],
+  "row-flush-3": ["sp-v4-rowhouse-terrace-a", "sp-v4-rowhouse-terrace-b", "sp-v2-house-14"],
+  "row-4": ["sp-v4-rowhouse-terrace-b", "sp-v2-house-12", "sp-v2-house-15"],
+  "row-soot-3": ["sp-v4-rowhouse-terrace-a", "sp-v2-house-13", "sp-v2-house-09"],
+  "row-soot-4": ["sp-v4-rowhouse-terrace-b", "sp-v2-house-16", "sp-v2-house-13"],
   "guild-hall": ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-23", "sp-v2-house-27", "sp-v2-house-40"],
-  "clock-tower": ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-31", "sp-v2-house-33"],
-  factory: ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24", "sp-v2-house-19", "sp-v2-house-28"],
-  "boiler-house": ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-35", "sp-v2-house-36", "sp-v2-house-06"],
+  "clock-tower": ["sp-v2-house-31", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
+  factory: ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v4-sub-boiler-shed", "sp-v2-house-24"],
+  "boiler-house": ["sp-v4-grand-copper-boiler", "sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall"],
   warehouse: ["sp-v2-house-26", "sp-v2-house-20", "sp-v2-house-34"],
   "dock-warehouse": ["sp-ogv2-bld-airship-mooring", "sp-v2-house-26", "sp-v2-house-21"],
-  station: ["sp-ogv2-bld-locomotive-depot", "sp-v2-house-32"],
-  workshop: ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03", "sp-v2-house-02"],
+  station: ["sp-v4-viaduct-station", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-32"],
+  workshop: ["sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03"],
   lab: ["sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-38"],
-  "pump-house": ["sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
+  "pump-house": ["sp-v4-steam-pumpworks", "sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
 };
 
 function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number): string | undefined {
   const trimmed = raw.trim();
   if (!trimmed) return undefined;
-  if ((trimmed.startsWith("sp-v2-") || trimmed.startsWith("sp-ogv2-")) && pal.kit(trimmed)) {
+  if ((trimmed.startsWith("sp-v2-") || trimmed.startsWith("sp-ogv2-") || trimmed.startsWith("sp-v4-")) && pal.kit(trimmed)) {
     return trimmed;
   }
   const short = trimmed.replace(/^sp-/, "");
@@ -1552,6 +1552,64 @@ function stampOverheadSpanSafe(b: V2Board, kitId: string, x: number, y: number):
   b.props.push({ kit: kit.id, x, y });
 }
 
+/**
+ * Stamp a flush-fitting architectural/mechanical module (viaduct wall, walk-through arch, grand staircase,
+ * factory perimeter wall, copper pipe manifold, tank rig, or compound gate) AFTER `finalizeGround()`,
+ * rolling back automatically if BFS reachability to any building door or exit would break.
+ */
+function stampStructureSafe(
+  b: V2Board,
+  kitId: string,
+  x: number,
+  y: number,
+  mark: V2Use = "prop",
+  allowTopOverlap = false,
+): boolean {
+  const kit = b.pal.kit(kitId);
+  if (!kit) return false;
+  if (x < 0 || y < 0 || x + kit.width > b.W || y + kit.height > b.H) return false;
+
+  for (let dy = 0; dy < kit.height; dy++) {
+    const row = kit.rows[dy];
+    if (!row) continue;
+    for (let dx = 0; dx < kit.width; dx++) {
+      const lo = row.tiles[dx] ?? -1;
+      const up = row.upperTiles?.[dx] ?? -1;
+      if (lo < 0 && up < 0) continue;
+      const idx = (y + dy) * b.W + (x + dx);
+      if (b.use[idx] === "building") return false;
+      if (!allowTopOverlap && b.upper[idx]! >= 0 && b.use[idx] !== "rail") return false;
+    }
+  }
+
+  const snap: { idx: number; lo: number; up: number; fl: boolean; u: V2Use }[] = [];
+  for (let dy = 0; dy < kit.height; dy++) {
+    for (let dx = 0; dx < kit.width; dx++) {
+      const idx = (y + dy) * b.W + (x + dx);
+      snap.push({
+        idx,
+        lo: b.lower[idx]!,
+        up: b.upper[idx]!,
+        fl: b.fixedLower[idx]!,
+        u: b.use[idx]!,
+      });
+    }
+  }
+
+  b.stampRaw(kitId, x, y, mark);
+  if (!b.checkAllReachable()) {
+    for (const s of snap) {
+      b.lower[s.idx] = s.lo;
+      b.upper[s.idx] = s.up;
+      b.fixedLower[s.idx] = s.fl;
+      b.use[s.idx] = s.u;
+    }
+    return false;
+  }
+  b.props.push({ kit: kit.id, x, y });
+  return true;
+}
+
 function composeSteampunkV2Outdoor(
   spec: SteampunkSpec,
   pal: SteampunkPalette,
@@ -1572,116 +1630,176 @@ function composeSteampunkV2Outdoor(
     return avail[Math.abs(seed * 11 + salt * 7) % avail.length];
   };
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 1. `street` — Multi-Tier Red-Brick Railway Viaduct, 3 Vaulted Undercroft Arches,
+  //               Connected Workers' Rowhouse Terrace & Municipal Steam Pumpworks!
+  // ═══════════════════════════════════════════════════════════════════════════
   if (spec.style === "street") {
-    const b = new V2Board(W, H, pal, rng, seed, "turf");
-    const northRoadY = 10;
-    const southRoadY = H - 7;
-    const allowStreet: readonly V2Use[] = ["turf", "cobble", "brick", "cinderPatch"];
+    const b = new V2Board(W, H, pal, rng, seed, "cinder");
+    const allowStreet: readonly V2Use[] = ["cinder", "cobbleCinder", "brick", "grate"];
+    const viaductY = Math.max(11, Math.min(12, Math.floor(H * 0.30))); // 11 on H=36..38 (viaduct occupies y=11..18)
+    const upperRoadY = viaductY - 4; // 7
+    const railY = viaductY - 2;      // 9
+    const lowerMidY = viaductY + 8;  // 19 (immediately below viaduct)
+    const southRoadY = H - 6;        // 32 on H=38, 30 on H=36
+    const archPassX = W >= 50 ? 22 : Math.max(15, cx - 4);
+    const aveCenterX = archPassX + 4;
 
-    // 4-tile-wide Victorian Boulevards (`y = roadY - 1 .. roadY + 2`): reserve ONLY `roadY + 1` (1-tile guaranteed center lane)
-    // so `roadY - 1` serves as 0-gap storefront sidewalk apron AND `roadY + 2` / curb bays hold parked Steam Omnibus & Carriages!
-    b.paint({ x: 2, y: northRoadY - 1, w: W - 4, h: 4 }, "cobble");
-    b.reserve({ x: 2, y: northRoadY + 1, w: W - 4, h: 1 });
-    b.paint({ x: 2, y: southRoadY - 1, w: W - 4, h: 4 }, "cobble");
-    b.reserve({ x: 2, y: southRoadY + 1, w: W - 4, h: 1 });
-    // Side connector lanes & central Jubilee Plaza
-    b.paint({ x: cx - 3, y: northRoadY, w: 6, h: H - northRoadY }, "cobble");
-    b.reserve({ x: cx - 1, y: northRoadY, w: 2, h: H - northRoadY });
-    b.paintRounded({ x: cx - 9, y: northRoadY + 2, w: 18, h: Math.max(8, southRoadY - northRoadY - 3) }, "cobble", 2);
-    b.paintRounded({ x: cx - 7, y: northRoadY + 3, w: 14, h: Math.max(6, southRoadY - northRoadY - 5) }, "brick", 2);
+    // Upper Station Platform & Civic Avenue (`y = upperRoadY - 1 .. upperRoadY + 1`)
+    b.paint({ x: 2, y: upperRoadY - 1, w: W - 4, h: 3 }, "cobbleCinder");
+    b.reserve({ x: 3, y: upperRoadY, w: W - 6, h: 1 });
+    // Elevated Railway Bed along top of Viaduct (`y = railY .. railY + 1`)
+    b.paint({ x: 7, y: railY, w: W - 9, h: 2 }, "cobbleCinder");
 
-    b.zone("빅토리아 왕립 하이스트리트", "street-north", { x: 2, y: 0, w: W - 4, h: northRoadY });
-    b.zone("주빌리 황동 시장 광장", "plaza", { x: cx - 7, y: northRoadY + 3, w: 14, h: Math.max(6, southRoadY - northRoadY - 5) });
-    b.zone("티룸 테라스와 가로수 공원", "park", { x: 2, y: southRoadY + 3, w: W - 4, h: H - southRoadY - 4 });
+    // Left Grand Staircase Connector (`x = 2..6`) from Upper Station down to Lower Cross-Street
+    b.paint({ x: 2, y: upperRoadY, w: 5, h: lowerMidY - upperRoadY + 2 }, "cobbleCinder");
+    b.reserve({ x: 3, y: upperRoadY, w: 3, h: lowerMidY - upperRoadY + 2 });
 
-    // Tier 1: Dense North Victorian Terrace & Bespoke OGv2 Landmarks (`southFaceY = northRoadY - 2`)
-    const streetNorthPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-02"],
-      ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-07", "sp-v2-house-12"],
-      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-31", "sp-v2-house-33"],
-      ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-10", "sp-v2-house-15"],
-      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-03", "sp-v2-house-11"],
-      ["sp-v2-house-14", "sp-v2-house-05", "sp-v2-house-01"],
-    ];
-    packBuildingRow(b, 2, W - 3, northRoadY - 2, northRoadY + 1, "cobble", allowStreet, wantQueue, streetNorthPools, seed, true);
+    // Central Vaulted Cobblestone Promenade passing straight through the Center Viaduct Arch to `start`!
+    b.paint({ x: archPassX + 1, y: upperRoadY, w: 6, h: H - upperRoadY }, "cobbleCinder");
+    b.reserve({ x: archPassX + 2, y: upperRoadY, w: 3, h: H - upperRoadY });
 
-    // Tier 2: Mid-West & Mid-East Multi-Building Commercial Blocks facing `southRoadY`!
-    const midWestPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-05", "sp-v2-house-01"],
-      ["sp-v2-house-37", "sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-02"],
+    // Lower Cross-Street right below the Viaduct (`y = viaductY + 8 .. viaductY + 9`) & Lower Forecourt Street
+    b.paint({ x: 2, y: lowerMidY, w: W - 4, h: 2 }, "cobbleCinder");
+    b.reserve({ x: 3, y: lowerMidY, w: archPassX + 3, h: 1 });
+    b.paint({ x: 2, y: southRoadY - 1, w: W - 4, h: 3 }, "cobbleCinder");
+    b.reserve({ x: 3, y: southRoadY, w: W - 6, h: 1 });
+
+    b.zone("고가 기차역과 상부 시계탑 거리", "upper-viaduct-town", { x: 2, y: 0, w: W - 4, h: viaductY });
+    b.zone("적벽돌 고가 철도 아치교와 하부 공방", "railway-viaduct", { x: 2, y: viaductY, w: W - 4, h: 8 });
+    b.zone("연립 적벽돌 노동자 타운하우스", "workers-terrace", { x: 2, y: viaductY + 11, w: archPassX - 2, h: H - viaductY - 12 });
+    b.zone("시립 증기 펌프장과 압력탱크 구역", "pumpworks-yard", { x: archPassX + 8, y: viaductY + 10, w: W - archPassX - 10, h: H - viaductY - 11 });
+
+    // Upper Tier Left: Victorian Brick Railway Station (`10×6`)
+    const stationId = wantQueue.shift() ?? (pal.kit("sp-v4-viaduct-station") ? "sp-v4-viaduct-station" : "sp-v2-house-32");
+    b.placeBuilding(stationId, 2, Math.max(0, upperRoadY - 7), upperRoadY, "cobbleCinder", allowStreet, true);
+
+    // Upper Tier Right: Verdigris Clock Hall + Dark Iron Guild + Apothecary + Haberdasher (`x = 13 .. W - 2`)
+    const upperTownPools: readonly (readonly string[])[] = [
+      ["sp-v2-house-31", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
+      ["sp-v2-house-35", "sp-v2-house-24", "sp-v2-house-20"],
       ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04"],
+      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-03"],
+      ["sp-v2-house-02", "sp-v2-house-05"],
     ];
-    if (cx - 10 >= 8) {
-      packBuildingRow(b, 2, cx - 9, southRoadY - 2, southRoadY + 1, "cobble", allowStreet, wantQueue, midWestPools, seed + 3, true);
-    }
-    const midEastPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-02"],
-      ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-38", "sp-v2-house-11"],
-      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-03"],
-    ];
-    if (W - (cx + 9) >= 8) {
-      packBuildingRow(b, cx + 9, W - 2, southRoadY - 2, southRoadY + 1, "cobble", allowStreet, wantQueue, midEastPools, seed + 7, true);
+    packBuildingRow(b, 13, W - 2, upperRoadY - 2, upperRoadY, "cobbleCinder", allowStreet, wantQueue, upperTownPools, seed, true);
+
+    // Lower Tier West: Zero-Gap Connected Red-Brick Workers' Rowhouse Terrace (`terrace-a` + `terrace-b`)!
+    const rowFaceY = southRoadY - 2;
+    if (pal.kit("sp-v4-rowhouse-terrace-a") && archPassX >= 19) {
+      b.placeBuilding("sp-v4-rowhouse-terrace-a", 2, rowFaceY - 6, southRoadY, "cobbleCinder", allowStreet, true);
+      if (pal.kit("sp-v4-rowhouse-terrace-b")) {
+        b.placeBuilding("sp-v4-rowhouse-terrace-b", 10, rowFaceY - 6, southRoadY, "cobbleCinder", allowStreet, true);
+      }
+    } else {
+      const lowerWestPools: readonly (readonly string[])[] = [
+        ["sp-v2-house-11", "sp-v2-house-14"],
+        ["sp-v2-house-12", "sp-v2-house-15"],
+      ];
+      packBuildingRow(b, 2, archPassX - 1, rowFaceY, southRoadY, "cobbleCinder", allowStreet, wantQueue, lowerWestPools, seed + 3, true);
     }
 
-    const start: SteampunkCell = { x: cx, y: H - 2 };
+    // Lower Tier East: Municipal Brick Steam Pumpworks (`10×8`) piped into Twin Verdigris Tanks (`6×7`)!
+    const pumpX = archPassX + 9;
+    let placedPump = false;
+    if (pal.kit("sp-v4-steam-pumpworks") && pumpX + 10 <= W - 2) {
+      placedPump = Boolean(
+        b.placeBuilding("sp-v4-steam-pumpworks", pumpX, rowFaceY - 7, southRoadY, "cobbleCinder", allowStreet, true),
+      );
+    }
+    if (!placedPump) {
+      const lowerEastPools: readonly (readonly string[])[] = [
+        ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-35"],
+        ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-03"],
+      ];
+      packBuildingRow(b, pumpX, W - 2, rowFaceY, southRoadY, "cobbleCinder", allowStreet, wantQueue, lowerEastPools, seed + 7, true);
+    }
+
+    const start: SteampunkCell = { x: aveCenterX - 1, y: H - 2 };
     b.start = start;
     b.exitsList = [start];
     b.finalizeGround();
 
-    // South grand iron arch gate spanning the central avenue
-    b.placePropSafe("sp-v2-prop-iron-arch-gate", cx - 3, H - 5, ["cobble", "turf"], 0, false, true);
+    // ── Assemble Continuous 8-Tall Red-Brick Railway Viaduct (`y = viaductY .. viaductY + 7`) ──
+    stampStructureSafe(b, "sp-v4-viaduct-grand-stairs", 2, viaductY, "arch");
+    stampStructureSafe(b, "sp-v4-viaduct-arch-passage", archPassX, viaductY, "arch");
 
-    // Overhead Royal Jubilee bunting spans across north & central avenues!
-    stampOverheadSpanSafe(b, "sp-ogv2-v3-over-jubilee-bunting-4w", cx - 2, northRoadY + 2);
-    stampOverheadSpanSafe(b, "sp-ogv2-v3-over-jubilee-bunting-4w", Math.max(4, cx - 12), northRoadY);
-    stampOverheadSpanSafe(b, "sp-ogv2-v3-over-jubilee-bunting-4w", Math.min(W - 8, cx + 8), northRoadY);
+    // Fill West Viaduct Span (`x = 7 .. archPassX - 1`) with ivy brick piers + Boiler/Crane Workshop Arch!
+    const westSpanW = archPassX - 7;
+    if (westSpanW >= 15) {
+      stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", 7, viaductY, "prop");
+      stampStructureSafe(b, "sp-v4-viaduct-arch-workshop", 10, viaductY, "prop");
+      for (let wx = 19; wx + 3 <= archPassX; wx += 3) {
+        stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", wx, viaductY, "prop");
+      }
+    } else if (westSpanW >= 9) {
+      stampStructureSafe(b, "sp-v4-viaduct-arch-workshop", 7, viaductY, "prop");
+      for (let wx = 16; wx + 3 <= archPassX; wx += 3) {
+        stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", wx, viaductY, "prop");
+      }
+    }
 
-    // 0-Gap Storefront Clutter along every building facade!
+    // Fill East Viaduct Span (`x = archPassX + 8 .. W - 2`) with ivy brick piers + Minecart Depot Arch + Water Tower!
+    const eastStart = archPassX + 8;
+    const eastSpanW = W - 2 - eastStart;
+    if (eastSpanW >= 15) {
+      stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", eastStart, viaductY, "prop");
+      stampStructureSafe(b, "sp-v4-viaduct-arch-depot", eastStart + 3, viaductY, "prop");
+      for (let ex = eastStart + 12; ex + 3 <= W - 1; ex += 3) {
+        stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", ex, viaductY, "prop");
+      }
+      // Riveted Water Tower perched against the far-east viaduct pier!
+      stampStructureSafe(b, "sp-v2-prop-water-tower-rivet", W - 5, viaductY + 3, "prop", true);
+    } else if (eastSpanW >= 9) {
+      stampStructureSafe(b, "sp-v4-viaduct-arch-depot", eastStart, viaductY, "prop");
+      for (let ex = eastStart + 9; ex + 3 <= W - 1; ex += 3) {
+        stampStructureSafe(b, "sp-v4-viaduct-wall-ivy", ex, viaductY, "prop");
+      }
+    }
+
+    // Station platform stairs & continuous elevated railway track along top of Viaduct!
+    stampStructureSafe(b, "sp-v4-platform-stairs", 4, upperRoadY + 1, "arch");
+    if (pal.kit("sp-v2-prop-railway-track-h")) {
+      for (let rx = 8; rx + 4 <= W - 2; rx += 4) {
+        b.stampRaw("sp-v2-prop-railway-track-h", rx, railY, "rail");
+        b.props.push({ kit: "sp-v2-prop-railway-track-h", x: rx, y: railY });
+      }
+    }
+    // Steam Locomotive (`6×2`) + Pullman Coach (`6×2`) running together on the East Viaduct Span + Semaphore Signal!
+    stampStructureSafe(b, "sp-v2-prop-steam-locomotive", eastStart, railY - 1, "prop", true);
+    stampStructureSafe(b, "sp-v2-prop-pullman-coach", eastStart + 6, railY - 1, "prop", true);
+    stampStructureSafe(b, "sp-v4-rail-semaphore", W - 4, railY - 2, "prop", true);
+
+    // Connect Twin Verdigris Tank Rig (`6×7`) bottom-aligned (`+1` y) flush to the right of Municipal Steam Pumpworks (`10×8`)!
+    if (placedPump && pumpX + 16 <= W - 1) {
+      stampStructureSafe(b, "sp-v4-verdigris-tank-rig", pumpX + 10, rowFaceY - 6, "prop");
+    }
+
+    // South Retaining Embankment Walls (`sp-v4-compound-wall-4w`), Workers' Laundry Clothesline & Pumpworks Truck!
+    for (let fx = 2; fx + 4 <= archPassX; fx += 4) {
+      stampStructureSafe(b, "sp-v4-compound-wall-4w", fx, H - 3, "prop");
+    }
+    for (let fx = archPassX + 8; fx + 4 <= W - 2; fx += 4) {
+      stampStructureSafe(b, "sp-v4-compound-wall-4w", fx, H - 3, "prop");
+    }
+    stampStructureSafe(b, "sp-v4-laundry-picket", 6, southRoadY + 1, "prop");
+    stampStructureSafe(b, "sp-ogv2-v3-foundry-lorry-copper-r", Math.min(W - 7, pumpX + 10), rowFaceY, "prop");
+
+    // Signature Crimson-Banner Gaslamps (`sp-v4-banner-gaslamp`) & Twin Stone-Curbed Rose Tree Planters!
+    stampStructureSafe(b, "sp-v4-banner-gaslamp", archPassX + 1, viaductY + 4, "prop", true);
+    stampStructureSafe(b, "sp-v4-banner-gaslamp", archPassX + 6, viaductY + 4, "prop", true);
+    stampStructureSafe(b, "sp-v4-banner-gaslamp", archPassX + 1, H - 4, "prop", true);
+    stampStructureSafe(b, "sp-v4-banner-gaslamp", archPassX + 6, H - 4, "prop", true);
+
+    stampStructureSafe(b, "sp-v4-rose-tree-planter", archPassX - 4, lowerMidY + 1, "prop");
+    stampStructureSafe(b, "sp-v4-rose-tree-planter", archPassX + 7, lowerMidY + 1, "prop");
+
     hugStorefrontClutter(
       b,
       allowStreet,
-      [
-        "sp-ogv2-v3-apothecary-vitrine",
-        "sp-ogv2-v3-fruit-crate-display",
-        "sp-ogv2-v3-pub-barrel-vignette",
-        "sp-ogv2-v3-penny-farthing-duo",
-        "sp-ogv2-v3-barrel-organ-cart",
-      ],
-      ["sp-ogv2-v3-aframe-pub-sign", "sp-ogv2-v3-pneumatic-post-pillar"],
+      ["sp-ogv2-v3-pub-barrel-vignette", "sp-ogv2-v3-fruit-crate-display"],
+      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-v2-prop-gaslight-single"],
       seed,
-    );
-
-    // Central Jubilee Brick Plaza: Stone/Copper Fountain + 3 Bespoke Pavilions + Barrel Organ + Tea Terraces!
-    b.placePropNearSafe("sp-v2-prop-gear-fountain", [[cx + 2, northRoadY + 4], [cx - 5, northRoadY + 4]], ["brick", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-stall-flower-pavilion", [[cx - 6, northRoadY + 3], [cx - 7, northRoadY + 4]], ["brick", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-stall-pie-samovar", [[cx + 3, southRoadY - 5], [cx + 4, northRoadY + 7]], ["brick", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-stall-antiquarian-books", [[cx - 6, southRoadY - 5], [cx - 7, southRoadY - 6]], ["brick", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-barrel-organ-cart", [[cx - 3, northRoadY + 7], [cx + 2, northRoadY + 7]], ["brick", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-penny-farthing-duo", [[cx - 8, northRoadY + 7], [cx + 6, northRoadY + 7]], ["cobble", "brick"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-tea-terrace-crimson", [[cx - 3, southRoadY - 4], [4, southRoadY + 3]], ["brick", "cobble", "turf"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-tea-terrace-emerald", [[cx + 2, northRoadY + 8], [W - 8, southRoadY + 3]], ["brick", "cobble", "turf"], 0);
-
-    // Porter-scale OGv2 Steam Omnibus, Hansom Cab, Cobalt Roadster, Racing-Green Coupe & Copper Lorry parked in curb lanes!
-    b.placePropNearSafe("sp-ogv2-v3-steam-omnibus-r", [[4, northRoadY + 2], [4, southRoadY + 2], [cx + 4, southRoadY + 2]], ["cobble", "turf"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-hansom-cab-r", [[W - 10, northRoadY + 2], [W - 10, southRoadY + 2]], ["cobble", "turf"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-royal-coupe-cobalt-r", [[12, northRoadY + 2], [13, southRoadY + 2]], ["cobble", "turf"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-royal-coupe-nose", [[cx - 9, southRoadY - 5], [cx + 7, southRoadY - 5]], ["cobble", "brick"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[W - 17, northRoadY + 2], [W - 18, southRoadY + 2]], ["cobble", "turf"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-delivery-tricycle-r", [[cx + 3, southRoadY + 3], [18, southRoadY + 3]], ["cobble", "turf"], 0);
-
-    // Wrought-iron gaslights, benches & 100% Keyaki-standard Copper Beech + Botanical Linden boulevard trees!
-    for (const gx of [6, 15, cx - 3, cx + 2, W - 16, W - 7]) {
-      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, northRoadY + 2], [gx, southRoadY + 2]], allowStreet, 0);
-    }
-    b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[6, southRoadY + 4], [10, southRoadY + 4]], ["turf", "cobble"], 0);
-    b.placePropNearSafe("sp-v2-prop-park-iron-bench", [[W - 9, southRoadY + 4], [W - 13, southRoadY + 4]], ["turf", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-tea-terrace-crimson", [[10, southRoadY + 3], [14, southRoadY + 3]], ["turf", "cobble"], 0);
-    b.placePropNearSafe("sp-ogv2-v3-tea-terrace-emerald", [[W - 13, southRoadY + 3], [W - 16, southRoadY + 3]], ["turf", "cobble"], 0);
-
-    b.scatterTreesSafe(
-      ["sp-ogv2-v3-tree-copper-beech", "sp-ogv2-v3-tree-botanical-linden"],
-      14,
-      ["turf"],
     );
 
     return {
@@ -1696,65 +1814,157 @@ function composeSteampunkV2Outdoor(
     };
   }
 
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 2. `industrial` — Enclosed Red-Brick Factory Compound, Monumental Central Copper Boiler,
+  //                   0px-Gap Valve-Pipe Manifold to Sub-Boiler Sheds & Coal Tipple Yard!
+  // ═══════════════════════════════════════════════════════════════════════════
   if (spec.style === "industrial") {
     const b = new V2Board(W, H, pal, rng, seed, "cinder");
-    const northRoadY = 10;
-    const railY = H - 11;
-    const platformRoadY = railY - 3;
-    const southRoadY = H - 5;
     const allowInd: readonly V2Use[] = ["cinder", "cobbleCinder", "grate"];
+    const boilerX = cx - 5;               // 21 on W=52 (10w -> 21..30)
+    const boilerY = 5;                    // 5..12 (outlet ry=4 -> y=9!)
+    const leftArchX = boilerX - 9;        // 12 on W=52 (4w -> 12..15, walkable 13..14)
+    const rightArchX = boilerX + 13;      // 34 on W=52 (4w -> 34..37, walkable 35..36)
+    const pipeX = boilerX + 16;           // 37 on W=52 (manifold 37..39)
+    const shedX = boilerX + 19;           // 40 on W=52 (7w -> 40..46)
+    const courtyardRoadY = 22;            // 22..23 horizontal haul loop
+    const gateY = H - 16;                 // 26 on H=42, 24 on H=40
+    const southRoadY = H - 6;             // 36 on H=42, 34 on H=40
+    const railY = H - 4;                  // 36 on H=40
+    const gateX = cx - 2;                 // 24 on W=52 (4w -> 24..27, walkable 25..26)
 
-    // Main haul roads (`sp-v2-at-cobble-on-cinder`) & brass-grate foundry yards (`sp-v2-at-brass-grate-on-cinder`)
-    b.paint({ x: 2, y: northRoadY - 1, w: W - 4, h: 4 }, "cobbleCinder");
-    b.reserve({ x: 2, y: northRoadY + 1, w: W - 4, h: 1 });
-    b.paint({ x: 2, y: platformRoadY - 1, w: W - 4, h: 3 }, "cobbleCinder");
-    b.reserve({ x: 2, y: platformRoadY, w: W - 4, h: 1 });
-    b.paint({ x: 2, y: southRoadY - 1, w: W - 4, h: 4 }, "cobbleCinder");
-    b.reserve({ x: 2, y: southRoadY, w: W - 4, h: 1 });
-    b.paint({ x: cx - 2, y: northRoadY, w: 4, h: H - northRoadY }, "cobbleCinder");
-    b.reserve({ x: cx - 1, y: northRoadY, w: 2, h: H - northRoadY });
+    // U-Shaped Cobblestone Haul Loop emerging from North Factory Arches + East Shed Bypass + Central Gate Avenue!
+    b.paint({ x: leftArchX + 1, y: 4, w: 3, h: courtyardRoadY - 2 }, "cobbleCinder");
+    b.reserve({ x: leftArchX + 1, y: 4, w: 2, h: courtyardRoadY - 2 });
+    b.paint({ x: rightArchX + 1, y: 4, w: 3, h: courtyardRoadY - 2 }, "cobbleCinder");
+    b.reserve({ x: rightArchX + 1, y: 4, w: 2, h: courtyardRoadY - 2 });
+    b.paintRounded({ x: leftArchX + 1, y: courtyardRoadY - 1, w: rightArchX - leftArchX + 3, h: 3 }, "cobbleCinder", 1);
+    b.reserve({ x: leftArchX + 1, y: courtyardRoadY, w: rightArchX - leftArchX + 2, h: 1 });
 
-    b.paintRounded({ x: 2, y: northRoadY + 2, w: cx - 5, h: platformRoadY - northRoadY - 3 }, "grate", 2);
-    b.paintRounded({ x: cx + 3, y: northRoadY + 2, w: W - cx - 5, h: platformRoadY - northRoadY - 3 }, "grate", 2);
-    b.paint({ x: 2, y: railY - 1, w: W - 4, h: 4 }, "cobbleCinder");
+    // East Sub-Boiler Sheds access apron & bypass lane (`x = shedX .. shedX + 8`)
+    if (shedX + 8 < W - 1) {
+      b.paint({ x: shedX, y: 14, w: 9, h: 2 }, "cobbleCinder");
+      b.paint({ x: shedX + 7, y: 14, w: 2, h: courtyardRoadY - 12 }, "cobbleCinder");
+      b.reserve({ x: shedX + 7, y: 14, w: 1, h: courtyardRoadY - 12 });
+      b.paint({ x: shedX - 3, y: courtyardRoadY, w: 12, h: 2 }, "cobbleCinder");
+      b.reserve({ x: shedX - 3, y: courtyardRoadY + 1, w: 11, h: 1 });
+    }
 
-    b.zone("톱니지붕 주물 공장열", "foundry-row", { x: 2, y: 0, w: W - 4, h: northRoadY });
-    b.zone("적동 보일러·기관 마당", "grate-yard", { x: 2, y: northRoadY + 2, w: cx - 5, h: platformRoadY - northRoadY - 3 });
-    b.zone("증기 철도·기관차 승강장", "railway", { x: 2, y: railY - 1, w: W - 4, h: 4 });
-    b.zone("석탄재 하역 측선", "siding", { x: 2, y: southRoadY - 1, w: W - 4, h: H - southRoadY });
+    // Central Compound Gate Avenue straight down across the railway to `start = (cx, H - 2)`!
+    b.paint({ x: gateX, y: courtyardRoadY, w: 4, h: H - courtyardRoadY }, "cobbleCinder");
+    b.reserve({ x: gateX + 1, y: courtyardRoadY, w: 2, h: H - courtyardRoadY });
 
-    // Tier 1: Dense North Foundry & Boiler Row (cool iron, Prussian blue, oxblood & russet copper!)
-    const indNorthPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24", "sp-v2-house-19"],
-      ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-35", "sp-v2-house-03"],
-      ["sp-v2-bld-rotunda-pump-house", "sp-v2-house-32", "sp-v2-house-31"],
-      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-20", "sp-v2-house-26"],
-      ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-16", "sp-v2-house-09"],
-    ];
-    packBuildingRow(b, 2, W - 3, northRoadY - 2, northRoadY + 1, "cobbleCinder", allowInd, wantQueue, indNorthPools, seed, true);
+    // Lower Workers' Foundry Street (`y = southRoadY - 1 .. southRoadY + 1`) & Railway Bed (`y = railY .. railY + 1`)
+    b.paint({ x: 2, y: southRoadY - 1, w: W - 4, h: 3 }, "cobbleCinder");
+    b.reserve({ x: 3, y: southRoadY, w: W - 6, h: 1 });
+    b.paint({ x: 2, y: railY, w: W - 4, h: 3 }, "cobbleCinder");
 
-    // Tier 2: Multi-building West Foundry Block + East Locomotive Depot Block!
-    const indWestPools: readonly (readonly string[])[] = [
+    // Sunken Cast-Iron Grate Pit (`grate`) under the Grand Central Copper Boiler!
+    b.paint({ x: boilerX - 2, y: boilerY + 1, w: 14, h: 11 }, "grate");
+    // Foreman Canteen courtyard patio on South-West
+    b.paint({ x: 3, y: courtyardRoadY, w: leftArchX, h: 2 }, "cobbleCinder");
+    b.reserve({ x: 4, y: courtyardRoadY + 1, w: leftArchX - 1, h: 1 });
+
+    b.zone("중앙 대형 적동 보일러 피트", "boiler-pit", { x: boilerX - 2, y: boilerY, w: 14, h: 12 });
+    b.zone("밸브 배관망 부속 화로 공방열", "sub-boiler-sheds", { x: pipeX, y: 9, w: W - pipeX - 2, h: 13 });
+    b.zone("석탄 호퍼·컨베이어·광차 야적장", "coal-tipple-yard", { x: 2, y: 7, w: leftArchX - 1, h: 10 });
+    b.zone("하부 주물 공장 거리와 증기 철도", "lower-foundry-row", { x: 2, y: gateY + 3, w: W - 4, h: H - gateY - 4 });
+
+    // 1) Top-Left Gatehouse Building (`6×6` at `(2, 0..5)`, leaving `y = 7..16` wide open for the Coal Hopper & Crane!)
+    const nwGatehouse = wantQueue.shift() ?? pickOne(["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03"], 1);
+    if (nwGatehouse) {
+      b.placeBuilding(nwGatehouse, 2, 0, 6, "cobbleCinder", allowInd, true);
+    }
+
+    // 2) Monumental Central Burnished-Copper Steam Boiler (`10×8` at `(boilerX, 5)`)!
+    if (pal.kit("sp-v4-grand-copper-boiler")) {
+      b.placeBuilding("sp-v4-grand-copper-boiler", boilerX, boilerY, courtyardRoadY, "grate", allowInd, true);
+    }
+
+    // 3) East Stacked Sub-Boiler Sheds (`7×5` at `(shedX, 9)` -> intake y=11, and `(shedX, 17)` -> intake y=19)!
+    const placedShed1 = Boolean(
+      pal.kit("sp-v4-sub-boiler-shed") && shedX + 8 < W - 1
+      && b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 9, 14, "cobbleCinder", allowInd, true),
+    );
+    const placedShed2 = Boolean(
+      pal.kit("sp-v4-sub-boiler-shed") && shedX + 8 < W - 1
+      && b.placeBuilding("sp-v4-sub-boiler-shed", shedX, 17, courtyardRoadY, "cobbleCinder", allowInd, true),
+    );
+
+    // 4) South-West Foreman's Canteen (`7×5` at `(4, 17)`)!
+    if (pal.kit("sp-v4-foreman-canteen") && leftArchX >= 11) {
+      b.placeBuilding("sp-v4-foreman-canteen", 4, 17, courtyardRoadY, "cobbleCinder", allowInd, true);
+    }
+
+    // 5) Lower Foundry Workers' Row (`y = gateY + 3 .. southRoadY - 2`) flanking the Central Gate Avenue!
+    const lowerFoundryPools: readonly (readonly string[])[] = [
       ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03"],
-      ["sp-v2-house-03", "sp-v2-house-35", "sp-v2-house-06"],
+      ["sp-v2-house-03", "sp-v2-house-35"],
+      ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-ogv2-v3-bld-crimson-tavern"],
     ];
-    if (cx - 6 >= 8) {
-      packBuildingRow(b, 3, cx - 4, platformRoadY - 2, platformRoadY, "cobbleCinder", allowInd, wantQueue, indWestPools, seed + 5, true);
-    }
-    const indEastPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-bld-locomotive-depot", "sp-v2-house-34"],
-      ["sp-ogv2-v3-bld-crimson-tavern", "sp-ogv2-v3-bld-copper-foundry-hall"],
-    ];
-    if (W - (cx + 5) >= 8) {
-      packBuildingRow(b, cx + 4, W - 3, platformRoadY - 2, platformRoadY, "cobbleCinder", allowInd, wantQueue, indEastPools, seed + 9, true);
-    }
+    packBuildingRow(b, 2, gateX - 1, southRoadY - 2, southRoadY, "cobbleCinder", allowInd, wantQueue, lowerFoundryPools, seed + 3, true);
+    packBuildingRow(b, gateX + 5, W - 2, southRoadY - 2, southRoadY, "cobbleCinder", allowInd, wantQueue, lowerFoundryPools, seed + 7, true);
 
-    const start: SteampunkCell = { x: cx, y: H - 2 };
+    const start: SteampunkCell = { x: gateX + 1, y: H - 2 };
     b.start = start;
     b.exitsList = [start];
     b.finalizeGround();
 
-    // Continuous horizontal railway track (`sp-v2-prop-railway-track-h`, 4×2 passable upperTiles)
+    // ── Continuous North Factory Perimeter Wall + Arched Road Portals + East 4-Story Wing ──
+    stampStructureSafe(b, "sp-v4-perim-factory-seg", Math.max(6, leftArchX - 6), 0, "prop", true);
+    stampStructureSafe(b, "sp-v4-perim-factory-arch", leftArchX, 0, "arch", true);
+    for (let px = leftArchX + 4; px + 6 <= rightArchX; px += 6) {
+      stampStructureSafe(b, "sp-v4-perim-factory-seg", px, 0, "prop", true);
+    }
+    stampStructureSafe(b, "sp-v4-perim-factory-arch", rightArchX, 0, "arch", true);
+    for (let px = rightArchX + 4; px < W - 5; px += 6) {
+      stampStructureSafe(b, "sp-v4-perim-factory-seg", Math.min(px, W - 11), 0, "prop", true);
+    }
+    stampStructureSafe(b, "sp-v4-perim-east-wing", W - 5, 0, "prop", true);
+
+    // ── Boiler Pit Stone Staircases + 0px-Gap Connected Copper Pipe Manifold & Twin Valve Wheels! ──
+    stampStructureSafe(b, "sp-v4-pit-stairs-l", boilerX - 2, boilerY + 5, "arch");
+    stampStructureSafe(b, "sp-v4-pit-stairs-r", boilerX + 10, boilerY + 5, "arch");
+
+    if (placedShed1) {
+      for (let hx = boilerX + 10; hx + 2 <= pipeX; hx += 2) {
+        stampStructureSafe(b, "sp-v4-pipe-h-2w", hx, boilerY + 4, "prop", true);
+      }
+      stampStructureSafe(b, "sp-v4-pipe-elbow-se", pipeX, boilerY + 4, "prop", true); // y = 9..10
+      if (placedShed2) {
+        stampStructureSafe(b, "sp-v4-pipe-tee-valve", pipeX, 11, "prop", true);       // y = 11..12 -> Shed 1 intake y=11!
+        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 13, "prop", true);            // y = 13..14
+        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 15, "prop", true);            // y = 15..16
+        stampStructureSafe(b, "sp-v4-pipe-v-2h", pipeX, 17, "prop", true);            // y = 17..18
+        stampStructureSafe(b, "sp-v4-pipe-elbow-ne", pipeX, 19, "prop", true);        // y = 19..20 -> Shed 2 intake y=19!
+      } else {
+        stampStructureSafe(b, "sp-v4-pipe-elbow-ne", pipeX, 11, "prop", true);
+      }
+    }
+
+    // ── West Coal Hopper + Conveyor + Gantry Steam Crane + Coal Mounds + Minecart Spur + Notice Board! ──
+    stampStructureSafe(b, "sp-v4-coal-hopper-conveyor", 1, 7, "prop");
+    stampStructureSafe(b, "sp-v2-prop-gantry-steam-crane", 8, 8, "prop");
+    stampStructureSafe(b, "sp-v4-coal-mound-pair", 1, 13, "prop");
+    if (pal.kit("sp-v2-prop-railway-track-h") && leftArchX >= 12) {
+      b.stampRaw("sp-v2-prop-railway-track-h", 6, 14, "rail");
+      b.props.push({ kit: "sp-v2-prop-railway-track-h", x: 6, y: 14 });
+      stampStructureSafe(b, "sp-v2-prop-coal-ore-cart", 7, 13, "prop", true);
+      stampStructureSafe(b, "sp-v2-prop-railway-buffer", 10, 14, "prop", true);
+    }
+    stampStructureSafe(b, "sp-v4-green-notice-board", 11, 18, "prop");
+    stampStructureSafe(b, "sp-v4-rose-tree-planter", 0, 17, "prop");
+
+    // ── Compound Perimeter Wall (`sp-v4-compound-wall-4w`) + Wrought-Iron Gear Gate (`sp-v4-iron-gear-gate`)! ──
+    stampStructureSafe(b, "sp-v4-iron-gear-gate", gateX, gateY - 1, "arch");
+    for (let wx = 2; wx + 4 <= gateX; wx += 4) {
+      stampStructureSafe(b, "sp-v4-compound-wall-4w", wx, gateY, "prop");
+    }
+    for (let wx = gateX + 4; wx + 4 <= W - 2; wx += 4) {
+      stampStructureSafe(b, "sp-v4-compound-wall-4w", wx, gateY, "prop");
+    }
+
+    // ── Southern Steam Railway Line + Steam Train Consist! ──
     if (pal.kit("sp-v2-prop-railway-track-h")) {
       for (let rx = 4; rx + 4 <= W - 2; rx += 4) {
         b.stampRaw("sp-v2-prop-railway-track-h", rx, railY, "rail");
@@ -1762,41 +1972,21 @@ function composeSteampunkV2Outdoor(
       }
     }
     b.placePropSafe("sp-v2-prop-railway-buffer", 2, railY, ["cobbleCinder", "cinder", "rail"], 0, true);
+    b.placePropSafe("sp-v2-prop-pullman-coach", Math.max(5, gateX - 9), railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
+    b.placePropSafe("sp-v2-prop-coal-tender-car", gateX + 5, railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
+    b.placePropSafe("sp-v2-prop-steam-locomotive", gateX + 9, railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
 
-    // Steam train consist flanking the open central grade crossing
-    b.placePropSafe("sp-v2-prop-coal-tender-car", cx + 3, railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
-    b.placePropSafe("sp-v2-prop-steam-locomotive", cx + 7, railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
-    b.placePropSafe("sp-v2-prop-pullman-coach", Math.max(5, cx - 10), railY - 1, ["cobbleCinder", "cinder", "rail"], 0, true);
-
-    // Overhead copper-pipe gantry spans across central & side foundry corridors!
-    stampOverheadSpanSafe(b, "sp-ogv2-v3-over-copper-pipe-gantry-4w", cx - 2, northRoadY + 2);
-    stampOverheadSpanSafe(b, "sp-ogv2-v3-over-copper-pipe-gantry-4w", cx - 2, platformRoadY - 1);
-
-    // Cool iron, russet-copper & aether-cyan foundry machinery, flywheel skids, copper lorries & coal hoppers!
+    // Warm gaslights, crates/barrels & post pillars!
+    for (const [gx, gy] of [[gateX - 1, gateY - 3], [gateX + 4, gateY - 3], [gateX - 1, southRoadY - 1], [gateX + 4, southRoadY - 1]] as const) {
+      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, gy]], allowInd, 0);
+    }
     hugStorefrontClutter(
       b,
       allowInd,
-      ["sp-ogv2-v3-quayside-cargo-hoist", "sp-ogv2-v3-apothecary-vitrine", "sp-ogv2-v3-pub-barrel-vignette"],
-      ["sp-ogv2-v3-pneumatic-post-pillar", "sp-ogv2-v3-aframe-pub-sign"],
+      ["sp-ogv2-v3-pub-barrel-vignette", "sp-ogv2-v3-quayside-cargo-hoist"],
+      ["sp-ogv2-v3-pneumatic-post-pillar"],
       seed,
     );
-    b.placePropNearSafe("sp-v2-prop-gantry-steam-crane", [[cx - 6, northRoadY + 3], [4, northRoadY + 3]], allowInd, 0);
-    b.placePropNearSafe("sp-v2-prop-tesla-transformer", [[cx + 4, northRoadY + 3], [W - 7, northRoadY + 3]], allowInd, 0);
-    b.placePropNearSafe("sp-v2-prop-water-tower-rivet", [[W - 8, northRoadY + 2], [14, northRoadY + 2]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[12, northRoadY + 3], [cx + 12, northRoadY + 3]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[5, southRoadY + 1], [11, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[W - 9, southRoadY + 1], [cx + 12, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[cx + 4, southRoadY + 1], [15, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[5, northRoadY + 2], [W - 14, northRoadY + 2]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-steam-omnibus-r", [[cx - 10, southRoadY + 1], [W - 18, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-coal-hopper-cart", [[9, southRoadY + 1], [18, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-coal-hopper-cart", [[cx + 11, southRoadY + 1], [W - 14, southRoadY + 1]], allowInd, 0);
-    b.placePropNearSafe("sp-ogv2-v3-stall-pie-samovar", [[cx - 5, southRoadY + 1], [cx + 3, southRoadY + 1]], allowInd, 0);
-
-    for (const gx of [7, cx - 3, cx + 2, W - 8]) {
-      b.placePropNearSafe("sp-v2-prop-gaslight-single", [[gx, northRoadY + 2], [gx, southRoadY + 1]], allowInd, 0);
-    }
-    b.scatterTreesSafe(["sp-ogv2-v3-tree-copper-beech", "sp-ogv2-v3-tree-botanical-linden"], 6, ["cinder"]);
 
     return {
       lower: b.lower,
@@ -1810,7 +2000,10 @@ function composeSteampunkV2Outdoor(
     };
   }
 
-  // `spec.style === "dock"` — Thames Emerald Canal, Iron Bridge, Crystal-Palace Conservatories & Airship Quay!
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 3. `dock` — Thames Emerald Canal, Connected Canal Pumpworks & Tank Rig,
+  //             Terraced Quayside Rowhouses, Stone Ivy Embankments & Airship Basin!
+  // ═══════════════════════════════════════════════════════════════════════════
   const b = new V2Board(W, H, pal, rng, seed, "cobbleBase");
   const canalX = Math.max(15, Math.min(18, Math.floor(W * 0.35)));
   const bridgeY = cy - 1;
@@ -1842,18 +2035,19 @@ function composeSteampunkV2Outdoor(
   b.reserve({ x: canalX - 3, y: northQuayY - 1, w: 2, h: H - northQuayY - 2 });
 
   b.zone("템즈 에메랄드 운하와 무쇠 아치교", "canal", { x: canalX - 1, y: 0, w: 7, h: H });
-  b.zone("수정궁 유리 아케이드 광장", "conservatory-plaza", { x: canalX + 5, y: northQuayY, w: W - canalX - 7, h: 9 });
+  b.zone("운하 증기 펌프장과 압력탱크 부두", "canal-pumpworks", { x: canalX + 5, y: northQuayY, w: W - canalX - 7, h: 9 });
   b.zone("비행정 계류 갑판", "airship-apron", { x: startX + 3, y: bridgeY + 4, w: Math.max(8, W - startX - 5), h: H - bridgeY - 6 });
-  b.zone("서안 하역 부두", "west-quay", { x: 2, y: 1, w: canalX - 4, h: H - 2 });
+  b.zone("서안 연립 타운하우스·석탄 하역 부두", "west-quay", { x: 2, y: 1, w: canalX - 4, h: H - 2 });
 
-  // West Quayside North & South multi-building rows!
+  // West Quayside North: Connected Red-Brick Rowhouse Terrace + Tavern!
   const westNorthPools: readonly (readonly string[])[] = [
-    ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-21", "sp-v2-house-07"],
-    ["sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-bathstone-bakery"],
+    ["sp-v4-rowhouse-terrace-a", "sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-21"],
+    ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-07"],
   ];
   packBuildingRow(b, 2, canalX - 2, northQuayY - 2, northQuayY - 1, "brick", allowDock, wantQueue, westNorthPools, seed + 1, true);
 
-  const westSouthId = wantQueue.shift() ?? pickOne(["sp-ogv2-v3-bld-copper-foundry-hall", "sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-02"], 23);
+  // West Quayside South: Foreman's Canteen / Foundry Hall!
+  const westSouthId = wantQueue.shift() ?? pickOne(["sp-v4-foreman-canteen", "sp-ogv2-v3-bld-copper-foundry-hall"], 23);
   if (westSouthId) {
     const wsKit = pal.kit(westSouthId)!;
     const wsY = bridgeY + 4;
@@ -1862,64 +2056,56 @@ function composeSteampunkV2Outdoor(
     }
   }
 
-  // East Quayside North Row: Airship Mooring + Crystal-Palace Conservatories + Telegraph Spire!
+  // East Quayside North: Steam Pumpworks (`10×8`) + Verdigris Tank Rig (`6×7`) + Airship Mooring Tower!
+  const eastPumpX = canalX + 6;
+  let dockPlacedPump = false;
+  if (pal.kit("sp-v4-steam-pumpworks") && eastPumpX + 16 <= W - 2) {
+    dockPlacedPump = Boolean(
+      b.placeBuilding("sp-v4-steam-pumpworks", eastPumpX, northQuayY - 9, northQuayY, "brick", allowDock, true),
+    );
+  }
+  const dockEastStart = dockPlacedPump ? eastPumpX + 16 : eastPumpX;
   const dockEastPools: readonly (readonly string[])[] = [
-    ["sp-v2-house-39", "sp-v2-house-38", "sp-v2-house-37"],
-    ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-23", "sp-v2-house-31"],
-    ["sp-ogv2-bld-airship-mooring", "sp-v2-bld-airship-mooring-tower"],
-    ["sp-ogv2-v3-bld-bathstone-bakery", "sp-ogv2-v3-bld-prussian-haberdasher"],
+    ["sp-v2-bld-airship-mooring-tower", "sp-v2-house-39"],
+    ["sp-v2-house-39", "sp-ogv2-v3-bld-cobalt-telegraph"],
   ];
-  packBuildingRow(b, canalX + 6, W - 2, northQuayY - 2, northQuayY, "brick", allowDock, wantQueue, dockEastPools, seed, true);
+  if (dockEastStart + 5 <= W - 2) {
+    packBuildingRow(b, dockEastStart, W - 2, northQuayY - 2, northQuayY, "brick", allowDock, wantQueue, dockEastPools, seed, true);
+  }
 
   const start: SteampunkCell = { x: startX, y: H - 2 };
   b.start = start;
   b.exitsList = [start];
   b.finalizeGround();
 
-  // Overhead Jubilee bunting across East Quay promenade!
-  stampOverheadSpanSafe(b, "sp-ogv2-v3-over-jubilee-bunting-4w", startX - 2, northQuayY + 2);
+  if (dockPlacedPump) {
+    stampStructureSafe(b, "sp-v4-verdigris-tank-rig", eastPumpX + 10, northQuayY - 8, "prop");
+  }
 
-  // Storefront clutter along West & East Quayside buildings!
+  // Overhead Copper Pipe Gantry across the East Quay promenade + Embankment Walls!
+  stampOverheadSpanSafe(b, "sp-ogv2-v3-over-copper-pipe-gantry-4w", startX - 2, northQuayY + 2);
+  for (let fx = startX + 3; fx + 4 <= W - 2; fx += 4) {
+    stampStructureSafe(b, "sp-v4-compound-wall-4w", fx, H - 3, "prop");
+  }
+
+  // Canal steam barge + Coal hopper on West Quay + Dirigible & Lorry on South-East Apron!
+  b.placePropNearSafe("sp-v2-prop-canal-steam-barge", [[canalX - 1, bridgeY + 7], [canalX - 1, bridgeY + 6]], ["canal"], 0);
+  b.placePropNearSafe("sp-v4-coal-mound-pair", [[4, bridgeY - 4], [8, bridgeY - 4]], allowDock, 0);
+  b.placePropNearSafe("sp-v2-prop-brass-airship-dirigible", [[W - 12, bridgeY + 5], [W - 13, bridgeY + 6]], allowDock, 1);
+  b.placePropNearSafe("sp-ogv2-v3-foundry-lorry-copper-r", [[startX + 4, H - 6], [W - 10, H - 6]], allowDock, 0);
+  b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX - 4, northQuayY + 2], [canalX + 5, bridgeY - 3]], allowDock, 0);
+  b.placePropNearSafe("sp-v4-rose-tree-planter", [[canalX + 8, northQuayY + 3], [W - 8, northQuayY + 3]], allowDock, 0);
+  b.placePropNearSafe("sp-v4-rose-tree-planter", [[5, H - 7], [9, H - 7]], allowDock, 0);
+
+  for (const [gx, gy] of [[canalX - 3, bridgeY - 2], [canalX + 5, bridgeY - 2], [startX - 2, H - 4], [startX + 2, H - 4]] as const) {
+    stampStructureSafe(b, "sp-v4-banner-gaslamp", gx, gy, "prop", true);
+  }
   hugStorefrontClutter(
     b,
     allowDock,
-    [
-      "sp-ogv2-v3-quayside-cargo-hoist",
-      "sp-ogv2-v3-fruit-crate-display",
-      "sp-ogv2-v3-pub-barrel-vignette",
-      "sp-ogv2-v3-apothecary-vitrine",
-    ],
-    ["sp-ogv2-v3-aframe-pub-sign", "sp-ogv2-v3-pneumatic-post-pillar"],
+    ["sp-ogv2-v3-quayside-cargo-hoist", "sp-ogv2-v3-pub-barrel-vignette"],
+    ["sp-ogv2-v3-pneumatic-post-pillar"],
     seed,
-  );
-
-  // Canal steam barge floating cleanly inside the 7-wide southern canal basin
-  b.placePropNearSafe("sp-v2-prop-canal-steam-barge", [[canalX - 1, bridgeY + 7], [canalX - 1, bridgeY + 6]], ["canal"], 0);
-
-  // Silver-linen & crimson Imperial Dirigible + Royal Roadster on the South-East Airship Apron!
-  b.placePropNearSafe("sp-v2-prop-brass-airship-dirigible", [[W - 12, bridgeY + 5], [W - 13, bridgeY + 6]], allowDock, 1);
-  b.placePropNearSafe("sp-ogv2-v3-royal-coupe-cobalt-r", [[W - 10, H - 5], [startX + 4, H - 5]], allowDock, 0);
-
-  // Quayside davit hoists, bespoke stalls, tea terraces, vehicles & Keyaki-standard boulevard trees!
-  b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX - 4, northQuayY + 2], [canalX - 4, bridgeY - 3]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-quayside-cargo-hoist", [[canalX + 5, bridgeY - 3], [canalX + 5, northQuayY + 3]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-stall-pie-samovar", [[canalX + 10, northQuayY + 2], [canalX + 14, northQuayY + 2]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-stall-flower-pavilion", [[canalX + 15, northQuayY + 2], [W - 9, northQuayY + 2]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-stall-antiquarian-books", [[4, northQuayY + 1], [8, northQuayY + 1]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-tea-terrace-emerald", [[canalX + 10, bridgeY - 3], [W - 7, northQuayY + 3]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-tea-terrace-crimson", [[7, bridgeY - 3], [startX + 3, bridgeY + 4]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-apothecary-vitrine", [[W - 6, northQuayY + 2], [startX + 4, northQuayY + 3]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-foundry-flywheel-skid", [[W - 7, bridgeY - 3], [canalX + 19, bridgeY - 3]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-hansom-cab-r", [[canalX + 10, bridgeY + 1], [4, bridgeY + 1]], allowDock, 0);
-  b.placePropNearSafe("sp-ogv2-v3-delivery-tricycle-r", [[startX + 2, H - 4], [10, H - 4]], allowDock, 0);
-
-  for (const gx of [11, canalX + 5, startX + 2, W - 5]) {
-    b.placePropNearSafe("sp-v2-prop-gaslight-double", [[gx, bridgeY - 3], [gx, H - 5]], allowDock, 0);
-  }
-  b.scatterTreesSafe(
-    ["sp-ogv2-v3-tree-botanical-linden", "sp-ogv2-v3-tree-copper-beech"],
-    9,
-    allowDock,
   );
 
   return {

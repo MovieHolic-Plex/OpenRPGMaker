@@ -55,9 +55,9 @@ AUTUMN_R = [R("maple", 0), R("maple", 2), R("brick", 3), R("terracotta_ornament"
 
 SHADOW_CORE = R("kuro", 0)
 SHADOW_RIM = R("asphalt", 0)
-GLOW_CORE = R("coolwhite", 5)
-GLOW_MID = R("aether_cyan", 10)
-GLOW_WARM = R("aether_cyan", 7)
+GLOW_CORE = R("gaslight_amber", 13)
+GLOW_MID = R("gaslight_amber", 9)
+GLOW_WARM = R("furnace_ember", 8)
 
 # Zero-yellow full-spectrum ramps for de-yellowed outdoor landmarks, vehicles & street props
 PRUSSIAN = [R("prussian_iron", 0), R("prussian_iron", 1), R("prussian_iron", 2), R("prussian_iron", 4), R("prussian_iron", 6), R("prussian_iron", 8), R("prussian_iron", 10)]
