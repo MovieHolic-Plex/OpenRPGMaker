@@ -35,10 +35,17 @@ describe("event layer context menu", () => {
     vi.clearAllMocks();
   });
 
-  it("shows few items first and keeps the rare ones behind 「더 보기」 (btn-trim-r2)", () => {
+  it("shows all usable RPG Maker event-layer commands directly without hiding them behind 「더 보기」", () => {
     const empty = eventLayerContextMenuShownItems(target);
-    expect(empty.primary.map((item) => item.id)).toEqual(["event-ai-queue", "create-event"]);
-    expect(empty.more.map((item) => item.id)).toEqual(["create-transfer-event", "player-start", "vehicle-start", "test-here"]);
+    expect(empty.primary.map((item) => item.id)).toEqual([
+      "event-ai-queue",
+      "create-event",
+      "create-transfer-event",
+      "player-start",
+      "vehicle-start",
+      "test-here",
+    ]);
+    expect(empty.more).toEqual([]);
 
     store.update((project) => {
       project.maps[target.mapId]?.events.push({
@@ -47,13 +54,30 @@ describe("event layer context menu", () => {
       });
     });
     const occupied = eventLayerContextMenuShownItems(target);
-    expect(occupied.primary.map((item) => item.id)).toEqual(["open-event", "event-ai-author", "copy", "delete"]);
-    expect(occupied.more.map((item) => item.id)).toEqual(["cut", "player-start", "test-here", "test-event"]);
+    expect(occupied.primary.map((item) => item.id)).toEqual([
+      "open-event",
+      "event-ai-author",
+      "cut",
+      "copy",
+      "delete",
+      "player-start",
+      "test-here",
+      "test-event",
+    ]);
+    expect(occupied.more).toEqual([]);
     expect(occupied.primary[0]?.testId).toBe("event-layer-open-event");
 
     occupied.primary.find((item) => item.id === "copy")?.action();
     expect(eventLayerContextMenuShownItems({ ...target, x: 0, y: 0 }).primary.map((item) => item.id))
-      .toEqual(["event-ai-queue", "create-event", "paste"]);
+      .toEqual([
+        "event-ai-queue",
+        "create-event",
+        "paste",
+        "create-transfer-event",
+        "player-start",
+        "vehicle-start",
+        "test-here",
+      ]);
   });
 
   it("offers the RPG Maker event-layer commands when right-clicking a tile", () => {

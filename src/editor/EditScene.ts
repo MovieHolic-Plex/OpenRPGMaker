@@ -2102,6 +2102,20 @@ export class EditScene extends PhaserRuntime.Scene {
   private runStructureObjectAction(action: StructureObjectAction, placementId: string): void {
     const mapId = this.mapId();
     if (!mapId) return;
+    if (action === "edit") {
+      const map = store.getCurrent().maps[mapId];
+      const placement = map ? structurePlacementsOf(map).find((entry) => entry.id === placementId) : undefined;
+      if (!map || !placement) return;
+      void import("@/editor/panels/structureObjectEditorDialog").then(({ openStructureObjectEditor }) => {
+        openStructureObjectEditor({
+          tilesetId: map.tilesetId,
+          kitId: placement.kitId,
+          mapId,
+          placementId: placement.id,
+        });
+      });
+      return;
+    }
     let result: StructureObjectResult;
     switch (action) {
       case "duplicate": result = duplicateStructureObject(mapId, placementId); break;
