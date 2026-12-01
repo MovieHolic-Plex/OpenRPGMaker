@@ -41,7 +41,11 @@ export interface DesertPalette {
   readonly varied?: boolean;
 }
 /** 열쇠가 있을 때만 구성기가 스스로 고르는 새 종류(이름을 대고 부른 놓기 — 프로그램·stamp — 는 열쇠와 상관없이 된다). */
-const VARIED_ONLY: ReadonlySet<string> = new Set(["de-house-wide-5", "de-house-hut-2", "de-barrel", "de-barrels", "de-notice-board"]);
+const VARIED_ONLY: ReadonlySet<string> = new Set([
+  "de-house-wide-5", "de-house-hut-2", "de-barrel", "de-barrels", "de-notice-board",
+  "de-f18-bld-caravanserai-gate", "de-f18-bld-astrologer-dome", "de-f18-bld-spice-emporium",
+  "de-f18-str-aqueduct-arch-h", "de-f18-prop-camel-caravan-pack", "de-f18-in-hookah-divan-lounge",
+]);
 /** 구성기가 스스로 고를 수 있는 키트인가. */
 const offers = (pal: DesertPalette, id: string): boolean => !!pal.kit(id) && (!!pal.varied || !VARIED_ONLY.has(id));
 
@@ -140,6 +144,7 @@ const BUILDING_NAME: Readonly<Record<string, string>> = {
   "de-house-adobe-3": "흙집", "de-house-adobe-4": "흙집", "de-house-adobe-5": "큰 흙집", "de-house-stone-4": "사암 집", "de-house-plaster-4": "흰 집",
   "de-house-dome-4": "돔 집", "de-house-dome-white": "흰 돔 집", "de-house-2f": "2층 집", "de-house-shop": "가게", "de-house-windtower": "바람탑 집",
   "de-house-wide-5": "넓은 흙집", "de-house-hut-2": "흙움막", "de-domed-hall": "회당", "de-palace": "궁전", "de-tent-bedouin": "유목 천막", "de-tent-pavilion": "정자 천막", "de-pyramid-door": "피라미드 입구", "de-ziggurat": "지구라트",
+  "de-f18-bld-caravanserai-gate": "카라반사라이 대문채", "de-f18-bld-astrologer-dome": "천문대 돔 탑", "de-f18-bld-spice-emporium": "향신료 대상관",
 };
 
 /** 트인 모래에 흩어 둔 것(wildDesert·scatter) — 나가는 길이 지나면 걷어도 되는 소품. */
@@ -231,7 +236,7 @@ class Board {
         if (up >= 0) this.upper[k] = up;
         // 그림이 있는 통행 칸(성문 통로·차양 밑·아치 밑)은 쓰임을 길로 남기고 예약 — 소품이 막지 않게
         const pass = (lo < 0 || this.pal.passable(lo)) && (up < 0 || this.pal.passable(up));
-        this.use[k] = pass && use !== "prop" ? "road" : use;
+        this.use[k] = pass && use !== "prop" && use !== "bld" ? "road" : use;
         if (pass) this.reserved[k] = true;
       }
     });
@@ -255,7 +260,7 @@ class Board {
   /** 발 밑(키트 맨 아랫줄 칸)의 네 꼭짓점이 모두 한 재질인가 — 재질 경계(길 가장자리·풀 끝)에 걸쳐 떠 보이지 않게.
    *  모래 소품(덤불·마른 풀·바위·낙타·천막류)은 모래(마른 풀은 사구도)에만, 야자·갈대·협죽도는 풀에만. 물에는 아무것도. */
   feetOk(kitId: string, x: number, y: number, w: number): boolean {
-    const SAND_ONLY = /^de-(scrub|tuft|rock-small|aloe|boulder|outcrop|acacia|camel|camel-rest|tent-small)$/;
+    const SAND_ONLY = /^de-(scrub|tuft|rock-small|aloe|boulder|outcrop|acacia|camel|camel-rest|tent-small|f18-prop-camel-caravan-pack|f18-str-aqueduct-arch-h)$/;
     const GRASS_ONLY = /^de-(palm-date|palm-young|palm-pair|reeds|oleander)$/;
     const want = GRASS_ONLY.test(kitId) ? "g" : SAND_ONLY.test(kitId) ? "s" : null;
     for (let i = 0; i < w; i++) {
@@ -679,6 +684,45 @@ function lanternLine(b: Board, x0: number, x1: number, y: number, step: number):
   for (let x = x0; x <= x1; x += step) b.prop("de-lantern-post", x, y - 1, 0, ["open"]);
 }
 
+function drySandBox(b: Board, r: Rect): boolean {
+  for (let y = r.y; y <= r.y + r.h; y++) for (let x = r.x; x <= r.x + r.w; x++) if (b.vget(x, y) !== "s") return false;
+  return true;
+}
+
+function noWaterBox(b: Board, r: Rect): boolean {
+  for (let y = r.y; y <= r.y + r.h; y++) for (let x = r.x; x <= r.x + r.w; x++) if (b.vget(x, y) === "w") return false;
+  return true;
+}
+
+function placeVariedPropIn(b: Board, id: string, areas: readonly Rect[], margin = 1): boolean {
+  if (!offers(b.pal, id)) return false;
+  const { w, h } = b.kitSize(id);
+  for (const area of areas) {
+    for (let y = area.y; y + h <= area.y + area.h; y++) {
+      for (let x = area.x; x + w <= area.x + area.w; x++) {
+        if (!drySandBox(b, { x, y, w, h })) continue;
+        if (b.prop(id, x, y, margin, ["open"])) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function placeLandmarkOnRoad(b: Board, id: string, x0: number, x1: number, roadY: number, fromRight: boolean): DesertBuilding | undefined {
+  if (!offers(b.pal, id)) return undefined;
+  const { w, h } = b.kitSize(id);
+  const y = roadY - h;
+  if (y < 1 || x1 - x0 < w) return undefined;
+  const start = fromRight ? x1 - w : x0;
+  const end = fromRight ? x0 : x1 - w;
+  const step = fromRight ? -1 : 1;
+  for (let x = start; fromRight ? x >= end : x <= end; x += step) {
+    const r = { x, y, w, h };
+    if (b.free(r, 0, ["open"]) && noWaterBox(b, r)) return b.building(id, x, y);
+  }
+  return undefined;
+}
+
 // ───────────────────────── 오아시스 마을 ─────────────────────────
 function composeOasis(b: Board, rng: () => number): DesertCell {
   const { W, H } = b;
@@ -703,12 +747,38 @@ function composeOasis(b: Board, rng: () => number): DesertCell {
     if (b.pal.varied) b.prop("de-notice-board", plaza.x, plaza.y, 0, ["plaza"]) || b.prop("de-notice-board", plaza.x + plaza.w - 2, plaza.y, 0, ["plaza"]);
   }
   // 큰길 북쪽 집 줄(광장·못 풀 띠를 피한다)
-  const north = [...houseRow(b, rng, 3, plaza.x - 1, mainY, [...HOUSES_4, ...HOUSES_3]), ...houseRow(b, rng, plaza.x + plaza.w + 1, W - 3, mainY, [...HOUSES_4, ...HOUSES_3])];
+  let domePlaced: DesertBuilding | undefined;
+  let spicePlaced: DesertBuilding | undefined;
+  const north: DesertBuilding[] = [];
+  if (b.pal.varied) {
+    domePlaced = placeLandmarkOnRoad(b, "de-f18-bld-astrologer-dome", 3, plaza.x - 1, mainY, false);
+    spicePlaced = placeLandmarkOnRoad(b, "de-f18-bld-spice-emporium", plaza.x + plaza.w + 1, W - 3, mainY, true);
+    if (domePlaced) {
+      north.push(domePlaced, ...houseRow(b, rng, 3, domePlaced.rect.x - 1, mainY, [...HOUSES_4, ...HOUSES_3]), ...houseRow(b, rng, domePlaced.rect.x + domePlaced.rect.w + 1, plaza.x - 1, mainY, [...HOUSES_4, ...HOUSES_3]));
+    } else north.push(...houseRow(b, rng, 3, plaza.x - 1, mainY, [...HOUSES_4, ...HOUSES_3]));
+    if (spicePlaced) {
+      north.push(spicePlaced, ...houseRow(b, rng, plaza.x + plaza.w + 1, spicePlaced.rect.x - 1, mainY, [...HOUSES_4, ...HOUSES_3]), ...houseRow(b, rng, spicePlaced.rect.x + spicePlaced.rect.w + 1, W - 3, mainY, [...HOUSES_4, ...HOUSES_3]));
+    } else north.push(...houseRow(b, rng, plaza.x + plaza.w + 1, W - 3, mainY, [...HOUSES_4, ...HOUSES_3]));
+  } else {
+    north.push(...houseRow(b, rng, 3, plaza.x - 1, mainY, [...HOUSES_4, ...HOUSES_3]), ...houseRow(b, rng, plaza.x + plaza.w + 1, W - 3, mainY, [...HOUSES_4, ...HOUSES_3]));
+  }
   doorDressing(b, rng, north, mainY);
   // 큰길 남쪽: 집 줄 하나 더(남쪽 골목에서 들어간다)
   const laneY = H - 3;
   b.ground({ x: 3, y: laneY, w: W - 6, h: 1 }, "r", "road");
-  const south = [...houseRow(b, rng, 3, entryX - 1, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]), ...houseRow(b, rng, entryX + 3, W - 3, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5])];
+  const south: DesertBuilding[] = [];
+  if (b.pal.varied && (!domePlaced || !spicePlaced) && laneY - 6 >= mainY + 2) {
+    if (!domePlaced) domePlaced = placeLandmarkOnRoad(b, "de-f18-bld-astrologer-dome", 3, entryX - 1, laneY, false);
+    if (!spicePlaced) spicePlaced = placeLandmarkOnRoad(b, "de-f18-bld-spice-emporium", entryX + 3, W - 3, laneY, true);
+    if (domePlaced && domePlaced.rect.y + domePlaced.rect.h === laneY) {
+      south.push(domePlaced, ...houseRow(b, rng, domePlaced.rect.x + domePlaced.rect.w + 1, entryX - 1, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]));
+    } else south.push(...houseRow(b, rng, 3, entryX - 1, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]));
+    if (spicePlaced && spicePlaced.rect.y + spicePlaced.rect.h === laneY) {
+      south.push(...houseRow(b, rng, entryX + 3, spicePlaced.rect.x - 1, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]), spicePlaced);
+    } else south.push(...houseRow(b, rng, entryX + 3, W - 3, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]));
+  } else {
+    south.push(...houseRow(b, rng, 3, entryX - 1, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]), ...houseRow(b, rng, entryX + 3, W - 3, laneY, [...HOUSES_4, ...HOUSES_3, ...HOUSES_5]));
+  }
   doorDressing(b, rng, south, laneY);
   // 못 북쪽 언덕: 집 몇 채 + 북쪽 오솔길(못가로 내려온다)
   const backY = Math.max(6, Math.round(cy - ry - 3));
@@ -732,6 +802,18 @@ function composeOasis(b: Board, rng: () => number): DesertCell {
   shaduf: for (let y = pool.grass.y; y < pool.grass.y + pool.grass.h; y++) for (let x = pool.grass.x; x < pool.grass.x + pool.grass.w; x++) {
     const wet = b.u(x - 1, y + 2) === "water" || b.u(x + 2, y + 2) === "water";
     if (wet && b.prop("de-shaduf", x, y, 0, ["grass"])) break shaduf;
+  }
+  if (b.pal.varied) {
+    placeVariedPropIn(b, "de-f18-str-aqueduct-arch-h", [
+      { x: Math.max(1, pool.grass.x + pool.grass.w), y: Math.max(2, pool.grass.y), w: Math.max(0, W - 1 - (pool.grass.x + pool.grass.w)), h: Math.max(0, mainY - 3 - Math.max(2, pool.grass.y)) },
+      { x: 1, y: Math.max(2, pool.grass.y), w: Math.max(0, pool.grass.x - 1), h: Math.max(0, mainY - 3 - Math.max(2, pool.grass.y)) },
+      { x: 1, y: 1, w: W - 2, h: mainY - 2 },
+    ]);
+    placeVariedPropIn(b, "de-f18-prop-camel-caravan-pack", [
+      { x: 1, y: mainY + 2, w: W - 2, h: H - mainY - 3 },
+      { x: 1, y: Math.max(2, mainY - 6), w: W - 2, h: 6 },
+      { x: 1, y: 1, w: W - 2, h: H - 2 },
+    ], 0);
   }
   // 마을 밖 야영지: 네 귀퉁이 중 빈 곳
   for (const area of [{ x: 1, y: 1, w: Math.round(W * 0.4), h: Math.round(H * 0.35) }, { x: W - Math.round(W * 0.4) - 1, y: 1, w: Math.round(W * 0.4), h: Math.round(H * 0.35) }]) if (camp(b, rng, area)) break;
@@ -776,12 +858,24 @@ function composeBazaar(b: Board, rng: () => number): DesertCell {
       } else x++;
     }
   };
-  rowN(1, px - 1); rowN(px + 12, W - 1);
+  const eastStop = b.pal.varied ? W - 5 : W - 1;
+  if (b.pal.varied) {
+    const spice = placeLandmarkOnRoad(b, "de-f18-bld-spice-emporium", 1, px - 1, sy, true);
+    rowN(1, spice ? spice.rect.x - 1 : px - 1);
+    rowN(px + 12, eastStop);
+  } else {
+    rowN(1, px - 1); rowN(px + 12, W - 1);
+  }
   // 노점 줄 뒤(북쪽): 집 줄 + 뒷골목
   const backY = sy - 6;
   if (backY > 6) {
-    b.ground({ x: 1, y: backY, w: px - 2, h: 1 }, "r", "road"); b.ground({ x: px + 12, y: backY, w: W - px - 13, h: 1 }, "r", "road");
-    const hs = [...houseRow(b, rng, 1, px - 1, backY, [...HOUSES_4, ...HOUSES_3]), ...houseRow(b, rng, px + 12, W - 1, backY, [...HOUSES_4, ...HOUSES_3])];
+    b.ground({ x: 1, y: backY, w: px - 2, h: 1 }, "r", "road"); b.ground({ x: px + 12, y: backY, w: (b.pal.varied ? eastStop : W - 1) - px - 12, h: 1 }, "r", "road");
+    const dome = b.pal.varied ? placeLandmarkOnRoad(b, "de-f18-bld-astrologer-dome", px + 12, eastStop, backY, false) : undefined;
+    const hs = [
+      ...houseRow(b, rng, 1, px - 1, backY, [...HOUSES_4, ...HOUSES_3]),
+      ...(dome ? [dome] : []),
+      ...houseRow(b, rng, dome ? dome.rect.x + dome.rect.w + 1 : px + 12, b.pal.varied ? eastStop : W - 1, backY, [...HOUSES_4, ...HOUSES_3]),
+    ];
     doorDressing(b, rng, hs, backY);
     // 뒷골목을 큰길과 잇는 샛길(광장 옆)
     b.ground({ x: px - 1, y: backY, w: 1, h: sy - backY }, "r", "road");
@@ -839,7 +933,12 @@ function composeBazaar(b: Board, rng: () => number): DesertCell {
   doorDressing(b, rng, hs2, laneY);
   // 동쪽 끝: 대상 도착(낙타·짐수레)
   b.prop("de-cart-camel", W - 6, sy + 4, 0) || b.prop("de-cart-camel", W - 7, my, 0);
-  b.prop("de-camel", W - 3, sy - 3, 0);
+  if (b.pal.varied) {
+    placeVariedPropIn(b, "de-f18-prop-camel-caravan-pack", [
+      { x: W - 5, y: Math.max(1, sy - 5), w: 4, h: 5 },
+      { x: 1, y: 1, w: W - 2, h: H - 2 },
+    ], 0);
+  } else b.prop("de-camel", W - 3, sy - 3, 0);
   lanternLine(b, 3, W - 4, sy, 7);
   wildDesert(b, rng, 0.3);
   return { x: entryX, y: H - 1 };
@@ -1086,9 +1185,12 @@ function composeCaravanserai(b: Board, rng: () => number): DesertCell {
   b.zone("숙소 마당", "가운데 우물 단·낙타 줄·짐 구석", inner);
   // 북쪽 벽 안쪽 방 줄(마당으로 문) + 방 앞 회랑 길
   const roomY = inner.y + 4;
-  b.ground({ x: inner.x, y: roomY, w: inner.w, h: 1 }, "r", "road");
+  const g0 = gate[0]!;
+  const cx = g0.x + Math.floor(gate.length / 2);
+  let axisTopY = roomY;
   // 방 줄은 같은 방을 틈 없이(대상 숙소 회랑은 한 건물이다 — 적대 검수: 집 모음처럼 보였다)
   if (b.budget) {
+    b.ground({ x: inner.x, y: roomY, w: inner.w, h: 1 }, "r", "road");
     // 목적표: 방 수 = 역할 + 채움. 방 줄 가운데에 모으고 역할 방이 한가운데에 선다.
     const needs: (RoleNeed | undefined)[] = [];
     for (let need = b.budget.claim(); need; need = b.budget.claim()) needs.push(need);
@@ -1096,11 +1198,23 @@ function composeCaravanserai(b: Board, rng: () => number): DesertCell {
     const rooms = needs.slice(0, Math.floor(inner.w / 3));
     const x0 = inner.x + Math.floor((inner.w - rooms.length * 3) / 2);
     rooms.forEach((need, i) => b.building("de-house-adobe-3", x0 + i * 3, roomY - 4, need));
-  } else houseRow(b, rng, inner.x, inner.x + inner.w, roomY, ["de-house-adobe-3"], 0, ["road", "open"], false);
-  const g0 = gate[0]!;
-  const cx = g0.x + Math.floor(gate.length / 2);
+  } else if (b.pal.varied && offers(b.pal, "de-f18-bld-caravanserai-gate") && inner.w >= 24 && inner.h >= 14) {
+    const gx = g0.x - 3;
+    b.building("de-f18-bld-caravanserai-gate", gx, inner.y);
+    b.ground({ x: inner.x, y: roomY, w: gx - inner.x, h: 1 }, "r", "road");
+    b.ground({ x: gx + 8, y: roomY, w: inner.x + inner.w - (gx + 8), h: 1 }, "r", "road");
+    b.ground({ x: gx - 1, y: roomY, w: 1, h: 3 }, "r", "road");
+    b.ground({ x: gx + 8, y: roomY, w: 1, h: 3 }, "r", "road");
+    b.ground({ x: gx - 1, y: inner.y + 6, w: 10, h: 1 }, "r", "road");
+    houseRow(b, rng, inner.x, gx - 1, roomY, ["de-house-adobe-3"], 0, ["road", "open"], false);
+    houseRow(b, rng, gx + 9, inner.x + inner.w, roomY, ["de-house-adobe-3"], 0, ["road", "open"], false);
+    axisTopY = inner.y + 6;
+  } else {
+    b.ground({ x: inner.x, y: roomY, w: inner.w, h: 1 }, "r", "road");
+    houseRow(b, rng, inner.x, inner.x + inner.w, roomY, ["de-house-adobe-3"], 0, ["road", "open"], false);
+  }
   // 성문 → 가운데 단 → 방 회랑 길(다진 흙)
-  b.ground({ x: g0.x, y: roomY, w: gate.length, h: inner.y + inner.h - roomY }, "r", "road");
+  b.ground({ x: g0.x, y: axisTopY, w: gate.length, h: inner.y + inner.h - axisTopY }, "r", "road");
   // 가운데 우물 단(포석 7×5) + 우물 단에서 성문까지 포석 길(적대 검수: 단이 마당 가운데 떠 있었다)
   const cy = roomY + 2 + Math.max(0, Math.floor((inner.y + inner.h - roomY - 2 - 5) / 2));
   b.ground({ x: cx - 3, y: cy, w: 7, h: 5 }, "f", "plaza");
@@ -1112,7 +1226,12 @@ function composeCaravanserai(b: Board, rng: () => number): DesertCell {
   const wx = inner.x + 1, wy = roomY + 2;
   b.zone("낙타 줄", "말뚝·물통·낙타", { x: wx, y: wy, w: 8, h: inner.y + inner.h - wy });
   for (let i = 0, y = wy; i < 3 && y + 2 < inner.y + inner.h; i++, y += 3) {
-    b.prop("de-hitch-post", wx, y + 1, 0); b.prop(i === 1 ? "de-camel-rest" : "de-camel", wx + 1, y, 0);
+    b.prop("de-hitch-post", wx, y + 1, 0);
+    if (b.pal.varied && i === 1 && offers(b.pal, "de-f18-prop-camel-caravan-pack") && b.prop("de-f18-prop-camel-caravan-pack", wx + 1, y, 0)) {
+      b.prop("de-sacks", wx + 5, y + 1, 0);
+      continue;
+    }
+    b.prop(i === 1 ? "de-camel-rest" : "de-camel", wx + 1, y, 0);
     if (i % 2 === 0) b.prop("de-trough", wx + 4, y + 1, 0); else b.prop("de-sacks", wx + 4, y + 1, 0);
   }
   // 동쪽: 짐 구석(수레·궤짝·자루·항아리) + 정자 천막
@@ -1128,9 +1247,23 @@ function composeCaravanserai(b: Board, rng: () => number): DesertCell {
   gardenBed(b, rng, { x: g0.x + gate.length + 2, y: inner.y + inner.h - 5, w: inner.x + inner.w - g0.x - gate.length - 2, h: 5 }, 6, 4, { x: inner.x + inner.w, y: inner.y + inner.h });
   b.scatter(inner, 5, ["de-tuft", "de-rock-small"], rng, 3);
   // 성 밖: 성문 → 남쪽 끝 길 + 대상 행렬 대기(낙타·수레)
-  b.ground({ x: g0.x, y: ring.y + ring.h, w: gate.length, h: H - ring.y - ring.h }, "r", "road");
+  const outY = ring.y + ring.h;
+  b.ground({ x: g0.x, y: outY, w: gate.length, h: H - outY }, "r", "road");
   // 목적표 판은 성 밖이 좁다 — 낙타·표지판을 세우면 동·서로 나가는 길이 맵 아래 가장자리에 붙어 간다.
-  if (!b.budget) { b.prop("de-camel", g0.x + gate.length + 2, ring.y + ring.h + 1, 0); b.prop("de-signpost", g0.x - 2, ring.y + ring.h + 1, 0); }
+  if (!b.budget) {
+    b.prop("de-camel", g0.x + gate.length + 2, outY + 1, 0);
+    b.prop("de-signpost", g0.x - 2, outY + 1, 0);
+    if (b.pal.varied) {
+      placeVariedPropIn(b, "de-f18-str-aqueduct-arch-h", [
+        { x: ring.x + 1, y: outY + 1, w: Math.max(0, g0.x - 3 - (ring.x + 1)), h: Math.max(0, H - 1 - (outY + 1)) },
+        { x: 1, y: outY, w: Math.max(0, g0.x - 3), h: H - outY },
+      ]);
+      placeVariedPropIn(b, "de-f18-prop-camel-caravan-pack", [
+        { x: g0.x + gate.length + 5, y: outY + 1, w: Math.max(0, W - 1 - (g0.x + gate.length + 5)), h: Math.max(0, H - 1 - (outY + 1)) },
+        { x: g0.x + gate.length + 4, y: outY, w: Math.max(0, W - 1 - (g0.x + gate.length + 4)), h: H - outY },
+      ], 0);
+    }
+  }
   wildDesert(b, rng, 0.4);
   return { x: g0.x, y: H - 1 };
 }
@@ -1270,7 +1403,9 @@ export function desertLookFor(pieces: DesertPieces, key: string | undefined): De
 export function desertPaletteFromTileset(def: {
   readonly passability: readonly { readonly up: boolean }[];
   readonly structureKits?: readonly unknown[];
-}, pieces: DesertPieces, key: string | undefined = activeKitLook()): DesertPalette {
+}, pieces: DesertPieces, keyOrVaried: string | boolean | undefined = activeKitLook()): DesertPalette {
+  const key = typeof keyOrVaried === "string" ? keyOrVaried : undefined;
+  const varied = typeof keyOrVaried === "boolean" ? keyOrVaried : !!key;
   const kits = new Map<string, DesertKit>();
   const toKit = (k: { id: string; width: number; height: number; rows: DesertKit["rows"]; parts?: { kind: string; dx: number; w: number }[] }): DesertKit => {
     const part = k.parts?.find((p) => p.kind === "entrance");
@@ -1293,7 +1428,7 @@ export function desertPaletteFromTileset(def: {
     },
     kit: (id) => kits.get(id),
     passable: (t) => !!def.passability[t]?.up,
-    varied: !!key,
+    varied,
   };
 }
 
@@ -1594,6 +1729,19 @@ function furnish(r: Room, kind: DesertRoomKind, room: Rect, rng: () => number, c
       break;
     }
   }
+  placeHookahLoungeIfSpace(r, kind, room);
+}
+
+function placeHookahLoungeIfSpace(r: Room, kind: DesertRoomKind, room: Rect): void {
+  if (!r.pal.varied || !offers(r.pal, "de-f18-in-hookah-divan-lounge")) return;
+  if (kind !== "teahouse" && kind !== "palace_hall" && kind !== "inn") return;
+  const door = { x: Math.floor(r.W / 2), y: r.H - 2 };
+  const x0 = room.x, x1 = room.x + room.w - 4, y0 = room.y, y1 = room.y + room.h - 3;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x1; x >= x0; x--) {
+      if (r.putSafe("de-f18-in-hookah-divan-lounge", x, y, door)) return;
+    }
+  }
 }
 
 /** 방의 둘째 배치. 그 방 종류에 둘째 배치가 없으면 false(첫 배치로 짠다). */
@@ -1610,7 +1758,9 @@ function furnishAlt(r: Room, kind: DesertRoomKind, room: Rect, rng: () => number
       r.put("de-tea-table", x1 - 2, y0 + 1); r.put("de-cushion", x1, y0 + 1);
       const rx = x0, ry = y1 - 2;
       if (r.put("de-rug-medallion", rx, ry, 0)) { overlay(r, "de-tea-table", rx, ry); overlay(r, "de-cushion", rx + 2, ry); overlay(r, "de-cushion", rx + 1, ry + 1); }
-      r.putSafe("de-tea-table", x1 - 3, y0 + 3, door) && (r.putSafe("de-cushion", x1 - 1, y0 + 3, door), r.putSafe("de-cushion", x1 - 3, y0 + 4, door));
+      if (!(offers(r.pal, "de-f18-in-hookah-divan-lounge") && r.putSafe("de-f18-in-hookah-divan-lounge", x1 - 3, y0 + 2, door))) {
+        r.putSafe("de-tea-table", x1 - 3, y0 + 3, door) && (r.putSafe("de-cushion", x1 - 1, y0 + 3, door), r.putSafe("de-cushion", x1 - 3, y0 + 4, door));
+      }
       r.putSafe("de-barrel", x1, y1, door) || r.putSafe("de-jar-tall", x1, y1, door);
       r.putSafe("de-jar-tall", x1 - 1, y1, door);
       lanterns(4);

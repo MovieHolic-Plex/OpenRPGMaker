@@ -1,0 +1,200 @@
+[
+  {
+    "id": "de-f18-ter-dune-sand",
+    "name": "사막 황금 모래언덕 바탕",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "desert-east",
+      "terrain",
+      "sand",
+      "dune",
+      "seamless"
+    ],
+    "description": "바람결 물결 무늬가 64x64 토로이달로 자연스럽게 이어지는 황금빛 사막 모래언덕 바닥."
+  },
+  {
+    "id": "de-f18-ter-oasis-water",
+    "name": "오아시스 에메랄드 수면",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "desert-east",
+      "terrain",
+      "oasis",
+      "water",
+      "seamless"
+    ],
+    "description": "잔잔한 청록빛 에메랄드 물결과 은은한 윤슬이 감도는 오아시스 수면 타일."
+  },
+  {
+    "id": "de-f18-ter-palm-turf",
+    "name": "오아시스 야자수 풀밭",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "desert-east",
+      "terrain",
+      "oasis",
+      "grass",
+      "turf",
+      "seamless"
+    ],
+    "description": "오아시스 수변을 따라 푸르게 자라난 부드러운 야자수 풀밭 바닥."
+  },
+  {
+    "id": "de-f18-ter-sandstone-road",
+    "name": "사암 대상로 포장길",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "desert-east",
+      "terrain",
+      "sandstone",
+      "road",
+      "paver",
+      "seamless"
+    ],
+    "description": "실크로드 대상들이 오가는 정교한 마름돌 사암 블록 포장 도로."
+  },
+  {
+    "id": "de-f18-ter-canyon-gravel",
+    "name": "붉은 협곡 자갈길",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "desert-east",
+      "terrain",
+      "canyon",
+      "gravel",
+      "earth",
+      "seamless"
+    ],
+    "description": "적황토 협곡 흙바닥 위에 자잘한 자갈 무리가 흩뿌려진 사막 협곡 길."
+  },
+  {
+    "id": "de-f18-ter-palace-mosaic",
+    "name": "술탄 궁전 청록 타일 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "desert-east",
+      "terrain",
+      "palace",
+      "mosaic",
+      "tile",
+      "indoor",
+      "seamless"
+    ],
+    "description": "8각 청록 별 문양과 청금석 십자 타일이 정교하게 맞물리는 술탄 궁전 실내 모자이크 바닥."
+  },
+  {
+    "id": "de-f18-bld-caravanserai-gate",
+    "name": "대상 숙소 카라반사라이 본관 회당",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "tags": [
+      "desert-east",
+      "building",
+      "caravanserai",
+      "hall",
+      "sandstone",
+      "dome"
+    ],
+    "description": "깊은 3/4 사암 평지붕 테라스와 그늘 융단, 중앙 청록·황금 돔, 닫힌 황동 징 장식 양개 목문을 갖춘 카라반사라이 본관 회당."
+  },
+  {
+    "id": "de-f18-bld-astrologer-dome",
+    "name": "사막 천문대 황금 돔 탑",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "desert-east",
+      "building",
+      "observatory",
+      "dome",
+      "brass",
+      "sandstone"
+    ],
+    "description": "넓은 3/4 사암 옥상 난간 테라스 중앙에 아스트롤라베 첨탑이 달린 황금 돔이 솟고 하단 양개 목문이 달린 사막 천문대."
+  },
+  {
+    "id": "de-f18-bld-spice-emporium",
+    "name": "실크로드 향신료 대상관",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "desert-east",
+      "building",
+      "shop",
+      "spice",
+      "bazaar",
+      "mashrabiya"
+    ],
+    "description": "깊은 3/4 평지붕 건조 매트, 조각 마슈라비야 목재 격자창, 줄무늬 천막과 오색 향신료 자루가 늘어선 실크로드 대상관."
+  },
+  {
+    "id": "de-f18-str-aqueduct-arch-h",
+    "name": "고대 사막 수로 아치교",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "desert-east",
+      "structure",
+      "aqueduct",
+      "arch",
+      "cistern",
+      "sandstone"
+    ],
+    "description": "양 끝이 사각 사암 저수조 기둥으로 마감되고 그 사이 3/4 상부 수로 홈에 청록 물줄기가 흐르는 고대 사막 쌍아치 수로교."
+  },
+  {
+    "id": "de-f18-prop-camel-caravan-pack",
+    "name": "짐 실은 쌍봉낙타와 융단 짐꾸러미",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "desert-east",
+      "prop",
+      "camel",
+      "caravan",
+      "carpet",
+      "pack"
+    ],
+    "description": "넓은 3/4 윗면으로 말린 페르시아 융단 세 필과 안장 자루, 황동 물병이 한눈에 보이는 휴식 중인 대상 낙타."
+  },
+  {
+    "id": "de-f18-in-hookah-divan-lounge",
+    "name": "술탄 비단 쿠션 디반과 물담배",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "desert-east",
+      "interior",
+      "divan",
+      "sofa",
+      "hookah",
+      "palace"
+    ],
+    "description": "따뜻한 암갈색 윤곽선으로 마감한 진홍·황금 비단 디반 소파와 낮은 황동 찻상, 청록 유리 물담배 라운지 세트."
+  }
+]

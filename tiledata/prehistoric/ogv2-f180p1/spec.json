@@ -1,0 +1,4525 @@
+{
+  "packId": "prehistoric-ogv2-f180p1",
+  "title": "선사 시대 거석·화산 부족 Floor-180 완결 스토어 팩",
+  "summary": "Carbon Medium 1-Pass 3/4 prehistoric Floor-180 Part 1 expansion (84 sprites)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "ph-f18-ter-savanna-earth",
+      "name": "원시 사바나 황토 대지",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "terrain",
+        "savanna",
+        "earth",
+        "ground"
+      ],
+      "words": [
+        "원시 사바나 황토 대지",
+        "ph-f18-ter-savanna-earth"
+      ],
+      "description": "원시 사바나 햇볕에 다져진 황토 대지 심리스 지형(4x4)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "ph-f18-ter-tar-swamp",
+      "name": "원시 늪지 검은 타르 수면",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "terrain",
+        "tar",
+        "swamp",
+        "water",
+        "blocked"
+      ],
+      "words": [
+        "원시 늪지 검은 타르 수면",
+        "ph-f18-ter-tar-swamp"
+      ],
+      "description": "가스 기포가 올라오는 원시 늪지 검은 타르 수면(통행 불가, 4x4)",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-ter-jungle-fern-turf",
+      "name": "원시 양치식물 정글 초지",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "terrain",
+        "jungle",
+        "fern",
+        "turf",
+        "grass"
+      ],
+      "words": [
+        "원시 양치식물 정글 초지",
+        "ph-f18-ter-jungle-fern-turf"
+      ],
+      "description": "양치식물 로제트가 우거진 원시 정글 초지 심리스 지형(4x4)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "ph-f18-ter-trampled-trail",
+      "name": "공룡 발자국 다진 흙길",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "terrain",
+        "trail",
+        "dinosaur",
+        "footprints",
+        "road"
+      ],
+      "words": [
+        "공룡 발자국 다진 흙길",
+        "ph-f18-ter-trampled-trail"
+      ],
+      "description": "수각류 공룡 발자국이 찍힌 다진 황토 모래 흙길 심리스 지형(4x4)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "ph-f18-ter-volcanic-basalt",
+      "name": "화산 지대 현무암 암반",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "terrain",
+        "volcanic",
+        "basalt",
+        "rock"
+      ],
+      "words": [
+        "화산 지대 현무암 암반",
+        "ph-f18-ter-volcanic-basalt"
+      ],
+      "description": "다각형 주상절리 균열이 난 화산 지대 현무암 암반 바닥(4x4)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "ph-f18-ter-cave-ochre-floor",
+      "name": "동굴 주거지 적토 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "terrain",
+        "cave",
+        "ochre",
+        "sandstone",
+        "floor"
+      ],
+      "words": [
+        "동굴 주거지 적토 바닥",
+        "ph-f18-ter-cave-ochre-floor"
+      ],
+      "description": "붉은 황토 안료가 스민 매끄러운 동굴 사암 적토 바닥(4x4)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "ph-f18-bld-mammoth-chieftain-lodge",
+      "name": "매머드 엄니 족장 대움집",
+      "type": "building",
+      "w": 8,
+      "h": 6,
+      "tags": [
+        "prehistoric",
+        "building",
+        "mammoth",
+        "chieftain",
+        "lodge",
+        "tribal"
+      ],
+      "words": [
+        "매머드 엄니 족장 대움집",
+        "ph-f18-bld-mammoth-chieftain-lodge"
+      ],
+      "description": "거대 매머드 상아 엄니 골조 위에 꿰맨 가죽과 붉은 나선 문양·두개골 장식을 올린 족장 대움집",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-cliff-cave-dwelling",
+      "name": "절벽 동굴 부족 거처",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "prehistoric",
+        "building",
+        "cliff",
+        "cave",
+        "dwelling",
+        "ochre"
+      ],
+      "words": [
+        "절벽 동굴 부족 거처",
+        "ph-f18-bld-cliff-cave-dwelling"
+      ],
+      "description": "이끼 낀 사암 단층 절벽과 붉은 손바닥 암각화·공룡뼈 가죽 차양이 달린 동굴 부족 거처",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-swamp-stilt-hut",
+      "name": "원시 습지 수상 고상가옥",
+      "type": "building",
+      "w": 6,
+      "h": 6,
+      "tags": [
+        "prehistoric",
+        "building",
+        "swamp",
+        "stilt-hut",
+        "thatch"
+      ],
+      "words": [
+        "원시 습지 수상 고상가옥",
+        "ph-f18-bld-swamp-stilt-hut"
+      ],
+      "description": "야자 초가지붕과 엮은 대나무 벽·덩굴 결속 통나무 기둥 및 전면 경사로가 있는 원시 습지 고상가옥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-flint-knapper-hut",
+      "name": "부싯돌·흑요석 석기 공방",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "prehistoric",
+        "building",
+        "flint",
+        "obsidian",
+        "workshop",
+        "craft"
+      ],
+      "words": [
+        "부싯돌·흑요석 석기 공방",
+        "ph-f18-bld-flint-knapper-hut"
+      ],
+      "description": "거친 돌담 초가 움집과 흑요석 원석·사슴뿔 망치가 놓인 야외 타제석기 작업 포치 공방",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-shaman-totem-sanctum",
+      "name": "대주술사 뼈토템 성소",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "prehistoric",
+        "building",
+        "shaman",
+        "totem",
+        "sanctum",
+        "skull"
+      ],
+      "words": [
+        "대주술사 뼈토템 성소",
+        "ph-f18-bld-shaman-totem-sanctum"
+      ],
+      "description": "뿔 달린 공룡 두개골과 청록 영혼 깃털 토템·연기 피어오르는 제단 화로가 있는 대주술사 성소",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-dino-hatchery-hut",
+      "name": "공룡알 부화 사육 움집",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "prehistoric",
+        "building",
+        "dinosaur",
+        "hatchery",
+        "eggs",
+        "nest"
+      ],
+      "words": [
+        "공룡알 부화 사육 움집",
+        "ph-f18-bld-dino-hatchery-hut"
+      ],
+      "description": "따뜻한 황토 흙벽·양치식물 지붕 움집과 점박이 공룡알 3개가 담긴 울타리 부화 둥지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-mud-thatch-granary",
+      "name": "원시 토담 곡물·건육 창고",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "tags": [
+        "prehistoric",
+        "building",
+        "granary",
+        "storage",
+        "thatch",
+        "mud"
+      ],
+      "words": [
+        "원시 토담 곡물·건육 창고",
+        "ph-f18-bld-mud-thatch-granary"
+      ],
+      "description": "쥐막이 돌판 통나무 다리 위에 세운 원통형 토담·건육 건조대·두꺼운 원추 초가지붕 창고",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-obsidian-fire-pit-shed",
+      "name": "화산석 불씨 보존 화덕막",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "prehistoric",
+        "building",
+        "obsidian",
+        "fire-pit",
+        "hearth",
+        "basalt"
+      ],
+      "words": [
+        "화산석 불씨 보존 화덕막",
+        "ph-f18-bld-obsidian-fire-pit-shed"
+      ],
+      "description": "현무암·흑요석 돌담과 가죽 지붕 아래 붉은 용암 불씨 화덕이 타오르는 불씨 보존 막사",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-bld-canopy-watch-hut",
+      "name": "거목 위 망루 초소 움집",
+      "type": "building",
+      "w": 6,
+      "h": 6,
+      "tags": [
+        "prehistoric",
+        "building",
+        "canopy",
+        "watchtower",
+        "treehouse",
+        "tribal"
+      ],
+      "words": [
+        "거목 위 망루 초소 움집",
+        "ph-f18-bld-canopy-watch-hut"
+      ],
+      "description": "판근 거목 줄기 위 통나무 전망대·초가 초소와 덩굴 밧줄 사다리가 늘어진 정글 망루 움집",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-str-log-palisade-h",
+      "name": "뾰족 통나무 부족 방책 가로",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "structure",
+        "palisade",
+        "wall",
+        "horizontal",
+        "tribal"
+      ],
+      "words": [
+        "뾰족 통나무 부족 방책 가로",
+        "ph-f18-str-log-palisade-h"
+      ],
+      "description": "덩굴로 결속한 뾰족 통나무 말뚝과 짐승 두개골 창끝이 꽂힌 부족 가로 방책",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-str-log-palisade-v",
+      "name": "뾰족 통나무 부족 방책 세로",
+      "type": "structure",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "structure",
+        "palisade",
+        "wall",
+        "vertical",
+        "tribal"
+      ],
+      "words": [
+        "뾰족 통나무 부족 방책 세로",
+        "ph-f18-str-log-palisade-v"
+      ],
+      "description": "덩굴 결속 뾰족 통나무 말뚝이 남북으로 이어지는 부족 세로 방책",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-str-mammoth-rib-gate",
+      "name": "매머드 갈비뼈 부족 대문",
+      "type": "structure",
+      "w": 6,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "structure",
+        "gate",
+        "mammoth",
+        "skull",
+        "tribal"
+      ],
+      "words": [
+        "매머드 갈비뼈 부족 대문",
+        "ph-f18-str-mammoth-rib-gate"
+      ],
+      "description": "쌍둥이 통나무 망루 사이를 거대 매머드 상아와 뿔 두개골 아치로 이은 부족 대문(중앙 2칸 통행 가능)",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-str-megalith-wall-h",
+      "name": "거석 고인돌 석벽 가로",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "structure",
+        "megalith",
+        "dolmen",
+        "stone-wall"
+      ],
+      "words": [
+        "거석 고인돌 석벽 가로",
+        "ph-f18-str-megalith-wall-h"
+      ],
+      "description": "이끼 덮인 선돌과 고인돌 덮개돌·나선 암각화가 새겨진 거석 석벽 가로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-str-vine-log-bridge-h",
+      "name": "통나무 덩굴 다리 가로",
+      "type": "structure",
+      "w": 6,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "structure",
+        "bridge",
+        "log",
+        "vine",
+        "horizontal"
+      ],
+      "words": [
+        "통나무 덩굴 다리 가로",
+        "ph-f18-str-vine-log-bridge-h"
+      ],
+      "description": "거대 통나무 두 그루와 정글 덩굴 난간을 엮어 만든 원시 통나무 덩굴 다리 가로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-str-bone-thorn-barricade",
+      "name": "공룡뼈 가시 바리케이드",
+      "type": "structure",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "structure",
+        "barricade",
+        "bone",
+        "thorns",
+        "tribal"
+      ],
+      "words": [
+        "공룡뼈 가시 바리케이드",
+        "ph-f18-str-bone-thorn-barricade"
+      ],
+      "description": "거대 공룡 갈비뼈 창끝과 가시 덤불 가지를 X자로 결속한 원시 방어 바리케이드",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-giant-tree-fern",
+      "name": "원시 거대 고사리 나무",
+      "type": "organic",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "flora",
+        "tree-fern",
+        "jungle",
+        "organic"
+      ],
+      "words": [
+        "원시 거대 고사리 나무",
+        "ph-f18-nat-giant-tree-fern"
+      ],
+      "description": "비늘 섬유질 줄기 위로 나선형 태엽 새순과 거대 양치류 잎이 방사형으로 뻗은 원시 고사리 거목",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-nat-cycad-palm-clump",
+      "name": "소철 원시 야자 군락",
+      "type": "organic",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "flora",
+        "cycad",
+        "palm",
+        "cone"
+      ],
+      "words": [
+        "소철 원시 야자 군락",
+        "ph-f18-nat-cycad-palm-clump"
+      ],
+      "description": "파인애플 비늘 구경 줄기와 뻣뻣한 로제트 잎 한가운데 주황색 구과가 맺힌 원시 소철 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-nat-araucaria-tall",
+      "name": "원시 아라우카리아 침엽 거목",
+      "type": "organic",
+      "w": 4,
+      "h": 5,
+      "tags": [
+        "prehistoric",
+        "flora",
+        "araucaria",
+        "conifer",
+        "tree"
+      ],
+      "words": [
+        "원시 아라우카리아 침엽 거목",
+        "ph-f18-nat-araucaria-tall"
+      ],
+      "description": "고리 무늬 기둥 줄기와 우산처럼 층진 가시 비늘 가지 수관을 지닌 원시 아라우카리아 침엽 거목",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-nat-glowing-cave-shroom",
+      "name": "발광 거대 동굴 버섯 군락",
+      "type": "organic",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "cave",
+        "mushroom",
+        "bioluminescent",
+        "organic"
+      ],
+      "words": [
+        "발광 거대 동굴 버섯 군락",
+        "ph-f18-nat-glowing-cave-shroom"
+      ],
+      "description": "청록빛과 보라·분홍 생물발광 갓과 크림색 대가 어둠을 밝히는 원시 동굴 거대 버섯 3송이 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-nat-lava-fumarole-vent",
+      "name": "분출 화산 용암 분기공",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "volcanic",
+        "lava",
+        "fumarole",
+        "vent"
+      ],
+      "words": [
+        "분출 화산 용암 분기공",
+        "ph-f18-nat-lava-fumarole-vent"
+      ],
+      "description": "검은 현무암 화산구 꼭대기에서 시뻘건 마그마가 끓어오르고 용암 줄기가 흘러내리는 분기공",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-bubbling-tar-pit",
+      "name": "보글거리는 역청 타르 웅덩이",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "tar-pit",
+        "bitumen",
+        "bone",
+        "hazard"
+      ],
+      "words": [
+        "보글거리는 역청 타르 웅덩이",
+        "ph-f18-nat-bubbling-tar-pit"
+      ],
+      "description": "바위 테두리 안 칠흑 같은 역청 거품이 보글거리며 거대 짐승의 흰 뼈가 가라앉는 타르 웅덩이",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-trex-skull-shrine",
+      "name": "티라노 두개골 화석 제단",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "fossil",
+        "trex",
+        "skull",
+        "shrine"
+      ],
+      "words": [
+        "티라노 두개골 화석 제단",
+        "ph-f18-prop-trex-skull-shrine"
+      ],
+      "description": "이끼 낀 돌무더기 제단 위에 안치된 날카로운 이빨의 거대 티라노 두개골과 한 쌍의 뼈 횃불",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-mammoth-ribcage-arch",
+      "name": "거대 매머드 골격 잔해",
+      "type": "prop",
+      "w": 5,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "fossil",
+        "mammoth",
+        "ribcage",
+        "skeleton"
+      ],
+      "words": [
+        "거대 매머드 골격 잔해",
+        "ph-f18-prop-mammoth-ribcage-arch"
+      ],
+      "description": "사바나 흙과 원시 양치류 사이에 반쯤 파묻힌 채 거대한 아치를 이루는 매머드 척추와 갈비뼈 잔해",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-triceratops-crest",
+      "name": "트리케라톱스 삼각뿔 화석",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "fossil",
+        "triceratops",
+        "skull",
+        "horns"
+      ],
+      "words": [
+        "트리케라톱스 삼각뿔 화석",
+        "ph-f18-prop-triceratops-crest"
+      ],
+      "description": "덩굴 화환과 붉은 원시 꽃이 걸린 부채꼴 프릴과 세 뿔의 트리케라톱스 두개골 화석",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-dino-egg-clutch",
+      "name": "거대 공룡 둥지와 알 무더기",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "dino",
+        "egg",
+        "nest",
+        "clutch"
+      ],
+      "words": [
+        "거대 공룡 둥지와 알 무더기",
+        "ph-f18-prop-dino-egg-clutch"
+      ],
+      "description": "나뭇가지와 진흙으로 엮은 분화구 둥지 안에 청록·크림 반점 거대 공룡 알 4개가 담긴 둥지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-obsidian-glass-spire",
+      "name": "흑요석 칼날 바위 기둥",
+      "type": "prop",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "volcanic",
+        "obsidian",
+        "spire",
+        "mineral"
+      ],
+      "words": [
+        "흑요석 칼날 바위 기둥",
+        "ph-f18-nat-obsidian-glass-spire"
+      ],
+      "description": "면도날처럼 예리한 파단면과 차가운 유리 반사광이 번뜩이는 화산 흑요석 바위 기둥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-amber-resin-boulder",
+      "name": "고대 호박 보석 바위",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "amber",
+        "resin",
+        "boulder",
+        "gem"
+      ],
+      "words": [
+        "고대 호박 보석 바위",
+        "ph-f18-nat-amber-resin-boulder"
+      ],
+      "description": "갈라진 이끼 바위 틈으로 고대 곤충이 갇힌 황금빛 반투명 호박 수지 맥이 빛나는 바위",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-petrified-hollow-log",
+      "name": "이끼 낀 거대 규화목 통나무",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "petrified-wood",
+        "log",
+        "moss",
+        "flora"
+      ],
+      "words": [
+        "이끼 낀 거대 규화목 통나무",
+        "ph-f18-nat-petrified-hollow-log"
+      ],
+      "description": "돌처럼 광물화된 단면 고리와 푸른 이끼·버섯이 덮인 쓰러진 원시 거대 규화목 통나무",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-steam-geyser-pool",
+      "name": "간헐천 에메랄드 열수 웅덩이",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "geyser",
+        "hot-spring",
+        "steam",
+        "volcanic"
+      ],
+      "words": [
+        "간헐천 에메랄드 열수 웅덩이",
+        "ph-f18-nat-steam-geyser-pool"
+      ],
+      "description": "주황빛 광물 침전 테두리 안 에메랄드 열수가 끓어오르며 하얀 수증기 기둥이 피어오르는 간헐천",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-nat-carnivore-pitcher-plant",
+      "name": "식충 거대 벌레잡이통풀",
+      "type": "organic",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "flora",
+        "carnivorous",
+        "pitcher-plant",
+        "jungle"
+      ],
+      "words": [
+        "식충 거대 벌레잡이통풀",
+        "ph-f18-nat-carnivore-pitcher-plant"
+      ],
+      "description": "감긴 덩굴손 끝에 붉은 반점 포충낭과 줄무늬 입술·덮개가 매달린 원시 식충 벌레잡이통풀",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-str-megalith-trilithon",
+      "name": "고대 거석 삼석탑 환상열석",
+      "type": "structure",
+      "w": 5,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "megalith",
+        "trilithon",
+        "stonehenge",
+        "structure"
+      ],
+      "words": [
+        "고대 거석 삼석탑 환상열석",
+        "ph-f18-str-megalith-trilithon"
+      ],
+      "description": "두 거석 기둥 위에 태양 나선 암각화가 새겨진 수평 덮개돌을 얹은 고대 삼석탑 유적",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-prop-sundial-menhir",
+      "name": "태양력 선돌 멘히르",
+      "type": "prop",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "menhir",
+        "sundial",
+        "monolith",
+        "ochre"
+      ],
+      "words": [
+        "태양력 선돌 멘히르",
+        "ph-f18-prop-sundial-menhir"
+      ],
+      "description": "황토·적토 안료로 태양 광선 문양을 그리고 눈금을 새긴 고대 태양력 선돌 멘히르",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-str-cliff-vine-ladder",
+      "name": "절벽 등반 덩굴 사다리",
+      "type": "structure",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "cliff",
+        "vine",
+        "ladder",
+        "structure"
+      ],
+      "words": [
+        "절벽 등반 덩굴 사다리",
+        "ph-f18-str-cliff-vine-ladder"
+      ],
+      "description": "가파른 암벽을 따라 굵은 푸른 덩굴 줄기에 통나무 가로대를 동여맨 절벽 등반 사다리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-prop-boulder-deadfall-trap",
+      "name": "사냥용 통나무·바위 함정",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "hunting",
+        "trap",
+        "deadfall",
+        "boulder"
+      ],
+      "words": [
+        "사냥용 통나무·바위 함정",
+        "ph-f18-prop-boulder-deadfall-trap"
+      ],
+      "description": "4자형 방아쇠 막대와 덩굴 올가미·고기 미끼 위에 무거운 바위 통나무 틀을 괴어 놓은 사냥 함정",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-veh-dugout-log-canoe",
+      "name": "통나무 속파기 카누와 노",
+      "type": "vehicle",
+      "w": 5,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "vehicle",
+        "canoe",
+        "boat",
+        "dugout"
+      ],
+      "words": [
+        "통나무 속파기 카누와 노",
+        "ph-f18-veh-dugout-log-canoe"
+      ],
+      "description": "거목을 불로 태우고 깎아 속을 파낸 뒤 뱃머리에 부족 문양을 칠한 통나무 카누와 나무 노",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-veh-lashed-bamboo-raft",
+      "name": "원시 뗏목과 가죽 돛",
+      "type": "vehicle",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "vehicle",
+        "raft",
+        "sail",
+        "watercraft"
+      ],
+      "words": [
+        "원시 뗏목과 가죽 돛",
+        "ph-f18-veh-lashed-bamboo-raft"
+      ],
+      "description": "섬유 밧줄로 엮은 통나무·대나무 뗏목 위에 기운 짐승 가죽 돛과 방향타 노를 단 원시 수상 탈것",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-prop-boar-spit-bonfire",
+      "name": "부족 모닥불 통구이 화덕",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "camp",
+        "bonfire",
+        "roast",
+        "cooking",
+        "prop"
+      ],
+      "words": [
+        "부족 모닥불 통구이 화덕",
+        "ph-f18-prop-boar-spit-bonfire"
+      ],
+      "description": "강돌 화덕 둘레 위 타오르는 모닥불과 Y자 나무 거치대에 꿰어 굽는 멧돼지 통구이",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-flint-knapping-anvil",
+      "name": "석기 타제 모루돌과 흑요석",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "crafting",
+        "flint",
+        "obsidian",
+        "anvil",
+        "prop"
+      ],
+      "words": [
+        "석기 타제 모루돌과 흑요석",
+        "ph-f18-prop-flint-knapping-anvil"
+      ],
+      "description": "평평한 모루 바위 작업대와 흑요석 몸돌, 사슴뿔 망치 및 타제 돌화살촉",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-hide-stretching-frame",
+      "name": "맹수 가죽 무두질 건조 틀",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "crafting",
+        "hide",
+        "tanning",
+        "pelt",
+        "prop"
+      ],
+      "words": [
+        "맹수 가죽 무두질 건조 틀",
+        "ph-f18-prop-hide-stretching-frame"
+      ],
+      "description": "끈으로 결속한 나무 A자 건조 틀에 팽팽히 펼쳐 말리는 점박이 검치호 가죽",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-meat-smoking-tipi",
+      "name": "건육 훈제 삼각 건조대",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "camp",
+        "meat",
+        "smoking",
+        "drying",
+        "prop"
+      ],
+      "words": [
+        "건육 훈제 삼각 건조대",
+        "ph-f18-prop-meat-smoking-tipi"
+      ],
+      "description": "연기 피어오르는 숯불 구덩이 위 삼각 나무 장대에 매단 붉은 육포 훈제 건조대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-earthen-pottery-kiln",
+      "name": "원시 빗살무늬토기 가마",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "crafting",
+        "kiln",
+        "pottery",
+        "clay",
+        "prop"
+      ],
+      "words": [
+        "원시 빗살무늬토기 가마",
+        "ph-f18-prop-earthen-pottery-kiln"
+      ],
+      "description": "불길이 일렁이는 벌집 모양 적토 가마와 갓 구워낸 빗살무늬토기들",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-stone-saddle-quern",
+      "name": "돌확·갈돌 곡물 절구대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "camp",
+        "quern",
+        "grain",
+        "grinding",
+        "prop"
+      ],
+      "words": [
+        "돌확·갈돌 곡물 절구대",
+        "ph-f18-prop-stone-saddle-quern"
+      ],
+      "description": "오목한 화강암 돌확과 원통 갈돌, 황금빛 야생 곡물 씨앗이 담긴 풀바구니",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-mammoth-war-drum",
+      "name": "매머드 가죽 부족 대북",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "tribal",
+        "drum",
+        "ritual",
+        "mammoth",
+        "prop"
+      ],
+      "words": [
+        "매머드 가죽 부족 대북",
+        "ph-f18-prop-mammoth-war-drum"
+      ],
+      "description": "속을 파낸 거목 밑동에 붉은 태양 문양 매머드 가죽을 씌운 부족 대북과 뼈 북채",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-painted-totem-tall",
+      "name": "삼단 정령 조각 토템폴",
+      "type": "prop",
+      "w": 2,
+      "h": 5,
+      "tags": [
+        "prehistoric",
+        "tribal",
+        "totem",
+        "spirit",
+        "shaman",
+        "prop"
+      ],
+      "words": [
+        "삼단 정령 조각 토템폴",
+        "ph-f18-prop-painted-totem-tall"
+      ],
+      "description": "날개 펼친 수리·동굴곰·뿔공룡 수호령을 삼단으로 조각하고 채색한 대형 토템 기둥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-bone-chime-arch",
+      "name": "뼈풍경 주술 걸이대",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "tribal",
+        "shaman",
+        "bone",
+        "chime",
+        "prop"
+      ],
+      "words": [
+        "뼈풍경 주술 걸이대",
+        "ph-f18-prop-bone-chime-arch"
+      ],
+      "description": "구부린 나뭇가지와 뿔 아치에 표백된 뼈·고둥 조개·청록 깃털을 매단 주술 풍경 걸이대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-spear-atlatl-rack",
+      "name": "석창·투창기 무기 거치대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "hunting",
+        "spear",
+        "atlatl",
+        "weapons",
+        "prop"
+      ],
+      "words": [
+        "석창·투창기 무기 거치대",
+        "ph-f18-prop-spear-atlatl-rack"
+      ],
+      "description": "흑요석·부싯돌 창끝 사냥창과 뼈 갈고리 투창기(아틀라틀)를 걸어둔 나무 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-wicker-fish-weir",
+      "name": "버들가지 통발 어망 바구니",
+      "type": "container",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "fishing",
+        "weir",
+        "basket",
+        "net",
+        "container"
+      ],
+      "words": [
+        "버들가지 통발 어망 바구니",
+        "ph-f18-prop-wicker-fish-weir"
+      ],
+      "description": "원뿔형 버들가지 엮음 통발 바구니 쌍과 돌추·나무찌가 달린 건조 어망",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-berry-dye-vats",
+      "name": "열매 염색 통나무 수조",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "crafting",
+        "dye",
+        "vat",
+        "trough",
+        "prop"
+      ],
+      "words": [
+        "열매 염색 통나무 수조",
+        "ph-f18-prop-berry-dye-vats"
+      ],
+      "description": "붉은 산열매 염액과 푸른 대청 염액이 가득 담긴 쌍둥이 통나무 수조",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-gourd-water-cluster",
+      "name": "조롱박·토기 물항아리 묶음",
+      "type": "container",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "camp",
+        "gourd",
+        "water",
+        "jar",
+        "container"
+      ],
+      "words": [
+        "조롱박·토기 물항아리 묶음",
+        "ph-f18-prop-gourd-water-cluster"
+      ],
+      "description": "새끼줄 그물로 감싼 대형 조롱박 물통들과 새끼줄무늬 적토 물항아리 묶음",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-travois-drag-sled",
+      "name": "사냥감 운반 통나무 끌개",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "hunting",
+        "travois",
+        "sled",
+        "pelts",
+        "prop"
+      ],
+      "words": [
+        "사냥감 운반 통나무 끌개",
+        "ph-f18-prop-travois-drag-sled"
+      ],
+      "description": "V자로 결속한 통나무 장대와 생가죽 그물 위에 모피 묶음과 엄니를 실은 운반 끌개",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-raptor-wood-cage",
+      "name": "새끼 공룡 포획 나무우리",
+      "type": "structure",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "hunting",
+        "raptor",
+        "cage",
+        "log",
+        "structure"
+      ],
+      "words": [
+        "새끼 공룡 포획 나무우리",
+        "ph-f18-prop-raptor-wood-cage"
+      ],
+      "description": "굵은 통나무를 엮어 만들고 뼈 빗장과 짚단 깔개를 갖춘 포획용 나무우리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-skull-torch-post",
+      "name": "뿔해골 횃불 말뚝",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "tribal",
+        "skull",
+        "torch",
+        "post",
+        "prop"
+      ],
+      "words": [
+        "뿔해골 횃불 말뚝",
+        "ph-f18-prop-skull-torch-post"
+      ],
+      "description": "뿔 달린 짐승 해골 장식과 타오르는 송진 횃불을 얹은 경계 나무 말뚝",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-tribal-pelt-banner",
+      "name": "부족 손바닥 문양 가죽 깃발",
+      "type": "prop",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "prehistoric",
+        "tribal",
+        "banner",
+        "pelt",
+        "handprint",
+        "prop"
+      ],
+      "words": [
+        "부족 손바닥 문양 가죽 깃발",
+        "ph-f18-prop-tribal-pelt-banner"
+      ],
+      "description": "뼈 가로대에 매단 무두질 가죽 위에 붉은 황토 손바닥 문양을 찍은 부족 깃발",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-ochre-pigment-stones",
+      "name": "벽화 안료 돌절구 세트",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "crafting",
+        "ochre",
+        "pigment",
+        "mortar",
+        "prop"
+      ],
+      "words": [
+        "벽화 안료 돌절구 세트",
+        "ph-f18-prop-ochre-pigment-stones"
+      ],
+      "description": "붉은 황토·노란 진흙·하얀 백악 가루가 담긴 돌절구 3종과 동굴벽화 붓 세트",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-shell-barter-mat",
+      "name": "조개·호박 물물교환 자리",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "tribal",
+        "barter",
+        "shells",
+        "amber",
+        "prop"
+      ],
+      "words": [
+        "조개·호박 물물교환 자리",
+        "ph-f18-prop-shell-barter-mat"
+      ],
+      "description": "엮은 풀자리 위에 나선 고둥 조개·멧돼지 엄니·호박 구슬 목걸이를 진열한 물물교환 매트",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-stone-axe-stump",
+      "name": "돌도끼 박힌 통나무 모루",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "crafting",
+        "axe",
+        "stump",
+        "woodworking",
+        "prop"
+      ],
+      "words": [
+        "돌도끼 박힌 통나무 모루",
+        "ph-f18-prop-stone-axe-stump"
+      ],
+      "description": "나이테가 선명한 넓은 통나무 모루 윗면에 생가죽으로 묶은 돌도끼가 깊게 박힌 작업대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-prop-wild-beehive-log",
+      "name": "야생 꿀벌 통나무 벌통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "camp",
+        "beehive",
+        "honey",
+        "log",
+        "prop"
+      ],
+      "words": [
+        "야생 꿀벌 통나무 벌통",
+        "ph-f18-prop-wild-beehive-log"
+      ],
+      "description": "넓적한 돌판 지붕을 얹고 황금빛 벌집 꿀이 흘러내리는 속 빈 통나무 벌통",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "ph-f18-in-cave-mural-wall",
+      "name": "라스코 동굴벽화 암벽 내벽",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "wall",
+        "cave",
+        "mural"
+      ],
+      "words": [
+        "라스코 동굴벽화 암벽 내벽",
+        "ph-f18-in-cave-mural-wall"
+      ],
+      "description": "황토빛 사암 암벽 위에 붉은 황토와 숯으로 들소·매머드 사냥 벽화를 그린 4x3 동굴 내벽.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-hide-lashed-wall",
+      "name": "움집 가죽·통나무 엮음 내벽",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "wall",
+        "lodge",
+        "hide"
+      ],
+      "words": [
+        "움집 가죽·통나무 엮음 내벽",
+        "ph-f18-in-hide-lashed-wall"
+      ],
+      "description": "통나무 기둥과 가로보를 생가죽 끈으로 결속하고 뼈바늘로 기운 짐승 가죽을 팽팽히 친 4x3 움집 내벽.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-sabertooth-fur-bed",
+      "name": "검치호 모피 침상",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "bed",
+        "fur",
+        "sabertooth"
+      ],
+      "words": [
+        "검치호 모피 침상",
+        "ph-f18-in-sabertooth-fur-bed"
+      ],
+      "description": "통나무 틀 안에 양치식물 잎을 깔고 줄무늬 검치호 통가죽을 덮은 3x3 원시 침상.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-chieftain-bone-throne",
+      "name": "족장 매머드뼈 고좌",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "throne",
+        "bone",
+        "chieftain"
+      ],
+      "words": [
+        "족장 매머드뼈 고좌",
+        "ph-f18-in-chieftain-bone-throne"
+      ],
+      "description": "거대한 매머드 척추뼈와 치켜올린 상아 엄니로 등받이를 세우고 붉게 물들인 모피를 깐 3x3 족장 고좌.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-cave-hearth-ring",
+      "name": "실내 돌담 화덕과 돌냄비",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "hearth",
+        "fire",
+        "pot"
+      ],
+      "words": [
+        "실내 돌담 화덕과 돌냄비",
+        "ph-f18-in-cave-hearth-ring"
+      ],
+      "description": "둥글게 두른 강돌 화덕 위 세 발 받침돌에 토기 냄비를 얹어 고깃국을 끓이는 3x3 실내 화덕.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-shaman-vision-altar",
+      "name": "주술사 정령 교감 제단",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "altar",
+        "shaman",
+        "crystal"
+      ],
+      "words": [
+        "주술사 정령 교감 제단",
+        "ph-f18-in-shaman-vision-altar"
+      ],
+      "description": "넓은 거석 상판 위에 발광 청록 수정 군집, 뿔 달린 두개골과 깃털, 향로를 올린 4x3 주술 제단.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-amber-idol-pedestal",
+      "name": "태양 여신 석상 좌대",
+      "type": "tall_furniture",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "idol",
+        "pedestal",
+        "amber"
+      ],
+      "words": [
+        "태양 여신 석상 좌대",
+        "ph-f18-in-amber-idol-pedestal"
+      ],
+      "description": "문양을 새긴 돌기둥 위에 호박 보석을 품은 풍요·태양 여신 황토 석상을 모신 2x3 좌대.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-bone-sewing-mat",
+      "name": "뼈바늘 가죽 재봉 작업석",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "craft",
+        "sewing",
+        "hide"
+      ],
+      "words": [
+        "뼈바늘 가죽 재봉 작업석",
+        "ph-f18-in-bone-sewing-mat"
+      ],
+      "description": "왕골 돗자리 위에 접은 무두질 가죽, 뼈바늘과 송곳, 힘줄 실타래, 돌긁개를 갖춘 3x2 재봉 작업석.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-herb-mortar-slab",
+      "name": "약초 돌절구 조제석",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "herb",
+        "mortar",
+        "craft"
+      ],
+      "words": [
+        "약초 돌절구 조제석",
+        "ph-f18-in-herb-mortar-slab"
+      ],
+      "description": "넓적한 바위 조제대 위에 돌절구와 약초 묶음, 붉은 약뿌리, 조개껍질 그릇을 늘어놓은 3x2 조제석.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-root-drying-rack",
+      "name": "실내 약초·버섯 걸이 선반",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "rack",
+        "herb",
+        "mushroom"
+      ],
+      "words": [
+        "실내 약초·버섯 걸이 선반",
+        "ph-f18-in-root-drying-rack"
+      ],
+      "description": "엮은 나뭇가지 선반에 말린 약뿌리와 조롱박, 청록빛 발광 동굴버섯을 매단 3x3 건조 선반.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-woven-reed-mat",
+      "name": "왕골 엮음 바닥 돗자리",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "mat",
+        "reed",
+        "rug"
+      ],
+      "words": [
+        "왕골 엮음 바닥 돗자리",
+        "ph-f18-in-woven-reed-mat"
+      ],
+      "description": "삼나무 껍질 테두리와 양끝 술 장식을 두르고 빗살 헤링본 무늬로 촘촘히 엮은 3x2 왕골 바닥 돗자리.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-mammoth-pelt-rug",
+      "name": "통가죽 곰·매머드 러그",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "rug",
+        "pelt",
+        "mammoth"
+      ],
+      "words": [
+        "통가죽 곰·매머드 러그",
+        "ph-f18-in-mammoth-pelt-rug"
+      ],
+      "description": "발톱과 엄니가 달린 거친 갈색 털 통가죽을 바닥에 넓게 펼쳐 놓은 3x2 곰·매머드 러그.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-clay-jar-ledge",
+      "name": "빗살무늬토기 보관 선반",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "shelf",
+        "pottery",
+        "storage"
+      ],
+      "words": [
+        "빗살무늬토기 보관 선반",
+        "ph-f18-in-clay-jar-ledge"
+      ],
+      "description": "구멍 뚫린 목재 받침틀에 뾰족바닥 빗살무늬토기 세 점과 곡물 바구니를 수납한 3x3 토기 선반.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-obsidian-weapon-chest",
+      "name": "흑요석 단검·창촉 보관함",
+      "type": "container",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "chest",
+        "obsidian",
+        "weapon"
+      ],
+      "words": [
+        "흑요석 단검·창촉 보관함",
+        "ph-f18-in-obsidian-weapon-chest"
+      ],
+      "description": "가죽 끈으로 동여맨 나무 상자를 열어 날카로운 광택의 흑요석 단검과 창촉을 담은 2x2 무기 보관함.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-stone-slab-feast-table",
+      "name": "거석 식탁과 통나무 걸상",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "table",
+        "feast",
+        "stone"
+      ],
+      "words": [
+        "거석 식탁과 통나무 걸상",
+        "ph-f18-in-stone-slab-feast-table"
+      ],
+      "description": "바위 다리 위에 얹은 거석 상판에 통갈비 구이와 나무 그릇을 차리고 통나무 걸상 4개를 배치한 4x3 식탁.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-rattle-drum-corner",
+      "name": "의식용 가죽북과 조롱박 마라카스",
+      "type": "low_furniture",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "drum",
+        "ritual",
+        "music"
+      ],
+      "words": [
+        "의식용 가죽북과 조롱박 마라카스",
+        "ph-f18-in-rattle-drum-corner"
+      ],
+      "description": "태양 나선 문양을 그린 가죽 틀북과 통나무 북, 깃털 달린 조롱박·뼈 마라카스를 모은 2x2 의식 악기석.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-wicker-hamper-tall",
+      "name": "대형 덩굴 채집 바구니",
+      "type": "container",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "basket",
+        "storage",
+        "wicker"
+      ],
+      "words": [
+        "대형 덩굴 채집 바구니",
+        "ph-f18-in-wicker-hamper-tall"
+      ],
+      "description": "손잡이와 볼록한 뚜껑을 갖추어 등나무·덩굴 줄기로 촘촘히 엮은 2x2 대형 저장 바구니.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-f18-in-wall-handprint-frieze",
+      "name": "벽면 주술 손바닥 문양판",
+      "type": "wall_mounted",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "wall-mounted",
+        "handprint",
+        "mural"
+      ],
+      "words": [
+        "벽면 주술 손바닥 문양판",
+        "ph-f18-in-wall-handprint-frieze"
+      ],
+      "description": "암석 판 위에 붉은 황토와 백토 안료를 뿜어 손바닥 스텐실 문양을 남긴 3x2 벽걸이 주술 문양판.",
+      "block": []
+    },
+    {
+      "id": "ph-f18-in-wall-giant-antlers",
+      "name": "벽걸이 거대 메갈로케로스 뿔",
+      "type": "wall_mounted",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "wall-mounted",
+        "antlers",
+        "trophy"
+      ],
+      "words": [
+        "벽걸이 거대 메갈로케로스 뿔",
+        "ph-f18-in-wall-giant-antlers"
+      ],
+      "description": "나무 방패판 위에 거대 손바닥 모양 뿔이 좌우로 펼쳐진 메갈로케로스 두개골을 건 3x2 벽걸이 장식.",
+      "block": []
+    },
+    {
+      "id": "ph-f18-in-wall-fat-stone-lamp",
+      "name": "벽걸이 동물기름 돌등잔",
+      "type": "wall_mounted",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "wall-mounted",
+        "lamp",
+        "light"
+      ],
+      "words": [
+        "벽걸이 동물기름 돌등잔",
+        "ph-f18-in-wall-fat-stone-lamp"
+      ],
+      "description": "벽면 뼈 갈고리에 가죽 끈으로 매단 파낸 돌접시 안에서 동물기름 불꽃이 타오르는 1x2 벽걸이 돌등잔.",
+      "block": []
+    },
+    {
+      "id": "ph-f18-in-smoked-fish-line",
+      "name": "실내 훈제 물고기 건조 줄",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "prehistoric",
+        "interior",
+        "fish",
+        "drying",
+        "food"
+      ],
+      "words": [
+        "실내 훈제 물고기 건조 줄",
+        "ph-f18-in-smoked-fish-line"
+      ],
+      "description": "양쪽 Y자 갈래 나무 기둥 사이에 건 장대에 은빛·적갈색 훈제 물고기 다섯 마리를 매단 3x2 건조 줄.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

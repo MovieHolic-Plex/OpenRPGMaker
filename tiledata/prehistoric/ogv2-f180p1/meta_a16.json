@@ -1,0 +1,359 @@
+[
+  {
+    "id": "ph-f18-prop-boar-spit-bonfire",
+    "name": "부족 모닥불 통구이 화덕",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "camp",
+      "bonfire",
+      "roast",
+      "cooking",
+      "prop"
+    ],
+    "description": "강돌 화덕 둘레 위 타오르는 모닥불과 Y자 나무 거치대에 꿰어 굽는 멧돼지 통구이"
+  },
+  {
+    "id": "ph-f18-prop-flint-knapping-anvil",
+    "name": "석기 타제 모루돌과 흑요석",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "crafting",
+      "flint",
+      "obsidian",
+      "anvil",
+      "prop"
+    ],
+    "description": "평평한 모루 바위 작업대와 흑요석 몸돌, 사슴뿔 망치 및 타제 돌화살촉"
+  },
+  {
+    "id": "ph-f18-prop-hide-stretching-frame",
+    "name": "맹수 가죽 무두질 건조 틀",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "crafting",
+      "hide",
+      "tanning",
+      "pelt",
+      "prop"
+    ],
+    "description": "끈으로 결속한 나무 A자 건조 틀에 팽팽히 펼쳐 말리는 점박이 검치호 가죽"
+  },
+  {
+    "id": "ph-f18-prop-meat-smoking-tipi",
+    "name": "건육 훈제 삼각 건조대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "camp",
+      "meat",
+      "smoking",
+      "drying",
+      "prop"
+    ],
+    "description": "연기 피어오르는 숯불 구덩이 위 삼각 나무 장대에 매단 붉은 육포 훈제 건조대"
+  },
+  {
+    "id": "ph-f18-prop-earthen-pottery-kiln",
+    "name": "원시 빗살무늬토기 가마",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "crafting",
+      "kiln",
+      "pottery",
+      "clay",
+      "prop"
+    ],
+    "description": "불길이 일렁이는 벌집 모양 적토 가마와 갓 구워낸 빗살무늬토기들"
+  },
+  {
+    "id": "ph-f18-prop-stone-saddle-quern",
+    "name": "돌확·갈돌 곡물 절구대",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "camp",
+      "quern",
+      "grain",
+      "grinding",
+      "prop"
+    ],
+    "description": "오목한 화강암 돌확과 원통 갈돌, 황금빛 야생 곡물 씨앗이 담긴 풀바구니"
+  },
+  {
+    "id": "ph-f18-prop-mammoth-war-drum",
+    "name": "매머드 가죽 부족 대북",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tribal",
+      "drum",
+      "ritual",
+      "mammoth",
+      "prop"
+    ],
+    "description": "속을 파낸 거목 밑동에 붉은 태양 문양 매머드 가죽을 씌운 부족 대북과 뼈 북채"
+  },
+  {
+    "id": "ph-f18-prop-painted-totem-tall",
+    "name": "삼단 정령 조각 토템폴",
+    "type": "prop",
+    "w": 2,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tribal",
+      "totem",
+      "spirit",
+      "shaman",
+      "prop"
+    ],
+    "description": "날개 펼친 수리·동굴곰·뿔공룡 수호령을 삼단으로 조각하고 채색한 대형 토템 기둥"
+  },
+  {
+    "id": "ph-f18-prop-bone-chime-arch",
+    "name": "뼈풍경 주술 걸이대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tribal",
+      "shaman",
+      "bone",
+      "chime",
+      "prop"
+    ],
+    "description": "구부린 나뭇가지와 뿔 아치에 표백된 뼈·고둥 조개·청록 깃털을 매단 주술 풍경 걸이대"
+  },
+  {
+    "id": "ph-f18-prop-spear-atlatl-rack",
+    "name": "석창·투창기 무기 거치대",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "hunting",
+      "spear",
+      "atlatl",
+      "weapons",
+      "prop"
+    ],
+    "description": "흑요석·부싯돌 창끝 사냥창과 뼈 갈고리 투창기(아틀라틀)를 걸어둔 나무 거치대"
+  },
+  {
+    "id": "ph-f18-prop-wicker-fish-weir",
+    "name": "버들가지 통발 어망 바구니",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "fishing",
+      "weir",
+      "basket",
+      "net",
+      "container"
+    ],
+    "description": "원뿔형 버들가지 엮음 통발 바구니 쌍과 돌추·나무찌가 달린 건조 어망"
+  },
+  {
+    "id": "ph-f18-prop-berry-dye-vats",
+    "name": "열매 염색 통나무 수조",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "crafting",
+      "dye",
+      "vat",
+      "trough",
+      "prop"
+    ],
+    "description": "붉은 산열매 염액과 푸른 대청 염액이 가득 담긴 쌍둥이 통나무 수조"
+  },
+  {
+    "id": "ph-f18-prop-gourd-water-cluster",
+    "name": "조롱박·토기 물항아리 묶음",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "camp",
+      "gourd",
+      "water",
+      "jar",
+      "container"
+    ],
+    "description": "새끼줄 그물로 감싼 대형 조롱박 물통들과 새끼줄무늬 적토 물항아리 묶음"
+  },
+  {
+    "id": "ph-f18-prop-travois-drag-sled",
+    "name": "사냥감 운반 통나무 끌개",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "hunting",
+      "travois",
+      "sled",
+      "pelts",
+      "prop"
+    ],
+    "description": "V자로 결속한 통나무 장대와 생가죽 그물 위에 모피 묶음과 엄니를 실은 운반 끌개"
+  },
+  {
+    "id": "ph-f18-prop-raptor-wood-cage",
+    "name": "새끼 공룡 포획 나무우리",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "hunting",
+      "raptor",
+      "cage",
+      "log",
+      "structure"
+    ],
+    "description": "굵은 통나무를 엮어 만들고 뼈 빗장과 짚단 깔개를 갖춘 포획용 나무우리"
+  },
+  {
+    "id": "ph-f18-prop-skull-torch-post",
+    "name": "뿔해골 횃불 말뚝",
+    "type": "prop",
+    "w": 1,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tribal",
+      "skull",
+      "torch",
+      "post",
+      "prop"
+    ],
+    "description": "뿔 달린 짐승 해골 장식과 타오르는 송진 횃불을 얹은 경계 나무 말뚝"
+  },
+  {
+    "id": "ph-f18-prop-tribal-pelt-banner",
+    "name": "부족 손바닥 문양 가죽 깃발",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tribal",
+      "banner",
+      "pelt",
+      "handprint",
+      "prop"
+    ],
+    "description": "뼈 가로대에 매단 무두질 가죽 위에 붉은 황토 손바닥 문양을 찍은 부족 깃발"
+  },
+  {
+    "id": "ph-f18-prop-ochre-pigment-stones",
+    "name": "벽화 안료 돌절구 세트",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "crafting",
+      "ochre",
+      "pigment",
+      "mortar",
+      "prop"
+    ],
+    "description": "붉은 황토·노란 진흙·하얀 백악 가루가 담긴 돌절구 3종과 동굴벽화 붓 세트"
+  },
+  {
+    "id": "ph-f18-prop-shell-barter-mat",
+    "name": "조개·호박 물물교환 자리",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tribal",
+      "barter",
+      "shells",
+      "amber",
+      "prop"
+    ],
+    "description": "엮은 풀자리 위에 나선 고둥 조개·멧돼지 엄니·호박 구슬 목걸이를 진열한 물물교환 매트"
+  },
+  {
+    "id": "ph-f18-prop-stone-axe-stump",
+    "name": "돌도끼 박힌 통나무 모루",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "crafting",
+      "axe",
+      "stump",
+      "woodworking",
+      "prop"
+    ],
+    "description": "나이테가 선명한 넓은 통나무 모루 윗면에 생가죽으로 묶은 돌도끼가 깊게 박힌 작업대"
+  },
+  {
+    "id": "ph-f18-prop-wild-beehive-log",
+    "name": "야생 꿀벌 통나무 벌통",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "camp",
+      "beehive",
+      "honey",
+      "log",
+      "prop"
+    ],
+    "description": "넓적한 돌판 지붕을 얹고 황금빛 벌집 꿀이 흘러내리는 속 빈 통나무 벌통"
+  }
+]

@@ -1,0 +1,287 @@
+[
+  {
+    "id": "wl-f18-veh-war-rig-tractor",
+    "name": "가시철판 전투 트랙터 트럭",
+    "type": "vehicle",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "truck",
+      "armored",
+      "raider"
+    ],
+    "description": "가시 배토판과 용접 창살·이중 배기통을 장착한 황무지 전투 세미 트랙터 트럭."
+  },
+  {
+    "id": "wl-f18-veh-schoolbus-shelter",
+    "name": "방벽 개조 폐스쿨버스",
+    "type": "vehicle",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "bus",
+      "barricade",
+      "shelter"
+    ],
+    "description": "창문을 철판으로 덧대고 지붕에 나무 망루 판자를 얹은 녹슨 노란 스쿨버스."
+  },
+  {
+    "id": "wl-f18-veh-scrap-chopper",
+    "name": "황무지 개조 오토바이",
+    "type": "vehicle",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "bike",
+      "chopper",
+      "salvage"
+    ],
+    "description": "붉은 연료탱크와 가죽 안장가방을 단 거친 사막 개조 초퍼 오토바이."
+  },
+  {
+    "id": "wl-f18-veh-water-tanker-trailer",
+    "name": "식수 수송 녹슨 탱크로리",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vehicle",
+      "trailer",
+      "water",
+      "tanker"
+    ],
+    "description": "푸른 식수 띠와 보수 철판, 밸브 휠과 호스가 달린 원통형 식수 탱크 트레일러."
+  },
+  {
+    "id": "wl-f18-veh-burned-sedan-hulk",
+    "name": "불탄 폐승용차 잔해",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "wreck",
+      "car",
+      "ruins",
+      "salvage"
+    ],
+    "description": "보닛이 열린 채 시멘트 블록 위에 얹힌 그을리고 녹슨 폐승용차 차체."
+  },
+  {
+    "id": "wl-f18-str-wind-turbine-scrap",
+    "name": "고철 풍력 발전기 타워",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "structure",
+      "power",
+      "turbine",
+      "scrap"
+    ],
+    "description": "기운 함석 날개 로터와 하단 배터리함을 갖춘 격자 철골 풍력 발전 타워."
+  },
+  {
+    "id": "wl-f18-prop-radstag-spit-fire",
+    "name": "모닥불 바비큐 회전 구이대",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "camp",
+      "firepit",
+      "cooking",
+      "prop"
+    ],
+    "description": "이글거리는 반절 드럼통 화덕 위에 설치된 고기 회전 꼬치와 양철 냄비."
+  },
+  {
+    "id": "wl-f18-prop-salvage-gantry-crane",
+    "name": "엔진 인양 고철 갠트리 크레인",
+    "type": "structure",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "structure",
+      "crane",
+      "workshop",
+      "engine"
+    ],
+    "description": "쇠사슬로 V8 엔진 블록을 매단 노란 녹슨 A프레임 강철 호이스트 크레인."
+  },
+  {
+    "id": "wl-f18-prop-emp-coil-pylon",
+    "name": "방어용 아크 방전 코일탑",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "defense",
+      "coil",
+      "electric",
+      "pylon"
+    ],
+    "description": "구리 권선과 청록색 스파크 링이 번쩍이는 방어용 고전압 아크 코일 타워."
+  },
+  {
+    "id": "wl-f18-prop-scrap-baler-press",
+    "name": "고철 압축 프레스기",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "industrial",
+      "press",
+      "salvage",
+      "machinery"
+    ],
+    "description": "압축된 고철 큐브가 물려 있는 묵직한 녹색 유압 고철 압축 프레스기."
+  },
+  {
+    "id": "wl-f18-prop-toxic-drum-spill",
+    "name": "방사능 드럼통 유출 지점",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "hazard",
+      "toxic",
+      "barrel",
+      "radiation"
+    ],
+    "description": "쓰러진 노란 방사능 표지 드럼통에서 형광 녹색 폐액이 흘러나온 지점."
+  },
+  {
+    "id": "wl-f18-prop-cart-barricade",
+    "name": "쇼핑카트·철조망 바리케이드",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "barricade",
+      "defense",
+      "scrap",
+      "wire"
+    ],
+    "description": "쇼핑카트와 목재 팔레트를 맞물리고 가시철조망을 감은 임시 방벽."
+  },
+  {
+    "id": "wl-f18-prop-hydro-planter-trough",
+    "name": "드럼통 반절 작물 재배통",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "farming",
+      "planter",
+      "crops",
+      "settlement"
+    ],
+    "description": "반으로 자른 파란 플라스틱 드럼통 흙받침에서 억센 변이 채소가 자라는 재배통."
+  },
+  {
+    "id": "wl-f18-prop-solar-water-still",
+    "name": "비닐 증류 식수 채집기",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "survival",
+      "water",
+      "solar",
+      "settlement"
+    ],
+    "description": "기울어진 응결 유리·비닐 프레임에서 제리캔으로 증류수를 모으는 채집기."
+  },
+  {
+    "id": "wl-f18-prop-crow-nest-lookout",
+    "name": "전봇대 저격 초소 플랫폼",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "lookout",
+      "sniper",
+      "tower",
+      "defense"
+    ],
+    "description": "목재 전봇대 상단에 타이어 방벽과 천막 그늘을 얹은 저격 감시 초소."
+  },
+  {
+    "id": "wl-f18-prop-raider-skull-totem",
+    "name": "약탈자 해골 경고 말뚝",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "raider",
+      "totem",
+      "skull",
+      "warning"
+    ],
+    "description": "뿔 달린 짐승 해골과 정지 표지판 방패, 쇠사슬을 매단 녹슨 철근 경고 말뚝."
+  },
+  {
+    "id": "wl-f18-prop-geiger-siren-post",
+    "name": "방사능 경보 사이렌 기둥",
+    "type": "prop",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "siren",
+      "radiation",
+      "alarm",
+      "post"
+    ],
+    "description": "줄무늬 기둥에 계측기 함과 양방향 적색 나팔 사이렌이 달린 방사능 경보주."
+  },
+  {
+    "id": "wl-f18-prop-jerrycan-fuel-pallet",
+    "name": "연료 제리캔 팔레트 더미",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "fuel",
+      "jerrycan",
+      "container",
+      "supply"
+    ],
+    "description": "목재 팔레트 위에 적색·국방색 강철 연료 제리캔을 끈으로 묶어 쌓은 더미."
+  },
+  {
+    "id": "wl-f18-prop-dead-joshua-tree",
+    "name": "말라비틀어진 사막 고목",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "desert",
+      "tree",
+      "deadwood",
+      "organic"
+    ],
+    "description": "바위 뿌리 위로 하얗게 바랜 줄기와 가시 잎뭉치가 뒤틀린 사막 조슈아 고목."
+  }
+]

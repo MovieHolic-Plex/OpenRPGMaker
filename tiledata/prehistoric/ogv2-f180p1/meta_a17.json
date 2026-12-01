@@ -1,0 +1,320 @@
+[
+  {
+    "id": "ph-f18-in-cave-mural-wall",
+    "name": "라스코 동굴벽화 암벽 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall",
+      "cave",
+      "mural"
+    ],
+    "description": "황토빛 사암 암벽 위에 붉은 황토와 숯으로 들소·매머드 사냥 벽화를 그린 4x3 동굴 내벽."
+  },
+  {
+    "id": "ph-f18-in-hide-lashed-wall",
+    "name": "움집 가죽·통나무 엮음 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall",
+      "lodge",
+      "hide"
+    ],
+    "description": "통나무 기둥과 가로보를 생가죽 끈으로 결속하고 뼈바늘로 기운 짐승 가죽을 팽팽히 친 4x3 움집 내벽."
+  },
+  {
+    "id": "ph-f18-in-sabertooth-fur-bed",
+    "name": "검치호 모피 침상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "bed",
+      "fur",
+      "sabertooth"
+    ],
+    "description": "통나무 틀 안에 양치식물 잎을 깔고 줄무늬 검치호 통가죽을 덮은 3x3 원시 침상."
+  },
+  {
+    "id": "ph-f18-in-chieftain-bone-throne",
+    "name": "족장 매머드뼈 고좌",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "throne",
+      "bone",
+      "chieftain"
+    ],
+    "description": "거대한 매머드 척추뼈와 치켜올린 상아 엄니로 등받이를 세우고 붉게 물들인 모피를 깐 3x3 족장 고좌."
+  },
+  {
+    "id": "ph-f18-in-cave-hearth-ring",
+    "name": "실내 돌담 화덕과 돌냄비",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "hearth",
+      "fire",
+      "pot"
+    ],
+    "description": "둥글게 두른 강돌 화덕 위 세 발 받침돌에 토기 냄비를 얹어 고깃국을 끓이는 3x3 실내 화덕."
+  },
+  {
+    "id": "ph-f18-in-shaman-vision-altar",
+    "name": "주술사 정령 교감 제단",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "altar",
+      "shaman",
+      "crystal"
+    ],
+    "description": "넓은 거석 상판 위에 발광 청록 수정 군집, 뿔 달린 두개골과 깃털, 향로를 올린 4x3 주술 제단."
+  },
+  {
+    "id": "ph-f18-in-amber-idol-pedestal",
+    "name": "태양 여신 석상 좌대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "idol",
+      "pedestal",
+      "amber"
+    ],
+    "description": "문양을 새긴 돌기둥 위에 호박 보석을 품은 풍요·태양 여신 황토 석상을 모신 2x3 좌대."
+  },
+  {
+    "id": "ph-f18-in-bone-sewing-mat",
+    "name": "뼈바늘 가죽 재봉 작업석",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "craft",
+      "sewing",
+      "hide"
+    ],
+    "description": "왕골 돗자리 위에 접은 무두질 가죽, 뼈바늘과 송곳, 힘줄 실타래, 돌긁개를 갖춘 3x2 재봉 작업석."
+  },
+  {
+    "id": "ph-f18-in-herb-mortar-slab",
+    "name": "약초 돌절구 조제석",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "herb",
+      "mortar",
+      "craft"
+    ],
+    "description": "넓적한 바위 조제대 위에 돌절구와 약초 묶음, 붉은 약뿌리, 조개껍질 그릇을 늘어놓은 3x2 조제석."
+  },
+  {
+    "id": "ph-f18-in-root-drying-rack",
+    "name": "실내 약초·버섯 걸이 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "rack",
+      "herb",
+      "mushroom"
+    ],
+    "description": "엮은 나뭇가지 선반에 말린 약뿌리와 조롱박, 청록빛 발광 동굴버섯을 매단 3x3 건조 선반."
+  },
+  {
+    "id": "ph-f18-in-woven-reed-mat",
+    "name": "왕골 엮음 바닥 돗자리",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "mat",
+      "reed",
+      "rug"
+    ],
+    "description": "삼나무 껍질 테두리와 양끝 술 장식을 두르고 빗살 헤링본 무늬로 촘촘히 엮은 3x2 왕골 바닥 돗자리."
+  },
+  {
+    "id": "ph-f18-in-mammoth-pelt-rug",
+    "name": "통가죽 곰·매머드 러그",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "rug",
+      "pelt",
+      "mammoth"
+    ],
+    "description": "발톱과 엄니가 달린 거친 갈색 털 통가죽을 바닥에 넓게 펼쳐 놓은 3x2 곰·매머드 러그."
+  },
+  {
+    "id": "ph-f18-in-clay-jar-ledge",
+    "name": "빗살무늬토기 보관 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "shelf",
+      "pottery",
+      "storage"
+    ],
+    "description": "구멍 뚫린 목재 받침틀에 뾰족바닥 빗살무늬토기 세 점과 곡물 바구니를 수납한 3x3 토기 선반."
+  },
+  {
+    "id": "ph-f18-in-obsidian-weapon-chest",
+    "name": "흑요석 단검·창촉 보관함",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "chest",
+      "obsidian",
+      "weapon"
+    ],
+    "description": "가죽 끈으로 동여맨 나무 상자를 열어 날카로운 광택의 흑요석 단검과 창촉을 담은 2x2 무기 보관함."
+  },
+  {
+    "id": "ph-f18-in-stone-slab-feast-table",
+    "name": "거석 식탁과 통나무 걸상",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "table",
+      "feast",
+      "stone"
+    ],
+    "description": "바위 다리 위에 얹은 거석 상판에 통갈비 구이와 나무 그릇을 차리고 통나무 걸상 4개를 배치한 4x3 식탁."
+  },
+  {
+    "id": "ph-f18-in-rattle-drum-corner",
+    "name": "의식용 가죽북과 조롱박 마라카스",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "drum",
+      "ritual",
+      "music"
+    ],
+    "description": "태양 나선 문양을 그린 가죽 틀북과 통나무 북, 깃털 달린 조롱박·뼈 마라카스를 모은 2x2 의식 악기석."
+  },
+  {
+    "id": "ph-f18-in-wicker-hamper-tall",
+    "name": "대형 덩굴 채집 바구니",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "basket",
+      "storage",
+      "wicker"
+    ],
+    "description": "손잡이와 볼록한 뚜껑을 갖추어 등나무·덩굴 줄기로 촘촘히 엮은 2x2 대형 저장 바구니."
+  },
+  {
+    "id": "ph-f18-in-wall-handprint-frieze",
+    "name": "벽면 주술 손바닥 문양판",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall-mounted",
+      "handprint",
+      "mural"
+    ],
+    "description": "암석 판 위에 붉은 황토와 백토 안료를 뿜어 손바닥 스텐실 문양을 남긴 3x2 벽걸이 주술 문양판."
+  },
+  {
+    "id": "ph-f18-in-wall-giant-antlers",
+    "name": "벽걸이 거대 메갈로케로스 뿔",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall-mounted",
+      "antlers",
+      "trophy"
+    ],
+    "description": "나무 방패판 위에 거대 손바닥 모양 뿔이 좌우로 펼쳐진 메갈로케로스 두개골을 건 3x2 벽걸이 장식."
+  },
+  {
+    "id": "ph-f18-in-wall-fat-stone-lamp",
+    "name": "벽걸이 동물기름 돌등잔",
+    "type": "wall_mounted",
+    "w": 1,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall-mounted",
+      "lamp",
+      "light"
+    ],
+    "description": "벽면 뼈 갈고리에 가죽 끈으로 매단 파낸 돌접시 안에서 동물기름 불꽃이 타오르는 1x2 벽걸이 돌등잔."
+  },
+  {
+    "id": "ph-f18-in-smoked-fish-line",
+    "name": "실내 훈제 물고기 건조 줄",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "fish",
+      "drying",
+      "food"
+    ],
+    "description": "양쪽 Y자 갈래 나무 기둥 사이에 건 장대에 은빛·적갈색 훈제 물고기 다섯 마리를 매단 3x2 건조 줄."
+  }
+]

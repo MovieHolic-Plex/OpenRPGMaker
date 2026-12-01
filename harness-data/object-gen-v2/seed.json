@@ -294,6 +294,55 @@
       "piecesDir": "tiledata/occult-zombie/ogv2-w12/pieces",
       "packDir": "tiledata/occult-zombie/ogv2-w12/dist-pack",
       "count": 38
+    },
+    {
+      "id": "desert-east-ogv2-f180p1",
+      "spec": "tiledata/desert-east/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/desert-east/ogv2-f180p1/pieces",
+      "packDir": "tiledata/desert-east/ogv2-f180p1/dist-pack",
+      "count": 12
+    },
+    {
+      "id": "sengoku-edo-ogv2-f180p1",
+      "spec": "tiledata/sengoku-edo/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/sengoku-edo/ogv2-f180p1/pieces",
+      "packDir": "tiledata/sengoku-edo/ogv2-f180p1/dist-pack",
+      "count": 36
+    },
+    {
+      "id": "wasteland-ruins-ogv2-f180p1",
+      "spec": "tiledata/wasteland-ruins/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/wasteland-ruins/ogv2-f180p1/pieces",
+      "packDir": "tiledata/wasteland-ruins/ogv2-f180p1/dist-pack",
+      "count": 56
+    },
+    {
+      "id": "murim-wuxia-ogv2-f180p1",
+      "spec": "tiledata/murim-wuxia/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/murim-wuxia/ogv2-f180p1/pieces",
+      "packDir": "tiledata/murim-wuxia/ogv2-f180p1/dist-pack",
+      "count": 66
+    },
+    {
+      "id": "snow-north-ogv2-f180p1",
+      "spec": "tiledata/snow-north/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/snow-north/ogv2-f180p1/pieces",
+      "packDir": "tiledata/snow-north/ogv2-f180p1/dist-pack",
+      "count": 74
+    },
+    {
+      "id": "prehistoric-ogv2-f180p1",
+      "spec": "tiledata/prehistoric/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/prehistoric/ogv2-f180p1/pieces",
+      "packDir": "tiledata/prehistoric/ogv2-f180p1/dist-pack",
+      "count": 84
+    },
+    {
+      "id": "sky-island-ogv2-f180p1",
+      "spec": "tiledata/sky-island/ogv2-f180p1/spec.json",
+      "piecesDir": "tiledata/sky-island/ogv2-f180p1/pieces",
+      "packDir": "tiledata/sky-island/ogv2-f180p1/dist-pack",
+      "count": 87
     }
   ]
 }

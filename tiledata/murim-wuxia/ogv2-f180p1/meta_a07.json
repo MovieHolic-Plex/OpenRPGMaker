@@ -1,0 +1,401 @@
+[
+  {
+    "id": "mu-f18-ter-mountain-soil",
+    "name": "강호 산길 다진 황토 바탕",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "murim",
+      "wuxia",
+      "terrain",
+      "soil",
+      "mountain",
+      "ground"
+    ],
+    "description": "강호 산길과 문파 외곽의 단단히 다져진 황토 지형 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-jade-stream",
+    "name": "비취 계곡 맑은 수면",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "terrain",
+      "water",
+      "jade",
+      "stream",
+      "ground"
+    ],
+    "description": "약왕곡과 명문 정파 계곡을 흐르는 맑은 비취빛 수면 지형 (64x64 심리스, 통행 불가)"
+  },
+  {
+    "id": "mu-f18-ter-bluestone-road",
+    "name": "청석판 문파 광장 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "murim",
+      "wuxia",
+      "terrain",
+      "stone",
+      "bluestone",
+      "plaza",
+      "ground"
+    ],
+    "description": "무림 명문대파 연무장과 대웅전 광장에 깔린 정교한 청석판 석재 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-bamboo-moss",
+    "name": "죽림 이끼 풀밭",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "murim",
+      "wuxia",
+      "terrain",
+      "bamboo",
+      "moss",
+      "grass",
+      "ground"
+    ],
+    "description": "은거 고수의 죽림과 매화림 바닥을 덮은 촉촉한 청록 이끼 풀밭 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-courtyard-brick",
+    "name": "중원 전돌 마당 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "murim",
+      "wuxia",
+      "terrain",
+      "brick",
+      "courtyard",
+      "herringbone",
+      "ground"
+    ],
+    "description": "중원 세가와 표국 안마당에 어슷물림(헤링본)으로 촘촘히 깐 회색 전돌 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-wood-hall-floor",
+    "name": "대전 붉은 남목 마루",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "murim",
+      "wuxia",
+      "terrain",
+      "wood",
+      "floor",
+      "hall",
+      "ground"
+    ],
+    "description": "장문인 대전과 누각 실내에 옻칠해 윤기를 낸 붉은 금사남목 마루 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-bld-orthodox-grand-hall",
+    "name": "정파 본산 장문인 대전",
+    "type": "building",
+    "w": 9,
+    "h": 7,
+    "tags": [
+      "murim",
+      "wuxia",
+      "orthodox",
+      "sect",
+      "grand-hall",
+      "palace",
+      "building"
+    ],
+    "description": "비취빛 유리기와 중첨 지붕과 황금 용두 치미, 주칠 대열주와 백옥 기단을 갖춘 정파 본산 장문인 대전"
+  },
+  {
+    "id": "mu-f18-bld-demonic-blood-pavilion",
+    "name": "마교 흑혈전 누각",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "tags": [
+      "murim",
+      "wuxia",
+      "demonic",
+      "cult",
+      "pavilion",
+      "dark",
+      "building"
+    ],
+    "description": "흑요석 기와와 핏빛 처마선, 쇠사슬 화로와 적색 안광이 감도는 마교 흑혈전 본전 누각"
+  },
+  {
+    "id": "mu-f18-bld-beggar-clan-tavern",
+    "name": "개방 주막 취선루",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "tavern",
+      "inn",
+      "beggar-clan",
+      "wine",
+      "building"
+    ],
+    "description": "대나무 차양과 표주박 주령기, 붉은 보자기로 봉한 술독이 쌓인 강호 개방의 단골 주막 취선루"
+  },
+  {
+    "id": "mu-f18-bld-escort-biaoju",
+    "name": "용문표국 본관",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "tags": [
+      "murim",
+      "wuxia",
+      "escort",
+      "biaoju",
+      "gatehouse",
+      "fortress",
+      "building"
+    ],
+    "description": "높은 표기 깃대와 백회 성벽, 두 쌍의 석사자가 주칠 대문을 수호하는 강호 용문표국 본관"
+  },
+  {
+    "id": "mu-f18-bld-jianghu-pawnshop",
+    "name": "강호 전당포 당포관",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "pawnshop",
+      "commerce",
+      "brick",
+      "security",
+      "building"
+    ],
+    "description": "높은 마두장 방화벽과 쇠창살 고창, 조각 현판을 갖춘 철통 보안의 강호 전당포 당포관"
+  },
+  {
+    "id": "mu-f18-bld-herbalist-hall",
+    "name": "약왕곡 약방 백초당",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "herbalist",
+      "apothecary",
+      "medicine",
+      "shop",
+      "building"
+    ],
+    "description": "청록 유리기와 처마 아래 약초 건조 채반이 널리고 실내 백자궤 약장이 들여다보이는 약왕곡 백초당"
+  },
+  {
+    "id": "mu-f18-bld-silk-brocade-shop",
+    "name": "강남 비단방 금수각",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "silk",
+      "brocade",
+      "shop",
+      "jiangnan",
+      "building"
+    ],
+    "description": "화려한 2층 조각 난간과 입구 양옆 오색 비단 두루마리 진열대가 돋보이는 강남 비단방 금수각"
+  },
+  {
+    "id": "mu-f18-bld-cangjingge-library",
+    "name": "장경각 무공 비급루",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "tags": [
+      "murim",
+      "wuxia",
+      "pagoda",
+      "library",
+      "cangjingge",
+      "tower",
+      "building"
+    ],
+    "description": "청동 상륜 종과 삼층 비처마 풍경, 붉은 평좌 난간을 갖춘 문파 최고 비급 보관소 장경각"
+  },
+  {
+    "id": "mu-f18-bld-hermit-bamboo-hut",
+    "name": "은거 기인 죽림 초당",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "hermit",
+      "bamboo",
+      "hut",
+      "thatch",
+      "building"
+    ],
+    "description": "원형 죽창과 대나무 평상 마루, 이끼 낀 띠풀 지붕이 고즈넉한 은거 기인의 죽림 초당"
+  },
+  {
+    "id": "mu-f18-bld-ancient-sword-tomb",
+    "name": "고대 검총 석굴 입구",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "sword-tomb",
+      "cave",
+      "cliff",
+      "dungeon",
+      "building"
+    ],
+    "description": "이끼 덮인 기암절벽 아래 고대 전서 인방이 새겨지고 녹슨 대검들이 꽂혀 있는 고대 검총 석굴 입구"
+  },
+  {
+    "id": "mu-f18-str-glazed-wall-h",
+    "name": "유리기와 백벽 담장 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim",
+      "wuxia",
+      "wall",
+      "courtyard",
+      "glazed",
+      "horizontal",
+      "structure"
+    ],
+    "description": "비취색 유리기와 지붕과 투각 화창, 청석 기단을 갖춘 중원 백벽 담장 가로 구간"
+  },
+  {
+    "id": "mu-f18-str-glazed-wall-v",
+    "name": "유리기와 백벽 담장 세로",
+    "type": "structure",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "murim",
+      "wuxia",
+      "wall",
+      "courtyard",
+      "glazed",
+      "vertical",
+      "structure"
+    ],
+    "description": "남북으로 이어지는 청록 유리기와 지붕과 남단 백벽 박공면이 보이는 세로 담장 구간"
+  },
+  {
+    "id": "mu-f18-str-moon-gate-arch",
+    "name": "원형 월문 정원 통로",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "block": [
+      [
+        0,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "tags": [
+      "murim",
+      "wuxia",
+      "moon-gate",
+      "arch",
+      "garden",
+      "courtyard",
+      "structure"
+    ],
+    "description": "청기와 테두리의 둥근 월문 통로가 백벽 정원 담장 한가운데 뚫려 있는 강남·중원식 원형 월문"
+  },
+  {
+    "id": "mu-f18-str-marble-balustrade-h",
+    "name": "백옥 조각 난간 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "murim",
+      "wuxia",
+      "marble",
+      "balustrade",
+      "railing",
+      "lotus",
+      "structure"
+    ],
+    "description": "연꽃 봉오리 주두와 구름 무늬 화판을 정교하게 조각한 백옥 석조 난간 가로 구간"
+  },
+  {
+    "id": "mu-f18-str-covered-corridor-h",
+    "name": "붉은 기둥 회랑 가로",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "murim",
+      "wuxia",
+      "corridor",
+      "walkway",
+      "covered",
+      "courtyard",
+      "structure"
+    ],
+    "description": "청기와 지붕과 붉은 주칠 기둥, 목재 걸터앉기 난간이 이어지는 정원 회랑 가로 구간"
+  },
+  {
+    "id": "mu-f18-str-hex-plum-pavilion",
+    "name": "육각 매화 정자",
+    "type": "structure",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "murim",
+      "wuxia",
+      "pavilion",
+      "gazebo",
+      "hexagonal",
+      "plum",
+      "garden",
+      "structure"
+    ],
+    "description": "여섯 추녀마루가 날렵하게 치솟고 매화 화병과 석탁·석고상이 놓인 강호 명원의 육각 매화 정자"
+  }
+]

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "ph-f18-nat-giant-tree-fern",
+    "name": "원시 거대 고사리 나무",
+    "type": "organic",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "flora",
+      "tree-fern",
+      "jungle",
+      "organic"
+    ],
+    "description": "비늘 섬유질 줄기 위로 나선형 태엽 새순과 거대 양치류 잎이 방사형으로 뻗은 원시 고사리 거목"
+  },
+  {
+    "id": "ph-f18-nat-cycad-palm-clump",
+    "name": "소철 원시 야자 군락",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "flora",
+      "cycad",
+      "palm",
+      "cone"
+    ],
+    "description": "파인애플 비늘 구경 줄기와 뻣뻣한 로제트 잎 한가운데 주황색 구과가 맺힌 원시 소철 군락"
+  },
+  {
+    "id": "ph-f18-nat-araucaria-tall",
+    "name": "원시 아라우카리아 침엽 거목",
+    "type": "organic",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "prehistoric",
+      "flora",
+      "araucaria",
+      "conifer",
+      "tree"
+    ],
+    "description": "고리 무늬 기둥 줄기와 우산처럼 층진 가시 비늘 가지 수관을 지닌 원시 아라우카리아 침엽 거목"
+  },
+  {
+    "id": "ph-f18-nat-glowing-cave-shroom",
+    "name": "발광 거대 동굴 버섯 군락",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "cave",
+      "mushroom",
+      "bioluminescent",
+      "organic"
+    ],
+    "description": "청록빛과 보라·분홍 생물발광 갓과 크림색 대가 어둠을 밝히는 원시 동굴 거대 버섯 3송이 군락"
+  },
+  {
+    "id": "ph-f18-nat-lava-fumarole-vent",
+    "name": "분출 화산 용암 분기공",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "volcanic",
+      "lava",
+      "fumarole",
+      "vent"
+    ],
+    "description": "검은 현무암 화산구 꼭대기에서 시뻘건 마그마가 끓어오르고 용암 줄기가 흘러내리는 분기공"
+  },
+  {
+    "id": "ph-f18-nat-bubbling-tar-pit",
+    "name": "보글거리는 역청 타르 웅덩이",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "tar-pit",
+      "bitumen",
+      "bone",
+      "hazard"
+    ],
+    "description": "바위 테두리 안 칠흑 같은 역청 거품이 보글거리며 거대 짐승의 흰 뼈가 가라앉는 타르 웅덩이"
+  },
+  {
+    "id": "ph-f18-prop-trex-skull-shrine",
+    "name": "티라노 두개골 화석 제단",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "fossil",
+      "trex",
+      "skull",
+      "shrine"
+    ],
+    "description": "이끼 낀 돌무더기 제단 위에 안치된 날카로운 이빨의 거대 티라노 두개골과 한 쌍의 뼈 횃불"
+  },
+  {
+    "id": "ph-f18-prop-mammoth-ribcage-arch",
+    "name": "거대 매머드 골격 잔해",
+    "type": "prop",
+    "w": 5,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "fossil",
+      "mammoth",
+      "ribcage",
+      "skeleton"
+    ],
+    "description": "사바나 흙과 원시 양치류 사이에 반쯤 파묻힌 채 거대한 아치를 이루는 매머드 척추와 갈비뼈 잔해"
+  },
+  {
+    "id": "ph-f18-prop-triceratops-crest",
+    "name": "트리케라톱스 삼각뿔 화석",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "fossil",
+      "triceratops",
+      "skull",
+      "horns"
+    ],
+    "description": "덩굴 화환과 붉은 원시 꽃이 걸린 부채꼴 프릴과 세 뿔의 트리케라톱스 두개골 화석"
+  },
+  {
+    "id": "ph-f18-prop-dino-egg-clutch",
+    "name": "거대 공룡 둥지와 알 무더기",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "dino",
+      "egg",
+      "nest",
+      "clutch"
+    ],
+    "description": "나뭇가지와 진흙으로 엮은 분화구 둥지 안에 청록·크림 반점 거대 공룡 알 4개가 담긴 둥지"
+  },
+  {
+    "id": "ph-f18-nat-obsidian-glass-spire",
+    "name": "흑요석 칼날 바위 기둥",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "volcanic",
+      "obsidian",
+      "spire",
+      "mineral"
+    ],
+    "description": "면도날처럼 예리한 파단면과 차가운 유리 반사광이 번뜩이는 화산 흑요석 바위 기둥"
+  },
+  {
+    "id": "ph-f18-nat-amber-resin-boulder",
+    "name": "고대 호박 보석 바위",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "amber",
+      "resin",
+      "boulder",
+      "gem"
+    ],
+    "description": "갈라진 이끼 바위 틈으로 고대 곤충이 갇힌 황금빛 반투명 호박 수지 맥이 빛나는 바위"
+  },
+  {
+    "id": "ph-f18-nat-petrified-hollow-log",
+    "name": "이끼 낀 거대 규화목 통나무",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "petrified-wood",
+      "log",
+      "moss",
+      "flora"
+    ],
+    "description": "돌처럼 광물화된 단면 고리와 푸른 이끼·버섯이 덮인 쓰러진 원시 거대 규화목 통나무"
+  },
+  {
+    "id": "ph-f18-nat-steam-geyser-pool",
+    "name": "간헐천 에메랄드 열수 웅덩이",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "geyser",
+      "hot-spring",
+      "steam",
+      "volcanic"
+    ],
+    "description": "주황빛 광물 침전 테두리 안 에메랄드 열수가 끓어오르며 하얀 수증기 기둥이 피어오르는 간헐천"
+  },
+  {
+    "id": "ph-f18-nat-carnivore-pitcher-plant",
+    "name": "식충 거대 벌레잡이통풀",
+    "type": "organic",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "flora",
+      "carnivorous",
+      "pitcher-plant",
+      "jungle"
+    ],
+    "description": "감긴 덩굴손 끝에 붉은 반점 포충낭과 줄무늬 입술·덮개가 매달린 원시 식충 벌레잡이통풀"
+  },
+  {
+    "id": "ph-f18-str-megalith-trilithon",
+    "name": "고대 거석 삼석탑 환상열석",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "megalith",
+      "trilithon",
+      "stonehenge",
+      "structure"
+    ],
+    "description": "두 거석 기둥 위에 태양 나선 암각화가 새겨진 수평 덮개돌을 얹은 고대 삼석탑 유적"
+  },
+  {
+    "id": "ph-f18-prop-sundial-menhir",
+    "name": "태양력 선돌 멘히르",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "menhir",
+      "sundial",
+      "monolith",
+      "ochre"
+    ],
+    "description": "황토·적토 안료로 태양 광선 문양을 그리고 눈금을 새긴 고대 태양력 선돌 멘히르"
+  },
+  {
+    "id": "ph-f18-str-cliff-vine-ladder",
+    "name": "절벽 등반 덩굴 사다리",
+    "type": "structure",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "cliff",
+      "vine",
+      "ladder",
+      "structure"
+    ],
+    "description": "가파른 암벽을 따라 굵은 푸른 덩굴 줄기에 통나무 가로대를 동여맨 절벽 등반 사다리"
+  },
+  {
+    "id": "ph-f18-prop-boulder-deadfall-trap",
+    "name": "사냥용 통나무·바위 함정",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "hunting",
+      "trap",
+      "deadfall",
+      "boulder"
+    ],
+    "description": "4자형 방아쇠 막대와 덩굴 올가미·고기 미끼 위에 무거운 바위 통나무 틀을 괴어 놓은 사냥 함정"
+  },
+  {
+    "id": "ph-f18-veh-dugout-log-canoe",
+    "name": "통나무 속파기 카누와 노",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "vehicle",
+      "canoe",
+      "boat",
+      "dugout"
+    ],
+    "description": "거목을 불로 태우고 깎아 속을 파낸 뒤 뱃머리에 부족 문양을 칠한 통나무 카누와 나무 노"
+  },
+  {
+    "id": "ph-f18-veh-lashed-bamboo-raft",
+    "name": "원시 뗏목과 가죽 돛",
+    "type": "vehicle",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "vehicle",
+      "raft",
+      "sail",
+      "watercraft"
+    ],
+    "description": "섬유 밧줄로 엮은 통나무·대나무 뗏목 위에 기운 짐승 가죽 돛과 방향타 노를 단 원시 수상 탈것"
+  }
+]

@@ -1,0 +1,279 @@
+[
+  {
+    "id": "se-f18-ter-packed-earth",
+    "name": "에도 성하마을 다진 흙바탕",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ground",
+      "earth",
+      "road"
+    ],
+    "description": "성하마을 거리와 마당에 깔리는 차분하고 따스한 다진 흙바탕 심리스 지형"
+  },
+  {
+    "id": "se-f18-ter-moat-water",
+    "name": "성곽 해자 푸른 물",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ground",
+      "water",
+      "moat"
+    ],
+    "description": "성곽 이시가키 아래 잔잔하게 일렁이는 깊고 푸른 해자 물결 심리스 지형"
+  },
+  {
+    "id": "se-f18-ter-castle-cobble",
+    "name": "성곽 자연석 포장길",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ground",
+      "cobble",
+      "castle"
+    ],
+    "description": "불규칙한 다각형 자연석을 맞물려 깐 전국시대 성곽 이시다타미 포장길"
+  },
+  {
+    "id": "se-f18-ter-moss-garden",
+    "name": "다실 정원 이끼 잔디",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ground",
+      "moss",
+      "garden"
+    ],
+    "description": "다실 노지(露地) 정원의 부드럽고 촉촉한 스기고케 이끼 융단 지형"
+  },
+  {
+    "id": "se-f18-ter-white-gravel",
+    "name": "가레산스이 백사자갈 마당",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ground",
+      "gravel",
+      "zen"
+    ],
+    "description": "갈퀴로 고요한 물결 무늬(사몬)를 낸 가레산스이 선종 백사자갈 마당"
+  },
+  {
+    "id": "se-f18-ter-tatami-hall",
+    "name": "오히로마 다다미 마루",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ground",
+      "tatami",
+      "indoor"
+    ],
+    "description": "녹색 비단 헤리(가장자리 천)로 마감해 교차 배치한 오히로마 다다미 바닥"
+  },
+  {
+    "id": "se-f18-bld-tenshu-keep",
+    "name": "천수각 본채 3층 성루",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "tags": [
+      "sengoku-edo",
+      "building",
+      "castle",
+      "tenshu",
+      "keep"
+    ],
+    "description": "황금 샤치호코와 치도리 박공, 백회벽, 이시가키 석축과 철장 성문을 갖춘 3층 천수각 본채"
+  },
+  {
+    "id": "se-f18-bld-otemon-gatehouse",
+    "name": "오테몬 성문 망루채",
+    "type": "building",
+    "w": 8,
+    "h": 5,
+    "tags": [
+      "sengoku-edo",
+      "building",
+      "castle",
+      "gatehouse",
+      "otemon"
+    ],
+    "description": "양쪽 이시가키 석축 사이 육중한 철장 대문 위에 긴 와타리야구라 망루를 얹은 오테몬 성문채"
+  },
+  {
+    "id": "se-f18-bld-kabuki-za",
+    "name": "에도 가부키 극장 요세",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "sengoku-edo",
+      "building",
+      "theater",
+      "kabuki",
+      "edo"
+    ],
+    "description": "지붕 위 야구라 북탑과 배우 그림 간판, 형형색색 노보리 깃발·초롱등·목조 매표소가 있는 가부키 극장"
+  },
+  {
+    "id": "se-f18-bld-sento-bathhouse",
+    "name": "유야 대중목욕탕",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "sengoku-edo",
+      "building",
+      "bathhouse",
+      "sento",
+      "edo"
+    ],
+    "description": "곡선 카라하후 현관 박공과 남색 노렌 포렴, 수증기 굴뚝을 갖춘 에도 유야 대중목욕탕"
+  },
+  {
+    "id": "se-f18-bld-katana-forge",
+    "name": "도공 대장간 공방",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "sengoku-edo",
+      "building",
+      "forge",
+      "blacksmith",
+      "katana"
+    ],
+    "description": "시메나와 금줄이 걸린 출입구와 붉게 타오르는 타타라 화덕 창문, 담금질 물통·숯가마니가 놓인 도공 대장간"
+  },
+  {
+    "id": "se-f18-bld-kura-storehouse",
+    "name": "시로카베 백벽 토장 창고",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "sengoku-edo",
+      "building",
+      "storehouse",
+      "kura",
+      "shikkui"
+    ],
+    "description": "두꺼운 방화 백회벽과 마름모 줄눈 나마코카베 하단, 육중한 철문을 갖춘 시로카베 토장 창고"
+  },
+  {
+    "id": "se-f18-str-ishigaki-wall-h",
+    "name": "이시가키 성벽 가로 구간",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "wall",
+      "ishigaki",
+      "castle"
+    ],
+    "description": "총안구가 뚫린 백회 담장(츠키지베이)을 얹은 전국시대 이시가키 성벽 가로 구간"
+  },
+  {
+    "id": "se-f18-str-ishigaki-wall-v",
+    "name": "이시가키 성벽 세로 구간",
+    "type": "structure",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "wall",
+      "ishigaki",
+      "castle"
+    ],
+    "description": "기와 지붕 담장과 상부 무샤바시리 순찰 통로가 보이는 이시가키 성벽 세로 구간"
+  },
+  {
+    "id": "se-f18-str-taiko-bridge-h",
+    "name": "주홍 난간 반달 목교",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "bridge",
+      "taiko",
+      "shrine"
+    ],
+    "description": "황금 기보시 난간 기둥머리와 주홍 옻칠 아치 난간, 보행 가능한 나무 상판을 갖춘 반달 다이코바시 목교"
+  },
+  {
+    "id": "se-f18-str-hinomi-watchtower",
+    "name": "화재 감시 망루 히노미야구라",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "watchtower",
+      "yagura",
+      "edo"
+    ],
+    "description": "청동 반종(한쇼)과 사다리, 초롱등을 매단 에도 거리 화재 감시 목조 격자 망루"
+  },
+  {
+    "id": "se-f18-str-vermilion-torii",
+    "name": "대형 주홍 신사 도리이",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "torii",
+      "shrine",
+      "gate"
+    ],
+    "description": "검은 곡선 카사기 상인방과 금테 현판, 시메나와 금줄이 드리워진 주홍 묘진 신사 도리이"
+  },
+  {
+    "id": "se-f18-prop-daimyo-kago",
+    "name": "다이묘 행차 가마",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "palanquin",
+      "kago",
+      "daimyo"
+    ],
+    "description": "검은 옻칠과 황금 가문 장식, 긴 가마채와 대나무 발(스다레) 창을 갖춘 다이묘 행차 가마"
+  }
+]

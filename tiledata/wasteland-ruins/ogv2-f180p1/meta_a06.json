@@ -1,0 +1,304 @@
+[
+  {
+    "id": "wl-f18-in-vault-steel-wall",
+    "name": "볼트 방공호 리벳 강철 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "bunker",
+      "wall",
+      "steel",
+      "interior"
+    ],
+    "description": "4x3 modular riveted Vault steel bulkhead with overhead pressurized pipe conduit and yellow hazard baseboard."
+  },
+  {
+    "id": "wl-f18-in-cracked-bunker-wall",
+    "name": "균열 간 콘크리트 벙커 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "wall",
+      "concrete",
+      "brick",
+      "ruins",
+      "interior"
+    ],
+    "description": "4x3 weathered concrete bunker wall with structural cracks, rusted conduit pipe, and spalled brick/rebar patch."
+  },
+  {
+    "id": "wl-f18-in-cryo-stasis-pod",
+    "name": "냉동 수면 크라이오 포드",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "cryo",
+      "pod",
+      "scifi",
+      "clinic",
+      "interior"
+    ],
+    "description": "Vertical frost-blue glass cryo-stasis cylinder with 3/4 domed steel cap, coolant hose, and side status gauges."
+  },
+  {
+    "id": "wl-f18-in-decon-rad-shower",
+    "name": "방사능 제염 샤워 부스",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "decon",
+      "shower",
+      "radiation",
+      "clinic",
+      "interior"
+    ],
+    "description": "Walk-through stainless rad-decontamination frame with hazard stripes, overhead spray nozzles, pull chain, and floor grate."
+  },
+  {
+    "id": "wl-f18-in-chem-lab-bench",
+    "name": "생존 약품 조합 실험대",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "clinic",
+      "lab",
+      "chemistry",
+      "workbench",
+      "interior"
+    ],
+    "description": "Scarred steel chemistry lab bench with Bunsen burner, glowing orange/teal glass retorts, test-tube rack, and centrifuge."
+  },
+  {
+    "id": "wl-f18-in-armory-cage-locker",
+    "name": "철망 총기 보관 캐비닛",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "armory",
+      "locker",
+      "weapons",
+      "interior"
+    ],
+    "description": "Olive-drab security gun locker with diamond wire-mesh doors revealing upright rifles, ammo cans, and top ordnance crate."
+  },
+  {
+    "id": "wl-f18-in-medkit-wall-cabinet",
+    "name": "벽걸이 구급상자 약장",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "wasteland",
+      "clinic",
+      "medkit",
+      "cabinet",
+      "wall",
+      "medical",
+      "interior"
+    ],
+    "description": "Wall-mounted white and rust-chipped metal medical cabinet with red cross emblem, Stimpaks, and bandage rolls."
+  },
+  {
+    "id": "wl-f18-in-crt-mainframe-bank",
+    "name": "그린 모니터 메인프레임 콘솔",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "mainframe",
+      "computer",
+      "crt",
+      "console",
+      "interior"
+    ],
+    "description": "Retro-futuristic Vault mainframe console with twin reel-to-reel tape drives, phosphor-green CRT screen, VU meters, and keyboard."
+  },
+  {
+    "id": "wl-f18-in-mess-galley-table",
+    "name": "방공호 식당 일체형 철제 식탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "bunker",
+      "mess",
+      "table",
+      "cafeteria",
+      "interior"
+    ],
+    "description": "Bolted stainless mess-hall table with six swing-out round blue vinyl stools, tin ration trays, and condiment caddy."
+  },
+  {
+    "id": "wl-f18-in-rust-bunk-bed",
+    "name": "2층 철제 침상",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "vault",
+      "bed",
+      "bunk",
+      "quarters",
+      "interior"
+    ],
+    "description": "Two-tier rusted tubular steel bunk bed with drab olive patched blankets, pillows, welded ladder, and under-bed footlocker."
+  },
+  {
+    "id": "wl-f18-in-hydro-grow-shelf",
+    "name": "실내 인공조명 수경재배 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "hydroponics",
+      "plants",
+      "shelf",
+      "interior"
+    ],
+    "description": "3-tier metal hydroponic grow rack with magenta/cyan LED light strips, leafy crop trays, nutrient jugs, and circulation pump."
+  },
+  {
+    "id": "wl-f18-in-fusion-core-generator",
+    "name": "소형 핵융합 코어 발전기",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "generator",
+      "fusion",
+      "power",
+      "machine",
+      "interior"
+    ],
+    "description": "Heavy yellow-and-gunmetal turbine generator housing a blazing cyan fusion core with copper clamps and hazard skid base."
+  },
+  {
+    "id": "wl-f18-in-ham-radio-desk",
+    "name": "단파 무전기 오퍼레이터 책상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "radio",
+      "comms",
+      "desk",
+      "interior"
+    ],
+    "description": "Metal comms operator desk with backlit shortwave transceiver, whip antenna, gooseneck mic, headphones, and pinned sector map."
+  },
+  {
+    "id": "wl-f18-in-field-surgery-table",
+    "name": "응급 외과 수술대와 조명기",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "clinic",
+      "surgery",
+      "medical",
+      "table",
+      "interior"
+    ],
+    "description": "Angled stainless operating table with articulated overhead surgical saucer lamp, IV saline/blood stand, and Mayo scalpel tray."
+  },
+  {
+    "id": "wl-f18-in-water-purifier-vat",
+    "name": "실내 정수 필터 탱크",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "vault",
+      "bunker",
+      "water",
+      "purifier",
+      "tank",
+      "interior"
+    ],
+    "description": "Twin glass-and-copper cylindrical water purification columns with charcoal filter bed, overhead red gate valve, and brass spigot."
+  },
+  {
+    "id": "wl-f18-in-ration-tin-rack",
+    "name": "통조림 비상식량 보관 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "vault",
+      "rations",
+      "storage",
+      "shelf",
+      "interior"
+    ],
+    "description": "Slotted angle-iron pantry rack packed with MRE cartons, colorful labeled tin cans, grain sack, and 5-gallon water jugs."
+  },
+  {
+    "id": "wl-f18-in-wall-vault-sign",
+    "name": "방공호 구역 번호 벽 표지판",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "wasteland",
+      "vault",
+      "sign",
+      "plaque",
+      "wall",
+      "interior"
+    ],
+    "description": "Chamfered navy-and-yellow Vault steel plaque with geometric 8-tooth gear emblem and sector 18 stencil."
+  },
+  {
+    "id": "wl-f18-in-wall-exhaust-fan",
+    "name": "대형 환기구 철제 프로펠러",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "vault",
+      "fan",
+      "vent",
+      "wall",
+      "interior"
+    ],
+    "description": "Chamfered steel wall exhaust housing with deep circular duct cavity, 6-blade pitched industrial fan, and wire guard."
+  }
+]

@@ -1,0 +1,3080 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-floor180-p1-2026-12-01",
+  "owner": "A 로 하긴 해야겟는데 / 그래 그렇게 해 (전 테마 180+ 하한선 평준화 Part 1 · 기존 7대 월드 일괄 졸업)",
+  "decidedAt": "2026-12-01",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-12-01)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "A안 Part 1 기존 7대 월드(desert_east, sengoku_edo, wasteland_ruins, murim_wuxia, snow_north, prehistoric, sky_island) 180+ kits & 4+ 오토타일 일괄 상향 평준화 (415종 Carbon Medium + 23종 47-blob 오토타일, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "eb8cb4e40f27d078dff291e3f6bcc7908b40a666050fc02e99968ef0edaab767",
+      "kind": "terrain",
+      "label": "desert_east/de-f18-ter-dune-sand",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ae9d9e7befd025a9869d889e05ff81e015f5e56767465225da5a36875b6e428f",
+      "kind": "terrain",
+      "label": "desert_east/de-f18-ter-oasis-water",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "82823423b66c68ba9e81fbedc206e72331f8f2a6d064bbd67da39837f3f649c1",
+      "kind": "terrain",
+      "label": "desert_east/de-f18-ter-palm-turf",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c309fbd3af08820d3b89340d5913dde2e4e93066ac0bc74de9dce55fd56d3f4a",
+      "kind": "terrain",
+      "label": "desert_east/de-f18-ter-sandstone-road",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ff0ee0191e7744bcdebd4c324f23fd7f58ebc08bbba634f840c338937be287ec",
+      "kind": "terrain",
+      "label": "desert_east/de-f18-ter-canyon-gravel",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "65cd520421e68ca68d3128df26a3ecaac6be684cc7330b85b90610e2923cb1dc",
+      "kind": "terrain",
+      "label": "desert_east/de-f18-ter-palace-mosaic",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b76b042704769865bf586161b257850112591a2c095ced4d182a686e94885a5d",
+      "kind": "structure",
+      "label": "desert_east/de-f18-bld-caravanserai-gate",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "72cf31620aea63ef486fad060dc29569f5c5c5a4b9e4f99a2017acbe3b7196cf",
+      "kind": "structure",
+      "label": "desert_east/de-f18-bld-astrologer-dome",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "87d83cbb5015cb917af3e5247c438c1b202f92d562c73ff896f436d482842e97",
+      "kind": "structure",
+      "label": "desert_east/de-f18-bld-spice-emporium",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "f200936450283cdf5c5d2d3ec284469cd657af3d5665c8744f7aeef98a22bb58",
+      "kind": "structure",
+      "label": "desert_east/de-f18-str-aqueduct-arch-h",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "325684f8939d6ffedf69c138a3542e776af889780ffd8bdf9674d53be3f15153",
+      "kind": "front_prop",
+      "label": "desert_east/de-f18-prop-camel-caravan-pack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cb157461a2e5d7aa12107919e1907953715f79338c64f430d57c009f9667c7d3",
+      "kind": "low_furniture",
+      "label": "desert_east/de-f18-in-hookah-divan-lounge",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "96c781c381e098ce3cf53b284786e3846e2b693811f4e733b9828a863e0da1d4",
+      "kind": "terrain",
+      "label": "sengoku_edo/se-f18-ter-packed-earth",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "693642cc75e9987f14c19b05151494a130fe5d74e15277910ae6b056474ecdf6",
+      "kind": "terrain",
+      "label": "sengoku_edo/se-f18-ter-moat-water",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "865ffe225a9dabb5c132684eb542db669cbe8f9cea1affefb02b7ad3a4961ec2",
+      "kind": "terrain",
+      "label": "sengoku_edo/se-f18-ter-castle-cobble",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "655810f2fa0a9f2ab93255c58fcf67558d5b23d7c29d2e5fbebc8a56c855e678",
+      "kind": "terrain",
+      "label": "sengoku_edo/se-f18-ter-moss-garden",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "706e804079a1f920c547c7b1e88e34e506ba6f8e17eee5427a389feccf0066e0",
+      "kind": "terrain",
+      "label": "sengoku_edo/se-f18-ter-white-gravel",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b056c32afc92f35e61563057a7c64f368b155d8ec5a897c7fdee8128e8bca213",
+      "kind": "terrain",
+      "label": "sengoku_edo/se-f18-ter-tatami-hall",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bce5c4d88368473bd54e712385d13ab815b8244cbf4aa15b2ae7b4b645b4d338",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-bld-tenshu-keep",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "6ce67d7b95aa4ed15441bcc59101730e11ce90c91466b577a682c045b57eeda1",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-bld-otemon-gatehouse",
+      "width": 128,
+      "height": 80
+    },
+    {
+      "pixelSha256": "08c6768f9fe2d086a9a47dd734b7fe1bea837145c1aca1d4b9069eaa91c62806",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-bld-kabuki-za",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "10fb6b9f411e6bac69edb1ae645e00c776486b329d368e5d523d1bb3a465466b",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-bld-sento-bathhouse",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "ce3f93a925c205c60f50ff21563c13b0283f1d5faf500dbcc5b055d51510040e",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-bld-katana-forge",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "dc4d40c7dede0b93e0e991f1ad428fda338613c3e61488a466daa3fe7144fcf6",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-bld-kura-storehouse",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "9c94f4e6191ba427b6226165b1fc4f66111f9d4b6297196d27a171781b0c2c66",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-str-ishigaki-wall-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d2623346d66a2cf624fd2bdc2f42bc46ff0472f19bdc63f4cf10679fa72eef5a",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-str-ishigaki-wall-v",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "33f8f2ba257fbfa2e5b05b000e0c75fb2c6f729ff9dfb966d007d308865f589e",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-str-taiko-bridge-h",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "937ad195783ab4a078bc48645b3fcf0dc8f9e48e20214bd364e0d322c4999250",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-str-hinomi-watchtower",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "0c74754ea537be8e7a3005296eb4b09585b820c9fa3169214895293cb3a4e206",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-str-vermilion-torii",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "92828f75d4258ffaac5cf33e16edb9a9e24440cce1350b802b15166872bf911e",
+      "kind": "front_prop",
+      "label": "sengoku_edo/se-f18-prop-daimyo-kago",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5c13b7ecd1b34fcf40bfd76a23fbfe374e21e39a7299dc5a80dcc6ddd737fcf7",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-in-shoji-wall-bay",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6c5242e24ecdf2934ce927af74c48fdd9b4c5e1b9d10e5f9206be74f9dc891a6",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-in-tokonoma-alcove",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "21b013deb98f82ac4521473f96b0221c675583364ea8010becbb75f71b879783",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/se-f18-in-daimyo-dais",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e61816e684f8d87bffd50544eb200780ccfc3dbc65bbb9c01c0cb683af98a2d4",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/se-f18-in-gold-byobu-screen",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9228de174d2ad021379be49f802a0f54437a8c07b75a47bf0bbcd7ba557eef72",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/se-f18-in-gusoku-armor-stand",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "36500af6ab279727f56fee9b39d04134dbb86e959d51a0323ff4ba0c475e0866",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/se-f18-in-katana-rack-triple",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b60dc0c427647f3966bdc859e6d182b3a4344ae284868299aecc6f1bd7bb4ed2",
+      "kind": "low_furniture",
+      "label": "sengoku_edo/se-f18-in-irori-hearth",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "da8bee9628e0d41507bae04d3dfd896aa484e99a8e92f8a8272327b030a40b7d",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/se-f18-in-tansu-step-chest",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b2b6abc66c9b5e285b98c16dc928696fc7cf632f0910c14402f892807034a3db",
+      "kind": "tall_furniture",
+      "label": "sengoku_edo/se-f18-in-matchlock-rack",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9162f2d93b9d4be19b7f9c673abb59bc50178f1bf1f9b6ce916688708f5891e7",
+      "kind": "container",
+      "label": "sengoku_edo/se-f18-in-shinobi-karakuri-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1e1dcd6f236fce2a1686eb417d7209d348d2f0e27cf0b5a310282c3ed81c04fe",
+      "kind": "front_prop",
+      "label": "sengoku_edo/se-f18-prop-sake-komodaru-stack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "069d9160994f4631c17201b9c0db7541e748a7dd53b66938c7ceed7e61f3fac5",
+      "kind": "front_prop",
+      "label": "sengoku_edo/se-f18-prop-dango-chaya-stall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f9eba247a8c7830d4cbd09160a6c147d79b791f7b59201d1e64dccc8e22e6bc0",
+      "kind": "container",
+      "label": "sengoku_edo/se-f18-prop-rice-tawara-pallet",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6db7e09506d0ba34cec0bda2d91ff42fa488d38915073228afd4faf255be38f7",
+      "kind": "front_prop",
+      "label": "sengoku_edo/se-f18-prop-tsukubai-bamboo",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "07dcef61e45db815610ff95abb2efc3ad760deb5b258b9c31c7f89d65979fd86",
+      "kind": "front_prop",
+      "label": "sengoku_edo/se-f18-prop-yukimi-lantern",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f06fff45175ba3d7726963e9e167eba0f88ebd8547fb998986a5ec689dce3979",
+      "kind": "front_prop",
+      "label": "sengoku_edo/se-f18-prop-matsuri-yagura-drum",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "531c1d712f084a030c3aa2de56614b34a0b02edd54269930ab6d1c0d0cd5a9c1",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-prop-jinmaku-camp-screen",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3e31a213dc8acb2ef3b11d7b44fe970efee3eda3150bc1c57498cab086a9e91b",
+      "kind": "structure",
+      "label": "sengoku_edo/se-f18-prop-bamboo-spear-fence",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3f2498db407bb502741b54a307e9cf5c94edfdb861286d120bc7945dae589e15",
+      "kind": "terrain",
+      "label": "wasteland_ruins/wl-f18-ter-wasteland-dust",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b0853154290ddf7a3f68cc39a12f1cdc38b34b52a22a7f6ff1e6cb17a2f5937e",
+      "kind": "terrain",
+      "label": "wasteland_ruins/wl-f18-ter-rad-sludge",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7dd5cf8f306bbc95e8200bfb8961efa3bd62c0a909e98a0d19dbd24154c9ee1e",
+      "kind": "terrain",
+      "label": "wasteland_ruins/wl-f18-ter-rubble-gravel",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0a002de27a7656521c03eccab35e8c431722081530cbf42034bf580c3b2f447e",
+      "kind": "terrain",
+      "label": "wasteland_ruins/wl-f18-ter-rusted-grating",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ffc8aab1d3d456d30e04e18fd6baf5d777e447a6986697acdcc0cd35cdad3bed",
+      "kind": "terrain",
+      "label": "wasteland_ruins/wl-f18-ter-bunker-tile",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a32cf7684262996b88cbe8ddf740a98572396fdd47857536a688c89596a7482c",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-rust-diner",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "192b05a34b652df18667ca11a23b44aa490e2d3cf88fc61ce047adbf4d76082a",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-scrap-clinic",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "b08fe081a224faf0c2ab289938cd4e353afbbd81ca01428a4b514f3c4a04465a",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-radio-shack",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "da4e19df38ae756743c7b0f7a9f90c07fa33b8a31b7f5de6908abdd67ec9a6b6",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-scavenger-saloon",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "3452a70436e757e9ae03a5355cb94fea4f3857fa9d04a53c36af2fa6248c5a95",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-hydro-dome",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "80a86669aa39ce3c4a81ea0334f90baf427eac97df87e0469f906a1463f01249",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-vault-blast-entry",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "2e387f6dd4cd623ddee6cf711d34563c0683ba67c838b5fcdcea515555624709",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-solar-power-shed",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "c197e8972467e8e1e0eea7019ef82e23cc7a7b0a47d09a4f58edbd0264f2e366",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-bld-armory-container",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b8da2b5e2a6cd7fc1f6571d25ab1964e4b7c5166ff1f96a67b31c7d3eb0b3bf0",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-overpass-ruin",
+      "width": 112,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e34bdf72ccd973eacaf78a8adadcb66ed234a09b82146d0fef5b4510050fbd5a",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-jersey-barrier-h",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c6e657a18c775823609fbfdf9e5a792cedcd1b8ce9e0be4327e5ae02bf1c28e9",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-jersey-barrier-v",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "dd2f4d235259fc229a2de89cdca7a59f94daa45c1e9d97a39c1365172a7fe318",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-sandbag-mg-nest",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d554606b9e9e6681cae58ccd6a2510ecdddd522167673b43795014539562a38f",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-ruined-billboard",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "cea130dec8c53a579842d6cc77e80ac5e41dc6c2e137705ed0147f00dadac62b",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-rad-checkpoint-gate",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d5042a334ccff3af9b54bdb5e2ccd4f7a9ac37570f03b5036a9c1b5dd880a8a1",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-veh-war-rig-tractor",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cbf2db4ad88723dedfbcb9753bf050447034bcdc2cf11a1ffb6c77a61216c2b1",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-veh-schoolbus-shelter",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "468ccbb4eea5f2e2fd4934c2544371e815183cbd9fc282d97c70d324c0d73b12",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-veh-scrap-chopper",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e3b79631a3c7b8e05d45fd3229edc5d8e3b8212829b84c48a5d541b018aa3a99",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-veh-water-tanker-trailer",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5e960cd9338a46a88eabf8849895562780c5e162d90624d7f16598896c22c2e8",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-veh-burned-sedan-hulk",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "fa0a6d64c4a1aef834f3d0e7d3dc5259cae5a5a9ada653b1f40b1f35b0e600a6",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-str-wind-turbine-scrap",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "443601e8d975129d067fefaaee9469b905f7f409eb78c5238bee4ea39dc81932",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-radstag-spit-fire",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0506366fdd3b3850a5a058d6c33c3af1e41e2a24f49ed49305e92c0895b7df83",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-prop-salvage-gantry-crane",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "14dbde733a519098763ab598b15e041dea126fc0cd1a82cd2d0cf52c7fcf9b25",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-emp-coil-pylon",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6b564675e2965fd973592ec06a28da6617599314a5527bd43036a0ca84c96bb8",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-scrap-baler-press",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0be1f20392c5dcd8f82c9c4b8a6bd70c78033987039bf16bc7ee41ab7ecd7438",
+      "kind": "container",
+      "label": "wasteland_ruins/wl-f18-prop-toxic-drum-spill",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4364f947684f68142649163d8f33ed75e346906b90ea20db0d04d605c1c38940",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-prop-cart-barricade",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "967efaad4e3a4906de71cbba8b5752bc4bb303e4dc2b4fddd46d0191ef1eda08",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-hydro-planter-trough",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "52eeb4528280e1d3676864292adde01b6d6584bcbb3c895a553c30034d9c1f26",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-solar-water-still",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1927a911fc011f5c68c2ef70a2e9b31aef231763048cdb683adfb62711948798",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-prop-crow-nest-lookout",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "9f2734ea1a69feae6490f20d3dfdbdd62be6329c000cb34cd259e2583a65079e",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-raider-skull-totem",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7e8ecf5c74464a430cd533b9d881b6f8d9fc59dd233f44fd896bfe45a9bf3f41",
+      "kind": "front_prop",
+      "label": "wasteland_ruins/wl-f18-prop-geiger-siren-post",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f826c470f31c13327d0a5e68d0b040911a3d0a275a03e20f64ec95669198fd52",
+      "kind": "container",
+      "label": "wasteland_ruins/wl-f18-prop-jerrycan-fuel-pallet",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "75932ed0ef422c41c12fa590dd4cb4faab19d19c433a045b7432812cb47169bd",
+      "kind": "organic",
+      "label": "wasteland_ruins/wl-f18-prop-dead-joshua-tree",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "00c5c3795c6fd1cb1c409a0cf589e267111a7ad9aff34c0cf93c712d173a1a78",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-in-vault-steel-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "596c95c13b0ae781cc9c918cb0de97dae85dc26e069d5cec41b12d3259c0f692",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-f18-in-cracked-bunker-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3478ada8316e7e880aceefa86e689254d6d35d3604d03af3128e64073bf38209",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-cryo-stasis-pod",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9267a1221bc7f294f930329a173359a53b2be882f206bd33440a2c92812e3579",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-decon-rad-shower",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3a47e932509242c7c9ee36a837b8c8b0eaa34c0d4b740933435bfd08689524d9",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/wl-f18-in-chem-lab-bench",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c0297978c5678a25ecbafc52bdbaa3cf5983944d2c91c6a2e68e02df327dc114",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-armory-cage-locker",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b21bab8f38a047fdd26381e6de23676f83ee3545600a2241a8e085b70003d259",
+      "kind": "wall_mounted",
+      "label": "wasteland_ruins/wl-f18-in-medkit-wall-cabinet",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "53d1b3add7c5b7576413187a84af97312ae3296480b981429c396445cab8b7b9",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-crt-mainframe-bank",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8c86c5d3f8d7e1506b63c05bf0ae897293f58f616f4c67d8c47d818c174817f8",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/wl-f18-in-mess-galley-table",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "86e3728765a627ca3b740893dabcecba078c1113ca35a4ccbd14518eba33c4f9",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-rust-bunk-bed",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "357d60935dd03827990b65a75fd81bf6096714b7de32ccc6b9bad6d3a2a5577d",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-hydro-grow-shelf",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "03aa68ac6e937631c8057762cd5a6768bef9f8fc2874511e03c915aeaf18b2fd",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-fusion-core-generator",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d63d50fe605a1a4838382f5d6fa285019ebdbadeab0b23e1ff24d021ec6cfba7",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/wl-f18-in-ham-radio-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bdf5d91084fe97e6898f27821dabd3a77bd5cb163caf2558a024a7a3dd34f64f",
+      "kind": "low_furniture",
+      "label": "wasteland_ruins/wl-f18-in-field-surgery-table",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "650d67503dfef3bd3803f08c5443669be54d352055d3f83ba3c48e46216766b0",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-water-purifier-vat",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7ca591cee89c745093cb9e45ae2274182b4f934ed98a020028670c271c19b334",
+      "kind": "tall_furniture",
+      "label": "wasteland_ruins/wl-f18-in-ration-tin-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ee874c7088b742418f3b1b1934c4b8dbf2d8ec5e3474ad43435fe28412060854",
+      "kind": "wall_mounted",
+      "label": "wasteland_ruins/wl-f18-in-wall-vault-sign",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "61ac4fd97be34f392b11300b31c16d4bc07ffeb3dcef18716bd3a89c6195fa12",
+      "kind": "wall_mounted",
+      "label": "wasteland_ruins/wl-f18-in-wall-exhaust-fan",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "52361cf54a688179fefc538a7d7c3a7ce428d8601ffe9ee3e5887c4247ff8641",
+      "kind": "terrain",
+      "label": "murim_wuxia/mu-f18-ter-mountain-soil",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4ad0e0a23e7fa62b58e2089b5c18958101a29e2990e0f919b42369b7fb28e0f6",
+      "kind": "terrain",
+      "label": "murim_wuxia/mu-f18-ter-jade-stream",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "165a1d8093d3ed5d91e754bb5f38c2731fb0d126b429fa15ab29ddc7deae5b6b",
+      "kind": "terrain",
+      "label": "murim_wuxia/mu-f18-ter-bluestone-road",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "17500d3febab5bdde3a2859beeca9ee75e419be1fde1a17ca26cc3e00b74bdd7",
+      "kind": "terrain",
+      "label": "murim_wuxia/mu-f18-ter-bamboo-moss",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "36e5f6c8ef83e5ad5a6bbade566773be9e082c851e20bd0b6504f264b79fa024",
+      "kind": "terrain",
+      "label": "murim_wuxia/mu-f18-ter-courtyard-brick",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e0248829675d381385c2a84776f9e766ad3563621198ce024cf9a01e9065ea02",
+      "kind": "terrain",
+      "label": "murim_wuxia/mu-f18-ter-wood-hall-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "815cdc363540bc2463213cc411044c000087475390e3c9b677b1ed3cf94e2622",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-orthodox-grand-hall",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "9bfbf8cbdd4beab9a3709b376b14c778afe35c6a24a278daeefe1b2e6fb8bb27",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-demonic-blood-pavilion",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "9a0ce2d7cfe895648dd5dbf21e370b770bc7ce29578559d75a30a1647b5a5d9c",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-beggar-clan-tavern",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "7e2707d9785952031a1a96b2f34f96fe2d1ddbf96c9d38f11519d30eb71da0df",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-escort-biaoju",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "56c8aac99bca936c8c3c1974ea7b4f2246de16d9464668a89790a4dc3fe51106",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-jianghu-pawnshop",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "1e010517ab726f3feea71cb91e3f3181c782317c183a1bfef6ad7946512d6b06",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-herbalist-hall",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "fe4b56426540398501b7bf73bbebde8dfc058a914a604ebc06d0fe93c2db5f46",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-silk-brocade-shop",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "e49a963cfe2bfc4c1c7a3350744351e1c699f53717bac1ce723dcd91e0782ad0",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-cangjingge-library",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "09ae1d333bcdb2de8402d9113501a81296d330cdfd3723a95fb4cc64796a7798",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-hermit-bamboo-hut",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "4201c57d53a5f3ccf9c260ad1c1bd6b5a57206a1adf27725ab43bda913becffc",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-bld-ancient-sword-tomb",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "74e992b3fb167cf30a0919e429f65ca28d85a4b1556bbbff0337f8bc5e7f2589",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-glazed-wall-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6365e1d0fc3a65206a1ac903f8dc9caac7b3d9baba64ac40f950d4d8336e6733",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-glazed-wall-v",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "07b3766c5babac4f65a9fc33580f70b5b1e25ff830ee9dfb0dfc71817a7baaea",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-moon-gate-arch",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8eed2aa4584e8c976e3271de509c6159d2bb683a6c2b6dbbf5e5286deab1b353",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-marble-balustrade-h",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "512d9351c8c45d0a6f0b4f1fc16382d1032ffba25e3fe67e83a201a8c691895c",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-covered-corridor-h",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "940ca419210cc63203f0e61cc200569b5c6a521d8bc0753335aecfdcc03e6d70",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-hex-plum-pavilion",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "37b9a44f1f99bdd4857c2fe0d714c5a2ae2bde242e8bad3a1e9d4516dc738b95",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-giant-sword-stele",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "a754091572f30e9904bc2b8902649d429c609a6b901bb9f8f06264807e90b299",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-meihua-poles",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8775084ef30c1448c4c9b5e53aaed2ddff61ca5cc346394848b92402743cf379",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-iron-palm-wok",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d336824eb0df3c50e74470af992c43220649cda40a6af4e67e480ab998ad58d4",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-archery-straw-targets",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3adb50c0e4a3881626ff36f136c6433d28207c55d4f9899eaf53dac9616a08d3",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-veh-biaoju-escort-wagon",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8482c1e7e4d934b4e64c82fd6a155480da61afd89e9bd7edf2123e5feb459fbb",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-veh-jiangnan-sampan",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a220f9d140cf1bc1003de1db7aca26aec2e1779574cacb102556d434590a99ab",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-steamed-bun-stall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "30a461ccfb6255b6ec0ad614ddf35732806c2e38d9dc95abd12c2326176496d5",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-noodle-soup-stall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0891d261248cdf6ced6196c34572ddb992c4dd8bcc7f9ffe0ab6ff4729c9e08b",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-scroll-painting-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "785e500ded97215378b7ebb13d5535b8d8b080d0fb2193f9c03b8e33c5a4eaa2",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-jade-curio-stall",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8f1f765b763fe6f0f1d544cea0811fdb08aaa5c3af7ab5acbc744e8e5b2125a8",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-herb-sun-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ad532ab692c03cc5582ca83e848ba23e9dafa11c7503c4acdd5aeff42e3abbbd",
+      "kind": "organic",
+      "label": "murim_wuxia/mu-f18-nat-weeping-willow",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "68c867bbc902a4794ff116d1373851f61d02ab53baa0c88a99caabd8bb4f5eaf",
+      "kind": "organic",
+      "label": "murim_wuxia/mu-f18-nat-ancient-cliff-pine",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f41dc906b4e1b962c3bec2cac9e0a0532311274bee2ad62b94d58b545758eb7f",
+      "kind": "organic",
+      "label": "murim_wuxia/mu-f18-nat-emerald-bamboo-grove",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bf0ce6a9e0bfad48b5f85d6930505978c78d9f7ec86e4e03373f91c8a608a7d2",
+      "kind": "organic",
+      "label": "murim_wuxia/mu-f18-nat-plum-blossom-tree",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5c716708331d412a2ff1dbf70c4b8dcb443ee0eb0d38b813137403b8e016c4a2",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-nat-scholar-crag-tall",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "68434064b81bdff4783842d605ed18b3feac5bb6bceafb763809aff56befb36f",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-lotus-water-vat",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "061f9a361b3777f1fa5458d1ca388f13bfa2109ab4941593984e4d62a72f8d0b",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-sect-war-drum",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a6d50c4efa2e1bb189cbeedd1fb050369bd9436eb989fde38a8d09415b02f5df",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-tripod-bronze-ding",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c6175c061f8deeef2c7efab542ec386ee8ea31ed6d581713e017f3d9145d5b78",
+      "kind": "front_prop",
+      "label": "murim_wuxia/mu-f18-prop-martial-stele-tablet",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7d0518b68bc5e58b1851326be2e722b05362abd192f0907a3eae408a6523bcdb",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-str-rope-gorge-bridge-h",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "66c23b6e3bec4ce76704090ca51636cf7a9b0bf8a45611a2ad52c11973ac7709",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-prop-crimson-silk-arch",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "805b6721c5bc6c52cc26648f4d492cdce16a437ebc03a9d5b8c555e7b7c627c8",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-in-lattice-hall-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ecaa8c672aea35bc6d6bf6a72e26c36063ff7d3698f1941b6831443a2d17d31c",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-f18-in-stone-chamber-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "eaf02ab6899a95e162efcc6282c468ba53dff444711a9fc1dcfdf25a2ea7b949",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-sect-master-throne",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6d6bede70922efbe2466772a4a996f99971bfaf05ded1e7d9ea85dc15712de83",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-ancestral-spirit-altar",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3dd02c22105225c482ca6fd0a7aa2646e9f212a87ae4c1c962038a8e7b83a11a",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/mu-f18-in-cold-jade-bed",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1a478e8963abf1bc4b3c6a670f5870cb1ca6f5a1dd6c6dac77a780e8f31ef47a",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-alchemy-pill-furnace",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f7e034ded4942c0d16c3e33596cf8f09fb61256d5715381803a169b389116ca8",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-acupoint-bronze-man",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7c816f6e73ac9bdf1c52d513a0ed96143ccfc8512f3dcd6033032df0e35a2a18",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/mu-f18-in-guqin-zither-table",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4cd44c1fca1378e738f5fe56ff2223b6201539875fa97d02fa65c7ad1810aa62",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/mu-f18-in-weiqi-stone-table",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d35442a33a681797aebe5ed8199776d1302a8e25458975e968e09799c51fd3e5",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-secret-manual-shelf",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f4e548e73a7b99633384367b9132d8cba24174f95b93ae91cd1212a1fdbb981b",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-sword-display-cabinet",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "32155c28c3e048c5cb2c99fae159e3c3225dfaf573959b83139f1f1a29bccc74",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-wine-cellar-rack",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e6e7a506b8d08bfc8981a3cb7662335a035b1139df34592805692c6ab336aa4f",
+      "kind": "low_furniture",
+      "label": "murim_wuxia/mu-f18-in-baxian-banquet-table",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a15d73597f1dd2f6d97697e30142d498e03950afcf4095a3fbb2cf93745e99d9",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-landscape-screen",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1f83ef6d6ae2e0734d49beb103735d3a5f3480a433d9a6d029c65b72e4f22c0e",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-canopy-silk-bed",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5d37b68499cc1ed86b60e7c729b2990e0c0a0b37e062663ff1dd38f275174cf0",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-crane-incense-stand",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "73692ecb18c27d3db5add1607508a658dee9b9f93e887b60bc8daf731466d996",
+      "kind": "container",
+      "label": "murim_wuxia/mu-f18-in-poison-centipede-vat",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "29cd71c4316a408d9a5595ba15d8c6508b8dd101d302b9b8ba4e5967ca880c8d",
+      "kind": "tall_furniture",
+      "label": "murim_wuxia/mu-f18-in-celadon-vase-stand",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "776413e6b8b75d2588ffd42b36acd886dc125b6a56456e223d37df2cf8e58e5a",
+      "kind": "container",
+      "label": "murim_wuxia/mu-f18-in-lacquer-treasure-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d660edd49ed68e0252b3aefa204327a352e3311204c261f3e9442cc54cfd411a",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-f18-in-wall-plaque-zhengqi",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c87a00fb4da3c7e8f29df67b00b1835c525849e2fc68a9f9a640feffded264e0",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-f18-in-wall-crossed-halberds",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0ad7208f7f8149c4a2e3d6b7b189bed086de2ad8f238d2ade2729afba611473f",
+      "kind": "wall_mounted",
+      "label": "murim_wuxia/mu-f18-in-wall-tassel-lantern",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "90f219810b90017b27da5fc76047516486aaa934151724527241274194277987",
+      "kind": "terrain",
+      "label": "snow_north/sn-f18-ter-nordic-plank",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "63364528ce63b8df6ef682ae1b14593c3802e0e2ce1f9989172f2e496aaf0e4e",
+      "kind": "terrain",
+      "label": "snow_north/sn-f18-ter-runic-flagstone",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "11b2aa9dfe2bcf58f9a205186b11e961fa5a7f62cfe2aa634a894dcf01e5e6be",
+      "kind": "terrain",
+      "label": "snow_north/sn-f18-ter-glacial-crystal",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "19561752c7042bd66eae70c8b1b408e2a029b377c4d3d4a59be88166f473fc63",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-jarl-mead-hall",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "ca31ba01c00e2cb5509a28652cdec7e4f73acbf320b322e84fef4b3205d5a4d0",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-stave-sanctuary",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "4b2ff6336272bfe27609cf824a45603f9294e8af231ea0a8ed5dc6eeb99c1a9e",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-dwarven-frost-forge",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "243a29730d5ef3b2510bc525b79cf4e6e4d3dd9c8761206914b6384a38fb7b2c",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-hunter-fur-lodge",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "54b9668114e62c75dbce0c257447c779adc71551821aaca3f93abca46c996536",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-icefisher-boathouse",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "ea07c3f4f69cb9f5effc80a87d346af3d6be28f924e0fa5d9ec2d1ad8c66a1f3",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-glacial-watchtower",
+      "width": 80,
+      "height": 112
+    },
+    {
+      "pixelSha256": "4dfa8b7e1fe741db0e0a71e5071ace9e60217cb60ca4eafcd8a4a7eaed23a255",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-alpine-hearth-inn",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "55870879eed646ccd8a081675f74cddaba8fc923b486ff5e698606d82edd09da",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-reindeer-timber-barn",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "9631b400ee9d2dbf07aa223400721a79c221b1911cde93fd830448ff0d35e267",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-aurora-mage-tower",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "pixelSha256": "d72d16f830591769212a94cdcb1da9bee6a41b15475a0706afe291658d066991",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-bld-hotspring-log-bath",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "930064b2842ad40346020583e30992c515161dbdb3d6d22888896e2bd63d1099",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-str-palisade-snow-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "516f846d83cee13dd25c824454dad40d09668e13f5d826d8a2780b1237c96731",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-str-palisade-snow-v",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a103856ba623bf33444324a71f4dfe96416acc0289282544fb3a122f523e1b9e",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-str-horn-arch-gate",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "beb200f3b7cc637cb892ddae16fc35bbc139799a6e6593e8f0f261b08187e1de",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-str-frost-stone-wall-h",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5aeac7529c75d7b6e2409c927ff4467b7cd09b4774e55b6d79544609d9f7ed1",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-str-glacial-ice-bridge-h",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9d6941cc7b0a58eae320a29a57982648703a1e26450b195767d6f2778ac25d72",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-str-timber-creek-bridge-v",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "2d9ff172e8771da9c8b96bd31417d85242d6a00e55a74ddd5785b3fa29a8b176",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-veh-viking-longship",
+      "width": 112,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cd4ddb0d931a24f5a34a6f0add874059a1fad8f40c29ad7514f18aeaf59242cc",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-veh-expedition-dogsled",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f1148eb56389308689d5ed4709a70068043c12560cf68f4e0e5f25c9cbcf9786",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-veh-carved-reindeer-sleigh",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4e6ac23d1beb1a11003f1bd88598777ab7c481c542e1bd0eab1e7600eec75f5c",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-veh-tracked-snowcat",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "72cd448b0c30570cadabbcde07e78b47632421af6f9a6a34fdbcab481fb53e62",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-ice-fishing-hole",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "055e09d723d7e9644101dbc596946c26be160f93211625f6060bfe0c306cf3a9",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-prop-whalebone-rib-arch",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "76fb97907ca46a1e65a8fc9013508a9a67d80a0807b7b7670908392cb8a2a454",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-nat-frozen-waterfall-cliff",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "cbc7dafc0b4650d311c50d29c7a0669def4043c6374e6919ad9f1bd63619b8fa",
+      "kind": "organic",
+      "label": "snow_north/sn-f18-nat-snow-spruce-giant",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "e44b8a94d245ee45ce080d6d911572315202295044c258b9b3e6a5e727b739fd",
+      "kind": "organic",
+      "label": "snow_north/sn-f18-nat-frosted-birch-clump",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d5063c99d5ec42a0980890aa1b3b3c0023a0a5570070475643d3172314703718",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-nat-glacier-crystal-spire",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3d0a330a333b40a585455dfa5c2381615220408a69158be7822e22499cc2e7a0",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-nat-snowdrift-boulder",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "50d70b8e2ee87a556caf4791313e47fc282d077bfb0acece91d99671e5b19c2c",
+      "kind": "container",
+      "label": "snow_north/sn-f18-prop-firewood-snow-shed",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "198cf0dbb5e4db4220f7dc60ef5d5dd5f50bd6523ac420499f60d2b59407ebd7",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-smoked-salmon-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0b9b33f364218231897d65401d1328f5553287859a8864cff5dfdd2407bb9e08",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-outdoor-frost-anvil",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d9a050f4ae01b92f62f49c460218a45717f59da745fa5f4598f42da1b1303acf",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-rune-beacon-brazier",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3f3c7b915970349b06da17e34dee34d8a7c7f883d0fa1a2c426531dfb42e0321",
+      "kind": "container",
+      "label": "snow_north/sn-f18-prop-supply-barrel-sled",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3d3ccf327b5ccce6483f2a22fa0308d8ef1f39af2df0dd01c6cef3071eca7770",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-nordic-waypost",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c50200080a3f5ab75135b698674f04559d89d916d4323a90cca72e3084451a5c",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-village-snowman",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1b30411f99e71b6018de07934f3225e11dd0df8a543e86a2435faa8f19d2bd9a",
+      "kind": "front_prop",
+      "label": "snow_north/sn-f18-prop-frozen-well-windlass",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ecddcc80c1f7e46b5d792e24f60ec284073b7e4da75b612b2d6beda3c125c70a",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-in-carved-log-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "204a4d16daedf9d846ff90eeac76a0262781880aedf52ebc60268934da7f2ec5",
+      "kind": "structure",
+      "label": "snow_north/sn-f18-in-frost-stone-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1aeab8297dca68eabcf04eb07947b958754b700830f9389e54a9fe0afa29de1b",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-jarl-wolf-throne",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "16ecb49d6d9dc5097f26f7085e752559d30b4a6ba60f08a2692701a12feac80d",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-longhouse-firepit",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0dc7f61b4ae1d1aacfb4f81acec1a11b1809a88ce3728e5dc6aabfd7cf281c71",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-viking-feast-table",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e66f1a404cf9165064bb99b58735ddf65facd4c077659c5b4786a1e30c35c6a9",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-mead-cask-rack",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "07753fb25543fb60cb466a0ebbaf4f3f2bce2a315b60c8156f224c293d68aa82",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-antler-brazier-stand",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "396b192052f4fc7fc2e65369780a0067086403e728f434529b742d275d58e66f",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-fur-draped-bunk",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7d77018a8b2eb7b3341c4e0d118492461de9319ad3be532e8356b892df82911e",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-nordic-warp-loom",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "234b4f002fc985696630a1edc910d87ed25312a86951b14be533f72c9614a3a6",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-cauldron-cooking-hearth",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d2666d0c22ff8f36c1193103eaeffd7220034ff92b5efaf0eecb61a88e0d8575",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-skald-harp-seat",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8b97dd340513ec05689ce854046d0c25c36888357223dc59ca84de764100e27b",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-tavern-stein-bar",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4bcba511fc67e98c545dadd3dad934666d8f2e4c0bfba58b950af24738b47229",
+      "kind": "container",
+      "label": "snow_north/sn-f18-in-pelt-iron-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "76dc3f62b4f40daa2a6c89eea4cef1387e22baff3aa51c6c26c09dcf8b82e918",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-tallow-candelabra",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2c4af14c7db2dd97ff17b80b99c6656d836c9e46464694ee8db92f47cc44a644",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-woven-nordic-rug",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c77091275e93c9269c8a5c8cd2395beb502fe564119ce5a8f38e4bd6d7e647de",
+      "kind": "wall_mounted",
+      "label": "snow_north/sn-f18-in-wall-roundshield-axes",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "720ac4a6ea49f0f89214896ce5cbc2bc9a10ded807f42c04a6d7ce1926b5b54d",
+      "kind": "wall_mounted",
+      "label": "snow_north/sn-f18-in-wall-stag-trophy",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7f217bc3fc0e5cedb42a7a094b415970374214dff0b62dd32835316f2676c193",
+      "kind": "wall_mounted",
+      "label": "snow_north/sn-f18-in-wall-raven-banner",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "90bfbd3eb40dfb3f995a45f5e0da1c1f67051bb971462da40354c1286d53d46f",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-rune-enchant-altar",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "655c379b635e715cd99f06b1b257529317d11c61d859504138efd89db57b7f2b",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-ice-crystal-pedestal",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "88f8aa9fe49620be2a352e63f194211d7ef4a23bfbba8671529f69e5e7bcc966",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-dwarven-bellows-forge",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "224c68d601f1be190a9c52e4dd774328b8d97c8a383813511a72462a6ea2f4f0",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-quench-oil-trough",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ead1110d803f8165f719e23e23fe5bbb1a20c4f1eb69f81a648d178435a638ca",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-mithril-anvil-block",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3d2346cce85d7a95596616bcd6a160dcae124138f3c46e51137196253cbaae3f",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-pedal-grindstone",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0a9f930b23ed6415324ed8e336b45ecafb166aa32fb88ec0836c55b057fb5513",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-frost-apothecary-shelf",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "748bb2decc1f33c70e8a9127303cf9b25aba6be066b3c4f2518e4ff3faa18e03",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-expedition-map-table",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "665da24349e85dfba6b077cc66508e61bdb71b00b42575a3a1f11de3e279d692",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-ski-snowshoe-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d8da778318acc0bcc9ecbe2136371df19f506d9e184385a12c0d7995fe9bfffe",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-castiron-potbelly-stove",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0ebc00207f0f34d65e21466b27b1a0e57e4361bc3d1e7bc7357146360f8b2bf1",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-cedar-sauna-tub",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f3f11a2db030de2d21f66d0ed92a74ab9da45679a883fb4969ab7de9e817a910",
+      "kind": "low_furniture",
+      "label": "snow_north/sn-f18-in-sauna-stepped-bench",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "aa1b9d96f5cf7f684a5adcf041be2bcf7b54cb24c45cb7003ede6b9671d76d07",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-frozen-specimen-vat",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "97c92c16a39905b2f05c0a50fd21e12043f48b7e580875cdcb000519c9f22e64",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-celestial-frost-globe",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8188ab2b9b00497678ed9a44af0b5465eb4f49dd08610dea9104a87a26371eba",
+      "kind": "tall_furniture",
+      "label": "snow_north/sn-f18-in-rune-tablet-bookcase",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7e5ce3d6e1bd4d90ffce6efea4fcb272c1e567b86f379739d098d50f8a1d219f",
+      "kind": "container",
+      "label": "snow_north/sn-f18-in-ironbound-strongbox",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "61f35622193e09da74629a61eec7035faedb0bd51ffb803e237c26b6381c2155",
+      "kind": "wall_mounted",
+      "label": "snow_north/sn-f18-in-wall-dried-herbs",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e3d3f41a6da6ad5c985cce9945707b9906cb34a728497c69746f53df8ad9534e",
+      "kind": "wall_mounted",
+      "label": "snow_north/sn-f18-in-wall-storm-lantern",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d7500de683186cfdb782fbc8b548e7e5d4303bc5efba3bf944a5727a3e103345",
+      "kind": "terrain",
+      "label": "prehistoric/ph-f18-ter-savanna-earth",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d3362ad73f9b93893ac1aba8dfdeba1a094740e29848126302f6aea65c64a8e9",
+      "kind": "terrain",
+      "label": "prehistoric/ph-f18-ter-tar-swamp",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7cae21539dd5f5353edfbbe9d675a608a6ad9aaedbb702159027b4e9a0d3ecac",
+      "kind": "terrain",
+      "label": "prehistoric/ph-f18-ter-jungle-fern-turf",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f59debcc19cc664ad783e52fec821c8b77bacc4cce309c91c8ff06dc1a49099a",
+      "kind": "terrain",
+      "label": "prehistoric/ph-f18-ter-trampled-trail",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5324187beae753fca20c00b36427effd5f4a90dfe77563f799ab2f55f3adf467",
+      "kind": "terrain",
+      "label": "prehistoric/ph-f18-ter-volcanic-basalt",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "48232e28470c3fef3eddf0714a92fb59f7db572b2736696b3c5202788c99db70",
+      "kind": "terrain",
+      "label": "prehistoric/ph-f18-ter-cave-ochre-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "25dccd8a4c10cceefd85b0d03883c36844f7fee451f5122fafe67c17aef849c9",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-mammoth-chieftain-lodge",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "11b2c7661be37415c7d07c1b800934ccd8ef6ee2777d9191d2a9b517b44b916e",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-cliff-cave-dwelling",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "ccd1e5df4d135496b6b49c57f618cd7354d6d81b9a7bafadba4206606b2ee06a",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-swamp-stilt-hut",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "bcc725514524529f31c790fbde35b45ac5e23a03f39774e282f476d7dfee8518",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-flint-knapper-hut",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "82422dbd75dd4291f848f9cef32bb4f7f2c8130caf29239d331311d9d3d20c26",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-shaman-totem-sanctum",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "f6f3851db1c6c061f8292ecb0748406f82c5323336b2d204e9c2e66e951a023c",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-dino-hatchery-hut",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "378f3145595021b3ed1fcf9d1e9ed50c3e6e45a2e60fb2b4d28c9f8feafb4d39",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-mud-thatch-granary",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "e842db2e2f89ab50484edd652f0c42088aa0be3ffacdb08a9ee5c8eaa96c6b77",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-obsidian-fire-pit-shed",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "2ea61c6e324b583e6b910972923464d32e2e72a70e15d04dad0f847223f26f53",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-bld-canopy-watch-hut",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "385b4a0033582dd821b291f1e29df258e81c4b02f2cb90d322810cf20fe83acc",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-log-palisade-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ee99ce950ccc369dd446e369fa51f702690b3cee21325350b1d8c50b70ec0470",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-log-palisade-v",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4aff8bb23814eff1b0091ded85f043d60e05483e77660f97da6d0235dfcce5e2",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-mammoth-rib-gate",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d3874da7650487981a8043b215dcd5b0461c027fea00d778c1dc75bd5ec1080f",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-megalith-wall-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fa7cda165e4048bdef844f9b0ea36f3a8d745f66e6abf388b2afd14da54565e3",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-vine-log-bridge-h",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f02e3ead3b109099e3a588b7f897d14d5c5172ee2b78ad70a30317989b170385",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-bone-thorn-barricade",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "84d67884d78266cd402dc160ec51dc7a3cd6979155533e5d1103ee96251de882",
+      "kind": "organic",
+      "label": "prehistoric/ph-f18-nat-giant-tree-fern",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4426a60efc327f833aa977149a9653c6d423bd475496b8ed8f5c5ae7207d9b48",
+      "kind": "organic",
+      "label": "prehistoric/ph-f18-nat-cycad-palm-clump",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "dd25cfbba69ad94a2a6b38e5fcaad828c4ffc2418538313be94017d7bab04828",
+      "kind": "organic",
+      "label": "prehistoric/ph-f18-nat-araucaria-tall",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "69ecccc5a39c79e38d5d169efa8468c1b700ba2f3a9e8dac6bc38a46d777e197",
+      "kind": "organic",
+      "label": "prehistoric/ph-f18-nat-glowing-cave-shroom",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "139490b96c167b7834048f8f408b41a9add60c01518735a1edef669130f625f5",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-nat-lava-fumarole-vent",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7b743009e55a066f3b7758288a6a184f937a1c9504db62261d70d0a4ec84dcc0",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-nat-bubbling-tar-pit",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "91b3131f73ce9eba705fa1d458331f129039f689da5b206a91d7be460b14adad",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-trex-skull-shrine",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c5e60131fd9faaea24d99b6875b2830e7c31b6ac6f907ae4fbd0555ce7ccd103",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-mammoth-ribcage-arch",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e20f2f595df7476d1d6f7369f620cf1a58eaf4b296680845161745ac463a9e88",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-triceratops-crest",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6dba77786e9cd1cc09f975cf4a047b24fc06df9686a15020cabe99f48c187a9d",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-dino-egg-clutch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c54269fd4aa0c6ebe3872a3a3a3da0059a9466b258064067fc15a5c9754b1b49",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-nat-obsidian-glass-spire",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c42340b7de821b740f3ccb9efebb572e1a732017806ef2b45708f9bb5ec61f70",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-nat-amber-resin-boulder",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e63c32a20721939b9839eb59a8760824424b671243630f2cca2e3e23a2044408",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-nat-petrified-hollow-log",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "99057e619a20e42785483245b4efa412ede010cb2692b2d5474fa116cc7f5118",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-nat-steam-geyser-pool",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f43309d7ebe2ae54a96815e8eaa35b523135d31ecdaa6d592187f7637b579ef6",
+      "kind": "organic",
+      "label": "prehistoric/ph-f18-nat-carnivore-pitcher-plant",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3bd584de13ebaba80755298f94763fc8be4e43d78c34b4eb03e01023cd99d548",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-megalith-trilithon",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1292f213ff5aa717f709f135412ac713491c67f3388ea58b3ef6169aae62fee4",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-sundial-menhir",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "166d64e044986c4175a2017a78e8b484657108c3bdc86ab12a7365ca8aceb577",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-str-cliff-vine-ladder",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "720f2453f1730e37d91f4c4d70eda5c07136eb1ed3dee91a6ac403cbbe359396",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-boulder-deadfall-trap",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9b8f6f530970eb7ab37697fab32a8a3d52763614c06392d087b6a87c16af0e9e",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-veh-dugout-log-canoe",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5ad4c1aa2b470082a80820b452ff32413255618da02d316f375a3c18b196e03d",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-veh-lashed-bamboo-raft",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f8c79491f4f1b98955e2bdd652080e7115de84e0521980d9d2861e879cc25afe",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-boar-spit-bonfire",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "16a8ec14fd29d81652abed776f979605a52906a8cefe20263ac724b6bd27098c",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-flint-knapping-anvil",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9a9dc8dda772e3df8b4dce46165fe5894f9d34b22e86662f1392e8a5495d2db6",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-hide-stretching-frame",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "82b1ab17242351c67d3fbea94a4bc6d9c8d5bcd707426e35214d7fa6f20ba334",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-meat-smoking-tipi",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a0752f79c317df6e7661b2c0199d4033cd303f3d66fd00e05ad2eeaccd42f2bb",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-earthen-pottery-kiln",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b5b22f2364232b8272c245d19d8e86da4a98f6c6b6418ae85e6037ccdc9947de",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-stone-saddle-quern",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e4431b45098f3997b14c881b5ebee953ccd46a8856cc0949979fc69afa119ef0",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-mammoth-war-drum",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6dad95c10fcd487a64633a746ebc688b5641debe5b6403fc5323a77c1b466b0f",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-painted-totem-tall",
+      "width": 32,
+      "height": 80
+    },
+    {
+      "pixelSha256": "df074eb62a0133787aaa96a0df0c6e994685953a19b768a121e38dcc9d4df364",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-bone-chime-arch",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2c9fdb806d5a363403d2f7bd4cf8dfe226971ff2f62c558025b3fbe8ebf408de",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-spear-atlatl-rack",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c8c07dd9a39272090dbff99606be708f35d628002dffe1200ecd01275700a5db",
+      "kind": "container",
+      "label": "prehistoric/ph-f18-prop-wicker-fish-weir",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5e31f2eff913964c1b4fefcff81e7819f1ea98c76560334a9392463e74f14d65",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-berry-dye-vats",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f87ddb072c5241eb91c0073688f9b068329b9a05f70b2e41311c2f0212f2d7a6",
+      "kind": "container",
+      "label": "prehistoric/ph-f18-prop-gourd-water-cluster",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "65a2c8845f98560b697070e17f9bf85a87898b2a4109343bf8c9c6162f04e232",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-travois-drag-sled",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "24cacb93d46e2cd24f1a6b95900b863d0240bd7085a80c351660500e1967cd50",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-prop-raptor-wood-cage",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "41969d2962aed752158c5929b19b7ca27fad23e7dace29e877b111c4de0fde10",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-skull-torch-post",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c66746d16533bd0cc7c198c4379b4587f3b24b09393efd9f27dea16fec401c78",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-tribal-pelt-banner",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2fda135e8c59efc1f49d471d4de9998d41c7dae77bf0e0fb5c60498a42c29865",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-ochre-pigment-stones",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e5883d8220fb10cd5011f3629bab17df684cca216978d3f5d8cfa3efedf7246b",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-shell-barter-mat",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e03ee630c6772e086d91c1888feaaf756873912ccba0b1b62e0af2821c0d85ea",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-stone-axe-stump",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c85589fe3ef0b83275d5aaaad6e01502ebc1d9f6a070c75863010dc0cf6a67f9",
+      "kind": "front_prop",
+      "label": "prehistoric/ph-f18-prop-wild-beehive-log",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e1004b895a52b66ba3dadff0d06197299b6512d1fe459994851064db1f81a115",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-in-cave-mural-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8fd40d2a23e7bc4ba0c1d8280e46bd743409dde1fd46ebc449cba15a4273d174",
+      "kind": "structure",
+      "label": "prehistoric/ph-f18-in-hide-lashed-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fb620561254ea77cb6aae3fb062a30a48726614dde08e679f548797f219b7f55",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-sabertooth-fur-bed",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9fe2dcd6e02c456f6e2aa8e1f1c450237aa3d97f2a086298d368f8f53554f330",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ph-f18-in-chieftain-bone-throne",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e0d402e93c712d0be8478011cfb75e81c2e0e39e80847082d46fde246e43d4a3",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-cave-hearth-ring",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "08839e6da4f8d35d00dfcdfabed767891fbee704810f7dfeaf370f10d8fb7b27",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ph-f18-in-shaman-vision-altar",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d438e3b01871e42c314d0cb3cc54b1f1140f0205a90f8f402d28bd94ac5e350a",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ph-f18-in-amber-idol-pedestal",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e14bbea2b89c9dee648a842a3b6f5c6c39eb894f1cab9f919b74a48aa4f4eeb5",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-bone-sewing-mat",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "45c72bbd99cc9df760ef9ba34e64d39a695b9b5c185dc89b1c828cd71d7131d7",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-herb-mortar-slab",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ba21fc6ac2702b6360e97a9c79d0cbbc1e4c24724e266f6050f303cabdcf8364",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ph-f18-in-root-drying-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "48719488cd80b14cf93ad06a24f9bd3312776b49b9d95d93e64497bb4a4623d4",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-woven-reed-mat",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ada6f7e4c44bb832d8672e8703e963ee743c04e021e8792874bec0cb22642501",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-mammoth-pelt-rug",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "93567d9e36679b885ff5d5e955bec97e9ca433b4434093b41e33de73d41e348a",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ph-f18-in-clay-jar-ledge",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0e0548608d3cbcc8f1e2ee26ee9012763a7819cffed6e352ec6e84fd8bfbe150",
+      "kind": "container",
+      "label": "prehistoric/ph-f18-in-obsidian-weapon-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e1e54b98e168c6e350051f90f5c965d1e88a573e16f236c48200beb2969de4e3",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-stone-slab-feast-table",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a4424c7f1a2e7c5d4872aad55b2c687d8eddf7a4ebe789215f0bec973f9b933b",
+      "kind": "low_furniture",
+      "label": "prehistoric/ph-f18-in-rattle-drum-corner",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "916489b6741f5b8398250ebebbde6661a779af02d381289248bdc7cc0b7f4340",
+      "kind": "container",
+      "label": "prehistoric/ph-f18-in-wicker-hamper-tall",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "be0859d72207fe1782b7154ba5d431c578d6ff03f40651c3d639f832e267ec3c",
+      "kind": "wall_mounted",
+      "label": "prehistoric/ph-f18-in-wall-handprint-frieze",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "896430cacdfcd6bded0bab0cbde9eac4094bbef65ade87291b711e6ec4849246",
+      "kind": "wall_mounted",
+      "label": "prehistoric/ph-f18-in-wall-giant-antlers",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3c1fffa9b502fdb510be52bab46ae98ab276adc0d25e4ca90a2fbae3e3997ff1",
+      "kind": "wall_mounted",
+      "label": "prehistoric/ph-f18-in-wall-fat-stone-lamp",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cf6f4ff837009a32f195a65abdb0fdf7bfa55ad0a5a298cbb71e4f0bd0dfd50f",
+      "kind": "tall_furniture",
+      "label": "prehistoric/ph-f18-in-smoked-fish-line",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5f74d02319baa4eb8b2582d7e4dec927aeaa3cf48e399b898dda40da37e52dff",
+      "kind": "terrain",
+      "label": "sky_island/si-f18-ter-sky-meadow",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e61ee00efe15e46f71038447e26526c4397fbb4320963ded257aff45ea513c28",
+      "kind": "terrain",
+      "label": "sky_island/si-f18-ter-cloud-sea",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8ce60f7869506e3cf6b0fab0e8ae04e549f7c3a7aa93242ce40826da3ba55a0d",
+      "kind": "terrain",
+      "label": "sky_island/si-f18-ter-aether-water",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1f1998352089c57a4ede978cfe68fb38cfc26d52ffb8483d147555edaf107f08",
+      "kind": "terrain",
+      "label": "sky_island/si-f18-ter-marble-plaza",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a85a052541b772cd96c65d3f2229ddd6c1b056cc02ebc08efad0168514f5a990",
+      "kind": "terrain",
+      "label": "sky_island/si-f18-ter-sunstone-road",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1677d8ff270e3e1ae6f9ae32f67b2324558e513357bf6515970eebeb38a56b9a",
+      "kind": "terrain",
+      "label": "sky_island/si-f18-ter-sanctum-mosaic",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8b85abdeceddbbc80813e996be6e1da9968b49c7956dc04c5a7672255e0c7462",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-skyship-dockhouse",
+      "width": 144,
+      "height": 96
+    },
+    {
+      "pixelSha256": "3a6b61716a9525b7b85e2b50acfe29626c26c9ad2a35334ce7d60aefd1d9d351",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-wind-crystal-cathedral",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "0e70303e067bc72f3e08521f01edc32269d86dc48e4972ca5c9d638fc22dd563",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-celestial-observatory",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "c710b485f5748460209478c6c539ed97763037a448913b05d0d6d2e14d2a3768",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-cloud-weaver-atelier",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "6e3f243aca4986c52bfea55712518f8832369acadeaf909bccfa1abf7a4a0111",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-skyknight-barracks",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "f83bca7935d7d2fe64ec8bf0da4662907b9b9afbcf6ccde3f68db213aa8d48e2",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-griffin-aviary",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "f8a803cd624ab5c75fc4cbf70f302581580676300f211be84023c18d03c0da88",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-cloudberry-bakery",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "a5a61d0825394831e8a943a5109db592980c6770883a7c2a779d1708ebf46f63",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-aether-forge-smithy",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "ebfaf52eacc7bdfdc0e17ae70c2234cb297c50a91449bbddeb03382bcb0ffe1d",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-council-spire-hall",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "e126678f26e0eaaa69e3d216d8075922a6456fd5c2f3f8c3f1e6e63f3f8f9641",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-skypirate-tavern",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "2421698d1ae36b7b4daa898607cd766af51a2fa355b8d90e8f1a06f486b1c1ac",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-sunstone-greenhouse",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "f4f34afb02f76b09ae20a793fa50913213686adc6114a8d4eeba329cbb8a4f00",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-aether-lighthouse",
+      "width": 80,
+      "height": 112
+    },
+    {
+      "pixelSha256": "8a399f5ab4c947d6537be4b2a429d75669e5ce12a8c17cc523f6a1e6fbceab49",
+      "kind": "structure",
+      "label": "sky_island/si-f18-bld-ancient-sky-shrine",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "06402df06e63d6608d0180981a41d22133601de717bb4f3e46b5965672bccd6d",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-marble-balustrade-h",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "59de8fee2351fca9e9ae94d0effd7947067781e8d8a95abf979564ce83ac9c67",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-marble-balustrade-v",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ab9dd1d703ac438fe0003becceca77aec9459a2cc8586fb90684ab6b195786f3",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-golden-wing-gate",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2e0e4c0bf5a1e427b259c29b5c593e8c51d260bc8e615449f55c54c901e80ce9",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-rainbow-aether-bridge-h",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fbc17189b8107d1277fa3e0b6b32c9cc16942bf76de31c9c9cf5b182347013ad",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-skyplank-bridge-v",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "a5b32e2af3385979b7d2b620535747301961cc93547b1c88520e2ec10e1bddea",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-cliff-retaining-wall-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e3b75d540da43cb843802c2148da5346b8f6970520d85435e6cb3310ff9da947",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-mooring-gangway-h",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cc8a8f5a7653e7340175e8300aec04c9b1d4c34f0868ae405fec1c6b2acd03c6",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-wind-vane-pylon",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "7b0ba390b0298a8404cd505fea775571b4f54cab193519534986d77a39ab8106",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-floating-step-stones",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "136c1b98d948891cac24d4ae3cb332ae096473b5a3df95e80f7fbf468d975f1e",
+      "kind": "structure",
+      "label": "sky_island/si-f18-str-winged-colonnade-h",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "01b1d4e9d956300bd03a5481842c68a067367c52a26b3e870210b09b5ad6c22b",
+      "kind": "structure",
+      "label": "sky_island/si-f18-veh-royal-sky-galleon",
+      "width": 128,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3c2eb1763fd08d41a2b96f7d6061c4941c134ab109b8b76bed76be218a0d0a7c",
+      "kind": "structure",
+      "label": "sky_island/si-f18-veh-cloud-cutter-skiff",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "76fa8f54e23b9f0456a85b007d7177b00fa8f4c60e6c4f45be27bca14fe6a61f",
+      "kind": "structure",
+      "label": "sky_island/si-f18-veh-balloon-cargo-barge",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "9d2b6c8a30ab1652dd529c52063b190eed39983b9f7b33e7285d69959bb0fc10",
+      "kind": "structure",
+      "label": "sky_island/si-f18-veh-pirate-sky-raider",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "594279fb715a49b4c3624039a034616dff3fb855081ad5453e8767b679e9e51e",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-brass-mooring-bollard",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "02399954ae6c5df4e6a3186f22a9ca0877eb90586424f41871e2db08fe35ff48",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-windsock-mast",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d39efb3e413829eaf898fd7f5542f6f8ae0cda4b3ab00a2cab5b806ae3b9bb5c",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-levitation-core-monolith",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "dfab37b1b3e8e3b4e23df6c175bbdee566b34133be6ee709f3ed07fa79eb7b3b",
+      "kind": "organic",
+      "label": "sky_island/si-f18-nat-golden-suntree",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "7a47d7fecf69f20c915bcddfc6c0ec6ec8a963d0d2507afcb3e0628633d3a001",
+      "kind": "organic",
+      "label": "sky_island/si-f18-nat-azure-cloud-willow",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "aa71c54652596a4a5e1b1fa2839a6f0c87d192bb987897ce82175e20f4873506",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-nat-starflower-planter",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "adacb4d5c210ef906ecae081f74acb411611a6e19bb8ead3123c61868176e4c7",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-nat-floating-cairn-rocks",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "df36fbfa91f613fb1d44be82094a53299e9af508a73a7b319d51df0339a8e228",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-winged-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e2ae304a1b88b626849eb10aa1264806a81e0cec7338ca200ef2a6f555b2b83f",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-celestial-sundial",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d001e3e117f05ec5c79e7184efd8f8d031e9e4efd126cda1071598acda72d335",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-plaza-sky-telescope",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "849feef7b199c9b5f6dc1517d4d0816763fb9e811b07ac5b32e1f9ed8d43e660",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-aether-streetlamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "298191e1be6dfb6c7adbba8a651296a9c1fc80e2cdbc2d941c4887c89ceb47c3",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-cloudwool-cart",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4d4e7716aeb95b5b7862219444d1927f254657c3ded097f20d9aed74ae63ab4b",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-skyfruit-stall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4d42a4b40296ee54d19817d8c7166e5fdeb1b09a34b08641b6f3247d3f4337ce",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-windchime-arch",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e5ff6bb7a621baba07b9809be27f2df528ac58d2a997915e98ff7e5cf5563f76",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-griffin-perch-stand",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f770b6f8c1e972abcd5816559f11a762d2e18fea7a65b1083b3dfec6d0383d80",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-rune-teleport-pad",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ccbf48356821bb4126e6c518281afaf4488fb6d623be44d2ce9bc70016482e06",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-wind-organ-pipes",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "8e0516a9c43843bc32aad24823422d3e2303598b80ce2ec8142a92072f1cb83b",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-sky-anchor-monument",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fe84a72f4cdf825163b1618a4eb4f3a17f3f8ed1196c2a6d11cb0994f2f85f67",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-barometer-obelisk",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "099d776bc9b3a62470a7ec633d835191569e2f3f5c8b2c1237d5fb2690e7f1d1",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-feather-banner-pole",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "307b3785a4e83030ad8fe1abc0c38e51a74864d4447cf10324f55bb924f93bf5",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-cloud-well-winch",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "825caae229973f85f1d77fe8aed3d7160b242e4f6b81a9c8d003cde72b311676",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-floating-lanterns",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "583876e367a27e1531ba4e76d1d98d83ae2c0044252a709a0b00f8ea9e8a7048",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-prop-marble-wing-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "da2731f278de83eed646e8b5821382e87280b546331d82b83ab8d3e6736cde60",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-carrier-bird-coop",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ac909dd06cea2079a18b61e4f303bc1b440f85c365f77144d37048a6e4ddfec2",
+      "kind": "front_prop",
+      "label": "sky_island/si-f18-prop-skymap-board",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4a348192bad2eb5aa0eaa172f0cbde001fe682906bbba07176da2fc03814b3e9",
+      "kind": "structure",
+      "label": "sky_island/si-f18-in-marble-gold-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "56d4e76999c5b629485c141e06dd251ba1cb7a8a41756d32268508b3286db34b",
+      "kind": "structure",
+      "label": "sky_island/si-f18-in-skyship-bulkhead-wall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a1cdc6ddab318f083117d698fd3447ea08bd100b27f8430d2c7f6ccb98faa43d",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-skyship-helm-wheel",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ef3ae13384a3fed65d69ab4fa8f4852c8028474492b4fe6cd97663bd67e39828",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-aether-engine-core",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "31c16270c6abd72a09e9d007eb6c03bdd5010604d262120a41a08d8d77a6a6fb",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-in-starchart-holo-table",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ffa349435dc30bfd4e2cddca83847a2ab70b477550849c8ed55205a9dc4b23f6",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-levitating-candelabra",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cf5e3759fb022f030178f8473d1292d0211dacb91aaa0c89c49d85379561d43e",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-sun-hierophant-throne",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2af1d8ea6c5cd66bfb3c7faa3353d340b4372da07e4b8ba458003fe96eb3cb29",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-winged-lectern-altar",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b9ef1ac02605103fcf66f11a6075a4f37a21037ceafd2094dd142ad9cf76075b",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-clouddown-canopy-bed",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c55d391fb77472f37be2c13abb5e1be17e04a09eeb2759a0356f0171b7417df5",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-crew-hammock-bunk",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5ddb170619859b61645c3aa39304f0eb4564e652a1ccd6af5bd46db626a076e4",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-in-skytavern-brass-bar",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2d5ec04e5cb937c9fc9677a1cb7dfd1215a6aff950c347726290019e8add4b38",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-aether-vial-cabinet",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3eacd0d26b95e86a0e7cea03d0b2c0821949ceade04165c56495a007aa113653",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-golden-wind-harp",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "341cb736d8623b31d8e65cde69dd672a9a6f6e30a1cdddd4c8d0b11fb67fdf2a",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-observatory-window-scope",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "48fca6b70640558480c00a6094f27a5da4f4f898e8ccf2c025c5f4095d82bc2f",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-in-navigator-sextant-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0b09c366c43e393aed0642233a9abe27b3fab422703a2ab4938a5499584d8f87",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-skyscroll-bookcase",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "50cbe1b77a39824a79481987858d82c8d5fa2d4e65de76238e373d5990ae419a",
+      "kind": "container",
+      "label": "sky_island/si-f18-in-winged-sky-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "eddf099cf71d7508327047690ae238d7ac1f6db0c555c29efcb3431116ec5dfc",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-in-skysilk-woven-rug",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "71e9e8284610ffa35e51e3989118dcc2d2f890d6c59452cd45f0b8d695316ac8",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-armillary-orrery",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6a9b5fb04e4a49c1247ffd3d3a3d98a55c4545a1f9953c893910947a3ec29cb1",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-floating-orb-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8f0c54f8afe743859b8ca0a602a95b210a13e4352ffcd0a8bc8a8b61f8cdceb8",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-in-cloud-porcelain-teaset",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1c77db897f1796fa2db073c48386898a9ec49e4bcc8e0e89e9049b9e26910ae0",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-aether-condenser-rig",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bec884e8087d8d33a3c74d7e35a7ea24c5aaf1793804e78d1e681175fe8cd835",
+      "kind": "tall_furniture",
+      "label": "sky_island/si-f18-in-skyknight-armor-stand",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a375f2986ac2afbad0d998c9a2f957818d6eb6549cb50b9e897befc5acd5d676",
+      "kind": "container",
+      "label": "sky_island/si-f18-in-cargo-hold-net-crates",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "54385fe3c7e17866e903ad05f654225ee171b402ff95ac74b5f1316dfc172655",
+      "kind": "low_furniture",
+      "label": "sky_island/si-f18-in-reception-quill-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f15b0b015ddd145b9abd2c2be2842ef1711b4ddc55bc8f35294d8821b6bede53",
+      "kind": "wall_mounted",
+      "label": "sky_island/si-f18-in-wall-winged-crest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "54097e757e649c6b06b37075f478182b424ba60d200f488c3b2ed0445b1ee006",
+      "kind": "wall_mounted",
+      "label": "sky_island/si-f18-in-wall-brass-propeller",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4c8527cfb56eb011ef7baf7c8d54d94de818669dd121a403b0fe7300d83d43d4",
+      "kind": "wall_mounted",
+      "label": "sky_island/si-f18-in-wall-cloud-porthole",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c38b2f8db7dd816eca5833bbac480b918880c66bdb27436e1df7722431c3e78e",
+      "kind": "wall_mounted",
+      "label": "sky_island/si-f18-in-wall-wind-compass",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2b4482540a0bd38c130118ff22476863d409fc06bfaaaf0cd8b1c82e5c457aab",
+      "kind": "terrain",
+      "label": "desert-east/de-at-oasis-water",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0b79b3aa4fa4086c53716bc5fc644f26747b8948acaa9cd230577707bc9c2176",
+      "kind": "terrain",
+      "label": "desert-east/de-at-palm-turf",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6c1d0e4d0388c47224dfcdf72bda4d7488ef38182662f4ff530f4f7e7e383bdd",
+      "kind": "terrain",
+      "label": "desert-east/de-at-sandstone-road",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "653b84854916f3b198f821ac469f91811f081ef6f5643ff058f6da8444fd623a",
+      "kind": "terrain",
+      "label": "desert-east/de-at-canyon-gravel",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c68e5f86a49a453ca2cb2c61daa09c274005b31d9d8ec9d5b2c6e224f5fde008",
+      "kind": "terrain",
+      "label": "sengoku-edo/se-at-moat-water",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "eaf27f14b1207fe96231557178b8cfe7ef36b8bd9911ac0dd4c9ef9bb7627e86",
+      "kind": "terrain",
+      "label": "sengoku-edo/se-at-castle-cobble",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "cc38b91bbecaa522804d809f37d252283e3d28ecce0e3df91caaf0c032be49ef",
+      "kind": "terrain",
+      "label": "sengoku-edo/se-at-moss-garden",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "64c55d1a5b0f97eadb839fa3130f4996a8154c1190cff7038be7b3c28dd066f4",
+      "kind": "terrain",
+      "label": "sengoku-edo/se-at-white-gravel",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5feb9fc3a2f16366ae1e9c7796527b429b09b0cda1c0c797de421531e3467e4c",
+      "kind": "terrain",
+      "label": "wasteland-ruins/wl-at-rad-sludge",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f78b2efc314568b734b4a1e1994cb4bcf7c2b53b0683fc458a962b284c6c10d6",
+      "kind": "terrain",
+      "label": "wasteland-ruins/wl-at-rubble-gravel",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a5ebe395575cc48f1f997c844795d4df09cf9bf337f25b7c5d51f6ca5b7784d1",
+      "kind": "terrain",
+      "label": "wasteland-ruins/wl-at-rusted-grating",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f3e0c198f2d6ff4f1761744a79c3c021b65fad2295a4f7a1596bad5e62896ddb",
+      "kind": "terrain",
+      "label": "murim-wuxia/mu-at-jade-stream",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "85f7f8d02b66f2b5f0ffe38f43c0b0f0de6b0252a1c5d67317d9b0d8d8b1c2da",
+      "kind": "terrain",
+      "label": "murim-wuxia/mu-at-bluestone-road",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c672862a103c5c18e8b7a85ef6fbba2f91968fd0dcd1012ff94a47958410466e",
+      "kind": "terrain",
+      "label": "murim-wuxia/mu-at-bamboo-moss",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1529845f7396b708aede3f5026936408f3d2b05ad8e22093a087f0d0a6dd7bb8",
+      "kind": "terrain",
+      "label": "murim-wuxia/mu-at-courtyard-brick",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2814f626634afaad49db48e692d887b9f6e47e521fee022c1e310da00e91f895",
+      "kind": "terrain",
+      "label": "prehistoric/ph-at-tar-swamp",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "2531d174af7373c7cea3b1e742f2c9f44bf6031f92fb30aa9b405388518930d5",
+      "kind": "terrain",
+      "label": "prehistoric/ph-at-jungle-fern",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "86739e8e2fdb86f74d474c2a4dc815c3e38aae74a301a41a780f4e316d0db274",
+      "kind": "terrain",
+      "label": "prehistoric/ph-at-trampled-trail",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a37e2f90966115d9efb816be01cb6369bd1ebacdb5ea74bfba498f3ed26c11b7",
+      "kind": "terrain",
+      "label": "prehistoric/ph-at-volcanic-basalt",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "06312311962f9883412ce5bd708acdb20df93ecc361b9e119c848f8e3bf33f7e",
+      "kind": "terrain",
+      "label": "sky-island/si-at-cloud-sea",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5eaf2cb45a12df8d79ccd65d4e3a88d3c42f7f3b5b286b0b90b0e27c9cb4c468",
+      "kind": "terrain",
+      "label": "sky-island/si-at-aether-water",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "37cea15252ff9cc2c8dad5309400d7bdaf59cbe8b79902fd797757b733d3e517",
+      "kind": "terrain",
+      "label": "sky-island/si-at-marble-plaza",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a4389ced0d801d26edf0e9e2e016422abd39425db9b4ff083fc0baad3ec686a9",
+      "kind": "terrain",
+      "label": "sky-island/si-at-sunstone-road",
+      "width": 192,
+      "height": 64
+    }
+  ]
+}

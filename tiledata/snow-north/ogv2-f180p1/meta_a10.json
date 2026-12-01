@@ -1,0 +1,454 @@
+[
+  {
+    "id": "sn-f18-ter-nordic-plank",
+    "name": "북방 통나무 연회장 마루",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "snow-north",
+      "terrain",
+      "floor",
+      "indoor",
+      "wood",
+      "plank",
+      "nordic"
+    ],
+    "description": "북방 연회장·산장 실내의 따뜻한 적삼목·소나무 널마루 바닥 (4x4 심리스)."
+  },
+  {
+    "id": "sn-f18-ter-runic-flagstone",
+    "name": "설원 요새 현무암 석판 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "snow-north",
+      "terrain",
+      "floor",
+      "stone",
+      "flagstone",
+      "rune",
+      "fortress"
+    ],
+    "description": "살얼음 서리와 은은한 북방 룬 문양이 새겨진 현무암 석판 바닥 (4x4 심리스)."
+  },
+  {
+    "id": "sn-f18-ter-glacial-crystal",
+    "name": "빙하 수정 신전 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "snow-north",
+      "terrain",
+      "floor",
+      "ice",
+      "crystal",
+      "temple",
+      "glacial"
+    ],
+    "description": "창백한 빙하빛 결정면이 반사되는 수정 신전·마탑 바닥 타일 (4x4 심리스)."
+  },
+  {
+    "id": "sn-f18-bld-jarl-mead-hall",
+    "name": "북방 족장 대연회장 미드홀",
+    "type": "building",
+    "w": 9,
+    "h": 7,
+    "tags": [
+      "snow-north",
+      "building",
+      "mead-hall",
+      "jarl",
+      "viking",
+      "longhouse"
+    ],
+    "description": "용머리 박공 장식과 처마 원형 방패열·조각 룬 대문이 달린 북방 족장 대연회장 미드홀."
+  },
+  {
+    "id": "sn-f18-bld-stave-sanctuary",
+    "name": "설원 목조 첨탑 성당",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "tags": [
+      "snow-north",
+      "building",
+      "church",
+      "stave",
+      "sanctuary",
+      "nordic"
+    ],
+    "description": "다층 급경사 목조 지붕과 용머리 추녀·아치형 참나무 문이 있는 노르웨이풍 목조 첨탑 성당."
+  },
+  {
+    "id": "sn-f18-bld-dwarven-frost-forge",
+    "name": "빙산 드워프 대장간",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "snow-north",
+      "building",
+      "forge",
+      "smithy",
+      "dwarven",
+      "granite"
+    ],
+    "description": "중후한 화강석·강철 벙커 외벽과 용암 불꽃 굴뚝·룬 상인방이 있는 빙산 드워프 대장간."
+  },
+  {
+    "id": "sn-f18-bld-hunter-fur-lodge",
+    "name": "설원 사냥꾼 길드 산장",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "snow-north",
+      "building",
+      "lodge",
+      "hunter",
+      "guild",
+      "cabin"
+    ],
+    "description": "귀틀집 통나무 벽과 눈 덮인 박공 지붕, 포치 위 거대 엘크 뿔 장식이 걸린 설원 사냥꾼 길드 산장."
+  },
+  {
+    "id": "sn-f18-bld-icefisher-boathouse",
+    "name": "얼음호수 어부 선착 오두막",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "snow-north",
+      "building",
+      "boathouse",
+      "fisher",
+      "cabin",
+      "lake"
+    ],
+    "description": "그물과 부표·고드름 처마·세워 둔 얼음썰매가 있는 얼음호수 어부 선착 오두막."
+  },
+  {
+    "id": "sn-f18-bld-glacial-watchtower",
+    "name": "북벽 성채 봉화 망루",
+    "type": "building",
+    "w": 5,
+    "h": 7,
+    "tags": [
+      "snow-north",
+      "building",
+      "watchtower",
+      "beacon",
+      "fortress",
+      "tower"
+    ],
+    "description": "서리 낀 석조 탑신과 목조 돌출 망대·옥상 대형 봉화 화로가 타오르는 북벽 성채 봉화 망루."
+  },
+  {
+    "id": "sn-f18-bld-alpine-hearth-inn",
+    "name": "눈보라 고개 여관 설화정",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "snow-north",
+      "building",
+      "inn",
+      "tavern",
+      "alpine",
+      "hearth"
+    ],
+    "description": "1층 석조·2층 하프팀버 외벽과 두꺼운 설원 지붕·돌굴뚝·등불 간판이 달린 눈보라 고개 여관 설화정."
+  },
+  {
+    "id": "sn-f18-bld-reindeer-timber-barn",
+    "name": "순록·썰매개 목조 축사",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "snow-north",
+      "building",
+      "barn",
+      "reindeer",
+      "stable",
+      "livestock"
+    ],
+    "description": "건초 다락창과 X자 양개 대문·여물통이 갖춰진 넓은 A프레임 순록·썰매개 목조 축사."
+  },
+  {
+    "id": "sn-f18-bld-aurora-mage-tower",
+    "name": "오로라 룬 마탑",
+    "type": "building",
+    "w": 6,
+    "h": 7,
+    "tags": [
+      "snow-north",
+      "building",
+      "mage-tower",
+      "aurora",
+      "rune",
+      "magic"
+    ],
+    "description": "청슬레이트 팔각 첨탑 위에 청록 마력 수정이 부유하는 설원 오로라 룬 마탑."
+  },
+  {
+    "id": "sn-f18-bld-hotspring-log-bath",
+    "name": "설원 노천온천 목욕탕",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "snow-north",
+      "building",
+      "hotspring",
+      "bathhouse",
+      "onsen",
+      "cedar"
+    ],
+    "description": "수증기 환기창과 남색 노렌 천·김이 피어오르는 노천 탕이 딸린 설원 적삼목 온천 목욕탕."
+  },
+  {
+    "id": "sn-f18-str-palisade-snow-h",
+    "name": "눈 덮인 통나무 성책 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "structure",
+      "palisade",
+      "wall",
+      "defense",
+      "horizontal"
+    ],
+    "description": "뾰족하게 깎은 가문비나무 말뚝 끝에 눈이 소복이 쌓인 북방 통나무 성책 가로벽."
+  },
+  {
+    "id": "sn-f18-str-palisade-snow-v",
+    "name": "눈 덮인 통나무 성책 세로",
+    "type": "structure",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "structure",
+      "palisade",
+      "wall",
+      "defense",
+      "vertical"
+    ],
+    "description": "남북 방향으로 이어지는 눈 덮인 북방 가문비나무 통나무 성책 세로벽."
+  },
+  {
+    "id": "sn-f18-str-horn-arch-gate",
+    "name": "맘모스 뿔 북방 성문",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "block": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ]
+    ],
+    "tags": [
+      "snow-north",
+      "structure",
+      "gate",
+      "arch",
+      "mammoth",
+      "fortress"
+    ],
+    "description": "거대한 상아 맘모스 뿔 아치와 화로 망루가 세워진 북방 성문 (중앙 2열 통행 가능)."
+  },
+  {
+    "id": "sn-f18-str-frost-stone-wall-h",
+    "name": "설원 석조 흉벽 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "structure",
+      "wall",
+      "battlement",
+      "stone",
+      "horizontal"
+    ],
+    "description": "총안 머론마다 두꺼운 눈더미와 고드름이 맺힌 설원 화강석 석조 흉벽 가로."
+  },
+  {
+    "id": "sn-f18-str-glacial-ice-bridge-h",
+    "name": "얼음 결정 아치교 가로",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "block": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "tags": [
+      "snow-north",
+      "structure",
+      "bridge",
+      "ice",
+      "crystal",
+      "horizontal"
+    ],
+    "description": "발광 룬 기둥과 투명한 결정 질감 아치 난간으로 조각된 빙하 얼음 아치교 가로."
+  },
+  {
+    "id": "sn-f18-str-timber-creek-bridge-v",
+    "name": "눈 쌓인 통나무 다리 세로",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "block": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "tags": [
+      "snow-north",
+      "structure",
+      "bridge",
+      "timber",
+      "creek",
+      "vertical"
+    ],
+    "description": "눈 덮인 기둥과 밧줄 난간이 양옆을 지키는 설원 개울 통나무 널다리 세로."
+  }
+]

@@ -1,0 +1,305 @@
+[
+  {
+    "id": "se-f18-in-shoji-wall-bay",
+    "name": "장지문 쇼지 실내 벽면 칸",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "wall",
+      "shoji",
+      "cedar",
+      "hashira"
+    ],
+    "description": "기둥(하시라)과 흰 창호 격자 장지문, 삼나무 요판이 결합된 4x3 센고쿠·에도 실내 벽면 칸"
+  },
+  {
+    "id": "se-f18-in-tokonoma-alcove",
+    "name": "도코노마 족자·분재 벽감",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "tokonoma",
+      "scroll",
+      "bonsai",
+      "alcove"
+    ],
+    "description": "수묵 산수 족자와 동백 화병, 소나무 분재 및 어긋난 선반(지가이다나)을 갖춘 4x3 도코노마 벽감"
+  },
+  {
+    "id": "se-f18-in-daimyo-dais",
+    "name": "영주 상석 다다미 단상",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "daimyo",
+      "tatami",
+      "dais",
+      "zabuton",
+      "kyosoku"
+    ],
+    "description": "붉은 금란 가장자리 다다미 단상 위에 비단 방석(자부톤)과 옻칠 팔걸이(교소쿠)를 놓은 4x3 영주 상석"
+  },
+  {
+    "id": "se-f18-in-gold-byobu-screen",
+    "name": "금박 소나무 육곡병풍",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "byobu",
+      "screen",
+      "gold",
+      "pine",
+      "folding"
+    ],
+    "description": "지그재그로 접힌 6폭 금박 바탕 위에 푸른 노송과 운무를 그린 4x3 가노파 금병풍"
+  },
+  {
+    "id": "se-f18-in-gusoku-armor-stand",
+    "name": "오오요로이 갑주 거치대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "armor",
+      "samurai",
+      "kabuto",
+      "gusoku"
+    ],
+    "description": "초승달 전립(마에다테) 투구와 붉은 오도시 찰갑을 옻칠 갑주함 위에 전시한 2x3 갑주 거치대"
+  },
+  {
+    "id": "se-f18-in-katana-rack-triple",
+    "name": "삼단 일본도 거치대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "katana",
+      "tachi",
+      "wakizashi",
+      "weapon",
+      "rack"
+    ],
+    "description": "흑칠 금마키에 좌대 위에 태도·타치, 카타나, 와키자시 삼단 도검을 거치한 2x2 칼걸이"
+  },
+  {
+    "id": "se-f18-in-irori-hearth",
+    "name": "이로리 화로와 무쇠 주전자",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "irori",
+      "hearth",
+      "tetsubin",
+      "jizaikagi",
+      "fire"
+    ],
+    "description": "느티나무 틀과 잿더미 숯불 위에 대나무 지자이카기와 무쇠 주전자(데쓰빈)가 걸린 3x3 이로리 화로"
+  },
+  {
+    "id": "se-f18-in-tansu-step-chest",
+    "name": "카이단단스 계단 장식장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "tansu",
+      "kaidan-dansu",
+      "stairs",
+      "chest",
+      "zelkova"
+    ],
+    "description": "느티나무 나뭇결과 검은 무쇠 장식(카나구)이 돋보이는 4단 계단식 수납장 3x3 카이단단스"
+  },
+  {
+    "id": "se-f18-in-matchlock-rack",
+    "name": "조총 다네가시마 총기 거치대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "armory",
+      "matchlock",
+      "tanegashima",
+      "weapon",
+      "rack"
+    ],
+    "description": "다섯 정의 다네가시마 화승총(조총)과 화약통·화승줄을 거치한 3x2 센고쿠 무기고 총기 거치대"
+  },
+  {
+    "id": "se-f18-in-shinobi-karakuri-chest",
+    "name": "닌자 비밀 장치 궤짝",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "indoor",
+      "shinobi",
+      "ninja",
+      "karakuri",
+      "chest",
+      "container"
+    ],
+    "description": "이중 슬라이드 상판과 비밀 서랍 속에 비전 두루마리와 수리검·쿠나이를 숨긴 2x2 가라쿠리 궤짝"
+  },
+  {
+    "id": "se-f18-prop-sake-komodaru-stack",
+    "name": "스기다마 청주 술통 더미",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "sake",
+      "komodaru",
+      "barrel",
+      "sugidama",
+      "izakaya"
+    ],
+    "description": "짚 거적과 남색 가문 인장이 감긴 2단 청주 술통(고모다루) 더미와 삼나무 스기다마 장식 3x3"
+  },
+  {
+    "id": "se-f18-prop-dango-chaya-stall",
+    "name": "고개 찻집 당고 매대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "chaya",
+      "dango",
+      "tea",
+      "stall",
+      "umbrella"
+    ],
+    "description": "주홍색 야외 우산(노다테가사)과 모센 평상, 삼색 당고 꼬치와 김 오르는 무쇠 찻솥을 갖춘 4x3 고개 찻집 매대"
+  },
+  {
+    "id": "se-f18-prop-rice-tawara-pallet",
+    "name": "연공 쌀가마니 다와라 더미",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "container",
+      "rice",
+      "tawara",
+      "bale",
+      "pallet"
+    ],
+    "description": "나무 파렛트 위에 새끼줄로 단단히 묶어 쌓아 올린 3x2 센고쿠 연공 쌀가마니(다와라) 더미"
+  },
+  {
+    "id": "se-f18-prop-tsukubai-bamboo",
+    "name": "시시오도시 대나무 수반",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "garden",
+      "tsukubai",
+      "bamboo",
+      "water",
+      "zen"
+    ],
+    "description": "이끼 낀 자연석 수반(쓰쿠바이) 위로 대나무 물받이와 국자가 놓이고 맑은 물줄기가 흐르는 2x2 정원 기물"
+  },
+  {
+    "id": "se-f18-prop-yukimi-lantern",
+    "name": "유키미 석등",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "lantern",
+      "yukimi",
+      "stone",
+      "garden",
+      "light"
+    ],
+    "description": "넓은 육각 삿갓 지붕(카사)과 세 다리 위에 따뜻한 등불이 켜진 2x2 일본 정원 유키미 석등"
+  },
+  {
+    "id": "se-f18-prop-matsuri-yagura-drum",
+    "name": "마쓰리 큰북 타이코 대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "matsuri",
+      "taiko",
+      "drum",
+      "yagura",
+      "festival"
+    ],
+    "description": "홍백 천을 두른 목재 거치대 위에 삼파문(미쓰도모에) 가죽면과 징 장식이 돋보이는 3x3 오다이코 큰북"
+  },
+  {
+    "id": "se-f18-prop-jinmaku-camp-screen",
+    "name": "본진 가문 문장 진막",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "war-camp",
+      "jinmaku",
+      "curtain",
+      "crest",
+      "battlefield"
+    ],
+    "description": "검은 옻칠 기둥과 당김줄에 흰색·남색 줄무늬 및 가문 문장(가몬)을 새겨 친 4x2 센고쿠 본진 진막"
+  },
+  {
+    "id": "se-f18-prop-bamboo-spear-fence",
+    "name": "야리 대나무 창 방책",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "structure",
+      "barricade",
+      "bamboo",
+      "yari",
+      "spear",
+      "battlefield"
+    ],
+    "description": "목재 받침틀에 날카롭게 깎은 죽창과 철창(야리)을 새끼줄로 촘촘히 엮어 세운 3x2 센고쿠 야전 방책"
+  }
+]

@@ -1,0 +1,361 @@
+[
+  {
+    "id": "mu-f18-in-lattice-hall-wall",
+    "name": "중원 격자창 남목 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "wall",
+      "lattice",
+      "hall",
+      "nanmu"
+    ],
+    "description": "붉은 남목 기둥과 완자문 격자창, 회벽과 허리널이 조화된 중원 대전 내벽"
+  },
+  {
+    "id": "mu-f18-in-stone-chamber-wall",
+    "name": "폐관수련 석실 암벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "wall",
+      "stone",
+      "meditation",
+      "dungeon"
+    ],
+    "description": "양각 운문 프리즈와 수련 비석 감실, 횃불 벽등이 설치된 폐관수련 석실 암벽"
+  },
+  {
+    "id": "mu-f18-in-sect-master-throne",
+    "name": "장문인 백호피 태사의자",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "throne",
+      "tiger-pelt",
+      "sect-master",
+      "chair"
+    ],
+    "description": "석조 단상과 주홍 융단 위 백호 가죽을 걸친 자단목 장문인 태사의자"
+  },
+  {
+    "id": "mu-f18-in-ancestral-spirit-altar",
+    "name": "조사 위패 제단과 향로",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "altar",
+      "spirit-tablet",
+      "censer",
+      "sect"
+    ],
+    "description": "황금 조사 위패 5기와 과일 공양 접시, 삼족 황동 향로가 놓인 주칠 제단"
+  },
+  {
+    "id": "mu-f18-in-cold-jade-bed",
+    "name": "절세내공 한옥상 비취 침상",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "bed",
+      "cold-jade",
+      "cultivation",
+      "qi"
+    ],
+    "description": "냉기 서리가 감도는 반투명 담청옥 일체형 수련 침상과 옥침"
+  },
+  {
+    "id": "mu-f18-in-alchemy-pill-furnace",
+    "name": "단약 연단로 팔괘 화로",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "alchemy",
+      "furnace",
+      "bagua",
+      "pill"
+    ],
+    "description": "팔괘 화염 석좌 위 청록 영기가 피어오르는 표주박형 황동·황금 연단로"
+  },
+  {
+    "id": "mu-f18-in-acupoint-bronze-man",
+    "name": "경혈 수련 동인상",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "statue",
+      "acupoint",
+      "meridian",
+      "bronze"
+    ],
+    "description": "석조 좌대 위 청록색 경혈과 경맥이 빛나는 실물 크기 청동 경혈 동인상"
+  },
+  {
+    "id": "mu-f18-in-guqin-zither-table",
+    "name": "칠현금 고금 연주상",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "guqin",
+      "zither",
+      "table",
+      "music"
+    ],
+    "description": "흑칠 칠현금과 청자 소형 향로가 놓인 조각 자단목 고금 연주상"
+  },
+  {
+    "id": "mu-f18-in-weiqi-stone-table",
+    "name": "대국 바둑판 원형 석상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "weiqi",
+      "baduk",
+      "stone-table",
+      "stool"
+    ],
+    "description": "흑백 바둑돌 대국이 한창인 양각 바둑판 원형 화강석 탁자와 석고돈 2좌"
+  },
+  {
+    "id": "mu-f18-in-secret-manual-shelf",
+    "name": "무공 비급 죽간 서가",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "bookshelf",
+      "secret-manual",
+      "bamboo-slip",
+      "jade-box"
+    ],
+    "description": "청색 선장본 무공 비급과 죽간 두루마리, 비취 비급함이 가득 찬 자단목 서가"
+  },
+  {
+    "id": "mu-f18-in-sword-display-cabinet",
+    "name": "명검 보검 진열 각장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "sword",
+      "cabinet",
+      "jian",
+      "weapon-rack"
+    ],
+    "description": "보검과 비취·주칠 검집, 붉은 검수가 세워 진열된 격자 자단목 각장"
+  },
+  {
+    "id": "mu-f18-in-wine-cellar-rack",
+    "name": "소흥주 봉인 술독 선반",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "wine",
+      "jar",
+      "rack",
+      "inn",
+      "cellar"
+    ],
+    "description": "붉은 천으로 봉인한 소흥주 도기 술독 6개가 2단으로 놓인 육중한 목재 선반"
+  },
+  {
+    "id": "mu-f18-in-baxian-banquet-table",
+    "name": "객잔 팔선탁 연회상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "inn",
+      "banquet",
+      "table",
+      "baxian",
+      "food"
+    ],
+    "description": "오리구이와 청화백자 주전자, 찐빵 찜기가 차려진 정사각 팔선탁과 4면 장의자"
+  },
+  {
+    "id": "mu-f18-in-landscape-screen",
+    "name": "산수화 자단목 병풍",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "screen",
+      "folding-screen",
+      "landscape",
+      "painting"
+    ],
+    "description": "운무 낀 청록 산수화와 폭포, 소나무가 그려진 4폭 접이식 자단목 병풍"
+  },
+  {
+    "id": "mu-f18-in-canopy-silk-bed",
+    "name": "규방 비단 휘장 침대",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "bed",
+      "canopy",
+      "silk",
+      "boudoir"
+    ],
+    "description": "주홍·연분홍 비단 휘장과 모란 자수 금수 이불이 깔린 자단목 4기둥 규방 침대"
+  },
+  {
+    "id": "mu-f18-in-crane-incense-stand",
+    "name": "백학 청동 입식 향로",
+    "type": "tall_furniture",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "incense",
+      "crane",
+      "turtle",
+      "bronze",
+      "stand"
+    ],
+    "description": "청동 거북 좌대 위에 서서 황금 연화 향로를 받쳐 든 백학 입식 향로"
+  },
+  {
+    "id": "mu-f18-in-poison-centipede-vat",
+    "name": "오독교 독충 연성 항아리",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "poison",
+      "vat",
+      "jar",
+      "five-venom",
+      "talisman"
+    ],
+    "description": "형광 녹색·자홍색 독기가 끓어오르고 황색 부적으로 봉인된 오독교 흑유 독충 항아리"
+  },
+  {
+    "id": "mu-f18-in-celadon-vase-stand",
+    "name": "청자 매병 화대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "vase",
+      "celadon",
+      "plum-blossom",
+      "stand"
+    ],
+    "description": "자단목 고족 화대 위에 놓인 비취빛 청자 매병과 홍매화 가지"
+  },
+  {
+    "id": "mu-f18-in-lacquer-treasure-chest",
+    "name": "자개 칠기 보물함",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "chest",
+      "lacquer",
+      "treasure",
+      "mother-of-pearl"
+    ],
+    "description": "영롱한 자개 문양과 구름 황동 자물쇠로 장식한 주칠·흑칠 보물함"
+  },
+  {
+    "id": "mu-f18-in-wall-plaque-zhengqi",
+    "name": "대전 현판 호연지기 액자",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "wall",
+      "plaque",
+      "calligraphy",
+      "zhengqi"
+    ],
+    "description": "흑칠 바탕에 황금 호연지기(浩然之氣) 4글자와 주홍 낙관이 새겨진 대전 현판"
+  },
+  {
+    "id": "mu-f18-in-wall-crossed-halberds",
+    "name": "벽걸이 교차 방천화극",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "wall",
+      "halberd",
+      "shield",
+      "weapon"
+    ],
+    "description": "청동 호심경 원형 방패 뒤로 붉은 영락이 달린 한 쌍의 방천화극이 교차한 벽걸이"
+  },
+  {
+    "id": "mu-f18-in-wall-tassel-lantern",
+    "name": "궁중 육각 비단 등롱",
+    "type": "wall_mounted",
+    "w": 1,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "wall",
+      "lantern",
+      "silk",
+      "palace"
+    ],
+    "description": "자단목 걸이대에 매달려 호박빛 등불을 밝히는 주홍 술 장식 궁중 육각 비단 등롱"
+  }
+]

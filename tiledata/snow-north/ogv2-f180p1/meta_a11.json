@@ -1,0 +1,325 @@
+[
+  {
+    "id": "sn-f18-veh-viking-longship",
+    "name": "북방 용머리 롱쉽 함선",
+    "type": "vehicle",
+    "w": 7,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "nordic",
+      "viking",
+      "longship",
+      "ship",
+      "vehicle"
+    ],
+    "description": "용머리 조각 뱃머리와 둥근 방패열·줄무늬 접힌 돛을 갖춘 클링커 참나무 북방 롱쉽 함선"
+  },
+  {
+    "id": "sn-f18-veh-expedition-dogsled",
+    "name": "탐험대 화물 개썰매",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "tundra",
+      "dogsled",
+      "sled",
+      "expedition",
+      "vehicle"
+    ],
+    "description": "휜 물푸레나무 활주대와 모피·붉은 방수포 보급 꾸러미·등불 기둥을 갖춘 탐험대 화물 개썰매"
+  },
+  {
+    "id": "sn-f18-veh-carved-reindeer-sleigh",
+    "name": "북방 귀족 조각 썰매",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "nordic",
+      "sleigh",
+      "reindeer",
+      "noble",
+      "vehicle"
+    ],
+    "description": "진홍 칠과 황금 당초 조각 장식·흰 북극여우 털 무릎담요를 얹은 북방 귀족 순록 썰매"
+  },
+  {
+    "id": "sn-f18-veh-tracked-snowcat",
+    "name": "설원 궤도 탐사 설상차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "tundra",
+      "snowcat",
+      "crawler",
+      "expedition",
+      "vehicle"
+    ],
+    "description": "주황 장갑 차체와 강철·고무 무한궤도·서리 낀 전면창·제설 삽날을 갖춘 설원 탐사 설상차"
+  },
+  {
+    "id": "sn-f18-prop-ice-fishing-hole",
+    "name": "얼음 낚시 구멍과 권양기",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "ice",
+      "fishing",
+      "pulley",
+      "tundra",
+      "prop"
+    ],
+    "description": "둥글게 뚫은 빙판 낚시 구멍과 삼각 목재 도르래 권양기·의자·언 생선 바구니"
+  },
+  {
+    "id": "sn-f18-prop-whalebone-rib-arch",
+    "name": "고대 고래뼈 제단 아치",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "whalebone",
+      "altar",
+      "arch",
+      "nordic",
+      "structure"
+    ],
+    "description": "하얗게 풍화된 거대 고래 갈비뼈를 교차해 룬 부적과 뼈 풍경을 매단 고대 북방 제단 아치"
+  },
+  {
+    "id": "sn-f18-nat-frozen-waterfall-cliff",
+    "name": "얼어붙은 빙폭 절벽",
+    "type": "prop",
+    "w": 4,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "waterfall",
+      "cliff",
+      "icicle",
+      "ice",
+      "nature"
+    ],
+    "description": "검회색 화강암 절벽 위로 날카로운 푸른 고드름 기둥이 겹겹이 얼어붙은 빙폭 절벽"
+  },
+  {
+    "id": "sn-f18-nat-snow-spruce-giant",
+    "name": "만년설 전나무 거목",
+    "type": "organic",
+    "w": 4,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "spruce",
+      "tree",
+      "snow",
+      "forest",
+      "organic"
+    ],
+    "description": "짙은 침엽 가지 층마다 두툼한 만년설 눈더미가 소복이 내려앉은 북방 전나무 거목"
+  },
+  {
+    "id": "sn-f18-nat-frosted-birch-clump",
+    "name": "서리 맺힌 자작나무 군락",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "birch",
+      "tree",
+      "frost",
+      "tundra",
+      "organic"
+    ],
+    "description": "검은 눈 자국이 선명한 흰 수피 줄기와 은빛 상고대 서리 잔가지가 어우러진 자작나무 군락"
+  },
+  {
+    "id": "sn-f18-nat-glacier-crystal-spire",
+    "name": "푸른 빙하 얼음 기둥",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "glacier",
+      "ice",
+      "crystal",
+      "spire",
+      "nature"
+    ],
+    "description": "눈더미를 뚫고 솟아오른 다면체 청백색 만년 빙하 결정 기둥"
+  },
+  {
+    "id": "sn-f18-nat-snowdrift-boulder",
+    "name": "눈 쌓인 화강암 바위",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "boulder",
+      "rock",
+      "snowdrift",
+      "tundra",
+      "nature"
+    ],
+    "description": "바람에 깎인 눈더미 속에 반쯤 파묻힌 이끼 낀 회색 화강암 바위"
+  },
+  {
+    "id": "sn-f18-prop-firewood-snow-shed",
+    "name": "처마 밑 장작 더미 가림막",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "firewood",
+      "shed",
+      "logs",
+      "village",
+      "container"
+    ],
+    "description": "눈 덮인 경사 가림막 지붕 아래 자작나무와 소나무 장작을 차곡차곡 쌓은 장작 더미와 도끼"
+  },
+  {
+    "id": "sn-f18-prop-smoked-salmon-rack",
+    "name": "연어 훈제 건조 걸이대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "salmon",
+      "drying-rack",
+      "dock",
+      "food",
+      "prop"
+    ],
+    "description": "연기 피어오르는 화덕 위 A자 가문비나무 걸이대에 붉은 염장 연어 살점을 줄지어 매단 훈제대"
+  },
+  {
+    "id": "sn-f18-prop-outdoor-frost-anvil",
+    "name": "야외 룬 모루와 화덕",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "anvil",
+      "forge",
+      "brazier",
+      "rune",
+      "prop"
+    ],
+    "description": "참나무 그루터기 위 푸른 서리 룬이 새겨진 강철 모루와 붉은 석탄 돌화덕"
+  },
+  {
+    "id": "sn-f18-prop-rune-beacon-brazier",
+    "name": "설원 길잡이 룬 화톳불 탑",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "beacon",
+      "rune",
+      "brazier",
+      "fire",
+      "prop"
+    ],
+    "description": "청록빛 고대 룬 문자가 빛나는 석조 기둥 꼭대기에 쇠 화톳불 바구니가 타오르는 설원 등대 탑"
+  },
+  {
+    "id": "sn-f18-prop-supply-barrel-sled",
+    "name": "보급 통 묶음 썰매",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "supply",
+      "barrel",
+      "crate",
+      "sled",
+      "container"
+    ],
+    "description": "나무 스키드 썰매 위에 쇠테 오크통과 서리 낀 보급 상자를 밧줄로 단단히 묶은 화물 썰매"
+  },
+  {
+    "id": "sn-f18-prop-nordic-waypost",
+    "name": "눈 덮인 갈림길 이정표",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "waypost",
+      "signpost",
+      "lantern",
+      "nordic",
+      "prop"
+    ],
+    "description": "용머리 조각 기둥에 눈 쌓인 양방향 화살표 판과 흔들리는 폭풍 등불을 매단 갈림길 이정표"
+  },
+  {
+    "id": "sn-f18-prop-village-snowman",
+    "name": "털모자 눈사람과 횃불",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "snowman",
+      "torch",
+      "village",
+      "winter",
+      "prop"
+    ],
+    "description": "북유럽 털모자와 빨간 목도리를 두르고 당근 코와 나뭇가지 팔에 횃불을 든 통통한 눈사람"
+  },
+  {
+    "id": "sn-f18-prop-frozen-well-windlass",
+    "name": "고드름 매달린 돌우물",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "well",
+      "icicle",
+      "frozen",
+      "village",
+      "prop"
+    ],
+    "description": "눈 덮인 너와 지붕 처마에 고드름이 매달린 돌우물과 권양기·얼어붙은 두레박"
+  }
+]

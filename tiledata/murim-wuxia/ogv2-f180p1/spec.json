@@ -1,0 +1,4337 @@
+{
+  "packId": "murim-wuxia-ogv2-f180p1",
+  "title": "무림 강호 문파·장경각 Floor-180 완결 스토어 팩",
+  "summary": "Carbon Medium 1-Pass 3/4 murim-wuxia Floor-180 Part 1 expansion (66 sprites)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "mu-f18-ter-mountain-soil",
+      "name": "강호 산길 다진 황토 바탕",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "terrain",
+        "soil",
+        "mountain",
+        "ground"
+      ],
+      "words": [
+        "강호 산길 다진 황토 바탕",
+        "mu-f18-ter-mountain-soil"
+      ],
+      "description": "강호 산길과 문파 외곽의 단단히 다져진 황토 지형 (64x64 심리스)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "mu-f18-ter-jade-stream",
+      "name": "비취 계곡 맑은 수면",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "terrain",
+        "water",
+        "jade",
+        "stream",
+        "ground"
+      ],
+      "words": [
+        "비취 계곡 맑은 수면",
+        "mu-f18-ter-jade-stream"
+      ],
+      "description": "약왕곡과 명문 정파 계곡을 흐르는 맑은 비취빛 수면 지형 (64x64 심리스, 통행 불가)",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-ter-bluestone-road",
+      "name": "청석판 문파 광장 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "terrain",
+        "stone",
+        "bluestone",
+        "plaza",
+        "ground"
+      ],
+      "words": [
+        "청석판 문파 광장 바닥",
+        "mu-f18-ter-bluestone-road"
+      ],
+      "description": "무림 명문대파 연무장과 대웅전 광장에 깔린 정교한 청석판 석재 바닥 (64x64 심리스)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "mu-f18-ter-bamboo-moss",
+      "name": "죽림 이끼 풀밭",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "terrain",
+        "bamboo",
+        "moss",
+        "grass",
+        "ground"
+      ],
+      "words": [
+        "죽림 이끼 풀밭",
+        "mu-f18-ter-bamboo-moss"
+      ],
+      "description": "은거 고수의 죽림과 매화림 바닥을 덮은 촉촉한 청록 이끼 풀밭 (64x64 심리스)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "mu-f18-ter-courtyard-brick",
+      "name": "중원 전돌 마당 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "terrain",
+        "brick",
+        "courtyard",
+        "herringbone",
+        "ground"
+      ],
+      "words": [
+        "중원 전돌 마당 바닥",
+        "mu-f18-ter-courtyard-brick"
+      ],
+      "description": "중원 세가와 표국 안마당에 어슷물림(헤링본)으로 촘촘히 깐 회색 전돌 바닥 (64x64 심리스)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "mu-f18-ter-wood-hall-floor",
+      "name": "대전 붉은 남목 마루",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "terrain",
+        "wood",
+        "floor",
+        "hall",
+        "ground"
+      ],
+      "words": [
+        "대전 붉은 남목 마루",
+        "mu-f18-ter-wood-hall-floor"
+      ],
+      "description": "장문인 대전과 누각 실내에 옻칠해 윤기를 낸 붉은 금사남목 마루 바닥 (64x64 심리스)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "mu-f18-bld-orthodox-grand-hall",
+      "name": "정파 본산 장문인 대전",
+      "type": "building",
+      "w": 9,
+      "h": 7,
+      "tags": [
+        "murim",
+        "wuxia",
+        "orthodox",
+        "sect",
+        "grand-hall",
+        "palace",
+        "building"
+      ],
+      "words": [
+        "정파 본산 장문인 대전",
+        "mu-f18-bld-orthodox-grand-hall"
+      ],
+      "description": "비취빛 유리기와 중첨 지붕과 황금 용두 치미, 주칠 대열주와 백옥 기단을 갖춘 정파 본산 장문인 대전",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-demonic-blood-pavilion",
+      "name": "마교 흑혈전 누각",
+      "type": "building",
+      "w": 8,
+      "h": 6,
+      "tags": [
+        "murim",
+        "wuxia",
+        "demonic",
+        "cult",
+        "pavilion",
+        "dark",
+        "building"
+      ],
+      "words": [
+        "마교 흑혈전 누각",
+        "mu-f18-bld-demonic-blood-pavilion"
+      ],
+      "description": "흑요석 기와와 핏빛 처마선, 쇠사슬 화로와 적색 안광이 감도는 마교 흑혈전 본전 누각",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-beggar-clan-tavern",
+      "name": "개방 주막 취선루",
+      "type": "building",
+      "w": 7,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "tavern",
+        "inn",
+        "beggar-clan",
+        "wine",
+        "building"
+      ],
+      "words": [
+        "개방 주막 취선루",
+        "mu-f18-bld-beggar-clan-tavern"
+      ],
+      "description": "대나무 차양과 표주박 주령기, 붉은 보자기로 봉한 술독이 쌓인 강호 개방의 단골 주막 취선루",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-escort-biaoju",
+      "name": "용문표국 본관",
+      "type": "building",
+      "w": 8,
+      "h": 6,
+      "tags": [
+        "murim",
+        "wuxia",
+        "escort",
+        "biaoju",
+        "gatehouse",
+        "fortress",
+        "building"
+      ],
+      "words": [
+        "용문표국 본관",
+        "mu-f18-bld-escort-biaoju"
+      ],
+      "description": "높은 표기 깃대와 백회 성벽, 두 쌍의 석사자가 주칠 대문을 수호하는 강호 용문표국 본관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-jianghu-pawnshop",
+      "name": "강호 전당포 당포관",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "pawnshop",
+        "commerce",
+        "brick",
+        "security",
+        "building"
+      ],
+      "words": [
+        "강호 전당포 당포관",
+        "mu-f18-bld-jianghu-pawnshop"
+      ],
+      "description": "높은 마두장 방화벽과 쇠창살 고창, 조각 현판을 갖춘 철통 보안의 강호 전당포 당포관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-herbalist-hall",
+      "name": "약왕곡 약방 백초당",
+      "type": "building",
+      "w": 7,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "herbalist",
+        "apothecary",
+        "medicine",
+        "shop",
+        "building"
+      ],
+      "words": [
+        "약왕곡 약방 백초당",
+        "mu-f18-bld-herbalist-hall"
+      ],
+      "description": "청록 유리기와 처마 아래 약초 건조 채반이 널리고 실내 백자궤 약장이 들여다보이는 약왕곡 백초당",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-silk-brocade-shop",
+      "name": "강남 비단방 금수각",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "silk",
+        "brocade",
+        "shop",
+        "jiangnan",
+        "building"
+      ],
+      "words": [
+        "강남 비단방 금수각",
+        "mu-f18-bld-silk-brocade-shop"
+      ],
+      "description": "화려한 2층 조각 난간과 입구 양옆 오색 비단 두루마리 진열대가 돋보이는 강남 비단방 금수각",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-cangjingge-library",
+      "name": "장경각 무공 비급루",
+      "type": "building",
+      "w": 7,
+      "h": 7,
+      "tags": [
+        "murim",
+        "wuxia",
+        "pagoda",
+        "library",
+        "cangjingge",
+        "tower",
+        "building"
+      ],
+      "words": [
+        "장경각 무공 비급루",
+        "mu-f18-bld-cangjingge-library"
+      ],
+      "description": "청동 상륜 종과 삼층 비처마 풍경, 붉은 평좌 난간을 갖춘 문파 최고 비급 보관소 장경각",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-hermit-bamboo-hut",
+      "name": "은거 기인 죽림 초당",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "hermit",
+        "bamboo",
+        "hut",
+        "thatch",
+        "building"
+      ],
+      "words": [
+        "은거 기인 죽림 초당",
+        "mu-f18-bld-hermit-bamboo-hut"
+      ],
+      "description": "원형 죽창과 대나무 평상 마루, 이끼 낀 띠풀 지붕이 고즈넉한 은거 기인의 죽림 초당",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-bld-ancient-sword-tomb",
+      "name": "고대 검총 석굴 입구",
+      "type": "building",
+      "w": 7,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "sword-tomb",
+        "cave",
+        "cliff",
+        "dungeon",
+        "building"
+      ],
+      "words": [
+        "고대 검총 석굴 입구",
+        "mu-f18-bld-ancient-sword-tomb"
+      ],
+      "description": "이끼 덮인 기암절벽 아래 고대 전서 인방이 새겨지고 녹슨 대검들이 꽂혀 있는 고대 검총 석굴 입구",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-str-glazed-wall-h",
+      "name": "유리기와 백벽 담장 가로",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "wall",
+        "courtyard",
+        "glazed",
+        "horizontal",
+        "structure"
+      ],
+      "words": [
+        "유리기와 백벽 담장 가로",
+        "mu-f18-str-glazed-wall-h"
+      ],
+      "description": "비취색 유리기와 지붕과 투각 화창, 청석 기단을 갖춘 중원 백벽 담장 가로 구간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-str-glazed-wall-v",
+      "name": "유리기와 백벽 담장 세로",
+      "type": "structure",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "wall",
+        "courtyard",
+        "glazed",
+        "vertical",
+        "structure"
+      ],
+      "words": [
+        "유리기와 백벽 담장 세로",
+        "mu-f18-str-glazed-wall-v"
+      ],
+      "description": "남북으로 이어지는 청록 유리기와 지붕과 남단 백벽 박공면이 보이는 세로 담장 구간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-str-moon-gate-arch",
+      "name": "원형 월문 정원 통로",
+      "type": "structure",
+      "w": 5,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "moon-gate",
+        "arch",
+        "garden",
+        "courtyard",
+        "structure"
+      ],
+      "words": [
+        "원형 월문 정원 통로",
+        "mu-f18-str-moon-gate-arch"
+      ],
+      "description": "청기와 테두리의 둥근 월문 통로가 백벽 정원 담장 한가운데 뚫려 있는 강남·중원식 원형 월문",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-str-marble-balustrade-h",
+      "name": "백옥 조각 난간 가로",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "murim",
+        "wuxia",
+        "marble",
+        "balustrade",
+        "railing",
+        "lotus",
+        "structure"
+      ],
+      "words": [
+        "백옥 조각 난간 가로",
+        "mu-f18-str-marble-balustrade-h"
+      ],
+      "description": "연꽃 봉오리 주두와 구름 무늬 화판을 정교하게 조각한 백옥 석조 난간 가로 구간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-str-covered-corridor-h",
+      "name": "붉은 기둥 회랑 가로",
+      "type": "structure",
+      "w": 5,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "corridor",
+        "walkway",
+        "covered",
+        "courtyard",
+        "structure"
+      ],
+      "words": [
+        "붉은 기둥 회랑 가로",
+        "mu-f18-str-covered-corridor-h"
+      ],
+      "description": "청기와 지붕과 붉은 주칠 기둥, 목재 걸터앉기 난간이 이어지는 정원 회랑 가로 구간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-str-hex-plum-pavilion",
+      "name": "육각 매화 정자",
+      "type": "structure",
+      "w": 5,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "pavilion",
+        "gazebo",
+        "hexagonal",
+        "plum",
+        "garden",
+        "structure"
+      ],
+      "words": [
+        "육각 매화 정자",
+        "mu-f18-str-hex-plum-pavilion"
+      ],
+      "description": "여섯 추녀마루가 날렵하게 치솟고 매화 화병과 석탁·석고상이 놓인 강호 명원의 육각 매화 정자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-prop-giant-sword-stele",
+      "name": "천하제일 대검 석비",
+      "type": "prop",
+      "w": 3,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "sword",
+        "stele",
+        "monument",
+        "prop"
+      ],
+      "words": [
+        "천하제일 대검 석비",
+        "mu-f18-prop-giant-sword-stele"
+      ],
+      "description": "조각된 화강암 연화 좌대에 거대한 청동·강철 대검이 꽂힌 천하제일 석비",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-meihua-poles",
+      "name": "매화장 경공 수련 말뚝진",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "meihua",
+        "poles",
+        "qinggong",
+        "training",
+        "prop"
+      ],
+      "words": [
+        "매화장 경공 수련 말뚝진",
+        "mu-f18-prop-meihua-poles"
+      ],
+      "description": "높낮이가 엇갈리게 배치된 9본 매화장 경공 수련 나무 말뚝진",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-iron-palm-wok",
+      "name": "철사장 달군 철사 무쇠솥",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "murim",
+        "wuxia",
+        "iron-palm",
+        "wok",
+        "brazier",
+        "training",
+        "prop"
+      ],
+      "words": [
+        "철사장 달군 철사 무쇠솥",
+        "mu-f18-prop-iron-palm-wok"
+      ],
+      "description": "붉은 숯불 벽돌 화덕 위에 달군 검은 철사를 가득 담은 철사장 수련 무쇠솥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-archery-straw-targets",
+      "name": "연무장 궁술 과녁대",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "murim",
+        "wuxia",
+        "archery",
+        "target",
+        "straw",
+        "training",
+        "prop"
+      ],
+      "words": [
+        "연무장 궁술 과녁대",
+        "mu-f18-prop-archery-straw-targets"
+      ],
+      "description": "화살이 꽂힌 짚단 원형 홍심 과녁 한 쌍과 나무 삼각 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-veh-biaoju-escort-wagon",
+      "name": "표국 무장 호송 마차",
+      "type": "vehicle",
+      "w": 5,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "biaoju",
+        "escort",
+        "wagon",
+        "vehicle"
+      ],
+      "words": [
+        "표국 무장 호송 마차",
+        "mu-f18-veh-biaoju-escort-wagon"
+      ],
+      "description": "봉인된 철테 보물상자와 용문 표기를 휘날리는 표국 무장 호송 마차",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-veh-jiangnan-sampan",
+      "name": "강남 삿대 나룻배 오봉선",
+      "type": "vehicle",
+      "w": 5,
+      "h": 2,
+      "tags": [
+        "murim",
+        "wuxia",
+        "jiangnan",
+        "sampan",
+        "boat",
+        "vehicle"
+      ],
+      "words": [
+        "강남 삿대 나룻배 오봉선",
+        "mu-f18-veh-jiangnan-sampan"
+      ],
+      "description": "둥근 대자리 지붕과 붉은 뱃머리 등롱·대나무 삿대를 갖춘 강남 오봉선 나룻배",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-steamed-bun-stall",
+      "name": "객잔 거리 만두 찜통 가판",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "stall",
+        "bun",
+        "steamer",
+        "market",
+        "prop"
+      ],
+      "words": [
+        "객잔 거리 만두 찜통 가판",
+        "mu-f18-prop-steamed-bun-stall"
+      ],
+      "description": "하얀 김이 피어오르는 대나무 만두 찜통과 천 차양을 갖춘 객잔 거리 만두 가판",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-noodle-soup-stall",
+      "name": "강호 국수 노점과 평상",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "stall",
+        "noodle",
+        "bench",
+        "market",
+        "prop"
+      ],
+      "words": [
+        "강호 국수 노점과 평상",
+        "mu-f18-prop-noodle-soup-stall"
+      ],
+      "description": "끓는 육수 가마솥·건조 면발 걸이 조리대와 손님용 나무 평상이 놓인 강호 국수 노점",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-scroll-painting-stall",
+      "name": "서화·비급 좌판",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "stall",
+        "scroll",
+        "manual",
+        "market",
+        "prop"
+      ],
+      "words": [
+        "서화·비급 좌판",
+        "mu-f18-prop-scroll-painting-stall"
+      ],
+      "description": "대나무 걸이에 산수화·경맥도 족자와 남색 선장본 무공 비급을 진열한 좌판",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-jade-curio-stall",
+      "name": "옥기·고물 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "murim",
+        "wuxia",
+        "stall",
+        "jade",
+        "curio",
+        "market",
+        "prop"
+      ],
+      "words": [
+        "옥기·고물 노점",
+        "mu-f18-prop-jade-curio-stall"
+      ],
+      "description": "붉은 비단보를 깐 좌판 위에 옥벽·청자 화병·청동 거울을 진열한 고물 노점",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-herb-sun-rack",
+      "name": "약초 건조 대나무 채반대",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "herb",
+        "ginseng",
+        "lingzhi",
+        "rack",
+        "prop"
+      ],
+      "words": [
+        "약초 건조 대나무 채반대",
+        "mu-f18-prop-herb-sun-rack"
+      ],
+      "description": "홍삼·영지버섯·약초를 담아 햇볕에 말리는 2단 경사 대나무 채반 건조대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-nat-weeping-willow",
+      "name": "강변 수양버들 대목",
+      "type": "organic",
+      "w": 4,
+      "h": 5,
+      "tags": [
+        "murim",
+        "wuxia",
+        "willow",
+        "tree",
+        "riverside",
+        "organic"
+      ],
+      "words": [
+        "강변 수양버들 대목",
+        "mu-f18-nat-weeping-willow"
+      ],
+      "description": "뒤틀린 고목 줄기 위로 비취빛 버들가지가 장막처럼 늘어진 강변 수양버들 대목",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-nat-ancient-cliff-pine",
+      "name": "기암 절벽 영송 소나무",
+      "type": "organic",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "pine",
+        "cliff",
+        "tree",
+        "organic"
+      ],
+      "words": [
+        "기암 절벽 영송 소나무",
+        "mu-f18-nat-ancient-cliff-pine"
+      ],
+      "description": "기암 뿌리에서 굽이쳐 뻗은 흑갈색 줄기와 구름층 솔잎 수관을 지닌 절벽 영송",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-nat-emerald-bamboo-grove",
+      "name": "취죽 대나무 군락",
+      "type": "organic",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "bamboo",
+        "grove",
+        "nature",
+        "organic"
+      ],
+      "words": [
+        "취죽 대나무 군락",
+        "mu-f18-nat-emerald-bamboo-grove"
+      ],
+      "description": "선명한 마디의 7줄기 푸른 취죽과 촘촘한 댓잎 수관이 어우러진 대나무 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-nat-plum-blossom-tree",
+      "name": "홍매화 고목",
+      "type": "organic",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "plum-blossom",
+        "meihua",
+        "tree",
+        "organic"
+      ],
+      "words": [
+        "홍매화 고목",
+        "mu-f18-nat-plum-blossom-tree"
+      ],
+      "description": "검게 꺾인 철간 고목 가지마다 연홍·진홍 매화 꽃구름이 만개한 홍매화 고목",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-nat-scholar-crag-tall",
+      "name": "기암괴석 봉우리 바위",
+      "type": "prop",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "scholar-rock",
+        "taihu",
+        "crag",
+        "prop"
+      ],
+      "words": [
+        "기암괴석 봉우리 바위",
+        "mu-f18-nat-scholar-crag-tall"
+      ],
+      "description": "투공 구멍이 뚫린 태호석 계열 석회암 봉우리와 이끼가 내려앉은 기암괴석",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-lotus-water-vat",
+      "name": "청화백자 연꽃 수조",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "murim",
+        "wuxia",
+        "porcelain",
+        "lotus",
+        "vat",
+        "courtyard",
+        "prop"
+      ],
+      "words": [
+        "청화백자 연꽃 수조",
+        "mu-f18-prop-lotus-water-vat"
+      ],
+      "description": "청화 구름·물결 문양 백자 수조 안에 연잎과 분홍 연꽃 봉오리가 떠 있는 수조",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-sect-war-drum",
+      "name": "비무대회 청동 용북",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "drum",
+        "tournament",
+        "dragon",
+        "sect",
+        "prop"
+      ],
+      "words": [
+        "비무대회 청동 용북",
+        "mu-f18-prop-sect-war-drum"
+      ],
+      "description": "황금 용두 조각 거치대 위에 붉은 옻칠과 금징으로 장식된 비무대회 대형 용북",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-tripod-bronze-ding",
+      "name": "문파 청동 삼족정 향로",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "ding",
+        "censer",
+        "bronze",
+        "sect",
+        "prop"
+      ],
+      "words": [
+        "문파 청동 삼족정 향로",
+        "mu-f18-prop-tripod-bronze-ding"
+      ],
+      "description": "청록 고동 녹청과 도철문이 새겨진 양귀 삼족정 청동 대형 향로와 피어오르는 향연",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-prop-martial-stele-tablet",
+      "name": "귀부 무림 맹약 석비",
+      "type": "prop",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "stele",
+        "bixi",
+        "tortoise",
+        "tablet",
+        "prop"
+      ],
+      "words": [
+        "귀부 무림 맹약 석비",
+        "mu-f18-prop-martial-stele-tablet"
+      ],
+      "description": "돌거북 귀부 좌대 위에 쌍룡 이수 머릿돌과 맹약 각자가 새겨진 무림 석비",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "passage": "blocked"
+    },
+    {
+      "id": "mu-f18-str-rope-gorge-bridge-h",
+      "name": "절벽 출렁 밧줄다리 가로",
+      "type": "structure",
+      "w": 6,
+      "h": 3,
+      "tags": [
+        "murim",
+        "wuxia",
+        "bridge",
+        "rope-bridge",
+        "gorge",
+        "structure"
+      ],
+      "words": [
+        "절벽 출렁 밧줄다리 가로",
+        "mu-f18-str-rope-gorge-bridge-h"
+      ],
+      "description": "양쪽 석조 교대와 나무 기둥 사이 굵은 삼밧줄에 널빤지를 엮어 맨 절벽 가로 출렁다리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-prop-crimson-silk-arch",
+      "name": "무림맹 비무 경축 비단문",
+      "type": "structure",
+      "w": 5,
+      "h": 4,
+      "tags": [
+        "murim",
+        "wuxia",
+        "arch",
+        "silk",
+        "tournament",
+        "festival",
+        "structure"
+      ],
+      "words": [
+        "무림맹 비무 경축 비단문",
+        "mu-f18-prop-crimson-silk-arch"
+      ],
+      "description": "주홍 기둥에 홍금 비단 현수막·수구화·궁등롱을 화려하게 드리운 무림맹 비무 경축 비단문",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-lattice-hall-wall",
+      "name": "중원 격자창 남목 내벽",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "wall",
+        "lattice",
+        "hall",
+        "nanmu"
+      ],
+      "words": [
+        "중원 격자창 남목 내벽",
+        "mu-f18-in-lattice-hall-wall"
+      ],
+      "description": "붉은 남목 기둥과 완자문 격자창, 회벽과 허리널이 조화된 중원 대전 내벽",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-stone-chamber-wall",
+      "name": "폐관수련 석실 암벽",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "wall",
+        "stone",
+        "meditation",
+        "dungeon"
+      ],
+      "words": [
+        "폐관수련 석실 암벽",
+        "mu-f18-in-stone-chamber-wall"
+      ],
+      "description": "양각 운문 프리즈와 수련 비석 감실, 횃불 벽등이 설치된 폐관수련 석실 암벽",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-sect-master-throne",
+      "name": "장문인 백호피 태사의자",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "throne",
+        "tiger-pelt",
+        "sect-master",
+        "chair"
+      ],
+      "words": [
+        "장문인 백호피 태사의자",
+        "mu-f18-in-sect-master-throne"
+      ],
+      "description": "석조 단상과 주홍 융단 위 백호 가죽을 걸친 자단목 장문인 태사의자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-ancestral-spirit-altar",
+      "name": "조사 위패 제단과 향로",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "altar",
+        "spirit-tablet",
+        "censer",
+        "sect"
+      ],
+      "words": [
+        "조사 위패 제단과 향로",
+        "mu-f18-in-ancestral-spirit-altar"
+      ],
+      "description": "황금 조사 위패 5기와 과일 공양 접시, 삼족 황동 향로가 놓인 주칠 제단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-cold-jade-bed",
+      "name": "절세내공 한옥상 비취 침상",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "bed",
+        "cold-jade",
+        "cultivation",
+        "qi"
+      ],
+      "words": [
+        "절세내공 한옥상 비취 침상",
+        "mu-f18-in-cold-jade-bed"
+      ],
+      "description": "냉기 서리가 감도는 반투명 담청옥 일체형 수련 침상과 옥침",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-alchemy-pill-furnace",
+      "name": "단약 연단로 팔괘 화로",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "alchemy",
+        "furnace",
+        "bagua",
+        "pill"
+      ],
+      "words": [
+        "단약 연단로 팔괘 화로",
+        "mu-f18-in-alchemy-pill-furnace"
+      ],
+      "description": "팔괘 화염 석좌 위 청록 영기가 피어오르는 표주박형 황동·황금 연단로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-acupoint-bronze-man",
+      "name": "경혈 수련 동인상",
+      "type": "tall_furniture",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "statue",
+        "acupoint",
+        "meridian",
+        "bronze"
+      ],
+      "words": [
+        "경혈 수련 동인상",
+        "mu-f18-in-acupoint-bronze-man"
+      ],
+      "description": "석조 좌대 위 청록색 경혈과 경맥이 빛나는 실물 크기 청동 경혈 동인상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-guqin-zither-table",
+      "name": "칠현금 고금 연주상",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "guqin",
+        "zither",
+        "table",
+        "music"
+      ],
+      "words": [
+        "칠현금 고금 연주상",
+        "mu-f18-in-guqin-zither-table"
+      ],
+      "description": "흑칠 칠현금과 청자 소형 향로가 놓인 조각 자단목 고금 연주상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-weiqi-stone-table",
+      "name": "대국 바둑판 원형 석상",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "weiqi",
+        "baduk",
+        "stone-table",
+        "stool"
+      ],
+      "words": [
+        "대국 바둑판 원형 석상",
+        "mu-f18-in-weiqi-stone-table"
+      ],
+      "description": "흑백 바둑돌 대국이 한창인 양각 바둑판 원형 화강석 탁자와 석고돈 2좌",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-secret-manual-shelf",
+      "name": "무공 비급 죽간 서가",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "bookshelf",
+        "secret-manual",
+        "bamboo-slip",
+        "jade-box"
+      ],
+      "words": [
+        "무공 비급 죽간 서가",
+        "mu-f18-in-secret-manual-shelf"
+      ],
+      "description": "청색 선장본 무공 비급과 죽간 두루마리, 비취 비급함이 가득 찬 자단목 서가",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-sword-display-cabinet",
+      "name": "명검 보검 진열 각장",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "sword",
+        "cabinet",
+        "jian",
+        "weapon-rack"
+      ],
+      "words": [
+        "명검 보검 진열 각장",
+        "mu-f18-in-sword-display-cabinet"
+      ],
+      "description": "보검과 비취·주칠 검집, 붉은 검수가 세워 진열된 격자 자단목 각장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-wine-cellar-rack",
+      "name": "소흥주 봉인 술독 선반",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "wine",
+        "jar",
+        "rack",
+        "inn",
+        "cellar"
+      ],
+      "words": [
+        "소흥주 봉인 술독 선반",
+        "mu-f18-in-wine-cellar-rack"
+      ],
+      "description": "붉은 천으로 봉인한 소흥주 도기 술독 6개가 2단으로 놓인 육중한 목재 선반",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-baxian-banquet-table",
+      "name": "객잔 팔선탁 연회상",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "inn",
+        "banquet",
+        "table",
+        "baxian",
+        "food"
+      ],
+      "words": [
+        "객잔 팔선탁 연회상",
+        "mu-f18-in-baxian-banquet-table"
+      ],
+      "description": "오리구이와 청화백자 주전자, 찐빵 찜기가 차려진 정사각 팔선탁과 4면 장의자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-landscape-screen",
+      "name": "산수화 자단목 병풍",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "screen",
+        "folding-screen",
+        "landscape",
+        "painting"
+      ],
+      "words": [
+        "산수화 자단목 병풍",
+        "mu-f18-in-landscape-screen"
+      ],
+      "description": "운무 낀 청록 산수화와 폭포, 소나무가 그려진 4폭 접이식 자단목 병풍",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-canopy-silk-bed",
+      "name": "규방 비단 휘장 침대",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "bed",
+        "canopy",
+        "silk",
+        "boudoir"
+      ],
+      "words": [
+        "규방 비단 휘장 침대",
+        "mu-f18-in-canopy-silk-bed"
+      ],
+      "description": "주홍·연분홍 비단 휘장과 모란 자수 금수 이불이 깔린 자단목 4기둥 규방 침대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-crane-incense-stand",
+      "name": "백학 청동 입식 향로",
+      "type": "tall_furniture",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "incense",
+        "crane",
+        "turtle",
+        "bronze",
+        "stand"
+      ],
+      "words": [
+        "백학 청동 입식 향로",
+        "mu-f18-in-crane-incense-stand"
+      ],
+      "description": "청동 거북 좌대 위에 서서 황금 연화 향로를 받쳐 든 백학 입식 향로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-poison-centipede-vat",
+      "name": "오독교 독충 연성 항아리",
+      "type": "container",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "poison",
+        "vat",
+        "jar",
+        "five-venom",
+        "talisman"
+      ],
+      "words": [
+        "오독교 독충 연성 항아리",
+        "mu-f18-in-poison-centipede-vat"
+      ],
+      "description": "형광 녹색·자홍색 독기가 끓어오르고 황색 부적으로 봉인된 오독교 흑유 독충 항아리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-celadon-vase-stand",
+      "name": "청자 매병 화대",
+      "type": "tall_furniture",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "vase",
+        "celadon",
+        "plum-blossom",
+        "stand"
+      ],
+      "words": [
+        "청자 매병 화대",
+        "mu-f18-in-celadon-vase-stand"
+      ],
+      "description": "자단목 고족 화대 위에 놓인 비취빛 청자 매병과 홍매화 가지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-lacquer-treasure-chest",
+      "name": "자개 칠기 보물함",
+      "type": "container",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "chest",
+        "lacquer",
+        "treasure",
+        "mother-of-pearl"
+      ],
+      "words": [
+        "자개 칠기 보물함",
+        "mu-f18-in-lacquer-treasure-chest"
+      ],
+      "description": "영롱한 자개 문양과 구름 황동 자물쇠로 장식한 주칠·흑칠 보물함",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-f18-in-wall-plaque-zhengqi",
+      "name": "대전 현판 호연지기 액자",
+      "type": "wall_mounted",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "wall",
+        "plaque",
+        "calligraphy",
+        "zhengqi"
+      ],
+      "words": [
+        "대전 현판 호연지기 액자",
+        "mu-f18-in-wall-plaque-zhengqi"
+      ],
+      "description": "흑칠 바탕에 황금 호연지기(浩然之氣) 4글자와 주홍 낙관이 새겨진 대전 현판",
+      "block": []
+    },
+    {
+      "id": "mu-f18-in-wall-crossed-halberds",
+      "name": "벽걸이 교차 방천화극",
+      "type": "wall_mounted",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "wall",
+        "halberd",
+        "shield",
+        "weapon"
+      ],
+      "words": [
+        "벽걸이 교차 방천화극",
+        "mu-f18-in-wall-crossed-halberds"
+      ],
+      "description": "청동 호심경 원형 방패 뒤로 붉은 영락이 달린 한 쌍의 방천화극이 교차한 벽걸이",
+      "block": []
+    },
+    {
+      "id": "mu-f18-in-wall-tassel-lantern",
+      "name": "궁중 육각 비단 등롱",
+      "type": "wall_mounted",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "murim-wuxia",
+        "indoor",
+        "wall",
+        "lantern",
+        "silk",
+        "palace"
+      ],
+      "words": [
+        "궁중 육각 비단 등롱",
+        "mu-f18-in-wall-tassel-lantern"
+      ],
+      "description": "자단목 걸이대에 매달려 호박빛 등불을 밝히는 주홍 술 장식 궁중 육각 비단 등롱",
+      "block": []
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "id": "sn-f18-in-rune-enchant-altar",
+    "name": "빙결 룬 마법부여 제단",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sanctum",
+      "altar",
+      "rune",
+      "frost"
+    ],
+    "description": "청록빛 빙결 마법진 룬이 상감되고 공중에 마도서가 떠오른 검은 화강암 마법부여 제단"
+  },
+  {
+    "id": "sn-f18-in-ice-crystal-pedestal",
+    "name": "만년빙 마력 수정 좌대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sanctum",
+      "pedestal",
+      "crystal",
+      "ice"
+    ],
+    "description": "세로 홈을 판 석재 기둥 좌대 위에 다면체 청백색 만년빙 마력 수정이 솟아오른 성소 기물"
+  },
+  {
+    "id": "sn-f18-in-dwarven-bellows-forge",
+    "name": "드워프 쌍풀무 용광로",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "forge",
+      "dwarven",
+      "furnace",
+      "bellows"
+    ],
+    "description": "이글거리는 석탄 화덕과 2단 가죽 쌍풀무가 연결된 중후한 석재·강철 드워프 용광로"
+  },
+  {
+    "id": "sn-f18-in-quench-oil-trough",
+    "name": "담금질 냉각 수조와 집게",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "forge",
+      "trough",
+      "quench",
+      "smithing"
+    ],
+    "description": "김이 피어오르는 청록 냉각수 속에 달궈진 검신과 대장간 집게가 걸친 리벳 강철 수조"
+  },
+  {
+    "id": "sn-f18-in-mithril-anvil-block",
+    "name": "미스릴 룬 대모루",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "forge",
+      "anvil",
+      "mithril",
+      "dwarven"
+    ],
+    "description": "쇠테를 두른 참나무 통나무 받침에 고정된 은청색 미스릴 룬 대모루와 단조 망치"
+  },
+  {
+    "id": "sn-f18-in-pedal-grindstone",
+    "name": "발판 회전 숫돌 연마기",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "forge",
+      "grindstone",
+      "workshop",
+      "tool"
+    ],
+    "description": "원목 프레임과 물받이 철판, 발판 페달이 달린 원형 사암 회전 숫돌 연마기"
+  },
+  {
+    "id": "sn-f18-in-frost-apothecary-shelf",
+    "name": "설원 약초·빙결정 진열장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "apothecary",
+      "shelf",
+      "potions",
+      "herbs"
+    ],
+    "description": "푸른 마나 포션·말린 설연화 유리병·약절구·약재 서랍이 알차게 들어찬 소나무 진열장"
+  },
+  {
+    "id": "sn-f18-in-expedition-map-table",
+    "name": "북극해 탐사 해도 작전탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "cabin",
+      "table",
+      "map",
+      "expedition"
+    ],
+    "description": "빙하 해도가 펼쳐지고 단검·황동 나침반·오일 램프가 놓인 참나무 북극 탐사 작전탁"
+  },
+  {
+    "id": "sn-f18-in-ski-snowshoe-rack",
+    "name": "설피·나무스키 장비 거치대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "cabin",
+      "ski",
+      "snowshoe",
+      "rack"
+    ],
+    "description": "물푸레나무 스키와 폴대, 생가죽으로 엮은 설피 한 쌍이 정돈된 산장 목재 거치대"
+  },
+  {
+    "id": "sn-f18-in-castiron-potbelly-stove",
+    "name": "주철 연통 난로와 주전자",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "cabin",
+      "stove",
+      "heater",
+      "kettle"
+    ],
+    "description": "불꽃이 비치는 주철 화구와 수직 연통, 김을 뿜는 구리 주전자가 놓인 배불뚝이 난로"
+  },
+  {
+    "id": "sn-f18-in-cedar-sauna-tub",
+    "name": "편백나무 온수 목욕통",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sauna",
+      "tub",
+      "cedar",
+      "bath"
+    ],
+    "description": "구리 테를 두른 타원형 편백나무 통에 김이 피어오르는 청록색 온천수가 담긴 목욕통"
+  },
+  {
+    "id": "sn-f18-in-sauna-stepped-bench",
+    "name": "사우나 2단 편백 벤치와 맥반석",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sauna",
+      "bench",
+      "cedar",
+      "stones"
+    ],
+    "description": "따뜻한 2단 편백나무 슬랫 벤치와 달궈진 맥반석 화덕 바구니가 나란히 놓인 사우나 설비"
+  },
+  {
+    "id": "sn-f18-in-frozen-specimen-vat",
+    "name": "고대 빙결 표본 유리 수조",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sanctum",
+      "specimen",
+      "vat",
+      "glass"
+    ],
+    "description": "황동 캡과 계기판이 달린 원통 유리 수조 속에 발광하는 고대 빙결 식물이 보존된 장치"
+  },
+  {
+    "id": "sn-f18-in-celestial-frost-globe",
+    "name": "북방 성좌 천구의",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sanctum",
+      "globe",
+      "celestial",
+      "brass"
+    ],
+    "description": "짙은 남색 북방 별자리 구체를 교차하는 황동 혼천의 고리가 감싼 천문 성좌 천구의"
+  },
+  {
+    "id": "sn-f18-in-rune-tablet-bookcase",
+    "name": "고대 룬 석판 서가",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "sanctum",
+      "bookcase",
+      "tablet",
+      "tomes"
+    ],
+    "description": "조각된 고대 룬 석판들과 가죽 장정 마도서·두루마리가 빼곡한 짙은 원목 성소 서가"
+  },
+  {
+    "id": "sn-f18-in-ironbound-strongbox",
+    "name": "드워프 자물쇠 금고 궤짝",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "forge",
+      "strongbox",
+      "chest",
+      "dwarven"
+    ],
+    "description": "두꺼운 강철 리브와 황금 룬 자물쇠로 단단히 봉인된 드워프 금고 궤짝"
+  },
+  {
+    "id": "sn-f18-in-wall-dried-herbs",
+    "name": "벽걸이 말린 약초·마늘 다발",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "cabin",
+      "wall",
+      "herbs",
+      "sausage"
+    ],
+    "description": "원목 들보에 말린 설원 약초·라벤더·통마늘 타래·훈제 소시지가 나란히 걸린 벽걸이"
+  },
+  {
+    "id": "sn-f18-in-wall-storm-lantern",
+    "name": "벽걸이 황동 방풍 램프",
+    "type": "wall_mounted",
+    "w": 1,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "cabin",
+      "wall",
+      "lantern",
+      "light"
+    ],
+    "description": "단철 벽걸이 브래킷에 매달려 따뜻한 호박빛 불꽃을 밝히는 황동 방풍 오일 램프"
+  }
+]

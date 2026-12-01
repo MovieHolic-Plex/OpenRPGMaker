@@ -1,0 +1,317 @@
+[
+  {
+    "id": "wl-f18-ter-wasteland-dust",
+    "name": "황무지 메마른 황토 먼지땅",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "dust",
+      "ochre",
+      "soil",
+      "cracked"
+    ],
+    "description": "갈라진 건열과 황토 먼지가 바람에 쓸린 포스트 아포칼립스 황무지 기본 지형 타일."
+  },
+  {
+    "id": "wl-f18-ter-rad-sludge",
+    "name": "방사능 형광 폐수 웅덩이",
+    "type": "terrain",
+    "place": "ground",
+    "passage": "blocked",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "radiation",
+      "sludge",
+      "toxic",
+      "hazard"
+    ],
+    "description": "유독성 기포와 올리브빛 형광 부유물이 소용돌이치는 통행 불가 방사능 폐수 지형."
+  },
+  {
+    "id": "wl-f18-ter-rubble-gravel",
+    "name": "붕괴 콘크리트 파편 자갈땅",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "rubble",
+      "concrete",
+      "gravel",
+      "ruins"
+    ],
+    "description": "무너진 회색 콘크리트 판석 조각과 파쇄 자갈이 깔린 폐허 지면 타일."
+  },
+  {
+    "id": "wl-f18-ter-rusted-grating",
+    "name": "녹슨 철판 그레이팅 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "steel",
+      "grating",
+      "industrial",
+      "rusted"
+    ],
+    "description": "리벳과 다이아몬드 미끄럼 방지 돌기가 박힌 산화 철판 산업용 바닥 지형."
+  },
+  {
+    "id": "wl-f18-ter-bunker-tile",
+    "name": "지하 볼트 방공호 리놀륨 타일",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "vault",
+      "bunker",
+      "linoleum",
+      "indoor"
+    ],
+    "description": "모서리가 닳고 세월의 흔적이 남은 지하 볼트 방공호 시설용 리놀륨 바닥 타일."
+  },
+  {
+    "id": "wl-f18-bld-rust-diner",
+    "name": "폐허 레트로 다이너 식당",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "building",
+      "diner",
+      "retro",
+      "settlement",
+      "shop"
+    ],
+    "description": "청록색·스테인리스 유선형 외벽에 녹 얼룩과 옥상 에어컨, 네온 커피컵 간판이 남은 폐허 다이너 식당."
+  },
+  {
+    "id": "wl-f18-bld-scrap-clinic",
+    "name": "생존자 응급 의무소",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "building",
+      "clinic",
+      "medical",
+      "settlement",
+      "hospital"
+    ],
+    "description": "흰색 골함석 외벽의 붉은 십자 표식과 모래주머니 방호벽, 소형 발전기를 갖춘 생존자 의무소."
+  },
+  {
+    "id": "wl-f18-bld-radio-shack",
+    "name": "황무지 단파 통신소",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "wasteland",
+      "building",
+      "radio",
+      "antenna",
+      "bunker",
+      "communication"
+    ],
+    "description": "옥상 파라볼라 접시와 철골 송신탑, 노란 불빛이 새어 나오는 창문을 지닌 콘크리트 단파 통신소."
+  },
+  {
+    "id": "wl-f18-bld-scavenger-saloon",
+    "name": "고철 주점 살룬",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "building",
+      "saloon",
+      "bar",
+      "tavern",
+      "settlement"
+    ],
+    "description": "덧댄 양철·목재 판자와 유리병 전구 줄이 매달린 차양 아래 따뜻한 주황 불빛이 새어 나오는 고철 주점."
+  },
+  {
+    "id": "wl-f18-bld-hydro-dome",
+    "name": "폐수 정화 수경재배 온실",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "building",
+      "greenhouse",
+      "hydroponic",
+      "dome",
+      "farm"
+    ],
+    "description": "녹슨 철골 지오데식 유리 돔 너머로 수경재배 작물과 정화 물탱크가 보이는 황무지 온실."
+  },
+  {
+    "id": "wl-f18-bld-vault-blast-entry",
+    "name": "지하 방공호 기어 방폭문 입구",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "tags": [
+      "wasteland",
+      "building",
+      "vault",
+      "bunker",
+      "blast-door",
+      "entrance"
+    ],
+    "description": "거대한 콘크리트 옹벽 안쪽에 노란색·강철 톱니 기어형 방폭문이 박힌 지하 볼트 방공호 입구."
+  },
+  {
+    "id": "wl-f18-bld-solar-power-shed",
+    "name": "태양광 축전지 변전소",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "wasteland",
+      "building",
+      "solar",
+      "power",
+      "substation",
+      "industrial"
+    ],
+    "description": "기울어진 청색 태양광 패널 지붕과 고압 변압 코일, 노랑·검정 경고 띠가 둘러진 축전지 변전소."
+  },
+  {
+    "id": "wl-f18-bld-armory-container",
+    "name": "중무장 컨테이너 무기고",
+    "type": "building",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "building",
+      "armory",
+      "container",
+      "bunker",
+      "military"
+    ],
+    "description": "국방색 컨테이너에 장갑판과 사격 총안구, 이중 잠금 철문을 용접한 중무장 무기고."
+  },
+  {
+    "id": "wl-f18-str-overpass-ruin",
+    "name": "끊어진 고속도로 고가 교각",
+    "type": "structure",
+    "w": 7,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "structure",
+      "highway",
+      "overpass",
+      "bridge",
+      "ruins"
+    ],
+    "description": "양끝이 무너져 붉게 녹슨 철근이 삐죽 튀어나온 아스팔트 상판과 쌍둥이 콘크리트 고가 교각."
+  },
+  {
+    "id": "wl-f18-str-jersey-barrier-h",
+    "name": "콘크리트 도로 방호벽 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "structure",
+      "barrier",
+      "concrete",
+      "roadblock",
+      "horizontal"
+    ],
+    "description": "상단이 깨져 철근이 드러나고 노랑·검정 경고 사선이 칠해진 가로형 콘크리트 저지 방호벽."
+  },
+  {
+    "id": "wl-f18-str-jersey-barrier-v",
+    "name": "콘크리트 도로 방호벽 세로",
+    "type": "structure",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "structure",
+      "barrier",
+      "concrete",
+      "roadblock",
+      "vertical"
+    ],
+    "description": "사다리꼴 단면과 노출 철근 디테일이 살아 있는 세로 배치형 콘크리트 도로 방호벽."
+  },
+  {
+    "id": "wl-f18-str-sandbag-mg-nest",
+    "name": "모래주머니 중기관총 진지",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "structure",
+      "sandbag",
+      "machinegun",
+      "defense",
+      "turret"
+    ],
+    "description": "반원형으로 쌓은 마대 모래주머니 방벽 위로 탄띠 급탄식 고철 중기관총을 거치한 방어 진지."
+  },
+  {
+    "id": "wl-f18-str-ruined-billboard",
+    "name": "녹슨 대형 도로 광고판",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "structure",
+      "billboard",
+      "sign",
+      "retro",
+      "roadside"
+    ],
+    "description": "녹슨 철골 트러스 위에 복고풍 콜라병·방공호 포스터가 찢겨 벗겨진 채 서 있는 대형 도로 광고판."
+  },
+  {
+    "id": "wl-f18-str-rad-checkpoint-gate",
+    "name": "방사능 검문소 차단봉 게이트",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "structure",
+      "checkpoint",
+      "gate",
+      "radiation",
+      "barrier"
+    ],
+    "description": "방사능 삼엽 표지판이 붙은 초소와 노랑·검정 줄무늬 차단봉, 정지 표지판으로 구성된 검문소 게이트."
+  }
+]

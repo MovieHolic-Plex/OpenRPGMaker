@@ -1,0 +1,293 @@
+[
+  {
+    "id": "sn-f18-in-carved-log-wall",
+    "name": "북방 통나무 조각 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "wall",
+      "log",
+      "nordic",
+      "mead-hall"
+    ],
+    "description": "북방 노르드 매듭문양 프리즈와 맞물림 통나무 모서리가 조각된 4x3 소나무 통나무 내벽."
+  },
+  {
+    "id": "sn-f18-in-frost-stone-wall",
+    "name": "설원 성채 화강암 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "wall",
+      "stone",
+      "granite",
+      "torch"
+    ],
+    "description": "참나무 기둥과 횃불 쇠고리 촛대가 달린 4x3 설원 성채 화강암 블록 내벽."
+  },
+  {
+    "id": "sn-f18-in-jarl-wolf-throne",
+    "name": "족장 늑대모피 참나무 왕좌",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "throne",
+      "jarl",
+      "wolf-pelt",
+      "mead-hall"
+    ],
+    "description": "용머리 조각 기둥과 황동 장식 위에 겨울 회색·흰 늑대 모피를 걸친 3x3 북방 족장 참나무 왕좌."
+  },
+  {
+    "id": "sn-f18-in-longhouse-firepit",
+    "name": "미드홀 중앙 석조 장작 화로",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "firepit",
+      "hearth",
+      "mead-hall",
+      "light"
+    ],
+    "description": "직사각형 화강암 연석 안에 타오르는 장작불과 무쇠 꼬치구이 틀이 놓인 4x3 미드홀 중앙 화로."
+  },
+  {
+    "id": "sn-f18-in-viking-feast-table",
+    "name": "연회장 통나무 만찬 식탁",
+    "type": "low_furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "table",
+      "feast",
+      "mead-hall",
+      "tavern"
+    ],
+    "description": "통멧돼지 구이 은쟁반, 빵, 치즈, 거품 넘치는 벌꿀주 잔과 모피 벤치가 함께 놓인 5x3 연회장 만찬 식탁."
+  },
+  {
+    "id": "sn-f18-in-mead-cask-rack",
+    "name": "벌꿀주 미드 대형 오크통 선반",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "barrel",
+      "mead",
+      "rack",
+      "tavern"
+    ],
+    "description": "황동 꼭지가 박힌 대형 참나무 벌꿀주(미드) 오크통 4개를 2단으로 거치한 4x3 목조 선반."
+  },
+  {
+    "id": "sn-f18-in-antler-brazier-stand",
+    "name": "사슴뿔 철제 촛대 화로",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "brazier",
+      "antler",
+      "candle",
+      "light"
+    ],
+    "description": "무쇠 삼각 기둥 위에 엘크 사슴뿔 왕관과 수지 양초·숯불 화반을 얹은 2x3 조명 화로."
+  },
+  {
+    "id": "sn-f18-in-fur-draped-bunk",
+    "name": "곰가죽 침낭 목조 침대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "bed",
+      "fur",
+      "bunk",
+      "inn"
+    ],
+    "description": "붉은 격자 양모 담요와 두툼한 갈색 곰가죽 모피를 덮은 3x3 북방 소나무 침대."
+  },
+  {
+    "id": "sn-f18-in-nordic-warp-loom",
+    "name": "북방 수직 양모 베틀",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "loom",
+      "wool",
+      "craft",
+      "tapestry"
+    ],
+    "description": "돌 추(워프 웨이트)가 매달린 날실 위에 적·백·남색 기하학 양모 태피스트리를 짜는 3x3 북방 수직 베틀."
+  },
+  {
+    "id": "sn-f18-in-cauldron-cooking-hearth",
+    "name": "여관 벽난로와 스튜 무쇠솥",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "fireplace",
+      "hearth",
+      "cauldron",
+      "tavern"
+    ],
+    "description": "아치형 화강암 벽난로 속 장작불 위에 보글보글 끓는 사슴고기 스튜 무쇠솥이 걸린 4x3 여관 조리 화덕."
+  },
+  {
+    "id": "sn-f18-in-skald-harp-seat",
+    "name": "음유시인 스칼드 하프와 의자",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "harp",
+      "lyre",
+      "stool",
+      "mead-hall"
+    ],
+    "description": "황동 장식 삼각 목조 하프(리라)와 양털 방석 의자가 나란히 놓인 2x2 음유시인 스칼드 석."
+  },
+  {
+    "id": "sn-f18-in-tavern-stein-bar",
+    "name": "설원 주점 통나무 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "counter",
+      "bar",
+      "tavern",
+      "mead"
+    ],
+    "description": "거품 가득한 나무 맥주잔(스타인), 오크 소형 술통, 과실주 병 선반이 갖춰진 4x2 설원 주점 통나무 카운터."
+  },
+  {
+    "id": "sn-f18-in-pelt-iron-chest",
+    "name": "모피 담요 철장식 궤짝",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "chest",
+      "container",
+      "fur",
+      "storage"
+    ],
+    "description": "무쇠 띠와 황동 자물쇠로 보강한 소나무 궤짝 뚜껑 위에 흰 겨울 모피 담요를 접어 올린 2x2 보관함."
+  },
+  {
+    "id": "sn-f18-in-tallow-candelabra",
+    "name": "주철 세갈래 촛대",
+    "type": "tall_furniture",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "candelabra",
+      "candle",
+      "iron",
+      "light"
+    ],
+    "description": "세 갈래 단조 철제 팔 위에 수지 양초 세 자루가 타오르는 1x3 바닥형 주철 촛대."
+  },
+  {
+    "id": "sn-f18-in-woven-nordic-rug",
+    "name": "북방 기하학 양모 카펫",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "rug",
+      "carpet",
+      "wool",
+      "nordic"
+    ],
+    "description": "양끝에 크림색 양모 술(프린지)이 달리고 적·남·백색 북방 기하학 다이아몬드 문양을 직조한 3x2 실내 양모 카펫."
+  },
+  {
+    "id": "sn-f18-in-wall-roundshield-axes",
+    "name": "벽걸이 원형방패와 쌍도끼",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "wall-mounted",
+      "shield",
+      "axes",
+      "viking"
+    ],
+    "description": "적·백 4분할 원형 방패와 강철 보스 뒤로 수염날 쌍도끼 두 자루를 교차해 건 2x2 벽장식."
+  },
+  {
+    "id": "sn-f18-in-wall-stag-trophy",
+    "name": "벽걸이 대왕사슴 뿔 헌팅트로피",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "wall-mounted",
+      "trophy",
+      "stag",
+      "antler"
+    ],
+    "description": "참나무 문장 방패판 위에 웅장하게 뻗은 대왕사슴 뿔과 두상을 올린 2x2 벽걸이 헌팅 트로피."
+  },
+  {
+    "id": "sn-f18-in-wall-raven-banner",
+    "name": "북방 까마귀 문장 벽 깃발",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 3,
+    "hang": true,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "wall-mounted",
+      "banner",
+      "raven",
+      "clan"
+    ],
+    "description": "창촉 무쇠 걸이봉 아래 진홍·크림색 제비꼬리 양모 자락에 날개 편 검은 까마귀 문장을 새긴 2x3 벽 깃발."
+  }
+]

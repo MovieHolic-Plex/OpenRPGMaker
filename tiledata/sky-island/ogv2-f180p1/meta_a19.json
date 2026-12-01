@@ -1,0 +1,460 @@
+[
+  {
+    "id": "si-f18-veh-royal-sky-galleon",
+    "name": "왕립 기함 비공정 갈레온",
+    "type": "vehicle",
+    "w": 8,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "airship",
+      "galleon",
+      "royal",
+      "crystal"
+    ],
+    "description": "Polished mahogany and gold royal skyship galleon with lateral white wing-fins, glowing cyan levitation crystal keel, and aft quarterdeck helm."
+  },
+  {
+    "id": "si-f18-veh-cloud-cutter-skiff",
+    "name": "고속 정찰 비공정 쾌속선",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "airship",
+      "skiff",
+      "scout"
+    ],
+    "description": "Sleek azure-and-white scout sky-skiff with open cockpit, swept wing stabilizers, and spinning brass rear propeller."
+  },
+  {
+    "id": "si-f18-veh-balloon-cargo-barge",
+    "name": "열기구 화물 운반선",
+    "type": "vehicle",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "airship",
+      "balloon",
+      "cargo",
+      "barge"
+    ],
+    "description": "Striped cream-and-gold dirigible gasbag envelope with crimson band suspending a crate-laden wooden cargo gondola."
+  },
+  {
+    "id": "si-f18-veh-pirate-sky-raider",
+    "name": "하늘해적 돌격 비공정",
+    "type": "vehicle",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "airship",
+      "pirate",
+      "raider"
+    ],
+    "description": "Dark iron-and-crimson pirate assault airship armed with twin bow harpoons, spiked stabilizers, and tattered black pennant."
+  },
+  {
+    "id": "si-f18-prop-brass-mooring-bollard",
+    "name": "비공정 계류 황동 볼라드",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "prop",
+      "harbor",
+      "bollard",
+      "brass",
+      "rope"
+    ],
+    "description": "Heavy twin-horn brass mooring cleat mounted on a carved marble dock block with coiled hawser rope."
+  },
+  {
+    "id": "si-f18-prop-windsock-mast",
+    "name": "항구 풍향계 깃대",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "prop",
+      "harbor",
+      "windsock",
+      "weather",
+      "mast"
+    ],
+    "description": "Polished brass skyport mast flying a striped red-and-white windsock topped with spinning anemometer cups."
+  },
+  {
+    "id": "si-f18-prop-levitation-core-monolith",
+    "name": "대형 부유 마력석 결정",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "prop",
+      "crystal",
+      "aether",
+      "monolith",
+      "magic"
+    ],
+    "description": "Levitating faceted cyan aether crystal bound inside intersecting golden gyro rings above a carved rune pedestal."
+  },
+  {
+    "id": "si-f18-nat-golden-suntree",
+    "name": "천공 황금 잎 태양수",
+    "type": "organic",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "organic",
+      "tree",
+      "golden",
+      "flora"
+    ],
+    "description": "Pale silver-white bark sky-tree crowned with lush multi-clustered golden-amber foliage."
+  },
+  {
+    "id": "si-f18-nat-azure-cloud-willow",
+    "name": "하늘빛 구름버들 나무",
+    "type": "organic",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "organic",
+      "tree",
+      "willow",
+      "azure",
+      "flora"
+    ],
+    "description": "White-barked cloud willow with dreamy teal-and-sky-blue clustered boughs and cascading frond curtains."
+  },
+  {
+    "id": "si-f18-nat-starflower-planter",
+    "name": "별꽃 백옥 화단",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "prop",
+      "planter",
+      "flower",
+      "marble",
+      "plaza"
+    ],
+    "description": "Curbed white marble planter bed blooming with glowing yellow and pink star-shaped blossoms."
+  },
+  {
+    "id": "si-f18-nat-floating-cairn-rocks",
+    "name": "공중 부유 바위 군락",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "rock",
+      "floating",
+      "crystal",
+      "nature"
+    ],
+    "description": "Three staggered mossy sky-stones with glowing cyan crystal undersides hovering above ground shadows."
+  },
+  {
+    "id": "si-f18-prop-winged-fountain",
+    "name": "천사 날개 에테르 분수대",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "prop",
+      "fountain",
+      "plaza",
+      "marble",
+      "statue"
+    ],
+    "description": "Circular white marble plaza fountain filled with sparkling cyan aether water around a winged statue pouring a glowing stream."
+  },
+  {
+    "id": "si-f18-prop-celestial-sundial",
+    "name": "광장 황금 해시계 기념물",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "sundial",
+      "monument",
+      "plaza",
+      "gold"
+    ],
+    "description": "Stepped octagonal white-and-azure mosaic sundial plinth topped with an angled golden gnomon fin."
+  },
+  {
+    "id": "si-f18-prop-plaza-sky-telescope",
+    "name": "전망대 동전식 황동 망원경",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "prop",
+      "telescope",
+      "observatory",
+      "brass",
+      "plaza"
+    ],
+    "description": "Twin-barrel brass coin-operated observation telescope mounted on a fluted white marble pedestal."
+  },
+  {
+    "id": "si-f18-prop-aether-streetlamp",
+    "name": "천공 수정 가로등",
+    "type": "prop",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "streetlamp",
+      "light",
+      "aether",
+      "plaza"
+    ],
+    "description": "Slender white marble and brass streetlamp cradling a glowing cyan aether crystal orb."
+  },
+  {
+    "id": "si-f18-prop-cloudwool-cart",
+    "name": "구름양모 보따리 수레",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "prop",
+      "cart",
+      "market",
+      "cloudwool"
+    ],
+    "description": "Wooden spoked handcart piled high with twine-bound fluffy white cloud-cotton bales."
+  },
+  {
+    "id": "si-f18-prop-skyfruit-stall",
+    "name": "하늘과일 시장 가판대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "stall",
+      "market",
+      "fruit",
+      "awning"
+    ],
+    "description": "Blue-and-white striped awning market stall displaying woven baskets of golden star-apples, azure berries, and cloud-peaches."
+  },
+  {
+    "id": "si-f18-prop-windchime-arch",
+    "name": "수정 풍경 소리 아치",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "arch",
+      "windchime",
+      "crystal",
+      "plaza"
+    ],
+    "description": "Ornate golden-brass arch on marble bases suspending seven staggered crystal windchimes."
+  },
+  {
+    "id": "si-f18-prop-griffin-perch-stand",
+    "name": "그리폰 휴식 횃대",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "griffin",
+      "perch",
+      "mount"
+    ],
+    "description": "T-shaped leather-wrapped timber griffin perch with brass finials, water bucket, and shed feathers."
+  },
+  {
+    "id": "si-f18-prop-rune-teleport-pad",
+    "name": "부유섬 이동 워프 마법진",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "teleport",
+      "rune",
+      "magic",
+      "plaza"
+    ],
+    "description": "Circular white marble dais inlaid with a glowing cyan eight-point arcane warp circle."
+  },
+  {
+    "id": "si-f18-prop-wind-organ-pipes",
+    "name": "바람 공명 파이프 오르간 조형물",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "prop",
+      "organ",
+      "music",
+      "brass",
+      "monument"
+    ],
+    "description": "Graduated golden brass aeolian organ pipes catching the sky breeze atop a carved marble wind-chest."
+  },
+  {
+    "id": "si-f18-prop-sky-anchor-monument",
+    "name": "고대 비공정 대닻 기념비",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "anchor",
+      "monument",
+      "harbor"
+    ],
+    "description": "Massive steel-and-brass ancient skyship anchor chained proudly atop a stepped stone monument plinth."
+  },
+  {
+    "id": "si-f18-prop-barometer-obelisk",
+    "name": "기압·폭풍 예측 수은탑",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "prop",
+      "barometer",
+      "obelisk",
+      "weather",
+      "marble"
+    ],
+    "description": "Tapered white marble weather obelisk housing a glowing cyan pressure column and circular brass storm dial."
+  },
+  {
+    "id": "si-f18-prop-feather-banner-pole",
+    "name": "천공 왕국 날개 깃대",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "prop",
+      "banner",
+      "flag",
+      "royal",
+      "plaza"
+    ],
+    "description": "Golden winged spear flagpole flying a split swallowtail azure-and-white royal sky-kingdom banner."
+  },
+  {
+    "id": "si-f18-prop-cloud-well-winch",
+    "name": "구름이슬 채집 도르래 우물",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "well",
+      "winch",
+      "cloud",
+      "aether"
+    ],
+    "description": "Circular white marble well curb over glowing cyan cloud-dew mist with brass winch hood and crystal bucket."
+  },
+  {
+    "id": "si-f18-prop-floating-lanterns",
+    "name": "소원 부유 등불 묶음",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "lantern",
+      "floating",
+      "light",
+      "plaza"
+    ],
+    "description": "Three warm glowing golden paper wish-lanterns tethered at staggered heights on silk cords."
+  },
+  {
+    "id": "si-f18-prop-marble-wing-bench",
+    "name": "백옥 날개 공원 벤치",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "low_furniture",
+      "bench",
+      "marble",
+      "plaza",
+      "park"
+    ],
+    "description": "Carved white marble plaza park bench framed with sweeping gilded angel-wing armrests."
+  },
+  {
+    "id": "si-f18-prop-carrier-bird-coop",
+    "name": "전서조 비둘기 우편함 탑",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "coop",
+      "post",
+      "dovecote",
+      "mail"
+    ],
+    "description": "Azure-roofed white carrier-bird dovecote on a timber post fitted with a scroll-tube mail rack."
+  },
+  {
+    "id": "si-f18-prop-skymap-board",
+    "name": "비공정 항로 시간표 게시판",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "noticeboard",
+      "map",
+      "harbor",
+      "timetable"
+    ],
+    "description": "Brass-roofed marble skyport noticeboard displaying an azure sky-island route chart and pinned timetables."
+  }
+]

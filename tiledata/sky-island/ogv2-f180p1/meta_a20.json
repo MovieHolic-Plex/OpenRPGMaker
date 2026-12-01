@@ -1,0 +1,470 @@
+[
+  {
+    "id": "si-f18-in-marble-gold-wall",
+    "name": "천공 성전 백옥·금장 내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "wall",
+      "sanctum",
+      "marble",
+      "gold"
+    ],
+    "description": "백옥 코린트 벽기둥과 창공빛 아치 패널, 황금 코니스로 마감한 천공 성전 내벽"
+  },
+  {
+    "id": "si-f18-in-skyship-bulkhead-wall",
+    "name": "비공정 선실 마호가니 격벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "wall",
+      "airship",
+      "mahogany",
+      "porthole"
+    ],
+    "description": "황동 리벳 늑골과 원형 구름 선창, 기압계가 달린 비공정 선실 마호가니 격벽"
+  },
+  {
+    "id": "si-f18-in-skyship-helm-wheel",
+    "name": "비공정 조타륜과 고도 계기판",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "airship",
+      "helm",
+      "wheel",
+      "compass"
+    ],
+    "description": "황동 나침반 비너클과 고도 스로틀 레버 뒤에 설치된 마호가니·황동 비공정 조타륜"
+  },
+  {
+    "id": "si-f18-in-aether-engine-core",
+    "name": "비공정 에테르 부유 기관 코어",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "airship",
+      "engine",
+      "aether",
+      "crystal"
+    ],
+    "description": "황동 자이로 링과 구리 배관 속 청록색 부유 수정이 빛나는 비공정 에테르 기관 코어"
+  },
+  {
+    "id": "si-f18-in-starchart-holo-table",
+    "name": "천공 항로 성좌 작전탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "table",
+      "starchart",
+      "hologram",
+      "navigation"
+    ],
+    "description": "공중 군도와 별자리 항로를 푸른 홀로그램으로 투영하는 백옥·황동 성좌 작전탁"
+  },
+  {
+    "id": "si-f18-in-levitating-candelabra",
+    "name": "부유 수정 촛대 조명대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "lamp",
+      "candelabra",
+      "crystal",
+      "levitating"
+    ],
+    "description": "황금 링 받침대 허공에 3개의 청록·호박빛 수정 불꽃이 떠 있는 부유 촛대"
+  },
+  {
+    "id": "si-f18-in-sun-hierophant-throne",
+    "name": "대신관 황금 날개 보좌",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "throne",
+      "sanctum",
+      "wings",
+      "gold"
+    ],
+    "description": "백옥 계단 위 황금 날개와 창공색 벨벳 방석이 놓인 대신관 보좌"
+  },
+  {
+    "id": "si-f18-in-winged-lectern-altar",
+    "name": "바람의 성전 독서 제단",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "altar",
+      "lectern",
+      "codex",
+      "sanctum"
+    ],
+    "description": "펼쳐진 천공 채식 필사본을 받치고 있는 황금 독수리 날개 조각 독서 제단"
+  },
+  {
+    "id": "si-f18-in-clouddown-canopy-bed",
+    "name": "구름솜 하늘빛 캐노피 침대",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "bed",
+      "canopy",
+      "inn",
+      "cloud"
+    ],
+    "description": "반투명 하늘빛 비단 커튼과 폭신한 구름솜 이불이 깔린 백옥·금장 4주 캐노피 침대"
+  },
+  {
+    "id": "si-f18-in-crew-hammock-bunk",
+    "name": "비공정 선원 2단 해먹 침상",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "airship",
+      "hammock",
+      "bunk",
+      "crew"
+    ],
+    "description": "마호가니 목재 프레임에 2단 캔버스 해먹과 선원 궤짝이 배치된 선원 침상"
+  },
+  {
+    "id": "si-f18-in-skytavern-brass-bar",
+    "name": "비공정 선원 주점 황동 바 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "tavern",
+      "bar",
+      "counter",
+      "brass"
+    ],
+    "description": "푸른 천공 리큐어 병과 생맥주 탭, 황동 발걸이가 달린 선원 주점 마호가니 바 카운터"
+  },
+  {
+    "id": "si-f18-in-aether-vial-cabinet",
+    "name": "에테르 비약 유리 진열장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "cabinet",
+      "potion",
+      "aether",
+      "vials"
+    ],
+    "description": "청록·분홍·황금빛 결정 비약 플라스크가 가득 진열된 백옥·금장 유리 진열장"
+  },
+  {
+    "id": "si-f18-in-golden-wind-harp",
+    "name": "천공 황금 하프 악기",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "harp",
+      "instrument",
+      "music",
+      "gold"
+    ],
+    "description": "백옥 받침대 위 천사 날개 장식과 은빛 현이 빛나는 천공 황금 콘서트 하프"
+  },
+  {
+    "id": "si-f18-in-observatory-window-scope",
+    "name": "실내 천체 관측 황동 망원경",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "telescope",
+      "observatory",
+      "brass",
+      "astronomy"
+    ],
+    "description": "별무늬 스툴과 함께 하늘을 향해 거치된 적도의식 삼각대 황동 굴절 망원경"
+  },
+  {
+    "id": "si-f18-in-navigator-sextant-desk",
+    "name": "항해사 육분의 집무 책상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "desk",
+      "navigator",
+      "sextant",
+      "charts"
+    ],
+    "description": "황동 육분의와 펼쳐진 천공 해도, 천구의, 깃펜 램프가 놓인 항해사 집무 책상"
+  },
+  {
+    "id": "si-f18-in-skyscroll-bookcase",
+    "name": "천공 고문서 두루마리 서가",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "bookcase",
+      "scrolls",
+      "library",
+      "sanctum"
+    ],
+    "description": "창공빛 장정 고서와 금장 두루마리 통이 빼곡히 꽂힌 백옥·삼나무 대형 서가"
+  },
+  {
+    "id": "si-f18-in-winged-sky-chest",
+    "name": "천공 황금 날개 보물상자",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "chest",
+      "treasure",
+      "wings",
+      "container"
+    ],
+    "description": "황금 날개 장식과 청록 에테르 보석 자물쇠가 빛나는 창공빛 보물상자"
+  },
+  {
+    "id": "si-f18-in-skysilk-woven-rug",
+    "name": "천공 별자리 비단 카펫",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "rug",
+      "carpet",
+      "constellation",
+      "silk"
+    ],
+    "description": "황금 태양 나침반 문양과 하얀 술 장식이 수놓인 로열블루 천공 비단 카펫"
+  },
+  {
+    "id": "si-f18-in-armillary-orrery",
+    "name": "태양계 황동 행성본",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "orrery",
+      "armillary",
+      "astronomy",
+      "brass"
+    ],
+    "description": "백옥 기둥 위 회전하는 황동 고리와 보석 행성들이 궤도를 그리는 천체 행성본"
+  },
+  {
+    "id": "si-f18-in-floating-orb-lamp",
+    "name": "공중 부유 에테르 구슬 스탠드",
+    "type": "tall_furniture",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "lamp",
+      "orb",
+      "aether",
+      "floating"
+    ],
+    "description": "가느다란 황금 연꽃 받침대 위에 청록빛 에테르 구체가 공중 부유하는 조명 스탠드"
+  },
+  {
+    "id": "si-f18-in-cloud-porcelain-teaset",
+    "name": "구름 자기 다과 원탁",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "table",
+      "teaset",
+      "porcelain",
+      "inn"
+    ],
+    "description": "청화 구름 자기 주전자와 베리 타르트가 차려진 백옥 대리석 다과 원탁과 의자 세트"
+  },
+  {
+    "id": "si-f18-in-aether-condenser-rig",
+    "name": "구름이슬 연금 증류기",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "alchemy",
+      "condenser",
+      "copper",
+      "aether"
+    ],
+    "description": "나선형 구리 냉각관과 유리 플라스크로 청록 구름이슬을 정제하는 연금 증류기"
+  },
+  {
+    "id": "si-f18-in-skyknight-armor-stand",
+    "name": "천공 기사 은빛 날개 갑주대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "armor",
+      "knight",
+      "wings",
+      "sanctum"
+    ],
+    "description": "황금 날개 투구와 푸른 망토, 은빛 판금 갑옷과 대검을 거치한 천공 기사 갑주대"
+  },
+  {
+    "id": "si-f18-in-cargo-hold-net-crates",
+    "name": "선창 그물 고정 화물 상자",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "cargo",
+      "crates",
+      "airship",
+      "container"
+    ],
+    "description": "삼베 그물로 단단히 결박된 낙인 목재 화물 상자와 황동 에테르 봄베 묶음"
+  },
+  {
+    "id": "si-f18-in-reception-quill-counter",
+    "name": "비공정 탑승 수속 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "counter",
+      "reception",
+      "inn",
+      "airship"
+    ],
+    "description": "숙박·탑승 명부와 깃펜, 황동 호출 종, 탑승권 꽂이가 놓인 백옥·금장 수속 카운터"
+  },
+  {
+    "id": "si-f18-in-wall-winged-crest",
+    "name": "벽걸이 천공 왕국 날개 문장",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "wall-mounted",
+      "crest",
+      "shield",
+      "wings"
+    ],
+    "description": "황금 날개와 은빛 검이 교차된 창공빛 천공 왕국 벽걸이 방패 문장"
+  },
+  {
+    "id": "si-f18-in-wall-brass-propeller",
+    "name": "벽걸이 기념 황동 프로펠러",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "wall-mounted",
+      "propeller",
+      "airship",
+      "brass"
+    ],
+    "description": "광택 나는 삼나무 날개 끝에 황동 보호대를 씌운 2엽 비공정 기념 벽걸이 프로펠러"
+  },
+  {
+    "id": "si-f18-in-wall-cloud-porthole",
+    "name": "구름바다 보이는 원형 선창",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "wall-mounted",
+      "porthole",
+      "window",
+      "clouds"
+    ],
+    "description": "리벳 박힌 황동 테두리 너머 푸른 하늘과 흰 구름바다가 펼쳐진 원형 벽걸이 선창"
+  },
+  {
+    "id": "si-f18-in-wall-wind-compass",
+    "name": "벽걸이 황동 풍향 나침반 시계",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "wall-mounted",
+      "compass",
+      "dial",
+      "brass"
+    ],
+    "description": "8방위 푸른 나침반 장미와 황금 풍향 바늘이 새겨진 원형 벽걸이 풍향 나침반 시계"
+  }
+]

@@ -1,25 +1,28 @@
 // project/wastelandComposer.ts
-// 폐허·황무지(wasteland_ruins) 고밀도 포스트아포칼립스 맵 구성기 (Wave 12 Carbon 4×4 심리스 지형 + 127 키트 이중 레이어 스탬핑)
+// 폐허·황무지(wasteland_ruins) 고밀도 포스트아포칼립스 맵 구성기 (Floor-180 Carbon Medium 183 키트 + 4 오토타일 + 이중 레이어 스탬핑)
 //
-// 종류(마을 종류 표 post-apoc-kit 의 세 종류와 1:1 대응):
-//   settlement  볼트 방폭문 전초기지·생존자 요새 정착지: 4×4 갈라진 아스팔트 십자 대로 · 북쪽 콘크리트 벙커 슬래브 성채(Vault 07 방폭문·하이드로 돔·정수 타워·클리닉·감시탑) ·
-//               남서 개방형 벙커 지휘/의무 구획 · 남동 방사능 슬러지 격리 구역 · 도로를 가로질러 열린 게이트하우스와 끊김 없는 골함석 방벽.
-//   ruined-city 스크랩 하이웨이·폐허 시가·고철 기지: 바둑판 타르막 고속도로와 벙커 슬래브 보도 · 주유소 다이너 & 살룬 트럭스톱 · 고층 폐허 블록 ·
-//               개방형 게이트하우스와 골함석 방벽으로 두른 버스 바리케이드 고철 장터 · 독성 슬러지 분화구와 변이체 군락 · 차선 정열 장갑 트럭·세단 잔해.
-//   shanty      황무지 함석 요새 판자촌: 붉은 녹먼지 사막 바탕 · 남쪽 5차선 타르막 국도와 진입로 · 골함석 방벽·개방형 게이트하우스·저격 망루로 두른 고밀도 판자촌 요새
-//               (2층 컨테이너 거처·네온 살룬 바·정수 타워·풍력/태양광 발전소·벙커 슬래브 고물 장터·드럼통 모닥불 야영지) · 외곽 독성 슬러지 웅덩이와 여호수아 선인장.
+// 종류(마을 종류 표 post-apoc-kit 의 세 종류와 1:1 대응 + 볼트 지하 벙커 실내 구성기):
+//   settlement  볼트 방폭문 전초기지·생존자 요새 정착지: 6차선 타르막 십자 대로 · 북쪽 콘크리트 슬래브 성채(볼트 기어 방폭문·수경재배 온실·응급 의무소·레트로 다이너·단파 통신소·태양광 변전소·풍력 타워) ·
+//               남서 개방형 볼트 방공호 지휘/크라이오 구획(0 mod 4 강철 내벽) · 남동 고철 크레인 장터 및 47-blob 방사능 폐수 격리 구역 · 개방형 게이트하우스와 끊김 없는 골함석 방벽.
+//   ruined-city 스크랩 하이웨이·폐허 시가·고가 교각 도시: 바둑판 타르막 고속도로와 슬래브 보도 · 레트로 다이너 & 고철 살룬 트럭스톱 · 끊어진 고가 교각·대형 광고판 ·
+//               개방형 게이트하우스 고철 크레인/압축기 기지 · 볼트 입구·태양광 발전 구획 · 47-blob 방사능 슬러지 분화구 · 차선 정렬 전투 트랙터·스쿨버스·탱크로리.
+//   shanty      황무지 함석 요새 판자촌: 황토 먼지 사막 + 47-blob 자갈/철판 데크 · 남쪽 6차선 타르막 국도와 진입로 · 골함석 방벽·개방형 게이트하우스·전봇대 저격 초소로 두른 판자촌 요새
+//               (고철 살룬·응급 의무소·단파 통신소·2층 컨테이너 거처·태양광 변전소·무기고·풍력 타워·갠트리 크레인·바비큐 모닥불 장터) · 외곽 대형 광고판과 47-blob 방사능 웅덩이.
+//   bunker      지하 볼트 방공호 멀티룸 실내(composeWastelandBunkerInterior): 지하 리놀륨 타일(wl-f18-ter-bunker-tile) + 철판 그레이팅 데크 + 100% 4배수 폭(0 mod 4) 리벳 강철/콘크리트 내벽 +
+//               크라이오 냉동수면·메인프레임실, 응급 수술·제염·화학실, 식당·침상·식량고, 핵융합 코어 발전·수경재배·무기고 4개 구획.
 //
 // 핵심 불변식:
 //   1. 모든 구조물 스탬핑은 rows[ry].tiles[rx](1층 lower)와 rows[ry].upperTiles[rx](3층 upper, 평면 데칼은 2층)를 모두 기록하며,
 //      엄격한 2D 바운딩 박스 점유(occupied) 검사로 기물 간 겹침을 원천 차단한다.
-//   2. 바닥은 4×4 심리스 지형(wl-w12-ter-rust-dust, wl-w12-ter-cracked-tarmac, wl-w12-ter-bunker-slab, wl-w12-ter-toxic-sludge)을
-//      전역 위상 (y % 4) * 4 + (x % 4) 로 깔고, 구조물이 쓴 불투명 lower 칸(fixedLower)이나 타르막 차선은 절대 침범하지 않는다.
-//   3. 골함석 가로·세로 방벽은 드럼/타이어 땜질 없이 모듈 세그먼트 반복으로 모서리와 게이트하우스 타워에 빈틈없이 직결된다.
+//   2. 바닥은 4×4 심리스 지형(wl-f18-ter-wasteland-dust, wl-w12-ter-cracked-tarmac, wl-w12-ter-bunker-slab, wl-f18-ter-bunker-tile, wl-f18-ter-rusted-grating)과
+//      황무지 먼지땅 위 47-blob 오토타일(wl-at-rad-sludge, wl-at-rubble-gravel, wl-at-rusted-grating)로 마감하며, 챔퍼 흙 구멍 없는 직사각형 paintRect 만 사용한다.
+//   3. 골함석 가로·세로 방벽은 모듈 세그먼트 반복으로 모서리와 개방형 게이트하우스 타워에 빈틈없이 직결되며,
+//      볼트 강철/콘크리트 내벽(wl-f18-in-vault-steel-wall, wl-f18-in-cracked-bunker-wall, 4×3)은 오직 4배수 폭(0 mod 4) 온전한 단위로만 스탬프해 반쪽 베이 잘림을 0으로 유지한다.
 //   4. 기물을 놓을 때마다 출발 칸(spawn)에서 모든 건물 출입구 앞 접근칸과 맵 출구(must)까지 걸어 닿는지 BFS 로 검증하고 막히면 즉시 롤백한다.
 
 import { setLayerTileAt, layerTileAt } from "@/project/mapLayers";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
-import type { GameMap, StructureKitDef, TilesetDef } from "@/project/types";
+import type { AutotileGroup, GameMap, StructureKitDef, TilesetDef } from "@/project/types";
 
 export type WastelandKind = "settlement" | "ruined-city" | "shanty";
 export const WASTELAND_KINDS: readonly WastelandKind[] = ["settlement", "ruined-city", "shanty"];
@@ -60,17 +63,46 @@ export interface WlComposeResult {
 }
 
 type Pt = { x: number; y: number };
-type GroundMat = "dust" | "tarmac" | "slab" | "sludge";
-type CellRole = "empty" | "building" | "wall" | "prop" | "hazard";
+type GroundMat = "dust" | "tarmac" | "slab" | "sludge" | "gravel" | "grating" | "bunker" | "gratingDeck";
+type CellRole = "empty" | "building" | "wall" | "prop" | "hazard" | "void";
 
 const TERRAIN_KIT_ID: Readonly<Record<GroundMat, string>> = {
-  dust: "wl-w12-ter-rust-dust",
+  dust: "wl-f18-ter-wasteland-dust",
   tarmac: "wl-w12-ter-cracked-tarmac",
   slab: "wl-w12-ter-bunker-slab",
+  sludge: "wl-f18-ter-rad-sludge",
+  gravel: "wl-f18-ter-rubble-gravel",
+  grating: "wl-f18-ter-rusted-grating",
+  bunker: "wl-f18-ter-bunker-tile",
+  gratingDeck: "wl-f18-ter-rusted-grating",
+};
+
+const TERRAIN_FALLBACK_KIT_ID: Partial<Record<GroundMat, string>> = {
+  dust: "wl-w12-ter-rust-dust",
   sludge: "wl-w12-ter-toxic-sludge",
+  gravel: "wl-w12-ter-rust-dust",
+  grating: "wl-w12-ter-bunker-slab",
+  bunker: "wl-w12-ter-bunker-slab",
+  gratingDeck: "wl-w12-ter-bunker-slab",
+};
+
+const AUTOTILE_GROUP_BY_MAT: Partial<Record<GroundMat, string>> = {
+  sludge: "wl-at-rad-sludge",
+  gravel: "wl-at-rubble-gravel",
+  grating: "wl-at-rusted-grating",
 };
 
 const BUILDING_KO: Readonly<Record<string, string>> = {
+  // Floor-180 Carbon buildings
+  "wl-f18-bld-vault-blast-entry": "볼트 기어 방폭문 입구",
+  "wl-f18-bld-rust-diner": "폐허 레트로 다이너 식당",
+  "wl-f18-bld-scrap-clinic": "생존자 응급 의무소",
+  "wl-f18-bld-radio-shack": "황무지 단파 통신소",
+  "wl-f18-bld-scavenger-saloon": "고철 주점 살룬",
+  "wl-f18-bld-hydro-dome": "폐수 정화 수경재배 온실",
+  "wl-f18-bld-solar-power-shed": "태양광 축전지 변전소",
+  "wl-f18-bld-armory-container": "중무장 컨테이너 무기고",
+  // Wave 12 & OGV2 buildings
   "wl-w12-vault-blast-gate": "볼트 방폭 게이트",
   "wl-w12-container-shanty-2f": "2층 컨테이너 거처",
   "wl-w12-scrap-saloon-bar": "스크랩 살룬 바",
@@ -100,20 +132,85 @@ const BUILDING_KO: Readonly<Record<string, string>> = {
   "wl-husk-e": "반파된 창고 건물",
 };
 
-/** 연속 배치가 허용되는 방벽·바리케이드 모듈. */
+const TREE_CANOPY_KITS = new Set<string>([
+  "wl-f18-prop-dead-joshua-tree",
+  "wl-w12-dead-joshua-cactus",
+  "wl-dead-tree",
+  "wl-dead-tree-b",
+]);
+
+/** 연속 배치가 허용되는 방벽·바리케이드 모듈 (소품/상자 반복 격자 원천 금지). */
 const REPEAT_ADJACENT_OK = new Set<string>([
   "wl-w12-corrugated-wall-h",
   "wl-w12-corrugated-wall-v",
+  "wl-f18-in-vault-steel-wall",
+  "wl-f18-in-cracked-bunker-wall",
   "wl-w12-in-bunker-wall",
   "wl-w12-in-shanty-wall",
   "wl-ogv2-tire-spike-wall",
+  "wl-f18-str-jersey-barrier-h",
+  "wl-f18-str-jersey-barrier-v",
+  "wl-f18-str-sandbag-mg-nest",
   "wl-w12-sandbag-mg-nest",
   "wl-barricade-h",
   "wl-jersey-barrier",
 ]);
 
-/** 맵 하나당 최대 스탬프 상한(랜드마크·실내 소품 도장 반복 방지). */
+/** 맵 하나당 최대 스탬프 상한(랜드마크·실내 소품·상자 도장 반복 원천 방지). */
 const KIT_CAPS: Readonly<Record<string, number>> = {
+  // Floor-180 buildings
+  "wl-f18-bld-vault-blast-entry": 1,
+  "wl-f18-bld-rust-diner": 2,
+  "wl-f18-bld-scrap-clinic": 2,
+  "wl-f18-bld-radio-shack": 2,
+  "wl-f18-bld-scavenger-saloon": 2,
+  "wl-f18-bld-hydro-dome": 2,
+  "wl-f18-bld-solar-power-shed": 2,
+  "wl-f18-bld-armory-container": 2,
+  // Floor-180 structures, vehicles & props
+  "wl-f18-str-overpass-ruin": 1,
+  "wl-f18-str-ruined-billboard": 2,
+  "wl-f18-str-rad-checkpoint-gate": 1,
+  "wl-f18-str-sandbag-mg-nest": 2,
+  "wl-f18-str-jersey-barrier-h": 4,
+  "wl-f18-str-jersey-barrier-v": 4,
+  "wl-f18-str-wind-turbine-scrap": 2,
+  "wl-f18-veh-war-rig-tractor": 2,
+  "wl-f18-veh-schoolbus-shelter": 2,
+  "wl-f18-veh-scrap-chopper": 2,
+  "wl-f18-veh-water-tanker-trailer": 2,
+  "wl-f18-veh-burned-sedan-hulk": 3,
+  "wl-f18-prop-radstag-spit-fire": 2,
+  "wl-f18-prop-salvage-gantry-crane": 2,
+  "wl-f18-prop-emp-coil-pylon": 3,
+  "wl-f18-prop-scrap-baler-press": 2,
+  "wl-f18-prop-toxic-drum-spill": 3,
+  "wl-f18-prop-cart-barricade": 3,
+  "wl-f18-prop-hydro-planter-trough": 3,
+  "wl-f18-prop-solar-water-still": 3,
+  "wl-f18-prop-crow-nest-lookout": 3,
+  "wl-f18-prop-raider-skull-totem": 3,
+  "wl-f18-prop-geiger-siren-post": 3,
+  "wl-f18-prop-jerrycan-fuel-pallet": 3,
+  "wl-f18-prop-dead-joshua-tree": 4,
+  // Floor-180 interiors
+  "wl-f18-in-cryo-stasis-pod": 4,
+  "wl-f18-in-decon-rad-shower": 2,
+  "wl-f18-in-chem-lab-bench": 2,
+  "wl-f18-in-armory-cage-locker": 2,
+  "wl-f18-in-medkit-wall-cabinet": 3,
+  "wl-f18-in-crt-mainframe-bank": 2,
+  "wl-f18-in-mess-galley-table": 2,
+  "wl-f18-in-rust-bunk-bed": 3,
+  "wl-f18-in-hydro-grow-shelf": 2,
+  "wl-f18-in-fusion-core-generator": 2,
+  "wl-f18-in-ham-radio-desk": 2,
+  "wl-f18-in-field-surgery-table": 2,
+  "wl-f18-in-water-purifier-vat": 2,
+  "wl-f18-in-ration-tin-rack": 2,
+  "wl-f18-in-wall-vault-sign": 4,
+  "wl-f18-in-wall-exhaust-fan": 4,
+  // Wave 12 & OGV2
   "wl-w12-vault-blast-gate": 1,
   "wl-ogv2-bld-vault-blastdoor": 1,
   "wl-ogv2-bld-rust-gas-diner": 2,
@@ -137,9 +234,9 @@ const KIT_CAPS: Readonly<Record<string, number>> = {
   "wl-ogv2-hydro-planter-trough": 1,
   "wl-ogv2-drum-stove-camp": 1,
   "wl-w12-in-ammo-crate-stack": 1,
-  "wl-drums": 4,
-  "wl-tyres": 4,
-  "wl-crates": 4,
+  "wl-drums": 3,
+  "wl-tyres": 3,
+  "wl-crates": 2,
   "wl-w12-wrecked-sedan": 3,
   "wl-ogv2-armored-buggy": 2,
   "wl-car-rust-h": 2,
@@ -180,11 +277,16 @@ function rotatePool<T>(xs: readonly T[], shift: number): T[] {
   return [...xs.slice(k), ...xs.slice(0, k)];
 }
 
+function phase4x4(x: number, y: number): number {
+  return (((y % 4) + 4) % 4) * 4 + (((x % 4) + 4) % 4);
+}
+
 interface StampOptions {
   readonly role?: CellRole;
   readonly padX?: number;
   readonly padY?: number;
   readonly allowEdge?: boolean;
+  readonly minSameGap?: number;
 }
 
 interface CellSnapshot {
@@ -202,6 +304,7 @@ class Board {
   readonly h: number;
   private readonly kits = new Map<string, StructureKitDef>();
   private readonly terrain4x4 = new Map<GroundMat, readonly number[]>();
+  private readonly autotiles = new Map<string, AutotileGroup>();
   readonly groundMat: GroundMat[];
   /** 엄격한 2D 바운딩 박스 점유 배열 — 어떤 두 구조물의 사각형 영역도 서로 겹칠 수 없다. */
   readonly occupied: boolean[];
@@ -221,20 +324,38 @@ class Board {
     for (const k of ts.structureKits ?? []) {
       this.kits.set(k.id, k);
     }
-    for (const mat of ["dust", "tarmac", "slab", "sludge"] as const) {
-      const kid = TERRAIN_KIT_ID[mat];
-      const grp = (ts.tileGroups ?? []).find((g) => g.id === `wl:${kid}` || g.id.endsWith(kid));
-      if (grp && grp.tileIds.length >= 16) {
-        this.terrain4x4.set(mat, grp.tileIds.slice(0, 16));
-        continue;
-      }
-      const k = this.kits.get(kid);
-      if (k && k.width === 4 && k.height === 4) {
-        const ids: number[] = [];
-        for (let ry = 0; ry < 4; ry++) {
-          for (let rx = 0; rx < 4; rx++) ids.push(k.rows[ry]?.tiles[rx] ?? 0);
+    for (const ag of ts.autotileGroups ?? []) {
+      this.autotiles.set(ag.id, ag);
+    }
+    const allMats: readonly GroundMat[] = [
+      "dust",
+      "tarmac",
+      "slab",
+      "sludge",
+      "gravel",
+      "grating",
+      "bunker",
+      "gratingDeck",
+    ];
+    for (const mat of allMats) {
+      const candidates = [TERRAIN_KIT_ID[mat], TERRAIN_FALLBACK_KIT_ID[mat]].filter(
+        (v): v is string => Boolean(v),
+      );
+      for (const kid of candidates) {
+        const grp = (ts.tileGroups ?? []).find((g) => g.id === `wl:${kid}` || g.id.endsWith(kid));
+        if (grp && grp.tileIds.length >= 16) {
+          this.terrain4x4.set(mat, grp.tileIds.slice(0, 16));
+          break;
         }
-        this.terrain4x4.set(mat, ids);
+        const k = this.kits.get(kid);
+        if (k && k.width === 4 && k.height === 4) {
+          const ids: number[] = [];
+          for (let ry = 0; ry < 4; ry++) {
+            for (let rx = 0; rx < 4; rx++) ids.push(k.rows[ry]?.tiles[rx] ?? 0);
+          }
+          this.terrain4x4.set(mat, ids);
+          break;
+        }
       }
     }
     const n = this.w * this.h;
@@ -272,31 +393,13 @@ class Board {
     return lo + Math.floor(this.rng() * (hi - lo + 1));
   }
 
-  chance(p: number): boolean {
-    return this.rng() < p;
-  }
-
-  pick<T>(xs: readonly T[]): T {
-    return xs[Math.floor(this.rng() * xs.length)]!;
-  }
-
-  shuffle<T>(xs: readonly T[]): T[] {
-    const a = [...xs];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(this.rng() * (i + 1));
-      [a[i], a[j]] = [a[j]!, a[i]!];
-    }
-    return a;
-  }
-
   /** 4×4 심리스 지형 위상 타일: (y % 4) * 4 + (x % 4). */
   terrainTileAt(mat: GroundMat, x: number, y: number): number {
     const grid = this.terrain4x4.get(mat);
     if (grid && grid.length === 16) {
-      const phase = (((y % 4) + 4) % 4) * 4 + (((x % 4) + 4) % 4);
-      return grid[phase]!;
+      return grid[phase4x4(x, y)]!;
     }
-    const fallbackKit = this.kit(mat === "slab" ? "slab-a" : "dirt-b");
+    const fallbackKit = this.kit(mat === "slab" || mat === "bunker" ? "slab-a" : "dirt-b");
     if (fallbackKit) {
       return fallbackKit.rows[y % fallbackKit.height]?.tiles[x % fallbackKit.width] ?? 2;
     }
@@ -320,19 +423,131 @@ class Board {
     }
   }
 
-  paintChamferRect(x0: number, y0: number, w: number, h: number, mat: GroundMat, cut = 1): void {
-    for (let dy = 0; dy < h; dy++) {
-      const distY = Math.min(dy, h - 1 - dy);
-      for (let dx = 0; dx < w; dx++) {
-        const distX = Math.min(dx, w - 1 - dx);
-        if (distX + distY < cut) continue;
-        this.paintCell(x0 + dx, y0 + dy, mat);
+  fillAllGround(mat: GroundMat): void {
+    this.paintRect(0, 0, this.w, this.h, mat);
+  }
+
+  /** 실내 외곽 아스팔트·강철 실 마감(투명 tile 0 및 밸브 반복 금지 — 100% 불투명 타일). */
+  carveVoidRect(x0: number, y0: number, w: number, h: number, solidSill = false): void {
+    const steelWall = this.kits.get("wl-f18-in-vault-steel-wall");
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        if (!this.inb(x, y)) continue;
+        const i = this.idx(x, y);
+        // rx=0,1 (4227, 4228)은 밸브 없는 순수 강철·네이비 방폭 데크(solid, 불투명)
+        const sillTile = steelWall?.rows[0]?.tiles[((x % 2) + 2) % 2];
+        const tid =
+          solidSill && sillTile !== undefined && sillTile >= 0
+            ? sillTile
+            : this.terrainTileAt("tarmac", x, y);
+        setLayerTileAt(this.map, 1, i, tid);
+        setLayerTileAt(this.map, 2, i, -1);
+        setLayerTileAt(this.map, 3, i, -1);
+        this.occupied[i] = true;
+        this.fixedLower[i] = true;
+        this.cellRole[i] = "void";
       }
     }
   }
 
-  fillAllGround(mat: GroundMat): void {
-    this.paintRect(0, 0, this.w, this.h, mat);
+  /** 실내 통로 바닥 복원 (컷어웨이 격벽 사이 문간 개방). */
+  openFloorRect(x0: number, y0: number, w: number, h: number, mat: GroundMat): void {
+    for (let y = y0; y < y0 + h; y++) {
+      for (let x = x0; x < x0 + w; x++) {
+        if (!this.inb(x, y)) continue;
+        const i = this.idx(x, y);
+        setLayerTileAt(this.map, 2, i, -1);
+        setLayerTileAt(this.map, 3, i, -1);
+        this.occupied[i] = false;
+        this.fixedLower[i] = false;
+        this.cellRole[i] = "empty";
+        this.paintCell(x, y, mat);
+      }
+    }
+  }
+
+  /**
+   * 황무지 먼지땅(dust) 위에서만 유기적 47-blob 패치(sludge, gravel, grating)를 칠한다.
+   * 인접 8방향이 모두 dust 또는 동일 오토타일일 때만 칠해 슬래브·타르막과의 경계 이질감을 원천 차단한다.
+   */
+  paintDustAutotilePatch(
+    x0: number,
+    y0: number,
+    w: number,
+    h: number,
+    mat: "sludge" | "gravel" | "grating",
+    cutCorners = true,
+  ): void {
+    for (let dy = 0; dy < h; dy++) {
+      for (let dx = 0; dx < w; dx++) {
+        const xx = x0 + dx;
+        const yy = y0 + dy;
+        if (!this.inb(xx, yy)) continue;
+        if (cutCorners && w >= 4 && h >= 4) {
+          const edgeDist = Math.min(dx, w - 1 - dx) + Math.min(dy, h - 1 - dy);
+          if (edgeDist === 0) continue;
+        }
+        const idx = this.idx(xx, yy);
+        if (this.fixedLower[idx]) continue;
+        if (mat === "sludge" && (this.keep[idx] || this.occupied[idx])) continue;
+        let surroundedByDust = true;
+        for (let ny = yy - 1; ny <= yy + 1 && surroundedByDust; ny++) {
+          for (let nx = xx - 1; nx <= xx + 1; nx++) {
+            if (!this.inb(nx, ny)) continue;
+            const nMat = this.groundMat[this.idx(nx, ny)];
+            if (nMat !== "dust" && nMat !== mat) {
+              surroundedByDust = false;
+              break;
+            }
+          }
+        }
+        if (surroundedByDust) {
+          this.groundMat[idx] = mat;
+        }
+      }
+    }
+    this.resolveAutotilesInRect(x0 - 1, y0 - 1, w + 2, h + 2);
+  }
+
+  /** 8-bit 47-blob 오토타일 마스크(N=1, NE=2, E=4, SE=8, S=16, SW=32, W=64, NW=128)를 계산해 1층에 반영한다. */
+  resolveAutotilesInRect(x0 = 0, y0 = 0, w = this.w, h = this.h): void {
+    const xEnd = Math.min(this.w, x0 + w);
+    const yEnd = Math.min(this.h, y0 + h);
+    for (let y = Math.max(0, y0); y < yEnd; y++) {
+      for (let x = Math.max(0, x0); x < xEnd; x++) {
+        const i = this.idx(x, y);
+        if (this.fixedLower[i]) continue;
+        const mat = this.groundMat[i]!;
+        const agId = AUTOTILE_GROUP_BY_MAT[mat];
+        if (!agId) continue;
+        const ag = this.autotiles.get(agId);
+        if (!ag) {
+          setLayerTileAt(this.map, 1, i, this.terrainTileAt(mat, x, y));
+          continue;
+        }
+        const same = (nx: number, ny: number): boolean => {
+          const cx = nx < 0 ? 0 : nx >= this.w ? this.w - 1 : nx;
+          const cy = ny < 0 ? 0 : ny >= this.h ? this.h - 1 : ny;
+          return this.groundMat[this.idx(cx, cy)] === mat;
+        };
+        const n = same(x, y - 1);
+        const e = same(x + 1, y);
+        const s = same(x, y + 1);
+        const wDir = same(x - 1, y);
+        let mask = (n ? 1 : 0) | (e ? 4 : 0) | (s ? 16 : 0) | (wDir ? 64 : 0);
+        if (n && e && same(x + 1, y - 1)) mask |= 2;
+        if (s && e && same(x + 1, y + 1)) mask |= 8;
+        if (s && wDir && same(x - 1, y + 1)) mask |= 32;
+        if (n && wDir && same(x - 1, y - 1)) mask |= 128;
+
+        const bodies16 = ag.interiorVariants?.[0];
+        const tileId =
+          mask === 255 && bodies16 && bodies16.length === 16
+            ? bodies16[phase4x4(x, y)]!
+            : (ag.variantMap[String(mask)] ?? this.terrainTileAt(mat, x, y));
+        setLayerTileAt(this.map, 1, i, tileId);
+      }
+    }
   }
 
   markKeep(x0: number, y0: number, w = 1, h = 1): void {
@@ -441,7 +656,8 @@ class Board {
     }
 
     if (!REPEAT_ADJACENT_OK.has(cid)) {
-      const minGap = k.width * k.height >= 20 ? 9 : k.width * k.height >= 9 ? 5 : 3;
+      const defaultGap = k.width * k.height >= 20 ? 9 : k.width * k.height >= 9 ? 5 : 3;
+      const minGap = opts.minSameGap ?? defaultGap;
       for (const p of this.placed) {
         if (p.id !== cid) continue;
         if (
@@ -455,8 +671,9 @@ class Board {
       }
     }
 
-    const padX = opts.padX ?? 0;
-    const padY = opts.padY ?? 0;
+    const isTree = TREE_CANOPY_KITS.has(cid);
+    const padX = Math.max(opts.padX ?? 0, isTree ? 1 : 0);
+    const padY = Math.max(opts.padY ?? 0, isTree ? 1 : 0);
     for (let yy = y - padY; yy < y + k.height + padY; yy++) {
       for (let xx = x - padX; xx < x + k.width + padX; xx++) {
         if (!this.inb(xx, yy)) continue;
@@ -467,7 +684,8 @@ class Board {
           if (this.groundMat[i] === "sludge") return false;
           if (layerTileAt(this.map, 3, i) >= 0) return false;
         } else {
-          if (this.occupied[i] && this.cellRole[i] !== "wall") return false;
+          if (isTree && (this.occupied[i] || layerTileAt(this.map, 3, i) >= 0)) return false;
+          if (this.occupied[i] && this.cellRole[i] !== "wall" && this.cellRole[i] !== "void") return false;
         }
       }
     }
@@ -503,6 +721,67 @@ class Board {
     if (!this.reachesAll(spawn, must)) {
       this.rollback(snaps);
       return false;
+    }
+    this.placed.push({ id: cid, x, y });
+    this.counts.set(cid, (this.counts.get(cid) ?? 0) + 1);
+    return true;
+  }
+
+  /**
+   * 볼트 강철/콘크리트 내벽(4×3) 전용 무절단 스탬퍼:
+   * 오직 온전한 4×3 키트 정수 배수(bayCount >= 1, 총 폭 = 4 * bayCount = 0 mod 4)만 연속 스탬프하며,
+   * 단 1열도 잘라내지 않는다(반쪽 베이 슬라이싱 원천 0!).
+   */
+  stampIntact4x3WallRun(
+    wallId: "wl-f18-in-vault-steel-wall" | "wl-f18-in-cracked-bunker-wall" | "wl-w12-in-bunker-wall",
+    x0: number,
+    y0: number,
+    bayCount: number,
+    spawn: Pt,
+    must: readonly Pt[],
+  ): number {
+    const k = this.kits.get(wallId);
+    if (!k || k.width !== 4 || k.height !== 3 || bayCount <= 0) return 0;
+    let stamped = 0;
+    for (let b = 0; b < bayCount; b++) {
+      const wx = x0 + b * 4;
+      if (this.stampSafe(wallId, wx, y0, spawn, must, { role: "wall", allowEdge: true })) {
+        stamped++;
+      }
+    }
+    return stamped;
+  }
+
+  /**
+   * 4×3 내벽 정면(cellRole === "wall") 위에 벽걸이 소품(표지판·구급함·환기팬)을 부착한다.
+   * 모든 대상 셀이 실제 벽면이고 2·3층이 비어 있을 때만 기록해 허공 부유나 겹침이 절대 발생하지 않는다.
+   */
+  mountOnWall(id: string, x: number, y: number): boolean {
+    const cid = this.canonId(id);
+    const k = this.kits.get(cid);
+    if (!k) return false;
+    const cap = KIT_CAPS[cid];
+    if (cap !== undefined && (this.counts.get(cid) ?? 0) >= cap) return false;
+    for (let ry = 0; ry < k.height; ry++) {
+      const row = k.rows[ry];
+      for (let rx = 0; rx < k.width; rx++) {
+        if ((row?.tiles[rx] ?? -1) >= 0) return false;
+        const X = x + rx;
+        const Y = y + ry;
+        if (!this.inb(X, Y)) return false;
+        const i = this.idx(X, Y);
+        if (this.cellRole[i] !== "wall") return false;
+        if (layerTileAt(this.map, 2, i) >= 0 || layerTileAt(this.map, 3, i) >= 0) return false;
+      }
+    }
+    for (let ry = 0; ry < k.height; ry++) {
+      const row = k.rows[ry];
+      for (let rx = 0; rx < k.width; rx++) {
+        const up = row?.upperTiles?.[rx] ?? -1;
+        if (up >= 0) {
+          setLayerTileAt(this.map, 3, this.idx(x + rx, y + ry), up);
+        }
+      }
     }
     this.placed.push({ id: cid, x, y });
     this.counts.set(cid, (this.counts.get(cid) ?? 0) + 1);
@@ -631,8 +910,8 @@ class Board {
         const ax = x + ent.dx + dw;
         const ay = y + ent.dy + 1;
         if (!this.inb(ax, ay)) continue;
-        // 타르막 도로 칸은 절대 슬래브로 덮어쓰지 않는다!
-        if (apronMat && this.groundMat[this.idx(ax, ay)] !== "tarmac") {
+        // 타르막·오토타일 칸은 덮어쓰지 않고 순수 dust 일 때만 앞마당(slab)을 깐다.
+        if (apronMat && apronMat !== "dust" && this.groundMat[this.idx(ax, ay)] === "dust") {
           this.paintCell(ax, ay, apronMat);
         }
         this.markKeep(ax, ay, 1, 1);
@@ -744,7 +1023,6 @@ class Board {
             continue;
           }
         }
-        // 1~3칸 잔여 구간: wl-w12-corrugated-wall-h 의 좌/중/우 패널 열로 정확히 맞춤 마감
         const cols = rem === 3 ? [0, 1, 3] : rem === 2 ? [0, 3] : [0];
         const snaps: CellSnapshot[] = [];
         for (let dx = 0; dx < cols.length; dx++) {
@@ -804,20 +1082,22 @@ class Board {
       while (segEnd + 1 <= y1 && !isBlockedRow(segEnd + 1)) segEnd++;
 
       const span = segEnd - y + 1;
+      const hasWallBelow = this.inb(x, segEnd + 1) && this.cellRole[this.idx(x, segEnd + 1)] === "wall";
       const snaps: CellSnapshot[] = [];
       for (let dy = 0; dy < span; dy++) {
         const Y = y + dy;
-        const srcRow =
-          span === 1
-            ? 3
-            : dy === 0
-              ? 0
-              : dy === span - 1
-                ? 3
-                : 1 + ((dy - 1) % 2);
+        // srcRow=0(tid 3400)은 passability=true 이므로 항상 불투명 solid 기둥 몸통(srcRow=1,2)과 베이스(srcRow=3)만 사용해 보행 누수를 원천 차단!
+        const srcRow = dy === span - 1 && !hasWallBelow ? 3 : 1 + (dy % 2);
         snaps.push(this.snapshotCell(x, Y));
         const row = wallKit.rows[srcRow];
         this.writeKitCell(x, Y, row?.tiles[0] ?? -1, row?.upperTiles?.[0] ?? -1, "wall");
+      }
+      // 남쪽 가로벽 상단(ry=0, passable)과 만나는 모서리 셀에도 불투명 수직 기둥(srcRow=1, solid)을 직결해 1칸 모서리 틈과 보행 누수를 완전 차단!
+      if (hasWallBelow && this.walkable(x, segEnd + 1)) {
+        const cy = segEnd + 1;
+        snaps.push(this.snapshotCell(x, cy));
+        const bodyRow = wallKit.rows[1];
+        this.writeKitCell(x, cy, bodyRow?.tiles[0] ?? -1, bodyRow?.upperTiles?.[0] ?? -1, "wall");
       }
 
       if (!this.reachesAll(spawn, must)) {
@@ -858,6 +1138,9 @@ class Board {
     return n;
   }
 
+  /**
+   * 47-blob 방사능 형광 폐수 웅덩이(wl-at-rad-sludge) + 유출 드럼통·경보 사이렌·변이체 알 군락 조성.
+   */
   buildToxicHazardZone(
     x0: number,
     y0: number,
@@ -873,18 +1156,10 @@ class Board {
     const px = x0 + Math.floor((w - pw) / 2);
     const py = y0 + Math.floor((h - ph) / 2);
 
-    for (let yy = py; yy < py + ph; yy++) {
-      for (let xx = px; xx < px + pw; xx++) {
-        if (!this.inb(xx, yy)) continue;
-        const dist = Math.min(xx - px, px + pw - 1 - xx) + Math.min(yy - py, py + ph - 1 - yy);
-        if (pw >= 5 && ph >= 4 && dist === 0) continue;
-        const i = this.idx(xx, yy);
-        if (this.keep[i] || this.occupied[i]) continue;
-        this.paintCell(xx, yy, "sludge");
-      }
-    }
+    this.paintDustAutotilePatch(px, py, pw, ph, "sludge", true);
     if (!this.reachesAll(spawn, must)) {
       this.paintRect(px, py, pw, ph, "dust");
+      this.resolveAutotilesInRect(px - 1, py - 1, pw + 2, ph + 2);
     }
 
     const rimSpots: Pt[] = [
@@ -895,11 +1170,17 @@ class Board {
       { x: px, y: py - 3 },
       { x: px + Math.max(0, pw - 3), y: py + ph },
     ];
-    this.stampFirst(["wl-w12-mutant-egg-cluster"], rimSpots, spawn, must, { role: "hazard" });
-    this.stampFirst(["wl-w12-rad-hazard-drums"], rimSpots.slice().reverse(), spawn, must, { role: "hazard" });
+    this.stampFirst(["wl-f18-prop-toxic-drum-spill", "wl-w12-rad-hazard-drums"], rimSpots, spawn, must, {
+      role: "hazard",
+    });
+    this.stampFirst(["wl-w12-mutant-egg-cluster"], rimSpots.slice().reverse(), spawn, must, { role: "hazard" });
     this.stampFirst(
-      ["wl-ogv2-hazmat-barrels-spill", "wl-ogv2-mutant-specimen-vat", "wl-w12-dead-joshua-cactus"],
-      rimSpots,
+      ["wl-f18-prop-geiger-siren-post", "wl-ogv2-mutant-specimen-vat", "wl-f18-prop-dead-joshua-tree"],
+      [
+        { x: px - 2, y: py - 2 },
+        { x: px + pw, y: py - 2 },
+        ...rimSpots,
+      ],
       spawn,
       must,
       { role: "hazard" },
@@ -935,40 +1216,30 @@ function sprinkleSubtleRoadCracks(b: Board): void {
 function fillRemainingPockets(b: Board, kind: WastelandKind, spawn: Pt, must: readonly Pt[]): void {
   const anchorsByKind: Readonly<Record<WastelandKind, readonly string[]>> = {
     shanty: [
-      "wl-w12-fuel-tank-skid",
+      "wl-f18-prop-hydro-planter-trough",
+      "wl-f18-prop-solar-water-still",
+      "wl-f18-prop-jerrycan-fuel-pallet",
+      "wl-f18-prop-dead-joshua-tree",
       "wl-w12-burn-barrel-camp",
-      "wl-w12-salvage-market-stall",
       "wl-ogv2-scrap-generator",
-      "wl-ogv2-caravan-water-trough",
-      "wl-ogv2-hydro-planter-trough",
-      "wl-w12-dead-joshua-cactus",
     ],
     settlement: [
-      "wl-w12-fuel-tank-skid",
-      "wl-ogv2-scrap-generator",
-      "wl-ogv2-hydro-planter-trough",
-      "wl-w12-burn-barrel-camp",
-      "wl-w12-dead-joshua-cactus",
-      "wl-ogv2-solar-wind-rig",
+      "wl-f18-prop-hydro-planter-trough",
+      "wl-f18-prop-solar-water-still",
+      "wl-f18-prop-jerrycan-fuel-pallet",
+      "wl-f18-prop-dead-joshua-tree",
       "wl-ogv2-weapon-armor-bench",
+      "wl-w12-burn-barrel-camp",
     ],
     "ruined-city": [
-      "wl-w12-fuel-tank-skid",
-      "wl-w12-rad-hazard-drums",
+      "wl-f18-prop-cart-barricade",
+      "wl-f18-prop-toxic-drum-spill",
+      "wl-f18-prop-raider-skull-totem",
+      "wl-f18-prop-dead-joshua-tree",
       "wl-w12-burn-barrel-camp",
-      "wl-w12-dead-joshua-cactus",
-      "wl-ogv2-hazmat-barrels-spill",
-      "wl-ogv2-scrap-generator",
-      "wl-scrap-heap",
+      "wl-ogv2-oldworld-vending-relic",
     ],
   };
-  const smallClutter = [
-    "wl-ogv2-weapon-armor-bench",
-    "wl-ogv2-oldworld-vending-relic",
-    "wl-ogv2-caravan-water-trough",
-    "wl-crates",
-    "wl-solar-scrap",
-  ];
 
   const isEmptyWindow = (x0: number, y0: number, w: number, h: number): boolean => {
     for (let y = y0; y < y0 + h; y++) {
@@ -984,8 +1255,8 @@ function fillRemainingPockets(b: Board, kind: WastelandKind, spawn: Pt, must: re
   };
 
   let filled = 0;
-  for (let y = 2; y + 4 < b.h - 1 && filled < 12; y += 3) {
-    for (let x = 2; x + 5 < b.w - 1 && filled < 12; x += 4) {
+  for (let y = 2; y + 4 < b.h - 1 && filled < 10; y += 3) {
+    for (let x = 2; x + 5 < b.w - 1 && filled < 10; x += 4) {
       if (!isEmptyWindow(x, y, 5, 4)) continue;
       const pool = rotatePool(anchorsByKind[kind], b.seed + x * 3 + y * 5);
       const placed = b.stampFirst(pool, [{ x: x + 1, y: y + 1 }, { x, y }], spawn, must, {
@@ -993,16 +1264,13 @@ function fillRemainingPockets(b: Board, kind: WastelandKind, spawn: Pt, must: re
         padX: 1,
         padY: 1,
       });
-      if (placed) {
-        filled++;
-        b.scatterPropsInBox(smallClutter, 1, x, y, Math.min(b.w - 2, x + 5), Math.min(b.h - 2, y + 4), spawn, must, 1);
-      }
+      if (placed) filled++;
     }
   }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 1. shanty — 황무지 함석 요새 판자촌 (w12-shanty-fortress)
+// 1. shanty — 황무지 함석 요새 판자촌 (f18-shanty)
 // ─────────────────────────────────────────────────────────────────────────────
 function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
   const { w: Wd, h: Hd } = b;
@@ -1010,9 +1278,9 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
   b.fillAllGround("dust");
 
   const flipX = (b.seed & 2) !== 0;
-  // 남쪽 5차선 타르막 국도(북쪽 차선 2줄 + 중앙 보행선 1줄 + 남쪽 차선 2줄 -> 모든 차량이 100% 타르막 위에 안착!)
-  const roadY = Hd - 6;
-  b.paintRect(0, roadY, Wd, 5, "tarmac");
+  // 남쪽 6차선 타르막 국도(y = roadY..roadY+5 -> 북 차선 2줄 + 보행 중앙선 1줄 + 남 차선 3줄: 6×3 대형 스쿨버스/트랙터가 100% 타르막 안착!)
+  const roadY = Hd - 7;
+  b.paintRect(0, roadY, Wd, 6, "tarmac");
 
   const spawn: Pt = { x: 2, y: roadY + 2 };
   const must: Pt[] = [{ x: Wd - 3, y: roadY + 2 }];
@@ -1029,57 +1297,89 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
     const gateCenter = Math.floor((innerFx0 + innerFx1) / 2);
     const gateRoadX = gateCenter - 1; // 2칸 폭 정문 차도 (gateRoadX .. gateRoadX + 1)
 
-    const plazaW = Math.min(16, Math.max(10, Math.floor((innerFx1 - innerFx0) * 0.44)));
-    const plazaH = Math.min(7, Math.max(5, Math.floor((fy1 - fy0) * 0.28)));
-    const plazaX = Math.max(innerFx0 + 2, Math.min(innerFx1 - plazaW - 1, gateCenter - Math.floor(plazaW / 2)));
-    const upperWalkY = fy0 + 9;
+    const plazaW = Math.min(16, Math.max(12, Math.floor((innerFx1 - innerFx0) * 0.42)));
+    const plazaH = Math.min(6, Math.max(5, Math.floor((fy1 - fy0) * 0.24)));
+    const plazaX = Math.max(innerFx0 + 4, Math.min(innerFx1 - plazaW - 3, gateCenter - Math.floor(plazaW / 2)));
+    const upperWalkY = fy0 + 9; // y = 11 (북벽 y=2..3 아래 7칸 높이 확보: 6칸 건물도 여유 안착!)
     const plazaY = upperWalkY + 2;
 
+    // 47-blob 산업 철판 데크(좌하단 크레인·발전 마당) & 자갈 파편 마당(우하단 방어 마당)
+    b.paintDustAutotilePatch(innerFx0 + 2, plazaY + plazaH, Math.max(6, gateRoadX - innerFx0 - 4), fy1 - (plazaY + plazaH) - 1, "grating", true);
+    b.paintDustAutotilePatch(gateRoadX + 4, plazaY + plazaH, Math.max(6, innerFx1 - gateRoadX - 6), fy1 - (plazaY + plazaH) - 1, "gravel", true);
+
+    // 챔퍼 없는 직사각형 슬래브 광장·상단 가로 보도·정문 2칸 진입로 직결
     b.paintRect(plazaX, plazaY, plazaW, plazaH, "slab");
     b.paintRect(innerFx0 + 2, upperWalkY, innerFx1 - innerFx0 - 3, 2, "slab");
-    // 정문 2칸 진입 포장도로(국도에서 광장까지 직결)
     b.paintRect(gateRoadX, plazaY + plazaH, 2, roadY - (plazaY + plazaH), "slab");
 
     b.markKeep(innerFx0 + 2, upperWalkY, innerFx1 - innerFx0 - 3, 1);
     b.markKeep(gateRoadX, upperWalkY, 2, roadY - upperWalkY + 2);
 
-    // ── 요새 외벽 둘레 (개방형 게이트하우스가 실제 2칸 진입 도로 위에 정확히 걸터앉고, 사방 골함석 성벽이 빈틈없이 직결!)
-    const rearGapX = innerFx0 + 9;
-    b.markKeep(rearGapX, fy0 - 1, 2, 3);
-
+    // ── 요새 4면 끊김 없는 골함석 외벽 + 정문 개방형 게이트하우스(실제 2칸 도로 양옆 초소 직결!)
     b.stampOpenScrapGatehouse(gateRoadX, fy1, spawn, must, areas, "정문 검문 게이트하우스");
     b.buildHorizontalWall(innerFx0, innerFx1, fy1, [{ x0: gateRoadX - 2, x1: gateRoadX + 3 }], spawn, must);
-    b.buildHorizontalWall(innerFx0, innerFx1, fy0 + 1, [{ x0: rearGapX, x1: rearGapX + 1 }], spawn, must);
+    b.buildHorizontalWall(innerFx0, innerFx1, fy0 + 1, [], spawn, must);
     b.buildVerticalWall(innerFx0, fy0 + 2, fy1 - 2, [], spawn, must);
     b.buildVerticalWall(innerFx1, fy0 + 2, fy1 - 2, [], spawn, must);
 
+    // 요새 모서리 전봇대 저격 초소 & 망루
+    b.stampFirst(
+      ["wl-f18-prop-crow-nest-lookout", "wl-w12-sniper-watchtower"],
+      [{ x: innerFx1 - 3, y: fy1 - 6 }, { x: innerFx1 - 4, y: fy0 + 2 }],
+      spawn,
+      must,
+      { role: "building" },
+    );
     b.stampSafe("wl-w12-sniper-watchtower", innerFx0 + 1, fy1 - 6, spawn, must, { role: "building" });
-    b.stampSafe("wl-w12-sniper-watchtower", innerFx1 - 3, fy0 + 2, spawn, must, { role: "building" });
-    b.stampSafe("wl-w12-sandbag-mg-nest", gateRoadX + 3, roadY - 1, spawn, must, { role: "wall" });
 
-    // 외곽 황무지: 독성 슬러지 오염 웅덩이 + 선인장 + 사이렌 타워
-    b.buildToxicHazardZone(outerX, Math.max(12, roadY - 13), compoundTrim - 1, 9, spawn, must, areas, "외곽 독성 슬러지 웅덩이");
-    b.stampFirst(["wl-w12-dead-joshua-cactus"], [{ x: outerX + 2, y: 3 }, { x: outerX + 1, y: 4 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-w12-siren-radio-mast", "wl-ogv2-radio-beacon-mast"], [{ x: outerX + 5, y: 5 }, { x: outerX + 1, y: 6 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-w12-dead-joshua-cactus"], [{ x: outerX + 4, y: roadY - 4 }, { x: outerX + 1, y: roadY - 4 }], spawn, must, { role: "prop" });
+    // ── 외곽 황무지 구역: 대형 도로 광고판 + 47-blob 방사능 슬러지 웅덩이 + 해골 토템·고목
+    b.stampFirst(
+      ["wl-f18-str-ruined-billboard"],
+      [{ x: outerX + 2, y: roadY - 5 }, { x: outerX + 1, y: roadY - 5 }],
+      spawn,
+      must,
+      { role: "prop" },
+    );
+    b.buildToxicHazardZone(outerX + 1, Math.max(10, roadY - 16), compoundTrim - 2, 9, spawn, must, areas, "외곽 방사능 폐수 웅덩이");
+    b.stampFirst(
+      ["wl-f18-prop-dead-joshua-tree", "wl-w12-dead-joshua-cactus"],
+      [{ x: outerX + 1, y: 3 }, { x: outerX + 2, y: 4 }],
+      spawn,
+      must,
+      { role: "prop" },
+    );
+    b.stampFirst(
+      ["wl-f18-prop-raider-skull-totem"],
+      [{ x: outerX + 6, y: 4 }, { x: outerX + 5, y: 5 }],
+      spawn,
+      must,
+      { role: "prop" },
+    );
+    b.stampFirst(
+      ["wl-w12-siren-radio-mast", "wl-f18-prop-geiger-siren-post"],
+      [{ x: outerX + 6, y: 8 }, { x: outerX + 2, y: 8 }],
+      spawn,
+      must,
+      { role: "prop" },
+    );
 
-    // ── 상단 주력 랜드마크 건물 줄
+    // ── 상단 주력 F18 랜드마크 건물 줄 (고철 살룬 · 응급 의무소 · 단파 통신소 · 2층 컨테이너 · 레트로 다이너)
     const topHeroPool = rotatePool(
       [
+        "wl-f18-bld-scavenger-saloon",
+        "wl-f18-bld-scrap-clinic",
+        "wl-f18-bld-radio-shack",
         "wl-w12-container-shanty-2f",
-        "wl-w12-scrap-saloon-bar",
-        "wl-w12-water-purifier-tower",
-        "wl-ogv2-bld-scrap-clinic",
-        "wl-ogv2-bld-hydro-dome",
+        "wl-f18-bld-rust-diner",
       ],
       b.seed - 1,
     );
-    b.packBuildingRow(topHeroPool, innerFx0 + 2, innerFx1 - 4, upperWalkY - 1, spawn, must, areas, [1, 1], "slab");
+    b.packBuildingRow(topHeroPool, innerFx0 + 2, innerFx1 - 2, upperWalkY - 1, spawn, must, areas, [1, 1], "slab");
 
-    // ── 중단 좌·우 거처 및 풍력·태양광 발전 지구
+    // ── 중단 좌·우 발전소·무기고·풍력 타워 지구
     const midFootY = plazaY + plazaH - 1;
     b.packBuildingRow(
-      ["wl-w12-wind-solar-station", "wl-container-home", "wl-shack-a"],
+      ["wl-f18-bld-solar-power-shed", "wl-w12-wind-solar-station", "wl-shack-a"],
       innerFx0 + 2,
       plazaX - 2,
       midFootY,
@@ -1089,8 +1389,20 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
       [1, 1],
       "dust",
     );
+    b.stampFirst(
+      ["wl-f18-str-wind-turbine-scrap"],
+      [
+        { x: plazaX - 4, y: midFootY - 4 },
+        { x: innerFx1 - 8, y: fy1 - 6 },
+        { x: outerX + 5, y: 4 },
+      ],
+      spawn,
+      must,
+      { role: "prop" },
+    );
+
     b.packBuildingRow(
-      ["wl-shack-2f", "wl-shack-b", "wl-hut-stove"],
+      ["wl-f18-bld-armory-container", "wl-shack-2f", "wl-hut-stove"],
       plazaX + plazaW + 1,
       innerFx1 - 2,
       midFootY,
@@ -1101,36 +1413,57 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
       "dust",
     );
 
-    // ── 중앙 벙커 슬래브 장터 & 모닥불 야영 광장
-    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: plazaX + 1, y: plazaY + 1 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-ogv2-scrap-barter-stall"], [{ x: plazaX + plazaW - 5, y: plazaY + 1 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-w12-burn-barrel-camp"], [{ x: plazaX + 1, y: plazaY + plazaH - 3 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-ogv2-weapon-armor-bench"], [{ x: plazaX + plazaW - 4, y: plazaY + plazaH - 3 }], spawn, must, { role: "prop" });
+    // ── 중앙 벙커 슬래브 고물 장터 & 바비큐 모닥불 광장
+    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: plazaX + 1, y: plazaY }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-ogv2-scrap-barter-stall"], [{ x: plazaX + plazaW - 5, y: plazaY }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-f18-prop-radstag-spit-fire"], [{ x: plazaX + 1, y: plazaY + plazaH - 2 }], spawn, must, {
+      role: "prop",
+    });
+    b.stampFirst(
+      ["wl-f18-veh-scrap-chopper", "wl-ogv2-weapon-armor-bench"],
+      [{ x: plazaX + plazaW - 4, y: plazaY + plazaH - 2 }],
+      spawn,
+      must,
+      { role: "prop" },
+    );
     areas.push({ name: "고물 거래 장터 광장", x: plazaX, y: plazaY, w: plazaW, h: plazaH, tag: "market-plaza" });
 
-    // ── 하단 성벽 안쪽 연료·발전·수경 구역
-    const southYardY0 = midFootY + 2;
-    if (fy1 - 2 >= southYardY0 + 1) {
+    // ── 하단 성벽 안쪽 인양 크레인·압축기 공방 & 정문 기관총 방어 마당
+    const southYardY0 = midFootY + 1;
+    if (fy1 - 2 >= southYardY0 + 3) {
       b.stampFirst(
-        ["wl-w12-fuel-tank-skid"],
-        [{ x: innerFx0 + 5, y: southYardY0 }, { x: gateRoadX + 5, y: southYardY0 }],
+        ["wl-f18-prop-salvage-gantry-crane"],
+        [{ x: innerFx0 + 5, y: southYardY0 }, { x: innerFx0 + 6, y: southYardY0 }],
         spawn,
         must,
         { role: "prop" },
       );
+      b.stampFirst(
+        ["wl-f18-prop-scrap-baler-press"],
+        [{ x: innerFx0 + 11, y: southYardY0 + 1 }, { x: innerFx0 + 10, y: southYardY0 + 1 }],
+        spawn,
+        must,
+        { role: "prop" },
+      );
+      b.stampFirst(
+        ["wl-f18-str-sandbag-mg-nest"],
+        [{ x: gateRoadX + 3, y: fy1 - 4 }, { x: gateRoadX - 6, y: fy1 - 4 }],
+        spawn,
+        must,
+        { role: "wall" },
+      );
       b.scatterPropsInBox(
         [
+          "wl-f18-prop-hydro-planter-trough",
+          "wl-f18-prop-solar-water-still",
+          "wl-f18-prop-jerrycan-fuel-pallet",
+          "wl-f18-prop-cart-barricade",
           "wl-ogv2-scrap-generator",
-          "wl-ogv2-hydro-planter-trough",
-          "wl-ogv2-caravan-water-trough",
-          "wl-ogv2-drum-stove-camp",
-          "wl-ogv2-oldworld-vending-relic",
-          "wl-w12-in-ammo-crate-stack",
         ],
-        5,
-        innerFx0 + 2,
+        4,
+        innerFx0 + 4,
         southYardY0,
-        innerFx1 - 2,
+        innerFx1 - 4,
         fy1 - 2,
         spawn,
         must,
@@ -1172,7 +1505,7 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
     b.buildVerticalWall(fx0, fy0 + 2, fy1 - 2, [], spawn, must);
     b.buildVerticalWall(fx1, fy0 + 2, fy1 - 2, [], spawn, must);
     b.packBuildingRow(
-      ["wl-w12-container-shanty-2f", "wl-w12-scrap-saloon-bar", "wl-w12-water-purifier-tower", "wl-ogv2-bld-scrap-clinic"],
+      ["wl-f18-bld-scavenger-saloon", "wl-f18-bld-scrap-clinic", "wl-f18-bld-solar-power-shed", "wl-f18-bld-armory-container"],
       fx0 + 2,
       fx1 - 2,
       upperWalkY - 1,
@@ -1182,20 +1515,39 @@ function composeShanty(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
       [1, 1],
       "slab",
     );
-    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: plazaX + 1, y: plazaY + 1 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-w12-burn-barrel-camp"], [{ x: plazaX + plazaW - 4, y: plazaY + 1 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: plazaX + 1, y: plazaY }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-f18-prop-radstag-spit-fire"], [{ x: plazaX + plazaW - 4, y: plazaY + 1 }], spawn, must, {
+      role: "prop",
+    });
   }
 
-  // ── 남쪽 5차선 타르막 국도 차량(북 차선 roadY..roadY+1, 남 차선 roadY+3..roadY+4 — 100% 타르막 차선 안!)
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: 4, y: roadY }, { x: 6, y: roadY }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: Wd - 15, y: roadY }, { x: Wd - 17, y: roadY }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: 12, y: roadY + 3 }, { x: Wd - 9, y: roadY + 3 }], spawn, must, { role: "prop" });
+  // ── 남쪽 6차선 타르막 국도 호송 차량 (북 차선 y=roadY-1..roadY+1, 남 차선 y=roadY+3..roadY+5 — 바퀴 100% 타르막 안착!)
+  b.stampFirst(["wl-f18-veh-war-rig-tractor", "wl-w12-armored-rig-truck"], [{ x: 4, y: roadY - 1 }, { x: 4, y: roadY }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-veh-water-tanker-trailer"], [{ x: 11, y: roadY - 1 }, { x: Wd - 14, y: roadY - 1 }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-veh-burned-sedan-hulk", "wl-w12-wrecked-sedan"], [{ x: Wd - 9, y: roadY }, { x: 12, y: roadY + 3 }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(
+    ["wl-f18-veh-schoolbus-shelter", "wl-w12-rusted-bus-shelter"],
+    [{ x: Wd - 18, y: roadY + 3 }, { x: 18, y: roadY + 3 }],
+    spawn,
+    must,
+    { role: "prop" },
+  );
+  b.stampFirst(["wl-f18-str-jersey-barrier-h"], [{ x: 21, y: roadY + 3 }, { x: 6, y: roadY + 3 }], spawn, must, {
+    role: "wall",
+  });
 
+  b.resolveAutotilesInRect();
   return { areas, spawn, must };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 2. settlement — 볼트 방폭문 전초기지 & 생존자 요새 (w12-vault-outpost)
+// 2. settlement — 볼트 방폭문 전초기지 & 생존자 요새 (f18-vault-settlement)
 // ─────────────────────────────────────────────────────────────────────────────
 function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
   const { w: Wd, h: Hd } = b;
@@ -1203,16 +1555,16 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   b.fillAllGround("dust");
 
   const flipX = (b.seed & 2) !== 0;
-  // 동서 5차선 타르막 대로(roadY..roadY+4) + 양옆 1줄 벙커 슬래브 보도턱 + 중앙 남북 진입 대로
-  const roadY = Math.max(19, Math.floor(Hd * 0.6));
-  const aveX = Math.floor(Wd / 2) - 2; // 4칸 남북 대로(중앙 2칸 aveX+1..aveX+2 보행축)
+  // 동서 6차선 타르막 대로(roadY..roadY+5) + 양옆 1줄 슬래브 보도턱 + 중앙 4차선 남북 진입 대로
+  const roadY = Math.max(18, Math.floor(Hd * 0.55));
+  const aveX = Math.floor(Wd / 2) - 2;
   const gateRoadX = aveX + 1;
 
-  b.paintRect(0, roadY, Wd, 5, "tarmac");
+  b.paintRect(0, roadY, Wd, 6, "tarmac");
   b.paintRect(aveX, roadY, 4, Hd - roadY, "tarmac");
   b.paintRect(1, roadY - 1, Wd - 2, 1, "slab");
   for (let x = 1; x < Wd - 1; x++) {
-    if (x < aveX || x >= aveX + 4) b.paintCell(x, roadY + 5, "slab");
+    if (x < aveX || x >= aveX + 4) b.paintCell(x, roadY + 6, "slab");
   }
 
   const spawn: Pt = { x: 2, y: roadY + 2 };
@@ -1221,9 +1573,9 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     { x: gateRoadX, y: Hd - 2 },
   ];
   b.markKeep(1, roadY + 2, Wd - 2, 1);
-  b.markKeep(gateRoadX, 9, 2, Hd - 10);
+  b.markKeep(gateRoadX, 8, 2, Hd - 9);
 
-  // ── 북쪽 볼트 방폭문 성채 플랫폼 (직사각형 슬래브 — 모서리 챔퍼 흙 노출 원천 제거!)
+  // ── 북쪽 볼트 기어 방폭문 성채 플랫폼 (챔퍼 흙 구멍 없는 직사각형 슬래브!)
   const citX0 = 3;
   const citX1 = Wd - 4;
   const citY0 = 2;
@@ -1233,63 +1585,70 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   const citWalkY = citY0 + 8;
   b.markKeep(citX0 + 2, citWalkY, citX1 - citX0 - 3, 1);
 
-  // 1) 북쪽 중앙 랜드마크: Vault 07 방폭 게이트(성채 북벽 중앙에 매립!)
+  // 1) 북쪽 중앙 랜드마크: 볼트 기어 방폭문 입구(wl-f18-bld-vault-blast-entry, 8×6 — 북벽 중앙 매립!)
   const vaultX = gateRoadX - 3;
+  const vaultKitId = b.kit("wl-f18-bld-vault-blast-entry") ? "wl-f18-bld-vault-blast-entry" : "wl-w12-vault-blast-gate";
+  const vaultSz = b.kitSize(vaultKitId) ?? { w: 8, h: 6 };
   b.placeBuildingAtFoot(
-    "wl-w12-vault-blast-gate",
+    vaultKitId,
     vaultX,
-    citY0 + 6,
+    citY0 + vaultSz.h - 1,
     spawn,
     must,
     areas,
     "slab",
-    "볼트 07 방폭 게이트",
+    "볼트 기어 방폭문 입구",
   );
 
-  // 2) 성채 4면 골함석 방벽 + 정문 개방형 게이트하우스(실제 중앙 진입로 gateRoadX..gateRoadX+1 위에 직결!)를 먼저 완공!
+  // 2) 성채 4면 골함석 방벽 + 정문 개방형 게이트하우스(실제 중앙 진입로 gateRoadX..gateRoadX+1 직결!)
   b.stampOpenScrapGatehouse(gateRoadX, citY1, spawn, must, areas, "성채 정문 게이트하우스");
-  b.buildHorizontalWall(citX0, citX1, citY0 + 1, [{ x0: vaultX, x1: vaultX + 7 }], spawn, must, false);
+  b.buildHorizontalWall(citX0, citX1, citY0 + 1, [{ x0: vaultX, x1: vaultX + vaultSz.w - 1 }], spawn, must, false);
   b.buildHorizontalWall(citX0, citX1, citY1, [{ x0: gateRoadX - 2, x1: gateRoadX + 3 }], spawn, must);
   b.buildVerticalWall(citX0, citY0 + 2, citY1 - 2, [], spawn, must);
   b.buildVerticalWall(citX1, citY0 + 2, citY1 - 2, [], spawn, must);
 
-  // 성채 내부 모서리 저격 망루 & 정문 앞 제독 아치
-  b.stampSafe("wl-w12-sniper-watchtower", citX0 + 1, citY1 - 6, spawn, must, { role: "building" });
+  // 성채 내부 모서리 저격 초소 & EMP 방어 코일탑
+  b.stampFirst(
+    ["wl-f18-prop-crow-nest-lookout", "wl-w12-sniper-watchtower"],
+    [{ x: citX0 + 1, y: citY1 - 6 }],
+    spawn,
+    must,
+    { role: "building" },
+  );
   b.stampSafe("wl-w12-sniper-watchtower", citX1 - 3, citY1 - 6, spawn, must, { role: "building" });
-  b.stampFirst(["wl-w12-sandbag-mg-nest"], [{ x: gateRoadX + 4, y: citY1 + 1 }], spawn, must, { role: "wall" });
 
-  // 3) 북쪽 상단 날개 건물 줄 (북벽 y=2..3 바로 아래 발 줄 citY0+7=9 -> 높이 5~6 건물들이 완벽 안착!)
+  // 3) 북쪽 상단 날개 건물 줄 (수경재배 온실 · 응급 의무소 · 레트로 다이너 · 단파 통신소)
   const topWingFootY = citY0 + 7;
   const leftWingPool = flipX
-    ? ["wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-scrap-clinic", "wl-w12-wind-solar-station"]
-    : ["wl-ogv2-bld-water-purifier", "wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-scrap-clinic"];
+    ? ["wl-f18-bld-rust-diner", "wl-f18-bld-scrap-clinic", "wl-f18-bld-solar-power-shed"]
+    : ["wl-f18-bld-hydro-dome", "wl-f18-bld-scrap-clinic", "wl-ogv2-bld-water-purifier"];
   const rightWingPool = flipX
-    ? ["wl-ogv2-bld-water-purifier", "wl-ogv2-bld-rust-gas-diner", "wl-ogv2-bld-scrap-clinic"]
-    : ["wl-ogv2-bld-scrap-clinic", "wl-ogv2-bld-rust-gas-diner", "wl-w12-wind-solar-station"];
+    ? ["wl-f18-bld-hydro-dome", "wl-f18-bld-radio-shack", "wl-f18-bld-armory-container"]
+    : ["wl-f18-bld-rust-diner", "wl-f18-bld-radio-shack", "wl-f18-bld-solar-power-shed"];
 
   b.packBuildingRow(leftWingPool, citX0 + 2, vaultX - 2, topWingFootY, spawn, must, areas, [1, 2], "slab");
-  b.packBuildingRow(rightWingPool, vaultX + 9, citX1 - 2, topWingFootY, spawn, must, areas, [1, 2], "slab");
+  b.packBuildingRow(rightWingPool, vaultX + vaultSz.w + 1, citX1 - 2, topWingFootY, spawn, must, areas, [1, 2], "slab");
 
-  // 4) 성채 중단 좌·우 구획 (정수 급수탑 · 풍력/태양광 · 스크랩 살룬 · 2층 컨테이너 거처 + 야외 전용 소품만!)
+  // 4) 성채 중단 좌·우 구획 (태양광 변전소 · 풍력 타워 · 고철 살룬 · 무기고 컨테이너 · EMP 코일탑)
   const midFootY = citY1 - 3;
-  if (midFootY - citWalkY >= 6) {
+  if (midFootY - citWalkY >= 5) {
     b.stampFirst(
-      ["wl-ogv2-rad-decon-arch"],
-      [{ x: gateRoadX - 4, y: citWalkY + 2 }, { x: gateRoadX + 3, y: citWalkY + 2 }],
+      ["wl-f18-prop-emp-coil-pylon"],
+      [{ x: gateRoadX - 4, y: citWalkY + 1 }, { x: gateRoadX - 3, y: citWalkY + 1 }],
       spawn,
       must,
       { role: "prop" },
     );
     b.stampFirst(
-      ["wl-w12-siren-radio-mast", "wl-ogv2-radio-beacon-mast"],
-      [{ x: gateRoadX + 3, y: citWalkY + 1 }, { x: gateRoadX - 4, y: citWalkY + 1 }],
+      ["wl-f18-prop-emp-coil-pylon", "wl-ogv2-rad-decon-arch"],
+      [{ x: gateRoadX + 4, y: citWalkY + 1 }, { x: gateRoadX + 3, y: citWalkY + 1 }],
       spawn,
       must,
       { role: "prop" },
     );
 
     b.packBuildingRow(
-      ["wl-w12-water-purifier-tower", "wl-w12-scrap-saloon-bar", "wl-w12-wind-solar-station"],
+      ["wl-f18-bld-solar-power-shed", "wl-w12-water-purifier-tower"],
       citX0 + 5,
       gateRoadX - 5,
       midFootY,
@@ -1299,33 +1658,38 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
       [1, 2],
       "slab",
     );
+    b.stampFirst(
+      ["wl-f18-str-wind-turbine-scrap"],
+      [{ x: gateRoadX - 8, y: midFootY - 4 }, { x: citX0 + 5, y: midFootY - 4 }],
+      spawn,
+      must,
+      { role: "prop" },
+    );
+
     b.packBuildingRow(
-      ["wl-w12-container-shanty-2f", "wl-ogv2-bld-watchtower-sniper"],
+      ["wl-f18-bld-scavenger-saloon", "wl-f18-bld-armory-container", "wl-w12-container-shanty-2f"],
       gateRoadX + 6,
       citX1 - 5,
       midFootY,
       spawn,
       must,
       areas,
-      [1, 2],
+      [1, 1],
       "slab",
     );
 
-    // 실내 기물(wl-w12-in-*) 완전 배제 — 순수 야외 정착지 기물만 자연스럽게 분산!
     b.scatterPropsInBox(
       [
+        "wl-f18-prop-hydro-planter-trough",
+        "wl-f18-prop-solar-water-still",
+        "wl-f18-prop-jerrycan-fuel-pallet",
         "wl-w12-salvage-market-stall",
-        "wl-w12-burn-barrel-camp",
-        "wl-ogv2-weapon-armor-bench",
-        "wl-ogv2-hydro-planter-trough",
-        "wl-ogv2-caravan-water-trough",
-        "wl-w12-fuel-tank-skid",
       ],
-      5,
+      4,
       citX0 + 4,
-      citWalkY + 2,
+      citWalkY + 1,
       citX1 - 4,
-      citY1 - 3,
+      citY1 - 2,
       spawn,
       must,
       1,
@@ -1333,7 +1697,7 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   }
 
   areas.push({
-    name: "볼트 07 방폭문 성채",
+    name: "볼트 방폭문 요새 성채",
     x: citX0,
     y: citY0,
     w: citX1 - citX0 + 1,
@@ -1342,8 +1706,8 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     door: { x: gateRoadX, y: citY1 },
   });
 
-  // ── 남서/남동 두 하단 사분면: (A) 개방형 볼트 지휘·수경·의무 구획 + (B) 방사능 격리 구역 & 수송 전초
-  const southY0 = roadY + 6;
+  // ── 남서/남동 두 하단 사분면: (A) 개방형 볼트 지휘·크라이오 구획(0 mod 4 강철 내벽!) + (B) 크레인 정비소 & 방사능 격리 구역
+  const southY0 = roadY + 7;
   const southY1 = Hd - 2;
   const southH = southY1 - southY0 + 1;
 
@@ -1353,34 +1717,65 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   const hzx0 = bunkerLeft ? aveX + 5 : 2;
   const hzx1 = bunkerLeft ? Wd - 3 : aveX - 2;
 
-  if (southH >= 7 && bkx1 - bkx0 >= 14) {
-    const bw = Math.min(18, bkx1 - bkx0 - 1);
-    const bx = bkx0 + 1;
+  if (southH >= 8 && bkx1 - bkx0 + 1 >= 16) {
+    // 20칸 폭이면 좌/우 세로벽(1+1) + 좌측 8칸(4×3 벽 2개) + 중앙 2칸 출입문 + 우측 8칸(4×3 벽 2개) = 100% 0 mod 4 무절단!
+    // 폭이 16~19칸이면 좌/우 세로벽(1+1) + 좌측 4칸(4×3 벽 1개) + 중앙 2칸 출입문 + 우측 8칸(4×3 벽 2개) = 16칸 역시 100% 0 mod 4!
+    const useWide20 = bkx1 - bkx0 + 1 >= 20;
+    const leftBays = useWide20 ? 2 : 1;
+    const rightBays = 2;
+    const bw = 1 + leftBays * 4 + 2 + rightBays * 4 + 1;
+    const bx = bkx0;
     const by = southY0;
     const bh = southH;
-    // 챔퍼 없는 직사각형 슬래브로 좌·우 벽 하단 흙 노출 제거!
-    b.paintRect(bx, by, bw, bh, "slab");
-    const bDoorX = bx + Math.floor(bw / 2) - 1;
-    b.paintRect(bDoorX, roadY + 5, 2, 1, "slab");
-    b.markKeep(bDoorX, roadY + 4, 2, bh + 2);
+    const southWallFootY = by + bh - 1;
+    const bDoorX = bx + 1 + leftBays * 4;
 
-    for (let wx = bx + 1; wx + 4 <= bx + bw - 1; wx += 4) {
-      if (wx <= bDoorX + 1 && wx + 4 > bDoorX) continue;
-      b.stampSafe("wl-w12-in-bunker-wall", wx, by, spawn, must, { role: "wall" });
+    // 실내 리놀륨(bunker)은 사방 벽 안쪽(x=bx+1..bx+bw-2, y=by+3..southWallFootY-1, 즉 3..20, 30..35)에만 정확히 칠해
+    // 좌·우 펜스(x=2,21) 번짐과 남벽 하단(y=36..37) 사막 노출을 모두 원천 차단!
+    const innerFloorH = Math.max(1, southWallFootY - (by + 3));
+    b.paintRect(bx + 1, by + 3, bw - 2, innerFloorH, "bunker");
+    b.paintRect(bDoorX, roadY + 6, 2, 4, "gratingDeck");
+    b.paintRect(bDoorX, southWallFootY - 1, 2, 2, "gratingDeck");
+    if (southWallFootY + 1 < Hd) {
+      b.paintRect(bDoorX, southWallFootY + 1, 2, 1, "slab");
     }
-    b.buildVerticalWall(bx, by, by + bh - 1, [], spawn, must);
-    b.buildVerticalWall(bx + bw - 1, by, by + bh - 1, [], spawn, must);
+
+    // 내벽(4×3) 스탬프 전에는 2칸 출입 통로(bDoorX..bDoorX+1)만 keep 으로 잡고, 스탬프 직후 4칸 앞마당(forecourt)을 확장 예약!
+    b.markKeep(bDoorX, roadY + 5, 2, bh + 2);
+
+    const bunkerInnerTarget: Pt = { x: bDoorX, y: by + 3 };
+    if (b.walkable(bunkerInnerTarget.x, bunkerInnerTarget.y) && b.reachesAll(spawn, [...must, bunkerInnerTarget])) {
+      must.push(bunkerInnerTarget);
+    }
+
+    b.stampIntact4x3WallRun("wl-f18-in-vault-steel-wall", bx + 1, by, leftBays, spawn, must);
+    b.stampIntact4x3WallRun("wl-f18-in-vault-steel-wall", bDoorX + 2, by, rightBays, spawn, must);
+    b.buildHorizontalWall(bx, bx + bw - 1, southWallFootY, [{ x0: bDoorX, x1: bDoorX + 1 }], spawn, must, false);
+    b.buildVerticalWall(bx, by, southWallFootY - 2, [], spawn, must);
+    b.buildVerticalWall(bx + bw - 1, by, southWallFootY - 2, [], spawn, must);
+
+    // 북·남 출입문 앞마당(forecourt, 4칸 폭) 추가 예약 — 광고판·야외 기물이 출입구를 절대 가로막지 못한다!
+    b.markKeep(bDoorX - 1, roadY + 5, 4, 2);
+    if (southWallFootY + 1 < Hd) {
+      b.markKeep(bDoorX - 1, southWallFootY + 1, 4, Hd - (southWallFootY + 1));
+    }
+
+    b.mountOnWall("wl-f18-in-wall-vault-sign", bx + 2, by + 1);
+    b.mountOnWall("wl-f18-in-medkit-wall-cabinet", bDoorX + 3, by + 1);
 
     const innerY = by + 3;
-    if (innerY + 2 <= by + bh) {
-      b.stampFirst(["wl-w12-in-vault-overseer-desk"], [{ x: bx + 2, y: innerY }], spawn, must, { role: "prop" });
-      b.stampFirst(["wl-w12-in-hydroponics-rack"], [{ x: bx + bw - 5, y: innerY }], spawn, must, { role: "prop" });
-      b.stampFirst(["wl-w12-in-ham-radio-desk"], [{ x: bx + 2, y: by + bh - 2 }], spawn, must, { role: "prop" });
-      b.stampFirst(["wl-w12-in-medbay-cot"], [{ x: bDoorX - 3, y: by + bh - 2 }, { x: bDoorX + 2, y: by + bh - 2 }], spawn, must, { role: "prop" });
-      b.stampFirst(["wl-w12-in-ration-shelf"], [{ x: bx + bw - 5, y: by + bh - 3 }], spawn, must, { role: "prop" });
+    const innerBotY = southWallFootY - 2;
+    if (innerBotY - innerY + 1 >= 5) {
+      b.stampFirst(["wl-f18-in-crt-mainframe-bank"], [{ x: bx + 2, y: innerY }], spawn, must, { role: "prop" });
+      if (useWide20) {
+        b.stampFirst(["wl-f18-in-cryo-stasis-pod"], [{ x: bx + 7, y: innerY }], spawn, must, { role: "prop" });
+      }
+      b.stampFirst(["wl-f18-in-fusion-core-generator"], [{ x: bx + bw - 5, y: innerY }], spawn, must, { role: "prop" });
+      b.stampFirst(["wl-f18-in-field-surgery-table"], [{ x: bDoorX + 2, y: innerBotY - 2 }], spawn, must, { role: "prop" });
+      b.stampFirst(["wl-f18-in-ham-radio-desk"], [{ x: bx + 2, y: innerBotY - 1 }], spawn, must, { role: "prop" });
     }
     areas.push({
-      name: "개방형 볼트 지휘·수경 구획",
+      name: "개방형 볼트 지휘·크라이오 구획",
       x: bx,
       y: by,
       w: bw,
@@ -1394,45 +1789,62 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     const hw = Math.min(11, hzx1 - hzx0);
     const hx = hzx1 - hw + 1;
     b.buildToxicHazardZone(hx, southY0, hw, Math.min(8, southH), spawn, must, areas, "방사능 폐기물 격리 구역");
-    if (hx - hzx0 >= 6) {
-      b.paintRect(hzx0 + 1, southY0, hx - hzx0 - 2, southH, "slab");
-      b.stampFirst(["wl-w12-fuel-tank-skid"], [{ x: hzx0 + 2, y: southY0 + 1 }], spawn, must, { role: "prop" });
-      b.stampFirst(["wl-ogv2-scrap-barter-stall", "wl-w12-salvage-market-stall"], [{ x: hzx0 + 2, y: southY1 - 3 }], spawn, must, { role: "prop" });
-      b.scatterPropsInBox(
-        ["wl-w12-burn-barrel-camp", "wl-w12-dead-joshua-cactus", "wl-ogv2-armored-buggy"],
-        2,
-        hzx0,
-        southY0,
-        hx - 1,
-        southY1,
-        spawn,
-        must,
-        1,
-      );
+    if (hx - hzx0 >= 7) {
+      b.paintDustAutotilePatch(hzx0 + 1, southY0 + 1, hx - hzx0 - 2, Math.max(4, southH - 2), "grating", true);
+      b.stampFirst(["wl-f18-prop-salvage-gantry-crane"], [{ x: hzx0 + 2, y: southY0 + 1 }], spawn, must, {
+        role: "prop",
+      });
+      b.stampFirst(["wl-f18-prop-radstag-spit-fire"], [{ x: hzx0 + 2, y: southY1 - 2 }], spawn, must, {
+        role: "prop",
+      });
+      b.stampFirst(["wl-f18-str-sandbag-mg-nest"], [{ x: hzx0 + 6, y: southY0 + 1 }], spawn, must, {
+        role: "wall",
+      });
     }
   }
 
-  // ── 5차선 타르막 대로 위 수송 호송대 (북 차선 roadY..roadY+1, 남 차선 roadY+3..roadY+4 -> 보도 침범 0!)
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: 4, y: roadY }, { x: aveX + 6, y: roadY }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: Wd - 14, y: roadY + 3 }, { x: 12, y: roadY + 3 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: Math.max(4, aveX - 9), y: roadY + 3 }, { x: aveX + 6, y: roadY + 3 }], spawn, must, { role: "prop" });
+  // ── 6차선 타르막 대로 위 수송 호송대 (바퀴 100% 타르막 안착!)
+  b.stampFirst(["wl-f18-veh-war-rig-tractor", "wl-w12-armored-rig-truck"], [{ x: 4, y: roadY - 1 }, { x: 4, y: roadY }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-veh-water-tanker-trailer"], [{ x: 11, y: roadY - 1 }, { x: aveX + 6, y: roadY - 1 }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-veh-scrap-chopper"], [{ x: aveX + 6, y: roadY }, { x: Wd - 8, y: roadY }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(
+    ["wl-f18-veh-schoolbus-shelter", "wl-w12-rusted-bus-shelter"],
+    [{ x: Wd - 15, y: roadY + 3 }, { x: 12, y: roadY + 3 }],
+    spawn,
+    must,
+    { role: "prop" },
+  );
+  b.stampFirst(
+    ["wl-f18-veh-burned-sedan-hulk", "wl-w12-wrecked-sedan"],
+    [{ x: Math.max(4, aveX - 8), y: roadY + 3 }, { x: aveX + 6, y: roadY + 3 }],
+    spawn,
+    must,
+    { role: "prop" },
+  );
 
+  b.resolveAutotilesInRect();
   return { areas, spawn, must };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 3. ruined-city — 스크랩 하이웨이·주유소 다이너·고철 폐허 도시 (w12-highway-salvage)
+// 3. ruined-city — 스크랩 하이웨이·고가 교각·레트로 다이너 폐허 도시
 // ─────────────────────────────────────────────────────────────────────────────
 function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] } {
   const { w: Wd, h: Hd } = b;
   const areas: WlArea[] = [];
   b.fillAllGround("dust");
 
-  const hy = Math.floor(Hd * 0.45);
+  const hy = Math.floor(Hd * 0.42);
   const vx0 = Math.max(13, Math.floor(Wd * 0.27));
-  const vx1 = Math.min(Wd - 16, Math.floor(Wd * 0.67));
+  const vx1 = Math.min(Wd - 16, Math.floor(Wd * 0.65));
 
-  b.paintRect(0, hy, Wd, 5, "tarmac");
+  b.paintRect(0, hy, Wd, 6, "tarmac");
   b.paintRect(vx0, 0, 3, Hd, "tarmac");
   b.paintRect(vx1, 0, 3, Hd, "tarmac");
 
@@ -1446,7 +1858,6 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     }
   }
 
-  // 남북 3차선 도로에서 보행 보호 차선을 오른쪽 열(vx+2)에 두어 왼쪽 2열(vx..vx+1)에 세로 차량이 100% 타르막 안쪽으로 주차되게 한다!
   const spawn: Pt = { x: 2, y: hy + 2 };
   const must: Pt[] = [
     { x: Wd - 3, y: hy + 2 },
@@ -1457,37 +1868,37 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   b.markKeep(vx0 + 2, 1, 1, Hd - 2);
   b.markKeep(vx1 + 2, 1, 1, Hd - 2);
 
-  const topFootY = hy - 2; // y=15 (보도 y=16 바로 위!)
-  const botTopY = hy + 6;  // y=23 (보도 y=22 바로 아래!)
+  const topFootY = hy - 2;
+  const botTopY = hy + 7;
   const botFootY = Hd - 2;
 
-  // ── [상단 서쪽 블록 U1] 챔퍼 구멍 없는 직사각형 슬래브(y=2..topFootY)
+  // ── [상단 서쪽 블록 U1] 붕괴된 고층 시가 & 응급 의무소 (챔퍼 구멍 없는 직사각형 슬래브!)
   b.paintRect(2, 2, vx0 - 3, topFootY - 1, "slab");
   b.packBuildingRow(["wl-husk-h", "wl-husk-tall", "wl-husk-a"], 2, vx0 - 2, topFootY, spawn, must, areas, [1, 1], "slab");
-  if (topFootY - 9 >= 5) {
-    b.packBuildingRow(["wl-ogv2-bld-scrap-clinic", "wl-husk-e"], 2, vx0 - 2, 6, spawn, must, areas, [1, 2], "slab");
+  if (topFootY - 8 >= 5) {
+    b.packBuildingRow(["wl-f18-bld-scrap-clinic", "wl-husk-e"], 2, vx0 - 2, 6, spawn, must, areas, [1, 1], "slab");
   }
   b.scatterPropsInBox(
-    ["wl-rubble-pile", "wl-scrap-heap", "wl-w12-burn-barrel-camp", "wl-lamp-broken"],
+    ["wl-f18-prop-cart-barricade", "wl-rubble-pile", "wl-w12-burn-barrel-camp"],
     3,
     2,
     2,
     vx0 - 2,
-    Math.max(4, topFootY - 8),
+    Math.max(4, topFootY - 7),
     spawn,
     must,
     1,
   );
   areas.push({ name: "붕괴된 고층 시가 블록", x: 2, y: 2, w: vx0 - 3, h: topFootY - 1, tag: "ruined-downtown" });
 
-  // ── [상단 중앙 블록 U2] 하이웨이 주유소 다이너 & 스크랩 살룬 트럭스톱 (보도까지 빈틈없는 슬래브!)
+  // ── [상단 중앙 블록 U2] 하이웨이 레트로 다이너 & 고철 살룬 트럭스톱
   const u2x0 = vx0 + 4;
   const u2x1 = vx1 - 2;
   b.paintRect(u2x0, 2, u2x1 - u2x0 + 1, topFootY - 1, "slab");
-  const pumpRowFootY = Math.max(7, topFootY - 5);
+  const pumpRowFootY = Math.max(7, topFootY - 4);
   b.markKeep(u2x0, pumpRowFootY + 1, u2x1 - u2x0 + 1, 1);
   b.packBuildingRow(
-    ["wl-ogv2-bld-rust-gas-diner", "wl-w12-scrap-saloon-bar", "wl-ogv2-bld-scrap-clinic"],
+    ["wl-f18-bld-rust-diner", "wl-f18-bld-scavenger-saloon", "wl-f18-bld-radio-shack"],
     u2x0,
     u2x1,
     pumpRowFootY,
@@ -1498,58 +1909,47 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     "slab",
   );
   b.stampFirst(["wl-w12-fuel-tank-skid"], [{ x: u2x0 + 1, y: topFootY - 2 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-ogv2-armored-buggy"], [{ x: u2x0 + 6, y: topFootY - 2 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-siren-radio-mast"], [{ x: u2x1 - 1, y: topFootY - 4 }, { x: u2x0, y: 2 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-ogv2-oldworld-vending-relic"], [{ x: u2x0 + 1, y: 2 }, { x: u2x1 - 3, y: 2 }], spawn, must, { role: "prop" });
-  areas.push({ name: "하이웨이 주유소·살룬 트럭스톱", x: u2x0, y: 2, w: u2x1 - u2x0 + 1, h: topFootY - 1, tag: "gas-truckstop" });
+  b.stampFirst(["wl-f18-veh-scrap-chopper"], [{ x: u2x0 + 6, y: topFootY - 1 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-prop-jerrycan-fuel-pallet"], [{ x: u2x1 - 3, y: topFootY - 1 }], spawn, must, { role: "prop" });
+  areas.push({ name: "하이웨이 다이너·살룬 트럭스톱", x: u2x0, y: 2, w: u2x1 - u2x0 + 1, h: topFootY - 1, tag: "gas-truckstop" });
 
-  // ── [상단 동쪽 블록 U3] 2층 컨테이너 거처 & 정수 타워 초소 (보도까지 빈틈없는 슬래브!)
+  // ── [상단 동쪽 블록 U3] 끊어진 고속도로 고가 교각 & 대형 광고판 폐허 교차점
   const u3x0 = vx1 + 4;
   const u3x1 = Wd - 2;
-  b.paintRect(u3x0, 2, u3x1 - u3x0, topFootY - 1, "slab");
-  b.packBuildingRow(
-    ["wl-w12-container-shanty-2f", "wl-w12-water-purifier-tower", "wl-husk-b"],
-    u3x0,
-    u3x1,
-    topFootY,
-    spawn,
-    must,
-    areas,
-    [1, 1],
-    "slab",
-  );
-  b.stampFirst(["wl-w12-sniper-watchtower"], [{ x: u3x1 - 3, y: 2 }, { x: u3x0 + 1, y: 2 }], spawn, must, { role: "building" });
-  b.scatterPropsInBox(
-    ["wl-w12-burn-barrel-camp", "wl-w12-in-ammo-crate-stack", "wl-ogv2-caravan-water-trough"],
-    3,
-    u3x0,
-    2,
-    u3x1 - 1,
-    Math.max(4, topFootY - 7),
-    spawn,
-    must,
-    1,
-  );
+  b.paintDustAutotilePatch(u3x0 + 1, 2, Math.max(4, u3x1 - u3x0 - 1), Math.max(4, topFootY - 2), "gravel", true);
+  b.stampFirst(["wl-f18-str-overpass-ruin"], [{ x: u3x0 + 1, y: topFootY - 4 }, { x: u3x0, y: topFootY - 4 }], spawn, must, {
+    role: "building",
+  });
+  b.stampFirst(["wl-f18-str-ruined-billboard"], [{ x: u3x0 + 1, y: 2 }, { x: u3x1 - 6, y: 2 }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-prop-crow-nest-lookout"], [{ x: u3x1 - 3, y: topFootY - 5 }, { x: u3x1 - 3, y: 3 }], spawn, must, {
+    role: "building",
+  });
+  areas.push({ name: "붕괴된 고가도로 교각 구역", x: u3x0, y: 2, w: u3x1 - u3x0 + 1, h: topFootY - 1, tag: "overpass-ruin" });
 
-  // ── [하단 서쪽 블록 L1] 개방형 게이트하우스가 정문 통로를 감싸는 밀폐형 고철 기지(botTopY 부터 직결 슬래브!)
+  // ── [하단 서쪽 블록 L1] 개방형 게이트하우스 고철 크레인·압축기 기지 (4면 마감 직결 슬래브!)
   const l1x0 = 2;
   const l1x1 = vx0 - 2;
   if (botFootY - botTopY >= 8 && l1x1 - l1x0 >= 9) {
     const gateRoadX = l1x0 + Math.floor((l1x1 - l1x0) / 2);
     const wallFootY = botTopY + 3;
-    b.paintRect(l1x0, botTopY, l1x1 - l1x0 + 1, botFootY - botTopY + 1, "slab");
-    b.markKeep(gateRoadX, hy + 4, 2, 7);
+    b.paintRect(l1x0 + 1, botTopY, l1x1 - l1x0 - 1, botFootY - botTopY, "slab");
+    b.paintRect(gateRoadX, botTopY, 2, botFootY - botTopY + 1, "slab");
+    b.markKeep(gateRoadX, hy + 5, 2, 7);
+    b.markKeep(gateRoadX, botFootY - 2, 2, 4);
 
     b.stampOpenScrapGatehouse(gateRoadX, wallFootY, spawn, must, areas, "고철 기지 정문 게이트하우스");
     b.buildHorizontalWall(l1x0, l1x1, wallFootY, [{ x0: gateRoadX - 2, x1: gateRoadX + 3 }], spawn, must, false);
-    b.buildVerticalWall(l1x0, wallFootY + 1, botFootY, [], spawn, must);
-    b.buildVerticalWall(l1x1, wallFootY + 1, botFootY, [], spawn, must);
+    b.buildHorizontalWall(l1x0, l1x1, botFootY, [{ x0: gateRoadX, x1: gateRoadX + 1 }], spawn, must, false);
+    b.buildVerticalWall(l1x0, wallFootY + 1, botFootY - 2, [], spawn, must);
+    b.buildVerticalWall(l1x1, wallFootY + 1, botFootY - 2, [], spawn, must);
 
-    b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: l1x0 + 2, y: botFootY - 2 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: l1x0 + 1, y: wallFootY + 2 }], spawn, must, { role: "prop" });
-    b.stampFirst(["wl-ogv2-scrap-barter-stall"], [{ x: l1x1 - 4, y: wallFootY + 2 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-f18-prop-salvage-gantry-crane"], [{ x: l1x0 + 1, y: botFootY - 6 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-f18-prop-scrap-baler-press"], [{ x: l1x1 - 3, y: botFootY - 5 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-w12-salvage-market-stall"], [{ x: l1x0 + 1, y: wallFootY + 1 }], spawn, must, { role: "prop" });
     areas.push({
-      name: "버스 바리케이드 고철 기지",
+      name: "갠트리 크레인 고철 기지",
       x: l1x0,
       y: botTopY,
       w: l1x1 - l1x0 + 1,
@@ -1559,90 +1959,257 @@ function composeRuinedCity(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
     });
   }
 
-  // ── [하단 중앙 블록 L2] 볼트 방폭 게이트 벙커 · 풍력 태양광 스테이션 (botTopY 부터 직결 슬래브 — 1칸 흙 띠 제거!)
+  // ── [하단 중앙 블록 L2] 볼트 방폭 입구 · 태양광 변전소 · 검문 게이트 구획 (직결 슬래브!)
   const l2x0 = vx0 + 4;
   const l2x1 = vx1 - 2;
   if (botFootY - botTopY >= 7 && l2x1 - l2x0 >= 10) {
     b.paintRect(l2x0, botTopY, l2x1 - l2x0 + 1, botFootY - botTopY + 1, "slab");
     b.packBuildingRow(
-      ["wl-w12-vault-blast-gate", "wl-w12-wind-solar-station", "wl-ogv2-bld-hydro-dome"],
+      ["wl-f18-bld-vault-blast-entry", "wl-f18-bld-solar-power-shed", "wl-f18-bld-armory-container"],
       l2x0,
       l2x1,
-      botFootY - 2,
+      botFootY - 1,
       spawn,
       must,
       areas,
       [1, 1],
       "slab",
     );
-    b.scatterPropsInBox(
-      [
-        "wl-ogv2-rad-decon-arch",
-        "wl-ogv2-scrap-generator",
-        "wl-ogv2-drum-stove-camp",
-        "wl-ogv2-weapon-armor-bench",
-      ],
-      4,
-      l2x0 + 1,
-      botTopY + 1,
-      l2x1 - 1,
-      botFootY - 8,
-      spawn,
-      must,
-      1,
-    );
-    areas.push({ name: "하이웨이 벙커·발전 구획", x: l2x0, y: botTopY, w: l2x1 - l2x0 + 1, h: botFootY - botTopY + 1, tag: "bunker-power" });
+    b.stampFirst(["wl-f18-str-rad-checkpoint-gate"], [{ x: l2x0 + 1, y: botTopY + 1 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-f18-prop-emp-coil-pylon"], [{ x: l2x1 - 2, y: botTopY + 1 }], spawn, must, { role: "prop" });
+    areas.push({ name: "하이웨이 볼트·변전 구획", x: l2x0, y: botTopY, w: l2x1 - l2x0 + 1, h: botFootY - botTopY + 1, tag: "bunker-power" });
   }
 
-  // ── [하단 동쪽 블록 L3] 독성 슬러지 분화구 & 변이체 알 군락 + 여호수아 황무지
+  // ── [하단 동쪽 블록 L3] 47-blob 방사능 슬러지 분화구 & 변이체 군락
   const l3x0 = vx1 + 4;
   const l3x1 = Wd - 2;
   if (botFootY - botTopY >= 7 && l3x1 - l3x0 >= 8) {
     b.buildToxicHazardZone(
-      l3x0,
+      l3x0 + 1,
       botTopY + 1,
-      l3x1 - l3x0,
-      Math.min(10, botFootY - botTopY - 2),
+      l3x1 - l3x0 - 1,
+      Math.min(10, botFootY - botTopY - 1),
       spawn,
       must,
       areas,
       "독성 슬러지 분화구·변이 군락",
     );
-    b.stampFirst(["wl-ogv2-tire-spike-wall"], [{ x: l3x0 + 1, y: botTopY }], spawn, must, { role: "wall" });
-    b.scatterPropsInBox(
-      [
-        "wl-w12-dead-joshua-cactus",
-        "wl-w12-mutant-egg-cluster",
-        "wl-w12-rad-hazard-drums",
-        "wl-ogv2-mutant-specimen-vat",
-      ],
-      4,
-      l3x0,
-      botTopY + 2,
-      l3x1,
-      botFootY,
-      spawn,
-      must,
-      1,
-    );
+    b.stampFirst(["wl-f18-prop-raider-skull-totem"], [{ x: l3x0 + 1, y: botTopY + 1 }], spawn, must, { role: "prop" });
+    b.stampFirst(["wl-f18-prop-dead-joshua-tree"], [{ x: l3x1 - 3, y: botFootY - 3 }], spawn, must, { role: "prop" });
   }
 
-  // ── 스크랩 하이웨이 차선 위 차량(모든 바퀴와 차체가 100% 타르막 내부에 정렬!)
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: 4, y: hy }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-armored-rig-truck"], [{ x: vx1 + 5, y: hy + 3 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-rusted-bus-shelter"], [{ x: u2x0 + 6, y: hy + 3 }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: vx1 - 6, y: hy }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-wrecked-sedan"], [{ x: Wd - 7, y: hy }], spawn, must, { role: "prop" });
-  b.stampFirst(["wl-w12-sandbag-mg-nest"], [{ x: vx0 - 5, y: hy + 3 }], spawn, must, { role: "wall" });
-  // 세로 도로(vx0..vx0+2, vx1..vx1+2)에서 x=vx0 / x=vx1 은 2칸 폭 차량이 100% 타르막 위에 놓인다!
-  b.stampFirst(["wl-car-rust-v"], [{ x: vx1, y: botTopY + 3 }, { x: vx0, y: 5 }], spawn, must, { role: "prop" });
+  // ── 스크랩 하이웨이 차선 위 차량(모든 바퀴 100% 타르막 차선 안착!)
+  b.stampFirst(["wl-f18-veh-war-rig-tractor", "wl-w12-armored-rig-truck"], [{ x: 4, y: hy - 1 }, { x: 4, y: hy }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-veh-burned-sedan-hulk"], [{ x: vx1 - 6, y: hy }, { x: Wd - 7, y: hy }], spawn, must, {
+    role: "prop",
+  });
+  b.stampFirst(["wl-f18-veh-schoolbus-shelter"], [{ x: u2x0 + 4, y: hy + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-veh-water-tanker-trailer"], [{ x: vx1 + 5, y: hy + 3 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-str-sandbag-mg-nest"], [{ x: vx0 - 5, y: hy + 3 }], spawn, must, { role: "wall" });
+  b.stampFirst(["wl-f18-str-jersey-barrier-h"], [{ x: Wd - 7, y: hy + 3 }], spawn, must, { role: "wall" });
+  b.stampFirst(["wl-f18-str-jersey-barrier-v", "wl-car-rust-v"], [{ x: vx1, y: botTopY + 3 }, { x: vx0, y: 5 }], spawn, must, {
+    role: "prop",
+  });
 
-  for (const lx of [u2x0, u2x1, u3x0]) {
-    if (lx < Wd - 2) b.stampSafe("wl-lamp-broken", lx, hy - 3, spawn, must, { role: "prop" });
-  }
-
+  b.resolveAutotilesInRect();
   areas.push({ name: "스크랩 하이웨이 폐허 구역", x: 0, y: 0, w: Wd, h: Hd, tag: "ruined-city" });
   return { areas, spawn, must };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 4. bunker — 지하 볼트 방공호 멀티룸 실내 (composeWastelandBunkerInterior, 28×22+)
+//    100% 0 mod 4 무절단 wl-f18-in-vault-steel-wall / wl-f18-in-cracked-bunker-wall +
+//    크라이오/메인프레임실 · 수술/제염/화학실 · 식당/침상/식량고 · 핵융합 코어/수경재배/무기고
+// ─────────────────────────────────────────────────────────────────────────────
+export function composeWastelandBunkerInterior(
+  map: GameMap,
+  tileset: TilesetDef,
+  seed = 1,
+): WlComposeResult {
+  const b = new Board(map, tileset, seed + 24709);
+  const total = map.width * map.height;
+  for (let i = 0; i < total; i++) {
+    setLayerTileAt(map, 1, i, -1);
+    setLayerTileAt(map, 2, i, -1);
+    setLayerTileAt(map, 3, i, -1);
+    setLayerTileAt(map, 4, i, -1);
+  }
+
+  const { w: Wd, h: Hd } = b;
+  const areas: WlArea[] = [];
+
+  // 좌·우 날개 폭을 정확히 4의 배수(0 mod 4: 기본 28칸 맵에서 각 12칸 = 4×3 벽 3개!)로 고정한다.
+  const wingBays = Math.max(2, Math.floor((Wd - 4) / 8));
+  const wingW = wingBays * 4;
+  const spineW = 2;
+  const usedW = 1 + wingW + spineW + wingW + 1;
+  const leftMargin = Math.max(1, Math.floor((Wd - usedW) / 2) + 1);
+
+  const lx0 = leftMargin;
+  const lx1 = lx0 + wingW - 1;
+  const sx0 = lx1 + 1; // 2칸 폭 중앙 격벽/에어록 코어 (sx0 .. sx0+1)
+  const rx0 = sx0 + spineW;
+  const rx1 = rx0 + wingW - 1;
+
+  const topWallY = 1; // y = 1..3 (3칸 높이 북쪽 내벽)
+  const upperFloorY0 = topWallY + 3; // y = 4
+  const midWallY = Math.max(upperFloorY0 + 6, Math.floor(Hd * 0.5)); // 28×22 에서 y = 11..13
+  const upperFloorY1 = midWallY - 1; // y = 10
+  const lowerFloorY0 = midWallY + 3; // y = 14
+  const lowerFloorY1 = Hd - 2; // y = 20
+
+  // 전체 리놀륨 바닥 칠한 뒤 외곽 상단 테두리는 불투명 tarmac, 좌/우/중앙/하단 격벽은 세로 강철 격벽 + 무밸브 방폭 실로 마감
+  b.fillAllGround("bunker");
+  b.paintRect(0, 0, lx0, Hd, "tarmac");
+  b.paintRect(rx1 + 1, 0, Wd - (rx1 + 1), Hd, "tarmac");
+  b.paintRect(sx0, 0, spineW, Hd, "tarmac");
+  b.carveVoidRect(0, 0, Wd, 1, false);
+  b.carveVoidRect(0, Hd - 1, Wd, 1, true);
+
+  // 남쪽 중앙 에어록 진입구 개방 + 상·하단 좌우 방 연결 통로 개방 + 철판 그레이팅 데크
+  const upperCrossY = Math.max(upperFloorY0 + 3, upperFloorY1 - 2); // y = 8..9 (2칸 높이)
+  const lowerCrossY = Math.max(lowerFloorY0 + 3, lowerFloorY1 - 2); // y = 18..19 (2칸 높이)
+  b.openFloorRect(sx0, upperCrossY, spineW, 2, "gratingDeck");
+  b.openFloorRect(sx0, lowerCrossY, spineW, Hd - lowerCrossY, "gratingDeck");
+
+  // 중단 가로 격벽(y = midWallY..midWallY+2):
+  // 각 날개에서 바깥쪽 (wingBays - 1)개 베이는 온전한 4×3 내벽(0 mod 4)으로 채우고,
+  // 안쪽 4칸 전체((9..12, 11..13) 및 (15..18, 11..13))를 그레이팅 통로로 개방해 보행 바닥 위의 무벽 허공 돌출을 원천 제거!
+  const midWallBays = Math.max(1, wingBays - 1);
+  const leftDoorX = lx0 + midWallBays * 4; // 4칸 폭 통로 (leftDoorX .. leftDoorX+3 = 9..12)
+  const rightDoorX = rx0; // 4칸 폭 통로 (rightDoorX .. rightDoorX+3 = 15..18)
+  b.paintRect(leftDoorX, midWallY, 4, 3, "gratingDeck");
+  b.paintRect(rightDoorX, midWallY, 4, 3, "gratingDeck");
+
+  // 제염 샤워 및 핵융합 코어 구획 철판 그레이팅 데크 인셋
+  b.paintRect(rx1 - 3, upperFloorY0, 4, 3, "gratingDeck");
+  b.paintRect(rx0 + 4, lowerFloorY0, Math.max(4, wingW - 4), lowerFloorY1 - lowerFloorY0 + 1, "gratingDeck");
+
+  const spawn: Pt = { x: sx0, y: lowerFloorY1 };
+  const must: Pt[] = [
+    { x: lx0 + 4, y: upperCrossY },
+    { x: rx0 + 4, y: upperCrossY },
+    { x: lx0 + 4, y: lowerCrossY - 1 },
+    { x: rx0 + 2, y: lowerCrossY - 1 },
+  ];
+  b.markKeep(sx0, lowerCrossY, spineW, Hd - lowerCrossY);
+  b.markKeep(lx0 + 4, upperCrossY, rx0 - lx0 + 2, 2);
+  b.markKeep(leftDoorX, midWallY - 1, 4, 5);
+  b.markKeep(rightDoorX, midWallY - 1, 4, 5);
+  b.markKeep(lx1 - 1, lowerCrossY, spineW + 4, 2);
+  b.markKeep(lx0 + 1, lowerFloorY0 + 3, wingW - 1, 1);
+  b.markKeep(rx0 + 1, lowerFloorY0 + 3, wingW - 1, 1);
+
+  // ── 100% 0 mod 4 무절단 4×3 내벽 스탬핑 (우하단 격벽은 강철 내벽 + 균열 콘크리트 내벽 이종 조합!)
+  b.stampIntact4x3WallRun("wl-f18-in-vault-steel-wall", lx0, topWallY, wingBays, spawn, must);
+  b.stampIntact4x3WallRun("wl-f18-in-vault-steel-wall", rx0, topWallY, wingBays, spawn, must);
+  b.stampIntact4x3WallRun("wl-f18-in-vault-steel-wall", lx0, midWallY, midWallBays, spawn, must);
+  if (midWallBays >= 2) {
+    b.stampIntact4x3WallRun("wl-f18-in-vault-steel-wall", rightDoorX + 4, midWallY, midWallBays - 1, spawn, must);
+    b.stampIntact4x3WallRun("wl-f18-in-cracked-bunker-wall", rightDoorX + 4 + (midWallBays - 1) * 4, midWallY, 1, spawn, must);
+  } else {
+    b.stampIntact4x3WallRun("wl-f18-in-cracked-bunker-wall", rightDoorX + 4, midWallY, midWallBays, spawn, must);
+  }
+
+  // 좌·우 외벽 및 중앙 척추 수직 강철 격벽 스탬프 (불투명 tarmac 바탕 위 solid 수직 격벽!)
+  b.buildVerticalWall(lx0 - 1, 1, Hd - 2, [], spawn, must);
+  b.buildVerticalWall(rx1 + 1, 1, Hd - 2, [], spawn, must);
+  b.buildVerticalWall(sx0, 1, lowerCrossY - 1, [{ y0: upperCrossY, y1: upperCrossY + 1 }], spawn, must);
+  b.buildVerticalWall(sx0 + 1, 1, lowerCrossY - 1, [{ y0: upperCrossY, y1: upperCrossY + 1 }], spawn, must);
+
+  // 벽걸이 표지판·환기팬·구급함 부착 (환기팬은 dy=0..1 상단 벽면에 장착해 하단 걸레받이 침범 0!)
+  b.mountOnWall("wl-f18-in-wall-exhaust-fan", lx0 + 1, topWallY);
+  b.mountOnWall("wl-f18-in-wall-vault-sign", lx0 + 5, topWallY + 1);
+  b.mountOnWall("wl-f18-in-medkit-wall-cabinet", rx0 + 5, topWallY + 1);
+  b.mountOnWall("wl-f18-in-wall-vault-sign", lx0 + 1, midWallY + 1);
+  b.mountOnWall("wl-f18-in-wall-exhaust-fan", rightDoorX + 5, midWallY);
+
+  // ── [좌상단 방 NW] 크라이오 냉동수면 & 메인프레임 지휘실
+  b.stampFirst(["wl-f18-in-cryo-stasis-pod"], [{ x: lx0 + 1, y: upperFloorY0 }], spawn, must, {
+    role: "prop",
+    minSameGap: 1,
+  });
+  b.stampFirst(["wl-f18-in-cryo-stasis-pod"], [{ x: lx0 + 4, y: upperFloorY0 }], spawn, must, {
+    role: "prop",
+    minSameGap: 1,
+  });
+  b.stampFirst(["wl-f18-in-crt-mainframe-bank"], [{ x: lx1 - 4, y: upperFloorY0 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-ham-radio-desk"], [{ x: lx0 + 1, y: upperFloorY1 - 2 }], spawn, must, { role: "prop" });
+  areas.push({
+    name: "크라이오 냉동수면·메인프레임실",
+    x: lx0,
+    y: upperFloorY0,
+    w: wingW,
+    h: upperFloorY1 - upperFloorY0 + 1,
+    tag: "bunker-cryo-command",
+    door: { x: leftDoorX, y: midWallY },
+  });
+
+  // ── [우상단 방 NE] 응급 외과 의무실 · 화학 실험실 · 방사능 제염 부스
+  b.stampFirst(["wl-f18-in-chem-lab-bench"], [{ x: rx0 + 1, y: upperFloorY0 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-decon-rad-shower"], [{ x: rx1 - 3, y: upperFloorY0 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-field-surgery-table"], [{ x: rx1 - 4, y: upperFloorY1 - 3 }], spawn, must, { role: "prop" });
+  areas.push({
+    name: "응급 의무·제염·화학실",
+    x: rx0,
+    y: upperFloorY0,
+    w: wingW,
+    h: upperFloorY1 - upperFloorY0 + 1,
+    tag: "bunker-medbay-lab",
+    door: { x: rightDoorX, y: midWallY },
+  });
+
+  // ── [좌하단 방 SW] 방공호 식당 · 2층 침상 숙소 · 비상식량/정수실
+  b.stampFirst(["wl-f18-in-rust-bunk-bed"], [{ x: lx0 + 1, y: lowerFloorY0 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-ration-tin-rack"], [{ x: lx0 + 5, y: lowerFloorY0 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-mess-galley-table"], [{ x: lx0 + 1, y: lowerFloorY1 - 2 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-water-purifier-vat"], [{ x: lx0 + 6, y: lowerFloorY1 - 2 }], spawn, must, { role: "prop" });
+  areas.push({
+    name: "방공호 식당·침상 생활관",
+    x: lx0,
+    y: lowerFloorY0,
+    w: wingW,
+    h: lowerFloorY1 - lowerFloorY0 + 1,
+    tag: "bunker-mess-quarters",
+    door: { x: sx0, y: lowerCrossY },
+  });
+
+  // ── [우하단 방 SE] 핵융합 코어 발전실 · 인공조명 수경재배 · 철망 무기고
+  b.stampFirst(["wl-f18-in-fusion-core-generator"], [{ x: rx1 - 4, y: lowerFloorY0 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-hydro-grow-shelf"], [{ x: rx0 + 4, y: lowerFloorY1 - 2 }], spawn, must, { role: "prop" });
+  b.stampFirst(["wl-f18-in-armory-cage-locker"], [{ x: rx1 - 3, y: lowerFloorY1 - 2 }], spawn, must, { role: "prop" });
+  areas.push({
+    name: "핵융합 코어 발전·수경·무기고",
+    x: rx0,
+    y: lowerFloorY0,
+    w: wingW,
+    h: lowerFloorY1 - lowerFloorY0 + 1,
+    tag: "bunker-reactor-armory",
+    door: { x: sx0 + 1, y: lowerCrossY },
+  });
+
+  const counts = new Map<string, number>();
+  for (const p of b.placed) {
+    const short = p.id.replace(/^wl-/, "");
+    counts.set(short, (counts.get(short) ?? 0) + 1);
+  }
+  const top = [...counts.entries()]
+    .sort((a, c) => c[1] - a[1])
+    .slice(0, 8)
+    .map(([id, n]) => `${id}×${n}`)
+    .join(", ");
+
+  return {
+    kind: "settlement",
+    seed,
+    placed: b.placed,
+    areas,
+    spawn,
+    skipped: b.skipped,
+    summary: `볼트 지하 방공호 실내 ${map.width}×${map.height} (seed ${seed}) — 구역 ${areas.length}곳 · 기물 ${b.placed.length}개(${top})`,
+  };
 }
 
 /** 맵 한 장을 짠다. 땅·2층·3층·4층을 덮어쓴다(이벤트는 건드리지 않는다). tileset 은 번들 wasteland_ruins 사본. */

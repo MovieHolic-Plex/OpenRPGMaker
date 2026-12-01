@@ -2,13 +2,12 @@
 // 하늘섬(sky_island) 맵 구성기 — 용도(마을 village · 신전 shrine · 부두 dock · 섬 사슬 archipelago · 실내 방 넷)·씨앗·맵 크기만 주면 매번 다른 한 장을 짠다.
 //
 // 순서: 계획(섬 덩이·쓰임 구역) → 섬(풀 가장자리 13칸 + 남쪽 밑면 바위 기둥) → 땅(길·광장·밭·시내·폭포) → 건물(문 남향, 접근칸에서 길까지)
-//       → 다리(밧줄·돌다리·잔교) → 소품(규칙·여백) → 빈 땅 쓰임(숲 덩이·쉼터) → 하늘 꾸밈(구름 덩이·뿌리·사슬) → 도달 검사(BFS).
+//       → 다리(밧줄·돌다리·잔교) → 소품(규칙·여백) → 빈 땅 쓰임(숲 덩이·쉼터) → 하늘 꾸밈(구름 덩이·뿌리) → 도달 검사(BFS).
 // 조화 규칙(jp_city·캠퍼스 적대 검수 교훈, ~/claude-viz/harmony-qa.html):
-//   - 물건은 맞는 땅 위에만 선다: 건물·나무·소품의 발 줄은 섬 안쪽 풀(가장자리 칸 아님), 작물은 밭, 말뚝은 잔교, 구름 덩이는 하늘. 아무것도 허공에 뜨지 않는다(비공정만 계류).
-//   - 건물·소품은 발자국 + 여백을 예약하고 겹치지 않는다. 길·광장·다리 칸에 소품을 두지 않는다. 문 앞 접근칸과 그 아래 한 칸은 비운다.
-//   - 문은 길로 잇는다(접근칸 → 길망). 다리 두 끝은 길 또는 풀에 닿는다.
-//   - 띠 전체를 한 칸으로 덮지 않는다 — 풀 변주는 덩이 잡음(값 잡음 두 겹), 꽃은 드문 무리.
-//   - 빈 풀이 크게 남으면(7×6 이 통째로 빔) 쓰임을 준다: 나무 덩이·쉼터(벤치+꽃)·수정 바위. 「텅 빈 섬」 방지.
+//   - 물건은 맞는 땅 위에만 선다: 건물·나무·소품의 발 줄은 섬 안쪽 풀(가장자리 칸 아님), 작물은 밭, 구름 덩이는 하늘. 잔교·다리 칸 위에는 절대 소품을 덮어쓰지 않는다.
+//   - 건물·소품은 발자국 + 여백을 예약하고 겹치지 않는다. 길·광장·다리·잔교 칸에 소품을 두지 않는다. 문 앞 접근칸과 그 아래 한 칸은 비운다.
+//   - 문은 실제 그려진 문짝 열(DOOR_OVERRIDE)에 정확히 맞춰 길로 잇는다(접근칸 → 길망). 다리 두 끝은 길 또는 풀에 닿는다.
+//   - 실내 4×3 벽 키트는 방 가로 폭이 4의 배수일 때만 온전한 단위로 타일링하고, 2×2 벽 장식은 기둥 경계를 피한 아치 중앙(dx%4===1)에 건다.
 // 순수 함수다(프로젝트를 모른다). 칸 번호는 호출자가 준 사전(palette)에서 얻는다 — 도구(skyIslandTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 
 export type SkyIslandStyle = "village" | "shrine" | "dock" | "archipelago";
@@ -22,6 +21,10 @@ export interface SkyKit {
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
   /** 출입구 부품(가로 문 칸) — 없으면 문 없는 소품. */
   readonly door?: { readonly dx: number; readonly w: number };
+  /** 비연속 쌍문·비대칭 문 등 실제 그려진 문 열 목록(지정되면 door 대신 우선). */
+  readonly doorCols?: readonly number[];
+  /** 문 앞 포석 앞마당 열 목록(쌍문 사이 기둥 앞까지 함께 포석으로 잇는다). */
+  readonly forecourtCols?: readonly number[];
 }
 
 export interface SkyPalette {
@@ -64,8 +67,47 @@ export const SKY_MIN_SIZE: Readonly<Record<SkyComposeStyle, { w: number; h: numb
 };
 
 const BUILDING_NAME: Readonly<Record<string, string>> = {
-  "si-cottage-red": "빨간 지붕 오두막", "si-cottage-blue": "푸른 지붕 집", "si-tower-house": "돌탑 집", "si-windmill": "풍차",
-  "si-lighthouse": "하늘 등대", "si-shrine": "하늘 신전", "si-observatory": "천문대", "si-dockhouse": "부두 관리소",
+  "si-cottage-red": "빨간 지붕 오두막",
+  "si-cottage-blue": "푸른 지붕 집",
+  "si-tower-house": "돌탑 집",
+  "si-windmill": "풍차",
+  "si-lighthouse": "하늘 등대",
+  "si-shrine": "하늘 신전",
+  "si-observatory": "천문대",
+  "si-dockhouse": "부두 관리소",
+  "si-ogv2-bld-wind-windmill": "백대리석 바람 풍차탑",
+  "si-ogv2-bld-celestial-sanctum": "황금날개 천공 성전",
+  "si-ogv2-bld-skyship-dock": "비공정 계류 정박소",
+  "si-f18-bld-skyship-dockhouse": "비공정 중앙 계류 터미널",
+  "si-f18-bld-wind-crystal-cathedral": "바람의 수정 대성당",
+  "si-f18-bld-celestial-observatory": "천문 별자리 관측 돔",
+  "si-f18-bld-cloud-weaver-atelier": "구름실 방직 의상 공방",
+  "si-f18-bld-skyknight-barracks": "천공 기사단 병영관",
+  "si-f18-bld-griffin-aviary": "그리폰 조련 둥지탑",
+  "si-f18-bld-cloudberry-bakery": "구름열매 베이커리 카페",
+  "si-f18-bld-aether-forge-smithy": "에테르 수정 기관 공방",
+  "si-f18-bld-council-spire-hall": "천공 원로원 의사당",
+  "si-f18-bld-skypirate-tavern": "비공정 선원 주점 순풍정",
+  "si-f18-bld-sunstone-greenhouse": "태양석 부유 식물 온실",
+  "si-f18-bld-aether-lighthouse": "항로 유도 에테르 등대",
+  "si-f18-bld-ancient-sky-shrine": "고대 익인족 유적 신전",
+};
+
+/** 실제 도트 그림의 문짝 픽셀 위치에 맞춘 출입구 보정표(비대칭 상점·홀수 폭 건물·쌍문 터미널). */
+const DOOR_OVERRIDE: Readonly<Record<string, { readonly doorCols: readonly number[]; readonly forecourtCols?: readonly number[] }>> = {
+  "si-f18-bld-skyship-dockhouse": { doorCols: [3, 5], forecourtCols: [3, 4, 5] },
+  "si-f18-bld-wind-crystal-cathedral": { doorCols: [3, 4] },
+  "si-f18-bld-council-spire-hall": { doorCols: [3, 4] },
+  "si-f18-bld-celestial-observatory": { doorCols: [3] },
+  "si-f18-bld-cloud-weaver-atelier": { doorCols: [4] },
+  "si-f18-bld-cloudberry-bakery": { doorCols: [4] },
+  "si-f18-bld-skyknight-barracks": { doorCols: [3] },
+  "si-f18-bld-griffin-aviary": { doorCols: [2, 3] },
+  "si-f18-bld-aether-forge-smithy": { doorCols: [4] },
+  "si-f18-bld-skypirate-tavern": { doorCols: [3] },
+  "si-f18-bld-sunstone-greenhouse": { doorCols: [2, 3] },
+  "si-f18-bld-aether-lighthouse": { doorCols: [2] },
+  "si-f18-bld-ancient-sky-shrine": { doorCols: [3] },
 };
 
 function mulberry(seed: number): () => number {
@@ -146,7 +188,6 @@ class Board {
       if (kind) { this.lower[k] = this.t(`${mat}-${kind}`); this.use[k] = "edge"; }
       else { this.lower[k] = this.t(mat === "gs" ? "grass" : "cloud"); this.use[k] = mat === "gs" ? "grass" : "cloud"; }
     }
-    // 밑면: 아랫줄 묶음마다 봉우리 하나(양 끝 2줄, 가운데 최대 6줄)
     const bottoms = [...cells].filter((k) => !cells.has(k + this.W)).map((k) => ({ x: k % this.W, y: Math.floor(k / this.W) })).sort((a, b) => a.y - b.y || a.x - b.x);
     const runs: SkyCell[][] = [];
     for (const c of bottoms) { const last = runs[runs.length - 1]; if (last && last[last.length - 1]!.y === c.y && last[last.length - 1]!.x === c.x - 1) last.push(c); else runs.push([c]); }
@@ -156,7 +197,6 @@ class Board {
         run.forEach((c, i) => this.underCell(c.x, y0, i === 0 ? "billow-l" : i === Wd - 1 ? "billow-r" : hash2(c.x, y0, this.seed) < 0.35 ? "billow-b" : "billow"));
         continue;
       }
-      // 밑면 = 아래로 뾰족해지는 바위 덩이(QA D8: 평평한 판 → 봉우리). 봉우리 자리는 씨앗으로 흔들고, 넓은 섬은 봉우리 둘.
       const dmax = Math.min(8, 2 + Math.floor(Wd / 3.2));
       const peaks = Wd >= 16 && hash2(Wd, y0, this.seed + 5) < 0.5
         ? [0.3 + (hash2(1, y0, this.seed + 6) - 0.5) * 0.12, 0.68 + (hash2(2, y0, this.seed + 6) - 0.5) * 0.12]
@@ -178,7 +218,6 @@ class Board {
           let id: string;
           if (r === 0) id = endL ? "face-top-l" : endR ? "face-top-r" : hash2(c.x, 5, this.seed) < 0.25 ? "face-top-b" : hash2(c.x, 6, this.seed) < 0.06 ? "face-top-crystal" : "face-top";
           else if (r < d[i]! - 1) {
-            // 이웃 열이 이 줄에서 끝나면(이웃이 tip) 그 쪽 아래 귀퉁이를 깎은 몸통(화풍 정렬 2026-10-14 — 옆면이 하늘에 칼로 자른 듯 드러나던 것)
             const ol = !endL && d[i - 1] === r + 1, or = !endR && d[i + 1] === r + 1;
             const side = ol && or ? "face-mid-olr" : ol ? "face-mid-ol" : or ? "face-mid-or" : null;
             id = side && this.pal.tile(side) >= 0 ? side : hash2(c.x, r, this.seed) < 0.3 ? "face-mid-b" : "face-mid";
@@ -213,7 +252,7 @@ class Board {
   vpath(x: number, y0: number, y1: number): void { for (let y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) this.path(x, y); }
   /** 테두리 있는 네모 땅(plaza·field). 안쪽 풀 칸에만 깐다. */
   patch(base: "plaza" | "field", r: Rect, use: Use, rim = true): boolean {
-    for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) { const u = this.u(x, y); if (u === "path") continue; if (u !== "grass" || this.reserved[this.k(x, y)]) return false; }   // 예약된 길 칸(문 앞 접근칸 아래)은 포석으로 덮어도 걷는다 — 소품은 예약이 그대로 막는다
+    for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) { const u = this.u(x, y); if (u === "path") continue; if (u !== "grass" || this.reserved[this.k(x, y)]) return false; }
     for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) {
       const kk = !rim ? "" : (y === r.y ? "n" : y === r.y + r.h - 1 ? "s" : "") + (x === r.x ? "w" : x === r.x + r.w - 1 ? "e" : "");
       this.setLower(x, y, kk ? `${base}-${kk}` : base, use);
@@ -238,6 +277,8 @@ class Board {
         const foot = yy === y + kit.height - 1;
         if (this.reserved[k]) return false;
         if (foot ? !ground.includes(u) : !(body.includes(u) || ground.includes(u))) return false;
+        const row = kit.rows[yy - y];
+        if (row && (row.tiles[xx - x] ?? -1) >= 0 && !ground.includes(u) && u !== "wall") return false;
       } else if (u === "bld" || u === "prop") return false;
     }
     return true;
@@ -248,6 +289,7 @@ class Board {
         const X = x + c, Y = y + r;
         if (!this.in(X, Y)) continue;
         const k = this.k(X, Y), lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
+        if (use === "bld" || use === "prop") this.reserved[k] = true;
         if (lo < 0 && up < 0) continue;
         if (lo >= 0) this.lower[k] = lo;
         if (up >= 0) this.upper[k] = up;
@@ -258,38 +300,71 @@ class Board {
   prop(id: string, x: number, y: number, margin = 1, ground: readonly Use[] = ["grass"], body?: readonly Use[]): boolean {
     const kit = this.pal.kit(id);
     if (!kit || !this.canPlace(kit, x, y, margin, ground, body)) return false;
-    // 걷는 깔개(깔개·방석·밧줄 뭉치)는 바닥 쓰임을 그대로 둔다 — 그 위에 탁자를 놓을 수 있다(탁자는 윗층 칸을 덮어쓴다).
     const decal = kit.rows.every((r) => [...r.tiles, ...(r.upperTiles ?? [])].every((t) => t < 0 || this.pal.pass(t) !== "block"));
     if (decal) {
       const before = kit.rows.map((_, r) => Array.from({ length: kit.width }, (_, c) => this.u(x + c, y + r)));
       this.stamp(kit, x, y, "prop");
       before.forEach((row, r) => row.forEach((u, c) => { if (u) this.use[this.k(x + c, y + r)] = u; }));
-      this.reserve({ x, y, w: kit.width, h: kit.height });   // 같은 칸에 두 번 놓지 않는다(QA D25)
+      this.reserve({ x, y, w: kit.width, h: kit.height });
     } else this.stamp(kit, x, y, "prop");
     this.props.push({ kit: id, x, y });
     return true;
   }
-  /** 건물: 문 칸 아래 접근칸 + 그 아래 한 칸을 비우고(예약), 접근칸을 길로 깐다. */
+  /** 건물: 실제 문짝 열(doorCols)과 앞마당 열(forecourtCols)을 길로 깔고, 서·동·남 둘레 한 칸을 예약한다. */
   building(id: string, x: number, y: number, margin = 1): SkyBuilding | null {
     const kit = this.pal.kit(id);
     if (!kit) { this.notes.push(`${id} 키트가 없어 뺐다`); return null; }
-    if (!this.canPlace(kit, x, y, margin, ["grass"], ["grass", "edge", "sky", "under"])) return null;
-    const d = kit.door;
-    if (d) for (let i = 0; i < d.w; i++) { const ax = x + d.dx + i, ay = y + kit.height; if (!this.inner(ax, ay) && this.u(ax, ay) !== "path") return null; }
+    if (!this.canPlace(kit, x, y, margin, ["grass"], ["grass", "edge"])) return null;
+    const ov = DOOR_OVERRIDE[id];
+    const dCols = ov?.doorCols ?? kit.doorCols ?? (kit.door ? Array.from({ length: kit.door.w }, (_, i) => kit.door!.dx + i) : []);
+    const fCols = ov?.forecourtCols ?? kit.forecourtCols ?? dCols;
+    for (const dx of fCols) {
+      const ax = x + dx, ay = y + kit.height;
+      if (!this.inner(ax, ay) && this.u(ax, ay) !== "path") return null;
+    }
     this.stamp(kit, x, y, "bld");
-    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + kit.height - 1 })) : [];
-    const access = doors.map((c) => ({ x: c.x, y: c.y + 1 }));
-    for (const a of access) { this.path(a.x, a.y); this.reserve({ x: a.x, y: a.y, w: 1, h: 2 }); this.targets.push(a); }
-    // 벽에 붙은 소품 금지(QA D32): 서·동·남 둘레 한 칸을 예약한다(북쪽 = 지붕 뒤는 나무가 설 수 있다).
-    this.reserve({ x: x - 1, y, w: 1, h: kit.height + 1 }); this.reserve({ x: x + kit.width, y, w: 1, h: kit.height + 1 }); this.reserve({ x: x - 1, y: y + kit.height, w: kit.width + 2, h: 1 });
+    const doors = dCols.map((dx) => ({ x: x + dx, y: y + kit.height - 1 }));
+    const access = dCols.map((dx) => ({ x: x + dx, y: y + kit.height }));
+    for (const dx of fCols) {
+      const ax = x + dx, ay = y + kit.height;
+      this.path(ax, ay);
+      this.reserve({ x: ax, y: ay, w: 1, h: 2 });
+    }
+    for (const a of access) this.targets.push(a);
+    this.reserve({ x: x - 1, y, w: 1, h: kit.height + 1 });
+    this.reserve({ x: x + kit.width, y, w: 1, h: kit.height + 1 });
+    this.reserve({ x: x - 1, y: y + kit.height, w: kit.width + 2, h: 1 });
     const b = { name: BUILDING_NAME[id] ?? id, kit: id, rect: { x, y, w: kit.width, h: kit.height }, doors, access };
     this.buildings.push(b);
     return b;
   }
-  /** 문 접근칸에서 아래로 내려가 길망(path·plaza·bridge)에 닿을 때까지 길을 낸다. 막히면 옆 길로 꺾는다. */
+  /** 잔교 끝 남쪽 순수 하늘 위에 비공정을 측면 계류한다(풀·섬·잔교 칸과 겹치지 않는다). */
+  moorAirshipAtPierTip(id: string, pierX: number, pierY0: number, pierRows: number, midshipCol: number): boolean {
+    const ship = this.pal.kit(id);
+    if (!ship) return false;
+    const shipX = pierX + 1 - midshipCol;
+    const shipY = pierY0 + pierRows + 1;
+    if (shipX < 0 || shipY < 0 || shipX + ship.width > this.W || shipY + ship.height > this.H) return false;
+    for (let yy = shipY; yy < shipY + ship.height; yy++) {
+      for (let xx = shipX; xx < shipX + ship.width; xx++) {
+        if (this.u(xx, yy) !== "sky" || this.upper[this.k(xx, yy)]! >= 0 || this.reserved[this.k(xx, yy)]) return false;
+      }
+    }
+    this.stamp(ship, shipX, shipY, "prop");
+    this.props.push({ kit: id, x: shipX, y: shipY });
+    this.zones.push({
+      name: `${id.replace(/^si-(?:f18-veh-)?/, "")} 계류`,
+      use: "airship",
+      rect: { x: shipX, y: shipY, w: ship.width, h: ship.height },
+    });
+    return true;
+  }
+  /** 문 접근칸(및 쌍문 앞마당 열)에서 아래로 내려가 길망(path·plaza·deck)에 닿을 때까지 길을 낸다. */
   connect(b: SkyBuilding): void {
     const isNet = (x: number, y: number) => { const u = this.u(x, y); return u === "path" || u === "plaza" || u === "deck"; };
-    for (const a of b.access) {
+    const ov = DOOR_OVERRIDE[b.kit];
+    const cols = ov?.forecourtCols ? ov.forecourtCols.map((dx) => ({ x: b.rect.x + dx, y: b.rect.y + b.rect.h })) : b.access;
+    for (const a of cols) {
       let y = a.y + 1;
       if (isNet(a.x, y)) continue;
       for (let guard = 0; guard < this.H; guard++, y++) {
@@ -298,7 +373,6 @@ class Board {
         if (isNet(a.x, y)) break;
         this.path(a.x, y);
         if (isNet(a.x, y + 1) || isNet(a.x - 1, y) || isNet(a.x + 1, y)) break;
-        // 옆으로 가까운 길(8칸 안)이 있으면 가로로 꺾는다
         let done = false;
         for (let dist = 2; dist <= 8 && !done; dist++) for (const dir of [-1, 1]) {
           const x = a.x + dir * dist;
@@ -312,41 +386,43 @@ class Board {
     }
   }
 
-  // ───────────── 다리 ─────────────
-  /** 밧줄 다리(동서): (x0,y) 서쪽 섬 동쪽 가장자리 → (x1,y) 동쪽 섬 서쪽 가장자리. 사이 칸은 하늘. */
+  // ───────────── 다리·잔교(모든 칸 예약 — 소품 덮어쓰기 원천 차단) ─────────────
   ropeH(x0: number, x1: number, y: number): void {
     this.setUpper(x0, y, "bridge-h-w", "bridge"); this.setUpper(x1, y, "bridge-h-e", "bridge");
     for (let x = x0 + 1; x < x1; x++) this.setUpper(x, y, "bridge-h", "bridge");
+    this.reserve({ x: x0, y, w: x1 - x0 + 1, h: 1 });
     this.bridges.push({ kind: "rope", from: { x: x0, y }, to: { x: x1, y } }); this.targets.push({ x: x1, y });
   }
-  /** 밧줄 다리(남북): (x,y0) 북쪽 섬 남쪽 가장자리 → (x,y1) 남쪽 섬 북쪽 가장자리. 북쪽 섬 밑면 위를 지난다. */
   ropeV(x: number, y0: number, y1: number): void {
     this.setUpper(x, y0, "bridge-v-n", "bridge"); this.setUpper(x, y1, "bridge-v-s", "bridge");
     for (let y = y0 + 1; y < y1; y++) this.setUpper(x, y, "bridge-v", "bridge");
+    this.reserve({ x, y: y0, w: 1, h: y1 - y0 + 1 });
     this.bridges.push({ kind: "rope-v", from: { x, y: y0 }, to: { x, y: y1 } }); this.targets.push({ x, y: y1 });
   }
-  /** 돌다리(동서): 상판 줄 y + 바로 아래 아치 줄. */
   stoneH(x0: number, x1: number, y: number): void {
     this.setUpper(x0, y, "sbridge-w", "bridge"); this.setUpper(x1, y, "sbridge-e", "bridge");
     for (let x = x0 + 1; x < x1; x++) this.setUpper(x, y, "sbridge", "bridge");
+    this.reserve({ x: x0, y, w: x1 - x0 + 1, h: 1 });
     if (x1 - x0 >= 3) {
       this.setUpper(x0 + 1, y + 1, "sbridge-arch-w"); this.setUpper(x1 - 1, y + 1, "sbridge-arch-e");
       for (let x = x0 + 2; x < x1 - 1; x++) this.setUpper(x, y + 1, "sbridge-arch");
+      this.reserve({ x: x0 + 1, y: y + 1, w: x1 - x0 - 1, h: 1 });
     }
     this.bridges.push({ kind: "stone", from: { x: x0, y }, to: { x: x1, y } }); this.targets.push({ x: x1, y });
   }
-  /** 잔교: 섬 맨 아랫줄 바로 아래(y0)부터 rows 줄, 폭 3(x0..x0+2) + 맨 끝 아래 버팀. */
+  /** 잔교: 섬 맨 아랫줄(y0)부터 rows 줄, 폭 3(x0..x0+2) + 맨 끝 아래 버팀. 모든 잔교·버팀 칸을 예약해 소품이 덮어쓰지 못하게 한다. */
   pier(x0: number, y0: number, rows: number): void {
     for (let r = 0; r < rows; r++) {
       const last = r === rows - 1;
-      ["w", "c", "e"].forEach((p, i) => this.setUpper(x0 + i, y0 + r, `pier-${last ? (p === "c" ? "s" : `s${p}`) : p}`, "deck"));
+      ["w", "c", "e"].forEach((p, i) => this.setUpper(x0 + i, y0 + r, `pier-${last ? (p === "c" ? "s" : `s${p}`) : p}`, "bridge"));
     }
-    ["w", "c", "e"].forEach((p, i) => this.setUpper(x0 + i, y0 + rows, `pier-struts-${p}`));
-    this.bridges.push({ kind: "pier", from: { x: x0 + 1, y: y0 - 1 }, to: { x: x0 + 1, y: y0 + rows - 1 } }); this.targets.push({ x: x0 + 1, y: y0 + rows - 1 });
+    ["w", "c", "e"].forEach((p, i) => this.setUpper(x0 + i, y0 + rows, `pier-struts-${p}`, "bridge"));
+    this.reserve({ x: x0, y: y0, w: 3, h: rows + 1 });
+    this.bridges.push({ kind: "pier", from: { x: x0 + 1, y: y0 - 1 }, to: { x: x0 + 1, y: y0 + rows - 1 } });
+    this.targets.push({ x: x0 + 1, y: y0 + rows - 1 });
   }
 
   // ───────────── 물 ─────────────
-  /** 시내: (x, y0) 부터 남쪽 섬 끝(맨 아랫줄)까지, 끝은 물턱 + 밑면 위 폭포 + 하늘 물줄기 + 물안개. 길 칸은 물 위 널다리로. */
   stream(x: number, y0: number): boolean {
     let y = y0;
     while (this.in(x, y + 1) && (this.u(x, y + 1) === "grass" || this.u(x, y + 1) === "path" || this.u(x, y + 1) === "edge")) y++;
@@ -354,7 +430,7 @@ class Board {
     for (let yy = y0; yy < y; yy++) {
       const wasPath = this.u(x, yy) === "path";
       this.setLower(x, yy, "stream", "water");
-      if (wasPath) { this.setUpper(x, yy, "bridge-h", "bridge"); }
+      if (wasPath) { this.setUpper(x, yy, "bridge-h", "bridge"); this.reserve({ x, y: yy, w: 1, h: 1 }); }
     }
     this.setLower(x, y, "stream-lip", "water");
     let yy = y + 1;
@@ -368,11 +444,9 @@ class Board {
   // ───────────── 바닥 변주·빈 땅 쓰임·하늘 ─────────────
   groundVariety(): void {
     const grass = this.t("grass"), gb = this.pal.tile("grass-b"), gf = this.pal.tile("grass-flower"), gfb = this.pal.tile("grass-flower-b");
-    // 화풍 정렬(2026-10-14): 짙은 풀 그늘 덩이는 얼룩 진한 곳에 몰아서, 풀포기는 낱칸으로 드물게. 구운 정의에 없으면(-1) 예전 그대로.
     const shade = [this.pal.tile("grass-shade-a"), this.pal.tile("grass-shade-b")].filter((t) => t >= 0);
     const tuft = [this.pal.tile("grass-tuft-a"), this.pal.tile("grass-tuft-b")].filter((t) => t >= 0);
     const light = [gb, this.pal.tile("grass-b2"), this.pal.tile("grass-b3")].filter((t) => t >= 0);
-    // 포석 큰길: 길 칸마다 풀과 닿는 쪽(n·s·w·e)에만 연석. 구운 정의에 road 가 없으면 디딤돌 길(path-1~3) 그대로.
     if (this.pal.tile("road") >= 0) {
       const paved = (x: number, y: number) => this.in(x, y) && (this.u(x, y) === "path" || this.u(x, y) === "plaza");
       for (let y = 0; y < this.H; y++) for (let x = 0; x < this.W; x++) {
@@ -398,7 +472,6 @@ class Board {
       } else if (this.use[k] === "sky" && this.lower[k] === sky && glint >= 0 && hash2(x, y, this.seed + 21) < 0.025) this.lower[k] = glint;
     }
   }
-  /** w×h 가 통째로 빈 풀이고 둘레 1칸에 건물·소품이 없는가. */
   emptyBlock(x: number, y: number, w: number, h: number): boolean {
     for (let yy = y - 1; yy <= y + h; yy++) for (let xx = x - 1; xx <= x + w; xx++) {
       if (!this.in(xx, yy)) return false;
@@ -408,21 +481,30 @@ class Board {
     }
     return true;
   }
-  /** 나무 덩이: (x,y) 둘레에 나무 n 그루를 엇갈려 심고 밑에 덤불·풀을 깐다(같은 간격 줄 금지 — QA D2·D6). 심은 수. */
-  grove(rng: () => number, x: number, y: number, n: number, kinds: readonly string[] = ["si-tree-big", "si-tree-big", "si-tree-round", "si-tree-pine", "si-tree-blossom"]): number {
-    const offs = [[0, 0], [2, 1], [-2, 1], [1, 2], [3, -1], [-1, -1], [4, 2], [-3, 0]];
+  grove(
+    rng: () => number,
+    x: number,
+    y: number,
+    n: number,
+    kinds: readonly string[] = ["si-f18-nat-golden-suntree", "si-f18-nat-azure-cloud-willow", "si-tree-big", "si-tree-round", "si-tree-blossom"],
+  ): number {
+    const offs = [[0, 0], [3, 1], [-3, 1], [1, 2], [4, -1], [-2, -1], [2, 1], [-2, 1]];
     let planted = 0;
     for (const [dx, dy] of offs) {
       if (planted >= n) break;
       const id = pick(rng, kinds);
-      // 큰 활엽수(3×4)가 안 들어가는 자리는 같은 자리에 둥근 활엽수(2×3)로 — 마을 기본 나무는 큰 활엽수(화풍 정렬 2026-10-14)
-      if (this.prop(id, x + dx!, y + dy!, 0) || (id === "si-tree-big" && this.prop("si-tree-round", x + dx!, y + dy!, 0))) planted++;
+      if (
+        this.prop(id, x + dx!, y + dy!, 0)
+        || (id.startsWith("si-f18-nat-") && this.prop("si-tree-big", x + dx!, y + dy!, 0))
+        || this.prop("si-tree-round", x + dx!, y + dy!, 0)
+      ) planted++;
     }
-    for (const [dx, dy] of [[1, 3], [-1, 3], [3, 2], [2, 3], [-2, 2]]) if (rng() < 0.55) this.prop(pick(rng, ["si-bush", "si-bush-flower", "si-tallgrass", "si-tree-young"]), x + dx!, y + dy!, 0);
+    for (const [dx, dy] of [[1, 3], [-1, 3], [3, 2], [2, 3], [-2, 2]]) {
+      if (rng() < 0.5) this.prop(pick(rng, ["si-bush", "si-bush-flower", "si-tallgrass", "si-tree-young"]), x + dx!, y + dy!, 0);
+    }
     return planted;
   }
-  /** 남은 빈 풀 덩이에 쓰임을 준다 — 큰 덩이(6×5)는 나무숲·들꽃 풀밭·수정 바위, 작은 덩이(4×4)는 나무 두셋. 자리는 전부 훑되 순서는 씨앗으로 섞는다. */
-  fillEmpty(rng: () => number, max: number, kinds: readonly ("grove" | "meadow" | "rocks" | "rest")[] = ["grove", "meadow", "grove", "rocks", "grove"]): number {
+  fillEmpty(rng: () => number, max: number, kinds: readonly ("grove" | "meadow" | "rocks" | "rest")[] = ["grove", "rest", "meadow", "rocks", "grove"]): number {
     const spots: SkyCell[] = [];
     for (let y = 1; y < this.H - 4; y++) for (let x = 1; x < this.W - 4; x++) spots.push({ x, y });
     for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [spots[i], spots[j]] = [spots[j]!, spots[i]!]; }
@@ -432,49 +514,51 @@ class Board {
       if (!this.emptyBlock(x, y, size[0], size[1])) continue;
       const kind = size[0] === 4 ? "grove" : kinds[n % kinds.length]!;
       if (kind === "grove") {
-        if (!this.grove(rng, x + 1, y, size[0] === 4 ? 2 : ri(rng, 3, 4))) continue;
-        this.zones.push({ name: "나무숲", use: "grove", rect: { x, y, w: size[0], h: size[1] } });
+        if (!this.grove(rng, x + 1, y, size[0] === 4 ? 1 : ri(rng, 2, 3))) continue;
+        this.zones.push({ name: "하늘 나무숲", use: "grove", rect: { x, y, w: size[0], h: size[1] } });
       } else if (kind === "meadow") {
         let k = 0;
-        for (let yy = y; yy < y + size[1]; yy++) for (let xx = x; xx < x + size[0]; xx++) if (vnoise(xx + 300, yy + 300, 2, this.seed + n) > 0.45 && this.prop(pick(rng, ["si-flowers-a", "si-flowers-b", "si-flowers-a", "si-tallgrass"]), xx, yy, 0)) k++;
-        if (k < 3) continue;
-        this.prop(pick(rng, ["si-tree-young", "si-beehive", "si-bush-flower"]), x + ri(rng, 1, size[0] - 2), y + ri(rng, 0, 1), 0);
-        this.zones.push({ name: "들꽃 풀밭", use: "meadow", rect: { x, y, w: size[0], h: size[1] } });
+        this.prop("si-f18-nat-starflower-planter", x + 1, y + 1, 0);
+        for (let yy = y; yy < y + size[1]; yy++) for (let xx = x; xx < x + size[0]; xx++) {
+          if (vnoise(xx + 300, yy + 300, 2, this.seed + n) > 0.48 && this.prop(pick(rng, ["si-flowers-a", "si-flowers-b", "si-tallgrass"]), xx, yy, 0)) k++;
+        }
+        if (k < 2) continue;
+        this.prop(pick(rng, ["si-f18-prop-carrier-bird-coop", "si-beehive", "si-bush-flower"]), x + ri(rng, 1, size[0] - 2), y, 0);
+        this.zones.push({ name: "별꽃 풀밭", use: "meadow", rect: { x, y, w: size[0], h: size[1] } });
       } else if (kind === "rest") {
-        if (!this.prop("si-bench", x + 2, y + 3, 0)) continue;
-        this.grove(rng, x + 2, y, 2, ["si-tree-round", "si-tree-blossom"]);
-        this.prop("si-flowers-a", x + 1, y + 3, 0); this.prop("si-flowers-b", x + 4, y + 3, 0);
-        this.zones.push({ name: "쉼터", use: "rest", rect: { x, y, w: size[0], h: size[1] } });
+        if (!this.prop("si-f18-prop-marble-wing-bench", x + 1, y + 3, 0) && !this.prop("si-bench", x + 2, y + 3, 0)) continue;
+        this.grove(rng, x + 1, y, 1, ["si-f18-nat-azure-cloud-willow", "si-tree-blossom", "si-tree-round"]);
+        this.prop("si-f18-prop-floating-lanterns", x + 4, y + 1, 0) || this.prop("si-flowers-a", x + 4, y + 3, 0);
+        this.zones.push({ name: "날개 쉼터", use: "rest", rect: { x, y, w: size[0], h: size[1] } });
       } else {
-        if (!this.prop("si-rock-big", x + 2, y + 1, 0)) continue;
-        this.prop("si-crystal-cluster", x + 1, y + 1, 0); this.prop("si-crystal-small", x + 4, y + 2, 0); this.prop("si-tallgrass", x + 1, y + 3, 0); this.prop("si-rock-small", x + 4, y + 3, 0);
-        this.zones.push({ name: "수정 바위", use: "rocks", rect: { x, y, w: size[0], h: size[1] } });
+        if (!this.prop("si-f18-prop-levitation-core-monolith", x + 1, y, 0) && !this.prop("si-f18-nat-floating-cairn-rocks", x + 1, y + 1, 0) && !this.prop("si-rock-big", x + 2, y + 1, 0)) continue;
+        this.prop("si-crystal-cluster", x + 4, y + 2, 0); this.prop("si-crystal-small", x, y + 3, 0); this.prop("si-tallgrass", x + 4, y + 4, 0);
+        this.zones.push({ name: "부유 마력석", use: "rocks", rect: { x, y, w: size[0], h: size[1] } });
       }
       n++;
     }
     return n;
   }
-  /** 남은 빈 풀 덩이 수(QA 지표 — 6×5 가 통째로 빈 곳). */
   emptyCount(): number {
     let n = 0;
     for (let y = 1; y < this.H - 5; y++) for (let x = 1; x < this.W - 6; x++) if (this.emptyBlock(x, y, 6, 5)) n++;
     return n;
   }
-  /** 섬 가장자리 안쪽 한 줄 장식: 키 큰 풀·꽃·작은 바위 드문드문(가장자리 칸 자체엔 두지 않는다). */
   edgeAccents(rng: () => number): void {
     for (let y = 1; y < this.H - 1; y++) for (let x = 1; x < this.W - 1; x++) {
       if (this.use[this.k(x, y)] !== "grass" || this.reserved[this.k(x, y)]) continue;
       const nearEdge = ["edge"].includes(this.u(x, y + 1) ?? "") || this.u(x - 1, y) === "edge" || this.u(x + 1, y) === "edge";
-      // 덩이로(값 잡음) — 가장자리를 따라 빗살처럼 늘어서지 않게(QA D6). 건물 옆은 비운다.
-      if (!nearEdge || vnoise(x + 70, y + 70, 3, this.seed + 41) < 0.62 || hash2(x, y, this.seed + 42) < 0.35) continue;
+      if (!nearEdge || vnoise(x + 70, y + 70, 3, this.seed + 41) < 0.64 || hash2(x, y, this.seed + 42) < 0.38) continue;
       const k = rng();
       this.prop(k < 0.5 ? "si-tallgrass" : k < 0.8 ? pick(rng, ["si-flowers-a", "si-flowers-b"]) : "si-rock-small", x, y, 0);
     }
   }
-  /** 하늘 꾸밈: 섬에서 2칸 이상 떨어진 빈 하늘에 구름 덩이, 섬 밑면에 늘어진 뿌리·사슬. */
   skyDecor(rng: () => number): void {
     const farFromLand = (r: Rect) => {
-      for (let y = r.y - 2; y < r.y + r.h + 2; y++) for (let x = r.x - 2; x < r.x + r.w + 2; x++) { if (!this.in(x, y)) continue; if (this.use[this.k(x, y)] !== "sky") return false; }
+      for (let y = r.y - 2; y < r.y + r.h + 2; y++) for (let x = r.x - 2; x < r.x + r.w + 2; x++) {
+        if (!this.in(x, y)) continue;
+        if (this.use[this.k(x, y)] !== "sky" || this.reserved[this.k(x, y)]) return false;
+      }
       return true;
     };
     let placed = 0;
@@ -485,45 +569,36 @@ class Board {
       if (!farFromLand({ x, y, w: kit.width, h: kit.height })) continue;
       this.stamp(kit, x, y, "prop"); this.props.push({ kit: id, x, y }); placed++;
     }
-    // 밑면 장식: face-top 칸 중 드물게
     const top = new Set([this.pal.tile("face-top"), this.pal.tile("face-top-b")]);
     for (let y = 0; y < this.H - 2; y++) for (let x = 0; x < this.W; x++) {
       const k = this.k(x, y);
-      if (this.use[k] !== "under" || !top.has(this.lower[k]!) || this.upper[k]! >= 0) continue;
+      if (this.use[k] !== "under" || !top.has(this.lower[k]!) || this.upper[k]! >= 0 || this.reserved[k]) continue;
       const r = hash2(x, y, this.seed + 61);
-      if (r < 0.05 && this.upper[this.k(x, y + 1)]! < 0 && (this.u(x, y + 1) === "under" || this.u(x, y + 1) === "sky")) { this.stamp(this.kitOf("si-roots-hang"), x, y, "under"); this.props.push({ kit: "si-roots-hang", x, y }); }
-      // 사슬(si-chain-hang)은 바위에 붙은 상자처럼 읽혀(QA D17·D25) 하늘 꾸밈에서 뺐다.
+      if (r < 0.05 && this.upper[this.k(x, y + 1)]! < 0 && !this.reserved[this.k(x, y + 1)] && (this.u(x, y + 1) === "under" || this.u(x, y + 1) === "sky")) {
+        this.stamp(this.kitOf("si-roots-hang"), x, y, "under"); this.reserve({ x, y, w: 1, h: 2 }); this.props.push({ kit: "si-roots-hang", x, y });
+      }
     }
   }
-  lamps(cells: readonly SkyCell[], every: number): void {
-    cells.forEach((c, i) => { if (i % every === 0) this.prop("si-lamppost", c.x, c.y - 1, 0); });
-  }
-  /** 섬 둘레 안쪽 나무: 북쪽 가장자리 바로 안쪽 줄을 따라 띄엄띄엄(같은 간격 금지). */
-  treeLine(rng: () => number, x0: number, x1: number, footY: number, kinds: readonly string[], step = 5, margin = 1): void {
-    for (let x = x0; x <= x1 - 1; x += step + ri(rng, -1, 1)) {
-      if (rng() < 0.25) { this.prop(pick(rng, ["si-bush", "si-bush-flower"]), x, footY, 0); continue; }
-      const id = pick(rng, kinds); const kit = this.pal.kit(id); if (!kit) continue;
-      if (!this.prop(id, x, footY - kit.height + 1, margin)) this.prop(pick(rng, ["si-bush", "si-tree-young"]), x, footY - (id === "si-tree-young" ? 0 : 0), 0);
-    }
-  }
-  /** 샘: (x-1..x+1, y..y+1) 연못에서 시내가 남쪽 섬 끝까지 흘러 폭포로 떨어진다. 섬 끝에 가까운 자리부터(짧은 물길 — QA D21) yMin 까지 찾는다. */
   spring(x: number, yMin: number, yMax = this.H - 4): boolean {
     for (let yy = yMax; yy >= yMin; yy--) {
       const kit = this.pal.kit("si-pond"); if (!kit || !this.canPlace(kit, x - 1, yy, 0)) continue;
       let y = yy + 2, ok = false;
       while (this.in(x, y)) { const u = this.u(x, y); if (u === "edge") { ok = true; break; } if (u !== "grass" && u !== "path") break; y++; }
-      if (!ok || y - (yy + 2) > 3) continue;
+      if (!ok || y - (yy + 2) > 4) continue;
       this.prop("si-pond", x - 1, yy, 0);
       return this.stream(x, yy + 2);
     }
     return false;
   }
-  /** 등불 하나를 (x,y) 가까이(옆·위 칸) 세운다 — 일정 간격 줄이 아니라 갈림길·다리 머리·문 옆에(QA D15). */
   lampNear(x: number, y: number): boolean {
-    for (const [dx, dy] of [[1, -1], [-1, -1], [1, 0], [-1, 0], [2, -1], [-2, -1]] as const) if (this.prop("si-lamppost", x + dx, y + dy - 1, 0)) return true;
+    for (const [dx, dy] of [[1, -1], [-1, -1], [1, 0], [-1, 0], [2, -1], [-2, -1]] as const) {
+      if (this.prop("si-f18-prop-aether-streetlamp", x + dx, y + dy - 2, 0)) return true;
+    }
+    for (const [dx, dy] of [[1, -1], [-1, -1], [1, 0], [-1, 0], [2, -1], [-2, -1]] as const) {
+      if (this.prop("si-lamppost", x + dx, y + dy - 1, 0)) return true;
+    }
     return false;
   }
-  /** 밭 둘레 울타리(밖 한 칸): 북쪽 gateX 칸은 문(비움). 모서리는 끝 말뚝. */
   fenceAround(r: Rect, gateX: number, gateSide: "n" | "s" = "n"): void {
     const top = r.y - 1, bot = r.y + r.h;
     for (let x = r.x - 1; x <= r.x + r.w; x++) {
@@ -557,19 +632,15 @@ class Board {
 }
 
 // ═══════════════════════ 섬 모양 ═══════════════════════
-/** 바닥이 평평한 섬: 몸통 + 위쪽 혹(lobe) 0~2. */
 function isleRects(rng: () => number, x: number, y: number, w: number, h: number, lobes = 2): Rect[] {
   const rs: Rect[] = [{ x, y, w, h }];
   const n = ri(rng, 0, lobes);
   for (let i = 0; i < n; i++) {
-    const lw = ri(rng, 3, Math.max(3, Math.floor(w / 2))), lx = ri(rng, x + 1, x + w - lw - 1), lh = ri(rng, 1, 2);
+    const lw = ri(rng, 4, Math.max(4, Math.floor(w / 2))), lx = ri(rng, x + 2, Math.max(x + 2, x + w - lw - 2)), lh = 1;
     if (y - lh >= 1) rs.push({ x: lx, y: y - lh, w: lw, h: lh });
   }
-  // 옆 계단(바닥 줄은 같게): 한쪽 위 모서리를 깎는다
-  if (rng() < 0.5 && h >= 8) rs[0] = { x, y, w, h }, rs.push();
   return rs;
 }
-/** 섬 위 모서리 깎기(바닥 줄은 그대로): 몸통을 두 사각형으로. */
 function cutTop(r: Rect, side: "w" | "e", cw: number, ch: number): Rect[] {
   return side === "w"
     ? [{ x: r.x + cw, y: r.y, w: r.w - cw, h: r.h }, { x: r.x, y: r.y + ch, w: cw, h: r.h - ch }]
@@ -579,60 +650,66 @@ function cutTop(r: Rect, side: "w" | "e", cw: number, ch: number): Rect[] {
 // ═══════════════════════ 마을 ═══════════════════════
 function composeVillage(b: Board, rng: () => number): SkyCell {
   const { W, H } = b;
-  const flip = rng() < 0.5;                                // 작은 섬(망루 섬)이 동쪽(false) / 서쪽(true)
-  const bw = 10, gap = 4;
-  const ah = Math.min(H - 12, 16 + ri(rng, 0, 1));          // QA D1: 섬을 내용에 맞춘다(남쪽 빈 띠를 줄임)
+  const flip = rng() < 0.5;
+  const bw = W >= 48 ? 12 : 11, gap = 4;
+  const ah = Math.min(H - 12, 18 + ri(rng, 0, 1));
   const aw = W - 4 - bw - gap;
-  const ax = flip ? 2 + bw + gap : 2, ay = 3;
-  const pr = ay + 8;                                       // 큰길 줄
-  const body = cutTop({ x: ax, y: ay, w: aw, h: ah }, flip ? "e" : "w", ri(rng, 3, 5), ri(rng, 2, 3));
+  const ax = flip ? 2 + bw + gap : 2, ay = 2;
+  const pr = ay + 9;
+  const body = cutTop({ x: ax, y: ay, w: aw, h: ah }, flip ? "e" : "w", 3, 2);
   b.island([...body, ...isleRects(rng, ax + 4, ay, aw - 8, ah, 2).slice(1)], "gs");
-  const bx = flip ? 2 : ax + aw + gap, by = ay, bh = 12;
+  const bx = flip ? 2 : ax + aw + gap, by = ay + 1, bh = 14;
   b.island([{ x: bx, y: by, w: bw, h: bh }], "gs");
   const px0 = ax + 1, px1 = ax + aw - 2;
   b.hpath(px0, px1, pr);
-  b.zones.push({ name: "큰길", use: "path", rect: { x: px0, y: pr, w: px1 - px0 + 1, h: 1 } });
-  // 길 북쪽 집 줄 — 발 줄을 0~1칸 엇갈린다(QA D2: 한 줄 열병식 금지). 풍차는 밭 쪽 끝.
-  const pool = ["si-cottage-red", "si-cottage-blue", "si-tower-house"];
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [pool[i], pool[j]] = [pool[j]!, pool[i]!]; }
-  const order = flip ? ["si-windmill", pool[0]!, pool[1]!, pool[2]!] : [pool[0]!, pool[1]!, pool[2]!, "si-windmill"];
-  let x = px0 + 1 + ri(rng, 0, 1);
+  b.zones.push({ name: "천공 큰길", use: "path", rect: { x: px0, y: pr, w: px1 - px0 + 1, h: 1 } });
+
+  // 큰길 북쪽: 천공 왕국 건물 줄(베이커리·방직 공방·대성당/의사당/기관 공방, 실제 문짝 열에 맞춰 길 연결)
+  const grandPool = W >= 48
+    ? ["si-f18-bld-wind-crystal-cathedral", "si-f18-bld-aether-forge-smithy", "si-f18-bld-council-spire-hall"]
+    : ["si-f18-bld-aether-forge-smithy", "si-f18-bld-sunstone-greenhouse"];
+  const shopPool = ["si-f18-bld-cloudberry-bakery", "si-f18-bld-cloud-weaver-atelier"];
+  if (rng() < 0.5) shopPool.reverse();
+  const order = [shopPool[0]!, pick(rng, grandPool), shopPool[1]!];
+  let x = px0 + 1 + (W >= 48 ? ri(rng, 0, 1) : 0);
   const placed: SkyBuilding[] = [];
   for (const id of order) {
     const kit = b.pal.kit(id); if (!kit) continue;
     let done = false;
-    for (let dx = 0; dx < 4 && !done; dx++) for (const lift of rng() < 0.5 ? [1, 0] : [0, 1]) {
+    const lifts = kit.height >= 7 ? [0] : (rng() < 0.5 ? [1, 0] : [0, 1]);
+    for (let dx = 0; dx < 4 && !done; dx++) for (const lift of lifts) {
       const top = pr - 1 - lift - kit.height;
-      if (top < ay || done) continue;
+      if (top < ay + 1 || done) continue;
       const bb = b.building(id, x + dx, top, 1);
-      if (bb) { placed.push(bb); x = x + dx + kit.width + ri(rng, 2, 3); done = true; }
+      if (bb) { placed.push(bb); x = x + dx + kit.width + (W >= 48 ? 2 : 1); done = true; }
     }
     if (!done) b.notes.push(`${BUILDING_NAME[id] ?? id} 자리가 없어 뺐다`);
-    if (x > px1 - 3) break;
   }
   for (const bb of placed) b.connect(bb);
-  // 집 뒤 나무숲 두 덩이(일정 간격 줄 대신)
-  const backXs = [px0 + 2 + ri(rng, 0, 4), Math.floor((px0 + px1) / 2) + ri(rng, -3, 3), px1 - 6 + ri(rng, 0, 3)];
-  for (const gx of backXs.slice(0, 2 + (rng() < 0.5 ? 1 : 0))) b.grove(rng, gx, ay, ri(rng, 2, 3), ["si-tree-big", "si-tree-big", "si-tree-pine", "si-tree-round", "si-tree-blossom"]);
-  // 길 남쪽: 우물 광장(테두리 없는 포석 — QA D3) · 울타리 밭(문 하나 — QA D5)
-  const mill = placed.find((p) => p.kit === "si-windmill");
+
+  for (const gx of [px1 - 4, px0 + 1, Math.floor((px0 + px1) / 2) - 2]) {
+    b.prop("si-f18-nat-golden-suntree", gx, pr - 6, 0) || b.prop("si-f18-nat-azure-cloud-willow", gx, pr - 5, 0);
+  }
+  b.grove(rng, px0 + 2, ay + 1, 2, ["si-f18-nat-golden-suntree", "si-f18-nat-azure-cloud-willow", "si-tree-blossom", "si-tree-round"]);
+
+  // 큰길 남쪽: 날개 분수·하늘과일 가판대 광장 + 울타리 밭 + 황금 태양수·샘 폭포
   const southTop = pr + 2;
-  const pw = 9, ph = 4;
-  const fw = 7, fh = 3;
-  const millX = mill ? mill.rect.x : (flip ? px0 + 2 : px1 - 9);
-  const fieldX = Math.max(px0 + 2, Math.min(px1 - fw - 2, millX - 1));
-  const plazaX = flip ? Math.min(px1 - pw - 1, fieldX + fw + 4) : Math.max(px0 + 1, fieldX - pw - 4);
+  const pw = W >= 48 ? 11 : 9, ph = 5;
+  const fw = 6, fh = 3;
+  const plazaX = flip ? px1 - pw : px0 + 1;
+  const fieldX = flip ? px0 + 1 : px1 - fw - 1;
   if (b.patch("plaza", { x: plazaX, y: southTop, w: pw, h: ph }, "plaza", false)) {
     const cxp = plazaX + Math.floor(pw / 2);
     b.vpath(cxp, pr + 1, southTop - 1);
-    b.prop("si-well", cxp - 1, southTop + 1, 0, ["plaza"], ["plaza"]);
-    const stallX = flip ? plazaX + pw - 3 : plazaX;
-    b.prop("si-stall", stallX, southTop, 0, ["plaza"], ["plaza"]);
-    b.prop("si-barrel", flip ? stallX - 1 : stallX + 3, southTop + 2, 0, ["plaza"], ["plaza"]);
-    b.prop("si-crate", flip ? stallX - 1 : stallX + 3, southTop, 0, ["plaza"], ["plaza"]);
-    b.prop("si-bench", flip ? plazaX : plazaX + pw - 2, southTop + ph - 1, 0, ["plaza"], ["plaza"]);
-    b.lampNear(flip ? plazaX + pw : plazaX - 1, southTop + 1);
+    const ftnX = flip ? plazaX : plazaX + pw - 4;
+    const stallX = flip ? plazaX + pw - 4 : plazaX;
+    b.prop("si-f18-prop-winged-fountain", ftnX, southTop, 0, ["plaza"], ["plaza"]);
+    b.prop("si-f18-prop-skyfruit-stall", stallX, southTop, 0, ["plaza"], ["plaza"]);
+    b.prop("si-f18-prop-marble-wing-bench", stallX, southTop + 3, 0, ["plaza"], ["plaza"]);
+    b.prop("si-f18-nat-starflower-planter", flip ? plazaX : plazaX + pw - 3, southTop + 4, 0, ["plaza", "grass"], ["plaza", "grass"]);
+    b.lampNear(cxp, southTop);
   } else b.notes.push("광장 자리가 없어 뺐다");
+
   const field = { x: fieldX, y: southTop + 1, w: fw, h: fh };
   if (b.patch("field", field, "field")) {
     const gateX = field.x + Math.floor(fw / 2);
@@ -642,178 +719,209 @@ function composeVillage(b: Board, rng: () => number): SkyCell {
     }
     b.fenceAround(field, gateX);
     b.vpath(gateX, pr + 1, field.y - 1);
-    b.prop("si-haybale", flip ? field.x - 3 : field.x + fw + 2, field.y + 1, 0) || b.prop("si-haybale", flip ? field.x - 2 : field.x + fw + 1, field.y + fh, 0);
-    b.zones.push({ name: "밭", use: "field", rect: field });
   }
-  // 샘 → 짧은 시내 → 섬 끝 폭포(광장과 밭 사이)
-  const sx = Math.floor((plazaX + pw / 2 + fieldX + fw / 2) / 2);
-  if (rng() < 0.8) b.spring(sx, southTop);
-  // 망루 섬: 돌탑 집(북쪽 가장자리에서 한 줄 띄움) · 다리 머리 등불 · 남쪽 전망 벤치·나무
+
+  const gapL = flip ? field.x + fw + 2 : plazaX + pw + 1;
+  const gapR = flip ? plazaX - 1 : field.x - 2;
+  const midX = Math.floor((gapL + gapR) / 2);
+  b.spring(midX, southTop + 3);
+  b.prop("si-f18-nat-golden-suntree", gapL, southTop - 1, 0) || b.prop("si-f18-nat-golden-suntree", gapL, southTop, 0);
+  b.prop("si-f18-nat-azure-cloud-willow", gapR - 3, southTop - 1, 0) || b.prop("si-f18-nat-azure-cloud-willow", gapL + 4, southTop, 0);
+  b.prop("si-f18-prop-cloudwool-cart", gapR - 2, southTop + 4, 0) || b.prop("si-haybale", gapL, southTop + 4, 0);
+
+  // 옆 별자리 관측 섬: 밧줄 다리 + 천문 별자리 관측 돔(7×6, 중앙 문 dx=3) + 황금 해시계·날개 벤치
   const aEdgeX = flip ? ax : ax + aw - 1, bEdgeX = flip ? bx + bw - 1 : bx;
   b.ropeH(Math.min(aEdgeX, bEdgeX), Math.max(aEdgeX, bEdgeX), pr);
   b.hpath(bx + 1, bx + bw - 2, pr);
-  // 작은 섬은 별 보는 섬 — 본섬 집 줄에 돌탑 집이 이미 있어 같은 건물을 두 번 두지 않는다(조수 r1 지적).
-  const isleId = placed.some((p) => p.kit === "si-tower-house") ? "si-observatory" : "si-tower-house";
-  const tower = b.kitOf(isleId);
-  const tx = bx + Math.floor((bw - tower.width) / 2);
-  const tw = b.building(isleId, tx, pr - 1 - tower.height, 1);
-  if (tw) b.connect(tw); else b.notes.push("작은 섬 건물 자리가 없다");
+  const obsKit = b.kitOf("si-f18-bld-celestial-observatory");
+  const tx = bx + Math.floor((bw - obsKit.width) / 2);
+  const tw = b.building("si-f18-bld-celestial-observatory", tx, pr - 1 - obsKit.height, 1)
+    ?? b.building("si-observatory", bx + Math.floor((bw - 5) / 2), pr - 7, 1);
+  if (tw) b.connect(tw); else b.notes.push("관측 섬 건물 자리가 없다");
   b.lampNear(flip ? bx + bw - 2 : bx + 1, pr);
-  b.prop("si-bench", bx + Math.floor(bw / 2) - 1, pr + 2, 0);
-  b.grove(rng, flip ? bx + 1 : bx + bw - 3, pr + 1, 1, ["si-tree-young", "si-tree-round"]);
-  b.prop("si-signpost", flip ? ax + 1 : ax + aw - 2, pr - 2, 0);
-  b.lampNear(flip ? ax + 1 : ax + aw - 3, pr);
+  b.prop("si-f18-prop-celestial-sundial", bx + 1, pr + 1, 0);
+  b.prop("si-f18-prop-marble-wing-bench", bx + bw - 4, pr + 2, 0) || b.prop("si-bench", bx + bw - 3, pr + 2, 0);
+  b.prop("si-f18-prop-feather-banner-pole", flip ? ax + 1 : ax + aw - 3, pr - 4, 0) || b.prop("si-signpost", flip ? ax + 1 : ax + aw - 2, pr - 2, 0);
+  b.lampNear(flip ? ax + 2 : ax + aw - 3, pr);
   if (placed[0]) b.lampNear(placed[0].access[0]!.x, pr);
   b.fillEmpty(rng, 8);
   b.edgeAccents(rng);
-  void H;
   return { x: px0 + 2, y: pr };
 }
 
 // ═══════════════════════ 신전 ═══════════════════════
 function composeShrine(b: Board, rng: () => number): SkyCell {
   const { W, H } = b;
-  // 신전 섬(위 가운데) + 남쪽 참배 섬(밧줄 다리) + 옆 정원 섬(돌 아치 다리, 광장 옆으로 바로 이어진다)
   const side: "w" | "e" = rng() < 0.5 ? "w" : "e";
-  const sw = Math.min(W - 24, 22), sh = 17;
-  const ow = 8, oh = 7, sgap = 4;
+  const sw = Math.min(W - 22, 24), sh = 17;
+  const ow = 9, oh = 8, sgap = 4;
   const sx = side === "w" ? Math.max(1 + ow + sgap, Math.floor((W - sw) / 2)) : Math.min(W - 2 - ow - sgap - sw, Math.floor((W - sw) / 2));
   const sy = 2;
   const cx = sx + Math.floor(sw / 2);
   b.island(cutTop({ x: sx, y: sy, w: sw, h: sh }, side === "w" ? "e" : "w", 3, 2), "gs", [cx]);
-  const gw = 11, gh = 6, gx = cx - Math.floor(gw / 2), gy = sy + sh + 9;
-  if (gy + gh + 4 >= H) throw new Error("신전 맵이 낮다 — 높이를 늘린다");
-  b.island([{ x: gx, y: gy, w: gw, h: gh }], "gs");
-  // 신전(북쪽 가운데) → 앞 광장(테두리 포석) → 참배길
-  const shrineKit = b.kitOf("si-shrine");
-  const shrine = b.building("si-shrine", cx - Math.floor(shrineKit.width / 2), sy + 1, 1);
+  const gw = 13, gh = 7, gx = cx - Math.floor(gw / 2), gy = sy + sh + 8;
+  if (gy + gh + 4 > H) throw new Error("신전 맵이 낮다 — 높이를 늘린다");
+  b.island([{ x: gx, y: gy, w: gw, h: gh }], "gs", [cx - 3, cx + 3]);
+
+  const shrineId = rng() < 0.65 ? "si-f18-bld-wind-crystal-cathedral" : "si-f18-bld-ancient-sky-shrine";
+  const shrineKit = b.kitOf(shrineId);
+  const shrine = b.building(shrineId, cx - Math.floor(shrineKit.width / 2), sy + 1, 1);
   if (!shrine) throw new Error("신전 자리가 없다");
-  const a = shrine.access[0]!;
-  const pw = 9, ph = 4;
-  // 문 앞 접근칸 아래 한 칸은 예약(소품 금지)이지만 포석은 깔아도 된다 — 잠깐 풀었다가 다시 예약한다.
-  const below = b.k(a.x, a.y + 1); b.reserved[below] = false;
-  if (!b.patch("plaza", { x: a.x - 4, y: a.y + 1, w: pw, h: ph }, "plaza")) b.notes.push("신전 앞 광장 자리가 없다");
-  b.reserved[below] = true;
-  b.vpath(a.x, a.y + ph + 1, sy + sh - 2);
-  b.zones.push({ name: "참배길", use: "path", rect: { x: a.x, y: a.y + ph + 1, w: 1, h: sy + sh - 2 - (a.y + ph) } });
-  // 옆 정원 섬 + 돌다리(광장 가운데 줄로 바로 — QA D18)
-  const by = a.y + 2;
+  const a0 = shrine.access[0]!;
+  const pw = shrine.access.length === 2 ? 12 : 11, ph = 4;
+  const savedRes = shrine.access.map((ac) => { const idx = b.k(ac.x, ac.y + 1); const old = b.reserved[idx]!; b.reserved[idx] = false; return [idx, old] as const; });
+  const px = a0.x - 5;
+  if (!b.patch("plaza", { x: px, y: a0.y + 1, w: pw, h: ph }, "plaza")) b.notes.push("신전 앞 광장 자리가 없다");
+  for (const [idx, old] of savedRes) b.reserved[idx] = old;
+
+  b.vpath(a0.x, a0.y + ph + 1, sy + sh - 2);
+  if (shrine.access[1]) b.vpath(shrine.access[1].x, a0.y + ph + 1, sy + sh - 2);
+  b.zones.push({ name: "참배길", use: "path", rect: { x: a0.x, y: a0.y + ph + 1, w: shrine.access.length, h: sy + sh - 2 - (a0.y + ph) } });
+
+  const by = a0.y + 2;
   const oy = by - 3;
   const ox = side === "w" ? sx - sgap - ow : sx + sw + sgap;
   b.island([{ x: ox, y: oy, w: ow, h: oh }], "gs");
   b.stoneH(side === "w" ? ox + ow - 1 : sx + sw - 1, side === "w" ? sx : ox, by);
-  b.hpath(side === "w" ? sx + 1 : a.x + 5, side === "w" ? a.x - 5 : sx + sw - 2, by);
-  // 광장: 축을 비우고 짝으로 — 수정 기둥 둘(뒤), 석상 둘(앞)
-  b.prop("si-crystal-pylon", a.x - 3, a.y + 1, 0, ["plaza"], ["plaza"]); b.prop("si-crystal-pylon", a.x + 3, a.y + 1, 0, ["plaza"], ["plaza"]);
-  b.prop("si-statue", a.x - 3, a.y + 3, 0, ["plaza"], ["plaza"]); b.prop("si-statue", a.x + 3, a.y + 3, 0, ["plaza"], ["plaza"]);
-  b.prop("si-banner", shrine.rect.x - 2, shrine.rect.y + shrine.rect.h - 3, 0); b.prop("si-banner", shrine.rect.x + shrine.rect.w + 1, shrine.rect.y + shrine.rect.h - 3, 0);
-  // 참배길: 비석 한 쌍 → 등불 한 쌍
-  const py = a.y + ph + 1;
-  b.prop("si-stele", a.x - 1, py, 0); b.prop("si-stele", a.x + 1, py, 0);
-  b.prop("si-lamppost", a.x - 1, py + 2, 0); b.prop("si-lamppost", a.x + 1, py + 2, 0);
-  // 샘(정원 섬 반대쪽, 섬 끝 가까이)
-  b.spring(side === "w" ? sx + sw - 4 : sx + 3, a.y + 5);
-  // 꽃나무숲: 신전 뒤 두 덩이 + 참배길 옆 두 덩이(대칭 모서리 대신 엇갈림 — QA D22)
-  b.grove(rng, side === "w" ? sx + 2 : sx + 3, sy + 1, 2, ["si-tree-blossom", "si-tree-blossom", "si-tree-round"]);
-  b.grove(rng, side === "w" ? sx + sw - 6 : sx + sw - 5, sy + 2, 2, ["si-tree-blossom", "si-tree-round"]);
-  b.grove(rng, a.x - 7 + ri(rng, 0, 1), py, ri(rng, 2, 3), ["si-tree-blossom", "si-tree-blossom", "si-tree-pine"]);
-  b.grove(rng, a.x + 4 + ri(rng, 0, 1), py + 1, 2, ["si-tree-blossom", "si-tree-round"]);
-  // 남북 밧줄 다리 → 참배 섬: 깃발 한 쌍이 다리 머리를 지키고, 길 양옆 꽃밭·등불(동서 막다른 길 없음 — QA D19)
-  b.ropeV(a.x, sy + sh - 1, gy);
-  b.vpath(a.x, gy + 1, gy + gh - 2);
-  b.prop("si-banner", a.x - 1, gy + 1, 0); b.prop("si-banner", a.x + 1, gy + 1, 0);
-  b.prop("si-lamppost", gx + 2, gy + 2, 0); b.prop("si-lamppost", gx + gw - 3, gy + 2, 0);
-  for (const fx of [gx + 1, gx + 3, gx + gw - 4, gx + gw - 2]) b.prop(fx % 2 ? "si-flowers-a" : "si-flowers-b", fx, gy + 4, 0);
-  b.prop("si-bush-flower", gx + 1, gy + 2, 0); b.prop("si-bush-flower", gx + gw - 2, gy + 2, 0);
-  // 정원 섬: 가운데 새 물그릇을 꽃이 두르고, 길 끝에 수정, 전망 벤치
-  const end = side === "w" ? ox + 1 : ox + ow - 2;
+  b.hpath(side === "w" ? sx + 1 : px + pw, side === "w" ? px - 1 : sx + sw - 2, by);
+
+  b.prop("si-f18-prop-winged-fountain", px + 1, a0.y + 1, 0, ["plaza"], ["plaza"])
+    || b.prop("si-f18-prop-levitation-core-monolith", px + 1, a0.y + 1, 0, ["plaza"], ["plaza"]);
+  b.prop("si-f18-prop-levitation-core-monolith", px + pw - 4, a0.y + 1, 0, ["plaza"], ["plaza"])
+    || b.prop("si-f18-prop-wind-organ-pipes", px + pw - 4, a0.y + 1, 0, ["plaza"], ["plaza"]);
+  b.prop("si-f18-prop-feather-banner-pole", shrine.rect.x - 3, shrine.rect.y + shrine.rect.h - 4, 0);
+  b.prop("si-f18-prop-feather-banner-pole", shrine.rect.x + shrine.rect.w + 1, shrine.rect.y + shrine.rect.h - 4, 0);
+
+  const py = a0.y + ph + 1;
+  b.prop("si-f18-prop-aether-streetlamp", a0.x - 2, py - 1, 0) || b.prop("si-stele", a0.x - 1, py, 0);
+  b.prop("si-f18-prop-aether-streetlamp", a0.x + 3, py - 1, 0) || b.prop("si-stele", a0.x + 2, py, 0);
+  b.spring(side === "w" ? sx + sw - 4 : sx + 3, a0.y + 4);
+  b.grove(rng, sx + 2, sy + 1, 2, ["si-f18-nat-golden-suntree", "si-f18-nat-azure-cloud-willow", "si-tree-blossom"]);
+  b.grove(rng, sx + sw - 6, sy + 2, 2, ["si-f18-nat-azure-cloud-willow", "si-f18-nat-golden-suntree", "si-tree-blossom"]);
+
+  b.ropeV(a0.x, sy + sh - 1, gy);
+  b.vpath(a0.x, gy + 1, gy + gh - 2);
+  b.prop("si-f18-prop-rune-teleport-pad", gx + 1, gy + 2, 0);
+  b.prop("si-f18-prop-windchime-arch", gx + gw - 4, gy + 2, 0) || b.prop("si-f18-nat-starflower-planter", gx + gw - 4, gy + 3, 0);
+  b.lampNear(a0.x, gy + 2);
+
   b.hpath(side === "w" ? ox + 2 : ox + 1, side === "w" ? ox + ow - 2 : ox + ow - 3, by);
-  b.prop("si-crystal-cluster", end, by, 0) || b.prop("si-crystal-small", end, by, 0);
-  const bxx = ox + 3;
-  b.prop("si-birdbath", bxx, by - 2, 0);
-  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [-1, -1], [1, -1]] as const) b.prop((dx + dy) % 2 ? "si-flowers-a" : "si-flowers-b", bxx + dx, by - 2 + dy, 0);
-  b.prop("si-bench", ox + 3, by + 2, 0); b.prop("si-tree-blossom", side === "w" ? ox + 5 : ox + 1, by + 1, 0) || b.prop("si-bush-flower", ox + 1, by + 2, 0);
-  b.fillEmpty(rng, 4, ["grove", "meadow", "grove"]);
+  b.prop("si-f18-prop-celestial-sundial", ox + 3, by - 3, 0) || b.prop("si-birdbath", ox + 4, by - 2, 0);
+  b.prop("si-f18-prop-marble-wing-bench", ox + 3, by + 2, 0) || b.prop("si-bench", ox + 3, by + 2, 0);
+  b.prop("si-f18-nat-starflower-planter", side === "w" ? ox + 1 : ox + ow - 4, by + 2, 0);
+  b.fillEmpty(rng, 4, ["grove", "rest", "meadow"]);
   b.edgeAccents(rng);
-  return { x: a.x, y: gy + gh - 2 };
+  return { x: a0.x, y: gy + gh - 2 };
 }
 
 // ═══════════════════════ 부두 ═══════════════════════
 function composeDock(b: Board, rng: () => number): SkyCell {
   const { W, H } = b;
-  const east = rng() < 0.5;                                  // 잔교·비공정이 동쪽(true) / 서쪽(false). 가게 섬은 반대쪽.
-  const ship = b.kitOf("si-airship");
-  const ww = 11, wh = 11, gap = 4;
-  const aw = Math.min(28, W - 2 - ww - gap - (ship.width + 4)), ah = 15;   // QA D14: 섬을 부두 거리 크기로
+  const east = rng() < 0.5;
+  const ww = W >= 53 ? 15 : 13, wh = 13, gap = 4;
+  const aw = Math.min(30, W - ww - gap - 5), ah = 14;
   if (ah + 14 > H) throw new Error("부두 맵이 낮다 — 높이를 늘린다");
-  const ax = east ? 1 + ww + gap : 1 + ship.width + 3, ay = 3;
-  const wx = east ? 1 : ax + aw + gap, wy = ay + 2;
-  b.island([...cutTop({ x: ax, y: ay, w: aw, h: ah }, east ? "w" : "e", 4, 2)], "gs");
-  const pr = ay + 9;
+  const wx = east ? 2 : 2 + aw + gap, wy = 2;
+  const ax = east ? wx + ww + gap : 2, ay = 2;
+
+  // 본섬 동·서 잔교 2곳(기함 갈레온 · 쾌속선) 자리 밑면만 얕게(2줄) 깎고 가운데는 웅장한 바위 기둥을 살린다.
+  const pierMainX = east ? ax + aw - 6 : ax + 3;
+  const pierSkiffX = east ? ax + 2 : ax + aw - 5;
+  const mainShallow: number[] = [];
+  for (let dx = -3; dx <= 6; dx++) mainShallow.push(pierMainX + dx);
+  for (let dx = -2; dx <= 4; dx++) mainShallow.push(pierSkiffX + dx);
+  b.island([...cutTop({ x: ax, y: ay, w: aw, h: ah }, east ? "w" : "e", 3, 2)], "gs", mainShallow);
+
+  const pr = ay + 8;
   const bottomY = ay + ah - 1;
   b.hpath(ax + 1, ax + aw - 2, pr);
-  b.zones.push({ name: "부두 길", use: "path", rect: { x: ax + 1, y: pr, w: aw - 2, h: 1 } });
-  // 등대는 잔교 쪽 섬 끝, 관리소는 등대에서 두 칸 띄워(QA D16)
-  const lh = b.kitOf("si-lighthouse"), dh = b.kitOf("si-dockhouse");
+  b.zones.push({ name: "비공정 항구 큰길", use: "path", rect: { x: ax + 1, y: pr, w: aw - 2, h: 1 } });
+
+  // 항로 유도 에테르 등대(5×7, 중앙 문 dx=2) + 비공정 중앙 계류 터미널(9×6, 쌍문 dx=3·5 + 3칸 포석 앞마당)
+  const lh = b.kitOf("si-f18-bld-aether-lighthouse"), dh = b.kitOf("si-f18-bld-skyship-dockhouse");
   const lhx = east ? ax + aw - lh.width - 1 : ax + 1;
-  const light = b.building("si-lighthouse", lhx, pr - 1 - lh.height, 1);
-  const dhx = east ? lhx - 3 - dh.width : lhx + lh.width + 3;
-  const dock = b.building("si-dockhouse", dhx, pr - 1 - dh.height, 1);
+  const light = b.building("si-f18-bld-aether-lighthouse", lhx, pr - 1 - lh.height, 1);
+  const dhx = east ? lhx - 2 - dh.width : lhx + lh.width + 2;
+  const dock = b.building("si-f18-bld-skyship-dockhouse", dhx, pr - 1 - dh.height, 1);
   for (const bb of [dock, light]) if (bb) b.connect(bb);
-  if (!light || !dock) b.notes.push("등대·관리소 자리가 모자라다");
-  // 잔교: 섬 끝 세 칸, 풀 가장자리 줄부터(길과 같은 높이로 이어진다 — QA D11)
-  const pierX = east ? ax + aw - 3 : ax;
-  const rows = 6;
-  b.vpath(pierX + 1, pr + 1, bottomY - 1);
-  b.pier(pierX, bottomY, rows);
-  // 비공정: 잔교 옆 하늘, 갑판 줄(키트 4번째 줄)에 건널판 한 칸(QA D12)
-  const deckRow = bottomY + 3;
-  const shipX = east ? pierX + 4 : pierX - 1 - ship.width;
-  const shipY = deckRow - 3;
-  const plankX = east ? pierX + 3 : pierX - 1;
-  let shipOk = shipX >= 0 && shipX + ship.width <= W && shipY + ship.height <= H;
-  for (let yy = shipY; yy < shipY + ship.height && shipOk; yy++) for (let xx = shipX; xx < shipX + ship.width; xx++) if (b.u(xx, yy) !== "sky") shipOk = false;
-  if (shipOk && b.u(plankX, deckRow) === "sky") {
-    b.stamp(ship, shipX, shipY, "prop"); b.props.push({ kit: "si-airship", x: shipX, y: shipY });
-    b.setUpper(plankX, deckRow, "bridge-h", "bridge"); b.targets.push({ x: plankX, y: deckRow });
-    b.zones.push({ name: "비공정 정박(건널판)", use: "airship", rect: { x: Math.min(shipX, plankX), y: shipY, w: ship.width + 1, h: ship.height } });
-  } else b.notes.push("비공정 자리가 섬과 겹쳐 뺐다");
-  b.prop("si-bollard", east ? pierX + 2 : pierX, deckRow - 1, 0, ["deck"], ["deck"]);
-  b.prop("si-bollard", east ? pierX + 2 : pierX, deckRow + 1, 0, ["deck"], ["deck"]);
-  b.prop("si-ropecoil", east ? pierX : pierX + 2, bottomY + 1, 0, ["deck"], ["deck"]);
-  b.prop("si-windsock", east ? pierX - 1 : pierX + 3, bottomY - 2, 0) || b.prop("si-windsock", east ? pierX - 1 : pierX + 3, bottomY - 3, 0);
-  b.lampNear(pierX + 1, bottomY);
-  // 짐 마당: 잔교 머리 옆 포석 마당(테두리 없음), 짐은 마당 가장자리에 무더기로(QA D13)
-  const yw = 7, yx = east ? pierX - 1 - yw : pierX + 4, yy = pr + 2;
-  if (b.patch("plaza", { x: yx, y: yy, w: yw, h: 3 }, "plaza", false)) {
-    b.zones.push({ name: "짐 마당", use: "yard", rect: { x: yx, y: yy, w: yw, h: 3 } });
-    b.vpath(yx + Math.floor(yw / 2), pr + 1, yy - 1);
-    b.hpath(east ? yx + yw : pierX + 2, east ? pierX : yx - 1, yy + 2);
-    const far = east ? yx : yx + yw - 2;
-    b.prop("si-crates", far, yy, 0, ["plaza"], ["plaza"]);
-    b.prop("si-crate", east ? far + 2 : far - 1, yy, 0, ["plaza"], ["plaza"]);
-    b.prop("si-barrel", east ? yx + yw - 1 : yx, yy, 0, ["plaza"], ["plaza"]);
-    b.prop("si-barrel", east ? yx + yw - 2 : yx + 1, yy, 0, ["plaza"], ["plaza"]);
-    b.prop("si-cart", east ? yx - 3 : yx + yw + 1, yy, 0) || b.prop("si-cart", east ? yx - 3 : yx + yw + 1, yy + 1, 0);
+  if (!light || !dock) b.notes.push("등대·터미널 자리가 모자라다");
+
+  // 터미널 반대쪽 북쪽 녹지: 황금 태양수(4×5) + 풍력 회전 탑(3×5)
+  const greenX = east ? ax + 1 : dhx + dh.width + 2;
+  b.prop("si-f18-nat-golden-suntree", greenX, pr - 6, 0) || b.prop("si-f18-nat-azure-cloud-willow", greenX, pr - 5, 0);
+  b.prop("si-f18-str-wind-vane-pylon", east ? greenX + 5 : ax + aw - 4, ay + 2, 0);
+
+  // 제1잔교(기함 부두): 잔교 끝 남쪽 하늘에 왕립 기함 비공정 갈레온(8×4) 중앙 선체(col=3) 정렬 계류
+  const mainPierRows = 5;
+  b.vpath(pierMainX + 1, pr + 1, bottomY - 1);
+  b.pier(pierMainX, bottomY, mainPierRows);
+  if (!b.moorAirshipAtPierTip("si-f18-veh-royal-sky-galleon", pierMainX, bottomY, mainPierRows, 3)) {
+    b.notes.push("왕립 기함 갈레온 계류 자리가 부족하다");
   }
-  b.prop("si-wind-turbine", east ? ax + 2 : ax + aw - 4, ay + 1, 1);
-  // 가게 섬: 밧줄 다리 + 집 + 노점(가게 간판 대신 노점 차양) + 짐, 길은 문에서 끝난다(QA D17)
-  b.island([{ x: wx, y: wy, w: ww, h: wh }], "gs");
+  // 계류 말뚝·밧줄은 잔교 위가 아닌 잔교 머리 옆 풀밭에만 놓는다(잔교 외곽 난간 보존)
+  b.prop("si-ropecoil", east ? pierMainX - 1 : pierMainX + 3, bottomY - 1, 0);
+  b.prop("si-f18-prop-windsock-mast", east ? pierMainX + 3 : pierMainX - 2, bottomY - 4, 0)
+    || b.prop("si-windsock", east ? pierMainX + 3 : pierMainX - 1, bottomY - 2, 0);
+
+  // 제2잔교(정찰 부두): 반대편 잔교 끝 남쪽 하늘에 고속 정찰 비공정 쾌속선(5×3) 조종석 중앙(col=2) 정렬 계류
+  const skiffPierRows = 4;
+  b.vpath(pierSkiffX + 1, pr + 1, bottomY - 1);
+  b.pier(pierSkiffX, bottomY, skiffPierRows);
+  if (!b.moorAirshipAtPierTip("si-f18-veh-cloud-cutter-skiff", pierSkiffX, bottomY, skiffPierRows, 2)) {
+    b.notes.push("구름 쾌속선 계류 자리가 부족하다");
+  }
+  b.prop("si-bollard", east ? pierSkiffX + 3 : pierSkiffX - 1, bottomY - 1, 0);
+
+  // 본섬 남쪽 중앙: 탑승·화물 광장(시간표 게시판·대닻 기념비·황동 볼라드) + 하늘빛 구름버들
+  const spanL = Math.min(pierMainX, pierSkiffX) + 4;
+  const spanR = Math.max(pierMainX, pierSkiffX) - 2;
+  const yw = Math.min(11, spanR - spanL - 4);
+  const yx = east ? spanR - yw : spanL + 4;
+  const yy = pr + 1;
+  if (yw >= 8 && b.patch("plaza", { x: yx, y: yy, w: yw, h: 3 }, "plaza", false)) {
+    b.zones.push({ name: "탑승·화물 광장", use: "yard", rect: { x: yx, y: yy, w: yw, h: 3 } });
+    b.prop("si-f18-prop-skymap-board", yx, yy, 0, ["plaza"], ["plaza"]);
+    b.prop("si-f18-prop-sky-anchor-monument", yx + yw - 3, yy, 0, ["plaza"], ["plaza"]);
+    b.prop("si-f18-prop-brass-mooring-bollard", yx + Math.floor(yw / 2) - 1, yy + 1, 0, ["plaza"], ["plaza"]);
+  }
+  b.prop("si-f18-nat-azure-cloud-willow", east ? spanL : spanR - 3, pr + 1, 0)
+    || b.prop("si-f18-prop-cloudwool-cart", east ? spanL : spanR - 2, pr + 2, 0);
+
+  // 주점·화물창고 섬: 밧줄 다리 + 선원 주점 순풍정(7×5, 중앙 문 dx=3) + 화물 잔교 끝 열기구 화물 운반선(6×4) 중앙(col=2) 계류
+  const cargoPierX = wx + Math.floor((ww - 3) / 2);
+  const wShallow = Array.from({ length: ww }, (_, i) => wx + i);
+  b.island([{ x: wx, y: wy, w: ww, h: wh }], "gs", wShallow);
+  const wBottomY = wy + wh - 1;
   const landing = east ? wx + ww - 1 : wx;
   b.ropeH(east ? landing : ax + aw - 1, east ? ax : landing, pr);
-  const house = b.building(pick(rng, ["si-cottage-blue", "si-cottage-red"]), east ? wx + 1 : wx + ww - 6, pr - 6, 0);
-  if (house) {
-    const door = house.access[0]!;
+
+  const tavKit = b.kitOf("si-f18-bld-skypirate-tavern");
+  const tavX = east ? wx + 1 : wx + ww - 1 - tavKit.width;
+  const tavern = b.building("si-f18-bld-skypirate-tavern", tavX, pr - 1 - tavKit.height, 0)
+    ?? b.building("si-cottage-blue", east ? wx + 1 : wx + ww - 6, pr - 6, 0);
+  if (tavern) {
+    const door = tavern.access[0]!;
     b.hpath(Math.min(door.x, east ? landing - 1 : landing + 1), Math.max(door.x, east ? landing - 1 : landing + 1), pr);
-    b.connect(house);
-    b.prop("si-stall", east ? wx + 7 : wx + 1, pr - 4, 0);
-    b.prop("si-barrel", east ? wx + 7 : wx + 3, pr + 1, 0); b.prop("si-crate", east ? wx + 8 : wx + 2, pr + 1, 0);
-  } else b.notes.push("가게 섬 집 자리가 없다");
+    b.connect(tavern);
+  } else b.notes.push("주점 섬 건물 자리가 없다");
+
+  b.hpath(Math.min(cargoPierX + 1, east ? landing - 1 : landing + 1), Math.max(cargoPierX + 1, east ? landing - 1 : landing + 1), pr);
+  b.vpath(cargoPierX + 1, pr + 1, wBottomY - 1);
+  const cargoPierRows = 4;
+  b.pier(cargoPierX, wBottomY, cargoPierRows);
+  if (!b.moorAirshipAtPierTip("si-f18-veh-balloon-cargo-barge", cargoPierX, wBottomY, cargoPierRows, 2)) {
+    b.notes.push("열기구 화물 운반선 계류 자리가 부족하다");
+  }
+  b.prop("si-ropecoil", cargoPierX - 1, wBottomY - 1, 0);
+  b.prop("si-f18-prop-cloudwool-cart", east ? wx + 1 : wx + ww - 4, pr + 1, 0);
+  b.prop("si-f18-nat-starflower-planter", east ? wx + ww - 4 : wx + 1, pr + 1, 0);
+  if (ww >= 15) {
+    b.prop("si-f18-prop-skyfruit-stall", east ? wx + ww - 5 : wx + 1, pr - 4, 0)
+      || b.prop("si-f18-prop-floating-lanterns", east ? wx + ww - 3 : wx + 1, pr - 4, 0);
+  }
   b.lampNear(east ? landing - 1 : landing + 1, pr);
   b.lampNear(east ? ax + 1 : ax + aw - 2, pr);
-  b.grove(rng, east ? wx + 2 : wx + ww - 4, pr + 2, 1, ["si-tree-young", "si-tree-round"]);
-  b.grove(rng, ax + Math.floor(aw / 2) - 2 + ri(rng, -2, 2), ay, 2, ["si-tree-pine", "si-tree-round"]);
-  b.fillEmpty(rng, 5, ["grove", "meadow", "rocks"]);
+  b.fillEmpty(rng, 5, ["grove", "rest", "rocks"]);
   b.edgeAccents(rng);
   return { x: ax + Math.floor(aw / 2), y: pr };
 }
@@ -821,166 +929,278 @@ function composeDock(b: Board, rng: () => number): SkyCell {
 // ═══════════════════════ 섬 사슬 ═══════════════════════
 function composeArchipelago(b: Board, rng: () => number): SkyCell {
   const { W, H } = b;
-  // 섬 넷, 크기·높이를 엇갈린다(QA D26): 북서 집 섬 · 북동 풍차 밭 섬 · 남서 장터 섬 · 남동 천문대 정원 섬.
-  const A = { x: 2, y: 2, w: 19 + ri(rng, 0, 3), h: 12 };
-  const Bx = A.x + A.w + 5 + ri(rng, 0, 1);
-  const B = { x: Bx, y: 3, w: W - 2 - Bx, h: 11 };
-  const C = { x: 3 + ri(rng, 0, 2), y: A.y + A.h + 8, w: 17, h: 11 };
-  const Dx = C.x + C.w + 6;
-  const D = { x: Dx, y: B.y + B.h + 8 + ri(rng, 0, 1), w: W - 2 - Dx, h: 11 };
-  if (B.w < 16 || D.w < 14) throw new Error("섬 사슬 맵이 좁다 — 폭을 늘린다");
-  if (D.y + D.h + 6 > H || C.y + C.h + 5 > H) throw new Error("섬 사슬 맵이 낮다 — 높이를 늘린다");
-  const rab = A.y + 9;                                       // 북쪽 두 섬의 큰길 = 동서 다리 줄
-  const cr = D.y + 8;                                        // 남쪽 두 섬의 큰길 = 돌다리 줄
-  if (cr < C.y + 2 || cr > C.y + C.h - 2) throw new Error("섬 사슬 남쪽 길 줄이 맞지 않는다");
-  const xac = Math.max(A.x + 3, Math.min(A.x + A.w - 4, C.x + 3 + ri(rng, 0, 4)));
+  const A = { x: 2, y: 2, w: 19 + ri(rng, 0, 2), h: 12 };
+  const Bx = A.x + A.w + 4 + ri(rng, 0, 1);
+  const B = { x: Bx, y: 2, w: W - 2 - Bx, h: 12 };
+  const C = { x: 2 + ri(rng, 0, 1), y: A.y + A.h + 7, w: 19, h: 12 };
+  const Dx = C.x + C.w + 5;
+  const D = { x: Dx, y: B.y + B.h + 7, w: W - 2 - Dx, h: 12 };
+  if (B.w < 16 || D.w < 16) throw new Error("섬 사슬 맵이 좁다 — 폭을 늘린다");
+  if (D.y + D.h + 5 > H || C.y + C.h + 5 > H) throw new Error("섬 사슬 맵이 낮다 — 높이를 늘린다");
+  const rab = A.y + 8;
+  const cr = D.y + 8;
+  const xac = Math.max(A.x + 3, Math.min(A.x + A.w - 4, C.x + 4 + ri(rng, 0, 4)));
   const xbd = Math.max(Math.max(B.x, D.x) + 3, Math.min(Math.min(B.x + B.w, D.x + D.w) - 4, D.x + D.w - 6 - ri(rng, 0, 3)));
-  b.island(cutTop(A, "w", 3, 2), "gs", [xac]); b.island(cutTop(B, "e", 3, 2), "gs", [xbd]); b.island([C], "gs"); b.island(cutTop(D, "e", 2, 1), "gs");
-  // 길망(먼저 깔아 다리 머리·접근을 예약한다 — QA D27·D28)
+  const aShallow = Array.from({ length: A.w }, (_, i) => A.x + i);
+  const bShallow = Array.from({ length: B.w }, (_, i) => B.x + i);
+  const cShallow = Array.from({ length: C.w }, (_, i) => C.x + i);
+  const dShallow = Array.from({ length: D.w }, (_, i) => D.x + i);
+  b.island(cutTop(A, "w", 3, 2), "gs", aShallow);
+  b.island(cutTop(B, "e", 3, 2), "gs", bShallow);
+  b.island([C], "gs", cShallow);
+  b.island(cutTop(D, "e", 2, 1), "gs", dShallow);
+
   b.hpath(A.x + 1, A.x + A.w - 1, rab); b.hpath(B.x, B.x + B.w - 2, rab);
   b.ropeH(A.x + A.w - 1, B.x, rab);
   b.vpath(xac, rab + 1, A.y + A.h - 2); b.ropeV(xac, A.y + A.h - 1, C.y); b.vpath(xac, C.y + 1, cr);
   b.vpath(xbd, rab + 1, B.y + B.h - 2); b.ropeV(xbd, B.y + B.h - 1, D.y); b.vpath(xbd, D.y + 1, cr);
   b.hpath(C.x + 1, C.x + C.w - 1, cr); b.hpath(D.x, D.x + D.w - 2, cr);
   b.stoneH(C.x + C.w - 1, D.x, cr);
-  for (const [x, y] of [[xac, C.y + 1], [xac, C.y + 2], [xbd, D.y + 1], [xbd, D.y + 2], [A.x + A.w - 2, rab], [B.x + 1, rab]] as const) b.reserve({ x, y, w: 1, h: 1 });
-  // A: 집 둘(엇갈린 발 줄)
-  const homes = [pick(rng, ["si-cottage-red", "si-cottage-blue"]), "si-tower-house"];
+  for (const [x, y] of [[xac, C.y + 1], [xac, C.y + 2], [xbd, D.y + 1], [xbd, D.y + 2], [A.x + A.w - 2, rab], [B.x + 1, rab]] as const) {
+    b.reserve({ x, y, w: 1, h: 1 });
+  }
+
+  const aHomes = rng() < 0.5
+    ? ["si-f18-bld-cloudberry-bakery", "si-f18-bld-cloud-weaver-atelier"]
+    : ["si-f18-bld-cloud-weaver-atelier", "si-f18-bld-skyknight-barracks"];
   let hx = A.x + 2;
-  for (const id of homes) {
+  for (const id of aHomes) {
     const kit = b.kitOf(id);
-    for (let dx = 0; dx < 6; dx++) { if (Math.abs(hx + dx + 1 - xac) <= 1) continue; const bb = b.building(id, hx + dx, rab - 1 - (rng() < 0.4 ? 1 : 0) - kit.height, 1) ?? b.building(id, hx + dx, rab - 1 - kit.height, 1); if (bb) { b.connect(bb); hx = hx + dx + kit.width + 3; break; } }
+    for (let dx = 0; dx < 5; dx++) {
+      const bb = b.building(id, hx + dx, rab - 1 - (rng() < 0.4 ? 1 : 0) - kit.height, 1)
+        ?? b.building(id, hx + dx, rab - 1 - kit.height, 1);
+      if (bb) { b.connect(bb); hx = hx + dx + kit.width + 2; break; }
+    }
   }
   b.lampNear(A.x + A.w - 3, rab);
-  // B: 풍차 + 울타리 밭(문은 남쪽, 길에서 바로)
-  const mill = b.building("si-windmill", B.x + 2, rab - 1 - 7, 1);
+
+  const bBldId = rng() < 0.6 ? "si-f18-bld-aether-forge-smithy" : "si-f18-bld-sunstone-greenhouse";
+  const bKit = b.kitOf(bBldId);
+  const mill = b.building(bBldId, B.x + 2, rab - 1 - bKit.height, 1);
   if (mill) b.connect(mill);
-  const fw = Math.min(7, B.w - 12), field = { x: B.x + 9, y: B.y + 3, w: fw, h: 3 };
+  const fw = Math.min(6, B.w - 13), field = { x: B.x + 10, y: B.y + 3, w: fw, h: 3 };
   if (fw >= 4 && b.patch("field", field, "field")) {
     const gateX = field.x + Math.floor(fw / 2);
-    for (let yy = field.y; yy < field.y + field.h; yy++) for (let xx = field.x; xx < field.x + fw; xx++) b.prop(yy === field.y + 1 ? "si-crop-cabbage" : "si-crop-wheat", xx, yy, 0, ["field"], ["field"]);
+    for (let yy = field.y; yy < field.y + field.h; yy++) for (let xx = field.x; xx < field.x + fw; xx++) {
+      b.prop(yy === field.y + 1 ? "si-crop-cabbage" : "si-crop-wheat", xx, yy, 0, ["field"], ["field"]);
+    }
     b.fenceAround(field, gateX, "s");
-    const fy = field.y + field.h;
-    b.vpath(gateX, fy, rab - 1);
-    b.prop("si-haybale", field.x + fw + 1, fy, 0) || b.prop("si-haybale", field.x - 2, fy, 0);
-    b.zones.push({ name: "밭", use: "field", rect: field });
+    b.vpath(gateX, field.y + field.h, rab - 1);
+    b.prop("si-f18-prop-cloudwool-cart", field.x, rab + 1, 0) || b.prop("si-haybale", field.x, rab + 1, 0);
   }
   b.lampNear(B.x + 1, rab);
-  // C: 장터(포석 + 우물 + 노점) + 집 하나
+
   const left = xac > C.x + C.w / 2;
-  const mx = left ? C.x + 1 : C.x + C.w - 8;
-  if (b.patch("plaza", { x: mx, y: cr - 4, w: 7, h: 3 }, "plaza", false)) {
-    b.vpath(mx + 3, cr - 1, cr - 1);
-    b.prop("si-well", left ? mx + 1 : mx + 4, cr - 4, 0, ["plaza"], ["plaza"]);
-    b.prop("si-stall", left ? mx + 4 : mx, cr - 4, 0, ["plaza"], ["plaza"]) || b.prop("si-barrel", mx + 5, cr - 4, 0, ["plaza"], ["plaza"]);
-    b.zones.push({ name: "장터", use: "market", rect: { x: mx, y: cr - 4, w: 7, h: 3 } });
+  const mx = left ? C.x + 1 : C.x + C.w - 10;
+  if (b.patch("plaza", { x: mx, y: cr - 5, w: 9, h: 4 }, "plaza", false)) {
+    b.vpath(mx + 4, cr - 1, cr - 1);
+    b.prop("si-f18-prop-winged-fountain", left ? mx : mx + 5, cr - 5, 0, ["plaza"], ["plaza"]);
+    b.prop("si-f18-prop-skyfruit-stall", left ? mx + 5 : mx, cr - 5, 0, ["plaza"], ["plaza"]);
+    b.zones.push({ name: "하늘 장터", use: "market", rect: { x: mx, y: cr - 5, w: 9, h: 4 } });
   }
-  b.prop("si-bench", left ? C.x + C.w - 5 : C.x + 2, cr + 1, 0);
+  b.prop("si-f18-prop-marble-wing-bench", left ? C.x + C.w - 5 : C.x + 2, cr + 1, 0)
+    || b.prop("si-bench", left ? C.x + C.w - 4 : C.x + 2, cr + 1, 0);
   b.lampNear(C.x + C.w - 2, cr);
-  // D: 천문대 + 수정 정원(다리 쪽 반대편)
-  const obsX = xbd < D.x + D.w / 2 ? D.x + D.w - 8 : D.x + 2;
-  const obs = b.building("si-observatory", obsX, cr - 7, 1);
+
+  const obsKit = b.kitOf("si-f18-bld-celestial-observatory");
+  const obsX = xbd < D.x + D.w / 2 ? D.x + D.w - 2 - obsKit.width : D.x + 2;
+  const obs = b.building("si-f18-bld-celestial-observatory", obsX, cr - 1 - obsKit.height, 1)
+    ?? b.building("si-observatory", obsX, cr - 7, 1);
   if (obs) b.connect(obs);
-  b.prop("si-crystal-pylon", obs ? (obsX > D.x + 3 ? obsX - 2 : obsX + 6) : D.x + 2, cr - 3, 0);
-  b.prop("si-crystal-cluster", D.x + 1, cr - 2, 0) || b.prop("si-crystal-small", D.x + 2, cr + 1, 0);
+  const padX = xbd < D.x + D.w / 2 ? D.x + 1 : D.x + D.w - 4;
+  b.prop("si-f18-prop-rune-teleport-pad", padX, cr - 4, 0);
+  b.prop("si-f18-prop-celestial-sundial", padX, cr + 1, 0)
+    || b.prop("si-f18-prop-levitation-core-monolith", padX, cr - 4, 0);
   b.lampNear(D.x + 1, cr);
-  b.fillEmpty(rng, 8, ["grove", "meadow", "grove", "rocks"]);
+  b.fillEmpty(rng, 8, ["grove", "rest", "meadow", "rocks"]);
   b.edgeAccents(rng);
   return { x: A.x + 3, y: rab };
 }
 
 // ═══════════════════════ 실내 방 ═══════════════════════
-type Furn = (b: Board, x0: number, y0: number, w: number, h: number, rng: () => number) => void;
+type Furn = (b: Board, x0: number, y0: number, w: number, h: number, ex: number, wallRows: number, rng: () => number) => void;
 const F: readonly Use[] = ["floor"], FW: readonly Use[] = ["floor", "wall"];
-const ROOM: Readonly<Record<SkyRoomStyle, { w: number; h: number; floor: string; wall: string; win: [string, string | null][]; furn: Furn }>> = {
+
+/** 4×4 바닥 키트를 4배수 폭·높이 방 마루에 온전한 단위로 타일링한다. */
+function tileRoomFloorWithKit(b: Board, kitId: string, x0: number, y0: number, w: number, h: number): void {
+  const kit = b.pal.kit(kitId);
+  if (!kit || w % kit.width !== 0 || h % kit.height !== 0) return;
+  for (let dy = 0; dy < h; dy++) {
+    const row = kit.rows[dy % kit.height]!;
+    for (let dx = 0; dx < w; dx++) {
+      const t = row.tiles[dx % kit.width] ?? -1;
+      if (t >= 0) { b.lower[b.k(x0 + dx, y0 + dy)] = t; b.use[b.k(x0 + dx, y0 + dy)] = "floor"; }
+    }
+  }
+}
+
+/** 4×3 내벽 키트를 4배수 폭(`w % 4 === 0`) 북벽에만 온전한 베이 단위로 타일링한다(잘린 벽 조각 원천 금지). */
+function tileNorthWallWithKit(b: Board, kitId: string, x0: number, y0: number, w: number): boolean {
+  const kit = b.pal.kit(kitId);
+  if (!kit || kit.height !== 3 || y0 < 3 || w % kit.width !== 0) return false;
+  for (let ry = 0; ry < 3; ry++) {
+    const row = kit.rows[ry]!;
+    for (let dx = 0; dx < w; dx++) {
+      const t = row.tiles[dx % kit.width] ?? -1;
+      if (t >= 0) { b.lower[b.k(x0 + dx, y0 - 3 + ry)] = t; b.use[b.k(x0 + dx, y0 - 3 + ry)] = "wall"; }
+    }
+  }
+  return true;
+}
+
+const ROOM: Readonly<Record<SkyRoomStyle, { minW: number; minH: number; floor: string; wall: string; wallKit?: string; floorKit?: string; win: [string, string | null][]; furn: Furn }>> = {
   cottage: {
-    // QA D33·D34: 난로는 벽에 붙이고(벽 아랫줄과 겹침), 방을 줄여 부엌·식탁 구역을 둔다.
-    w: 9, h: 7, floor: "floor-wood", wall: "plaster", win: [["wall-plaster-win", "wall-plaster-low-win"], ["wall-plaster-win", "wall-plaster-low-win"]],
-    furn: (b, x0, y0, w, h, rng) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-hearth", cx - 1, y0 - 1, 0, F, FW);
-      b.prop("si-rug", cx - 1, y0 + 1, 0, F, F);
-      b.prop("si-bed", x0, y0 - 1, 0, F, FW) || b.prop("si-bed", x0, y0, 0, F, FW);
-      b.prop("si-cupboard", x0 + 1, y0 - 1, 0, F, FW);
-      b.prop("si-wardrobe", x0 + w - 2, y0 - 1, 0, F, FW);
-      const east = rng() < 0.5;
-      b.prop("si-table", east ? x0 + w - 3 : x0 + 1, y0 + 3, 0, F, F);
-      b.prop("si-chair", east ? x0 + w - 4 : x0 + 3, y0 + 3, 0, F); b.prop("si-chair", east ? x0 + w - 1 : x0, y0 + 3, 0, F);
-      b.prop("si-basin", east ? x0 : x0 + w - 1, y0 + h - 2, 0, F); b.prop("si-chest", east ? x0 : x0 + w - 1, y0 + 2, 0, F);
-      b.prop("si-plant", east ? x0 + w - 1 : x0, y0 + h - 1, 0, F);
+    minW: 9, minH: 7, floor: "floor-wood", wall: "plaster",
+    win: [["wall-plaster-win", "wall-plaster-low-win"], ["wall-plaster-win", "wall-plaster-low-win"]],
+    furn: (b, x0, y0, w, h, _ex, wallRows, rng) => {
+      if (wallRows >= 3) b.prop("si-f18-in-wall-wind-compass", x0 + 5, y0 - 3, 0, FW, FW);
+      b.prop("si-f18-in-clouddown-canopy-bed", x0, y0 - 1, 0, F, FW)
+        || b.prop("si-bed", x0, y0 - 1, 0, F, FW);
+      b.prop("si-hearth", x0 + w - 4, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-winged-sky-chest", x0 + w - 2, y0 - 1, 0, F, FW)
+        || b.prop("si-wardrobe", x0 + w - 2, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-cloud-porcelain-teaset", x0 + w - 3, y0 + 2, 0, F, F)
+        || b.prop("si-table", x0 + w - 3, y0 + 3, 0, F, F);
+      if (rng() < 0.5) {
+        b.prop("si-f18-in-skytavern-brass-bar", x0, y0 + h - 3, 0, F, F)
+          || b.prop("si-f18-in-skysilk-woven-rug", x0, y0 + 3, 0, F, F);
+      } else {
+        b.prop("si-f18-in-skysilk-woven-rug", x0, y0 + 3, 0, F, F);
+        b.prop("si-f18-in-floating-orb-lamp", x0, y0 + h - 3, 0, F, F);
+      }
+      b.prop("si-plant", x0 + w - 1, y0 + h - 1, 0, F);
     },
   },
   shrine: {
-    w: 11, h: 10, floor: "floor-stone", wall: "stone", win: [["wall-stone-arch", null], ["banner-wall", null], ["wall-stone-arch", null]],
-    furn: (b, x0, y0, w, h) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-altar", cx - 1, y0 - 1, 0, F, FW);
-      // 긴 깔개는 공물 앞에서 출구 바로 위까지 끊김 없이(조수 r1 지적) — 출구 통로 예약 칸도 걷는 깔개는 덮어도 된다.
+    minW: 11, minH: 10, floor: "floor-mosaic", wall: "stone",
+    wallKit: "si-f18-in-marble-gold-wall",
+    floorKit: "si-f18-ter-sanctum-mosaic",
+    win: [["wall-stone-arch", null], ["banner-wall", null], ["wall-stone-arch", null]],
+    furn: (b, x0, y0, w, h, ex, wallRows) => {
+      // 4×3 백옥 금장 내벽은 2칸마다 아치 창(dx=0..1, 2..3, 4..5 …)이고 홀수→짝수 경계가 기둥이다 — 아치 정중앙(짝수 dx)에만 2×2 문장을 대칭으로 건다.
+      if (wallRows >= 3 && w % 4 === 0) {
+        if (w >= 16) {
+          b.prop("si-f18-in-wall-winged-crest", x0 + 4, y0 - 3, 0, FW, FW);   // dx = 4..5 (3번째 아치 정중앙, 좌벽에서 4칸)
+          b.prop("si-f18-in-wall-winged-crest", x0 + 10, y0 - 3, 0, FW, FW);  // dx = 10..11 (6번째 아치 정중앙, 우벽에서 4칸)
+        } else {
+          b.prop("si-f18-in-wall-winged-crest", x0 + 4, y0 - 3, 0, FW, FW);
+        }
+      }
+      // 정면 중앙(출구 열 ex 기준): 대신관 황금 날개 보좌(3×3) + 바람의 성전 독서 제단(3×3)
+      b.prop("si-f18-in-sun-hierophant-throne", ex - 1, y0 - 1, 0, F, FW)
+        || b.prop("si-altar", ex - 1, y0 - 1, 0, F, FW);
+      let rugStart = y0 + 2;
+      if (h >= 12) {
+        if (b.prop("si-f18-in-winged-lectern-altar", ex - 1, y0 + 3, 0, F, F)) rugStart = y0 + 6;
+      } else {
+        b.prop("si-offering", ex, y0 + 2, 0, F);
+        rugStart = y0 + 3;
+      }
       const rug = b.kitOf("si-rug-long");
-      for (let y = y0 + 2; y + 1 <= y0 + h - 1; y += 2) { b.stamp(rug, cx, y, "floor"); b.props.push({ kit: "si-rug-long", x: cx, y }); b.reserve({ x: cx, y, w: 1, h: 2 }); }
-      b.prop("si-offering", cx, y0 + 1, 0, ["floor", "deck"]);
-      b.prop("si-cushion", cx - 2, y0 + 2, 0, F); b.prop("si-cushion", cx + 2, y0 + 2, 0, F);
-      b.prop("si-incense", cx - 3, y0, 0, F); b.prop("si-incense", cx + 3, y0, 0, F);
-      for (const y of [y0 + 3, y0 + 6]) { b.prop("si-lantern-floor", cx - 3, y, 0, F, F); b.prop("si-lantern-floor", cx + 3, y, 0, F, F); }
-      b.prop("si-plant", x0, y0 + h - 1, 0, F); b.prop("si-plant", x0 + w - 1, y0 + h - 1, 0, F);
-      b.prop("si-statue", x0, y0 - 1, 0, F, FW); b.prop("si-statue", x0 + w - 1, y0 - 1, 0, F, FW);
-      b.prop("si-bookshelf", x0 + 1, y0 - 1, 0, F, FW); b.prop("si-chest", x0 + w - 2, y0, 0, F);
+      for (let y = rugStart; y + 1 <= y0 + h - 1; y += 2) {
+        b.stamp(rug, ex, y, "floor"); b.props.push({ kit: "si-rug-long", x: ex, y }); b.reserve({ x: ex, y, w: 1, h: 2 });
+      }
+      // 북벽 좌우: 천공 고문서 서가(4×3) · 에테르 비약 진열장(3×3)
+      b.prop("si-f18-in-skyscroll-bookcase", x0, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-aether-vial-cabinet", x0 + w - 3, y0 - 1, 0, F, FW);
+
+      if (w >= 16 && h >= 12) {
+        // 16×12 대형 성소: y0 행 전체를 열어 통행 포켓을 없애고, 보좌 대각선 앞 좌우 대칭 위치에 부유 촛대 배치
+        b.prop("si-f18-in-levitating-candelabra", ex - 4, y0 + 1, 0, F, F);
+        b.prop("si-f18-in-levitating-candelabra", ex + 3, y0 + 1, 0, F, F);
+        b.prop("si-f18-in-golden-wind-harp", x0, y0 + 4, 0, F, F);
+        b.prop("si-f18-in-skysilk-woven-rug", x0 + 3, y0 + 5, 0, F, F);
+        b.prop("si-f18-in-armillary-orrery", x0 + w - 2, y0 + 4, 0, F, F);
+        b.prop("si-f18-in-winged-sky-chest", ex + 3, y0 + 5, 0, F, F);
+        b.prop("si-f18-in-skyknight-armor-stand", x0, y0 + h - 4, 0, F, F);
+        b.prop("si-f18-in-skyknight-armor-stand", x0 + w - 2, y0 + h - 4, 0, F, F);
+        b.prop("si-f18-in-floating-orb-lamp", ex - 3, y0 + h - 4, 0, F, F);
+        b.prop("si-f18-in-floating-orb-lamp", ex + 3, y0 + h - 4, 0, F, F);
+      } else {
+        b.prop("si-f18-in-golden-wind-harp", x0, y0 + 3, 0, F, F);
+        b.prop("si-f18-in-winged-lectern-altar", x0 + w - 3, y0 + 3, 0, F, F)
+          || b.prop("si-f18-in-skyknight-armor-stand", x0 + w - 2, y0 + 3, 0, F, F);
+        b.prop("si-f18-in-levitating-candelabra", x0, y0 + h - 3, 0, F, F);
+        b.prop("si-f18-in-winged-sky-chest", x0 + w - 2, y0 + h - 2, 0, F, F);
+        b.prop("si-f18-in-floating-orb-lamp", ex - 2, y0 + 4, 0, F, F);
+        b.prop("si-f18-in-floating-orb-lamp", ex + 2, y0 + 4, 0, F, F);
+      }
     },
   },
   cabin: {
-    // QA D35·D36: 타륜은 앞벽 창 아래, 해도 탁자는 옆, 해먹 대신 벽 침상, 짐은 구석에 무더기.
-    w: 9, h: 6, floor: "floor-deck", wall: "wood", win: [["wall-wood-port", null], ["wall-wood-port", null], ["wall-wood-port", null]],
-    furn: (b, x0, y0, w, h) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-helm", cx, y0 - 1, 0, F, FW);
-      b.prop("si-chart-table", cx + 2, y0 + 1, 0, F);
-      b.prop("si-bed", x0, y0 - 1, 0, F, FW); b.prop("si-bed", x0, y0 + 2, 0, F);
-      b.prop("si-lamp", x0 + 1, y0 - 1, 0, F, FW);
-      b.prop("si-chest", x0 + w - 1, y0, 0, F);
-      b.prop("si-barrel", x0 + w - 1, y0 + h - 1, 0, F); b.prop("si-crate", x0 + w - 2, y0 + h - 1, 0, F); b.prop("si-barrel", x0 + w - 1, y0 + h - 2, 0, F);
-      b.prop("si-stool", cx + 1, y0 + 2, 0, F);
+    minW: 9, minH: 6, floor: "floor-deck", wall: "wood",
+    wallKit: "si-f18-in-skyship-bulkhead-wall",
+    win: [["wall-wood-port", null], ["wall-wood-port", null], ["wall-wood-port", null]],
+    furn: (b, x0, y0, w, h, ex, wallRows, rng) => {
+      if (wallRows >= 3 && w % 4 === 0) b.prop("si-f18-in-wall-cloud-porthole", x0 + 4, y0 - 3, 0, FW, FW);
+      else b.prop("si-f18-in-wall-brass-propeller", ex - 1, y0 - 2, 0, FW, FW);
+      b.prop("si-f18-in-skyship-helm-wheel", x0, y0 - 1, 0, F, FW)
+        || b.prop("si-helm", ex, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-aether-engine-core", x0 + w - 4, y0 - 1, 0, F, FW);
+      if (rng() < 0.5) {
+        b.prop("si-f18-in-starchart-holo-table", x0, y0 + h - 3, 0, F, F)
+          || b.prop("si-f18-in-crew-hammock-bunk", x0, y0 + h - 3, 0, F, F);
+      } else {
+        b.prop("si-f18-in-crew-hammock-bunk", x0, y0 + h - 3, 0, F, F)
+          || b.prop("si-f18-in-skytavern-brass-bar", x0, y0 + h - 2, 0, F, F);
+      }
+      b.prop("si-f18-in-cargo-hold-net-crates", x0 + w - 3, y0 + h - 2, 0, F, F)
+        || b.prop("si-chest", x0 + w - 1, y0 + h - 1, 0, F);
     },
   },
   observatory: {
-    // QA D37·D38: 바닥은 별 벽과 다른 나무, 망원경은 가운데 앞벽, 책상·지구본은 벽 쪽.
-    w: 11, h: 8, floor: "floor-wood", wall: "star", win: [["wall-star-sky", null], ["wall-star-sky", null]],
-    furn: (b, x0, y0, w, h) => {
-      const cx = x0 + Math.floor(w / 2);
-      b.prop("si-telescope", cx - 1, y0 - 1, 0, F, FW);
-      b.prop("si-bookshelf", x0, y0 - 1, 0, F, FW); b.prop("si-bookshelf", x0 + 1, y0 - 1, 0, F, FW);
-      b.prop("si-globe", x0 + 2, y0, 0, F);
-      b.prop("si-orrery", x0 + w - 2, y0 - 1, 0, F, FW); b.prop("si-ladder", x0 + w - 1, y0 - 1, 0, F, FW);
-      b.prop("si-desk", x0 + w - 2, y0 + 3, 0, F); b.prop("si-chair", x0 + w - 3, y0 + 3, 0, F);
-      b.prop("si-rug", cx - 1, y0 + 3, 0, F, F);
-      b.prop("si-lamp", x0, y0 + 3, 0, F, F); b.prop("si-chest", x0, y0 + h - 1, 0, F); b.prop("si-plant", x0 + w - 1, y0 + h - 1, 0, F);
+    minW: 11, minH: 8, floor: "floor-wood", wall: "star",
+    win: [["wall-star-sky", null], ["wall-star-sky", null]],
+    furn: (b, x0, y0, w, h, ex, wallRows) => {
+      if (wallRows >= 3) b.prop("si-f18-in-wall-wind-compass", x0 + 5, y0 - 3, 0, FW, FW);
+      b.prop("si-f18-in-observatory-window-scope", ex - 1, y0 - 1, 0, F, FW)
+        || b.prop("si-telescope", ex - 1, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-skyscroll-bookcase", x0, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-aether-condenser-rig", x0 + w - 3, y0 - 1, 0, F, FW);
+      b.prop("si-f18-in-starchart-holo-table", x0, y0 + 3, 0, F, F);
+      b.prop("si-f18-in-armillary-orrery", x0 + w - 2, y0 + 2, 0, F, F);
+      b.prop("si-f18-in-navigator-sextant-desk", x0 + w - 3, y0 + h - 2, 0, F, F);
+      b.prop("si-f18-in-floating-orb-lamp", x0, y0 + h - 2, 0, F, F)
+        || b.prop("si-plant", x0, y0 + h - 1, 0, F);
     },
   },
 };
 
 function composeRoom(b: Board, style: SkyRoomStyle, rng: () => number): { start: SkyCell; exits: SkyCell[] } {
   const R = ROOM[style];
-  const w = R.w, h = R.h;
-  // 방 바닥 사각형(x0..x0+w-1, y0..y0+h-1), 북벽 두 줄 y0-2·y0-1, 남벽 윗면 y0+h, 옆 테 x0-1·x0+w
-  const x0 = Math.floor((b.W - w) / 2), y0 = Math.max(3, Math.floor((b.H - h - 3) / 2) + 2);
+  const availW = Math.min(16, Math.max(R.minW, b.W - 2));
+  const aligned4W = availW - (availW % 4);
+  // 4×3 내벽 키트는 가로 폭을 정확히 4의 배수(예: 12·16)로 맞출 수 있을 때만 쓰고, 작은 방(SKY_MIN_SIZE)은 1칸 단위 기본 벽을 쓴다.
+  const useTallWall = Boolean(R.wallKit && b.H - R.minH >= 4 && aligned4W >= R.minW && b.pal.kit(R.wallKit));
+  const w = useTallWall ? aligned4W : (availW % 2 === 1 ? availW : availW - 1);
+  const wallRows = useTallWall ? 3 : 2;
+  const topPad = b.H >= R.minH + wallRows + 2 ? 1 : 0;
+  const rawH = Math.min(12, Math.max(R.minH, b.H - (wallRows + 1 + topPad * 2)));
+  const h = R.floorKit && w % 4 === 0 && rawH >= 12 ? rawH - (rawH % 4) : rawH;
+  const x0 = Math.floor((b.W - w) / 2);
+  const y0 = Math.max(wallRows + topPad, Math.floor((b.H - h - (wallRows + 1)) / 2) + wallRows);
   const wallUp = `wall-${R.wall}`, wallLo = `wall-${R.wall}-low`;
   const winX = R.win.length === 2 ? [x0 + 2, x0 + w - 3] : [x0 + 2, x0 + Math.floor(w / 2), x0 + w - 3];
+
   for (let x = x0; x < x0 + w; x++) {
     const wi = winX.indexOf(x);
     const [up, lo] = wi >= 0 ? R.win[wi]! : [wallUp, null];
     const upIsWall = up.startsWith("wall-");
     b.setLower(x, y0 - 2, upIsWall ? up : wallUp, "wall");
-    if (!upIsWall) { const kit = b.pal.kit(`si-${up}`); if (kit) b.stamp(kit, x, y0 - 2, "wall"); }
+    if (!upIsWall && !useTallWall) { const kit = b.pal.kit(`si-${up}`); if (kit) b.stamp(kit, x, y0 - 2, "wall"); }
     b.setLower(x, y0 - 1, lo ?? wallLo, "wall");
     for (let y = y0; y < y0 + h; y++) b.setLower(x, y, R.floor, "floor");
     b.setLower(x, y0 + h, "void-s", "void");
   }
-  for (let y = y0 - 2; y < y0 + h; y++) { b.setLower(x0 - 1, y, "void-w", "void"); b.setLower(x0 + w, y, "void-e", "void"); }
+  if (useTallWall && R.wallKit) tileNorthWallWithKit(b, R.wallKit, x0, y0, w);
+  if (R.floorKit && w % 4 === 0 && h % 4 === 0) tileRoomFloorWithKit(b, R.floorKit, x0, y0, w, h);
+
+  for (let y = y0 - wallRows; y < y0 + h; y++) { b.setLower(x0 - 1, y, "void-w", "void"); b.setLower(x0 + w, y, "void-e", "void"); }
   b.setLower(x0 - 1, y0 + h, "void-sw", "void"); b.setLower(x0 + w, y0 + h, "void-se", "void");
   const ex = x0 + Math.floor(w / 2);
   b.setLower(ex, y0 + h, "exit-mat", "floor");
-  // 나가는 길(문 깔개에서 북쪽 두 칸)은 비운다
   b.reserve({ x: ex, y: y0 + h - 2, w: 1, h: 3 });
-  R.furn(b, x0, y0, w, h, rng);
+  R.furn(b, x0, y0, w, h, ex, wallRows, rng);
   b.zones.push({ name: `${style} 방`, use: "room", rect: { x: x0, y: y0, w, h } });
   b.targets.push({ x: ex, y: y0 + h });
   return { start: { x: ex, y: y0 + h - 1 }, exits: [{ x: ex, y: y0 + h }] };
@@ -1002,20 +1222,21 @@ export function composeSkyIsland(spec: SkySpec, pal: SkyPalette): SkyResult {
     b.skyDecor(rng);
     b.groundVariety();
   }
-  // 도달 검사: 시작 칸에서 모든 문 접근칸·다리 끝·출구에 닿아야 한다
   const seen = b.reach(start);
   if (!seen.size) throw new Error(`시작 칸 (${start.x},${start.y}) 이 막혔다`);
   const miss = b.targets.filter((c) => !seen.has(b.k(c.x, c.y)));
   if (miss.length) throw new Error(`닿지 못한 칸 ${miss.slice(0, 4).map((c) => `(${c.x},${c.y})`).join(" ")} — seed 를 바꾼다`);
-  // 걸을 수 있는데 닿지 못하는 바닥(가구·소품에 갇힌 칸) — 실내는 0 이어야 하고, 야외는 노트로 남긴다.
   let pocket = 0;
-  for (let y = 0; y < b.H; y++) for (let x = 0; x < b.W; x++) if (b.walk(x, y) && !seen.has(b.k(x, y))) pocket++;
+  for (let y = 0; y < b.H; y++) for (let x = 0; x < b.W; x++) {
+    const k = b.k(x, y);
+    if (b.pal.pass(b.lower[k]!) === "walk" && b.walk(x, y) && !seen.has(k)) pocket++;
+  }
   if (pocket && room) throw new Error(`방 바닥 ${pocket}칸이 출구에서 닿지 않는다 — 가구 배치를 바꾼다`);
   if (pocket) b.notes.push(`닿지 않는 걷는 칸 ${pocket}`);
   return { lower: b.lower, upper: b.upper, buildings: b.buildings, bridges: b.bridges, start, exits, props: b.props, zones: b.zones.map((z) => ({ ...z, rect: { ...z.rect } })), notes: b.notes };
 }
 
-/** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 조각은 그룹 `si:si-<조각 id>`, 키트는 structureKits(출입구 부품). */
+/** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 조각은 그룹 `si:si-<조각 id>`, 키트는 structureKits(출입구 부품 + DOOR_OVERRIDE 보정). */
 export function skyPaletteFromTileset(def: {
   readonly tileGroups?: readonly { readonly id: string; readonly tileIds: readonly number[] }[];
   readonly structureKits?: readonly unknown[];
@@ -1028,9 +1249,19 @@ export function skyPaletteFromTileset(def: {
     const k = raw as { id: string; width: number; height: number; rows: SkyKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
     if (!k?.id || !Array.isArray(k.rows)) continue;
     const part = k.parts?.find((p) => p.kind === "entrance");
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    const ov = DOOR_OVERRIDE[k.id];
+    kits.set(k.id, {
+      id: k.id,
+      width: k.width,
+      height: k.height,
+      rows: k.rows,
+      door: ov && ov.doorCols.length === 1
+        ? { dx: ov.doorCols[0]!, w: 1 }
+        : (part ? { dx: part.dx, w: part.w } : undefined),
+      doorCols: ov?.doorCols,
+      forecourtCols: ov?.forecourtCols,
+    });
   }
-  // 한 칸 소품(꽃·방석·밧줄 뭉치…)은 키트가 아니라 그룹이다 — 1×1 키트로 감싼다(층은 칸 정의의 defaultLayer).
   const single = (id: string): SkyKit | undefined => {
     const t = groups.get(`si:${id}`)?.[0];
     if (t === undefined) return undefined;

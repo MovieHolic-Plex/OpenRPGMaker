@@ -1,0 +1,2198 @@
+{
+  "packId": "sengoku-edo-ogv2-f180p1",
+  "title": "전국·에도 성하마을 Floor-180 증설 스토어 팩",
+  "summary": "Carbon Medium 1-Pass 3/4 sengoku-edo Floor-180 Part 1 expansion (36 sprites)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "se-f18-ter-packed-earth",
+      "name": "에도 성하마을 다진 흙바탕",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "terrain",
+        "ground",
+        "earth",
+        "road"
+      ],
+      "words": [
+        "에도 성하마을 다진 흙바탕",
+        "se-f18-ter-packed-earth"
+      ],
+      "description": "성하마을 거리와 마당에 깔리는 차분하고 따스한 다진 흙바탕 심리스 지형",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "se-f18-ter-moat-water",
+      "name": "성곽 해자 푸른 물",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "terrain",
+        "ground",
+        "water",
+        "moat"
+      ],
+      "words": [
+        "성곽 해자 푸른 물",
+        "se-f18-ter-moat-water"
+      ],
+      "description": "성곽 이시가키 아래 잔잔하게 일렁이는 깊고 푸른 해자 물결 심리스 지형",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
+    },
+    {
+      "id": "se-f18-ter-castle-cobble",
+      "name": "성곽 자연석 포장길",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "terrain",
+        "ground",
+        "cobble",
+        "castle"
+      ],
+      "words": [
+        "성곽 자연석 포장길",
+        "se-f18-ter-castle-cobble"
+      ],
+      "description": "불규칙한 다각형 자연석을 맞물려 깐 전국시대 성곽 이시다타미 포장길",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "se-f18-ter-moss-garden",
+      "name": "다실 정원 이끼 잔디",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "terrain",
+        "ground",
+        "moss",
+        "garden"
+      ],
+      "words": [
+        "다실 정원 이끼 잔디",
+        "se-f18-ter-moss-garden"
+      ],
+      "description": "다실 노지(露地) 정원의 부드럽고 촉촉한 스기고케 이끼 융단 지형",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "se-f18-ter-white-gravel",
+      "name": "가레산스이 백사자갈 마당",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "terrain",
+        "ground",
+        "gravel",
+        "zen"
+      ],
+      "words": [
+        "가레산스이 백사자갈 마당",
+        "se-f18-ter-white-gravel"
+      ],
+      "description": "갈퀴로 고요한 물결 무늬(사몬)를 낸 가레산스이 선종 백사자갈 마당",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "se-f18-ter-tatami-hall",
+      "name": "오히로마 다다미 마루",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "terrain",
+        "ground",
+        "tatami",
+        "indoor"
+      ],
+      "words": [
+        "오히로마 다다미 마루",
+        "se-f18-ter-tatami-hall"
+      ],
+      "description": "녹색 비단 헤리(가장자리 천)로 마감해 교차 배치한 오히로마 다다미 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "se-f18-bld-tenshu-keep",
+      "name": "천수각 본채 3층 성루",
+      "type": "building",
+      "w": 8,
+      "h": 7,
+      "tags": [
+        "sengoku-edo",
+        "building",
+        "castle",
+        "tenshu",
+        "keep"
+      ],
+      "words": [
+        "천수각 본채 3층 성루",
+        "se-f18-bld-tenshu-keep"
+      ],
+      "description": "황금 샤치호코와 치도리 박공, 백회벽, 이시가키 석축과 철장 성문을 갖춘 3층 천수각 본채",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-bld-otemon-gatehouse",
+      "name": "오테몬 성문 망루채",
+      "type": "building",
+      "w": 8,
+      "h": 5,
+      "tags": [
+        "sengoku-edo",
+        "building",
+        "castle",
+        "gatehouse",
+        "otemon"
+      ],
+      "words": [
+        "오테몬 성문 망루채",
+        "se-f18-bld-otemon-gatehouse"
+      ],
+      "description": "양쪽 이시가키 석축 사이 육중한 철장 대문 위에 긴 와타리야구라 망루를 얹은 오테몬 성문채",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-bld-kabuki-za",
+      "name": "에도 가부키 극장 요세",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "sengoku-edo",
+        "building",
+        "theater",
+        "kabuki",
+        "edo"
+      ],
+      "words": [
+        "에도 가부키 극장 요세",
+        "se-f18-bld-kabuki-za"
+      ],
+      "description": "지붕 위 야구라 북탑과 배우 그림 간판, 형형색색 노보리 깃발·초롱등·목조 매표소가 있는 가부키 극장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-bld-sento-bathhouse",
+      "name": "유야 대중목욕탕",
+      "type": "building",
+      "w": 7,
+      "h": 5,
+      "tags": [
+        "sengoku-edo",
+        "building",
+        "bathhouse",
+        "sento",
+        "edo"
+      ],
+      "words": [
+        "유야 대중목욕탕",
+        "se-f18-bld-sento-bathhouse"
+      ],
+      "description": "곡선 카라하후 현관 박공과 남색 노렌 포렴, 수증기 굴뚝을 갖춘 에도 유야 대중목욕탕",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-bld-katana-forge",
+      "name": "도공 대장간 공방",
+      "type": "building",
+      "w": 6,
+      "h": 5,
+      "tags": [
+        "sengoku-edo",
+        "building",
+        "forge",
+        "blacksmith",
+        "katana"
+      ],
+      "words": [
+        "도공 대장간 공방",
+        "se-f18-bld-katana-forge"
+      ],
+      "description": "시메나와 금줄이 걸린 출입구와 붉게 타오르는 타타라 화덕 창문, 담금질 물통·숯가마니가 놓인 도공 대장간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-bld-kura-storehouse",
+      "name": "시로카베 백벽 토장 창고",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "tags": [
+        "sengoku-edo",
+        "building",
+        "storehouse",
+        "kura",
+        "shikkui"
+      ],
+      "words": [
+        "시로카베 백벽 토장 창고",
+        "se-f18-bld-kura-storehouse"
+      ],
+      "description": "두꺼운 방화 백회벽과 마름모 줄눈 나마코카베 하단, 육중한 철문을 갖춘 시로카베 토장 창고",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-str-ishigaki-wall-h",
+      "name": "이시가키 성벽 가로 구간",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "wall",
+        "ishigaki",
+        "castle"
+      ],
+      "words": [
+        "이시가키 성벽 가로 구간",
+        "se-f18-str-ishigaki-wall-h"
+      ],
+      "description": "총안구가 뚫린 백회 담장(츠키지베이)을 얹은 전국시대 이시가키 성벽 가로 구간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-str-ishigaki-wall-v",
+      "name": "이시가키 성벽 세로 구간",
+      "type": "structure",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "wall",
+        "ishigaki",
+        "castle"
+      ],
+      "words": [
+        "이시가키 성벽 세로 구간",
+        "se-f18-str-ishigaki-wall-v"
+      ],
+      "description": "기와 지붕 담장과 상부 무샤바시리 순찰 통로가 보이는 이시가키 성벽 세로 구간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-str-taiko-bridge-h",
+      "name": "주홍 난간 반달 목교",
+      "type": "structure",
+      "w": 6,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "bridge",
+        "taiko",
+        "shrine"
+      ],
+      "words": [
+        "주홍 난간 반달 목교",
+        "se-f18-str-taiko-bridge-h"
+      ],
+      "description": "황금 기보시 난간 기둥머리와 주홍 옻칠 아치 난간, 보행 가능한 나무 상판을 갖춘 반달 다이코바시 목교",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-str-hinomi-watchtower",
+      "name": "화재 감시 망루 히노미야구라",
+      "type": "structure",
+      "w": 3,
+      "h": 5,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "watchtower",
+        "yagura",
+        "edo"
+      ],
+      "words": [
+        "화재 감시 망루 히노미야구라",
+        "se-f18-str-hinomi-watchtower"
+      ],
+      "description": "청동 반종(한쇼)과 사다리, 초롱등을 매단 에도 거리 화재 감시 목조 격자 망루",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-str-vermilion-torii",
+      "name": "대형 주홍 신사 도리이",
+      "type": "structure",
+      "w": 5,
+      "h": 4,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "torii",
+        "shrine",
+        "gate"
+      ],
+      "words": [
+        "대형 주홍 신사 도리이",
+        "se-f18-str-vermilion-torii"
+      ],
+      "description": "검은 곡선 카사기 상인방과 금테 현판, 시메나와 금줄이 드리워진 주홍 묘진 신사 도리이",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-daimyo-kago",
+      "name": "다이묘 행차 가마",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "palanquin",
+        "kago",
+        "daimyo"
+      ],
+      "words": [
+        "다이묘 행차 가마",
+        "se-f18-prop-daimyo-kago"
+      ],
+      "description": "검은 옻칠과 황금 가문 장식, 긴 가마채와 대나무 발(스다레) 창을 갖춘 다이묘 행차 가마",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-shoji-wall-bay",
+      "name": "장지문 쇼지 실내 벽면 칸",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "wall",
+        "shoji",
+        "cedar",
+        "hashira"
+      ],
+      "words": [
+        "장지문 쇼지 실내 벽면 칸",
+        "se-f18-in-shoji-wall-bay"
+      ],
+      "description": "기둥(하시라)과 흰 창호 격자 장지문, 삼나무 요판이 결합된 4x3 센고쿠·에도 실내 벽면 칸",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-tokonoma-alcove",
+      "name": "도코노마 족자·분재 벽감",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "tokonoma",
+        "scroll",
+        "bonsai",
+        "alcove"
+      ],
+      "words": [
+        "도코노마 족자·분재 벽감",
+        "se-f18-in-tokonoma-alcove"
+      ],
+      "description": "수묵 산수 족자와 동백 화병, 소나무 분재 및 어긋난 선반(지가이다나)을 갖춘 4x3 도코노마 벽감",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-daimyo-dais",
+      "name": "영주 상석 다다미 단상",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "daimyo",
+        "tatami",
+        "dais",
+        "zabuton",
+        "kyosoku"
+      ],
+      "words": [
+        "영주 상석 다다미 단상",
+        "se-f18-in-daimyo-dais"
+      ],
+      "description": "붉은 금란 가장자리 다다미 단상 위에 비단 방석(자부톤)과 옻칠 팔걸이(교소쿠)를 놓은 4x3 영주 상석",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-gold-byobu-screen",
+      "name": "금박 소나무 육곡병풍",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "byobu",
+        "screen",
+        "gold",
+        "pine",
+        "folding"
+      ],
+      "words": [
+        "금박 소나무 육곡병풍",
+        "se-f18-in-gold-byobu-screen"
+      ],
+      "description": "지그재그로 접힌 6폭 금박 바탕 위에 푸른 노송과 운무를 그린 4x3 가노파 금병풍",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-gusoku-armor-stand",
+      "name": "오오요로이 갑주 거치대",
+      "type": "tall_furniture",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "armor",
+        "samurai",
+        "kabuto",
+        "gusoku"
+      ],
+      "words": [
+        "오오요로이 갑주 거치대",
+        "se-f18-in-gusoku-armor-stand"
+      ],
+      "description": "초승달 전립(마에다테) 투구와 붉은 오도시 찰갑을 옻칠 갑주함 위에 전시한 2x3 갑주 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-katana-rack-triple",
+      "name": "삼단 일본도 거치대",
+      "type": "low_furniture",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "katana",
+        "tachi",
+        "wakizashi",
+        "weapon",
+        "rack"
+      ],
+      "words": [
+        "삼단 일본도 거치대",
+        "se-f18-in-katana-rack-triple"
+      ],
+      "description": "흑칠 금마키에 좌대 위에 태도·타치, 카타나, 와키자시 삼단 도검을 거치한 2x2 칼걸이",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-irori-hearth",
+      "name": "이로리 화로와 무쇠 주전자",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "irori",
+        "hearth",
+        "tetsubin",
+        "jizaikagi",
+        "fire"
+      ],
+      "words": [
+        "이로리 화로와 무쇠 주전자",
+        "se-f18-in-irori-hearth"
+      ],
+      "description": "느티나무 틀과 잿더미 숯불 위에 대나무 지자이카기와 무쇠 주전자(데쓰빈)가 걸린 3x3 이로리 화로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-tansu-step-chest",
+      "name": "카이단단스 계단 장식장",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "tansu",
+        "kaidan-dansu",
+        "stairs",
+        "chest",
+        "zelkova"
+      ],
+      "words": [
+        "카이단단스 계단 장식장",
+        "se-f18-in-tansu-step-chest"
+      ],
+      "description": "느티나무 나뭇결과 검은 무쇠 장식(카나구)이 돋보이는 4단 계단식 수납장 3x3 카이단단스",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-matchlock-rack",
+      "name": "조총 다네가시마 총기 거치대",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "armory",
+        "matchlock",
+        "tanegashima",
+        "weapon",
+        "rack"
+      ],
+      "words": [
+        "조총 다네가시마 총기 거치대",
+        "se-f18-in-matchlock-rack"
+      ],
+      "description": "다섯 정의 다네가시마 화승총(조총)과 화약통·화승줄을 거치한 3x2 센고쿠 무기고 총기 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-in-shinobi-karakuri-chest",
+      "name": "닌자 비밀 장치 궤짝",
+      "type": "container",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "indoor",
+        "shinobi",
+        "ninja",
+        "karakuri",
+        "chest",
+        "container"
+      ],
+      "words": [
+        "닌자 비밀 장치 궤짝",
+        "se-f18-in-shinobi-karakuri-chest"
+      ],
+      "description": "이중 슬라이드 상판과 비밀 서랍 속에 비전 두루마리와 수리검·쿠나이를 숨긴 2x2 가라쿠리 궤짝",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-sake-komodaru-stack",
+      "name": "스기다마 청주 술통 더미",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "sake",
+        "komodaru",
+        "barrel",
+        "sugidama",
+        "izakaya"
+      ],
+      "words": [
+        "스기다마 청주 술통 더미",
+        "se-f18-prop-sake-komodaru-stack"
+      ],
+      "description": "짚 거적과 남색 가문 인장이 감긴 2단 청주 술통(고모다루) 더미와 삼나무 스기다마 장식 3x3",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-dango-chaya-stall",
+      "name": "고개 찻집 당고 매대",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "chaya",
+        "dango",
+        "tea",
+        "stall",
+        "umbrella"
+      ],
+      "words": [
+        "고개 찻집 당고 매대",
+        "se-f18-prop-dango-chaya-stall"
+      ],
+      "description": "주홍색 야외 우산(노다테가사)과 모센 평상, 삼색 당고 꼬치와 김 오르는 무쇠 찻솥을 갖춘 4x3 고개 찻집 매대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-rice-tawara-pallet",
+      "name": "연공 쌀가마니 다와라 더미",
+      "type": "container",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "container",
+        "rice",
+        "tawara",
+        "bale",
+        "pallet"
+      ],
+      "words": [
+        "연공 쌀가마니 다와라 더미",
+        "se-f18-prop-rice-tawara-pallet"
+      ],
+      "description": "나무 파렛트 위에 새끼줄로 단단히 묶어 쌓아 올린 3x2 센고쿠 연공 쌀가마니(다와라) 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-tsukubai-bamboo",
+      "name": "시시오도시 대나무 수반",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "garden",
+        "tsukubai",
+        "bamboo",
+        "water",
+        "zen"
+      ],
+      "words": [
+        "시시오도시 대나무 수반",
+        "se-f18-prop-tsukubai-bamboo"
+      ],
+      "description": "이끼 낀 자연석 수반(쓰쿠바이) 위로 대나무 물받이와 국자가 놓이고 맑은 물줄기가 흐르는 2x2 정원 기물",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-yukimi-lantern",
+      "name": "유키미 석등",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "lantern",
+        "yukimi",
+        "stone",
+        "garden",
+        "light"
+      ],
+      "words": [
+        "유키미 석등",
+        "se-f18-prop-yukimi-lantern"
+      ],
+      "description": "넓은 육각 삿갓 지붕(카사)과 세 다리 위에 따뜻한 등불이 켜진 2x2 일본 정원 유키미 석등",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-matsuri-yagura-drum",
+      "name": "마쓰리 큰북 타이코 대",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "sengoku-edo",
+        "prop",
+        "matsuri",
+        "taiko",
+        "drum",
+        "yagura",
+        "festival"
+      ],
+      "words": [
+        "마쓰리 큰북 타이코 대",
+        "se-f18-prop-matsuri-yagura-drum"
+      ],
+      "description": "홍백 천을 두른 목재 거치대 위에 삼파문(미쓰도모에) 가죽면과 징 장식이 돋보이는 3x3 오다이코 큰북",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-jinmaku-camp-screen",
+      "name": "본진 가문 문장 진막",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "war-camp",
+        "jinmaku",
+        "curtain",
+        "crest",
+        "battlefield"
+      ],
+      "words": [
+        "본진 가문 문장 진막",
+        "se-f18-prop-jinmaku-camp-screen"
+      ],
+      "description": "검은 옻칠 기둥과 당김줄에 흰색·남색 줄무늬 및 가문 문장(가몬)을 새겨 친 4x2 센고쿠 본진 진막",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-f18-prop-bamboo-spear-fence",
+      "name": "야리 대나무 창 방책",
+      "type": "structure",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "sengoku-edo",
+        "structure",
+        "barricade",
+        "bamboo",
+        "yari",
+        "spear",
+        "battlefield"
+      ],
+      "words": [
+        "야리 대나무 창 방책",
+        "se-f18-prop-bamboo-spear-fence"
+      ],
+      "description": "목재 받침틀에 날카롭게 깎은 죽창과 철창(야리)을 새끼줄로 촘촘히 엮어 세운 3x2 센고쿠 야전 방책",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+[
+  {
+    "id": "si-f18-ter-sky-meadow",
+    "name": "천공섬 에메랄드 초원 바탕",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "grass",
+      "meadow",
+      "ground"
+    ],
+    "description": "산들바람에 결이 일렁이는 천공섬의 밝은 에메랄드빛 초원 잔디 지형"
+  },
+  {
+    "id": "si-f18-ter-cloud-sea",
+    "name": "운해 구름바다 심연",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "cloud",
+      "abyss",
+      "blocked"
+    ],
+    "description": "부유섬 아래로 끝없이 펼쳐진 은청색 뭉게구름 운해 심연"
+  },
+  {
+    "id": "si-f18-ter-aether-water",
+    "name": "천공 에테르 샘물 수면",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "water",
+      "aether",
+      "blocked"
+    ],
+    "description": "맑은 청록빛 마나 물결이 은은하게 빛나는 천공 에테르 샘물 수면"
+  },
+  {
+    "id": "si-f18-ter-marble-plaza",
+    "name": "백옥 성소 대리석 광장",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "marble",
+      "plaza",
+      "stone"
+    ],
+    "description": "따뜻한 크림빛 결이 스민 백옥 마름돌을 정교하게 맞춘 천공 성소 광장 바닥"
+  },
+  {
+    "id": "si-f18-ter-sunstone-road",
+    "name": "황금 태양석 포장도로",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "road",
+      "sunstone",
+      "cobble"
+    ],
+    "description": "햇살을 머금은 황금빛 사암 포석을 둥글게 다듬어 깐 천공 왕국 포장도로"
+  },
+  {
+    "id": "si-f18-ter-sanctum-mosaic",
+    "name": "천공 신전 청금석 타일 마루",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "floor",
+      "mosaic",
+      "indoor"
+    ],
+    "description": "청금석과 하늘빛 석재 마름모 문양을 상감한 천공 신전 실내 타일 마루"
+  },
+  {
+    "id": "si-f18-bld-skyship-dockhouse",
+    "name": "비공정 중앙 계류 터미널",
+    "type": "building",
+    "w": 9,
+    "h": 6,
+    "tags": [
+      "sky-island",
+      "building",
+      "airship",
+      "terminal",
+      "dock"
+    ],
+    "description": "코발트 아치 격납고 지붕과 황동 풍향 시계탑, 쌍아치 정문을 갖춘 비공정 중앙 계류 터미널"
+  },
+  {
+    "id": "si-f18-bld-wind-crystal-cathedral",
+    "name": "바람의 수정 대성당",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "tags": [
+      "sky-island",
+      "building",
+      "cathedral",
+      "temple",
+      "crystal"
+    ],
+    "description": "황금 테두리 청색 첨탑과 장미 스테인드글라스, 백옥 열주 현관이 솟은 바람의 수정 대성당"
+  },
+  {
+    "id": "si-f18-bld-celestial-observatory",
+    "name": "천문 별자리 관측 돔",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "sky-island",
+      "building",
+      "observatory",
+      "dome",
+      "astronomy"
+    ],
+    "description": "사파이어 슬릿 돔 밖으로 거대한 황동 천체망원경이 뻗어 나온 백옥 원통 천문 관측소"
+  },
+  {
+    "id": "si-f18-bld-cloud-weaver-atelier",
+    "name": "구름실 방직 의상 공방",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "building",
+      "atelier",
+      "tailor",
+      "shop"
+    ],
+    "description": "파스텔 하늘색 기와 지붕과 비단 차양, 폭신한 구름실 타래 바구니가 놓인 방직 의상 공방"
+  },
+  {
+    "id": "si-f18-bld-skyknight-barracks",
+    "name": "천공 기사단 병영관",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "building",
+      "barracks",
+      "military",
+      "knight"
+    ],
+    "description": "총안 백옥 성벽과 감청색 슬레이트 지붕, 황금 날개 방패 문장과 창 거치대를 갖춘 기사단 병영관"
+  },
+  {
+    "id": "si-f18-bld-griffin-aviary",
+    "name": "그리폰 조련 둥지탑",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "sky-island",
+      "building",
+      "aviary",
+      "griffin",
+      "tower"
+    ],
+    "description": "상층 개방형 아치 둥지와 밀짚 횃대, 하층 마구간 아치문을 갖춘 그리폰 조련 둥지탑"
+  },
+  {
+    "id": "si-f18-bld-cloudberry-bakery",
+    "name": "구름열매 베이커리 카페",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "building",
+      "bakery",
+      "cafe",
+      "shop"
+    ],
+    "description": "따뜻한 산호빛 기와 지붕과 하늘색·크림 줄무늬 차양, 구운 빵과 타르트가 진열된 베이커리 카페"
+  },
+  {
+    "id": "si-f18-bld-aether-forge-smithy",
+    "name": "에테르 수정 기관 공방",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "building",
+      "smithy",
+      "forge",
+      "aether"
+    ],
+    "description": "적동·슬레이트 지붕 위로 청록 마나 용광로 굴뚝이 빛나고 황동 톱니바퀴 문이 달린 기관 공방"
+  },
+  {
+    "id": "si-f18-bld-council-spire-hall",
+    "name": "천공 원로원 의사당",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "tags": [
+      "sky-island",
+      "building",
+      "council",
+      "hall",
+      "civic"
+    ],
+    "description": "고전 백옥 삼각 박공과 황금 돔, 주름 기둥 열주와 넓은 대리석 계단을 갖춘 원로원 의사당"
+  },
+  {
+    "id": "si-f18-bld-skypirate-tavern",
+    "name": "비공정 선원 주점 순풍정",
+    "type": "building",
+    "w": 7,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "building",
+      "tavern",
+      "inn",
+      "airship"
+    ],
+    "description": "선체 목재 외벽과 청색 박공에 황동 프로펠러와 조타륜 간판을 내건 비공정 선원 주점"
+  },
+  {
+    "id": "si-f18-bld-sunstone-greenhouse",
+    "name": "태양석 부유 식물 온실",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "building",
+      "greenhouse",
+      "glass",
+      "flora"
+    ],
+    "description": "황금 황동 갈빗대 아치 유리 지붕 너머로 발광 천공 화초가 무성히 자라는 식물 온실"
+  },
+  {
+    "id": "si-f18-bld-aether-lighthouse",
+    "name": "항로 유도 에테르 등대",
+    "type": "building",
+    "w": 5,
+    "h": 7,
+    "tags": [
+      "sky-island",
+      "building",
+      "lighthouse",
+      "beacon",
+      "tower"
+    ],
+    "description": "백옥과 황금 줄무늬 원뿔 탑 꼭대기에서 청록 에테르 수정 등불이 항로를 비추는 천공 등대"
+  },
+  {
+    "id": "si-f18-bld-ancient-sky-shrine",
+    "name": "고대 익인족 유적 신전",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "sky-island",
+      "building",
+      "shrine",
+      "ruins",
+      "ancient"
+    ],
+    "description": "이끼 낀 석조 상인방과 풍화된 대리석 기둥 위로 황금 고리 성물이 공중 부유하는 고대 신전"
+  },
+  {
+    "id": "si-f18-str-marble-balustrade-h",
+    "name": "천공 백옥 난간 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "structure",
+      "balustrade",
+      "fence",
+      "horizontal"
+    ],
+    "description": "황금 상단 몰딩과 깎은 동자주 기둥이 연속되는 부유섬 가장자리 백옥 가로 난간"
+  },
+  {
+    "id": "si-f18-str-marble-balustrade-v",
+    "name": "천공 백옥 난간 세로",
+    "type": "structure",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "structure",
+      "balustrade",
+      "fence",
+      "vertical"
+    ],
+    "description": "남북 절벽 가장자리를 따라 이어지는 황금 장식 백옥 세로 난간"
+  },
+  {
+    "id": "si-f18-str-golden-wing-gate",
+    "name": "황금 날개 천공 성문",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "structure",
+      "gate",
+      "arch",
+      "wing"
+    ],
+    "description": "황금 날개 조각상과 청록 보석을 인 쌍둥이 백옥 기둥 사이로 중앙 2칸 통로가 열린 천공 성문"
+  },
+  {
+    "id": "si-f18-str-rainbow-aether-bridge-h",
+    "name": "에테르 프리즘 아치교 가로",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "structure",
+      "bridge",
+      "aether",
+      "horizontal"
+    ],
+    "description": "백옥 교각 사이를 청록·황금·분홍 프리즘 결정 상판으로 이은 에테르 아치 다리"
+  },
+  {
+    "id": "si-f18-str-skyplank-bridge-v",
+    "name": "부유섬 구름 나무다리 세로",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "structure",
+      "bridge",
+      "wood",
+      "vertical"
+    ],
+    "description": "황동 사슬 난간과 삼나무 널빤지로 부유섬 남북 협곡을 잇는 구름 나무다리"
+  },
+  {
+    "id": "si-f18-str-cliff-retaining-wall-h",
+    "name": "부유섬 석조 옹벽 가로",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "structure",
+      "wall",
+      "cliff",
+      "retaining"
+    ],
+    "description": "하늘 덩굴이 드리워진 백옥·화강석 마름돌 단차 석조 옹벽"
+  },
+  {
+    "id": "si-f18-str-mooring-gangway-h",
+    "name": "비공정 접안 탑승교",
+    "type": "structure",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "structure",
+      "pier",
+      "gangway",
+      "airship"
+    ],
+    "description": "운해 위로 돌출된 목재 상판과 황동 지지대, 유도 등불을 갖춘 비공정 접안 탑승교"
+  },
+  {
+    "id": "si-f18-str-wind-vane-pylon",
+    "name": "풍력 에테르 회전 탑",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "structure",
+      "windmill",
+      "pylon",
+      "aether"
+    ],
+    "description": "백옥·황동 격자 철탑 위에서 흰 돛천 날개가 바람을 받아 에테르를 모으는 풍력 회전 탑"
+  },
+  {
+    "id": "si-f18-str-floating-step-stones",
+    "name": "공중 부유 징검돌 묶음",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "structure",
+      "stepping-stones",
+      "floating",
+      "rune"
+    ],
+    "description": "청록 룬 문양이 새겨진 세 장의 백옥 판석이 허공에 떠 있는 부유 징검돌 묶음"
+  },
+  {
+    "id": "si-f18-str-winged-colonnade-h",
+    "name": "고대 백옥 열주 회랑",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "structure",
+      "colonnade",
+      "pillars",
+      "marble"
+    ],
+    "description": "황금 날개 부조가 새겨진 상인방을 네 개의 주름 백옥 기둥이 받치는 고대 열주 회랑"
+  }
+]
