@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.494.0 — 2026-12-01
+
+### 주요 변경
+
+- **vehicles** — add 3x3 native 48x48 giant airships (4 vessels, Mode 7 & event support) (#5660) (`969b697`)
+
+### 기능
+
+- **vehicles** — add 3x3 native 48x48 giant airships (4 vessels, Mode 7 & event support) (#5660) (`969b697`)
+
 ## 0.493.0 — 2026-12-01
 
 ### 주요 변경
