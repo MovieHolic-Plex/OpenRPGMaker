@@ -149,20 +149,32 @@ export function peopleVerbs(c: VerbContext) {
       const host = result.ok ? result.eventIds?.[0] : undefined;
       const hostEv = host ? env.ctx.project.maps[host.mapId]?.events?.find((e) => e.id === host.eventId) : undefined;
       if (host && hostEv && !event.after) {
+        const prior = sceneHosts.find((h) => h.mapId === host.mapId && h.eventId === host.eventId);
         for (let i = sceneHosts.length - 1; i >= 0; i--) {
           if (sceneHosts[i]!.mapId === host.mapId && sceneHosts[i]!.eventId === host.eventId) {
             sceneHosts.splice(i, 1);
           }
         }
+        const changedSelector = Boolean(event.location || normArea || event.where || event.at);
+        const liveTrig = hostEv.pages?.[0]?.trigger ?? hostEv.trigger;
+        const liveLoc = liveTrig?.kind === "locationTransition"
+          ? env.ctx.project.maps[host.mapId]?.locations?.find((l) => l.id === liveTrig.locationId)
+          : undefined;
+        const liveCenter = liveLoc
+          ? { x: liveLoc.x + Math.floor(liveLoc.w / 2), y: liveLoc.y + Math.floor(liveLoc.h / 2) }
+          : undefined;
+        const nextWhere = changedSelector ? event.where : prior?.where;
+        const nextLocation = changedSelector ? event.location : prior?.location;
+        const nextArea = changedSelector ? normArea : prior?.area;
         sceneHosts.push({
           mapId: host.mapId,
           when,
           eventId: host.eventId,
-          x: areaCenter?.x ?? hostEv.x,
-          y: areaCenter?.y ?? hostEv.y,
-          ...(event.where ? { where: event.where } : {}),
-          ...(event.location ? { location: event.location } : {}),
-          ...(normArea ? { area: normArea } : {}),
+          x: areaCenter?.x ?? event.at?.x ?? liveCenter?.x ?? (changedSelector ? hostEv.x : prior?.x ?? hostEv.x),
+          y: areaCenter?.y ?? event.at?.y ?? liveCenter?.y ?? (changedSelector ? hostEv.y : prior?.y ?? hostEv.y),
+          ...(nextWhere ? { where: nextWhere } : {}),
+          ...(nextLocation ? { location: nextLocation } : {}),
+          ...(nextArea ? { area: nextArea } : {}),
         });
       }
       const out = redo && !event.redo && result.ok ? { ...result, warnings: [...result.warnings, `같은 자리 장면(${redo})을 다시 불러 그 장면을 이 비트로 바꿨다(새 이벤트를 더 만들지 않았다).`] } : result;
