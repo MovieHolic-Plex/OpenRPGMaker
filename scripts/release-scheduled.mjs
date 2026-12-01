@@ -28,6 +28,7 @@ import {
   evaluateDirectMainRelease,
   evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
+  evaluateStaleAutoReleasePrRecovery,
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
   parseRecoveryAttemptedShas,
@@ -134,7 +135,9 @@ function gatherInputs(repo, now) {
   });
 
   const holdPrs = ghJson(["pr", "list", "--state", "open", "--label", AUTO_RELEASE_RULES.holdLabel, "--json", "number,title,url"]) ?? [];
-  const openRelease = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,labels,headRefOid"]) ?? [])[0] ?? null;
+  const openRelease = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,labels,headRefOid,baseRefOid,createdAt"]) ?? [])[0] ?? null;
+  const currentMainSha = readRemoteMainSha(repo);
+  const mainChecksEvaluation = currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null;
   return {
     lastPublished: lastPublished ? { tag: lastPublished.tag_name, publishedAt: lastPublished.published_at } : null,
     sinceTag,
@@ -144,8 +147,17 @@ function gatherInputs(repo, now) {
     draftReleases,
     draftTags,
     holdPrs,
+    currentMainSha,
+    mainChecksEvaluation,
     openReleasePr: openRelease
-      ? { number: openRelease.number, url: openRelease.url, auto: openRelease.labels.some((label) => label.name === AUTO_RELEASE_RULES.autoLabel) }
+      ? {
+          number: openRelease.number,
+          url: openRelease.url,
+          auto: openRelease.labels.some((label) => label.name === AUTO_RELEASE_RULES.autoLabel),
+          headRefOid: openRelease.headRefOid ?? null,
+          baseRefOid: openRelease.baseRefOid ?? null,
+          createdAt: openRelease.createdAt ?? null,
+        }
       : null,
   };
 }
@@ -399,8 +411,15 @@ function waitForBaseCiFast(repo, prOrSha, timeoutMin = 20) {
       return { reuse: false, reason: `대기 중 origin/main 이동 (${baseSha.slice(0, 9)} → ${String(currentMainSha ?? "?").slice(0, 9)})` };
     }
     const evaluation = readCommitFastChecks(repo, baseSha);
-    if (!evaluation) return { reuse: false, reason: "origin/main ci-fast 조회 실패" };
-    if (evaluation.failed.length > 0) return { reuse: false, reason: `origin/main(${baseSha.slice(0, 9)}) ci-fast 실패/취소` };
+    if (!evaluation) return { reuse: false, hardFailed: false, reason: "origin/main ci-fast 조회 실패" };
+    if (evaluation.failed.length > 0) {
+      const hardFailed = evaluation.failed.some((entry) => entry?.conclusion !== "cancelled");
+      return {
+        reuse: false,
+        hardFailed,
+        reason: `origin/main(${baseSha.slice(0, 9)}) ci-fast ${hardFailed ? "실패" : "취소"}`,
+      };
+    }
     if (evaluation.missing.length === 0 && evaluation.pending.length === 0) {
       return { reuse: true, reason: `origin/main(${baseSha.slice(0, 9)}) 진행 중이던 ci-fast 초록 완료 재사용` };
     }
@@ -453,6 +472,9 @@ function execute(repo, decision, inputs, now) {
         directReady = true;
         directReason = waited.reason;
         step("ci-fast-base-wait", () => waited.reason);
+      } else if (waited.hardFailed) {
+        step("ci-fast-base-wait", () => `발행 보류 (${waited.reason}) — 깨진 main 위에 release/next PR 을 열지 않고 다음 회차로 넘김`);
+        return { skipped: true, reason: waited.reason, steps };
       } else {
         step("ci-fast-base-wait", () => `직접 푸시 보류 (${waited.reason}) — release/next PR 경로로 전환`);
       }
@@ -568,22 +590,91 @@ function execute(repo, decision, inputs, now) {
   return { tag, pr: pr.number, prUrl: pr.url, steps };
 }
 
+function buildMainCiFastInput(inputs) {
+  if (!inputs.currentMainSha || !inputs.mainChecksEvaluation) return null;
+  return { sha: inputs.currentMainSha, ...inputs.mainChecksEvaluation };
+}
+
+function evaluateDecision(inputs, ciDiff, now) {
+  return decideAutoRelease({
+    userCommits: inputs.userCommits,
+    sinceTag: inputs.sinceTag,
+    ciDiff,
+    mainCiFast: buildMainCiFastInput(inputs),
+    lastPublishedAt: inputs.lastPublished?.publishedAt ?? null,
+    recentReleaseTags: inputs.recentReleaseTags,
+    holdPrs: inputs.holdPrs,
+    draftTags: inputs.draftTags,
+    openReleasePr: inputs.openReleasePr,
+    now,
+  });
+}
+
+function hasActivePrWorkflowRuns(repo, headSha) {
+  if (!headSha) return null;
+  try {
+    for (const workflow of ["ci-fast.yml", "app-update-e2e.yml"]) {
+      const runs = ghJson(["api", `repos/${repo}/actions/workflows/${workflow}/runs?head_sha=${headSha}&per_page=10`, "-q", ".workflow_runs"]);
+      if (!Array.isArray(runs)) return null;
+      if (runs.some((entry) => entry?.status && entry.status !== "completed")) return true;
+    }
+    return false;
+  } catch {
+    return null;
+  }
+}
+
+function resolvePrBaseSha(openReleasePr) {
+  const headSha = openReleasePr?.headRefOid;
+  if (headSha) {
+    git(["fetch", "origin", "release/next", "--quiet"], { allowFailure: true });
+    const parentsRaw = git(["rev-list", "--parents", "-n", "1", headSha], { allowFailure: true }) ?? "";
+    const parts = parentsRaw.trim().split(/\s+/u).filter(Boolean);
+    if (parts.length >= 2) return parts[1];
+  }
+  return openReleasePr?.baseRefOid ?? null;
+}
+
+function tryRecoverStaleReleasePr(repo, inputs, now, { dryRun }) {
+  const currentMainSha = inputs.currentMainSha ?? readRemoteMainSha(repo);
+  const mainChecksEvaluation = inputs.mainChecksEvaluation ?? (currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null);
+  const prBaseSha = resolvePrBaseSha(inputs.openReleasePr);
+  const hasActivePrWorkflow = hasActivePrWorkflowRuns(repo, inputs.openReleasePr?.headRefOid ?? null);
+  const plan = evaluateStaleAutoReleasePrRecovery({
+    openReleasePr: inputs.openReleasePr,
+    holdPrs: inputs.holdPrs,
+    draftReleases: inputs.draftReleases,
+    currentMainSha,
+    prBaseSha,
+    mainChecksEvaluation,
+    hasActivePrWorkflow,
+    now,
+  });
+  if (!plan.recover) return { ...plan, closed: false };
+  if (dryRun) return { ...plan, closed: false, dryRun: true };
+  assertNoHold("recover-pr");
+  const comment = `자동 릴리스 자가 복구: ${plan.reason}.\n이 PR 을 닫고 최신 초록 \`origin/main\`(${plan.mainSha.slice(0, 9)}) 기준으로 릴리스를 다시 진행한다.`;
+  const closed = gh(["pr", "close", String(plan.prNumber), "--comment", comment], {
+    allowFailure: true,
+    retryTransient: true,
+  });
+  if (closed === null) {
+    return { ...plan, closed: false, error: `PR #${plan.prNumber} 자동 닫기 실패` };
+  }
+  const notifiedIssue = notify(
+    repo,
+    `열린 자동 릴리스 PR #${plan.prNumber} 자동 정리: ${plan.reason}. 최신 초록 origin/main(${plan.mainSha.slice(0, 9)}) 기준으로 재개한다.`,
+    { retryTransient: true },
+  );
+  return { ...plan, closed: true, notifiedIssue };
+}
+
 const args = parseArgs(process.argv.slice(2));
 const now = args.now ? new Date(args.now) : new Date();
 const repo = repoSlug();
 const inputs = gatherInputs(repo, now);
 const ciDiff = AUTO_RELEASE_RULES.requireCiFull ? computeCiFullDiff({ repo, tag: inputs.sinceTag }) : null;
-const decision = decideAutoRelease({
-  userCommits: inputs.userCommits,
-  sinceTag: inputs.sinceTag,
-  ciDiff,
-  lastPublishedAt: inputs.lastPublished?.publishedAt ?? null,
-  recentReleaseTags: inputs.recentReleaseTags,
-  holdPrs: inputs.holdPrs,
-  draftTags: inputs.draftTags,
-  openReleasePr: inputs.openReleasePr,
-  now,
-});
+let decision = evaluateDecision(inputs, ciDiff, now);
 const record = { at: now.toISOString(), dryRun: args.dryRun, repo, decision, inputs: { ...inputs, commits: inputs.commits.length }, ciDiff };
 const summary = renderGateSummary({ decision, at: record.at, dryRun: args.dryRun, ciDiff });
 console.log(summary);
@@ -678,19 +769,48 @@ function tryRecoverDraft(repo, inputs, now, { dryRun }) {
 }
 
 let exitCode = 0;
+if (!decision.release && inputs.openReleasePr && inputs.holdPrs.length === 0 && inputs.draftReleases.length === 0) {
+  try {
+    const prRecovery = tryRecoverStaleReleasePr(repo, inputs, now, { dryRun: args.dryRun });
+    record.prRecovery = prRecovery;
+    if (prRecovery.notifiedIssue) record.notifiedIssue = prRecovery.notifiedIssue;
+    const note = prRecovery.closed
+      ? `\n열린 자동 PR 복구: #${prRecovery.prNumber} 닫기 완료 (${prRecovery.reason})\n`
+      : `\n열린 자동 PR 복구 판정: ${prRecovery.recover ? "건조 실행(닫기 생략)" : "대기/생략"} (${prRecovery.reason})\n`;
+    console.log(note.trim());
+    if (args.summary) appendFileSync(args.summary, note);
+    if (prRecovery.closed) {
+      inputs.openReleasePr = null;
+      decision = evaluateDecision(inputs, ciDiff, now);
+      record.decision = decision;
+      const reSummary = renderGateSummary({ decision, at: record.at, dryRun: args.dryRun, ciDiff });
+      console.log(reSummary);
+      if (args.summary) appendFileSync(args.summary, `\n${reSummary}`);
+    }
+  } catch (error) {
+    console.error(`[release-scheduled] 열린 자동 PR 복구 확인 실패: ${error.message}`);
+  }
+}
+
 if (decision.release && !args.dryRun) {
   try {
     record.result = execute(repo, decision, inputs, now);
-    const gateNote = ciDiff
-      ? `ci-full 새 실패 0 (판 ${ciDiff.candidate?.id} 대 ${ciDiff.baseline?.id})`
-      : "ci-fast 통과 (PR ci-related-tests·밤 ci-full 분리)";
-    const landingNote = record.result.directMain
-      ? "origin/main 직접 푸시(ci-fast 초록 재사용 · 봇 PR 생략)"
-      : `PR #${record.result.pr} 머지`;
-    record.notifiedIssue = notify(repo, `${record.result.tag} 자동 릴리스: ${landingNote}, 태그·초안 생성, desktop-release 가 산출물 검증 뒤 발행한다. 사용자 체감 변경 ${inputs.userCommits.length}개, ${gateNote}.`);
+    if (record.result?.skipped) {
+      const skipNote = `\n발행 보류: ${record.result.reason}\n`;
+      console.log(skipNote.trim());
+      if (args.summary) appendFileSync(args.summary, skipNote);
+    } else {
+      const gateNote = ciDiff
+        ? `ci-full 새 실패 0 (판 ${ciDiff.candidate?.id} 대 ${ciDiff.baseline?.id})`
+        : "ci-fast 통과 (PR ci-related-tests·밤 ci-full 분리)";
+      const landingNote = record.result.directMain
+        ? "origin/main 직접 푸시(ci-fast 초록 재사용 · 봇 PR 생략)"
+        : `PR #${record.result.pr} 머지`;
+      record.notifiedIssue = notify(repo, `${record.result.tag} 자동 릴리스: ${landingNote}, 태그·초안 생성, desktop-release 가 산출물 검증 뒤 발행한다. 사용자 체감 변경 ${inputs.userCommits.length}개, ${gateNote}.`);
+    }
   } catch (error) {
     record.error = error.message;
-    record.notifiedIssue = notify(repo, `자동 릴리스가 도중에 멈춤: ${error.message}\n열린 release/next PR 이 있으면 다음 회차는 넘어간다. 사람이 확인해 머지하거나 닫는다.`);
+    record.notifiedIssue = notify(repo, `자동 릴리스가 도중에 멈춤: ${error.message}\n열린 release/next PR 이 있으면 다음 초록 origin/main 에서 자동 정리·재개된다(수동 중단 시 hold-release 라벨).`);
     exitCode = 1;
   }
 } else if (!decision.release && inputs.draftReleases.length > 0 && inputs.holdPrs.length === 0) {

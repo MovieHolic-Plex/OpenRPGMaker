@@ -398,6 +398,7 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 **사전 차단 및 자가 복구 가드 (2026-11-29):**
 - **PR 조건부 `bake:demos` 가드 (`.github/workflows/ci-fast.yml`)**: 데모·번들 타일셋(`*Tileset.json` 등)·직렬화·충돌 코어 파일을 건드린 PR 에서만 `bake-flagship-demos.mjs --no-bgm --no-cache` 를 돌려 데모 굽기 깨짐이 `main` 으로 들어오는 일을 머지 전에 막는다(무관한 일반 PR 은 0초 스킵).
 - **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다.
+- **빨간 `main` PR 생성 차단 및 뒤처진 실패 자동 PR 자가 복구 (`decideAutoRelease` · `evaluateStaleAutoReleasePrRecovery`, 2026-12-01)**: `origin/main` 의 `ci-fast` 가 이미 실패(취소 제외) 상태이면 깨진 커밋 위에 `release/next` PR 을 열지 않고 다음 회차로 보류한다. 이미 열린 `auto-release` 라벨 PR 이 실패·방치된 뒤 새 초록 `origin/main` 커밋이 들어오면(사람 PR·`hold-release`·진행 중 워크플로 없음·생성 5분 경과 확인) 자동으로 닫고 같은 회차에서 새 릴리스를 재개한다.
 
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는
 `gh workflow run auto-release.yml` (수동 실행의 기본이 건조 실행이다).
