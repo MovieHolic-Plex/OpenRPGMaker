@@ -92,6 +92,7 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     children: [options.live.root, end, head, todos, previews, body],
   });
 
+  const openedRows = new Set<string>();
   let runningMsNodes: { readonly startedAt: number; readonly node: HTMLElement }[] = [];
   let runningPreviewNodes: { readonly prefix: string; readonly startedAt: number; readonly node: HTMLElement }[] = [];
 
@@ -103,21 +104,42 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     const name = el("span", { class: "ai-run-row-name", children: [
       ...(showWho && lane ? [el("span", { class: "ai-run-row-who", text: lane.title })] : []),
       el("span", { text: label }),
-      ...(row.name ? [el("span", { class: "ai-run-row-raw", text: row.name })] : []),
     ] });
     const ms = row.kind === "tool" ? el("span", { class: "ai-run-row-ms", text: formatSeconds(row.durationMs ?? at - row.startedAt) }) : el("span");
     if (row.kind === "tool" && row.state === "running" && row.durationMs === undefined) {
       runningMsNodes.push({ startedAt: row.startedAt, node: ms });
     }
     const result = [row.result, row.changedCells ? `바뀐 칸 ${row.changedCells.toLocaleString("ko-KR")}` : "", row.realMs !== undefined ? `실제 시공 ${formatSeconds(row.realMs)}` : ""].filter(Boolean).join(" · ");
+    const techParts: HTMLElement[] = [
+      ...(row.name ? [el("span", { class: "ai-run-row-raw", text: row.name })] : []),
+      ...(row.args ? [el("span", { class: "ai-run-row-args", text: row.args })] : []),
+      ...(result ? [el("span", { class: "ai-run-row-result", text: result })] : []),
+    ];
+    let techDetails: HTMLDetailsElement | null = null;
+    if (techParts.length > 0) {
+      const td = el("details", {
+        class: "ai-run-row-tech",
+        dataset: { testid: "ai-run-row-tech", rowKey: row.key },
+        children: [
+          el("summary", { class: "ai-run-row-tech-toggle", text: "상세" }),
+          el("div", { class: "ai-run-row-tech-body", children: techParts }),
+        ],
+      }) as HTMLDetailsElement;
+      if (openedRows.has(row.key)) td.open = true;
+      td.addEventListener("toggle", () => {
+        if (!td.isConnected) return;
+        if (td.open) openedRows.add(row.key);
+        else openedRows.delete(row.key);
+      });
+      techDetails = td;
+    }
     return withLane(el("li", {
       class: `ai-run-row is-${row.state} is-${row.kind}`, dataset: { state: row.state, ...(row.name ? { tool: row.name } : {}) },
       children: [
         el("span", { class: "ai-run-row-bar", attrs: { "aria-hidden": "true" } }),
         el("span", { class: "ai-run-row-mark", attrs: { "aria-hidden": "true" }, text: mark }),
         name, ms,
-        ...(row.args ? [el("span", { class: "ai-run-row-args", text: row.args })] : []),
-        ...(result ? [el("span", { class: "ai-run-row-result", text: result })] : []),
+        ...(techDetails ? [techDetails] : []),
       ],
     }), lane);
   };
@@ -259,11 +281,26 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     ]);
     if (bodySig !== lastBodySig) {
       lastBodySig = bodySig;
+      // 동기 open 상태(toggle 이벤트 도착 전 클릭 포함)와 현재 포커스된 상세 토글을 교체 전에 보존한다.
+      for (const existing of body.querySelectorAll<HTMLDetailsElement>("[data-row-key]")) {
+        const key = existing.dataset.rowKey;
+        if (!key) continue;
+        if (existing.open) openedRows.add(key);
+        else openedRows.delete(key);
+      }
+      const active = typeof document !== "undefined" ? document.activeElement : null;
+      const focusedRowKey = active && typeof (active as HTMLElement).closest === "function" && body.contains(active as Node)
+        ? (active as HTMLElement).closest<HTMLElement>("[data-row-key]")?.dataset.rowKey ?? null
+        : null;
       runningMsNodes = [];
       if (mode === "lanes") body.replaceChildren(...snap.lanes.map((lane) => laneBlock(lane, snap.rows, lanesById)));
       else {
         const all = visibleRows(snap.rows, TIME_ROW_LIMIT);
         body.replaceChildren(el("ul", { class: "ai-run-rows is-timeline", children: all.rows.map((row) => rowElement(row, lanesById, true)) }));
+      }
+      if (focusedRowKey) {
+        const match = Array.from(body.querySelectorAll<HTMLElement>("[data-row-key]")).find((node) => node.dataset.rowKey === focusedRowKey);
+        match?.querySelector<HTMLElement>(".ai-run-row-tech-toggle")?.focus?.({ preventScroll: true });
       }
     } else if (runningMsNodes.length > 0) {
       for (const entry of runningMsNodes) setText(entry.node, formatSeconds(at - entry.startedAt));

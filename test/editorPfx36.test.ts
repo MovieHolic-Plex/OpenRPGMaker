@@ -805,6 +805,51 @@ describe("editorPanelsSuite11", () => {
           setActivityLevel("brief");
           expect(line.hidden).toBe(true);
         });
+
+        it("도구 세부 카드와 4단계 파이프라인은 기본 접힘이고 한국어 단계 제목은 그대로 보인다", () => {
+          const view = createActivityView({ archive: false });
+          document.body.append(view.root);
+          let trace = createActivityTrace("초가집");
+          trace = recordActivityEvent(trace, { type: "tool_start", id: "empty1", name: "consult_writer", args: {} });
+          trace = recordActivityEvent(trace, { type: "tool_start", id: "r1", name: "build_hand_interior_room", args: { tileset: "atlas_biome_interior", name: "초가집", layout: { rooms: [{ id: "living" }] } } });
+          trace = recordActivityEvent(trace, { type: "tool_end", id: "r1", name: "build_hand_interior_room", ok: true, summary: "게임 시작 위치를 빈 시드 맵 map_blank_start 에서 새로 지은 초가집 실내(map_0d502614-dfe0-478d-815d-096a12345678) (13,8) 로 옮겼습니다" });
+          view.update(trace);
+          const pipeline = view.root.querySelector<HTMLDetailsElement>("[data-testid='ai-activity-pipeline']")!;
+          expect(pipeline.open).toBe(false);
+          expect(pipeline.querySelector(".ai-act-pipeline-status")?.textContent).toContain("맵·이벤트 배치");
+          // 인자·결과가 없는 진행 중 도구에는 빈 세부 내용 서랍을 달지 않는다.
+          const richCards = [...view.root.querySelectorAll<HTMLDetailsElement>("[data-testid='ai-activity-rich-card']")];
+          expect(richCards).toHaveLength(1);
+          const rich = richCards[0]!;
+          expect(rich.open).toBe(false);
+          expect(rich.querySelector("[data-testid='ai-activity-action-detail']")).toBeNull();
+          // 접힌 요약에 내부 맵 UUID 나 파라미터 JSON 이 새지 않는다.
+          const toggleText = rich.querySelector("[data-testid='ai-activity-rich-toggle']")?.textContent ?? "";
+          expect(toggleText).not.toContain("map_0d502614");
+          expect(toggleText).not.toContain("map_blank_start");
+          expect(view.root.querySelector(".ai-activity-entry-title")?.textContent).toBeTruthy();
+          expect(view.root.textContent).not.toContain("atlas_biome_interior");
+          rich.open = true;
+          rich.dispatchEvent(new Event("toggle"));
+          const detail = rich.querySelector("[data-testid='ai-activity-action-detail']");
+          expect(detail?.textContent).toContain("atlas_biome_interior");
+        });
+
+        it("인라인 작업 카드는 팀 보드가 붙으면 요약 펼침 상태로 시작하고 클릭으로 접고 펼친다", () => {
+          const card = createInlineWorkCard({ title: "초가집", onStop: () => {} });
+          const board = createTeamBoard(createTeamBoardState("single", "초가집"));
+          card.attachElement(board.root);
+          document.body.append(card.root);
+          const head = card.root.querySelector<HTMLButtonElement>("[data-testid='ai-work-card-toggle']")!;
+          const activity = board.root.querySelector<HTMLElement>("[data-testid='ai-activity-view']")!;
+          expect(card.root.classList.contains("has-board")).toBe(true);
+          expect(head.getAttribute("aria-expanded")).toBe("true");
+          expect(activity.dataset.workActivity).toBe("true");
+          head.click();
+          expect(head.getAttribute("aria-expanded")).toBe("false");
+          head.click();
+          expect(head.getAttribute("aria-expanded")).toBe("true");
+        });
       });
       describe("활동 그림 Blob URL 은 그림이 읽히기 전에 풀리지 않는다", () => {
         it("읽는 중이거나 아직 붙지 않은 그림은 두고, 붙었다 떨어진 뒤 다 읽힌 그림만 푼다", async () => {
@@ -2299,6 +2344,56 @@ describe("editorPanelsSuite13", () => {
         expect(creationCardModel(fixed, item)!.placeholderArt).toBeUndefined();
         const tea = run(before, "upsert_item", { item: { id: "item_tea", name: "달빛 차", type: "medicine" } });
         expect(creationCardModel(tea, listChangeItems(before, tea).find((entry) => entry.id === "item_tea")!)!.placeholderArt).toBeUndefined();
+      });
+
+      it("turns an internal ev_gate UUID transfer event into a friendly door title", () => {
+        const before = createBlankProject();
+        const mapId = before.startMapId;
+        const innerId = "map_cottage_inner";
+        const after: Project = {
+          ...before,
+          maps: {
+            ...before.maps,
+            [innerId]: { ...before.maps[mapId]!, id: innerId, name: "초가집 실내", events: [] },
+            [mapId]: {
+              ...before.maps[mapId]!,
+              events: [
+                ...before.maps[mapId]!.events,
+                {
+                  id: "ev_gate_485f0b81-1322-4758-8500-000000000001",
+                  name: "ev_gate_485f0b81-1322-4758-8500-000000000001",
+                  x: 3,
+                  y: 4,
+                  pages: [{
+                    id: "p1",
+                    conditions: {},
+                    trigger: "touch",
+                    priority: "below",
+                    movement: { type: "fixed", speed: 3, frequency: 3 },
+                    commands: [{ kind: "transfer", mapId: innerId, x: 5, y: 8 }],
+                  }],
+                },
+                {
+                  id: "ev_gate_locked",
+                  name: "ev_gate_locked",
+                  x: 4,
+                  y: 4,
+                  pages: [{
+                    id: "p1",
+                    conditions: {},
+                    trigger: "action",
+                    priority: "same",
+                    movement: { type: "fixed", speed: 3, frequency: 3 },
+                    commands: [{ kind: "text", body: "문이 잠겨 있다." }],
+                  }],
+                },
+              ],
+            },
+          },
+        };
+        const items = listChangeItems(before, after);
+        expect(creationCardModel(after, items.find((entry) => entry.id === "ev_gate_485f0b81-1322-4758-8500-000000000001")!)?.title).toBe("초가집 실내 출입구");
+        expect(creationCardModel(after, items.find((entry) => entry.id === "ev_gate_locked")!)?.title).toBe("출입구");
       });
     });
     describe("battle music change", () => {
