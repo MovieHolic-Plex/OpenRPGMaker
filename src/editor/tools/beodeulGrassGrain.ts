@@ -133,6 +133,11 @@ export function featherBeodeulGrassAround(
   if (x1 <= x0 || y1 <= y0) return empty;
   const area: Area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   const ground = tilesetLookGround(ts.id, look);
+  if (Object.isFrozen(ts) || Object.isFrozen(ts.passability)) {
+    const copy = structuredClone(ts);
+    if (Object.isFrozen(project.tilesets)) project.tilesets = { ...project.tilesets, [map.tilesetId]: copy };
+    else project.tilesets[map.tilesetId] = copy;
+  }
   const seed = (map.width * 131 + map.height * 17) | 0;
   const W = map.width;
   const ramps = map.relief?.ramps;

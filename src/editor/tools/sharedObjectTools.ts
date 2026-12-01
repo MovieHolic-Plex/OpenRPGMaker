@@ -107,8 +107,9 @@ function stampBeodeulObjectShadow(
   lock: ToolLockRegion | undefined,
 ): number {
   if (!kitDef) return 0;
-  const targetTs = project.tilesets[map.tilesetId];
-  if (!targetTs || targetTs.image.type !== "bundled" || targetTs.image.id !== "tex_beodeul_city" || targetTs.tileSize !== 16) return 0;
+  const rawTs = project.tilesets[map.tilesetId];
+  if (!rawTs || rawTs.image.type !== "bundled" || rawTs.image.id !== "tex_beodeul_city" || rawTs.tileSize !== 16) return 0;
+  let targetTs = rawTs;
 
   const idAndTags = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
   const isFloorDecal = /바닥 소품|decal|flat|carpet|rug/iu.test(idAndTags);
@@ -175,6 +176,13 @@ function stampBeodeulObjectShadow(
     want.set(c, t);
   }));
   if (!want.size) return 0;
+
+  if (Object.isFrozen(targetTs) || Object.isFrozen(targetTs.passability)) {
+    const copy = structuredClone(targetTs);
+    if (Object.isFrozen(project.tilesets)) project.tilesets = { ...project.tilesets, [map.tilesetId]: copy };
+    else project.tilesets[map.tilesetId] = copy;
+    targetTs = copy;
+  }
 
   const tr = translateTiles(sourceTs, targetTs, new Set(want.values()));
   for (const [, to] of tr.map) {

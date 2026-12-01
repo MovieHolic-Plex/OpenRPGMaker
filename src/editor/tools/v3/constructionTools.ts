@@ -1241,15 +1241,20 @@ const fillRegion: ToolDefinition = {
       const matTrim = typeof args.material === "string" ? args.material.trim() : "";
       const isWalledCanal = /^(?:운하|수로|canal|beodeul:water|버들항\s*(?:강·운하\s*)?물)$/iu.test(matTrim);
       if (group.id === "beodeul:water" && !isWalledCanal && tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city") {
+        const mutableTs = Object.isFrozen(tileset) || Object.isFrozen(tileset.passability) ? structuredClone(tileset) : tileset;
+        if (mutableTs !== tileset) {
+          if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: mutableTs };
+          else draft.tilesets[map.tilesetId] = mutableTs;
+        }
         const palette = matchBeodeulWaterPalette(matTrim);
-        const paletteTile = palette ? graftBeodeulWaterPalette(tileset, palette.id) : undefined;
-        const bodyTile = paletteTile ?? tileset.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
+        const paletteTile = palette ? graftBeodeulWaterPalette(mutableTs, palette.id) : undefined;
+        const bodyTile = paletteTile ?? mutableTs.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
         if (bodyTile !== undefined) {
           for (const cell of exit.cells) {
             setLayerTileAt(map, 1, cell.y * map.width + cell.x, bodyTile);
           }
           if (palette && paletteTile !== undefined) appliedWaterPalette = { id: palette.id, ko: palette.ko };
-          relayBeodeulWaterSurface(map, tileset, (map.width * 131 + map.height * 17) | 0, lock);
+          relayBeodeulWaterSurface(map, mutableTs, (map.width * 131 + map.height * 17) | 0, lock);
         }
         featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });
       }
