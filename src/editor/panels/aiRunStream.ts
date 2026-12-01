@@ -92,6 +92,7 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     children: [options.live.root, end, head, todos, previews, body],
   });
 
+  const openedRows = new Set<string>();
   let runningMsNodes: { readonly startedAt: number; readonly node: HTMLElement }[] = [];
   let runningPreviewNodes: { readonly prefix: string; readonly startedAt: number; readonly node: HTMLElement }[] = [];
 
@@ -103,21 +104,42 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     const name = el("span", { class: "ai-run-row-name", children: [
       ...(showWho && lane ? [el("span", { class: "ai-run-row-who", text: lane.title })] : []),
       el("span", { text: label }),
-      ...(row.name ? [el("span", { class: "ai-run-row-raw", text: row.name })] : []),
     ] });
     const ms = row.kind === "tool" ? el("span", { class: "ai-run-row-ms", text: formatSeconds(row.durationMs ?? at - row.startedAt) }) : el("span");
     if (row.kind === "tool" && row.state === "running" && row.durationMs === undefined) {
       runningMsNodes.push({ startedAt: row.startedAt, node: ms });
     }
     const result = [row.result, row.changedCells ? `바뀐 칸 ${row.changedCells.toLocaleString("ko-KR")}` : "", row.realMs !== undefined ? `실제 시공 ${formatSeconds(row.realMs)}` : ""].filter(Boolean).join(" · ");
+    const techParts: HTMLElement[] = [
+      ...(row.name ? [el("span", { class: "ai-run-row-raw", text: row.name })] : []),
+      ...(row.args ? [el("span", { class: "ai-run-row-args", text: row.args })] : []),
+      ...(result ? [el("span", { class: "ai-run-row-result", text: result })] : []),
+    ];
+    let techDetails: HTMLDetailsElement | null = null;
+    if (techParts.length > 0) {
+      const td = el("details", {
+        class: "ai-run-row-tech",
+        dataset: { testid: "ai-run-row-tech" },
+        children: [
+          el("summary", { class: "ai-run-row-tech-toggle", text: "상세" }),
+          el("div", { class: "ai-run-row-tech-body", children: techParts }),
+        ],
+      }) as HTMLDetailsElement;
+      if (openedRows.has(row.key)) td.open = true;
+      td.addEventListener("toggle", () => {
+        if (!td.isConnected) return;
+        if (td.open) openedRows.add(row.key);
+        else openedRows.delete(row.key);
+      });
+      techDetails = td;
+    }
     return withLane(el("li", {
       class: `ai-run-row is-${row.state} is-${row.kind}`, dataset: { state: row.state, ...(row.name ? { tool: row.name } : {}) },
       children: [
         el("span", { class: "ai-run-row-bar", attrs: { "aria-hidden": "true" } }),
         el("span", { class: "ai-run-row-mark", attrs: { "aria-hidden": "true" }, text: mark }),
         name, ms,
-        ...(row.args ? [el("span", { class: "ai-run-row-args", text: row.args })] : []),
-        ...(result ? [el("span", { class: "ai-run-row-result", text: result })] : []),
+        ...(techDetails ? [techDetails] : []),
       ],
     }), lane);
   };

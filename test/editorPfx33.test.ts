@@ -928,6 +928,9 @@ describe("editorPanelsSuite", () => {
         const end = stream.root.querySelector("[data-testid=ai-run-stream-end]")?.textContent ?? "";
         expect(end).toContain("맵 1장 바뀜 · 도구 1번");
         expect(stream.root.textContent).toContain("fill_region");
+        const tech = stream.root.querySelector<HTMLDetailsElement>("[data-testid=ai-run-row-tech]");
+        expect(tech?.open).toBe(false);
+        expect(stream.root.querySelector(".ai-run-row-name")?.textContent).not.toContain("fill_region");
       });
     });
   });

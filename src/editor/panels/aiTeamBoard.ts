@@ -56,6 +56,7 @@ export function createTeamBoard(initial: TeamBoardState, options: { externalRevi
   } else root.append(head, list, foot);
 
   const activity = createActivityView();
+  activity.root.dataset.workActivity = "true";
   root.prepend(activity.root);
   root.dataset.activityBoard = "true";
   details.hidden = true; head.hidden = true; list.hidden = true;
