@@ -1692,6 +1692,31 @@ export function sharpCanvasScale(fit: number): { k: number; pixelated: boolean }
 
 export function playOpeningAnimatic(options: { project: Project; canvas: HTMLCanvasElement; composition: OpeningAnimatic; durationMs: number; signal: AbortSignal; reducedMotion?: boolean; bottomInset?: () => number; holdClockThroughStalls?: boolean; softCutTails?: boolean; onReady: () => void; onError: (message: string) => void; onDone: () => void }): AnimaticPlayback {
   const { canvas, composition: a, signal } = options, view = canvas.ownerDocument.defaultView!;
+  if (a.engine3d) {
+    let delegateStop: (() => void) | undefined;
+    let abortedBeforeLoad = false;
+    const stop = () => { abortedBeforeLoad = true; delegateStop?.(); };
+    const ready = import('./opening3d/playOpening3D').then(({ playOpening3D }) => {
+      if (abortedBeforeLoad || signal.aborted) return;
+      const handle = playOpening3D({
+        project: options.project,
+        canvas,
+        composition: a,
+        durationMs: options.durationMs,
+        signal,
+        reducedMotion: options.reducedMotion,
+        holdClockThroughStalls: options.holdClockThroughStalls,
+        onReady: options.onReady,
+        onError: options.onError,
+        onDone: options.onDone,
+      });
+      delegateStop = handle.stop;
+      return handle.ready;
+    }).catch((error: unknown) => {
+      if (!abortedBeforeLoad && !signal.aborted) options.onError(error instanceof Error ? error.message : String(error));
+    });
+    return { ready, stop };
+  }
   const durationMs = Number.isFinite(options.durationMs) ? Math.max(0, options.durationMs) : 0;
   const draw: DrawOptions = { reducedMotion: options.reducedMotion, durationMs, bottomInset: options.bottomInset };
   const internalAbort = new AbortController();
