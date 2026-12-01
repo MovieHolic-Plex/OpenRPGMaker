@@ -14,7 +14,8 @@ vi.mock("@/editor/aiBootIntent", () => ({
 }));
 vi.mock("@/editor/aiAssistantBridge", () => ({ openAiAssistantPanel: boot.openAiAssistantPanel }));
 
-import { commandBarSelectionSlot, mountCanvasCommandBar, sendCommandBarText } from "@/editor/panels/canvasCommandBar";
+import { commandBarSelectionSlot, mountCanvasCommandBar, openCanvasQuickPrompt, sendCommandBarText } from "@/editor/panels/canvasCommandBar";
+import { buildPaletteEntries } from "@/editor/panels/commandPalette";
 import { liveLineText, mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { dispatchRegionTaskStatus } from "@/editor/regionTask/regionTaskStatus";
 import { renderSelectionActionChips } from "@/editor/selectionActionChips";
@@ -120,9 +121,43 @@ describe("아래 한 줄 바", () => {
     dispose = null;
     expect(commandBarSelectionSlot()).toBeNull();
   });
+
+  it("안 D 슬림 바: 평소 숨김 상태(is-quick-open 없음) → openCanvasQuickPrompt 로 열고 Enter·Esc 로 닫는다", () => {
+    const live = document.createElement("div");
+    const bar = mountCanvasCommandBar(canvasArea, null, live);
+    dispose = bar.dispose;
+    const root = bar.root;
+    const input = q<HTMLTextAreaElement>(root, "canvas-command-input")!;
+
+    expect(root.classList.contains("is-slim")).toBe(true);
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+
+    openCanvasQuickPrompt();
+    expect(root.classList.contains("is-quick-open")).toBe(true);
+    expect(document.activeElement).toBe(input);
+
+    // 입력 중 IME 조합 Enter·Esc 는 스포트라이트를 닫거나 전송하지 않는다.
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", isComposing: true, bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(true);
+
+    // 입력에 초점이 있어도 Ctrl+Shift+K 재입력으로 토글 닫기가 동작한다.
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "K", ctrlKey: true, shiftKey: true, bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+
+    openCanvasQuickPrompt();
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+
+    openCanvasQuickPrompt();
+    input.value = "여기에 우물 놓아줘";
+    input.dispatchEvent(new Event("input"));
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    expect(boot.sendAiBootIntent).toHaveBeenCalledWith("여기에 우물 놓아줘");
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+  });
 });
 
-describe("선택 막대의 「선택한 W×H」 조각", () => {
+describe("선택 막대의 「선택한 W×H」 조각과 안 D 직접 지시 전환", () => {
   it("크기를 말하고, 누르면 빠른 동작 줄을 펼친다(기능은 그대로 막대 안에 있다)", () => {
     // Break: 꽂힌 막대에서 복사·지우기·NPC 빠른 동작에 닿을 길이 사라진다.
     const project = createBlankProject();
@@ -138,6 +173,44 @@ describe("선택 막대의 「선택한 W×H」 조각", () => {
     expect(q(bar, "selection-context-row")).not.toBeNull();
     chip.click();
     expect(bar.classList.contains("is-actions-open")).toBe(false);
+  });
+
+  it("도킹된 선택 막대는 「직접 지시」 클릭으로 입력을 열고 「퀵 액션」 또는 Esc 로 돌아온다", () => {
+    const project = createBlankProject();
+    store.replaceProject(project);
+    const bar = renderSelectionActionChips({ mapId: project.startMapId, x: 2, y: 2, width: 4, height: 3 }, vi.fn());
+    bar.classList.add("is-docked");
+    document.body.append(bar);
+
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+    q<HTMLButtonElement>(bar, "selection-chip-direct-prompt")!.click();
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
+    const prompt = q<HTMLTextAreaElement>(bar, "selection-chip-prompt")!;
+    expect(document.activeElement).toBe(prompt);
+
+    prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+
+    q<HTMLButtonElement>(bar, "selection-chip-direct-prompt")!.click();
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
+    // 직접 지시 상태에서 구역 태그 서랍을 열면 퀵 액션 기반으로 복귀해 빈 바가 되지 않는다.
+    q<HTMLButtonElement>(bar, "selection-chip-zone-tag")!.click();
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
+
+    q<HTMLButtonElement>(bar, "selection-chip-direct-prompt")!.click();
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
+    q<HTMLButtonElement>(bar, "selection-chip-back-quick")!.click();
+    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+  });
+
+  it("⌘K 팔레트에 자연어를 치면 조수에게 바로 시키기 항목이 첫 줄에 뜬다", () => {
+    const askAi = vi.fn();
+    const entries = buildPaletteEntries("마을 입구에 횃불 두 개 놓아줘", { commands: [], maps: [], askAi });
+    expect(entries[0]?.kind).toBe("ai");
+    expect(entries[0]?.id).toBe("ask-assistant");
+    entries[0]?.run();
+    expect(askAi).toHaveBeenCalledWith("마을 입구에 횃불 두 개 놓아줘");
   });
 });
 

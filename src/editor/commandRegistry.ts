@@ -13,6 +13,7 @@ import { moveWorkspacePanel, toggleWorkspacePanel } from "@/editor/workspace/wor
 import { selectEditorMap } from "@/editor/mapSelection";
 import { openAudioTestDialog } from "@/editor/panels/audioTestDialog";
 import { openAiSettingsModal } from "@/editor/panels/aiSettingsModal";
+import { openCanvasQuickPrompt } from "@/editor/panels/canvasCommandBar";
 import { openHelpModal } from "@/editor/panels/helpModal";
 import { isBuildPaletteEnabled, setBuildPaletteEnabled } from "@/editor/panels/buildPalette";
 import { downloadCurrentMapScreenshot } from "@/editor/panels/editorZoomToolbar";
@@ -115,6 +116,14 @@ const TOPBAR_MOVED_COMMANDS: readonly EditorCommand[] = [
     run: () => { void import("@/editor/panels/menu").then((mod) => mod.toggleFullscreen()); },
   },
   // ⋯ 더 보기가 품던 셋(2026-11 개편 — 시안 톱바에는 ⋯ 가 없다). id 는 옛 메뉴 항목의 testid 다.
+  {
+    id: "canvas-quick-prompt",
+    label: "조수: 빠른 지시 바 열기",
+    category: "화면",
+    keywords: ["ai", "assistant", "quick", "prompt", "조수", "빠른 지시", "직접 지시", "시키"],
+    hotkey: "Ctrl+Shift+K",
+    run: () => openCanvasQuickPrompt(),
+  },
   {
     id: "topbar-ai-settings",
     label: "화면: AI 설정 열기",
