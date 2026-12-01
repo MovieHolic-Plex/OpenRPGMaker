@@ -29,7 +29,7 @@ import { workshopHandObjects } from "@/project/workshopTiles";
 import { referenceOwner } from "@/project/tilesetReferences";
 import { handInteriorPlanExits } from '@/editor/handInterior/exits';
 import { activeToolLockRegion } from "./types";
-import { describeEraDriftWarning, detectExplicitInteriorOverrides } from "@/project/mapSettingIntent";
+import { describeEraDriftWarning } from "@/project/mapSettingIntent";
 import { withComposedRooms } from '@/editor/handInterior/rooms';
 import { ROOM_GRAPH_TAG, roomGraphDrafts, type RoomGraphDecl } from '@/editor/handInterior/designAreaRecord';
 import { layoutAscii, layoutCandidates, LayoutError, type LayoutCandidate, type LayoutRequest } from '@/editor/handInterior/layout';
@@ -113,11 +113,10 @@ function inferTileset(project: Project, args: Record<string, unknown>): string {
   if (nameWantsJp) return JP_INTERIOR_TILESET_ID;
   if (nameWantsCampus) return "modern_campus";
   if (nameWantsModernCity) return MODERN_CITY_INTERIOR_TILESET_ID;
-  // 드래그 영역 작업 중이면 startMapId(빈 시작 맵일 수 있음)보다 활성 바깥 맵의 칩셋 시대를 최우선으로 따른다.
+  // 드래그 영역 작업 중 tileset 인자를 생략한 경우 startMapId(빈 시작 맵일 수 있음)보다 활성 바깥 맵의 칩셋 시대를 우선한다.
   const activeLock = activeToolLockRegion(project);
   const activeMap = activeLock ? project.maps[activeLock.mapId] : undefined;
-  const nameHasExplicitEra = detectExplicitInteriorOverrides(nameText).length > 0;
-  if (activeMap && !nameHasExplicitEra) {
+  if (activeMap) {
     if (HAND_INTERIOR_SPECS[activeMap.tilesetId]) return activeMap.tilesetId;
     if (/^(?:beodeul_city|joseon_baram)/iu.test(activeMap.tilesetId)) return HAND_INTERIOR_TILESET_ID;
   }
@@ -862,7 +861,7 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       const hitPlacement = (outerMapForEra.structurePlacements ?? []).find(
         (p) => p.x < lockForEra!.x + lockForEra!.width && p.x + p.w > lockForEra!.x && p.y < lockForEra!.y + lockForEra!.height && p.y + p.h > lockForEra!.y,
       );
-      const eraNote = describeEraDriftWarning(draft, outerMapForEra.tilesetId, tilesetId, hitPlacement?.kitId, mapName);
+      const eraNote = describeEraDriftWarning(draft, outerMapForEra.tilesetId, tilesetId, hitPlacement?.kitId);
       if (eraNote) fitNotes.push(eraNote);
     }
     const briefText = [draft.gameDesignBrief?.summary, draft.gameDesignBrief?.interview?.concept, draft.gameDesignBrief?.interview?.notes].filter(Boolean).join("\n");

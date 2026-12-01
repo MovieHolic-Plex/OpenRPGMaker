@@ -303,49 +303,7 @@ const INTERIOR_GUIDES: Readonly<Record<InteriorStyleBucket, RecommendedInteriorG
   },
 };
 
-const EXPLICIT_STYLE_OVERRIDE_PATTERNS: readonly [InteriorStyleBucket, RegExp, string][] = [
-  ["cyberpunk", /사이버펑크|최첨단|미래\s*도시|SF|우주\s*정거장|네온\s*연구소|cyberpunk|sci-fi/iu, "사이버펑크·SF(cyberpunk_city)"],
-  ["steampunk", /스팀펑크|태엽|증기\s*기관|steampunk/iu, "스팀펑크(steampunk_city)"],
-  ["modern-campus", /현대\s*학교|대학교|캠퍼스|고등학교\s*교실|중학교\s*교실|modern_campus/iu, "현대 학교(modern_campus)"],
-  ["jp-modern", /일본\s*현대|도쿄|일본\s*단독주택|일본\s*아파트|일본풍\s*상점|jp_city/iu, "일본 현대(jp_city)"],
-  ["modern-city", /현대식|현대적|현대\s*도시|현대\s*연구실|연구실|오피스|사무실|편의점|백화점|현대\s*카페|병원|클리닉|modern_city/iu, "현대 도시(modern_city)"],
-  ["sengoku-jp", /전국\s*시대|에도\s*시대|일본\s*전통|다다미|화실|료칸|천수각|sengoku_edo/iu, "전국·에도 일본(sengoku_edo)"],
-  ["murim-cn", /무림|무협|객잔|문파|강호|murim_wuxia/iu, "무림 강호(murim_wuxia)"],
-  ["joseon-trad", /조선|한옥|기와집|초가집|주막|관아|장독대|joseon_baram/iu, "전통 조선(joseon_baram / 소박한 목조 실내)"],
-  ["wizarding", /마법\s*학교|호그와트|wizarding_world/iu, "마법 학교(wizarding_world)"],
-];
-
-const NEGATION_AFTER_RE = /^(?:풍|식|적)?(?:\s*(?:스타일|양식|분위기|느낌|실내|내부|오브젝트|소품|가구|칩셋))?(?:이|가|은|는|을|를|으로|로)?\s*(?:아니|아닌|아님|않|말고|제외|금지|빼고|쓰지|넣지|없이|대신|피해)/u;
-const NEGATION_BEFORE_RE = /(?:no|not|without|avoid|instead\s+of)\s+$/iu;
-
-function hasPositiveStyleMention(instruction: string, re: RegExp): boolean {
-  const flags = re.flags.includes("g") ? re.flags : `${re.flags}g`;
-  const globalRe = new RegExp(re.source, flags);
-  let match: RegExpExecArray | null;
-  while ((match = globalRe.exec(instruction)) !== null) {
-    const start = match.index;
-    const end = start + match[0].length;
-    const before = instruction.slice(Math.max(0, start - 20), start);
-    const after = instruction.slice(end, end + 18);
-    if (NEGATION_BEFORE_RE.test(before) || NEGATION_AFTER_RE.test(after)) continue;
-    return true;
-  }
-  return false;
-}
-
-/** 사용자 지시문에 명시된 타 시대/문화권 오버라이드 버킷을 감지한다. 부정 표현("현대식이 아닌 …")은 제외한다. */
-export function detectExplicitInteriorOverrides(instruction?: string | null): { bucket: InteriorStyleBucket; label: string }[] {
-  if (!instruction || !instruction.trim()) return [];
-  const found: { bucket: InteriorStyleBucket; label: string }[] = [];
-  for (const [bucket, re, label] of EXPLICIT_STYLE_OVERRIDE_PATTERNS) {
-    if (hasPositiveStyleMention(instruction, re) && !found.some((f) => f.bucket === bucket)) {
-      found.push({ bucket, label });
-    }
-  }
-  return found;
-}
-
-/** 외부 맵 + 선택된 건물 킷 기준으로 가장 자연스러운 시대·실내 가이드를 계산한다. */
+/** 외부 맵 + 선택된 건물 킷 기준으로 가장 자연스러운 시대·실내 가이드를 결정적으로 계산한다(자연어 정규식 없음). */
 export function resolveRecommendedInteriorGuide(
   project: Pick<Project, "tilesets">,
   exteriorTilesetId?: string | null,
@@ -366,37 +324,22 @@ export function resolveRecommendedInteriorGuide(
 
 /**
  * 선택 영역 스냅샷에 넣을 1줄 시대·화풍 기준 안내를 만든다.
- * 하드 차단이 아니라 첫 턴 나침반 역할이며, 커스텀/업로드 타일셋에는 간섭하지 않는다.
+ * 자연어 정규식으로 사용자 의도를 추측하지 않고 맵·건물 메타데이터 사실만 전달해 LLM이 예외·부정·크로스오버를 직접 판단한다.
+ * 커스텀/업로드 타일셋에는 간섭하지 않는다.
  */
 export function formatEraGuidanceLine(
   project: Pick<Project, "tilesets" | "maps">,
   mapId: string,
-  houseKitIds: readonly (string | null | undefined)[],
-  instruction: string,
+  houseKitIds: readonly (string | null | undefined)[] = [],
 ): string | null {
   const map = project.maps[mapId];
   if (!map) return null;
   const guide = resolveRecommendedInteriorGuide(project, map.tilesetId, houseKitIds);
   if (!guide) return null;
 
-  const overrides = detectExplicitInteriorOverrides(instruction);
-  const crossOverrides = overrides.filter((o) => !guide.allowedBuckets.includes(o.bucket));
-
-  // 사용자가 명시적으로 다른 시대를 지시한 경우(예: 초가집 안을 최첨단 현대 연구실로)
-  if (crossOverrides.length > 0) {
-    const wanted = crossOverrides.map((o) => o.label).join(", ");
-    return `- 시대·화풍 예외(사용자 명시): 기본 배경은 ${guide.label}(${map.tilesetId})이지만 사용자가 명시적으로 ${wanted} 스타일을 요청했으므로 요청한 시대 칩셋·소품을 그대로 사용한다.`;
-  }
-
-  // 사용자가 "초가집"을 요청한 중세 맵(beodeul_city)이라면 일본 다다미(sengoku_edo)나 현대 실내로 새지 않게 명확히 안내
-  const asksThatch = /초가집|초가/u.test(instruction);
-  if (asksThatch && guide.bucket === "medieval-wood") {
-    return `- 시대·화풍 기준: 이 맵은 ${guide.label}(${map.tilesetId})이며 초가집은 전통 농가 양식이다 — 소품은 같은 시대(${map.tilesetId}/전통 목조)를 우선 고르고, 실내를 만들 때는 소박한 목조 실내(build_hand_interior_room(tileset:"atlas_biome_interior") 또는 make_place(type:"interior"))를 사용한다(현대 modern_city·jp_city 및 일본 다다미 sengoku_edo 혼용 지양).`;
-  }
-
   const mapBucket = interiorStyleBucketOf(project, map.tilesetId);
   const houseNote = mapBucket && mapBucket !== guide.bucket ? `(선택 건물 기준: ${guide.label})` : "";
-  return `- 시대·화풍 기준: 이 맵은 ${guide.label}(${map.tilesetId})${houseNote} — 사용자가 다른 시대를 지정하지 않았으므로 소품·건물은 같은 시대를 우선 고르고, 실내를 새로 만들 때는 ${guide.toolHint} 를 사용한다(${guide.avoidSummary} 혼용 지양).`;
+  return `- 시대·화풍 기준: 이 맵은 ${guide.label}(${map.tilesetId})${houseNote} · 기본 실내 툴은 ${guide.toolHint}. 사용자가 다른 시대·문화권 스타일을 직접 명시했다면 사용자 지시를 그대로 따르고, 별도 명시가 없다면 이 시대(${guide.avoidSummary} 혼용 지양)를 지킨다.`;
 }
 
 /**
@@ -408,21 +351,13 @@ export function describeEraDriftWarning(
   exteriorTilesetId: string | null | undefined,
   interiorTilesetId: string | null | undefined,
   houseKitId?: string | null,
-  explicitHintText?: string | null,
 ): string | null {
   const guide = resolveRecommendedInteriorGuide(project, exteriorTilesetId, houseKitId ? [houseKitId] : []);
   const intBucket = interiorStyleBucketOf(project, interiorTilesetId);
   if (!guide || !intBucket) return null;
   if (guide.allowedBuckets.includes(intBucket)) return null;
-  // 실내 이름/메모 자체에 해당 시대가 명시되어 있으면 의도된 크로스오버로 보고 경고하지 않는다.
-  if (explicitHintText) {
-    const overrides = detectExplicitInteriorOverrides(explicitHintText);
-    if (overrides.some((o) => o.bucket === intBucket || INTERIOR_GUIDES[o.bucket].allowedBuckets.includes(intBucket))) {
-      return null;
-    }
-  }
   const intLabel = INTERIOR_GUIDES[intBucket].label;
-  return `⚠ 시대 참고: 바깥 건물/맵은 ${guide.label}(${houseKitId || exteriorTilesetId})인데 실내 칩셋은 ${intLabel}(${interiorTilesetId})입니다. 사용자가 의도한 이종 스타일이 아니라면 ${guide.toolHint} 로 시대를 맞추세요.`;
+  return `⚠ 시대 참고: 바깥 건물/맵은 ${guide.label}(${houseKitId || exteriorTilesetId})인데 실내 칩셋은 ${intLabel}(${interiorTilesetId})입니다. 사용자가 의도한 크로스오버·반전 연출이라면 그대로 두고, 의도하지 않았다면 ${guide.toolHint} 로 시대를 맞추세요.`;
 }
 
 /**
