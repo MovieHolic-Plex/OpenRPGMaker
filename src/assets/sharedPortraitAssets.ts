@@ -633,9 +633,9 @@ export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
   { stem: "veh-boat", name: "배", faceId: "generated-faceset-missing-party-vehicles-01" },
   { stem: "veh-ship", name: "함선", faceId: "generated-faceset-missing-party-vehicles-02" },
   { stem: "veh-balloon", name: "열기구", faceId: "generated-faceset-missing-party-vehicles-03" },
-  { stem: "veh-airship", name: "비행선", faceId: "generated-faceset-missing-party-vehicles-04" },
+  { stem: "veh-airship", name: "굴착기", faceId: "generated-faceset-missing-party-vehicles-04" },
   { stem: "veh-tank", name: "탱크", faceId: "generated-faceset-missing-party-vehicles-05" },
-  { stem: "veh-seaplane", name: "비행정", faceId: "generated-faceset-missing-party-vehicles-06" },
+  { stem: "veh-seaplane", name: "비공정", faceId: "generated-faceset-missing-party-vehicles-06" },
   { stem: "veh-spaceship", name: "우주선", faceId: "generated-faceset-missing-party-vehicles-07" },
 ];
 const pairedCharsetPortraits = PAIRED_CHARSET_PORTRAIT_SETS.flatMap((set) => {
