@@ -38,6 +38,9 @@ import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
 import cyberpunkCitySheet from "./cyberpunkCitySheet.json" with { type: "json" };
+import farmValleySheet from "./farmValleySheet.json" with { type: "json" };
+import hunterGateSheet from "./hunterGateSheet.json" with { type: "json" };
+import occultZombieSheet from "./occultZombieSheet.json" with { type: "json" };
 import modernCampusSheet from "./modernCampusSheet.json" with { type: "json" };
 import sfStationSheet from "./sfStationSheet.json" with { type: "json" };
 import wastelandRuinsSheet from "./wastelandRuinsSheet.json" with { type: "json" };
@@ -227,6 +230,9 @@ export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
   // 사이버펑크 네온 시티(2026-11) — 잠긴 fable-city 팔레트 Carbon Medium 야외(42종 3/4 네온 빌딩·야시장·구룡 뒷골목·메가코프 광장·운하·차량)와 실내(리퍼닥·네온 클럽·넷러너 아지트·캡슐 햅·라멘 바)를 48열 16px 칸으로 구운 독립 시트.
   // 재생성: scripts/content/ogv2-cyberpunk-v1/bake_cp_v1.py, 정의는 project/defaults/cyberpunkCity.ts.
   {textureKey:"tex_cyberpunk_city",path:"assets/cyberpunk-city/cyberpunk-city-chipset.png",name:"사이버펑크 네온 시티 · 메가코프 & 뒷골목 (Carbon 도트)"},
+  {textureKey:"tex_farm_valley",path:"assets/farm-valley/farm-valley-chipset.png",name:"농장·목장 힐링 라이프 (Carbon 도트)"},
+  {textureKey:"tex_hunter_gate",path:"assets/hunter-gate/hunter-gate-chipset.png",name:"헌터·현대 던전 게이트 (Carbon 도트)"},
+  {textureKey:"tex_occult_zombie",path:"assets/occult-zombie/occult-zombie-chipset.png",name:"K-오컬트 퇴마 & 도심 격리 (Carbon 도트)"},
   // 현대 학교·캠퍼스(2026-10) — modern3 팔레트 손 도트 야외(교문·담·교사 15종·운동장·교정 소품·바닥·도로)와 실내(교실·복도·도서관·보건실·급식실·기숙사 가구·바닥·벽면)를 48열 16px 칸으로 구운 시트. 칸 번호는 덧붙이기 전용(자리 키 핀).
   // 재생성: scripts/content/modern-campus/bake_mc.py (object-gate 통과 조각만), 정의는 project/defaults/modernCampus.ts, openwiki/modern-campus.md.
   {textureKey:"tex_modern_campus",path:"assets/modern-campus/modern-campus-chipset.png",name:"현대 학교·캠퍼스 (손 도트)"},
@@ -299,6 +305,9 @@ export function bundledChipsetFrameCount(key: string): number {
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.count;
   if (key === "tex_steampunk_city") return steampunkCitySheet.count;
   if (key === "tex_cyberpunk_city") return cyberpunkCitySheet.count;
+  if (key === "tex_farm_valley") return farmValleySheet.count;
+  if (key === "tex_hunter_gate") return hunterGateSheet.count;
+  if (key === "tex_occult_zombie") return occultZombieSheet.count;
   if (key === "tex_modern_campus") return modernCampusSheet.count;
   if (key === "tex_sf_station") return sfStationSheet.count;
   if (key === "tex_wasteland_ruins") return wastelandRuinsSheet.count;

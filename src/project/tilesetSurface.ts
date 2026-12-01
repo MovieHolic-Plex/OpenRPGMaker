@@ -48,6 +48,28 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
   prehistoric: { road: { tags: ["흙길", "다리"] } },
   sengoku_edo: { road: { tags: ["흙길", "돌길"] } },
   murim_wuxia: { road: { tags: ["흙길", "돌길", "산길", "청석"] } },
+  gothic_manor: { road: { tags: ["길", "포석", "판석", "흙길", "묘지 다진 흙바닥", "젖은 밤안개 성채 판석 바닥"] } },
+  farm_valley: {
+    road: { tags: ["길", "흙길", "포석", "농장 다진 흙길 오토타일 (목초지 잔디 위)", "농장 돌포석 마당 오토타일 (목초지 잔디 위)", "다진 농장 황토 흙길", "농장 마당 둥근 돌포석"] },
+    lay: [
+      { group: "fm-at-dirt-on-grass", material: "농장 다진 흙길 오토타일 (목초지 잔디 위)" },
+      { group: "fm-at-cobble-on-grass", material: "농장 돌포석 마당 오토타일 (목초지 잔디 위)" },
+    ],
+  },
+  hunter_gate: {
+    road: { tags: ["길", "도로", "광장", "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)", "심연 던전 현무암 길 오토타일 (마정석 암반 위)", "도심 통제 구역 아스팔트 도로", "헌터 협회 광장 화강석 바닥"] },
+    lay: [
+      { group: "hg-at-plaza-on-asphalt", material: "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)" },
+      { group: "hg-at-slate-on-cavern", material: "심연 던전 현무암 길 오토타일 (마정석 암반 위)" },
+    ],
+  },
+  occult_zombie: {
+    road: { tags: ["길", "도로", "보도", "격리 구역 보도블록 오토타일 (골목 아스팔트 위)", "신당 황토 마당 오토타일 (골목 아스팔트 위)", "음산한 골목 젖은 아스팔트 바닥", "격리 구역 회색 보도블록 바닥"] },
+    lay: [
+      { group: "oz-at-pave-on-asphalt", material: "격리 구역 보도블록 오토타일 (골목 아스팔트 위)" },
+      { group: "oz-at-earth-on-asphalt", material: "신당 황토 마당 오토타일 (골목 아스팔트 위)" },
+    ],
+  },
   steampunk_city: {
     road: {
       tags: [
