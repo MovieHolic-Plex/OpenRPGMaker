@@ -25,6 +25,7 @@ import {
   AUTO_RELEASE_RULES,
   decideAutoRelease,
   evaluateAppUpdateE2eNeed,
+  evaluateDirectMainRelease,
   evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
@@ -340,30 +341,78 @@ function inspectReleaseCiFastReuse(repo, pr) {
   });
 }
 
-function waitForBaseCiFast(repo, pr, timeoutMin = 20) {
+function inspectDirectMainPlan(repo, e2eNeed, inputs) {
+  if (e2eNeed.required) {
+    return { ...evaluateDirectMainRelease({ e2eRequired: true }), mainSha: null };
+  }
+  git(["fetch", "origin", "main", "--quiet"], { allowFailure: true });
+  let mainSha = readRemoteMainSha(repo);
+  let baseChecksEvaluation = mainSha ? readCommitFastChecks(repo, mainSha) : null;
+  let baseCiFastActive = baseChecksEvaluation && (baseChecksEvaluation.missing?.length ?? 0) > 0 && (baseChecksEvaluation.failed?.length ?? 0) === 0
+    ? hasActiveBaseCiFastRun(repo, mainSha)
+    : false;
+  for (let probe = 0; probe < 2; probe += 1) {
+    const preview = evaluateDirectMainRelease({
+      mainSha,
+      baseChecksEvaluation,
+      baseCiFastActive,
+      e2eRequired: e2eNeed.required,
+      holdPrs: inputs.holdPrs,
+      openReleasePr: inputs.openReleasePr,
+    });
+    const missingOnly = !preview.direct && !preview.waitForBase
+      && baseChecksEvaluation
+      && (baseChecksEvaluation.failed?.length ?? 0) === 0
+      && (baseChecksEvaluation.missing?.length ?? 0) > 0
+      && !baseCiFastActive;
+    if (!missingOnly || readCommitAgeSeconds(mainSha) > 45) {
+      return { ...preview, mainSha };
+    }
+    run("sleep", ["8"]);
+    mainSha = readRemoteMainSha(repo);
+    baseChecksEvaluation = mainSha ? readCommitFastChecks(repo, mainSha) : null;
+    baseCiFastActive = baseChecksEvaluation && (baseChecksEvaluation.missing?.length ?? 0) > 0 && (baseChecksEvaluation.failed?.length ?? 0) === 0
+      ? hasActiveBaseCiFastRun(repo, mainSha)
+      : false;
+  }
+  return {
+    ...evaluateDirectMainRelease({
+      mainSha,
+      baseChecksEvaluation,
+      baseCiFastActive,
+      e2eRequired: e2eNeed.required,
+      holdPrs: inputs.holdPrs,
+      openReleasePr: inputs.openReleasePr,
+    }),
+    mainSha,
+  };
+}
+
+function waitForBaseCiFast(repo, prOrSha, timeoutMin = 20) {
+  const baseSha = typeof prOrSha === "string" ? prOrSha : prOrSha.baseRefOid;
   const startedAt = Date.now();
   const deadline = startedAt + timeoutMin * 60_000;
   for (;;) {
     assertNoHold("merge");
     const currentMainSha = readRemoteMainSha(repo);
-    if (!currentMainSha || currentMainSha !== pr.baseRefOid) {
-      return { reuse: false, reason: `대기 중 origin/main 이동 (${pr.baseRefOid.slice(0, 9)} → ${String(currentMainSha ?? "?").slice(0, 9)})` };
+    if (!currentMainSha || currentMainSha !== baseSha) {
+      return { reuse: false, reason: `대기 중 origin/main 이동 (${baseSha.slice(0, 9)} → ${String(currentMainSha ?? "?").slice(0, 9)})` };
     }
-    const evaluation = readCommitFastChecks(repo, pr.baseRefOid);
+    const evaluation = readCommitFastChecks(repo, baseSha);
     if (!evaluation) return { reuse: false, reason: "origin/main ci-fast 조회 실패" };
-    if (evaluation.failed.length > 0) return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 실패/취소` };
+    if (evaluation.failed.length > 0) return { reuse: false, reason: `origin/main(${baseSha.slice(0, 9)}) ci-fast 실패/취소` };
     if (evaluation.missing.length === 0 && evaluation.pending.length === 0) {
-      return { reuse: true, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) 진행 중이던 ci-fast 초록 완료 재사용` };
+      return { reuse: true, reason: `origin/main(${baseSha.slice(0, 9)}) 진행 중이던 ci-fast 초록 완료 재사용` };
     }
     if (evaluation.missing.length > 0 && evaluation.pending.length === 0) {
-      const stillStarting = (Date.now() - startedAt) < 30_000 || hasActiveBaseCiFastRun(repo, pr.baseRefOid);
+      const stillStarting = (Date.now() - startedAt) < 30_000 || hasActiveBaseCiFastRun(repo, baseSha);
       if (!stillStarting) {
-        return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast 누락` };
+        return { reuse: false, reason: `origin/main(${baseSha.slice(0, 9)}) ci-fast 누락` };
       }
     }
     const now = Date.now();
     if (now >= deadline) {
-      return { reuse: false, reason: `origin/main(${pr.baseRefOid.slice(0, 9)}) ci-fast ${timeoutMin}분 내 미완료` };
+      return { reuse: false, reason: `origin/main(${baseSha.slice(0, 9)}) ci-fast ${timeoutMin}분 내 미완료` };
     }
     const waitMs = Math.min(pollIntervalMs(now - startedAt), Math.max(1_000, deadline - now));
     run("sleep", [String(Math.max(1, Math.ceil(waitMs / 1000)))]);
@@ -378,6 +427,46 @@ function execute(repo, decision, inputs, now) {
     console.log(`[release-scheduled] ${name}: ${result}`);
     return result;
   };
+  const e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now);
+
+  // 고속 직행 경로: app-update-e2e 불필요 + origin/main ci-fast 초록이면 release/next 봇 PR 을 생략하고
+  // fast-forward 로 origin/main 에 버전·CHANGELOG 만 직접 커밋·푸시한다.
+  // (GITHUB_TOKEN 봇 PR 을 10~20초 만에 닫을 때 생기는 pull_request 잡 0개 유령 실패 3건/릴리스 제거)
+  if (!e2eNeed.required) {
+    const directPlan = inspectDirectMainPlan(repo, e2eNeed, inputs);
+    let directReady = directPlan.direct;
+    let directReason = directPlan.reason;
+    if (!directReady && directPlan.waitForBase && directPlan.mainSha) {
+      step("ci-fast", () => `대기 (${directPlan.reason})`);
+      const waited = waitForBaseCiFast(repo, directPlan.mainSha, 20);
+      if (waited.reuse) {
+        directReady = true;
+        directReason = waited.reason;
+        step("ci-fast-base-wait", () => waited.reason);
+      } else {
+        step("ci-fast-base-wait", () => `직접 푸시 보류 (${waited.reason}) — release/next PR 경로로 전환`);
+      }
+    }
+    if (directReady && directPlan.mainSha) {
+      assertNoHold("direct-push");
+      try {
+        const directOut = run("node", ["scripts/release-auto.mjs", "--skip-publish", "--direct-main", "--expected-base", directPlan.mainSha]);
+        step("app-update-e2e", () => `건너뜀 (${e2eNeed.reason})`);
+        if (!directPlan.waitForBase) step("ci-fast", () => `건너뜀 (${directReason})`);
+        step("direct-main", () => directOut);
+        assertNoHold("publish");
+        step("publish", () => run("node", ["scripts/release-auto.mjs", "--skip-propose"]));
+        git(["fetch", "origin", "--tags", "--quiet"], { allowFailure: true });
+        const version = JSON.parse(git(["show", "origin/main:package.json"])).version;
+        const tag = `v${version}`;
+        step("desktop-release", () => gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${tag}`], { allowFailure: true, retryTransient: false }) ?? "디스패치 실패 — 30분 cron 이 집는다");
+        return { tag, pr: null, prUrl: null, directMain: true, steps };
+      } catch (error) {
+        step("direct-main-fallback", () => `직접 푸시 불가 — release/next PR 경로로 폴백 (${error instanceof Error ? error.message : String(error)})`);
+      }
+    }
+  }
+
   step("propose", () => run("node", ["scripts/release-auto.mjs", "--skip-publish"]));
   const pr = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,headRefOid,baseRefOid"]) ?? [])[0];
   if (!pr) throw new Error("release/next PR 이 열리지 않았다");
@@ -388,7 +477,6 @@ function execute(repo, decision, inputs, now) {
   // 봇(GITHUB_TOKEN)이 연 PR 의 pull_request 런은 잡 0개로 멈췄다가 머지 때 실패로 닫힌다.
   // 각 기능 PR 은 머지 전에 이미 ci-related-tests 를 돌고 들어오므로, 버전 범프만 올리는 release/next 에서는
   // origin/main 이 이미 ci-fast 초록이면 중복 디스패치를 생략하고, 아닐 때만 ci-fast 를 돌린다.
-  const e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now);
   if (e2eNeed.required) {
     step("app-update-e2e", () => gh(["workflow", "run", "app-update-e2e.yml", "--ref", "release/next"], { retryTransient: false }) || `디스패치 (${e2eNeed.reason})`);
   } else {
@@ -578,7 +666,10 @@ if (decision.release && !args.dryRun) {
     const gateNote = ciDiff
       ? `ci-full 새 실패 0 (판 ${ciDiff.candidate?.id} 대 ${ciDiff.baseline?.id})`
       : "ci-fast 통과 (PR ci-related-tests·밤 ci-full 분리)";
-    record.notifiedIssue = notify(repo, `${record.result.tag} 자동 릴리스: PR #${record.result.pr} 머지, 태그·초안 생성, desktop-release 가 산출물 검증 뒤 발행한다. 사용자 체감 변경 ${inputs.userCommits.length}개, ${gateNote}.`);
+    const landingNote = record.result.directMain
+      ? "origin/main 직접 푸시(ci-fast 초록 재사용 · 봇 PR 생략)"
+      : `PR #${record.result.pr} 머지`;
+    record.notifiedIssue = notify(repo, `${record.result.tag} 자동 릴리스: ${landingNote}, 태그·초안 생성, desktop-release 가 산출물 검증 뒤 발행한다. 사용자 체감 변경 ${inputs.userCommits.length}개, ${gateNote}.`);
   } catch (error) {
     record.error = error.message;
     record.notifiedIssue = notify(repo, `자동 릴리스가 도중에 멈춤: ${error.message}\n열린 release/next PR 이 있으면 다음 회차는 넘어간다. 사람이 확인해 머지하거나 닫는다.`);

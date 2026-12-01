@@ -234,6 +234,63 @@ export function evaluateReleaseCiFastReuse({
   };
 }
 
+/**
+ * 자동 릴리스에서 release/next 봇 PR 을 거치지 않고 origin/main 에 버전·CHANGELOG 커밋을
+ * fast-forward 로 직접 푸시해도 안전한지 순수 판정한다.
+ *
+ * 왜 (2026-12-01):
+ *   GITHUB_TOKEN(github-actions[bot])으로 release/next PR 을 연 뒤 origin/main ci-fast 초록을 재사용해
+ *   10~20초 만에 즉시 squash 머지하면, GitHub 가 pull_request 런 3건(ci-fast·ci-related-tests·app-update-e2e)을
+ *   잡 0개 failure("workflow file issue")로 마감해 Actions 탭에 하루 30건+ 가짜 빨간불을 쌓았다.
+ *   app-update-e2e 도 불필요하고 origin/main ci-fast 가 이미 초록이면 PR 없이 fast-forward 직접 푸시한다.
+ *   동시 머지로 fast-forward 가 거절되거나 예외 조건이면 기존 release/next PR 경로로 폴백한다.
+ */
+export function evaluateDirectMainRelease({
+  mainSha = null,
+  baseChecksEvaluation = null,
+  baseCiFastActive = false,
+  e2eRequired = true,
+  holdPrs = [],
+  openReleasePr = null,
+} = {}) {
+  if (e2eRequired) {
+    return { direct: false, waitForBase: false, reason: "app-update-e2e 검증 필요 — release/next PR 경로" };
+  }
+  if (Array.isArray(holdPrs) && holdPrs.length > 0) {
+    return { direct: false, waitForBase: false, reason: "hold-release 라벨 활성" };
+  }
+  if (openReleasePr) {
+    return { direct: false, waitForBase: false, reason: "열린 release/next PR 존재" };
+  }
+  const sha = typeof mainSha === "string" ? mainSha.trim().toLowerCase() : "";
+  if (!/^[0-9a-f]{40}$/u.test(sha)) {
+    return { direct: false, waitForBase: false, reason: "origin/main SHA 확인 불가" };
+  }
+  if (!baseChecksEvaluation || typeof baseChecksEvaluation !== "object") {
+    return { direct: false, waitForBase: false, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = baseChecksEvaluation.missing ?? [];
+  const pending = baseChecksEvaluation.pending ?? [];
+  const failed = baseChecksEvaluation.failed ?? [];
+  if (failed.length > 0) {
+    return { direct: false, waitForBase: false, reason: `origin/main(${sha.slice(0, 9)}) ci-fast 실패/취소 있음` };
+  }
+  if (pending.length > 0 || (missing.length > 0 && baseCiFastActive)) {
+    const detail = pending.length > 0
+      ? (missing.length > 0 ? `${pending.length}잡 진행·${missing.length}잡 등록 중` : `${pending.length}잡`)
+      : `체크 등록 대기 (${missing.join(", ")})`;
+    return { direct: false, waitForBase: true, reason: `origin/main(${sha.slice(0, 9)}) ci-fast 진행 중 (${detail})` };
+  }
+  if (missing.length > 0) {
+    return { direct: false, waitForBase: false, reason: `origin/main(${sha.slice(0, 9)}) ci-fast 미실행 (${missing.join(", ")})` };
+  }
+  return {
+    direct: true,
+    waitForBase: false,
+    reason: `app-update-e2e 생략 · origin/main(${sha.slice(0, 9)}) ci-fast 초록 확인 — main 직접 커밋`,
+  };
+}
+
 const TRUSTED_RECOVERY_MARKER_AUTHORS = new Set(["github-actions[bot]"]);
 
 /**

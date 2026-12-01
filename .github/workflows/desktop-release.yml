@@ -187,8 +187,94 @@ jobs:
           set -euo pipefail
           find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
 
+      # mdc2 공유 로컬 bare 미러로 고속 체크아웃(77~88초 → ~8~12초).
+      # 작업 폴더는 위 단계에서 비운 상태이며 alternates + 동일 sparse-checkout 규칙을 적용해
+      # 이전 잡의 sparse 오염이 섞일 수 없다. 실패하면 아래 actions/checkout 으로 자동 폴백하고,
+      # 직후 verify-desktop-dist.mjs --stage checkout 이 public/ 추적 파일 100% 실존을 검증한다.
+      - name: mdc2 로컬 git 미러 고속 체크아웃
+        id: mirror_checkout
+        if: runner.environment == 'self-hosted' && (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true')
+        env:
+          SOURCE_REF: ${{ steps.target.outputs.source_ref }}
+        run: |
+          set -uo pipefail
+          t0=$SECONDS
+          fallback() {
+            echo "로컬 미러 체크아웃 생략 ($1) — actions/checkout 으로 폴백"
+            find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} + 2>/dev/null || true
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+          cache="$(dirname "$RUNNER_TEMP")/_tool/oprn-desktop"
+          shared="${HOME:-}/.cache/oprn-desktop"
+          if [[ -n "${HOME:-}" ]] && mkdir -p "$shared" 2>/dev/null \
+            && (( $(df -Pk "$shared" | awk 'NR == 2 {print $4}') > 20 * 1024 * 1024 )); then
+            cache="$shared"
+          fi
+          mkdir -p "$cache" || fallback "캐시 폴더 생성 실패"
+          mirror="$cache/repo-mirror.git"
+          lock="$cache/repo-mirror.lock"
+          repo_url="https://github.com/$GITHUB_REPOSITORY.git"
+          target_sha=""
+
+          (
+            exec 200>"$lock"
+            flock -w 300 200 || exit 2
+            if ! git -C "$mirror" rev-parse --is-bare-repository >/dev/null 2>&1; then
+              staging="$cache/.repo-mirror.staging.$$"
+              rm -rf "$staging" "$mirror"
+              git clone --bare --single-branch --branch main "$repo_url" "$staging" || { rm -rf "$staging"; exit 3; }
+              mv -T "$staging" "$mirror" || { rm -rf "$staging"; exit 4; }
+            fi
+            git -C "$mirror" fetch --no-tags origin "+refs/heads/main:refs/heads/main" || exit 5
+            if [[ "$SOURCE_REF" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              git -C "$mirror" fetch --no-tags origin "+refs/tags/$SOURCE_REF:refs/tags/$SOURCE_REF" || exit 6
+              git -C "$mirror" rev-parse "refs/tags/$SOURCE_REF^{commit}" > "$RUNNER_TEMP/mirror-sha" || exit 7
+            else
+              git -C "$mirror" fetch --no-tags origin "$SOURCE_REF" || exit 8
+              git -C "$mirror" rev-parse "FETCH_HEAD^{commit}" > "$RUNNER_TEMP/mirror-sha" || exit 9
+            fi
+          ) || fallback "미러 갱신 실패($?)"
+
+          target_sha="$(cat "$RUNNER_TEMP/mirror-sha" 2>/dev/null || true)"
+          [[ "$target_sha" =~ ^[0-9a-f]{40}$ ]] || fallback "대상 SHA 확인 실패"
+
+          (
+            set -euo pipefail
+            git init -q
+            git remote add origin "$repo_url"
+            printf '%s\n' "$mirror/objects" > .git/objects/info/alternates
+            git config --local core.sparseCheckout true
+            git config --local core.sparseCheckoutCone false
+            cat > .git/info/sparse-checkout << 'EOF'
+          /*
+          !/tiledata/*
+          /tiledata/gen-kits.lock.json
+          /tiledata/worldmap-kit.lock.json
+          !/harness-data/*
+          /harness-data/game-concepts/
+          !/assets/source/
+          !/assets/emerald-monster-v2/
+          !/openwiki/
+          !/test/
+          !/report-assets/
+          !/verify-shots/
+          !/examples/
+          !/showcase/
+          !/docs/
+          !/qa-runs/
+          !/harness/
+          !/evals/
+          EOF
+            git fetch -q --no-tags "$mirror" "$target_sha"
+            git checkout -q --force FETCH_HEAD
+          ) || fallback "워크스페이스 체크아웃 실패"
+
+          echo "[timing] mirror checkout ($SOURCE_REF @ ${target_sha:0:9}): $((SECONDS - t0))s"
+          echo "hit=true" >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        if: steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true'
+        if: (steps.preflight.outputs.needed == 'true' || steps.preflight.outputs.draft == 'true') && steps.mirror_checkout.outputs.hit != 'true'
         with:
           # source_ref 는 빌드할 트리, tag 는 올릴 릴리스다.
           ref: ${{ steps.target.outputs.source_ref }}
