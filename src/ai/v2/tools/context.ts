@@ -52,8 +52,8 @@ import { hasRoomKit } from "../judge/placeFix";
 import { linkAtRoadMouths } from "../place/roadMouths";
 import { LINK_SIDES, repairCap, text, see, seenPayload, withImages, recordWrite, nextStep } from "./support";
 import { keepRelaidMapId, renameIdIn } from "../place/keepMapId";
-import { chipsetCatalog, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
-import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { chipsetCatalog, chipsetCatalogForSpec, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
+import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 
 /** createV2Tools 에서 뗀 것 — task · run · localizeNewPlace · requestWorld · freshStart · lean · epoch · specShown …. (makeVerbContext) */
 export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
@@ -97,9 +97,10 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 모델이 본 실내 목록의 칩셋 — 지시문이 실은 것, 없으면 이번 대화에 read_specs interior 로 읽은 것(그때의 맵 기준).
   const shownCardTileset = (): string | undefined => promptCardTileset ?? (readCard?.epoch === epoch() ? readCard.id : undefined);
   const interiorCardShown = (tilesetId: string): boolean => tilesetId === shownCardTileset() || session.interiorCards.get(tilesetId) === epoch();
-  /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 방 표가 없는 칩셋이면 undefined. */
+  /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 프로젝트에 아직 없는 번들 실내 칩셋(빈 프로젝트)도 사양에서 바로 만든다. */
   const showInteriorCard = (tilesetId: string): string | undefined => {
-    const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
+    const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""))
+      ?? chipsetCatalogForSpec(tilesetId, HAND_INTERIOR_SPECS[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
     if (card) session.interiorCards.set(tilesetId, epoch());
     return card;
   };
@@ -113,12 +114,14 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 화풍 관문: 모델이 조선·마법 학교 화풍을 처음 고르면 그 화풍의 판 목록(preset id)을 먼저 준다 — 판을 고르는 것은 모델이고, 목록은 낱말이 아니라 고른 화풍이 부른다.
   // 지시문이 이미 실었으면(지금 맵이 그 칩셋) 준 것으로 센다. 대화 번호를 주는 실행기에서만 막는다(모델 없는 시험은 바로 짓는다).
   const promptStyles = stylePromptCards(env.ctx.project, env.ctx.currentMapId);
-  const styleGate = (verb: string, style: string | undefined) => {
+  const styleGate = (verb: string, style: string | undefined, spec?: Partial<PlaceSpec>) => {
     const kind = STYLE_SPEC_KINDS.find((k) => k === style);
+    // 이미 spec.layout 을 작성해 보냈으면(또는 kr-modern interior 를 직접 설계하려는 경우) 프리셋 목록으로 되돌려 보내지 않는다.
+    if (spec && (layoutGiven(spec.layout) || (kind === "kr-modern" && spec.type === "interior" && !spec.preset))) return undefined;
     // 한국·일본 현대 판 목록은 street 카드(read_specs·specGate)에도 들어 있다 — 그걸 받았으면 준 것으로 센다.
     const viaStreet = (kind === "kr-modern" || kind === "jp-modern") && session.specsShown.get("street") === epoch();
     if (!kind || !env.contextEpoch || (promptStyles as ReadonlySet<string>).has(kind) || viaStreet || session.specsShown.get(kind) === epoch()) return undefined;
-    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. Pick spec.preset (and zones[].kind) from them, then call ${verb} again.` }, showSpecs([kind]));
+    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. If a preset fits, pick spec.preset (and optional zones[].kind) and call ${verb} again WITHOUT spec.layout — one call builds the full place. Only if no preset fits, call find_pieces({style:"${kind}"}) for that chipset's floors/walls/objects and pass spec.layout.` }, showSpecs([kind]));
   };
   const problemCount = (seen: Seen | undefined, mapIds: readonly string[], reviewLayoutSpace: boolean) => !seen ? Infinity
     : seen.checks.filter((c) => !c.ok && mapIds.includes(c.mapId) && (!reviewLayoutSpace || c.id !== "bare-floor")).length

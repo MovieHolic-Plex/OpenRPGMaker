@@ -6,7 +6,9 @@
 // 모델은 칸 좌표를 쓰지 않는다 — 비평가가 짚은 칸(near)은 「그 근처의 빈 자리」를 고르는 힌트로만 쓴다.
 import type { Project } from "@/project/types";
 import type { PlaceSpec } from "../../shared/types";
-import { HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
+import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
+import { ensureInteriorTileset } from "@/editor/tools/handInteriorTools";
+import { preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import { roomTemplates, templateStyle } from "@/editor/handInterior/templates";
 import { measureInteriorBareFloor } from "@/editor/handInterior/bareFloor";
 import type { PlaceBuilder, PlaceBuildResult } from "../../shared/types";
@@ -39,25 +41,28 @@ import { TIER_MIN_ROOMS } from "../doorHouse";
 import { knownWordCount } from "../unknownWords";
 import { askedPlaceTarget } from "../placeTarget";
 
-export const INTERIOR_CARD = `[Interior interior] make_place({type:"interior", name, layout:{…}}) — inns, taverns, shops, libraries, studies, jails, chapels, forges, guild halls, houses inside.
-- ★ You design every cell: put one cell layout in spec.layout — map size, the landmark, the outer wall ring, partition walls (wall to wall), doors on those walls, the entrance, one label per room (floor, purpose), wall_items bound to a wall (windows, shelves, fireplace, beds, stairs up) and floor objects (catalog ids). Code lays it exactly as written — nothing is added, moved or chosen for you — and checks it: unknown id, overlap, out of bounds, open walls, unlabelled pockets, wall-face rules, a door that joins nothing, unreachable rooms, landmark placement. A failed check comes back as Rejected / You sent / Fixed call: fix exactly what it names. You get 2 repairs; after that, pieces that still fail are left out and the rest is laid.
+export const INTERIOR_CARD = `[Interior interior] make_place({type:"interior", name, style?, preset?, layout?}) — inns, taverns, shops, libraries, studies, jails, chapels, forges, guild halls, modern/themed rooms.
+- ★ Universal spec.layout path (default for fantasy, kr-modern, modern, campus, murim, sengoku, gothic, and any custom venue): ALWAYS call find_pieces({style:"<style>", tags:[…]}) first to inspect that chipset's real floors, walls, categories and Korean/English object descriptions, then pass spec.layout to make_place and refine with review_layout. (Do NOT call find_pieces without style for non-fantasy themes, or you will get fantasy v5 ids.)
+- ★ Optional presets (cyberpunk · steampunk · wizarding · joseon · jp-modern): calling make_place({type:"interior", name, style:"<style>"}) WITHOUT spec.layout returns that theme's preset list (or pass spec.preset directly if known). Use a preset only when it closely fits; otherwise design spec.layout with find_pieces({style}).
+- ★ Custom cell layout (fantasy default, or themed rooms with no matching preset): put one cell layout in spec.layout — map size, the landmark, the outer wall ring, partition walls (wall to wall), doors on those walls, the entrance, one label per room (floor, purpose), wall_items bound to a wall (windows, shelves, fireplace, beds, stairs up) and floor objects (catalog ids). Code lays it exactly as written — nothing is added, moved or chosen for you — and checks it: unknown id, overlap, out of bounds, open walls, unlabelled pockets, wall-face rules, a door that joins nothing, unreachable rooms, landmark placement. A failed check comes back as Rejected / You sent / Fixed call: fix exactly what it names. You get 2 repairs; after that, pieces that still fail are left out and the rest is laid.
 - layout format: ${LAYOUT_FORMAT}
 ${LAYOUT_GRID_RULES.map((r) => `- ${r}`).join("\n")}
 - Ids: the [Interior catalog] card (generated from the chipset's own room tables) lists pieces suggested for this request first, then every floor, wall, carpet, dais, sized table and object id grouped by category with counts, with its footprint and placement kind (h and w pieces go in wall_items). Use exact ids. find_pieces(category, tags) shows a whole category with placement, art rise and the example rooms each piece is used in — furnish every room with several different pieces that serve it, not the first few of the suggested slice. The older rectangle form (regions + openings: ${LAYOUT_FORMAT_REGIONS.replace(/\s+/gu, " ").slice(0, 120)}…) is still accepted.
 - After it is laid you get its picture. Look at it as a player walking in and send review_layout({mapId, problems, patch}) — a patch (remove/add pieces, replace a field) is applied to your layout exactly and validated; an empty patch means nothing to fix. The todo loop asks for these review rounds. room_parts({purpose}) adds reference rooms players liked (structure summaries + pictures) — borrow structure, not plans.
-- Design it like a real place: a clear landmark (a big piece the place is built around), distinct functional areas, side rooms or alcoves, furniture and decoration so that no large floor area is empty, and walking paths from the entrance to every area.
+- Design it like a real place: a clear landmark (a big piece the place is built around), distinct functional areas, side rooms or alcoves, furniture and decoration so that no large floor area is empty (typically 20–35+ pieces for a medium shop/room: wall hangings + against-wall fixtures + center islands/shelves/tables + counters + corner props), and walking paths from the entrance to every area.
 - ★ "Build one room / one place" means one map — one place — not one cell. Design the room graph inside that map from what the place needs to work: an inn has a hall, a kitchen, stairs and guest rooms; a library has reading rooms and stacks; a shop has the sales floor and a back storeroom; a jail has a guard room, a corridor and cells. Players and the judge expect a place with structure — rooms to walk between, a reason to go deeper, one landmark per room — and a single box reads as unfinished. A single cell is right only for places that really are one room (a closet, a hut, a cell on its own). How many rooms is your call.
 - (zones path — older, weaker than layout) zones[{kind, purpose, design}] per room: the function lays out shapes and groups from your design; room_parts shows the design format.
 - (zones path) Several rooms in one map (the reference rooms players liked are all like this: a main room, side rooms, a corridor or stairs, one big landmark per room): give each zone id, x, y (rough top-left cell), design (w, h, groups) and landmark (a part id in its groups; big multi-cell parts welcome), plus connections:[{a, b, type:"door"|"open"}] and entrance (the southernmost room). You decide the room count, sizes, positions and links; the function only snaps walls, carves doors and checks reachability, and the todo check room_graph verifies the result.
 - zones = each room (rooms split by partitions). kind words: tavern (tavern hall) · kitchen · storeroom · cellar · bedroom · inn_room (guest room) · study · library · living · dining · forge · workshop · alchemy · chapel · treasury · armory · throne_room · great_hall · entrance · corridor · bathroom · cell. Korean words also work.
 - anchors = the room's hero objects (words): 「큰 망원경」(big telescope) 「벽난로」(fireplace) 「바 카운터」(bar counter) 「책장」(bookshelf) 「별자리표」(star chart) 「올라가는 계단」(stairs up). Prefix 「큰」 for big ones. The function looks them up in the parts dictionary and places them on free floor, or tells you they are missing.
 - For stairs to a 2nd/upper floor, put "올라가는 계단" in anchors and floors:2 — it builds the upper floor and links the stairs.
-- style: fantasy (default — also wizard towers, alchemy workshops and observatories; telescope and alchemy parts are in this chipset) · wizarding (Hogwarts-style magic «school» buildings only) · sengoku (Sengoku/Edo) · modern (modern city). Modern Japanese homes use type:"house".
+- style: fantasy (default — also wizard towers, alchemy workshops and observatories; telescope and alchemy parts are in this chipset) · wizarding (Hogwarts-style magic «school» buildings) · sengoku (Sengoku/Edo Japan) · murim (Chinese martial arts / wuxia) · campus (modern school / campus) · gothic (gothic manor / mansion) · modern / kr-modern (modern city room kit) · jp-modern (Japanese city interiors). For any theme built with spec.layout, ALWAYS call find_pieces({style}) first to inspect that chipset's real floors, walls, categories and object ids.
 - A name word (inn, tavern, observatory…) does not lay down a preset room — an inn hall or a study stands as your design says. Put hero objects like a big telescope in anchors and design.groups.
 - Changing a laid layout: review_layout, or edit_place({patch:{mapId, layoutPatch:{remove_objects, add_objects, remove_wall_items, add_wall_items, replace}}}), or edit_place({patch:{mapId, set:{layout:{…the full corrected layout}}}}) — relaid exactly; layout places are not limited to 3 rebuilds. Fixing an existing room built another way: edit_place({mapId, patch:{dressing:1}}) = keep the room layout and floor, add props. A north back door: patch.set.exits:["north"] or addAnchors:[{what:"북쪽 뒷문"}] — it adds a door in the north wall and builds and links a back room. Keep the original floor and wall materials.`;
 
-/** 칸 배치를 검사하고 까는 표(칩셋 id) — 바깥 칩셋이 집 안도 짓고 지금 맵이 그 표를 들면 그 칩셋, 아니면 손 도트 v5. */
+/** 칸 배치를 검사하고 까는 표(칩셋 id) — 모델이 명시적 화풍 칩셋(modern_city·cyberpunk_city 등)을 고르면 그 표, 바깥 칩셋이 집 안도 짓고 지금 맵이 그 표를 들면 그 칩셋, 아니면 손 도트 v5. */
 function layoutTableFor(project: Project, tilesetId: string, outside: { tileset: string } | undefined, currentMapId?: string): string {
+  if (tilesetId !== HAND_INTERIOR_TILESET_ID && (effectiveSpec(project.tilesets[tilesetId]) || HAND_INTERIOR_SPECS[tilesetId])) return tilesetId;
   // 그 게임의 집 안 표(집 안도 짓는 바깥 칩셋의 마을이 선 게임)가 있으면 늘 그 표 — 빌더가 그 표로 깐다(아래 gameTable, 2026-11-17 r8 D2).
   const game = gameInteriorTable(project, currentMapId);
   if (game && effectiveSpec(project.tilesets[game])) return game;
@@ -72,7 +77,11 @@ export function layoutTableOf(project: Project, spec: PlaceSpec, currentMapId?: 
 
 export const interiorBuilder: PlaceBuilder = {
   id: "interior",
-  accepts: (spec) => spec.type === "interior",
+  accepts: (spec) => spec.type === "interior" || (spec.type === "house" && hasLayout(spec)),
+  async prepare(spec) {
+    const id = interiorTilesetOf({ maps: {}, tilesets: {} } as never, spec).tilesetId;
+    if (HAND_INTERIOR_SPECS[id]) await preloadBundledTilesetDefinitions([id]);
+  },
   build(run, spec, previous) {
     const notes: string[] = [];
     const missing: string[] = [];
@@ -82,6 +91,11 @@ export const interiorBuilder: PlaceBuilder = {
     const sheet = prev ? { tilesetId: prev.tilesetId } : interiorTilesetOf(run.ctx.project, spec, run.ctx.currentMapId ?? run.ctx.project.startMapId);
     const tilesetId = sheet.tilesetId;
     if ("note" in sheet && sheet.note) notes.push(sheet.note);
+    if (!run.ctx.project.tilesets[tilesetId] && HAND_INTERIOR_SPECS[tilesetId]) {
+      const nextProject = { ...run.ctx.project, tilesets: { ...run.ctx.project.tilesets } };
+      ensureInteriorTileset(nextProject, tilesetId);
+      run.ctx.project = nextProject;
+    }
     const roomSpec = roomSpecOf(run.ctx.project.tilesets[tilesetId]);
     if (!roomSpec) return { ok: false, mapIds: [], summary: `실내 칩셋 ${tilesetId} 이 이 프로젝트에 없다`, warnings: [], missingArt: [spec.name], calls: run.calls };
     // target new(또는 hints.newMap): make_place 가 「이번에 지은 다른 장소」를 덮지 않게 새 맵을 요구했다(2026-10-25 G27: 지하 예배당을 지은 맵에 저택을 다시 지어 예배당이 사라졌다).
@@ -109,8 +123,10 @@ export const interiorBuilder: PlaceBuilder = {
       // 그 게임의 집 안 표가 있으면(바깥 칩셋이 집 안도 짓는 게임 — 버들항) 늘 그 표로 깐다: 다른 표(지시문 카드의 v5)의 id 는 그 조각의 갈래·자리·크기로
       // 이 표의 가장 가까운 것으로 바꿔 깔고 한 줄씩 알린다(2026-11-17 r8 «갈매나루 여관»: v5 id 로 쓴 여관이 v5 로 깔려 한 게임에 실내 칩셋이 둘이었다).
       // 그런 게임이 아니면 전처럼: 깔 수 없는 낱말이 적은 표, 같으면 낱말을 더 많이 아는 표 — 같으면 base(맨 앞).
-      const best = gameTable && scored.some((t) => t.id === gameTable) ? scored.find((t) => t.id === gameTable)!
-        : scored.reduce((a, c) => (c.lost < a.lost || (c.lost === a.lost && c.known > a.known) ? c : a), scored[0] ?? { id: base, known: 0, total: 0, lost: 0 });
+      const explicitStyleTable = tilesetId !== HAND_INTERIOR_TILESET_ID && scored.some((t) => t.id === tilesetId) ? scored.find((t) => t.id === tilesetId) : undefined;
+      const best = explicitStyleTable
+        ?? (gameTable && scored.some((t) => t.id === gameTable) ? scored.find((t) => t.id === gameTable)!
+          : scored.reduce((a, c) => (c.lost < a.lost || (c.lost === a.lost && c.known > a.known) ? c : a), scored[0] ?? { id: base, known: 0, total: 0, lost: 0 }));
       const lt = best.id;
       const ls = effectiveSpec(run.ctx.project.tilesets[lt]);
       if (ls) {

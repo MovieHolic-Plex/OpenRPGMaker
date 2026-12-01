@@ -50,7 +50,7 @@ export interface ComposedRooms {
   readonly doors: HandInteriorObject[];
   readonly exit: { readonly x: number; readonly y: number; readonly width: number };
   /** 이은 문마다 실제 틈 자리(조수가 가구를 문 앞에 놓지 않도록 돌려준다). */
-  readonly openings: { readonly a: string; readonly b: string; readonly x: number; readonly y: number; readonly kind: "h" | "v"; readonly open?: boolean; readonly pilaster?: boolean }[];
+  readonly openings: { readonly a: string; readonly b: string; readonly x: number; readonly y: number; readonly kind: "h" | "v"; readonly open?: boolean; readonly pilaster?: boolean; readonly span?: number }[];
 }
 
 const fail = (message: string, code = "rooms-invalid"): never => { throw new HandInteriorError(message, code); };
@@ -96,7 +96,7 @@ export function composeHandInteriorRooms(
   };
 
   const doors: HandInteriorObject[] = [];
-  const openings: { a: string; b: string; x: number; y: number; kind: "h" | "v"; open?: boolean; pilaster?: boolean }[] = [];
+  const openings: { a: string; b: string; x: number; y: number; kind: "h" | "v"; open?: boolean; pilaster?: boolean; span?: number }[] = [];
   const seamZones: HandInteriorZone[] = [];
   for (const c of connect) {
     const A = byId.get(c.a) ?? fail(`connect: 방 "${c.a}" 이 없다`), B = byId.get(c.b) ?? fail(`connect: 방 "${c.b}" 이 없다`);
@@ -113,12 +113,26 @@ export function composeHandInteriorRooms(
         continue;
       }
       if (c.open) { for (let x = ox0; x <= ox1; x++) g[top.y1 + 1]![x] = "."; openings.push({ a: c.a, b: c.b, x: ox0, y: top.y1 + 1, kind: "h", open: true }); continue; }
-      const x = c.at ?? Math.floor((ox0 + ox1) / 2), y = top.y1 + 1;
-      if (x < ox0 || x > ox1) fail(`connect ${c.a}–${c.b}: at=${x} 는 두 방이 겹치는 열 ${ox0}~${ox1} 밖`);
-      g[y]![x] = ".";
-      const d = doorOf("door", c.door);
-      if (d) doors.push({ id: d, x, y });
-      openings.push({ a: c.a, b: c.b, x, y, kind: "h" });
+      let d = doorOf("door", c.door);
+      let dw = d ? Math.max(1, S.objects[d]!.w) : 1;
+      const overlap = ox1 - ox0 + 1;
+      if (d && overlap < dw) {
+        const singleSibling = S.objects[`${d}-single`]?.kind === "door" && S.objects[`${d}-single`]!.w === 1
+          ? `${d}-single`
+          : S.objects[`${d} single`]?.kind === "door" && S.objects[`${d} single`]!.w === 1
+            ? `${d} single`
+            : Object.entries(S.objects).find(([, o]) => o.kind === "door" && o.w <= overlap)?.[0];
+        if (singleSibling) { d = singleSibling; dw = Math.max(1, S.objects[d]!.w); }
+      }
+      const canFit = overlap >= dw;
+      const span = canFit ? dw : 1;
+      const rawX = c.at ?? Math.floor((ox0 + ox1 + 1 - span) / 2);
+      const x = canFit ? Math.min(Math.max(rawX, ox0), ox1 - span + 1) : rawX;
+      const y = top.y1 + 1;
+      if (x < ox0 || x + span - 1 > ox1) fail(`connect ${c.a}–${c.b}: at=${x} 는 두 방이 겹치는 열 ${ox0}~${ox1} 밖`);
+      for (let dx = 0; dx < span; dx++) g[y]![x + dx] = ".";
+      if (d && canFit) doors.push({ id: d, x, y });
+      openings.push({ a: c.a, b: c.b, x, y, kind: "h", ...(span > 1 ? { span } : {}) });
     } else if (left && right && right.x0 - left.x1 === 2) {
       const oy0 = Math.max(left.y0, right.y0), oy1 = Math.min(left.y1, right.y1);
       if (c.open) {

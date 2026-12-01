@@ -277,6 +277,6 @@ export const WIZARDING_BUILDER: PlaceBuilder = {
 };
 
 export const WIZARDING_CARD = "[Magic school style:wizarding] Put style:\"wizarding\" for magic school / dormitory / Hogsmeade / Hogwarts-like places (the code does not read names for this). " +
-  "Custom multi-zone rooms: pass spec.layout with wizarding_world walls (wz-v2-in-wall-castle-arch, wz-v2-in-wall-portrait, wz-v2-in-wall-dungeon, wz-v2-in-wall-greenhouse, wz-v2-in-wall-sweetshop, wz-v4-in-wall-infirmary-lime) and floors (wz-v3-in-floor-*). " +
-  `Preset rooms (no spec.layout; spec.preset = first room, zones[].kind = each further room): ${presetLine(WIZARDING_ROOM_PRESETS)} (default great-hall). ` +
-  `Outdoor (type:village, spec.preset): ${presetLine(WIZARDING_OUTDOOR_PRESETS)} (default courtyard).`;
+  `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(WIZARDING_ROOM_PRESETS)} (default great-hall). ` +
+  `Outdoor (type:village, spec.preset): ${presetLine(WIZARDING_OUTDOOR_PRESETS)} (default courtyard). ` +
+  "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"wizarding\", tags:[…]}) to get wizarding_world floors, walls and described object ids, then pass spec.layout.";

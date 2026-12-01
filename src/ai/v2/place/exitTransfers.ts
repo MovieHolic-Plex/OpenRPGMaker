@@ -111,7 +111,7 @@ export function doorFloorTransfers(run: BuildRun, mapId: string, laid?: Laid, ga
         if (landing.y >= H || !isPassable(project0, map0, landing.x, landing.y) || !reach[landing.y * w + landing.x]) continue;
         if (others.some((e) => (e.x === gate.x && e.y === gate.y) || (e.x === landing.x && e.y === landing.y))) continue;
         if (tooClose(D.x, D.y)) continue;
-        const fits = piece.cells.every(([dx, dy, , layer]) => { const i = (D.y + piece.anchorDy + dy!) * w + D.x + dx!; return i >= 0 && free(map0, (layer === 2 ? 2 : 3) as Layer, i); });
+        const fits = piece.cells.every(([dx, dy, , layer]) => { const nx = D.x + dx!, ny = D.y + piece.anchorDy + dy!; if (nx < 0 || nx >= w || ny < 0) return false; return free(map0, (layer === 2 ? 2 : 3) as Layer, ny * w + nx); });
         if (!fits) continue;
         plans.push({ kind: "north", gate, landing, dir: "down", d: Math.abs(gate.x - ev.x) + Math.abs(gate.y - ev.y), apply: (m) => {
           for (const [dx, dy, tile, layer] of piece.cells) setLayerTileAt(m, (layer === 2 ? 2 : 3) as Layer, (D.y + piece.anchorDy + dy!) * w + D.x + dx!, tile!);

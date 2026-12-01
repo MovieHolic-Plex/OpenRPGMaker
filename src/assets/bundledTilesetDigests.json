@@ -1,6 +1,6 @@
 {
   "atlas_biome_interior": {
-    "digest": "bfdc8fa687f602879f1bd93e99bcd357d4f0b062c74fe403f9339e7a0d8ea5ed",
+    "digest": "aa09ea29c2037794aaf1d3f5116249745e961cd31bbfaa9c2eb9ea885b226162",
     "count": 7971
   },
   "atlas_cartography": {
@@ -12,7 +12,7 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "e1f7fde1cfc9532b5e111ed2d40fb51911ab12602b2c501f2539c70f60a2d9da",
+    "digest": "ff1b2249adc9970ae546bac33c507d2ac062d9569447239d0dcd9583475e772e",
     "count": 71040
   },
   "beodeul_door": {
@@ -56,7 +56,7 @@
     "count": 15770
   },
   "cyberpunk_city": {
-    "digest": "417dd5d94315f4d5285c63f1abead1385885775f8a7e0e4c31f4142e18b17b65",
+    "digest": "45880da0344c219139b5fa6adefb32de61c7170d31d835c6a24eb449f39d0f2a",
     "count": 4053
   },
   "desert_east": {
@@ -92,7 +92,7 @@
     "count": 2064
   },
   "gothic_manor": {
-    "digest": "e7fb7894b1f9376220f706be870351958595572c84d02a8a5c8d8215d2fb03c9",
+    "digest": "2e6772f1384985cf82e1596aedcccb47ed51b23889b24763c7519771b50003bf",
     "count": 1853
   },
   "joseon_baram": {
@@ -100,15 +100,15 @@
     "count": 16780
   },
   "jp_city": {
-    "digest": "3933dad9fd56df4765281a8d57be648ae234eeb3f15efa6ac4f5df0e37fc2953",
+    "digest": "977223c3ade5ed2f6fe6a171cf66a4ec44d42986faacd0d4b006400690db1a5d",
     "count": 33390
   },
   "modern_campus": {
-    "digest": "e3153dcbbeec066d5ad7bbad46a47795e45a55b1441cfa32f1cbfd2a90f77127",
+    "digest": "3b5e1f4649c9c7a2d560808404b0da123ca0d6facab14e8050127baf1bfebe95",
     "count": 2459
   },
   "modern_city": {
-    "digest": "b632300bc19b5aa14bd309d50e1de9621e094a41c5bc6c8be331264887449881",
+    "digest": "2806876e513ced9273528fae0a6544c5c2bd952c8ab294088159caf8db607823",
     "count": 20173
   },
   "monster_climate": {
@@ -140,7 +140,7 @@
     "count": 2064
   },
   "murim_wuxia": {
-    "digest": "fe40139908c60ce9943eacb906f54232c05692d41ddc6d5cfa5e67cd96a4a2ba",
+    "digest": "23f1c1884ffa20c127e3471545d2d1a8512b8179ed34c2deffa5faad0e1fb566",
     "count": 1013
   },
   "oprn_atlas_vehicles": {
@@ -168,7 +168,7 @@
     "count": 480
   },
   "sengoku_edo": {
-    "digest": "51182c6b62af61baa04cceae8b31c450546032ccf72f5aa536680c2ce9c9575a",
+    "digest": "cf66ce8af061a3e8031ab42401ae7981447a2b59ce8110df1c087016fb6aba56",
     "count": 1701
   },
   "sf_station": {
@@ -184,7 +184,7 @@
     "count": 1180
   },
   "steampunk_city": {
-    "digest": "fcd1bbad6c781b3702b074429b9e6634542ecda9480572b42f10feef0669eee0",
+    "digest": "0c1f1c55af3e9fa86c80513432c2df1513a0f2c5c4410accea34050341d21e4b",
     "count": 4644
   },
   "wasteland_ruins": {
@@ -192,7 +192,7 @@
     "count": 3098
   },
   "wizarding_world": {
-    "digest": "e40e9489edecd38c34ea7db5b0223f67a938ec10750ed07004e7d4297b15ee6d",
+    "digest": "7a5d7fa263cf8e95405e333e2e04ee76b3b3389d82609c1c931ff10c7a6d2419",
     "count": 5102
   },
   "worldmap_authoring": {
