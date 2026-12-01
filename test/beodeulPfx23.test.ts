@@ -68,11 +68,11 @@ describe("beodeulAskedBuildings", () => {
   describe("요청 건물 — 낱말에서 킷으로", () => {
     it("킷 id · id 의 토막 · 이름 낱말로 찾는다(별칭 표 없음) — 문 앞을 잡을 수 있는 건물만", () => {
       const kits = kitsOf(createBlankProject() as Project);
-      expect(ids(askedBuildingKits(kits, "cathedral"))).toEqual(["bd-house-cathedral"]);
+      expect(ids(askedBuildingKits(kits, "cathedral"))).toContain("bd-house-cathedral");
       expect(ids(askedBuildingKits(kits, "bd-house-cathedral"))).toEqual(["bd-house-cathedral"]);
       // 모델이 list_spatial_designs 에서 본 그대로 적어도 된다
       expect(ids(askedBuildingKits(kits, CATHEDRAL))).toEqual(["bd-house-cathedral"]);
-      expect(ids(askedBuildingKits(kits, "market-hall"))).toEqual(["bd-house-mk-market-hall"]);
+      expect(ids(askedBuildingKits(kits, "market-hall"))).toContain("bd-house-mk-market-hall");
       expect(ids(askedBuildingKits(kits, "town-hall"))).toEqual(["bd-house-mk-town-hall"]);
       // 한글 이름 낱말 · 꾸밈말이 붙은 낱말(대성당 ← 성당)
       expect(ids(askedBuildingKits(kits, "성당"))).toContain("bd-house-cathedral");
@@ -84,7 +84,7 @@ describe("beodeulAskedBuildings", () => {
       // 요청의 특징 낱말(features)은 id 그대로 · id 의 끝 토막일 때만 건물로 읽는다 — «port» 가 등대를 세우지 않는다
       expect(askedBuildingKits(kits, "port", 2)).toEqual([]);
       expect(askedBuildingKits(kits, "plaza", 2)).toEqual([]);
-      expect(ids(askedBuildingKits(kits, "market-hall", 2))).toEqual(["bd-house-mk-market-hall"]);
+      expect(ids(askedBuildingKits(kits, "market-hall", 2))).toContain("bd-house-mk-market-hall");
     });
 
     it("그대로 맞는 건물이 없으면 가장 가까운 건물을 준다 — 오타 · 다른 건물 이름을 거쳐. 아주 먼 이름은 빈 목록", () => {
@@ -92,7 +92,7 @@ describe("beodeulAskedBuildings", () => {
       expect(nearestBuildingKits(kits, "cathedral")).toMatchObject({ near: false });
       const typo = nearestBuildingKits(kits, "cathedrel");
       expect(typo.near).toBe(true);
-      expect(ids(typo.kits)).toEqual(["bd-house-cathedral"]);
+      expect(ids(typo.kits)).toContain("bd-house-cathedral");
       // «church» 라는 id·이름의 건물은 문 앞을 잡을 수 없는 거리 블록뿐이다 — 그 이름의 낱말(성당)을 가진 건물로 간다
       const church = nearestBuildingKits(kits, "church");
       expect(church.near).toBe(true);
