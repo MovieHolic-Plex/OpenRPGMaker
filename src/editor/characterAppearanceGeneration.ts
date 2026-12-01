@@ -54,8 +54,8 @@ export function buildAppearanceImagePrompt(
   const emotion = options.emotion?.trim();
   const styleLines = options.style === "painted"
     ? [
-        "Match the medium of this project's existing painted or smooth anime/watercolor portraits: refined linework or soft painted shading, consistent with those references. Do not render chunky retro pixel art.",
-        "If the style references use a transparent background, keep a fully transparent background with no matte, checkerboard or halo. Otherwise use a simple, unobtrusive backdrop consistent with those portraits. Do not force a flat mid-gray fill when the project portraits are transparent or painted on another ground.",
+        "Render a polished, high-resolution 2D JRPG character illustration with crisp anti-aliased dark linework, rich cel-shading or soft painted shading, expressive detailed eyes, and clean hair highlights consistent with the project's smooth portraits. Do not render chunky low-res pixel art or dithering.",
+        "Keep a fully transparent background (or if transparent output is not supported, one clean unobtrusive backdrop consistent with the style references) with no matte, checkerboard, border, or halo. Do not force a flat mid-gray fill.",
       ]
     : [
         "Match the medium of this project's existing pixel-art dialogue faces and walk chips: crisp 2D RPG pixel art, sharp pixels, a limited palette and no smooth cel-shaded anime rendering.",
@@ -115,7 +115,7 @@ export async function generateAppearancePortraitStill(
   } = {},
 ): Promise<import("@/editor/openingImageGeneration").CinematicStillResult> {
   const slot = target.slot ?? "face";
-  const style = target.style ?? (options.project ? inferAppearanceArtStyle(options.project) : "pixel");
+  const style = target.style ?? (slot === "bust" ? "painted" : (options.project ? inferAppearanceArtStyle(options.project) : "pixel"));
   const record = options.project && target.appearanceId
     ? options.project.database.characterAppearances?.find((entry) => entry.id === target.appearanceId)
     : undefined;

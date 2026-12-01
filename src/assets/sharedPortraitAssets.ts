@@ -91,7 +91,7 @@ const faceSetPortraits = FACE_EXPRESSION_SETS.flatMap((set) => {
     setId: set.id,
     mode,
     expression,
-    rendering: "pixel" as const,
+    rendering: "smooth" as const,
   })));
 });
 // 옆머리 묶음 남학생 세트는 현대 연애 무대에서 여학생으로 읽혀 같은 교복 남학생 세트로 연결한다.
@@ -151,6 +151,7 @@ export const CAST_PORTRAIT_SETS: readonly { readonly stem: string; readonly name
 ];
 const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
+  const rendering = set.stem === "fs-inquisitor-valen" ? ("smooth" as const) : ("pixel" as const);
   const busts = SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.map((expression) => ({
     id: sharedPortraitId(setId, "bust", expression),
     name: `${set.name} · ${MODE_LABELS.bust} ${SHARED_PORTRAIT_EXPRESSION_LABELS[expression]}`,
@@ -158,7 +159,7 @@ const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
     setId,
     mode: "bust" as const,
     expression,
-    rendering: "pixel" as const,
+    rendering,
   }));
   if (!set.hasFull) return busts;
   return [
@@ -170,7 +171,7 @@ const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
       setId,
       mode: "full" as const,
       expression: "base" as const,
-      rendering: "pixel" as const,
+      rendering,
     },
   ];
 });
@@ -725,9 +726,12 @@ export function findSharedPortrait(resourceId: string | undefined): SharedPortra
   return resourceId === undefined ? undefined : BY_ID.get(resourceId);
 }
 
-/** 초상 노드의 `data-portrait-render`. 공용 세트 밖(업로드·원본 얼굴)은 도트로 본다. */
+/** 초상 노드의 `data-portrait-render`. 공용 256px smooth 초상 및 생성 흉상(`appearance-bust`)은 smooth, 나머지는 도트로 본다. */
 export function sharedPortraitRendering(resourceId: string | undefined): SharedPortraitAsset["rendering"] {
-  return findSharedPortrait(resourceId)?.rendering ?? "pixel";
+  const shared = findSharedPortrait(resourceId);
+  if (shared) return shared.rendering;
+  if (resourceId?.startsWith("appearance-bust")) return "smooth";
+  return "pixel";
 }
 
 export function resolveSharedPortraitUrl(resourceId: string): string | null {
