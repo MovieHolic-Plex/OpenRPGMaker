@@ -1,0 +1,5194 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "버들항 v7 — 판타지 실내 가구·장치 24종 팩",
+  "summary": "마법공방·연금실·대장간·여관·지하감옥·대성당 멀티프레임 실내 가구 24종",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "OPRN-GAME",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_beodeul-ogv2-v7-interiors": {
+        "id": "tex_beodeul-ogv2-v7-interiors",
+        "name": "beodeul-ogv2-v7-interiors.png",
+        "kind": "tileset",
+        "blob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 128,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 123
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_beodeul-ogv2-v7-interiors": {
+        "id": "ts_beodeul-ogv2-v7-interiors",
+        "name": "버들항 v7 — 판타지 실내 가구·장치 24종 팩",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_beodeul-ogv2-v7-interiors"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 123,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "부유 마법 황금 촛대 (1,1)",
+            "description": "Part of kit bd-v7-in-floating-candelabra. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "atelier",
+              "magic",
+              "candelabra",
+              "candle",
+              "light",
+              "실내",
+              "마법공방",
+              "촛대",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부유 마법 황금 촛대 (1,2)",
+            "description": "Part of kit bd-v7-in-floating-candelabra. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "atelier",
+              "magic",
+              "candelabra",
+              "candle",
+              "light",
+              "실내",
+              "마법공방",
+              "촛대",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃펜 마법진 제도 책상 (1,1)",
+            "description": "Part of kit bd-v7-in-quill-drafting-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "atelier",
+              "desk",
+              "quill",
+              "spellbook",
+              "study",
+              "실내",
+              "책상",
+              "깃펜",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃펜 마법진 제도 책상 (2,1)",
+            "description": "Part of kit bd-v7-in-quill-drafting-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "atelier",
+              "desk",
+              "quill",
+              "spellbook",
+              "study",
+              "실내",
+              "책상",
+              "깃펜",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃펜 마법진 제도 책상 (1,2)",
+            "description": "Part of kit bd-v7-in-quill-drafting-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "atelier",
+              "desk",
+              "quill",
+              "spellbook",
+              "study",
+              "실내",
+              "책상",
+              "깃펜",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "깃펜 마법진 제도 책상 (2,2)",
+            "description": "Part of kit bd-v7-in-quill-drafting-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "atelier",
+              "desk",
+              "quill",
+              "spellbook",
+              "study",
+              "실내",
+              "책상",
+              "깃펜",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 높이 고대 마도서 서가 (1,1)",
+            "description": "Part of kit bd-v7-in-tall-grimoire-shelf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "library",
+              "bookshelf",
+              "grimoire",
+              "atelier",
+              "실내",
+              "서가",
+              "책장",
+              "마도서",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 높이 고대 마도서 서가 (2,1)",
+            "description": "Part of kit bd-v7-in-tall-grimoire-shelf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "library",
+              "bookshelf",
+              "grimoire",
+              "atelier",
+              "실내",
+              "서가",
+              "책장",
+              "마도서",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 높이 고대 마도서 서가 (1,2)",
+            "description": "Part of kit bd-v7-in-tall-grimoire-shelf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "library",
+              "bookshelf",
+              "grimoire",
+              "atelier",
+              "실내",
+              "서가",
+              "책장",
+              "마도서",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 높이 고대 마도서 서가 (2,2)",
+            "description": "Part of kit bd-v7-in-tall-grimoire-shelf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "library",
+              "bookshelf",
+              "grimoire",
+              "atelier",
+              "실내",
+              "서가",
+              "책장",
+              "마도서",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 높이 고대 마도서 서가 (1,3)",
+            "description": "Part of kit bd-v7-in-tall-grimoire-shelf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "library",
+              "bookshelf",
+              "grimoire",
+              "atelier",
+              "실내",
+              "서가",
+              "책장",
+              "마도서",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 높이 고대 마도서 서가 (2,3)",
+            "description": "Part of kit bd-v7-in-tall-grimoire-shelf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "library",
+              "bookshelf",
+              "grimoire",
+              "atelier",
+              "실내",
+              "서가",
+              "책장",
+              "마도서",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전하는 수정 성좌본의 (1,1)",
+            "description": "Part of kit bd-v7-in-crystal-orrery-globe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "observatory",
+              "orrery",
+              "globe",
+              "crystal",
+              "astronomy",
+              "실내",
+              "천문대",
+              "성좌본의",
+              "지구본"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전하는 수정 성좌본의 (2,1)",
+            "description": "Part of kit bd-v7-in-crystal-orrery-globe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "observatory",
+              "orrery",
+              "globe",
+              "crystal",
+              "astronomy",
+              "실내",
+              "천문대",
+              "성좌본의",
+              "지구본"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전하는 수정 성좌본의 (1,2)",
+            "description": "Part of kit bd-v7-in-crystal-orrery-globe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "observatory",
+              "orrery",
+              "globe",
+              "crystal",
+              "astronomy",
+              "실내",
+              "천문대",
+              "성좌본의",
+              "지구본"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전하는 수정 성좌본의 (2,2)",
+            "description": "Part of kit bd-v7-in-crystal-orrery-globe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "observatory",
+              "orrery",
+              "globe",
+              "crystal",
+              "astronomy",
+              "실내",
+              "천문대",
+              "성좌본의",
+              "지구본"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "끓어오르는 연금 증류기 선반 (1,1)",
+            "description": "Part of kit bd-v7-in-alchemy-retort-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "laboratory",
+              "retort",
+              "potion",
+              "workbench",
+              "실내",
+              "연금술",
+              "실험대",
+              "증류기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "끓어오르는 연금 증류기 선반 (2,1)",
+            "description": "Part of kit bd-v7-in-alchemy-retort-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "laboratory",
+              "retort",
+              "potion",
+              "workbench",
+              "실내",
+              "연금술",
+              "실험대",
+              "증류기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "끓어오르는 연금 증류기 선반 (1,2)",
+            "description": "Part of kit bd-v7-in-alchemy-retort-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "laboratory",
+              "retort",
+              "potion",
+              "workbench",
+              "실내",
+              "연금술",
+              "실험대",
+              "증류기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "끓어오르는 연금 증류기 선반 (2,2)",
+            "description": "Part of kit bd-v7-in-alchemy-retort-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "laboratory",
+              "retort",
+              "potion",
+              "workbench",
+              "실내",
+              "연금술",
+              "실험대",
+              "증류기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 약초·영약병 건조 걸이대 (1,1)",
+            "description": "Part of kit bd-v7-in-herb-drying-beam. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "apothecary",
+              "herbs",
+              "rack",
+              "실내",
+              "약초",
+              "약방",
+              "건조대",
+              "연금공방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 약초·영약병 건조 걸이대 (2,1)",
+            "description": "Part of kit bd-v7-in-herb-drying-beam. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "apothecary",
+              "herbs",
+              "rack",
+              "실내",
+              "약초",
+              "약방",
+              "건조대",
+              "연금공방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 약초·영약병 건조 걸이대 (1,2)",
+            "description": "Part of kit bd-v7-in-herb-drying-beam. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "apothecary",
+              "herbs",
+              "rack",
+              "실내",
+              "약초",
+              "약방",
+              "건조대",
+              "연금공방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천장 약초·영약병 건조 걸이대 (2,2)",
+            "description": "Part of kit bd-v7-in-herb-drying-beam. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "apothecary",
+              "herbs",
+              "rack",
+              "실내",
+              "약초",
+              "약방",
+              "건조대",
+              "연금공방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발광 변이 표본 유리관 (1,1)",
+            "description": "Part of kit bd-v7-in-mutagen-specimen-jar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "specimen",
+              "jar",
+              "laboratory",
+              "bioluminescent",
+              "실내",
+              "표본관",
+              "유리관",
+              "실험실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발광 변이 표본 유리관 (1,2)",
+            "description": "Part of kit bd-v7-in-mutagen-specimen-jar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "alchemy",
+              "specimen",
+              "jar",
+              "laboratory",
+              "bioluminescent",
+              "실내",
+              "표본관",
+              "유리관",
+              "실험실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "단검 꽂힌 변경 작전 지도 탁자 (1,1)",
+            "description": "Part of kit bd-v7-in-mercenary-tactics-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "mercenary",
+              "map",
+              "table",
+              "tactics",
+              "실내",
+              "용병길드",
+              "작전지도",
+              "전술탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "단검 꽂힌 변경 작전 지도 탁자 (2,1)",
+            "description": "Part of kit bd-v7-in-mercenary-tactics-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "mercenary",
+              "map",
+              "table",
+              "tactics",
+              "실내",
+              "용병길드",
+              "작전지도",
+              "전술탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "단검 꽂힌 변경 작전 지도 탁자 (3,1)",
+            "description": "Part of kit bd-v7-in-mercenary-tactics-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "mercenary",
+              "map",
+              "table",
+              "tactics",
+              "실내",
+              "용병길드",
+              "작전지도",
+              "전술탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "단검 꽂힌 변경 작전 지도 탁자 (1,2)",
+            "description": "Part of kit bd-v7-in-mercenary-tactics-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "mercenary",
+              "map",
+              "table",
+              "tactics",
+              "실내",
+              "용병길드",
+              "작전지도",
+              "전술탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "단검 꽂힌 변경 작전 지도 탁자 (2,2)",
+            "description": "Part of kit bd-v7-in-mercenary-tactics-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "mercenary",
+              "map",
+              "table",
+              "tactics",
+              "실내",
+              "용병길드",
+              "작전지도",
+              "전술탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "단검 꽂힌 변경 작전 지도 탁자 (3,2)",
+            "description": "Part of kit bd-v7-in-mercenary-tactics-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "mercenary",
+              "map",
+              "table",
+              "tactics",
+              "실내",
+              "용병길드",
+              "작전지도",
+              "전술탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대검·석궁 거치 무기고 선반 (1,1)",
+            "description": "Part of kit bd-v7-in-weapon-rack-greatswords. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "armory",
+              "weapon",
+              "rack",
+              "greatsword",
+              "crossbow",
+              "guild",
+              "실내",
+              "무기고",
+              "무기거치대",
+              "대검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대검·석궁 거치 무기고 선반 (2,1)",
+            "description": "Part of kit bd-v7-in-weapon-rack-greatswords. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "armory",
+              "weapon",
+              "rack",
+              "greatsword",
+              "crossbow",
+              "guild",
+              "실내",
+              "무기고",
+              "무기거치대",
+              "대검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대검·석궁 거치 무기고 선반 (1,2)",
+            "description": "Part of kit bd-v7-in-weapon-rack-greatswords. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "armory",
+              "weapon",
+              "rack",
+              "greatsword",
+              "crossbow",
+              "guild",
+              "실내",
+              "무기고",
+              "무기거치대",
+              "대검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대검·석궁 거치 무기고 선반 (2,2)",
+            "description": "Part of kit bd-v7-in-weapon-rack-greatswords. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "armory",
+              "weapon",
+              "rack",
+              "greatsword",
+              "crossbow",
+              "guild",
+              "실내",
+              "무기고",
+              "무기거치대",
+              "대검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용병 길드 의뢰 접수 카운터 (1,1)",
+            "description": "Part of kit bd-v7-in-bounty-ledger-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "counter",
+              "reception",
+              "bounty",
+              "ledger",
+              "실내",
+              "용병길드",
+              "카운터",
+              "접수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용병 길드 의뢰 접수 카운터 (2,1)",
+            "description": "Part of kit bd-v7-in-bounty-ledger-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "counter",
+              "reception",
+              "bounty",
+              "ledger",
+              "실내",
+              "용병길드",
+              "카운터",
+              "접수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용병 길드 의뢰 접수 카운터 (3,1)",
+            "description": "Part of kit bd-v7-in-bounty-ledger-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "counter",
+              "reception",
+              "bounty",
+              "ledger",
+              "실내",
+              "용병길드",
+              "카운터",
+              "접수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용병 길드 의뢰 접수 카운터 (1,2)",
+            "description": "Part of kit bd-v7-in-bounty-ledger-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "counter",
+              "reception",
+              "bounty",
+              "ledger",
+              "실내",
+              "용병길드",
+              "카운터",
+              "접수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용병 길드 의뢰 접수 카운터 (2,2)",
+            "description": "Part of kit bd-v7-in-bounty-ledger-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "counter",
+              "reception",
+              "bounty",
+              "ledger",
+              "실내",
+              "용병길드",
+              "카운터",
+              "접수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용병 길드 의뢰 접수 카운터 (3,2)",
+            "description": "Part of kit bd-v7-in-bounty-ledger-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "guild",
+              "counter",
+              "reception",
+              "bounty",
+              "ledger",
+              "실내",
+              "용병길드",
+              "카운터",
+              "접수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (1,1)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (2,1)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (3,1)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (1,2)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (2,2)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (3,2)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (1,3)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (2,3)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마녀의 약탕 가마솥 벽난로 (3,3)",
+            "description": "Part of kit bd-v7-in-witch-hearth-fireplace. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "fireplace",
+              "hearth",
+              "cauldron",
+              "witch",
+              "cottage",
+              "실내",
+              "벽난로",
+              "가마솥",
+              "약탕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀족 저택 진홍 캐노피 침대 (1,1)",
+            "description": "Part of kit bd-v7-in-velvet-canopy-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "bedroom",
+              "noble",
+              "canopy",
+              "bed",
+              "velvet",
+              "mansion",
+              "실내",
+              "침대",
+              "캐노피침대",
+              "귀족저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀족 저택 진홍 캐노피 침대 (2,1)",
+            "description": "Part of kit bd-v7-in-velvet-canopy-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "bedroom",
+              "noble",
+              "canopy",
+              "bed",
+              "velvet",
+              "mansion",
+              "실내",
+              "침대",
+              "캐노피침대",
+              "귀족저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀족 저택 진홍 캐노피 침대 (1,2)",
+            "description": "Part of kit bd-v7-in-velvet-canopy-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "bedroom",
+              "noble",
+              "canopy",
+              "bed",
+              "velvet",
+              "mansion",
+              "실내",
+              "침대",
+              "캐노피침대",
+              "귀족저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀족 저택 진홍 캐노피 침대 (2,2)",
+            "description": "Part of kit bd-v7-in-velvet-canopy-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "bedroom",
+              "noble",
+              "canopy",
+              "bed",
+              "velvet",
+              "mansion",
+              "실내",
+              "침대",
+              "캐노피침대",
+              "귀족저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀족 저택 진홍 캐노피 침대 (1,3)",
+            "description": "Part of kit bd-v7-in-velvet-canopy-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "bedroom",
+              "noble",
+              "canopy",
+              "bed",
+              "velvet",
+              "mansion",
+              "실내",
+              "침대",
+              "캐노피침대",
+              "귀족저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀족 저택 진홍 캐노피 침대 (2,3)",
+            "description": "Part of kit bd-v7-in-velvet-canopy-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "bedroom",
+              "noble",
+              "canopy",
+              "bed",
+              "velvet",
+              "mansion",
+              "실내",
+              "침대",
+              "캐노피침대",
+              "귀족저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대무도회장 황금 촛불 샹들리에 (1,1)",
+            "description": "Part of kit bd-v7-in-grand-chandelier-gold. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "ballroom",
+              "chandelier",
+              "gold",
+              "crystal",
+              "light",
+              "noble",
+              "실내",
+              "샹들리에",
+              "무도회장",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대무도회장 황금 촛불 샹들리에 (2,1)",
+            "description": "Part of kit bd-v7-in-grand-chandelier-gold. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "ballroom",
+              "chandelier",
+              "gold",
+              "crystal",
+              "light",
+              "noble",
+              "실내",
+              "샹들리에",
+              "무도회장",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대무도회장 황금 촛불 샹들리에 (3,1)",
+            "description": "Part of kit bd-v7-in-grand-chandelier-gold. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "ballroom",
+              "chandelier",
+              "gold",
+              "crystal",
+              "light",
+              "noble",
+              "실내",
+              "샹들리에",
+              "무도회장",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대무도회장 황금 촛불 샹들리에 (1,2)",
+            "description": "Part of kit bd-v7-in-grand-chandelier-gold. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "ballroom",
+              "chandelier",
+              "gold",
+              "crystal",
+              "light",
+              "noble",
+              "실내",
+              "샹들리에",
+              "무도회장",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대무도회장 황금 촛불 샹들리에 (2,2)",
+            "description": "Part of kit bd-v7-in-grand-chandelier-gold. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "ballroom",
+              "chandelier",
+              "gold",
+              "crystal",
+              "light",
+              "noble",
+              "실내",
+              "샹들리에",
+              "무도회장",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대무도회장 황금 촛불 샹들리에 (3,2)",
+            "description": "Part of kit bd-v7-in-grand-chandelier-gold. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "ballroom",
+              "chandelier",
+              "gold",
+              "crystal",
+              "light",
+              "noble",
+              "실내",
+              "샹들리에",
+              "무도회장",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (1,1)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (2,1)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (3,1)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (4,1)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (1,2)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (2,2)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (3,2)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "만찬 로스트·와인 장식 긴 식탁 (4,2)",
+            "description": "Part of kit bd-v7-in-banquet-long-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "banquet",
+              "dining",
+              "table",
+              "feast",
+              "ballroom",
+              "noble",
+              "실내",
+              "만찬식탁",
+              "연회장",
+              "식탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성당 성서 강단과 성화 촛대 (1,1)",
+            "description": "Part of kit bd-v7-in-stained-altar-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "sanctuary",
+              "altar",
+              "lectern",
+              "candle",
+              "실내",
+              "성당",
+              "강단",
+              "제단",
+              "성서"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성당 성서 강단과 성화 촛대 (2,1)",
+            "description": "Part of kit bd-v7-in-stained-altar-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "sanctuary",
+              "altar",
+              "lectern",
+              "candle",
+              "실내",
+              "성당",
+              "강단",
+              "제단",
+              "성서"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성당 성서 강단과 성화 촛대 (1,2)",
+            "description": "Part of kit bd-v7-in-stained-altar-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "sanctuary",
+              "altar",
+              "lectern",
+              "candle",
+              "실내",
+              "성당",
+              "강단",
+              "제단",
+              "성서"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성당 성서 강단과 성화 촛대 (2,2)",
+            "description": "Part of kit bd-v7-in-stained-altar-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "sanctuary",
+              "altar",
+              "lectern",
+              "candle",
+              "실내",
+              "성당",
+              "강단",
+              "제단",
+              "성서"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (1,1)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (2,1)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (3,1)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (1,2)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (2,2)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (3,2)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (1,3)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (2,3)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고딕 대성당 황동 파이프 오르간 (3,3)",
+            "description": "Part of kit bd-v7-in-pipe-organ-console. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "cathedral",
+              "organ",
+              "instrument",
+              "gothic",
+              "brass",
+              "실내",
+              "대성당",
+              "파이프오르간",
+              "악기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 야영 모피 침낭 3인 세트 (1,1)",
+            "description": "Part of kit bd-v7-in-dungeon-camp-bedrolls. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "camp",
+              "bedroll",
+              "tent",
+              "sleeping",
+              "실내",
+              "미궁",
+              "야영",
+              "침낭",
+              "캠프"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 야영 모피 침낭 3인 세트 (2,1)",
+            "description": "Part of kit bd-v7-in-dungeon-camp-bedrolls. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "camp",
+              "bedroll",
+              "tent",
+              "sleeping",
+              "실내",
+              "미궁",
+              "야영",
+              "침낭",
+              "캠프"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 야영 모피 침낭 3인 세트 (3,1)",
+            "description": "Part of kit bd-v7-in-dungeon-camp-bedrolls. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "camp",
+              "bedroll",
+              "tent",
+              "sleeping",
+              "실내",
+              "미궁",
+              "야영",
+              "침낭",
+              "캠프"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 야영 모피 침낭 3인 세트 (1,2)",
+            "description": "Part of kit bd-v7-in-dungeon-camp-bedrolls. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "camp",
+              "bedroll",
+              "tent",
+              "sleeping",
+              "실내",
+              "미궁",
+              "야영",
+              "침낭",
+              "캠프"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 야영 모피 침낭 3인 세트 (2,2)",
+            "description": "Part of kit bd-v7-in-dungeon-camp-bedrolls. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "camp",
+              "bedroll",
+              "tent",
+              "sleeping",
+              "실내",
+              "미궁",
+              "야영",
+              "침낭",
+              "캠프"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 야영 모피 침낭 3인 세트 (3,2)",
+            "description": "Part of kit bd-v7-in-dungeon-camp-bedrolls. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "camp",
+              "bedroll",
+              "tent",
+              "sleeping",
+              "실내",
+              "미궁",
+              "야영",
+              "침낭",
+              "캠프"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 식재료 손질 도마·향신료 선반 (1,1)",
+            "description": "Part of kit bd-v7-in-butcher-prep-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "kitchen",
+              "cooking",
+              "butcher",
+              "dungeon",
+              "spice",
+              "bistro",
+              "실내",
+              "주방",
+              "도마",
+              "조리대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 식재료 손질 도마·향신료 선반 (2,1)",
+            "description": "Part of kit bd-v7-in-butcher-prep-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "kitchen",
+              "cooking",
+              "butcher",
+              "dungeon",
+              "spice",
+              "bistro",
+              "실내",
+              "주방",
+              "도마",
+              "조리대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 식재료 손질 도마·향신료 선반 (1,2)",
+            "description": "Part of kit bd-v7-in-butcher-prep-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "kitchen",
+              "cooking",
+              "butcher",
+              "dungeon",
+              "spice",
+              "bistro",
+              "실내",
+              "주방",
+              "도마",
+              "조리대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "미궁 식재료 손질 도마·향신료 선반 (2,2)",
+            "description": "Part of kit bd-v7-in-butcher-prep-block. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "kitchen",
+              "cooking",
+              "butcher",
+              "dungeon",
+              "spice",
+              "bistro",
+              "실내",
+              "주방",
+              "도마",
+              "조리대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대공동 유물 확대경 감정대 (1,1)",
+            "description": "Part of kit bd-v7-in-relic-appraisal-glass. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "relic",
+              "appraisal",
+              "magnifier",
+              "desk",
+              "abyss",
+              "실내",
+              "유물감정대",
+              "탐굴",
+              "확대경"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대공동 유물 확대경 감정대 (2,1)",
+            "description": "Part of kit bd-v7-in-relic-appraisal-glass. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "relic",
+              "appraisal",
+              "magnifier",
+              "desk",
+              "abyss",
+              "실내",
+              "유물감정대",
+              "탐굴",
+              "확대경"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대공동 유물 확대경 감정대 (1,2)",
+            "description": "Part of kit bd-v7-in-relic-appraisal-glass. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "relic",
+              "appraisal",
+              "magnifier",
+              "desk",
+              "abyss",
+              "실내",
+              "유물감정대",
+              "탐굴",
+              "확대경"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대공동 유물 확대경 감정대 (2,2)",
+            "description": "Part of kit bd-v7-in-relic-appraisal-glass. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "relic",
+              "appraisal",
+              "magnifier",
+              "desk",
+              "abyss",
+              "실내",
+              "유물감정대",
+              "탐굴",
+              "확대경"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "곡괭이·로프·방독면 탐굴 장비함 (1,1)",
+            "description": "Part of kit bd-v7-in-explorer-gear-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "locker",
+              "chest",
+              "pickaxe",
+              "rope",
+              "gear",
+              "실내",
+              "탐굴장비",
+              "보관함",
+              "궤짝"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "곡괭이·로프·방독면 탐굴 장비함 (2,1)",
+            "description": "Part of kit bd-v7-in-explorer-gear-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "locker",
+              "chest",
+              "pickaxe",
+              "rope",
+              "gear",
+              "실내",
+              "탐굴장비",
+              "보관함",
+              "궤짝"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "곡괭이·로프·방독면 탐굴 장비함 (1,2)",
+            "description": "Part of kit bd-v7-in-explorer-gear-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "locker",
+              "chest",
+              "pickaxe",
+              "rope",
+              "gear",
+              "실내",
+              "탐굴장비",
+              "보관함",
+              "궤짝"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "곡괭이·로프·방독면 탐굴 장비함 (2,2)",
+            "description": "Part of kit bd-v7-in-explorer-gear-locker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "explorer",
+              "locker",
+              "chest",
+              "pickaxe",
+              "rope",
+              "gear",
+              "실내",
+              "탐굴장비",
+              "보관함",
+              "궤짝"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 수면 거울 옷장 (1,1)",
+            "description": "Part of kit bd-v7-in-arcane-mirror-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "wardrobe",
+              "mirror",
+              "arcane",
+              "bedroom",
+              "atelier",
+              "실내",
+              "옷장",
+              "전신거울",
+              "마법거울"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 수면 거울 옷장 (2,1)",
+            "description": "Part of kit bd-v7-in-arcane-mirror-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "wardrobe",
+              "mirror",
+              "arcane",
+              "bedroom",
+              "atelier",
+              "실내",
+              "옷장",
+              "전신거울",
+              "마법거울"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 수면 거울 옷장 (1,2)",
+            "description": "Part of kit bd-v7-in-arcane-mirror-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "wardrobe",
+              "mirror",
+              "arcane",
+              "bedroom",
+              "atelier",
+              "실내",
+              "옷장",
+              "전신거울",
+              "마법거울"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 수면 거울 옷장 (2,2)",
+            "description": "Part of kit bd-v7-in-arcane-mirror-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "wardrobe",
+              "mirror",
+              "arcane",
+              "bedroom",
+              "atelier",
+              "실내",
+              "옷장",
+              "전신거울",
+              "마법거울"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 수면 거울 옷장 (1,3)",
+            "description": "Part of kit bd-v7-in-arcane-mirror-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "wardrobe",
+              "mirror",
+              "arcane",
+              "bedroom",
+              "atelier",
+              "실내",
+              "옷장",
+              "전신거울",
+              "마법거울"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 수면 거울 옷장 (2,3)",
+            "description": "Part of kit bd-v7-in-arcane-mirror-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "wardrobe",
+              "mirror",
+              "arcane",
+              "bedroom",
+              "atelier",
+              "실내",
+              "옷장",
+              "전신거울",
+              "마법거울"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "참나무 대형 맥주통 생맥주 서버 (1,1)",
+            "description": "Part of kit bd-v7-in-tavern-barrel-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "tavern",
+              "inn",
+              "barrel",
+              "cask",
+              "ale",
+              "pub",
+              "실내",
+              "여관",
+              "주점",
+              "맥주통",
+              "오크통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "참나무 대형 맥주통 생맥주 서버 (2,1)",
+            "description": "Part of kit bd-v7-in-tavern-barrel-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "tavern",
+              "inn",
+              "barrel",
+              "cask",
+              "ale",
+              "pub",
+              "실내",
+              "여관",
+              "주점",
+              "맥주통",
+              "오크통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "참나무 대형 맥주통 생맥주 서버 (1,2)",
+            "description": "Part of kit bd-v7-in-tavern-barrel-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "tavern",
+              "inn",
+              "barrel",
+              "cask",
+              "ale",
+              "pub",
+              "실내",
+              "여관",
+              "주점",
+              "맥주통",
+              "오크통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "참나무 대형 맥주통 생맥주 서버 (2,2)",
+            "description": "Part of kit bd-v7-in-tavern-barrel-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "tavern",
+              "inn",
+              "barrel",
+              "cask",
+              "ale",
+              "pub",
+              "실내",
+              "여관",
+              "주점",
+              "맥주통",
+              "오크통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 감옥 매달린 철창 우리 (1,1)",
+            "description": "Part of kit bd-v7-in-iron-torture-cage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "prison",
+              "cage",
+              "iron",
+              "chains",
+              "실내",
+              "지하감옥",
+              "철창",
+              "감옥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하 감옥 매달린 철창 우리 (1,2)",
+            "description": "Part of kit bd-v7-in-iron-torture-cage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "dungeon",
+              "prison",
+              "cage",
+              "iron",
+              "chains",
+              "실내",
+              "지하감옥",
+              "철창",
+              "감옥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (1,1)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (2,1)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (3,1)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (1,2)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (2,2)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (3,2)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (1,3)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (2,3)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서재 바닥 별자리 원형 양탄자 (3,3)",
+            "description": "Part of kit bd-v7-in-magic-circle-rug. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "interior",
+              "rug",
+              "carpet",
+              "magic",
+              "constellation",
+              "atelier",
+              "floor",
+              "실내",
+              "양탄자",
+              "카펫",
+              "마법진",
+              "서재"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "bd-v7-in-floating-candelabra",
+            "kind": "section",
+            "name": "부유 마법 황금 촛대",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  0
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "바닥의 청록 마법진 위에서 세 갈래 황금 촛대가 공중에 떠올라 흔들리며 따뜻한 촛불을 밝히는 마법사 아틀리에 조명 기물.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "atelier",
+                "magic",
+                "candelabra",
+                "candle",
+                "light",
+                "실내",
+                "마법공방",
+                "촛대",
+                "조명"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-quill-drafting-desk",
+            "kind": "section",
+            "name": "깃펜 마법진 제도 책상",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "펼쳐진 양피지 위에서 마력 깃펜이 스스로 움직이며 발광하는 기하학 마법진 도면을 그리는 학자용 원목 제도 책상.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "atelier",
+                "desk",
+                "quill",
+                "spellbook",
+                "study",
+                "실내",
+                "책상",
+                "깃펜",
+                "마법진",
+                "서재"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-tall-grimoire-shelf",
+            "kind": "section",
+            "name": "천장 높이 고대 마도서 서가",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 이동식 사다리와 가죽 장정 마도서·두루마리 보관함이 4단으로 빽빽하게 들어찬 대형 목재 서가.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "library",
+                "bookshelf",
+                "grimoire",
+                "atelier",
+                "실내",
+                "서가",
+                "책장",
+                "마도서",
+                "도서관"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-crystal-orrery-globe",
+            "kind": "section",
+            "name": "회전하는 수정 성좌본의",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "팔각 원목 좌대 위의 황동 자오선 고리 안에서 푸른 수정 천구와 황금 황도 고리·위성이 공전하는 천문 성좌본의.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "observatory",
+                "orrery",
+                "globe",
+                "crystal",
+                "astronomy",
+                "실내",
+                "천문대",
+                "성좌본의",
+                "지구본"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-alchemy-retort-rack",
+            "kind": "section",
+            "name": "끓어오르는 연금 증류기 선반",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "푸른 알코올 램프 위에서 녹색 시약이 끓어 유리 냉각관을 따라 방울져 모이는 점판암 상판 연금술 증류 실험대.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "alchemy",
+                "laboratory",
+                "retort",
+                "potion",
+                "workbench",
+                "실내",
+                "연금술",
+                "실험대",
+                "증류기"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-herb-drying-beam",
+            "kind": "section",
+            "name": "천장 약초·영약병 건조 걸이대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "상단 목재 들보에 거꾸로 매단 약초 다발과 영약 유리병 아래 약절구·분류 바구니가 놓인 약방 건조 작업대.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "alchemy",
+                "apothecary",
+                "herbs",
+                "rack",
+                "실내",
+                "약초",
+                "약방",
+                "건조대",
+                "연금공방"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-mutagen-specimen-jar",
+            "kind": "section",
+            "name": "발광 변이 표본 유리관",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  25
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 압력 뚜껑이 달린 두꺼운 유리 원통 속에서 청록 형광 보존액과 기포 사이로 변이 표본이 부유하는 연금 표본관.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "alchemy",
+                "specimen",
+                "jar",
+                "laboratory",
+                "bioluminescent",
+                "실내",
+                "표본관",
+                "유리관",
+                "실험실"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-mercenary-tactics-map",
+            "kind": "section",
+            "name": "단검 꽂힌 변경 작전 지도 탁자",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  26,
+                  27,
+                  28
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  29,
+                  30,
+                  31
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철제 모서리 보강 참나무 탁자 위에 강줄기·산맥·진격 화살표가 그려진 변경 작전 지도가 펼쳐지고 강철 단검이 꽂힌 전술 탁자.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "guild",
+                "mercenary",
+                "map",
+                "table",
+                "tactics",
+                "실내",
+                "용병길드",
+                "작전지도",
+                "전술탁자"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-weapon-rack-greatswords",
+            "kind": "section",
+            "name": "대검·석궁 거치 무기고 선반",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  32,
+                  33
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "단단한 원목 받침대 위에 광택 나는 강철 대검 두 자루와 중형 철제 석궁이 정갈하게 거치된 무기고 선반.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "armory",
+                "weapon",
+                "rack",
+                "greatsword",
+                "crossbow",
+                "guild",
+                "실내",
+                "무기고",
+                "무기거치대",
+                "대검"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-bounty-ledger-counter",
+            "kind": "section",
+            "name": "용병 길드 의뢰 접수 카운터",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40,
+                  41
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "펼쳐진 토벌 의뢰 장부·호출 종·금화 주머니·소형 수배 게시판이 올라간 문장 장식 용병 길드 접수 카운터.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "guild",
+                "counter",
+                "reception",
+                "bounty",
+                "ledger",
+                "실내",
+                "용병길드",
+                "카운터",
+                "접수대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-witch-hearth-fireplace",
+            "kind": "section",
+            "name": "마녀의 약탕 가마솥 벽난로",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  42,
+                  43,
+                  44
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  45,
+                  46,
+                  47
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  48,
+                  49,
+                  50
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "시약병이 놓인 목재 선반 아래 석조 화구 안에서 장작불이 타오르고 무쇠 가마솥의 초록 약탕이 보글거리는 벽난로.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "fireplace",
+                "hearth",
+                "cauldron",
+                "witch",
+                "cottage",
+                "실내",
+                "벽난로",
+                "가마솥",
+                "약탕"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-velvet-canopy-bed",
+            "kind": "section",
+            "name": "귀족 저택 진홍 캐노피 침대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금박 술 장식 천개와 네 기둥 벨벳 커튼·실크 베개·금사 누빔 침구가 어우러진 귀족 침실용 대형 캐노피 침대.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "bedroom",
+                "noble",
+                "canopy",
+                "bed",
+                "velvet",
+                "mansion",
+                "실내",
+                "침대",
+                "캐노피침대",
+                "귀족저택"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-grand-chandelier-gold",
+            "kind": "section",
+            "name": "대무도회장 황금 촛불 샹들리에",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58,
+                  59
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  60,
+                  61,
+                  62
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이중 황금 림과 커팅 수정 드롭 장식 위로 여덟 개의 밀랍 촛불이 일렁이며 반짝이는 대무도회장 샹들리에.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "ballroom",
+                "chandelier",
+                "gold",
+                "crystal",
+                "light",
+                "noble",
+                "실내",
+                "샹들리에",
+                "무도회장",
+                "조명"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-banquet-long-table",
+            "kind": "section",
+            "name": "만찬 로스트·와인 장식 긴 식탁",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64,
+                  65,
+                  66
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68,
+                  69,
+                  70
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "진홍 자수 테이블 러너 위로 은쟁반 통구이 요리·루비 와인 디캔터·황금 성배·과일 바구니가 차려진 4칸 만찬 식탁.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "banquet",
+                "dining",
+                "table",
+                "feast",
+                "ballroom",
+                "noble",
+                "실내",
+                "만찬식탁",
+                "연회장",
+                "식탁"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-stained-altar-lectern",
+            "kind": "section",
+            "name": "성당 성서 강단과 성화 촛대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  71,
+                  72
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백대리석 단상 중앙의 채식 성서 강단과 양옆에서 성스러운 촛불이 타오르는 황금 제단 촛대 세트.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "cathedral",
+                "sanctuary",
+                "altar",
+                "lectern",
+                "candle",
+                "실내",
+                "성당",
+                "강단",
+                "제단",
+                "성서"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-pipe-organ-console",
+            "kind": "section",
+            "name": "고딕 대성당 황동 파이프 오르간",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76,
+                  77
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  78,
+                  79,
+                  80
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  81,
+                  82,
+                  83
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "하늘로 솟은 대칭형 황동·은빛 파이프 열과 2단 건반·스톱 노브·연주자 벤치를 갖춘 대성당 파이프 오르간.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "cathedral",
+                "organ",
+                "instrument",
+                "gothic",
+                "brass",
+                "실내",
+                "대성당",
+                "파이프오르간",
+                "악기"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-dungeon-camp-bedrolls",
+            "kind": "section",
+            "name": "미궁 야영 모피 침낭 3인 세트",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85,
+                  86
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  87,
+                  88,
+                  89
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "방수 캔버스·두꺼운 짐승 모피·누빔 모포로 구성된 3인 파티용 야영 침낭과 배낭·야영 등불 세트.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "dungeon",
+                "camp",
+                "bedroll",
+                "tent",
+                "sleeping",
+                "실내",
+                "미궁",
+                "야영",
+                "침낭",
+                "캠프"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-butcher-prep-block",
+            "kind": "section",
+            "name": "미궁 식재료 손질 도마·향신료 선반",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "두툼한 목재 도마 탁자 위에 손질 중인 고기와 식칼·채소가 놓이고 상단 선반에 향신료 유리병이 정렬된 조리 준비대.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "kitchen",
+                "cooking",
+                "butcher",
+                "dungeon",
+                "spice",
+                "bistro",
+                "실내",
+                "주방",
+                "도마",
+                "조리대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-relic-appraisal-glass",
+            "kind": "section",
+            "name": "대공동 유물 확대경 감정대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  96,
+                  97
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "초록 벨벳 감정 매트 위 관절형 황동 확대경 아래에서 고대 유물 핵이 맥동하며 빛을 뿜는 탐굴 길드 감정 책상.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "explorer",
+                "relic",
+                "appraisal",
+                "magnifier",
+                "desk",
+                "abyss",
+                "실내",
+                "유물감정대",
+                "탐굴",
+                "확대경"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-explorer-gear-locker",
+            "kind": "section",
+            "name": "곡괭이·로프·방독면 탐굴 장비함",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  100,
+                  101
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철제 보강 원목 궤짝 안에 등반용 삼줄 로프·강철 곡괭이·황동 정화통 방독면이 수납된 심층 탐굴 장비 보관함.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "explorer",
+                "locker",
+                "chest",
+                "pickaxe",
+                "rope",
+                "gear",
+                "실내",
+                "탐굴장비",
+                "보관함",
+                "궤짝"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-arcane-mirror-wardrobe",
+            "kind": "section",
+            "name": "은빛 수면 거울 옷장",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  106,
+                  107
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "조각 호두나무 옷장 오른편 전신 거울 표면 위로 달빛 은색 수면 파문이 고요히 번져 나가는 마법 거울 옷장.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "wardrobe",
+                "mirror",
+                "arcane",
+                "bedroom",
+                "atelier",
+                "실내",
+                "옷장",
+                "전신거울",
+                "마법거울"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-tavern-barrel-tap",
+            "kind": "section",
+            "name": "참나무 대형 맥주통 생맥주 서버",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  108,
+                  109
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  110,
+                  111
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철제 테를 두른 대형 참나무 오크통 받침대와 황동 꼭지 아래 거품 가득한 맥주잔이 놓인 여관 생맥주 서버.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "tavern",
+                "inn",
+                "barrel",
+                "cask",
+                "ale",
+                "pub",
+                "실내",
+                "여관",
+                "주점",
+                "맥주통",
+                "오크통"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-iron-torture-cage",
+            "kind": "section",
+            "name": "지하 감옥 매달린 철창 우리",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  112
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  113
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "굵은 천장 쇠사슬에 매달린 팔각 연철 창살 우리 안에 백골 흔적이 남아 있는 음산한 지하 감옥 철창.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "dungeon",
+                "prison",
+                "cage",
+                "iron",
+                "chains",
+                "실내",
+                "지하감옥",
+                "철창",
+                "감옥"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "bd-v7-in-magic-circle-rug",
+            "kind": "section",
+            "name": "서재 바닥 별자리 원형 양탄자",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  114,
+                  115,
+                  116
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118,
+                  119
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  120,
+                  121,
+                  122
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "남색과 진홍 양모 직조 위로 황금 술 장식과 육망성·별자리 궤도 문양이 수놓아진 원형 서재 양탄자.",
+              "placementRules": "",
+              "tags": [
+                "interior",
+                "rug",
+                "carpet",
+                "magic",
+                "constellation",
+                "atelier",
+                "floor",
+                "실내",
+                "양탄자",
+                "카펫",
+                "마법진",
+                "서재"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "17edaeb1f09ea80e657f057776fe39e2a32d973b6e19cb1b1ecb6a7014ce7663"
+  ],
+  "blobs": [
+    {
+      "sha256": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+      "mime": "image/png",
+      "bytes": 16936
+    },
+    {
+      "sha256": "17edaeb1f09ea80e657f057776fe39e2a32d973b6e19cb1b1ecb6a7014ce7663",
+      "mime": "image/png",
+      "bytes": 20686
+    }
+  ]
+}

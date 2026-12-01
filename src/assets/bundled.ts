@@ -26,6 +26,7 @@ import beodeulArchitectureCatalog from './beodeulArchitectureCatalog.json' with 
 import beodeulFormsCatalog from './beodeulFormsCatalog.json' with { type: "json" };
 import beodeulOrganicCatalog from './beodeulOrganicCatalog.json' with { type: "json" };
 import beodeulSpiritCatalog from './beodeulSpiritCatalog.json' with { type: "json" };
+import beodeulFantasySheet from "./beodeulFantasySheet.json" with { type: "json" };
 import joseonBaramSheet from "./joseonBaramSheet.json" with { type: "json" };
 import modernCitySheet from "./modernCitySheet.json" with { type: "json" };
 import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
@@ -187,6 +188,8 @@ export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
   {textureKey:'tex_beodeul_massing',path:'assets/beodeul-massing/chipset.png',name:'버들항 · 중세 건물(덩어리 모형)'},
   // 버들항 자연 기물(2026-10-24) — 바위·덤불·통나무·버섯·들꽃·고사리·고목. 굽기 scripts/content/beodeul-organic/bake.py(object-gate 출구), 정의 project/defaults/beodeulOrganic.ts
   {textureKey:'tex_beodeul_organic',path:'assets/beodeul-organic/chipset.png',name:'버들항 · 자연 기물(바위·덤불·통나무·버섯·들꽃)'},
+  // 버들항 판타지 대서사 기물(2026-12-01) — 6대 판타지 서브장르 멀티프레임 기물 66종(bd-v7-kit-*). 굽기 scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py, 정의 project/defaults/beodeulFantasy.ts
+  {textureKey:"tex_beodeul_fantasy",path:"assets/beodeul-fantasy/chipset.png",name:"버들항 · 판타지 대서사 세계관 기물 66종 (Carbon 도트)"},
   // 버들항 v6(2026-09-28) — 로마풍 항구 도시 손 도트 렌더를 16px 칸으로 자른 시트(칸마다 땅/윗부분, 움직임 animationStrips).
   // 재생성: scripts/content/build-beodeul-city.py, 정의는 project/defaults/beodeulCity.ts, openwiki/beodeul-city.md.
   {textureKey:"tex_beodeul_city",path:"assets/beodeul-city/beodeul-city-chipset.png",name:"버들항 v6 · 로마풍 항구 도시 (손 도트)"},
@@ -281,6 +284,7 @@ export function bundledChipsetFrameCount(key: string): number {
   if (key === 'tex_beodeul_massing') return bundledSheetCounts.tex_beodeul_massing.count;
   if (key === 'tex_beodeul_organic') return beodeulOrganicCatalog.count;
   if (key === 'tex_beodeul_spirit') return beodeulSpiritCatalog.count;
+  if (key === "tex_beodeul_fantasy") return beodeulFantasySheet.count;
   if (key === "tex_oprn_atlas_vehicles") return bundledSheetCounts.tex_oprn_atlas_vehicles.count;
   if (key === "tex_beodeul_city") return beodeulCitySheet.count;
   if (key === "tex_joseon_baram") return joseonBaramSheet.count;

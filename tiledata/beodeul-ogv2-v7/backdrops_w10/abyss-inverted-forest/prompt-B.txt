@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "수직 대공동 발광 태고림" (outdoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "colossal chasm walls", "bioluminescent cyan canopy", "distant gondola cables", "mossed basalt ledge". Scene palette: #171e2e, #212b3c, #2c3c4b, #384d59, #4d6370, #667c83, #8f9ca0, #aeb6b3, #1e4248, #265a60, #387981, #4e9ca1, #7bc6be, #b0e0c6, #303e35, #3c5243, #536752, #72836b.
+
+Time and light: dusk, low warm sunlight, dim, moody lighting with strong local light sources. Use the specified time of day and lighting.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Layer huge vertical cliff walls to show the scale of the chasm, with two fine gondola cables crossing high in the distance. The mid-distance canopy glows cyan through blue dusk haze. Keep that grove and the actual drop beyond the stage. The bottom 45% is an uninterrupted matte basalt ledge with muted broad moss tones and extremely sparse surface markings. Keep all plants, cables, cliffs, holes, and glow off the floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

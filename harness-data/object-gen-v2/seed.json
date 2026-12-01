@@ -231,6 +231,27 @@
       "piecesDir": "tiledata/beodeul-ogv2-v6/pieces",
       "packDir": "tiledata/beodeul-ogv2-v6/dist-pack",
       "count": 60
+    },
+    {
+      "id": "beodeul-ogv2-v7-modular",
+      "spec": "tiledata/beodeul-ogv2-v7/modular/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v7/modular/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v7/modular/dist-pack",
+      "count": 64
+    },
+    {
+      "id": "beodeul-ogv2-v7-kits",
+      "spec": "tiledata/beodeul-ogv2-v7/kits/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v7/kits/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v7/kits/dist-pack",
+      "count": 66
+    },
+    {
+      "id": "beodeul-ogv2-v7-interiors",
+      "spec": "tiledata/beodeul-ogv2-v7/interiors/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v7/interiors/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v7/interiors/dist-pack",
+      "count": 24
     }
   ]
 }
