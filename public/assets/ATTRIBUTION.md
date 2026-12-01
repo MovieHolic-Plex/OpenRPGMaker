@@ -611,7 +611,7 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 
 ## GiantAirships1 — 3×3 native 48×48 giant airship vehicle & event charset (2026-12-01)
 
-`generated/vehicles/GiantAirships1.png` (576×384 RGBA, 4 occupied 48×48 slots × 3 animation patterns × 4 directions: Grand Fantasy Airship, Victorian Steampunk Dirigible, Imperial Ironclad Dreadnought, Retro Sci-Fi Star Cruiser) is original OPRN artwork generated via Codex image generation + 16-bit EasyRPG palette/outline pixel bake (`pa=0`, `#000000=0`) and indexed in `src/assets/giantAirshipCharsets.json`.
+`generated/vehicles/GiantAirships1.png` (576×384 RGBA, 4 occupied 48×48 slots × 3 animation patterns × 4 directions: Grand Fantasy Airship, Victorian Steampunk Dirigible, Imperial Ironclad Dreadnought, Retro Sci-Fi Star Cruiser) is pure 1:1 native pixel-grid OPRN artwork authored directly at 48×48 by `gemini-4-carbon (medium)` with the locked `harness/object-gen-v2/palettes/fable-city.json` palette (`pv=0`, `pa=0`, `#000000=0`, zero generative images) and indexed in `src/assets/giantAirshipCharsets.json`.
 - License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
 
 ## Beodeul Fantasy v7 — modular building parts, 18 terrains/liquids, 24 interiors & 66 world/dungeon kits (2026-12-01)
