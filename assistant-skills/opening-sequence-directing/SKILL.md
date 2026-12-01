@@ -41,7 +41,7 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 
 ## 3. 연속성 — `referenceResourceId`·단일 BGM·전환·자막
 
-1. **바이블·`referenceResourceId`:** `plan_opening`에 `bible`(기법 `artStyle`)·`angle`(절반 초과 중복 금지). `generate_opening_image`(핵심 `candidates:3`, 배경 `role:"backdrop"`+`cast:"nobody"`, 전경 `role:"foreground"`)는 `show_opening_image` 후 `referenceResourceId`(`referenceResourceIds` ≤2)로 연결.
+1. **도트 조화 기본 · 바이블 · `referenceResourceId`:** 사용자가 수채화·유화·애니 셀·수묵·실사 등 다른 화풍을 명시하지 않으면 `generate_art`·`generate_opening_image`·`generate_title_art`는 **인게임 도트 맵·스프라이트와 어우러지는 16/32비트 도트 일러스트(`pixel art`, `style` 생략 또는 장르별 도트 화풍)** 를 기본으로 생성한다. `plan_opening`에 `bible`(기법 `artStyle`)·`angle`(절반 초과 중복 금지). `generate_opening_image`(핵심 `candidates:3`, 배경 `role:"backdrop"`+`cast:"nobody"`, 전경 `role:"foreground"`)는 `show_opening_image` 후 `referenceResourceId`(`referenceResourceIds` ≤2)로 연결.
 2. **단일 BGM:** `recommend_bgm` 또는 `get_soundtrack`→`generate_original_bgm`(`score.loop:true`) 곡을 `musicResourceId`·`configure_opening_music`에 **1회만** 걸어 유지. 효과음만 `sfx`·`upsert_opening_audio_cue`(+`generate_original_se`)로 `atMs` 배치.
 3. **전환:** 도입·여운 `fade`(550ms), 전진 ≥2곳 `dither`(600~650ms), 절정·로고 `flash`(240~280ms, `#fff6d8`) ≥3종 혼합(`set_opening_transition`).
 4. **자막·시간:** 큐당 1줄(≤30자), `durationMs`(6,000~9,500ms) ≥ `1000+(글자수/6)×1000`ms. `set_opening_caption`은 `letterbox`(`0.12`~`0.15`) 안 `#fff0dc`(대비 ≥4.5:1), 색 전환 ≤2회(384×216 `fontSize` 10~12, `presentation.text.size` 10~13·제목 ≤16). **`author_opening_stage`에 `say`가 있으면 `letterbox` 금지**(`scene-letterbox-dialogue`).

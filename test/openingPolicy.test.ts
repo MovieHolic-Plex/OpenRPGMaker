@@ -9,6 +9,8 @@ import { V2Session } from "@/ai/v2/turn/session";
 import { DIRECTOR_TEMPLATES, OPENING_DIRECTOR_TOOLS } from "@/editor/tools/openingDirectorTools";
 import { validateOpeningAnimatic } from "@/project/openingAnimatic";
 import { isMovingPictureShot } from "@/project/openingQuality";
+import { buildCinematicStillPrompt } from "@/editor/openingImageGeneration";
+import { buildTitleArtPrompt } from "@/editor/tools/titleArtTools";
 import { OPENING_STAGE_TOOLS } from "@/editor/tools/openingStageTools";
 import { coerceToolArgs } from "@/ai/piAgent/argCoerce";
 import { declared } from "./support/declare";
@@ -288,5 +290,36 @@ describe("openingPolicy", () => {
     expect(retro.composition?.pixelGrid).toEqual({ width: 320, height: 240 });
     expect(retro.composition?.upscale).toBe("nearest");
     expect(() => validateOpeningAnimatic(retro.composition!, retro.durationMs)).not.toThrow();
+  });
+
+  it("defaults generated opening/title/ending art prompts to pixel art matching project aspect unless user specifies another style", async () => {
+    const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+    const captured: string[] = [];
+    const p = createBlankProject() as Project;
+    p.system.playResolution = { width: 1024, height: 768 };
+    const env = {
+      ctx: { project: p, currentMapId: p.startMapId, assistantRun: true },
+      request: { task: "새 게임 오프닝 만들어 줘", provider: "local-cli:codex", model: "gpt-6.2-sol", mapIds: [], project: p, projectKey: "pixel-default-test" },
+      canGenerateImages: true,
+      generateImage: async (req: { prompt: string }) => { captured.push(req.prompt); return { dataUrl: PNG, mimeType: "image/png", model: "mock", provider: "mock" }; },
+      emit() {},
+      record() {},
+      sideChat: async () => "{}",
+      render: async () => "",
+      checkpoint: async () => {},
+    } as never;
+    const genArt = createV2Tools(env, new V2Session()).find((t) => t.name === "generate_art")!;
+    // 1) Default (no style specified) -> pixel art + 4:3 matching playResolution
+    await genArt.execute("t1", { target: "opening", prompt: "비 내리는 항구 마을의 등대 앞에서 소년이 나침반을 바라본다" } as never, undefined as never);
+    expect(captured[0]).toContain("pixel art");
+    expect(captured[0]).toContain("4:3");
+    // 2) Explicit non-pixel style requested -> honors user's explicit style
+    await genArt.execute("t2", { target: "opening", prompt: "비 내리는 항구 마을의 등대 앞에서 소년이 나침반을 바라본다", style: "warm watercolor storybook illustration" } as never, undefined as never);
+    expect(captured[1]).toContain("warm watercolor storybook illustration");
+    expect(captured[1]).not.toContain("SNES/GBA/Sea of Stars");
+    // 3) Title & opening still prompt helpers also default to pixel art when artStyle is omitted
+    expect(buildCinematicStillPrompt("달빛 아래 성문", "opening")).toContain("pixel art");
+    expect(buildTitleArtPrompt({ prompt: "달빛 아래 성문" })).toContain("pixel art");
+    expect(buildTitleArtPrompt({ prompt: "달빛 아래 성문", artStyle: "oil painting" })).toContain("oil painting");
   });
 });
