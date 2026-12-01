@@ -3515,6 +3515,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly leadWorkers?: readonly LeadWorkerSummary[];
     readonly leadSelection?: LeadWorkerRegion & { readonly mapId: string };
     readonly onLeadAction?: (action: LeadActionEvent) => void;
+    /** 위임 워커가 정산 보고를 돌려보낼 소유 리드 스레드(새 대화로 바뀐 뒤에도 원 리드에 보고). */
+    readonly delegatedLeadThread?: AiThread;
     /** 단일 맵 워커가 트리 루트(startMapId)여도 다른 독립 맵을 잠그지 않게 분리할 맵 id 목록. */
     readonly independentMapIds?: readonly string[]; }): Promise<void> => {
     // 보낸 스레드를 붙잡는다 — 감사 행·저장·말풍선은 끝날 때 보이는 스레드가 아니라 이 스레드에 붙는다.
@@ -3657,9 +3659,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     let turnPhase: string | undefined;
     let lastWorkerAssistant = "";
     let lastWorkerError = "";
+    let ranOk = false;
+    let runThrew = false;
     beginAiBackgroundActivity();
     try {
-      await runPiCommand(command, {
+      ranOk = await runPiCommand(command, {
         ...(isolateSurface ? { background: true, focus: "visible-only" as const } : {}),
         onEvent: event => {
           let nested = event;
@@ -3745,10 +3749,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         // 다듬기: 바퀴마다 모델 차례가 10~20번 든다 — 차례·시간 상한을 다듬기 한도에 맞춘다.
         ...(opts?.polish ? { polish: opts.polish, timeoutMs: opts.polish.budgetMs + 10 * 60_000, maxTurns: Math.max(plan?.maxTurns ?? 0, 40 + 20 * opts.polish.maxRounds) } : {}),
       });
+    } catch (error) {
+      runThrew = true;
+      throw error;
     } finally {
       endAiBackgroundActivity();
       unsubscribeCreations();
-      turnCreations.observe(store.getCurrent());
+      if (!opts.leadOrchestrator) turnCreations.observe(store.getCurrent());
       progress.finish();
       const phase = isolateSurface ? turnPhase : (turnPhase ?? currentTeamActivity()?.phase);
       if (isBackgroundTicket && opts.slotTicket && phase !== "검토 대기") {
@@ -3775,7 +3782,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         thread.controller.auditHistory.push(turnUserEntry);
       }
       persistThread(thread);
-      if (thread.leadWorkerId && !disposed && threads.get(leadThread.id) === leadThread) {
+      const reportTargetLead = opts.delegatedLeadThread ?? leadThread;
+      if (thread.leadWorkerId && !disposed && threads.get(reportTargetLead.id) === reportTargetLead) {
         const stopped = phase !== "검토 대기" && (phase === "중단" || piRun.signal.aborted);
         const settlementStatus = phase === "검토 대기"
           ? "review" as const
@@ -3783,7 +3791,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             ? "failed" as const
             : stopped
               ? "cancelled" as const
-              : "done" as const;
+              : (phase === "완료" || (ranOk && !runThrew))
+                ? "done" as const
+                : "failed" as const;
         const reported = leadOrchestrator.reportWorkerSettled(
           thread.id,
           {
@@ -3791,15 +3801,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             ...(lastWorkerAssistant ? { summary: lastWorkerAssistant.slice(0, 220) } : {}),
             ...(lastWorkerError ? { error: lastWorkerError.slice(0, 220) } : {}),
           },
-          leadThread.log,
+          reportTargetLead.log,
         );
         if (reported) {
-          leadThread.controller.auditHistory.push({
+          reportTargetLead.controller.auditHistory.push({
             kind: "status",
             text: reported.auditText,
             at: new Date(now()).toISOString(),
           });
-          persistThread(leadThread);
+          persistThread(reportTargetLead);
           syncGlassIdle();
         }
       }
@@ -3923,6 +3933,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     /** 보낸 스레드 — 앞선 요청 메모와 「의도 읽는 중」 상태가 이 스레드 것이다. 없으면 보이는 스레드. */
     readonly thread?: AiThread;
     readonly signal?: AbortSignal;
+    /** 읽기 전용 검수 위임 등 — 분류와 프로젝트 초기화 단계부터 쓰기를 원천 차단한다. */
+    readonly forceReadOnly?: boolean;
   }): Promise<PlainPiTurn> => {
     const thread = turnOptions?.thread ?? viewed;
     const identityAtClassify = projectIdentityId;
@@ -3946,7 +3958,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         : selection ? resolveEffectiveRegionScope(selProject, selection.mapId, selection, text) : null;
       const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId, resolvedScope) : null;
       const intentNote = [priorNote, regionNote].filter((note): note is string => !!note).join("\n") || null;
-      return { command: plainPiCommand(text, "single", turnMapId), plan: { ...resolvePiRunPlan(currentAutonomy()), routingAudit: "assistant-v2" }, questionPromoted: false, intentNote, timing };
+      return { command: plainPiCommand(text, "single", turnMapId), plan: { ...resolvePiRunPlan(turnOptions?.forceReadOnly ? resolveAutonomy("readonly") : currentAutonomy()), routingAudit: "assistant-v2" }, questionPromoted: false, intentNote, timing };
     }
     timing.start("intent");
     // 순수 부분(선언 → 계획·노출 툴·의도 노트)은 plainTurn.ts 가 소유한다 — 헤드리스 생성기(scripts/qa-game/gen.mts)와 같은 함수다.
@@ -3960,7 +3972,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         selection: (turnOptions?.selection !== undefined ? turnOptions.selection : activeTurnSelection()) ?? null,
         selectedEvent: selectedEventFact(store.getCurrent(), turnMapId, editorState.get().selectedEventId, editorState.get().selectedEventPageId),
         hasActivePlan: workPlanSurfaceState?.active === true,
-        autonomy: currentAutonomy(),
+        autonomy: turnOptions?.forceReadOnly ? resolveAutonomy("readonly") : currentAutonomy(),
         // 로컬 CLI 엔진은 차례마다 CLI 프로세스를 새로 띄운다(실측 2026-10-20: codex exec 한 줄 답도 약 17초) — 30초 벽이면 의도 선언이 자주 잘린다.
         // 재시도(attempt 2)는 벽을 세 배로 — 느린 추론 공급자(DeepSeek 등)가 30초 벽에 턴을 통째로 잃었다(2026-10-25 Salad S2).
         declarer: (attempt?: number) => {
@@ -3980,7 +3992,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     // 포켓몬 낱말이 없어도 몬스터 수집 의도면 손대지 않은 빈 시작 맵을 몬스터 키트로 옮겨 열고 장르 잠금(monster-collect)을 건다 — 칩셋 계열은 첫 맵에서 정해진다.
     // 이미 다른 계열 맵이 있는 프로젝트는 건드리지 않는다(applyMonsterIntentStart). 분류 중 프로젝트가 바뀌었으면 새 프로젝트를 건드리지 않는다.
-    if (!disposed && !turnOptions?.signal?.aborted && projectIdentityId === identityAtClassify && threads.get(thread.id) === thread && classified.monsterKit && needsMonsterKitStart(store.getCurrent())) {
+    if (!turnOptions?.forceReadOnly && !disposed && !turnOptions?.signal?.aborted && projectIdentityId === identityAtClassify && threads.get(thread.id) === thread && classified.monsterKit && needsMonsterKitStart(store.getCurrent())) {
       store.update((draft) => { applyMonsterIntentStart(draft); }, { scope: "project", label: "몬스터 수집 의도: 시작 맵을 몬스터 키트로 + 장르 잠금", origin: "system" });
     }
     return {
@@ -4119,7 +4131,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly closedDecisionNote?: string;
     readonly handoff: { readonly display: string; readonly full: string; readonly team?: boolean; readonly images?: readonly string[] } | null;
     readonly selection: PanelMapContext["selection"];
-    readonly delegatedWorker?: { readonly workerId: string; readonly role: "builder" | "reviewer" };
+    readonly delegatedWorker?: { readonly workerId: string; readonly role: "builder" | "reviewer"; readonly ownerLeadThread?: AiThread };
   }): Promise<void> => {
     if (disposed || threads.get(thread.id) !== thread) return;
     warmDialogueMeasurerOnce();
@@ -4313,6 +4325,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       try {
         classified = await plainPiTurn(runText, {
           thread, mapId: runMapId, selection: turnSelection, resolvedScope, signal: turnGate.signal,
+          ...(req.delegatedWorker?.role === "reviewer" ? { forceReadOnly: true } : {}),
           ...(req.handoff?.team ? { team: true } : {}),
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
@@ -4361,15 +4374,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           ...(runMapId ? { mapIds: [runMapId], scopedByUser: true } : {}),
         }
         : withRunRegion(classified.command);
-      const effectivePlan: PiRunPlan = isDelegated
-        ? (req.delegatedWorker?.role === "reviewer"
-          ? { ...classified.plan, readOnly: true, planOnly: false }
-          : { ...classified.plan, readOnly: false, planOnly: false })
+      // reviewer 위임은 항상 읽기 전용으로 제한하고, builder 위임은 사용자의 자율성(readOnly/planOnly) 제한을 덮어쓰지 않는다.
+      const effectivePlan: PiRunPlan = isDelegated && req.delegatedWorker?.role === "reviewer"
+        ? { ...classified.plan, readOnly: true, planOnly: false }
         : classified.plan;
       settledInRunPiTurn = true;
       await runPiTurn(workerCommand, shown, effectivePlan, {
         thread, questionPromoted: classified.questionPromoted, slotClaimed: true, echoed: true, runMapId,
         ...(slot ? { slotTicket: slot.ticket } : {}),
+        ...(req.delegatedWorker?.ownerLeadThread ? { delegatedLeadThread: req.delegatedWorker.ownerLeadThread } : {}),
         ...(independentMapIds?.length ? { independentMapIds } : {}),
         preTurnUserEntry: turnUserEntry, preTail: queuedTail,
         ...(classified.initialToolNames ? { initialToolNames: classified.initialToolNames } : {}),
@@ -4395,16 +4408,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         }
         persistThread(thread);
       }
-      if (req.delegatedWorker && !settledInRunPiTurn && !disposed && threads.get(leadThread.id) === leadThread) {
+      const earlyReportLead = req.delegatedWorker?.ownerLeadThread ?? leadThread;
+      if (req.delegatedWorker && !settledInRunPiTurn && !disposed && threads.get(earlyReportLead.id) === earlyReportLead) {
         const outcome = earlySettlement ?? { status: turnGate.signal.aborted ? "cancelled" as const : "failed" as const };
-        const reported = leadOrchestrator.reportWorkerSettled(thread.id, outcome, leadThread.log);
+        const reported = leadOrchestrator.reportWorkerSettled(thread.id, outcome, earlyReportLead.log);
         if (reported) {
-          leadThread.controller.auditHistory.push({
+          earlyReportLead.controller.auditHistory.push({
             kind: "status",
             text: reported.auditText,
             at: new Date(now()).toISOString(),
           });
-          persistThread(leadThread);
+          persistThread(earlyReportLead);
           syncGlassIdle();
         }
       }
@@ -4475,7 +4489,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       text: action.task,
       handoff: null,
       selection: workerSelection,
-      delegatedWorker: { workerId: action.workerId, role: action.role ?? "builder" },
+      delegatedWorker: { workerId: action.workerId, role: action.role ?? "builder", ownerLeadThread: ownerThread },
     });
   };
   /**

@@ -331,6 +331,12 @@ export function createConversationLogHost(options: {
       }
       return;
     }
+    if (entry.kind === "status" && /^\[(완료|실패|취소됨|검토 대기)\]\s/u.test(entry.text)) {
+      closeToolActivity();
+      const body = appendBubble("system", entry.text, entry.at);
+      body.dataset.testid = "ai-lead-worker-report-restored";
+      return;
+    }
     if (entry.kind === "tool") {
       appendToolLine(
         entry.name,

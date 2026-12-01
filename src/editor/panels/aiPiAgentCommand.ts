@@ -905,7 +905,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         ...(options.maxTurns === undefined ? {} : { maxTurns: options.maxTurns }),
         ...(options.initialToolNames ? { initialToolNames: options.initialToolNames } : {}),
         sessionKey,
-      }), ...userImagesPart, ...sessionPart, ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) }, { signal: surface.signal, onEvent: raw => {
+      }), ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}), ...userImagesPart, ...sessionPart, ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) }, { signal: surface.signal, onEvent: raw => {
         if (raw.type === "heartbeat") {
           if (boardState.trace) boardState = { ...boardState, trace: recordActivityEvent(boardState.trace, raw, "ultrabrain-plan") };
           return;

@@ -52,6 +52,11 @@ interface TrackedWorker {
     readonly actionLine: HTMLElement;
     readonly cancelBtn: HTMLButtonElement;
   };
+  reportCard?: {
+    readonly root: HTMLElement;
+    readonly stateBadge: HTMLElement;
+    readonly detail: HTMLElement;
+  };
 }
 
 const STATUS_LABEL: Readonly<Record<LeadWorkerStatus, string>> = {
@@ -445,6 +450,8 @@ export function createAiLeadOrchestrator(
             ? "워커 작업이 중단되었습니다."
             : (entry.summary || "워커 작업을 반영했습니다.");
 
+      const reportBadge = el("span", { class: "ai-status-lead-badge", text: STATUS_LABEL[entry.status] });
+      const reportDetail = el("p", { class: "ai-status-lead-detail", text: reportBody });
       const reportNode = el("div", {
         class: "ai-status-lead-card is-report",
         dataset: {
@@ -459,13 +466,14 @@ export function createAiLeadOrchestrator(
             children: [
               el("strong", { class: "ai-status-lead-title", text: `워커 보고 · ${entry.title}` }),
               el("span", { class: "ai-status-lead-scope", text: `${mapLabel}${formatRegionTag(entry.region)}` }),
-              el("span", { class: "ai-status-lead-badge", text: STATUS_LABEL[entry.status] }),
+              reportBadge,
             ],
           }),
-          el("p", { class: "ai-status-lead-detail", text: reportBody }),
+          reportDetail,
           el("div", { class: "ai-status-lead-actions", children: reportActions }),
         ],
       });
+      entry.reportCard = { root: reportNode, stateBadge: reportBadge, detail: reportDetail };
       leadLog.append(reportNode);
       callbacks.onFollowLog?.(leadLog);
       notify();
@@ -482,6 +490,11 @@ export function createAiLeadOrchestrator(
       entry.summary = applied ? "검토 후 변경을 적용했습니다." : "검토 후 초안을 버렸습니다.";
       entry.endedAt = clock();
       syncCard(entry);
+      if (entry.reportCard) {
+        entry.reportCard.root.dataset.state = entry.status;
+        entry.reportCard.stateBadge.textContent = STATUS_LABEL[entry.status];
+        entry.reportCard.detail.textContent = entry.summary;
+      }
       notify();
       return true;
     },
