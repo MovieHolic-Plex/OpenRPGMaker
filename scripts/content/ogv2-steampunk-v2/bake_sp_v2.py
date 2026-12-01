@@ -172,7 +172,7 @@ def write_and_verify_waiver() -> tuple[int, int, int]:
     v4_pieces_dir = OGV2_V4_DIR / "pieces"
     if v4_pieces_dir.exists():
         for p in sorted(v4_pieces_dir.glob("sp-v4-*.png")):
-            if any(tok in p.stem for tok in ("boiler", "shed", "canteen", "station", "rowhouse", "pumpworks", "perim", "viaduct")):
+            if any(tok in p.stem for tok in ("boiler", "shed", "canteen", "station", "rowhouse", "annex", "pumpworks", "perim", "viaduct")):
                 k = "structure"
             elif "-tree-" in p.stem:
                 k = "organic"
@@ -231,15 +231,15 @@ def bake(dry: bool = False) -> dict:
 
     v2_pinned = set(own["cells"].values())
     base_count = min([ts["count"]] + list(v2_pinned)) if v2_pinned else ts["count"]
-    # Strip any prior v2/v3 entries (`sp-v2-*`, `sp-ogv2-v3-*`) for 100% idempotent rebakes!
+    # Strip any prior v2/v3/v4 entries (`sp-v2-*`, `sp-ogv2-v3-*`, `sp-v4-*`) for 100% idempotent rebakes!
     ts["tileGroups"] = [
         g for g in ts.get("tileGroups", [])
-        if not str(g.get("id", "")).startswith(("sp-v2-", "sp:sp-v2-", "sp-ogv2-v3-", "sp:sp-ogv2-v3-"))
+        if not str(g.get("id", "")).startswith(("sp-v2-", "sp:sp-v2-", "sp-ogv2-v3-", "sp:sp-ogv2-v3-", "sp-v4-", "sp:sp-v4-"))
     ]
     ts["autotileGroups"] = [g for g in ts.get("autotileGroups", []) if not str(g.get("id", "")).startswith("sp-v2-")]
     ts["structureKits"] = [
         k for k in ts.get("structureKits", [])
-        if not str(k.get("id", "")).startswith(("sp-v2-", "sp-ogv2-v3-"))
+        if not str(k.get("id", "")).startswith(("sp-v2-", "sp-ogv2-v3-", "sp-v4-"))
     ]
     ts["passability"] = ts["passability"][:base_count]
     ts["priority"] = ts["priority"][:base_count]

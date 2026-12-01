@@ -285,6 +285,82 @@
       "h": 2,
       "type": "prop",
       "tags": ["laundry", "fence", "rowhouse"]
+    },
+    {
+      "id": "sp-v4-rowhouse-narrow-4w",
+      "name": "4칸 적벽돌·청슬레이트 인필 타운하우스",
+      "w": 4,
+      "h": 7,
+      "type": "building",
+      "door": { "dx": 1, "dy": 6, "w": 1 },
+      "tags": ["rowhouse", "infill", "brick", "narrow"]
+    },
+    {
+      "id": "sp-v4-brick-annex-5w",
+      "name": "5칸 적벽돌·청록동 공방 부속동",
+      "w": 5,
+      "h": 7,
+      "type": "building",
+      "door": { "dx": 2, "dy": 6, "w": 1 },
+      "tags": ["annex", "workshop", "brick", "verdigris"]
+    },
+    {
+      "id": "sp-v4-crate-barrel-yard",
+      "name": "공단 목상자·오크통 대형 화물 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "tags": ["crate", "barrel", "cargo", "yard"]
+    },
+    {
+      "id": "sp-v4-handcart-tools",
+      "name": "동관 코일·공구 적재 목재 손수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["handcart", "tools", "copper", "yard"]
+    },
+    {
+      "id": "sp-v4-picnic-table-pair",
+      "name": "구내식당 야외 목재 테이블·벤치 쌍",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "tags": ["bench", "table", "canteen", "yard"]
+    },
+    {
+      "id": "sp-v4-shrub-flowerbed-3w",
+      "name": "석조 연석 회양목·장미 화단(3칸)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "tags": ["flowerbed", "shrub", "rose", "planter"]
+    },
+    {
+      "id": "sp-v4-shrub-planter-1w",
+      "name": "석조 사각 장미 관목 화분(1칸)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "tags": ["planter", "shrub", "niche"]
+    },
+    {
+      "id": "sp-v4-overhead-pipe-bridge-4w",
+      "name": "공중 철골 트러스·이중 증기배관 브리지",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "place": "roof",
+      "allPass": true,
+      "tags": ["overhead", "pipe", "bridge", "gantry"]
+    },
+    {
+      "id": "sp-v4-pipe-cross-valve",
+      "name": "주증기 수평·수직 분기 황동 밸브 매니폴드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "tags": ["pipe", "valve", "manifold", "copper"]
     }
   ]
 }

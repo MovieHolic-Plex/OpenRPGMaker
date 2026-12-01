@@ -1285,6 +1285,13 @@
       "height": 48
     },
     {
+      "pixelSha256": "b14690eda586fa7010e14aff07657cc8a974baebb3e47c9922af919abfaf52e1",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-brick-annex-5w",
+      "width": 80,
+      "height": 112
+    },
+    {
       "pixelSha256": "976c517f830c25a9c3d96a43997dabad438334550daa46879a1875117e12424b",
       "kind": "front_prop",
       "label": "steampunk_city/v4/sp-v4-coal-hopper-conveyor",
@@ -1304,6 +1311,13 @@
       "label": "steampunk_city/v4/sp-v4-compound-wall-4w",
       "width": 64,
       "height": 48
+    },
+    {
+      "pixelSha256": "0819e74581a2020bb3d27214fbfa37bbc92f8546b94e5012a3e5f23d13505c4d",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-crate-barrel-yard",
+      "width": 48,
+      "height": 32
     },
     {
       "pixelSha256": "86b08fa3bbba91b9930502d558e2fce5b2e9eb8c11b47bba9a229535e726b031",
@@ -1327,6 +1341,13 @@
       "height": 48
     },
     {
+      "pixelSha256": "881ff634cfe85a0790cf3cdd7cb44dad31d3f87446584c4effc867caf5a8f1e7",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-handcart-tools",
+      "width": 32,
+      "height": 32
+    },
+    {
       "pixelSha256": "12317a7d879f4a37c162df9152a84a03ae61fbce536f0dda4e1c6c7dc8dddc99",
       "kind": "front_prop",
       "label": "steampunk_city/v4/sp-v4-iron-gear-gate",
@@ -1339,6 +1360,13 @@
       "label": "steampunk_city/v4/sp-v4-laundry-picket",
       "width": 64,
       "height": 32
+    },
+    {
+      "pixelSha256": "25b09c2cf8dc8a79fef54fd557161413b294efe094d3e7d591612fac522d35d4",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-overhead-pipe-bridge-4w",
+      "width": 64,
+      "height": 48
     },
     {
       "pixelSha256": "2ad1448b34a6ef103f9b3dcc8af90d75d38f4fb99510a82835e013723d052b6e",
@@ -1360,6 +1388,20 @@
       "label": "steampunk_city/v4/sp-v4-perim-factory-seg",
       "width": 96,
       "height": 96
+    },
+    {
+      "pixelSha256": "f2d054e322bb3ab782f01920562c8af4258c2bed1412cbb0f3cf372b28e8c21e",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-picnic-table-pair",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f140d8930003f89dbfb4b50410077627f3a7ef1ded5aac7ddd3a697599a61084",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-pipe-cross-valve",
+      "width": 48,
+      "height": 32
     },
     {
       "pixelSha256": "289f43646fe8f0e38a64998a13f462fea3a0155a37bee61d034beacba92769c2",
@@ -1432,6 +1474,13 @@
       "height": 80
     },
     {
+      "pixelSha256": "869a6f16897b26f8495f698991b9501b0d621de772ac5744a03a27eaa5a91c3f",
+      "kind": "structure",
+      "label": "steampunk_city/v4/sp-v4-rowhouse-narrow-4w",
+      "width": 64,
+      "height": 112
+    },
+    {
       "pixelSha256": "3892cecd887e2a50dd6da9e2e934b1aa356ba2179e27b66ae09835a6fbb9d902",
       "kind": "structure",
       "label": "steampunk_city/v4/sp-v4-rowhouse-terrace-a",
@@ -1444,6 +1493,20 @@
       "label": "steampunk_city/v4/sp-v4-rowhouse-terrace-b",
       "width": 128,
       "height": 112
+    },
+    {
+      "pixelSha256": "8b3eb19e1d0084b84981cd2ed47ca01eb0f5beba6d079999c4b21b2b8542b482",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-shrub-flowerbed-3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c0082791c64e0c00aa7145c2a15b4717332b92cd4e43e71793f4ba136d25d819",
+      "kind": "front_prop",
+      "label": "steampunk_city/v4/sp-v4-shrub-planter-1w",
+      "width": 16,
+      "height": 32
     },
     {
       "pixelSha256": "d549eb119c1bc676181c1fb179cffd04f9169e9e4d5a07911b13632a8fdf37bd",

@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "Steampunk City v4 — Connected Boiler Compound & Multi-Tier Railway Viaduct",
-  "summary": "33 3/4 pixel-art objects generated via object-gen-v2",
+  "summary": "42 3/4 pixel-art objects generated via object-gen-v2",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_sp-ogv2-v4-viaduct-boiler",
         "name": "sp-ogv2-v4-viaduct-boiler.png",
         "kind": "tileset",
-        "blob": "e4a1b9ce88d6a5c5e1cc7d8db5f67dfaca54c8c05bc6402ab9107723fd2a9f95",
+        "blob": "8756f3f29e5c3fb43412dbde670ba4d8ceed12ffa09af73bb060cee3c006de27",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 944,
+          "height": 1056,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 938
+          "frameCount": 1041
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 938,
+        "count": 1041,
         "passability": [
           {
             "up": true,
@@ -5674,6 +5674,624 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           }
         ],
         "priority": [
@@ -6614,9 +7232,215 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
           "lower"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -21469,6 +22293,1549 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,1)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,1)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,1)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,1)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,2)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,2)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,2)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,2)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,3)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,3)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,3)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,3)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,4)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,4)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,4)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,4)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,5)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,5)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,5)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,5)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,6)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,6)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,6)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,6)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (1,7)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (2,7)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (3,7)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "4칸 적벽돌·청슬레이트 인필 타운하우스 (4,7)",
+            "description": "Part of kit sp-v4-rowhouse-narrow-4w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "rowhouse",
+              "infill",
+              "brick",
+              "narrow"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,1)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,1)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,1)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,1)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,1)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,2)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,2)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,2)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,2)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,2)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,3)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,3)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,3)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,3)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,3)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,4)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,4)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,4)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,4)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,4)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,5)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,5)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,5)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,5)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,5)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,6)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,6)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,6)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,6)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,6)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (1,7)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (2,7)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (3,7)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (4,7)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "5칸 적벽돌·청록동 공방 부속동 (5,7)",
+            "description": "Part of kit sp-v4-brick-annex-5w. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "annex",
+              "workshop",
+              "brick",
+              "verdigris"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공단 목상자·오크통 대형 화물 더미 (1,1)",
+            "description": "Part of kit sp-v4-crate-barrel-yard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "crate",
+              "barrel",
+              "cargo",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공단 목상자·오크통 대형 화물 더미 (2,1)",
+            "description": "Part of kit sp-v4-crate-barrel-yard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "crate",
+              "barrel",
+              "cargo",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공단 목상자·오크통 대형 화물 더미 (3,1)",
+            "description": "Part of kit sp-v4-crate-barrel-yard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "crate",
+              "barrel",
+              "cargo",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공단 목상자·오크통 대형 화물 더미 (1,2)",
+            "description": "Part of kit sp-v4-crate-barrel-yard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "crate",
+              "barrel",
+              "cargo",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공단 목상자·오크통 대형 화물 더미 (2,2)",
+            "description": "Part of kit sp-v4-crate-barrel-yard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "crate",
+              "barrel",
+              "cargo",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공단 목상자·오크통 대형 화물 더미 (3,2)",
+            "description": "Part of kit sp-v4-crate-barrel-yard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "crate",
+              "barrel",
+              "cargo",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동관 코일·공구 적재 목재 손수레 (1,1)",
+            "description": "Part of kit sp-v4-handcart-tools. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "handcart",
+              "tools",
+              "copper",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동관 코일·공구 적재 목재 손수레 (2,1)",
+            "description": "Part of kit sp-v4-handcart-tools. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "handcart",
+              "tools",
+              "copper",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동관 코일·공구 적재 목재 손수레 (1,2)",
+            "description": "Part of kit sp-v4-handcart-tools. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "handcart",
+              "tools",
+              "copper",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동관 코일·공구 적재 목재 손수레 (2,2)",
+            "description": "Part of kit sp-v4-handcart-tools. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "handcart",
+              "tools",
+              "copper",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (1,1)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (2,1)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (3,1)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (4,1)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (1,2)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (2,2)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (3,2)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "구내식당 야외 목재 테이블·벤치 쌍 (4,2)",
+            "description": "Part of kit sp-v4-picnic-table-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "bench",
+              "table",
+              "canteen",
+              "yard"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 연석 회양목·장미 화단(3칸) (1,1)",
+            "description": "Part of kit sp-v4-shrub-flowerbed-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "flowerbed",
+              "shrub",
+              "rose",
+              "planter"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 연석 회양목·장미 화단(3칸) (2,1)",
+            "description": "Part of kit sp-v4-shrub-flowerbed-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "flowerbed",
+              "shrub",
+              "rose",
+              "planter"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 연석 회양목·장미 화단(3칸) (3,1)",
+            "description": "Part of kit sp-v4-shrub-flowerbed-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "flowerbed",
+              "shrub",
+              "rose",
+              "planter"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 연석 회양목·장미 화단(3칸) (1,2)",
+            "description": "Part of kit sp-v4-shrub-flowerbed-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "flowerbed",
+              "shrub",
+              "rose",
+              "planter"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 연석 회양목·장미 화단(3칸) (2,2)",
+            "description": "Part of kit sp-v4-shrub-flowerbed-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "flowerbed",
+              "shrub",
+              "rose",
+              "planter"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 연석 회양목·장미 화단(3칸) (3,2)",
+            "description": "Part of kit sp-v4-shrub-flowerbed-3w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "flowerbed",
+              "shrub",
+              "rose",
+              "planter"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 사각 장미 관목 화분(1칸) (1,1)",
+            "description": "Part of kit sp-v4-shrub-planter-1w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "planter",
+              "shrub",
+              "niche"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석조 사각 장미 관목 화분(1칸) (1,2)",
+            "description": "Part of kit sp-v4-shrub-planter-1w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "planter",
+              "shrub",
+              "niche"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (1,1)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (2,1)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (3,1)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (4,1)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (1,2)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (2,2)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (3,2)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 철골 트러스·이중 증기배관 브리지 (4,2)",
+            "description": "Part of kit sp-v4-overhead-pipe-bridge-4w. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "overhead",
+              "pipe",
+              "bridge",
+              "gantry"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주증기 수평·수직 분기 황동 밸브 매니폴드 (1,1)",
+            "description": "Part of kit sp-v4-pipe-cross-valve. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pipe",
+              "valve",
+              "manifold",
+              "copper"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주증기 수평·수직 분기 황동 밸브 매니폴드 (2,1)",
+            "description": "Part of kit sp-v4-pipe-cross-valve. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pipe",
+              "valve",
+              "manifold",
+              "copper"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주증기 수평·수직 분기 황동 밸브 매니폴드 (3,1)",
+            "description": "Part of kit sp-v4-pipe-cross-valve. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pipe",
+              "valve",
+              "manifold",
+              "copper"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주증기 수평·수직 분기 황동 밸브 매니폴드 (1,2)",
+            "description": "Part of kit sp-v4-pipe-cross-valve. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pipe",
+              "valve",
+              "manifold",
+              "copper"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주증기 수평·수직 분기 황동 밸브 매니폴드 (2,2)",
+            "description": "Part of kit sp-v4-pipe-cross-valve. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pipe",
+              "valve",
+              "manifold",
+              "copper"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주증기 수평·수직 분기 황동 밸브 매니폴드 (3,2)",
+            "description": "Part of kit sp-v4-pipe-cross-valve. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pipe",
+              "valve",
+              "manifold",
+              "copper"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -25483,24 +27850,690 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "sp-v4-rowhouse-narrow-4w",
+            "kind": "section",
+            "name": "4칸 적벽돌·청슬레이트 인필 타운하우스",
+            "width": 4,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  938,
+                  939,
+                  940,
+                  941
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  942,
+                  943,
+                  944,
+                  945
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  946,
+                  947,
+                  948,
+                  949
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  950,
+                  951,
+                  952,
+                  953
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  954,
+                  955,
+                  956,
+                  957
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  958,
+                  959,
+                  960,
+                  961
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  962,
+                  963,
+                  964,
+                  965
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "4칸 적벽돌·청슬레이트 인필 타운하우스 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "rowhouse",
+                "infill",
+                "brick",
+                "narrow"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              }
+            }
+          },
+          {
+            "id": "sp-v4-brick-annex-5w",
+            "kind": "section",
+            "name": "5칸 적벽돌·청록동 공방 부속동",
+            "width": 5,
+            "height": 7,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  966,
+                  967,
+                  968,
+                  969,
+                  970
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  971,
+                  972,
+                  973,
+                  974,
+                  975
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  976,
+                  977,
+                  978,
+                  979,
+                  980
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  981,
+                  982,
+                  983,
+                  984,
+                  985
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  986,
+                  987,
+                  988,
+                  989,
+                  990
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  991,
+                  992,
+                  993,
+                  994,
+                  995
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  996,
+                  997,
+                  998,
+                  999,
+                  1000
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "5칸 적벽돌·청록동 공방 부속동 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "annex",
+                "workshop",
+                "brick",
+                "verdigris"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 6
+              }
+            }
+          },
+          {
+            "id": "sp-v4-crate-barrel-yard",
+            "kind": "section",
+            "name": "공단 목상자·오크통 대형 화물 더미",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1001,
+                  1002,
+                  1003
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1004,
+                  1005,
+                  1006
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "공단 목상자·오크통 대형 화물 더미 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "crate",
+                "barrel",
+                "cargo",
+                "yard"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-v4-handcart-tools",
+            "kind": "section",
+            "name": "동관 코일·공구 적재 목재 손수레",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1007,
+                  1008
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1009,
+                  1010
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동관 코일·공구 적재 목재 손수레 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "handcart",
+                "tools",
+                "copper",
+                "yard"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-v4-picnic-table-pair",
+            "kind": "section",
+            "name": "구내식당 야외 목재 테이블·벤치 쌍",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1011,
+                  1012,
+                  1013,
+                  1014
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1015,
+                  1016,
+                  1017,
+                  1018
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "구내식당 야외 목재 테이블·벤치 쌍 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "bench",
+                "table",
+                "canteen",
+                "yard"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-v4-shrub-flowerbed-3w",
+            "kind": "section",
+            "name": "석조 연석 회양목·장미 화단(3칸)",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1019,
+                  1020,
+                  1021
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1022,
+                  1023,
+                  1024
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "석조 연석 회양목·장미 화단(3칸) — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "flowerbed",
+                "shrub",
+                "rose",
+                "planter"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-v4-shrub-planter-1w",
+            "kind": "section",
+            "name": "석조 사각 장미 관목 화분(1칸)",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  1025
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  1026
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "석조 사각 장미 관목 화분(1칸) — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "planter",
+                "shrub",
+                "niche"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sp-v4-overhead-pipe-bridge-4w",
+            "kind": "section",
+            "name": "공중 철골 트러스·이중 증기배관 브리지",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1027,
+                  1028,
+                  1029,
+                  1030
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1031,
+                  1032,
+                  1033,
+                  1034
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "공중 철골 트러스·이중 증기배관 브리지 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "overhead",
+                "pipe",
+                "bridge",
+                "gantry"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sp-v4-pipe-cross-valve",
+            "kind": "section",
+            "name": "주증기 수평·수직 분기 황동 밸브 매니폴드",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1035,
+                  1036,
+                  1037
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1038,
+                  1039,
+                  1040
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "주증기 수평·수직 분기 황동 밸브 매니폴드 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "pipe",
+                "valve",
+                "manifold",
+                "copper"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "12590d611fbc2169f35fce717ab53516f1a3a8d1c09cdcee7a6a9cbf1424ac06"
+    "2a464bfc6e630ef64c5cc04670af9c948fdc82c596fce8cdbbf945fef3086d75"
   ],
   "blobs": [
     {
-      "sha256": "e4a1b9ce88d6a5c5e1cc7d8db5f67dfaca54c8c05bc6402ab9107723fd2a9f95",
+      "sha256": "8756f3f29e5c3fb43412dbde670ba4d8ceed12ffa09af73bb060cee3c006de27",
       "mime": "image/png",
-      "bytes": 118162
+      "bytes": 127957
     },
     {
-      "sha256": "12590d611fbc2169f35fce717ab53516f1a3a8d1c09cdcee7a6a9cbf1424ac06",
+      "sha256": "2a464bfc6e630ef64c5cc04670af9c948fdc82c596fce8cdbbf945fef3086d75",
       "mime": "image/png",
-      "bytes": 150102
+      "bytes": 162572
     }
   ]
 }
