@@ -263,8 +263,8 @@ export function classifyPaletteUse(input: {
   // 벽·지붕·벽돌은 풀 이름에 붙어도 구조다. 「절벽」은 땅 가장자리라 풀·흙에 남긴다.
   if (/벽돌|brick|기와|지붕|roof|성벽|천장|ceiling|울타리|fence|담장/i.test(hay)) return "structure";
   if (/(?<!절)벽/.test(hay) || /\bwall\b/i.test(hay)) return "structure";
-  if (/water|river|lake|sea|canal|lava|pond|shore|brook|stream|marsh|bog|surf|rapid|hotspring|onsen|mire|강|호수|바다|운하|연못|용암|호숫가|폭포|여울|습지|탁수|파도|급류|온천|마력샘|독늪|독물|(?<![건기])물/i.test(hay)) return "water";
   if (/돌밭|자갈밭|강변\s*자갈|river_gravel/i.test(hay)) return "earth";
+  if (/water|river|lake|sea|canal|lava|pond|shore|brook|stream|marsh|bog|surf|rapid|hotspring|onsen|mire|강|호수|바다|운하|연못|용암|호숫가|폭포|여울|습지|탁수|파도|급류|온천|마력샘|독늪|독물|(?<![건기])물/i.test(hay)) return "water";
   if (/포석|판석|광장|자갈|대리석|백대리석|marble|plaza|cobble|flagstone|gravel/i.test(hay)) return "path";
   if (role === "path" || role === "floor") return "path";
   if (/grass|ground|dirt|sand|soil|farm|yard|cliff|clover|moss|heath|ochre|mud|humus|limestone|moonflower|scorched|snow|miasma|풀|흙|잔디|모래|땅|경작|마당|들판|절벽|토끼풀|수풀|이끼|들풀|황토|적토|진흙|개펄|백사장|부엽토|낙엽|석회암|암반|푸른 달맞이꽃|꽃밭|전장|잿더미|만년설|눈밭|독기/i.test(hay)) return "earth";

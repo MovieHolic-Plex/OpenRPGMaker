@@ -443,11 +443,12 @@ export const BEODEUL_V7_MOD_KIT_PREFIX = "bd-v7-mod-";
 export const BEODEUL_V7_IN_KIT_PREFIX = "bd-v7-in-";
 
 function mergeShippedKits(tileset: TilesetDef, withWall = true, withGap = true, withYard = true, withCapital = true, withTheme2 = true): boolean {
-  const shipped = (data().structureKits as unknown as StructureKitDef[]).filter(kit => (withWall || !kit.id.startsWith(BEODEUL_WALL_KIT_PREFIX))
+  const shipped = structuredClone(data().structureKits as unknown as StructureKitDef[]).filter(kit => (withWall || !kit.id.startsWith(BEODEUL_WALL_KIT_PREFIX))
     && (withGap || (!kit.id.startsWith(BEODEUL_DUNGEON_GAP_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_DUNGEON_THEME_KIT_PREFIX)))
     // 주제 2 꼬리를 못 받는 사본(그 자리에 이식 칸, 옮길 프로젝트 없이 부름)은 그 뒤 꼬리(동굴 기물·이야기 기물)의 칸도 없다 — 그 킷도 받지 않는다.
     && (withTheme2 || (!kit.id.startsWith(BEODEUL_DUNGEON_THEME2_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_DUNGEON_CAVE_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_OBJECTS_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_REF_BUILDING_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_INTERIOR_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V4_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V5_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V6_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V7_MOD_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V7_IN_KIT_PREFIX)))
     && (withYard || !kit.id.startsWith(BEODEUL_YARD_KIT_PREFIX)) && (withCapital || !kit.id.startsWith(BEODEUL_CAPITAL_KIT_PREFIX)));
+  stampBeodeulKitUse({ structureKits: shipped });
   const shippedById = new Map(shipped.map(kit => [kit.id, kit]));
   const current = tileset.structureKits ?? [];
   let changed = false;

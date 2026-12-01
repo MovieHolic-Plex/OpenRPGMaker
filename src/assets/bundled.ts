@@ -172,6 +172,9 @@ export const BUNDLED_REFERENCE_CHIPSET_ASSETS: readonly BundledImageAsset[] = [
   // 버들항 정령 숲 기물(2026-11-16) — 깎아지른 지형의 정령 숲 갈래가 beodeul_city 에 이식할 때 이식 원본으로 가리킨다
   // (project/defaults/beodeulSpirit.ts, 굽기 scripts/content/sheer-terrain/bake_spirit.py). 이식한 프로젝트만 싣는다.
   {textureKey:"tex_beodeul_spirit",path:"assets/beodeul-spirit/chipset.png",name:"버들항 · 정령 숲 기물(큰 활엽수·고목·정령 버섯·꽃)"},
+  // 버들항 판타지 대서사 기물(2026-12-01) — 6대 판타지 서브장르 멀티프레임 기물 66종(bd-v7-kit-*). beodeul_city 가 이식 원본으로 가리킨다
+  // (project/defaults/beodeulFantasy.ts, 굽기 scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py).
+  {textureKey:"tex_beodeul_fantasy",path:"assets/beodeul-fantasy/chipset.png",name:"버들항 · 판타지 대서사 세계관 기물 66종 (Carbon 도트)"},
 ];
 
 export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
@@ -188,8 +191,6 @@ export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
   {textureKey:'tex_beodeul_massing',path:'assets/beodeul-massing/chipset.png',name:'버들항 · 중세 건물(덩어리 모형)'},
   // 버들항 자연 기물(2026-10-24) — 바위·덤불·통나무·버섯·들꽃·고사리·고목. 굽기 scripts/content/beodeul-organic/bake.py(object-gate 출구), 정의 project/defaults/beodeulOrganic.ts
   {textureKey:'tex_beodeul_organic',path:'assets/beodeul-organic/chipset.png',name:'버들항 · 자연 기물(바위·덤불·통나무·버섯·들꽃)'},
-  // 버들항 판타지 대서사 기물(2026-12-01) — 6대 판타지 서브장르 멀티프레임 기물 66종(bd-v7-kit-*). 굽기 scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py, 정의 project/defaults/beodeulFantasy.ts
-  {textureKey:"tex_beodeul_fantasy",path:"assets/beodeul-fantasy/chipset.png",name:"버들항 · 판타지 대서사 세계관 기물 66종 (Carbon 도트)"},
   // 버들항 v6(2026-09-28) — 로마풍 항구 도시 손 도트 렌더를 16px 칸으로 자른 시트(칸마다 땅/윗부분, 움직임 animationStrips).
   // 재생성: scripts/content/build-beodeul-city.py, 정의는 project/defaults/beodeulCity.ts, openwiki/beodeul-city.md.
   {textureKey:"tex_beodeul_city",path:"assets/beodeul-city/beodeul-city-chipset.png",name:"버들항 v6 · 로마풍 항구 도시 (손 도트)"},

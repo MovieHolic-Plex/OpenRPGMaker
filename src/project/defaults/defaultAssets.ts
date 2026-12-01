@@ -4,7 +4,7 @@ import { WORLDMAP_AUTHORING_TEXTURE, WORLDMAP_AUTHORING_ID, createWorldmapAuthor
 import { BEODEUL_CITY_TEXTURE, createBeodeulCityTileset, ensureBeodeulCityReferences, ensureBeodeulCityTileset, beodeulCityBundledReferenceDocuments } from "./beodeulCity";
 import {ensureBeodeulFacilityKits} from './beodeulFacilities';
 import {BEODEUL_ORGANIC_TEXTURE,createBeodeulOrganicTileset,ensureBeodeulOrganicTileset,ensureBeodeulOrganic} from './beodeulOrganic';
-import { BEODEUL_FANTASY_TEXTURE, createBeodeulFantasyTileset, ensureBeodeulFantasyTileset, ensureBeodeulFantasy } from "./beodeulFantasy";
+import { ensureBeodeulFantasy } from "./beodeulFantasy";
 import { ensureBeodeulPlaceableObjects, upgradeBeodeulCrateStackGrafts } from "./beodeulPlaceableObjects";
 import {BEODEUL_FORMS_TEXTURE,createBeodeulFormsTileset,ensureBeodeulFormsTileset,ensureBeodeulForms} from './beodeulForms';
 import {BEODEUL_REVIEWED_TEXTURE,createBeodeulReviewedTileset,ensureBeodeulReviewedTileset,ensureBeodeulReviewed} from './beodeulReviewed';
@@ -309,7 +309,6 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       if (asset.textureKey === BEODEUL_REVIEWED_TEXTURE) changed = ensureBeodeulReviewedTileset(project.tilesets[id]) || changed;
       if (asset.textureKey === BEODEUL_MASSING_TEXTURE) changed = ensureBeodeulMassingTileset(project.tilesets[id]) || changed;
       if (asset.textureKey === BEODEUL_ORGANIC_TEXTURE) changed = ensureBeodeulOrganicTileset(project.tilesets[id]) || changed;
-      if (asset.textureKey === BEODEUL_FANTASY_TEXTURE) changed = ensureBeodeulFantasyTileset(project.tilesets[id]) || changed;
       if (asset.textureKey === BEODEUL_GROUND_TEXTURE || asset.textureKey === BEODEUL_CITY_TEXTURE)
         changed = ensureBeodeulGroundReferences(project.tilesets[id]) || changed;
       // 버들항 v6 (tiledata/beodeul-city): the shipped city guidance for older copies.
@@ -616,7 +615,6 @@ function bundledEasyRpgTilesetBase(asset: (typeof BUNDLED_EASYRPG_CHIPSET_ASSETS
   if (asset.textureKey === BEODEUL_ARCHITECTURE_TEXTURE) return createBeodeulArchitectureTileset();
   if (asset.textureKey === BEODEUL_FORMS_TEXTURE) return createBeodeulFormsTileset();
   if (asset.textureKey === BEODEUL_ORGANIC_TEXTURE) return createBeodeulOrganicTileset();
-  if (asset.textureKey === BEODEUL_FANTASY_TEXTURE) return createBeodeulFantasyTileset();
   if (asset.textureKey === BEODEUL_REVIEWED_TEXTURE) return createBeodeulReviewedTileset();
   if (asset.textureKey === BEODEUL_MASSING_TEXTURE) return createBeodeulMassingTileset();
   if (asset.textureKey === BEODEUL_CITY_TEXTURE) return createBeodeulCityTileset();

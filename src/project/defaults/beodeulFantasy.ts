@@ -103,8 +103,18 @@ export function ensureBeodeulFantasyTileset(ts: TilesetDef): boolean {
 export function ensureBeodeulFantasy(ts: TilesetDef): boolean {
   if (ts.id !== "beodeul_city" || ts.image.id !== "tex_beodeul_city") return false;
   const source = createBeodeulFantasyTileset();
-  const allIndices = Array.from({ length: source.count }, (_, i) => i);
-  const graft = translateTiles(source, ts, allIndices);
+  const usedSet = new Set<number>();
+  for (const k of catalog.kits) {
+    for (const r of k.rows) {
+      for (const n of r.tiles) if (n >= 0) usedSet.add(n);
+      for (const n of r.upperTiles ?? []) if (n >= 0) usedSet.add(n);
+    }
+  }
+  for (const s of catalog.animationStrips) {
+    for (let f = 0; f < s.frames; f += 1) usedSet.add(s.baseTile + f);
+  }
+  const usedIndices = [...usedSet].sort((a, b) => a - b);
+  const graft = translateTiles(source, ts, usedIndices);
   let changed = graft.slotsAdded > 0;
 
   for (const [n, target] of graft.map) {
