@@ -961,66 +961,63 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
     # 1) 2-Step Ground Contact Shadow matching mc-prop-kr-porter-blue-r (x=4..77, y=27..30)
     draw_two_step_shadow(cv, 4, 76, 29)
 
-    # 2) Cargo Load on Left Stake-Bed (x=5..49, y=4..16 — tiered Porter cargo silhouette!)
-    # Right/Center Cargo: Roped royal_navy_cloth Heavy Tarp (x=21..49, y=4..16)
-    # 3/4 Tarp Top-Plane (y=4..9)
-    cv.hline(23, 47, 4, "royal_navy_cloth", 0)
-    cv.hline(22, 48, 5, "royal_navy_cloth", 9)
-    cv.rect(21, 6, 48, 9, "royal_navy_cloth", 7)
+    # 2) Cargo Load on Left Stake-Bed (x=5..49, y=3..16 — true 3/4 top-down tarp + crates!)
+    # Right/Center Cargo: Roped royal_navy_cloth Heavy Tarp (x=21..49, y=3..16)
+    # Prominent 7px 3/4 Tarp Top-Plane (y=3..9) separated by crisp dark ridge seam at y=10
+    cv.hline(23, 47, 3, "royal_navy_cloth", 0)
+    cv.hline(22, 48, 4, "royal_navy_cloth", 10)
+    cv.rect(21, 5, 48, 9, "royal_navy_cloth", 9)
     for fx in (26, 32, 39, 44):
-        cv.vline(fx, 5, 9, "royal_navy_cloth", 5)
-        cv.vline(fx + 1, 5, 8, "royal_navy_cloth", 8)
-    # Tarp Vertical Side Face (y=10..16)
-    cv.rect(21, 10, 48, 16, "royal_navy_cloth", 5)
+        cv.vline(fx, 4, 9, "royal_navy_cloth", 7)
+        cv.vline(fx + 1, 4, 8, "royal_navy_cloth", 10)
+    cv.hline(21, 48, 10, "royal_navy_cloth", 1)  # Crisp 3/4 ridge crease!
+    # Shaded Tarp Vertical Side Face (y=11..16)
+    cv.rect(21, 11, 48, 16, "royal_navy_cloth", 4)
     for fx in (25, 31, 38, 44):
-        cv.vline(fx, 10, 16, "royal_navy_cloth", 3)
-        cv.vline(fx + 2, 10, 15, "royal_navy_cloth", 6)
-    cv.vline(20, 6, 16, "royal_navy_cloth", 0)
-    cv.vline(49, 6, 16, "royal_navy_cloth", 0)
-    # Crisscrossing oiled_leather / straw tie-down ropes (matching Porter X-lashing!)
+        cv.vline(fx, 11, 16, "royal_navy_cloth", 2)
+        cv.vline(fx + 2, 11, 15, "royal_navy_cloth", 5)
+    cv.vline(20, 5, 16, "royal_navy_cloth", 0)
+    cv.vline(49, 5, 16, "royal_navy_cloth", 0)
+    # Crisscrossing oiled_leather tie-down ropes across both 3/4 top & side
     for rx in (26, 35, 44):
-        cv.vline(rx, 5, 16, "oiled_leather", 11 if rx < 40 else 9)
+        cv.vline(rx, 4, 16, "oiled_leather", 11 if rx < 40 else 9)
     cv.line(23, 16, 35, 11, "oiled_leather", 11)
     cv.line(35, 11, 47, 16, "oiled_leather", 10)
 
-    # Left Cargo: Wooden Foundry Crate (x=5..13, y=8..16) + Gleaming Burnished-Copper Pipe Coils (x=13..20, y=6..16)
-    # Wooden crate with 3/4 lid & cross-brace
-    cv.hline(6, 12, 8, "teak_varnish", 0)
-    cv.hline(5, 12, 9, "teak_varnish", 10)
-    cv.rect(5, 10, 12, 11, "teak_varnish", 8)
+    # Left Cargo: Wooden Foundry Crate (x=5..13, y=7..16) with 4px 3/4 lid + Copper Pipe Coils (x=13..20, y=5..16)
+    cv.hline(6, 12, 7, "teak_varnish", 0)
+    cv.rect(5, 8, 12, 10, "teak_varnish", 10)
+    cv.hline(5, 12, 11, "teak_varnish", 2)  # crisp crate lid seam
     cv.rect(5, 12, 12, 16, "teak_varnish", 6)
     cv.line(6, 12, 11, 16, "teak_varnish", 8)
-    cv.vline(5, 9, 16, "teak_varnish", 2)
-    cv.vline(9, 9, 16, "oiled_leather", 9)
+    cv.vline(5, 8, 16, "teak_varnish", 1)
+    cv.vline(9, 8, 16, "oiled_leather", 9)
 
-    # Stacked bundle of gleaming burnished_copper steam pipes & coil (x=13..20, y=6..16)
-    cv.hline(14, 19, 6, "burnished_copper", 0)
+    # Stacked bundle of gleaming burnished_copper steam pipes & coil (x=13..20, y=5..16)
+    cv.hline(14, 19, 5, "burnished_copper", 0)
+    cv.hline(13, 20, 6, "burnished_copper", 11)
     for py, p_lit, p_mid in [(7, 11, 8), (10, 10, 7), (13, 9, 6)]:
         cv.hline(13, 20, py, "burnished_copper", p_lit)
         cv.hline(13, 20, py + 1, "burnished_copper", p_mid)
         cv.hline(13, 20, py + 2, "burnished_copper", 3)
-        # 3/4 circular copper pipe-mouth bores on left end (x=13..14)
         cv.px(13, py + 1, "burnished_copper", 1)
         cv.px(14, py, "burnished_copper", 11)
-    # Silver strapping bands around copper pipe bundle
-    cv.vline(16, 7, 16, "tarnished_silver", 11)
-    cv.vline(19, 7, 16, "pewter_zinc", 8)
+    cv.vline(16, 6, 16, "tarnished_silver", 11)
+    cv.vline(19, 6, 16, "pewter_zinc", 8)
 
-    # 3) Walnut-Burl Slatted Stake-Bed on Left (x=3..49, y=16..22 — Porter bed anchor!)
-    cv.hline(4, 49, 16, "walnut_burl", 10)             # Sunlit top bed rail
+    # 3) Walnut-Burl Slatted Stake-Bed on Left (x=3..49, y=16..22)
+    cv.hline(4, 49, 16, "walnut_burl", 10)
     for by, b_idx in [(17, 7), (18, 5), (19, 8), (20, 5), (21, 7), (22, 3)]:
         cv.hline(4, 49, by, "walnut_burl", b_idx)
     cv.vline(3, 16, 22, "walnut_burl", 0)
-    # Vertical prussian_iron & silver stake-posts along bed
     for sx in (4, 15, 27, 38, 49):
         cv.vline(sx, 16, 22, "prussian_iron", 5)
         cv.px(sx, 17, "tarnished_silver", 11)
         cv.px(sx, 21, "pewter_zinc", 8)
-    # Rear ruby tail-lantern at left corner (x=3..4, y=21..23)
     cv.rect(3, 21, 4, 23, "stained_ruby", 9)
     cv.px(3, 22, "stained_ruby", 12)
 
-    # 4) Russet-Copper & Gunmetal Boiler Smokestack & Steam Puff behind/beside Cab (x=46..53, y=1..17)
+    # 4) Russet-Copper & Gunmetal Boiler Smokestack & Steam Puff behind Cab (x=46..53, y=1..17)
     draw_steam_puff(cv, [(49.5, 2.5, 1.8, 1.2), (46.5, 1.8, 1.5, 1.0)])
     cv.rect(50, 4, 52, 17, "burnished_copper", 7)
     cv.vline(51, 4, 17, "burnished_copper", 10)
@@ -1029,60 +1026,60 @@ def gen_foundry_lorry_copper_r(ramps: dict[str, list[tuple[int, int, int]]]) -> 
     cv.hline(50, 52, 3, "boiler_soot", 0)
     cv.hline(49, 53, 9, "pewter_zinc", 9)
 
-    # 5) Riveted Prussian-Iron Cab with 3/4 Roof on Right (x=52..77, y=5..24)
-    # 3/4 Cab Roof Top-Plane (x=53..68, y=5..10 — exact Porter COE roof depth!)
-    cv.hline(53, 66, 5, "prussian_iron", 0)
-    cv.hline(53, 67, 6, "prussian_iron", 10)
-    for y in range(7, 11):
-        rx = 67 + (y - 6) // 2
-        cv.hline(53, rx, y, "prussian_iron", 8 if y <= 8 else 7)
+    # 5) Riveted Prussian-Iron Cab with Bold 7px 3/4 Roof Deck + Crisp Overhang (x=52..77, y=4..24)
+    cv.hline(54, 66, 4, "prussian_iron", 0)
+    cv.hline(53, 67, 5, "prussian_iron", 10)
+    for y in range(6, 11):
+        rx = 67 + (y - 5) // 2
+        cv.hline(53, rx, y, "prussian_iron", 10 if y <= 8 else 9)
         if y in (7, 9):
-            cv.hline(55, 65, y, "prussian_iron", 6)    # Stamped iron roof ribs
-    # Silver-steel roof rivets
-    for rx in (54, 58, 62, 66):
-        cv.px(rx, 6, "tarnished_silver", 11)
+            cv.hline(55, 65, y, "prussian_iron", 8)
+    # 3/4 Copper cab roof ventilator hatch (x=57..63, y=6..8)
+    cv.rect(57, 6, 63, 8, "burnished_copper", 9)
+    cv.hline(58, 62, 7, "burnished_copper", 11)
+    # Crisp dark roof-eave overhang crease at y=11!
+    cv.hline(53, 69, 11, "prussian_iron", 0)
 
-    # Raked front windshield (x=67..73, y=6..15)
+    # Wide 4px 3/4 Raked Front Windshield (x=66..73, y=6..15)
     for y in range(6, 16):
         wy = y - 6
-        fx0 = 67 + wy // 2
-        fx1 = fx0 + 2
+        fx0 = 66 + wy // 2
+        fx1 = fx0 + 3
         for wx in range(fx0, fx1 + 1):
-            is_glint = (wy in (2, 3, 4) and wx == fx0 + 1)
-            cv.px(wx, y, "aether_cyan" if is_glint else "glass", 10 if is_glint else 2)
+            is_glint = (wy in (2, 3, 4, 5) and wx in (fx0 + 1, fx0 + 2))
+            cv.px(wx, y, "aether_cyan" if is_glint else "glass", 10 if is_glint else 3)
         cv.px(fx1 + 1, y, "prussian_iron", 0)
 
-    # Cab Side Window & Riveted Door (x=53..71, y=11..24)
-    cv.rect(53, 11, 71, 16, "prussian_iron", 6)
-    cv.rect(55, 11, 67, 16, "pewter_zinc", 8)
-    paint_steampunk_glass(cv, 56, 12, 66, 15, gleam_x=59)
-    # Silver-steel commercial side mirror at A-pillar (x=68..70, y=13..15)
-    cv.rect(68, 13, 70, 15, "pewter_zinc", 9)
-    cv.px(69, 14, "tarnished_silver", 12)
+    # Shaded Cab Side Window & Riveted Door (x=53..71, y=12..24)
+    cv.rect(53, 12, 70, 16, "prussian_iron", 5)
+    cv.rect(55, 12, 65, 16, "pewter_zinc", 7)
+    paint_steampunk_glass(cv, 56, 13, 64, 15, gleam_x=59)
+    cv.rect(67, 13, 69, 15, "pewter_zinc", 9)
+    cv.px(68, 14, "tarnished_silver", 12)
 
-    # Lower Riveted Prussian-Iron Cab & Snub Burnished-Copper Boiler Nose (x=53..77, y=17..24)
-    cv.hline(53, 73, 17, "prussian_iron", 9)
-    cv.rect(53, 18, 73, 21, "prussian_iron", 6)
-    cv.rect(53, 22, 73, 23, "prussian_iron", 4)
+    # Lower Riveted Prussian-Iron Cab (x=53..73, y=17..24)
+    cv.hline(53, 71, 17, "prussian_iron", 8)
+    cv.rect(53, 18, 71, 21, "prussian_iron", 5)
+    cv.rect(53, 22, 71, 23, "prussian_iron", 3)
     cv.hline(53, 74, 24, "prussian_iron", 1)
-    cv.vline(52, 6, 24, "prussian_iron", 0)
-    # Silver door handle & iron rivets
+    cv.vline(52, 5, 24, "prussian_iron", 0)
     cv.hline(56, 58, 18, "tarnished_silver", 12)
     for ry in (19, 22):
-        cv.px(54, ry, "prussian_iron", 9)
-        cv.px(68, ry, "prussian_iron", 9)
+        cv.px(54, ry, "prussian_iron", 8)
+        cv.px(66, ry, "prussian_iron", 8)
 
-    # Snub Burnished-Copper Boiler Nose-Cone & Arc-Lamp Headlamp (x=72..77, y=15..24)
-    cv.rect(72, 16, 76, 23, "burnished_copper", 7)
-    cv.hline(72, 76, 15, "burnished_copper", 10)
-    cv.vline(77, 16, 23, "burnished_copper", 0)
+    # 3/4 Snub Burnished-Copper Boiler Nose-Cone with 4px Sunlit Top Plane (x=71..77, y=13..24)
+    cv.hline(71, 75, 13, "burnished_copper", 0)
+    cv.rect(71, 14, 76, 16, "burnished_copper", 11)   # 3/4 copper nose top plane!
+    cv.hline(71, 76, 17, "burnished_copper", 3)       # crisp hood crease
+    cv.rect(71, 18, 76, 23, "burnished_copper", 7)
+    cv.vline(77, 15, 23, "burnished_copper", 0)
     cv.px(73, 20, "furnace_ember", 9)
     draw_brass_lamp(cv, 74, 17, right_facing=True)
     cv.rect(73, 22, 77, 24, "prussian_iron", 2)
 
     # 6) Undercarriage Copper Steam Accumulator, Piston & Spoked Heavy Foundry Wheels
     cv.hline(6, 51, 23, "prussian_iron", 1)
-    # Horizontal copper steam cylinder + steel piston rod between wheels (x=26..48, y=23..26)
     cv.rect(28, 23, 39, 26, "burnished_copper", 6)
     cv.hline(29, 38, 24, "burnished_copper", 9)
     cv.vline(31, 23, 26, "tarnished_silver", 10)

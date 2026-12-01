@@ -31,6 +31,7 @@ from common import (  # noqa: E402
 )
 
 PREVIEW_PATH = Path("/tmp/cp_v1_props_preview.png")
+QA_VEHS_PATH = BUNDLE_DIR.parents[1] / ".cache" / "cyberpunk-v1" / "qa_cp_34_vehs.png"
 MANIFEST_PATH = BUNDLE_DIR / "props_manifest.json"
 
 
@@ -641,679 +642,1328 @@ def build_holo_koi_fountain() -> Image.Image:
 
 
 # ===========================================================================
-# 2. CYBERPUNK VEHICLES & TRANSIT (12 — EXACT URBAN CLASS SIZES!)
+# 2. CYBERPUNK VEHICLES & TRANSIT (12 — TRUE 3/4 TOP-DOWN URBAN FLEET!)
 # ===========================================================================
-def _draw_sedan_side_base(
+def _veh_shadow(
     c: Canvas,
+    x0: int,
+    y0: int,
+    x1: int,
+    y1: int,
     *,
-    body_ramp: str,
-    roof_ramp: str,
-    accent_ramp: str,
-    sporty: bool = False,
-    spinner: bool = False,
-    taxi: bool = False,
+    shift_r: int = 1,
+    glow_spans: tuple[tuple[int, int, str], ...] = (),
 ) -> None:
-    """Shared 4x2 (64x32, body width 58~60px) 3/4 side-view car chassis facing right."""
-    draw_shadow_rect(c, 3, 26, 60, 30, shift_r=1)
-    y_roof_top = 6 if sporty else 4
-    y_roof_bot = 12 if sporty else 11
-    x_rear = 3 if not sporty else 2
-    x_front = 60 if not sporty else 61
+    """Grounded 2-tone wet-slate contact shadow with optional wet-asphalt neon underglow."""
+    for y in range(y0, y1 + 1):
+        inset_l = 2 if y in (y0, y1) else (1 if y == y0 + 1 else 0)
+        inset_r = 2 if y == y0 else (1 if y == y1 else 0)
+        xl = x0 + inset_l
+        xr = x1 - inset_r + shift_r
+        for x in range(xl, xr + 1):
+            is_edge = (y in (y0, y1)) or (x in (xl, xr))
+            c.set(x, y, R("wetslate", 1 if is_edge else 0))
+    for gx0, gx1, gramp in glow_spans:
+        if y0 + 1 <= y1:
+            c.hline(gx0, gx1, y0 + 1, R(gramp, 4))
+        if y0 + 2 <= y1:
+            c.hline(gx0 + 1, gx1 - 1, y0 + 2, R(gramp, 2))
 
-    # 1. Rear decklid / engine louvers (x=x_rear..17, y=11..16)
-    for y in range(11, 17):
-        x0 = x_rear + max(0, 13 - y)
-        for x in range(x0, 18):
-            if y == 11 or x == x0:
-                c.set(x, y, R(body_ramp, 0))
-            elif sporty and (x % 3 == 0) and y <= 14:
-                c.set(x, y, R("kuro", 1))  # rear engine louvers
-            else:
-                c.set(x, y, R(body_ramp, 4 if y <= 13 else 3))
 
-    # 2. Broad 3/4 Cabin Roof Plane (x=15..41, y=y_roof_top..y_roof_bot -> 7~8px tall!)
-    for y in range(y_roof_top, y_roof_bot + 1):
-        rx0 = 15 - (y - y_roof_top) // 2
-        rx1 = 39 + (y - y_roof_top) // 2
-        for x in range(rx0, rx1 + 1):
-            if y == y_roof_top or x in (rx0, rx1):
-                c.set(x, y, R(roof_ramp, 0 if y == y_roof_top else 2))
-            elif y == y_roof_top + 1 or y == y_roof_bot:
-                c.set(x, y, R(roof_ramp, min(len(RAMPS[roof_ramp]) - 1, 5)))
-            else:
-                c.set(x, y, R(roof_ramp, min(len(RAMPS[roof_ramp]) - 1, 4)))
-
-    # 3. 3/4 Raked Front Windshield (x=38..50, y=y_roof_top+1..16)
-    for y in range(y_roof_top + 1, 17):
-        wx0 = 38 + (y - y_roof_top) // 2
-        wx1 = min(51, 41 + (y - y_roof_top))
-        for x in range(wx0, wx1 + 1):
-            if x == wx0:
-                c.set(x, y, R(roof_ramp, 3))
-            elif x == wx1:
-                c.set(x, y, R("kuro", 0))
-            else:
-                diag = (x - 38) + (y - y_roof_top)
-                c.set(x, y, R("glass", 6 if diag == 4 else (5 if diag in (5, 9) else 2)))
-
-    # 4. 3/4 Sculpted Front Hood Top Plane (x=47..x_front-1, y=12..18)
-    for y in range(12, 19):
-        hx0 = 46 + (y - 12) // 2
-        hx1 = min(x_front - 1, 52 + (y - 12) + (2 if sporty else 1))
-        for x in range(hx0, hx1 + 1):
-            if x == hx1 or (y == 12 and x > 50):
-                c.set(x, y, R(body_ramp, 0))
-            elif spinner and 51 <= x <= 56 and 14 <= y <= 16:
-                c.set(x, y, R("kuro", 1 if y == 15 else 2))  # thruster intake vent
-            elif sporty and x in (52, 55) and y in (14, 15):
-                c.set(x, y, R("kuro", 1))  # hood NACA ducts
-            else:
-                c.set(x, y, R(body_ramp, min(len(RAMPS[body_ramp]) - 1, 5 if y <= 15 else 4)))
-
-    # 5. Side Greenhouse Windows (x=16..44, y=y_roof_bot+1..17)
-    for y in range(y_roof_bot + 1, 18):
-        for x in range(16, 45):
-            if x in (16, 28, 29, 44):
-                c.set(x, y, R("kuro", 1))
-            else:
-                diag = (x - 16) + (y - y_roof_bot)
-                c.set(x, y, R("glass", 5 if diag in (5, 16) else (4 if diag == 6 else 1)))
-
-    # 6. Lower Car Body Side Panels, Doors & Bumpers (x=x_rear..x_front, y=17..25)
-    for y in range(17, 26):
-        for x in range(x_rear, x_front + 1):
-            if x in (x_rear, x_front) or y == 25:
-                c.set(x, y, R(body_ramp, 0))
-            elif y == 18:
-                # Beltline highlight (or taxi checker / police white door)
-                if taxi and 14 <= x <= 46:
-                    c.set(x, y, R("kuro", 0) if ((x // 2) % 2 == 0) else R("white", 6))
-                elif spinner and 22 <= x <= 42:
-                    c.set(x, y, R("coolwhite", 5))
+def _draw_veh_wheel(
+    c: Canvas, cx: int, cy: int, radius: int = 4, rim_ramp: str = "cyan"
+) -> None:
+    """Crisp 3/4 wheel with concave ink[0] wheel-well arch, wetslate tire sheen & glowing neon rim."""
+    for y in range(cy - radius - 1, cy + 2):
+        for x in range(cx - radius - 1, cx + radius + 2):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= (radius + 1) ** 2 + 1 and y <= cy + 1:
+                c.set(x, y, R("ink", 0))
+    for y in range(cy - radius, cy + radius + 1):
+        for x in range(cx - radius, cx + radius + 1):
+            dx, dy = x - cx, y - cy
+            d2 = dx * dx + dy * dy
+            if d2 > radius * radius + 1:
+                continue
+            if radius >= 3 and abs(dx) == radius and abs(dy) == radius:
+                continue
+            if d2 >= (radius - 1) ** 2:
+                # Vulcanized rubber tire tread (sunlit top-left shoulder)
+                if dy < 0 and dx <= 0:
+                    c.set(x, y, R("wetslate", 3))
+                elif dy <= 0:
+                    c.set(x, y, R("wetslate", 1))
                 else:
-                    c.set(x, y, R(body_ramp, min(len(RAMPS[body_ramp]) - 1, 5)))
-            elif taxi and y == 19 and 14 <= x <= 46:
-                c.set(x, y, R("white", 6) if ((x // 2) % 2 == 0) else R("kuro", 0))
-            elif spinner and 22 <= x <= 42 and 19 <= y <= 23:
-                c.set(x, y, R("coolwhite", 4 if y < 22 else 3))
-            elif sporty and y == 24 and 8 <= x <= 55:
-                c.set(x, y, R(accent_ramp, 4))  # neon underglow sill!
+                    c.set(x, y, R("ink", 0))
             else:
-                c.set(x, y, R(body_ramp, 3 if y <= 21 else 2))
-
-    # Door shutlines & handle
-    c.vline(28, 18, 23, R(body_ramp, 1))
-    c.vline(43, 18, 23, R(body_ramp, 1))
-    c.hline(30, 32, 20, R("kuro", 1))
-
-    # Rear crimson/pink LED taillight bar + front cyan/white laser headlamp
-    c.fill_rect(x_rear, 18, 3, 3, R("red", 5))
-    c.set(x_rear + 1, 19, R("pink", 5))
-    c.fill_rect(x_front - 3, 19, 3, 3, R("glass", 6))
-    c.set(x_front - 2, 20, R("white", 6))
-    c.set(x_front - 3, 22, R(accent_ramp, 4))
-
-    # Wheels or Spinner Shrouded Thruster Wheels
-    draw_cyber_wheel_side(c, cx=15, cy=25, radius=4, accent=accent_ramp, hub_glow=(spinner or sporty))
-    draw_cyber_wheel_side(c, cx=48, cy=25, radius=4, accent=accent_ramp, hub_glow=(spinner or sporty))
+                # Glowing neon outer rim ring + metallic center hub
+                if dx == 0 and dy == 0:
+                    c.set(x, y, R("vsteel", 7))
+                elif abs(dx) + abs(dy) == 1:
+                    c.set(x, y, R(rim_ramp, 6 if dy <= 0 else 5))
+                else:
+                    c.set(x, y, R(rim_ramp, 5 if dy <= 0 else 3))
 
 
-def _draw_sedan_nose_base(
-    c: Canvas,
-    *,
-    body_ramp: str,
-    roof_ramp: str,
-    accent_ramp: str,
-    body_w: int = 28,
-    sporty: bool = False,
-    spinner: bool = False,
-    taxi: bool = False,
+def _draw_hubless_wheel(
+    c: Canvas, cx: int, cy: int, radius: int = 5, rim_ramp: str = "cyan"
 ) -> None:
-    """Shared 2x3 (32x48, body width 26~28px) 3/4 nose-view car parked facing south."""
-    x0 = (32 - body_w) // 2
-    x1 = x0 + body_w - 1
-    draw_shadow_rect(c, x0, 41, x1, 46, shift_r=1)
+    """Wide cyberpunk hubless orbital motorcycle tire with hollow dark center & electric neon rim."""
+    for y in range(cy - radius - 1, cy + 1):
+        for x in range(cx - radius - 1, cx + radius + 2):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= (radius + 1) ** 2 and y <= cy:
+                c.set(x, y, R("ink", 0))
+    for y in range(cy - radius, cy + radius + 1):
+        for x in range(cx - radius, cx + radius + 1):
+            dx, dy = x - cx, y - cy
+            d2 = dx * dx + dy * dy
+            if d2 > radius * radius + 1:
+                continue
+            if abs(dx) == radius and abs(dy) >= radius - 1:
+                continue
+            if abs(dy) == radius and abs(dx) >= radius - 1:
+                continue
+            if d2 >= 14:
+                # Wide fat superbike tire rubber
+                if dy < 0 and dx <= 0:
+                    c.set(x, y, R("wetslate", 3))
+                elif dy <= 0:
+                    c.set(x, y, R("wetslate", 1))
+                else:
+                    c.set(x, y, R("ink", 0))
+            elif d2 >= 5:
+                # Bright glowing orbital neon rim ring!
+                c.set(x, y, R(rim_ramp, 7 if (dx + dy <= 0) else 5))
+            else:
+                # Hollow hubless center void!
+                c.set(x, y, R("wetslate", 0) if (dx == 0 and dy == 0) else R("ink", 0))
 
-    # 1. Rear deck / engine cover peeking at top (y=4..11)
-    for y in range(4, 12):
-        inset = 3 if y == 4 else (2 if y == 5 else 1)
+
+def _draw_spinner_hover_pod(c: Canvas, x0: int, y0: int, w: int = 12) -> None:
+    """3/4 shrouded Blade-Runner vectored hover-thruster nacelle with cyan louver glow."""
+    x1 = x0 + w - 1
+    # 1. 3/4 Angled Top Armor Shoulder of Hover Pod (y0 .. y0+2)
+    for y in range(y0, y0 + 3):
+        inset = 1 if y == y0 else 0
         for x in range(x0 + inset, x1 - inset + 1):
-            if y == 4 or x in (x0 + inset, x1 - inset):
-                c.set(x, y, R(body_ramp, 0))
-            elif sporty and y in (6, 8) and (x0 + 4 <= x <= x1 - 4):
-                c.set(x, y, R("kuro", 1))
+            if y == y0 or x in (x0 + inset, x1 - inset):
+                c.set(x, y, R("ink", 0))
+            elif y == y0 + 2:
+                c.set(x, y, R("vsteel", 6))  # crisp 3/4 pod chine bevel
             else:
-                c.set(x, y, R(body_ramp, 3 if x > 18 else 4))
-
-    # 2. Broad 3/4 Cabin Roof Plane (y=11..22 -> 12px tall!)
-    for y in range(11, 23):
-        for x in range(x0 + 1, x1):
-            if y == 11 or x in (x0 + 1, x1 - 1):
-                c.set(x, y, R(roof_ramp, 1))
-            elif y in (12, 22):
-                c.set(x, y, R(roof_ramp, min(len(RAMPS[roof_ramp]) - 1, 5)))
+                c.set(x, y, R("vibushi", 5 if x < x0 + w // 2 else 4))
+    # 2. Shrouded Vectored Thruster Face & Glowing Cyan Louvers (y0+3 .. y0+8)
+    for y in range(y0 + 3, y0 + 9):
+        inset = 1 if y == y0 + 8 else 0
+        for x in range(x0 + inset, x1 - inset + 1):
+            if x in (x0 + inset, x1 - inset) or y == y0 + 8:
+                c.set(x, y, R("ink", 0))
+            elif y == y0 + 4 and x0 + 2 <= x <= x1 - 2:
+                c.set(x, y, R("white", 7) if x % 3 == 0 else R("cyan", 7))
+            elif y == y0 + 5 and x0 + 2 <= x <= x1 - 2:
+                c.set(x, y, R("cyan", 5) if (x - x0) % 2 == 0 else R("ink", 1))
+            elif y == y0 + 6 and x0 + 2 <= x <= x1 - 2:
+                c.set(x, y, R("teal", 4))
             else:
-                c.set(x, y, R(roof_ramp, min(len(RAMPS[roof_ramp]) - 1, 4 if x < 20 else 3)))
-
-    # 3. Raked Panoramic Front Windshield + Side Mirrors (y=23..31)
-    c.stroke_rect(x0 + 1, 23, body_w - 2, 9, R("kuro", 0))
-    draw_glass_pane(c, x0 + 2, 24, x1 - 2, 30, tint="glass", bright=True)
-    # Side mirrors / thruster pods sticking out 1-2px
-    c.fill_rect(max(0, x0 - 1), 26, 2, 4, R(body_ramp, 2))
-    c.fill_rect(min(30, x1), 26, 2, 4, R(body_ramp, 1))
-
-    # 4. 3/4 Sloped Front Hood Plane (y=31..38)
-    for y in range(31, 39):
-        for x in range(x0, x1 + 1):
-            if x in (x0, x1):
-                c.set(x, y, R(body_ramp, 0))
-            elif y == 31:
-                c.set(x, y, R(body_ramp, min(len(RAMPS[body_ramp]) - 1, 5)))
-            elif spinner and x in (14, 15, 16, 17) and 33 <= y <= 37:
-                c.set(x, y, R("kuro", 1))  # split spinner nose channel
-            elif sporty and x in (x0 + 5, x1 - 5) and y in (34, 35):
-                c.set(x, y, R("kuro", 1))
-            elif taxi and y == 37 and (x0 + 2 <= x <= x1 - 2):
-                c.set(x, y, R("kuro", 0) if ((x // 2) % 2 == 0) else R("white", 6))
-            else:
-                c.set(x, y, R(body_ramp, 4 if x < 19 else 3))
-
-    # 5. Front Bumper, Headlamps, Grille & Tires (y=39..44)
-    c.fill_rect(x0, 39, body_w, 5, R("kuro", 1))
-    c.hline(x0, x1, 43, R("kuro", 0))
-    # Twin glowing cyber headlamps
-    c.fill_rect(x0 + 2, 39, 5, 2, R("glass", 6))
-    c.fill_rect(x1 - 6, 39, 5, 2, R("glass", 6))
-    c.set(x0 + 3, 39, R("white", 6))
-    c.set(x1 - 5, 39, R("white", 6))
-    # Center grille / plate / neon splitter
-    c.fill_rect(13, 41, 6, 2, R("coolwhite", 5) if not sporty else R(accent_ramp, 5))
-    if sporty or spinner:
-        c.hline(x0 + 2, x1 - 2, 42, R(accent_ramp, 4))
-    # Front tire treads at bottom corners
-    c.fill_rect(x0 + 1, 42, 4, 3, R("kuro", 0))
-    c.fill_rect(x1 - 4, 42, 4, 3, R("kuro", 0))
+                c.set(x, y, R("wetslate", 2 if y == y0 + 3 else 1))
 
 
 def build_spinner_police_r() -> Image.Image:
-    """cp-v1-prop-spinner-police-r.png (4x2, 64x32)."""
+    """cp-v1-prop-spinner-police-r.png (4x2, 64x32): 3/4 right-facing NCPD hover-spinner."""
     c = Canvas(64, 32)
-    _draw_sedan_side_base(
-        c, body_ramp="kuro", roof_ramp="coolwhite", accent_ramp="glass", spinner=True
+    _veh_shadow(
+        c, 3, 26, 60, 30, shift_r=1,
+        glow_spans=((8, 18, "cyan"), (44, 54, "cyan")),
     )
-    # Rooftop red/cyan NCPD spinner lightbar (x=25..34, y=2..4)
-    c.fill_rect(25, 2, 10, 3, R("kuro", 0))
-    c.fill_rect(26, 2, 4, 2, R("red", 5))
-    c.fill_rect(30, 2, 4, 2, R("glass", 6))
-    # Vectored hover-pod shrouds over front & rear wheels + gold/blue shield star on white door
-    c.fill_rect(45, 19, 8, 3, R("kuro", 2))
-    c.hline(46, 51, 20, R("glass", 5))
-    c.fill_rect(11, 19, 8, 3, R("kuro", 2))
-    c.hline(12, 17, 20, R("glass", 5))
-    c.fill_rect(32, 20, 3, 3, R("blue", 4))
-    c.set(33, 21, R("yellow", 5))
+
+    # 1. 5px 3/4 Rear Turbine Deck Top Plane (x=4..16, y=10..14) + Sloped Rear Louver Glass (x=14..18, y=4..13)
+    for y in range(10, 15):
+        xl = 5 if y == 10 else 4
+        for x in range(xl, 17):
+            if y == 10 or x == xl:
+                c.set(x, y, R("ink", 0))
+            elif y == 14:
+                c.set(x, y, R("wetslate", 6))  # crisp 3/4 top-to-side chine bevel
+            elif 7 <= x <= 12 and y in (11, 12):
+                c.set(x, y, R("cyan", 5) if (x == 7 and y == 12) else R("ink", 1))
+            else:
+                c.set(x, y, R("vblue", 4 if y <= 12 else 3))
+    c.set(4, 11, R("red", 5))  # far-side rear corner strobe peek
+
+    # Sloped 3/4 rear armored louver backlight (x=14..18, y=4..13)
+    for y in range(4, 14):
+        xl = max(13, 17 - (y - 4) // 2)
+        xr = 18
+        for x in range(xl, xr + 1):
+            if x == xl or y == 4:
+                c.set(x, y, R("ink", 0))
+            elif y % 2 == 0:
+                c.set(x, y, R("vglass", 4 if x == xl + 1 else 2))
+            else:
+                c.set(x, y, R("wetslate", 2))
+
+    # 2. 8px 3/4 White Armored Canopy / Roof Top Plane (x=17..41, y=3..10 -> exact 8px!)
+    for y in range(3, 11):
+        xl = 18 if y == 3 else 17
+        xr = 40 if y == 3 else 41
+        for x in range(xl, xr + 1):
+            if y == 3 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y == 10:
+                c.set(x, y, R("white", 7))  # crisp near-side roof drip-rail bevel!
+            elif y == 4:
+                c.set(x, y, R("white", 6))
+            elif x in (23, 36) and 5 <= y <= 8:
+                c.set(x, y, R("coolwhite", 4))  # armored roof panel seam
+            else:
+                c.set(x, y, R("coolwhite", 6 if (x < 34 and y <= 7) else 5))
+
+    # 3D Transverse Red / White / Cyan Holo-Beacon Bar ON the 3/4 Roof Top Plane (x=26..33, y=2..9)
+    # Matches -n 1:1 (90-deg CCW rotation of -n's left=RED, center=WHITE, right=CYAN -> north=CYAN, mid=WHITE, south=RED)
+    c.stroke_rect(27, 2, 6, 8, R("ink", 0))
+    # Far/North pod: glowing Cyan holo-beacon (y=3..4)
+    c.fill_rect(28, 3, 4, 2, R("cyan", 6))
+    c.hline(28, 30, 3, R("cyan", 7))
+    # Center flash core: bright White + chrome bridge (y=5)
+    c.hline(28, 31, 5, R("vsteel", 5))
+    c.hline(29, 30, 5, R("white", 7))
+    # Near/South pod: glowing Red holo-beacon (y=6..8)
+    c.fill_rect(28, 6, 4, 3, R("red", 5))
+    c.hline(28, 30, 6, R("red", 6))
+    c.set(29, 7, R("white", 7))
+
+    # 3. 3/4 Raked Panoramic Ballistic Windshield (x=41..49, y=4..15)
+    for y in range(4, 16):
+        wx0 = 41 + max(0, (y - 10))
+        wx1 = min(49, 42 + (y - 4))
+        for x in range(wx0, wx1 + 1):
+            if x == wx1 or (y == 4 and x >= 41) or (x == wx0 and y >= 11):
+                c.set(x, y, R("ink", 0))
+            else:
+                diag = (x - 41) + (y - 4)
+                c.set(x, y, R("vglass", 7 if diag in (4, 5) else (5 if diag in (6, 10) else 2)))
+
+    # 4. 5px 3/4 Twin Front Spinner Nose Prongs / Hood Top Plane (x=46..61, y=11..15 -> exact 5px!)
+    # Far (north) spinner prong top plane (y=10 outline, y=11..12 top surface, x=48..59)
+    c.hline(48, 58, 10, R("ink", 0))
+    for y in range(11, 13):
+        for x in range(48, 60):
+            if x == 59:
+                c.set(x, y, R("ink", 0))
+            elif x == 57 and y == 11:
+                c.set(x, y, R("cyan", 7))  # north prong sensor tip
+            else:
+                c.set(x, y, R("vblue", 5 if y == 11 else 4))
+    # Central recessed split-spinner intake channel (y=13, x=48..58)
+    for x in range(48, 59):
+        c.set(x, 13, R("cyan", 6) if x in (53, 54) else R("ink", 0 if x >= 56 else 1))
+    c.hline(58, 60, 13, R("ink", 0))
+
+    # Near (south) spinner prong top plane (y=14..15, x=46..61)
+    for x in range(46, 62):
+        if x == 61:
+            c.set(x, 14, R("ink", 0))
+            c.set(x, 15, R("ink", 0))
+        else:
+            c.set(x, 14, R("vblue", 5 if x < 58 else 6))
+            c.set(x, 15, R("wetslate", 6) if x < 56 else R("vsteel", 6))  # crisp 3/4 prong bevel!
+
+    # 5. Near-Side Armored Greenhouse Windows (x=17..46, y=11..16)
+    c.hline(17, 46, 11, R("ink", 0))
+    for y in range(12, 17):
+        for x in range(17, 47):
+            if x in (17, 30, 31, 46):
+                c.set(x, y, R("ink", 0 if x in (17, 46) else 1))
+            else:
+                diag = (x - 17) + (y - 12)
+                c.set(x, y, R("vglass", 6 if diag in (4, 15) else (4 if diag in (5, 16) else 1)))
+    # Side thruster mirror
+    c.fill_rect(44, 15, 3, 2, R("vsteel", 5))
+
+    # 6. Lower Armored Chassis, White NCPD Door Livery & Twin Head/Tail Lamps (x=3..61, y=15..25)
+    for y in range(15, 26):
+        xl = 3
+        xr = 60 if y == 25 else 61
+        for x in range(xl, xr + 1):
+            if y == 15 and x >= 17:
+                continue
+            if y == 16 and 17 <= x <= 46:
+                continue
+            if x in (xl, xr) or y == 25:
+                c.set(x, y, R("ink", 0))
+            elif 22 <= x <= 43 and 17 <= y <= 23:
+                # High-contrast white police door livery matching -n!
+                if x in (22, 43):
+                    c.set(x, y, R("ink", 0))
+                elif x == 31:
+                    c.set(x, y, R("coolwhite", 2))
+                elif y == 17:
+                    c.set(x, y, R("white", 7))
+                else:
+                    c.set(x, y, R("coolwhite", 5 if y <= 20 else 4))
+            elif y == 17:
+                c.set(x, y, R("wetslate", 5))
+            elif y == 24 and 20 <= x <= 43:
+                c.set(x, y, R("cyan", 4))  # subtle police sill conduit glow
+            else:
+                c.set(x, y, R("vblue", 2) if y <= 20 else R("wetslate", 1))
+
+    # Gold & Cobalt NCPD Shield Star on front white door (x=34..37, y=19..22)
+    c.fill_rect(34, 19, 4, 4, R("vblue", 4))
+    c.fill_rect(35, 20, 2, 2, R("amber", 6))
+    c.set(35, 20, R("yellow", 7))
+
+    # Rear crimson/magenta LED tail-bar + Front twin cyan/white laser headlamps
+    c.fill_rect(3, 16, 3, 4, R("red", 5))
+    c.set(4, 17, R("magenta", 6))
+    c.fill_rect(58, 17, 3, 3, R("cyan", 7))
+    c.set(59, 18, R("white", 7))
+    c.hline(57, 60, 22, R("cyan", 5))
+
+    # 7. Front & Rear Shrouded Vectored Hover-Thruster Pods (matching -n 1:1!)
+    _draw_spinner_hover_pod(c, 7, 18, w=12)
+    _draw_spinner_hover_pod(c, 44, 18, w=12)
     return c.im
 
 
 def build_spinner_police_n() -> Image.Image:
-    """cp-v1-prop-spinner-police-n.png (2x3, 32x48)."""
+    """cp-v1-prop-spinner-police-n.png (2x3, 32x48): 3/4 south-facing NCPD hover-spinner."""
     c = Canvas(32, 48)
-    _draw_sedan_nose_base(
-        c, body_ramp="kuro", roof_ramp="coolwhite", accent_ramp="glass", body_w=28, spinner=True
+    _veh_shadow(
+        c, 2, 41, 29, 46, shift_r=1,
+        glow_spans=((3, 9, "cyan"), (22, 28, "cyan")),
     )
-    # Full-width red/cyan police lightbar across roof (x=6..25, y=15..18)
-    c.fill_rect(6, 15, 20, 4, R("kuro", 0))
-    c.fill_rect(7, 16, 8, 2, R("red", 5))
-    c.fill_rect(15, 16, 2, 2, R("white", 6))
-    c.fill_rect(17, 16, 8, 2, R("glass", 6))
-    # Twin front hover-intake pods with cyan thruster slits
-    c.fill_rect(3, 34, 6, 4, R("kuro", 2))
-    c.hline(4, 7, 36, R("glass", 5))
-    c.fill_rect(23, 34, 6, 4, R("kuro", 2))
-    c.hline(24, 27, 36, R("glass", 5))
+
+    # 1. 3/4 Rear Turbine Deck Top Plane peeking at top (x=4..27, y=4..10)
+    for y in range(4, 11):
+        inset = 2 if y == 4 else (1 if y == 5 else 0)
+        xl, xr = 4 + inset, 27 - inset
+        for x in range(xl, xr + 1):
+            if y == 4 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y in (6, 8) and (7 <= x <= 11 or 20 <= x <= 24):
+                c.set(x, y, R("ink", 1))
+            elif y == 7 and x in (8, 23):
+                c.set(x, y, R("cyan", 5))
+            else:
+                c.set(x, y, R("vblue", 4 if x < 18 else 3))
+
+    # 2. Broad 3/4 White Armored Canopy Roof Plane (x=3..28, y=11..22 -> 12px!)
+    for y in range(11, 23):
+        for x in range(3, 29):
+            if y == 11 or x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y in (12, 22):
+                c.set(x, y, R("white", 7 if y == 22 else 6))
+            else:
+                c.set(x, y, R("coolwhite", 6 if x < 19 else 5))
+
+    # Full-width 3D Red / White / Cyan Police Holo-Beacon Bar on Roof (x=6..25, y=14..18)
+    c.stroke_rect(6, 14, 20, 5, R("ink", 0))
+    c.fill_rect(7, 15, 7, 3, R("red", 5))
+    c.hline(8, 12, 15, R("red", 6))
+    c.set(8, 16, R("white", 7))
+    c.fill_rect(14, 15, 4, 3, R("white", 7))
+    c.fill_rect(18, 15, 7, 3, R("cyan", 6))
+    c.hline(19, 23, 15, R("cyan", 7))
+
+    # 3. Raked Panoramic Ballistic Windshield + White Shoulder Cheeks (y=23..30)
+    c.stroke_rect(3, 23, 26, 8, R("ink", 0))
+    draw_glass_pane(c, 5, 24, 26, 29, tint="vglass", bright=True)
+    c.vline(4, 24, 29, R("coolwhite", 5))
+    c.vline(27, 24, 29, R("coolwhite", 4))
+    # Side mirrors
+    c.fill_rect(1, 26, 2, 3, R("vsteel", 5))
+    c.fill_rect(29, 26, 2, 3, R("vsteel", 4))
+
+    # 4. Twin Split Spinner Nose Prongs & Flared Vectored Hover Pods (y=31..43)
+    for y in range(31, 41):
+        for x in range(3, 29):
+            if 14 <= x <= 17:
+                # Deep central split spinner intake channel!
+                if y == 31:
+                    c.set(x, y, R("ink", 0))
+                elif y in (34, 36) and x in (15, 16):
+                    c.set(x, y, R("cyan", 5))
+                else:
+                    c.set(x, y, R("ink", 0 if y >= 38 else 1))
+            elif x in (3, 13, 18, 28):
+                c.set(x, y, R("ink", 0))
+            elif y == 31:
+                c.set(x, y, R("wetslate", 6))
+            elif y == 39:
+                c.set(x, y, R("vsteel", 6))  # prong nose bevel
+            else:
+                c.set(x, y, R("vblue", 4 if x < 14 else 3))
+
+    # NCPD Gold/Blue nose badge on left prong
+    c.fill_rect(9, 34, 3, 2, R("amber", 6))
+
+    # Flared Left & Right Vectored Hover-Thruster Pods (x=1..8 and x=23..30, y=34..43)
+    for px0 in (1, 23):
+        c.stroke_rect(px0, 34, 8, 9, R("ink", 0))
+        c.hline(px0 + 1, px0 + 6, 35, R("vibushi", 5))
+        c.hline(px0 + 1, px0 + 6, 36, R("vsteel", 6))
+        c.fill_rect(px0 + 1, 37, 6, 5, R("wetslate", 1))
+        c.hline(px0 + 1, px0 + 6, 38, R("cyan", 7))
+        c.set(px0 + 2, 38, R("white", 7))
+        c.hline(px0 + 1, px0 + 6, 40, R("cyan", 6))
+
+    # Center recessed chin splitter & twin headlamps (y=40..43)
+    c.fill_rect(9, 40, 14, 4, R("ink", 0))
+    c.fill_rect(9, 40, 4, 2, R("cyan", 7))
+    c.set(10, 40, R("white", 7))
+    c.fill_rect(19, 40, 4, 2, R("cyan", 7))
+    c.set(20, 40, R("white", 7))
+    c.fill_rect(14, 41, 4, 2, R("coolwhite", 6))
+    c.hline(10, 21, 42, R("cyan", 5))
     return c.im
 
 
 def build_cyber_taxi_r() -> Image.Image:
-    """cp-v1-prop-cyber-taxi-r.png (4x2, 64x32)."""
+    """cp-v1-prop-cyber-taxi-r.png (4x2, 64x32): 3/4 right-facing checker neon cyber-taxi."""
     c = Canvas(64, 32)
-    _draw_sedan_side_base(
-        c, body_ramp="yellow", roof_ramp="yellow", accent_ramp="teal", taxi=True
+    _veh_shadow(
+        c, 3, 26, 60, 30, shift_r=1,
+        glow_spans=((20, 43, "cyan"),),
     )
-    # Glowing cyan/pink roof holo-taxi beacon (x=25..34, y=1..4)
-    c.fill_rect(25, 2, 10, 3, R("kuro", 0))
-    c.fill_rect(26, 1, 8, 3, R("glass", 6))
-    c.hline(27, 32, 2, R("white", 6))
-    c.set(25, 3, R("pink", 5))
-    c.set(34, 3, R("pink", 5))
-    # Rugged black bumper guards front & rear
-    c.fill_rect(58, 21, 3, 4, R("kuro", 1))
-    c.fill_rect(3, 21, 3, 4, R("kuro", 1))
+
+    # 1. 5px 3/4 Yellow Trunk Top Plane (x=4..16, y=11..15 -> exact 5px!)
+    for y in range(11, 16):
+        xl = 5 if y == 11 else 4
+        for x in range(xl, 17):
+            if y == 11 or x == xl:
+                c.set(x, y, R("ink", 0))
+            elif y == 15:
+                c.set(x, y, R("yellow", 6))  # crisp 3/4 trunk chine bevel!
+            else:
+                c.set(x, y, R("yellow", 5 if y <= 13 else 4))
+    c.set(4, 12, R("red", 5))  # far-side rear taillight corner peek
+
+    # Sloped 3/4 Rear Windshield (x=14..18, y=5..14)
+    for y in range(5, 15):
+        xl = max(14, 18 - (y - 5) // 2)
+        for x in range(xl, 19):
+            if x == xl or y == 5:
+                c.set(x, y, R("ink", 0))
+            else:
+                c.set(x, y, R("vglass", 5 if x == xl + 1 else 2))
+
+    # 2. 8px 3/4 Yellow Roof Top Plane (x=17..41, y=4..11 -> exact 8px!)
+    for y in range(4, 12):
+        xl = 18 if y == 4 else 17
+        xr = 40 if y == 4 else 41
+        for x in range(xl, xr + 1):
+            if y == 4 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y == 11:
+                c.set(x, y, R("yellow", 7))  # crisp near-side roof drip-rail bevel!
+            elif y == 5:
+                c.set(x, y, R("yellow", 6))
+            elif y == 8 and 20 <= x <= 38:
+                c.set(x, y, R("yellow", 4))  # subtle stamped roof rib
+            else:
+                c.set(x, y, R("yellow", 5 if x < 34 else 4))
+
+    # 3D Glowing Cyan/White/Magenta Holo-Taxi Roof Sign (x=24..35, y=1..6, seated onto 3/4 roof!)
+    c.fill_rect(24, 5, 12, 2, R("ink", 0))
+    c.hline(25, 34, 6, R("vsteel", 4))  # 3/4 roof mounting plinth
+    c.stroke_rect(25, 1, 10, 5, R("ink", 0))
+    c.hline(26, 33, 2, R("cyan", 7))    # 3/4 top holo bevel
+    c.fill_rect(26, 3, 8, 2, R("cyan", 6))
+    c.hline(27, 32, 3, R("white", 7))   # crisp glowing TAXI core bar
+    c.vline(25, 3, 4, R("magenta", 6))  # neon magenta end pips matching -n!
+    c.vline(34, 3, 4, R("magenta", 6))
+
+    # 3. 3/4 Raked Panoramic Front Windshield (x=41..49, y=5..15)
+    for y in range(5, 16):
+        wx0 = 41 + max(0, (y - 11))
+        wx1 = min(49, 42 + (y - 5))
+        for x in range(wx0, wx1 + 1):
+            if x == wx1 or (y == 5 and x >= 41) or (x == wx0 and y >= 12):
+                c.set(x, y, R("ink", 0))
+            else:
+                diag = (x - 41) + (y - 5)
+                c.set(x, y, R("vglass", 7 if diag in (3, 4) else (5 if diag in (5, 9) else 2)))
+
+    # 4. 5px 3/4 Yellow Hood Top Plane (x=46..60, y=11..15 -> exact 5px!)
+    for y in range(11, 16):
+        xl = 48 if y <= 13 else 46
+        xr = 58 if y == 11 else (59 if y in (12, 13) else 60)
+        for x in range(xl, xr + 1):
+            if y == 11 or x == xr:
+                c.set(x, y, R("ink", 0))
+            elif y == 15:
+                c.set(x, y, R("yellow", 7 if x < 57 else 6))  # crisp 3/4 hood chine bevel!
+            elif y == 13 and 51 <= x <= 56:
+                c.set(x, y, R("yellow", 4))  # subtle hood power crease
+            else:
+                c.set(x, y, R("yellow", 6 if y == 12 else 5))
+    c.set(59, 12, R("cyan", 6))  # far-side headlamp corner peek
+
+    # 5. Near-Side Greenhouse Windows (x=17..46, y=12..16)
+    c.hline(17, 46, 12, R("ink", 0))
+    for y in range(13, 17):
+        for x in range(17, 47):
+            if x in (17, 30, 31, 46):
+                c.set(x, y, R("ink", 0 if x in (17, 46) else 1))
+            else:
+                diag = (x - 17) + (y - 13)
+                c.set(x, y, R("vglass", 6 if diag in (4, 14) else (4 if diag == 5 else 1)))
+    c.fill_rect(44, 15, 3, 2, R("yellow", 5))  # yellow side mirror
+
+    # 6. Lower Taxi Body, Black/Yellow Checker Beltline & Bumpers (x=3..60, y=16..25)
+    for y in range(16, 26):
+        for x in range(3, 61):
+            if y == 16 and 17 <= x <= 46:
+                continue
+            if x in (3, 60) or y == 25:
+                c.set(x, y, R("ink", 0))
+            elif y == 17 and 11 <= x <= 49:
+                c.set(x, y, R("ink", 0) if ((x // 2) % 2 == 0) else R("white", 7))
+            elif y == 18 and 11 <= x <= 49:
+                c.set(x, y, R("yellow", 6) if ((x // 2) % 2 == 0) else R("ink", 0))
+            elif y == 24 and 21 <= x <= 42:
+                c.set(x, y, R("cyan", 5))  # neon cyan rocker accent!
+            else:
+                c.set(x, y, R("yellow", 4 if y <= 20 else (3 if y <= 22 else 2)))
+
+    # Door shutlines, handle, rugged black bumper guards, headlamps & amber fog lamp
+    c.vline(30, 19, 23, R("yellow", 1))
+    c.vline(45, 19, 23, R("yellow", 1))
+    c.hline(32, 34, 20, R("ink", 0))
+    c.fill_rect(3, 20, 4, 5, R("vibushi", 1))
+    c.fill_rect(57, 20, 4, 5, R("vibushi", 1))
+    c.fill_rect(3, 17, 3, 3, R("red", 5))
+    c.set(4, 18, R("magenta", 6))
+    c.fill_rect(57, 17, 3, 3, R("cyan", 7))
+    c.set(58, 18, R("white", 7))
+    c.set(58, 21, R("amber", 6))  # amber fog lamp matching -n!
+
+    # Neon Cyan Rim Accents on Both Wheels!
+    _draw_veh_wheel(c, cx=15, cy=25, radius=4, rim_ramp="cyan")
+    _draw_veh_wheel(c, cx=48, cy=25, radius=4, rim_ramp="cyan")
     return c.im
 
 
 def build_cyber_taxi_n() -> Image.Image:
-    """cp-v1-prop-cyber-taxi-n.png (2x3, 32x48)."""
+    """cp-v1-prop-cyber-taxi-n.png (2x3, 32x48): 3/4 south-facing checker neon cyber-taxi."""
     c = Canvas(32, 48)
-    _draw_sedan_nose_base(
-        c, body_ramp="yellow", roof_ramp="yellow", accent_ramp="teal", body_w=26, taxi=True
+    _veh_shadow(
+        c, 3, 41, 28, 46, shift_r=1,
+        glow_spans=((9, 22, "cyan"),),
     )
-    # Glowing cyan holo-beacon crest on roof (x=10..21, y=14..18)
-    c.fill_rect(10, 14, 12, 5, R("kuro", 0))
-    c.fill_rect(11, 15, 10, 3, R("glass", 6))
-    c.hline(13, 18, 16, R("white", 6))
-    # Fog lamps
-    c.set(6, 41, R("orange", 5))
-    c.set(25, 41, R("orange", 5))
+
+    # 1. 3/4 Yellow Rear Trunk Deck peeking at top (x=4..27, y=4..10)
+    for y in range(4, 11):
+        inset = 2 if y == 4 else (1 if y == 5 else 0)
+        xl, xr = 4 + inset, 27 - inset
+        for x in range(xl, xr + 1):
+            if y == 4 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            else:
+                c.set(x, y, R("yellow", 5 if x < 18 else 4))
+
+    # 2. Broad 3/4 Yellow Roof Top Plane (x=3..28, y=11..22)
+    for y in range(11, 23):
+        for x in range(3, 29):
+            if y == 11 or x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y in (12, 22):
+                c.set(x, y, R("yellow", 7 if y == 22 else 6))
+            else:
+                c.set(x, y, R("yellow", 5 if x < 19 else 4))
+
+    # 3D Glowing Cyan/White/Magenta Holo-Taxi Sign on Roof (x=9..22, y=13..18 -> matches -r 1:1!)
+    c.stroke_rect(9, 13, 14, 6, R("ink", 0))
+    c.hline(10, 21, 14, R("cyan", 7))
+    c.fill_rect(10, 15, 12, 3, R("cyan", 6))
+    c.hline(12, 19, 16, R("white", 7))
+    c.vline(10, 15, 17, R("magenta", 6))
+    c.vline(21, 15, 17, R("magenta", 6))
+
+    # 3. Raked Panoramic Front Windshield + Yellow Mirrors (y=23..30)
+    c.stroke_rect(4, 23, 24, 8, R("ink", 0))
+    draw_glass_pane(c, 5, 24, 26, 29, tint="vglass", bright=True)
+    c.fill_rect(1, 26, 3, 3, R("yellow", 5))
+    c.fill_rect(28, 26, 3, 3, R("yellow", 4))
+
+    # 4. 3/4 Yellow Hood Top Plane + 2-Row Black/White/Yellow Checker Brow (x=3..28, y=31..38)
+    for y in range(31, 39):
+        for x in range(3, 29):
+            if x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y == 31:
+                c.set(x, y, R("yellow", 6))
+            elif y == 37 and 5 <= x <= 26:
+                c.set(x, y, R("ink", 0) if ((x // 2) % 2 == 0) else R("white", 7))
+            elif y == 38 and 5 <= x <= 26:
+                c.set(x, y, R("yellow", 6) if ((x // 2) % 2 == 0) else R("ink", 0))
+            else:
+                c.set(x, y, R("yellow", 5 if x < 18 else 4))
+
+    # 5. Rugged Front Bumper, Twin Cyan Headlamps, Amber Fog Lamps & Cyan-Rimmed Tires (y=39..44)
+    c.fill_rect(3, 39, 26, 5, R("vibushi", 1))
+    c.hline(3, 28, 43, R("ink", 0))
+    c.fill_rect(5, 39, 5, 2, R("cyan", 7))
+    c.set(6, 39, R("white", 7))
+    c.fill_rect(22, 39, 5, 2, R("cyan", 7))
+    c.set(23, 39, R("white", 7))
+    c.set(6, 41, R("amber", 6))
+    c.set(25, 41, R("amber", 6))
+    c.fill_rect(13, 40, 6, 2, R("white", 6))
+    c.hline(10, 21, 42, R("cyan", 5))
+    # Front tires with neon cyan outer rim glints
+    c.fill_rect(3, 41, 4, 4, R("ink", 0))
+    c.vline(3, 41, 43, R("cyan", 6))
+    c.fill_rect(25, 41, 4, 4, R("ink", 0))
+    c.vline(28, 41, 43, R("cyan", 6))
     return c.im
 
 
 def build_neon_coupe_r() -> Image.Image:
-    """cp-v1-prop-neon-coupe-r.png (4x2, 64x32)."""
+    """cp-v1-prop-neon-coupe-r.png (4x2, 64x32): 3/4 right-facing crimson street coupe."""
     c = Canvas(64, 32)
-    _draw_sedan_side_base(
-        c, body_ramp="red", roof_ramp="kuro", accent_ramp="pink", sporty=True
+    _veh_shadow(
+        c, 2, 26, 61, 30, shift_r=1,
+        glow_spans=((10, 54, "magenta"),),
     )
-    # Elevated crimson/carbon rear spoiler wing (x=2..9, y=8..13)
-    c.hline(2, 9, 8, R("red", 5))
-    c.hline(2, 9, 9, R("maple", 2))
-    c.vline(4, 10, 12, R("kuro", 1))
-    c.vline(8, 10, 12, R("kuro", 1))
-    # Aggressive dark side intake scoop behind door + magenta racing pinstripe
-    c.fill_rect(22, 19, 4, 4, R("kuro", 0))
-    c.vline(21, 19, 22, R("pink", 5))
-    c.hline(26, 56, 19, R("pink", 4))
+
+    # 1. 5px 3/4 Louvered Rear Engine Deck (x=3..17, y=11..15) + 3D Transverse GT Wing (x=3..9, y=6..13)
+    for y in range(11, 16):
+        xl = 4 if y == 11 else 3
+        for x in range(xl, 18):
+            if y == 11 or x == xl:
+                c.set(x, y, R("ink", 0))
+            elif y == 15:
+                c.set(x, y, R("red", 6))
+            elif x in (9, 12, 15) and y <= 14:
+                c.set(x, y, R("ink", 1))
+            else:
+                c.set(x, y, R("red", 5 if y <= 13 else 4))
+
+    # 3D Transverse Crimson GT Spoiler Wing spanning across rear deck (x=3..9, y=6..13)
+    c.vline(5, 9, 12, R("ink", 0))
+    c.vline(8, 10, 14, R("ink", 0))
+    c.stroke_rect(2, 6, 8, 5, R("ink", 0))
+    c.fill_rect(3, 7, 6, 3, R("red", 5))
+    c.hline(3, 8, 9, R("red", 6))
+
+    # 2. 7px 3/4 Dark-Carbon Targa Roof Top Plane (x=17..40, y=5..11)
+    for y in range(5, 12):
+        xl = 18 if y == 5 else 17
+        xr = 39 if y == 5 else 40
+        for x in range(xl, xr + 1):
+            if y == 5 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y == 11:
+                c.set(x, y, R("vibushi", 6))
+            elif y == 6:
+                c.set(x, y, R("vibushi", 5))
+            else:
+                c.set(x, y, R("vibushi", 4 if x < 32 else 3))
+
+    # 3. 3/4 Raked Front Windshield (x=40..50, y=6..15)
+    for y in range(6, 16):
+        wx0 = 40 + max(0, (y - 11))
+        wx1 = min(50, 41 + (y - 6))
+        for x in range(wx0, wx1 + 1):
+            if x == wx1 or (y == 6 and x >= 40):
+                c.set(x, y, R("ink", 0))
+            else:
+                diag = (x - 40) + (y - 6)
+                c.set(x, y, R("vglass", 7 if diag in (3, 4) else (5 if diag == 8 else 2)))
+
+    # 4. 5px 3/4 Sculpted Crimson NACA-Duct Hood Top Plane (x=46..61, y=11..15)
+    for y in range(11, 16):
+        xl = 48 if y <= 13 else 46
+        xr = 59 if y == 11 else (60 if y in (12, 13) else 61)
+        for x in range(xl, xr + 1):
+            if y == 11 or x == xr:
+                c.set(x, y, R("ink", 0))
+            elif y == 15:
+                c.set(x, y, R("red", 6))
+            elif x in (53, 56) and y in (12, 13):
+                c.set(x, y, R("ink", 0))  # twin NACA hood ducts matching -n!
+            else:
+                c.set(x, y, R("red", 5 if y <= 13 else 4))
+
+    # 5. Side Slit Windows (x=18..46, y=12..16) & Crimson Side Body + Magenta Neon Sill (y=16..25)
+    c.hline(17, 46, 12, R("ink", 0))
+    for y in range(13, 17):
+        for x in range(18, 47):
+            if x in (18, 32, 46):
+                c.set(x, y, R("ink", 0))
+            else:
+                c.set(x, y, R("vglass", 5 if (x + y) % 7 == 0 else 2))
+
+    for y in range(16, 26):
+        for x in range(2, 62):
+            if y == 16 and 18 <= x <= 45:
+                continue
+            if x in (2, 61) or y == 25:
+                c.set(x, y, R("ink", 0))
+            elif y == 18 and 25 <= x <= 57:
+                c.set(x, y, R("magenta", 5))  # hot magenta racing pinstripe
+            elif 21 <= x <= 24 and 18 <= y <= 22:
+                c.set(x, y, R("magenta", 6) if x == 21 else R("ink", 0))  # side air-intake scoop
+            elif y == 24 and 8 <= x <= 56:
+                c.set(x, y, R("magenta", 6))  # neon pink underglow sill!
+            else:
+                c.set(x, y, R("red", 5 if y == 17 else (4 if y <= 20 else 2)))
+
+    c.fill_rect(2, 17, 3, 3, R("magenta", 6))
+    c.fill_rect(58, 17, 3, 3, R("cyan", 7))
+    c.set(59, 18, R("white", 7))
+
+    _draw_veh_wheel(c, cx=15, cy=25, radius=4, rim_ramp="magenta")
+    _draw_veh_wheel(c, cx=48, cy=25, radius=4, rim_ramp="magenta")
     return c.im
 
 
 def build_neon_coupe_n() -> Image.Image:
-    """cp-v1-prop-neon-coupe-n.png (2x3, 32x48)."""
+    """cp-v1-prop-neon-coupe-n.png (2x3, 32x48): 3/4 south-facing crimson street coupe."""
     c = Canvas(32, 48)
-    _draw_sedan_nose_base(
-        c, body_ramp="red", roof_ramp="kuro", accent_ramp="pink", body_w=28, sporty=True
+    _veh_shadow(
+        c, 2, 41, 29, 46, shift_r=1,
+        glow_spans=((7, 24, "magenta"),),
     )
-    # Wide GT rear spoiler wing across top (x=3..28, y=3..5)
-    c.fill_rect(3, 3, 26, 2, R("red", 5))
-    c.hline(3, 28, 5, R("maple", 1))
-    # Continuous neon cyan/pink laser visor lightbar across wedge nose
-    c.hline(4, 27, 39, R("pink", 5))
-    c.hline(5, 10, 40, R("glass", 6))
-    c.hline(21, 26, 40, R("glass", 6))
+
+    # 1. Wide GT Rear Spoiler Wing + Louvered Crimson Rear Engine Deck (x=3..28, y=3..11)
+    c.stroke_rect(3, 3, 26, 3, R("ink", 0))
+    c.hline(4, 27, 4, R("red", 6))
+    for y in range(6, 12):
+        for x in range(4, 28):
+            if x in (4, 27):
+                c.set(x, y, R("ink", 0))
+            elif y in (7, 9) and 7 <= x <= 24:
+                c.set(x, y, R("ink", 0))
+            else:
+                c.set(x, y, R("red", 5 if x < 18 else 4))
+
+    # 2. 3/4 Dark-Carbon Roof Top Plane (x=3..28, y=11..22)
+    for y in range(11, 23):
+        for x in range(3, 29):
+            if y == 11 or x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y in (12, 22):
+                c.set(x, y, R("vibushi", 6 if y == 22 else 5))
+            else:
+                c.set(x, y, R("vibushi", 4 if x < 19 else 3))
+
+    # 3. Raked Front Windshield + Crimson Aero Mirrors (y=23..30)
+    c.stroke_rect(3, 23, 26, 8, R("ink", 0))
+    draw_glass_pane(c, 5, 24, 26, 29, tint="vglass", bright=True)
+    c.fill_rect(1, 26, 2, 3, R("red", 5))
+    c.fill_rect(29, 26, 2, 3, R("red", 4))
+
+    # 4. 3/4 Crimson NACA-Duct Wedge Hood Plane (x=3..28, y=31..38)
+    for y in range(31, 39):
+        for x in range(3, 29):
+            if x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y in (31, 38):
+                c.set(x, y, R("red", 6))
+            elif x in (8, 9, 22, 23) and y in (34, 35):
+                c.set(x, y, R("ink", 0))
+            else:
+                c.set(x, y, R("red", 5 if x < 18 else 4))
+
+    # 5. Laser Visor Lightbar, Splitter & Magenta-Rimmed Tires (y=39..44)
+    c.fill_rect(3, 39, 26, 5, R("ink", 1))
+    c.hline(4, 27, 39, R("magenta", 6))
+    c.hline(5, 10, 40, R("cyan", 7))
+    c.hline(21, 26, 40, R("cyan", 7))
+    c.hline(6, 25, 42, R("magenta", 6))
+    c.fill_rect(3, 41, 4, 4, R("ink", 0))
+    c.vline(3, 41, 43, R("magenta", 6))
+    c.fill_rect(25, 41, 4, 4, R("ink", 0))
+    c.vline(28, 41, 43, R("magenta", 6))
     return c.im
 
 
 def build_cyber_bike_r() -> Image.Image:
-    """cp-v1-prop-cyber-bike-r.png (2x2, 32x32), Akira-inspired crimson/cyan cyber-motorcycle."""
+    """cp-v1-prop-cyber-bike-r.png (2x2, 32x32): 3/4 crimson superbike with hubless cyan-rimmed tires."""
     c = Canvas(32, 32)
-    draw_shadow_rect(c, 3, 25, 29, 29, shift_r=1)
+    _veh_shadow(
+        c, 2, 25, 29, 29, shift_r=1,
+        glow_spans=((5, 11, "cyan"), (21, 27, "cyan")),
+    )
 
-    # Fat front & rear shrouded cyber-wheels with glowing cyan hub rings
-    draw_cyber_wheel_side(c, cx=8, cy=22, radius=5, accent="glass", hub_glow=True)
-    draw_cyber_wheel_side(c, cx=23, cy=22, radius=5, accent="glass", hub_glow=True)
+    # 1. Wide Hubless Neon-Rimmed Superbike Tires (matching -n!)
+    _draw_hubless_wheel(c, cx=7, cy=22, radius=5, rim_ramp="cyan")
+    _draw_hubless_wheel(c, cx=24, cy=22, radius=5, rim_ramp="cyan")
 
-    # Sculpted low-slung crimson fairing, stepped 3/4 saddle top & nose cowling
-    # Rear tail fin & cowling (x=3..12, y=10..20)
-    for y in range(10, 20):
-        x0 = 3 + max(0, 13 - y)
-        for x in range(x0, 13):
-            c.set(x, y, R("red", 0 if (y == 10 or x == x0) else (5 if y <= 13 else 3)))
-    c.fill_rect(3, 13, 2, 2, R("pink", 5))  # tail LED
-
-    # Low-slung 3/4 dark leather rider cockpit seat + backrest (x=11..19, y=13..21)
-    for y in range(13, 22):
-        for x in range(11, 20):
-            if y == 13:
-                c.set(x, y, R("kuro", 4))  # 3/4 top seat plane highlight
-            elif y <= 16:
-                c.set(x, y, R("kuro", 3 if x < 17 else 2))
+    # 2. 4px 3/4 Crimson Rear Tail Cowling Top Plane (x=2..10, y=10..13) + Twin Exhausts
+    for y in range(10, 18):
+        xl = 3 if y in (10, 17) else 2
+        xr = 10
+        for x in range(xl, xr + 1):
+            if y == 10 or x == xl:
+                c.set(x, y, R("ink", 0))
+            elif y == 13:
+                c.set(x, y, R("crimson", 6))  # crisp 3/4 tail top-plane bevel!
+            elif y < 13:
+                c.set(x, y, R("red", 6 if y == 11 else 5))
             else:
-                c.set(x, y, R("red", 4 if y == 17 else (3 if y < 20 else 1)))
+                c.set(x, y, R("red", 4 if y <= 15 else 2))
+    c.fill_rect(2, 12, 2, 2, R("magenta", 6))  # glowing tail LED
+    c.hline(2, 5, 17, R("vsteel", 6))         # twin chrome exhaust pipe
 
-    # Raked cyan bubble windscreen + enclosed front hub-steered fairing (x=17..29, y=6..21)
-    for y in range(6, 15):
-        wx0 = 17 + (y - 6) // 2
-        wx1 = min(26, 20 + (y - 6))
+    # 3. 4px 3/4 Contoured Dark Saddle Top Plane (x=10..16, y=13..17 — clearly visible from above!)
+    c.stroke_rect(10, 12, 7, 6, R("ink", 0))
+    c.hline(11, 15, 13, R("vibushi", 5))      # sunlit 3/4 seat top pad
+    c.hline(11, 15, 14, R("vibushi", 4))
+    c.hline(11, 15, 15, R("vibushi", 6))      # near-side seat bolster bevel!
+    c.hline(11, 15, 16, R("wetslate", 2))
+
+    # 4. 5px 3/4 Crimson Aerodynamic Fuel-Tank & Cowling Top Plane (x=16..28, y=9..14)
+    for y in range(9, 15):
+        xl = 17 if y == 9 else 16
+        xr = min(28, 24 + (y - 9))
+        for x in range(xl, xr + 1):
+            if y == 9 or x == xr or (x == xl and y <= 11):
+                c.set(x, y, R("ink", 0))
+            elif y == 14:
+                c.set(x, y, R("crimson", 6))  # crisp 3/4 tank/cowl chine bevel!
+            elif x in (17, 18) and y == 11:
+                c.set(x, y, R("cyan", 6))     # recessed tank-top digital HUD gauge (matches -n!)
+            else:
+                c.set(x, y, R("red", 6 if y <= 11 else 5))
+
+    # 3/4 Clip-On Handlebars & Grips spanning north-to-south at cockpit neck (x=17..20)
+    c.set(18, 8, R("ink", 0))
+    c.set(19, 8, R("vsteel", 6))  # far handlebar grip
+    c.set(19, 13, R("vsteel", 7)) # near handlebar bar-end
+    c.set(18, 13, R("ink", 0))
+
+    # 5. Raked 3/4 Cyan Bubble Windscreen (x=19..26, y=5..10)
+    for y in range(5, 11):
+        wx0 = 19 + (y - 5) // 2
+        wx1 = min(26, 21 + (y - 5))
         for x in range(wx0, wx1 + 1):
-            c.set(x, y, R("glass", 6 if x == wx0 + 1 else (4 if y < 11 else 2)))
-    for y in range(12, 22):
-        fx0 = 18
-        fx1 = min(29, 23 + (y - 12))
-        for x in range(fx0, fx1 + 1):
-            if x == fx1 or y == 21:
-                c.set(x, y, R("red", 0))
-            elif y <= 15:
-                c.set(x, y, R("red", 5))
+            if x == wx1 or y == 5:
+                c.set(x, y, R("ink", 0))
+            elif x == wx0:
+                c.set(x, y, R("cyan", 7))
             else:
-                c.set(x, y, R("red", 4 if y < 19 else 2))
-    # Sticker decals (yellow/white pixel stripe) & bright front twin laser headlamp + kickstand
-    c.fill_rect(21, 16, 3, 2, R("yellow", 5))
-    c.fill_rect(24, 17, 2, 2, R("white", 6))
-    c.fill_rect(27, 17, 3, 2, R("glass", 6))
-    c.line_kick = [(15, 22), (14, 24), (13, 26)]
-    for kx, ky in c.line_kick:
-        c.set(kx, ky, R("steel", 3))
+                c.set(x, y, R("vglass", 6 if y <= 7 else 4))
+
+    # 6. Lower Sculpted Crimson Fairing, Hub-Steer Swingarm & Laser Headlamp (x=10..29, y=15..21)
+    for y in range(15, 22):
+        xl = 10 if y >= 18 else 16
+        xr = min(29, 27 + (y - 15))
+        for x in range(xl, xr + 1):
+            if x == xr or y == 21 or (x == xl and y >= 18):
+                c.set(x, y, R("ink", 0))
+            elif y == 20 and 12 <= x <= 21:
+                c.set(x, y, R("vsteel", 5))   # hub-center steering arm!
+            else:
+                c.set(x, y, R("red", 4 if y <= 17 else 3))
+
+    # Iconic capsule racing decals + twin cyan/white front headlamp + solid kickstand strut
+    c.fill_rect(20, 16, 3, 2, R("amber", 6))
+    c.fill_rect(23, 17, 2, 2, R("white", 7))
+    c.fill_rect(27, 15, 3, 3, R("cyan", 7))
+    c.set(28, 16, R("white", 7))
+    for kx, ky in ((15, 22), (14, 23), (14, 24), (13, 25), (13, 26)):
+        c.set(kx, ky, R("vsteel", 5))
+        c.set(kx + 1, ky, R("ink", 0))
     return c.im
 
 
 def build_cyber_bike_n() -> Image.Image:
-    """cp-v1-prop-cyber-bike-n.png (1x2, 16x32), cyber-motorcycle nose view."""
+    """cp-v1-prop-cyber-bike-n.png (1x2, 16x32): 3/4 south-facing crimson superbike."""
     c = Canvas(16, 32)
-    draw_shadow_rect(c, 3, 26, 12, 30, shift_r=1)
+    _veh_shadow(
+        c, 3, 26, 12, 30, shift_r=1,
+        glow_spans=((5, 10, "cyan"),),
+    )
 
-    # Rear tail fin & exhaust tips peeking at top (x=5..10, y=3..8)
-    c.fill_rect(5, 3, 6, 5, R("red", 3))
-    c.hline(6, 9, 3, R("red", 5))
-    c.set(4, 7, R("steel", 4))
-    c.set(11, 7, R("steel", 4))
+    # 1. 3/4 Crimson Rear Tail Fin & Twin Exhausts peeking at top (x=4..11, y=3..7)
+    c.stroke_rect(5, 3, 6, 5, R("ink", 0))
+    c.fill_rect(6, 4, 4, 3, R("red", 5))
+    c.hline(6, 9, 4, R("red", 6))
+    c.set(4, 6, R("vsteel", 6))
+    c.set(11, 6, R("vsteel", 6))
 
-    # 3/4 Rider seat & tank top plane (x=4..11, y=8..14)
-    c.fill_rect(4, 8, 8, 7, R("kuro", 2))
-    c.fill_rect(5, 9, 6, 4, R("kuro", 4))
-    # Wide clip-on handlebars & bar-end mirrors (x=1..14, y=12..15)
-    c.hline(1, 14, 13, R("steel", 4))
-    c.fill_rect(1, 12, 2, 3, R("kuro", 1))
-    c.fill_rect(13, 12, 2, 3, R("kuro", 1))
+    # 2. 3/4 Contoured Dark Saddle Top Plane (x=4..11, y=7..10)
+    c.stroke_rect(4, 7, 8, 4, R("ink", 0))
+    c.fill_rect(5, 8, 6, 2, R("vibushi", 5))
+    c.hline(5, 10, 9, R("vibushi", 4))
 
-    # Raked cyan bubble windscreen (x=4..11, y=13..19)
-    c.stroke_rect(4, 13, 8, 7, R("kuro", 0))
-    draw_glass_pane(c, 5, 14, 10, 18, tint="glass", bright=True)
+    # 3. 3/4 Crimson Fuel-Tank Top Crown + Wide Clip-On Handlebars (x=1..14, y=10..14)
+    c.stroke_rect(4, 10, 8, 4, R("ink", 0))
+    c.fill_rect(5, 11, 6, 2, R("red", 6))
+    c.hline(7, 8, 11, R("cyan", 6))  # tank-top digital HUD gauge matching -r!
+    c.hline(1, 14, 12, R("vsteel", 6))
+    c.fill_rect(1, 11, 2, 3, R("ink", 0))
+    c.fill_rect(13, 11, 2, 3, R("ink", 0))
 
-    # Crimson sculpted nose fairing + bright cyan/white twin headlamp (x=3..12, y=19..25)
-    for y in range(19, 26):
-        inset = 1 if y >= 24 else 0
+    # 4. Raked Cyan Bubble Windscreen (x=4..11, y=14..18)
+    c.stroke_rect(4, 14, 8, 5, R("ink", 0))
+    draw_glass_pane(c, 5, 15, 10, 17, tint="vglass", bright=True)
+    c.hline(5, 10, 15, R("cyan", 6))
+
+    # 5. Sculpted Crimson Nose Cowling + Decals + Twin Cyan Headlamp (x=3..12, y=18..24)
+    for y in range(18, 25):
+        inset = 1 if y == 24 else 0
         for x in range(3 + inset, 13 - inset):
-            if x in (3 + inset, 12 - inset):
-                c.set(x, y, R("red", 0))
+            if x in (3 + inset, 12 - inset) or y == 24:
+                c.set(x, y, R("ink", 0))
+            elif y == 18:
+                c.set(x, y, R("crimson", 6))
             else:
-                c.set(x, y, R("red", 5 if y <= 21 else 3))
-    c.fill_rect(5, 22, 6, 2, R("glass", 6))
-    c.hline(6, 9, 22, R("white", 6))
+                c.set(x, y, R("red", 6 if y <= 20 else 4))
+    c.set(4, 20, R("amber", 6))
+    c.set(11, 20, R("amber", 6))
+    c.fill_rect(5, 21, 6, 2, R("cyan", 7))
+    c.hline(6, 9, 21, R("white", 7))
 
-    # Fat front tire & glowing cyan hub rim (x=5..10, y=24..29)
-    c.fill_rect(5, 24, 6, 6, R("kuro", 0))
-    c.fill_rect(6, 25, 4, 4, R("kuro", 2))
-    c.vline(5, 25, 28, R("glass", 5))
-    c.vline(10, 25, 28, R("glass", 5))
+    # 6. Wide Fat Hubless Neon-Cyan-Rimmed Front Tire + Crimson Fork Shrouds (x=3..12, y=23..29)
+    c.fill_rect(4, 23, 8, 6, R("ink", 0))
+    c.hline(5, 10, 29, R("ink", 0))
+    c.fill_rect(6, 24, 4, 5, R("wetslate", 2))
+    c.hline(6, 9, 24, R("wetslate", 3))
+    c.vline(5, 24, 28, R("cyan", 7))
+    c.vline(10, 24, 28, R("cyan", 6))
+    # Sculpted crimson hub-steer side fork cheeks clasping wheel!
+    c.vline(3, 23, 26, R("ink", 0))
+    c.vline(4, 23, 26, R("red", 5))
+    c.vline(11, 23, 26, R("red", 4))
+    c.vline(12, 23, 26, R("ink", 0))
     return c.im
 
 
 def build_trauma_van_r() -> Image.Image:
-    """cp-v1-prop-trauma-van-r.png (5x2, 80x32), white/teal armored emergency med-evac van."""
+    """cp-v1-prop-trauma-van-r.png (5x2, 80x32): 3/4 armored med-evac van with roof crimson cross & beacons."""
     c = Canvas(80, 32)
-    draw_shadow_rect(c, 4, 26, 77, 30, shift_r=1)
+    _veh_shadow(
+        c, 4, 26, 77, 30, shift_r=1,
+        glow_spans=((15, 23, "teal"), (57, 65, "teal")),
+    )
 
-    # 1. Broad 3/4 White Armored Roof Plane (x=5..60, y=3..11 -> 9px tall!)
-    for y in range(3, 12):
-        x0 = 6 if y in (3, 11) else 5
-        x1 = 59 + (y - 3) // 3
-        for x in range(x0, x1 + 1):
-            if y == 3 or x == x0:
-                c.set(x, y, R("coolwhite", 0))
-            elif y in (4, 11):
+    # 1. 10px 3/4 Armored White Roof Top Plane (x=5..60, y=2..11 -> exact 10px!)
+    for y in range(2, 12):
+        xl = 6 if y == 2 else 5
+        xr = 59 if y == 2 else 60
+        for x in range(xl, xr + 1):
+            if y == 2 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y == 11:
+                c.set(x, y, R("white", 7))  # crisp 1px near-side roof cant-rail bevel!
+            elif y == 3:
                 c.set(x, y, R("white", 6))
-            elif y in (6, 9) and 9 <= x <= 54:
-                c.set(x, y, R("coolwhite", 3))  # stamped roof ribs
             else:
-                c.set(x, y, R("coolwhite", 5 if x < 48 else 4))
+                c.set(x, y, R("coolwhite", 6 if (x < 46 and y <= 7) else 5))
 
-    # Rooftop air-filtration pod + front & rear red/cyan emergency lightbars
-    draw_box34(c, 22, 2, 14, 4, 3, "steel", top_idx=5, front_idx=3, seed=91)
-    for lx in (8, 53):
-        c.fill_rect(lx, 2, 8, 3, R("kuro", 0))
-        c.fill_rect(lx + 1, 2, 3, 2, R("red", 5))
-        c.fill_rect(lx + 4, 2, 3, 2, R("glass", 6))
+    # Compact 3/4 Cryo-Filtration Roof Hatch behind cross (x=13..21, y=4..9 — matches -n roof peek!)
+    c.stroke_rect(13, 4, 9, 6, R("coolwhite", 3))
+    c.fill_rect(14, 5, 7, 4, R("vsteel", 5))
+    c.hline(14, 20, 5, R("vsteel", 6))
+    c.set(15, 7, R("teal", 5))
 
-    # 2. 3/4 Angled Armored Cab Windshield & Snub Nose (x=59..76, y=5..17)
-    for y in range(5, 17):
-        wx0 = 59 + (y - 5) // 2
-        wx1 = min(72, 62 + (y - 5))
+    # Foreshortened Crimson Medical Cross Painted ON the 10px 3/4 Roof Top Plane (x=25..39, y=3..10)
+    # Matches trauma-van-n's roof medical cross 1:1!
+    c.fill_rect(25, 3, 15, 7, R("white", 7))
+    # Transverse vertical arm of cross (x=30..34, y=4..9 -> 5x6)
+    c.fill_rect(30, 4, 5, 6, R("red", 4))
+    # Longitudinal horizontal arm of cross (x=26..38, y=6..7 -> 13x2)
+    c.fill_rect(26, 6, 13, 2, R("red", 4))
+    c.hline(30, 33, 4, R("red", 5))
+    c.hline(26, 37, 6, R("red", 5))
+
+    # Red / White / Cyan Emergency Beacons ON the Roof Top Plane (matching -n 1:1!)
+    # Front-brow full-width transverse strobe bar (x=53..59, y=1..10)
+    c.stroke_rect(53, 1, 7, 10, R("ink", 0))
+    c.fill_rect(54, 2, 5, 3, R("cyan", 6))    # north half: cyan
+    c.hline(55, 57, 2, R("cyan", 7))
+    c.hline(54, 58, 5, R("white", 7))         # center: white flash
+    c.fill_rect(54, 6, 5, 4, R("red", 5))     # south half: red
+    c.hline(55, 57, 6, R("red", 6))
+    c.set(55, 7, R("white", 7))
+    # Rear corner emergency beacons (x=6..10: north cyan y=2..4, south red y=8..10)
+    c.stroke_rect(6, 1, 5, 4, R("ink", 0))
+    c.fill_rect(7, 2, 3, 2, R("cyan", 7))
+    c.stroke_rect(6, 7, 5, 4, R("ink", 0))
+    c.fill_rect(7, 8, 3, 2, R("red", 5))
+
+    # 2. 3/4 Sloped Armored Cab Windshield (x=60..70, y=3..12) & 5px Teal Armored Hood Top Plane (x=65..76, y=11..15)
+    for y in range(3, 13):
+        wx0 = 60 + max(0, (y - 9))
+        wx1 = min(70, 61 + (y - 3))
         for x in range(wx0, wx1 + 1):
-            if x == wx0:
-                c.set(x, y, R("coolwhite", 4))
-            elif x == wx1:
-                c.set(x, y, R("kuro", 0))
+            if x == wx1 or (y == 3 and x >= 60):
+                c.set(x, y, R("ink", 0))
+            elif x == (wx0 + wx1) // 2 and 5 <= y <= 11:
+                c.set(x, y, R("ink", 1))  # armored center windshield mullion
             else:
-                diag = (x - 59) + (y - 5)
-                c.set(x, y, R("glass", 6 if diag == 4 else (5 if diag == 5 else 2)))
-    for y in range(11, 18):
-        for x in range(68 + (y - 11) // 2, min(76, 72 + (y - 11) // 2) + 1):
-            c.set(x, y, R("teal", 4 if y < 15 else 3))
+                diag = (x - 60) + (y - 3)
+                c.set(x, y, R("vglass", 7 if diag in (4, 5) else (5 if diag in (6, 10) else 2)))
 
-    # 3. Side Armored Med-Bay, Sliding Door, Cab Window & Teal/Red Livery (x=5..76, y=12..25)
-    for y in range(12, 26):
-        xr = 76 if y >= 16 else 69 + (y - 12)
+    # 5px 3/4 Sloped Teal Armored Hood Top Plane + Red Brow Pinstripe (x=65..76, y=11..15 -> matches -n!)
+    c.hline(65, 72, 11, R("ink", 0))
+    for y in range(12, 16):
+        xl = 65
+        xr = min(76, 73 + (y - 11))
+        for x in range(xl, xr + 1):
+            if x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y == 15:
+                c.set(x, y, R("red", 5))   # vermilion front nose pinstripe matching -n y=36!
+            else:
+                c.set(x, y, R("teal", 6 if y == 12 else 5))
+
+    # 3. Side Trauma Med-Bay, Double Sliding Doors, Cab Window & Medical Livery (x=5..76, y=12..25)
+    c.hline(5, 64, 12, R("ink", 0))
+    for y in range(13, 26):
+        xr = 76
         for x in range(5, xr + 1):
-            if x >= 60 and y <= 15:
+            if y <= 15 and x >= 65:
                 continue
             if x in (5, xr) or y == 25:
-                c.set(x, y, R("kuro", 0))
-            elif 12 <= y <= 17 and 53 <= x <= 65:
-                # Armored cab door window
-                if x in (53, 65) or y in (12, 17):
-                    c.set(x, y, R("kuro", 1))
+                c.set(x, y, R("ink", 0))
+            elif 52 <= x <= 62 and 13 <= y <= 17:
+                # Armored cab door window separated from hood by crisp white A-pillar at x=63..64!
+                if x in (52, 62) or y in (13, 17):
+                    c.set(x, y, R("ink", 0))
                 else:
-                    c.set(x, y, R("glass", 5 if (x + y) % 7 == 0 else 2))
-            elif 19 <= y <= 21:
-                # High-vis Trauma Team teal + vermilion emergency stripe
-                c.set(x, y, R("red", 4) if (y == 19 and x % 8 < 5) else R("teal", 3 if y == 21 else 4))
+                    c.set(x, y, R("vglass", 6 if (x + y) % 7 == 0 else 2))
+            elif y == 19:
+                c.set(x, y, R("red", 5) if (x % 7 < 5) else R("white", 7))
+            elif y in (20, 21):
+                c.set(x, y, R("teal", 5 if y == 20 else 4))
             elif y >= 23:
-                c.set(x, y, R("kuro", 2 if y == 23 else 1))
+                c.set(x, y, R("wetslate", 2 if y == 23 else 1))
             else:
-                c.set(x, y, R("coolwhite", 5 if y == 12 else 4))
+                c.set(x, y, R("coolwhite", 5 if y <= 15 else 4))
 
-    # Crisp pixel Red/White Medical Cross Emblem on med-bay side (x=15..23, y=13..21)
-    c.fill_rect(15, 13, 9, 8, R("white", 6))
-    c.fill_rect(18, 14, 3, 6, R("red", 4))
-    c.fill_rect(16, 16, 7, 2, R("red", 4))
-    # Armored sliding bay door seam & trauma floodlights
-    c.stroke_rect(31, 13, 18, 11, R("coolwhite", 2))
-    c.fill_rect(34, 14, 12, 4, R("glass", 2))
-    c.hline(35, 38, 15, R("glass", 5))
-    # Heavy front steel bull-bar + twin bright headlamps + rear red strobes
-    c.fill_rect(73, 17, 3, 4, R("glass", 6))
-    c.fill_rect(75, 18, 3, 7, R("steel", 2))
-    c.vline(76, 18, 24, R("steel", 4))
-    c.fill_rect(5, 15, 2, 5, R("red", 5))
+    # Side Red/White Medical Cross Emblem on rear med-bay panel (x=12..20, y=13..19)
+    c.fill_rect(12, 13, 9, 6, R("white", 7))
+    c.fill_rect(15, 14, 3, 5, R("red", 5))
+    c.fill_rect(13, 15, 7, 2, R("red", 5))
 
-    draw_cyber_wheel_side(c, cx=19, cy=25, radius=4, accent="teal", hub_glow=True)
-    draw_cyber_wheel_side(c, cx=61, cy=25, radius=4, accent="teal", hub_glow=True)
+    # Double Armored Trauma Bay Doors + Ballistic Viewports + Med-Ready LED (x=28..49, y=13..23)
+    c.stroke_rect(28, 13, 22, 11, R("coolwhite", 2))
+    c.vline(38, 13, 23, R("ink", 1))
+    c.vline(39, 13, 23, R("coolwhite", 6))
+    c.hline(32, 45, 13, R("emerald", 6))
+    for vx in (31, 41):
+        c.stroke_rect(vx, 14, 6, 4, R("ink", 0))
+        c.fill_rect(vx + 1, 15, 4, 2, R("vglass", 4))
+        c.set(vx + 1, 15, R("vglass", 6))
+
+    # Cab side mirror, heavy front steel bull-bar, twin cyan headlamps, amber fog light & rear strobes
+    c.fill_rect(64, 15, 3, 3, R("wetslate", 3))
+    c.fill_rect(72, 16, 3, 3, R("cyan", 7))
+    c.set(73, 17, R("white", 7))
+    c.set(73, 21, R("amber", 6))
+    c.stroke_rect(74, 17, 4, 8, R("ink", 0))
+    c.vline(75, 18, 23, R("vsteel", 6))
+    c.vline(76, 18, 23, R("vsteel", 4))
+    c.fill_rect(5, 14, 2, 5, R("red", 5))
+
+    _draw_veh_wheel(c, cx=19, cy=25, radius=4, rim_ramp="teal")
+    _draw_veh_wheel(c, cx=61, cy=25, radius=4, rim_ramp="teal")
     return c.im
 
 
 def build_trauma_van_n() -> Image.Image:
-    """cp-v1-prop-trauma-van-n.png (2x3, 32x48), armored med-evac van nose view."""
+    """cp-v1-prop-trauma-van-n.png (2x3, 32x48): 3/4 south-facing armored med-evac van."""
     c = Canvas(32, 48)
-    draw_shadow_rect(c, 2, 42, 29, 46, shift_r=1)
+    _veh_shadow(
+        c, 2, 42, 29, 46, shift_r=1,
+        glow_spans=((8, 23, "teal"),),
+    )
 
-    # Broad 3/4 White/Teal Van Roof (x=3..28, y=3..22 -> 20px tall!)
-    draw_box34(c, 3, 3, 26, 19, 22, "coolwhite", top_idx=5, front_idx=4, seed=97)
-    # Red Medical Cross painted on 3/4 roof plane (x=11..20, y=6..14)
-    c.fill_rect(14, 6, 4, 8, R("red", 4))
-    c.fill_rect(11, 9, 10, 3, R("red", 4))
-    # Full-width red/cyan emergency strobe bar at roof brow (x=4..27, y=19..22)
-    c.fill_rect(4, 19, 24, 3, R("kuro", 0))
-    c.fill_rect(5, 20, 9, 2, R("red", 5))
-    c.fill_rect(14, 20, 4, 2, R("white", 6))
-    c.fill_rect(18, 20, 9, 2, R("glass", 6))
+    # Rear Cryo-Filtration Roof Hatch peeking at very top (x=11..20, y=2..4 — matches -r!)
+    c.stroke_rect(11, 2, 10, 3, R("ink", 0))
+    c.hline(12, 19, 3, R("vsteel", 6))
 
-    # Armored Cab Windshield & Side Floodlight Mirrors (y=23..32)
-    c.stroke_rect(4, 23, 24, 10, R("kuro", 0))
-    draw_glass_pane(c, 5, 24, 26, 31, tint="glass", bright=True)
-    c.fill_rect(1, 26, 2, 5, R("kuro", 1))
-    c.fill_rect(29, 26, 2, 5, R("kuro", 1))
+    # 1. Clean 3/4 Armored White Roof Top Plane (x=3..28, y=4..21 — zero noisy speckles!)
+    for y in range(4, 22):
+        for x in range(3, 29):
+            if y == 4 or x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y == 5:
+                c.set(x, y, R("white", 7))
+            else:
+                c.set(x, y, R("coolwhite", 6 if x < 19 else 5))
 
-    # Teal & Vermilion Front Fascia + Heavy Bull-Bar (y=33..44)
-    c.fill_rect(3, 33, 26, 4, R("teal", 4))
-    c.hline(4, 27, 36, R("red", 4))
-    c.fill_rect(3, 37, 26, 7, R("kuro", 1))
-    # High-intensity headlamps + steel push-bar
-    c.fill_rect(4, 37, 5, 3, R("glass", 6))
-    c.fill_rect(23, 37, 5, 3, R("glass", 6))
-    c.stroke_rect(9, 37, 14, 6, R("steel", 4))
-    c.hline(10, 21, 40, R("steel", 3))
-    c.set(6, 41, R("yellow", 5))
-    c.set(25, 41, R("yellow", 5))
+    # Bold Crimson Medical Cross on White Roof Pad (x=10..21, y=6..16)
+    c.fill_rect(10, 6, 12, 11, R("white", 7))
+    c.fill_rect(14, 7, 4, 9, R("red", 4))
+    c.fill_rect(11, 10, 10, 3, R("red", 4))
+    c.hline(14, 17, 7, R("red", 5))
+    c.hline(11, 19, 10, R("red", 5))
+
+    # Full-width Red / White / Cyan Emergency Strobe Bar at Roof Brow (x=4..27, y=18..21)
+    c.stroke_rect(4, 18, 24, 4, R("ink", 0))
+    c.fill_rect(5, 19, 8, 2, R("red", 5))
+    c.hline(6, 11, 19, R("red", 6))
+    c.fill_rect(13, 19, 6, 2, R("white", 7))
+    c.fill_rect(19, 19, 8, 2, R("cyan", 6))
+    c.hline(20, 25, 19, R("cyan", 7))
+
+    # 2. Armored Ballistic Cab Windshield + Center Mullion + Side Floodlight Mirrors (y=22..30)
+    c.stroke_rect(3, 22, 26, 9, R("ink", 0))
+    draw_glass_pane(c, 5, 23, 26, 29, tint="vglass", bright=True)
+    c.vline(15, 23, 29, R("ink", 1))
+    c.vline(4, 23, 29, R("coolwhite", 5))
+    c.vline(27, 23, 29, R("coolwhite", 4))
+    c.fill_rect(1, 25, 2, 5, R("wetslate", 3))
+    c.fill_rect(29, 25, 2, 5, R("wetslate", 2))
+
+    # 3. 3/4 Sloped Teal Armored Hood + Vermilion Pinstripe (x=3..28, y=31..36 — matches -r!)
+    for y in range(31, 37):
+        for x in range(3, 29):
+            if x in (3, 28):
+                c.set(x, y, R("ink", 0))
+            elif y == 31:
+                c.set(x, y, R("teal", 6))
+            elif y == 36:
+                c.set(x, y, R("red", 5))
+            else:
+                c.set(x, y, R("teal", 5 if x < 18 else 4))
+
+    # 4. Heavy Steel Bull-Bar, Twin Cyan Headlamps, Amber Fog Lights & Tires (y=37..44)
+    c.fill_rect(3, 37, 26, 7, R("wetslate", 1))
+    c.hline(3, 28, 43, R("ink", 0))
+    c.fill_rect(4, 37, 5, 3, R("cyan", 7))
+    c.set(5, 37, R("white", 7))
+    c.fill_rect(23, 37, 5, 3, R("cyan", 7))
+    c.set(24, 37, R("white", 7))
+    c.stroke_rect(9, 37, 14, 6, R("vsteel", 5))
+    c.hline(10, 21, 37, R("vsteel", 7))
+    c.hline(10, 21, 40, R("vsteel", 4))
+    c.set(6, 41, R("amber", 6))
+    c.set(25, 41, R("amber", 6))
+    c.fill_rect(3, 41, 4, 4, R("ink", 0))
+    c.vline(3, 41, 43, R("teal", 5))
+    c.fill_rect(25, 41, 4, 4, R("ink", 0))
+    c.vline(28, 41, 43, R("teal", 5))
     return c.im
 
 
 def build_corp_apc_r() -> Image.Image:
-    """cp-v1-prop-corp-apc-r.png (5x2, 80x32), matte charcoal armored corporate transport van."""
+    """cp-v1-prop-corp-apc-r.png (5x2, 80x32): 3/4 matte stealth corporate tactical 6x6 APC."""
     c = Canvas(80, 32)
-    draw_shadow_rect(c, 4, 26, 78, 30, shift_r=1)
+    _veh_shadow(c, 4, 26, 78, 30, shift_r=1)
 
-    # Faceted 3/4 Stealth Charcoal Roof Plane (x=4..62, y=4..12 -> 9px tall!)
+    # 1. 9px 3/4 Faceted Stealth Slate Roof Deck (x=4..61, y=4..12)
     for y in range(4, 13):
-        x0 = 6 - min(2, (y - 4) // 2)
-        x1 = 60 + (y - 4) // 2
-        for x in range(x0, x1 + 1):
-            if y == 4 or x in (x0, x1):
-                c.set(x, y, R("kuro", 0))
-            elif y in (5, 12):
-                c.set(x, y, R("kuro", 5 if x < 50 else 4))
+        xl = 6 if y == 4 else (5 if y == 5 else 4)
+        xr = 59 + (y - 4) // 3
+        for x in range(xl, xr + 1):
+            if y == 4 or x in (xl, xr):
+                c.set(x, y, R("ink", 0))
+            elif y == 12:
+                c.set(x, y, R("vsteel", 5))  # crisp 3/4 armor roof-edge chine!
+            elif y == 5:
+                c.set(x, y, R("wetslate", 6))
             else:
-                c.set(x, y, R("kuro", 4 if ((x // 8) % 2 == 0) else 3))
+                c.set(x, y, R("wetslate", 5 if (x < 46 and (x // 10) % 2 == 0) else 4))
 
-    # Remote optical gun/sensor turret on roof (x=42..53, y=1..6) + rear hatches
-    draw_box34(c, 42, 2, 10, 3, 3, "steel", top_idx=4, front_idx=2, seed=103)
-    c.hline(52, 56, 4, R("steel", 3))
-    c.set(51, 5, R("red", 5))
-    c.stroke_rect(14, 6, 10, 5, R("kuro", 2))
-    c.stroke_rect(27, 6, 10, 5, R("kuro", 2))
+    # Twin recessed troop hatches on 3/4 roof plane (x=12..22 and x=25..35, y=6..10)
+    for hx in (12, 25):
+        c.stroke_rect(hx, 6, 10, 5, R("ink", 1))
+        c.fill_rect(hx + 1, 7, 8, 3, R("wetslate", 3))
+        c.hline(hx + 1, hx + 8, 7, R("vsteel", 4))
 
-    # Sloped Ballistic Nose & Narrow Cyan Armored Visor Slit (x=60..77, y=6..25)
+    # 3D Remote Optical/Autocannon Turret seated ON the 3/4 roof deck (x=40..52, y=2..9)
+    c.stroke_rect(40, 2, 11, 7, R("ink", 0))
+    c.fill_rect(41, 3, 9, 3, R("vsteel", 5))
+    c.hline(41, 49, 5, R("vsteel", 6))
+    c.fill_rect(41, 6, 9, 2, R("wetslate", 3))
+    c.hline(51, 57, 5, R("vsteel", 5))  # autocannon barrel
+    c.hline(51, 57, 6, R("ink", 0))
+    c.set(49, 6, R("red", 6))            # red laser targeter eye
+
+    # 2. 3/4 Sloped Ballistic Glacis Nose & Armored Cyan HUD Visor (x=60..77, y=6..25)
     for y in range(6, 26):
-        xr = min(77, 63 + (y - 6))
+        xr = min(77, 62 + (y - 6))
         for x in range(60, xr + 1):
-            if x == xr or y == 25:
-                c.set(x, y, R("kuro", 0))
+            if x == xr or y == 25 or (y == 6 and x >= 60):
+                c.set(x, y, R("ink", 0))
             elif 9 <= y <= 13 and 61 <= x <= xr - 2:
-                c.set(x, y, R("glass", 5 if y == 10 else 3))  # armored HUD slit
+                c.set(x, y, R("cyan", 6 if y == 10 else 4))
+            elif y <= 15:
+                c.set(x, y, R("wetslate", 5 if x >= xr - 3 else 4))  # 3/4 sloped glacis top sheen
             else:
-                c.set(x, y, R("kuro", 3 if y < 17 else 2))
+                c.set(x, y, R("wetslate", 2 if y < 21 else 1))
 
-    # Heavy Faceted Side Armor Hull (x=4..60, y=13..25)
-    for y in range(13, 26):
+    # 3. Faceted Lower Side Armor Hull (x=4..60, y=13..25)
+    c.hline(4, 60, 13, R("ink", 0))
+    for y in range(14, 26):
         for x in range(4, 61):
             if x == 4 or y == 25:
-                c.set(x, y, R("kuro", 0))
-            elif y == 13:
-                c.set(x, y, R("steel", 4))
+                c.set(x, y, R("ink", 0))
             elif y == 18:
-                c.set(x, y, R("kuro", 4))  # chine crease
+                c.set(x, y, R("vsteel", 4))  # armored mid-hull chine ridge
+            elif y < 18:
+                c.set(x, y, R("wetslate", 3))
             else:
-                c.set(x, y, R("kuro", 2 if y > 18 else 3))
+                c.set(x, y, R("wetslate", 2 if y <= 22 else 1))
 
-    # Firing/sensor slits, armored side door, and yellow tactical chevron
+    # Glowing cyan sensor ports, side airlock door, yellow chevron & front battering-ram hazard teeth
     for sx in (14, 24, 34):
-        c.fill_rect(sx, 15, 5, 2, R("glass", 4))
-    c.stroke_rect(43, 14, 12, 10, R("kuro", 1))
-    # Yellow tactical chevron on rear flank + front battering ram hazard teeth
+        c.fill_rect(sx, 15, 5, 2, R("cyan", 5))
+    c.stroke_rect(43, 14, 12, 10, R("ink", 0))
+    c.hline(45, 48, 19, R("vsteel", 5))
     for i in range(4):
-        c.set(8 + i, 16 + i, R("yellow", 4))
-        c.set(8 + i, 23 - i, R("yellow", 4))
+        c.set(8 + i, 16 + i, R("amber", 6))
+        c.set(8 + i, 23 - i, R("amber", 6))
     draw_hazard_stripe(c, 73, 20, 77, 24, period=4)
-    c.fill_rect(73, 17, 3, 2, R("red", 5))
-    c.fill_rect(4, 17, 2, 4, R("red", 4))
+    c.fill_rect(73, 17, 3, 2, R("red", 6))
+    c.fill_rect(4, 16, 2, 4, R("red", 5))
 
-    # 6x6 Heavy Tactical Wheels (twin rear bogie + front steering axle)
-    draw_cyber_wheel_side(c, cx=15, cy=25, radius=4, accent="red", hub_glow=False)
-    draw_cyber_wheel_side(c, cx=27, cy=25, radius=4, accent="red", hub_glow=False)
-    draw_cyber_wheel_side(c, cx=61, cy=25, radius=4, accent="red", hub_glow=False)
+    _draw_veh_wheel(c, cx=15, cy=25, radius=4, rim_ramp="red")
+    _draw_veh_wheel(c, cx=27, cy=25, radius=4, rim_ramp="red")
+    _draw_veh_wheel(c, cx=61, cy=25, radius=4, rim_ramp="red")
     return c.im
 
 
 def build_maglev_car() -> Image.Image:
-    """cp-v1-prop-maglev-car.png (7x3, 112x48), sleek silver-and-cyan maglev monorail carriage."""
+    """cp-v1-prop-maglev-car.png (7x3, 112x48): 3/4 sleek cool-silver & cyan bullet maglev car."""
     c = Canvas(112, 48)
-    draw_shadow_rect(c, 2, 41, 109, 46, shift_r=1)
+    _veh_shadow(
+        c, 2, 42, 109, 46, shift_r=1,
+        glow_spans=((10, 100, "cyan"),),
+    )
 
-    # Elevated dark-steel Maglev Guideway Beam at bottom (x=1..110, y=38..44)
-    for y in range(38, 45):
+    # 1. 3/4 Elevated Dark-Steel Maglev Guideway Beam + Glowing Cyan Stator Coils (x=1..110, y=37..44)
+    for y in range(37, 45):
         for x in range(1, 111):
-            if y in (38, 44):
-                c.set(x, y, R("kuro", 0))
+            if y in (37, 44) or x in (1, 110):
+                c.set(x, y, R("ink", 0))
+            elif y == 38:
+                c.set(x, y, R("vsteel", 5))  # 3/4 guideway top flange!
             elif y == 39:
-                c.set(x, y, R("steel", 3))
-            elif y == 41 and (x % 6 < 4):
-                c.set(x, y, R("glass", 5))  # glowing linear-induction stator coil!
+                c.set(x, y, R("vsteel", 3))
+            elif y == 41 and (x % 6 in (1, 2, 3, 4)):
+                c.set(x, y, R("cyan", 7 if (x % 6 in (2, 3)) else 5))  # glowing linear-induction coils!
+            elif y == 42 and (x % 6 in (1, 2, 3, 4)):
+                c.set(x, y, R("teal", 4))
             else:
-                c.set(x, y, R("kuro", 2 if y == 40 else 1))
+                c.set(x, y, R("wetslate", 2 if y == 40 else 1))
 
-    # Left inter-car accordion gangway (x=2..7, y=9..36)
-    for y in range(9, 37):
+    # 2. Left Inter-Car Accordion Gangway with 3/4 Ribbed Top Plane (x=2..7, y=7..36)
+    for y in range(7, 37):
         for x in range(2, 8):
-            c.set(x, y, R("kuro", 1 if (x % 2 == 0) else 2))
+            if y in (7, 36) or x == 2:
+                c.set(x, y, R("ink", 0))
+            elif y <= 15:
+                # 3/4 top bellows plane matching car roof depth!
+                c.set(x, y, R("vibushi", 5 if (x % 2 == 1) else 3))
+            else:
+                c.set(x, y, R("vibushi", 2) if (x % 2 == 1) else R("ink", 1))
 
-    # Broad 3/4 Streamlined Silver Roof Plane (x=7..96, y=5..16 -> 12px tall = 31% of car height!)
+    # 3. 12px 3/4 Cool-Silver Aerodynamic Roof Top Deck (x=7..98, y=5..16 -> exact 12px!)
     for y in range(5, 17):
-        xr = 90 + (y - 5)
+        xr = 90 + (y - 5) // 2 + (2 if y >= 11 else 0)
         for x in range(7, xr + 1):
             if y == 5 or x == 7 or x == xr:
-                c.set(x, y, R("steel", 1))
-            elif y in (6, 16):
-                c.set(x, y, R("white", 6))
+                c.set(x, y, R("ink", 0))
+            elif y == 6:
+                # Far-side cyan power-conduit cant-rail!
+                c.set(x, y, R("vsteel", 6) if (x % 12 == 0) else R("cyan", 5))
             elif y == 15:
-                c.set(x, y, R("teal", 4))  # cyan cantrail accent line
+                # Near-side glowing electric-cyan power-conduit cant-rail!
+                c.set(x, y, R("cyan", 7 if (x % 8 < 3) else 6))
+            elif y == 16:
+                # Crisp 1px specular roof-shoulder bevel above side windows!
+                c.set(x, y, R("white", 7))
+            elif x in (14, 43, 77, 87) and 7 <= y <= 14:
+                # Curved 3/4 barrel-vault aerodynamic panel seams
+                c.set(x, y, R("vsteel", 4))
+            elif y == 10 and x < 87:
+                # Longitudinal rooftop HV power conduit spine connecting capacitor pods
+                c.set(x, y, R("cyan", 5) if (x % 4 != 0) else R("vsteel", 6))
+            elif y in (7, 8):
+                c.set(x, y, R("coolwhite", 5))
+            elif y in (9, 10, 11):
+                c.set(x, y, R("white", 6) if x < 82 else R("coolwhite", 6))
             else:
-                c.set(x, y, R("coolwhite", 5 if y < 11 else 4))
+                c.set(x, y, R("coolwhite", 5 if y == 12 else 4))
 
-    # Rooftop superconducting cooling pods & sleek inductive pickup fin
-    draw_box34(c, 18, 4, 22, 5, 4, "steel", top_idx=5, front_idx=3, seed=109)
-    draw_box34(c, 54, 4, 22, 5, 4, "steel", top_idx=5, front_idx=3, seed=113)
-    for gx in range(21, 38, 3):
-        c.vline(gx, 9, 11, R("kuro", 1))
-        c.vline(gx + 36, 9, 11, R("kuro", 1))
+    # Two Recessed Dark HVAC / Superconducting Capacitor Pods INSET into the 12px Roof Deck (y=7..13)
+    for px0 in (17, 51):
+        pw = 22
+        px1 = px0 + pw - 1
+        # Recessed 3/4 roof well bezel (dark north/west shadow, bright south/east catch-light)
+        c.hline(px0, px1, 7, R("ink", 0))
+        c.vline(px0, 7, 13, R("ink", 0))
+        c.hline(px0 + 1, px1, 13, R("white", 6))
+        c.vline(px1, 8, 13, R("vsteel", 5))
+        c.fill_rect(px0 + 1, 8, pw - 2, 5, R("wetslate", 1))
+        # Left & Right recessed dark HVAC louver grilles
+        for lx in range(px0 + 2, px0 + 8, 2):
+            c.vline(lx, 9, 11, R("vsteel", 4))
+            c.vline(lx + 12, 9, 11, R("vsteel", 4))
+        # Central glowing cyan superconducting capacitor bank + amber HV insulator studs
+        c.stroke_rect(px0 + 8, 8, 6, 5, R("ink", 0))
+        c.fill_rect(px0 + 9, 9, 4, 3, R("cyan", 6))
+        c.hline(px0 + 9, px0 + 12, 9, R("cyan", 7))
+        c.set(px0 + 8, 10, R("amber", 6))
+        c.set(px0 + 13, 10, R("amber", 6))
 
-    # Aerodynamic Bullet Nose on Right (x=88..109, y=10..37) + Panoramic Body (x=7..92, y=17..37)
-    for y in range(12, 38):
-        if y < 17:
-            x_start = 89 + (y - 12)
+    # 4. 3/4 Aerodynamic Bullet Nose (x=89..109, y=11..37) & Sleek Side Body (x=7..89, y=17..37)
+    c.hline(7, 89, 17, R("ink", 0))
+    for y in range(11, 38):
+        if y <= 16:
+            x_start = 93 + (y - 11) // 2
         else:
             x_start = 7
-        # Smooth aerodynamic bullet curve on right
-        nose_t = max(0.0, (y - 11) / 20.0)
+        nose_t = max(0.0, (y - 8) / 21.0)
         xr = min(109, int(round(92 + 17 * math.sin(min(1.0, nose_t) * (math.pi / 2)))))
         if y >= 33:
             xr = 109 - (y - 33)
         for x in range(x_start, xr + 1):
             if x in (7, xr) or y == 37:
-                c.set(x, y, R("steel", 0))
-            elif x >= 91 and 14 <= y <= 25:
-                # Wrap-around bullet driver cab cockpit glass
-                diag = (x - 91) + (y - 14)
-                c.set(x, y, R("glass", 6 if diag in (4, 5) else (4 if diag == 9 else 1)))
-            elif 19 <= y <= 27 and x < 90:
-                # Continuous tinted passenger window band + 2 flush sliding pocket doors
-                if 27 <= x <= 38 or 63 <= x <= 74:
-                    # Sliding doors
-                    if x in (27, 32, 33, 38, 63, 68, 69, 74):
-                        c.set(x, y, R("steel", 3 if x not in (32, 68) else 1))
-                    elif y <= 25:
-                        c.set(x, y, R("glass", 5 if (x + y) % 6 == 0 else 2))
+                c.set(x, y, R("ink", 0))
+            elif x >= 90 and 12 <= y <= 24 and x <= xr - 2:
+                # 3/4 Wrap-around aerodynamic bullet cockpit canopy glass!
+                if x == 90 or y in (12, 24):
+                    c.set(x, y, R("ink", 0))
+                else:
+                    diag = (x - 90) + (y - 12)
+                    c.set(x, y, R("vglass", 7 if diag in (4, 5) else (5 if diag in (6, 11) else 2)))
+            elif 19 <= y <= 26 and x < 89:
+                # Sleek flush tinted passenger windows + 2 double-leaf sliding pocket doors
+                if 25 <= x <= 38 or 58 <= x <= 71:
+                    if x in (25, 31, 32, 38, 58, 64, 65, 71):
+                        c.set(x, y, R("ink", 0) if x in (31, 64) else R("vsteel", 4))
+                    elif y <= 24:
+                        c.set(x, y, R("vglass", 6 if (x + y) % 6 == 0 else 2))
                     else:
-                        c.set(x, y, R("coolwhite", 4))
-                elif x in (17, 49, 89):
-                    c.set(x, y, R("kuro", 1))  # window mullions
+                        c.set(x, y, R("coolwhite", 5))
+                elif x in (16, 48, 80, 88):
+                    c.set(x, y, R("ink", 1))
                 else:
                     diag = (x + y) % 13
-                    c.set(x, y, R("glass", 5 if diag in (0, 1) else 2))
+                    c.set(x, y, R("vglass", 6 if diag in (0, 1) else (4 if diag == 2 else 1)))
+            elif y == 18 and x < 90:
+                c.set(x, y, R("coolwhite", 6))
+            elif x >= 90 and 25 <= y <= 26:
+                # 3/4 Sunlit silver bullet nose-cone top ridge!
+                c.set(x, y, R("white", 7 if y == 25 else 6))
+            elif y == 27:
+                c.set(x, y, R("cyan", 6))   # bright electric-cyan livery stripe
             elif y == 28:
-                c.set(x, y, R("glass", 6))  # bright electric-cyan livery stripe!
-            elif y == 29:
                 c.set(x, y, R("teal", 4))
-            elif y == 30:
-                c.set(x, y, R("navy", 2))
+            elif y == 29:
+                c.set(x, y, R("vblue", 2))
             elif y >= 34:
-                # Magnetic levitation bogie shrouds clasping the beam
-                c.set(x, y, R("kuro", 2 if y == 34 else 1))
+                # Shrouded maglev levitation bogie skirts clasping the guideway beam
+                c.set(x, y, R("wetslate", 2 if y == 34 else 1))
             else:
-                c.set(x, y, R("coolwhite", 5 if y < 22 else 4))
+                c.set(x, y, R("coolwhite", 5 if y <= 31 else 4))
 
-    # Door status LED headers + bright bullet-nose laser headlight
-    c.hline(29, 36, 18, R("green", 5))
-    c.hline(65, 72, 18, R("green", 5))
-    c.fill_rect(104, 28, 4, 3, R("white", 6))
-    c.set(103, 29, R("pink", 5))
+    # Door boarding-ready emerald LED headers + bullet-nose twin laser headlamp
+    c.hline(27, 36, 18, R("emerald", 6))
+    c.hline(60, 69, 18, R("emerald", 6))
+    c.fill_rect(104, 27, 4, 3, R("white", 7))
+    c.set(103, 27, R("cyan", 7))
+    c.set(102, 28, R("magenta", 6))
     return c.im
 
 
@@ -2407,6 +3057,90 @@ def render_preview_sheet(saved_images: list[tuple[str, int, int, Image.Image]]) 
     sheet.save(PREVIEW_PATH, format="PNG")
 
 
+def render_qa_vehicles_sheet(saved_images: list[tuple[str, int, int, Image.Image]]) -> None:
+    """Render a crisp 3x vehicle-only QA comparison sheet (-r next to -n) to .cache/cyberpunk-v1/qa_cp_34_vehs.png."""
+    by_id = {pid: (tw, th, im) for pid, tw, th, im in saved_images}
+    rows_layout: list[list[str]] = [
+        [
+            "cp-v1-prop-spinner-police-r",
+            "cp-v1-prop-spinner-police-n",
+            "cp-v1-prop-cyber-taxi-r",
+            "cp-v1-prop-cyber-taxi-n",
+        ],
+        [
+            "cp-v1-prop-trauma-van-r",
+            "cp-v1-prop-trauma-van-n",
+            "cp-v1-prop-cyber-bike-r",
+            "cp-v1-prop-cyber-bike-n",
+        ],
+        [
+            "cp-v1-prop-neon-coupe-r",
+            "cp-v1-prop-neon-coupe-n",
+            "cp-v1-prop-corp-apc-r",
+        ],
+        [
+            "cp-v1-prop-maglev-car",
+            "cp-v1-prop-scooter-delivery-box",
+            "cp-v1-prop-scooter-row-3",
+        ],
+    ]
+
+    scale = 3
+    pad = 16
+    card_pad_x = 14
+    row_h = 212
+    # Compute required width
+    max_row_w = 0
+    for r_ids in rows_layout:
+        rw = pad
+        for pid in r_ids:
+            tw, th, im = by_id[pid]
+            cw = max(im.width * scale + card_pad_x * 2, 168)
+            rw += cw + 12
+        max_row_w = max(max_row_w, rw + pad)
+
+    sheet_h = pad + len(rows_layout) * row_h + 12
+    sheet = Image.new("RGBA", (max_row_w, sheet_h), (18, 20, 34, 255))
+    dr = ImageDraw.Draw(sheet)
+
+    for r_idx, r_ids in enumerate(rows_layout):
+        oy = pad + r_idx * row_h
+        ox = pad
+        for pid in r_ids:
+            tw, th, im = by_id[pid]
+            up = im.resize((im.width * scale, im.height * scale), Image.Resampling.NEAREST)
+            cw = max(up.width + card_pad_x * 2, 168)
+            ch = row_h - 12
+            dr.rectangle(
+                [ox, oy, ox + cw, oy + ch],
+                fill=(28, 32, 52, 255),
+                outline=(72, 82, 118, 255),
+            )
+            px = ox + (cw - up.width) // 2
+            py = oy + 12 + (ch - 42 - up.height) // 2
+            # Crisp 16px*3 tile grid behind sprite
+            dr.rectangle(
+                [px - 1, py - 1, px + up.width, py + up.height],
+                fill=(21, 24, 42, 255),
+                outline=(52, 60, 92, 255),
+            )
+            for gy in range(0, up.height + 1, 16 * scale):
+                dr.line([(px, py + gy), (px + up.width, py + gy)], fill=(42, 49, 76, 255))
+            for gx in range(0, up.width + 1, 16 * scale):
+                dr.line([(px + gx, py), (px + gx, py + up.height)], fill=(42, 49, 76, 255))
+            sheet.alpha_composite(up, (px, py))
+            short = pid.replace("cp-v1-prop-", "")
+            dr.text(
+                (ox + 8, oy + ch - 22),
+                f"{short} ({tw}x{th} = {im.width}x{im.height})",
+                fill=(206, 236, 248, 255),
+            )
+            ox += cw + 12
+
+    QA_VEHS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(QA_VEHS_PATH, format="PNG")
+
+
 def main() -> None:
     if len(SPECS) != 105:
         raise RuntimeError(f"Expected 105 specs, got {len(SPECS)}")
@@ -2449,9 +3183,11 @@ def main() -> None:
     os.replace(tmp_manifest, MANIFEST_PATH)
 
     render_preview_sheet(saved_images)
+    render_qa_vehicles_sheet(saved_images)
     print(f"Generated {len(manifest_items)} cyberpunk props into {PROPS_DIR}")
     print(f"Manifest: {MANIFEST_PATH}")
     print(f"Preview : {PREVIEW_PATH}")
+    print(f"Veh QA  : {QA_VEHS_PATH}")
 
 
 if __name__ == "__main__":

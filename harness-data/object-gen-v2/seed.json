@@ -294,6 +294,13 @@
       "piecesDir": "tiledata/occult-zombie/ogv2-w12/pieces",
       "packDir": "tiledata/occult-zombie/ogv2-w12/dist-pack",
       "count": 38
+    },
+    {
+      "id": "ogv2-mc-base-vehicles",
+      "spec": "tiledata/modern-city/ogv2-mc-base-vehicles/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces",
+      "packDir": "tiledata/modern-city/ogv2-mc-base-vehicles/dist-pack",
+      "count": 191
     }
   ]
 }

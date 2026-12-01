@@ -74,7 +74,7 @@ tilesetId `modern_city` · 그림 `public/assets/modern-city/modern-city-chipset
 <!-- kr-road-kits:start -->
 ## 한국 다차선 도색 차도 키트 4종 (`mc-prop-kr-road-6lane` · `4lane` · `2lane-ew` · `2lane-ns`)
 
-tilesetId `modern_city` · 이미지 `public/assets/modern-city/modern-city-chipset.png`(판본 SHA256 `d584cd15d4a7742b…`, 16px 칸, 한 줄 `48`칸, 0기준). 한국 도시 거리 구성기(`compose_modern_city_street` / `modernCityKoreanGround.ts`)와 수동 배치가 공용으로 쓰는 **1층(`lowerTiles`) 전용 도색 차도 단면 키트**다. 백색 점선 차선 분리선과 황색 복선 중앙선이 아스팔트에 직접 구워져 있다.
+tilesetId `modern_city` · 이미지 `public/assets/modern-city/modern-city-chipset.png`(판본 SHA256 `d2a37ad26bb35cae…`, 16px 칸, 한 줄 `48`칸, 0기준). 한국 도시 거리 구성기(`compose_modern_city_street` / `modernCityKoreanGround.ts`)와 수동 배치가 공용으로 쓰는 **1층(`lowerTiles`) 전용 도색 차도 단면 키트**다. 백색 점선 차선 분리선과 황색 복선 중앙선이 아스팔트에 직접 구워져 있다.
 
 | 키트 ID | 이름 | 크기(칸) | 층·통행 | 반복 방향·보폭 | 최소 크기 |
 |---|---|---|---|---|---|
