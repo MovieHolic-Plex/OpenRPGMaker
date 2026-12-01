@@ -7,6 +7,7 @@ import {
   decideAutoRelease,
   diffFailedFiles,
   evaluateAppUpdateE2eNeed,
+  evaluateDirectMainRelease,
   evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
   isManifestDiffOnlyRootVersion,
@@ -733,6 +734,50 @@ describe("releaseTooling", () => {
       for (const override of rejected) {
         expect(evaluateReleaseCiFastReuse({ ...base, ...override })).toMatchObject({
           reuse: false,
+          waitForBase: false,
+        });
+      }
+    });
+
+    it("evaluateDirectMainRelease 는 e2e 불필요 + origin/main ci-fast 초록일 때만 직접 푸시를 허용한다", () => {
+      const directBase = {
+        mainSha: shaA,
+        baseChecksEvaluation: green,
+        baseCiFastActive: false,
+        e2eRequired: false,
+        holdPrs: [],
+        openReleasePr: null,
+      };
+      expect(evaluateDirectMainRelease(directBase)).toMatchObject({ direct: true, waitForBase: false });
+
+      // origin/main ci-fast 진행 중 또는 등록 대기 → PR 열기 전에 대기
+      expect(
+        evaluateDirectMainRelease({
+          ...directBase,
+          baseChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+        }),
+      ).toMatchObject({ direct: false, waitForBase: true });
+      expect(
+        evaluateDirectMainRelease({
+          ...directBase,
+          baseChecksEvaluation: { missing: ["fast"], pending: [], failed: [] },
+          baseCiFastActive: true,
+        }),
+      ).toMatchObject({ direct: false, waitForBase: true });
+
+      // e2e 필요·hold-release·열린 PR·체크 실패/누락·잘못된 SHA → PR 경로로 폴백
+      const rejected = [
+        { e2eRequired: true },
+        { holdPrs: [{ number: 123 }] },
+        { openReleasePr: { number: 456 } },
+        { mainSha: "short" },
+        { baseChecksEvaluation: null },
+        { baseChecksEvaluation: { missing: ["fast"], pending: [], failed: [] } },
+        { baseChecksEvaluation: { missing: [], pending: [], failed: [{ name: "fast" }] } },
+      ];
+      for (const override of rejected) {
+        expect(evaluateDirectMainRelease({ ...directBase, ...override })).toMatchObject({
+          direct: false,
           waitForBase: false,
         });
       }
