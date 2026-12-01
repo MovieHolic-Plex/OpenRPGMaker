@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.490.0 — 2026-12-01
+
+### 주요 변경
+
+- **assets** — complete final 44 portraits — UndeadBoss1 3×3 bosses (4), ScarloxyPeople 15–18 full-body (32), and Vehicles (8) (#5646) (`73f14e0`)
+
+### 기능
+
+- **assets** — complete final 44 portraits — UndeadBoss1 3×3 bosses (4), ScarloxyPeople 15–18 full-body (32), and Vehicles (8) (#5646) (`73f14e0`)
+
 ## 0.489.0 — 2026-11-30
 
 ### 주요 변경
