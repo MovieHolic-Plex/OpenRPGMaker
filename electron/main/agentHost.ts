@@ -472,6 +472,7 @@ export function createAgentHost(options: AgentHostOptions) {
       installer?.close();
       for (const [, pending] of pendingTools) clearTimeout(pending.timer);
       pendingTools.clear();
+      mcpServer?.closeAllConnections?.();
       mcpServer?.close();
       mcpServer = null;
       for (const wake of [...waiters]) wake();

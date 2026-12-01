@@ -35,6 +35,7 @@ export async function startCompanionServer(): Promise<CompanionServer> {
     token,
     async close(): Promise<void> {
       companion.dispose();
+      server.closeAllConnections?.();
       await new Promise<void>((resolvePromise) => server.close(() => resolvePromise()));
     },
   };
