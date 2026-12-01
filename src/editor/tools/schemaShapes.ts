@@ -346,6 +346,19 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
     pace: { type: "string", enum: ["slow", "normal", "fast"], description: "clash 비트: 템포 — slow(느리고 묵직·지친 싸움) · normal · fast(급박·난타)." },
     mood: { type: "string", enum: ["comic", "serious", "heavy", "desperate"], description: "clash 비트: 분위기 — comic(말풍선·경쾌) · serious(말풍선 없음·대치 정적·진지) · heavy(강한 일격) · desperate(지치고 비틀거리는 싸움)." },
     finisher: { type: "string", enum: ["none", "knockback", "kneelA", "kneelB", "fallA", "fallB"], description: "clash 비트: 마무리 동작(none·knockback·kneelA·kneelB·fallA·fallB)." },
+    extraPairs: {
+      type: "array",
+      description: "clash 비트: 동시 다인 난투용 추가 페어(최대 3쌍 추가 = 최대 8명 동시 격돌).",
+      items: {
+        type: "object",
+        properties: {
+          a: { type: "string" },
+          b: { type: "string" },
+          dir: { type: "string", enum: ["up", "down", "left", "right"] },
+        },
+        required: ["a", "b"],
+      },
+    },
     tint: { type: "string", description: "look 비트: 인물 색 — red·blue·green·yellow·purple·gray·black·white·none(원래 색) 또는 #rrggbb." },
     tintFill: { type: "boolean", description: "look 비트: true 면 tint 색으로 통째로 칠한다(black=실루엣, white=피격 번쩍임)." },
     flip: { type: "boolean", description: "look 비트: 좌우 뒤집기" },

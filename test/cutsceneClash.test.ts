@@ -5,6 +5,7 @@ import { createBlankProject } from "@/project/defaults";
 import { runTool } from "@/editor/tools/toolRunner";
 import { createBuildRun } from "@/ai/v2/shared/buildRun";
 import { buildEvent } from "@/ai/v2/story/events";
+import { findNpcByName } from "@/ai/v2/story/eventCast";
 import type { Command } from "@/project/types";
 
 function m2Of(commands: readonly Command[], commandId: string) {
@@ -170,5 +171,87 @@ describe("NPC 근접 다툼·결투 연출 (clash + SpriteLook 확장)", () => {
     const smiths = project.maps[mapId]!.events.filter((e) => e.name === "대장장이");
     expect(smiths).toHaveLength(1);
     expect(smiths[0]!.id).toBe("ev_existing_smith");
+  });
+
+  it("findNpcByName 이 event.name 이 비어 있고 page.name 에만 이름이 있는 기존 NPC 를 재사용한다", () => {
+    const project = createBlankProject();
+    const mapId = project.startMapId;
+    const map = project.maps[mapId]!;
+    map.events.push({
+      id: "ev_unnamed_guide",
+      name: "",
+      x: 5,
+      y: 5,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [{ id: "p1", name: "금발 소년", conditions: [], trigger: { kind: "action" }, priority: "sameAsPlayer", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [] }],
+    });
+    expect(findNpcByName(map, "금발 소년")?.id).toBe("ev_unnamed_guide");
+  });
+
+  it("extraPairs 다인 동시 난투는 한 틱(첫 wait 전)에 4명 모두의 Sprite Look 을 동시에 발행하고 끝에서 원복한다", () => {
+    const cmds = compileCutscene([
+      {
+        kind: "clash",
+        a: "ev_a",
+        b: "ev_b",
+        extraPairs: [{ a: "ev_c", b: "ev_d", dir: "left" }],
+        style: "brawl",
+        mood: "comic",
+        rounds: 2,
+        finisher: "fallB",
+      },
+    ]);
+    const firstWaitIdx = cmds.findIndex((c) => c.kind === "wait");
+    expect(firstWaitIdx).toBeGreaterThan(0);
+    const firstTickTargets = new Set(
+      m2Of(cmds.slice(0, firstWaitIdx), "m2-225-sprite-look").map((c) => String(c.fields.eventId)),
+    );
+    expect(firstTickTargets).toEqual(new Set(["ev_a", "ev_b", "ev_c", "ev_d"]));
+
+    // 존재하지 않는 extraPairs 이벤트 id 는 검증에서 거부
+    const invalid = validateCutscene(
+      [{ kind: "clash", a: "ev_a", b: "ev_b", extraPairs: [{ a: "ev_c", b: "ev_missing" }] }],
+      { eventIds: new Set(["ev_a", "ev_b", "ev_c"]) },
+    );
+    expect(invalid.ok).toBe(false);
+    expect(invalid.errors.some((e) => e.includes("ev_missing"))).toBe(true);
+  });
+
+  it("buildEvent 의 clash 가 멀리 떨어진 NPC 를 자동으로 접근시키고 fighters 4명을 동시 난투로 컴파일한다", () => {
+    const project = createBlankProject();
+    const mapId = project.startMapId;
+    const map = project.maps[mapId]!;
+    const mkNpc = (id: string, pageName: string, x: number, y: number) => ({
+      id,
+      name: "",
+      x,
+      y,
+      trigger: { kind: "action" as const },
+      commands: [],
+      pages: [{ id: `${id}_p0`, name: pageName, conditions: [], trigger: { kind: "action" as const }, priority: "sameAsPlayer" as const, graphic: {}, movement: { type: "fixed" as const, speed: 3, frequency: 3 }, commands: [] }],
+    });
+    map.events.push(
+      mkNpc("ev_f1", "철수", 4, 5),
+      mkNpc("ev_f2", "영희", 9, 5),
+      mkNpc("ev_f3", "민수", 4, 9),
+      mkNpc("ev_f4", "지영", 9, 9),
+    );
+    const run = createBuildRun({ project, currentMapId: mapId, assistantRun: true } as never);
+    const res = buildEvent(run, {
+      kind: "cutscene",
+      mapId,
+      beats: [{ do: "clash", fighters: ["철수", "영희", "민수", "지영"], style: "brawl", pace: "fast", mood: "comic", finisher: "fallB" }],
+    });
+    expect(res.ok, res.summary).toBe(true);
+    const updatedMap = run.ctx.project.maps[mapId]!;
+    // page.name 매칭으로 기존 4명을 그대로 재사용 — 분신 NPC 0개 생성
+    expect(updatedMap.events.filter((e) => e.id.startsWith("ev_v2cut_a_"))).toHaveLength(0);
+    const host = updatedMap.events.find((e) => e.id === "ev_v2cut_start")!;
+    const cmds = host.pages[0]!.commands;
+    // 멀리 떨어져 있었으므로 충돌 전 이동(moveEvent / approach) 명령이 자동 삽입되어야 함
+    expect(cmds.some((c) => c.kind === "moveEvent")).toBe(true);
+    const lookedIds = new Set(m2Of(cmds, "m2-225-sprite-look").map((c) => String(c.fields.eventId)));
+    expect(lookedIds).toEqual(new Set(["ev_f1", "ev_f2", "ev_f3", "ev_f4"]));
   });
 });

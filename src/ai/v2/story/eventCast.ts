@@ -47,7 +47,10 @@ export function defaultFollowUp(name: string, looks: string | undefined): string
 
 export function findNpcByName(map: GameMap, name: string): GameEvent | undefined {
   const want = name.trim().toLowerCase();
-  return eventsOf(map).find((e) => (e.name ?? "").trim().toLowerCase() === want);
+  if (!want) return undefined;
+  const list = eventsOf(map);
+  return list.find((e) => (e.name ?? "").trim().toLowerCase() === want)
+    ?? list.find((e) => !(e.name ?? "").trim() && (e.pages ?? []).some((pg) => (pg.name ?? "").trim().toLowerCase() === want));
 }
 
 /** after NPC 의 어느 페이지에 장면을 이을지. 말 걸기 페이지가 여럿인데 afterPage 가 없으면 problem(페이지 목록). */
