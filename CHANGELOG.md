@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.493.0 — 2026-12-01
+
+### 주요 변경
+
+- **opening,art** — default generated key art to cohesive pixel art matching game resolution (#5657) (`9c41ac6`)
+
+### 기능
+
+- **opening,art** — default generated key art to cohesive pixel art matching game resolution (#5657) (`9c41ac6`)
+
 ## 0.492.0 — 2026-12-01
 
 ### 주요 변경
