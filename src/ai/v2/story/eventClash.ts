@@ -65,7 +65,8 @@ export function planClashBeat(b: ClashBeatInput, beatIndex: number, ctx: ClashPl
   }
 
   // 1) 다인 난투에서 멀리 떨어진 추가 페어 기준 인물을 먼저 중심 페어 근처(거리 2)로 모은다.
-  const centerKey = pairSpecs[0]!.b.key;
+  //    첫 인물이 PLAYER면 PLAYER가 제자리에 있고 상대가 다가오므로 정지하는 PLAYER를 중심으로 삼는다.
+  const centerKey = pairSpecs[0]!.a.key === PLAYER && pairSpecs[0]!.b.key !== PLAYER ? pairSpecs[0]!.a.key : pairSpecs[0]!.b.key;
   const centerCell = sim.actors.get(centerKey)?.cell;
   const gatherBeats: Record<string, unknown>[] = [];
   const gatheredKeys = new Set<string>([pairSpecs[0]!.a.key, pairSpecs[0]!.b.key]);
@@ -104,11 +105,14 @@ export function planClashBeat(b: ClashBeatInput, beatIndex: number, ctx: ClashPl
       const target = mover === p.a ? p.b : p.a;
       const tCell = sim.actors.get(target.key)?.cell;
       if (!tCell) continue;
+      const actor = sim.actors.get(mover.key);
+      const before = actor ? { cell: actor.cell, dir: actor.dir } : undefined;
       const leg = sim.walk(mover.key, tCell, 1);
       const afterA = sim.actors.get(p.a.key)?.cell;
       const afterB = sim.actors.get(p.b.key)?.cell;
       const closed = leg.reached || (afterA && afterB && chebyshev(afterA, afterB) <= 1);
       if (!closed) {
+        if (actor && before) { actor.cell = before.cell; actor.dir = before.dir; }
         warnings.push(`clash: '${p.a.name}' 와 '${p.b.name}' 사이 길이 막혀 가까이 붙지 못해 해당 충돌을 건너뛰었다.`);
         continue;
       }

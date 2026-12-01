@@ -815,16 +815,32 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     }
 
     for (let r = 0; r < rounds; r += 1) {
-      // 1) 예비 동작
-      let touched = new Set<string>();
+      // 겹치는 인물이 있는 페어(예: 3인 duel/shove (A,B)+(C,B))는 공격자/방어자 역할이 충돌하지 않도록 위상을 정렬한다.
+      const roles = new Map<string, "atk" | "def">();
+      const roundPlans: Array<{ p: (typeof pairs)[number]; atk: string; def: string; adx: number; ady: number }> = [];
       for (let pi = 0; pi < pairs.length; pi += 1) {
         const p = pairs[pi]!;
-        const aAttacks = (r + pi) % 2 === 0;
-        const atk = aAttacks ? p.a : p.b;
-        const def = aAttacks ? p.b : p.a;
+        let aAttacks = (r + pi) % 2 === 0;
+        const knownA = roles.get(p.a);
+        const knownB = roles.get(p.b);
+        if (knownA !== undefined && knownB !== undefined && knownA === knownB) continue;
+        if (knownA !== undefined) aAttacks = knownA === "atk";
+        else if (knownB !== undefined) aAttacks = knownB === "def";
+        roles.set(p.a, aAttacks ? "atk" : "def");
+        roles.set(p.b, aAttacks ? "def" : "atk");
         const dirSign = aAttacks ? 1 : -1;
-        const adx = p.vec.dx * dirSign;
-        const ady = p.vec.dy * dirSign;
+        roundPlans.push({
+          p,
+          atk: aAttacks ? p.a : p.b,
+          def: aAttacks ? p.b : p.a,
+          adx: p.vec.dx * dirSign,
+          ady: p.vec.dy * dirSign,
+        });
+      }
+
+      // 1) 예비 동작
+      let touched = new Set<string>();
+      for (const { atk, def, adx, ady } of roundPlans) {
         if (r === 0 && showComicEmotes && !touched.has(atk)) commands.push(emoteCmd(atk, "anger", 520));
         pushLookUnique(touched, atk, { reset: true, ...(mood === "heavy" ? { pose: "crouch" } : {}), offsetX: -adx * windupPx, offsetY: -ady * windupPx, squash: mood === "heavy" ? 0.85 : 0.91, ...(mood === "desperate" ? { shiver: true } : {}) });
         pushLookUnique(touched, def, { reset: true, pose: style === "duel" && (r > 0 || mood === "serious") ? "guard" : "normal" });
@@ -833,17 +849,14 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
 
       // 2) 돌진 & 충돌
       touched = new Set<string>();
-      for (let pi = 0; pi < pairs.length; pi += 1) {
-        const p = pairs[pi]!;
-        const aAttacks = (r + pi) % 2 === 0;
-        const atk = aAttacks ? p.a : p.b;
-        const def = aAttacks ? p.b : p.a;
-        const dirSign = aAttacks ? 1 : -1;
-        const adx = p.vec.dx * dirSign;
-        const ady = p.vec.dy * dirSign;
+      const sparked = new Set<string>();
+      for (const { atk, def, adx, ady } of roundPlans) {
         pushLookUnique(touched, atk, { reset: true, pose: attackPose, offsetX: adx * lungePx, offsetY: ady * lungePx, squash: mood === "heavy" ? 1.1 : 1.05, ...(mood === "serious" ? { afterimage: true } : {}) });
         pushLookUnique(touched, def, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: adx * 4, offsetY: ady * 4, squash: mood === "heavy" ? 0.76 : 0.82 });
-        commands.push(particlesCmd(def, style === "shove" || mood === "desperate" ? "dust" : "sparkle", 240, multi ? 55 : mood === "heavy" ? 85 : 65));
+        if (!sparked.has(def)) {
+          sparked.add(def);
+          commands.push(particlesCmd(def, style === "shove" || mood === "desperate" ? "dust" : "sparkle", 240, multi ? 55 : mood === "heavy" ? 85 : 65));
+        }
       }
       commands.push(
         ...animCmd(r % 2 === 0 ? bTarget : aTarget),
@@ -854,27 +867,20 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
 
       // 3) 피격 반동 & 떨림
       touched = new Set<string>();
-      for (let pi = 0; pi < pairs.length; pi += 1) {
-        const p = pairs[pi]!;
-        const aAttacks = (r + pi) % 2 === 0;
-        const atk = aAttacks ? p.a : p.b;
-        const def = aAttacks ? p.b : p.a;
-        const dirSign = aAttacks ? 1 : -1;
-        const adx = p.vec.dx * dirSign;
-        const ady = p.vec.dy * dirSign;
+      const dusted = new Set<string>();
+      for (const { atk, def, adx, ady } of roundPlans) {
         pushLookUnique(touched, atk, { reset: true, pose: attackPose, offsetX: adx * Math.round(lungePx * 0.5), offsetY: ady * Math.round(lungePx * 0.5) });
         pushLookUnique(touched, def, { reset: true, pose: "hurt", offsetX: adx * recoilPx, offsetY: ady * recoilPx, shiver: true, squash: mood === "heavy" ? 0.76 : 0.8 });
-        commands.push(particlesCmd(def, "dust", 240, multi ? 55 : mood === "heavy" ? 85 : 65));
+        if (!dusted.has(def)) {
+          dusted.add(def);
+          commands.push(particlesCmd(def, "dust", 240, multi ? 55 : mood === "heavy" ? 85 : 65));
+        }
       }
       commands.push({ kind: "wait", ms: ms(mood === "heavy" ? 210 : 170) });
 
       // 4) 원위치 복귀 & 호흡 (지친/느린 싸움은 다음 합 전 숨 고르기)
       touched = new Set<string>();
-      for (let pi = 0; pi < pairs.length; pi += 1) {
-        const p = pairs[pi]!;
-        const aAttacks = (r + pi) % 2 === 0;
-        const atk = aAttacks ? p.a : p.b;
-        const def = aAttacks ? p.b : p.a;
+      for (const { atk, def } of roundPlans) {
         pushLookUnique(touched, atk, { reset: true, ...(mood === "desperate" ? { pose: "crouch" } : {}) });
         pushLookUnique(touched, def, { reset: true, ...(mood === "desperate" ? { pose: "crouch", shiver: true } : {}) });
       }
