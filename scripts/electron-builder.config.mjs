@@ -82,6 +82,8 @@ export default {
     runAfterFinish: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
+    // 손상된 설치 복구·잔여 프로세스 강제 종료·잠긴 파일 격리 삭제·업데이터 캐시/프로토콜 정리·--uninstall 모드
+    include: "build/installer.nsh",
     // 버전 없는 고정 이름(OPRN.Studio-windows-setup.exe)은 릴리스 워크플로가 붙인다. 띄어쓰기 없는 이름이라 업로드 때 바뀌지 않는다.
     artifactName: "OPRN.Studio-Setup-${version}.${ext}",
   },

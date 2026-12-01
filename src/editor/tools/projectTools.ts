@@ -201,23 +201,22 @@ const setProjectSettings: ToolDefinition = {
       },
       smallMapFill: {
         type: "boolean",
-        description: "화면보다 작은 방을 정수 배율로 키워 화면을 채울지(생략 = 끔: 작은 방은 원래 크기로 가운데, 남는 곳은 여백). 방탈출처럼 작은 방의 단서를 크게 보여야 할 때만 true.",
+        description: "화면보다 작은 방을 정수 배율로 키워 화면을 채울지(생략 = 끔). 사용자가 요청했을 때만 변경한다 — 임의로 켜거나 끄지 말 것.",
       },
       cameraZoom: {
         type: "number",
         minimum: CAMERA_ZOOM_LIMITS.min,
         maximum: CAMERA_ZOOM_LIMITS.max,
         description:
-          "프로젝트 기본 카메라 배율(0.25~6, 생략=1). 해상도는 픽셀 밀도이고 보이는 범위는 이 배율이 정한다."
+          "프로젝트 기본 카메라 배율(0.25~6, 생략=1). 사용자가 전역 배율 변경을 직접 요청했을 때만 설정한다(도트 게임 ≤540p는 정수 1·2만, 특정 방 확대는 set_map_properties의 zoom 사용)."
           + " 1920x1080 배경 아트를 1:1로 쓰려면 playResolution 1440x1080 + cameraZoom 4.5."
           + " 이벤트 명령(m2-201)은 이 값을 일시적으로 덮어쓴다.",
       },
       playResolution: {
         type: "object",
         description:
-          "게임 논리 해상도(픽셀 밀도). 올려도 보이는 범위는 안 늘고 도트만 선명해진다 — "
-          + "범위는 카메라 배율(script_cutscene 의 camera.zoom, CAMERA_ZOOM_LIMITS 0.25~6)이 정한다. "
-          + "1920x1080 배경 아트를 1:1로 쓰려면 1440x1080 + zoom 4.5(시야 20x15 타일 = 320x240 과 동일, 배경 배율 1.0).",
+          "게임 논리 해상도(픽셀 밀도). 사용자가 해상도·화면 비율 변경을 직접 요청했을 때만 설정한다 — 임의로 바꾸면 모든 맵의 시야와 UI 비율이 어긋난다. "
+          + "고해상도(>540p)로 올릴 때는 cameraZoom을 함께 맞춰야 한다(예: 1440x1080 + cameraZoom 4.5).",
         properties: {
           width: { type: "integer", minimum: 160, maximum: 1920 },
           height: { type: "integer", minimum: 120, maximum: 1080 },
@@ -378,6 +377,11 @@ const setProjectSettings: ToolDefinition = {
             type: "string",
             enum: [...PROJECT_DIALOGUE_CONTAINER_IDS],
             description: "게임 전체 기본 대화 방식. box(기본) = 하단 대화창 · balloon = 게임 전체 캐릭터 대사를 머리 위 말풍선으로 통일(긴 문장은 말풍선 안에서 쪽 넘김, 내레이션·표지판·시스템 안내만 상자).",
+          },
+          portraitStyle: {
+            type: "string",
+            enum: ["pixel-hd", "smooth"],
+            description: "게임 전체 공용 초상화·AI 흉상 화풍. pixel-hd(기본·추천) = 144px 128색 고밀도 도트, smooth = 256px 매끈한 일러스트.",
           },
           font: { type: "string", enum: FONT_REGISTRY.map((font) => font.id), description: "대사창 글꼴(편집기 글꼴과 별개). 보통 생략 — 스타일이 어울리는 글꼴을 이미 고른다." },
           speed: { type: "number", minimum: DIALOGUE_PROJECT_SPEED_LIMITS.min, maximum: DIALOGUE_PROJECT_SPEED_LIMITS.max, description: "모든 대사의 기본 말 빠르기 배율(1=기본). 느긋한 이야기 0.8, 경쾌한 액션 1.2." },
@@ -736,7 +740,15 @@ const setProjectSettings: ToolDefinition = {
         }
         changed.push(`대화창=${DIALOGUE_STYLES[style].label}`);
       }
-      const { container, font, speed, punctuationPause, keepActorsVisible, fullPortraitHeight, fullPortraitDrop } = args.dialogue as Record<string, unknown>;
+      const { container, portraitStyle, font, speed, punctuationPause, keepActorsVisible, fullPortraitHeight, fullPortraitDrop } = args.dialogue as Record<string, unknown>;
+      if (portraitStyle !== undefined) {
+        if (portraitStyle !== "pixel-hd" && portraitStyle !== "smooth") {
+          throw new ToolError(`알 수 없는 초상화 화풍입니다: ${String(portraitStyle)}. 가능: pixel-hd, smooth`, { code: "invalid-args" });
+        }
+        if (portraitStyle === "smooth") draft.system.portraitStyle = "smooth";
+        else delete draft.system.portraitStyle;
+        changed.push(`초상화 화풍=${portraitStyle === "smooth" ? "256px Smooth" : "144px 고밀도 도트"}`);
+      }
       if (container !== undefined) {
         if (!isProjectDialogueContainerId(container)) throw new ToolError(`알 수 없는 대화 방식입니다: ${String(container)}. 가능: ${PROJECT_DIALOGUE_CONTAINER_IDS.join(", ")}`, { code: "invalid-args" });
         if (container === "box") {

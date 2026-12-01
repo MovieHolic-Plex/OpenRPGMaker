@@ -17,7 +17,21 @@ export type WfcPropCell = { readonly x: number; readonly y: number; readonly til
 
 const PROPS = propsJson as readonly WfcPropDef[];
 
-const WET = new Set(["auto:beodeul_canal_lake_47", "auto:beodeul_lakeshore_grass"]);
+const WET = new Set([
+  "auto:beodeul_canal_lake_47",
+  "auto:beodeul_lakeshore_grass",
+  "auto:beodeul_lakeshore_sand",
+  "auto:beodeul_water_clear_brook",
+  "auto:beodeul_water_deep_sea",
+  "auto:beodeul_water_jade_pond",
+  "auto:beodeul_water_marsh_bog",
+  "auto:beodeul_water_surf_foam",
+  "auto:beodeul_water_mountain_rapid",
+  "auto:beodeul_water_hot_spring",
+  "auto:beodeul_water_starlight_mana",
+  "auto:beodeul_liquid_poison_mire",
+  "auto:beodeul_liquid_molten_lava",
+]);
 const VILLAGE_PATH = new Set(["auto:beodeul_road_autotile", "auto:beodeul_yard_cobble", "auto:beodeul_sand_autotile"]);
 const FIELD_BARE = new Set(["auto:farmland", "auto:farmland_watered", "auto:beodeul_farm_lane"]);
 

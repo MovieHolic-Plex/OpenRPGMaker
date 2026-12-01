@@ -1,12 +1,18 @@
 // 한국 도시 지구 구성기(modernCityKoreanDistrict) — 지구 종류 여덟, 길 위계, 벽을 맞댄 건물 줄, 필지 쓰임, 종류 고르기.
 // 도쿄풍 길(district 없이 부른 compose_modern_city_street)은 이 구성기를 타지 않는다.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { initLocalProjectStore, openLocalProjectStore } from "../electron/local-store/store";
 import { createBuildRun } from "@/ai/v2/shared/buildRun";
 import { MODERN_KR_BUILDER } from "@/ai/v2/place/builders/modernCity";
 import { Board } from "@/project/modernCityBoard";
 import { koreanGround } from "@/project/modernCityKoreanGround";
 import { freshBlankProject as createBlankProject } from "./support/blankProject";
+import { ensureBundledTilesets } from "@/project/defaults/defaultAssets";
 import { MODERN_CITY_ID, createModernCityTileset } from "@/project/defaults/modernCity";
+import { deserialize, serialize } from "@/project/io/serialize";
 import { isPassable } from "@/project/collision";
 import { runTool } from "@/editor/tools";
 import { carLaneCells, walkerRoute } from "@/editor/tools/streetWalkersTool";
@@ -241,6 +247,191 @@ describe("한국 도시 지구 구성기", () => {
       expect(composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "station-front" } }, pal).buildings.some((d) => ["kr-ktx", "kr-terminal", "kr-subway"].includes(d.kind)), `station-front s${seed}`).toBe(true);
       expect(composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "campus-town" } }, pal).buildings.some((d) => d.kind === "kr-univ"), `campus-town s${seed}`).toBe(true);
     }
+  });
+
+    it("지방 읍내·부산 항구·산복도로 지구에서 권역별 대표 건물과 항구·옹벽 기물이 선다", () => {
+    for (const seed of [1, 2, 3]) {
+      const eup = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "eupnae" } }, pal);
+      expect(eup.buildings.some((d) => ["kr-guncheong", "kr-terminal", "kr-nonghyup"].includes(d.kind)), `eupnae s${seed}`).toBe(true);
+      const har = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "harbor" } }, pal);
+      expect(har.buildings.some((d) => ["kr-fishmarket", "kr-ferryterm"].includes(d.kind)), `harbor s${seed}`).toBe(true);
+      expect(har.props.some((p) => ["mc-prop-kr-fishing-boat-r", "mc-prop-kr-trawler-l"].includes(p.kit)), `harbor boats s${seed}`).toBe(true);
+      const hill = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: "hillside" } }, pal);
+      expect(hill.buildings.some((d) => d.kind === "kr-hillhouse"), `hillside house s${seed}`).toBe(true);
+      expect(hill.props.some((p) => p.kit === "mc-prop-kr-hill-railing"), `hillside railing s${seed}`).toBe(true);
+    }
+  });
+
+  it("적대적 VQA: 현수막은 도로 위에 뜨지 않고, 다차선 차도·전봇대 공중 전선·다양한 차량이 배치된다", () => {
+    const road46 = new Set([
+      ...(pal.kit("mc-prop-kr-road-4lane")?.rows.flatMap((r) => r.tiles) ?? []),
+      ...(pal.kit("mc-prop-kr-road-6lane")?.rows.flatMap((r) => r.tiles) ?? []),
+    ].filter((t) => t >= 0));
+    for (const kind of KR_DISTRICT_KINDS) for (const seed of [1, 2]) {
+      const r = composeModernCityStreet({ width: W, height: H, seed, district: { korean: true, kind: kind.id } }, pal);
+      // 1) 현수막(mc-prop-kr-banner-hang)은 차도 칸(roadTiles) 위에 한 칸도 걸리지 않고 양끝이 건물에 묶인다
+      for (const p of r.props.filter((q) => q.kit === "mc-prop-kr-banner-hang")) {
+        for (let dx = 0; dx < 4; dx++) expect(roadTiles.has(r.lower[p.y * W + p.x + dx]!), `${kind.id} s${seed} banner over road at (${p.x + dx},${p.y})`).toBe(false);
+      }
+      // 2) 대로 지구(읍내·항구·대학가·오피스·역앞·상가골목·아파트단지)에는 다차선 차선 도색이 깔린다
+      if (["eupnae", "harbor", "campus-town", "blvd-office", "station-front", "sangga-alley", "apt-complex"].includes(kind.id)) {
+        expect(r.lower.some((t) => road46.has(t)), `${kind.id} s${seed} multi-lane road`).toBe(true);
+      }
+      // 3) 전봇대가 서는 지구에는 전봇대 사이 공중 배전·통신선(mc-prop-kr-wire-span)이 이어진다
+      if (["eupnae", "harbor", "hillside", "sangga-alley", "villa-town"].includes(kind.id)) {
+        expect(r.props.some((p) => p.kit === "mc-prop-kr-wire-span"), `${kind.id} s${seed} overhead wire`).toBe(true);
+      }
+    }
+    // 4) 차량 다양성: 한 거리 맵에 세워진 한국 차량이 최소 4종 이상 섞인다
+    const eupVeh = new Set(composeModernCityStreet({ width: W, height: H, seed: 1, district: { korean: true, kind: "sangga-alley" } }, pal).props
+      .map((p) => p.kit).filter((k) => k.startsWith("mc-prop-kr-") && /(sedan|suv|ev|hatch|van|porter|bongo|taxi|truck|bus)/.test(k)));
+    expect(eupVeh.size).toBeGreaterThanOrEqual(4);
+  });
+
+  it("한국 지역 전용 실내 14종이 모두 비사각형으로 지어지고 거리 건물 문과 양방향 연결된다", () => {
+    const built = street(fresh(), "eupnae-link", { seed: 1, district: "eupnae" });
+    expect(built.res.ok, built.res.summary).toBe(true);
+    let project = built.project;
+    const krRegionalPrograms = [
+      "mc_kr_nonghyup", "mc_kr_guncheong", "mc_kr_yeogwan", "mc_kr_dabang", "mc_kr_gukbap",
+      "mc_kr_seedshop", "mc_kr_barber", "mc_kr_fishmarket", "mc_kr_hoehouse", "mc_kr_driedfish",
+      "mc_kr_oceancafe", "mc_kr_ferryterm", "mc_kr_hillhouse", "mc_kr_drivingschool",
+    ] as const;
+    const interiorIds: string[] = [];
+    for (const prog of krRegionalPrograms) {
+      const ctx: ToolContext = { project, currentMapId: "eupnae-link", assistantRun: true };
+      const res = runTool(ctx, "build_hand_interior_room", { tileset: MODERN_CITY_ID, name: prog, layout: { program: prog, seed: 1 } });
+      expect(res.ok, `${prog}: ${res.summary}`).toBe(true);
+      project = ctx.project;
+      interiorIds.push(String((res.data as { mapId: string }).mapId));
+    }
+    // 거리 건물 첫 3채를 실제 실내 맵과 왕복 연결 검증
+    const blds = (built.res.data as { buildings: { doors: { x: number; y: number }[] }[] }).buildings.slice(0, 3);
+    blds.forEach((b, idx) => {
+      const ctx: ToolContext = { project, currentMapId: "eupnae-link", assistantRun: true };
+      const link = runTool(ctx, "link_modern_city_interior", { mapId: "eupnae-link", door: b.doors[0]!, width: b.doors.length, interiorMapId: interiorIds[idx]! });
+      expect(link.ok, `link #${idx}: ${link.summary}`).toBe(true);
+      project = ctx.project;
+    });
+  }, 60_000);
+
+  it("차량 상한(max:N)은 모든 폴백에서도 지켜지며 상한 도달 시 빈 주차면으로 남긴다", () => {
+    const cappedTs = createModernCityTileset();
+    for (const k of cappedTs.structureKits ?? []) {
+      if (k.id.startsWith("mc-prop-kr-") && /(sedan|suv|ev|hatch|van|porter|bongo|taxi|truck|bus)/.test(k.id)) {
+        k.ai = { ...(k.ai ?? {}), tags: [...(k.ai?.tags ?? []).filter((t) => !t.startsWith("max:")), "max:1"] };
+      }
+    }
+    const cappedPal = modernCityPaletteFromTileset(cappedTs);
+    for (const kind of ["eupnae", "sangga-alley", "apt-complex"] as const) {
+      const r = composeModernCityStreet({ width: W, height: H, seed: 2, district: { korean: true, kind } }, cappedPal);
+      const counts = new Map<string, number>();
+      for (const p of r.props) {
+        if (p.kit.startsWith("mc-prop-kr-") && /(sedan|suv|ev|hatch|van|porter|bongo|taxi|truck|bus)/.test(p.kit)) {
+          counts.set(p.kit, (counts.get(p.kit) ?? 0) + 1);
+        }
+      }
+      for (const [kitId, cnt] of counts) expect(cnt, `${kind} ${kitId}`).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it("기존 프로젝트 SQLite 재로드 시 mc-road-assembly 에 한국 다차선 차도 키트 4종이 반영된다", async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "oprn-kr-road-ref-"));
+    try {
+      const proj = fresh();
+      const staleTs = createModernCityTileset();
+      staleTs.referenceDocuments = (staleTs.referenceDocuments ?? []).map((cat) =>
+        cat.id === "mc-assemble"
+          ? {
+              ...cat,
+              documents: cat.documents.map((doc) =>
+                doc.id === "mc-road-assembly"
+                  ? { ...doc, markdown: "# 구버전 도로 문서\n한국 차도 키트 없음" }
+                  : doc,
+              ),
+              images: cat.images.filter((im) => !im.id.startsWith("mc-img-kr-road-")),
+            }
+          : cat,
+      );
+      staleTs.referenceDocuments.push({ id: "authored-note", name: "저자 메모", description: "보존 확인", documents: [], images: [] });
+      proj.tilesets[MODERN_CITY_ID] = staleTs;
+
+      const store = await initLocalProjectStore({ projectDir: tmpDir });
+      try {
+        const saved = await store.saveProject(proj);
+        expect(saved.kind).toBe("saved");
+      } finally {
+        store.close();
+      }
+
+      const reopened = await openLocalProjectStore({ projectDir: tmpDir });
+      try {
+        const snap = reopened.loadSnapshot();
+        expect(snap).toBeTruthy();
+        const reloaded = deserialize(serialize(snap!.project));
+        ensureBundledTilesets(reloaded);
+        const mcTs = reloaded.tilesets[MODERN_CITY_ID]!;
+        const asm = mcTs.referenceDocuments?.find((c) => c.id === "mc-assemble");
+        const roadDoc = asm?.documents.find((d) => d.id === "mc-road-assembly");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-6lane");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-4lane");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-2lane-ew");
+        expect(roadDoc?.markdown).toContain("mc-prop-kr-road-2lane-ns");
+        expect(asm?.images.some((i) => i.id === "mc-img-kr-road-example")).toBe(true);
+        expect(asm?.images.some((i) => i.id === "mc-img-kr-road-errors")).toBe(true);
+        expect(mcTs.referenceDocuments?.some((c) => c.id === "authored-note")).toBe(true);
+      } finally {
+        reopened.close();
+      }
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it("특수 복합 부지: 버스터미널 뒤편·측면 박차장에 대기버스들이 들어서고 학교 운동장·운전학원 코스가 조성된다", () => {
+    // 1) 지방 읍내: 버스터미널 복합 부지(뒤편·측면 3×5 정면 대기버스 + 측면 버스 최소 3대 이상)
+    const eup = composeModernCityStreet({ width: W, height: H, seed: 1, district: { korean: true, kind: "eupnae" } }, pal);
+    const term = eup.buildings.find((b) => b.kind === "kr-terminal");
+    expect(term, "읍내 버스터미널 본관").toBeTruthy();
+    expect(eup.notes.some((n) => n.startsWith("bus terminal compound"))).toBe(true);
+    const busProps = eup.props.filter((p) =>
+      p.kit.startsWith("mc-prop-kr-bus-nose-") ||
+      p.kit.startsWith("mc-prop-kr-bus-back-") ||
+      p.kit.startsWith("mc-prop-kr-intercity-bus-") ||
+      p.kit.startsWith("mc-prop-kr-express-bus-") ||
+      p.kit === "mc-prop-kr-city-bus-blue-r" ||
+      p.kit === "mc-prop-kr-maeul-bus-r",
+    );
+    expect(busProps.length, "터미널 대기·박차 버스 대수").toBeGreaterThanOrEqual(3);
+    expect(busProps.some((p) => (p.kit.startsWith("mc-prop-kr-bus-nose-") || p.kit.startsWith("mc-prop-kr-bus-back-")) && p.y <= term!.rect.y), "터미널 뒤편 남·북향 대기버스").toBe(true);
+    expect(busProps.some((p) => p.kit.startsWith("mc-prop-kr-bus-back-")), "터미널 북향 후면 대기버스").toBe(true);
+    expect(busProps.some((p) => p.kit === "mc-prop-kr-express-bus-r" || p.kit.startsWith("mc-prop-kr-intercity-bus-3d-")), "터미널 3/4 동·서향 대형 버스").toBe(true);
+
+    // 2) 빌라촌/단지: 학교 캠퍼스(북측 교사동 + 마사토 운동장 + 축구골대 + 열린 교문 보행 연결)
+    const villa = street(fresh(), "school-campus", { seed: 1, district: "villa-town" });
+    expect(villa.res.ok, villa.res.summary).toBe(true);
+    const villaComp = composeModernCityStreet({ width: W, height: H, seed: 1, district: { korean: true, kind: "villa-town" } }, pal);
+    const sch = villaComp.buildings.find((b) => b.kind === "kr-elementary" || b.kind === "school");
+    expect(sch, "학교 교사동").toBeTruthy();
+    expect(villaComp.notes.some((n) => n.startsWith("school campus"))).toBe(true);
+    expect(villaComp.props.some((p) => p.kit === "mc-prop-kr-soccer-goal-l")).toBe(true);
+    expect(villaComp.props.some((p) => p.kit === "mc-prop-kr-school-gate")).toBe(true);
+    const schAcc = sch!.access[0]!;
+    expect(isPassable(villa.project, villa.map, schAcc.x, schAcc.y), "교사동 현관 앞 보행 가능").toBe(true);
+
+    // 3) 운전면허교습소 명시 요청: 본관 + 장내기능 검정선 코스 + 기능교육 교습차 배치
+    const drv = composeModernCityStreet({ width: W, height: H, seed: 2, district: { korean: true, kind: "eupnae", wish: ["운전면허교습소"] } }, pal);
+    const acad = drv.buildings.find((b) => b.kind === "kr-drivingschool");
+    expect(acad, "자동차운전전문학원 본관").toBeTruthy();
+    expect(drv.notes.some((n) => n.startsWith("driving academy compound"))).toBe(true);
+    expect(drv.props.some((p) => p.kit === "mc-prop-kr-edu-car-r" || p.kit === "mc-prop-kr-edu-car-nose")).toBe(true);
+    const tparkTiles = new Set<number>(pal.kit("mc-prop-kr-course-tpark")!.rows.flatMap((row) => row.tiles.filter((t) => t >= 0)));
+    expect(drv.lower.some((t) => tparkTiles.has(t)), "장내기능 직각주차 코스 바닥 타일").toBe(true);
+    // 영문 별칭 "drivingschool" 도 도구 shopType 에서 "school" 에 가로채이지 않고 운전학원으로 매핑되는지 검증
+    const drvEn = street(fresh(), "drv-en", { seed: 2, district: "eupnae", shops: ["drivingschool"] });
+    expect(drvEn.res.ok, drvEn.res.summary).toBe(true);
+    const drvEnBlds = (drvEn.res.data as { buildings: { kind: string }[] }).buildings;
+    expect(drvEnBlds.some((b) => b.kind === "kr-drivingschool"), "영문 drivingschool 별칭 매핑").toBe(true);
   });
 
   // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.

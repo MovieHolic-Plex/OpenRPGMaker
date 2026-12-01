@@ -83,7 +83,12 @@
   "kr-cinema",
   "kr-mart",
   "kr-elementary",
-  "kr-firestation"
+  "kr-firestation",
+  "kr-guncheong",
+  "kr-nonghyup",
+  "kr-fishmarket",
+  "kr-ferryterm",
+  "kr-drivingschool"
  ],
  "wish": {
   "conv": [
@@ -170,6 +175,47 @@
   "tower10": [
    "tower10",
    "kr-tower"
+  ],
+  "school": [
+   "kr-elementary",
+   "school"
+  ],
+  "학교": [
+   "kr-elementary",
+   "school"
+  ],
+  "초등학교": [
+   "kr-elementary",
+   "school"
+  ],
+  "terminal": [
+   "kr-terminal"
+  ],
+  "버스터미널": [
+   "kr-terminal"
+  ],
+  "drivingschool": [
+   "kr-drivingschool"
+  ],
+  "운전학원": [
+   "kr-drivingschool"
+  ],
+  "운전면허교습소": [
+   "kr-drivingschool"
+  ],
+  "gas": [
+   "kr-gas",
+   "gas-v2"
+  ],
+  "주유소": [
+   "kr-gas",
+   "gas-v2"
+  ],
+  "nonghyup": [
+   "kr-nonghyup"
+  ],
+  "농협": [
+   "kr-nonghyup"
   ]
  },
  "mixes": {
@@ -304,7 +350,21 @@
     "kr-gucheong",
     "kr-cinema",
     "kr-elementary",
-    "kr-factory"
+    "kr-factory",
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-dabang",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-guncheong",
+    "kr-barber",
+    "kr-fishmarket",
+    "kr-hoehouse",
+    "kr-driedfish",
+    "kr-oceancafe",
+    "kr-ferryterm",
+    "kr-hillhouse",
+    "kr-drivingschool"
    ],
    "limit": 4,
    "space": 0,
@@ -495,9 +555,181 @@
     "kr-olive",
     "kr-vet",
     "kr-bookcafe",
-    "kr-firestation"
+    "kr-firestation",
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-dabang",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-guncheong",
+    "kr-barber",
+    "kr-fishmarket",
+    "kr-hoehouse",
+    "kr-driedfish",
+    "kr-oceancafe",
+    "kr-ferryterm",
+    "kr-hillhouse",
+    "kr-drivingschool"
    ],
    "rowLimit": 4
+  },
+  "eupnae": {
+   "tiers": {
+    "small": 6,
+    "medium": 4,
+    "large": 0.6
+   },
+   "prefer": [
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-dabang",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-barber",
+    "kr-guncheong",
+    "kr-terminal",
+    "kr-drivingschool",
+    "kr-hardware",
+    "kr-bathhouse",
+    "kr-ricecake",
+    "kr-fruit",
+    "kr-butcher",
+    "kr-pharmacy",
+    "kr-policebox",
+    "kr-post",
+    "kr-gas",
+    "kr-lotto",
+    "kr-laundry",
+    "kr-bunsik",
+    "kr-conv",
+    "kr-sangga3",
+    "conv",
+    "bakery",
+    "shop",
+    "low3"
+   ],
+   "avoid": [
+    "tower10",
+    "tower10b",
+    "kr-tower",
+    "office-wide",
+    "dept",
+    "kr-dept",
+    "hotel",
+    "mid6",
+    "kr-cinema",
+    "kr-officetel",
+    "kr-apt-tower",
+    "kr-apt-corridor",
+    "apt-balcony",
+    "balcony2",
+    "kr-fishmarket",
+    "kr-ferryterm",
+    "kr-oceancafe",
+    "kr-driedfish",
+    "kr-hoehouse",
+    "row",
+    "house"
+   ],
+   "rowLimit": 2
+  },
+  "harbor": {
+   "tiers": {
+    "small": 5,
+    "medium": 4,
+    "large": 1.5,
+    "xlarge": 1
+   },
+   "prefer": [
+    "kr-fishmarket",
+    "kr-hoehouse",
+    "kr-driedfish",
+    "kr-oceancafe",
+    "kr-ferryterm",
+    "kr-market",
+    "kr-bunsik",
+    "kr-chicken",
+    "kr-gukbap",
+    "kr-yeogwan",
+    "kr-bathhouse",
+    "kr-hardware",
+    "kr-conv",
+    "kr-cafe",
+    "kr-sangga3",
+    "kr-laundry",
+    "conv",
+    "cafe",
+    "shop",
+    "low3"
+   ],
+   "avoid": [
+    "school",
+    "kr-elementary",
+    "kr-univ",
+    "kr-apt-tower",
+    "kr-apt-corridor",
+    "apt-balcony",
+    "balcony2",
+    "kr-seedshop",
+    "kr-nonghyup",
+    "row",
+    "house"
+   ],
+   "rowLimit": 2
+  },
+  "hillside": {
+   "tiers": {
+    "small": 6,
+    "medium": 2.5
+   },
+   "prefer": [
+    "kr-hillhouse",
+    "kr-villa",
+    "kr-dasedae",
+    "kr-laundry",
+    "kr-bunsik",
+    "kr-dabang",
+    "kr-barber",
+    "kr-lotto",
+    "kr-church",
+    "kr-bathhouse",
+    "kr-oceancafe",
+    "kr-conv",
+    "kr-sangga3",
+    "house-modern",
+    "low3",
+    "slim",
+    "conv",
+    "bakery"
+   ],
+   "avoid": [
+    "tower10",
+    "tower10b",
+    "kr-tower",
+    "dept",
+    "kr-dept",
+    "office-wide",
+    "hotel",
+    "hospital",
+    "kr-hospital",
+    "kr-ferryterm",
+    "kr-fishmarket",
+    "kr-driedfish",
+    "kr-hoehouse",
+    "kr-nonghyup",
+    "kr-seedshop",
+    "kr-guncheong",
+    "kr-ktx",
+    "kr-cinema",
+    "kr-mart",
+    "kr-apt-tower",
+    "kr-apt-corridor",
+    "apt-balcony",
+    "balcony2",
+    "mid6",
+    "warehouse"
+   ],
+   "rowLimit": 3
   }
  },
  "lots": {
@@ -662,7 +894,7 @@
    "n": 3,
    "kits": [
     {
-     "k": "mc-prop-pole-a",
+     "k": "mc-prop-recycle3-b",
      "dx": 0
     },
     {
@@ -809,9 +1041,13 @@
     },
     {
      "t": "B",
-     "min": 7,
+     "min": 8,
      "max": 10,
-     "mix": "shop"
+     "mix": "shop",
+     "anchor": [
+      "kr-firestation",
+      "kr-gas"
+     ]
     },
     {
      "t": "sidep"
@@ -887,12 +1123,16 @@
    "strips": [
     {
      "t": "B",
-     "min": 7,
-     "max": 9,
-     "mix": "villa"
+     "min": 11,
+     "max": 12,
+     "mix": "villa",
+     "anchor": [
+      "kr-elementary",
+      "school"
+     ]
     },
     {
-     "t": "alley"
+     "t": "sidep"
     },
     {
      "t": "B",
@@ -912,16 +1152,11 @@
      "t": "B",
      "min": 7,
      "max": 9,
-     "mix": "villa"
-    },
-    {
-     "t": "sidep"
-    },
-    {
-     "t": "B",
-     "min": 6,
-     "max": 8,
-     "mix": "villa"
+     "mix": "villa",
+     "anchor": [
+      "kr-drivingschool",
+      "kr-policebox"
+     ]
     },
     {
      "t": "alley"
@@ -1105,6 +1340,7 @@
     5
    ],
    "lots": [
+    "parking",
     "pocket",
     "construction"
    ],
@@ -1128,7 +1364,7 @@
     "buildings": 22,
     "objects": 140
    },
-   "lotN": 1,
+   "lotN": 2,
    "sets": [
     "office"
    ],
@@ -1242,7 +1478,7 @@
    "strips": [
     {
      "t": "B",
-     "min": 8,
+     "min": 10,
      "max": 11,
      "mix": "campus",
      "anchor": [
@@ -1257,26 +1493,17 @@
     },
     {
      "t": "B",
-     "min": 7,
+     "min": 6,
      "max": 9,
      "mix": "campus"
     },
     {
-     "t": "alley"
-    },
-    {
-     "t": "B",
-     "min": 7,
-     "max": 10,
-     "mix": "campus"
-    },
-    {
-     "t": "sidep"
+     "t": "blvd"
     },
     {
      "t": "B",
      "min": 6,
-     "max": 8,
+     "max": 9,
      "mix": "campus"
     },
     {
@@ -1299,6 +1526,7 @@
    "subway": 1,
    "parked": 0.4,
    "scenes": [
+    "bus-stop",
     "cafe-terrace",
     "bike-rack",
     "notice-board",
@@ -1333,7 +1561,8 @@
     "front": "front-tile",
     "play": "play-floor"
    },
-   "frontTile": true
+   "frontTile": true,
+   "blvdLanes": 4
   },
   {
    "id": "riverside",
@@ -1526,6 +1755,282 @@
     "front": "front-tile"
    },
    "underpass": true
+  },
+  {
+   "id": "eupnae",
+   "ko": "지방 읍내",
+   "en": "provincial town main street",
+   "blvdLanes": 4,
+   "strips": [
+    {
+     "t": "B",
+     "min": 8,
+     "max": 9,
+     "mix": "eupnae",
+     "anchor": [
+      "kr-guncheong"
+     ]
+    },
+    {
+     "t": "blvd"
+    },
+    {
+     "t": "B",
+     "min": 12,
+     "max": 13,
+     "mix": "eupnae",
+     "anchor": [
+      "kr-terminal"
+     ]
+    },
+    {
+     "t": "alley",
+     "h": 3,
+     "stalls": true
+    },
+    {
+     "t": "B",
+     "min": 8,
+     "max": 10,
+     "mix": "eupnae",
+     "anchor": [
+      "kr-drivingschool",
+      "kr-nonghyup"
+     ]
+    },
+    {
+     "t": "side"
+    }
+   ],
+   "ns": [
+    "through",
+    "t-down",
+    "stagger"
+   ],
+   "gaps": [
+    2,
+    4
+   ],
+   "lots": [
+    "parking",
+    "market"
+   ],
+   "subway": 0,
+   "parked": 0.55,
+   "scenes": [
+    "bus-stop",
+    "street-stall",
+    "vending-row",
+    "pole-trash",
+    "alley-moto",
+    "alley-bikes",
+    "post-phone",
+    "notice-board"
+   ],
+   "fits": {
+    "minW": 40,
+    "minH": 30
+   },
+   "targets": {
+    "buildings": 25,
+    "objects": 145
+   },
+   "sets": [
+    "eupnae",
+    "market",
+    "sangga"
+   ],
+   "ground": {
+    "walk": "pave-eupnae",
+    "alley": "pave-grey",
+    "yard": "pave-grey",
+    "plaza": "plaza-stone",
+    "arcade": "market-floor",
+    "play": "play-floor"
+   },
+   "blvdLanes": 4
+  },
+  {
+   "id": "harbor",
+   "ko": "부산 항구",
+   "en": "coastal harbor & fish market",
+   "strips": [
+    {
+     "t": "B",
+     "min": 7,
+     "max": 9,
+     "mix": "harbor"
+    },
+    {
+     "t": "alley",
+     "h": 4,
+     "stalls": true,
+     "arcade": true
+    },
+    {
+     "t": "B",
+     "min": 7,
+     "max": 9,
+     "mix": "harbor",
+     "anchor": [
+      "kr-ferryterm"
+     ]
+    },
+    {
+     "t": "blvd"
+    },
+    {
+     "t": "B",
+     "min": 7,
+     "max": 9,
+     "mix": "harbor",
+     "anchor": [
+      "kr-fishmarket"
+     ]
+    },
+    {
+     "t": "harbor"
+    }
+   ],
+   "ns": [
+    "t-up"
+   ],
+   "gaps": [
+    2,
+    4
+   ],
+   "lots": [
+    "parking",
+    "market"
+   ],
+   "subway": 0,
+   "parked": 0.45,
+   "scenes": [
+    "bus-stop",
+    "street-stall",
+    "vending-row",
+    "cafe-terrace",
+    "pole-trash",
+    "alley-moto",
+    "notice-board"
+   ],
+   "fits": {
+    "minW": 44,
+    "minH": 36
+   },
+   "targets": {
+    "buildings": 23,
+    "objects": 155
+   },
+   "monument": [
+    "kr-bridgepylon"
+   ],
+   "sets": [
+    "harbor",
+    "market",
+    "sangga"
+   ],
+   "ground": {
+    "walk": "pave-granite",
+    "alley": "market-floor",
+    "yard": "pave-grey",
+    "plaza": "plaza-stone",
+    "arcade": "market-floor",
+    "quay": "quay-stone",
+    "sea": "sea-water"
+   },
+   "blvdLanes": 4
+  },
+  {
+   "id": "hillside",
+   "ko": "산복도로",
+   "en": "hillside terraced coastal village",
+   "strips": [
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "hillside",
+     "anchor": [
+      "kr-church"
+     ]
+    },
+    {
+     "t": "terrace"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "hillside"
+    },
+    {
+     "t": "sidep"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 8,
+     "mix": "hillside",
+     "anchor": [
+      "kr-bathhouse"
+     ]
+    },
+    {
+     "t": "terrace"
+    },
+    {
+     "t": "B",
+     "min": 6,
+     "max": 7,
+     "mix": "hillside"
+    },
+    {
+     "t": "alley"
+    }
+   ],
+   "ns": [
+    "t-up",
+    "t-down"
+   ],
+   "gaps": [
+    2,
+    3
+   ],
+   "lots": [
+    "pocket",
+    "playground"
+   ],
+   "subway": 0,
+   "parked": 0.35,
+   "scenes": [
+    "pole-trash",
+    "alley-moto",
+    "alley-bikes",
+    "vending-row",
+    "notice-board",
+    "post-phone"
+   ],
+   "fits": {
+    "minW": 40,
+    "minH": 36
+   },
+   "targets": {
+    "buildings": 25,
+    "objects": 150
+   },
+   "sets": [
+    "hillside",
+    "villa"
+   ],
+   "ground": {
+    "walk": "pave-grey",
+    "alley": "pave-grey",
+    "yard": "pave-grey",
+    "plaza": "pave-granite",
+    "play": "play-floor",
+    "hillWall": "hill-wall"
+   }
   }
  ],
  "slots": {
@@ -1614,13 +2119,24 @@
    "mc-prop-kr-porter-blue-r",
    "mc-prop-kr-bongo-white-l",
    "mc-prop-kr-hagwon-van-r",
-   "mc-prop-kr-parcel-truck-l"
+   "mc-prop-kr-parcel-truck-l",
+   "mc-prop-kr-ev-silver-r",
+   "mc-prop-kr-sedan-silver-l",
+   "mc-prop-kr-hatch-cobalt-r",
+   "mc-prop-kr-suv-white-r",
+   "mc-prop-kr-van-silver-l",
+   "mc-prop-kr-intercity-bus-r"
   ],
   "parkedNose": [
    "mc-prop-kr-suv-white-nose",
    "mc-prop-kr-porter-nose",
    "mc-prop-kr-sedan-gray-nose",
-   "mc-prop-kr-taxi-orange-nose"
+   "mc-prop-kr-taxi-orange-nose",
+   "mc-prop-kr-sedan-black-nose",
+   "mc-prop-kr-suv-navy-nose",
+   "mc-prop-kr-ev-silver-nose",
+   "mc-prop-kr-hatch-mint-nose",
+   "mc-prop-kr-sedan-white-back"
   ],
   "stall": [
    "mc-prop-stall-a",

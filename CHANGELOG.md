@@ -6,6 +6,273 @@
 
 <!-- releases -->
 
+## 0.498.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai,editor** — improve drag-selection object editing and non-blocking era consistency (#5666) (`4cb6229`)
+
+### 기능
+
+- **ai,editor** — improve drag-selection object editing and non-blocking era consistency (#5666) (`4cb6229`)
+
+## 0.497.0 — 2026-12-01
+
+### 주요 변경
+
+- **portraits,ai** — ship dual 144px pixel-hd + 256px smooth portraits for all 541 sets and add face-gen skill (#5655) (`54aae6f`)
+
+### 기능
+
+- **portraits,ai** — ship dual 144px pixel-hd + 256px smooth portraits for all 541 sets and add face-gen skill (#5655) (`54aae6f`)
+
+## 0.496.0 — 2026-12-01
+
+### 주요 변경
+
+- **beodeul-city** — 자연·액체 오토타일 27종 및 서사·세계관 구조물 190종(v4·v5·v6) 통합 (#5663) (`f5775fd`)
+
+### 기능
+
+- **beodeul-city** — 자연·액체 오토타일 27종 및 서사·세계관 구조물 190종(v4·v5·v6) 통합 (#5663) (`f5775fd`)
+
+## 0.495.0 — 2026-12-01
+
+### 주요 변경
+
+- **modern-city** — 한국 특수 복합 부지 7종·차선당 2칸(32px) 보장 코스/도로·동서남북 4방향 통일 3/4 버스 구현 (#5654) (`77d105a`)
+
+### 기능
+
+- **modern-city** — 한국 특수 복합 부지 7종·차선당 2칸(32px) 보장 코스/도로·동서남북 4방향 통일 3/4 버스 구현 (#5654) (`77d105a`)
+
+## 0.494.0 — 2026-12-01
+
+### 주요 변경
+
+- **vehicles** — add 3x3 native 48x48 giant airships (4 vessels, Mode 7 & event support) (#5660) (`969b697`)
+
+### 기능
+
+- **vehicles** — add 3x3 native 48x48 giant airships (4 vessels, Mode 7 & event support) (#5660) (`969b697`)
+
+## 0.493.0 — 2026-12-01
+
+### 주요 변경
+
+- **opening,art** — default generated key art to cohesive pixel art matching game resolution (#5657) (`9c41ac6`)
+
+### 기능
+
+- **opening,art** — default generated key art to cohesive pixel art matching game resolution (#5657) (`9c41ac6`)
+
+## 0.492.0 — 2026-12-01
+
+### 주요 변경
+
+- **cutscene,ai** — support simultaneous multi-NPC clash, auto-approach, and page.name NPC reuse (#5647) (`ad998ac`)
+
+### 기능
+
+- **cutscene,ai** — support simultaneous multi-NPC clash, auto-approach, and page.name NPC reuse (#5647) (`ad998ac`)
+
+## 0.491.0 — 2026-12-01
+
+### 주요 변경
+
+- **opening** — unlock custom freeform shots, template remixing, and multi-resolution stages (#5649) (`6154bdb`)
+- **opening** — preserve center anchor on custom background layers and default glow config (#5652) (`0072767`)
+- **editor** — clearly distinguish in-progress and completed threads in popover (#5651) (`3ea6d81`)
+
+### 기능
+
+- **opening** — unlock custom freeform shots, template remixing, and multi-resolution stages (#5649) (`6154bdb`)
+
+### 수정
+
+- **opening** — preserve center anchor on custom background layers and default glow config (#5652) (`0072767`)
+- **editor** — clearly distinguish in-progress and completed threads in popover (#5651) (`3ea6d81`)
+
+## 0.490.0 — 2026-12-01
+
+### 주요 변경
+
+- **assets** — complete final 44 portraits — UndeadBoss1 3×3 bosses (4), ScarloxyPeople 15–18 full-body (32), and Vehicles (8) (#5646) (`73f14e0`)
+
+### 기능
+
+- **assets** — complete final 44 portraits — UndeadBoss1 3×3 bosses (4), ScarloxyPeople 15–18 full-body (32), and Vehicles (8) (#5646) (`73f14e0`)
+
+## 0.489.0 — 2026-11-30
+
+### 주요 변경
+
+- **modern-city** — 한국 도시 적대적 VQA 교정(차량 10종·다차선 도로·전봇대 전선·건물사이 현수막) 및 지역 실내 13종 구현 (#5644) (`f901b17`)
+
+### 기능
+
+- **modern-city** — 한국 도시 적대적 VQA 교정(차량 10종·다차선 도로·전봇대 전선·건물사이 현수막) 및 지역 실내 13종 구현 (#5644) (`f901b17`)
+
+## 0.488.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,store** — unify bundled, char-gen/object-gen, and store asset usage with opt-out auto-search (#5639) (`02ffa2e`)
+- **opening** — add 60 2D game opening techniques and animatic primitives (#5640) (`561c9d3`)
+- **desktop** — 데스크톱 앱 패키지에서 이미지·오디오·칩셋·초상 등 기본 내장 에셋이 누락되던 빌드 결함을 수정하고 패키징 전 자산 완결성 검증을 추가했습니다. (#5642) (`00098d4`)
+- **assets,editor,player** — prevent missed bundled chipset downloads, loader races, and transient 429/network failures (#5630) (`0ebcbf0`)
+
+### 기능
+
+- **ai,store** — unify bundled, char-gen/object-gen, and store asset usage with opt-out auto-search (#5639) (`02ffa2e`)
+- **opening** — add 60 2D game opening techniques and animatic primitives (#5640) (`561c9d3`)
+
+### 수정
+
+- **desktop** — 데스크톱 앱 패키지에서 이미지·오디오·칩셋·초상 등 기본 내장 에셋이 누락되던 빌드 결함을 수정하고 패키징 전 자산 완결성 검증을 추가했습니다. (#5642) (`00098d4`)
+- **assets,editor,player** — prevent missed bundled chipset downloads, loader races, and transient 429/network failures (#5630) (`0ebcbf0`)
+
+## 0.487.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor,database** — simplify AI settings to 2 tabs, align Database UI to macOS settings tone, and remove rail collapse button (#5636) (`17e1b80`)
+- **cutscene,ai** — add NPC clash beat with sub-tile physics, ActorPoses NPC binding, and pace/mood controls (#5637) (`fe47bf4`)
+- **installer** — 손상된 설치에서도 삭제·재설치가 막히지 않도록 NSIS 복구 언인스톨러, 잔여 프로세스·잠긴 파일 격리 삭제, 업데이터 캐시/`oprn://` 프로토콜 정리 및 단독 복구 도구를 추가했습니다. (#5632) (`38c0c7a`)
+- **ai,terrain** — switch assistant hill tools from legacy map.relief lift to 1:1 flat-grid terrain (#5626) (`07c6b31`)
+
+### 기능
+
+- **editor,database** — simplify AI settings to 2 tabs, align Database UI to macOS settings tone, and remove rail collapse button (#5636) (`17e1b80`)
+- **cutscene,ai** — add NPC clash beat with sub-tile physics, ActorPoses NPC binding, and pace/mood controls (#5637) (`fe47bf4`)
+
+### 수정
+
+- **ai,terrain** — switch assistant hill tools from legacy map.relief lift to 1:1 flat-grid terrain (#5626) (`07c6b31`)
+- **installer** — 손상된 설치에서도 삭제·재설치가 막히지 않도록 NSIS 복구 언인스톨러, 잔여 프로세스·잠긴 파일 격리 삭제, 업데이터 캐시/`oprn://` 프로토콜 정리 및 단독 복구 도구를 추가했습니다. (#5632) (`38c0c7a`)
+
+## 0.486.0 — 2026-11-30
+
+### 주요 변경
+
+- **modern-city** — 한국 지역 도시 Wave 1 30종(읍내·부산 항구·산복도로) 고밀도 도트 및 신규 3개 지구 추가 (#5617) (`bf31645`)
+- **ai** — guard map zoom/resolution mutations and fix smaller-than-screen lint (#5631) (`ca33bd9`)
+- **editor** — eliminate root style invalidations, forced layouts, and checkpoint CPU/GC churn during AI runs (#5629) (`786f655`)
+
+### 기능
+
+- **modern-city** — 한국 지역 도시 Wave 1 30종(읍내·부산 항구·산복도로) 고밀도 도트 및 신규 3개 지구 추가 (#5617) (`bf31645`)
+
+### 수정
+
+- **ai** — guard map zoom/resolution mutations and fix smaller-than-screen lint (#5631) (`ca33bd9`)
+
+### 성능
+
+- **editor** — eliminate root style invalidations, forced layouts, and checkpoint CPU/GC churn during AI runs (#5629) (`786f655`)
+
+## 0.485.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크 표시 (#5628) (`d8f340a`)
+- **assets** — add 3x3 native 48x48 giant undead boss walking charsets (#5588) (`883a9be`)
+- **ai** — add detailed event flow logging and one-click trace copy button (#5622) (`b40937f`)
+
+### 기능
+
+- **editor** — 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크 표시 (#5628) (`d8f340a`)
+- **assets** — add 3x3 native 48x48 giant undead boss walking charsets (#5588) (`883a9be`)
+- **ai** — add detailed event flow logging and one-click trace copy button (#5622) (`b40937f`)
+
+## 0.484.0 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — keep map tree pure and open threads in a popover (#5625) (`13a7533`)
+
+### 기능
+
+- **editor** — keep map tree pure and open threads in a popover (#5625) (`13a7533`)
+
+## 0.483.0 — 2026-11-30
+
+### 주요 변경
+
+- **assets** — complete paired portraits for Undead 1–2 (16), face-only humans (30), and all monsters/animal (37) — 83/83 · 420/420 100% (#5614) (`ac241b3`)
+- **ci-fast** — parallelize demo-bake & electron-store tsc, restore 2-shard parity, and hardlink ext4 node_modules cache (#5624) (`0efeff7`)
+
+### 기능
+
+- **assets** — complete paired portraits for Undead 1–2 (16), face-only humans (30), and all monsters/animal (37) — 83/83 · 420/420 100% (#5614) (`ac241b3`)
+
+### 성능
+
+- **ci-fast** — parallelize demo-bake & electron-store tsc, restore 2-shard parity, and hardlink ext4 node_modules cache (#5624) (`0efeff7`)
+
+## 0.482.0 — 2026-11-30
+
+### 주요 변경
+
+- **ai,objects** — pair house builds with interiors, bind transfers to real doors, and unify agent-readable kit semantics (#5584) (`0bce94a`)
+- **editor** — eliminate boot sync XHR, canvas GC, main-thread ImageBitmap, and background digest stalls (Phase 3) (#5620) (`a320b20`)
+
+### 기능
+
+- **ai,objects** — pair house builds with interiors, bind transfers to real doors, and unify agent-readable kit semantics (#5584) (`0bce94a`)
+
+### 성능
+
+- **editor** — eliminate boot sync XHR, canvas GC, main-thread ImageBitmap, and background digest stalls (Phase 3) (#5620) (`a320b20`)
+
+## 0.481.1 — 2026-11-30
+
+### 주요 변경
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
+### 수정
+
+- **editor** — sync portal warp badges per-frame and add visibility toggle (#5619) (`a6e4380`)
+
+### 성능
+
+- **editor,project** — eliminate checkpoint #1 freeze, share digest epoch, pause warmups during AI runs, and cut live DOM churn (#5596) (`7de29b8`)
+
+## 0.481.0 — 2026-11-30
+
+### 주요 변경
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+### 기능
+
+- **themes** — ship Carbon v2 steampunk_city overhaul & independent cyberpunk_city full-spectrum v8 (#5566) (`c104810`)
+
+### 성능
+
+- **editor** — eliminate AI chat typing lag and boot/palette main-thread stalls (#5601) (`cb82b6a`)
+- **editor,project** — cut relief pan spikes, digest traversal, and thumbnail churn further (#5594) (`19a5058`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **v2** — jp city builder reads exact feature ids, no word rules (AUDIT §10 item 9) (#5605) (`d1a288b`)
+- **v2** — delete request skeleton and forced todo bounce (AUDIT §10 item 5) (#5607) (`179cf95`)
+- **v2** — delete request word tables unused after declare_turn (AUDIT §10 item 1) (#5606) (`61b5ddb`)
+- **v2** — kr-modern street shops from exact feature names (AUDIT §10 item 9) (#5603) (`4db66bb`)
+
+### 기타
+
+- v2: genre defaults read the declaration, not request words (§10 item 6a, AUDIT 4.6) (#5609) (`5aa3d21`)
+
+</details>
+
 ## 0.480.0 — 2026-11-30
 
 ### 주요 변경

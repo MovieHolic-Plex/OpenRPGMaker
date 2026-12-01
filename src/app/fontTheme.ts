@@ -16,7 +16,13 @@ import type { Project } from "@/project/types";
 export function applyProjectFontTheme(project: Project, root: HTMLElement): void {
   const selection = resolveFontSelection(project.system.fonts);
   for (const role of FONT_ROLES) {
-    root.style.setProperty(FONT_ROLE_CSS_VARIABLES[role], resolveFontStack(selection[role]));
+    const prop = FONT_ROLE_CSS_VARIABLES[role];
+    const next = resolveFontStack(selection[role]);
+    // Skip redundant :root custom-property writes — setting --font-* on <html> invalidates
+    // computed styles across the entire document on every store.subscribe tick.
+    if (root.style.getPropertyValue(prop) !== next) {
+      root.style.setProperty(prop, next);
+    }
   }
 }
 

@@ -34,6 +34,7 @@ import type { MapId, Project } from "@/project/types";
 import { INSPECTION_COMMANDS } from '@/editor/panels/sidebarInspectionPins';
 import { openLeftDrawer, openLeftInspection, toggleLeftColumn } from "@/editor/panels/leftColumnDrawer";
 import { FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT } from "@/editor/panels/floatingMinimapHud";
+import { toggleCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
 import { FLOATING_DOODAD_PALETTE_TOGGLE_EVENT } from "@/editor/panels/floatingDoodadWindow";
 import { openSidebarInspection } from '@/editor/panels/tileToolbarMenus';
 
@@ -276,6 +277,7 @@ export function listEditorCommands(): readonly EditorCommand[] {
     { id: "left-drawer-store", label: "화면: 에셋 스토어 열기", category: "화면", keywords: ["store", "asset", "market", "스토어", "에셋", "장터"], run: () => openLeftDrawer("store") },
     { id: "left-column-toggle", label: "화면: 왼쪽 열 접기/펴기", category: "화면", keywords: ["sidebar", "left", "collapse", "사이드바", "왼쪽", "접기", "펴기"], run: () => toggleLeftColumn() },
     { id: "floating-minimap-toggle", label: "화면: 미니맵 보기/숨기기", category: "화면", keywords: ["minimap", "floating", "hud", "미니맵", "플로팅", "접기", "펴기"], run: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },
+    { id: "canvas-portal-badges-toggle", label: "화면: 포털 배지 보이기/숨기기", category: "화면", keywords: ["portal", "transfer", "warp", "badge", "포털", "이동", "배지", "워프", "목적지", "라벨", "숨기기"], run: () => { toggleCanvasPortalBadges(); } },
     // 방향 C(2026-11-30): 캔버스 알약의 「조수에게 맡기기」 단추가 아래 한 줄 바의 입력으로 합쳐졌다 — 작은 일 창은 여기서 연다.
     { id: "small-task-open", label: "조수: 작은 일 맡기기", category: "화면", keywords: ["small", "task", "quick", "assistant", "작은 일", "조수에게 맡기기", "맡기기", "한 줄"], run: () => {
       const anchor = document.querySelector<HTMLButtonElement>('[data-testid="canvas-command-send"]');

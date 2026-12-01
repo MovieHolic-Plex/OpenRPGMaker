@@ -32,6 +32,8 @@ export interface AiThreadSpend {
 export interface AiThreadRegionTurn {
   readonly mapId: string;
   readonly region: { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
+  /** 사용자가 원래 드래그한 원본 선택 영역(재시도·같은 영역 매칭 시 반복 확장을 막기 위해 분리 보관). */
+  readonly selectedRegion?: { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   readonly instruction: string;
 }
 

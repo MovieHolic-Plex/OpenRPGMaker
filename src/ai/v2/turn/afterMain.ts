@@ -25,6 +25,7 @@ import { buildsWholeGame } from "../request/readers";
 import { classifyRequest } from "../request/intent";
 import { userText } from "../request/text";
 import { directV2Turn, fastApplyTurn, isFatalFastRegionProblem, noteFastWarnings } from "./fastApply";
+import { emitV2Flow } from "./flowLog";
 
 
 /**
@@ -71,17 +72,56 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
     const shapes = names.map((n) => state.exposure?.lazy.get(n)).filter((t): t is NonNullable<typeof t> => !!t);
     return `${head} — your tool list does not change; run them with call_tool{name:"<tool>", args:{…}} using these parameters:\n${shapes.map(loadedSchema).join("\n")}`;
   };
+  let afterMainRound = 0;
   const afterMain = async (env: PiAssistantV2Env) => {
     state.liveEnv = env;
+    afterMainRound += 1;
     if (store.initialized && store.openCount() > 0) state.textStops += 1;
+    const flowBranch = (decision: string, summary: string, extra: { why?: string; inputs?: unknown; effect?: unknown; ok?: boolean } = {}) => {
+      emitV2Flow(env.emit, {
+        stage: "after_main.branch",
+        where: "src/ai/v2/turn/afterMain.ts#afterMain",
+        decision,
+        summary: `round ${afterMainRound} · ${summary}`,
+        prompt: env.request.task,
+        ...extra,
+      });
+    };
     try {
       const fastRegion = fastApplyTurn(env.request.task, env.request.project);
       const direct = directV2Turn(env.request.project, env.request.task);
+      emitV2Flow(env.emit, {
+        stage: "after_main.enter",
+        where: "src/ai/v2/turn/afterMain.ts#afterMain",
+        decision: `round_${afterMainRound}`,
+        summary: `afterMain 진입(${afterMainRound}회차) · fastRegion=${fastRegion} direct=${direct} declared=${state.declared} calls=${calls.length} openTodo=${store.openCount()}`,
+        prompt: env.request.task,
+        inputs: {
+          round: afterMainRound,
+          fastRegion,
+          direct,
+          writeRequest: writeRequest(),
+          declared: state.declared,
+          callsCount: calls.length,
+          writeCalls: session.loop.writeCalls,
+          todoInitialized: store.initialized,
+          todoCounts: store.counts(),
+          autoBuilt: state.autoBuilt,
+          directRepairs: state.directRepairs,
+          noTodoKicks: state.noTodoKicks,
+          reinjections: state.reinjections,
+          loopStop: state.loopStop ?? null,
+          questions: session.questions.length,
+          vqaDone: state.vqaDone,
+          advisorRuns: state.advisorRuns,
+        },
+      });
       // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
       if (direct && !store.initialized) {
         if (writeRequest() && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
           state.noTodoKicks += 1;
           env.emit({ type: "execution_status", name: "v2.no_tool", ok: false, summary: "직행 턴에 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)" });
+          flowBranch("reinject_no_tool", "직행 턴 무도구 멈춤 → 1회 재요청", { why: "writeRequest=true, calls=0, direct=true", ok: false });
           return "[No tool ran] Nothing was changed yet. Call the needed editing or building tool directly now (do not write tool calls as plain text), then summarize briefly.";
         }
       } else if (writeRequest() && !store.initialized && state.noTodoKicks < 2) {
@@ -90,6 +130,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         state.noTodoKicks += 1;
         env.requireToolNextTurn?.("todo");
         env.emit({ type: "execution_status", name: "v2.no_todo", ok: false, summary: `할 일 목록 없이 멈춤 — 실제 todo 호출을 다시 요청(${state.noTodoKicks}/2)` });
+        flowBranch("reinject_no_todo", `전체 턴 todo 미초기화 멈춤 → 재요청(${state.noTodoKicks}/2)`, { why: "writeRequest=true, store.initialized=false", ok: false });
         return "[No tool ran] Nothing was built: your todo list does not exist yet. A tool call written as text (for example a ```tool_call``` block or a JSON object in your reply) is NOT executed. Make the real `todo` tool call now (op \"init\" with the items), then build with the tools.";
       }
       // 번호 자물쇠 ↔ 단서 대사는 모델이 멈출 때마다 다시 맞춘다 — 끝맺음(code-clues 단계)은 한 번만 돌아, 그 뒤 모델이 대사·자물쇠를 고치면
@@ -118,24 +159,40 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       // ② 열린 항목 — 재주입.
       if (!state.loopStop && store.openCount()) {
         const prompt = reinject(env);
-        if (prompt) return prompt;
+        if (prompt) {
+          flowBranch("reinject_open_todos", `열린 할 일 ${store.openCount()}건 재주입`);
+          return prompt;
+        }
       }
-      if (session.questions.length) return undefined;
+      if (session.questions.length) {
+        flowBranch("exit_for_user_questions", `사용자 질문 ${session.questions.length}건 대기로 턴 종료`, { inputs: { questions: session.questions.length } });
+        return undefined;
+      }
       // ③ 끝맺음 자동 짓기(결정적 — 고리가 멈췄어도 돈다). 청사진이 없는 영역 직행 턴은 건너뛴다.
       if (!state.autoBuilt && !(fastRegion && !env.ctx.project.gameBlueprint)) {
         state.autoBuilt = true;
         const note = await timedAsync("autoBuild", () => autoBuild(env));
         if (note) autoNotes.push(note);
+        flowBranch("auto_build_ran", note ? `자동 짓기 실행 · ${note.slice(0, 140)}` : "자동 짓기 실행(추가 변경 없음)", { effect: { note: note ?? null } });
         refreshChecks(env);
-        if (!state.loopStop && store.openCount()) { const prompt = reinject(env, "[Items reopened by the machine check after the function finish]"); if (prompt) return prompt; }
+        if (!state.loopStop && store.openCount()) {
+          const prompt = reinject(env, "[Items reopened by the machine check after the function finish]");
+          if (prompt) {
+            flowBranch("reinject_after_autobuild", `자동 짓기 후 재검사로 열린 할 일 ${store.openCount()}건 재주입`);
+            return prompt;
+          }
+        }
       }
       if (state.loopStop) {
         // 고리가 멈추면 관문·검토자·화면 검수를 돌리지 않는다(모델을 더 부르지 않는다). 그래도 관문이 본 문제는 최종 보고에 싣는다 —
         // 싣지 않으면 «엔딩을 부르는 이벤트가 없다» 같은 출하 차단이 조용히 빠진 채 «막힘 N» 만 남는다.
+        let unseenCount = 0;
         try {
           const unseen = v2GateProblems(session, env).problems.filter((p) => !store.items.some((i) => i.content.includes(p.text.slice(0, 60))));
+          unseenCount = unseen.length;
           if (unseen.length) autoNotes.push(`끝맺음 관문이 본 문제 ${unseen.length}건(고리가 멈춰 고치지 못함): ${unseen.slice(0, 5).map((p) => p.text.slice(0, 140)).join(" / ")}`);
         } catch { /* 관문 계산 실패는 보고를 막지 않는다 */ }
+        flowBranch("exit_loop_stop", `고리 멈춤으로 종료 — ${state.loopStop}`, { why: state.loopStop, effect: { unseenGateProblems: unseenCount }, ok: false });
         return undefined;
       }
       // 영역 지시(편집 중 지시): 사소한 장면·외형 지적은 경고로만 돌려주고(0 추가 왕복),
@@ -153,6 +210,11 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
             state.reinjections += 1;
             const toolNote = repairToolNote(env, prepared.loaded);
             env.emit({ type: "execution_status", name: "v2.fast.repair", ok: false, summary: `영역 직행 치명적 플레이 결함 ${prepared.fixable.length}건 — 1회 보정 요청`, data: { count: prepared.fixable.length, loaded: prepared.loaded } });
+            flowBranch("fast_region_repair", `영역 직행 치명 결함 ${prepared.fixable.length}건 → 1회 보정 재주입`, {
+              inputs: { totalProblems: problems.length, current: current.length, fatal: fatal.map((p) => p.key) },
+              effect: { fixable: prepared.fixable.map((p) => p.key), loadedTools: prepared.loaded },
+              ok: false,
+            });
             env.requireToolNextTurn?.();
             return [
               `[Region playability check — 1 repair pass (do NOT call todo)] Fix these ${prepared.fixable.length} play-blocking issue(s) directly in one batch, then summarize briefly:${toolNote}`,
@@ -162,6 +224,11 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         }
         state.directClean = fatal.length === 0;
         noteFastWarnings(env, current, autoNotes);
+        flowBranch("fast_region_exit", `영역 직행 종료 · clean=${state.directClean} · warnings=${current.length}`, {
+          inputs: { totalProblems: problems.length, current: current.map((p) => p.key), fatal: fatal.map((p) => p.key), directRepairs: state.directRepairs },
+          effect: { directClean: state.directClean },
+          ok: state.directClean,
+        });
         return undefined;
       }
       // 비-게임전체 일반 요청(edit·audio·place·question)의 무-Todo 직행 경로:
@@ -169,6 +236,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       if (direct && !store.initialized) {
         if (!writeRequest() && session.loop.writeCalls === 0) {
           state.directClean = true;
+          flowBranch("direct_readonly_exit", "읽기 전용 직행 턴(쓰기 0건) → 관문 없이 즉시 종료", { why: "writeRequest=false && writeCalls=0" });
           return undefined;
         }
         if (session.places.size > 0) {
@@ -193,6 +261,10 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         if (!prepared.fixable.length) {
           state.directClean = leftoverProblems.length === 0;
           if (leftoverProblems.length) noteFastWarnings(env, leftoverProblems, autoNotes);
+          flowBranch("direct_gate_clean_exit", `직행 관문 통과 종료 · clean=${state.directClean} · leftover=${leftoverProblems.length}`, {
+            inputs: { totalGate: gate.problems.length, preexisting: split.preexisting.length, current: split.current.map((p) => p.key), relevant: relevant.map((p) => p.key), unfixable: prepared.unfixable.map((p) => p.key), editOnly: intent.editOnly, asksScene },
+            effect: { directClean: state.directClean, leftovers: leftoverProblems.length },
+          });
           return undefined;
         }
         if (state.directRepairs < 1) {
@@ -200,6 +272,11 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           state.reinjections += 1;
           const toolNote = repairToolNote(env, prepared.loaded);
           env.emit({ type: "execution_status", name: "v2.direct.repair", ok: false, summary: `직행 끝맺음 관문 ${prepared.fixable.length}건 — 1회 보정 요청`, data: { count: prepared.fixable.length, loaded: prepared.loaded } });
+          flowBranch("direct_gate_repair", `직행 관문 ${prepared.fixable.length}건 → 1회 보정 재주입`, {
+            inputs: { totalGate: gate.problems.length, preexisting: split.preexisting.length, relevant: relevant.map((p) => p.key) },
+            effect: { fixable: prepared.fixable.map((p) => ({ key: p.key, text: p.text.slice(0, 160) })), loadedTools: prepared.loaded },
+            ok: false,
+          });
           env.requireToolNextTurn?.();
           return [
             `[Finish check — 1 repair pass (do NOT call todo)] Fix these ${prepared.fixable.length} issue(s) directly in one batch, then summarize briefly:${toolNote}`,
@@ -208,6 +285,10 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         }
         state.directClean = false;
         noteFastWarnings(env, [...prepared.fixable, ...leftoverProblems], autoNotes);
+        flowBranch("direct_gate_warn_exit", `직행 보정 상한 도달 → 경고 ${prepared.fixable.length + leftoverProblems.length}건 남기고 종료`, {
+          inputs: { directRepairs: state.directRepairs, remainingFixable: prepared.fixable.map((p) => p.key), leftovers: leftoverProblems.length },
+          ok: false,
+        });
         return undefined;
       }
       // ③b 이번 턴에 지은 설계 실내 맵마다 room_zones 항목(구역·초점·갈 이유·반복) — 조수가 안 달았으면 함수가 덧붙인다(roomZones.ts).
@@ -257,6 +338,11 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       }
       if (synced.opened.length) {
         env.emit({ type: "execution_status", name: "v2.gate.items", ok: false, summary: `끝맺음 관문이 짚은 것 ${synced.opened.length}건을 할 일에 덧붙임`, data: { items: synced.opened.map((i) => ({ id: i.id, source: i.source, content: i.content })) } });
+        flowBranch("finish_gate_reinject", `끝맺음 관문 ${synced.opened.length}건 → 할 일 추가 후 재주입`, {
+          inputs: { draft, totalGate: gate.problems.length, preexisting: split.preexisting.length, current: current.length },
+          effect: { opened: synced.opened.map((i) => ({ id: i.id, source: i.source })), loadedTools: synced.loaded, unfixable: synced.unfixable.length },
+          ok: false,
+        });
         const toolNote = repairToolNote(env, synced.loaded);
         const prompt = newBatch(env, synced.opened, `[Finish gate — added ${synced.opened.length} problem(s) found by function checks and critics to the todo list. Fix each and call done, or block(reason) if you cannot.]${toolNote}`);
         if (prompt) return prompt;
@@ -310,10 +396,18 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         const opened = await vqaStep(env);
         if (opened.length) {
           const r = vqaRounds.at(-1);
+          flowBranch("vqa_reinject", `화면 검수 ${opened.length}건 → 할 일 추가 후 재주입`, {
+            inputs: { round: r?.round ?? null, reviewer: r?.reviewer ?? null },
+            effect: { opened: opened.map((i) => ({ id: i.id, content: i.content.slice(0, 120) })) },
+            ok: false,
+          });
           const prompt = newBatch(env, opened, `[Screen review ${r ? `round ${r.round} — a reviewer on another model (${r.reviewer})` : "(carried from the previous turn) — a reviewer on another model"} found ${opened.length} defect(s) in the actual rendered images; they were added to the todo list. Look again with inspect, fix each and call done. If the reviewer is wrong about one, drop it with the reason; if you cannot fix one, block it with the reason. Items marked [다듬기] are polish: try once, they do not hold completion]`);
           if (prompt) return prompt;
         }
       }
+      flowBranch("clean_exit", "모든 후처리·관문·검토·화면 검수 통과 → 턴 종료", {
+        inputs: { draft, todoCounts: store.counts(), advisorRuns: state.advisorRuns, vqaRounds: vqaRounds.length, vqaDone: state.vqaDone },
+      });
       return undefined;
     } finally {
       stamp(env);

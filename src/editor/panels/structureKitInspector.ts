@@ -176,6 +176,14 @@ export function partKindName(kind: StructureKitPartKind): string {
   switch (kind) {
     case "entrance":
       return "입구";
+    case "interact":
+      return "조사";
+    case "keeper":
+      return "점원";
+    case "seat":
+      return "좌석";
+    case "board":
+      return "탑승";
     case "window":
       return "창문";
     case "sign":

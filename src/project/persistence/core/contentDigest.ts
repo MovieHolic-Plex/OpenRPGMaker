@@ -86,10 +86,17 @@ const memos = new WeakMap<object, NodeMemo>();
  */
 let verifiedInEpoch: WeakSet<object> | null = null;
 
+/** 한 동기 구간 안에서 대조를 마친 노드 집합 핸들. 구간이 닫힌 뒤(외부 관찰자 실행 뒤)에는 재사용하지 않는다. */
+export type ContentDigestEpoch = WeakSet<object>;
+
+export function createContentDigestEpoch(): ContentDigestEpoch {
+  return new WeakSet<object>();
+}
+
 /** 이 구간 안에서는 같은 노드의 기억을 한 번만 대조한다. 구간 안에서 값을 제자리에서 고치면 안 된다. 중첩 호출은 바깥 구간을 쓴다. */
-export function withContentDigestEpoch<T>(run: () => T): T {
+export function withContentDigestEpoch<T>(run: () => T, epoch?: ContentDigestEpoch): T {
   if (verifiedInEpoch) return run();
-  verifiedInEpoch = new WeakSet();
+  verifiedInEpoch = epoch ?? new WeakSet();
   try { return run(); } finally { verifiedInEpoch = null; }
 }
 
@@ -103,6 +110,16 @@ export function withContentDigestEpoch<T>(run: () => T): T {
  */
 let trustedShared = new WeakSet<object>();
 /**
+ * 스토어가 제자리에서 고치지 않는다고 보증한 공유 컬렉션(예: 스토어 소유 database.battleAnimations).
+ * 요약을 만들거나 값 대조를 통과한 뒤 `trustedShared` 로 승격되어 다음 권위 요약부터 O(1) 로 지난다.
+ * 로드 정규화처럼 제자리 수정이 일어날 수 있는 곳에서는 `forgetTrustedSharedEntries()` 가 함께 비운다.
+ */
+let immutableSharedEntries = new WeakSet<object>();
+
+export function markImmutableSharedEntry(entry: unknown): void {
+  if (isObject(entry)) immutableSharedEntries.add(entry);
+}
+/**
  * 믿음은 적용 권위 요약(projectIdentityDigest) 안에서만 쓴다. 로드 정규화(store.normalizeCurrentProject)처럼 공유 항목을
  * 제자리에서 고치고 전후 요약으로 변경을 알아내는 곳은 믿음 없이 끝까지 대조한다.
  */
@@ -115,10 +132,10 @@ export function withTrustedSharedEntries<T>(run: () => T): T {
   try { return run(); } finally { trustingShared = false; }
 }
 
-/** 프로젝트의 타일셋·업로드 자산 항목 중 요약 기억이 있는 것을 공유 항목으로 믿는다. 요약을 만든 직후 부른다. */
+/** 프로젝트의 타일셋·업로드 자산 항목과 보증된 공유 컬렉션 중 요약 기억이 있는 것을 공유 항목으로 믿는다. 요약을 만든 직후 부른다. */
 export function trustSharedProjectEntries(project: unknown): void {
   if (!isObject(project)) return;
-  const record = project as { tilesets?: unknown; assets?: { uploaded?: unknown } };
+  const record = project as { tilesets?: unknown; assets?: { uploaded?: unknown }; database?: { battleAnimations?: unknown } };
   for (const dictionary of [record.tilesets, record.assets?.uploaded]) {
     if (!isObject(dictionary)) continue;
     const dict = dictionary as Record<string, unknown>;
@@ -128,6 +145,10 @@ export function trustSharedProjectEntries(project: unknown): void {
       const entry = dict[key];
       if (isObject(entry) && memos.has(entry)) trustedShared.add(entry);
     }
+  }
+  const animations = record.database?.battleAnimations;
+  if (isObject(animations) && immutableSharedEntries.has(animations) && memos.has(animations)) {
+    trustedShared.add(animations);
   }
 }
 
@@ -158,6 +179,8 @@ export function sharedEntryDigest(entry: unknown, key = ""): string | undefined 
  * 먼저 하나씩 요약하고, 쉬지 않고 `PRIME_SLICE_MS` 를 넘게 일했으면 양보한다. 공유 항목은 제자리에서 고치지 않으므로(projectClone 계약)
  * 이렇게 미리 센 가지도 항목과 같이 믿는다(primedShared) — 양보 사이에 값이 바뀔 수 있는 가지가 아니다.
  */
+const primingInFlight = new WeakMap<object, Promise<void>>();
+
 export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Promise<void>, isStale: () => boolean = () => false): Promise<void> {
   if (!isObject(view)) return;
   const record = view as { tilesets?: unknown; assets?: { uploaded?: unknown } };
@@ -175,14 +198,29 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
       // 그 항목은 미리 하지 않고 예전처럼 뒤의 요약 경로가 맡는다.
       if (isPendingLazyTileset(entry)) continue;
       if (trustedShared.has(entry) && memos.has(entry)) continue;
-      if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
-      sharedEntryDigest(entry, id);
+      let existing = primingInFlight.get(entry);
+      while (existing) {
+        await existing;
+        if (isStale()) return;
+        existing = primingInFlight.get(entry);
+      }
+      if (trustedShared.has(entry) && memos.has(entry)) continue;
+      let release!: () => void;
+      const gate = new Promise<void>((resolve) => { release = resolve; });
+      primingInFlight.set(entry, gate);
+      try {
+        if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
+        sharedEntryDigest(entry, id);
+      } finally {
+        if (primingInFlight.get(entry) === gate) primingInFlight.delete(entry);
+        release();
+      }
       if (!(await sliceBreak(clock, isStale))) return;
     }
   }
 }
 
-const PRIME_SLICE_MS = 12;
+const PRIME_SLICE_MS = 5;
 /** 항목(0) → 필드(1) → 배열 원소(2) 까지 먼저 센다. 그 아래는 원소 하나 안에서 한 번에 센다(작다). */
 const PRIME_DEPTH = 2;
 /** 공유 항목 아래에서 미리 센 가지. 항목과 같이 믿음 안에서만 대조 없이 쓰인다. */
@@ -207,16 +245,19 @@ async function primeSharedBranches(node: object, depth: number, clock: SliceCloc
   const keys = Array.isArray(node) ? null : Object.keys(record);
   const items = keys ? null : (node as unknown[]);
   const length = keys ? keys.length : items!.length;
+  const descend = depth + 1 < PRIME_DEPTH;
   for (let index = 0; index < length; index++) {
-    const key = keys ? keys[index]! : String(index);
+    const key = keys ? keys[index]! : "";
     const child = keys ? record[key] : items![index];
     if (!isObject(child) || hasJsonOverride(child) || primedShared.has(child) || trustedShared.has(child)) continue;
-    if (!(await primeSharedBranches(child, depth + 1, clock, isStale))) return false;
+    if (descend && !(await primeSharedBranches(child, depth + 1, clock, isStale))) return false;
     const wasTrusting = trustingShared;
     trustingShared = true;
     try { tokenOf(child, key); } finally { trustingShared = wasTrusting; }
     if (memos.has(child)) primedShared.add(child);
-    if (!(await sliceBreak(clock, isStale))) return false;
+    if ((index & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+      if (!(await sliceBreak(clock, isStale))) return false;
+    }
   }
   return true;
 }
@@ -234,7 +275,11 @@ function hasJsonOverride(value: object): boolean {
  * 왜(2026-11-26 실측, 빈 새 프로젝트 77MiB 중 번들 타일셋 74MiB): 조수 세션 첫 적용 권위 요약이 타일셋 49개를 처음부터 훑어 5.0s 였다.
  */
 export function seedTrustedEntryDigest(entry: object, digest: string): void {
-  if (memos.has(entry)) return;
+  const existing = memos.get(entry);
+  if (existing) {
+    if (existing.token === `#${digest}`) trustedShared.add(entry);
+    return;
+  }
   memos.set(entry, { keys: null, values: NO_SLOTS, tokens: NO_SLOTS, length: -1, token: `#${digest}` });
   trustedShared.add(entry);
 }
@@ -244,10 +289,16 @@ export function hasSharedEntryDigest(entry: object): boolean {
   return memos.has(entry);
 }
 
+/** 이 공유 항목이 이미 요약되었고 신뢰(trustedShared) 상태인가. */
+export function isTrustedSharedEntry(entry: object): boolean {
+  return trustedShared.has(entry) && memos.has(entry);
+}
+
 /** 믿은 공유 항목 기록을 모두 버린다 — 항목을 제자리에서 고칠 수 있는 구간(로드 정규화 등) 앞뒤에서 부른다. 이후 첫 요약은 끝까지 대조한다. */
 export function forgetTrustedSharedEntries(): void {
   trustedShared = new WeakSet<object>();
   primedShared = new WeakSet<object>();
+  immutableSharedEntries = new WeakSet<object>();
 }
 
 /** JSON 값의 토큰. 원시값·짧은 노드는 글 그대로, 긴 객체·배열은 `#` + 글의 요약. JSON 값이 없으면 undefined. */
@@ -291,10 +342,12 @@ function nodeToken(node: Record<string, unknown>): string {
       const items = node as unknown as unknown[];
       if (memo.keys === null && memo.length === items.length && isFreshArray(items, memo)) {
         verifiedInEpoch?.add(node);
+        if (immutableSharedEntries.has(node)) trustedShared.add(node);
         return memo.token;
       }
     } else if (memo.keys !== null && !hasPendingDefaultTilesets(node) && isFreshObject(node, memo)) {
       verifiedInEpoch?.add(node);
+      if (immutableSharedEntries.has(node)) trustedShared.add(node);
       return memo.token;
     }
   }
@@ -303,6 +356,7 @@ function nodeToken(node: Record<string, unknown>): string {
   const length = keys ? keys.length : items!.length;
   if (memo && !isArray && memo.length === length && isFresh(node, keys, items, length, memo)) {
     verifiedInEpoch?.add(node);
+    if (immutableSharedEntries.has(node)) trustedShared.add(node);
     return memo.token;
   }
 
@@ -356,6 +410,7 @@ function nodeToken(node: Record<string, unknown>): string {
     token,
   });
   verifiedInEpoch?.add(node);
+  if (immutableSharedEntries.has(node)) trustedShared.add(node);
   return token;
 }
 

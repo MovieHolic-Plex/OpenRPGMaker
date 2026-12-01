@@ -11,9 +11,17 @@
   font-family: var(--font-ui);
 }
 
+.canvas-portal-overlay[hidden],
+.cpb-badge[hidden] {
+  display: none;
+}
+
 .cpb-badge {
   position: absolute;
-  transform: translate(-50%, -100%);
+  left: 0;
+  top: 0;
+  transform: translate3d(0, 0, 0) translate(-50%, -100%);
+  translate: 0 0;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
@@ -30,11 +38,11 @@
   font: 600 11px/1 var(--font-ui);
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
+  transition: translate 120ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
 }
 
 .cpb-badge:hover {
-  transform: translate(-50%, calc(-100% - 2px));
+  translate: 0 -2px;
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);

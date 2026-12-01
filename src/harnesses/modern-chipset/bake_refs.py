@@ -471,6 +471,7 @@ KSC = kit_street_check()
 print('kit street check', KSC)
 assert KSC['mismatched'] == 0, KSC
 ROAD_KITS = ['mc-road-ew-2lane', 'mc-road-ns-2lane', 'mc-street-ew-section', 'mc-street-ns-section', 'mc-crosswalk-on-ew-road', 'mc-crosswalk-on-ns-road', 'mc-intersection-6x6', 'mc-intersection-12x12']
+KR_ROAD_KITS = ['mc-prop-kr-road-6lane', 'mc-prop-kr-road-4lane', 'mc-prop-kr-road-2lane-ew', 'mc-prop-kr-road-2lane-ns']
 
 
 def kit_tiles(kid, layer='tiles'):
@@ -518,6 +519,15 @@ def road_doc():
 ## 칸 번호 배열 (키트마다 전체, 행 순서 위→아래)
 {chr(10).join(f"**`{kid}`** ({S.kits[kid]['width']}×{S.kits[kid]['height']})" + chr(10) + jfence(dict(kit=kid, tiles=arrays[kid])) for kid in ROAD_KITS)}
 """
+    if all(kid in S.kits for kid in KR_ROAD_KITS):
+        sys.path.insert(0, os.path.join(ROOT, 'scripts/content/ogv2-kr-regional-w1'))
+        import refs_kr_roads
+        for kid in KR_ROAD_KITS:
+            kit_tiles(kid)
+        _kr_md, _kr_imgs, _ = refs_kr_roads.build_section(refs_kr_roads.Path(ROOT))
+        t = refs_kr_roads.inject_markdown(t, _kr_md)
+        for _im in _kr_imgs:
+            IMAGES[_im['id'].removeprefix(f'{PFX}img-')] = (C_ASM, _im)
     return t
 
 
@@ -1399,8 +1409,13 @@ def finalize():
         got = read_layer(ids_)
         exp = [-1 if t < 0 else tnum(t) for t in arr]
         if got != exp: problems.append((name, 'layer-text-vs-map', sum(1 for a, b in zip(got, exp) if a != b)))
-    # --- 문서가 말하는 모든 키트를 한 번은 내보냈는지(건물·소품·차량 전부)
-    missing = sorted(kit_set - emitted_kits - {k for k, v in KI.items() if v['kind'] not in ('building', 'prop', 'vehicle', 'road')})
+    # --- 문서가 말하는 모든 키트를 한 번은 내보냈는지(건물·소품·차량·한국 다차선 차도 전부)
+    def kit_doc_kind(kid):
+        if kid in KI: return KI[kid]['kind']
+        if kid in KR_ROAD_KITS: return 'road'
+        # kit-index 밖 꼬리 확장 키트(refs_interior·refs_story·parking_bundle·bake_green·bake_anim·한국 지역/도시 후속 묶음)는 각 전용 생성기가 소유한다.
+        return 'tail-extension'
+    missing = sorted(kit_set - emitted_kits - {k for k in kit_set if kit_doc_kind(k) not in ('building', 'prop', 'vehicle', 'road')})
     if missing: problems.append(('coverage', 'kits-not-in-any-doc', missing[:10] + [len(missing)]))
     if problems:
         for p in problems[:40]: print('PROBLEM', p)
@@ -1413,6 +1428,9 @@ CATS_OUT = finalize()
 import parking_bundle
 parking_reference = parking_bundle.references(ROOT)
 if parking_reference: CATS_OUT.append(parking_reference)
+import parking_facility_bundle
+parking_facility_reference = parking_facility_bundle.references(ROOT)
+if parking_facility_reference: CATS_OUT.append(parking_facility_reference)
 # 실내 용도(mc-interior)는 scripts/content/modern-city-int/refs_interior.py 가 따로 만든다 — 이 굽기가 JSON 을 통째로 다시 써도 빠지지 않게 저장본을 다시 붙인다.
 sys.path.insert(0, os.path.join(ROOT, 'scripts/content/modern-city-int'))
 import refs_interior
@@ -1431,7 +1449,7 @@ for fn, md in MD_FILES:
 json.dump(CATS_OUT, open(OUT_JSON, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 nd = sum(len(c['documents']) for c in CATS_OUT); ni = sum(len(c['images']) for c in CATS_OUT)
 img_kb = sum(os.path.getsize(os.path.join(IMG_DIR, f)) for f in os.listdir(IMG_DIR)) / 1024
-unused = sorted(set(os.listdir(IMG_DIR)) - {rec['dataUrl'].rsplit('/', 1)[1] for _, rec in IMAGES.values()})
+unused = sorted(set(os.listdir(IMG_DIR)) - {rec['dataUrl'].rsplit('/', 1)[1] for _, rec in IMAGES.values() if rec['dataUrl'].startswith(IMG_URL + '/')})
 for fn in unused: os.remove(os.path.join(IMG_DIR, fn))
 print(json.dumps(dict(categories=len(CATS_OUT), documents=nd, images=ni, json_kb=round(os.path.getsize(OUT_JSON) / 1024), images_kb=round(img_kb), removed_stale=unused,
                       per_cat=[(c['id'], len(c['documents']), len(c['images'])) for c in CATS_OUT]), ensure_ascii=False))

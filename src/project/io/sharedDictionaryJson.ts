@@ -246,16 +246,20 @@ export function serializeReusingSharedDictionaries(project: Project): string {
 const roundtripPassed = new WeakSet<object>();
 
 /** 왕복을 통과한 문서의 타일셋·업로드 자산 항목을 기억한다. 검사가 통과한 **뒤에만** 부른다. */
-export function markRoundtripPassed(project: Project): void {
+export function markRoundtripPassed(project: Project, excludeTilesetIds?: ReadonlySet<string>): void {
   const tilesets = project.tilesets ?? {};
   for (const id of Object.keys(tilesets)) {
+    if (excludeTilesetIds?.has(id)) continue;
     if (pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
     if (isPlainRecord(entry)) roundtripPassed.add(entry);
   }
   // Owned-reference wire views have their own immutable identity. They passed
   // the same boundary and must not disable reuse solely because of that wrapper.
-  for (const entry of Object.values(roundtripWireView(project).tilesets)) if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  for (const [id, entry] of Object.entries(roundtripWireView(project).tilesets)) {
+    if (excludeTilesetIds?.has(id)) continue;
+    if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  }
   for (const entry of Object.values(project.assets?.uploaded ?? {})) if (isPlainRecord(entry)) roundtripPassed.add(entry);
 }
 
@@ -381,33 +385,63 @@ export function serializeForRoundtripCheck(project: Project): string {
  * Any new, modified, or unverified tileset — and all maps, DB, system, session, assets — go through
  * the full JSON.stringify -> JSON.parse -> validateProjectV4 roundtrip.
  */
-export function runFastRoundtripCheck(project: Project): void {
+export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Project): ReadonlySet<string> {
+  const baselineSkipped = new Set<string>();
   const view = roundtripWireView(project);
   if (hasToJson(view) || !isPlainRecord(view.tilesets)) {
     deserialize(serializeForRoundtripCheck(project));
-    return;
+    return baselineSkipped;
   }
   const reusable = new Map<string, Record<string, unknown>>();
   const skipValidatedTilesetIds = new Set<string>();
+  const baselineTilesets = unchangedBaseline?.tilesets as Record<string, unknown> | undefined;
+  let reusedBattleAnimations: unknown[] | null = null;
+  let reusedResourceProfiles: unknown[] | null = null;
   const parts: string[] = [];
   for (const key of Object.keys(view)) {
     const value = view[key];
     let piece: string | undefined;
-    if (key === "tilesets" && isPlainRecord(value)) {
+    if (key === "resourceProfiles" && Array.isArray(value) && unchangedBaseline && value === (unchangedBaseline.resourceProfiles as unknown) && value.length > 0) {
+      // resourceProfiles is read-only during deserialize/validateResourceProfiles/collectResourceIds.
+      reusedResourceProfiles = value;
+      piece = "[]";
+    } else if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
+      const animations = value.battleAnimations;
+      const baselineAnimations = (unchangedBaseline.database as unknown as Record<string, unknown> | undefined)?.battleAnimations;
+      if (Array.isArray(animations) && animations === baselineAnimations && animations.length > 0) {
+        // battleAnimations is read-only during deserialize/validateProjectReferences and accounts for
+        // ~90% of database JSON size. Keep all other database tables on the full roundtrip path.
+        reusedBattleAnimations = animations;
+        piece = JSON.stringify({ ...value, battleAnimations: [] });
+      } else {
+        piece = JSON.stringify(value);
+      }
+    } else if (key === "tilesets" && isPlainRecord(value)) {
+      const referencedTilesetIds = new Set<string>();
+      for (const map of Object.values(project.maps)) {
+        if (map?.tilesetId) referencedTilesetIds.add(map.tilesetId);
+      }
       const tilesetParts: string[] = [];
       for (const id of Object.keys(value)) {
-        if (pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+        if (pendingDefaultTilesetBuilder(project.tilesets, id) && !referencedTilesetIds.has(id)) continue;
         const entry = value[id];
         const full = (project.tilesets as Record<string, unknown>)[id];
         const candidate = isBundledTilesetDiffView(entry) && isPlainRecord(full) && !Object.hasOwn(full, "terrainTemplates")
           ? full
           : entry;
-        const canReuse = isPlainRecord(candidate)
+        const eligible = isPlainRecord(candidate)
           && !Object.hasOwn(candidate, "terrainTemplates")
           && !isPendingLazyTileset(candidate)
-          && !isBundledTilesetDiffView(candidate)
+          && !isBundledTilesetDiffView(candidate);
+        const alreadyVerified = eligible
           && (roundtripPassed.has(candidate) || (isPlainRecord(full) && roundtripPassed.has(full)) || isFreshBundledTileset(full));
-        if (canReuse) {
+        const unchangedFromBaseline = !alreadyVerified && eligible
+          && baselineTilesets !== undefined
+          && isPlainRecord(full)
+          && baselineTilesets[id] === full
+          && isStoreOwnedEntry(full);
+        if (alreadyVerified || unchangedFromBaseline) {
+          if (unchangedFromBaseline) baselineSkipped.add(id);
           const source = isPlainRecord(full) ? full : candidate;
           const shallow: Record<string, unknown> = { ...source };
           delete shallow[REFERENCE_OWNER_MARKER];
@@ -444,9 +478,16 @@ export function runFastRoundtripCheck(project: Project): void {
   }
   const raw = `{${parts.join(",")}}`;
   const parsed = JSON.parse(raw) as Record<string, unknown>;
+  if (reusedResourceProfiles) {
+    parsed.resourceProfiles = reusedResourceProfiles;
+  }
+  if (reusedBattleAnimations && isPlainRecord(parsed.database)) {
+    (parsed.database as Record<string, unknown>).battleAnimations = reusedBattleAnimations;
+  }
   if (reusable.size > 0 && isPlainRecord(parsed.tilesets)) {
     const parsedTilesets = parsed.tilesets as Record<string, unknown>;
     for (const [id, shallow] of reusable) parsedTilesets[id] = shallow;
   }
   deserializeParsed(parsed, { skipValidatedTilesetIds });
+  return baselineSkipped;
 }

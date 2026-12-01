@@ -144,6 +144,8 @@ export interface AgentGhostPreviewRendererOptions {
 
 export class AgentGhostPreviewRenderer {
   private readonly domMarkers: HTMLElement[] = [];
+  private domMarkerHost: HTMLElement | null = null;
+  private domMarkerSig = "";
   private phaseChip: HTMLElement | null = null;
   private clock: () => number;
   private startTime: number | null = null;
@@ -154,8 +156,38 @@ export class AgentGhostPreviewRenderer {
   /** 이미 내려앉아 보이는 칸의 다음 인덱스. 프레임은 이 앞을 다시 건드리지 않는다. */
   private paintedThrough = 0;
   private phaseChipKey = "";
+  private phaseChipContentKey = "";
   private phaseChipPositionFrame = 0;
   private pendingPhaseChipPreviews: readonly AgentGhostPreview[] = [];
+  private cachedCanvasGeom: {
+    readonly canvas: HTMLCanvasElement;
+    readonly host: HTMLElement | null;
+    readonly canvasWidth: number;
+    readonly canvasHeight: number;
+    readonly hostOffsetX: number;
+    readonly hostOffsetY: number;
+  } | null = null;
+  private cachedChipSize: { readonly width: number; readonly height: number } | null = null;
+  private chipObserver: ResizeObserver | null = null;
+  private observedChip: HTMLElement | null = null;
+  private geomObserver: ResizeObserver | null = null;
+  private geomObservedCanvas: HTMLCanvasElement | null = null;
+  private geomObservedHost: HTMLElement | null = null;
+  private geomTeardownBound = false;
+  private readonly onWindowResize = (): void => { this.cachedCanvasGeom = null; };
+  private readonly disposeGeomObserver = (): void => {
+    this.geomObserver?.disconnect();
+    this.geomObserver = null;
+    this.geomObservedCanvas = null;
+    this.geomObservedHost = null;
+    this.chipObserver?.disconnect();
+    this.chipObserver = null;
+    this.observedChip = null;
+    if (typeof window !== "undefined") window.removeEventListener("resize", this.onWindowResize);
+    this.cachedCanvasGeom = null;
+    this.cachedChipSize = null;
+    this.geomTeardownBound = false;
+  };
   private tileLayerKey = "";
   private currentToolName: string = "";
   private tileLayerParent: Phaser.GameObjects.Container | null = null;
@@ -654,10 +686,19 @@ export class AgentGhostPreviewRenderer {
       spinner.remove();
     }
     const label = this.phaseChip.querySelector(".ai-ghost-phase-text");
-    if (label && label.textContent !== info.text) label.textContent = info.text;
+    if (label && label.textContent !== info.text) {
+      const only = label.firstChild;
+      if (only && only.nodeType === 3 && only === label.lastChild) (only as Text).data = info.text;
+      else label.textContent = info.text;
+    }
+    const contentKey = `${info.text}|${info.spinner}`;
+    if (contentKey !== this.phaseChipContentKey) {
+      this.phaseChipContentKey = contentKey;
+      if (typeof ResizeObserver !== "function") this.cachedChipSize = null;
+    }
     const view = this.scene.cameras.main.worldView;
     const region = this.previewBoundingRegion(previews);
-    const key = `${info.text}|${info.spinner}|${isAgentGhostPreviewHidden()}|${view.x}|${view.y}|${view.width}|${view.height}|${this.scene.cameras.main.zoom}|${region ? `${region.x},${region.y},${region.width},${region.height}` : ""}`;
+    const key = `${contentKey}|${isAgentGhostPreviewHidden()}|${view.x}|${view.y}|${view.width}|${view.height}|${this.scene.cameras.main.zoom}|${region ? `${region.x},${region.y},${region.width},${region.height}` : ""}`;
     if (key === this.phaseChipKey) return;
     this.phaseChipKey = key;
     this.schedulePositionPhaseChip(previews);
@@ -676,13 +717,87 @@ export class AgentGhostPreviewRenderer {
     });
   }
 
+  private measureCanvasGeom(canvas: HTMLCanvasElement, host: HTMLElement | null): {
+    readonly canvasWidth: number;
+    readonly canvasHeight: number;
+    readonly hostOffsetX: number;
+    readonly hostOffsetY: number;
+  } {
+    const cached = this.cachedCanvasGeom;
+    if (cached && cached.canvas === canvas && cached.host === host) return cached;
+    const canvasRect = canvas.getBoundingClientRect();
+    const hostRect = host?.getBoundingClientRect();
+    const next = {
+      canvas,
+      host,
+      canvasWidth: Math.max(1, canvasRect.width || canvas.width),
+      canvasHeight: Math.max(1, canvasRect.height || canvas.height),
+      hostOffsetX: hostRect ? canvasRect.left - hostRect.left : 0,
+      hostOffsetY: hostRect ? canvasRect.top - hostRect.top : 0,
+    };
+    if (canvasRect.width > 0 && canvasRect.height > 0 && typeof ResizeObserver === "function") {
+      this.cachedCanvasGeom = next;
+      if (!this.geomObserver || this.geomObservedCanvas !== canvas || this.geomObservedHost !== host) {
+        this.geomObserver?.disconnect();
+        this.geomObservedCanvas = canvas;
+        this.geomObservedHost = host;
+        this.geomObserver = new ResizeObserver(() => { this.cachedCanvasGeom = null; });
+        this.geomObserver.observe(canvas);
+        if (host) this.geomObserver.observe(host);
+      }
+      if (typeof window !== "undefined") window.addEventListener("resize", this.onWindowResize);
+      if (!this.geomTeardownBound) {
+        this.geomTeardownBound = true;
+        this.scene.events.once("shutdown", this.disposeGeomObserver, this);
+        this.scene.events.once("destroy", this.disposeGeomObserver, this);
+      }
+    }
+    return next;
+  }
+
   private positionPhaseChip(previews: readonly AgentGhostPreview[]): void {
     const chip = this.phaseChip;
     const canvas = this.scene.game?.canvas;
     if (!chip || !canvas) return;
-    const canvasRect = canvas.getBoundingClientRect();
-    const hostRect = canvas.parentElement?.getBoundingClientRect();
-    const chipRect = chip.getBoundingClientRect();
+    const host = canvas.parentElement;
+    const geom = this.measureCanvasGeom(canvas, host);
+    if (typeof ResizeObserver === "function" && (!this.chipObserver || this.observedChip !== chip)) {
+      this.chipObserver?.disconnect();
+      this.observedChip = chip;
+      this.chipObserver = new ResizeObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        const box = entry.borderBoxSize?.[0];
+        const width = Math.max(1, box ? box.inlineSize : entry.contentRect.width);
+        const height = Math.max(1, box ? box.blockSize : entry.contentRect.height);
+        const prev = this.cachedChipSize;
+        this.cachedChipSize = { width, height };
+        const sizeChanged = !prev || Math.abs(prev.width - width) >= 2 || Math.abs(prev.height - height) >= 2;
+        if (sizeChanged && this.phaseChip) {
+          this.phaseChipKey = "";
+          this.schedulePositionPhaseChip(this.pendingPhaseChipPreviews);
+        }
+      });
+      this.chipObserver.observe(chip);
+    }
+    let chipWidth: number;
+    let chipHeight: number;
+    if (this.cachedChipSize) {
+      chipWidth = this.cachedChipSize.width;
+      chipHeight = this.cachedChipSize.height;
+    } else if (typeof ResizeObserver === "function") {
+      // Avoid a synchronous forced layout right after updating chip text; ResizeObserver
+      // delivers exact dimensions on the very next browser layout pass.
+      chipWidth = 180;
+      chipHeight = 32;
+    } else {
+      const chipRect = chip.getBoundingClientRect();
+      chipWidth = Math.max(1, chipRect.width || chip.offsetWidth);
+      chipHeight = Math.max(1, chipRect.height || chip.offsetHeight);
+      if (chipRect.width > 0 && chipRect.height > 0) {
+        this.cachedChipSize = { width: chipWidth, height: chipHeight };
+      }
+    }
     const placement = placeAiActivityChip({
       region: this.previewBoundingRegion(previews),
       camera: {
@@ -693,18 +808,16 @@ export class AgentGhostPreviewRenderer {
         zoom: this.scene.cameras.main.zoom,
       },
       viewport: {
-        width: Math.max(1, canvasRect.width || canvas.width),
-        height: Math.max(1, canvasRect.height || canvas.height),
+        width: geom.canvasWidth,
+        height: geom.canvasHeight,
       },
       chip: {
-        width: Math.max(1, chipRect.width || chip.offsetWidth),
-        height: Math.max(1, chipRect.height || chip.offsetHeight),
+        width: chipWidth,
+        height: chipHeight,
       },
     });
-    const hostOffsetX = hostRect ? canvasRect.left - hostRect.left : 0;
-    const hostOffsetY = hostRect ? canvasRect.top - hostRect.top : 0;
-    const nextLeft = `${Math.round(hostOffsetX + placement.left)}px`;
-    const nextTop = `${Math.round(hostOffsetY + placement.top)}px`;
+    const nextLeft = `${Math.round(geom.hostOffsetX + placement.left)}px`;
+    const nextTop = `${Math.round(geom.hostOffsetY + placement.top)}px`;
     if (chip.style.left !== nextLeft) chip.style.left = nextLeft;
     if (chip.style.top !== nextTop) chip.style.top = nextTop;
     if (chip.dataset.chipMode !== placement.mode) chip.dataset.chipMode = placement.mode;
@@ -725,6 +838,13 @@ export class AgentGhostPreviewRenderer {
     }
     this.phaseChipPositionFrame = 0;
     this.pendingPhaseChipPreviews = [];
+    // Keep `cachedCanvasGeom` + `geomObserver` alive across ghost clear/recreate cycles on the
+    // same canvas/host so consecutive AI tool calls do not force a `getBoundingClientRect` layout.
+    this.chipObserver?.disconnect();
+    this.chipObserver = null;
+    this.observedChip = null;
+    this.cachedChipSize = null;
+    this.phaseChipContentKey = "";
     this.phaseChip?.remove();
     this.phaseChip = null;
     this.phaseChipKey = "";
@@ -734,11 +854,43 @@ export class AgentGhostPreviewRenderer {
     // Panning after the reveal must materialize the newly visible tiles too.
     if (this.animGroup && this.schedule.length) this.update();
     if (typeof document === "undefined") return;
-    this.clearDomMarkers();
     this.schedulePositionPhaseChip(previews);
-    if (previews.length === 0) return;
+    if (previews.length === 0) {
+      if (this.domMarkers.length > 0) this.clearDomMarkers();
+      return;
+    }
     const host = this.scene.game.canvas.parentElement;
-    if (!host) return;
+    if (!host) {
+      if (this.domMarkers.length > 0) this.clearDomMarkers();
+      return;
+    }
+    const actions = getInlineProposalActions();
+    const hidden = isAgentGhostPreviewHidden();
+    const sig = `${previews.map((p) => p.label || "").join("\u0000")}|${actions ? 1 : 0}|${hidden ? 1 : 0}`;
+    if (
+      this.domMarkers.length === previews.length
+      && this.domMarkerHost === host
+      && this.domMarkerSig === sig
+      && this.domMarkers.every((m) => m.parentElement === host)
+    ) {
+      // Reposition existing markers in place during pan/zoom instead of removing and recreating DOM nodes.
+      for (let i = 0; i < previews.length; i += 1) {
+        const rect = this.screenRect(previews[i]!.bounds);
+        const marker = this.domMarkers[i]!;
+        const left = `${rect.x}px`;
+        const top = `${rect.y}px`;
+        const width = `${rect.width}px`;
+        const height = `${rect.height}px`;
+        if (marker.style.left !== left) marker.style.left = left;
+        if (marker.style.top !== top) marker.style.top = top;
+        if (marker.style.width !== width) marker.style.width = width;
+        if (marker.style.height !== height) marker.style.height = height;
+      }
+      return;
+    }
+    this.clearDomMarkers();
+    this.domMarkerHost = host;
+    this.domMarkerSig = sig;
     for (const preview of previews) {
       const rect = this.screenRect(preview.bounds);
       const marker = document.createElement("div");
@@ -750,11 +902,10 @@ export class AgentGhostPreviewRenderer {
       marker.style.top = `${rect.y}px`;
       marker.style.width = `${rect.width}px`;
       marker.style.height = `${rect.height}px`;
-      if (isAgentGhostPreviewHidden()) marker.classList.add("is-ghost-hidden");
+      if (hidden) marker.classList.add("is-ghost-hidden");
       host.append(marker);
       this.domMarkers.push(marker);
     }
-    const actions = getInlineProposalActions();
     if (actions && previews.length > 0) {
       const firstMarker = this.domMarkers[0];
       if (firstMarker) {
@@ -843,6 +994,8 @@ export class AgentGhostPreviewRenderer {
   private clearDomMarkers(): void {
     for (const marker of this.domMarkers) marker.remove();
     this.domMarkers.length = 0;
+    this.domMarkerHost = null;
+    this.domMarkerSig = "";
   }
 }
 

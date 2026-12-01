@@ -56,6 +56,9 @@ function pngFiles(dir) {
 
 const distDir = resolve(REPO_ROOT, arg("dist", "dist"));
 const files = pngFiles(distDir);
+if (files.length === 0) {
+  throw new Error(`png-optimize: ${distDir} 에 PNG 파일이 0개입니다 — public/ 체크아웃 누락 또는 copyPublicDir 비활성화 의심`);
+}
 const before = files.reduce((sum, file) => sum + statSync(file).size, 0);
 const binary = await oxipngBinary();
 const started = Date.now();

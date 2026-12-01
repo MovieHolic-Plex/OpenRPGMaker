@@ -251,7 +251,22 @@ export type EventBeat =
   | { readonly do: "emote"; readonly who: string; readonly emote: string }
   | { readonly do: "music"; readonly action?: "bgm" | "se" | "bgs" | "stop" | "fade"; readonly query?: string }
   /** 플레이어가 고르는 말 — 갈래마다 대답 대사와 결과(돈·물건). 흥정·설득·고백처럼 고른 말에 따라 반응이 달라야 할 때. */
-  | { readonly do: "choose"; readonly who?: string; readonly text?: string; readonly options: readonly ChooseOption[] };
+  | { readonly do: "choose"; readonly who?: string; readonly text?: string; readonly options: readonly ChooseOption[] }
+  /** 두 인물 이상 근접 다툼·결투·동시 난투 연출(pace·mood·style로 가벼운 투닥거림부터 느리고 진지한 검극·일섬·다인 난투까지). */
+  | {
+    readonly do: "clash";
+    readonly a?: string;
+    readonly b?: string;
+    /** 3명 이상 동시 난투극 참가 인물 목록(주면 모두 가까이 모여 동시에 격돌). */
+    readonly fighters?: readonly string[];
+    readonly rounds?: number;
+    readonly style?: "duel" | "brawl" | "shove" | "cross";
+    readonly pace?: "slow" | "normal" | "fast";
+    readonly mood?: "comic" | "serious" | "heavy" | "desperate";
+    readonly finisher?: "none" | "knockback" | "kneelA" | "kneelB" | "fallA" | "fallB";
+  }
+  /** 파티클 효과(sparkle·magic·heal·fire·smoke·dust·explosion·splash·paper·petals). */
+  | { readonly do: "particles"; readonly who?: string; readonly preset: string; readonly ms?: number };
 interface ChooseOption {
   readonly label: string;
   /** 고른 뒤 대사 — 「이름: 대사」 또는 그냥 대사(choose 의 who 가 말한다). */

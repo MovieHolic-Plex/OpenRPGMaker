@@ -19,7 +19,7 @@
 //  - 내보내기(webExport·.oprn)는 자기완결이어야 하므로 통째로 싣는다(serialize 의 inlineBundledTilesets).
 //  - 되돌리기(롤백): WRITE_BUNDLED_TILESET_DIFFS 를 끄면 다음 저장부터 통째로 싣는다. 읽기는 항상 켜 둔다.
 import { bundledTilesetById, bundledTilesetDefinitionReady, preloadBundledTilesetDefinitions } from "./defaults/defaultAssets";
-import { pendingDefaultTilesetBuilder } from "./defaults/lazyDefaultTilesets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "./defaults/lazyDefaultTilesets";
 import { BEODEUL_CITY_ID, createBeodeulCityTileset } from "./defaults/beodeulCity";
 import { BUNDLED_TILESET_REF } from "./bundledTilesetRefs";
 import { jsonEqual } from "@/util/structuralJson";
@@ -186,6 +186,11 @@ function comparisonBase(id: string): Record<string, unknown> | undefined {
   releaseTimer = setTimeout(() => { comparisonBases.clear(); releaseTimer = null; }, 15_000);
   (releaseTimer as { unref?: () => void }).unref?.();
   return comparisonBases.get(id);
+}
+
+/** 읽기 전용 비교용 번들 타일셋 정의(15초 동안 기억). `bundledTilesetDigests` 등 비교 전용 경로가 정의를 중복 생성하지 않게 공유한다. */
+export function cachedBundledTilesetComparisonBase(id: string): Record<string, unknown> | undefined {
+  return comparisonBase(id);
 }
 
 /**
@@ -602,9 +607,10 @@ export function materializeLazyBundledTileset(tileset: unknown): void {
   if (tileset && typeof tileset === "object" && isPendingLazyTileset(tileset)) lazyStates.get(tileset)?.materialize();
 }
 
-/** 아직 되돌리지 않은 지연 번들 타일셋의 id. */
+/** 아직 되돌리지 않은 지연 번들 타일셋의 id. 미접근 기본 지연 자리(lazyDefaultTilesets)는 getter 를 깨우지 않도록 건너뛴다. */
 export function pendingLazyBundledTilesetIds(tilesets: Readonly<Record<string, unknown>>): string[] {
-  return Object.keys(tilesets).filter((id) => isPendingLazyTileset(tilesets[id]));
+  const hasPending = hasPendingDefaultTilesets(tilesets);
+  return Object.keys(tilesets).filter((id) => !(hasPending && pendingDefaultTilesetBuilder(tilesets, id)) && isPendingLazyTileset(tilesets[id]));
 }
 
 /**

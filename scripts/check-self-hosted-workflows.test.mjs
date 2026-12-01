@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { load } from "js-yaml";
 import { isAllowedRunsOn, runsOnValues } from "./check-self-hosted-workflows.mjs";
@@ -41,7 +41,7 @@ test("heavy Linux CI runs on GitHub-hosted runners while ci-fast and related-tes
   }
 });
 
-test("desktop-release uses trusted triggers, and publishes only after upload and asset verification", () => {
+test("desktop-release uses trusted triggers, cleans mdc2 workspace, verifies public/dist assets, and publishes only after upload and asset verification", () => {
   const workflow = load(workflowSource("desktop-release"));
   assert.deepEqual(Object.keys(workflow.on).sort(), ["release", "schedule", "workflow_dispatch"]);
   assert.deepEqual(workflow.on.release.types, ["published"]);
@@ -49,11 +49,44 @@ test("desktop-release uses trusted triggers, and publishes only after upload and
   const packages = workflow.jobs.packages;
   assert.equal(packages["runs-on"], heavyRunner);
   assert.match(packages.if, /github\.repository == 'MovieHolic-Plex\/OpenRPGMaker'/);
+  const clearWorkspace = packages.steps.findIndex(({ run }) => run?.includes('find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf'));
+  const checkout = packages.steps.findIndex(({ uses }) => typeof uses === "string" && uses.startsWith("actions/checkout@"));
+  const verifyCheckout = packages.steps.findIndex(({ run }) => run?.includes("verify-desktop-dist.mjs --stage checkout"));
+  const verifyDist = packages.steps.findIndex(({ run }) => run?.includes("verify-desktop-dist.mjs --stage dist"));
+  const electronBuilder = packages.steps.findIndex(({ run }) => run?.includes("npx --no-install electron-builder"));
   const upload = packages.steps.findIndex(({ run }) => run?.includes("gh release upload"));
   const publish = packages.steps.findIndex(({ run }) => run?.includes("-F draft=false"));
+  assert.ok(clearWorkspace >= 0 && checkout > clearWorkspace, "mdc2 workspace must be cleared before actions/checkout");
+  assert.match(packages.steps[checkout].with["sparse-checkout"], /\/tiledata\/worldmap-kit\.lock\.json/);
+  assert.ok(verifyCheckout > checkout, "verify-desktop-dist --stage checkout must run after checkout");
+  assert.ok(verifyDist > verifyCheckout && verifyDist < electronBuilder, "verify-desktop-dist --stage dist must run before electron-builder");
   assert.ok(upload >= 0 && publish > upload);
   assert.match(packages.steps[publish].run, /if \[\[ -n "\$bad" \]\]; then[\s\S]*exit 1[\s\S]*-F draft=false/);
   assert.match(packages.steps[publish].if, /steps\.preflight\.outputs\.draft == 'true'/);
+});
+
+test("every self-hosted mdc2 job with actions/checkout clears $GITHUB_WORKSPACE beforehand to prevent sparse-checkout leakage", () => {
+  const workflowDir = new URL("../.github/workflows/", import.meta.url);
+  for (const name of readdirSync(workflowDir).filter((file) => /\.ya?ml$/.test(file)).sort()) {
+    const workflow = load(readFileSync(new URL(name, workflowDir), "utf8"));
+    for (const [jobName, job] of Object.entries(workflow?.jobs ?? {})) {
+      const runsOn = String(job?.["runs-on"] ?? "");
+      if (!runsOn.includes("self-hosted")) continue;
+      const steps = Array.isArray(job?.steps) ? job.steps : [];
+      const firstCheckout = steps.findIndex(({ uses }) => typeof uses === "string" && uses.startsWith("actions/checkout@"));
+      if (firstCheckout < 0) continue;
+      const clearIndex = steps.findIndex(({ run }) => typeof run === "string" && run.includes('find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf'));
+      assert.ok(
+        clearIndex >= 0 && clearIndex < firstCheckout,
+        `${name} jobs.${jobName}: self-hosted job must clear $GITHUB_WORKSPACE before actions/checkout`,
+      );
+      assert.match(
+        String(steps[clearIndex].if ?? ""),
+        /runner\.environment == 'self-hosted'/,
+        `${name} jobs.${jobName}: workspace clear step must guard on runner.environment == 'self-hosted'`,
+      );
+    }
+  }
 });
 
 test("allows hosted runner labels in scalar, flow sequence, and block sequence forms", () => {

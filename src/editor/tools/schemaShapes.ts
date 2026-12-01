@@ -292,7 +292,7 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
       enum: [
         "say", "moveActor", "camera", "picture", "music", "fade", "tint", "distort", "background", "flash", "animation", "shake", "changeTile", "wait", "parallel",
         "label", "jump", "switch", "transfer", "ending", "letterbox", "particles", "look", "emote", "weather", "text", "narrate",
-        "approach", "faceEachOther", "faceToward", "exitVia", "enterVia",
+        "approach", "faceEachOther", "faceToward", "exitVia", "enterVia", "clash",
       ],
     },
     // 선언하지 않은 칸은 일부 공급자(Gemini)가 아예 보내지 않는다 — 비트가 실제로 읽는 칸은 전부 여기 둔다(2026-10-02:
@@ -338,7 +338,27 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
     pose: {
       type: "string",
       enum: [...SPRITE_POSES],
-      description: "look 비트: fallen=옆으로 쓰러짐(기절·잠·사망) fallenLeft=반대로 쓰러짐 crouch=웅크림(숨기·무릎) float=둥실 뜸(유령·부양) normal=보통.",
+      description: "look 비트: fallen=옆으로 쓰러짐 fallenLeft=반대로 쓰러짐 crouch=웅크림 float=둥실 뜸 slash=공격·베기 guard=방어 hurt=피격 push=밀치기 normal=보통.",
+    },
+    shiver: { type: "boolean", description: "look 비트: 고속 좌우 떨림(난투·피격·분노)." },
+    squash: { type: "number", minimum: 0.5, maximum: 1.4, description: "look 비트: 세로 압축률(0.8=피격 스쿼시, 1.08=돌진 스트레치)." },
+    rounds: { type: "integer", minimum: 1, maximum: 4, description: "clash 비트: 공방 합 수(기본 2)." },
+    pace: { type: "string", enum: ["slow", "normal", "fast"], description: "clash 비트: 템포 — slow(느리고 묵직·지친 싸움) · normal · fast(급박·난타)." },
+    mood: { type: "string", enum: ["comic", "serious", "heavy", "desperate"], description: "clash 비트: 분위기 — comic(말풍선·경쾌) · serious(말풍선 없음·대치 정적·진지) · heavy(강한 일격) · desperate(지치고 비틀거리는 싸움)." },
+    finisher: { type: "string", enum: ["none", "knockback", "kneelA", "kneelB", "fallA", "fallB"], description: "clash 비트: 마무리 동작(none·knockback·kneelA·kneelB·fallA·fallB)." },
+    extraPairs: {
+      type: "array",
+      maxItems: 3,
+      description: "clash 비트: 동시 다인 난투용 추가 페어(최대 3쌍 추가 = 최대 8명 동시 격돌).",
+      items: {
+        type: "object",
+        properties: {
+          a: { type: "string" },
+          b: { type: "string" },
+          dir: { type: "string", enum: ["up", "down", "left", "right"] },
+        },
+        required: ["a", "b"],
+      },
     },
     tint: { type: "string", description: "look 비트: 인물 색 — red·blue·green·yellow·purple·gray·black·white·none(원래 색) 또는 #rrggbb." },
     tintFill: { type: "boolean", description: "look 비트: true 면 tint 색으로 통째로 칠한다(black=실루엣, white=피격 번쩍임)." },
@@ -368,7 +388,10 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
       enum: [...DIALOGUE_CONTEXT_IDS],
       description: "say 전용 대사 종류. narration(내레이션)·thought(속마음)·whisper·shout·radio·sign(표지판)·letter(편지)·system(안내). 일반 대사는 생략.",
     },
-    style: { type: "string", enum: [...DIALOGUE_STYLE_IDS], description: "say 전용. 이 대사만 다른 대화창. 보통 생략." },
+    style: {
+      type: "string",
+      description: `say 비트: 이 대사만 다른 대화창(${DIALOGUE_STYLE_IDS.join("|")}, 보통 생략). clash 비트: 싸움 양식(duel|brawl|shove|cross).`,
+    },
     container: { type: "string", enum: [...DIALOGUE_CONTAINER_IDS], description: `say 전용 대사 그릇:\n${dialogueContainerGuideLines().join("\n")}\n마을 사람 잡담은 bark, 무전·동료 한마디는 corner.` },
     position: { type: "string", enum: ["auto", "top", "center", "bottom"], description: `say 전용. 대화창 위치. 생략/auto = 화면 속 주인공을 가리지 않는 쪽으로 자동. top·center·bottom = 고정(그림·인물이 화면 아래쪽에 있으면 top). 흉상·전신 초상이 있는 줄은 위치와 상관없이 항상 아래로 나온다(초상 없는 줄만 이 설정을 따른다).` },
     face: FACE_SCHEMA,

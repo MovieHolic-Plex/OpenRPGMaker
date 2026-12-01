@@ -15,9 +15,13 @@ import type { GameEvent, GameMap, Project } from "@/project/types";
 import { isPassable } from "@/project/collision";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { protectedHouseCells } from "@/editor/tools/houseProtection";
+import { activeToolLockRegion, type ToolLockRegion } from "@/editor/tools/types";
 import { resolveObject } from "@/editor/tools/sharedObjectTools";
 import { isBuildingKit } from "@/editor/tools/buildingSite";
 import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
+import { PIXEL_ZOOM_SNAP_MAX_HEIGHT, pixelSnappedCameraZoom, resolveCameraZoom } from "@/project/cameraZoom";
+import { projectReferenceTileSize } from "@/project/mapViewScale";
+import { PLAY_RESOLUTION_LIMITS, resolvePlayResolution } from "@/project/playResolution";
 import { isEntranceArt } from "../place/entrances";
 import { nameScore } from "../todo/names";
 import { NOT_IN_RECORD, changesStored, storedAt, storedRecordFor } from "@/editor/tools/dbRecordStored";
@@ -222,11 +226,13 @@ function objectBox(project: Project, objectId: unknown): { w: number; h: number;
 }
 const rectHas = (x: number, y: number, w: number, h: number, c: Cell) => c.x >= x && c.y >= y && c.x < x + w && c.y < y + h;
 
-/** stamp_object 를 놓을 수 있는 가장 가까운 자리 — 맵과 겹치고, 완성된 집·이동 도착 칸을 덮지 않는다. 같은 거리 안에서는 위·왼쪽 먼저(결정적). */
-function nearestStampSpot(map: GameMap, x: number, y: number, w: number, h: number, avoid: readonly Cell[], radius = 4): Cell | undefined {
+/** stamp_object 를 놓을 수 있는 가장 가까운 자리 — 맵과 겹치고, 완성된 집·이동 도착 칸을 덮지 않는다. lockRegion 이 있으면 그 안에서만 찾는다. */
+function nearestStampSpot(map: GameMap, x: number, y: number, w: number, h: number, avoid: readonly Cell[], radius = 4, lock?: ToolLockRegion | null): Cell | undefined {
   const house = protectedHouseCells(map);
-  // 옮긴 자리는 맵 안에 다 들어가야 한다 — 반쯤 걸치게 옮기면 그림이 잘린다(맵 위 가장자리 출입구 곁 덩굴 장식이 (20,-1) 로 갔다).
+  const mapLock = lock && lock.mapId === map.id ? lock : null;
+  // 옮긴 자리는 맵(및 lockRegion) 안에 다 들어가야 한다 — 반쯤 걸치게 옮기면 그림이 잘리거나 region_guard 에 되돌려진다.
   const ok = (cx: number, cy: number) => cx >= 0 && cy >= 0 && cx + w <= map.width && cy + h <= map.height
+    && (!mapLock || (cx >= mapLock.x && cy >= mapLock.y && cx + w <= mapLock.x + mapLock.width && cy + h <= mapLock.y + mapLock.height))
     && !house.some((c) => rectHas(cx, cy, w, h, c)) && !avoid.some((c) => rectHas(cx, cy, w, h, c));
   for (let r = 1; r <= radius; r++) {
     const ring: Cell[] = [];
@@ -400,6 +406,13 @@ const PRE_RULES: readonly PreRule[] = [
         notes.push(`${w}x${h} at (${nx},${ny}) is outside the ${map.width}x${map.height} map — moved to (${cx},${cy})`);
         nx = cx; ny = cy;
       }
+      const lock = activeToolLockRegion(project);
+      const mapLock = lock && lock.mapId === map.id ? lock : null;
+      // 드래그 선택 영역 안에서 onOverlap:'replace' 로 기존 집을 직접 교체하는 경우: argGuard 가 딴 자리로 밀지 않고 stamp_object 의 교체 로직에 맡긴다.
+      if (mapLock && args.onOverlap === "replace") {
+        if (nx === x && ny === y) return undefined;
+        return { args: { ...args, x: nx, y: ny }, note: notes.join(" · ") };
+      }
       // 건물(입구가 있는 건물 킷): 자리가 어긋나도 거절하지 않는다 — 도구가 가장 가까운 맞는 자리로 옮기고 발자국·문 앞을 치운 뒤 무엇을 고쳤는지 알린다
       // (editor/tools/buildingSite.ts). 왜(2026-11-16 r6 «갈매나루»): 여기서 집을 피해 네 칸 안으로 옮긴 자리가 벼랑에 걸쳐 높이 규칙이 거절하고,
       // 높이 규칙이 알려 준 자리는 다시 집을 덮어 여기서 같은 곳으로 되돌려 보냈다 — 성당이 네 번 거절됐다. 출입구 이벤트에 맞춘 입구 기물은 그 자리를 지킨다.
@@ -410,8 +423,13 @@ const PRE_RULES: readonly PreRule[] = [
       const house = protectedHouseCells(map);
       const blocked = house.some((c) => rectHas(nx, ny, w, h, c)) ? "a completed house" : landings.some((c) => rectHas(nx, ny, w, h, c)) ? "a transfer arrival cell" : undefined;
       if (blocked) {
-        const spot = nearestStampSpot(map, nx, ny, w, h, landings);
-        if (!spot) return { reject: `${w}x${h} at (${nx},${ny}) covers ${blocked}, and there is no free spot within 4 cells. Pick another place (inspect for empty ground) or todo block(reason).` };
+        const spot = nearestStampSpot(map, nx, ny, w, h, landings, 4, mapLock);
+        if (!spot) {
+          const hint = mapLock && blocked === "a completed house"
+            ? " To replace this house inside the selected region, clear it first with tile_erase({mapId, rect, includeHouses:true}) or call stamp_object with onOverlap:'replace'."
+            : " Pick another place (inspect for empty ground) or todo block(reason).";
+          return { reject: `${w}x${h} at (${nx},${ny}) covers ${blocked}, and there is no free spot within 4 cells.${hint}` };
+        }
         notes.push(`${w}x${h} at (${nx},${ny}) covered ${blocked} — moved to the nearest free spot (${spot.x},${spot.y})`);
         nx = spot.x; ny = spot.y;
       }
@@ -419,7 +437,117 @@ const PRE_RULES: readonly PreRule[] = [
       return { args: { ...args, x: nx, y: ny }, note: notes.join(" · ") };
     },
   },
+  {
+    // set_map_properties: 린트 오기(cameraZoom)로 인한 실패(30건)와 도트 화면 소수 줌 스래싱(1.4~2.5, 15건)·과확대(3× → 10×5.6칸)를 실행 전에 막는다.
+    tool: /^set_map_properties$/u, id: "set-map-zoom",
+    apply(args, project) {
+      const notes: string[] = [];
+      let next: Obj = args;
+      if ("cameraZoom" in next && next.zoom === undefined && typeof next.cameraZoom === "number" && Number.isFinite(next.cameraZoom)) {
+        const { cameraZoom, ...rest } = next;
+        next = { ...rest, zoom: cameraZoom };
+        notes.push("set_map_properties uses 'zoom', not 'cameraZoom' — renamed to zoom");
+      }
+      const zoom = next.zoom;
+      if (typeof zoom === "number" && Number.isFinite(zoom) && zoom > 1) {
+        const res = resolvePlayResolution(project.system);
+        const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        if (lowResPixel) {
+          const snapped = pixelSnappedCameraZoom(zoom, project.system);
+          const tile = projectReferenceTileSize(project);
+          const maxSafe = maxSafePixelZoom(res, tile);
+          if (snapped > maxSafe) {
+            return {
+              reject: `zoom=${zoom} on ${res.width}×${res.height} shrinks the viewport to ${(res.width / (tile * snapped)).toFixed(1)}×${(res.height / (tile * snapped)).toFixed(1)} tiles (minimum ${MIN_PIXEL_VIEW_TILES_W}×${MIN_PIXEL_VIEW_TILES_H}). Keep integer zoom <= ${maxSafe} on this resolution, or expand the map instead.`,
+            };
+          }
+          if (Math.abs(snapped - zoom) > 1e-6) {
+            const globalZoom = resolveCameraZoom(project.system);
+            if (snapped === 1 && globalZoom !== 1) {
+              return {
+                reject: `zoom=${zoom} snaps to 1 on ${res.width}×${res.height}, which would clear the map override and inherit project cameraZoom=${globalZoom}. Send an explicit integer zoom (or change project cameraZoom if asked).`,
+              };
+            }
+            next = { ...next, zoom: snapped };
+            notes.push(`pixel-art screen (${res.width}×${res.height}) requires integer zoom — snapped ${zoom} → ${snapped}`);
+          }
+        }
+      }
+      return notes.length ? { args: next, note: notes.join(" · ") } : undefined;
+    },
+  },
+  {
+    // set_project_settings: 도트 화면 전역 과확대·소수 배율 스래싱과 배율 없는 HD playResolution 급변을 막는다.
+    tool: /^set_project_settings$/u, id: "project-view-zoom",
+    apply(args, project) {
+      const rawRes = isObj(args.playResolution) ? args.playResolution : undefined;
+      if (rawRes) {
+        const rw = typeof rawRes.width === "number" ? rawRes.width : NaN;
+        const rh = typeof rawRes.height === "number" ? rawRes.height : NaN;
+        if (
+          !Number.isFinite(rw) || !Number.isFinite(rh)
+          || rw < PLAY_RESOLUTION_LIMITS.minWidth || rh < PLAY_RESOLUTION_LIMITS.minHeight
+          || rw > PLAY_RESOLUTION_LIMITS.maxWidth || rh > PLAY_RESOLUTION_LIMITS.maxHeight
+        ) {
+          return {
+            reject: `playResolution ${String(rawRes.width)}×${String(rawRes.height)} is out of bounds (${PLAY_RESOLUTION_LIMITS.minWidth}×${PLAY_RESOLUTION_LIMITS.minHeight}..${PLAY_RESOLUTION_LIMITS.maxWidth}×${PLAY_RESOLUTION_LIMITS.maxHeight}). Only change playResolution when the user explicitly asks.`,
+          };
+        }
+      }
+      const nextDialogueStyle = (isObj(args.dialogue) && typeof args.dialogue.style === "string"
+        ? args.dialogue.style
+        : project.system?.dialogueStyle) as Project["system"]["dialogueStyle"];
+      const nextResInput = rawRes
+        ? { width: rawRes.width as number, height: rawRes.height as number }
+        : project.system?.playResolution;
+      const nextSystem = {
+        ...project.system,
+        ...(nextResInput ? { playResolution: nextResInput } : {}),
+        ...(nextDialogueStyle ? { dialogueStyle: nextDialogueStyle } : {}),
+      };
+      const tile = projectReferenceTileSize(project);
+      const hasExplicitZoom = typeof args.cameraZoom === "number" && Number.isFinite(args.cameraZoom);
+      const effectiveZoom = hasExplicitZoom ? (args.cameraZoom as number) : resolveCameraZoom(nextSystem);
+      if (rawRes) {
+        const rh = rawRes.height as number;
+        const rw = rawRes.width as number;
+        if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && effectiveZoom <= 1.2) {
+          return {
+            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
+          };
+        }
+      }
+      if ((hasExplicitZoom || rawRes) && effectiveZoom > 1) {
+        const res = resolvePlayResolution(nextSystem);
+        const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        if (lowResPixel) {
+          const snapped = pixelSnappedCameraZoom(effectiveZoom, nextSystem);
+          const maxSafe = maxSafePixelZoom(res, tile);
+          if (snapped > maxSafe) {
+            return {
+              reject: `cameraZoom=${effectiveZoom} on ${res.width}×${res.height} (${tile}px tiles) shrinks the global viewport to ${(res.width / (tile * snapped)).toFixed(1)}×${(res.height / (tile * snapped)).toFixed(1)} tiles. Keep global cameraZoom <= ${maxSafe} (pass cameraZoom with playResolution when downsizing).`,
+            };
+          }
+          if (hasExplicitZoom && Math.abs(snapped - effectiveZoom) > 1e-6) {
+            return {
+              args: { ...args, cameraZoom: snapped },
+              note: `pixel-art screen (${res.width}×${res.height}) requires integer cameraZoom — snapped ${effectiveZoom} → ${snapped}`,
+            };
+          }
+        }
+      }
+      return undefined;
+    },
+  },
 ];
+
+/** 도트 게임(≤540p)에서 줌으로 시야가 이 칸 수 미만으로 쪼개지지 않게 지키는 최소 가시 타일 수. */
+const MIN_PIXEL_VIEW_TILES_W = 12;
+const MIN_PIXEL_VIEW_TILES_H = 8;
+function maxSafePixelZoom(res: { readonly width: number; readonly height: number }, tileSize = 16): number {
+  const ts = tileSize > 0 ? tileSize : 16;
+  return Math.max(1, Math.floor(Math.min(res.width / (ts * MIN_PIXEL_VIEW_TILES_W), res.height / (ts * MIN_PIXEL_VIEW_TILES_H))));
+}
 
 /**
  * 실행 전 검사. schema = 모델이 본 도구 인자 스키마. 돌려주는 값: 고친 인자(+고침 글) 또는 돌려보냄.

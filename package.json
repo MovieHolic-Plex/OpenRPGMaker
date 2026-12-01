@@ -1,6 +1,6 @@
 {
   "name": "oprn",
-  "version": "0.480.0",
+  "version": "0.498.0",
   "description": "웹 기반 탑뷰 타일 JRPG 메이커 (MVP)",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -57,6 +57,7 @@
     "build:app": "vite build --configLoader runner",
     "build:fast": "vite build --configLoader runner",
     "build:electron": "node scripts/build-electron.mjs",
+    "build:uninstaller": "node scripts/build-uninstaller.mjs",
     "build:desktop-game": "node scripts/build-desktop-game.mjs",
     "build:packaged": "vite build --mode packaged --configLoader runner",
     "package": "npm run build:packaged && npm run bake:demos && npm run build:electron && electron-builder --config electron-builder.config.mjs",

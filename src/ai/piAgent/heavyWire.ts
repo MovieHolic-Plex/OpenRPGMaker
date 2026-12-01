@@ -8,6 +8,7 @@
 import type { Project } from "@/project/types";
 import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringifySharedDictionary } from "@/project/io/sharedDictionaryJson";
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
+import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
 import { seedBundledTilesetDigests } from "@/project/bundledTilesetDigests";
@@ -113,12 +114,13 @@ function heavyHash(
   key: PiHeavyProjectKey,
   value: object,
   yieldNow: () => Promise<void> = yieldToTask,
+  options?: { readonly skipBundledSeed?: boolean },
 ): Promise<string | null> {
   const inflight = inflightByValue.get(value);
   if (inflight) return inflight;
   const run = (queueByKey.get(key) ?? Promise.resolve()).then(() => {
     const memo = hashMemo.get(value);
-    return memo ?? computeHeavyHash(key, value, yieldNow);
+    return memo ?? computeHeavyHash(key, value, yieldNow, options);
   });
   const settled = run.catch(() => undefined);
   queueByKey.set(key, settled);
@@ -140,7 +142,7 @@ async function seedBundledTilesetsSliced(
   for (const id of Object.keys(tilesets)) {
     if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
-    if (!entry || typeof entry !== "object") continue;
+    if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
     seedBundledTilesetDigests({ tilesets: { [id]: entry } as Project["tilesets"] });
     if (now() - sliceStart >= 12) {
       await yieldNow();
@@ -153,11 +155,13 @@ async function computeHeavyHash(
   key: PiHeavyProjectKey,
   value: object,
   yieldNow: () => Promise<void> = yieldToTask,
+  options?: { readonly skipBundledSeed?: boolean },
 ): Promise<string | null> {
   // 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다(projectClone 계약) — 공유 항목을 믿고 요약한다.
-  // 구운 번들 요약을 primeSharedEntryDigests 보다 **먼저** 심는다(2026-11-30 실측: 반대로 부르면
-  // primeSharedEntryDigests 가 번들 타일셋 74MiB 를 전부 생으로 1.4~4.0s 해싱한 뒤 seed 가 no-op 됐다).
-  if (key === "tilesets") await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
+  // 포그라운드 전송(planHeavyWire)에서는 구운 번들 요약을 primeSharedEntryDigests 보다 **먼저** 심어 총 대기 시간을 줄인다.
+  // 반면 추측성 백그라운드 예열(warmHeavyWire, skipBundledSeed: true)에서는 분할 불가능한 bundledTilesetById() 동기 생성(400~600ms)을
+  // 피하고 primeSharedEntryDigests 의 6ms 슬라이스만으로 같은 요약을 계산해 프레임 드롭·입력 렉을 없앤다.
+  if (key === "tilesets" && !options?.skipBundledSeed) await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
   if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldNow);
   if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldNow);
   const digest = withTrustedSharedEntries(() => {
@@ -227,10 +231,13 @@ export function warmHeavyWire(
       const value = (getProject() as unknown as Record<string, unknown>)[key];
       const next = () => step(index + 1);
       if (!value || typeof value !== "object" || hashMemo.has(value)) { next(); return; }
-      // 지연 번들 타일셋이 남았으면 미리 만들지 않는다 — 글을 만들면 모든 정의를 읽고 되돌린다(로드가 아낀 것을 한가할 때 다시 쓴다).
+      // 지연 번들 타일셋(diff 지연 또는 기본 타일셋 지연)이 남았으면 미리 만들지 않는다 — 글을 만들면 모든 정의를 읽고 되돌린다(로드가 아낀 것을 한가할 때 다시 쓴다).
       // 첫 조수 턴(planHeavyWire)이 정의를 비동기로 읽고 만든다.
-      if (key === "tilesets" && pendingLazyBundledTilesetIds(value as Record<string, unknown>).length > 0) { next(); return; }
-      void heavyHash(key, value, yieldNow).then((made) => { if (made) hashMemo.set(value, made); }, () => undefined).finally(next);
+      if (
+        key === "tilesets"
+        && (hasPendingDefaultTilesets(value) || pendingLazyBundledTilesetIds(value as Record<string, unknown>).length > 0)
+      ) { next(); return; }
+      void heavyHash(key, value, yieldNow, { skipBundledSeed: true }).then((made) => { if (made) hashMemo.set(value, made); }, () => undefined).finally(next);
     });
   };
   step(0);

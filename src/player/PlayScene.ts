@@ -21,6 +21,7 @@ import { clearAllSceneEmotes, syncSceneEmotes } from "@/player/playSceneEmotes";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import {
   loadBundledAssets,
+  recoverFailedBundledChipsets,
   registerBundledFrames,
 } from "@/assets/bundled";
 import type { BattleResult } from "@/battle/runtime";
@@ -35,7 +36,7 @@ import { RuntimeDomOverlay } from "@/player/runtimeDom";
 import { AUDIO_HANDOFF_REGISTRY_KEY, resumeAudioState, stopAllAudio } from "@/player/audio";
 import { startMapBgm, startMapBgs } from "@/player/mapBgm";
 import { ensureTilesetTexture } from "@/editor/tilesetImage";
-import type { GameMap, MapId, MoveCommand, TilesetDef, Trigger } from "@/project/types";
+import type { GameMap, MapId, MoveCommand, Project, TilesetDef, Trigger } from "@/project/types";
 import type { RuntimeEventPositions, RuntimeEventView } from "@/project/runtimeEventState"
 import {
   type AutonomousMover,
@@ -57,6 +58,7 @@ import {
   refreshRuntimeSurfaces as refreshSceneRuntimeSurfaces,
   refreshRuntimeEntities as refreshSceneRuntimeEntities,
   fireAutoTriggers as fireSceneAutoTriggers,
+  invalidateTileLayer,
   syncRuntimeTileWindow,
   releaseRuntimeTileWindow,
 } from "@/player/playSceneMapRuntime";
@@ -260,7 +262,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       }
     };
     this.load.on("progress", reportProgress);
-    this.load.on("loaderror", (file: Phaser.Loader.File) => {
+    const onPreloadError = (file: Phaser.Loader.File): void => {
       const failure = { key: file.key, url: typeof file.url === "string" ? file.url : file.src };
       if (this.failedAssetLoads.length >= MAX_FAILED_ASSETS) this.failedAssetLoads.shift();
       this.failedAssetLoads.push(failure);
@@ -270,6 +272,10 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
         ok: false,
         detail: `에셋 로드 실패: ${failure.key} (${failure.url})`,
       }, undefined, diagnosticOwner);
+    };
+    this.load.on("loaderror", onPreloadError);
+    this.load.once("complete", () => {
+      this.load.off("loaderror", onPreloadError);
     });
     reportProgress(0);
     loadBundledAssets(this, store.getCurrent());
@@ -287,6 +293,26 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     context.fillRect(0, 0, 8, 8);
     context.fillRect(8, 8, 8, 8);
     this.textures.addCanvas(key, canvas);
+  }
+
+  private recoverFailedPreloadChipsets(project: Project): void {
+    if (this.failedAssetLoads.length === 0) return;
+    recoverFailedBundledChipsets(
+      this,
+      project,
+      this.failedAssetLoads.map((entry) => entry.key),
+      (recoveredKeys) => {
+        if (!this.sys.isActive()) return;
+        for (let i = this.failedAssetLoads.length - 1; i >= 0; i -= 1) {
+          if (recoveredKeys.has(this.failedAssetLoads[i]!.key)) {
+            this.failedAssetLoads.splice(i, 1);
+          }
+        }
+        // 같은 맵·타일셋 서명이라도 교체된 텍스처로 타일 객체를 다시 짓도록 서명 캐시를 무효화한다.
+        invalidateTileLayer(this);
+        this.renderTiles();
+      },
+    );
   }
 
   create(): void {
@@ -326,6 +352,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.syncHandSlotChip();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
+    this.recoverFailedPreloadChipsets(project);
     this.tileX = this.session.x;
     this.tileY = this.session.y;
     // 저장(또는 QA 체크포인트)에 남은 방향으로 선다. 없으면 기본 아래.
@@ -845,6 +872,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const project = store.getCurrent();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
+    this.recoverFailedPreloadChipsets(project);
     void this.syncMinimap();
     this.tileX = this.session.x;
     this.tileY = this.session.y;

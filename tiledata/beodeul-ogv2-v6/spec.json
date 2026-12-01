@@ -1,0 +1,2448 @@
+{
+  "packId": "beodeul-ogv2-v6",
+  "title": "버들항 v6 — 천년 여정 서사시 전 장(1~8장) 완결 에셋 60종 팩",
+  "summary": "Carbon Medium 1-Pass 10-worker 병렬 규격으로 제작한 천년 여정 개막(유성우·마왕옥좌)부터 수련·북부성채·설산산장·1~3차 마법시험·순금 도시·여신의 비석·북부 제도·영혼 해후 정자까지 전 장 완결 60종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "bd-v6-meteor-viewing-hill",
+      "name": "버들항 천년여정 · 반세기 유성우 관측 언덕자리 3×2",
+      "description": "풀언덕 위에 펼친 여행 담요와 황동 천체망원경·등불 위로 반세기마다 내리는 별똥별 빛무리가 12프레임 스쳐 지나가는 관측 자리.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w01_prologue_triumph_meteor.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "유성우",
+        "별똥별",
+        "망원경",
+        "관측",
+        "야영담요",
+        "개막"
+      ]
+    },
+    {
+      "id": "bd-v6-triumphal-flower-arch",
+      "name": "버들항 천년여정 · 왕도 영웅개선 꽃장식 아치문 4×3",
+      "description": "백석 개선 아치에 순백·푸른 꽃화환과 황금 축전 리본이 바람에 8프레임 나부끼는 영웅 일행 귀환 환영 관문(가운데 통행).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w01_prologue_triumph_meteor.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "개선문",
+        "아치문",
+        "왕도",
+        "축제",
+        "꽃장식"
+      ]
+    },
+    {
+      "id": "bd-v6-demon-lord-broken-throne",
+      "name": "버들항 천년여정 · 무너진 마왕성 흑요석 옥좌 4×3",
+      "description": "절반이 쪼개진 거대한 흑요석·진홍 마왕 옥좌와 부러진 마족 뿔 기둥 위로 무너진 천장 햇살과 먼지 입자가 12프레임 쏟아지는 결전 유적.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w01_prologue_triumph_meteor.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "마왕성",
+        "옥좌",
+        "왕좌",
+        "폐허",
+        "최종결전",
+        "북단유적"
+      ]
+    },
+    {
+      "id": "bd-v6-sundial-century-clock",
+      "name": "버들항 천년여정 · 세월의 성좌 해시계 제단 2×2",
+      "description": "황동 영침과 12방위 눈금이 새겨진 석조 해시계 위로 빛 그림자와 금빛 시간 입자가 12프레임 회전하는 세월의 상징 제단.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w01_prologue_triumph_meteor.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "해시계",
+        "천문",
+        "세월",
+        "기념석",
+        "광장"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-old-priest-cottage",
+      "name": "버들항 천년여정 · 숲속 노사제의 은거 오두막 5×5",
+      "description": "이끼 낀 통나무 지붕과 성전 문양 나무문, 따뜻한 등잔 창불과 텃밭 화분·굴뚝 연기가 피어오르는 숲속 노사제의 은거 오두막(8프레임).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w01_prologue_triumph_meteor.py",
+      "type": "building",
+      "place": "prop",
+      "w": 5,
+      "h": 5,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "천년여정",
+        "사제",
+        "오두막",
+        "은거지",
+        "성전해독"
+      ]
+    },
+    {
+      "id": "bd-v6-coastal-sunrise-bell",
+      "name": "버들항 천년여정 · 해돋이 해변 새해 종각 2×3",
+      "description": "바닷가 석조 기둥 아래 청동 대종이 아침 햇살을 반사하며 잔잔히 흔들리는 동해안 새해 해돋이 종각(8프레임).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w01_prologue_triumph_meteor.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "종각",
+        "종루",
+        "해돋이",
+        "해안",
+        "새해"
+      ]
+    },
+    {
+      "id": "bd-v6-beach-wreckage-junk",
+      "name": "버들항 천년여정 · 해변 표류 난파선 고철더미 3×2",
+      "description": "백사장에 밀려온 부서진 선체 판자와 녹슨 닻·밧줄·해초가 엉켜 있는 해변 정화 의뢰용 표류 잔해 더미.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w02_master_legacy_training.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "난파선",
+        "표류물",
+        "해변청소",
+        "수련",
+        "해안"
+      ]
+    },
+    {
+      "id": "bd-v6-split-boulder-target",
+      "name": "버들항 천년여정 · 마력탄에 두동강난 수련바위 2×2",
+      "description": "제자의 마력탄 일격에 칼로 벤 듯 매끈하게 두 동강 난 거대 화강암 바위. 절단면 사이로 창백한 푸른 마력 잔광이 12프레임 아지랑이친다.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w02_master_legacy_training.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "수련바위",
+        "관통마법",
+        "제자시험",
+        "절단바위"
+      ]
+    },
+    {
+      "id": "bd-v6-canyon-axe-cleave",
+      "name": "버들항 천년여정 · 도끼 수련으로 갈라진 적암절벽 3×3",
+      "description": "젊은 전사가 매일 도끼를 내리쳐 거대한 V자 균열이 깊게 패인 붉은 협곡 바위 절벽과 그루터기에 꽂힌 연습용 양날도끼.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w02_master_legacy_training.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 1,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "rock",
+        "천년여정",
+        "도끼전사",
+        "수련절벽",
+        "협곡",
+        "바위절벽"
+      ]
+    },
+    {
+      "id": "bd-v6-solar-dragon-nest-hoard",
+      "name": "버들항 천년여정 · 홍련룡의 절벽둥지와 보물산 4×3",
+      "description": "거친 바위 둥지 한가운데 붉은 용비늘·금화·녹슨 기사 투구·보랏빛 비약병·고대 마도서가 뒤섞여 12프레임 반짝이는 홍련룡의 둥지.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w02_master_legacy_training.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "용둥지",
+        "태양룡",
+        "보물산",
+        "마도구",
+        "비약"
+      ]
+    },
+    {
+      "id": "bd-v6-ancient-master-tree-grave",
+      "name": "버들항 천년여정 · 천년 스승의 순백 꽃나무 묘소 3×3",
+      "description": "고목 뿌리가 감싸 안은 작은 비석 둘레에 약속대로 만개한 순백색 들꽃들이 12프레임 바람에 살랑이는 대마법사 스승의 숲속 안식처.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w02_master_legacy_training.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "대마법사",
+        "스승묘비",
+        "꽃밭마법",
+        "고목묘소"
+      ]
+    },
+    {
+      "id": "bd-v6-phantom-mirror-mist",
+      "name": "버들항 천년여정 · 기억 환영이 비치는 안개수면석 2×2",
+      "description": "숲속 이끼 바위 수면 위로 그리운 이의 실루엣 같은 청백색 안개 빛무리가 12프레임 일렁였다 사라지는 환영의 샘돌.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w02_master_legacy_training.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "환영마수",
+        "안개",
+        "거울돌",
+        "숲유적"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-noble-ballroom-hall",
+      "name": "버들항 천년여정 · 북부 성채 백작가 연회장저택 6×5",
+      "description": "청회색 맨사드 지붕과 대리석 아치 대형 유리창 너머 샹들리에 불빛이 8프레임 반짝이는 북부 성채 도시 백작가 사교 연회장(정문 출입).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w03_northern_fort_siege.py",
+      "type": "building",
+      "place": "prop",
+      "w": 6,
+      "h": 5,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "천년여정",
+        "귀족저택",
+        "연회장",
+        "무도회장",
+        "북부성채"
+      ]
+    },
+    {
+      "id": "bd-v6-obedience-scales-altar",
+      "name": "버들항 천년여정 · 영혼 마력량 판정 흑금천칭 제단 2×2",
+      "description": "흑요석 단상 위의 고대 황금 천칭 양쪽 접시에서 검보랏빛 마기와 순백 마력 불꽃이 서로 무게를 겨루듯 12프레임 기우는 영혼의 천칭.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w03_northern_fort_siege.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "복종천칭",
+        "영혼저울",
+        "마족유물",
+        "보스기믹"
+      ]
+    },
+    {
+      "id": "bd-v6-headless-armor-platoon",
+      "name": "버들항 천년여정 · 마력실에 묶인 무두 중갑기사단 3×2",
+      "description": "투구 없는 강철 판금 갑옷 세 구가 검과 방패를 든 채 허공에서 내려온 보랏빛 마력 실에 8프레임 번뜩이며 매달린 기괴한 피조물 무리.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w03_northern_fort_siege.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "움직이는갑옷",
+        "무두기사",
+        "마족군세",
+        "전장"
+      ]
+    },
+    {
+      "id": "bd-v6-stone-dungeon-cell",
+      "name": "버들항 천년여정 · 성채 지하 석조 감옥철창 3×2",
+      "description": "차갑고 두꺼운 석조 아치와 쇠창살 문 안쪽에 짚단 침상·쇠사슬과 깜빡이는 벽 촛불이 놓인 성채 지하 수감실(8프레임).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w03_northern_fort_siege.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "감옥",
+        "철창",
+        "지하감옥",
+        "구금실",
+        "성채"
+      ]
+    },
+    {
+      "id": "bd-v6-crimson-lance-barricade",
+      "name": "버들항 천년여정 · 진홍 마력결정창 격돌 흔적 3×2",
+      "description": "부서진 석조 난간을 꿰뚫고 꽂힌 날카로운 진홍빛 마력 결정 창들과 흩날리는 붉은 마력 입자(12프레임).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w03_northern_fort_siege.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "혈빙창",
+        "진홍결정",
+        "전투흔적",
+        "마족전"
+      ]
+    },
+    {
+      "id": "bd-v6-peace-envoy-carriage",
+      "name": "버들항 천년여정 · 검은 휘장 화친사절 외교마차 4×2",
+      "description": "검보랏빛 벨벳 커튼과 금장 테두리로 치장된 호화 사절단 사륜 흑마차. 창가의 마석 등불이 8프레임 불길하게 일렁인다.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w03_northern_fort_siege.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "사절단",
+        "흑마차",
+        "귀족마차",
+        "마차"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-blizzard-log-shelter",
+      "name": "버들항 천년여정 · 혹한 설산 통나무 대피산장 5×4",
+      "description": "두꺼운 만년설이 쌓인 통나무 지붕과 돌굴뚝 연기, 주황빛 난로 창문과 장작더미가 있는 설산 반년 체류 대피 산장(8프레임, 정문 출입).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w04_winter_cabin_sacred_blade.py",
+      "type": "building",
+      "place": "prop",
+      "w": 5,
+      "h": 4,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "천년여정",
+        "설산산장",
+        "대피소",
+        "통나무집",
+        "겨울숙영"
+      ]
+    },
+    {
+      "id": "bd-v6-sacred-cave-blade-shrine",
+      "name": "버들항 천년여정 · 천광이 내리는 성검의 동굴제단 3×3",
+      "description": "천장 틈으로 쏟아지는 황금·창백한 빛기둥 아래 아무에게도 뽑히지 않은 채 암반 제단을 지키는 고대 성검(12프레임 빛입자).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w04_winter_cabin_sacred_blade.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "성검제단",
+        "전설의검",
+        "성소",
+        "동굴심층"
+      ]
+    },
+    {
+      "id": "bd-v6-frozen-waterfall-cliff",
+      "name": "버들항 천년여정 · 고드름 얼어붙은 설산 빙벽폭포 3×4",
+      "description": "깎아지른 설산 암벽을 따라 거대한 청백색 얼음 기둥과 고드름으로 얼어붙어 12프레임 영롱한 빙광이 흐르는 겨울 빙폭.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w04_winter_cabin_sacred_blade.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "rock",
+        "천년여정",
+        "빙벽",
+        "얼음폭포",
+        "설산",
+        "고드름",
+        "북부고원"
+      ]
+    },
+    {
+      "id": "bd-v6-lotus-ring-pedestal",
+      "name": "버들항 천년여정 · 거울연꽃 은반지 보석함 단상 1×2",
+      "description": "작은 벨벳 보석함이 열린 백석 좌대 위에서 연꽃 세공 은반지가 별빛을 받아 12프레임 은은하게 반짝이는 추억의 단상.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w04_winter_cabin_sacred_blade.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "은반지",
+        "거울연꽃",
+        "기념품",
+        "보석함"
+      ]
+    },
+    {
+      "id": "bd-v6-hot-pot-hearth-table",
+      "name": "버들항 천년여정 · 산장 겨울전골·따뜻한 수프 식탁 2×2",
+      "description": "투박한 나무 식탁 한가운데 무쇠 전골냄비에서 건더기 가득한 크림 스튜가 끓으며 8프레임 하얀 김이 모락모락 피어오르는 겨울 식탁.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w04_winter_cabin_sacred_blade.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "전골",
+        "수프",
+        "산장식탁",
+        "겨울요리",
+        "휴식"
+      ]
+    },
+    {
+      "id": "bd-v6-party-camp-memory-log",
+      "name": "버들항 천년여정 · 네 동료의 모닥불 통나무 야영석 3×2",
+      "description": "작은 모닥불을 둘러싼 두 개의 통나무 벤치 곁에 검·지팡이·양날도끼·성전이 기대어 놓여 8프레임 따스한 불빛이 비치는 여정 야영지.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w04_winter_cabin_sacred_blade.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "용사일행",
+        "모닥불",
+        "통나무의자",
+        "야영지",
+        "추억"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-magic-association-hq",
+      "name": "버들항 천년여정 · 대륙 마법협회 본부 천구돔회관 6×6",
+      "description": "장엄한 백석 열주 포르티코와 거대한 청금석 돔 지붕 위 황금 마법 고리가 12프레임 회전하는 마법 도시 대륙 마법협회 본부(정문 출입).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w05_mage_exam_stage1_hq.py",
+      "type": "building",
+      "place": "prop",
+      "w": 6,
+      "h": 6,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "천년여정",
+        "마법협회",
+        "1급시험장",
+        "본부회관",
+        "천구돔"
+      ]
+    },
+    {
+      "id": "bd-v6-barrier-rain-dome-pylon",
+      "name": "버들항 천년여정 · 1차시험 대결계 주춧돌·균열파편 2×3",
+      "description": "시험장 외곽을 감싸던 거대 투영 결계석 위에서 하늘 결계가 깨지며 청백색 유리 같은 마력 파편과 빗방울이 12프레임 흩날리는 기둥.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w05_mage_exam_stage1_hq.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "1차시험",
+        "대결계",
+        "결계파괴",
+        "폭우결계"
+      ]
+    },
+    {
+      "id": "bd-v6-meteor-bird-roost-spring",
+      "name": "버들항 천년여정 · 운철영조가 내려앉는 고요한 숲샘 3×2",
+      "description": "마력이 깃든 맑은 바위 샘터 가장자리에 진홍빛 작은 영조가 사뿐히 내려앉아 물을 마시고 12프레임 잔물결이 퍼지는 시험장 숲샘.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w05_mage_exam_stage1_hq.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "1차시험",
+        "운철영조",
+        "숲속샘",
+        "포획시험"
+      ]
+    },
+    {
+      "id": "bd-v6-broken-staff-repair-bench",
+      "name": "버들항 천년여정 · 부러진 마법지팡이 수리공방 탁자 2×2",
+      "description": "산산조각 났던 나무 지팡이 파편들을 정교한 마력 금실 접합으로 다시 이어 붙이며 8프레임 따뜻한 접합광이 흐르는 노장인의 수리 작업대.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w05_mage_exam_stage1_hq.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "지팡이수리",
+        "마도공방",
+        "장인작업대"
+      ]
+    },
+    {
+      "id": "bd-v6-grimoire-peddler-cart",
+      "name": "버들항 천년여정 · 민간 생활마도서 유랑행상 수레 3×2",
+      "description": "'꽃 피우는 마법', '차 데우는 마법' 같은 진귀한 민간 마법서 묶음과 골동품이 가득 실려 8프레임 책갈피가 흔들리는 유랑 상인 수레.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w05_mage_exam_stage1_hq.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "민간마법",
+        "마도서수레",
+        "행상인",
+        "고서적"
+      ]
+    },
+    {
+      "id": "bd-v6-first-class-scroll-podium",
+      "name": "버들항 천년여정 · 1급 비전마법 전수 황금서판 단상 2×2",
+      "description": "합격자에게 인류 최고봉의 마법을 전수하는 백금·청옥 단상 위에서 봉인 해제된 고대 비전 양피지가 12프레임 황금빛으로 떠오른다.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w05_mage_exam_stage1_hq.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "1급마법사",
+        "특권전수",
+        "비전마도서",
+        "심사단상"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-ruined-king-tomb-entry",
+      "name": "버들항 천년여정 · 2차시험 영락한 왕의 미궁입구 5×4",
+      "description": "쌍둥이 날개 가고일 석상과 이끼 덮인 왕관 부조 박공 아래 어두운 지하 계단에서 미궁 마력이 12프레임 피어오르는 미답파 미궁 입구.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w06_mage_exam_labyrinth_throne.py",
+      "type": "building",
+      "place": "prop",
+      "w": 5,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "building",
+        "dungeon",
+        "천년여정",
+        "2차시험",
+        "미궁입구",
+        "왕의묘",
+        "던전입구"
+      ]
+    },
+    {
+      "id": "bd-v6-clone-mirror-chamber-core",
+      "name": "버들항 천년여정 · 복제체를 빚는 수경악마 거울핵 3×3",
+      "description": "공중에 매달린 다면체 흑수정 거울 파편들 속에서 황금·자색 복제 마력이 12프레임 격렬히 맥동하는 미궁 최심부 보스 결정핵.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w06_mage_exam_labyrinth_throne.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "2차시험",
+        "수경의악마",
+        "복제체",
+        "미궁보스",
+        "거울수정"
+      ]
+    },
+    {
+      "id": "bd-v6-golem-escape-bottle-altar",
+      "name": "버들항 천년여정 · 미궁 탈출용 호리병골렘 선반석 2×2",
+      "description": "석조 선반 위 유리병마다 소형 수호 골렘 핵이 담겨 청록·호박빛으로 12프레임 깜빡이고 옆에 깨진 병에서 작은 골렘이 일어난 단상.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w06_mage_exam_labyrinth_throne.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "2차시험",
+        "탈출골렘",
+        "시험관",
+        "미궁소품"
+      ]
+    },
+    {
+      "id": "bd-v6-ancient-elf-flower-throne",
+      "name": "버들항 천년여정 · 3차시험 살아있는 신화의 꽃정원석 3×3",
+      "description": "만개한 장미·덩굴 아치와 산더미처럼 쌓인 고서적 사이에 놓인 고아한 백금 정원 의자. 12프레임 황금 마력 나비와 꽃잎이 감돈다.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w06_mage_exam_labyrinth_throne.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "3차시험",
+        "대마법사왕좌",
+        "직관심사",
+        "꽃정원"
+      ]
+    },
+    {
+      "id": "bd-v6-labyrinth-gargoyle-statue",
+      "name": "버들항 천년여정 · 미궁 회랑 수호 가고일 석상 1×2",
+      "description": "날개를 접고 웅크린 고대 미궁 석조 가고일의 두 눈에서 침입자를 감지하는 붉은 마력광이 12프레임 번뜩인다.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w06_mage_exam_labyrinth_throne.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "가고일",
+        "던전석상",
+        "미궁기믹"
+      ]
+    },
+    {
+      "id": "bd-v6-black-hole-spell-scorch",
+      "name": "버들항 천년여정 · 최종결전 중력붕괴 미궁벽 흔적 3×2",
+      "description": "반원형으로 도려내진 미궁 석조 기둥 중심에서 초고밀도 암흑·창백 마력 잔재가 12프레임 수축·방전하는 대마법 격돌 흔적.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w06_mage_exam_labyrinth_throne.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "복제체결전",
+        "마법흔적",
+        "중력구체",
+        "미궁벽"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-golden-villa-manor",
+      "name": "버들항 천년여정 · 황금향 순금 화석화 귀족저택 5×5",
+      "description": "기와지붕과 석벽, 발코니 난간까지 불멸의 순금으로 변해 12프레임 눈부신 태양 반사광이 흐르는 황금향 귀족 저택(정문 출입).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w07_golden_land_arc.py",
+      "type": "building",
+      "place": "prop",
+      "w": 5,
+      "h": 5,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "천년여정",
+        "황금향",
+        "황금도시",
+        "순금건물",
+        "성채도시"
+      ]
+    },
+    {
+      "id": "bd-v6-golden-petrified-citizens",
+      "name": "버들항 천년여정 · 순금으로 굳어버린 호위기사·영주상 3×2",
+      "description": "검을 뽑아 든 성채 기사와 망토 두른 영주가 찰나의 자세 그대로 파괴 불가능한 순금 조각상이 되어 12프레임 반짝이는 황금향 군상.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w07_golden_land_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "황금향",
+        "황금동상",
+        "석화",
+        "기사상"
+      ]
+    },
+    {
+      "id": "bd-v6-golden-tree-park",
+      "name": "버들항 천년여정 · 잎사귀까지 순금으로 변한 황금수목 3×4",
+      "description": "줄기 껍질부터 수천 장의 잎사귀까지 찬란한 황금 금속으로 변성되어 12프레임 별빛 광채가 흐르는 황금 도시 가로수(3×4).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w07_golden_land_arc.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "tree",
+        "나무",
+        "천년여정",
+        "황금향",
+        "황금나무",
+        "순금숲"
+      ]
+    },
+    {
+      "id": "bd-v6-golden-fountain-plaza",
+      "name": "버들항 천년여정 · 물줄기째 순금으로 정지한 황금분수 3×3",
+      "description": "허공에 솟구치던 물보라와 파문까지 그대로 순금 조각으로 굳어 12프레임 금속 광택만 반짝이는 기묘하고도 아름다운 황금 분수대.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w07_golden_land_arc.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "황금향",
+        "황금분수",
+        "광장분수"
+      ]
+    },
+    {
+      "id": "bd-v6-city-barrier-crystal-spire",
+      "name": "버들항 천년여정 · 황금도시 봉인 대결계 수정첨탑 2×3",
+      "description": "저주가 퍼지지 않도록 수십 년간 성채 도시 외곽을 봉인해 온 백석·청록 마법학회 대결계 유지 첨탑(12프레임 파동).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w07_golden_land_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "황금향",
+        "봉인결계",
+        "수정탑"
+      ]
+    },
+    {
+      "id": "bd-v6-memory-bracelet-lectern",
+      "name": "버들항 천년여정 · 백년기억 역추적 석판·금팔찌 단상 2×2",
+      "description": "복종의 금팔찌가 놓인 고대 석판 위에서 백 년의 기억 실타래가 금빛·푸른 마력 고리로 12프레임 풀려 올라오는 황금 해제 연구 단상.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w07_golden_land_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "황금향",
+        "기억해석",
+        "지배의팔찌",
+        "해제술식"
+      ]
+    },
+    {
+      "id": "bd-v6-goddess-monument-obelisk",
+      "name": "버들항 천년여정 · 숲속 고대 여신의 시간회귀 거대비석 3×4",
+      "description": "울창한 숲 한가운데 우뚝 솟아 신화 시대 문양이 새겨진 청백색 거대 석비. 손을 대면 12프레임 무지갯빛·창공빛 시간 파동이 깨어난다.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w08_goddess_monument_illusion.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "여신의비석",
+        "시간회귀",
+        "성전비석",
+        "거대오벨리스크"
+      ]
+    },
+    {
+      "id": "bd-v6-illusion-blossom-altar",
+      "name": "버들항 천년여정 · 환영의 순백 화관·백합 예식제단 3×3",
+      "description": "이루어지지 못한 꿈결처럼 순백 베일과 하늘빛 꽃아치 위로 빛의 꽃잎들이 12프레임 아련하게 흩날리는 환상의 성소 제단.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w08_goddess_monument_illusion.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "환영제단",
+        "꽃아치",
+        "예식장",
+        "꿈결성소"
+      ]
+    },
+    {
+      "id": "bd-v6-ancient-script-rubbing-tent",
+      "name": "버들항 천년여정 · 고대성전 비문 탁본·해독 조사천막 3×2",
+      "description": "여신 비석 곁에 친 차양 아래 긴 탁본 두루마리와 성전 사전·등불이 바람에 8프레임 흔들리는 고고학·성전 해독 조사대.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w08_goddess_monument_illusion.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "고대문자",
+        "탁본",
+        "조사단",
+        "야영천막"
+      ]
+    },
+    {
+      "id": "bd-v6-forest-log-crossing-ew",
+      "name": "버들항 천년여정 · 천년숲 이끼 통나무 외나무다리(가로) 4×2",
+      "description": "깊은 숲 시냇물 위에 쓰러진 거대 이끼 고목을 깎아 만든 자연 통나무 다리(윗줄 전 구간 보행 도하 가능).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w08_goddess_monument_illusion.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "bridge",
+        "다리",
+        "통나무다리",
+        "숲다리",
+        "천년여정"
+      ]
+    },
+    {
+      "id": "bd-v6-corrupt-crystal-thorn",
+      "name": "버들항 천년여정 · 마수영역 흑자색 광물가시 군락 2×2",
+      "description": "고대 마족의 주술이 스민 땅에서 날카롭게 솟아난 흑자색 가시 결정 군락(12프레임 불길한 심홍 맥동).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w08_goddess_monument_illusion.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "마족영역",
+        "저주결정",
+        "가시바위"
+      ]
+    },
+    {
+      "id": "bd-v6-tea-balcony-golden-table",
+      "name": "버들항 천년여정 · 영주관 흰보자기 홍차·망토 휴식석 2×2",
+      "description": "고풍스러운 조각 의자 등받이에 걸린 외투와 은제 티포트에서 향긋한 홍차 김이 8프레임 피어오르는 영주관 발코니 다과석.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w08_goddess_monument_illusion.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "황금향",
+        "다과상",
+        "홍차",
+        "영주관"
+      ]
+    },
+    {
+      "id": "bd-v6-bld-imperial-palace-pavilion",
+      "name": "버들항 천년여정 · 북부제국 제도 흑백대리석 무도회관 6×5",
+      "description": "엄숙한 흑백 줄무늬 대리석 기둥과 황금 쌍날개 문장, 밤하늘빛 지붕과 마석 샹들리에 창이 12프레임 빛나는 북부 제국 수도 대연회관.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w09_imperial_capital_arc.py",
+      "type": "building",
+      "place": "prop",
+      "w": 6,
+      "h": 5,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "천년여정",
+        "북부제국",
+        "제도",
+        "황궁회관",
+        "무도회장"
+      ]
+    },
+    {
+      "id": "bd-v6-imperial-street-arc-lamp",
+      "name": "버들항 천년여정 · 북부제국 제도 마석아크 가로등 1×3",
+      "description": "세련된 흑철 주물 기둥 끝 쌍둥이 유리 구슬 속에서 푸른 백색 마석 아크광이 12프레임 은은히 숨 쉬는 제국 수도 마도 가로등.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w09_imperial_capital_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 1,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "북부제국",
+        "마도가로등",
+        "가로등",
+        "제도거리"
+      ]
+    },
+    {
+      "id": "bd-v6-shadow-dagger-alley-cache",
+      "name": "버들항 천년여정 · 그림자 특무대 뒷골목 암호은닉처 2×2",
+      "description": "어두운 벽돌 담벼락 상자 위에 마력 차단 흑단검과 밀서 주머니, 암호 은화 표식이 놓여 등불에 8프레임 비치는 그림자 암투 접선지.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w09_imperial_capital_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "북부제국",
+        "그림자전사",
+        "암호표식",
+        "뒷골목",
+        "단검"
+      ]
+    },
+    {
+      "id": "bd-v6-magic-detection-gate",
+      "name": "버들항 천년여정 · 제도 마도특무대 마력탐지 아치문 3×3",
+      "description": "흑철·백석 기둥 위 회전 수정이 통행자의 은폐 마력을 스캔하며 청록 레이저 격자 파동을 12프레임 흘려보내는 제국 보안 아치(가운데 통행).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w09_imperial_capital_arc.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "북부제국",
+        "마력탐지",
+        "검문아치",
+        "보안관문"
+      ]
+    },
+    {
+      "id": "bd-v6-silver-coin-fountain-court",
+      "name": "버들항 천년여정 · 제도 광장 암호교환 은화수반 3×2",
+      "description": "맑은 물 밑바닥에 반짝이는 소원 은화들이 가라앉아 있고 돌조각 물줄기가 8프레임 파문을 일으키는 제국 광장 긴 수반.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w09_imperial_capital_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "북부제국",
+        "수반",
+        "은화",
+        "광장분수"
+      ]
+    },
+    {
+      "id": "bd-v6-northern-plateau-fort-wall",
+      "name": "버들항 천년여정 · 북부고원 빙설 화강암 방어성벽 3×2",
+      "description": "매서운 눈보라와 마수 침공을 막기 위해 두꺼운 흑화강암 위에 눈과 얼음이 얼어붙은 북부 고원 전초 요새 가로 성벽.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w09_imperial_capital_arc.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "wall",
+        "천년여정",
+        "북부고원",
+        "설원성벽",
+        "방벽",
+        "성곽"
+      ]
+    },
+    {
+      "id": "bd-v6-soul-dialogue-gazebo",
+      "name": "버들항 천년여정 · 대륙 북단 영혼해후의 백옥 원형정자 4×4",
+      "description": "대륙 끝 영혼이 잠드는 땅 중심의 6기둥 백옥 돔 정자. 안쪽 단상 위로 그리운 영혼들의 황금·창공빛 입자가 12프레임 피어오른다(내부 진입 가능).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w10_soul_sanctuary_finale.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "tags": [
+        "structure",
+        "천년여정",
+        "영혼성소",
+        "종착지",
+        "백옥정자",
+        "가제보",
+        "해후",
+        "엔딩성소"
+      ]
+    },
+    {
+      "id": "bd-v6-eternal-flower-hill-mound",
+      "name": "버들항 천년여정 · 영원한 창공·순백 꽃언덕 군락 3×3",
+      "description": "푸른 달맞이꽃과 순백색 들꽃이 언덕처럼 풍성하게 어우러져 12프레임 바람 파도와 빛 꽃가루를 일으키는 종착지 꽃동산(통행 가능).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w10_soul_sanctuary_finale.py",
+      "type": "structure",
+      "place": "ground",
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [],
+      "tags": [
+        "prop",
+        "flower",
+        "천년여정",
+        "영혼성소",
+        "꽃언덕",
+        "달맞이꽃",
+        "하얀꽃"
+      ]
+    },
+    {
+      "id": "bd-v6-starry-reflection-bridge",
+      "name": "버들항 천년여정 · 별빛 샘물을 건너는 백옥 은하다리 4×3",
+      "description": "별빛 마력 샘물 위를 동서로 잇는 우아한 백대리석·황금 세공 아치교. 난간 보석 등불이 12프레임 별빛과 공명한다(상판 도하 가능).",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w10_soul_sanctuary_finale.py",
+      "type": "structure",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "bridge",
+        "다리",
+        "천년여정",
+        "영혼성소",
+        "백옥다리",
+        "은하다리"
+      ]
+    },
+    {
+      "id": "bd-v6-royal-banquet-stage",
+      "name": "버들항 천년여정 · 왕궁 개선축하 축배 연회단상 4×2",
+      "description": "진홍 카펫 단상 위 황금 식기와 포도주 잔, 촛대 불빛이 8프레임 반짝이는 마왕 토벌 귀환 왕궁 축하 만찬 단상.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w10_soul_sanctuary_finale.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "왕궁연회",
+        "개선축하",
+        "만찬석",
+        "개막"
+      ]
+    },
+    {
+      "id": "bd-v6-seed-rat-granary",
+      "name": "버들항 천년여정 · 숲마을 씨앗·약초 통나무 고상창고 2×2",
+      "description": "네 기둥 위에 지은 작은 너와지붕 씨앗 창고 아래 꽃씨 자루가 놓이고 작은 숲다람쥐 꼬리가 8프레임 까딱이는 정겨운 풍경.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w10_soul_sanctuary_finale.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "씨앗창고",
+        "약초보관",
+        "숲마을",
+        "꽃씨"
+      ]
+    },
+    {
+      "id": "bd-v6-snow-buried-signpost",
+      "name": "버들항 천년여정 · 눈더미에 반쯤 묻힌 북부가도 이정표 1×2",
+      "description": "허리 높이까지 쌓인 만년설 언덕 위로 낡은 나무 방향판과 고드름만 고개를 내민 혹한기 북부 가도 이정표.",
+      "generatorScript": "scripts/content/ogv2-beodeul-v6/workers/w10_soul_sanctuary_finale.py",
+      "type": "prop",
+      "place": "prop",
+      "w": 1,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "prop",
+        "천년여정",
+        "설원이정표",
+        "북부가도",
+        "눈길"
+      ]
+    }
+  ]
+}

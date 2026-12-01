@@ -1,4 +1,4 @@
-import { type CharsetDirection, type CharsetFrameSelection } from "@/assets/easyrpgRtp";
+import { CHARSET_FRAME_HEIGHT, CHARSET_FRAME_WIDTH, type CharsetDirection, type CharsetFrameSelection } from "@/assets/easyrpgRtp";
 import type { CharsetPickerAsset } from "@/assets/charsetCatalog";
 import { applyCharsetFrameCropWhenVisible } from "@/assets/charsetFrameCrop";
 
@@ -211,7 +211,11 @@ function renderResourceIcon(asset?: CharsetPickerAsset): HTMLElement {
 
 function applyResourceThumbnail(icon: HTMLElement, asset: CharsetPickerAsset, root: HTMLElement): void {
   icon.classList.add("charset-thumb");
-  applyCharsetFrameCropWhenVisible(icon, asset.path, RESOURCE_THUMB_SELECTION, 1, root);
+  const cellW = asset.cellWidth ?? CHARSET_FRAME_WIDTH;
+  const cellH = asset.cellHeight ?? CHARSET_FRAME_HEIGHT;
+  const fit = Math.min(1, CHARSET_FRAME_WIDTH / cellW, CHARSET_FRAME_HEIGHT / cellH);
+  const cellSize = asset.cellWidth || asset.cellHeight ? { cellWidth: cellW, cellHeight: cellH } : undefined;
+  applyCharsetFrameCropWhenVisible(icon, asset.path, RESOURCE_THUMB_SELECTION, fit, root, cellSize);
 }
 
 function charsetResourceLabel(asset: CharsetPickerAsset): string {
@@ -220,6 +224,10 @@ function charsetResourceLabel(asset: CharsetPickerAsset): string {
 
 function humanizeCharsetFileName(name: string): string {
   const trimmed = name.replace(/^\*/u, "").trim();
+  const bossNumbered = /^UndeadBoss(\d+)$/u.exec(trimmed);
+  if (bossNumbered) return `거대 언데드 보스 ${bossNumbered[1]} (3×3)`;
+  const airshipNumbered = /^GiantAirships(\d+)$/u.exec(trimmed);
+  if (airshipNumbered) return `대형 비행선 ${airshipNumbered[1]} (3×3)`;
   const numbered = /^(Actor|Monster|Object|People)(\d+)$/u.exec(trimmed);
   if (numbered) {
     const kind = {

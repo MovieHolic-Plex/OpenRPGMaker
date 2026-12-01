@@ -13,11 +13,29 @@ import {
   validateOpeningAnimatic,
   type AnimaticAudioCue,
   type AnimaticCamera,
+  type AnimaticClip,
+  type AnimaticGround,
   type AnimaticKey,
   type AnimaticLayer,
+  type AnimaticPaper,
   type AnimaticParticlePreset,
+  type AnimaticRegionLoop,
+  type AnimaticScanlines,
   type OpeningAnimatic,
 } from "@/project/openingAnimatic";
+import {
+  buildExtendedDirectorTemplate,
+  EXTENDED_DIRECTOR_TEMPLATES,
+  type CreditLineInput,
+  type ExtendedDirectorTemplate,
+  type TacticalRouteInput,
+} from "./openingExtendedTemplates";
+import {
+  buildLibraryDirectorTemplate,
+  isLibraryDirectorTemplate,
+  LIBRARY_DIRECTOR_TEMPLATES,
+} from "./openingLibraryTemplates";
+import { adaptAnimaticStage, normalizeCustomLayer, resolveOpeningStageSize } from "./openingStageAdapt";
 import { openingMapViewCrop, openingMapViewResourceId } from "@/project/openingMapView";
 import type { GameMap, Project } from "@/project/types";
 import { catalogLookup, hasOpeningImage } from "./cinematicTools";
@@ -31,7 +49,15 @@ const DEFAULT_LETTERBOX = 0.12;
 const DEFAULT_CAPTION_COLOR = "#fff0dc";
 
 export const DIRECTOR_TEMPLATES = [
+  "custom",
   "key-cg",
+  "diorama",
+  "before-after",
+  "living-still",
+  "split-panels",
+  "kinetic-beat",
+  ...EXTENDED_DIRECTOR_TEMPLATES,
+  ...LIBRARY_DIRECTOR_TEMPLATES,
   "map-tour",
   "title-card",
   "day-sky",
@@ -91,12 +117,92 @@ const SFX_RESOURCE: Record<Exclude<DirectorSfx, "none">, { id: string; dur: numb
 const TRANSITION_KINDS = ["fade", "dither", "flash", "cut", "wipe-left", "wipe-right", "iris"] as const;
 type DirectorTransition = (typeof TRANSITION_KINDS)[number];
 
+export interface DirectorSplitPanelInput {
+  readonly resourceId?: string;
+  readonly label?: string;
+  readonly accentColor?: string;
+  readonly tintColor?: string;
+  readonly slideFrom?: "left" | "right" | "top" | "bottom";
+  readonly sampling?: "linear" | "nearest";
+}
+
+export interface DirectorLivingRegionInput {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly mode: "palette-cycle" | "scroll-x" | "scroll-y";
+  readonly colors?: readonly string[];
+  readonly pixels?: number;
+  readonly everyTicks?: number;
+}
+
+export interface DirectorGlowSpotInput {
+  readonly x: number;
+  readonly y: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly color?: string;
+  readonly pattern?: "pulse" | "flicker";
+}
+
 export interface DirectorShotInput {
   readonly id?: string;
-  readonly template: DirectorTemplate;
+  /** Optional when layers[] is provided (defaults to "custom"). */
+  readonly template?: DirectorTemplate;
   readonly mood?: DirectorMood;
   readonly durationMs?: number;
   readonly resourceId?: string;
+  /** Story-specific headlines, camera names, card labels, or glitch text for templates. */
+  readonly labels?: readonly string[];
+  /** Custom stage background #RRGGBB override (for custom shots or remixing templates). */
+  readonly background?: string;
+  /** Full freeform AnimaticLayer[] for template:"custom" in native stage width×height coordinates. */
+  readonly layers?: readonly Partial<AnimaticLayer>[];
+  /** Hybrid remix layers appended on top of ANY template in native stage width×height coordinates. */
+  readonly extraLayers?: readonly Partial<AnimaticLayer>[];
+  /** Optional custom camera track/shake override in native stage coordinates. */
+  readonly camera?: AnimaticCamera;
+  /** Optional paper/substrate overlay override (parchment|notebook|woodcut|halftone|blueprint|film-sprocket|newspaper|hanji|radar). */
+  readonly paper?: AnimaticPaper;
+  /** Optional Mode-7 scrolling perspective ground override (snow|desert|grid|water|road|ocean|starfield). */
+  readonly ground?: AnimaticGround;
+  /** Optional CRT/VHS scanlines override. */
+  readonly scanlines?: AnimaticScanlines;
+  /** diorama: transparent foreground layer moving faster in parallax. */
+  readonly foregroundResourceId?: string;
+  /** diorama: midground silhouette layer (tinted or raw). */
+  readonly silhouetteResourceId?: string;
+  /** before-after: target image revealed over resourceId. */
+  readonly afterResourceId?: string;
+  /** before-after: normalized reveal moment 0.2..0.8 (default 0.48). */
+  readonly revealAt?: number;
+  /** living-still: optional animated sub-region (palette-cycle / scroll). */
+  readonly livingRegion?: DirectorLivingRegionInput;
+  /** living-still: optional localized flicker/pulse light glow. */
+  readonly glowSpot?: DirectorGlowSpotInput;
+  /** living-still: multiple independent flicker/pulse light spots (windows, lanterns). */
+  readonly glowSpots?: readonly DirectorGlowSpotInput[];
+  /** split-panels: 2..4 sequential manga/comic panels. */
+  readonly panels?: readonly DirectorSplitPanelInput[];
+  /** split-panels: diagonal panel slant in stage pixels (default 18). */
+  readonly slant?: number;
+  /** kinetic-beat / diorama: primary accent hex color. */
+  readonly accentColor?: string;
+  /** map-tour: seamless zoom-in match-cut into author_opening_stage. */
+  readonly matchCut?: boolean;
+  /** tactical-map: character bust pinned beside the campaign routes. */
+  readonly portraitResourceId?: string;
+  /** tactical-map: marching routes with progressive arrows. */
+  readonly routes?: readonly TacticalRouteInput[];
+  /** crt-terminal: sequential terminal log lines. */
+  readonly logLines?: readonly string[];
+  /** crt-terminal: impact stamp text (default CLASSIFIED). */
+  readonly stampText?: string;
+  /** long-march: film-style opening credit cards in negative space. */
+  readonly credits?: readonly CreditLineInput[];
+  /** poem-drop: 1-2 poetic lines over silence before the vertical drop. */
+  readonly poemLines?: readonly string[];
   readonly mapId?: string;
   readonly focus?: { readonly x: number; readonly y: number };
   readonly motion?: DirectorMotion;
@@ -123,12 +229,16 @@ function snapToBeats(ms: number, beatMs: number): number {
 }
 
 function defaultDurationMs(shot: DirectorShotInput, beatMs: number): number {
+  const minMs = shot.template === "kinetic-beat" ? 800 : 1200;
   if (typeof shot.durationMs === "number" && Number.isFinite(shot.durationMs)) {
-    return Math.max(2500, Math.min(20000, Math.round(shot.durationMs)));
+    return Math.max(minMs, Math.min(20000, Math.round(shot.durationMs)));
+  }
+  if (shot.template === "kinetic-beat") {
+    return Math.max(1200, Math.min(2600, Math.round(beatMs * 3)));
   }
   const captionChars = (shot.captions ?? []).reduce((n, line) => n + Array.from(line.trim()).length, 0);
   const readingMs = captionChars > 0 ? captionChars * 115 + 2400 : 0;
-  const baseMs = shot.template === "title-card" ? beatMs * 7 : beatMs * 7;
+  const baseMs = shot.template === "split-panels" ? beatMs * 6 : beatMs * 7;
   return snapToBeats(Math.max(baseMs, readingMs), beatMs);
 }
 
@@ -723,36 +833,914 @@ function defaultMotionFor(template: DirectorTemplate, index: number): DirectorMo
     case "mountains":
     case "sea": return index % 2 === 0 ? "pan-right" : "drift";
     case "key-cg": return index % 2 === 0 ? "zoom-in" : "drift";
+    case "diorama": return "pan-right";
+    case "before-after": return "zoom-in";
+    case "living-still": return "zoom-in";
+    case "split-panels": return "still";
+    case "kinetic-beat": return "still";
+    case "tactical-map": return "pan-right";
+    case "stained-glass": return "still";
+    case "crt-terminal": return "still";
+    case "long-march": return "still";
+    case "shadow-puppet": return "still";
+    case "sketchbook": return "still";
+    case "popup-collage": return "still";
+    case "poem-drop": return "still";
     case "map-tour": return "pan-right";
     case "title-card": return "zoom-out";
+    default: return "still";
   }
 }
 
 function defaultTransitionFor(template: DirectorTemplate, index: number): DirectorTransition {
   if (index === 0) return "fade";
-  if (template === "title-card") return "flash";
+  if (template === "title-card" || template === "kinetic-beat" || template === "popup-collage") return "flash";
+  if (template === "split-panels" || template === "crt-terminal") return "wipe-left";
+  if (template === "poem-drop") return "fade";
   return index % 2 === 1 ? "dither" : "fade";
 }
 
-function buildDirectorShot(project: Project, input: DirectorShotInput, index: number, beatMs: number, letterbox: number): CinematicScene {
-  const template = input.template;
+function safeHexColor(value: string | undefined, fallback: string): string {
+  return value && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/iu.test(value.trim()) ? value.trim() : fallback;
+}
+
+/** 1. 2.5D 깊이 분리 디오라마 — 원경(0.22x) · 대기안개(0.42x) · 중경 실루엣(0.68x) · 전경(1.32x) 4겹 입체 패럴랙스. */
+function buildDioramaLayers(project: Project, input: DirectorShotInput, index: number, seed: number): { layers: AnimaticLayer[]; defaultFx: DirectorFx[] } {
+  const resourceId = input.resourceId?.trim();
+  if (!resourceId || !hasOpeningImage(project, resourceId)) {
+    throw new ToolError(`shots[${index}] (diorama) 에는 배경 그림 resourceId 가 필요합니다.`, { code: "resource-not-found" });
+  }
+  const accent = safeHexColor(input.accentColor, "#0c1424");
+  const layers: AnimaticLayer[] = [
+    {
+      id: "diorama-bg",
+      kind: "image",
+      role: "background",
+      resourceId,
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: CX,
+      y: CY,
+      width: Math.round(STAGE_W * 1.2),
+      height: Math.round(STAGE_H * 1.2),
+      parallax: 0.22,
+      sampling: "linear",
+    },
+    // 원경과 중경을 입체적으로 분리하는 대기 원근 안개광
+    {
+      id: "diorama-haze-band",
+      kind: "glow",
+      role: "effect",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: CX,
+      y: Math.round(STAGE_H * 0.56),
+      width: 520,
+      height: 150,
+      parallax: 0.42,
+      color: "#cce6ff",
+      blend: "screen",
+      opacity: 0.24,
+      glow: { inner: 0.12, pulse: { hz: 0.35, amount: 0.16, pattern: "pulse", seed: seed + 3 } },
+    },
+  ];
+  const silId = input.silhouetteResourceId?.trim();
+  if (silId && hasOpeningImage(project, silId)) {
+    layers.push({
+      id: "diorama-mid-silhouette",
+      kind: "image",
+      role: "foreground",
+      resourceId: silId,
+      anchorX: 0.5,
+      anchorY: 1,
+      x: Math.round(STAGE_W * 0.64),
+      y: STAGE_H - 22,
+      width: 152,
+      height: 152,
+      parallax: 0.68,
+      sampling: "nearest",
+      opacity: 0.82,
+      tint: { color: accent, amount: 0.85 },
+    });
+  } else {
+    layers.push({
+      id: "diorama-mid-ridge",
+      kind: "shape",
+      shape: "ellipse",
+      role: "foreground",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: Math.round(STAGE_W * 0.26),
+      y: STAGE_H + 18,
+      width: 420,
+      height: 112,
+      parallax: 0.68,
+      color: accent,
+      opacity: 0.55,
+    });
+  }
+  const fgId = input.foregroundResourceId?.trim();
+  if (fgId && hasOpeningImage(project, fgId)) {
+    layers.push({
+      id: "diorama-fg",
+      kind: "image",
+      role: "foreground",
+      resourceId: fgId,
+      anchorX: 0.5,
+      anchorY: 1,
+      x: Math.round(STAGE_W * 0.5),
+      y: STAGE_H + 10,
+      width: Math.round(STAGE_W * 1.24),
+      height: Math.round(STAGE_H * 0.96),
+      parallax: 1.32,
+      sampling: "linear",
+    });
+  } else {
+    layers.push({
+      id: "diorama-fg-frame",
+      kind: "shape",
+      shape: "ellipse",
+      role: "foreground",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: Math.round(STAGE_W * 0.8),
+      y: STAGE_H + 26,
+      width: 360,
+      height: 130,
+      parallax: 1.32,
+      color: "#050811",
+      opacity: 0.76,
+    });
+  }
+  return { layers, defaultFx: ["dust"] };
+}
+
+/** 2. 동일 구도 사건 전·후 디졸브 — 평온→사건 순간 크로스모프 + 전환 직후 폭발 잔불·임팩트 플래시. */
+function buildBeforeAfterLayers(
+  project: Project,
+  input: DirectorShotInput,
+  index: number,
+  durationMs: number,
+): { layers: AnimaticLayer[]; revealMs: number; defaultFx: DirectorFx[] } {
+  const beforeId = input.resourceId?.trim();
+  const afterId = input.afterResourceId?.trim();
+  if (!beforeId || !hasOpeningImage(project, beforeId)) {
+    throw new ToolError(`shots[${index}] (before-after) 에는 Before 그림 resourceId 가 필요합니다.`, { code: "resource-not-found" });
+  }
+  if (!afterId || !hasOpeningImage(project, afterId)) {
+    throw new ToolError(`shots[${index}] (before-after) 에는 After 그림 afterResourceId 가 필요합니다.`, { code: "resource-not-found" });
+  }
+  const ratio = typeof input.revealAt === "number" && Number.isFinite(input.revealAt)
+    ? Math.max(0.22, Math.min(0.78, input.revealAt))
+    : 0.48;
+  const revealMs = Math.round(durationMs * ratio);
+  const fadeStart = Math.max(120, revealMs - Math.round(durationMs * 0.06));
+  const fadeEnd = Math.min(durationMs - 160, revealMs + Math.round(durationMs * 0.09));
+  const flashPeak = Math.min(durationMs - 80, revealMs + 50);
+  const flashEnd = Math.min(durationMs, flashPeak + 380);
+  const layers: AnimaticLayer[] = [
+    {
+      id: "ba-before",
+      kind: "image",
+      role: "background",
+      resourceId: beforeId,
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      sampling: "linear",
+    },
+    {
+      id: "ba-after",
+      kind: "image",
+      role: "background",
+      resourceId: afterId,
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      sampling: "linear",
+      opacity: 0,
+      keys: {
+        opacity: [
+          { atMs: 0, value: 0 },
+          { atMs: fadeStart, value: 0 },
+          { atMs: fadeEnd, value: 1, ease: "ease-in-out" },
+        ],
+      },
+    },
+    // 사건 직후부터 터져 나오는 잔불 입자 (평온한 Before 구간엔 보이지 않아 대비 극대화)
+    {
+      id: "ba-after-sparks",
+      kind: "particles",
+      role: "effect",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      color: "#ffb65c",
+      blend: "lighter",
+      startMs: revealMs,
+      opacity: 0,
+      particles: { preset: "sparks", count: 44, seed: 89 + index * 17, speed: 44, size: 1.9 },
+      keys: {
+        opacity: [
+          { atMs: revealMs, value: 0 },
+          { atMs: Math.min(durationMs, revealMs + 280), value: 0.92, ease: "ease-out" },
+        ],
+      },
+    },
+    // 사건 직후 붉은/어두운 대기 비네트 글로우
+    {
+      id: "ba-crisis-glow",
+      kind: "glow",
+      role: "effect",
+      space: "screen",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: CX,
+      y: Math.round(STAGE_H * 0.55),
+      width: 360,
+      height: 220,
+      color: "#ff6b35",
+      blend: "lighter",
+      startMs: revealMs,
+      opacity: 0,
+      glow: { inner: 0.1, pulse: { hz: 1.4, amount: 0.25, pattern: "flicker", seed: 47 } },
+      keys: {
+        opacity: [{ atMs: revealMs, value: 0 }, { atMs: Math.min(durationMs, revealMs + 420), value: 0.24, ease: "ease-out" }],
+      },
+    },
+    {
+      id: "ba-flash",
+      kind: "shape",
+      shape: "rect",
+      role: "effect",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      color: "#fff4d6",
+      blend: "lighter",
+      opacity: 0,
+      keys: {
+        opacity: [
+          { atMs: 0, value: 0 },
+          { atMs: Math.max(1, revealMs - 30), value: 0 },
+          { atMs: flashPeak, value: 0.88, ease: "ease-out" },
+          { atMs: flashEnd, value: 0, ease: "ease-in" },
+        ],
+      },
+    },
+  ];
+  return { layers, revealMs, defaultFx: [] };
+}
+
+/** 3. 부분 생동 일러스트 (시네마그래프) — 정지 CG + 멀티 독립 광원(창문/등불 flicker) + 원근 2겹 입자. */
+function buildLivingStillLayers(project: Project, input: DirectorShotInput, index: number, seed: number): { layers: AnimaticLayer[]; defaultFx: DirectorFx[] } {
+  const resourceId = input.resourceId?.trim();
+  if (!resourceId || !hasOpeningImage(project, resourceId)) {
+    throw new ToolError(`shots[${index}] (living-still) 에는 그림 resourceId 가 필요합니다.`, { code: "resource-not-found" });
+  }
+  let region: AnimaticRegionLoop | undefined;
+  if (input.livingRegion) {
+    const r = input.livingRegion;
+    if (r.mode === "palette-cycle") {
+      const colors = (r.colors?.length ? r.colors.slice(0, 8) : ["#6ec6ff", "#c7ebff", "#ffffff"]).map((c) => safeHexColor(c, "#ffffff"));
+      region = {
+        x: Math.max(0, Math.round(r.x)),
+        y: Math.max(0, Math.round(r.y)),
+        width: Math.max(8, Math.round(r.width)),
+        height: Math.max(8, Math.round(r.height)),
+        mode: "palette-cycle",
+        colors,
+        everyTicks: Math.max(1, Math.round(r.everyTicks ?? 10)),
+        tickMs: 16,
+      };
+    } else {
+      region = {
+        x: Math.max(0, Math.round(r.x)),
+        y: Math.max(0, Math.round(r.y)),
+        width: Math.max(8, Math.round(r.width)),
+        height: Math.max(8, Math.round(r.height)),
+        mode: r.mode,
+        pixels: Math.max(1, Math.min(16, Math.round(r.pixels ?? 1))),
+        everyTicks: Math.max(1, Math.round(r.everyTicks ?? 4)),
+        tickMs: 16,
+        wrap: true,
+      };
+    }
+  }
+  const spots: readonly DirectorGlowSpotInput[] = input.glowSpots?.length
+    ? input.glowSpots.slice(0, 4)
+    : input.glowSpot
+      ? [input.glowSpot]
+      : [
+        { x: Math.round(STAGE_W * 0.69), y: Math.round(STAGE_H * 0.64), width: 120, height: 105, color: "#ffd27d", pattern: "flicker" },
+        { x: Math.round(STAGE_W * 0.36), y: Math.round(STAGE_H * 0.6), width: 96, height: 86, color: "#ffbe6b", pattern: "flicker" },
+        { x: Math.round(STAGE_W * 0.16), y: Math.round(STAGE_H * 0.65), width: 72, height: 72, color: "#ffe3a3", pattern: "pulse" },
+      ];
+  const layers: AnimaticLayer[] = [
+    {
+      id: "living-bg",
+      kind: "image",
+      role: "background",
+      resourceId,
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      sampling: "linear",
+      ...(region ? { region } : {}),
+    },
+    // 상단 은은한 대기 달빛/하늘 글로우
+    {
+      id: "living-sky-glow",
+      kind: "glow",
+      role: "effect",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: Math.round(STAGE_W * 0.62),
+      y: Math.round(STAGE_H * 0.2),
+      width: 280,
+      height: 150,
+      color: "#b8dcff",
+      blend: "screen",
+      opacity: 0.18,
+      glow: { inner: 0.1, pulse: { hz: 0.28, amount: 0.16, pattern: "pulse", seed: seed + 3 } },
+    },
+    ...spots.map((spot, si): AnimaticLayer => ({
+      id: `living-glow-${si + 1}`,
+      kind: "glow",
+      role: "effect",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: Math.round(spot.x),
+      y: Math.round(spot.y),
+      width: Math.max(24, Math.round(spot.width ?? 120)),
+      height: Math.max(24, Math.round(spot.height ?? 110)),
+      color: safeHexColor(spot.color, "#ffd27d"),
+      blend: "lighter",
+      opacity: 0.34,
+      glow: {
+        inner: 0.16,
+        pulse: {
+          hz: spot.pattern === "flicker" ? 2.2 + si * 0.5 : 0.55 + si * 0.15,
+          amount: spot.pattern === "flicker" ? 0.34 : 0.24,
+          pattern: spot.pattern ?? "flicker",
+          seed: seed + 17 + si * 29,
+        },
+      },
+    })),
+  ];
+  return { layers, defaultFx: ["dust"] };
+}
+
+/** 4. 만화 컷 분할 · 스플릿 패널 — BPM 탄성(back-out) 슬라이드 + 등장 플래시 + 리본 배지 라벨. */
+function buildSplitPanelLayers(
+  project: Project,
+  input: DirectorShotInput,
+  durationMs: number,
+  beatMs: number,
+  letterbox: number,
+): { layers: AnimaticLayer[]; background: string; defaultFx: DirectorFx[] } {
+  const rawPanels = Array.isArray(input.panels) && input.panels.length >= 2
+    ? input.panels.slice(0, 4)
+    : [
+      { resourceId: input.resourceId, label: "ACT I", accentColor: "#38bdf8", slideFrom: "left" as const },
+      { resourceId: input.afterResourceId ?? input.resourceId, label: "ACT II", accentColor: "#fbbf24", slideFrom: "top" as const },
+      { resourceId: input.foregroundResourceId ?? input.resourceId, label: "ACT III", accentColor: "#fb7185", slideFrom: "right" as const },
+    ];
+  const n = rawPanels.length;
+  const bar = Math.round(STAGE_H * letterbox);
+  const topY = Math.max(12, bar + 10);
+  const botY = Math.min(STAGE_H - 12, STAGE_H - bar - 10);
+  const panelH = botY - topY;
+  const padX = 14;
+  const gap = 8;
+  const slant = typeof input.slant === "number" && Number.isFinite(input.slant) ? Math.max(-28, Math.min(28, Math.round(input.slant))) : 16;
+  const usableW = STAGE_W - padX * 2 - gap * (n - 1);
+  const panelW = usableW / n;
+  const stagger = Math.min(Math.round(beatMs * 0.72), Math.floor((durationMs - 900) / Math.max(1, n)));
+  const defaultAccents = ["#38bdf8", "#fbbf24", "#fb7185", "#a78bfa"];
+  const defaultBgs = ["#162235", "#261d36", "#331724", "#152b29"];
+
+  const layers: AnimaticLayer[] = [];
+  for (let i = 0; i < n; i += 1) {
+    const panel = rawPanels[i]!;
+    const x0 = padX + i * (panelW + gap);
+    const x1 = x0 + panelW;
+    const tlX = i === 0 ? x0 : x0 + slant / 2;
+    const trX = i === n - 1 ? x1 : x1 + slant / 2;
+    const brX = i === n - 1 ? x1 : x1 - slant / 2;
+    const blX = i === 0 ? x0 : x0 - slant / 2;
+    const points: [number, number][] = [
+      [Math.round(tlX), topY],
+      [Math.round(trX), topY],
+      [Math.round(brX), botY],
+      [Math.round(blX), botY],
+    ];
+    const borderColor = safeHexColor(panel.accentColor, defaultAccents[i % defaultAccents.length]!);
+    const clip: AnimaticClip = { kind: "polygon", points, borderColor, borderWidth: 2.8 };
+    const startMs = Math.min(durationMs - 400, i * Math.max(180, stagger));
+    const popEnd = Math.min(durationMs - 100, startMs + 260);
+    const panelCx = Math.round((tlX + trX + brX + blX) / 4);
+    const panelCy = Math.round((topY + botY) / 2);
+
+    layers.push({
+      id: `panel-${i + 1}-bg`,
+      kind: "shape",
+      shape: "rect",
+      role: "background",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      color: defaultBgs[i % defaultBgs.length],
+      startMs,
+      opacity: 0,
+      clip,
+      keys: {
+        opacity: [
+          { atMs: startMs, value: 0 },
+          { atMs: popEnd, value: 1, ease: "ease-out" },
+        ],
+      },
+    });
+
+    const rid = panel.resourceId?.trim();
+    if (rid && hasOpeningImage(project, rid)) {
+      const slide = panel.slideFrom ?? (i === 0 ? "left" : i === n - 1 ? "right" : "top");
+      const dx = slide === "left" ? -46 : slide === "right" ? 46 : 0;
+      const dy = slide === "top" ? -40 : slide === "bottom" ? 40 : 0;
+      const imgH = Math.round(panelH * 1.18);
+      const imgW = Math.round(Math.max(panelW + Math.abs(slant) + 36, imgH * 1.35));
+      const slideEnd = Math.min(durationMs - 100, startMs + 420);
+      layers.push({
+        id: `panel-${i + 1}-img`,
+        kind: "image",
+        role: "foreground",
+        space: "screen",
+        resourceId: rid,
+        anchorX: 0.5,
+        anchorY: 0.5,
+        x: panelCx,
+        y: panelCy,
+        width: imgW,
+        height: imgH,
+        sampling: panel.sampling ?? "linear",
+        ...(panel.tintColor ? { tint: { color: safeHexColor(panel.tintColor, borderColor), amount: 0.55 } } : {}),
+        startMs,
+        opacity: 0,
+        clip: { kind: "polygon", points },
+        keys: {
+          opacity: [
+            { atMs: startMs, value: 0 },
+            { atMs: popEnd, value: 1, ease: "ease-out" },
+          ],
+          ...(dx !== 0 ? { x: [{ atMs: startMs, value: panelCx + dx }, { atMs: slideEnd, value: panelCx, ease: "back-out" }] } : {}),
+          ...(dy !== 0 ? { y: [{ atMs: startMs, value: panelCy + dy }, { atMs: slideEnd, value: panelCy, ease: "back-out" }] } : {}),
+          scaleX: [{ atMs: startMs, value: 1.02 }, { atMs: durationMs, value: 1.12, ease: "ease-in-out" }],
+          scaleY: [{ atMs: startMs, value: 1.02 }, { atMs: durationMs, value: 1.12, ease: "ease-in-out" }],
+        },
+      });
+    }
+
+    // 패널 등장 순간 짧은 백색 플래시 엣지
+    layers.push({
+      id: `panel-${i + 1}-flash`,
+      kind: "shape",
+      shape: "rect",
+      role: "effect",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: 0,
+      width: STAGE_W,
+      height: STAGE_H,
+      color: "#ffffff",
+      blend: "lighter",
+      startMs,
+      endMs: Math.min(durationMs, startMs + 220),
+      opacity: 0,
+      clip: { kind: "polygon", points },
+      keys: {
+        opacity: [
+          { atMs: startMs, value: 0.52 },
+          { atMs: Math.min(durationMs, startMs + 220), value: 0, ease: "ease-out" },
+        ],
+      },
+    });
+
+    if (panel.label?.trim()) {
+      const labelY = botY - 22;
+      const labelW = Math.max(64, Math.round(panelW - 10));
+      layers.push(
+        {
+          id: `panel-${i + 1}-ribbon`,
+          kind: "shape",
+          shape: "rect",
+          role: "effect",
+          space: "screen",
+          anchorX: 0.5,
+          anchorY: 0.5,
+          x: panelCx,
+          y: labelY,
+          width: Math.round(panelW + Math.abs(slant) + 16),
+          height: 24,
+          color: "rgba(6, 9, 16, 0.78)",
+          startMs,
+          opacity: 0,
+          clip: { kind: "polygon", points },
+          keys: { opacity: [{ atMs: startMs, value: 0 }, { atMs: popEnd, value: 1, ease: "ease-out" }] },
+        },
+        {
+          id: `panel-${i + 1}-label`,
+          kind: "text",
+          role: "credit",
+          space: "screen",
+          anchorX: 0.5,
+          anchorY: 0.5,
+          x: panelCx,
+          y: labelY,
+          width: labelW,
+          height: 20,
+          text: panel.label.trim(),
+          color: "#f8fafc",
+          typography: { fontSize: 11, align: "center", weight: 700 },
+          startMs,
+          opacity: 0,
+          clip: { kind: "polygon", points },
+          keys: { opacity: [{ atMs: startMs, value: 0 }, { atMs: popEnd, value: 1, ease: "ease-out" }] },
+        },
+      );
+    }
+  }
+  return { layers, background: "#080b12", defaultFx: ["dust"] };
+}
+
+/** 5. 키네틱 타이포 + 실루엣 몽타주 — 이중 오프셋 그림자 실루엣 + back-out 펀치 + 배경 비트 워터마크. */
+function buildKineticBeatLayers(
+  project: Project,
+  input: DirectorShotInput,
+  index: number,
+  durationMs: number,
+): { layers: AnimaticLayer[]; background: string; defaultFx: DirectorFx[] } {
+  const accent = safeHexColor(input.accentColor, "#f43f5e");
+  const moodBg: Record<DirectorMood, string> = {
+    dark: "#0a0c14",
+    noir: "#07090e",
+    warm: "#1a100c",
+    dusk: "#170e1c",
+    bright: "#102033",
+  };
+  const background = moodBg[input.mood ?? "dark"] ?? "#0a0c14";
+  const punchMs = Math.min(Math.round(durationMs * 0.25), 260);
+  const hasSil = !!(input.resourceId?.trim() && hasOpeningImage(project, input.resourceId.trim()));
+  const titleText = input.title?.trim() || project.system.titleScreen?.title || project.meta.title || "THE BEGINNING";
+  const layers: AnimaticLayer[] = [
+    // 배경 대형 반투명 비트 넘버 워터마크 (01, 02...)
+    {
+      id: "kb-watermark",
+      kind: "text",
+      role: "background",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0.5,
+      x: 16,
+      y: CY - 46,
+      width: 180,
+      height: 92,
+      text: String(index + 1).padStart(2, "0"),
+      color: accent,
+      typography: { fontSize: 78, align: "left", weight: 900, style: "ink" },
+      opacity: 0.14,
+    },
+    {
+      id: "kb-band",
+      kind: "shape",
+      shape: "rect",
+      role: "background",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0.5,
+      x: 0,
+      y: CY,
+      width: STAGE_W,
+      height: 86,
+      color: accent,
+      opacity: 0.24,
+      keys: {
+        scaleX: [
+          { atMs: 0, value: 0.02 },
+          { atMs: punchMs, value: 1, ease: "ease-out" },
+        ],
+      },
+    },
+    {
+      id: "kb-line-top",
+      kind: "shape",
+      shape: "rect",
+      role: "effect",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0,
+      x: 0,
+      y: CY - 44,
+      width: STAGE_W,
+      height: 2.2,
+      color: accent,
+      opacity: 0.95,
+      keys: { scaleX: [{ atMs: 0, value: 0.05 }, { atMs: punchMs, value: 1, ease: "ease-out" }] },
+    },
+    {
+      id: "kb-line-bot",
+      kind: "shape",
+      shape: "rect",
+      role: "effect",
+      space: "screen",
+      anchorX: 1,
+      anchorY: 0,
+      x: STAGE_W,
+      y: CY + 42,
+      width: STAGE_W,
+      height: 2.2,
+      color: accent,
+      opacity: 0.95,
+      keys: { scaleX: [{ atMs: 0, value: 0.05 }, { atMs: punchMs, value: 1, ease: "ease-out" }] },
+    },
+  ];
+  if (hasSil) {
+    // 페르소나/애니 OP 스타일 이중 오프셋 그림자 실루엣 (8px 뒤로 살짝 어긋난 다크 고스트)
+    layers.push(
+      {
+        id: "kb-sil-ghost",
+        kind: "image",
+        role: "foreground",
+        space: "screen",
+        resourceId: input.resourceId!.trim(),
+        anchorX: 0.5,
+        anchorY: 0.5,
+        x: Math.round(STAGE_W * 0.79),
+        y: CY + 6,
+        width: 192,
+        height: 192,
+        sampling: "nearest",
+        opacity: 0.42,
+        tint: { color: "#000000", amount: 1 },
+        keys: {
+          x: [
+            { atMs: 0, value: STAGE_W + 90 },
+            { atMs: Math.min(durationMs, punchMs + 120), value: Math.round(STAGE_W * 0.79), ease: "back-out" },
+            { atMs: durationMs, value: Math.round(STAGE_W * 0.76), ease: "linear" },
+          ],
+        },
+      },
+      {
+        id: "kb-silhouette",
+        kind: "image",
+        role: "foreground",
+        space: "screen",
+        resourceId: input.resourceId!.trim(),
+        anchorX: 0.5,
+        anchorY: 0.5,
+        x: Math.round(STAGE_W * 0.77),
+        y: CY,
+        width: 192,
+        height: 192,
+        sampling: "nearest",
+        opacity: 0.95,
+        tint: { color: accent, amount: 0.88 },
+        outline: { color: "#ffffff", width: 2 },
+        keys: {
+          x: [
+            { atMs: 0, value: STAGE_W + 70 },
+            { atMs: Math.min(durationMs, punchMs + 90), value: Math.round(STAGE_W * 0.77), ease: "back-out" },
+            { atMs: durationMs, value: Math.round(STAGE_W * 0.74), ease: "linear" },
+          ],
+        },
+      },
+    );
+  }
+  const headingSize = Array.from(titleText).length > 12 ? 24 : 30;
+  layers.push({
+    id: "kb-heading",
+    kind: "text",
+    role: "credit",
+    space: "screen",
+    anchorX: hasSil ? 0 : 0.5,
+    anchorY: 0.5,
+    x: hasSil ? 28 : CX,
+    y: input.subtitle?.trim() ? CY - 10 : CY,
+    width: hasSil ? 286 : STAGE_W - 48,
+    height: 46,
+    text: titleText,
+    color: "#f8fafc",
+    typography: { fontSize: headingSize, align: hasSil ? "left" : "center", weight: 800 },
+    opacity: 0,
+    keys: {
+      opacity: [{ atMs: 0, value: 0 }, { atMs: Math.max(80, Math.round(punchMs * 0.65)), value: 1, ease: "ease-out" }],
+      scaleX: [{ atMs: 0, value: 1.28 }, { atMs: punchMs, value: 1, ease: "back-out" }],
+      scaleY: [{ atMs: 0, value: 1.28 }, { atMs: punchMs, value: 1, ease: "back-out" }],
+    },
+  });
+  if (input.subtitle?.trim()) {
+    layers.push({
+      id: "kb-sub",
+      kind: "text",
+      role: "credit",
+      space: "screen",
+      anchorX: hasSil ? 0 : 0.5,
+      anchorY: 0.5,
+      x: hasSil ? 30 : CX,
+      y: CY + 21,
+      width: hasSil ? 286 : STAGE_W - 64,
+      height: 24,
+      text: input.subtitle.trim(),
+      color: accent,
+      typography: { fontSize: 12, align: hasSil ? "left" : "center", weight: 700, typewriterMs: Math.min(440, Math.round(durationMs * 0.42)) },
+      startMs: Math.min(durationMs - 200, Math.round(punchMs * 0.55)),
+    });
+  }
+  return { layers, background, defaultFx: ["sparks"] };
+}
+
+interface DirectorStageConfig {
+  readonly width: number;
+  readonly height: number;
+  readonly pixelGrid?: { readonly width: number; readonly height: number };
+  readonly upscale: "smooth" | "nearest";
+}
+
+function appendUniqueLayers(target: AnimaticLayer[], extras: readonly AnimaticLayer[]): void {
+  const seen = new Set(target.map((l) => l.id));
+  for (const raw of extras) {
+    let id = raw.id;
+    let n = 2;
+    while (seen.has(id)) {
+      id = `${raw.id}_${n++}`;
+    }
+    seen.add(id);
+    target.push(id === raw.id ? raw : { ...raw, id });
+  }
+}
+
+function buildDirectorShot(
+  project: Project,
+  input: DirectorShotInput,
+  index: number,
+  beatMs: number,
+  letterbox: number,
+  stage: DirectorStageConfig,
+  globalVignette?: number,
+  globalGrain?: number,
+): CinematicScene {
+  const template: DirectorTemplate = input.template ?? (Array.isArray(input.layers) && input.layers.length > 0 ? "custom" : ("key-cg" as DirectorTemplate));
   if (!(DIRECTOR_TEMPLATES as readonly string[]).includes(template)) {
     throw new ToolError(`shots[${index}].template 은 ${DIRECTOR_TEMPLATES.join("/")} 중 하나여야 합니다.`, { code: "invalid-args" });
   }
   const id = (input.id?.trim() || `op_shot_${index + 1}`).slice(0, 100);
-  const durationMs = defaultDurationMs(input, beatMs);
+  const durationMs = defaultDurationMs({ ...input, template }, beatMs);
   const motion: DirectorMotion = input.motion && (DIRECTOR_MOTIONS as readonly string[]).includes(input.motion)
     ? input.motion
     : defaultMotionFor(template, index);
   const fxInput = Array.isArray(input.fx) ? input.fx : [];
   const isParallax = template === "night-sky" || template === "sunset-sky" || template === "day-sky" || template === "cloud-sea" || template === "mountains" || template === "sea";
-  const cam = buildCamera(motion, durationMs, isParallax, fxInput.includes("shake"), beatMs);
+  const cam = buildCamera(motion, durationMs, isParallax || template === "diorama", fxInput.includes("shake"), beatMs);
 
-  let background = "#04060e";
+  let background = typeof input.background === "string" && /^#[0-9a-f]{6}$/iu.test(input.background.trim()) ? input.background.trim() : "#04060e";
   const layers: AnimaticLayer[] = [];
   let autoFx: DirectorFx[] = [];
+  let customSfxAtMs: number | undefined;
+  let autoVignette: number | undefined;
+  let autoGrain: number | undefined;
+  let paper: AnimaticPaper | undefined = input.paper;
+  let scanlines: AnimaticScanlines | undefined = input.scanlines;
+  let ground: AnimaticGround | undefined = input.ground;
+  let suppressTitleOverlay = template === "kinetic-beat";
 
-  if (isParallax) {
+  if (template === "custom") {
+    const rawCustom = [
+      ...(Array.isArray(input.layers) ? input.layers : []),
+      ...(Array.isArray(input.extraLayers) ? input.extraLayers : []),
+    ];
+    const normalized = rawCustom.map((l, li) => normalizeCustomLayer(l, li, stage.width, stage.height, "cl"));
+    const bgRes = input.resourceId?.trim();
+    const hasBgImage = normalized.some((l) => l.kind === "image" && l.role === "background");
+    if (bgRes && hasOpeningImage(project, bgRes) && !hasBgImage) {
+      layers.push({
+        id: "custom-bg",
+        kind: "image",
+        role: "background",
+        resourceId: bgRes,
+        anchorX: 0,
+        anchorY: 0,
+        x: 0,
+        y: 0,
+        width: stage.width,
+        height: stage.height,
+        sampling: stage.pixelGrid ? "nearest" : "linear",
+      });
+    }
+    appendUniqueLayers(layers, normalized);
+    if (layers.length === 0 && !ground) {
+      throw new ToolError(`shots[${index}] (custom) 에는 layers[], ground, 또는 resourceId 중 하나 이상이 필요합니다.`, { code: "invalid-args" });
+    }
+    // Scale optional director FX/title/caption helpers to native stage size without touching AI's custom coordinates.
+    const helperLayers: AnimaticLayer[] = [];
+    if (fxInput.length > 0) helperLayers.push(...buildFxLayers(fxInput, durationMs, beatMs, (index + 1) * 53));
+    if (input.title?.trim()) helperLayers.push(...buildTitleOverlayLayers(input.title.trim(), input.subtitle, durationMs, beatMs, false));
+    const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
+    const captionLayer = buildCaptionLayer(input.captions ?? [], durationMs, beatMs, captionColor);
+    if (captionLayer) helperLayers.push(captionLayer);
+    if (helperLayers.length > 0) {
+      const adaptedHelpers = adaptAnimaticStage(
+        { width: STAGE_W, height: STAGE_H, background, layers: helperLayers },
+        stage.width,
+        stage.height,
+      );
+      appendUniqueLayers(layers, adaptedHelpers.layers);
+    }
+    const transKind = input.transition && (TRANSITION_KINDS as readonly string[]).includes(input.transition)
+      ? input.transition
+      : defaultTransitionFor(template, index);
+    const transition: OpeningAnimatic["transition"] = transKind === "cut"
+      ? { kind: "cut", durationMs: 0 }
+      : {
+        kind: transKind,
+        durationMs: Math.min(durationMs, transKind === "flash" ? 260 : transKind === "dither" ? 600 : 550),
+        color: transKind === "flash" ? "#fff6de" : "#04060e",
+      };
+    const audioCues = buildSfxCue(project, input.sfx, durationMs, beatMs, false);
+    const defaultCam = adaptAnimaticStage(
+      { width: STAGE_W, height: STAGE_H, background, layers: [], camera: cam.camera },
+      stage.width,
+      stage.height,
+    ).camera;
+    const effectiveCamera = input.camera ?? defaultCam;
+    const effectiveVignette = globalVignette !== undefined ? globalVignette : autoVignette;
+    const effectiveGrain = globalGrain !== undefined ? globalGrain : autoGrain;
+    const composition: OpeningAnimatic = {
+      width: stage.width,
+      height: stage.height,
+      background,
+      letterbox,
+      upscale: stage.upscale,
+      ...(stage.pixelGrid ? { pixelGrid: stage.pixelGrid } : {}),
+      layers,
+      ...(effectiveCamera ? { camera: effectiveCamera } : {}),
+      transition,
+      ...(audioCues.length ? { audioCues } : {}),
+      ...(effectiveVignette !== undefined && effectiveVignette > 0 ? { vignette: { strength: Math.min(1, effectiveVignette), color: "#000000" } } : {}),
+      ...(effectiveGrain !== undefined && effectiveGrain > 0 ? { grain: { strength: Math.min(0.35, effectiveGrain), seed: (index + 1) * 31 } } : {}),
+      ...(paper ? { paper } : {}),
+      ...(scanlines ? { scanlines } : {}),
+      ...(ground ? { ground } : {}),
+    };
+    validateOpeningAnimatic(composition, durationMs, `shots[${index}]`);
+    return {
+      id,
+      kind: "animatic",
+      narration: (input.captions ?? []).join(" ").trim(),
+      durationMs,
+      composition,
+    };
+  }
+
+  if ((EXTENDED_DIRECTOR_TEMPLATES as readonly string[]).includes(template) || isLibraryDirectorTemplate(template)) {
+    const ext = isLibraryDirectorTemplate(template)
+      ? buildLibraryDirectorTemplate(project, { ...input, template }, durationMs, beatMs)
+      : buildExtendedDirectorTemplate(project, { ...input, template: template as ExtendedDirectorTemplate }, durationMs, beatMs);
+    if (!input.background) background = ext.background;
+    layers.push(...ext.layers);
+    autoFx = ext.defaultFx as DirectorFx[];
+    autoVignette = ext.vignette;
+    autoGrain = ext.grain;
+    paper = input.paper ?? ext.paper;
+    scanlines = input.scanlines ?? ext.scanlines;
+    ground = input.ground ?? ext.ground;
+    if (ext.suppressTitleOverlay) suppressTitleOverlay = true;
+    if (ext.shakeAtMs !== undefined && !cam.camera.shake && durationMs >= 800) {
+      const at = Math.max(0, Math.min(durationMs - 240, ext.shakeAtMs));
+      cam.camera.shake = { atMs: at, durationMs: Math.min(340, durationMs - at), amplitude: 4, frequency: 24, seed: 41 + index };
+    }
+  } else if (isParallax) {
     const pano = buildPanoramaLayers(template, cam);
     background = pano.background;
     layers.push(...pano.layers);
@@ -776,8 +1764,63 @@ function buildDirectorShot(project: Project, input: DirectorShotInput, index: nu
       // 생성 CG / 스틸은 부드러운 축소(linear)로 480×270 원색을 온전히 유지한다(pixelGrid 64색 뭉개기 없음).
       sampling: "linear",
     });
+  } else if (template === "diorama") {
+    const dio = buildDioramaLayers(project, input, index, (index + 1) * 73);
+    layers.push(...dio.layers);
+    autoFx = dio.defaultFx;
+    autoVignette = 0.34;
+  } else if (template === "before-after") {
+    const ba = buildBeforeAfterLayers(project, input, index, durationMs);
+    layers.push(...ba.layers);
+    autoFx = ba.defaultFx;
+    customSfxAtMs = ba.revealMs;
+    autoVignette = 0.3;
+    if (!cam.camera.shake && durationMs >= 1000) {
+      cam.camera.shake = {
+        atMs: Math.max(0, Math.min(durationMs - 300, ba.revealMs - 30)),
+        durationMs: Math.min(420, durationMs - Math.max(0, ba.revealMs - 30)),
+        amplitude: 4.2,
+        frequency: 24,
+        seed: 29 + index,
+      };
+    }
+  } else if (template === "living-still") {
+    const ls = buildLivingStillLayers(project, input, index, (index + 1) * 61);
+    layers.push(...ls.layers);
+    autoFx = ls.defaultFx;
+    autoVignette = 0.42;
+    if (!input.motion) {
+      cam.camera.zoom = 1.01;
+      cam.camera.keys = {
+        ...(cam.camera.keys ?? {}),
+        zoom: [{ atMs: 0, value: 1.01 }, { atMs: durationMs, value: 1.07, ease: "ease-in-out" }],
+      };
+    }
+  } else if (template === "split-panels") {
+    const sp = buildSplitPanelLayers(project, input, durationMs, beatMs, letterbox);
+    background = sp.background;
+    layers.push(...sp.layers);
+    autoFx = sp.defaultFx;
+  } else if (template === "kinetic-beat") {
+    const kb = buildKineticBeatLayers(project, input, index, durationMs);
+    background = kb.background;
+    layers.push(...kb.layers);
+    autoFx = kb.defaultFx;
+    autoVignette = 0.25;
   } else if (template === "map-tour") {
     layers.push(buildMapTourBackground(project, input));
+    if (input.matchCut) {
+      autoVignette = 0.38;
+      cam.camera.zoom = 1.02;
+      cam.camera.keys = {
+        ...(cam.camera.keys ?? {}),
+        zoom: [
+          { atMs: 0, value: 1.02 },
+          { atMs: Math.round(durationMs * 0.62), value: 1.1, ease: "ease-in-out" },
+          { atMs: durationMs, value: 1.28, ease: "ease-in" },
+        ],
+      };
+    }
   } else if (template === "title-card") {
     const resourceId = input.resourceId?.trim();
     if (resourceId && hasOpeningImage(project, resourceId)) {
@@ -846,7 +1889,9 @@ function buildDirectorShot(project: Project, input: DirectorShotInput, index: nu
   const combinedFx = fxInput.length > 0 ? fxInput : autoFx;
   layers.push(...buildFxLayers(combinedFx, durationMs, beatMs, (index + 1) * 53));
 
-  const titleText = input.title?.trim() || (template === "title-card" ? (project.system.titleScreen?.title || project.meta.title || "제목 없는 이야기") : undefined);
+  const titleText = suppressTitleOverlay
+    ? undefined
+    : (input.title?.trim() || (template === "title-card" ? (project.system.titleScreen?.title || project.meta.title || "제목 없는 이야기") : undefined));
   if (titleText) {
     layers.push(...buildTitleOverlayLayers(titleText, input.subtitle, durationMs, beatMs, template === "title-card"));
   }
@@ -862,21 +1907,45 @@ function buildDirectorShot(project: Project, input: DirectorShotInput, index: nu
     ? { kind: "cut", durationMs: 0 }
     : {
       kind: transKind,
-      durationMs: transKind === "flash" ? 280 : transKind === "dither" ? 600 : 550,
+      durationMs: Math.min(durationMs, transKind === "flash" ? 260 : transKind === "dither" ? 600 : template === "kinetic-beat" ? 240 : 550),
       color: transKind === "flash" ? "#fff6de" : "#04060e",
     };
 
   const audioCues = buildSfxCue(project, input.sfx, durationMs, beatMs, template === "title-card");
-  const composition: OpeningAnimatic = {
+  if (customSfxAtMs !== undefined && audioCues.length > 0) {
+    const cue = audioCues[0]!;
+    cue.atMs = Math.max(0, Math.min(durationMs - 100, customSfxAtMs));
+    cue.durationMs = Math.min(cue.durationMs, Math.max(1, durationMs - cue.atMs));
+  }
+  const effectiveVignette = globalVignette !== undefined ? globalVignette : autoVignette;
+  const effectiveGrain = globalGrain !== undefined ? globalGrain : autoGrain;
+  const baseComposition: OpeningAnimatic = {
     width: STAGE_W,
     height: STAGE_H,
     background,
     letterbox,
-    upscale: "smooth",
+    upscale: stage.upscale,
+    ...(stage.pixelGrid ? { pixelGrid: stage.pixelGrid } : {}),
     layers,
     camera: cam.camera,
     transition,
     ...(audioCues.length ? { audioCues } : {}),
+    ...(effectiveVignette !== undefined && effectiveVignette > 0 ? { vignette: { strength: Math.min(1, effectiveVignette), color: "#000000" } } : {}),
+    ...(effectiveGrain !== undefined && effectiveGrain > 0 ? { grain: { strength: Math.min(0.35, effectiveGrain), seed: (index + 1) * 31 } } : {}),
+    ...(paper ? { paper } : {}),
+    ...(scanlines ? { scanlines } : {}),
+    ...(ground ? { ground } : {}),
+  };
+  const adapted = adaptAnimaticStage(baseComposition, stage.width, stage.height);
+  const finalLayers = [...adapted.layers];
+  if (Array.isArray(input.extraLayers) && input.extraLayers.length > 0) {
+    const normalizedExtras = input.extraLayers.map((l, li) => normalizeCustomLayer(l, li, stage.width, stage.height, "xl"));
+    appendUniqueLayers(finalLayers, normalizedExtras);
+  }
+  const composition: OpeningAnimatic = {
+    ...adapted,
+    layers: finalLayers,
+    ...(input.camera ? { camera: input.camera } : {}),
   };
   validateOpeningAnimatic(composition, durationMs, `shots[${index}]`);
   return {
@@ -888,6 +1957,35 @@ function buildDirectorShot(project: Project, input: DirectorShotInput, index: nu
   };
 }
 
+const CUSTOM_LAYER_SCHEMA: JsonSchema = {
+  type: "object",
+  additionalProperties: true,
+  properties: {
+    id: { type: "string" },
+    kind: { type: "string", enum: ["image", "text", "shape", "path", "particles", "shaft", "glow", "emote", "caption"] },
+    role: { type: "string", enum: ["background", "actor", "foreground", "prop", "effect", "credit"] },
+    resourceId: { type: "string" },
+    shape: { type: "string", enum: ["rect", "ellipse", "line", "ring", "diamond"] },
+    text: { type: "string" },
+    color: { type: "string" },
+    x: { type: "number" },
+    y: { type: "number" },
+    width: { type: "number" },
+    height: { type: "number" },
+    anchorX: { type: "number" },
+    anchorY: { type: "number" },
+    rotation: { type: "number" },
+    opacity: { type: "number" },
+    startMs: { type: "integer" },
+    endMs: { type: "integer" },
+    space: { type: "string", enum: ["world", "screen"] },
+    parallax: { type: "number" },
+    blend: { type: "string", enum: ["source-over", "lighter", "screen", "multiply"] },
+    sampling: { type: "string", enum: ["linear", "nearest"] },
+  },
+  description: "Full AnimaticLayer (also accepts keys, clip, path, boil, outline, typography, particles, glow, shaft, tint, region, sheet, crop, walk — see get_animatic_capabilities). Coordinates are in native stage width×height px.",
+};
+
 const SHOT_SCHEMA: JsonSchema = {
   type: "object",
   additionalProperties: false,
@@ -896,15 +1994,164 @@ const SHOT_SCHEMA: JsonSchema = {
     template: {
       type: "string",
       enum: [...DIRECTOR_TEMPLATES],
-      description: "key-cg (full-bleed full-color bespoke CG from generate_art{target:'opening'} with smooth Ken Burns motion) · map-tour (live game map panning) · title-card (dramatic title reveal over resourceId or genre-neutral mood backdrop) · optional landscape parallax (day-sky/sunset-sky/night-sky/cloud-sea/mountains/sea — use only when the story actually needs that outdoor sky/landscape).",
+      description: "Use 'custom' (or omit when layers[] is given) to invent any original bespoke shot from scratch using generated CGs + clip/path/boil/outline/paper/ground/scanlines/keys! Or pick any of the 60 catalog inspirations as a fast starting block (key-cg, diorama, before-after, living-still, split-panels, kinetic-beat, map-tour, title-card, etc.) and remix freely with extraLayers[], labels[], paper, ground, scanlines, background, camera.",
     },
     mood: {
       type: "string",
       enum: [...DIRECTOR_MOODS],
-      description: "Optional backdrop mood for title-card without resourceId: dark | noir | warm | dusk | bright.",
+      description: "Optional backdrop mood for title-card/kinetic-beat: dark | noir | warm | dusk | bright.",
     },
-    durationMs: { type: "integer", description: "Optional shot duration in ms (default auto-snapped to beats & caption reading time, ~5250–6750ms)." },
-    resourceId: { type: "string", description: "Required for key-cg; optional backdrop for title-card." },
+    durationMs: { type: "integer", description: "Optional shot duration in ms (800..20000 for kinetic-beat, 1200..20000 otherwise)." },
+    resourceId: { type: "string", description: "Primary image resourceId (key-cg/diorama/before-after/living-still/cctv-quad/evidence-board/polaroid-memory/custom backdrop; optional silhouette for kinetic-beat or backdrop for title-card)." },
+    labels: {
+      type: "array",
+      items: { type: "string" },
+      description: "Story-specific headlines, camera names, card captions, alert/glitch text, or blueprint specs injected into templates (replaces any default placeholder text).",
+    },
+    background: { type: "string", description: "Custom #RRGGBB stage background color override." },
+    layers: {
+      type: "array",
+      items: CUSTOM_LAYER_SCHEMA,
+      description: "For template:'custom' — build any original multi-layer scene directly in stage width×height px (image/shape/path/text/particles/glow/shaft + clip/boil/outline/keys).",
+    },
+    extraLayers: {
+      type: "array",
+      items: CUSTOM_LAYER_SCHEMA,
+      description: "Hybrid remix: append custom AnimaticLayer[] on top of ANY template in native stage width×height px.",
+    },
+    camera: {
+      type: "object",
+      additionalProperties: true,
+      properties: {
+        x: { type: "number" },
+        y: { type: "number" },
+        zoom: { type: "number" },
+        rotation: { type: "number" },
+      },
+      description: "Optional custom camera override (also accepts keys:{x,y,zoom,rotation} and shake:{atMs,durationMs,amplitude,frequency,seed}).",
+    },
+    paper: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        kind: { type: "string", enum: ["parchment", "notebook", "woodcut", "halftone", "blueprint", "film-sprocket", "newspaper", "hanji", "radar"] },
+        opacity: { type: "number" },
+      },
+      required: ["kind"],
+      description: "Optional substrate/paper overlay for custom shots or template remixing.",
+    },
+    ground: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        horizonY: { type: "number" },
+        colorA: { type: "string" },
+        colorB: { type: "string" },
+        fogColor: { type: "string" },
+        speed: { type: "number" },
+        style: { type: "string", enum: ["snow", "desert", "grid", "water", "road", "ocean", "starfield"] },
+      },
+      required: ["horizonY", "colorA", "colorB"],
+      description: "Optional Mode-7 scrolling perspective ground plane for custom shots or template remixing.",
+    },
+    scanlines: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        opacity: { type: "number" },
+        step: { type: "integer" },
+        glitch: { type: "number" },
+        tint: { type: "string" },
+      },
+      description: "Optional CRT/VHS scanlines & glitch overlay.",
+    },
+    foregroundResourceId: { type: "string", description: "Optional transparent foreground PNG for diorama (moves at 1.24x parallax)." },
+    silhouetteResourceId: { type: "string", description: "Optional midground silhouette image for diorama (moves at 0.72x parallax)." },
+    afterResourceId: { type: "string", description: "Required for before-after: the second image revealed over resourceId." },
+    revealAt: { type: "number", description: "Normalized morph moment 0.22..0.78 for before-after (default 0.48)." },
+    livingRegion: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        x: { type: "integer" }, y: { type: "integer" }, width: { type: "integer" }, height: { type: "integer" },
+        mode: { type: "string", enum: ["palette-cycle", "scroll-x", "scroll-y"] },
+        colors: { type: "array", items: { type: "string" } },
+        pixels: { type: "integer" },
+        everyTicks: { type: "integer" },
+      },
+      required: ["x", "y", "width", "height", "mode"],
+      description: "Optional localized animated region for living-still.",
+    },
+    glowSpot: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        x: { type: "integer" }, y: { type: "integer" }, width: { type: "integer" }, height: { type: "integer" },
+        color: { type: "string" }, pattern: { type: "string", enum: ["pulse", "flicker"] },
+      },
+      required: ["x", "y"],
+      description: "Optional localized pulse/flicker glow for living-still.",
+    },
+    glowSpots: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          x: { type: "integer" }, y: { type: "integer" }, width: { type: "integer" }, height: { type: "integer" },
+          color: { type: "string" }, pattern: { type: "string", enum: ["pulse", "flicker"] },
+        },
+        required: ["x", "y"],
+      },
+      description: "Optional 1–4 independent flicker/pulse light spots for living-still.",
+    },
+    panels: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          resourceId: { type: "string" },
+          label: { type: "string" },
+          accentColor: { type: "string" },
+          tintColor: { type: "string" },
+          slideFrom: { type: "string", enum: ["left", "right", "top", "bottom"] },
+          sampling: { type: "string", enum: ["linear", "nearest"] },
+        },
+      },
+      description: "2–4 sequential comic/manga panels for split-panels.",
+    },
+    slant: { type: "integer", description: "Diagonal panel slant in stage px for split-panels (default 16)." },
+    accentColor: { type: "string", description: "Accent #RRGGBB color for kinetic-beat, diorama, crt-terminal, shadow-puppet, sketchbook, or popup-collage." },
+    matchCut: { type: "boolean", description: "For map-tour: zoom smoothly into focus at the end to hand off into author_opening_stage." },
+    portraitResourceId: { type: "string", description: "Optional character bust pinned beside routes in tactical-map." },
+    routes: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: {
+          points: { type: "array", items: { type: "array", items: { type: "number" } } },
+          color: { type: "string" },
+          label: { type: "string" },
+        },
+        required: ["points"],
+      },
+      description: "Marching arrow routes for tactical-map.",
+    },
+    logLines: { type: "array", items: { type: "string" }, description: "Terminal boot lines for crt-terminal." },
+    stampText: { type: "string", description: "Impact stamp text for crt-terminal (default CLASSIFIED)." },
+    credits: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        properties: { role: { type: "string" }, name: { type: "string" } },
+        required: ["role", "name"],
+      },
+      description: "Film-style opening credit cards for long-march.",
+    },
+    poemLines: { type: "array", items: { type: "string" }, description: "1–2 poetic lines over silence before the vertical drop in poem-drop." },
     mapId: { type: "string", description: "For map-tour (defaults to project startMapId)." },
     focus: {
       type: "object",
@@ -926,24 +2173,35 @@ const SHOT_SCHEMA: JsonSchema = {
     title: { type: "string", description: "Heading text for title-card (or overlay title on key-cg)." },
     subtitle: { type: "string", description: "Optional subtitle under title." },
   },
-  required: ["template"],
 };
 
 const composeOpening: ToolDefinition = {
   name: "compose_opening",
   description:
-    "Compose a full-bleed 480×270 cinema-grade opening sequence in ONE call (full-color Ken Burns key-cg without 64-color posterization, live map-tour, beat-synced title-card, optional landscape parallax, captions, transitions, and bundled SFX with BGM ducking). " +
-    "Match this game's own genre and story: when image generation is available, pair with 2–4 style-matched key-cg shots from generate_art{target:'opening'}; when image generation is unavailable, finish cleanly with map-tour, mood title-card, and fitting parallax. Preserves any authored author_opening_stage.",
+    "Compose a complete, cinema-grade opening sequence in ONE call at ANY resolution (auto-matches the project's playResolution — 4:3 320×240/640×480/1024×768, 16:9 480×270/1280×720/1920×1080, portrait, square, or explicit width×height & optional pixelGrid). " +
+    "You are NEVER locked into preset templates: mix original template:'custom' shots (direct layers[] with generated CGs, polygon clip masks, draw-on path curves, boil, outline, Mode-7 ground, 9 paper textures, scanlines, back-out keys) freely with any of the 60 catalog inspirations (and remix templates with extraLayers[] and story-specific labels[]). Preserves any authored author_opening_stage.",
   mode: "write",
   parameters: {
     type: "object",
     additionalProperties: false,
     properties: {
-      shots: { type: "array", items: SHOT_SCHEMA, minItems: 1, maxItems: 10, description: "Ordered list of 2–6 cinematic shots." },
+      shots: { type: "array", items: SHOT_SCHEMA, minItems: 1, maxItems: 10, description: "Ordered list of 2–8 cinematic shots (mix custom bespoke shots, generated CGs, and remixed inspirations freely)." },
+      width: { type: "integer", description: "Optional stage width 64..1920 (defaults to project playResolution if set, otherwise 480)." },
+      height: { type: "integer", description: "Optional stage height 64..1920 (defaults to project playResolution if set, otherwise 270)." },
+      pixelGrid: {
+        type: "object",
+        additionalProperties: false,
+        properties: { width: { type: "integer" }, height: { type: "integer" } },
+        required: ["width", "height"],
+        description: "Optional retro integer pixel-art raster (e.g. {width:320,height:240} or {width:384,height:216}); omit for full-color smooth CGs.",
+      },
+      upscale: { type: "string", enum: ["smooth", "nearest"], description: "Stage scaling mode (defaults to 'nearest' when pixelGrid is set, else 'smooth')." },
       bpm: { type: "integer", description: "Optional music tempo for beat-aligned timing (default 80 BPM = 750ms/beat)." },
       musicResourceId: { type: "string", description: "Looping BGM resource id across the whole opening (omit to keep current or use starter track)." },
       entry: { type: "string", enum: ["new-game", "before-title", "attract"], description: "Playback entry timing (default new-game)." },
-      letterbox: { type: "number", description: "Top/bottom cinematic bar ratio 0..0.2 (default 0.12)." },
+      letterbox: { type: "number", description: "Top/bottom cinematic bar ratio 0..0.2 (default 0.12; use 0 for full 4:3/portrait framing)." },
+      vignette: { type: "number", description: "Optional cinema vignette strength 0..1 applied across shots." },
+      grain: { type: "number", description: "Optional subtle film grain strength 0..0.35 applied across shots." },
     },
     required: ["shots"],
   },
@@ -952,13 +2210,32 @@ const composeOpening: ToolDefinition = {
     if (!Array.isArray(rawShots) || rawShots.length === 0) {
       throw new ToolError("shots 배열에 최소 1개 이상의 샷을 넣으세요.", { code: "invalid-args" });
     }
+    const stageSize = resolveOpeningStageSize(draft, { width: args.width, height: args.height });
+    const rawGrid = args.pixelGrid as { width?: unknown; height?: unknown } | undefined;
+    const pixelGrid = rawGrid && typeof rawGrid.width === "number" && typeof rawGrid.height === "number"
+      ? {
+        width: Math.max(16, Math.min(stageSize.width, Math.round(rawGrid.width))),
+        height: Math.max(16, Math.min(stageSize.height, Math.round(rawGrid.height))),
+      }
+      : undefined;
+    const upscale: "smooth" | "nearest" = args.upscale === "nearest" || args.upscale === "smooth"
+      ? args.upscale
+      : (pixelGrid ? "nearest" : "smooth");
+    const stage: DirectorStageConfig = { width: stageSize.width, height: stageSize.height, ...(pixelGrid ? { pixelGrid } : {}), upscale };
+
     const bpm = typeof args.bpm === "number" && Number.isFinite(args.bpm) ? Math.max(50, Math.min(180, Math.round(args.bpm))) : 80;
     const beatMs = Math.round(60_000 / bpm);
     const letterbox = typeof args.letterbox === "number" && Number.isFinite(args.letterbox)
       ? Math.max(0, Math.min(0.2, args.letterbox))
       : DEFAULT_LETTERBOX;
+    const vignette = typeof args.vignette === "number" && Number.isFinite(args.vignette)
+      ? Math.max(0, Math.min(1, args.vignette))
+      : undefined;
+    const grain = typeof args.grain === "number" && Number.isFinite(args.grain)
+      ? Math.max(0, Math.min(0.35, args.grain))
+      : undefined;
 
-    const scenes: CinematicScene[] = rawShots.map((shot, idx) => buildDirectorShot(draft, shot, idx, beatMs, letterbox));
+    const scenes: CinematicScene[] = rawShots.map((shot, idx) => buildDirectorShot(draft, shot, idx, beatMs, letterbox, stage, vignette, grain));
 
     let musicResourceId = draft.system.opening?.musicResourceId;
     if (typeof args.musicResourceId === "string" && args.musicResourceId.trim()) {
@@ -994,8 +2271,10 @@ const composeOpening: ToolDefinition = {
 
     const totalSec = (scenes.reduce((sum, s) => sum + s.durationMs, 0) / 1000).toFixed(1);
     return {
-      summary: `시네마틱 오프닝 ${scenes.length}샷(${totalSec}초 · 480×270 풀스크린 · ${bpm} BPM)을 조립했습니다.${next.stage ? ` 뒤에 엔진 무대(${next.stage.mapId})가 이어집니다.` : ""}`,
+      summary: `시네마틱 오프닝 ${scenes.length}샷(${totalSec}초 · ${stage.width}×${stage.height}${pixelGrid ? ` · 도트격자 ${pixelGrid.width}×${pixelGrid.height}` : ""} · ${bpm} BPM)을 조립했습니다.${next.stage ? ` 뒤에 엔진 무대(${next.stage.mapId})가 이어집니다.` : ""}`,
       data: {
+        stageSize: { width: stage.width, height: stage.height },
+        ...(pixelGrid ? { pixelGrid } : {}),
         shots: scenes.map((s) => ({ id: s.id, durationMs: s.durationMs })),
         totalDurationMs: scenes.reduce((sum, s) => sum + s.durationMs, 0),
         musicResourceId: next.musicResourceId ?? null,

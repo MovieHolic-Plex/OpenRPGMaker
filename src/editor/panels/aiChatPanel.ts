@@ -20,6 +20,7 @@ import { canvasProgressStageOfEvent, startAiCanvasProgress, type AiCanvasProgres
 import { defaultYieldToUi } from "@/ai/yieldToUi";
 import { createAiLiveStatus } from "@/editor/panels/aiLiveStatus";
 import { createAiRunStream } from "@/editor/panels/aiRunStream";
+import { beginAiBackgroundActivity, endAiBackgroundActivity, isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { withAssistantViewTransition } from "@/editor/assistantViewSwitch";
@@ -132,13 +133,14 @@ import { currentTeamActivity, setTeamStopHandler } from "@/ai/piAgent/teamActivi
 import { DEFAULT_PI_TEAM, resolvePiRunPlan, type PiRunPlan } from "@/ai/piAgent/executionRoute";
 import { isAssistantV2Enabled } from "@/ai/v2/shared/switch";
 import { formatV2RegionNote } from "@/ai/intentDeclaration";
+import { resolveEffectiveRegionScope, type EffectiveRegionScope } from "@/ai/regionScopePolicy";
 import { firstMvpRoute } from "@/ai/piAgent/firstMvpRoute";
 import { priorRequestsNote } from "@/ai/v2/prompt/priorRequests";
 import { classifyPlainPiTurn, clarifyFollowUpText, selectedEventFact } from "@/ai/piAgent/plainTurn";
 import { applyMonsterIntentStart, needsMonsterKitStart } from "@/project/genrePresets";
 import { resolveContextWindow } from "@/ai/contextCompaction";
 import { modelForRole } from "@/ai/modelRoles";
-import { yieldToTask } from "@/util/yieldToTask";
+import { remainingUserInteractionQuietMs, yieldToTask } from "@/util/yieldToTask";
 import { warmHeavyWire } from "@/ai/piAgent/heavyWire";
 import { createTurnTiming, type TurnTimingRecorder } from "@/ai/turnTiming";
 import { combineDiffs } from "@/project/projectCommitLog";
@@ -767,8 +769,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   let warmupIdleHandle: number | null = null;
   const warmupResumeWaiters = new Set<() => void>();
   const nowPerf = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  const remainingWarmupQuietMs = (): number => {
+    const typingRemaining = lastTypingActivityAt === 0
+      ? 0
+      : Math.max(0, WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt));
+    return Math.max(typingRemaining, remainingUserInteractionQuietMs(WARMUP_TYPING_QUIET_MS));
+  };
   const isTypingQuiet = (): boolean =>
-    warmupUrgentForSend || activePiDispatches > 0 || lastTypingActivityAt === 0 || (nowPerf() - lastTypingActivityAt) >= WARMUP_TYPING_QUIET_MS;
+    warmupUrgentForSend || activePiDispatches > 0 || remainingWarmupQuietMs() === 0;
   const flushWarmupWaiters = (): void => {
     for (const resolve of [...warmupResumeWaiters]) resolve();
     warmupResumeWaiters.clear();
@@ -786,7 +794,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   const waitForTypingQuiet = (): Promise<void> => {
     if (disposed || isTypingQuiet()) return Promise.resolve();
-    const remaining = Math.max(50, Math.ceil(WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt)));
+    const remaining = Math.max(50, Math.ceil(remainingWarmupQuietMs()));
     return new Promise((resolve) => {
       let timer: ReturnType<typeof setTimeout> | null = null;
       const done = (): void => {
@@ -798,8 +806,35 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       timer = setTimeout(done, remaining);
     });
   };
+  const waitForIdleBoundary = (): Promise<void> => {
+    if (disposed || warmupUrgentForSend || activePiDispatches > 0) return yieldToTask();
+    const idle = (globalThis as { requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number }).requestIdleCallback;
+    const cancelIdle = (globalThis as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback;
+    if (typeof idle !== "function") return yieldToTask();
+    return new Promise((resolve) => {
+      let handle: number | null = null;
+      const done = (): void => {
+        if (handle !== null) {
+          if (typeof cancelIdle === "function") cancelIdle(handle);
+          handle = null;
+        }
+        warmupResumeWaiters.delete(done);
+        resolve();
+      };
+      warmupResumeWaiters.add(done);
+      handle = idle(() => {
+        handle = null;
+        warmupResumeWaiters.delete(done);
+        resolve();
+      }, { timeout: 1_000 });
+    });
+  };
   const yieldForWarmup = async (): Promise<void> => {
-    await yieldToTask();
+    if (warmupUrgentForSend || activePiDispatches > 0) {
+      await yieldToTask();
+      return;
+    }
+    await waitForIdleBoundary();
     while (!disposed && !isTypingQuiet()) {
       await waitForTypingQuiet();
     }
@@ -808,7 +843,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearWarmupTimers();
     const delay = isTypingQuiet()
       ? 0
-      : Math.max(50, Math.ceil(WARMUP_TYPING_QUIET_MS - (nowPerf() - lastTypingActivityAt)));
+      : Math.max(50, Math.ceil(remainingWarmupQuietMs()));
     const enqueueIdle = (): void => {
       warmupQuietTimer = null;
       if (disposed) return;
@@ -853,13 +888,25 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     scheduleWhenQuietIdle(() => {
       heavyWireWarmupScheduled = false;
       if (disposed) return;
+      if (isAiBackgroundActivityActive()) {
+        onAiBackgroundActivityIdle(() => scheduleHeavyWireWarmup());
+        return;
+      }
       warmupUrgentForSend = false;
       heavyWireWarmupRunning = true;
       warmHeavyWire(
         () => store.getCurrent(),
         (stepRun) => {
           if (disposed) return;
-          scheduleWhenQuietIdle(() => { if (!disposed) stepRun(); });
+          const runStep = (): void => {
+            if (disposed) return;
+            if (!warmupUrgentForSend && isAiBackgroundActivityActive()) {
+              onAiBackgroundActivityIdle(() => scheduleWhenQuietIdle(runStep));
+              return;
+            }
+            stepRun();
+          };
+          scheduleWhenQuietIdle(runStep);
         },
         {
           yieldNow: yieldForWarmup,
@@ -1634,7 +1681,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             toast("다른 프로젝트로 바뀌어 이 영역 지시를 다시 실행할 수 없어요", "info");
             return;
           }
-          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: scoped.instruction, autoRun: true });
+          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.selectedRegion ?? scoped.region, instruction: scoped.instruction, autoRun: true });
         },
         warnings: thread.regionWarnings,
         onFix: (warnings: readonly RegionWarning[]) => {
@@ -1642,7 +1689,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             toast("다른 프로젝트로 바뀌어 이 영역을 고칠 수 없어요", "info");
             return;
           }
-          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.region, instruction: regionFixInstruction(warnings), autoRun: true });
+          requestAiRegionHandoff({ mapId: scoped.mapId, region: scoped.selectedRegion ?? scoped.region, instruction: regionFixInstruction(warnings), autoRun: true });
         },
       };
       // 턴이 실내·던전 맵으로 화면을 옮겨 두었으면 영역 맵으로 돌아와 카드를 띄운다(돌아오는 것도 조수 화면 전환이다).
@@ -3452,6 +3499,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
     const isBackgroundTicket = opts.slotTicket ? !opts.slotTicket.foreground : false;
     let turnPhase: string | undefined;
+    beginAiBackgroundActivity();
     try {
       await runPiCommand(command, {
         ...(isBackgroundTicket ? { background: true, focus: "visible-only" as const } : {}),
@@ -3522,6 +3570,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         ...(opts?.polish ? { polish: opts.polish, timeoutMs: opts.polish.budgetMs + 10 * 60_000, maxTurns: Math.max(plan?.maxTurns ?? 0, 40 + 20 * opts.polish.maxRounds) } : {}),
       });
     } finally {
+      endAiBackgroundActivity();
       unsubscribeCreations();
       turnCreations.observe(store.getCurrent());
       progress.finish();
@@ -3661,6 +3710,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     /** 같이 도는 실행(맵별 대기열)은 보낸 순간의 맵·선택으로 해석한다 — 사용자는 그 사이 다른 맵으로 옮겼을 수 있다. */
     readonly mapId?: string | null;
     readonly selection?: PanelMapContext["selection"];
+    readonly resolvedScope?: EffectiveRegionScope | null;
     readonly onDeclaring?: () => void;
     /** 이 차례에 사용자가 붙인 참고 그림이 있다 — 모호한 요청을 무작위 장면으로 넓히지 않는다(plainTurn hasUserImages). */
     readonly hasUserImages?: boolean;
@@ -3685,8 +3735,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       // 앞선 요청을 메모로 싣는다 — 실행마다 새 세션이라 「처음에 부탁한 대로」가 가리킬 곳이 없었다(J70).
       const priorNote = priorRequestsNote(turnOptions?.priorEntries ?? threadEntries(thread), text);
       // 영역에 시킨 턴이면 그 사각형을 알린다 — v2 는 의도 선언(범위 노트)을 건너뛰어 「여기 상점」의 「여기」가 모델에 닿지 않았다.
-      const selTilesetId = selection ? store.getCurrent().maps[selection.mapId]?.tilesetId ?? null : null;
-      const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId) : null;
+      const selProject = store.getCurrent();
+      const selTilesetId = selection ? selProject.maps[selection.mapId]?.tilesetId ?? null : null;
+      const resolvedScope = turnOptions?.resolvedScope !== undefined
+        ? turnOptions.resolvedScope
+        : selection ? resolveEffectiveRegionScope(selProject, selection.mapId, selection, text) : null;
+      const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId, resolvedScope) : null;
       const intentNote = [priorNote, regionNote].filter((note): note is string => !!note).join("\n") || null;
       return { command: plainPiCommand(text, "single", turnMapId), plan: { ...resolvePiRunPlan(currentAutonomy()), routingAudit: "assistant-v2" }, questionPromoted: false, intentNote, timing };
     }
@@ -3862,16 +3916,23 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;
     const mapKey = runMapId ?? "__project__";
     const turnSelection = req.selection && (runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
-    thread.regionTurn = turnSelection
-      ? { mapId: turnSelection.mapId, region: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }, instruction: shown }
+    const resolvedScope = turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection, baseText) : null;
+    const effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
+    thread.regionTurn = turnSelection && effectiveTurnRegion
+      ? {
+        mapId: turnSelection.mapId,
+        region: effectiveTurnRegion,
+        selectedRegion: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height },
+        instruction: shown,
+      }
       : null;
     thread.regionWarnings = [];
     const explicit = parsePiCommand(runText, project, runMapId);
     const exclusive = req.handoff?.team === true || explicit?.mode === "team"
       || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team;
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
-      ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
+    const runRegion: MapRunRegion | null = !exclusive && turnSelection && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
+      ? effectiveTurnRegion
       : null;
     const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
       runRegion && runMapId && cmd.mode !== "team" && !cmd.mapIds.some((id) => id !== runMapId)
@@ -3977,7 +4038,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       let classified: PlainPiTurn;
       try {
         classified = await plainPiTurn(runText, {
-          thread, mapId: runMapId, selection: turnSelection, signal: turnGate.signal,
+          thread, mapId: runMapId, selection: turnSelection, resolvedScope, signal: turnGate.signal,
           ...(req.handoff?.team ? { team: true } : {}),
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
@@ -4073,14 +4134,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (thread.turnBusy || thread.pendingSends.length > 0) return true;
     if (isBlankIdleThread(thread)) return false;
     const prev = thread.regionTurn;
-    if (
-      prev
-      && prev.mapId === mapId
-      && prev.region.x === region.x
-      && prev.region.y === region.y
-      && prev.region.width === region.width
-      && prev.region.height === region.height
-    ) {
+    const sameBox = (box: MapRunRegion | undefined): boolean => Boolean(
+      box
+      && box.x === region.x
+      && box.y === region.y
+      && box.width === region.width
+      && box.height === region.height,
+    );
+    if (prev && prev.mapId === mapId && (sameBox(prev.selectedRegion) || sameBox(prev.region))) {
       return false;
     }
     return true;
@@ -4126,9 +4187,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const exclusive = handoff?.team === true || explicit?.mode === "team"
       || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(previewText) || firstMvpRoute(project, previewText).team;
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
-      ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
+    const resolvedSendScope = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
+      ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection, previewText)
       : null;
+    const runRegion: MapRunRegion | null = resolvedSendScope?.effective ?? null;
     // 이 스레드가 직접 열어 둔 확인 카드가 있으면 먼저 답하거나 닫는다(다른 스레드의 카드는 건드리지 않는다).
     const blocking = blockingAssistantDecisions(mapKey, exclusive, thread.id, runRegion ?? undefined);
     let closedDecisionNote: string | undefined;
@@ -5425,6 +5487,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   // 데크 상태 하나가 레일 점·문장, 패널 data-ai-state, 접힘 알약을 함께 움직인다(제안서 P4).
   // 「확인 필요」 는 상태 배지 톤이 아니라 승인 대기·질문 대기·접힘 중 알림 점에서 나온다.
+  let lastDeckState: DeckState | null = null;
+  let lastDeckRestoreKey = "";
   syncDeckState = (): void => {
     const pendingApproval = proposalApi.pendingProposalMessage !== null || hasPendingQuestion();
     const attention = pendingApproval || panel.classList.contains("is-turn-attention");
@@ -5433,9 +5497,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       : attention
         ? "attention"
         : deckStateOfTone(statusToneOf(sourceTextOf(status)));
-    rail.setState(state);
-    panel.dataset.aiState = state;
-    setRestoreButtonState(collapsedRestore, state, sourceTextOf(status), pendingApproval ? 1 : 0);
+    const statusText = sourceTextOf(status);
+    if (state !== lastDeckState) {
+      lastDeckState = state;
+      rail.setState(state);
+      if (panel.dataset.aiState !== state) panel.dataset.aiState = state;
+    }
+    const restoreKey = `${state}|${pendingApproval ? 1 : 0}|${state === "idle" ? "" : statusText}`;
+    if (restoreKey !== lastDeckRestoreKey) {
+      lastDeckRestoreKey = restoreKey;
+      setRestoreButtonState(collapsedRestore, state, statusText, pendingApproval ? 1 : 0);
+    }
   };
   let lastRailContext: string | null = null;
   syncRailContext = (): void => {
@@ -5782,8 +5854,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     class: "ai-command-menu-item ai-assistant-menu-row",
     attrs: { type: "button", role: "menuitem" },
     dataset: { testid: "ai-command-menu-logs" },
-    children: [deckIcon("export"), el("span", { class: "ai-command-menu-label", text: "로그" })],
-    on: { click: () => { closeCommandMenu(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-workspace-logs-toggle']")?.click(); } },
+    children: [deckIcon("copy"), el("span", { class: "ai-command-menu-label", text: "로그 복사" })],
+    on: { click: () => { closeCommandMenu(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-workspace-log-copy']")?.click(); } },
   });
   commandMenu.replaceChildren(
     composerShell.newChatButton,

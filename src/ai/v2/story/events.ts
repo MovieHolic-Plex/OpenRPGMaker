@@ -26,17 +26,20 @@ import type { BuildRun, ContentBuildResult, EventBeat, EventSpec } from "../shar
 import { Cell, PLAYER, WalkRecord, CutsceneStage, StageSim } from "./eventStage";
 import { ROAD, HERO_NEAR, MIN_WALK, roadsFor, planRoadWalk, approachSpot, approachSteps, towardSpot, arrivalCell, nearHero, dirTo } from "./eventWalks";
 import { AFTER_SCENE_LABEL, isHero, leaderCharset, npcFace, heroFace, defaultFollowUp, findNpcByName, afterPageChoice, CHOOSE_LABEL, chooseCommand } from "./eventCast";
+import { planClashBeat } from "./eventClash";
 
 export const EVENT_CARD =
-  "Events spec: {kind:'cutscene'|'talk'|'trigger', when?:'game-start'|'touch'|'talk', mapId?, where?, at?, beats:[…]}. " +
-  "after:'촌장' = play right after talking with that NPC ends (appended to the end of that NPC's talk, once only — if the NPC has several talk pages (day/night) use afterPage:number), afterTalk:[…] = what that NPC says after the scene (fit the changed situation, e.g. a night greeting once it is night). " +
-  "cutscene+game-start = plays once automatically when the game starts (start map, one per map — calling again replaces the earlier cutscene). cutscene+enter = plays once when the player enters this map (they stand on the arrival spot; one per map). touch = when the player steps on the scene cell; the hero stands on that cell when it starts. Spot words 주인공 옆/앞 (next to / in front of the hero) put a person 2–3 cells from the hero. Beat do: " +
-  "walk{who,to} = walk (to = a spot word like road, square, entrance, in front of the door; another person's name walks next to them and faces them; {x,y} only when needed) / " +
-  "say{who,text} = a line (empty who = narration) / appear{who,where?,looks?,talk?} = «pops» into that spot (where can be omitted — if they then walk to the hero, the function picks a road cell 4–8 cells away; talk = lines when talked to after the cutscene) / " +
-  "face{who,toward} = look toward / wait{ms} / fade{dir:'in'|'out'} / " +
-  "tint{tone:'night'|'dusk'|'dawn'|'sepia'|'clear'} = screen color (night stays night after the cutscene; use clear to undo) / weather{weather:'rain'|'storm'|'snow'|'fog'|'none',intensity?:0~1} = real weather (rain starts → weather rain; do not fake it with tint; it stays after the cutscene) / shake{strength?:'weak'|'medium'|'strong',axis?:'vertical'(quake, thud)|'horizontal'(impact),ms?} = screen shake (do not fake a quake with camera) / flash{color?:'white'|'#rrggbb',ms?} = flash (lightning, explosion — do not fake it with fade) / music{action:'bgm'|'se'|'bgs'|'stop'|'fade',query} = change background music (festival, battle music…) · sound effect · bgs = ambient loop under the music (wind, heartbeat, hum) — query is a sound word (horror: 비명 scream · 심장 heartbeat · 삐걱 creak · 물방울 drip · 웅웅 hum · 속삭임 whisper · 쾅 bang · 발소리 footsteps are synthesized by the function) / emote{who,emote:'!'|'?'|'♥'|'땀'|'화'|'…'|'zzz'} = emotion icon over the head (use this for a surprised «!», not a line) / camera{to} = move the camera to a spot word, a person or 'x,y' to show it; to:'back' returns to the hero (it also returns at the end if you forget) / " +
-  "look{who,as:'shadow'|'ghost'|'normal'} = black silhouette · translucent ghost · normal look / vanish{who} = vanish like smoke (a «passing» shadow walks to a spot word on the opposite side from where it appeared and vanishes — walking next to someone makes it a «visiting» scene) / " +
-  "choose{who,text?,options:[{label, lines?:[…], gold?, item?, count?}×2–4]} = the player picks an answer; each branch has its own reply (haggling, persuading, a confession) and can move gold (gold:-25 = the player pays 25; not enough gold ends that branch with a refusal) or give an item by DB name. With after:'<NPC>' the choice runs once at the end of that NPC's talk, so it cannot be repeated for profit. Beats after choose play in every branch. " +
+  "Events spec: {kind:'cutscene'|'talk'|'trigger', when?:'game-start'|'enter'|'touch'|'talk', mapId?, where?, at?, after?, afterPage?, afterTalk?, beats:[…]}. " +
+  "after:'촌장' appends once to that NPC's talk (use afterPage when multi-page; afterTalk updates their later lines). " +
+  "game-start/enter replace any earlier auto cutscene on that map; touch starts with the hero on the scene cell. Spot words 주인공 옆/앞 put a person 2–3 cells from the hero. Beat do: " +
+  "walk{who,to} = walk (to = spot word or person's name; {x,y} only when needed) / " +
+  "say{who,text} = line (empty who = narration) / appear{who,where?,looks?,talk?} = «pops» into spot (omitted where picks a road cell 4–8 away before walking to hero; talk = post-cutscene lines) / " +
+  "face{who,toward} / wait{ms} / fade{dir:'in'|'out'} / " +
+  "tint{tone:'night'|'dusk'|'dawn'|'sepia'|'clear'} (persists until clear) / weather{weather:'rain'|'storm'|'snow'|'fog'|'none',intensity?:0~1} (real weather, not tint; persists) / shake{strength?,axis?,ms?} (vertical=quake/thud, horizontal=impact; not camera) / flash{color?,ms?} (not fade) / music{action:'bgm'|'se'|'bgs'|'stop'|'fade',query} (query = sound word; horror SFX synthesized) / emote{who,emote} (emotion icon over head, not a line) / camera{to} (spot/person/'x,y'/'back') / " +
+  "look{who,as:'shadow'|'ghost'|'normal'} / vanish{who} = vanish like smoke (a «passing» shadow walks across and vanishes) / " +
+  "clash{a,b,fighters?,rounds?,style?,pace?,mood?,finisher?} = 2-NPC or 3+ simultaneous melee on map (auto-approaches; duel/brawl/shove/cross; slow/normal/fast; comic/serious/heavy/desperate; kneel/fall/knockback; any NPC) / " +
+  "particles{who?,preset,ms?} = burst particles / " +
+  "choose{who,text?,options} = player choice branch (replies, gold, item; runs once with after:'<NPC>'; beats after choose play in every branch). " +
   "Town and person names in lines must be the ones already in map names and existing NPC lines (do not invent new ones). " +
   "who: 주인공·player·hero = the player; any other name = a person appearing in the cutscene (bring them in with appear first, or use an NPC name already on the map). " +
   "The function simulates every walk on the real passability grid and fixes walks under 3 cells or unreachable ones, adds letterbox and facing, and the critic looks at a few scene pictures. " +
@@ -114,6 +117,12 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   for (const b of spec.beats) {
     if (b.do === "appear") { noteName(b.who); if (!appearBeat.has(b.who)) appearBeat.set(b.who, b); }
     else if (b.do === "say" || b.do === "walk" || b.do === "face" || b.do === "look" || b.do === "vanish") noteName(b.who);
+    else if (b.do === "clash") {
+      noteName(b.a);
+      noteName(b.b);
+      for (const f of b.fighters ?? []) noteName(f);
+    }
+    else if (b.do === "particles") noteName(b.who);
   }
   const knownName = (s: string): boolean => names.includes(s) || !!findNpcByName(map!, s);
   for (const b of spec.beats) {
@@ -509,6 +518,17 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         vanished.add(key);
         effects.push(`${b.who} vanishes in a puff of smoke and is removed from the map`);
         sim.snapshot(`${b.who} 사라짐`);
+        break;
+      }
+      case "clash": {
+        planClashBeat(b, i, { sim, out, warnings, effects, keyOf, ensureActor, idFor });
+        break;
+      }
+      case "particles": {
+        const key = b.who ? (keyOf(b.who) ?? ensureActor(b.who, i)) : PLAYER;
+        if (!key) { warnings.push(`particles: 대상 '${b.who}' 을(를) 찾지 못했다.`); break; }
+        out.push({ kind: "particles", preset: b.preset, target: idFor(key), durationMs: Math.max(200, Math.min(5000, Math.round(b.ms ?? 900))), sizePercent: 180 });
+        effects.push(`${b.preset} particles burst on ${b.who ?? "player"}`);
         break;
       }
     }

@@ -6,6 +6,7 @@ const TTL = 7 * 86400_000;
 const MAX_BYTES = 10_000_000;
 let database: Promise<IDBDatabase> | undefined;
 const pending = new Map<string, ActivityTrace>();
+const latestByProject = new Map<string, ActivityTrace>();
 let timer: ReturnType<typeof setTimeout> | undefined;
 let writing = Promise.resolve();
 const failed = new Set<string>();
@@ -22,8 +23,17 @@ function db(): Promise<IDBDatabase> {
   });
 }
 export function activityArchiveFailed(id: string): boolean { return failed.has(id); }
+/** 메모리에서 즉시 읽을 수 있는 해당 프로젝트의 최신 실행 기록(IDB flush 대기 없이 원클릭 복사 지원). */
+export function latestActivityTrace(projectId: string): ActivityTrace | undefined {
+  if (!projectId) return undefined;
+  return latestByProject.get(projectId);
+}
 export function retainActivityTrace(trace: ActivityTrace): void {
   if (!trace.projectId) return;
+  const currentLatest = latestByProject.get(trace.projectId);
+  if (!currentLatest || trace.updatedAt >= currentLatest.updatedAt || (trace.id === currentLatest.id && trace.serial >= currentLatest.serial)) {
+    latestByProject.set(trace.projectId, trace);
+  }
   const queued = pending.get(trace.id);
   if (queued && queued.serial >= trace.serial) return;
   pending.set(trace.id, trace);

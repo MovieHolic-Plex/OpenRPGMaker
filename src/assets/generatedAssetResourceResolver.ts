@@ -26,6 +26,8 @@ import { resolveFantasyPeopleCharsetUrl } from "./fantasyPeopleCharsets";
 import { resolveModernCharsetUrl } from "./modernCharsets";
 import { resolveScarloxyPeopleCharsetUrl } from "./scarloxyPeopleCharsets";
 import { resolveUndeadCharsetUrl } from "./undeadCharsets";
+import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
+import { resolveGiantAirshipCharsetUrl } from "./giantAirshipCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
 import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
@@ -274,7 +276,7 @@ export function resolveFacesetFaceAssetUrl(resourceId: string): string | null {
 const LEGACY_PACKAGED_RESOURCE_URLS: Record<string, string> = {};
 
 export type AssetResourceResolutionOptions = {
-  readonly project?: Pick<Project, "assets">;
+  readonly project?: Pick<Project, "assets"> & { readonly system?: Pick<Project["system"], "portraitStyle"> };
   readonly manifest?: GeneratedAssetManifest;
 };
 
@@ -286,7 +288,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     LEGACY_PACKAGED_RESOURCE_URLS[resourceId] ??
     resolveEasyRpgRuntimeAssetUrl(resourceId) ??
     resolveFacesetFaceAssetUrl(resourceId) ??
-    resolveSharedPortraitUrl(resourceId) ??
+    resolveSharedPortraitUrl(resourceId, options.project?.system?.portraitStyle) ??
     resolveScarloxyAssetUrl(resourceId) ??
     // 몬스터 수집 하네스가 사람이 고른 종 그림(앞·뒤). 번들에 없으면 null 이라 아래 해석기로 넘어간다.
     resolveHarnessMonsterUrl(resourceId) ??
@@ -300,6 +302,8 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveFantasyPeopleCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
     resolveUndeadCharsetUrl(resourceId) ??
+    resolveGiantBossCharsetUrl(resourceId) ??
+    resolveGiantAirshipCharsetUrl(resourceId) ??
     resolveFallenMirrorCharsetUrl(resourceId) ??
     resolveActorPosesCharsetUrl(resourceId) ??
     resolveScarloxyPeopleCharsetUrl(resourceId) ??

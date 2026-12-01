@@ -450,12 +450,42 @@ export function removeLegacyRmTileset(project: { maps: Record<string, GameMap>; 
 
 /** removeLegacySpriteReferences 가 이미 깨끗하다고 확인한 공유 항목(타일셋·업로드 자산 객체). */
 const cleanSharedEntries = new WeakSet<object>();
+const LEGACY_SKIP_KEYS = new Set<string>([
+  "lowerTiles", "upperTiles", "lowerTileStacks", "upperTileStacks", "relief", "shadowTiles",
+  ...(EXTRA_LAYER_KEYS as readonly string[]),
+]);
 
-export function removeLegacySpriteReferences(project: unknown): boolean {
+export function removeLegacySpriteReferences(project: unknown, alreadyCleanBaseline?: unknown): boolean {
   let changed = false;
   // 호스트가 저장마다 부른다. 얼린 가지는 호스트가 저장 행에서 읽은 타일셋 본문이다 — 저장될 때 이미 이 복구를
   // 지났고(같은 규칙으로 수렴), 바꿀 수도 없다. 실측(2026-09-28, 팀 호스트 저장 한 번): 문서 순회 1.2s 중 대부분이 여기였다.
   const seen = new WeakSet<object>();
+  // When replacing store.current with a new snapshot that shares unchanged subtrees (database, maps[id],
+  // assets, resourceProfiles, tilesets) by identity with the already-cleaned baseline, skip re-walking them.
+  if (isRecord(project) && isRecord(alreadyCleanBaseline)) {
+    for (const key in project) {
+      if (!Object.prototype.hasOwnProperty.call(project, key)) continue;
+      const val = project[key];
+      const baseVal = alreadyCleanBaseline[key];
+      if (val !== null && typeof val === "object" && val === baseVal) {
+        seen.add(val);
+      }
+    }
+    if (isRecord(project.maps) && isRecord(alreadyCleanBaseline.maps)) {
+      for (const id in project.maps) {
+        if (!Object.prototype.hasOwnProperty.call(project.maps, id)) continue;
+        const m = project.maps[id];
+        if (m !== null && typeof m === "object" && m === alreadyCleanBaseline.maps[id]) seen.add(m);
+      }
+    }
+    if (isRecord(project.database) && isRecord(alreadyCleanBaseline.database)) {
+      for (const key in project.database) {
+        if (!Object.prototype.hasOwnProperty.call(project.database, key)) continue;
+        const t = project.database[key];
+        if (t !== null && typeof t === "object" && t === alreadyCleanBaseline.database[key]) seen.add(t);
+      }
+    }
+  }
 
   // 타일셋·업로드 자산 항목은 스토어·스냅샷·draft 가 객체째 공유하고 제자리에서 고치지 않는다(projectClone 계약).
   // 한 번 깨끗하다고 본 항목은 다시 훑지 않는다. 왜(2026-09-28 실측, 새 프로젝트 149MB): 편집·적용마다 이 청소가
@@ -515,22 +545,25 @@ export function removeLegacySpriteReferences(project: unknown): boolean {
       }
     }
 
-    for (const key of Object.keys(value)) {
+    for (const key in value) {
+      if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
       // Tile grids are number arrays. Walking every cell looking for a sprite id
       // made heavy-project load scan millions of numbers for a match that cannot occur.
-      if (key === "lowerTiles" || key === "upperTiles" || key === "lowerTileStacks" || key === "upperTileStacks" || key === "relief") continue;
-      if ((EXTRA_LAYER_KEYS as readonly string[]).includes(key)) continue;
+      if (LEGACY_SKIP_KEYS.has(key)) continue;
       const item = value[key];
       if (isLegacySpriteReference(key)) {
         delete value[key];
         changed = true;
         continue;
       }
-      if (typeof item === "string" && isLegacySpriteReference(item)) {
-        value[key] = DEFAULT_EASYRPG_CHARSET_ID;
-        changed = true;
+      if (typeof item === "string") {
+        if (isLegacySpriteReference(item)) {
+          value[key] = DEFAULT_EASYRPG_CHARSET_ID;
+          changed = true;
+        }
         continue;
       }
+      if (item === null || typeof item !== "object") continue;
       if ((key === "tilesets" || key === "uploaded") && isRecord(item)) {
         visitSharedDictionary(item);
         continue;

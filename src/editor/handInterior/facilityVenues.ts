@@ -4,8 +4,9 @@
 import { facilityExports, type Category } from "./facilityKit";
 import { FACILITIES_A } from "./facilityVenuesA";
 import { FACILITIES_B } from "./facilityVenuesB";
+import { KR_REGIONAL_FACILITIES } from "./krRegionalVenues";
 
-const NEW_FACILITIES = [...FACILITIES_A, ...FACILITIES_B];
+const NEW_FACILITIES = [...FACILITIES_A, ...FACILITIES_B, ...KR_REGIONAL_FACILITIES];
 
 export interface FacilityEntry {
   readonly cat: Category;

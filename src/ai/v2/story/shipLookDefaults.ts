@@ -9,6 +9,7 @@ import { DEFAULT_BATTLE_FIELD_BACKGROUND_ID, FIELD_BATTLE_BACKGROUND_ID } from "
 import { createBlankProject } from "@/project/defaults";
 import { blueprintPremiseText } from "@/project/blueprintAssembly";
 import { sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
+import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { charsetBattlerForCharacter } from "@/assets/charsetBattlers";
 import { bustOfChip } from "./speakerBust";
 import type { Project } from "@/project/types";
@@ -267,46 +268,100 @@ export function fillEnemyHpLook(project: Project): string[] {
 // 청사진 looks 는 영어로도 온다(«old woman» · «young woman») — 2026-11-24 초안 동료 «옆집 아주머니»·«리나(young woman)» 가 청년 남성 칩을 받았다.
 const FEMALE = /소녀|여자|여성|그녀|아가씨|공주|여학생|언니|누나|딸|어머니|엄마|할머니|아주머니|아줌마|이모|여왕|마녀|무녀|수녀|\b(?:woman|women|girl|female|lady)\b/iu;
 
-/** 이야기 낱말 → 공용 캐릭터 칩 검색어(남·여 순서). 짝 얼굴이 검토된 칩만 고른다. */
+/** 이야기 낱말 → 공용 캐릭터 칩 검색어(남·여 순서). 짝 얼굴·흉상이 검토된 칩(FantasyPeople·Heroes1·RTP)을 폭넓게 고른다. */
 const ROLE_QUERIES: readonly { readonly re: RegExp; readonly male: readonly string[]; readonly female: readonly string[] }[] = [
-  { re: /마법사|마도|마녀|마법/u, male: ["청년 남성"], female: ["젊은 여성 마법사", "젊은 여성"] },
-  { re: /기사|병사|검사|전사|용사|마왕|모험|판타지|던전|RPG/iu, male: ["청년 전사", "청년 병사", "청년 남성"], female: ["젊은 여성 마법사", "젊은 여성"] },
-  { re: /소녀|아이|어린/u, male: ["소년", "청년 남성"], female: ["어린 소녀", "여자아이"] },
+  { re: /치유|사제|성녀|클레릭|수녀|힐러|priest|cleric|healer|nun/iu, male: ["사제", "수도승", "청년 남성"], female: ["성녀", "클레릭", "수녀", "젊은 여성"] },
+  { re: /궁수|레인저|사냥꾼|활|archer|ranger|hunter/iu, male: ["궁수", "레인저", "청년 남성"], female: ["궁수", "엘프", "젊은 여성"] },
+  { re: /도적|암살|자객|의적|닌자|정찰|길잡이|thief|rogue|assassin|ninja|scout/iu, male: ["도적", "닌자", "정찰병", "청년 남성"], female: ["도적", "의적", "닌자", "젊은 여성"] },
+  { re: /음유|악사|가수|바드|bard|minstrel|singer/iu, male: ["음유시인", "청년 남성"], female: ["음유시인", "가수", "젊은 여성"] },
+  { re: /무도가|권법|격투|수도승|monk|martial|fighter/iu, male: ["무도가", "권법가", "청년 남성"], female: ["권법가", "무도가", "젊은 여성"] },
+  { re: /연금|약초|약사|alchemist|herbalist/iu, male: ["연금술사", "약초사", "청년 남성"], female: ["연금술사", "약초사", "젊은 여성"] },
+  { re: /마법사|마도|마녀|소환|마법|wizard|mage|witch|sorcer/iu, male: ["마법사", "연금술사", "청년 남성"], female: ["마법사", "마녀", "젊은 여성 마법사", "젊은 여성"] },
+  { re: /기사|성기사|병사|검사|전사|용사|마왕|모험|판타지|던전|RPG|knight|paladin|warrior|hero/iu, male: ["기사", "영웅", "전사", "청년 전사", "청년 남성"], female: ["여기사", "성기사", "영웅", "젊은 여성 마법사", "젊은 여성"] },
+  { re: /소녀|소년|아이|어린|girl|boy|child/iu, male: ["소년", "청년 남성"], female: ["소녀", "어린 소녀", "여자아이"] },
 ];
 
-// 끝의 «금발 머리 청년»: 앞의 두 칩을 마을 사람이 먼저 쓴 게임에서도 흉상·전투 그림이 다 있는 칩이 남게.
-const DEFAULT_QUERIES = { male: ["청년 남성", "파란 머리 청년", "금발 머리 청년"], female: ["젊은 여성", "청년 남성"] } as const;
+// 끝의 «금발 머리 청년»: 앞의 두 칩을 마을 사람이 먼저 쓴 게임에서도 흉상이 다 있는 칩이 남게.
+const DEFAULT_QUERIES = { male: ["청년", "청년 남성", "파란 머리 청년", "금발 머리 청년"], female: ["젊은 여성", "소녀", "청년 남성"] } as const;
 
-export interface ChipPick { readonly resourceId: string; readonly index: number; readonly label: string; readonly face?: string }
+const PARTY_NON_FANTASY_RE = /트레이너|포켓몬|몬스터 ?수집|교복|여학생|남학생|정장|현대|캠퍼스|마법 ?학교|호그와트|퀴디치/iu;
 
-export function pickChip(text: string, avoid: ReadonlySet<string>, overrides: Project["charsetLabels"]): ChipPick | undefined {
+export interface ChipPick { readonly resourceId: string; readonly index: number; readonly label: string; readonly face?: string; readonly appearanceId?: string }
+
+export function pickChip(
+  text: string,
+  avoid: ReadonlySet<string>,
+  overrides: Project["charsetLabels"],
+  project?: Pick<Project, "assets" | "database">,
+): ChipPick | undefined {
   const female = FEMALE.test(text);
   const role = ROLE_QUERIES.find((r) => r.re.test(text));
-  const queries = [...(role ? (female ? role.female : role.male) : []), ...(female ? DEFAULT_QUERIES.female : DEFAULT_QUERIES.male)];
-  // 흉상(대화창)과 전투 그림이 둘 다 그 칩의 것인 칩이 먼저다 — 얼굴 낱장뿐인 칩은 그런 칩이 어느 검색어에도 없을 때만.
-  // «청년 전사»(people5)는 흉상도 전투 그림도 없어 대화창에는 이름표만, 전투에는 다른 사람(기본 검사)이 섰다(2026-11-12 r1w-fun).
-  // 다만 흉상은 «맞는 칩» 안에서만 앞선다: 성별이 어긋나거나 아이가 아닌데 아이 칩이면 흉상이 있어도 맞는 칩(낱장뿐이어도) 뒤다 —
-  // 검색어 하나의 결과 12개에는 느슨하게 걸린 다른 성별·나이의 칩도 섞여 있다.
+  const roleQueries = role ? (female ? role.female : role.male) : [];
+  const defaultQueries = female ? DEFAULT_QUERIES.female : DEFAULT_QUERIES.male;
+  // 흉상(대화창)이 있는 짝 칩이 먼저다 — 측면 전투는 전용 전투 시트가 없어도 partyWalkChipBattler 가 걷기 칩 그대로 그리므로
+  // FantasyPeople(200종)·Heroes1(8종)·프로젝트에 넣은 char-gen-v2/스토어 캐릭터가 구 RTP 전투 시트 유무 때문에 밀리지 않게 한다.
+  // 다만 흉상은 «맞는 칩» 안에서만 앞선다: 성별이 어긋나거나 아이가 아닌데 아이 칩이면 흉상이 있어도 맞는 칩 뒤다.
   const wanted = female ? "female" : "male";
-  const child = /소녀|소년|아이|어린/u.test(text);
-  const picks: (ChipPick | undefined)[] = [undefined, undefined, undefined, undefined]; // 맞음+흉상 · 맞음 · 안 맞음+흉상 · 안 맞음
-  for (const query of queries) {
-    for (const match of queryNpcGraphics(query, 12, overrides)) {
-      const entry = match.entry;
-      const asset = findCharsetAsset(entry.textureKey);
-      if (!asset) continue;
-      const key = `${asset.id}#${entry.characterIndex}`;
-      if (avoid.has(key)) continue;
-      const face = sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
-      if (!face) continue; // 짝 얼굴이 검토된 칩만 — 모습과 얼굴이 같은 인물이어야 한다.
-      const misfit = (!!entry.gender && entry.gender !== "none" && entry.gender !== wanted) || (entry.age === "child" && !child);
-      const whole = !!bustOfChip(entry.textureKey, entry.characterIndex) && !!charsetBattlerForCharacter(asset.id, entry.characterIndex);
-      const slot = (misfit ? 2 : 0) + (whole ? 0 : 1);
-      picks[slot] ??= { resourceId: asset.id, index: entry.characterIndex, label: entry.label, face };
-      if (slot === 0) return picks[0];
+  const child = /소녀|소년|아이|어린|girl|boy|child/iu.test(text);
+  const allowNonFantasy = PARTY_NON_FANTASY_RE.test(text);
+  const hasUploaded = Boolean(
+    overrides?.some((o) => o.spriteType === "uploaded")
+    || Object.values(project?.assets?.uploaded ?? {}).some((a) => a.kind === "charset"),
+  );
+  // 역할 질의 구간(roleQueries) → 기본 질의 구간(defaultQueries) 순서로 찾는다.
+  // 같은 구간 안에서는 사용자가 char-gen-v2·스토어로 직접 넣은 캐릭터(uploaded)를 번들보다 우선하되,
+  // 역할이 다른 업로드 캐릭터가 기본 질의("젊은 여성")로 엉뚱한 직업(마법사)을 덮지 않게 구간을 분리한다.
+  const searchTier = (queries: readonly string[]): (ChipPick | undefined)[] => {
+    const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined, undefined, undefined];
+    const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined, undefined, undefined];
+    for (const query of queries) {
+      for (const match of queryNpcGraphics(query, 20, overrides)) {
+        const entry = match.entry;
+        if (/^tex_oprn_charset_actor_poses/i.test(entry.textureKey)) continue;
+        if (!allowNonFantasy && /^tex_(?:oprn_charset_modern|oprn_charset_scarloxy_people|scarloxy_charset_people|oprn_charset_wizarding)/i.test(entry.textureKey)) continue;
+        const asset = findCharsetAsset(entry.textureKey);
+        const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
+        if (!asset && !isUploaded) continue;
+        const resourceId = asset ? asset.id : entry.textureKey;
+        const key = `${resourceId}#${entry.characterIndex}`;
+        if (avoid.has(key)) continue;
+        const appearance = findAppearanceForCharset(project, resourceId, entry.characterIndex);
+        const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
+          ?? sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
+        // 번들 칩은 짝 얼굴이 검토된 칩만 고른다. 프로젝트에 직접 넣은 char-gen-v2·스토어 캐릭터는 짝 초상이 없어도 후보로 허용한다.
+        if (!face && !isUploaded) continue;
+        const misfit = (!!entry.gender && entry.gender !== "none" && entry.gender !== wanted) || (entry.age === "child" && !child);
+        const hasBust = !!bustOfChip(resourceId, entry.characterIndex, project);
+        const slot = (misfit ? 2 : 0) + (hasBust ? 0 : 1);
+        const pick: ChipPick = {
+          resourceId,
+          index: entry.characterIndex,
+          label: entry.label,
+          ...(face ? { face } : {}),
+          ...(appearance ? { appearanceId: appearance.id } : {}),
+        };
+        if (isUploaded) {
+          uploadedPicks[slot] ??= pick;
+          if (slot === 0) return [uploadedPicks[0]];
+        } else {
+          bundledPicks[slot] ??= pick;
+          if (!hasUploaded && slot === 0) return [bundledPicks[0]];
+        }
+      }
     }
+    return [
+      uploadedPicks[0], uploadedPicks[1], bundledPicks[0], bundledPicks[1],
+      uploadedPicks[2], bundledPicks[2], uploadedPicks[3], bundledPicks[3],
+    ];
+  };
+  if (roleQueries.length > 0) {
+    const roleTier = searchTier(roleQueries);
+    const fitRole = roleTier.slice(0, 4).find((p) => !!p);
+    if (fitRole) return fitRole;
+    const defaultTier = searchTier(defaultQueries);
+    return defaultTier.slice(0, 4).find((p) => !!p) ?? roleTier.find((p) => !!p) ?? defaultTier.find((p) => !!p);
   }
-  return picks.find((pick) => !!pick);
+  return searchTier(defaultQueries).find((p) => !!p);
 }
 
 /**
@@ -324,8 +379,9 @@ export function fillPartyLooks(project: Project, story: string): string[] {
   // 시트만 다른 같은 모습의 사람은 여기서 피하지 않는다(흉상·전투 그림이 다 있는 주인공 칩이 몇 없다) — 주인공이 정해진 뒤 그 사람을 다시 입힌다(story/heroTwins).
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) for (const page of ev.pages ?? []) {
     const g = page.graphic as { sprite?: { id?: string }; pattern?: number } | undefined;
-    const asset = g?.sprite?.id ? findCharsetAsset(g.sprite.id) : undefined;
-    if (asset && typeof g?.pattern === "number") used.add(`${asset.id}#${decodeCharsetFrameIndex(g.pattern).characterIndex}`);
+    const spriteId = g?.sprite?.id;
+    const resId = spriteId ? (findCharsetAsset(spriteId)?.id ?? (project.assets.uploaded[spriteId]?.kind === "charset" ? spriteId : undefined)) : undefined;
+    if (resId && typeof g?.pattern === "number") used.add(`${resId}#${decodeCharsetFrameIndex(g.pattern).characterIndex}`);
   }
   const out: string[] = [];
   for (const actor of party) {
@@ -335,22 +391,31 @@ export function fillPartyLooks(project: Project, story: string): string[] {
     const faceDefault = !!actor.faceResourceId && fa.faceResourceId === actor.faceResourceId;
     if (lookDefault) {
       const nickname = actor.nickname && actor.nickname !== "없음" ? actor.nickname : "";
-      const pick = pickChip(`${actor.name} ${nickname} ${premise}`, used, project.charsetLabels);
+      const pick = pickChip(`${actor.name} ${nickname} ${premise}`, used, project.charsetLabels, project);
       if (pick) {
         actor.characterResourceId = pick.resourceId;
         actor.characterIndex = pick.index;
+        if (pick.appearanceId) actor.appearanceId = pick.appearanceId;
         // 전투에 서는 그림도 그 칩의 것으로 — 없는 칩이면 비워 런타임 기본에 맡긴다(다른 사람의 전투 그림을 남기지 않는다).
         const battler = charsetBattlerForCharacter(pick.resourceId, pick.index);
         if (battler) actor.battleCharacterResourceId = battler; else delete (actor as { battleCharacterResourceId?: string }).battleCharacterResourceId;
         used.add(`${pick.resourceId}#${pick.index}`);
-        const faceNote = faceDefault || !actor.faceResourceId ? (actor.faceResourceId = pick.face, ` + 짝 얼굴 ${pick.face}`) : "";
+        const faceNote = faceDefault || !actor.faceResourceId
+          ? (pick.face ? (actor.faceResourceId = pick.face, ` + 짝 얼굴 ${pick.face}`) : (delete (actor as { faceResourceId?: string }).faceResourceId, ""))
+          : "";
         out.push(`${actor.name} 모습 → ${pick.label}(${pick.resourceId}#${pick.index})${faceNote}`);
         continue;
       }
     }
     if (faceDefault) {
-      const paired = sharedFaceForCharset(actor.characterResourceId ?? "", actor.characterIndex ?? 0)?.resourceId;
-      if (paired && paired !== fa.faceResourceId) { actor.faceResourceId = paired; out.push(`${actor.name} 얼굴 → 지금 칩의 짝 얼굴 ${paired}`); }
+      const pairedAppearance = findAppearanceForCharset(project, actor.characterResourceId, actor.characterIndex ?? 0);
+      const paired = appearancePrimaryPortrait(pairedAppearance, "face")?.resourceId
+        ?? sharedFaceForCharset(actor.characterResourceId ?? "", actor.characterIndex ?? 0)?.resourceId;
+      if (paired && paired !== fa.faceResourceId) {
+        actor.faceResourceId = paired;
+        if (pairedAppearance) actor.appearanceId = pairedAppearance.id;
+        out.push(`${actor.name} 얼굴 → 지금 칩의 짝 얼굴 ${paired}`);
+      }
       else if (!lookDefault) { delete (actor as { faceResourceId?: string }).faceResourceId; out.push(`${actor.name} 얼굴 비움(지금 칩에 검토된 짝 얼굴이 없다)`); }
     }
   }

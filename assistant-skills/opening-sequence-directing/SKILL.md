@@ -12,7 +12,23 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 `get_opening`·`get_title_screen`·`list_opening_media` 확인 후 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
 
 - **인게임 무대 (`author_opening_stage`):** 인물 보행·대사 **기본**. 앞 `scenes` 직후 `mapId` 1회 재생, 끝(스킵 포함)에 `startMapId`·`startPos` 이동.
-- **시네마틱 (`compose_opening`):** 480×270 원색(`key-cg`·`map-tour`·`title-card`·`day-sky`~`sea`, `bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`) 1회 조립.
+- **시네마틱 (`compose_opening`):** **전 해상도 자동 맞춤**(`project.system.playResolution` — 4:3 `320×240`·`640×480`·`1024×768`, 16:9 `480×270`·`1280×720`·`1920×1080`, 세로·정사각, 또는 `width`/`height`/`pixelGrid` 직접 지정) 1회 조립(`vignette`·`grain`·`bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`).
+  - **자유 창작 우선 (`template:"custom"` + `layers[]`):** 고정 템플릿에 종속되지 말고 게임 고유 메타포를 백지 무대에 직접 작곡한다. 생성 CG + `clip`(다각형·사각 분할 마스크) + `path`(점진 선화·균열·궤적·마법진 `drawMs`/`smooth`/`dash`) + `boil`(손그림 떨림) + `outline`(스티커 외곽선) + `back-out` 탄성 키 + `ground`(Mode-7 7종) + `paper`(질감 9종) + `scanlines` + `typography.style`(`cinematic|ink|neon`)를 자유 조합.
+  - **하이브리드 리믹스 (`extraLayers[]` · `labels[]` · `paper`/`ground`/`scanlines`/`camera` 오버라이드):** 아래 60종은 의무 메뉴가 아니라 **영감 서재·빠른 시작 블록**이다. 어떤 템플릿이든 `labels[]`로 게임 고유 헤드라인·카메라명·문구를 주입하고 `extraLayers[]`·재질 오버라이드로 독창적으로 변형한다.
+  - 이미지 기반: `key-cg`(Ken Burns) · `diorama`(2.5D 원경/중경실루엣/전경 시차) · `before-after`(동일 구도 평온→사건 크로스모프+플래시/흔들림) · `living-still`(시네마그래프: `livingRegion`+`glowSpot`)
+  - 애니메이틱·엔진: `split-panels`(BPM 사선 만화 컷 2~4분할) · `kinetic-beat`(0.8~2.6초 비트 컷 타이포+실루엣) · `map-tour`(`matchCut:true`로 `author_opening_stage` 직결) · `title-card` · 자연 파노라마(`day-sky`~`sea`)
+  - 2D 명작 영감 60종 카탈로그(`compose_opening` template — 자유 변형 가능):
+    - **시네마틱/공간(10):** `diorama` · `before-after` · `living-still` · `map-tour`(`matchCut:true`) · `long-march` · `clockwork-gears` · `vertical-ascent` · `underwater-descent` · `train-window` · `campfire-cosmos`
+    - **신화/예술/동양화(10):** `tactical-map` · `stained-glass` · `shadow-puppet` · `sumi-ink-scroll` · `tarot-spread` · `constellation-draw` · `woodcut-fable` · `mosaic-tiles` · `ukiyo-waves` · `alchemy-circle`
+    - **그래픽/애니OP/팝(10):** `split-panels` · `kinetic-beat` · `popup-collage` · `saul-bass-noir` · `newspaper-montage` · `polaroid-memory` · `film-strip-reel` · `duotone-clash` · `wanted-bounty` · `neon-billboard`
+    - **다이아제틱/SF/기기(10):** `crt-terminal` · `blueprint-spec` · `radar-sonar` · `cctv-quad` · `cassette-deck` · `warp-starfield` · `rpg-boot-1bit` · `handheld-boot` · `glitch-corrupt` · `satellite-zoom`
+    - **호러/심리/추리(10):** `sketchbook` · `poem-drop` · `venetian-noir` · `evidence-board` · `heartbeat-ecg` · `flashlight-cone` · `eye-awakening` · `broken-mirror` · `blood-moon-eclipse` · `rainy-window`
+    - **모험/감성/액션/무대(10):** `blossom-breeze` · `stage-curtain` · `horizon-highway` · `ocean-voyage` · `season-cycle` · `sword-slash-reveal` · `party-lineup` · `comic-impact` · `storybook-turn` · `lantern-festival`
+- **장르별 4대 아키타입:**
+  - 서사 시네마틱(JRPG·판타지): `diorama` → `before-after` → `title-card` → `author_opening_stage`
+  - 스타일리시 몽타주(현대·추리·액션): `kinetic-beat` → `split-panels`(흉상) → `title-card` → `map-tour`(`matchCut:true`)
+  - 리빙 일러스트(연애·감성·동화): `living-still` ×2 → `map-tour` → `author_opening_stage`
+  - 순수 엔진 무대(레트로·CG 없음): `kinetic-beat` → `map-tour`(`matchCut:true`) → `author_opening_stage`
 - **저수준 애니메틱 (`create_opening_animatic_shot`):** `set_opening_sprite_states`·`set_opening_region_loop`·`upsert_opening_light_fx`·`upsert_opening_layer`·`animate_opening_layer`, `track:"title-intro"`, 레트로(`384×216`+`set_opening_pixel_grid`).
 - **그림책·정지·끄기 (`make_opening_storybook`·`set_opening`·`edit_opening`):** Enter 서사(4~8장, `progression:"confirm"`), `text`·`image`·`video`, `{enabled:false,scenes:[]}`.
 - **타이틀 (`generate_title_art`+`set_title_screen`):** 키아트(`preset`·`prompt`)+`logoStyle`·`transition`·효과.
@@ -25,7 +41,7 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 
 ## 3. 연속성 — `referenceResourceId`·단일 BGM·전환·자막
 
-1. **바이블·`referenceResourceId`:** `plan_opening`에 `bible`(기법 `artStyle`)·`angle`(절반 초과 중복 금지). `generate_opening_image`(핵심 `candidates:3`, 배경 `role:"backdrop"`+`cast:"nobody"`, 전경 `role:"foreground"`)는 `show_opening_image` 후 `referenceResourceId`(`referenceResourceIds` ≤2)로 연결.
+1. **도트 조화 기본 · 바이블 · `referenceResourceId`:** 사용자가 수채화·유화·애니 셀·수묵·실사 등 다른 화풍을 명시하지 않으면 `generate_art`·`generate_opening_image`·`generate_title_art`는 **인게임 도트 맵·스프라이트와 어우러지는 16/32비트 도트 일러스트(`pixel art`, `style` 생략 또는 장르별 도트 화풍)** 를 기본으로 생성한다. `plan_opening`에 `bible`(기법 `artStyle`)·`angle`(절반 초과 중복 금지). `generate_opening_image`(핵심 `candidates:3`, 배경 `role:"backdrop"`+`cast:"nobody"`, 전경 `role:"foreground"`)는 `show_opening_image` 후 `referenceResourceId`(`referenceResourceIds` ≤2)로 연결.
 2. **단일 BGM:** `recommend_bgm` 또는 `get_soundtrack`→`generate_original_bgm`(`score.loop:true`) 곡을 `musicResourceId`·`configure_opening_music`에 **1회만** 걸어 유지. 효과음만 `sfx`·`upsert_opening_audio_cue`(+`generate_original_se`)로 `atMs` 배치.
 3. **전환:** 도입·여운 `fade`(550ms), 전진 ≥2곳 `dither`(600~650ms), 절정·로고 `flash`(240~280ms, `#fff6d8`) ≥3종 혼합(`set_opening_transition`).
 4. **자막·시간:** 큐당 1줄(≤30자), `durationMs`(6,000~9,500ms) ≥ `1000+(글자수/6)×1000`ms. `set_opening_caption`은 `letterbox`(`0.12`~`0.15`) 안 `#fff0dc`(대비 ≥4.5:1), 색 전환 ≤2회(384×216 `fontSize` 10~12, `presentation.text.size` 10~13·제목 ≤16). **`author_opening_stage`에 `say`가 있으면 `letterbox` 금지**(`scene-letterbox-dialogue`).

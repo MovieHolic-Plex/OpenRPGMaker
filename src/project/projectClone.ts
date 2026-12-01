@@ -1,8 +1,8 @@
 import type { Command, GameEvent, MapId, Project, TilesetDef } from "@/project/types";
 import { resolveCommandListAtPath } from "@/editor/eventCommandPaths";
 import { jsonEqual } from "@/util/structuralJson";
-import { shareContentDigests } from "@/project/persistence/core/contentDigest";
-import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { markImmutableSharedEntry, shareContentDigests } from "@/project/persistence/core/contentDigest";
+import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { registerLazyTilesets, unregisterLazyTilesets } from "@/project/lazyTilesetRead";
 import {
   copyTilesetDictionaryPreservingLazy,
@@ -34,7 +34,7 @@ export function cloneProjectSharingReferenceDocuments(project: Project): Project
       continue;
     }
     const tileset = project.tilesets[id]!;
-    if (isPendingLazyTileset(tileset)) {
+    if (isPendingLazyTileset(tileset) || isFreshBundledTileset(tileset)) {
       lazy.push([id, tileset]);
       tilesets[id] = null as unknown as TilesetDef;
       continue;
@@ -202,6 +202,11 @@ export function trustStoreOwnedEntries(project: Project, live: Project = project
       if (isObjectLike(entry) && (dictionary === owned || owned[key] === entry)) storeOwnedEntries.add(entry);
     }
   });
+  const animations = project.database?.battleAnimations;
+  if (Array.isArray(animations) && (project === live || animations === live.database?.battleAnimations)) {
+    storeOwnedEntries.add(animations);
+    markImmutableSharedEntry(animations);
+  }
 }
 
 /** 이 객체가 스토어가 들고 있던 것으로 확인된 공유 항목인가. */
