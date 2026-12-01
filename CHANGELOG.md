@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.492.0 — 2026-12-01
+
+### 주요 변경
+
+- **cutscene,ai** — support simultaneous multi-NPC clash, auto-approach, and page.name NPC reuse (#5647) (`ad998ac`)
+
+### 기능
+
+- **cutscene,ai** — support simultaneous multi-NPC clash, auto-approach, and page.name NPC reuse (#5647) (`ad998ac`)
+
 ## 0.491.0 — 2026-12-01
 
 ### 주요 변경
