@@ -175,7 +175,7 @@ export function buildPiIntentNote(input: PiIntentNoteInput): string | null {
     : input.beodeulTown ? formatBeodeulTownNote(input.beodeulTown, input.targetMap)
     : null;
   const resolvedScope = input.selection && input.project?.maps && input.project?.tilesets
-    ? resolveEffectiveRegionScope(input.project as Project, input.selection.mapId, input.selection, input.requestText ?? "")
+    ? resolveEffectiveRegionScope(input.project as Project, input.selection.mapId, input.selection)
     : null;
   const scopeTilesetId = input.selection ? input.project?.maps?.[input.selection.mapId]?.tilesetId ?? null : null;
   const scopeNote = input.selection

@@ -13,8 +13,6 @@ export interface RegionBox {
   readonly height: number;
 }
 
-export type RegionEditIntentKind = "surroundings" | "replace" | "modify" | "general";
-
 export interface SelectedHouseInfo {
   readonly source: "layout" | "placement";
   readonly id: string;
@@ -75,7 +73,6 @@ export interface EffectiveRegionScope {
   readonly effective: RegionBox;
   readonly expanded: boolean;
   readonly expandReason: string | null;
-  readonly intentKind: RegionEditIntentKind;
   readonly overlappingHouses: readonly SelectedHouseInfo[];
   readonly doorTransfers: readonly SelectedTransferLink[];
   readonly insideEvents: readonly SelectedEventBrief[];
@@ -83,43 +80,13 @@ export interface EffectiveRegionScope {
   readonly eraGuidanceLine: string | null;
 }
 
-const SURROUNDINGS_INTENT_RE =
-  /주변|주위|근처|둘레|근방|앞마당|뒷마당|마당|앞에|옆에|뒤에|앞쪽|옆쪽|뒤쪽|테두리|경계|배경|환경|조경|정원|꾸며|꾸미|가꿔|가꾸|어울리게/u;
-
-const REPLACE_INTENT_RE =
-  /바꿔|바꾸|교체|변경|갈아|대체|대신|리모델|새로\s*(?:지어|만들|깔아|놓아|놔)|철거|없애|지워|치워|밀고|헐고|부수|부숴|초가|기와|한옥|오두막|통나무집|산장|텐트|천막|지붕|외관|모양|스타일/u;
-
-const MOVE_INTENT_RE =
-  /옮겨|옮기|이동|밀어|당겨|자리\s*(?:를\s*)?바꿔|옆으로|오른쪽으로|왼쪽으로|위쪽으로|아래쪽으로|동쪽으로|서쪽으로|북쪽으로|남쪽으로/u;
-
-const DOOR_INTERIOR_INTENT_RE = /실내|안쪽|내부|들어가|출입문|출입구|문.*(?:연결|이어|달아|만들)|문으로/u;
-
-const MODIFY_INTENT_RE = /수정|고쳐|고치|다듬|손봐|손보|개선|보완|정리|편집|바꾸|바꿔|꾸며|꾸미/u;
+/** 선택 영역 둘레에 자동으로 부여하는 순수 기하 작업 여유(이웃 집과 겹치지 않는 선에서 최대 +4칸). */
+const DEFAULT_GEOMETRIC_WORK_PAD = 4;
 
 const META_BUILDING_RE = /지붕|벽|외벽|집|건물|창문|문|기둥|울타리|담장|roof|wall|house|building|window|door|fence/iu;
 const META_WATER_RE = /물|바다|호수|강|연못|수면|하천|폭포|water|sea|river|lake|pond|ocean|shore/iu;
 const META_ROAD_RE = /길|포석|광장|도로|보도|바닥돌|오솔길|road|path|cobble|plaza|street|pave|sidewalk/iu;
 const META_FOREST_RE = /나무|숲|전나무|소나무|활엽|수관|덤불|풀숲|tree|forest|wood|pine|bush|canopy|trunk/iu;
-
-export function hasSurroundingsIntent(text: string): boolean {
-  return SURROUNDINGS_INTENT_RE.test(text);
-}
-
-export function hasReplaceIntent(text: string): boolean {
-  return REPLACE_INTENT_RE.test(text);
-}
-
-export function classifyRegionEditIntent(text: string): RegionEditIntentKind {
-  const trimmed = text.trim();
-  if (!trimmed) return "general";
-  const surroundings = hasSurroundingsIntent(trimmed);
-  const replace = hasReplaceIntent(trimmed);
-  // "집을 초가집으로 바꾸고 주변도 꾸며줘" 같이 둘 다 있으면 replace를 우선하되 아래 확장은 둘 다 합산한다.
-  if (replace) return "replace";
-  if (surroundings) return "surroundings";
-  if (MODIFY_INTENT_RE.test(trimmed)) return "modify";
-  return "general";
-}
 
 function clampBox(box: RegionBox, map: Pick<GameMap, "width" | "height">): RegionBox {
   const x0 = Math.max(0, Math.min(map.width - 1, Math.floor(box.x)));
@@ -225,27 +192,35 @@ function inferPlacementDoorAt(
   return undefined;
 }
 
-function findOverlappingHouses(map: GameMap, tileset: TilesetDef | undefined, selected: RegionBox): SelectedHouseInfo[] {
-  const out: SelectedHouseInfo[] = [];
+function partitionHousesBySelection(
+  map: GameMap,
+  tileset: TilesetDef | undefined,
+  selected: RegionBox,
+): { overlapping: SelectedHouseInfo[]; neighborFootprints: RegionBox[] } {
+  const overlapping: SelectedHouseInfo[] = [];
+  const neighborFootprints: RegionBox[] = [];
   for (const region of map.layoutPlan?.regions ?? []) {
     if (region.role !== "house") continue;
     const cells = collectHouseCells(map, region);
     if (cells.length === 0) continue;
+    const footprint = boundsOfCells(cells, region);
     let overlapCells = 0;
     for (const c of cells) if (inBox(c.x, c.y, selected)) overlapCells += 1;
-    if (overlapCells === 0) continue;
     const overlapRatio = overlapCells / cells.length;
     // 우연히 모서리 1칸만 스친 이웃 집은 선택 대상으로 오인하지 않는다.
-    if (overlapCells < 2 && overlapRatio < 0.15) continue;
+    if (overlapCells === 0 || (overlapCells < 2 && overlapRatio < 0.15)) {
+      neighborFootprints.push(footprint);
+      continue;
+    }
     const doorAt = region.doorAt
       ? { x: region.doorAt.x, y: region.doorAt.y }
       : inferPlacementDoorAt(map, tileset, region);
-    out.push({
+    overlapping.push({
       source: "layout",
       id: region.id,
       label: region.label || region.id,
       rect: { x: region.x, y: region.y, w: region.w, h: region.h },
-      footprint: boundsOfCells(cells, region),
+      footprint,
       ...(doorAt ? { doorAt } : {}),
       overlapCells,
       overlapRatio,
@@ -259,24 +234,82 @@ function findOverlappingHouses(map: GameMap, tileset: TilesetDef | undefined, se
       }
     }
     if (cells.length === 0) continue;
+    const footprint = boundsOfCells(cells, placement);
     let overlapCells = 0;
     for (const c of cells) if (inBox(c.x, c.y, selected)) overlapCells += 1;
-    if (overlapCells === 0) continue;
     const overlapRatio = overlapCells / cells.length;
-    if (overlapCells < 2 && overlapRatio < 0.15) continue;
+    if (overlapCells === 0 || (overlapCells < 2 && overlapRatio < 0.15)) {
+      neighborFootprints.push(footprint);
+      continue;
+    }
     const doorAt = inferPlacementDoorAt(map, tileset, placement);
-    out.push({
+    overlapping.push({
       source: "placement",
       id: placement.id,
       label: placement.kitId || placement.id,
       rect: { x: placement.x, y: placement.y, w: placement.w, h: placement.h },
-      footprint: boundsOfCells(cells, placement),
+      footprint,
       ...(doorAt ? { doorAt } : {}),
       overlapCells,
       overlapRatio,
     });
   }
-  return out;
+  return { overlapping, neighborFootprints };
+}
+
+/**
+ * core(원본 선택 + 겹친 집 용마루·문앞)를 사방 pad 칸까지 확장하되,
+ * 선택하지 않은 이웃 집(neighborFootprints) 안으로는 확장 여유가 침범하지 않도록 순수 기하로 각 변을 자른다.
+ */
+function expandAvoidingNeighbors(
+  core: RegionBox,
+  neighborFootprints: readonly RegionBox[],
+  map: Pick<GameMap, "width" | "height">,
+  pad: number,
+): RegionBox {
+  const cx0 = core.x;
+  const cy0 = core.y;
+  const cx1 = core.x + core.width;
+  const cy1 = core.y + core.height;
+  let x0 = Math.max(0, cx0 - pad);
+  let y0 = Math.max(0, cy0 - pad);
+  let x1 = Math.min(map.width, cx1 + pad);
+  let y1 = Math.min(map.height, cy1 + pad);
+
+  // 1) core 와 같은 행/열 띠에 놓인 상하좌우 이웃 집은 해당 방향 여유만 이웃 경계까지 줄인다.
+  for (const nb of neighborFootprints) {
+    const nx0 = nb.x;
+    const ny0 = nb.y;
+    const nx1 = nb.x + nb.width;
+    const ny1 = nb.y + nb.height;
+    if (ny0 < cy1 && ny1 > cy0) {
+      if (nx0 >= cx1 && nx0 < x1) x1 = Math.max(cx1, nx0);
+      if (nx1 <= cx0 && nx1 > x0) x0 = Math.min(cx0, nx1);
+    }
+    if (nx0 < cx1 && nx1 > cx0) {
+      if (ny0 >= cy1 && ny0 < y1) y1 = Math.max(cy1, ny0);
+      if (ny1 <= cy0 && ny1 > y0) y0 = Math.min(cy0, ny1);
+    }
+  }
+  // 2) 대각선 모서리에서 여전히 겹치는 이웃 집은 손실 폭이 작은 축의 여유를 잘라 분리한다.
+  for (const nb of neighborFootprints) {
+    const nx0 = nb.x;
+    const ny0 = nb.y;
+    const nx1 = nb.x + nb.width;
+    const ny1 = nb.y + nb.height;
+    if (x1 <= nx0 || x0 >= nx1 || y1 <= ny0 || y0 >= ny1) continue;
+    const cutRight = nx0 >= cx1 ? x1 - Math.max(cx1, nx0) : Number.POSITIVE_INFINITY;
+    const cutLeft = nx1 <= cx0 ? Math.min(cx0, nx1) - x0 : Number.POSITIVE_INFINITY;
+    const cutBottom = ny0 >= cy1 ? y1 - Math.max(cy1, ny0) : Number.POSITIVE_INFINITY;
+    const cutTop = ny1 <= cy0 ? Math.min(cy0, ny1) - y0 : Number.POSITIVE_INFINITY;
+    const minCut = Math.min(cutRight, cutLeft, cutBottom, cutTop);
+    if (!Number.isFinite(minCut)) continue;
+    if (minCut === cutRight) x1 = Math.max(cx1, nx0);
+    else if (minCut === cutLeft) x0 = Math.min(cx0, nx1);
+    else if (minCut === cutBottom) y1 = Math.max(cy1, ny0);
+    else y0 = Math.min(cy0, ny1);
+  }
+  return clampBox({ x: x0, y: y0, width: Math.max(1, x1 - x0), height: Math.max(1, y1 - y0) }, map);
 }
 
 function collectTransferCommands(commands: readonly unknown[] | undefined, out: { mapId: string; x: number; y: number }[]): void {
@@ -437,19 +470,18 @@ function summarizeTiles(map: GameMap, ts: TilesetDef | undefined, box: RegionBox
 }
 
 /**
- * 사용자의 드래그 선택과 요청 문장에서 실제 쓰기 허용 범위(effective)와 영역 안·주변 팩트를 계산한다.
+ * 사용자의 드래그 선택에서 실제 쓰기 허용 범위(effective)와 영역 안·주변 팩트를 순수 기하·메타데이터로만 계산한다.
+ * 자연어 정규식으로 요청 의도를 추측하지 않는다:
  * - 선택한 집의 용마루·문 앞 1칸을 포용해 부분 잘림·롤백을 막는다.
- * - "주변 꾸미기/수정" 요청은 선택 사각형 바깥 +4칸 띠까지 쓰기 허용한다.
- * - 기존 집/오브젝트 교체 요청은 크기 차이·문 앞 정리를 위해 +2칸 여유를 둔다.
+ * - 주변 꾸미기·교체 크기 차이·인접 이동·문 앞 연결이 모두 막히지 않도록 이웃 집을 침범하지 않는 선에서
+ *   최대 사방 +4칸의 안전 작업 여유를 부여하고, 실제 편집 범위 판단은 LLM이 사용자 원문을 보고 결정한다.
  */
 export function resolveEffectiveRegionScope(
   project: Project,
   mapId: string,
   selectedRegion: RegionBox,
-  instruction = "",
 ): EffectiveRegionScope {
   const map = project.maps[mapId];
-  const intentKind = classifyRegionEditIntent(instruction);
   if (!map || map.width <= 0 || map.height <= 0) {
     return {
       mapId,
@@ -457,7 +489,6 @@ export function resolveEffectiveRegionScope(
       effective: selectedRegion,
       expanded: false,
       expandReason: null,
-      intentKind,
       overlappingHouses: [],
       doorTransfers: [],
       insideEvents: [],
@@ -467,9 +498,9 @@ export function resolveEffectiveRegionScope(
   }
   const selected = clampBox(selectedRegion, map);
   const tileset = project.tilesets[map.tilesetId];
-  const overlappingHouses = findOverlappingHouses(map, tileset, selected);
+  const { overlapping: overlappingHouses, neighborFootprints } = partitionHousesBySelection(map, tileset, selected);
 
-  let working: RegionBox = selected;
+  let core: RegionBox = selected;
   const reasons: string[] = [];
 
   // 1) 선택한 집이 있으면 용마루(footprint) + 문 앞 1칸을 포함해 교체/정리 시 집 경계 롤백을 막는다.
@@ -481,54 +512,26 @@ export function resolveEffectiveRegionScope(
         width: house.footprint.width,
         height: house.footprint.height + 1,
       };
-      working = unionBox(working, withDoorFront);
+      core = unionBox(core, withDoorFront);
     }
+    core = clampBox(core, map);
     if (
-      working.x !== selected.x || working.y !== selected.y
-      || working.width !== selected.width || working.height !== selected.height
+      core.x !== selected.x || core.y !== selected.y
+      || core.width !== selected.width || core.height !== selected.height
     ) {
       reasons.push("선택한 집 전체·문 앞 포용");
     }
   }
 
-  // 2) 이동/주변/교체 의도에 따라 작업 범위를 자동 확장한다.
-  const surroundings = hasSurroundingsIntent(instruction);
-  const replace = hasReplaceIntent(instruction);
-  const move = MOVE_INTENT_RE.test(instruction);
-  if (move) {
-    const distMatch = instruction.match(/(\d+)\s*칸/u);
-    const delta = Math.min(6, Math.max(2, distMatch ? Number(distMatch[1]) + 1 : 3));
-    const goRight = /오른쪽|동쪽|우측/u.test(instruction);
-    const goLeft = /왼쪽|서쪽|좌측/u.test(instruction);
-    const goUp = /위쪽|위로|북쪽/u.test(instruction);
-    const goDown = /아래쪽|아래로|밑으로|남쪽/u.test(instruction);
-    const anyDir = goRight || goLeft || goUp || goDown;
-    working = padBox(
-      working,
-      anyDir ? (goLeft ? delta : 1) : delta,
-      anyDir ? (goUp ? delta : 1) : delta,
-      anyDir ? (goRight ? delta : 1) : delta,
-      anyDir ? (goDown ? delta : 1) : delta,
-    );
-    reasons.push(`이동 목적지 여유(+${delta}칸)`);
-  } else if (surroundings) {
-    working = padBox(working, 4, 4, 4, 4);
-    reasons.push("주변 수정·꾸미기(+4칸)");
-  } else if (replace && overlappingHouses.length > 0) {
-    // 3) 집 교체 요청: 새 건물(초가집 등)이 기존 집보다 1~2칸 더 넓거나 높을 수 있으므로 사방 +2칸 여유.
-    working = padBox(working, 2, 2, 2, 2);
-    reasons.push("건물 교체 크기·문 앞 여유(+2칸)");
-  } else if (replace && selected.width <= 4 && selected.height <= 4) {
-    working = padBox(working, 1, 1, 1, 1);
-    reasons.push("오브젝트 교체 여유(+1칸)");
-  } else if (DOOR_INTERIOR_INTENT_RE.test(instruction) && overlappingHouses.length === 0) {
-    // stamp_object 로 놓은 건물(structurePlacements 미등록)을 드래그해 실내·출입문을 연결할 때도
-    // 문 앞 1칸(남쪽 +1줄)에 출입구 이벤트를 놓을 수 있게 여유를 포함한다.
-    working = padBox(working, 0, 0, 0, 1);
-    reasons.push("출입문 앞 1칸 포용");
+  // 2) 선택하지 않은 이웃 집을 침범하지 않는 한도 내에서 사방 +4칸 작업 여유를 일관되게 부여한다(자연어 의도 추측 없음).
+  const effective = expandAvoidingNeighbors(core, neighborFootprints, map, DEFAULT_GEOMETRIC_WORK_PAD);
+  if (
+    effective.x !== core.x || effective.y !== core.y
+    || effective.width !== core.width || effective.height !== core.height
+  ) {
+    reasons.push("주변·교체·이동 안전 여유(이웃 집 제외)");
   }
 
-  const effective = clampBox(working, map);
   const expanded = effective.x !== selected.x
     || effective.y !== selected.y
     || effective.width !== selected.width
@@ -549,7 +552,6 @@ export function resolveEffectiveRegionScope(
     project,
     mapId,
     overlappingHouses.map((h) => h.label),
-    instruction,
   );
 
   return {
@@ -558,7 +560,6 @@ export function resolveEffectiveRegionScope(
     effective,
     expanded,
     expandReason: expanded && reasons.length > 0 ? reasons.join(" · ") : null,
-    intentKind,
     overlappingHouses,
     doorTransfers,
     insideEvents,
@@ -567,12 +568,12 @@ export function resolveEffectiveRegionScope(
   };
 }
 
-/** 모델이 선택 영역의 실물(기존 집·실내 연결·확장 작업 범위·주변 지형)을 첫 턴에 바로 읽도록 요약 줄을 만든다. */
+/** 모델이 선택 영역의 실물(기존 집·실내 연결·작업 허용 범위·주변 지형·시대 기준)을 첫 턴에 바로 읽도록 중립 사실 스냅샷을 만든다. */
 export function formatRegionSnapshotLines(scope: EffectiveRegionScope): string[] {
   const lines: string[] = [];
   if (scope.expanded) {
     lines.push(
-      `- 작업 허용 범위(${scope.expandReason ?? "확장"}): (${scope.effective.x},${scope.effective.y}) ${scope.effective.width}×${scope.effective.height} (x=${scope.effective.x}..${scope.effective.x + scope.effective.width - 1}, y=${scope.effective.y}..${scope.effective.y + scope.effective.height - 1}). 선택 대상 (${scope.selected.x},${scope.selected.y}) ${scope.selected.width}×${scope.selected.height} 과 그 주변 작업에 이 허용 범위 안의 좌표를 써라.`,
+      `- 작업 허용 범위(${scope.expandReason ?? "기하 여유"}): (${scope.effective.x},${scope.effective.y}) ${scope.effective.width}×${scope.effective.height} (x=${scope.effective.x}..${scope.effective.x + scope.effective.width - 1}, y=${scope.effective.y}..${scope.effective.y + scope.effective.height - 1}). 사용자가 직접 드래그한 원본 대상은 (${scope.selected.x},${scope.selected.y}) ${scope.selected.width}×${scope.selected.height} 이며, 주변 꾸미기·건물 크기 차이·문 앞 연결·인접 이동이 필요할 때 이 허용 범위 안의 좌표를 쓸 수 있다(선택 영역 안만 수정하는 요청이면 원본 선택 범위 안에 맞춘다).`,
     );
   }
   if (scope.overlappingHouses.length > 0) {
@@ -586,24 +587,14 @@ export function formatRegionSnapshotLines(scope: EffectiveRegionScope): string[]
       .join(" / ");
     lines.push(`- 선택 안에 기존 집이 있다: ${houseDesc}.`);
     const first = scope.overlappingHouses[0]!;
-    if (first.doorAt) {
-      lines.push(
-        `- 기존 집의 실내를 새로 만들어 연결할 때는 외관을 덮어쓰지 말고(build_region_place 금지), 사용자에게 문 타일을 다시 찍어 달라고 되묻지 말고 위 추론된 문(${first.doorAt.x},${first.doorAt.y})·문앞(${first.doorAt.x},${first.doorAt.y + 1}) 좌표를 그대로 사용해 make_place(type:"interior", target:"new") 또는 build_hand_interior_room 으로 실내 맵을 만든 뒤 create_transfer_pair 로 바로 왕복 연결한다.`,
-      );
-    }
-    if (scope.intentKind === "replace" || scope.intentKind === "modify") {
-      const fp = first.footprint;
-      lines.push(
-        `- 기존 집을 다른 건물(초가집·오두막·한옥 등)로 교체하려면 먼저 tile_erase({mapId:"${scope.mapId}", rect:{x:${fp.x},y:${fp.y},w:${fp.width},h:${fp.height}}, includeHouses:true})로 기존 집과 보호 영역을 깨끗이 철거한 뒤, list_spatial_designs({kind:"object", query:"...", mapId:"${scope.mapId}"})(없으면 store_search)로 맞는 건물 킷을 찾아 stamp_object({objectId, mapId:"${scope.mapId}", x, y, site:"exact"})로 배치한다(또는 stamp_object에 onOverlap:"replace"를 써도 기존 집이 정리된다).`,
-      );
-    } else if (scope.intentKind === "surroundings") {
-      lines.push(
-        `- 요청이 주변 꾸미기·조경이면 위 기존 집 자체는 건드리지 말고, 집 바깥 허용 범위 (${scope.effective.x},${scope.effective.y}) ${scope.effective.width}×${scope.effective.height} 의 빈 땅에 furnish_outdoor_area / lay_beodeul_grass / stamp_object(onOverlap:"nearest") / place_props / paint_road 로 마당·꽃밭·울타리·길·소품을 조화롭게 꾸민다.`,
-      );
-    }
-  } else if (scope.intentKind === "surroundings") {
+    const fp = first.footprint;
     lines.push(
-      `- 주변 꾸미기 요청: 허용 범위 (${scope.effective.x},${scope.effective.y}) ${scope.effective.width}×${scope.effective.height} 안에서 기존 건물·이벤트를 보존하며 furnish_outdoor_area / lay_beodeul_grass / stamp_object(onOverlap:"nearest") / place_props / paint_road 로 주변을 꾸민다.`,
+      `- 기존 집 처리 방법(사용자 요청에 맞는 경로 선택):`
+      + ` ① 교체·철거면 먼저 tile_erase({mapId:"${scope.mapId}", rect:{x:${fp.x},y:${fp.y},w:${fp.width},h:${fp.height}}, includeHouses:true})로 기존 집을 깨끗이 철거한 뒤 list_spatial_designs({kind:"object", query:"...", mapId:"${scope.mapId}"})→stamp_object로 배치(또는 stamp_object에 onOverlap:"replace").`
+      + ` ② 주변 꾸미기·조경이면 기존 집 본체는 건드리지 말고 집 바깥 허용 범위의 빈 땅에 furnish_outdoor_area / lay_beodeul_grass / stamp_object(onOverlap:"nearest") / place_props / paint_road 사용.`
+      + (first.doorAt
+        ? ` ③ 실내 신축·연결이면 외관은 보존하고(build_region_place 금지) 되묻지 말고 위 추론된 문(${first.doorAt.x},${first.doorAt.y})·문앞(${first.doorAt.x},${first.doorAt.y + 1}) 좌표로 실내 맵 생성 후 create_transfer_pair 로 바로 왕복 연결.`
+        : ""),
     );
   }
   if (scope.doorTransfers.length > 0) {
@@ -616,12 +607,7 @@ export function formatRegionSnapshotLines(scope: EffectiveRegionScope): string[]
         return `${l.eventName}[${l.eventId}]@(${l.x},${l.y}) → 실내 맵 ${l.targetMapId}「${l.targetMapName}」${ret}`;
       })
       .join(" / ");
-    lines.push(`- 기존 실내 연결: ${linkDesc}.`);
-    if (scope.intentKind === "replace" || scope.intentKind === "modify") {
-      lines.push(
-        `- 기존 집을 교체할 때 새 실내 맵을 중복으로 만들지 말고, 새 건물의 입구 문/문앞 좌표에 맞춰 위 기존 이동 이벤트와 실내 복귀 이벤트의 좌표만 갱신(upsert_event 또는 delete_event + create_transfer_pair)해 기존 실내 연결을 유지한다.`,
-      );
-    }
+    lines.push(`- 기존 실내 연결: ${linkDesc} — 기존 집을 교체할 때는 새 실내 맵을 중복으로 만들지 말고 새 건물의 입구 문/문앞 좌표에 맞춰 위 이동 이벤트와 실내 복귀 이벤트의 좌표만 갱신해 연결을 유지한다.`);
   }
   if (scope.insideEvents.length > 0 && scope.doorTransfers.length === 0) {
     const evList = scope.insideEvents.slice(0, 6).map((e) => `${e.name}[${e.id}](${e.x},${e.y})`).join(", ");
