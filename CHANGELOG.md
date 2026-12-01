@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.505.0 — 2026-12-01
+
+### 주요 변경
+
+- **doors,interior** — overhaul 85 doors, add 15 compact 1w + 50 special doors & hybrid door motion (#5706) (`44d9335`)
+
+### 기능
+
+- **doors,interior** — overhaul 85 doors, add 15 compact 1w + 50 special doors & hybrid door motion (#5706) (`44d9335`)
+
 ## 0.504.0 — 2026-12-01
 
 ### 주요 변경
