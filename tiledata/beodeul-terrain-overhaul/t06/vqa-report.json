@@ -9,7 +9,11 @@
       "sha256": "f52a1bb9b72c7774c4617792958a2d5bf4422b57334bf0b536a7f04fe749038f",
       "defects": [],
       "reason": "All Cycle-1 repeating moss tufts and dark pit dots in b00 are eliminated; b00 now uses a clean 8px running-bond staggered dungeon flagstone rhythm down the 2-wide road and 5x4 perimeter. Horizontal courses align seamlessly across the b00/m==255 boundary, while m==255 introduces natural slab-width variation and 6 sparse muted-olive moss wisps tucked strictly into interior mortar T-junctions. Flush 3/4 stone curb on both [L: grass] and [R: stone] with zero green halo.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ter_labyrinth_moss_slab.png": "55e731b6f5448da2e9ac8ca1eabef37e860e01d40acf63292956f8542f645eaf"
+      },
+      "cellsSha256": "05fa0c4ee2d5a446726767201137172c6ddd5f5993fb79211c84a965263a9d9c"
     },
     {
       "id": "beodeul_ter_abyss_basalt_ledge",
@@ -18,7 +22,11 @@
       "sha256": "011ab04daf1142094dbc1c2e12c276c7e34d8c4328444947a0ed91a34e51074d",
       "defects": [],
       "reason": "Landmark-free interlocked polygonal basalt column tops in b00 tile cleanly down the 2-wide road and 5x4 perimeter without repeating pinholes or grid seams. The 3x2 m==255 interior integrates seamlessly across all boundaries with subtle column-face variation and sparse low-contrast chips. Crisp dark basalt 3/4 curb on both [L: grass] and [R: stone] with zero grass halo.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ter_abyss_basalt_ledge.png": "c0f2213526fc770a1a314009d486f133bb4d62239abc78e64e13789b2706f62f"
+      },
+      "cellsSha256": "89e84e4220ce4bed1645ff9ca05caa34706f17cff10f3fc5b3d8aec116ab65bf"
     },
     {
       "id": "beodeul_ter_citadel_ash_brick",
@@ -27,7 +35,11 @@
       "sha256": "20803384d3bb03f78c57dcc79e03659cf94f8663aba4f0ea362c8ee87db18281",
       "defects": [],
       "reason": "The Cycle-1 repeating dark pinhole and high-contrast brick pair in b00 are completely resolved; b00 now renders smooth, calm staggered running-bond ash-charcoal fortress brickwork down the 2-wide road and outer ring. Mortar courses align 100% flush across the b00/m==255 seam, with restrained warm-ash weathering and varied stretcher widths confined to m==255. Clean 3/4 stone curb on both [L: grass] and [R: stone] with zero grass halo.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ter_citadel_ash_brick.png": "929543d3cab481d2b0152f5bcb6d71babe964872769ef69ef1e48242aae2514d"
+      },
+      "cellsSha256": "f3808d8909c61d3479fbf7e95e2ad375ea3a1b3616835f0528e2ce3826f871b9"
     },
     {
       "id": "beodeul_ter_obsidian_altar_tile",
@@ -36,7 +48,11 @@
       "sha256": "9d75089846a9ad458670330f3df1dba3cd686e714a482241a2957e5e5e0551e2",
       "defects": [],
       "reason": "The busy 8x8 waffle-button sub-grid and repeating violet corner glint from Cycle 1 have been replaced with calm, monumental 16x8 staggered running-bond obsidian sanctum slabs in b00. Course lines flow seamlessly into the 3x2 m==255 interior, where subtle low-contrast muted-plum/violet sanctum bevel inlays appear sparingly without noisy 1px dots. Crisp dark obsidian 3/4 curb on both [L: grass] and [R: stone] with zero grass halo.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ter_obsidian_altar_tile.png": "907ba1d0bc6e8a8d4dcc280193cabe82d350fd842bc6fc9225fb02d177768217"
+      },
+      "cellsSha256": "b05f3d0732f2e6de554381242955509a01044a19237e6492f9658e1c869b166b"
     },
     {
       "id": "beodeul_ground_corrupt_miasma",
@@ -45,7 +61,11 @@
       "sha256": "39c5b272a628a68ec9501a56e637a8a08750fd7e83cce0ce96a6d89967a50d26",
       "defects": [],
       "reason": "Cycle-1 diagonal S-cracks, 16px horizontal ladder rungs, and repeating 4-dot magenta speckles in b00 are completely gone. b00 now uses calm, landmark-free irregular polygonal demon-slate plates that interlock seamlessly across 16px boundaries and across the b00/m==255 seam, while m==255 adds organic polygon variation and 3-4 recessed joints with a restrained, low-contrast dark-plum miasma glow. Clean 3/4 demon-slate curb on both [L: grass] and [R: stone] with zero grass halo.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_corrupt_miasma.png": "8f4c32978483d9da41444a1e8e34491115900d08f52918c06a97ac2057729629"
+      },
+      "cellsSha256": "d1cbb503b3472736e5f81c27afa74ba9f2ea2ce37356d7d4be0d336c53e1d70a"
     }
   ]
 }

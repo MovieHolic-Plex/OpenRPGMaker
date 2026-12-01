@@ -15,7 +15,9 @@ Eliminates the three classic procedural autotile failures:
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -153,6 +155,21 @@ def verify_shared_seam_64(
     inner_grad = max(0.35, inner_sum / max(1, inner_cnt))
 
     # Cross-boundary seam consistency:
+    # 0) Exact shared-seam RGBA border ring check: every sub-cell `b01..b15` MUST match `b00`
+    #    at identical border coordinates (`x in {0, 15}` or `y in {0, 15}`).
+    border_coords = [(x, y) for y in range(16) for x in range(16) if x in (0, 15) or y in (0, 15)]
+    border_pixel_mismatches = 0
+    for j in range(1, 16):
+        sx, sy = (j % 4) * 16, (j // 4) * 16
+        for bx, by in border_coords:
+            if px[bx, by] != px[sx + bx, sy + by]:
+                border_pixel_mismatches += 1
+    if border_pixel_mismatches > 0:
+        errors.append(
+            f"shared_seam_border_mismatch={border_pixel_mismatches}px "
+            "(every subcell b01..b15 must match b00 RGBA on all border pixels)"
+        )
+
     # 1) `border_mismatch`: how much sub-cell borders (`x in {0,15}`, `y in {0,15}`) diverge from `b00`!
     #    If `b00..b15` share their 16px-periodic seam ring, `border_mismatch` is 0.0; if an unaligned
     #    64x64 Perlin blob was sliced into 4x4, `border_mismatch` spikes!
@@ -721,8 +738,8 @@ def render_composite_test_patch(
     for y in (3, 4):
         for x in (9, 10):
             grid[y][x] = True
-    # Single-cell accent at (9, 1) to test m=0 isolated cell
-    grid[1][9] = True
+    # Single-cell accent at (10, 0) to test m=0 isolated cell (zero cardinal/diagonal neighbors)
+    grid[0][10] = True
 
     im = Image.new("RGBA", (w * TILE_SIZE, h * TILE_SIZE))
     for y in range(h):
@@ -808,13 +825,97 @@ def render_dual_context_qa_card(
     return card
 
 
+def compute_terrain_cells_digest(cells_root: str | Path, tid: str, frames: int = 1) -> str:
+    """Compute a canonical SHA-256 digest binding every baked 16x16 cell (47 masks + 16 bodies x frames)."""
+    root = Path(cells_root)
+    is_liq = frames > 1
+    h = hashlib.sha256()
+    for f in range(frames):
+        sub = root / tid / f"f{f}" if is_liq else root / tid
+        for m in CANON_47:
+            cp = sub / f"m{m:03d}.png"
+            if not cp.is_file():
+                raise FileNotFoundError(f"missing terrain cell: {cp}")
+            h.update(f"f{f}/m{m:03d}:{pixel_sha256(cp)}\n".encode("ascii"))
+        for b_idx in range(16):
+            bp = sub / f"b{b_idx:02d}.png"
+            if not bp.is_file():
+                raise FileNotFoundError(f"missing terrain body cell: {bp}")
+            h.update(f"f{f}/b{b_idx:02d}:{pixel_sha256(bp)}\n".encode("ascii"))
+    return h.hexdigest()
+
+
+def resolve_manifest_masters(manifest_path: str | Path, item: dict[str, Any]) -> list[tuple[str, Path]]:
+    """Resolve `(rel_key, resolved_path)` pairs for every 64x64 master belonging to a manifest entry."""
+    base = Path(manifest_path).resolve().parent
+    tid = str(item.get("id", ""))
+    frames = max(1, int(item.get("frames", 1)))
+    mshas = item.get("masterSha256s")
+    if isinstance(mshas, dict) and mshas:
+        return [(str(rel), (base / str(rel)).resolve()) for rel in mshas.keys()]
+    masters_list = item.get("masters")
+    if isinstance(masters_list, list) and masters_list:
+        return [(str(rel), (base / str(rel)).resolve()) for rel in masters_list]
+    single = item.get("master")
+    if isinstance(single, str) and single.strip():
+        return [(single, (base / single).resolve())]
+    if frames > 1:
+        return [(f"masters/{tid}-f{f}.png", (base / "masters" / f"{tid}-f{f}.png").resolve()) for f in range(frames)]
+    cand_sub = (base / "masters" / f"{tid}.png").resolve()
+    cand_flat = (base / f"{tid}.png").resolve()
+    if cand_flat.is_file() and not cand_sub.is_file():
+        return [(f"{tid}.png", cand_flat)]
+    return [(f"masters/{tid}.png", cand_sub)]
+
+
+def manifest_liquid_map(manifest_path: str | Path) -> dict[Path, bool]:
+    """Return a map from resolved master PNG path -> validated per-item liquid flag from a terrain manifest."""
+    mp = Path(manifest_path)
+    if not mp.is_file():
+        return {}
+    doc = json.loads(mp.read_text(encoding="utf-8"))
+    entries = doc.get("terrains") or doc.get("items") or []
+    out: dict[Path, bool] = {}
+    for item in entries:
+        if not isinstance(item, dict) or "id" not in item:
+            continue
+        is_liq = bool(item.get("liquid")) or int(item.get("frames", 1)) > 1
+        for _rel, p in resolve_manifest_masters(mp, item):
+            out[p] = is_liq
+    return out
+
+
+def _is_carbon_medium_vqa(vqa: dict[str, Any]) -> bool:
+    """Require exact Gemini 4 Carbon model ID with medium thought_level."""
+    raw_model = vqa.get("model")
+    if not isinstance(raw_model, str):
+        return False
+    norm = " ".join(raw_model.strip().lower().split())
+    thought = vqa.get("thought_level", vqa.get("thinkingLevel"))
+    if norm == "gemini-4-carbon (thought_level: medium)":
+        if thought is not None and (not isinstance(thought, str) or thought.strip().lower() != "medium"):
+            return False
+        return True
+    if norm == "gemini-4-carbon":
+        return isinstance(thought, str) and thought.strip().lower() == "medium"
+    return False
+
+
 def verify_vqa_receipts(
     manifest_path: str | Path,
     vqa_report_path: str | Path,
     *,
     min_score: float = 8.0,
+    selected_masters: list[Path] | tuple[Path, ...] | None = None,
+    require_master_digests: bool = False,
+    require_cells_digest: bool = False,
+    cells_root: str | Path | None = None,
 ) -> tuple[bool, list[str]]:
-    """Verify SHA-bound Carbon 4 Medium adversarial VQA verdicts for every terrain/liquid in a batch."""
+    """Verify SHA-bound Carbon 4 Medium adversarial VQA verdicts for terrain/liquid masters and baked cells."""
+    if isinstance(min_score, bool) or not isinstance(min_score, (int, float)) or not math.isfinite(float(min_score)):
+        return False, [f"min_score must be a finite number, got {min_score!r}"]
+    min_score_f = float(min_score)
+
     mp = Path(manifest_path)
     vp = Path(vqa_report_path)
     if not mp.is_file():
@@ -825,28 +926,60 @@ def verify_vqa_receipts(
     manifest = json.loads(mp.read_text(encoding="utf-8"))
     vqa = json.loads(vp.read_text(encoding="utf-8"))
 
-    model = str(vqa.get("model", ""))
-    if "gemini-4-carbon" not in model:
-        return False, [f"adversarial VQA model must be gemini-4-carbon (medium), got {model!r}"]
+    if not _is_carbon_medium_vqa(vqa):
+        return False, [
+            f"adversarial VQA model must be exact gemini-4-carbon (thought_level: medium), got {vqa.get('model')!r}"
+        ]
 
     verdicts: dict[str, dict[str, Any]] = {
         str(entry["id"]): entry for entry in vqa.get("items", []) if isinstance(entry, dict) and "id" in entry
     }
     errors: list[str] = []
-    entries = manifest.get("terrains") or manifest.get("items") or []
+    entries = [e for e in (manifest.get("terrains") or manifest.get("items") or []) if isinstance(e, dict) and "id" in e]
     if not entries:
         return False, [f"no terrain entries in {mp}"]
 
+    entry_by_id: dict[str, dict[str, Any]] = {}
+    entry_masters: dict[str, list[tuple[str, Path]]] = {}
+    master_owner: dict[Path, tuple[str, str]] = {}
     for item in entries:
         tid = str(item["id"])
-        qa_card_rel = item.get("qaCard")
-        expected_sha = str(item.get("qaCardSha256") or item.get("masterSha256") or "")
-        if qa_card_rel:
-            card_p = (mp.parent / str(qa_card_rel)).resolve()
-            if not card_p.is_file():
-                errors.append(f"{tid}: missing qaCard {card_p}")
+        entry_by_id[tid] = item
+        ms = resolve_manifest_masters(mp, item)
+        entry_masters[tid] = ms
+        for rel_key, mpath in ms:
+            master_owner[mpath] = (tid, rel_key)
+
+    selected_by_tid: dict[str, list[tuple[str, Path]]] = {}
+    if selected_masters is not None:
+        for sp in selected_masters:
+            rp = Path(sp).resolve()
+            owner = master_owner.get(rp)
+            if owner is None:
+                errors.append(f"{Path(sp).name}: selected master is not covered by manifest {mp.name}")
                 continue
-            expected_sha = pixel_sha256(card_p)
+            tid, rel_key = owner
+            selected_by_tid.setdefault(tid, []).append((rel_key, rp))
+        target_ids = list(selected_by_tid.keys())
+    else:
+        target_ids = [str(item["id"]) for item in entries]
+
+    for tid in target_ids:
+        item = entry_by_id[tid]
+        qa_card_rel = item.get("qaCard")
+        if not isinstance(qa_card_rel, str) or not qa_card_rel.strip():
+            errors.append(f"{tid}: manifest entry missing required qaCard")
+            continue
+        card_p = (mp.parent / qa_card_rel).resolve()
+        if not card_p.is_file():
+            errors.append(f"{tid}: missing qaCard {card_p}")
+            continue
+        expected_sha = pixel_sha256(card_p)
+        declared_card_sha = item.get("qaCardSha256")
+        if declared_card_sha is not None and str(declared_card_sha) != expected_sha:
+            errors.append(
+                f"{tid}: manifest qaCardSha256 mismatch (manifest={str(declared_card_sha)[:12]} != current={expected_sha[:12]})"
+            )
 
         rec = verdicts.get(tid)
         if rec is None:
@@ -855,12 +988,72 @@ def verify_vqa_receipts(
         if str(rec.get("verdict", "")).upper() != "PASS":
             errors.append(f"{tid}: VQA verdict={rec.get('verdict')!r} ({rec.get('reason', 'no reason')})")
             continue
-        score = float(rec.get("score", 0.0))
-        if score < min_score:
-            errors.append(f"{tid}: VQA score={score:.1f} < {min_score:.1f}")
-        if expected_sha and str(rec.get("sha256", "")) != expected_sha:
+
+        raw_score = rec.get("score")
+        if raw_score is None or isinstance(raw_score, bool):
+            errors.append(f"{tid}: malformed VQA score={raw_score!r}")
+            continue
+        try:
+            score = float(raw_score)
+        except (TypeError, ValueError):
+            errors.append(f"{tid}: malformed VQA score={raw_score!r}")
+            continue
+        if not math.isfinite(score):
+            errors.append(f"{tid}: non-finite VQA score={raw_score!r}")
+            continue
+        if score < min_score_f:
+            errors.append(f"{tid}: VQA score={score:.1f} < {min_score_f:.1f}")
+
+        rec_sha = str(rec.get("sha256", ""))
+        if not rec_sha or rec_sha != expected_sha:
             errors.append(
-                f"{tid}: VQA sha256 mismatch (receipt={str(rec.get('sha256', ''))[:12]} != current={expected_sha[:12]})"
+                f"{tid}: VQA sha256 mismatch (receipt={rec_sha[:12]} != current={expected_sha[:12]})"
             )
+
+        # Verify master digests for selected masters (or all masters when require_master_digests is set)
+        rec_mshas = rec.get("masterSha256s") if isinstance(rec.get("masterSha256s"), dict) else {}
+        item_mshas = item.get("masterSha256s") if isinstance(item.get("masterSha256s"), dict) else {}
+        all_ms = entry_masters[tid]
+        masters_to_check = selected_by_tid[tid] if selected_masters is not None else all_ms
+        must_bind_master = (selected_masters is not None) or require_master_digests or bool(rec_mshas or item_mshas or rec.get("masterSha256") or item.get("masterSha256"))
+        if must_bind_master:
+            for rel_key, mpath in masters_to_check:
+                rec_b = rec_mshas.get(rel_key) or rec_mshas.get(mpath.name) or (rec.get("masterSha256") if len(all_ms) == 1 else None)
+                item_b = item_mshas.get(rel_key) or item_mshas.get(mpath.name) or (item.get("masterSha256") if len(all_ms) == 1 else None)
+                if rec_b and item_b and str(rec_b) != str(item_b):
+                    errors.append(f"{tid}: master digest mismatch between manifest and receipt for {rel_key}")
+                    continue
+                bound_msha = str(rec_b or item_b or "")
+                if not bound_msha:
+                    errors.append(f"{tid}: missing bound master digest for {rel_key}")
+                    continue
+                if not mpath.is_file():
+                    errors.append(f"{tid}: missing master PNG {mpath}")
+                    continue
+                live_msha = pixel_sha256(mpath)
+                if live_msha != bound_msha:
+                    errors.append(
+                        f"{tid}: master {rel_key} sha256 mismatch (bound={bound_msha[:12]} != current={live_msha[:12]})"
+                    )
+
+        # Verify per-cell rollup digest when required or when cellsSha256 is bound and cells_root is present
+        croot = Path(cells_root) if cells_root is not None else (mp.parent / "cells")
+        rec_csha = str(rec.get("cellsSha256") or "")
+        item_csha = str(item.get("cellsSha256") or "")
+        if require_cells_digest or (rec_csha and (croot / tid).is_dir()):
+            if not rec_csha:
+                errors.append(f"{tid}: missing receipt-bound cellsSha256")
+                continue
+            if item_csha and item_csha != rec_csha:
+                errors.append(f"{tid}: manifest/receipt cellsSha256 mismatch")
+                continue
+            try:
+                live_csha = compute_terrain_cells_digest(croot, tid, max(1, int(item.get("frames", 1))))
+                if live_csha != rec_csha:
+                    errors.append(
+                        f"{tid}: baked cellsSha256 mismatch (receipt={rec_csha[:12]} != current={live_csha[:12]})"
+                    )
+            except FileNotFoundError as exc:
+                errors.append(f"{tid}: {exc}")
 
     return (len(errors) == 0), errors

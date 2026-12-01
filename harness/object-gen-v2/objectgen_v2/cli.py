@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 from .pack import build_store_pack
 from .palette import URBAN_SCALE_CLASSES, load_palette, verify_sprite
 from .sheet import build_contact_sheets, build_gallery_html
-from .terrain import verify_shared_seam_64, verify_vqa_receipts
+from .terrain import manifest_liquid_map, verify_shared_seam_64, verify_vqa_receipts
 
 
 def _collect_1x_pngs(target: Path) -> list[Path]:
@@ -118,15 +119,27 @@ def cmd_init_batch(args: argparse.Namespace) -> int:
 
 
 def cmd_verify_terrain(args: argparse.Namespace) -> int:
+    for opt_name, opt_val in (
+        ("--max-oklab-dl", args.max_oklab_dl),
+        ("--max-adj-dl", args.max_adj_dl),
+        ("--max-seam-ratio", args.max_seam_ratio),
+        ("--min-vqa-score", args.min_vqa_score),
+    ):
+        if opt_val is not None and not math.isfinite(float(opt_val)):
+            print(f"{opt_name} must be finite, got {opt_val!r}", file=sys.stderr)
+            return 1
+
     allowed = load_palette(args.palette) if args.palette else None
     pngs = _collect_1x_pngs(Path(args.path))
     if not pngs:
         print(f"No 1x PNGs found under {args.path}", file=sys.stderr)
         return 1
 
+    liquid_by_master = manifest_liquid_map(args.manifest) if args.manifest else {}
+
     failed = 0
     for p in pngs:
-        is_liq = args.liquid or ("liquid" in p.stem or "water" in p.stem)
+        is_liq = bool(args.liquid) or liquid_by_master.get(p.resolve(), False)
         rep = verify_shared_seam_64(
             p,
             allowed,
@@ -149,7 +162,12 @@ def cmd_verify_terrain(args: argparse.Namespace) -> int:
         if not args.manifest:
             print("--require-vqa requires --manifest <manifest.json>", file=sys.stderr)
             return 1
-        vqa_ok, vqa_errs = verify_vqa_receipts(args.manifest, args.require_vqa, min_score=args.min_vqa_score)
+        vqa_ok, vqa_errs = verify_vqa_receipts(
+            args.manifest,
+            args.require_vqa,
+            min_score=args.min_vqa_score,
+            selected_masters=pngs,
+        )
         if not vqa_ok:
             for e in vqa_errs:
                 print(f"[VQA-FAIL] {e}", file=sys.stderr)

@@ -154,7 +154,15 @@ class ObjectGenV2CliTest(unittest.TestCase):
     def test_verify_terrain_shared_seam_and_vqa_receipt_gate(self) -> None:
         from PIL import Image
         from objectgen_v2.palette import pixel_sha256
-        from objectgen_v2.terrain import BasinRimSpec, render_dual_context_qa_card, synthesize_basin_47
+        from objectgen_v2.terrain import (
+            BasinRimSpec,
+            CANON_47,
+            compute_terrain_cells_digest,
+            render_composite_test_patch,
+            render_dual_context_qa_card,
+            synthesize_basin_47,
+            verify_vqa_receipts,
+        )
 
         with tempfile.TemporaryDirectory() as tmp:
             t = Path(tmp)
@@ -211,19 +219,66 @@ class ObjectGenV2CliTest(unittest.TestCase):
             card_p = t / "qa-card.png"
             card.save(card_p)
 
+            # Isolated sample at (10, 0) in render_composite_test_patch must select mask 0
+            sentinel_cells = dict(cells)
+            sentinel_cells[0] = Image.new("RGBA", (16, 16), (0xDB, 0x35, 0x3A, 255))
+            patch = render_composite_test_patch(sentinel_cells, bodies, bg)
+            self.assertEqual(patch.getpixel((10 * 16 + 8, 8)), (0xDB, 0x35, 0x3A, 255))
+
+            # Single-pixel border mismatch in b15 must fail exact shared-seam border check
+            one_px_border_bad = good.copy()
+            one_px_border_bad.putpixel((3 * 16 + 0, 3 * 16 + 7), (0x85, 0x80, 0x8D, 255))
+            border_bad_p = t / "ter-border-1px.png"
+            one_px_border_bad.save(border_bad_p)
+            self.assertEqual(main(["verify-terrain", str(border_bad_p), "--palette", str(PALETTE)]), 1)
+
+            # Filename containing 'water' must NOT bypass dry ground contrast caps unless --liquid / liquid manifest
+            high_contrast_dry = good.copy()
+            high_contrast_dry.putpixel((4, 6), (0x1C, 0x1C, 0x2C, 255))
+            high_contrast_dry.putpixel((5, 6), (0xEE, 0xF2, 0xF2, 255))
+            waterfront_p = t / "waterfront-plaza.png"
+            high_contrast_dry.save(waterfront_p)
+            self.assertEqual(main(["verify-terrain", str(waterfront_p), "--palette", str(PALETTE)]), 1)
+            self.assertEqual(main(["verify-terrain", str(waterfront_p), "--liquid", "--palette", str(PALETTE)]), 0)
+
+            # Write cells so cellsSha256 is also tested end-to-end
+            cdir = t / "cells" / "ter-good"
+            cdir.mkdir(parents=True, exist_ok=True)
+            for m, cim in cells.items():
+                cim.save(cdir / f"m{m:03d}.png")
+            for bi, bim in enumerate(bodies):
+                bim.save(cdir / f"b{bi:02d}.png")
+            good_msha = pixel_sha256(good_p)
+            good_csha = compute_terrain_cells_digest(t / "cells", "ter-good", 1)
+
             manifest_p = t / "manifest.json"
             manifest_p.write_text(
-                json.dumps({"terrains": [{"id": "ter-good", "qaCard": "qa-card.png"}]}),
-                encoding="utf-8",
-            )
-            vqa_p = t / "vqa.json"
-            vqa_p.write_text(
                 json.dumps(
                     {
-                        "model": "gemini-4-carbon (thought_level: medium)",
-                        "items": [{"id": "ter-good", "verdict": "PASS", "score": 8.5, "sha256": pixel_sha256(card_p)}],
+                        "terrains": [
+                            {
+                                "id": "ter-good",
+                                "qaCard": "qa-card.png",
+                                "masters": ["ter-good.png"],
+                                "masterSha256s": {"ter-good.png": good_msha},
+                                "cellsSha256": good_csha,
+                            }
+                        ]
                     }
                 ),
+                encoding="utf-8",
+            )
+            valid_item = {
+                "id": "ter-good",
+                "verdict": "PASS",
+                "score": 8.5,
+                "sha256": pixel_sha256(card_p),
+                "masterSha256s": {"ter-good.png": good_msha},
+                "cellsSha256": good_csha,
+            }
+            vqa_p = t / "vqa.json"
+            vqa_p.write_text(
+                json.dumps({"model": "gemini-4-carbon (thought_level: medium)", "items": [valid_item]}),
                 encoding="utf-8",
             )
             self.assertEqual(
@@ -241,12 +296,91 @@ class ObjectGenV2CliTest(unittest.TestCase):
                 ),
                 0,
             )
+
+            # Unreviewed master passed alongside valid manifest/receipt must fail
+            unreviewed_p = t / "unreviewed.png"
+            good.save(unreviewed_p)
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(unreviewed_p),
+                        "--palette",
+                        str(PALETTE),
+                        "--manifest",
+                        str(manifest_p),
+                        "--require-vqa",
+                        str(vqa_p),
+                    ]
+                ),
+                1,
+            )
+
+            # Non-medium Carbon run must fail
+            vqa_p.write_text(
+                json.dumps({"model": "gemini-4-carbon (thought_level: low)", "items": [valid_item]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(["verify-terrain", str(good_p), "--manifest", str(manifest_p), "--require-vqa", str(vqa_p)]),
+                1,
+            )
+
+            # Non-finite score ('NaN') or non-finite --min-vqa-score must fail
+            nan_item = dict(valid_item, score="NaN")
+            vqa_p.write_text(
+                json.dumps({"model": "gemini-4-carbon (thought_level: medium)", "items": [nan_item]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(["verify-terrain", str(good_p), "--manifest", str(manifest_p), "--require-vqa", str(vqa_p)]),
+                1,
+            )
+            vqa_p.write_text(
+                json.dumps({"model": "gemini-4-carbon (thought_level: medium)", "items": [valid_item]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(good_p),
+                        "--manifest",
+                        str(manifest_p),
+                        "--require-vqa",
+                        str(vqa_p),
+                        "--min-vqa-score",
+                        "nan",
+                    ]
+                ),
+                1,
+            )
+
+            # Tampered cell pixel must fail cellsSha256 verification
+            tampered_cell = cdir / f"m{CANON_47[0]:03d}.png"
+            orig_cell_bytes = tampered_cell.read_bytes()
+            Image.new("RGBA", (16, 16), (0x5A, 0x54, 0x6C, 255)).save(tampered_cell)
+            ok_cells, _ = verify_vqa_receipts(manifest_p, vqa_p, require_cells_digest=True, cells_root=t / "cells")
+            self.assertFalse(ok_cells)
+            tampered_cell.write_bytes(orig_cell_bytes)
+
+            # Missing qaCard in manifest must fail even if masterSha256 is present
+            no_card_manifest = t / "no-card-manifest.json"
+            no_card_manifest.write_text(
+                json.dumps({"terrains": [{"id": "ter-good", "masters": ["ter-good.png"], "masterSha256": good_msha}]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(["verify-terrain", str(good_p), "--manifest", str(no_card_manifest), "--require-vqa", str(vqa_p)]),
+                1,
+            )
+
             # Stale SHA must fail
             vqa_p.write_text(
                 json.dumps(
                     {
                         "model": "gemini-4-carbon (thought_level: medium)",
-                        "items": [{"id": "ter-good", "verdict": "PASS", "score": 9.0, "sha256": "deadbeef"}],
+                        "items": [dict(valid_item, sha256="deadbeef")],
                     }
                 ),
                 encoding="utf-8",

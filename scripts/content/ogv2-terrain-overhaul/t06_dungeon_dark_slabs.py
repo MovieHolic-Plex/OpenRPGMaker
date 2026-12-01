@@ -29,6 +29,7 @@ from objectgen_v2.terrain import (  # noqa: E402
     Color,
     CurbRimSpec,
     _h32,
+    compute_terrain_cells_digest,
     render_dual_context_qa_card,
     synthesize_curb_47,
     verify_shared_seam_64,
@@ -766,6 +767,7 @@ def main() -> int:
             for e in rep.errors:
                 print(f"   ERR: {e}")
 
+        m_rel = f"masters/{item_id}.png"
         manifest_entries.append(
             {
                 "id": item_id,
@@ -774,6 +776,9 @@ def main() -> int:
                 "qaCard": qa_rel,
                 "masterSha256": rep.pixel_sha256,
                 "qaCardSha256": pixel_sha256(qa_path),
+                "masters": [m_rel],
+                "masterSha256s": {m_rel: rep.pixel_sha256},
+                "cellsSha256": compute_terrain_cells_digest(OUT_ROOT / "cells", item_id, 1),
             }
         )
 

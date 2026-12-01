@@ -35,6 +35,7 @@ from objectgen_v2.palette import _parse_hex, load_palette, pixel_sha256, verify_
 from objectgen_v2.terrain import (  # noqa: E402
     CANON_47,
     Color,
+    compute_terrain_cells_digest,
     render_dual_context_qa_card,
     synthesize_turf_47,
     verify_shared_seam_64,
@@ -733,6 +734,7 @@ def main() -> int:
         qa_path = OUT_ROOT / qa_rel
         qa_card.save(qa_path)
 
+        m_rel = f"masters/{autotile_id}.png"
         manifest_entries.append(
             {
                 "id": autotile_id,
@@ -741,6 +743,9 @@ def main() -> int:
                 "qaCard": qa_rel,
                 "masterSha256": rep.pixel_sha256,
                 "qaCardSha256": pixel_sha256(qa_path),
+                "masters": [m_rel],
+                "masterSha256s": {m_rel: rep.pixel_sha256},
+                "cellsSha256": compute_terrain_cells_digest(OUT_ROOT / "cells", autotile_id, 1),
             }
         )
         print(

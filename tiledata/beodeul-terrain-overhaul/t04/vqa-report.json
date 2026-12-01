@@ -9,7 +9,11 @@
       "sha256": "b60e01c6675fb13a762c654433d8fafc51ccfb3b409bf7f63b721c7131572899",
       "defects": [],
       "reason": "Zero green halo on stone, natural warm terracotta rim on both grass and ashlar stone, and quiet low-contrast compacted red-ochre mottling (luma std=5.8) that blends seamlessly across b00 and b01..b15 (3x2 seam ratio=0.63) on both the 5x4 patch and 2-wide road.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_red_ochre.png": "12654c1db332de457f4e1d8b48d087c2c1bcb67d8b53f30b4b6120e5937a3456"
+      },
+      "cellsSha256": "6ead8685cd2bceae4b7c4d358b539294e1c114b07cd356e8026381460e3038e6"
     },
     {
       "id": "beodeul_ground_wet_mud",
@@ -18,7 +22,11 @@
       "sha256": "b21f42111cbdb19fccebe018d53c347dcba0c940c08a88a27280000db2b2743e",
       "defects": [],
       "reason": "Zero green halo on stone and organic dark wet-mud outer edge. Cycle-3's coarse 3x2 smeared box (FRAME_SEAM) is completely resolved: b00 and b01..b15 share matched 2-4px wet clod/puddle spatial frequency and color proportions (center std=7.0 vs perimeter std=7.6, 3x2 seam ratio=0.44, quadrant luma range=1.54).",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_wet_mud.png": "1521ae626c191f69c576026b2484d2477c8f3eb7c713b15b0364c54abab7309e"
+      },
+      "cellsSha256": "3245c78331bb562e4c057d9b7cc585e3d739833bc83cfd511c92454251b05600"
     },
     {
       "id": "beodeul_ground_beach_sand",
@@ -27,7 +35,11 @@
       "sha256": "d837283f67a206c709f85c18e930a4b5dceca6694ee3c1f5e3a0c15dcdd26d21",
       "defects": [],
       "reason": "Zero green halo on stone and soft warm-sand rim. Cycle-3's diagonal '/' mottling in b00 and center-only pale-cream bars are completely resolved: ~76-77% of both b00 and b01..b15 is calm mid-warm sand (#e4dca4/#e4d6a8, luma std=4.85) with subtle matching ripple highlights (#f2e8c4=6%) and invisible 3x2 transition (seam ratio=0.78).",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_beach_sand.png": "929d95bba60010f90d2564f8320ab8aad5fe96becd6cc93209dbfdcff5e66f70"
+      },
+      "cellsSha256": "a55ff8831ab3390c36a9d6c0fad0e47cfec818aa6554a79adad0276506f09c44"
     },
     {
       "id": "beodeul_ground_river_gravel",
@@ -36,7 +48,11 @@
       "sha256": "fde9070110ef0a2da47ecd59d2c5e83b4d994e3587d91648551f2a5b2103385c",
       "defects": [],
       "reason": "Zero green halo on stone and organic dark-grey gravel bank. Varied 2x2-3x3 rounded Worley river cobbles with top-left cool highlights and crevices blend seamlessly between b00 and b01..b15 (3x2 seam ratio=0.65) across the 5x4 patch and 2-wide road.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_river_gravel.png": "85b38da6d8d2f9a44f329c5a2213717dc9a988b26295d3f50a570eda402d97cf"
+      },
+      "cellsSha256": "e96ee3c583677ea04a0ebd41301659caec8a8d3950047a7ff680ff5f7de94357"
     },
     {
       "id": "beodeul_ground_forest_humus",
@@ -45,7 +61,11 @@
       "sha256": "5bf54be6b09e8afc6c2208bab1f6989b6aa15e3ffe7c5f3de8a357196c27e6f9",
       "defects": [],
       "reason": "Zero green halo on stone and organic dark woodland-soil rim. Cycle-4's '/' diagonal slash and right-side dark void in b00 are completely resolved: b00 is now isotropic (diag '/' std=1.65 vs '\\' std=1.44) with balanced quadrants (luma 74.38..74.65, range=0.27, col_mean range=3.33), matching b01..b15 color/scale proportions (b00_l_diff=0.03, subcell seam ratio=0.66) seamlessly across the 5x4 patch and 2-wide road.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_forest_humus.png": "c178d619658825819f54ec88e990b10a5d872f2c7a27b7fce2e73e737e4b044f"
+      },
+      "cellsSha256": "af8a9fe196d17e6ae7b191e0718c52edbbba0ae1e3f109bca7718e563927742e"
     },
     {
       "id": "beodeul_ground_limestone",
@@ -54,7 +74,11 @@
       "sha256": "90d4460d781721555c36d06a8de6c7d7a759b4f907c84e5de9aaaa8b04c75231",
       "defects": [],
       "reason": "Zero green halo on stone and clean pale-limestone shelf rim (Cycle-3 North/West checker teeth fixed). Cycle-3's 16x8 straight horizontal masonry courses and 3x2 broken-mortar box are completely replaced by irregular polygonal karst limestone clints and meandering hairline grikes that interlock cleanly across b00 and b01..b15 (3x2 seam ratio=0.78, road seam=0.63) and read distinctly from the [R: stone] ashlar paving.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_limestone.png": "c2f01899f28de8e7f6c56b17b2c7175c5dc709fff71473334ff88c44ab1aed42"
+      },
+      "cellsSha256": "d05710a82b2be21ece6d5d1e2ced1876b7f6e54722810d175103958d0382071c"
     },
     {
       "id": "beodeul_ground_northern_snow",
@@ -63,7 +87,11 @@
       "sha256": "0dab1135e122b17b2d974a1a8fc7fda5028d62ff1ff11cc1a10eee237fb25a4c",
       "defects": [],
       "reason": "Zero green halo on stone and clean cool-blue snowbank rim. Cycle-4's warm pinkish-beige (#f2eeea) curdling is eliminated (0%), leaving ~91-92% crisp cool-white snow (#fcfaf4/#eef2f2) accented by 7.8-8.4% short 2-3px horizontal #dde2e8 wind-packed drift ripples staggered evenly across columns (quadrant range=0.96, col_mean range=2.60) and bridging x=15->0 road seams cleanly without a 16px white-dome grid or 3x2 frame seam (subcell seam ratio=0.25).",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_northern_snow.png": "2a283ee68d811d5777e581c297f8cc0e279bc421f3b1dcc02cb30a6b2cf8cec9"
+      },
+      "cellsSha256": "5f7d52703a88b5054e616458a4a25376a51d2803ff177ca8e11dcada9d430003"
     },
     {
       "id": "beodeul_ter_frost_tundra_scree",
@@ -72,7 +100,11 @@
       "sha256": "0a394ba90d6b4bc8b6560c93737dd6c03f2939ecb181707e84c595547fef5239",
       "defects": [],
       "reason": "Zero green halo on stone and crisp cold slate-blue scree rim. Periodic-boundary Worley shard generation completely eliminates Cycle-3's blurred 3x2 seam frame (3x2 seam ratio=0.58, road seam=0.62) and equalizes #92a8b8 frost highlights (~4.8%) across b00 and b01..b15 so angular slate shards interlock seamlessly across the 5x4 patch and 2-wide road.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ter_frost_tundra_scree.png": "ba2545576dc1a44fb260b407d8c10695e6c0ce17ca260e84ca6bca36ec00e312"
+      },
+      "cellsSha256": "89720bddd6c0eb154ab71cbf6f73330ce4d118638d365b96da60d770313b63bb"
     },
     {
       "id": "beodeul_ter_trench_mud_track",
@@ -81,7 +113,11 @@
       "sha256": "0362e5e25e25791b9729a480c8b18736d61a33e763af7716aa1e47a0c92149b1",
       "defects": [],
       "reason": "Zero green halo on stone and organic dark churned-mud track rim. Cycle-4's 1px 'F'/key-comb glyphs are completely replaced by 3 solid 2px-tall weathered horizontal timber duckboard planks per 16px (y=1..2, 6..7, 11..12 in #744e3c/#7a543e, ~10-11px wide) underscored by continuous 1px #4a2e2c mud shadow gaps and varied low-contrast mud splashes across b00 and b01..b15 (subcell seam ratio=0.12, b00_l_diff=0.31), reading convincingly as walkable duckboard lanes on both the 2-wide road and 5x4 patch.",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ter_trench_mud_track.png": "521303f750926ead724cffe0222e49f96f7fa280bc67405c62b35443585f075b"
+      },
+      "cellsSha256": "bfd17d8d82cac146bfcd26b7e36255b7039bc3e17724bfbc5097e2169cdeb39c"
     },
     {
       "id": "beodeul_ground_scorched_battle",
@@ -90,7 +126,11 @@
       "sha256": "90ebb57c2c2d4dc6e11e8a6d4c44fde4621a298ea55d68a5a351c46011a921cc",
       "defects": [],
       "reason": "Zero green halo on stone and natural ragged dark-soot edge. Quiet matte charcoal/ash mottling in b00 tiles cleanly along the 2-wide road (road seam=0.45), 2 tiny asymmetrical smolder embers appear strictly in b01..b15 without cloning, and soot contrast/scale blend seamlessly across the 5x4 patch (3x2 seam ratio=0.66).",
-      "fix_prescription": ""
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_ground_scorched_battle.png": "51929a9b0111b8ac2dad8f4c7eeeafc09a3764d9ca8062feb825bf06f146e446"
+      },
+      "cellsSha256": "cf1b94a77134bbed57b04095f8b4b44cf7d157bc54e633989f5304e3b9db85f7"
     }
   ]
 }

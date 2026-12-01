@@ -35,6 +35,7 @@ from objectgen_v2.terrain import (  # noqa: E402
     CANON_47,
     BasinRimSpec,
     Color,
+    compute_terrain_cells_digest,
     render_dual_context_qa_card,
     synthesize_basin_47,
     verify_shared_seam_64,
@@ -793,6 +794,7 @@ def main() -> int:
         qa_card.save(qa_path)
         qa_sha = pixel_sha256(qa_path)
 
+        master_rels = [f"masters/{tid}-f{f}.png" for f in range(n_frames)]
         manifest_entries.append(
             {
                 "id": tid,
@@ -802,6 +804,9 @@ def main() -> int:
                 "qaCard": qa_rel,
                 "qaCardSha256": qa_sha,
                 "sha256": qa_sha,
+                "masters": master_rels,
+                "masterSha256s": {rel: pixel_sha256(OUT_ROOT / rel) for rel in master_rels},
+                "cellsSha256": compute_terrain_cells_digest(cells_root, tid, n_frames),
             }
         )
         print(f"[OK] {tid} ({n_frames} frames @ {fps}fps, style={style}) -> {qa_rel} sha={qa_sha[:12]}")

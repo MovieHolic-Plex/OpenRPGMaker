@@ -81,8 +81,11 @@ When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or 
 # Validate every 1x object PNG against locked palette & binary alpha
 object-gen-v2 verify <pieces_dir> --palette palettes/fable-city.json --no-pure-black
 
-# Validate terrains & liquids: shared-seam 4x4 parity + SHA-bound Carbon 4 Medium adversarial VQA receipt
-object-gen-v2 verify-terrain <terrain_pieces_dir> --palette palettes/fable-city.json --manifest <manifest.json> --require-vqa <vqa.json>
+# Validate walkable land terrains: exact shared-seam 4x4 + low-contrast caps + SHA-bound Carbon 4 Medium VQA receipt
+object-gen-v2 verify-terrain <ground_masters_dir> --palette palettes/fable-city.json --manifest <ground_manifest.json> --require-vqa <ground_vqa.json>
+
+# Validate animated liquids (magma / water): exact shared-seam 4x4 (--liquid skips ground contrast caps) + SHA-bound VQA receipt
+object-gen-v2 verify-terrain <liquid_masters_dir> --liquid --palette palettes/fable-city.json --manifest <liquid_manifest.json> --require-vqa <liquid_vqa.json>
 
 # Generate 4x contact sheets (20 sprites per sheet) + optional Before/After HTML
 object-gen-v2 sheet <pieces_dir> --out <qa_dir> [--html] [--before-dir <old_x1_dir>]

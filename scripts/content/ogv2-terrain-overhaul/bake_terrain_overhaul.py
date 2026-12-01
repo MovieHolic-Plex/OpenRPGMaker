@@ -14,6 +14,7 @@ Hard gates enforced BEFORE touching `beodeul-city-chipset.png`:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -52,7 +53,7 @@ def main() -> int:
     ats = {g["id"]: g for g in city_ts["autotileGroups"]}
     strips = {int(s["baseTile"]): int(s["frames"]) for s in city_ts.get("animationStrips", [])}
 
-    all_entries: list[tuple[str, Path, dict[str, object]]] = []
+    all_entries: list[tuple[str, Path, dict[str, object], dict[str, object]]] = []
     waiver_items: list[dict[str, object]] = []
     for wk in WORKERS:
         wdir = OVERHAUL_DIR / wk
@@ -60,10 +61,21 @@ def main() -> int:
         vp = wdir / "vqa-report.json"
         if not mp.is_file():
             raise RuntimeError(f"Missing worker manifest: {mp}")
-        ok_vqa, vqa_errs = verify_vqa_receipts(mp, vp, min_score=8.0)
+        mdoc = json.loads(mp.read_text(encoding="utf-8"))
+        vdoc = json.loads(vp.read_text(encoding="utf-8"))
+        rec_by_id = {str(it["id"]): it for it in vdoc.get("items", []) if isinstance(it, dict) and "id" in it}
+        worker_masters = sorted((wdir / "masters").glob("*.png"))
+        ok_vqa, vqa_errs = verify_vqa_receipts(
+            mp,
+            vp,
+            min_score=8.0,
+            selected_masters=worker_masters,
+            require_master_digests=True,
+            require_cells_digest=True,
+            cells_root=wdir / "cells",
+        )
         if not ok_vqa:
             raise RuntimeError(f"[{wk}] Adversarial VQA gate FAILED:\n  " + "\n  ".join(vqa_errs))
-        mdoc = json.loads(mp.read_text(encoding="utf-8"))
         for entry in mdoc["terrains"]:
             tid = str(entry["id"])
             frames = int(entry.get("frames", 1))
@@ -90,7 +102,7 @@ def main() -> int:
                     "height": qim.height,
                 }
             )
-            all_entries.append((wk, wdir, entry))
+            all_entries.append((wk, wdir, entry, rec_by_id[tid]))
 
     if len(all_entries) != 45:
         raise RuntimeError(f"Expected 45 overhauled autotiles, got {len(all_entries)}")
@@ -108,7 +120,7 @@ def main() -> int:
         }
         WAIVER_PATH.write_text(json.dumps(waiver_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    for _wk, wdir, entry in all_entries:
+    for _wk, wdir, entry, _rec in all_entries:
         tid = str(entry["id"])
         qa_p = wdir / str(entry["qaCard"])
         OG.require_pass(str(qa_p), label=f"beodeul_city/terrain-vqa/{tid}", kind="terrain", context="bundle")
@@ -119,13 +131,17 @@ def main() -> int:
     orig_size = sheet.size
 
     updated_slots = 0
-    for wk, wdir, entry in all_entries:
+    for wk, wdir, entry, rec in all_entries:
         tid = str(entry["id"])
         frames = int(entry.get("frames", 1))
         is_liq = frames > 1
+        expected_cells_sha = str(rec.get("cellsSha256") or "")
+        if not expected_cells_sha:
+            raise RuntimeError(f"[{wk}] {tid}: missing receipt-bound cellsSha256")
         g = ats[tid]
         vm = g["variantMap"]
         pv_maps = g["phaseVariants"]["maps"]
+        cell_digests_by_frame: dict[tuple[int, str], str] = {}
 
         for m in CANON_47:
             base_slot = int(vm[str(m)])
@@ -139,9 +155,13 @@ def main() -> int:
                     else wdir / "cells" / tid / f"m{m:03d}.png"
                 )
                 cim = Image.open(cpath).convert("RGBA")
-                rep = verify_sprite(cim if False else cpath, allowed_rgb, forbid_pure_black=True)
+                rep = verify_sprite(cpath, allowed_rgb, forbid_pure_black=True)
                 if not rep.ok or cim.size != (T, T) or rep.opaque_pixels != 256:
                     raise RuntimeError(f"{cpath} failed cell check: {rep.errors}")
+                in_mem_sha = hashlib.sha256(b"16x16:" + cim.tobytes()).hexdigest()
+                if in_mem_sha != rep.pixel_sha256:
+                    raise RuntimeError(f"{cpath} changed concurrently during bake")
+                cell_digests_by_frame[(f, f"m{m:03d}")] = in_mem_sha
                 slot = base_slot + f
                 sx, sy = (slot % COLS) * T, (slot // COLS) * T
                 sheet.paste(cim, (sx, sy))
@@ -162,10 +182,27 @@ def main() -> int:
                 rep = verify_sprite(bpath, allowed_rgb, forbid_pure_black=True)
                 if not rep.ok or bim.size != (T, T) or rep.opaque_pixels != 256:
                     raise RuntimeError(f"{bpath} failed body check: {rep.errors}")
+                in_mem_sha = hashlib.sha256(b"16x16:" + bim.tobytes()).hexdigest()
+                if in_mem_sha != rep.pixel_sha256:
+                    raise RuntimeError(f"{bpath} changed concurrently during bake")
+                cell_digests_by_frame[(f, f"b{b_idx:02d}")] = in_mem_sha
                 slot = base_slot + f
                 sx, sy = (slot % COLS) * T, (slot // COLS) * T
                 sheet.paste(bim, (sx, sy))
                 updated_slots += 1
+
+        # Verify in-memory pasted cell pixels match the exact receipt-bound cellsSha256 (zero TOCTOU)
+        roll = hashlib.sha256()
+        for f in range(frames):
+            for m in CANON_47:
+                roll.update(f"f{f}/m{m:03d}:{cell_digests_by_frame[(f, f'm{m:03d}')]}\n".encode("ascii"))
+            for b_idx in range(16):
+                roll.update(f"f{f}/b{b_idx:02d}:{cell_digests_by_frame[(f, f'b{b_idx:02d}')]}\n".encode("ascii"))
+        if roll.hexdigest() != expected_cells_sha:
+            raise RuntimeError(
+                f"[{wk}] {tid}: pasted cell pixels do not match receipt cellsSha256 "
+                f"(receipt={expected_cells_sha[:12]} != pasted={roll.hexdigest()[:12]})"
+            )
 
     sheet.save(CITY_PNG, optimize=True)
     rtp_check.require_credit(CITY_PNG)

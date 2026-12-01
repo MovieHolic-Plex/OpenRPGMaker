@@ -34,6 +34,7 @@ from objectgen_v2.terrain import (  # noqa: E402
     Color,
     CurbRimSpec,
     _h32,
+    compute_terrain_cells_digest,
     render_dual_context_qa_card,
     synthesize_natural_ground_47,
     verify_shared_seam_64,
@@ -1306,14 +1307,19 @@ def main() -> int:
             f"id={mean_id:4.2f} sub={rep.distinct_subcells:2d}{err_s}"
         )
 
+        m_rel = f"masters/{t.id}.png"
+        m_sha = pixel_sha256(master_path)
         manifest_entries.append(
             {
                 "id": t.id,
                 "frames": 1,
                 "fps": 0,
                 "qaCard": qa_rel,
-                "masterSha256": pixel_sha256(master_path),
+                "masterSha256": m_sha,
                 "qaCardSha256": pixel_sha256(qa_path),
+                "masters": [m_rel],
+                "masterSha256s": {m_rel: m_sha},
+                "cellsSha256": compute_terrain_cells_digest(cells_root, t.id, 1),
             }
         )
 
