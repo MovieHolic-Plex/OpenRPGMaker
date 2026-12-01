@@ -29,6 +29,7 @@ Generates:
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -700,21 +701,29 @@ def main() -> None:
         assert wy <= max_wy, f"{fn}: warmY={wy:.2f}% > {max_wy:.2f}%"
         rendered.append((fn[:-4], cv.img))
 
-    # Build 3x QA contact sheet showing all 4 directions side-by-side!
-    sheet = Image.new("RGBA", (980, 560), (20, 24, 34, 255))
-    d = ImageDraw.Draw(sheet)
-    x, y, rh = 20, 28, 0
+    # Build 3x QA contact sheet showing all 9 sprites across dynamically sized rows!
+    placements: list[tuple[str, Image.Image, Image.Image, int, int]] = []
+    x, y, rh, max_bottom = 20, 28, 0, 0
     for name, im in rendered:
         s = im.resize((im.width * 3, im.height * 3), Image.NEAREST)
         if x + s.width > 960:
             x = 20
             y += rh + 34
             rh = 0
-        d.text((x, y - 15), f"{name} ({im.width}x{im.height})", fill=(215, 226, 245, 255))
-        sheet.paste(s, (x, y), s)
+        placements.append((name, im, s, x, y))
         x += s.width + 24
         rh = max(rh, s.height)
-    out = Path("/home/main/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/479afd95-8c4c-4655-8d54-c4c29566bb19/scratch/qa_4dir_buses_3x.png")
+        max_bottom = max(max_bottom, y + s.height)
+
+    sheet = Image.new("RGBA", (980, max_bottom + 24), (20, 24, 34, 255))
+    d = ImageDraw.Draw(sheet)
+    for name, im, s, px_x, px_y in placements:
+        d.text((px_x, px_y - 15), f"{name} ({im.width}x{im.height})", fill=(215, 226, 245, 255))
+        sheet.paste(s, (px_x, px_y), s)
+
+    default_out = HERE.parents[2] / ".cache" / "ogv2-kr-regional-w1" / "qa_4dir_buses_3x.png"
+    out = Path(os.environ.get("OGV2_QA_SHEET", str(default_out)))
+    out.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(out)
     print("ALL 9 Unified 4-Direction Bus Sprites PASSED! Sheet ->", out)
 

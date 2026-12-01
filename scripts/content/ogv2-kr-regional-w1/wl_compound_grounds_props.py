@@ -630,8 +630,9 @@ def build_course_tpark() -> Image.Image:
 def _build_scurve_lut() -> list[list[tuple[float, float]]]:
     """Analytical S-curve LUT on 96x64 (6x4) with centerline shifting y=22 -> y=42 (full 32px = 2-tile lane!)."""
     pts: list[tuple[float, float, float, float]] = []
-    for i in range(96 * 2):
-        x = 3.0 + 89.0 * (i / (96 * 2 - 1))
+    steps = 96 * 8
+    for i in range(steps):
+        x = 3.0 + 89.0 * (i / (steps - 1))
         # Smooth cosine S-curve from y=22.0 (left) to y=42.0 (right) across x=14..82
         t = max(0.0, min(1.0, (x - 14.0) / 68.0))
         y = 22.0 + 20.0 * (0.5 - 0.5 * math.cos(math.pi * t))
@@ -675,6 +676,7 @@ def build_course_scurve() -> Image.Image:
         for x in range(96):
             px[x, y] = compound_asphalt_px(x, y)
 
+    clear_per_col = [0] * 96
     for y in range(2, 62):
         for x in range(3, 93):
             dist, side = _scurve_signed_dist(x, y)
@@ -682,27 +684,30 @@ def build_course_scurve() -> Image.Image:
             in_entry_mouth = x <= 4 and 6 <= y <= 38
             in_exit_mouth = x >= 91 and 26 <= y <= 58
             if in_entry_mouth or in_exit_mouth:
-                if 15.6 <= dist <= 17.2:
+                if dist <= 16.05:
+                    clear_per_col[x] += 1
+                elif dist <= 17.75:
                     px[x, y] = PB.c("coolwhite", 4)
                 continue
 
-            if dist <= 15.5:
-                # Full 31..32px (2-tile!) clear asphalt corridor + twin tire tracks at dist ~ 7.5
+            if dist <= 16.05:
+                # Guaranteed >= 32px (2-tile!) clear asphalt corridor + twin tire tracks at dist ~ 7.5
+                clear_per_col[x] += 1
                 if 6.8 <= dist <= 8.4 and h2(x, y, 937) < 50:
                     px[x, y] = PB.c("asphalt", 0)
-            elif dist <= 17.2:
+            elif dist <= 17.75:
                 # Crisp 2px white S-curve line
-                px[x, y] = PB.c("white", 5) if dist <= 16.4 else PB.c("coolwhite", 3)
-            elif dist <= 18.4:
+                px[x, y] = PB.c("white", 5) if dist <= 16.9 else PB.c("coolwhite", 3)
+            elif dist <= 18.95:
                 # Continuous black rubber sensor hose
                 px[x, y] = PB.c("kuro", 0) if ((x + y) % 3 != 0) else PB.c("ink", 0)
-            elif dist <= 21.6:
-                is_south_lip = dist > 20.6 and side > 0 and not (5 <= x <= 38 and 40 <= y <= 60)
-                is_top_bevel = 18.4 < dist <= 19.4 and side < 0
+            elif dist <= 22.0:
+                is_south_lip = dist > 21.0 and side > 0 and not (5 <= x <= 38 and 41 <= y <= 60)
+                is_top_bevel = 18.95 < dist <= 19.95 and side < 0
                 px[x, y] = PB.c("concrete", 1) if is_south_lip else _curb_block_col(x, y, top_edge=is_top_bevel)
             else:
-                in_bl_island = side > 0 and 5 <= x <= 38 and 40 <= y <= 60 and (x - 5 + 60 - y) >= 3
-                in_tr_island = side < 0 and 57 <= x <= 90 and 3 <= y <= 23 and (90 - x + y - 3) >= 3
+                in_bl_island = side > 0 and 5 <= x <= 38 and 41 <= y <= 60 and (x - 5 + 60 - y) >= 3
+                in_tr_island = side < 0 and 57 <= x <= 90 and 3 <= y <= 22 and (90 - x + y - 3) >= 3
                 if in_bl_island or in_tr_island:
                     on_outer_rim = (
                         (in_bl_island and (x in (5, 6) or y in (59, 60)))
@@ -716,6 +721,9 @@ def build_course_scurve() -> Image.Image:
                         n_isl = h2(x // 2, y // 2, 953)
                         px[x, y] = PB.c("pavement", 2) if (x + y) % 9 == 0 else PB.c("concrete", 2 if n_isl < 45 else 3)
 
+    for x in range(3, 93):
+        assert clear_per_col[x] >= 32, f"S-curve clear corridor at x={x} is {clear_per_col[x]}px (< 32px)"
+
     # Entry & exit guide arrows inside the 32px corridor
     for x in range(8, 15):
         px[x, 22] = PB.c("coolwhite", 4)
@@ -728,9 +736,9 @@ def build_course_scurve() -> Image.Image:
     px[87, 42] = PB.c("white", 6)
 
     sensor_markers = [
-        (7, 4), (8, 4), (7, 39), (8, 39),
-        (36, 43), (37, 43), (58, 20), (59, 20),
-        (87, 24), (88, 24), (87, 59), (88, 59),
+        (7, 3), (8, 3), (7, 40), (8, 40),
+        (36, 44), (37, 44), (58, 19), (59, 19),
+        (87, 23), (88, 23), (87, 60), (88, 60),
     ]
     for idx, (sx, sy) in enumerate(sensor_markers):
         if 0 <= sx < 96 and 0 <= sy < 64:
