@@ -1,0 +1,111 @@
+{
+  "total": 308,
+  "workers": {
+    "w1": {
+      "title": "버들항 · 아틀라스 실내",
+      "total": 38,
+      "wave1": 19,
+      "wave2": 19,
+      "f12": 31,
+      "f8": 7,
+      "by_sheet": {
+        "atlas_biome_interior": 14,
+        "beodeul_city": 24
+      }
+    },
+    "w2": {
+      "title": "조선 · 사막 · 설원",
+      "total": 38,
+      "wave1": 19,
+      "wave2": 19,
+      "f12": 19,
+      "f8": 19,
+      "by_sheet": {
+        "desert_east": 17,
+        "joseon_baram": 9,
+        "snow_north": 12
+      }
+    },
+    "w3": {
+      "title": "해적 · 전국 · 무림 · 고딕 · 선사",
+      "total": 40,
+      "wave1": 20,
+      "wave2": 20,
+      "f12": 18,
+      "f8": 22,
+      "by_sheet": {
+        "gothic_manor": 7,
+        "pirate_isles": 9,
+        "murim_wuxia": 7,
+        "sengoku_edo": 12,
+        "prehistoric": 5
+      }
+    },
+    "w4": {
+      "title": "현대 도시 · 캠퍼스",
+      "total": 38,
+      "wave1": 19,
+      "wave2": 19,
+      "f12": 12,
+      "f8": 26,
+      "by_sheet": {
+        "modern_campus": 21,
+        "modern_city": 17
+      }
+    },
+    "w5": {
+      "title": "일본 도시 (0% 공백 시트)",
+      "total": 38,
+      "wave1": 19,
+      "wave2": 19,
+      "f12": 9,
+      "f8": 29,
+      "by_sheet": {
+        "jp_city": 38
+      }
+    },
+    "w6": {
+      "title": "사이버펑크 · SF · 폐허",
+      "total": 40,
+      "wave1": 20,
+      "wave2": 20,
+      "f12": 7,
+      "f8": 33,
+      "by_sheet": {
+        "cyberpunk_city": 21,
+        "wasteland_ruins": 6,
+        "sf_station": 13
+      }
+    },
+    "w7": {
+      "title": "스팀펑크 · 마법학교 · 하늘섬",
+      "total": 40,
+      "wave1": 20,
+      "wave2": 20,
+      "f12": 22,
+      "f8": 18,
+      "by_sheet": {
+        "sky_island": 8,
+        "steampunk_city": 21,
+        "wizarding_world": 11
+      }
+    },
+    "w8": {
+      "title": "몬스터 수집 (에메랄드 자동 미러링)",
+      "total": 36,
+      "wave1": 18,
+      "wave2": 18,
+      "f12": 4,
+      "f8": 32,
+      "by_sheet": {
+        "monster_coast": 5,
+        "monster_gyms": 6,
+        "monster_overworld": 6,
+        "monster_rooms": 9,
+        "monster_dungeon": 6,
+        "monster_climate": 1,
+        "monster_wild": 3
+      }
+    }
+  }
+}

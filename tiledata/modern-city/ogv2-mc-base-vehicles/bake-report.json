@@ -7,12 +7,12 @@
       "count": 191
     }
   },
-  "tiles_before": 22632,
-  "tiles_after": 22632,
+  "tiles_before": 21358,
+  "tiles_after": 23476,
   "unique_tiles_written": 2118,
   "sheet_size": [
     768,
-    7552
+    7840
   ],
   "mc_veh_kits_replaced": 191
 }

@@ -483,7 +483,11 @@ function bundleBeforeInsertion(base: Record<string, unknown>, { at, size }: Inse
     switch (key) {
       case "count": out[key] = count - size; break;
       case "tileGrafts": out[key] = (value as unknown[]).map((graft) => (isRecord(graft) ? { ...graft, targetTile: re(graft.targetTile as number) } : graft)); break;
-      case "animationStrips": out[key] = kept(value, (strip) => (isRecord(strip) ? { ...strip, baseTile: re(strip.baseTile as number) } : strip)); break;
+      case "animationStrips": out[key] = kept(value, (strip) => (isRecord(strip) ? {
+        ...strip,
+        baseTile: re(strip.baseTile as number),
+        ...(typeof strip.tailTile === "number" ? { tailTile: re(strip.tailTile) } : {}),
+      } : strip)); break;
       case "structureKits": out[key] = kept(value, (kit) => (isRecord(kit) ? { ...kit, rows: deep(kit.rows) } : kit)); break;
       case "autotileGroups": case "tileGroups": case "palettePresets": case "materialSlots": out[key] = kept(value, deep); break;
       case "counterTiles": out[key] = kept(value, (tile) => (typeof tile === "number" ? re(tile) : tile)); break;

@@ -174,8 +174,8 @@ function truncationConflicts(tileset: TilesetDef, count: number): string[] {
     if (ids.length > 0) conflicts.push(`autotileGroups.${group.id} 타일 ${[...new Set(ids)].join(",")}`);
   }
   for (const strip of tileset.animationStrips ?? []) {
-    const end = strip.baseTile + strip.frames - 1;
-    if (end >= count) conflicts.push(`animationStrips ${strip.baseTile}~${end}`);
+    const end = strip.tailTile !== undefined ? strip.tailTile + Math.max(0, strip.frames - 2) : strip.baseTile + strip.frames - 1;
+    if (strip.baseTile >= count || end >= count) conflicts.push(`animationStrips ${strip.baseTile}~${end}`);
   }
   for (const graft of tileset.tileGrafts ?? []) {
     if (graft.targetTile >= count) conflicts.push(`tileGrafts 타일 ${graft.targetTile}`);

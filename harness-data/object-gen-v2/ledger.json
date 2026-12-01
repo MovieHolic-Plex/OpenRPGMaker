@@ -15702,7 +15702,7 @@
           "height": 48,
           "pixelSha256": "e001a76d3180845d92e57759ce3b0d3dfc18d251e5f187d46072fb72e0213069",
           "fileSha256": "558b2440838ffae97ef7e564cd8cf1ed0fd4f8a4ac7e018a7a7a105d41d52acd",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "generatorScript": "scripts/content/ambient-anim/prepare_workpacks.py",
           "promptBrief": "코발트·백색 외장 게이트 안쪽에 파란 회전 세차 브러시 롤러가 보이는 4×3 자동세차 부스.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
@@ -15894,7 +15894,7 @@
           "height": 32,
           "pixelSha256": "06e7c6f50bc796a7590132615f04e1c494c4aac897320dcbfbf9bda4501e7d61",
           "fileSha256": "79777738e3697b71a683a9813cc724c9c39a1ff9f2cdec298ea1f0061a970edd",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "generatorScript": "scripts/content/ambient-anim/prepare_workpacks.py",
           "promptBrief": "진홍 차체와 백색 119 마킹, 상부 복식사다리·방수포와 롤셔터 장비함을 갖춘 6×2 소방펌프차.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
@@ -16150,7 +16150,7 @@
           "height": 32,
           "pixelSha256": "2199bd5fbe4cc01a7e37f46a5e406be189a4c96b64abbbba93cb365493f59e1f",
           "fileSha256": "2aa9e6712a21d2664b6c1a0ce4fe710a7c220f91fb1ad478256b8387a366f70f",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "generatorScript": "scripts/content/ambient-anim/prepare_workpacks.py",
           "promptBrief": "백색·코발트블루 대각 경찰 리버리와 지붕 적·청 경광등 바를 갖춘 4×2 순찰차.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",

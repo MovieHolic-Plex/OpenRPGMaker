@@ -406,7 +406,7 @@ export function renderTiles<
           leaders = new Map();
           for (const images of resident.cells.values()) for (const image of images) {
             const animation = (image as RenderedEventSprite).anims as TileAnimationState | undefined;
-            if (image.visible !== false && animation?.currentAnim) leaders.set(animation.currentAnim.key, animation);
+            if (image.visible !== false && animation?.currentAnim) leaders.set(tileAnimationLeaderKey(animation.currentAnim.key), animation);
           }
           tileAnimationLeaders.set(host, leaders);
         }
@@ -489,19 +489,27 @@ function trackMapTile(host: object, image: RenderedTileImage, x: number, y: numb
   else trackCullableTile(host, image, x, y);
 }
 
+const STRIP_PHASE_KEY = /:uploaded_tiles_\d+(?:_t\d+)?_(\d+)_(\d+(?:\.\d+)?)$/u;
+
+function tileAnimationLeaderKey(key: string): string {
+  const match = STRIP_PHASE_KEY.exec(key);
+  return match ? `strip_phase:${match[1]}_${match[2]}` : key;
+}
+
 function playTileAnimation<T extends RenderedEventSprite>(host: object, sprite: T, key: string): T {
   const owner = (sprite as unknown as { scene?: Pick<Phaser.Scene, "anims" | "textures"> }).scene;
   if (owner) ensureTilesetStripAnimation(owner, key);
   sprite.play(key);
   const leaders = tileAnimationLeaders.get(host);
   const animation = sprite.anims as TileAnimationState | undefined;
-  const leader = leaders?.get(key);
+  const leaderKey = tileAnimationLeaderKey(key);
+  const leader = leaders?.get(leaderKey);
   if (animation && animation.currentAnim && leader?.currentAnim && leader.getProgress && animation.setProgress) {
     animation.forward = leader.forward;
     animation.setProgress(leader.getProgress());
     animation.accumulator = leader.accumulator;
     animation.nextTick = leader.nextTick;
-  } else if (animation && animation.currentAnim) leaders?.set(key, animation);
+  } else if (animation && animation.currentAnim) leaders?.set(leaderKey, animation);
   return sprite;
 }
 

@@ -1,0 +1,106 @@
+{
+  "atlas_biome_interior": {
+    "count": 7971,
+    "stripCount": 89
+  },
+  "cyberpunk_city": {
+    "count": 4053,
+    "stripCount": 0
+  },
+  "desert_east": {
+    "count": 1874,
+    "stripCount": 0
+  },
+  "joseon_baram": {
+    "count": 16780,
+    "stripCount": 0
+  },
+  "jp_city": {
+    "count": 33390,
+    "stripCount": 0
+  },
+  "modern_campus": {
+    "count": 2459,
+    "stripCount": 9
+  },
+  "modern_city": {
+    "count": 20514,
+    "stripCount": 47
+  },
+  "monster_climate": {
+    "count": 2560,
+    "stripCount": 97
+  },
+  "monster_coast": {
+    "count": 2544,
+    "stripCount": 153
+  },
+  "monster_dungeon": {
+    "count": 1952,
+    "stripCount": 175
+  },
+  "monster_gyms": {
+    "count": 2208,
+    "stripCount": 192
+  },
+  "monster_overworld": {
+    "count": 2272,
+    "stripCount": 47
+  },
+  "monster_rooms": {
+    "count": 1392,
+    "stripCount": 27
+  },
+  "monster_wild": {
+    "count": 2064,
+    "stripCount": 111
+  },
+  "pirate_isles": {
+    "count": 1417,
+    "stripCount": 0
+  },
+  "prehistoric": {
+    "count": 883,
+    "stripCount": 22
+  },
+  "sengoku_edo": {
+    "count": 1701,
+    "stripCount": 0
+  },
+  "sf_station": {
+    "count": 1532,
+    "stripCount": 0
+  },
+  "sky_island": {
+    "count": 872,
+    "stripCount": 35
+  },
+  "snow_north": {
+    "count": 1180,
+    "stripCount": 23
+  },
+  "steampunk_city": {
+    "count": 8263,
+    "stripCount": 38
+  },
+  "wizarding_world": {
+    "count": 5102,
+    "stripCount": 101
+  },
+  "beodeul_city": {
+    "count": 65536,
+    "stripCount": 3804
+  },
+  "gothic_manor": {
+    "count": 2476,
+    "stripCount": 43
+  },
+  "murim_wuxia": {
+    "count": 1931,
+    "stripCount": 0
+  },
+  "wasteland_ruins": {
+    "count": 3629,
+    "stripCount": 1
+  }
+}
