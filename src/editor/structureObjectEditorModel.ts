@@ -245,6 +245,45 @@ export function setKitCellLayer(
   return { ...kit, rows: nextRows };
 }
 
+/** 킷의 지정 층(lower/upper)에 실제로 들어 있는 타일 번호 집합. */
+export function kitTilesOnLayer(
+  kit: SectionStructureKitDef,
+  layer: "lower" | "upper",
+): ReadonlySet<number> {
+  const tiles = new Set<number>();
+  for (const row of kit.rows) {
+    const list = layer === "upper" ? (row.upperTiles ?? []) : row.tiles;
+    for (const tile of list) {
+      if (tile !== TILE.EMPTY && tile >= 0) tiles.add(tile);
+    }
+  }
+  return tiles;
+}
+
+/**
+ * 킷의 층을 바꾼 뒤 타일셋 전역 레이어 오버라이드(`setTileLayerOverride`)를 안전하게 걸 수 있는
+ * 타일만 걸러낸다. 반대 층(예: 보존된 2층 칸)에도 같은 타일이 남아 있으면 전역 오버라이드가
+ * 그 칸을 잘못된 층으로 라우팅해 타일을 유실시키므로 제외한다.
+ */
+export function safeLayerOverrideTiles(
+  kit: SectionStructureKitDef,
+  candidateTiles: Iterable<number>,
+  targetLayer: "lower" | "upper",
+): { readonly safe: readonly number[]; readonly skippedOpposite: readonly number[] } {
+  const oppositeLayer = targetLayer === "upper" ? "lower" : "upper";
+  const oppositeTiles = kitTilesOnLayer(kit, oppositeLayer);
+  const safe: number[] = [];
+  const skippedOpposite: number[] = [];
+  const seen = new Set<number>();
+  for (const tile of candidateTiles) {
+    if (tile < 0 || seen.has(tile)) continue;
+    seen.add(tile);
+    if (oppositeTiles.has(tile)) skippedOpposite.push(tile);
+    else safe.push(tile);
+  }
+  return { safe, skippedOpposite };
+}
+
 /** 킷에서 바닥·상위 두 층이 모두 채워진 칸 수를 센다. */
 export function countTwoLayerCells(kit: SectionStructureKitDef): number {
   let count = 0;

@@ -30,6 +30,7 @@ import {
   OBJECT_POINT_OPTIONS,
   placementsUsingKitOnMap,
   resolvePlacementEventAnchor,
+  safeLayerOverrideTiles,
   setKitAllCellsLayer,
   setKitCellLayer,
   toggleObjectPoint,
@@ -319,14 +320,17 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
       return;
     }
     const nextKit = setKitCellLayer(state.kit, dx, dy, targetLayer);
+    const { safe: safeOverrides } = safeLayerOverrideTiles(nextKit, [info.activeTile], targetLayer);
     recordEdit("기물 배치 층 변경");
     replaceStructureKit(tilesetId, nextKit);
-    // 칩셋 자동 레이어 판정이 사용자 의도를 덮지 않도록 타일 레이어 오버라이드도 맞춘다.
-    store.update((project) => {
-      const target = project.tilesets[tilesetId];
-      if (!target) return;
-      setTileLayerOverride(target, info.activeTile, targetLayer);
-    }, { scope: "project", label: "기물 타일 층 지정" });
+    // 반대 층(예: 다른 칸이나 2층 칸)에 같은 타일이 없는 경우에만 전역 타일 레이어 오버라이드를 건다.
+    if (safeOverrides.length > 0) {
+      store.update((project) => {
+        const target = project.tilesets[tilesetId];
+        if (!target) return;
+        for (const tile of safeOverrides) setTileLayerOverride(target, tile, targetLayer);
+      }, { scope: "project", label: "기물 타일 층 지정" });
+    }
     layerDirtyOnMap = true;
     redraw();
   };
@@ -336,7 +340,7 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
     if (!state) return;
     const twoLayerCount = countTwoLayerCells(state.kit);
     const nextKit = setKitAllCellsLayer(state.kit, targetLayer);
-    // 단일 층 칸의 타일만 오버라이드한다(두 층 겹친 칸의 타일은 그대로 둔다).
+    // 단일 층 칸의 타일 중 반대 층(보존된 2층 칸 등)에 쓰이지 않는 타일만 전역 오버라이드한다.
     const singleLayerTiles = new Set<number>();
     for (let dy = 0; dy < state.kit.height; dy += 1) {
       for (let dx = 0; dx < state.kit.width; dx += 1) {
@@ -350,16 +354,19 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
       }
       return;
     }
+    const { safe: safeOverrides, skippedOpposite } = safeLayerOverrideTiles(nextKit, singleLayerTiles, targetLayer);
     recordEdit("기물 전체 배치 층 변경");
     replaceStructureKit(tilesetId, nextKit);
-    store.update((project) => {
-      const target = project.tilesets[tilesetId];
-      if (!target) return;
-      for (const tile of singleLayerTiles) setTileLayerOverride(target, tile, targetLayer);
-    }, { scope: "project", label: "기물 전체 타일 층 지정" });
+    if (safeOverrides.length > 0) {
+      store.update((project) => {
+        const target = project.tilesets[tilesetId];
+        if (!target) return;
+        for (const tile of safeOverrides) setTileLayerOverride(target, tile, targetLayer);
+      }, { scope: "project", label: "기물 전체 타일 층 지정" });
+    }
     layerDirtyOnMap = true;
-    if (twoLayerCount > 0) {
-      toast(`단일 층 칸을 바꿨습니다 — 바닥·상위가 겹친 ${twoLayerCount}칸은 보존했습니다.`, "info");
+    if (twoLayerCount > 0 || skippedOpposite.length > 0) {
+      toast(`단일 층 칸을 바꿨습니다 — 두 층이 겹치거나 양쪽 층에 함께 쓰이는 타일은 보존했습니다.`, "info");
     }
     redraw();
   };

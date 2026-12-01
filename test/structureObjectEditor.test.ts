@@ -9,6 +9,7 @@ import {
   countTileUsageInOtherKits,
   inspectObjectCell,
   resolvePlacementEventAnchor,
+  safeLayerOverrideTiles,
   setKitAllCellsLayer,
   setKitCellLayer,
   structurePlacementNeedsRestamp,
@@ -116,6 +117,19 @@ describe("structureObjectEditorModel", () => {
     expect(preservedAll.rows[0]!.tiles[0]).toBe(10);
     expect(preservedAll.rows[0]!.upperTiles?.[0]).toBe(20);
     expect(preservedAll.rows[0]!.tiles[1]).toBe(402);
+
+    // 같은 타일이 보존된 2층 칸의 반대 층에도 쓰이고 있으면 전역 레이어 오버라이드 대상에서 제외한다.
+    const mixedSharedKit: SectionStructureKitDef = {
+      ...structuredClone(BREAD_RACK),
+      id: "kit_mixed_shared",
+      rows: [
+        { tiles: [10, -1], upperTiles: [20, 10] },
+        { tiles: [-1, -1], upperTiles: [411, 412] },
+      ],
+    };
+    const { safe, skippedOpposite } = safeLayerOverrideTiles(mixedSharedKit, [10, 411, 412], "upper");
+    expect(safe).toEqual([411, 412]);
+    expect(skippedOpposite).toEqual([10]);
 
     const withPoint = toggleObjectPoint(BREAD_RACK, 1, 1, "interact", "pt_1");
     expect(withPoint.parts).toEqual([{ id: "pt_1", kind: "interact", dx: 1, dy: 1, w: 1, h: 1 }]);
