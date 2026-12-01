@@ -1717,6 +1717,90 @@ function stampBackgroundWallSafe(
   return true;
 }
 
+/**
+ * Carbon v2 야외 맵도 북쪽 건물 줄 지붕 뒤(y < rect.y)의 막다른 틈을 무쇠 창살 담(`sp-fence` / `sp-fence-v`)으로 닫는다.
+ */
+function closeV2NorthRowBack(b: V2Board): SteampunkResult {
+  const hFence = b.pal.kit("sp-fence") ? "sp-fence" : undefined;
+  const vFence = b.pal.kit("sp-fence-v") ? "sp-fence-v" : hFence;
+  const postSafe = (kitId: string | undefined, x: number, y: number): void => {
+    if (!kitId || !b.inBounds(x, y) || !b.walk(x, y)) return;
+    const idx = y * b.W + x;
+    if (b.use[idx] === "canal" || b.use[idx] === "bridge" || b.use[idx] === "building") return;
+    const prevLo = b.lower[idx]!;
+    const prevUp = b.upper[idx]!;
+    const prevFl = b.fixedLower[idx]!;
+    const prevUse = b.use[idx]!;
+    b.stampRaw(kitId, x, y, "prop");
+    if (!b.checkAllReachable()) {
+      b.lower[idx] = prevLo;
+      b.upper[idx] = prevUp;
+      b.fixedLower[idx] = prevFl;
+      b.use[idx] = prevUse;
+      return;
+    }
+    b.props.push({ kit: kitId, x, y });
+  };
+  const colBlockedTopY = (x: number, y0: number, y1: number): number => {
+    for (let y = y0; y <= y1; y++) {
+      if (!b.walk(x, y)) return y;
+    }
+    return y1 + 1;
+  };
+  const northBlds = b.buildings
+    .filter((d) => d.rect.y < b.H / 3 || d.doors.some((c) => c.y <= Math.ceil(b.H / 3)))
+    .sort((a, c) => a.rect.x - c.rect.x);
+  for (const d of northBlds) {
+    const yBottom = d.rect.y + d.rect.h - 1;
+    const leftTop = colBlockedTopY(d.rect.x, d.rect.y, yBottom);
+    const rightTop = colBlockedTopY(d.rect.x + d.rect.w - 1, d.rect.y, yBottom);
+    for (let y = 0; y < leftTop; y++) {
+      postSafe(vFence, d.rect.x - 1, y);
+    }
+    for (let y = 0; y < rightTop; y++) {
+      postSafe(vFence, d.rect.x + d.rect.w, y);
+    }
+    // 건물 본체와 맞닿은 배관·담장 클러스터 위쪽(y < topY)의 비예약 막다른 빈 칸도 함께 닫는다.
+    const seedX = d.doors[0]?.x ?? d.rect.x + Math.floor(d.rect.w / 2);
+    const seedY = (d.doors[0]?.y ?? yBottom + 1) - 1;
+    if (b.inBounds(seedX, seedY) && !b.walk(seedX, seedY)) {
+      const body = new Set<number>([seedY * b.W + seedX]);
+      const stack = [seedY * b.W + seedX];
+      while (stack.length && body.size < 600) {
+        const k = stack.pop()!, cx = k % b.W, cy = (k - cx) / b.W;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const nx = cx + dx, ny = cy + dy, nk = ny * b.W + nx;
+          if (b.inBounds(nx, ny) && ny <= seedY + 1 && !b.walk(nx, ny) && !body.has(nk)) {
+            body.add(nk);
+            stack.push(nk);
+          }
+        }
+      }
+      const topByCol = new Map<number, number>();
+      for (const k of body) {
+        const cx = k % b.W, cy = (k - cx) / b.W;
+        topByCol.set(cx, Math.min(topByCol.get(cx) ?? Infinity, cy));
+      }
+      for (const [cx, y0] of topByCol) {
+        if (cx >= d.rect.x && cx < d.rect.x + d.rect.w) continue;
+        for (let y = y0 - 1; y >= 0 && b.walk(cx, y); y--) {
+          if (!b.reserved[y * b.W + cx]) postSafe(vFence, cx, y);
+        }
+      }
+    }
+  }
+  return {
+    lower: b.lower,
+    upper: b.upper,
+    buildings: b.buildings,
+    start: b.start!,
+    exits: b.exitsList,
+    props: b.props,
+    zones: b.zones,
+    notes: b.notes,
+  };
+}
+
 function composeSteampunkV2Outdoor(
   spec: SteampunkSpec,
   pal: SteampunkPalette,
@@ -1945,16 +2029,7 @@ function composeSteampunkV2Outdoor(
       seed,
     );
 
-    return {
-      lower: b.lower,
-      upper: b.upper,
-      buildings: b.buildings,
-      start,
-      exits: b.exitsList,
-      props: b.props,
-      zones: b.zones,
-      notes: b.notes,
-    };
+    return closeV2NorthRowBack(b);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -2196,16 +2271,7 @@ function composeSteampunkV2Outdoor(
       seed,
     );
 
-    return {
-      lower: b.lower,
-      upper: b.upper,
-      buildings: b.buildings,
-      start,
-      exits: b.exitsList,
-      props: b.props,
-      zones: b.zones,
-      notes: b.notes,
-    };
+    return closeV2NorthRowBack(b);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
@@ -2354,16 +2420,7 @@ function composeSteampunkV2Outdoor(
     seed,
   );
 
-  return {
-    lower: b.lower,
-    upper: b.upper,
-    buildings: b.buildings,
-    start,
-    exits: b.exitsList,
-    props: b.props,
-    zones: b.zones,
-    notes: b.notes,
-  };
+  return closeV2NorthRowBack(b);
 }
 
 /** 한 장을 짠다. 칸이 모자라면 Error(호출자가 ToolError 로 바꾼다). */
