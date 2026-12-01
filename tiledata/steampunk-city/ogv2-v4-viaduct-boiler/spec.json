@@ -361,6 +361,143 @@
       "h": 2,
       "type": "prop",
       "tags": ["pipe", "valve", "manifold", "copper"]
+    },
+    {
+      "id": "sp-v4-ind-gatehouse-10w",
+      "name": "공장 단지 북서측 적벽돌·청슬레이트 박공 정문동",
+      "w": 10,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 4, "dy": 5, "w": 2 },
+      "tags": ["gatehouse", "factory", "brick", "slate"]
+    },
+    {
+      "id": "sp-v4-perim-pilaster-4w",
+      "name": "연속형 적벽돌·청슬레이트 공장 북측 외벽(4칸)",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "tags": ["perimeter", "factory", "wall", "brick"]
+    },
+    {
+      "id": "sp-v4-perim-east-wing-top",
+      "name": "공장 동측 다층 적벽돌 윙 상부 지붕·박공동",
+      "w": 5,
+      "h": 9,
+      "type": "prop",
+      "tags": ["perimeter", "wing", "factory", "roof"]
+    },
+    {
+      "id": "sp-v4-perim-east-wing-base",
+      "name": "공장 동측 다층 적벽돌 윙 연속 하부 벽체·기단",
+      "w": 5,
+      "h": 14,
+      "type": "prop",
+      "tags": ["perimeter", "wing", "factory", "wall"]
+    },
+    {
+      "id": "sp-v4-ind-wall-4w",
+      "name": "공장 단지 석조 갓돌·적벽돌 기둥 방벽(4칸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "compound", "stone", "brick"]
+    },
+    {
+      "id": "sp-v4-ind-wall-ivy-4w",
+      "name": "담쟁이 공장 단지 석조·적벽돌 기둥 방벽(4칸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "compound", "ivy", "brick"]
+    },
+    {
+      "id": "sp-v4-compound-wall-plain-4w",
+      "name": "목책·석조 갓돌 하부 옹벽 담장(무담쟁이 4칸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "fence", "embankment", "stone"]
+    },
+    {
+      "id": "sp-v4-canal-iron-bridge-8w",
+      "name": "운하 6칸 횡단 무쇠 난간·화강암 아치교(8칸)",
+      "w": 8,
+      "h": 4,
+      "type": "prop",
+      "tags": ["bridge", "canal", "iron", "granite"]
+    },
+    {
+      "id": "sp-v4-canal-coal-barge",
+      "name": "운하 증기 석탄·오크통 수송 바지선",
+      "w": 6,
+      "h": 3,
+      "type": "prop",
+      "tags": ["barge", "canal", "coal", "vessel"]
+    },
+    {
+      "id": "sp-v4-canal-barge-ns-a",
+      "name": "운하 남북 종방향 증기 석탄 바지선(남향)",
+      "w": 3,
+      "h": 6,
+      "type": "prop",
+      "tags": ["barge", "canal", "coal", "vessel", "vertical"]
+    },
+    {
+      "id": "sp-v4-canal-barge-ns-b",
+      "name": "운하 남북 종방향 증기 화물 바지선(북향)",
+      "w": 3,
+      "h": 6,
+      "type": "prop",
+      "tags": ["barge", "canal", "cargo", "vessel", "vertical"]
+    },
+    {
+      "id": "sp-v4-cinder-spur-track",
+      "name": "석탄 야적장 인입 광차 선로(신더 바닥용)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "tags": ["rail", "spur", "minecart", "coal"]
+    },
+    {
+      "id": "sp-v4-wall-end-pier-1w",
+      "name": "옹벽·담장 마감 적벽돌 기둥(1칸)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "pier", "cap", "brick"]
+    },
+    {
+      "id": "sp-v4-ind-wall-r-4w",
+      "name": "공장 단지 석조·우측 적벽돌 기둥 방벽(4칸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "compound", "stone", "brick"]
+    },
+    {
+      "id": "sp-v4-ind-wall-r-ivy-4w",
+      "name": "담쟁이 공장 단지 석조·우측 기둥 방벽(4칸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "tags": ["wall", "compound", "ivy", "brick"]
+    },
+    {
+      "id": "sp-v4-platform-curb-4w",
+      "name": "고가 기차역 승강장 화강암 연석·철제 난간(4칸)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "tags": ["platform", "curb", "station", "railing"]
+    },
+    {
+      "id": "sp-v4-airship-mooring-pylon",
+      "name": "비행정 계류 황동·강철 트러스 마스트 탑",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "tags": ["airship", "mooring", "mast", "dock"]
     }
   ]
 }

@@ -817,13 +817,13 @@ def build_19_viaduct_arch_workshop() -> Path:
     c.hline(33, 47, 101, R("boiler_soot", 2))
 
     # 5) Center: Engineer's timber workbench (x=57..85, y=78..118) + gauges + hanging enamel lamp
-    # Cord + white enamel shade lamp at (66, 42) with downward-only warm light cone
+    # Cord + white enamel shade lamp at (66, 42) — subtle soot-brick highlight only (zero brown fishnet cone!)
     c.vline(66, 22, 38, R("boiler_soot", 4))
-    for wy in range(45, 80):
-        half_cone = 4 + (wy - 45) * 0.42
+    for wy in range(45, 58):
+        half_cone = 3 + (wy - 45) * 0.35
         for wx in range(int(66 - half_cone), int(66 + half_cone) + 1):
-            if (wx + wy) % 2 == 0 and wy < 72:
-                c.p(wx, wy, "warm_gas_stone", 2 if wy < 58 else 1)
+            if c.get(wx, wy) == R("boiler_soot", 1):
+                c.p(wx, wy, "boiler_soot", 2)
     fill_poly(c, [(60, 43), (72, 43), (69, 38), (63, 38)], R("portland_ivory", 9))
     c.hline(60, 72, 43, R("portland_ivory", 11))
     c.fill_rect(64, 44, 5, 2, R("gaslight_amber", 13))
@@ -1070,14 +1070,14 @@ def build_21_viaduct_arch_depot() -> Path:
         c.p(95 + s, 42 + s, "teak_varnish", 6)
         c.p(96 + s, 42 + s, "wood", 3)
 
-    # Two hanging white enamel lamps at cx=54, cy=48 and cx=78, cy=48 (downward-only light cones)
+    # Two hanging white enamel lamps at cx=54, cy=48 and cx=78, cy=48 (subtle soot highlight only, zero brown cone!)
     for lx in (54, 78):
         c.vline(lx, 24, 45, R("boiler_soot", 4))
-        for wy in range(51, 78):
-            half_cone = 3 + (wy - 51) * 0.38
+        for wy in range(51, 63):
+            half_cone = 3 + (wy - 51) * 0.32
             for wx in range(int(lx - half_cone), int(lx + half_cone) + 1):
-                if (wx + wy) % 2 == 0 and wy < 73:
-                    c.p(wx, wy, "warm_gas_stone", 2 if wy < 62 else 1)
+                if c.get(wx, wy) == R("boiler_soot", 1):
+                    c.p(wx, wy, "boiler_soot", 2)
         fill_poly(c, [(lx - 5, 49), (lx + 5, 49), (lx + 3, 45), (lx - 3, 45)], R("portland_ivory", 9))
         c.hline(lx - 5, lx + 5, 49, R("portland_ivory", 11))
         c.fill_rect(lx - 2, 50, 5, 2, R("gaslight_amber", 13))
@@ -1130,12 +1130,12 @@ def build_21_viaduct_arch_depot() -> Path:
     draw_pier_stone_base_bands(c, 127, 139, 92, 119)
     draw_voussoir_arch(c, cx, cy, outer_r, ring_thick, jamb_bottom_y=119, keystone_top_y=12)
 
-    # 7) Far right (x=122..143, y=92..114): cast_iron_olive / verdigris_mint flanged water pipe emerging eastward
-    c.fill_rect(121, 98, 4, 14, R("boiler_soot", 2))
-    draw_flanged_pipe_h(c, 122, 143, 101, thick=7, ramp="verdigris_mint", flange_every=12)
-    # Iron support bracket down to plinth at x=134..137
-    c.fill_rect(134, 108, 4, 12, R("cast_iron_olive", 3))
-    c.vline(135, 108, 119, R("cast_iron_olive", 7))
+    # 7) Far right (x=122..139, y=98..125): verdigris_mint flanged water pipe elbowing cleanly down into stone plinth!
+    c.fill_rect(121, 98, 4, 13, R("boiler_soot", 2))
+    draw_flanged_pipe_h(c, 122, 136, 101, thick=7, ramp="verdigris_mint", flange_every=10)
+    draw_flanged_pipe_v(c, 131, 102, 123, thick=6, ramp="verdigris_mint", flange_every=10)
+    c.fill_rect(129, 122, 10, 4, R("stone", 4))
+    c.hline(129, 138, 122, R("stone", 6))
 
     # Spandrel stone diamond medallions at (22, 26) and (121, 26)
     draw_stone_diamond_medallion(c, 22, 26, r=5)
@@ -1446,18 +1446,18 @@ def build_22_viaduct_station() -> Path:
 def build_23_platform_stairs() -> Path:
     c = Canvas(48, 32, TRANSPARENT)
 
-    # Center granite steps x=16..31, y=0..31 (6 crisp 5px steps + bottom lip)
+    # Wide granite treads x=12..35, y=0..31 (6 crisp 5px steps + bottom nosing)
     for y in range(32):
         dy = y % 5
         step = y // 5
-        for x in range(16, 32):
-            ao = 1 if (x in (16, 17, 30, 31)) else 0
+        for x in range(12, 36):
+            ao = 1 if (x in (12, 13, 34, 35)) else 0
             if y == 31:
                 c.p(x, y, "stone", 0)
             elif dy == 0:
                 c.p(x, y, "stone", 6 - ao)
             elif dy in (1, 2):
-                if (x + step * 5) % 10 == 0:
+                if (x + step * 6) % 12 == 0:
                     c.p(x, y, "pavement", 3 - ao)
                 else:
                     c.p(x, y, "stone", 4 - ao)
@@ -1466,27 +1466,20 @@ def build_23_platform_stairs() -> Path:
             else:
                 c.p(x, y, "tarmac", 1)
 
-    # Left (x=2..15) and right (x=32..45) carved stone cheek piers in 2 stepped tiers
-    for bx0, bx1, is_l in ((2, 15, True), (32, 45, False)):
-        # Upper tier y=0..18, lower tier y=12..31
-        c.fill_rect(bx0, 0, 14, 32, R("stone", 3))
-        for y in range(2, 31):
+    # Slimmer stepped stone cheek balustrades (x=3..11 and x=36..44) with sloped iron handrail
+    for bx0, bx1, is_l in ((3, 11, True), (36, 44, False)):
+        c.fill_rect(bx0, 2, 9, 29, R("stone", 3))
+        for y in range(3, 30):
             if y % 6 == 0:
                 c.hline(bx0 + 1, bx1 - 1, y, R("soot_mortar", 3))
             c.p(bx0, y, "stone", 5 if is_l else 2)
-            c.p(bx1, y, "stone", 2 if is_l else 2)
-        # Upper coping cap y=0..3
-        c.fill_rect(bx0 - 1, 0, 16, 1, R("stone", 1))
-        c.fill_rect(bx0 - 1, 1, 16, 2, R("stone", 6))
-        c.fill_rect(bx0, 3, 14, 1, R("stone", 2))
-        # Stepped front newel cap y=13..16
-        c.fill_rect(bx0 - 1, 13, 16, 1, R("stone", 1))
-        c.fill_rect(bx0 - 1, 14, 16, 2, R("stone", 6))
-        c.fill_rect(bx0, 16, 14, 1, R("stone", 2))
-        # Carved panel & plinth
-        c.stroke_rect(bx0 + 3, 19, 8, 9, R("stone", 2))
-        c.fill_rect(bx0 + 4, 20, 6, 7, R("pavement", 4))
-        c.fill_rect(bx0 - 1, 29, 16, 2, R("pavement", 2))
+            c.p(bx1, y, "stone", 2)
+        # Upper coping cap y=0..3 + lower newel cap y=15..18
+        for cy0 in (0, 15):
+            c.fill_rect(bx0 - 1, cy0, 11, 1, R("stone", 1))
+            c.fill_rect(bx0 - 1, cy0 + 1, 11, 2, R("stone", 6))
+            c.fill_rect(bx0, cy0 + 3, 9, 1, R("stone", 2))
+        c.fill_rect(bx0 - 1, 29, 11, 2, R("pavement", 2))
         c.hline(bx0 - 1, bx1 + 1, 31, R("stone", 0))
 
     return save_v4_png(c, "sp-v4-platform-stairs.png")
@@ -1947,7 +1940,11 @@ def build_28_verdigris_tank_rig() -> Path:
     draw_flanged_pipe_v(c, 65, 14, 24, thick=7, ramp="verdigris_mint", flange_every=8)
     # Secondary lower side return pipe loop (x=8..23, y=44..74) matching Image 2 right!
     draw_flanged_pipe_h(c, 8, 23, 44, thick=6, ramp="cast_iron_olive", flange_every=10)
-    draw_flanged_pipe_v(c, 8, 44, 74, thick=6, ramp="cast_iron_olive", flange_every=14)
+    draw_flanged_pipe_v(c, 8, 44, 104, thick=6, ramp="cast_iron_olive", flange_every=14)
+    c.fill_rect(6, 104, 10, 6, R("stone", 4))
+    c.hline(6, 15, 104, R("stone", 6))
+    c.hline(6, 15, 109, R("stone", 1))
+    c.hline(6, 15, 110, R("stone", 0))
 
     # 2) Twin vertical cylindrical riveted verdigris_mint tanks (x=22..50 and x=54..82, y=19..73)
     _draw_verdigris_tank(c, 22, 50, 19, 73)

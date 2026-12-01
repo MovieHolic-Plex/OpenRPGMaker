@@ -1223,11 +1223,14 @@ def build_pipe_elbow_se() -> Image.Image:
 # ---------------------------------------------------------------------------
 def build_pipe_elbow_ne() -> Image.Image:
     c = Canvas(48, 32)
-    # Sturdy cast-iron pedestal foot supporting the bottom of the vertical manifold
-    c.fill_rect(8, 15, 12, 8, R("gunmetal_blue", 3))
-    c.stroke_rect(8, 15, 12, 8, R("boiler_soot", 0))
-    c.fill_rect(6, 21, 16, 3, R("gunmetal_blue", 5))
-    c.stroke_rect(6, 21, 16, 3, R("boiler_soot", 0))
+    # Sturdy cast-iron pedestal foot anchored cleanly under the elbow (x=10..17, y=14..30)
+    c.fill_rect(10, 14, 8, 15, R("gunmetal_blue", 3))
+    c.vline(10, 14, 28, R("boiler_soot", 0))
+    c.vline(11, 15, 27, R("gunmetal_blue", 5))
+    c.vline(17, 14, 28, R("boiler_soot", 0))
+    c.fill_rect(8, 27, 12, 4, R("gunmetal_blue", 4))
+    c.stroke_rect(8, 27, 12, 4, R("boiler_soot", 0))
+    c.hline(9, 18, 28, R("gunmetal_blue", 6))
 
     # North leg x=9..18, y=0..9 + East leg x=15..47, y=6..15
     draw_v_pipe_span(c, 9, 0, 8)
@@ -1443,24 +1446,29 @@ def build_perim_east_wing() -> Image.Image:
 def _draw_coal_heap(
     c: Canvas, cx: int, y_peak: int, y_base: int, half_w: int, seed: int
 ) -> None:
-    """Faceted anthracite black coal mound with crisp crystal glints."""
+    """Rounded natural-slump anthracite coal heap with crisp crystal glints (zero sharp cone tip!)."""
     h = max(1, y_base - y_peak)
     for y in range(y_peak, y_base + 1):
         t = (y - y_peak) / h
-        hw = int(round(half_w * (t ** 0.72) + (hash2d(0, y, seed) % 3 - 1)))
+        # Rounded dome crest (4px+ flat/curved top) flaring smoothly into natural angle-of-repose base
+        dome = math.sin(min(1.0, t) * (math.pi * 0.5)) ** 0.58
+        wobble = (hash2d(cx, y // 2, seed) % 3 - 1) * (0.6 if t > 0.15 else 0.0)
+        hw = max(3, int(round(half_w * dome + wobble)))
+        # Subtle sagging front toe contour at bottom
+        if y >= y_base - 2:
+            hw = max(4, hw - (y - (y_base - 2)) * 2)
         for x in range(cx - hw, cx + hw + 1):
             edge = x in (cx - hw, cx + hw) or y == y_peak or y == y_base
             if edge:
                 c.set(x, y, R("boiler_soot", 0))
                 continue
-            # Faceted chunk cells (4x3 Voronoi-like blocks)
             cell_x = (x + (y // 3) * 2) // 4
             cell_y = y // 3
             ch = hash2d(cell_x, cell_y, seed)
-            lit = -(x - cx) / max(1.0, hw) * 0.45 + (0.4 - t) * 0.55
+            lit = -(x - cx) / max(1.0, hw) * 0.45 + (0.42 - t) * 0.55
             if (x + y) % 7 == 0 and (ch % 5 == 0) and lit > -0.1:
                 c.set(x, y, R("pewter_zinc", 7))
-            elif lit + (ch % 5 - 2) * 0.12 > 0.22:
+            elif lit + (ch % 5 - 2) * 0.12 > 0.20:
                 c.set(x, y, R("boiler_soot", 4))
             elif lit + (ch % 5 - 2) * 0.12 > -0.05:
                 c.set(x, y, R("boiler_soot", 2))
@@ -1471,16 +1479,22 @@ def _draw_coal_heap(
 def build_coal_hopper_conveyor() -> Image.Image:
     c = Canvas(112, 96)
 
-    # --- A. Diagonal Riveted Steel Conveyor Belt Chute (x=46..107, y=46..88) ---
-    # Support steel/timber trestle leg under conveyor at x=76..85, y=64..90
-    for y in range(65, 90):
-        c.fill_rect(77, y, 3, 1, R("walnut_burl", 5 if y % 4 else 3))
-        c.fill_rect(83, y, 3, 1, R("walnut_burl", 4 if y % 4 else 2))
-        c.set(76, y, R("boiler_soot", 0))
-        c.set(86, y, R("boiler_soot", 0))
-    c.hline(76, 86, 77, R("walnut_burl", 6))
-    c.hline(75, 87, 89, R("stone", 4))
-    c.hline(75, 87, 90, R("boiler_soot", 0))
+    # --- A. Diagonal Riveted Steel Conveyor Belt Chute (x=46..107, y=46..91) ---
+    # Heavy A-frame steel/timber bent visibly clasping the underside of the conveyor at x=73..89, y=64..91
+    for step in range(26):
+        y = 65 + step
+        spread = step // 5
+        lx = 77 - spread
+        rx = 84 + spread
+        c.fill_rect(lx, y, 4, 1, R("gunmetal_blue", 5 if step % 4 else 3))
+        c.fill_rect(rx, y, 4, 1, R("gunmetal_blue", 4 if step % 4 else 2))
+        c.set(lx - 1, y, R("boiler_soot", 0))
+        c.set(rx + 4, y, R("boiler_soot", 0))
+    # Cross-tie collar & diagonal gusset under chute
+    c.fill_rect(75, 76, 13, 3, R("gunmetal_blue", 5))
+    c.stroke_rect(75, 76, 13, 3, R("boiler_soot", 0))
+    c.fill_rect(70, 89, 23, 4, R("stone", 4))
+    c.stroke_rect(70, 89, 23, 4, R("boiler_soot", 0))
 
     # Slanted chute from (46, 48) down-right to (105, 78)
     for x in range(46, 106):

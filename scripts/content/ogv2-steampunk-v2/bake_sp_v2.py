@@ -304,12 +304,14 @@ def bake(dry: bool = False) -> dict:
     # ── A) 6 Outdoor 4x4 Seamless Low-Contrast Terrains ──
     t_man = json.loads((BUNDLE_DIR / "terrains_manifest.json").read_text(encoding="utf-8"))
     terrain_body_tids: dict[str, list[int]] = {}
+    terrain_images: dict[str, Image.Image] = {}
     for ter in t_man["terrains"]:
         tid_str = ter["id"]
         ko_name = ter["ko"]
         is_water = ter.get("passage") == "blocked"
         src_im = Image.open(ROOT / ter["path"]).convert("RGBA")
         assert_clean_sprite(src_im, tid_str)
+        terrain_images[tid_str] = src_im
         gtids: list[int] = []
         for cy in range(4):
             for cx in range(4):
@@ -416,6 +418,10 @@ def bake(dry: bool = False) -> dict:
         im = Image.open(PROPS_DIR / item["file"]).convert("RGBA")
         assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
         assert_clean_sprite(im, pid)
+        is_rail_track = pid == "sp-v2-prop-railway-track-h"
+        if is_rail_track and "sp-v2-ter-soot-cobble" in terrain_images:
+            cob_bg = terrain_images["sp-v2-ter-soot-cobble"].crop((0, 0, w * T, h * T))
+            im = Image.alpha_composite(cob_bg, im)
         expected_kits[pid] = im
         is_bridge = pid == "sp-v2-prop-canal-iron-bridge"
         is_arch = pid in ("sp-v2-prop-iron-arch-gate", "sp-v2-prop-overhead-pipe-arch")
@@ -427,9 +433,31 @@ def bake(dry: bool = False) -> dict:
             ups = [-1] * w
             for rx in range(w):
                 cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
-                if not np.asarray(cell)[:, :, 3].any():
+                arr = np.asarray(cell)
+                if not arr[:, :, 3].any():
                     continue
-                if is_bridge and ry in (1, 2):
+                has_trans = bool((arr[:, :, 3] == 0).any())
+                if is_rail_track:
+                    tid = alloc_slot(
+                        f"spv2:rail:{pid}:{rx},{ry}",
+                        cell,
+                        PASS,
+                        "lower",
+                        {
+                            "label": f"{ko} ({rx+1},{ry+1})",
+                            "description": f"{ko} — 열차 바퀴 아래로 끊김 없이 이어지는 하단 철도 선로. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
+                            "role": "terrain",
+                            "passage": "passable",
+                            "defaultLayer": "lower",
+                            "tags": ["steampunk", "선로", ko],
+                            "source": "bundled-default",
+                            "confidence": "high",
+                            "repeatability": "fixed",
+                        },
+                    )
+                    decal_group_tids.append(tid)
+                    los[rx] = tid
+                elif is_bridge and ry in (1, 2):
                     tid = alloc_slot(
                         f"spv2:prop:{pid}:{rx},{ry}",
                         cell,
@@ -447,6 +475,7 @@ def bake(dry: bool = False) -> dict:
                             "repeatability": "fixed",
                         },
                     )
+                    prop_group_tids.append(tid)
                     los[rx] = tid
                 elif is_decal:
                     tid = alloc_slot(
@@ -479,7 +508,7 @@ def bake(dry: bool = False) -> dict:
                         is_pass = ry in prows
                     else:
                         is_pass = ry < max(1, h - 2) if h >= 3 else (ry == 0 and h == 2)
-                    prio = "upper"
+                    prio = "lower" if (role == "building" and not is_pass and not has_trans) else "upper"
                     meta_role = "prop" if role in ("nature", "overhead") else role
                     tid = alloc_slot(
                         f"spv2:prop:{pid}:{rx},{ry}",
@@ -491,16 +520,19 @@ def bake(dry: bool = False) -> dict:
                             "description": f"{ko} (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
                             "role": meta_role,
                             "passage": "passable" if is_pass else "solid",
-                            "defaultLayer": "upper",
+                            "defaultLayer": prio,
                             "tags": ["steampunk", ko],
                             "source": "bundled-default",
                             "confidence": "high",
                             "repeatability": "fixed",
-                            "layerBacking": "none",
+                            **({"layerBacking": "none"} if prio == "upper" else {}),
                         },
                     )
                     prop_group_tids.append(tid)
-                    ups[rx] = tid
+                    if prio == "lower":
+                        los[rx] = tid
+                    else:
+                        ups[rx] = tid
             krows.append({"tiles": los, "upperTiles": ups})
 
         kit_role = "prop" if role in ("nature", "overhead", "ground_decal") else role
@@ -519,7 +551,7 @@ def bake(dry: bool = False) -> dict:
                 "tags": ["steampunk", role, ko],
                 "role": kit_role,
                 "repeatability": "fixed",
-                "layerHome": "lower" if is_decal else "upper",
+                "layerHome": "lower" if (is_decal or is_rail_track) else "upper",
                 "themes": ["스팀펑크"],
                 "origin": "ai",
                 "confidence": "high",
@@ -538,8 +570,8 @@ def bake(dry: bool = False) -> dict:
             "id": "sp:sp-v2-props-landmarks",
             "name": "스팀펑크 v3 비행선·열차·옴니버스·거리클러터·공중스팬",
             "role": "prop",
-            "defaultLayer": "upper",
-            "layerHome": "upper",
+            "defaultLayer": "mixed",
+            "layerHome": "perCell",
             "tileIds": sorted(set(prop_group_tids)),
             "description": "황동 비행선·증기 기관차·2층 옴니버스·점포 클러터·공중 가랜드 등 스팀펑크 기물 칸 모음.",
             "placementRules": "조립 키트(sp-v2-*) 단위로 배치한다.",
@@ -587,8 +619,10 @@ def bake(dry: bool = False) -> dict:
                 ups = [-1] * w
                 for rx in range(w):
                     cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
-                    if not np.asarray(cell)[:, :, 3].any():
+                    arr = np.asarray(cell)
+                    if not arr[:, :, 3].any():
                         continue
+                    has_trans = bool((arr[:, :, 3] == 0).any())
                     if is_over_span:
                         is_pass = True
                     elif itype == "building":
@@ -597,26 +631,30 @@ def bake(dry: bool = False) -> dict:
                         is_pass = ry < h - 1
                     else:
                         is_pass = ry < max(1, h - 1) if h >= 2 else False
+                    prio = "lower" if (itype == "building" and not is_pass and not has_trans) else "upper"
                     tid = alloc_slot(
                         f"spv3:ogv2:{pid}:{rx},{ry}",
                         cell,
                         PASS if is_pass else SOLID,
-                        "upper",
+                        prio,
                         {
                             "label": f"{ko} ({rx+1},{ry+1})",
                             "description": f"{ko} — object-gen-v2 풀스펙트럼 Carbon Medium 에셋. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
                             "role": "building" if itype == "building" else "prop",
                             "passage": "passable" if is_pass else "solid",
-                            "defaultLayer": "upper",
+                            "defaultLayer": prio,
                             "tags": ["steampunk", "ogv2-v3", *item.get("tags", []), ko],
                             "source": "bundled-default",
                             "confidence": "high",
                             "repeatability": "fixed",
-                            "layerBacking": "none",
+                            **({"layerBacking": "none"} if prio == "upper" else {}),
                         },
                     )
                     v3_tids.append(tid)
-                    ups[rx] = tid
+                    if prio == "lower":
+                        los[rx] = tid
+                    else:
+                        ups[rx] = tid
                 krows.append({"tiles": los, "upperTiles": ups})
             kit_role = "building" if itype == "building" else "prop"
             kit_obj = {
@@ -652,8 +690,8 @@ def bake(dry: bool = False) -> dict:
                 "id": "sp:sp-ogv2-v3-masterpieces",
                 "name": "스팀펑크 v3 object-gen-v2 풀스펙트럼 건물·차량·가로수·노점 30종",
                 "role": "prop",
-                "defaultLayer": "upper",
-                "layerHome": "upper",
+                "defaultLayer": "mixed",
+                "layerHome": "perCell",
                 "tileIds": sorted(set(v3_tids)),
                 "description": "Carbon Medium object-gen-v2 정밀 조형 건물 6종·포터급 차량 6종·노점/테라스 6종·점포클러터 6종·가로수/공중스팬 6종.",
                 "placementRules": "키트(sp-ogv2-v3-*) 단위로 배치한다.",
@@ -661,7 +699,7 @@ def bake(dry: bool = False) -> dict:
                 "confidence": "high",
             })
 
-    # ── C3) 33 Steampunk v4 Connected Boiler Compound & Railway Viaduct Kits (`sp-v4-*`) ──
+    # ── C3) Steampunk v4 Connected Boiler Compound & Railway Viaduct Kits (`sp-v4-*`) ──
     v4_spec_path = OGV2_V4_DIR / "spec.json"
     if v4_spec_path.exists():
         v4_spec = json.loads(v4_spec_path.read_text(encoding="utf-8"))
@@ -678,11 +716,22 @@ def bake(dry: bool = False) -> dict:
             all_pass = bool(item.get("allPass")) or item.get("place") == "roof"
             pass_cols = set(item["passCols"]) if "passCols" in item else None
             is_tree = item.get("urbanClass") == "tree-boulevard" or "tree-planter" in pid
+            is_v4_bridge = pid == "sp-v4-canal-iron-bridge-8w"
+            is_cinder_spur = pid == "sp-v4-cinder-spur-track"
+            is_wall_struct = (
+                itype == "building"
+                or "viaduct-" in pid
+                or "perim-" in pid
+                or "-wall-" in pid
+                or pid == "sp-v4-platform-curb-4w"
+            )
             door_meta = item.get("door")
-            is_stairs = "stairs" in pid
             im = Image.open(png_p).convert("RGBA")
             assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
             assert_clean_sprite(im, pid)
+            if is_cinder_spur and "sp-v2-ter-coal-cinder" in terrain_images:
+                cin_bg = terrain_images["sp-v2-ter-coal-cinder"].crop((0, 0, w * T, h * T))
+                im = Image.alpha_composite(cin_bg, im)
             expected_kits[pid] = im
             krows = []
             for ry in range(h):
@@ -690,7 +739,51 @@ def bake(dry: bool = False) -> dict:
                 ups = [-1] * w
                 for rx in range(w):
                     cell = im.crop((rx * T, ry * T, (rx + 1) * T, (ry + 1) * T))
-                    if not np.asarray(cell)[:, :, 3].any():
+                    arr = np.asarray(cell)
+                    if not arr[:, :, 3].any():
+                        continue
+                    has_trans = bool((arr[:, :, 3] == 0).any())
+                    if is_cinder_spur:
+                        tid = alloc_slot(
+                            f"spv4:spur:{pid}:{rx},{ry}",
+                            cell,
+                            PASS,
+                            "lower",
+                            {
+                                "label": f"{ko} ({rx+1},{ry+1})",
+                                "description": f"{ko} — 석탄 야적장 신더 지면 위 끊김 없는 광차 선로. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
+                                "role": "terrain",
+                                "passage": "passable",
+                                "defaultLayer": "lower",
+                                "tags": ["steampunk", "ogv2-v4", "선로", ko],
+                                "source": "bundled-default",
+                                "confidence": "high",
+                                "repeatability": "fixed",
+                            },
+                        )
+                        v4_tids.append(tid)
+                        los[rx] = tid
+                        continue
+                    if is_v4_bridge and ry in (1, 2):
+                        tid = alloc_slot(
+                            f"spv4:bridge:{pid}:{rx},{ry}",
+                            cell,
+                            PASS,
+                            "lower",
+                            {
+                                "label": f"{ko} 상판 ({rx+1},{ry+1})",
+                                "description": f"{ko} 운하 6칸을 건너는 화강암 차도 상판. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
+                                "role": "terrain",
+                                "passage": "passable",
+                                "defaultLayer": "lower",
+                                "tags": ["steampunk", "ogv2-v4", "다리", ko],
+                                "source": "bundled-default",
+                                "confidence": "high",
+                                "repeatability": "fixed",
+                            },
+                        )
+                        v4_tids.append(tid)
+                        los[rx] = tid
                         continue
                     if all_pass:
                         is_pass = True
@@ -702,30 +795,31 @@ def bake(dry: bool = False) -> dict:
                         is_pass = ry < max(1, h - 2)
                     else:
                         is_pass = False
-                    # Walkable stairs cells go on `lower` (so player walks ON top of the steps, while balustrades stay `upper` SOLID!);
-                    # Wait — keep all cells in `upper` EXCEPT walkable stair treads? Wait: check_definition expects a group's layerHome to match tile defaultLayer!
-                    # Keeping `upper` with `PASS` renders identically in `renderMapPng` & keeps `sp:sp-v4-viaduct-boiler` 100% `upper` (`0` group-layer violations!).
-                    _ = is_stairs
+                    # Bake 100% opaque solid architectural/wall cells into `lower` so foreground smoke/lamps/props NEVER punch holes!
+                    prio = "lower" if (is_wall_struct and not is_pass and not has_trans) else "upper"
                     tid = alloc_slot(
                         f"spv4:ogv2:{pid}:{rx},{ry}",
                         cell,
                         PASS if is_pass else SOLID,
-                        "upper",
+                        prio,
                         {
                             "label": f"{ko} ({rx+1},{ry+1})",
                             "description": f"{ko} — 스팀펑크 v4 고가 철도교·보일러 배관 복합단지 에셋. (3/4 관문 미통과 — 오너 면제 {WAIVER_ID})",
                             "role": "building" if itype == "building" else "prop",
                             "passage": "passable" if is_pass else "solid",
-                            "defaultLayer": "upper",
+                            "defaultLayer": prio,
                             "tags": ["steampunk", "ogv2-v4", *item.get("tags", []), ko],
                             "source": "bundled-default",
                             "confidence": "high",
                             "repeatability": "fixed",
-                            "layerBacking": "none",
+                            **({"layerBacking": "none"} if prio == "upper" else {}),
                         },
                     )
                     v4_tids.append(tid)
-                    ups[rx] = tid
+                    if prio == "lower":
+                        los[rx] = tid
+                    else:
+                        ups[rx] = tid
                 krows.append({"tiles": los, "upperTiles": ups})
             kit_role = "building" if itype == "building" else "prop"
             kit_obj = {
@@ -759,10 +853,10 @@ def bake(dry: bool = False) -> dict:
         if v4_tids:
             new_groups.append({
                 "id": "sp:sp-v4-viaduct-boiler",
-                "name": "스팀펑크 v4 적동 보일러 배관망·고가 철도 아치교·연립 타운하우스 33종",
+                "name": "스팀펑크 v4 적동 보일러 배관망·고가 철도 아치교·연립 타운하우스 51종",
                 "role": "prop",
-                "defaultLayer": "upper",
-                "layerHome": "upper",
+                "defaultLayer": "mixed",
+                "layerHome": "perCell",
                 "tileIds": sorted(set(v4_tids)),
                 "description": "대형 적동 증기 보일러·밸브 배관망·석탄 호퍼·연속 공장 외벽·고가 철도 아치교 3종·대형 계단·연립 타운하우스·증기 펌프장.",
                 "placementRules": "키트(sp-v4-*) 단위로 배치한다.",
