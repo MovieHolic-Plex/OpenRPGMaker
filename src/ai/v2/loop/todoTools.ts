@@ -15,6 +15,7 @@ import { callKey, effectFingerprint, maskVolatile, type TodoLoop } from "./conti
 import { bindRefs, changedSince, checkItem, indexProject, isAmbiguous, refsFromDiff, refsLabel } from "./refs";
 import { HookStats } from "./hookStats";
 import { closeBuilderCovered } from "./builderCover";
+import { withActiveToolLockRegion } from "@/editor/tools/types";
 import { isRegistryTool, preCheck, retryCandidates } from "./argGuard";
 import { correctionFor, englishFailureLine, englishVerbFailureHead, formatV2Failure, formatV2VerbFailure } from "./failureText";
 import { callInText, formatCall, isFilledCall, MISSING_HIGH_VERB, VERB_SCOPE, nextAfterFailure, nextForItem, scopeRedirect, skeletonFor, strategyAfterRepeat, type NextCall } from "./nextCall";
@@ -449,7 +450,7 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
       // H2 실행 전 인자 검사·보정(argGuard.ts): 답이 하나뿐이면 고쳐 실행하고 결과에 «고침:», 아니면 실행하지 않고 고친 호출 예시를 돌려준다.
       const fixNotes: string[] = [];
       let callParams = params;
-      const pre = preCheck(tool.name, tool.parameters, params, env.ctx.project);
+      const pre = withActiveToolLockRegion(env.ctx.project, env.ctx.lockRegion, () => preCheck(tool.name, tool.parameters, params, env.ctx.project));
       if (pre.kind === "reject") {
         hooks.fire("arg_reject", `${tool.name}: ${pre.message}`, { tool: tool.name });
         const summary = `[Argument check — not run] ${pre.message}`;

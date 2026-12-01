@@ -6,6 +6,36 @@
 
 <!-- releases -->
 
+## 0.499.0 — 2026-12-01
+
+### 주요 변경
+
+- **steampunk** — full-spectrum object-gen-v2 v3 sprites & 3-tier city overhaul (#5635) (`7c5cfdf`)
+
+### 기능
+
+- **steampunk** — full-spectrum object-gen-v2 v3 sprites & 3-tier city overhaul (#5635) (`7c5cfdf`)
+
+## 0.498.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai,editor** — improve drag-selection object editing and non-blocking era consistency (#5666) (`4cb6229`)
+
+### 기능
+
+- **ai,editor** — improve drag-selection object editing and non-blocking era consistency (#5666) (`4cb6229`)
+
+## 0.497.0 — 2026-12-01
+
+### 주요 변경
+
+- **portraits,ai** — ship dual 144px pixel-hd + 256px smooth portraits for all 541 sets and add face-gen skill (#5655) (`54aae6f`)
+
+### 기능
+
+- **portraits,ai** — ship dual 144px pixel-hd + 256px smooth portraits for all 541 sets and add face-gen skill (#5655) (`54aae6f`)
+
 ## 0.496.0 — 2026-12-01
 
 ### 주요 변경

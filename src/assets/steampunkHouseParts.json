@@ -95,6 +95,146 @@
         2604,
         2605
       ]
+    ],
+    "bath-honey-stone": [
+      [
+        5000,
+        5001,
+        5002,
+        5003
+      ],
+      [
+        5004,
+        5005,
+        5006,
+        5007
+      ],
+      [
+        5008,
+        5009,
+        5010,
+        5011
+      ]
+    ],
+    "oxblood-glazed": [
+      [
+        5012,
+        5013,
+        5014,
+        5015
+      ],
+      [
+        5016,
+        5017,
+        5018,
+        5019
+      ],
+      [
+        5020,
+        5021,
+        5022,
+        5023
+      ]
+    ],
+    "prussian-enamel-iron": [
+      [
+        5024,
+        5025,
+        5026,
+        5027
+      ],
+      [
+        5028,
+        5029,
+        5030,
+        5031
+      ],
+      [
+        5032,
+        5033,
+        5034,
+        5035
+      ]
+    ],
+    "racing-green-arcade": [
+      [
+        5036,
+        5037,
+        5038,
+        5039
+      ],
+      [
+        5040,
+        5041,
+        5042,
+        5043
+      ],
+      [
+        5044,
+        5045,
+        5046,
+        5047
+      ]
+    ],
+    "burnished-copper-plate": [
+      [
+        5048,
+        5049,
+        5050,
+        5051
+      ],
+      [
+        5052,
+        5053,
+        5054,
+        5055
+      ],
+      [
+        5056,
+        5057,
+        5058,
+        5059
+      ]
+    ],
+    "sage-half-timber": [
+      [
+        5060,
+        5061,
+        5062,
+        5063
+      ],
+      [
+        5064,
+        5065,
+        5066,
+        5067
+      ],
+      [
+        5068,
+        5069,
+        5070,
+        5071
+      ]
+    ],
+    "portland-imperial": [
+      [
+        5072,
+        5073,
+        5074,
+        5075
+      ],
+      [
+        5076,
+        5077,
+        5078,
+        5079
+      ],
+      [
+        5080,
+        5081,
+        5082,
+        5083
+      ]
     ]
   },
   "jetty": [
@@ -264,6 +404,110 @@
         2719
       ]
     ],
+    "welsh-plum-slate": [
+      [
+        5084,
+        5085,
+        5086,
+        5087,
+        5088,
+        5089
+      ],
+      [
+        5090,
+        5091,
+        5092,
+        5093,
+        5094,
+        5095
+      ],
+      [
+        5096,
+        5097,
+        5098,
+        5099,
+        5100,
+        5101
+      ]
+    ],
+    "burnished-copper-seam": [
+      [
+        5102,
+        5103,
+        5104,
+        5105,
+        5106,
+        5107
+      ],
+      [
+        5108,
+        5109,
+        5110,
+        5111,
+        5112,
+        5113
+      ],
+      [
+        5114,
+        5115,
+        5116,
+        5117,
+        5118,
+        5119
+      ]
+    ],
+    "prussian-mansard": [
+      [
+        5120,
+        5121,
+        5122,
+        5123,
+        5124,
+        5125
+      ],
+      [
+        5126,
+        5127,
+        5128,
+        5129,
+        5130,
+        5131
+      ],
+      [
+        5132,
+        5133,
+        5134,
+        5135,
+        5136,
+        5137
+      ]
+    ],
+    "emerald-glazed-tile": [
+      [
+        5138,
+        5139,
+        5140,
+        5141,
+        5142,
+        5143
+      ],
+      [
+        5144,
+        5145,
+        5146,
+        5147,
+        5148,
+        5149
+      ],
+      [
+        5150,
+        5151,
+        5152,
+        5153,
+        5154,
+        5155
+      ]
+    ],
     "copper-vault": [
       [
         2720,
@@ -352,6 +596,26 @@
       [
         2752,
         2753
+      ]
+    ],
+    "bay-bookshop": [
+      [
+        5156,
+        5157
+      ],
+      [
+        5158,
+        5159
+      ]
+    ],
+    "bay-haberdasher": [
+      [
+        5160,
+        5161
+      ],
+      [
+        5162,
+        5163
       ]
     ],
     "door-iron-double": [
@@ -455,11 +719,11 @@
   "houses": [
     {
       "id": "sp-v2-house-01",
-      "name": "진홍 기와 산업반목조 협소 태엽 수리점",
+      "name": "진홍 기와 세이지 반목조 협소 고서·태엽 공방",
       "shape": "gable",
       "width": 4,
       "height": 5,
-      "wall": "timber-industrial",
+      "wall": "sage-half-timber",
       "roof": "crimson-tile",
       "doorDx": 1,
       "doorDy": 4,
@@ -467,18 +731,18 @@
       "tags": [
         "모듈집",
         "상점",
-        "태엽공방",
+        "고서점",
         "박공",
         "소형"
       ]
     },
     {
       "id": "sp-v2-house-02",
-      "name": "청록 동판 빅토리안 적벽돌 시계장인 공방",
+      "name": "청록 동판 옥스블러드 유약벽돌 시계장인 공방",
       "shape": "gable",
       "width": 5,
       "height": 7,
-      "wall": "victorian-brick",
+      "wall": "oxblood-glazed",
       "roof": "verdigris-copper",
       "doorDx": 1,
       "doorDy": 6,
@@ -493,12 +757,12 @@
     },
     {
       "id": "sp-v2-house-03",
-      "name": "녹슨 철판 보일러철골 오토마톤 제작소",
+      "name": "광택 동판 프러시안 법랑철골 오토마톤 제작소",
       "shape": "gable",
       "width": 5,
       "height": 7,
-      "wall": "brass-iron",
-      "roof": "rusted-iron",
+      "wall": "prussian-enamel-iron",
+      "roof": "burnished-copper-seam",
       "doorDx": 1,
       "doorDy": 6,
       "doorW": 1,
@@ -512,12 +776,12 @@
     },
     {
       "id": "sp-v2-house-04",
-      "name": "망사르드 납슬레이트 테슬라 연금 약국",
+      "name": "에메랄드 유약기와 레이싱그린 테슬라 연금 약국",
       "shape": "gable",
       "width": 5,
       "height": 7,
-      "wall": "soot-ashlar",
-      "roof": "mansard-lead",
+      "wall": "racing-green-arcade",
+      "roof": "emerald-glazed-tile",
       "doorDx": 3,
       "doorDy": 6,
       "doorW": 1,
@@ -531,12 +795,12 @@
     },
     {
       "id": "sp-v2-house-05",
-      "name": "진홍 기와 산업반목조 스팀 커피·파이 베이커리",
+      "name": "웨일스 자색슬레이트 바스스톤 스팀 커피·베이커리",
       "shape": "rect",
       "width": 5,
       "height": 5,
-      "wall": "timber-industrial",
-      "roof": "crimson-tile",
+      "wall": "bath-honey-stone",
+      "roof": "welsh-plum-slate",
       "doorDx": 1,
       "doorDy": 4,
       "doorW": 1,
@@ -623,12 +887,12 @@
     },
     {
       "id": "sp-v2-house-10",
-      "name": "쌍쇼윈도 7칸 청록박공 왕립 태엽·기계 백화점",
+      "name": "쌍쇼윈도 7칸 프러시안망사르드 왕립 양장·서점 백화점",
       "shape": "gable",
       "width": 7,
       "height": 8,
-      "wall": "victorian-brick",
-      "roof": "verdigris-copper",
+      "wall": "oxblood-glazed",
+      "roof": "prussian-mansard",
       "doorDx": 3,
       "doorDy": 7,
       "doorW": 1,
@@ -642,7 +906,7 @@
     },
     {
       "id": "sp-v2-house-11",
-      "name": "2연동 블룸즈버리 적벽돌 방화벽 연립주택",
+      "name": "2연동 블룸즈버리 적벽돌·바스스톤 방화벽 연립주택",
       "shape": "rowhouse_2",
       "width": 8,
       "height": 6,
@@ -661,12 +925,12 @@
     },
     {
       "id": "sp-v2-house-12",
-      "name": "2연동 하이스트리트 시계점·베이커리 연립상가",
+      "name": "2연동 하이스트리트 서점·양장점 연립상가",
       "shape": "rowhouse_2",
       "width": 10,
       "height": 6,
-      "wall": "soot-ashlar",
-      "roof": "verdigris-copper",
+      "wall": "portland-imperial",
+      "roof": "prussian-mansard",
       "doorDx": 1,
       "doorDy": 5,
       "doorW": 1,
@@ -674,8 +938,8 @@
         "모듈집",
         "연립상가",
         "테라스",
-        "시계점",
-        "베이커리"
+        "서점",
+        "양장점"
       ]
     },
     {
@@ -684,7 +948,7 @@
       "shape": "rowhouse_2",
       "width": 10,
       "height": 7,
-      "wall": "timber-industrial",
+      "wall": "sage-half-timber",
       "roof": "crimson-tile",
       "doorDx": 3,
       "doorDy": 6,
@@ -699,12 +963,12 @@
     },
     {
       "id": "sp-v2-house-14",
-      "name": "2연동 켄싱턴 망사르드 도머 석회암 타운하우스",
+      "name": "2연동 켄싱턴 프러시안망사르드 도머 포틀랜드 타운하우스",
       "shape": "rowhouse_2",
       "width": 8,
       "height": 7,
-      "wall": "soot-ashlar",
-      "roof": "mansard-lead",
+      "wall": "portland-imperial",
+      "roof": "prussian-mansard",
       "doorDx": 1,
       "doorDy": 6,
       "doorW": 1,
@@ -718,11 +982,11 @@
     },
     {
       "id": "sp-v2-house-15",
-      "name": "3연동 화이트채플 적벽돌·석회암 장인 연립주택",
+      "name": "3연동 화이트채플 삼색 조적 장인 연립주택",
       "shape": "rowhouse_3",
       "width": 12,
       "height": 6,
-      "wall": "victorian-brick",
+      "wall": "oxblood-glazed",
       "roof": "soot-slate",
       "doorDx": 5,
       "doorDy": 5,
@@ -741,7 +1005,7 @@
       "shape": "rowhouse_3",
       "width": 12,
       "height": 6,
-      "wall": "timber-industrial",
+      "wall": "sage-half-timber",
       "roof": "crimson-tile",
       "doorDx": 1,
       "doorDy": 5,
@@ -756,12 +1020,12 @@
     },
     {
       "id": "sp-v2-house-17",
-      "name": "3연동 벨그레이비아 망사르드 황동거더 귀족 테라스",
+      "name": "3연동 벨그레이비아 포틀랜드 망사르드 귀족 테라스",
       "shape": "rowhouse_3",
       "width": 12,
       "height": 7,
-      "wall": "soot-ashlar",
-      "roof": "mansard-lead",
+      "wall": "portland-imperial",
+      "roof": "prussian-mansard",
       "doorDx": 5,
       "doorDy": 6,
       "doorW": 1,
@@ -851,12 +1115,12 @@
     },
     {
       "id": "sp-v2-house-22",
-      "name": "ㄴ자형 망사르드 왕립 특허·전신국 청사",
+      "name": "ㄴ자형 프러시안망사르드 왕립 특허·전신국 청사",
       "shape": "L_right",
       "width": 9,
       "height": 8,
-      "wall": "soot-ashlar",
-      "roof": "mansard-lead",
+      "wall": "portland-imperial",
+      "roof": "prussian-mansard",
       "doorDx": 4,
       "doorDy": 5,
       "doorW": 1,
@@ -870,11 +1134,11 @@
     },
     {
       "id": "sp-v2-house-23",
-      "name": "T자형 10칸 청록동판 왕립 발명가 길드 회관",
+      "name": "T자형 10칸 청록동판 바스스톤 왕립 발명가 길드 회관",
       "shape": "T_center",
       "width": 10,
       "height": 8,
-      "wall": "soot-ashlar",
+      "wall": "bath-honey-stone",
       "roof": "verdigris-copper",
       "doorDx": 4,
       "doorDy": 7,
@@ -1022,11 +1286,11 @@
     },
     {
       "id": "sp-v2-house-31",
-      "name": "우측 사각 시계탑 파빌리온 중앙 전신·시보국",
+      "name": "우측 사각 시계탑 파빌리온 포틀랜드 중앙 시보국",
       "shape": "rect",
       "width": 9,
       "height": 7,
-      "wall": "soot-ashlar",
+      "wall": "portland-imperial",
       "roof": "verdigris-copper",
       "doorDx": 2,
       "doorDy": 6,
@@ -1041,12 +1305,12 @@
     },
     {
       "id": "sp-v2-house-32",
-      "name": "좌측 사각 시계탑 적벽돌 증기 중앙역사",
+      "name": "좌측 사각 시계탑 옥스블러드 증기 중앙역사",
       "shape": "gable",
       "width": 9,
       "height": 7,
-      "wall": "victorian-brick",
-      "roof": "soot-slate",
+      "wall": "oxblood-glazed",
+      "roof": "welsh-plum-slate",
       "doorDx": 5,
       "doorDy": 6,
       "doorW": 2,
@@ -1060,12 +1324,12 @@
     },
     {
       "id": "sp-v2-house-33",
-      "name": "쌍첨탑 종루 파빌리온 제국 기관사 의사당",
+      "name": "쌍첨탑 종루 파빌리온 바스스톤 제국 의사당",
       "shape": "gable",
       "width": 10,
       "height": 7,
-      "wall": "soot-ashlar",
-      "roof": "mansard-lead",
+      "wall": "bath-honey-stone",
+      "roof": "prussian-mansard",
       "doorDx": 4,
       "doorDy": 6,
       "doorW": 2,

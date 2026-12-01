@@ -117,6 +117,16 @@ function importReviewedPlace(project: Project, args: Record<string, unknown>) {
 }
 /** 한국어 물건 낱말 → 공용 키트에서 찾을 영어 이름·대신 쓸 물건(list_spatial_designs 가 0건일 때만). */
 const OBJECT_QUERY_ALIASES: ReadonlyArray<readonly [RegExp, readonly string[]]> = [
+  [/초가집|초가|짚집/u, ["초가", "thatch", "hut", "minka", "cottage", "오두막", "농가"]],
+  [/기와집|한옥/u, ["기와", "한옥", "hanok", "giwa", "house"]],
+  [/오두막|통나무집|산장/u, ["오두막", "hut", "cabin", "cottage", "shack", "lodge"]],
+  [/꽃밭|화단|정원/u, ["꽃", "화단", "flower", "flowerbed", "garden", "planter"]],
+  [/울타리|담장|펜스/u, ["울타리", "담장", "fence", "hedge", "wall"]],
+  [/가로등|등불|랜턴/u, ["가로등", "등불", "lamp", "lantern", "light"]],
+  [/벤치|긴의자|의자/u, ["벤치", "의자", "bench", "chair", "seat"]],
+  [/분수대|분수/u, ["분수", "fountain", "well"]],
+  [/연못|웅덩이/u, ["연못", "pond", "water", "fountain"]],
+  [/나무|수목/u, ["나무", "tree", "pine", "oak", "bush"]],
   [/시체|시신|주검|송장/u, ["coffin", "grave"]],
   [/무덤|묘지|비석/u, ["grave", "tomb"]],
   [/게시판|알림판|공고/u, ["notice board", "board", "sign"]],

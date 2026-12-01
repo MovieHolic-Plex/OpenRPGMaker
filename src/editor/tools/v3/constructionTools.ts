@@ -26,7 +26,7 @@ import { forestCompositionApplies, measureForestArea, plantForestComposition } f
 import { plantBeodeulCanopyArea } from "../beodeulForest";
 import { logConstructionTiles } from "../constructionLog";
 import { BEODEUL_CITY_ID } from "@/project/defaults/beodeulCity";
-import { protectedHouseCells } from "../houseProtection";
+import { demolishHousesInRegion, protectedHouseCells } from "../houseProtection";
 import {
   forestPackingFor,
   forestPlacementPlan,
@@ -1440,6 +1440,10 @@ const tileErase: ToolDefinition = {
         enum: ["all", "market"],
         description: "기본 all(rect 전체 비움). market=시장/상점 데크만 철거하고 집·흙길·잔디는 보존",
       },
+      includeHouses: {
+        type: "boolean",
+        description: "드래그로 선택한 영역 안의 기존 완성 집(layoutPlan/structurePlacements 보호 영역 포함)을 철거하고 바닥으로 복원할 때 true. 선택 영역 밖에서는 사용할 수 없다. 철거된 집에 기존 실내 이동 이벤트가 연결돼 있으면 data.preservedDoorTransfers 로 돌려준다.",
+      },
     },
     required: ["mapId", "rect"],
   },
@@ -1451,6 +1455,14 @@ const tileErase: ToolDefinition = {
       failWithExample(`layer는 ${ERASE_LAYER_ENUM.join("/")} 중 하나여야 합니다(1=lower, 3=upper)`, ERASE_EXAMPLE);
     }
     const kind = coerceEraseKind(args.kind);
+    const includeHouses = args.includeHouses === true;
+    const lock = activeToolLockRegion(draft);
+    if (includeHouses && (!lock || lock.mapId !== map.id)) {
+      throw new ToolError("includeHouses:true 는 드래그로 선택한 영역 안에서만 기존 집을 철거할 수 있습니다.", { code: "protected-house-write", mapId: map.id });
+    }
+    if (includeHouses && layer !== "both" && layer !== "all") {
+      throw new ToolError("includeHouses:true 로 기존 집을 철거할 때는 layer:\"both\"(기본값)로 전체 층을 정리해야 합니다.", { code: "protected-house-write", mapId: map.id });
+    }
     const allCells = cellsInRect(map, rect);
     if (kind === "market") {
       const marketLayer = layer === "all" ? "both" : layer;
@@ -1479,6 +1491,14 @@ const tileErase: ToolDefinition = {
         },
       };
     }
+    const demolishedReport = includeHouses && lock ? demolishHousesInRegion(draft, map, rect, lock) : null;
+    const eraseTargetCells = (() => {
+      if (!demolishedReport || demolishedReport.cells.length === 0) return allCells;
+      const merged = new Map<string, Point>();
+      for (const c of allCells) merged.set(pointKey(c), c);
+      for (const c of demolishedReport.cells) merged.set(pointKey(c), c);
+      return [...merged.values()];
+    })();
     const scope = eraseScope(layer);
     const groundTile = scope.ground ? baseGroundTile(map, rect, tileset) : null;
     const eraseCell = (cell: Point): void => {
@@ -1486,8 +1506,12 @@ const tileErase: ToolDefinition = {
       if (groundTile !== null) map.lowerTiles[index] = worldmapEraseTile(tileset, map.lowerTiles[index]!) ?? groundTile;
       for (const no of scope.layers) setLayerTileAt(map, no, index, TILE.EMPTY);
       if (scope.shadow) setShadowAt(map, index, 0);
+      if (demolishedReport && demolishedReport.demolished.length > 0) {
+        if (map.lowerTileStacks) delete map.lowerTileStacks[index];
+        if (map.upperTileStacks) delete map.upperTileStacks[index];
+      }
     };
-    const filtered = filterPassageProtectedCells(draft, map, allCells, eraseCell);
+    const filtered = filterPassageProtectedCells(draft, map, eraseTargetCells, eraseCell);
     let cleared = 0;
     for (const cell of filtered.cells) {
       eraseCell(cell);
@@ -1497,10 +1521,26 @@ const tileErase: ToolDefinition = {
     const reshaped = tileset?.mvPack || tileset?.autotileGroups?.some(group => group.id.startsWith('worldmap-brush-'))
       ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), filtered.cells) : 0;
     compactMapLayers(map);
+    const houseNote = demolishedReport && demolishedReport.demolished.length > 0
+      ? ` · 기존 집 ${demolishedReport.demolished.length}채 철거(${demolishedReport.demolished.map((h) => h.label).join(", ")})`
+      : "";
+    const doorNote = demolishedReport && demolishedReport.preservedDoorTransfers.length > 0
+      ? ` · 기존 실내 연결 보존됨: ${demolishedReport.preservedDoorTransfers.map((d) => `${d.eventName}[${d.eventId}]@(${d.x},${d.y})→${d.targetMapId}`).join(", ")} — 새 건물의 입구 문에 이 실내 연결을 재연결하세요`
+      : "";
     return {
-      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h} 정리(${layer}) — ${cleared}/${allCells.length}칸${groundTile === null ? "" : `, 하위는 기본 바닥 ${groundTile} 복원`}${filtered.skipped.length > 0 ? `, 보호 ${filtered.skipped.length}칸 제외` : ""}.`,
+      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h} 정리(${layer}) — ${cleared}/${eraseTargetCells.length}칸${groundTile === null ? "" : `, 하위는 기본 바닥 ${groundTile} 복원`}${houseNote}${doorNote}${filtered.skipped.length > 0 ? `, 보호 ${filtered.skipped.length}칸 제외` : ""}.`,
       warnings: protectedSkipWarnings(filtered.skipped),
-      data: { cleared, requested: allCells.length, skipped: filtered.skipped.length, layer, kind, groundTile, ...(reshaped ? { reshaped } : {}) },
+      data: {
+        cleared,
+        requested: eraseTargetCells.length,
+        skipped: filtered.skipped.length,
+        layer,
+        kind,
+        groundTile,
+        ...(reshaped ? { reshaped } : {}),
+        ...(demolishedReport && demolishedReport.demolished.length > 0 ? { demolishedHouses: demolishedReport.demolished } : {}),
+        ...(demolishedReport && demolishedReport.preservedDoorTransfers.length > 0 ? { preservedDoorTransfers: demolishedReport.preservedDoorTransfers } : {}),
+      },
     };
   },
 };

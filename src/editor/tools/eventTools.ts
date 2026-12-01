@@ -28,6 +28,7 @@ import { unsafeSpawnLines } from "@/project/chaserSpawnSafety";
 import { ensureChaserHidingSpots, HIDING_SPARKLE } from "@/project/chaserHiding";
 import { kitDoorOpenCommands } from "@/project/kitDoors";
 import { doorLine, recordDoorForGate } from "./mapDoorTools";
+import { describeEraDriftWarning } from "@/project/mapSettingIntent";
 import { strandedByRemoval, strandedRefusal } from "./strandedSwitches";
 import { droppedNeededWrites, droppedWritesNote, keptWritesNote, restoreKeptWrites } from "./keptWrites";
 import { normalizeLightingState } from "@/project/lightingRules";
@@ -3463,6 +3464,23 @@ const createTransferPair: ToolDefinition = {
     const stairPair = hasStairs ? stairPairMismatch(roTilesets, { mapId: a.mapId, ...finalGateA }, { mapId: b.mapId, ...finalGateB }) : undefined;
     const adjustedA = finalGateA.x !== a.x || finalGateA.y !== a.y;
     const adjustedB = finalGateB.x !== b.x || finalGateB.y !== b.y;
+    // 비차단 시대 참고: 서로 다른 두 맵을 문으로 이을 때 바깥 건물/맵과 실내 시대가 어긋나면 경고 메모만 남긴다(차단 안 함).
+    let eraTransferNote: string | null = null;
+    if (mapA.id !== mapB.id) {
+      const findHouseAtGate = (m: GameMap, pt: Point): string | undefined =>
+        (m.structurePlacements ?? []).find(
+          (p) => pt.x >= p.x && pt.x < p.x + p.w && pt.y >= p.y && pt.y <= p.y + p.h,
+        )?.kitId;
+      const houseOnA = findHouseAtGate(mapA, finalGateA);
+      const houseOnB = findHouseAtGate(mapB, finalGateB);
+      if (houseOnA) {
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA, mapB.name);
+      } else if (houseOnB) {
+        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB, mapA.name);
+      } else {
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, undefined, `${mapA.name} ${mapB.name}`);
+      }
+    }
     const warnings = [
       ...(adjustedA ? [`출입구 A 위치 자동 조정: (${a.x},${a.y}) → (${finalGateA.x},${finalGateA.y})`] : []),
       ...(adjustedB ? [`출입구 B 위치 자동 조정: (${b.x},${b.y}) → (${finalGateB.x},${finalGateB.y})`] : []),
@@ -3470,9 +3488,10 @@ const createTransferPair: ToolDefinition = {
       ...relocated,
       ...stairNotes,
       ...(stairPair ? [stairPair] : []),
+      ...(eraTransferNote ? [eraTransferNote] : []),
     ];
     return {
-      summary: `출입구 쌍 생성: ${mapA.name}(${finalGateA.x},${finalGateA.y}) ↔ ${mapB.name}(${finalGateB.x},${finalGateB.y})${doorNotes.length ? ` · ${doorNotes.join(" · ")}(틀리면 set_map_door)` : ""}`,
+      summary: `출입구 쌍 생성: ${mapA.name}(${finalGateA.x},${finalGateA.y}) ↔ ${mapB.name}(${finalGateB.x},${finalGateB.y})${doorNotes.length ? ` · ${doorNotes.join(" · ")}(틀리면 set_map_door)` : ""}${eraTransferNote ? ` · ${eraTransferNote}` : ""}`,
       data: {
         eventIdA: idA,
         eventIdB: idB,

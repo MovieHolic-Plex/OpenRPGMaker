@@ -1404,7 +1404,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   const failedWalkChipEventKeys = new Set<string>();
   const failedWalkChipAppearanceIds = new Set<string>();
   // 얼굴 그림 수(실행당 상한 — 한 장이 생성 브로커 한 번, 모델 호출과 실행 끝이 같이 쓴다).
-  const PORTRAIT_RUN_BUDGET = 6;
+  const PORTRAIT_RUN_BUDGET = 12;
   let portraitDraws = 0;
   const wrapCoreTool = (tool: PiToolShape): PiToolShape => !incremental && !lockRegion && !['show_map_region', 'show_spatial_design', 'inspect_interior_layout', 'show_opening_image', 'generate_opening_image', 'generate_map_background', 'generate_image_asset', 'run_ffmpeg', 'generate_opening_layer', 'preview_opening_animatic', 'preview_opening_reference', 'show_title_opening', 'list_npc_graphics', 'list_resources', 'generate_walk_chip', ITEM_ICON_TOOL, APPEARANCE_GENERATION_TOOL].includes(tool.name) ? tool : ({ ...tool,
     async execute(id, params, signal) {
@@ -1545,8 +1545,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           if (!execution.ok) throw new Error(execution.summary);
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === APPEARANCE_GENERATION_TOOL) {
-          // 빈 얼굴·흉상 칸을 그려 바로 채운다. 외형이 없으면 name 으로 만든다. 채운 칸은 바꾸지 않는다.
-          const { record, slot, expressions, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
+          // 얼굴·흉상 칸을 그려 바로 채운다. 외형이 없으면 name 으로 만들고, replace: true 면 기존 칸도 교체한다.
+          const { record, slot, expressions, replace, portraitStyle, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
           if (!options.generateOpeningImage) throw new Error('그림 생성 경로가 없습니다(편집기 연결 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
           if (failedWalkChipAppearanceIds.has(record.id)) {
             throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 초상을 붙이지 않았습니다.`);
@@ -1558,7 +1558,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           const emotions: Array<string | undefined> = requested.length ? requested : [undefined];
           const useCharsetRef = Boolean(record.charset) && !startedWalkChipAppearanceIds.has(record.id);
           const charsetIds = useCharsetRef && record.charset?.resourceId ? [record.charset.resourceId] : [];
-          const style = inferAppearanceArtStyle(ctx.project);
+          // 흉상(bust)은 고해상도 JRPG 원화를 그린 뒤 portraitStyle('pixel-hd' 144px 고밀도 도트 기본 / 'smooth' 256px)로 후처리한다.
+          const style = slot === 'bust' ? 'painted' : inferAppearanceArtStyle(ctx.project);
           const actorIds = Array.isArray((params as { actorIds?: unknown }).actorIds)
             ? (params as { actorIds: unknown[] }).actorIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
             : [];
@@ -1567,8 +1568,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           for (const emotion of emotions) {
             const key = (emotion ?? 'base').toLowerCase();
             const existingMap = slot === 'face' ? record.portraitExpressions?.face : record.portraitExpressions?.bust;
-            if (emotion && existingMap?.[emotion]) continue;
-            if (!emotion && record[slot] && requested.length > 0) continue;
+            if (!replace && emotion && existingMap?.[emotion]) continue;
+            if (!replace && !emotion && record[slot] && requested.length > 0) continue;
             if (portraitDraws >= PORTRAIT_RUN_BUDGET) {
               failures.push(`이번 실행에서 얼굴·흉상을 이미 ${PORTRAIT_RUN_BUDGET}장 그렸습니다(상한).`);
               break;
@@ -1584,6 +1585,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
                   description: record.description || record.name,
                   slot,
                   style,
+                  portraitStyle,
                   appearanceId: record.id,
                   ...(emotion ? { emotion } : {}),
                   ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
@@ -1609,7 +1611,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             const live = draft.database.characterAppearances?.find((entry) => entry.id === record.id);
             if (!live) { failures.push('그리는 동안 외형이 지워졌습니다'); continue; }
             const isBase = !emotion || key === 'neutral' || key === 'base';
-            if (isBase && !live[slot]) live[slot] = { resourceId: still.resourceId };
+            if (isBase && (replace || !live[slot])) live[slot] = { resourceId: still.resourceId };
             if (emotion) {
               const sets = live.portraitExpressions ?? (live.portraitExpressions = {});
               const map = { ...(sets[slot] ?? {}), [emotion]: still.resourceId };

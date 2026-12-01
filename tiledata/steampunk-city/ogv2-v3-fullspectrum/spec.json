@@ -1,0 +1,266 @@
+{
+  "packId": "ogv2-v3-fullspectrum",
+  "title": "스팀펑크 도시 v3 풀스펙트럼 건물·차량·거리기물 배치 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 objects (ogv2-v3-fullspectrum)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../steampunk-fable-master.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "sp-ogv2-v3-bld-royal-apothecary",
+      "name": "왕립 에테르 연금 약국 본점",
+      "w": 5,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 2, "dy": 5, "w": 1 },
+      "tags": ["건물", "약국", "연금술", "상점"]
+    },
+    {
+      "id": "sp-ogv2-v3-bld-crimson-tavern",
+      "name": "크림슨 코그 빅토리아 주점",
+      "w": 6,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 2, "dy": 5, "w": 2 },
+      "tags": ["건물", "주점", "선술집", "펍"]
+    },
+    {
+      "id": "sp-ogv2-v3-bld-cobalt-telegraph",
+      "name": "코발트 황립 전신·통신소",
+      "w": 5,
+      "h": 7,
+      "type": "building",
+      "door": { "dx": 2, "dy": 6, "w": 1 },
+      "tags": ["건물", "전신국", "통신소", "첨탑"]
+    },
+    {
+      "id": "sp-ogv2-v3-bld-bathstone-bakery",
+      "name": "배스스톤 황동 티룸·베이커리",
+      "w": 5,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 2, "dy": 5, "w": 1 },
+      "tags": ["건물", "베이커리", "빵집", "티룸"]
+    },
+    {
+      "id": "sp-ogv2-v3-bld-prussian-haberdasher",
+      "name": "프러시안 제국 양장·모자 살롱",
+      "w": 5,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 2, "dy": 5, "w": 1 },
+      "tags": ["건물", "양장점", "의상실", "상점"]
+    },
+    {
+      "id": "sp-ogv2-v3-bld-copper-foundry-hall",
+      "name": "적동 톱니지붕 정밀 주물 공방",
+      "w": 6,
+      "h": 6,
+      "type": "building",
+      "door": { "dx": 2, "dy": 5, "w": 2 },
+      "tags": ["건물", "주물소", "공장", "기공소"]
+    },
+    {
+      "id": "sp-ogv2-v3-steam-omnibus-r",
+      "name": "왕립 2층 증기 옴니버스",
+      "w": 6,
+      "h": 3,
+      "type": "prop",
+      "tags": ["차량", "옴니버스", "버스", "증기차"]
+    },
+    {
+      "id": "sp-ogv2-v3-hansom-cab-r",
+      "name": "빅토리아 한섬 증기 마차택시",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "urbanClass": "car-side",
+      "tags": ["차량", "마차", "택시", "증기차"]
+    },
+    {
+      "id": "sp-ogv2-v3-royal-coupe-cobalt-r",
+      "name": "코발트 귀족 증기 로드스터 (측면)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "urbanClass": "car-side",
+      "tags": ["차량", "승용차", "쿠페", "증기차"]
+    },
+    {
+      "id": "sp-ogv2-v3-royal-coupe-nose",
+      "name": "레이싱그린 귀족 증기 쿠페 (정면)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "urbanClass": "car-nose",
+      "tags": ["차량", "승용차", "주차", "증기차"]
+    },
+    {
+      "id": "sp-ogv2-v3-foundry-lorry-copper-r",
+      "name": "주물소 적동 보일러 화물 트럭",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "urbanClass": "truck-side",
+      "tags": ["차량", "화물차", "트럭", "증기차"]
+    },
+    {
+      "id": "sp-ogv2-v3-delivery-tricycle-r",
+      "name": "크림슨 우편 배달 증기 삼륜차",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "urbanClass": "bike-side",
+      "tags": ["차량", "삼륜차", "자전거", "배달"]
+    },
+    {
+      "id": "sp-ogv2-v3-stall-flower-pavilion",
+      "name": "빅토리아 온실 화훼 노점 파빌리온",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "tags": ["노점", "꽃집", "화훼", "시장"]
+    },
+    {
+      "id": "sp-ogv2-v3-stall-pie-samovar",
+      "name": "동제 사모바르 홍차·파이 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "tags": ["노점", "파이", "사모바르", "시장"]
+    },
+    {
+      "id": "sp-ogv2-v3-stall-antiquarian-books",
+      "name": "고서·천구의 고문헌 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "tags": ["노점", "고서점", "천구의", "시장"]
+    },
+    {
+      "id": "sp-ogv2-v3-tea-terrace-crimson",
+      "name": "크림슨 파라솔 거리 티룸 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["테라스", "티룸", "파라솔", "카페"]
+    },
+    {
+      "id": "sp-ogv2-v3-tea-terrace-emerald",
+      "name": "에메랄드 파라솔 황동 다과 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["테라스", "티룸", "파라솔", "카페"]
+    },
+    {
+      "id": "sp-ogv2-v3-pub-barrel-vignette",
+      "name": "선술집 참나무 오크통 스탠딩 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["주점", "오크통", "테이블", "거리기물"]
+    },
+    {
+      "id": "sp-ogv2-v3-penny-farthing-duo",
+      "name": "페니파딩 고륜 자전거 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["자전거", "페니파딩", "거리기물"]
+    },
+    {
+      "id": "sp-ogv2-v3-apothecary-vitrine",
+      "name": "연금 시약 유리 진열장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["진열장", "약국", "시약", "점포앞"]
+    },
+    {
+      "id": "sp-ogv2-v3-barrel-organ-cart",
+      "name": "태엽 파이프 배럴오르간 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["오르간", "악기", "수레", "거리기물"]
+    },
+    {
+      "id": "sp-ogv2-v3-fruit-crate-display",
+      "name": "청과물 2단 목상자·황동저울 매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["청과물", "과일", "매대", "점포앞"]
+    },
+    {
+      "id": "sp-ogv2-v3-pneumatic-post-pillar",
+      "name": "왕립 기송관 크림슨 우체통 기둥",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "tags": ["우체통", "기송관", "기둥", "거리기물"]
+    },
+    {
+      "id": "sp-ogv2-v3-aframe-pub-sign",
+      "name": "황동 랜턴 펍 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "tags": ["입간판", "간판", "주점", "점포앞"]
+    },
+    {
+      "id": "sp-ogv2-v3-tree-copper-beech",
+      "name": "빅토리아 가로수 적동 너도밤나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "urbanClass": "tree-boulevard",
+      "tags": ["가로수", "나무", "단풍", "공원"]
+    },
+    {
+      "id": "sp-ogv2-v3-tree-botanical-linden",
+      "name": "왕립 식물원 피나무 가로수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "urbanClass": "tree-boulevard",
+      "tags": ["가로수", "나무", "녹음", "공원"]
+    },
+    {
+      "id": "sp-ogv2-v3-foundry-flywheel-skid",
+      "name": "주물 플라이휠·조속기 목재 썰매",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "tags": ["플라이휠", "기계", "공업", "하역"]
+    },
+    {
+      "id": "sp-ogv2-v3-quayside-cargo-hoist",
+      "name": "부두 주철 다비트 화물 호이스트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "tags": ["크레인", "호이스트", "부두", "화물"]
+    },
+    {
+      "id": "sp-ogv2-v3-over-jubilee-bunting-4w",
+      "name": "로열 주빌리 만국기·가스등 공중 현수막",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "place": "roof",
+      "tags": ["공중", "만국기", "가랜드", "가스등"]
+    },
+    {
+      "id": "sp-ogv2-v3-over-copper-pipe-gantry-4w",
+      "name": "공중 적동 증기배관 철골 브리지",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "place": "roof",
+      "tags": ["공중", "증기배관", "철골", "브리지"]
+    }
+  ]
+}
