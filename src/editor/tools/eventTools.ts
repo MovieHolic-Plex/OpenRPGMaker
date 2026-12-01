@@ -51,6 +51,7 @@ import { noteToolChosenGraphic } from "./toolChosenGraphics";
 import { ensureHorrorSound, readFootstepsArg, resolveFootstepsSe } from "./horrorSoundAssets";
 import type { Command, Condition, Dir, EventPage, EventPageCondition, EventPageGraphic, FaceGraphic, GameEvent, GameMap, GiftPrefs, GiftResponses, MapNamedLocation, MoveCommand, MoveRoute, NpcScheduleEntry, NpcScheduleWhen, Project, SelfSwitchKey, ShopStockEntry, TransferFade, Trigger } from "@/project/types";
 import { addMapLocation, findLocationById, mapLocations, pointInLocation, renameMapLocation, resizeMapLocation, resolveLocation } from "@/project/mapNamedLocations";
+import { collectMapLocationReferences } from "@/project/mapLocationReferences";
 import {
   canonicalizeSayBeatAliases,
   BEAT_KIND_INFERRED_WARNING,
@@ -5161,11 +5162,13 @@ function locationHasPassableCell(project: Project, map: GameMap, loc: { readonly
   return false;
 }
 
-function otherEventReferencesLocation(map: GameMap, locationId: string, exceptEventId: string): boolean {
-  for (const ev of map.events) {
-    if (ev.id === exceptEventId) continue;
-    if (ev.trigger?.kind === "locationTransition" && ev.trigger.locationId === locationId) return true;
-    if ((ev.pages ?? []).some((p) => p.trigger?.kind === "locationTransition" && p.trigger.locationId === locationId)) return true;
+function locationReferencedOutsideEventTrigger(project: Project, map: GameMap, locationId: string, exceptEventId: string): boolean {
+  for (const ref of collectMapLocationReferences(project)) {
+    if (ref.locationId !== locationId) continue;
+    const site = ref.site;
+    if (site.mapId !== map.id) continue;
+    if (site.kind === "trigger" && site.eventId === exceptEventId) continue;
+    return true;
   }
   return false;
 }
@@ -5242,7 +5245,7 @@ function resolveCutsceneTrigger(
     const prevPage = (existing.pages ?? []).find((p) => p.name === "컷신");
     if (prevPage?.trigger?.kind === "locationTransition") {
       const prevLoc = findLocationById(map, prevPage.trigger.locationId);
-      if (prevLoc && (prevLoc.tags ?? []).includes(CUTSCENE_TRIGGER_TAG) && !otherEventReferencesLocation(map, prevLoc.id, eventId)) {
+      if (prevLoc && (prevLoc.tags ?? []).includes(CUTSCENE_TRIGGER_TAG) && !locationReferencedOutsideEventTrigger(project, map, prevLoc.id, eventId)) {
         const resized = resizeMapLocation(map, prevLoc.id, { x: area.x, y: area.y, w: area.w, h: area.h });
         if (resized.ok) {
           if (area.name && area.name !== prevLoc.name) renameMapLocation(map, prevLoc.id, area.name);
@@ -5253,11 +5256,11 @@ function resolveCutsceneTrigger(
     }
   }
 
-  // 같은 사각형의 기존 컷신 트리거 구역이 있고 다른 이벤트가 쓰지 않는 경우에만 재사용한다(공유 변조 방지).
+  // 같은 사각형의 기존 컷신 트리거 구역이 있고 다른 참조(타 이벤트 트리거·조건·인카운터)가 없는 경우에만 재사용한다(공유 변조 방지).
   const sameRect = mapLocations(map).find(
     (l) => (l.tags ?? []).includes(CUTSCENE_TRIGGER_TAG)
       && l.x === area.x && l.y === area.y && l.w === area.w && l.h === area.h
-      && !otherEventReferencesLocation(map, l.id, eventId),
+      && !locationReferencedOutsideEventTrigger(project, map, l.id, eventId),
   );
   if (sameRect) {
     return { trigger: { kind: "locationTransition", locationId: sameRect.id, transition }, location: sameRect };

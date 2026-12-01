@@ -140,7 +140,8 @@ export function blockersOf(map: GameMap, except?: string): Set<number> {
 
 /** 이벤트 몸 사각의 어느 칸이든 걸어 닿는 칸 곁(또는 위)인가. 구역 진입(locationTransition) 이벤트는 그 구역 안의 통행 가능 칸 하나에 닿으면 도달이다. project 를 주면 카운터 너머로 말 걸 수 있는 보이는 NPC 도 도달로 본다. */
 export function bodyReached(map: GameMap, reach: Uint8Array, ev: GameEvent, project?: Project): boolean {
-  const locTriggers = (ev.pages?.length ? ev.pages.map((p) => p.trigger) : [ev.trigger])
+  const allTriggers = ev.pages?.length ? ev.pages.map((p) => p.trigger) : [ev.trigger];
+  const locTriggers = allTriggers
     .filter((t): t is { kind: "locationTransition"; locationId: string; transition: "enter" | "leave" } => t?.kind === "locationTransition" && typeof t.locationId === "string");
   if (locTriggers.length > 0) {
     for (const t of locTriggers) {
@@ -152,6 +153,7 @@ export function bodyReached(map: GameMap, reach: Uint8Array, ev: GameEvent, proj
         }
       }
     }
+    if (allTriggers.every((t) => t?.kind === "locationTransition")) return false;
   }
   const rect = eventBodyRect(ev);
   for (let y = rect.top; y <= rect.bottom; y++) for (let x = rect.left; x <= rect.right; x++) {

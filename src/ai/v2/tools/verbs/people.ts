@@ -115,8 +115,16 @@ export function peopleVerbs(c: VerbContext) {
       // (2026-10-31 씬 벤치 terra 회상·마왕 등장: 2칸 옆에 같은 장면 둘). 같은 맵·같은 언제·자리가 3칸 안이면 redo 로 본다.
       let redo = event.redo;
       const when = event.when ?? (event.location || event.area ? "area" : event.kind === "talk" ? "talk" : event.kind === "trigger" ? "area" : (event.where || event.at) ? "area" : "game-start");
-      const areaCenter = event.area
-        ? { x: Math.trunc(event.area.x) + Math.floor(Math.max(1, Math.trunc(event.area.w)) / 2), y: Math.trunc(event.area.y) + Math.floor(Math.max(1, Math.trunc(event.area.h)) / 2) }
+      const normArea = event.area
+        ? {
+            x: Math.trunc(event.area.x),
+            y: Math.trunc(event.area.y),
+            w: Math.max(1, Math.trunc(event.area.w)),
+            h: Math.max(1, Math.trunc(event.area.h)),
+          }
+        : undefined;
+      const areaCenter = normArea
+        ? { x: normArea.x + Math.floor(normArea.w / 2), y: normArea.y + Math.floor(normArea.h / 2) }
         : undefined;
       if (!redo && !event.after && (when === "area" || when === "touch" || when === "talk")) {
         const map = env.ctx.project.maps[mapId];
@@ -124,10 +132,14 @@ export function peopleVerbs(c: VerbContext) {
           if (h.mapId !== mapId || h.when !== when || !(map?.events ?? []).some((e) => e.id === h.eventId)) return false;
           if (when === "area") {
             if (event.location) return h.location === event.location;
-            if (areaCenter) return Math.abs(areaCenter.x - h.x) + Math.abs(areaCenter.y - h.y) <= 3;
-            if (event.at) return Math.abs(event.at.x - h.x) + Math.abs(event.at.y - h.y) <= 3;
-            if (event.where) return h.where === event.where;
-            return !h.location && !h.where;
+            if (normArea) {
+              return h.area !== undefined
+                && h.area.x === normArea.x && h.area.y === normArea.y
+                && h.area.w === normArea.w && h.area.h === normArea.h;
+            }
+            if (event.at) return !h.area && !h.location && Math.abs(event.at.x - h.x) + Math.abs(event.at.y - h.y) <= 3;
+            if (event.where) return !h.area && !h.location && h.where === event.where;
+            return !h.location && !h.area && !h.where;
           }
           return event.at ? Math.abs(event.at.x - h.x) + Math.abs(event.at.y - h.y) <= 3 : event.where ? event.where === h.where : true;
         });
@@ -137,6 +149,11 @@ export function peopleVerbs(c: VerbContext) {
       const host = result.ok ? result.eventIds?.[0] : undefined;
       const hostEv = host ? env.ctx.project.maps[host.mapId]?.events?.find((e) => e.id === host.eventId) : undefined;
       if (host && hostEv && !event.after) {
+        for (let i = sceneHosts.length - 1; i >= 0; i--) {
+          if (sceneHosts[i]!.mapId === host.mapId && sceneHosts[i]!.eventId === host.eventId) {
+            sceneHosts.splice(i, 1);
+          }
+        }
         sceneHosts.push({
           mapId: host.mapId,
           when,
@@ -145,13 +162,14 @@ export function peopleVerbs(c: VerbContext) {
           y: areaCenter?.y ?? hostEv.y,
           ...(event.where ? { where: event.where } : {}),
           ...(event.location ? { location: event.location } : {}),
+          ...(normArea ? { area: normArea } : {}),
         });
       }
       const out = redo && !event.redo && result.ok ? { ...result, warnings: [...result.warnings, `같은 자리 장면(${redo})을 다시 불러 그 장면을 이 비트로 바꿨다(새 이벤트를 더 만들지 않았다).`] } : result;
       return finishContent(id, "add_event", params, out);
     },
   };
-  const sceneHosts: { mapId: string; when: string; eventId: string; x: number; y: number; where?: string; location?: string }[] = [];
+  const sceneHosts: { mapId: string; when: string; eventId: string; x: number; y: number; where?: string; location?: string; area?: { x: number; y: number; w: number; h: number } }[] = [];
   const addScene: PiToolShape = {
     name: "add_scene", label: "두 선택 대화 장면", concurrency: "exclusive",
     description: "A short dialogue scene with one partner — opening lines, two choices with a reaction per choice, and what they say when talked to again. If a confirmed romance plan exists it follows that contract; the function stands the partner up with matching-face art and checks both choices in the real runtime.",

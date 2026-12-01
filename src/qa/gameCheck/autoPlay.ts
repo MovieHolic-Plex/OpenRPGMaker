@@ -1193,7 +1193,7 @@ function pathMoves(project: Project, session: PlaySession, mapId: string, from: 
       const ny = current.y + d.dy;
       const k = key(nx, ny);
       if (seen.has(k) || occupied.has(k)) continue;
-      if (!(nx === target.x && ny === target.y && !adjacent) && !canMove(project, map, current.x, current.y, nx, ny)) continue;
+      if (!(nx === target.x && ny === target.y && !adjacent && targetTrigger?.kind !== "locationTransition") && !canMove(project, map, current.x, current.y, nx, ny)) continue;
       if (adjacent && ((nx === target.x && ny === target.y) || inBody(nx, ny))) continue;
       const warp = warps.get(k);
       if (warp) {
@@ -1358,7 +1358,7 @@ function fireEvent(driver: Driver, event: GameEvent, visit: CommandVisit): strin
   const locationStep = trigger === "locationTransition";
   const touch = trigger === "touch" || trigger === "playerTouch" || trigger === "eventTouch" || locationStep;
   const mapId = session.currentMapId;
-  if (honestMode && driver.project.maps[mapId] && !locationStep) {
+  if (honestMode && driver.project.maps[mapId]) {
     const refusal = honestRefusal({
       project: driver.project, map: runtimeMap(driver.project.maps[mapId]!, session), session,
       messages: [...(driver.shown ?? []), ...driver.last.finalState.messages], moved: driver.last.movedEvents,
@@ -1380,6 +1380,7 @@ function fireEvent(driver: Driver, event: GameEvent, visit: CommandVisit): strin
         if (primeMoves && primeMoves.length > 0) {
           const primed = tryCommit(driver, primeMoves);
           if (!primed.ok) return `${event.name ?? event.id} 구역 경계 준비 이동 중 멈췄습니다: ${primed.reason}`;
+          if (driver.last.session.currentMapId !== mapId) return `${event.name ?? event.id} 구역 경계 준비 이동 중 다른 맵으로 넘어갔습니다.`;
         }
       }
     }

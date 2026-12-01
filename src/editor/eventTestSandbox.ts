@@ -1,5 +1,6 @@
 import { canMove, isPassable } from "@/project/collision";
 import { eventWithoutDraft, projectWithoutEventDrafts } from "@/project/eventDrafts";
+import { eventPassageRect } from "@/project/eventFootprintQuery";
 import { findLocationById, pointInLocation } from "@/project/mapNamedLocations";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
 
@@ -73,12 +74,29 @@ export function selectEventTestSpawn(
       .filter((entry) => entry.id !== event.id)
       .map((entry) => cellKey(entry.x, entry.y)),
   );
+  // 런타임과 동일하게 고체·비밀기(pushable 제외) 이벤트의 통행 사각은 경계 횡단 이동을 막는다.
+  const blockingCells = new Set<string>();
+  for (const entry of map.events) {
+    if (entry.id === event.id) continue;
+    const page = entry.pages?.[0];
+    const blocks = (page?.priority ?? "same") === "same"
+      && page?.overlapForbidden !== false
+      && page?.interaction?.kind !== "pushable";
+    if (!blocks) continue;
+    const rect = eventPassageRect(entry);
+    for (let ry = rect.top; ry <= rect.bottom; ry += 1) {
+      for (let rx = rect.left; rx <= rect.right; rx += 1) {
+        blockingCells.add(cellKey(rx, ry));
+      }
+    }
+  }
   const usable = (x: number, y: number): boolean =>
     x >= 0
     && y >= 0
     && x < map.width
     && y < map.height
     && !occupied.has(cellKey(x, y))
+    && !blockingCells.has(cellKey(x, y))
     && isPassable(project, map, x, y);
 
   // 구역 진입(enter) 이벤트는 구역 바깥 1칸(1걸음으로 진입 가능한 칸)에,
@@ -90,11 +108,11 @@ export function selectEventTestSpawn(
     if (loc) {
       const dirs = [[0, 1], [-1, 0], [1, 0], [0, -1]] as const;
       if (locTrigger.transition === "enter") {
-        // 구역 안 통행 가능 칸과 1걸음으로 이어지는 구역 바깥 인접 칸을 찾는다.
+        // 구역 안 통행 가능하고 막는 이벤트가 없는 칸과 1걸음으로 이어지는 구역 바깥 인접 칸을 찾는다.
         let best: { x: number; y: number; dist: number } | undefined;
         for (let ly = Math.max(0, loc.y); ly < Math.min(map.height, loc.y + loc.h); ly += 1) {
           for (let lx = Math.max(0, loc.x); lx < Math.min(map.width, loc.x + loc.w); lx += 1) {
-            if (!isPassable(project, map, lx, ly)) continue;
+            if (!isPassable(project, map, lx, ly) || blockingCells.has(cellKey(lx, ly))) continue;
             for (const [dx, dy] of dirs) {
               const ox = lx + dx;
               const oy = ly + dy;
@@ -107,7 +125,7 @@ export function selectEventTestSpawn(
         }
         if (best) return { x: best.x, y: best.y, usedFallback: false };
       } else {
-        // leave: 구역 안쪽에서 1걸음으로 빠져나갈 수 있는 칸 우선, 없으면 구역 안 통행 가능 칸.
+        // leave: 구역 안쪽에서 막히지 않은 바깥 칸으로 1걸음 빠져나갈 수 있는 칸 우선, 없으면 구역 안 통행 가능 칸.
         let bestEdge: { x: number; y: number; dist: number } | undefined;
         let bestInside: { x: number; y: number; dist: number } | undefined;
         for (let ly = Math.max(0, loc.y); ly < Math.min(map.height, loc.y + loc.h); ly += 1) {
@@ -120,6 +138,7 @@ export function selectEventTestSpawn(
               const oy = ly + dy;
               return ox >= 0 && oy >= 0 && ox < map.width && oy < map.height
                 && !pointInLocation(loc, { x: ox, y: oy })
+                && !blockingCells.has(cellKey(ox, oy))
                 && canMove(project, map, lx, ly, ox, oy);
             });
             if (canStepOut && (!bestEdge || dist < bestEdge.dist)) bestEdge = { x: lx, y: ly, dist };

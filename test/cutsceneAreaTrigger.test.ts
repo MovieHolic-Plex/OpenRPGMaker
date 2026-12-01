@@ -339,4 +339,91 @@ describe("컷신 구역 진입 트리거 (locationTransition 연동)", () => {
     expect(countLocationReferences(run.ctx.project, ghostLocId)).toBe(0);
     expect(run.call("delete_map_location", { mapId, locationId: ghostLocId }).ok).toBe(true);
   });
+
+  it("CodeRabbit 회귀: 밀폐 구역 도달성·OOB area·locationLeave redo 보존·인접 area/stale host 격리·비트리거 참조 보호", async () => {
+    const { run, mapId } = makeOpenProject();
+    const curMap = () => run.ctx.project.maps[mapId]!;
+
+    // 1) buildEvent 완전 OOB area 거부
+    const oob = buildEvent(run, {
+      kind: "cutscene", mapId, when: "area",
+      area: { x: 100, y: 5, w: 3, h: 3 },
+      beats: [{ do: "say", who: "", text: "맵 밖" }],
+    });
+    expect(oob.ok).toBe(false);
+
+    // 2) locationLeave 이벤트를 redo할 때 leave 방향 보존
+    const lv = run.call("script_cutscene", {
+      mapId, eventId: "ev_leave_keep", trigger: "locationLeave",
+      area: { x: 8, y: 4, w: 3, h: 3, name: "이탈보존" },
+      beats: [{ kind: "say", text: "이탈 원본" }],
+    });
+    expect(lv.ok).toBe(true);
+    const redoLv = buildEvent(run, {
+      kind: "cutscene", mapId, redo: "ev_leave_keep",
+      beats: [{ do: "say", who: "", text: "이탈 수정" }],
+    });
+    expect(redoLv.ok).toBe(true);
+    const lvEv = curMap().events.find((e) => e.id === "ev_leave_keep")!;
+    expect(lvEv.pages![0]!.trigger).toMatchObject({ kind: "locationTransition", transition: "leave" });
+
+    // 3) peopleVerbs: 인접한 명시 area A(6,5 1x1)와 B(9,5 1x1)가 서로 덮어쓰지 않고, 이동한 이벤트의 옛 좌표가 새 이벤트를 덮어쓰지 않는다
+    const verbs = peopleVerbs({
+      env: { ctx: run.ctx },
+      run,
+      specGate: () => null,
+      finishContent: (_id: unknown, _v: unknown, _p: unknown, out: unknown) => out,
+    } as never);
+    await verbs.addEvent.execute("r1", { event: { kind: "cutscene", mapId, area: { x: 6, y: 5, w: 1, h: 1, name: "A" }, beats: [{ do: "say", who: "", text: "A" }] } });
+    await verbs.addEvent.execute("r2", { event: { kind: "cutscene", mapId, area: { x: 9, y: 5, w: 1, h: 1, name: "B" }, beats: [{ do: "say", who: "", text: "B" }] } });
+    const evA = curMap().events.find((e) => JSON.stringify(e).includes('"A"'))!;
+    const evB = curMap().events.find((e) => JSON.stringify(e).includes('"B"'))!;
+    expect(evA).toBeTruthy();
+    expect(evB).toBeTruthy();
+    expect(evA.id).not.toBe(evB.id);
+    // evA를 먼 구역 C(12,9)로 명시 redo한 뒤, 다시 (6,5)에 새 장면 D를 만들어도 evA가 덮어쓰이지 않는다
+    await verbs.addEvent.execute("r3", { event: { kind: "cutscene", mapId, redo: evA.id, area: { x: 12, y: 9, w: 2, h: 2, name: "C" }, beats: [{ do: "say", who: "", text: "C" }] } });
+    await verbs.addEvent.execute("r4", { event: { kind: "cutscene", mapId, area: { x: 6, y: 5, w: 1, h: 1, name: "D" }, beats: [{ do: "say", who: "", text: "D" }] } });
+    expect(JSON.stringify(curMap().events.find((e) => e.id === evA.id))).toContain('"C"');
+    expect(curMap().events.some((e) => e.id !== evA.id && JSON.stringify(e).includes('"D"'))).toBe(true);
+
+    // 4) encounter가 참조 중인 cutscene-trigger 로케이션은 교체 리사이즈 대신 새 로케이션을 생성해 기존 참조를 보존한다
+    const c1 = run.call("script_cutscene", {
+      mapId, eventId: "ev_enc_share", trigger: "locationEnter",
+      area: { x: 4, y: 8, w: 3, h: 3, name: "인카운터공유" },
+      beats: [{ kind: "say", text: "1" }],
+    });
+    const sharedLocId = (c1.data as { locationId: string }).locationId;
+    curMap().encounterTable = [{ troopId: "trp_1", weight: 10, conditions: { locationId: sharedLocId } }];
+    const c2 = run.call("script_cutscene", {
+      mapId, eventId: "ev_enc_share", mode: "replace", trigger: "locationEnter",
+      area: { x: 8, y: 8, w: 2, h: 2, name: "새구역" },
+      beats: [{ kind: "say", text: "2" }],
+    });
+    expect(c2.ok).toBe(true);
+    expect((c2.data as { locationId: string }).locationId).not.toBe(sharedLocId);
+    const oldLoc = curMap().locations!.find((l) => l.id === sharedLocId)!;
+    expect({ x: oldLoc.x, y: oldLoc.y, w: oldLoc.w, h: oldLoc.h }).toEqual({ x: 4, y: 8, w: 3, h: 3 });
+
+    // 5) 밀폐 방(통행 가능 바닥이지만 시작점에서 도달 불가) 안의 구역 컷신은 unreachableEvents 및 projectLint event-unreachable 보고
+    const { run: sRun, mapId: sMapId, wallTile } = makeOpenProject();
+    if (wallTile >= 0) {
+      const sMap = sRun.ctx.project.maps[sMapId]!;
+      // (14..16, 4..6) 바닥을 열어 두고 둘레를 벽으로 완전히 밀폐한다
+      const floorTile = sMap.lowerTiles[sRun.ctx.project.startPos.y * sMap.width + sRun.ctx.project.startPos.x]!;
+      for (let y = 4; y <= 6; y++) for (let x = 14; x <= 16; x++) sMap.lowerTiles[y * sMap.width + x] = floorTile;
+      for (let x = 13; x <= 17; x++) { sMap.lowerTiles[3 * sMap.width + x] = wallTile; sMap.lowerTiles[7 * sMap.width + x] = wallTile; }
+      for (let y = 3; y <= 7; y++) { sMap.lowerTiles[y * sMap.width + 13] = wallTile; sMap.lowerTiles[y * sMap.width + 17] = wallTile; }
+      const sealed = sRun.call("script_cutscene", {
+        mapId: sMapId, eventId: "ev_sealed_zone", trigger: "locationEnter",
+        x: 3, y: 3, // 호스트 마커는 도달 가능한 시작점 근처에 두어 호스트 폴백 버그를 검증한다
+        area: { x: 14, y: 4, w: 3, h: 3, name: "밀폐방" },
+        beats: [{ kind: "say", text: "도달불가" }],
+      });
+      expect(sealed.ok).toBe(true);
+      expect(unreachableEvents(sRun.ctx.project, sMapId)).toContain("ev_sealed_zone");
+      const lintIssues = projectLint(sRun.ctx.project, { skipRoundtrip: true });
+      expect(lintIssues.some((i) => i.code === "event-unreachable" && i.eventId === "ev_sealed_zone")).toBe(true);
+    }
+  });
 });

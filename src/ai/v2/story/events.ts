@@ -276,10 +276,20 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
       earlyHost = { cell: entry };
       start = entry;
     } else if (spec.area) {
-      const ax1 = Math.max(0, Math.min(map.width - 1, Math.trunc(spec.area.x)));
-      const ay1 = Math.max(0, Math.min(map.height - 1, Math.trunc(spec.area.y)));
-      const ax2 = Math.max(ax1, Math.min(map.width - 1, Math.trunc(spec.area.x) + Math.max(1, Math.trunc(spec.area.w)) - 1));
-      const ay2 = Math.max(ay1, Math.min(map.height - 1, Math.trunc(spec.area.y) + Math.max(1, Math.trunc(spec.area.h)) - 1));
+      const ix = Math.trunc(spec.area.x);
+      const iy = Math.trunc(spec.area.y);
+      const iw = Math.trunc(spec.area.w);
+      const ih = Math.trunc(spec.area.h);
+      if (iw < 1 || ih < 1) {
+        return fail(`컷신 구역 area 의 w, h 는 1 이상이어야 한다: w=${iw}, h=${ih}`, [mapId]);
+      }
+      if (ix >= map.width || iy >= map.height || ix + iw <= 0 || iy + ih <= 0) {
+        return fail(`컷신 구역 area (${ix},${iy} ${iw}×${ih}) 가 맵 '${map.name}' (${map.width}×${map.height}) 범위 밖이다.`, [mapId]);
+      }
+      const ax1 = Math.max(0, ix);
+      const ay1 = Math.max(0, iy);
+      const ax2 = Math.min(map.width - 1, ix + iw - 1);
+      const ay2 = Math.min(map.height - 1, iy + ih - 1);
       triggerArea = { x: ax1, y: ay1, w: ax2 - ax1 + 1, h: ay2 - ay1 + 1, ...(spec.area.name ? { name: spec.area.name } : {}) };
       const entry = entryCellForRect(project(), map, triggerArea, approachOrigin);
       earlyHost = { cell: entry };
@@ -766,7 +776,8 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   }
 
   // 5) 컷신 이벤트 자리(보이지 않는 연출 이벤트) — 사람·주인공 칸을 피한 빈 칸.
-  const trigger = when === "game-start" ? "auto" : when === "talk" ? "action" : when === "area" ? "locationEnter" : "playerTouch";
+  const areaTrigger = redoTriggerObj?.kind === "locationTransition" && redoTriggerObj.transition === "leave" ? "locationLeave" : "locationEnter";
+  const trigger = when === "game-start" ? "auto" : when === "talk" ? "action" : when === "area" ? areaTrigger : "playerTouch";
   // 말 걸기 장면의 where 가 그 맵에 이미 있는 물건·사람 이벤트 이름 하나와 같으면 그 이벤트가 자리다(새 투명 칸을 만들지 않는다).
   // 2026-11-01 cheap r6 flash: add_event({kind:"talk", where:"책상"}) 이 「자리 낱말 '책상' 을 몰라」 시작 근처 빈 칸에 새 이벤트를 세워
   // 플레이어가 책상을 조사해도 단서가 안 나왔다.
