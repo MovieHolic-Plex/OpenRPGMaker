@@ -1,0 +1,66 @@
+{
+  "jp_city": {
+    "count_before": 34684,
+    "count_after": 34798,
+    "added_cells": 114,
+    "kits": [
+      "jp-c-car-white",
+      "jp-c-car-silver",
+      "jp-c-car-black",
+      "jp-c-car-red",
+      "jp-c-car-blue",
+      "jp-c-tree-sakura",
+      "jp-c-tree-zelkova",
+      "jp-c-tree-ginkgo",
+      "jp-c-bike-sora",
+      "jp-c-bike-aka",
+      "jp-c-bike-midori",
+      "jp-c-gaado-light",
+      "jp-c-lamp-post",
+      "jp-c-vending-aka",
+      "jp-c-vending-sora",
+      "jp-c-vending-midori",
+      "jp-c-bench",
+      "jp-c-stone-lantern",
+      "jp-c-in-cv-hotcase",
+      "jp-c-curve-mirror"
+    ],
+    "sheet": [
+      1536,
+      5808
+    ],
+    "prior_tiles_changed": 0
+  },
+  "gothic_manor": {
+    "count_before": 2758,
+    "count_after": 2838,
+    "added_cells": 80,
+    "kits": [
+      "gm-c-fireplace-n",
+      "gm-c-pew",
+      "gm-c-armchair",
+      "gm-c-chair-n",
+      "gm-c-chair-s",
+      "gm-c-candelabra",
+      "gm-c-stand-lamp",
+      "gm-c-bookshelf-a",
+      "gm-c-bookshelf-b",
+      "gm-c-rug-persian",
+      "gm-c-coffin-closed",
+      "gm-c-coffin-open",
+      "gm-c-cart-wood",
+      "gm-c-hedgerow",
+      "gm-c-wardrobe",
+      "gm-c-desk",
+      "gm-c-sofa",
+      "gm-c-table-round",
+      "gm-c-wine-rack",
+      "gm-c-stove"
+    ],
+    "sheet": [
+      768,
+      960
+    ],
+    "prior_tiles_changed": 0
+  }
+}

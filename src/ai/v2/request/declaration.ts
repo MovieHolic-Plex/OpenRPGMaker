@@ -19,6 +19,17 @@ export const TURN_GENRES = ["adventure", "romance", "horror", "mystery", "recall
 export type TurnGenre = typeof TURN_GENRES[number];
 export const HERO_GENDERS = ["female", "male"] as const;
 export const HERO_AGES = ["child", "young", "old"] as const;
+/**
+ * 게임 세계(칩셋 한 벌) — 새 게임(scope wholeGame)을 만들 때 모델이 요청 분위기에 맞는 세계를 직접 고른다(정규식·해시 추첨보다 우선).
+ * "none" = 현대·학교·병원·단독 건물·맞춤 실내처럼 정해진 세계 구성기에 끼워 맞추면 안 되는 요청. 비우면 열린 요청으로 보고 기존 해시 풀이 고른다.
+ */
+export const TURN_WORLDS = [
+  "beodeul", "snow_north", "desert_east", "pirate_isles", "sky_island",
+  "steampunk_city", "prehistoric", "sengoku_edo", "sf_station", "cyberpunk_city",
+  "wasteland", "wizarding_world", "gothic_manor", "joseon_baram", "murim_wuxia",
+  "none",
+] as const;
+export type TurnWorld = typeof TURN_WORLDS[number];
 /** 주인공 모습 — 요청이 주인공을 말했을 때 모델이 적는다. 장르 기본값이 주인공 칩을 고를 때 읽는다(낱말로 짐작하지 않는다). */
 export interface TurnHero { readonly gender?: typeof HERO_GENDERS[number]; readonly age?: typeof HERO_AGES[number] }
 
@@ -34,6 +45,7 @@ export interface TurnDeclaration {
   /** 이 턴에 쓸 도구 묶음. */ readonly kits?: readonly ToolKit[];
   /** 작은 일의 생김새 — 사람 세우기·조건/대사/사건 짜기·옮기기/지우기·사고팔기. */ readonly jobs?: readonly TurnJob[];
   /** 이 게임의 장르(요청이 말했거나 게임 하나를 만들 때 모델이 고른 것). */ readonly genre?: TurnGenre;
+  /** 새 게임의 세계(칩셋 한 벌). 모델이 요청의 무대에 맞게 고르며, 해당 없음이면 "none", 무대 없는 열린 요청이면 비운다. */ readonly world?: TurnWorld;
   /** 주인공 모습(소녀 주인공 → {gender:"female", age:"child"}). */ readonly hero?: TurnHero;
 }
 
@@ -55,6 +67,11 @@ export const TURN_DECLARATION_SCHEMA = {
     topics: { type: "array", items: { type: "string", enum: [...GAME_TOPICS] }, description: "game topics the request names (each loads its card line and tools)" },
     kits: { type: "array", items: { type: "string", enum: [...TOOL_KIT_IDS] }, description: `tool kits this turn needs: ${TOOL_KIT_IDS.map((k) => `${k} = ${TOOL_KITS[k]}`).join("; ")}` },
     genre: { type: "string", enum: [...TURN_GENRES], description: "the game's genre when the request names one or you are making a whole game (adventure = sword-and-quest RPG; recall = flashback story; warm = slice of life)" },
+    world: {
+      type: "string",
+      enum: [...TURN_WORLDS],
+      description: "when scope is wholeGame on a new project: pick the world chipset that matches the request's setting — beodeul (medieval countryside/fantasy) · snow_north (snowy north) · desert_east (Arabian desert/oasis/palace) · pirate_isles (tropical pirate islands) · sky_island (floating sky islands) · steampunk_city (Victorian brass/clocktower/steam/gears) · prehistoric (primeval/dinosaur) · sengoku_edo (Edo Japan) · sf_station (space station/moon) · cyberpunk_city (neon cyberpunk) · wasteland (post-apocalyptic ruins) · wizarding_world (magic school/castle/clocktower/dorm) · gothic_manor (haunted gothic manor/crypt) · joseon_baram (Joseon Korea) · murim_wuxia (wuxia martial world) · none (modern Korean/Japanese city, school, hospital, custom interior or unique setting that should NOT be forced into a preset world). Omit ONLY when the request has no specific setting and any world works.",
+    },
     hero: { type: "object", properties: { gender: { type: "string", enum: [...HERO_GENDERS] }, age: { type: "string", enum: [...HERO_AGES] } }, description: "the player hero's look when the request says who the hero is (a girl → female child; a heroine → female young; an old man → male old)" },
     jobs: { type: "array", items: { type: "string", enum: [...TURN_JOBS] }, description: "small-job shape: people = place new people · logic = conditions, dialogue or events · move = move or remove existing things · sell = buying and selling" },
   },
@@ -73,11 +90,12 @@ export function parseTurnDeclaration(raw: unknown): { readonly turn?: TurnDeclar
   const audio = typeof o.audio === "string" && (TURN_AUDIO as readonly string[]).includes(o.audio) ? { audio: o.audio as typeof TURN_AUDIO[number] } : {};
   const topics = pick(o.topics, GAME_TOPICS), kits = pick(o.kits, TOOL_KIT_IDS), jobs = pick(o.jobs, TURN_JOBS);
   const genre = typeof o.genre === "string" && (TURN_GENRES as readonly string[]).includes(o.genre) ? { genre: o.genre as TurnGenre } : {};
+  const world = typeof o.world === "string" && (TURN_WORLDS as readonly string[]).includes(o.world) ? { world: o.world as TurnWorld } : {};
   const h = o.hero && typeof o.hero === "object" ? o.hero as Record<string, unknown> : {};
   const gender = typeof h.gender === "string" && (HERO_GENDERS as readonly string[]).includes(h.gender) ? { gender: h.gender as typeof HERO_GENDERS[number] } : {};
   const age = typeof h.age === "string" && (HERO_AGES as readonly string[]).includes(h.age) ? { age: h.age as typeof HERO_AGES[number] } : {};
   const hero = gender.gender || age.age ? { hero: { ...gender, ...age } } : {};
-  return { turn: { scope, ...bool("oneRoom"), ...bool("manyMaps"), ...audio, ...bool("encounters"), ...bool("foes"), ...bool("boss"), ...(topics.length ? { topics } : {}), ...(kits.length ? { kits } : {}), ...(jobs.length ? { jobs } : {}), ...genre, ...hero } };
+  return { turn: { scope, ...bool("oneRoom"), ...bool("manyMaps"), ...audio, ...bool("encounters"), ...bool("foes"), ...bool("boss"), ...(topics.length ? { topics } : {}), ...(kits.length ? { kits } : {}), ...(jobs.length ? { jobs } : {}), ...genre, ...world, ...hero } };
 }
 
 // 요청 글(실행 지시문 그대로)마다 그 턴의 선언 — 판정은 task 만 받는 자리가 많아 글을 열쇠로 둔다. 턴이 시작할 때 지우고(clearTurnDeclaration) init 이 적는다.
