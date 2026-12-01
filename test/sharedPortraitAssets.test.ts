@@ -15,8 +15,11 @@ import {
   SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS,
   dialogueFaceForEmotion,
   findSharedPortrait,
+  resolveSharedPortraitUrl,
   sharedExpressionSetIdOf,
   sharedPortraitExpressionSiblings,
+  sharedPortraitRendering,
+  sharedPortraitSmoothPath,
   sharedPortraitWithExpression,
 } from "@/assets/sharedPortraitAssets";
 
@@ -33,6 +36,23 @@ describe("공용 표정 세트 흉상·전신", () => {
     );
     const missing = SHARED_PORTRAIT_ASSETS.filter((asset) => !existsSync(path.join("public", asset.path))).map((asset) => asset.path);
     expect(missing).toEqual([]);
+    const missingSmooth = SHARED_PORTRAIT_ASSETS
+      .filter((asset) => !existsSync(path.join("public", sharedPortraitSmoothPath(asset))))
+      .map((asset) => sharedPortraitSmoothPath(asset));
+    expect(missingSmooth).toEqual([]);
+  });
+
+  it("프로젝트 초상화 화풍(pixel-hd / smooth)에 따라 URL 과 렌더링 모드가 전환된다", () => {
+    const id = "shared-people1-boy-expressions-bust-base";
+    expect(resolveSharedPortraitUrl(id)).toBe("/assets/shared/portraits/people1-boy/bust-base.png");
+    expect(resolveSharedPortraitUrl(id, "smooth")).toBe("/assets/shared/portraits-smooth/people1-boy/bust-base.png");
+    expect(sharedPortraitRendering(id)).toBe("pixel");
+    expect(sharedPortraitRendering(id, "smooth")).toBe("smooth");
+    expect(resolveAssetResourceUrl(id, { project: { assets: { uploaded: {} }, system: { portraitStyle: "smooth" } } }))
+      .toBe("/assets/shared/portraits-smooth/people1-boy/bust-base.png");
+    // 현대 연애 초상은 이미 smooth 라 경로가 그대로 유지된다.
+    expect(resolveSharedPortraitUrl("shared-modern-uni-girl-navy-expressions-bust-base", "smooth"))
+      .toBe("/assets/shared/portraits/modern-uni-girl-navy/bust-base.png");
   });
 
   it("id 가 대화창 표시 방식(-bust/-full)을 담고, 내장 리소스로 해석된다", () => {

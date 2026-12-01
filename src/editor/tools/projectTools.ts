@@ -378,6 +378,11 @@ const setProjectSettings: ToolDefinition = {
             enum: [...PROJECT_DIALOGUE_CONTAINER_IDS],
             description: "게임 전체 기본 대화 방식. box(기본) = 하단 대화창 · balloon = 게임 전체 캐릭터 대사를 머리 위 말풍선으로 통일(긴 문장은 말풍선 안에서 쪽 넘김, 내레이션·표지판·시스템 안내만 상자).",
           },
+          portraitStyle: {
+            type: "string",
+            enum: ["pixel-hd", "smooth"],
+            description: "게임 전체 공용 초상화·AI 흉상 화풍. pixel-hd(기본·추천) = 144px 128색 고밀도 도트, smooth = 256px 매끈한 일러스트.",
+          },
           font: { type: "string", enum: FONT_REGISTRY.map((font) => font.id), description: "대사창 글꼴(편집기 글꼴과 별개). 보통 생략 — 스타일이 어울리는 글꼴을 이미 고른다." },
           speed: { type: "number", minimum: DIALOGUE_PROJECT_SPEED_LIMITS.min, maximum: DIALOGUE_PROJECT_SPEED_LIMITS.max, description: "모든 대사의 기본 말 빠르기 배율(1=기본). 느긋한 이야기 0.8, 경쾌한 액션 1.2." },
           punctuationPause: { type: "boolean", description: "쉼표·마침표에서 잠깐 쉬기(기본 true). 기계·로봇 톤이면 false." },
@@ -735,7 +740,15 @@ const setProjectSettings: ToolDefinition = {
         }
         changed.push(`대화창=${DIALOGUE_STYLES[style].label}`);
       }
-      const { container, font, speed, punctuationPause, keepActorsVisible, fullPortraitHeight, fullPortraitDrop } = args.dialogue as Record<string, unknown>;
+      const { container, portraitStyle, font, speed, punctuationPause, keepActorsVisible, fullPortraitHeight, fullPortraitDrop } = args.dialogue as Record<string, unknown>;
+      if (portraitStyle !== undefined) {
+        if (portraitStyle !== "pixel-hd" && portraitStyle !== "smooth") {
+          throw new ToolError(`알 수 없는 초상화 화풍입니다: ${String(portraitStyle)}. 가능: pixel-hd, smooth`, { code: "invalid-args" });
+        }
+        if (portraitStyle === "smooth") draft.system.portraitStyle = "smooth";
+        else delete draft.system.portraitStyle;
+        changed.push(`초상화 화풍=${portraitStyle === "smooth" ? "256px Smooth" : "144px 고밀도 도트"}`);
+      }
       if (container !== undefined) {
         if (!isProjectDialogueContainerId(container)) throw new ToolError(`알 수 없는 대화 방식입니다: ${String(container)}. 가능: ${PROJECT_DIALOGUE_CONTAINER_IDS.join(", ")}`, { code: "invalid-args" });
         if (container === "box") {

@@ -721,18 +721,35 @@ export function sharedPortraitReferenceNote(setId: string): string {
   return `${VARIANT_NOTES[setId] ?? ""} 원본 얼굴·표정 얼굴·흉상·전신은 별도 그림이다. 복장과 장식을 각각 확인한다.`.trim();
 }
 
+export type SharedPortraitStyle = "pixel-hd" | "smooth";
+
 export function findSharedPortrait(resourceId: string | undefined): SharedPortraitAsset | undefined {
   return resourceId === undefined ? undefined : BY_ID.get(resourceId);
 }
 
-/** 초상 노드의 `data-portrait-render`. 공용 세트 밖(업로드·원본 얼굴)은 도트로 본다. */
-export function sharedPortraitRendering(resourceId: string | undefined): SharedPortraitAsset["rendering"] {
-  return findSharedPortrait(resourceId)?.rendering ?? "pixel";
+/** 256px Smooth 동반 파일 경로. 현대 연애 세트처럼 이미 smooth 인 초상은 원래 경로를 그대로 쓴다. */
+export function sharedPortraitSmoothPath(asset: SharedPortraitAsset): string {
+  return asset.rendering === "smooth"
+    ? asset.path
+    : asset.path.replace(/^assets\/shared\/portraits\//u, "assets/shared/portraits-smooth/");
 }
 
-export function resolveSharedPortraitUrl(resourceId: string): string | null {
+/** 초상 노드의 `data-portrait-render`. 현대 연애 초상, 프로젝트 화풍이 smooth 인 공용 초상, 256px smooth 생성 흉상은 smooth. */
+export function sharedPortraitRendering(
+  resourceId: string | undefined,
+  portraitStyle?: SharedPortraitStyle,
+): SharedPortraitAsset["rendering"] {
+  const shared = findSharedPortrait(resourceId);
+  if (shared) return portraitStyle === "smooth" ? "smooth" : shared.rendering;
+  if (resourceId?.startsWith("appearance-bust-smooth")) return "smooth";
+  return "pixel";
+}
+
+export function resolveSharedPortraitUrl(resourceId: string, portraitStyle: SharedPortraitStyle = "pixel-hd"): string | null {
   const asset = BY_ID.get(resourceId);
-  return asset ? `/${asset.path}` : null;
+  if (!asset) return null;
+  const resolvedPath = portraitStyle === "smooth" ? sharedPortraitSmoothPath(asset) : asset.path;
+  return `/${resolvedPath}`;
 }
 
 /** 같은 세트·같은 모양의 다른 표정. 공용 초상이 아니거나 그 세트에 그 표정이 없으면 undefined. */
