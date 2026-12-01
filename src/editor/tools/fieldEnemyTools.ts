@@ -628,7 +628,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
             }
           }
 
-          // 3) 그래도 없으면 기존 바이옴 트룹 재사용 → 마지막으로 프로젝트 내 모든 비보스 필드 트룹
+          // 3) 그래도 없으면 기존 바이옴 트룹 재사용 → 마지막으로 프로젝트 내 모든 비보스 필드 트룹(보스 제외 유지 + 시작 파티 기준 보정)
           if (!pickedTroopId) {
             const allUsable = rankFieldTroopsForBiome(
               draft,
@@ -636,15 +636,12 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
               biome,
               { excludeBoss: true, uniqueArt: true },
             );
-            const fallbackPool = existingMatching.length > 0
-              ? existingMatching
-              : allUsable.length > 0
-                ? allUsable
-                : draft.database.troops.filter((entry) => hasFieldArt(entry.enemyIds[0])).map((entry) => entry.id);
+            const fallbackPool = existingMatching.length > 0 ? existingMatching : allUsable;
             if (fallbackPool.length === 0) {
-              throw new ToolError('필드에 배치할 수 있는 몬스터 적 그룹이 없습니다 — upsert_enemy·upsert_troop 으로 적 그룹을 먼저 만드세요.', { code: 'troop-not-found', mapId: map.id });
+              throw new ToolError('필드에 배치할 수 있는 비보스 몬스터 적 그룹이 없습니다 — upsert_enemy·upsert_troop 으로 적 그룹을 먼저 만들거나 troopId 를 직접 지정하세요.', { code: 'troop-not-found', mapId: map.id });
             }
-            pickedTroopId = fallbackPool[(hash >>> 0) % fallbackPool.length]!;
+            const fallbackId = fallbackPool[(hash >>> 0) % fallbackPool.length]!;
+            pickedTroopId = fitTroopCopy(draft, fallbackId, 'field') ?? fallbackId;
           }
 
           troopId = pickedTroopId;

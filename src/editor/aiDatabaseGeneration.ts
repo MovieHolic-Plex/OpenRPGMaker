@@ -1,4 +1,5 @@
 import { chatCompletion, type AiConfig, type ChatMessage, type ChatResult } from "@/ai/llmClient";
+import { CURRENT_MONSTER_ART_IDS } from "@/assets/currentMonsterArt";
 import { MONSTER_CATALOG } from "@/assets/monsterCatalog";
 import { PIXEL_ENEMY_PORTRAIT_URLS } from "@/assets/pixelEnemyPortraits";
 import { findWorldCanonAbsenceHits, worldCanonPromptSection } from "@/ai/worldCanonContext";
@@ -106,7 +107,12 @@ export function pickPixelMonsterId(raw: string, name: string): string {
     });
   });
   if (hit) return hit;
-  const nonSlime = ids.filter((id) => !/(?:slime|ooze)/iu.test(id));
+  const standardNonSlime = CURRENT_MONSTER_ART_IDS.filter(
+    (id) => Boolean(PIXEL_ENEMY_PORTRAIT_URLS[id]) && !/(?:slime|ooze)/iu.test(id),
+  );
+  const nonSlime = standardNonSlime.length > 0
+    ? standardNonSlime
+    : ids.filter((id) => !/(?:slime|ooze)/iu.test(id));
   const pool = nonSlime.length > 0 ? nonSlime : ids;
   const key = `${name.trim()}|${raw.trim()}`;
   return pool[stableHash(key || "monster") % pool.length] ?? ids[0]!;

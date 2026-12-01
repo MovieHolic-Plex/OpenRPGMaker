@@ -9,6 +9,7 @@ import { preCheck } from "@/ai/v2/loop/argGuard";
 import { nextAfterFailure } from "@/ai/v2/loop/nextCall";
 import { simulateBattle } from "@/battle/simulate";
 import { PIXEL_ENEMY_PORTRAIT_URLS } from "@/assets/pixelEnemyPortraits";
+import { isCurrentMonsterArt } from "@/assets/currentMonsterArt";
 import { biomeEnemyRank, inferFieldBiome, isBossLikeTroop, type FieldBiome } from "@/project/fieldMonsterBiome";
 import type { Project } from "@/project/types";
 
@@ -230,15 +231,61 @@ describe("monster slime fallback & biome-fit placement fixes", () => {
     expect(firstSuggested).not.toContain("slime");
   });
 
-  it("D2. pickPixelMonsterId는 미매칭 이름에 대해 단일 슬라임 폴백 대신 결정적 분산 선택을 한다", () => {
+  it("D2. pickPixelMonsterId는 미매칭 이름에 대해 단일 슬라임 폴백 대신 표준 비슬라임 풀에서 결정적 분산 선택을 한다", () => {
     const names = ["심연의 파수꾼", "별빛 포식자", "황혼의 추적자", "차원의 기생체", "태엽 침입자"];
     const picked = names.map((name) => pickPixelMonsterId("nonexistent-id", name));
     for (const id of picked) {
       expect(PIXEL_ENEMY_PORTRAIT_URLS[id]).toBeTruthy();
+      expect(isCurrentMonsterArt(id), `${id} should be standard monster art`).toBe(true);
       expect(id).not.toBe("generated-enemy-slime-green");
     }
     expect(new Set(picked).size).toBeGreaterThanOrEqual(3);
     expect(pickPixelMonsterId("nonexistent-id", "심연의 파수꾼")).toBe(picked[0]);
     expect(pickPixelMonsterId("", "독 슬라임")).toContain("slime");
+  });
+
+  it("E1. inferFieldBiome은 영문 부분문자열 오매칭을 막고 부유섬을 하늘 바이옴으로 분류한다", () => {
+    const project = createBlankProject();
+    const base = Object.values(project.maps)[0]!;
+
+    const modernTilesetId = Object.keys(project.tilesets).find((id) => /modern/iu.test(id)) ?? base.tilesetId;
+    const scifiTilesetId = Object.keys(project.tilesets).find((id) => /scifi|steampunk|cyberpunk/iu.test(id)) ?? base.tilesetId;
+
+    expect(inferFieldBiome(project, { ...base, name: "Abandoned Office", tilesetId: modernTilesetId })).toBe("modern");
+    expect(inferFieldBiome(project, { ...base, name: "Research Facility", tilesetId: scifiTilesetId })).toBe("scifi-steam");
+    expect(inferFieldBiome(project, { ...base, name: "하늘 부유섬" })).toBe("sky");
+    expect(inferFieldBiome(project, { ...base, name: "Floating Island" })).toBe("sky");
+    expect(inferFieldBiome(project, { ...base, name: "해안 섬" })).toBe("water");
+    expect(inferFieldBiome(project, { ...base, name: "Pirate Island" })).toBe("water");
+  });
+
+  it("E2. 보스 트룹만 남았을 때 일반 몬스터 요청은 보스를 폴백으로 깔지 않고 거부한다(명시 troopId는 허용)", () => {
+    const { project, mapId } = createFieldProject("북쪽 들판");
+    const bossTroop = project.database.troops.find((t) => isBossLikeTroop(project, t))!;
+    expect(bossTroop).toBeDefined();
+    project.database.troops = [bossTroop];
+    project.database.enemies = project.database.enemies.filter((e) => bossTroop.enemyIds.includes(e.id));
+
+    const ctx = { project };
+    const genericRes = runTool(ctx, "place_field_enemy", {
+      mapId,
+      name: "들판 몬스터",
+      x: 6,
+      y: 6,
+      graphic: { query: "몬스터" },
+      behavior: "stationary",
+    });
+    expect(genericRes.ok).toBe(false);
+    expect(genericRes.issues?.map((i) => i.code)).toContain("troop-not-found");
+
+    const explicitRes = runTool(ctx, "place_field_enemy", {
+      mapId,
+      name: "보스",
+      x: 8,
+      y: 6,
+      troopId: bossTroop.id,
+      behavior: "stationary",
+    });
+    expect(explicitRes.ok, explicitRes.summary).toBe(true);
   });
 });

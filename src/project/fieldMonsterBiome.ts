@@ -89,15 +89,15 @@ export const FIELD_BIOME_SPECS: Readonly<Record<FieldBiome, FieldBiomeSpec>> = {
 };
 
 const NAME_BIOME_RULES: readonly [RegExp, FieldBiome][] = [
-  [/화산|용암|마그마|불타는|지옥|심연|volcano|lava|magma|inferno|abyss/iu, "volcano"],
-  [/설원|눈밭|눈길|빙굴|빙하|서리|얼음|겨울|만년설|snow|ice|frost|glacier|blizzard/iu, "snow"],
-  [/사막|모래|오아시스|피라미드|왕묘|황무지|협곡|desert|sand|oasis|pyramid|dune|wasteland/iu, "desert"],
-  [/묘지|무덤|납골|카타콤|폐허|고딕|저택|유령|망령|마법탑|어둠의\s*성|마왕성|성채|crypt|grave|catacomb|ruin|gothic|manor|haunted|castle|tower/iu, "crypt"],
-  [/동굴|광산|폐광|갱도|지하|하수도|굴\b|cave|cavern|mine|sewer|underground|tunnel|dungeon/iu, "cave"],
-  [/해안|해변|바다|항구|포구|늪|습지|호수|강가|섬|난파선|beach|coast|sea|harbor|swamp|marsh|lake|river|island|shipwreck/iu, "water"],
-  [/하늘|구름|천공|부유섬|sky|cloud|floating/iu, "sky"],
-  [/숲|수풀|밀림|우림|삼림|나무숲|forest|wood|jungle|grove/iu, "forest"],
-  [/들판|초원|평원|가도|길목|목초|언덕|야외|plains|field|meadow|road|route|hill|grassland/iu, "plains"],
+  [/화산|용암|마그마|불타는|지옥|심연|\b(?:volcano|volcanic|lava|magma|inferno|abyss)\b/iu, "volcano"],
+  [/설원|눈밭|눈길|빙굴|빙하|서리|얼음|겨울|만년설|\b(?:snow|snowy|ice|icy|frost|frozen|glacier|blizzard)\b/iu, "snow"],
+  [/사막|모래|오아시스|피라미드|왕묘|황무지|협곡|\b(?:desert|sand|sandy|oasis|pyramid|dunes?|wasteland)\b/iu, "desert"],
+  [/묘지|무덤|납골|카타콤|폐허|고딕|저택|유령|망령|마법탑|어둠의\s*성|마왕성|성채|\b(?:crypt|grave|graveyard|catacombs?|ruins?|gothic|manor|haunted|castle|tower)\b/iu, "crypt"],
+  [/동굴|광산|폐광|갱도|지하|하수도|굴\b|\b(?:caves?|caverns?|mines?|sewers?|underground|tunnels?|dungeons?)\b/iu, "cave"],
+  [/하늘|구름|천공|부유섬|\b(?:sky|clouds?|floating)\b/iu, "sky"],
+  [/해안|해변|바다|항구|포구|늪|습지|호수|강가|섬|난파선|\b(?:beach|coast|coastal|sea|harbor|harbour|swamp|marsh|lake|river|islands?|shipwreck)\b/iu, "water"],
+  [/숲|수풀|밀림|우림|삼림|나무숲|\b(?:forest|woods?|woodland|jungle|grove)\b/iu, "forest"],
+  [/들판|초원|평원|가도|길목|목초|언덕|야외|\b(?:plains?|fields?|meadows?|roads?|routes?|hills?|grasslands?)\b/iu, "plains"],
 ];
 
 /** 맵의 칩셋·이름·메모·전투 배경·날씨로부터 필드 바이옴을 추론한다. */
