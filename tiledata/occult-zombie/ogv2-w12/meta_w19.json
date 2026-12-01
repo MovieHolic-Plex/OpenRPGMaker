@@ -1,0 +1,202 @@
+[
+  {
+    "id": "oz-tree-sacred-dangsan",
+    "name": "당산나무와 돌탑 제단",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "occult",
+      "korean",
+      "tree",
+      "dangsan",
+      "shaman",
+      "altar",
+      "outdoor"
+    ],
+    "description": "줄기에 금줄과 오색 비단 천이 묶인 거대 당산나무와 돌탑 제단"
+  },
+  {
+    "id": "oz-veh-quarantine-ambulance",
+    "name": "방역 격리 구급차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "urbanClass": "truck-side",
+    "tags": [
+      "quarantine",
+      "vehicle",
+      "ambulance",
+      "119",
+      "emergency",
+      "outdoor"
+    ],
+    "description": "경광등과 방역 마크가 붙은 119 격리 구급차"
+  },
+  {
+    "id": "oz-veh-police-barricade-car",
+    "name": "경찰 순찰차 바리케이드",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "urbanClass": "car-side",
+    "tags": [
+      "quarantine",
+      "vehicle",
+      "police",
+      "barricade",
+      "korean",
+      "outdoor"
+    ],
+    "description": "문이 열린 채 정차된 한국 백색/청색 경찰 순찰차 바리케이드"
+  },
+  {
+    "id": "oz-prop-jangseung-totem-pair",
+    "name": "천하대장군·지하여장군 목장승 쌍",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult",
+      "korean",
+      "jangseung",
+      "totem",
+      "shaman",
+      "outdoor"
+    ],
+    "description": "천하대장군·지하여장군 목장승 한 쌍과 성황당 돌무더기"
+  },
+  {
+    "id": "oz-prop-exorcism-ritual-table",
+    "name": "야외 굿판 제사상",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult",
+      "korean",
+      "ritual",
+      "shaman",
+      "table",
+      "exorcism",
+      "outdoor"
+    ],
+    "description": "돼지머리·삼색 과일·촛대·향로·무구 방울이 차려진 야외 굿판 제사상"
+  },
+  {
+    "id": "oz-prop-talisman-sealed-well",
+    "name": "부적 봉인 흉가 우물",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult",
+      "korean",
+      "well",
+      "talisman",
+      "cursed",
+      "sealed",
+      "outdoor"
+    ],
+    "description": "붉은 주사 부적과 쇠사슬 나무 뚜껑으로 봉인된 흉가 우물"
+  },
+  {
+    "id": "oz-str-jersey-wire-wall-h",
+    "name": "콘크리트 철조망 가로 방호벽",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "quarantine",
+      "barricade",
+      "concrete",
+      "razor-wire",
+      "wall",
+      "outdoor"
+    ],
+    "description": "콘크리트 저지 방호벽 위 원형 면도날 철조망 가로 바리케이드"
+  },
+  {
+    "id": "oz-str-chainlink-fence-h",
+    "name": "감염위험 철망 가로 펜스",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "quarantine",
+      "fence",
+      "chainlink",
+      "warning",
+      "barricade",
+      "outdoor"
+    ],
+    "description": "노란 감염위험 경고판과 통제선이 걸린 철망 가로 펜스"
+  },
+  {
+    "id": "oz-str-chainlink-fence-v",
+    "name": "철망 세로 펜스",
+    "type": "structure",
+    "w": 1,
+    "h": 4,
+    "tags": [
+      "quarantine",
+      "fence",
+      "chainlink",
+      "vertical",
+      "barricade",
+      "outdoor"
+    ],
+    "description": "경고 표찰이 달린 철망 세로 펜스"
+  },
+  {
+    "id": "oz-prop-shaman-bamboo-flags",
+    "name": "점집 신장대 깃발과 청사초롱",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "occult",
+      "korean",
+      "shaman",
+      "bamboo",
+      "flag",
+      "lantern",
+      "outdoor"
+    ],
+    "description": "대나무 장대에 매단 붉고 흰 점집 신장대 깃발과 청사초롱"
+  },
+  {
+    "id": "oz-prop-looted-carts-trash",
+    "name": "쓰러진 마트 카트와 쓰레기 더미",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "quarantine",
+      "zombie",
+      "urban",
+      "cart",
+      "trash",
+      "looted",
+      "outdoor"
+    ],
+    "description": "쓰러진 마트 쇼핑카트·종량제 쓰레기봉투·상자 더미"
+  },
+  {
+    "id": "oz-prop-emergency-water-station",
+    "name": "비상 급수통과 구호식량 배급대",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "quarantine",
+      "relief",
+      "water",
+      "ration",
+      "emergency",
+      "outdoor"
+    ],
+    "description": "파란 플라스틱 대형 급수통과 비상식량 배급 테이블"
+  }
+]

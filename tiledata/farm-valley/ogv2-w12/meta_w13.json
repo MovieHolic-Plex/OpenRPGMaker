@@ -1,0 +1,195 @@
+[
+  {
+    "id": "fm-in-wall-cottage",
+    "name": "농가 실내 크림 회벽 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "cottage",
+      "window",
+      "wainscoting"
+    ],
+    "description": "크림색 회벽과 격자 창문·꽃무늬 커튼·원목 허리판 농가 실내 벽체"
+  },
+  {
+    "id": "fm-in-wall-barn",
+    "name": "외양간 실내 삼나무 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "barn",
+      "cedar",
+      "horseshoe"
+    ],
+    "description": "붉은 삼나무 기둥과 밧줄·말편자가 걸린 외양간 실내 벽체"
+  },
+  {
+    "id": "fm-in-hearth-kitchen",
+    "name": "시골 주방 무쇠 오븐 조리대",
+    "type": "tall_furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "kitchen",
+      "oven",
+      "counter",
+      "pie"
+    ],
+    "description": "무쇠 오븐·구리 냄비 걸이·도마·갓 구운 파이가 놓인 시골 주방 조리대"
+  },
+  {
+    "id": "fm-in-harvest-dining-table",
+    "name": "수확 스튜 체크무늬 원목 식탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "table",
+      "dining",
+      "stew",
+      "gingham"
+    ],
+    "description": "체크무늬 식탁보 위 수확 스튜·빵 바구니·우유 주전자가 놓인 원목 식탁"
+  },
+  {
+    "id": "fm-in-quilt-bed",
+    "name": "패치워크 퀼트 원목 침대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "bed",
+      "quilt",
+      "bedroom",
+      "cozy"
+    ],
+    "description": "알록달록 패치워크 퀼트 이불과 베개가 놓인 아늑한 원목 침대"
+  },
+  {
+    "id": "fm-in-brick-fireplace",
+    "name": "붉은 벽돌 장작불 벽난로",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "fireplace",
+      "brick",
+      "hearth",
+      "clock"
+    ],
+    "description": "장작불이 타오르고 선반 위 시계·화분이 놓인 붉은 벽돌 벽난로"
+  },
+  {
+    "id": "fm-in-seed-apron-cupboard",
+    "name": "씨앗 봉투 원예 찬장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "cupboard",
+      "seeds",
+      "gardening",
+      "straw-hat"
+    ],
+    "description": "계절별 씨앗 봉투 서랍과 물뿌리개·밀짚모자가 걸린 원예 찬장"
+  },
+  {
+    "id": "fm-in-farm-ledger-desk",
+    "name": "농장 출하 장부 책상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "desk",
+      "ledger",
+      "calendar",
+      "lamp"
+    ],
+    "description": "계절 달력·농장 출하 장부·깃펜·탁상 램프가 놓인 책상"
+  },
+  {
+    "id": "fm-in-herb-drying-beam",
+    "name": "허브·마늘 건조 들보 걸이",
+    "type": "wall_mounted",
+    "w": 4,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "hanging",
+      "herbs",
+      "lavender",
+      "garlic"
+    ],
+    "description": "라벤더·로즈마리·마늘·고추 다발이 매달린 건조 들보 걸이"
+  },
+  {
+    "id": "fm-in-braided-hearth-rug",
+    "name": "타원형 컨트리 패브릭 러그",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "rug",
+      "braided",
+      "cozy",
+      "hearth"
+    ],
+    "description": "타원형으로 엮은 따뜻한 다색 컨트리 패브릭 러그"
+  },
+  {
+    "id": "fm-in-barn-stall-partition",
+    "name": "외양간 건초 목재 칸막이 우리",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "barn",
+      "stall",
+      "hay",
+      "partition"
+    ],
+    "description": "황금 건초가 깔린 외양간 소/양 목재 칸막이 우리"
+  },
+  {
+    "id": "fm-in-rocking-chair-yarn",
+    "name": "털실 바구니 원목 흔들의자",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "chair",
+      "rocking-chair",
+      "yarn",
+      "knitting"
+    ],
+    "description": "뜨개질 털실 바구니가 옆에 놓인 원목 흔들의자"
+  }
+]

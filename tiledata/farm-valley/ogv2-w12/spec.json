@@ -1,0 +1,3080 @@
+{
+  "packId": "farm-valley-ogv2-w12",
+  "title": "농장·목장 힐링 라이프 정식 번들 팩",
+  "summary": "Carbon Medium 1-Pass 3/4 farm-valley Wave 1+2 expansion (52 sprites)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "fm-ter-meadow-grass",
+      "name": "목초지 푸른 잔디 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "farm-valley",
+        "terrain",
+        "grass",
+        "meadow",
+        "pasture"
+      ],
+      "words": [
+        "목초지 푸른 잔디 바닥",
+        "fm-ter-meadow-grass"
+      ],
+      "description": "목초지 푸른 잔디 바닥 (2-4px 클러스터 저대비 잔디 타일)",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "fm-ter-dirt-lane",
+      "name": "다진 농장 황토 흙길",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "farm-valley",
+        "terrain",
+        "dirt",
+        "road",
+        "lane"
+      ],
+      "words": [
+        "다진 농장 황토 흙길",
+        "fm-ter-dirt-lane"
+      ],
+      "description": "다진 농장 황토 흙길 바닥 타일",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "fm-ter-tilled-soil",
+      "name": "촉촉하게 갈아놓은 밭이랑 흙바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "farm-valley",
+        "terrain",
+        "soil",
+        "tilled",
+        "farmland"
+      ],
+      "words": [
+        "촉촉하게 갈아놓은 밭이랑 흙바닥",
+        "fm-ter-tilled-soil"
+      ],
+      "description": "촉촉하게 갈아놓은 8px 수평 밭이랑 흙바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "fm-ter-cobble-yard",
+      "name": "농장 마당 둥근 돌포석",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "farm-valley",
+        "terrain",
+        "cobble",
+        "stone",
+        "yard"
+      ],
+      "words": [
+        "농장 마당 둥근 돌포석",
+        "fm-ter-cobble-yard"
+      ],
+      "description": "농장 마당 8px 단 높이 둥근 돌포석 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "fm-ter-stream-water",
+      "name": "맑은 시골 개울물 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "farm-valley",
+        "terrain",
+        "water",
+        "stream",
+        "creek"
+      ],
+      "words": [
+        "맑은 시골 개울물 바닥",
+        "fm-ter-stream-water"
+      ],
+      "description": "잔물결이 흐르는 맑은 시골 개울물 바닥 (통행 불가)",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
+    },
+    {
+      "id": "fm-ter-pine-floor",
+      "name": "농가 실내 따뜻한 소나무 널마루",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "farm-valley",
+        "terrain",
+        "indoor",
+        "wood",
+        "floor"
+      ],
+      "words": [
+        "농가 실내 따뜻한 소나무 널마루",
+        "fm-ter-pine-floor"
+      ],
+      "description": "농가 실내 따뜻한 소나무 널마루 바닥",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "fm-bld-farmhouse-cottage",
+      "name": "박공 농가 본채",
+      "type": "building",
+      "w": 7,
+      "h": 7,
+      "tags": [
+        "farm-valley",
+        "building",
+        "farmhouse",
+        "cottage",
+        "home"
+      ],
+      "words": [
+        "박공 농가 본채",
+        "fm-bld-farmhouse-cottage"
+      ],
+      "description": "붉은 벽돌 굴뚝과 나무 포치·꽃창틀이 있는 아늑한 박공 농가 본채",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "fm-bld-red-gambrel-barn",
+      "name": "클래식 붉은 외양간",
+      "type": "building",
+      "w": 8,
+      "h": 8,
+      "tags": [
+        "farm-valley",
+        "building",
+        "barn",
+        "livestock",
+        "hayloft"
+      ],
+      "words": [
+        "클래식 붉은 외양간",
+        "fm-bld-red-gambrel-barn"
+      ],
+      "description": "흰색 X자 대문과 건초 다락창이 있는 클래식 붉은 외양간(Gambrel Barn)",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "fm-bld-stone-grain-silo",
+      "name": "원통형 석조 곡물 사일로",
+      "type": "building",
+      "w": 3,
+      "h": 8,
+      "tags": [
+        "farm-valley",
+        "building",
+        "silo",
+        "grain",
+        "stone"
+      ],
+      "words": [
+        "원통형 석조 곡물 사일로",
+        "fm-bld-stone-grain-silo"
+      ],
+      "description": "은빛 원뿔 지붕과 사다리가 달린 원통형 석조 곡물 사일로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "fm-bld-dutch-windmill",
+      "name": "네 날개 풍차 방앗간",
+      "type": "building",
+      "w": 6,
+      "h": 9,
+      "tags": [
+        "farm-valley",
+        "building",
+        "windmill",
+        "mill",
+        "flour"
+      ],
+      "words": [
+        "네 날개 풍차 방앗간",
+        "fm-bld-dutch-windmill"
+      ],
+      "description": "캔버스 네 날개 풍차와 석조 기단 제분소 방앗간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "fm-bld-glass-greenhouse",
+      "name": "백색 철골 유리 온실",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "farm-valley",
+        "building",
+        "greenhouse",
+        "glass",
+        "garden"
+      ],
+      "words": [
+        "백색 철골 유리 온실",
+        "fm-bld-glass-greenhouse"
+      ],
+      "description": "내부에 푸른 작물과 꽃이 비치는 백색 철골 유리 온실",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "fm-bld-farmers-market-hall",
+      "name": "농산물 직판장 상점",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "farm-valley",
+        "building",
+        "market",
+        "shop",
+        "produce"
+      ],
+      "words": [
+        "농산물 직판장 상점",
+        "fm-bld-farmers-market-hall"
+      ],
+      "description": "줄무늬 차양과 청과물 진열대가 펼쳐진 농산물 직판장 상점",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "fm-bld-winery-brewery",
+      "name": "수제 양조장 공방",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "farm-valley",
+        "building",
+        "winery",
+        "brewery",
+        "barrel"
+      ],
+      "words": [
+        "수제 양조장 공방",
+        "fm-bld-winery-brewery"
+      ],
+      "description": "오크통 장식과 포도 덩굴 지붕이 있는 수제 양조장 공방",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "fm-str-creek-wood-bridge",
+      "name": "개울 위 통나무 난간 목조 다리",
+      "type": "structure",
+      "w": 5,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "structure",
+        "bridge",
+        "wood",
+        "creek"
+      ],
+      "words": [
+        "개울 위 통나무 난간 목조 다리",
+        "fm-str-creek-wood-bridge"
+      ],
+      "description": "개울 위 통나무 난간 목조 다리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-golden-wheat",
+      "name": "황금 밀밭 군락",
+      "type": "organic",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "crop",
+        "wheat",
+        "grain",
+        "harvest"
+      ],
+      "words": [
+        "황금 밀밭 군락",
+        "fm-crop-golden-wheat"
+      ],
+      "description": "황금빛으로 익은 밀 이삭이 고개 숙인 밭두둑 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-pumpkin-patch",
+      "name": "주황 호박 덩굴밭",
+      "type": "organic",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "crop",
+        "pumpkin",
+        "vine",
+        "autumn"
+      ],
+      "words": [
+        "주황 호박 덩굴밭",
+        "fm-crop-pumpkin-patch"
+      ],
+      "description": "탐스러운 주황 호박 4통과 넓은 덩굴잎이 어우러진 밭",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-tomato-trellis",
+      "name": "방울토마토 지주대 밭",
+      "type": "organic",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "crop",
+        "tomato",
+        "trellis",
+        "garden"
+      ],
+      "words": [
+        "방울토마토 지주대 밭",
+        "fm-crop-tomato-trellis"
+      ],
+      "description": "나무 지주대와 가로대에 매달려 빨갛게 익은 방울토마토 밭",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-corn-stalks",
+      "name": "키 큰 옥수수 밭",
+      "type": "organic",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "farm",
+        "crop",
+        "corn",
+        "stalk",
+        "summer"
+      ],
+      "words": [
+        "키 큰 옥수수 밭",
+        "fm-crop-corn-stalks"
+      ],
+      "description": "껍질 사이로 노란 옥수수 알맹이가 드러난 키 큰 옥수수 밭",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-strawberry-rows",
+      "name": "딸기 두둑 밭",
+      "type": "organic",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "crop",
+        "strawberry",
+        "berry",
+        "spring"
+      ],
+      "words": [
+        "딸기 두둑 밭",
+        "fm-crop-strawberry-rows"
+      ],
+      "description": "하얀 꽃과 빨간 딸기가 짚 멀칭 두둑에 주렁주렁 열린 밭",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-sunflower-bed",
+      "name": "해바라기 꽃밭",
+      "type": "organic",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "farm",
+        "crop",
+        "sunflower",
+        "flower",
+        "summer"
+      ],
+      "words": [
+        "해바라기 꽃밭",
+        "fm-crop-sunflower-bed"
+      ],
+      "description": "해를 향해 활짝 핀 노란 해바라기 군락 화단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-crop-grape-trellis",
+      "name": "포도 시렁 퍼걸러",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm",
+        "orchard",
+        "grape",
+        "trellis",
+        "pergola"
+      ],
+      "words": [
+        "포도 시렁 퍼걸러",
+        "fm-crop-grape-trellis"
+      ],
+      "description": "보라색 포도송이가 주렁주렁 매달린 목재 아치 퍼걸러 시렁",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-tree-apple-orchard",
+      "name": "과수원 사과나무",
+      "type": "organic",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "farm",
+        "orchard",
+        "tree",
+        "apple",
+        "fruit"
+      ],
+      "words": [
+        "과수원 사과나무",
+        "fm-tree-apple-orchard"
+      ],
+      "description": "다층 잎사귀 군락 사이로 빨간 사과가 탐스럽게 열린 과수원 사과나무",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-tree-peach-blossom",
+      "name": "과수원 복숭아나무",
+      "type": "organic",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "farm",
+        "orchard",
+        "tree",
+        "peach",
+        "blossom"
+      ],
+      "words": [
+        "과수원 복숭아나무",
+        "fm-tree-peach-blossom"
+      ],
+      "description": "분홍 복사꽃과 잘 익은 복숭아가 잎사귀와 어우러진 과수원 복숭아나무",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-scarecrow",
+      "name": "허수아비와 까마귀",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "farm",
+        "prop",
+        "scarecrow",
+        "crow",
+        "field"
+      ],
+      "words": [
+        "허수아비와 까마귀",
+        "fm-prop-scarecrow"
+      ],
+      "description": "밀짚모자와 체크 셔츠·멜빵바지를 입은 웃는 허수아비와 팔에 앉은 까마귀",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-beehive-pair",
+      "name": "양봉 벌통과 꿀단지",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "prop",
+        "beehive",
+        "honey",
+        "apiary"
+      ],
+      "words": [
+        "양봉 벌통과 꿀단지",
+        "fm-prop-beehive-pair"
+      ],
+      "description": "꿀벌이 날아다니는 파스텔 목재 양봉 벌통 2기와 호박빛 유리 꿀단지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-sprinkler-rig",
+      "name": "황동 관개 스프링클러",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "farm",
+        "prop",
+        "sprinkler",
+        "water",
+        "irrigation"
+      ],
+      "words": [
+        "황동 관개 스프링클러",
+        "fm-prop-sprinkler-rig"
+      ],
+      "description": "물방울이 튀는 석판 위의 황동 회전 노즐 관개 스프링클러",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-fence-wood-h",
+      "name": "목장 2단 가로 목책 울타리",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "farm",
+        "fence",
+        "wood",
+        "ranch",
+        "horizontal"
+      ],
+      "words": [
+        "목장 2단 가로 목책 울타리",
+        "fm-fence-wood-h"
+      ],
+      "description": "원목 기둥과 하얀 페인트 2단 가로목이 조화를 이루는 목장 울타리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-fence-wood-gate",
+      "name": "말발굽 아치 나무 울타리 문",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "farm",
+        "fence",
+        "gate",
+        "arch",
+        "horseshoe"
+      ],
+      "words": [
+        "말발굽 아치 나무 울타리 문",
+        "fm-fence-wood-gate"
+      ],
+      "description": "행운의 황동 말발굽 장식이 걸린 목장 아치형 양개 나무 울타리 문",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-veh-farm-tractor",
+      "name": "농장 트랙터",
+      "type": "vehicle",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "farm",
+        "vehicle",
+        "tractor",
+        "machinery",
+        "yard"
+      ],
+      "words": [
+        "농장 트랙터",
+        "fm-veh-farm-tractor"
+      ],
+      "description": "큰 뒷바퀴와 굴뚝 배기관을 갖춘 초록/빨강 농장 트랙터.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-veh-harvest-pickup",
+      "name": "수확물 픽업트럭",
+      "type": "vehicle",
+      "w": 5,
+      "h": 2,
+      "tags": [
+        "farm",
+        "vehicle",
+        "truck",
+        "pickup",
+        "harvest"
+      ],
+      "words": [
+        "수확물 픽업트럭",
+        "fm-veh-harvest-pickup"
+      ],
+      "description": "적재함에 사과·호박 나무상자를 가득 실은 목장 픽업트럭.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-hay-bale-stack",
+      "name": "황금 건초 롤 더미",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "livestock",
+        "hay",
+        "bale",
+        "pitchfork"
+      ],
+      "words": [
+        "황금 건초 롤 더미",
+        "fm-prop-hay-bale-stack"
+      ],
+      "description": "둥글게 말아 묶은 황금 건초 롤 더미와 쇠스랑.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-stone-roof-well",
+      "name": "너와 지붕 돌우물",
+      "type": "structure",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "farm",
+        "well",
+        "water",
+        "stone",
+        "yard"
+      ],
+      "words": [
+        "너와 지붕 돌우물",
+        "fm-prop-stone-roof-well"
+      ],
+      "description": "너와 지붕과 나무 두레박 물레가 달린 시골 돌우물.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-water-windmill-trough",
+      "name": "풍차 펌프와 가축 물구유",
+      "type": "structure",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "farm",
+        "livestock",
+        "windmill",
+        "trough",
+        "water"
+      ],
+      "words": [
+        "풍차 펌프와 가축 물구유",
+        "fm-prop-water-windmill-trough"
+      ],
+      "description": "소형 철제 풍차 펌프와 가축용 긴 물구유.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-produce-stand",
+      "name": "농산물 무인 직판대",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm",
+        "market",
+        "stand",
+        "produce",
+        "artisan"
+      ],
+      "words": [
+        "농산물 무인 직판대",
+        "fm-prop-produce-stand"
+      ],
+      "description": "수박·호박·당근·우유병을 진열한 길가 무인 직판 가판대.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-firewood-shed",
+      "name": "장작 헛간과 도끼 그루터기",
+      "type": "structure",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "firewood",
+        "shed",
+        "axe",
+        "yard"
+      ],
+      "words": [
+        "장작 헛간과 도끼 그루터기",
+        "fm-prop-firewood-shed"
+      ],
+      "description": "지붕 아래 차곡차곡 쌓은 통나무 장작더미와 도끼 그루터기.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-milk-churn-cart",
+      "name": "원유 깡통 손수레",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "dairy",
+        "milk",
+        "cart",
+        "livestock"
+      ],
+      "words": [
+        "원유 깡통 손수레",
+        "fm-prop-milk-churn-cart"
+      ],
+      "description": "은빛 알루미늄 원유 깡통 4개와 건초를 실은 나무 손수레.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-sheep-wool-loom",
+      "name": "양털 물레와 원목 베틀",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm",
+        "artisan",
+        "wool",
+        "loom",
+        "textile"
+      ],
+      "words": [
+        "양털 물레와 원목 베틀",
+        "fm-prop-sheep-wool-loom"
+      ],
+      "description": "양털 타래와 무지개 직물이 짜여 나오는 원목 베틀·물레.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-preserve-jars-rack",
+      "name": "수제 잼·피클 병 진열장",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "farm",
+        "artisan",
+        "preserves",
+        "jam",
+        "rack"
+      ],
+      "words": [
+        "수제 잼·피클 병 진열장",
+        "fm-prop-preserve-jars-rack"
+      ],
+      "description": "딸기잼·복숭아청·피클 유리병이 색색이 찬 목재 진열장.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-prop-doghouse-bowl",
+      "name": "목장 개집과 사료 그릇",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "farm",
+        "doghouse",
+        "pet",
+        "shepherd",
+        "yard"
+      ],
+      "words": [
+        "목장 개집과 사료 그릇",
+        "fm-prop-doghouse-bowl"
+      ],
+      "description": "빨간 지붕 목장 양치기 개집과 사료 그릇·뼈다귀.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-fence-wood-v",
+      "name": "원목 세로 목책 울타리",
+      "type": "structure",
+      "w": 1,
+      "h": 4,
+      "tags": [
+        "farm",
+        "fence",
+        "wood",
+        "paddock",
+        "vertical"
+      ],
+      "words": [
+        "원목 세로 목책 울타리",
+        "fm-fence-wood-v"
+      ],
+      "description": "목장 원목 세로 목책 울타리.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-wall-cottage",
+      "name": "농가 실내 크림 회벽 벽체",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "wall",
+        "cottage",
+        "window",
+        "wainscoting"
+      ],
+      "words": [
+        "농가 실내 크림 회벽 벽체",
+        "fm-in-wall-cottage"
+      ],
+      "description": "크림색 회벽과 격자 창문·꽃무늬 커튼·원목 허리판 농가 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-wall-barn",
+      "name": "외양간 실내 삼나무 벽체",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "wall",
+        "barn",
+        "cedar",
+        "horseshoe"
+      ],
+      "words": [
+        "외양간 실내 삼나무 벽체",
+        "fm-in-wall-barn"
+      ],
+      "description": "붉은 삼나무 기둥과 밧줄·말편자가 걸린 외양간 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-hearth-kitchen",
+      "name": "시골 주방 무쇠 오븐 조리대",
+      "type": "tall_furniture",
+      "w": 5,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "kitchen",
+        "oven",
+        "counter",
+        "pie"
+      ],
+      "words": [
+        "시골 주방 무쇠 오븐 조리대",
+        "fm-in-hearth-kitchen"
+      ],
+      "description": "무쇠 오븐·구리 냄비 걸이·도마·갓 구운 파이가 놓인 시골 주방 조리대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-harvest-dining-table",
+      "name": "수확 스튜 체크무늬 원목 식탁",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "table",
+        "dining",
+        "stew",
+        "gingham"
+      ],
+      "words": [
+        "수확 스튜 체크무늬 원목 식탁",
+        "fm-in-harvest-dining-table"
+      ],
+      "description": "체크무늬 식탁보 위 수확 스튜·빵 바구니·우유 주전자가 놓인 원목 식탁",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-quilt-bed",
+      "name": "패치워크 퀼트 원목 침대",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "bed",
+        "quilt",
+        "bedroom",
+        "cozy"
+      ],
+      "words": [
+        "패치워크 퀼트 원목 침대",
+        "fm-in-quilt-bed"
+      ],
+      "description": "알록달록 패치워크 퀼트 이불과 베개가 놓인 아늑한 원목 침대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-brick-fireplace",
+      "name": "붉은 벽돌 장작불 벽난로",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "fireplace",
+        "brick",
+        "hearth",
+        "clock"
+      ],
+      "words": [
+        "붉은 벽돌 장작불 벽난로",
+        "fm-in-brick-fireplace"
+      ],
+      "description": "장작불이 타오르고 선반 위 시계·화분이 놓인 붉은 벽돌 벽난로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-seed-apron-cupboard",
+      "name": "씨앗 봉투 원예 찬장",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "cupboard",
+        "seeds",
+        "gardening",
+        "straw-hat"
+      ],
+      "words": [
+        "씨앗 봉투 원예 찬장",
+        "fm-in-seed-apron-cupboard"
+      ],
+      "description": "계절별 씨앗 봉투 서랍과 물뿌리개·밀짚모자가 걸린 원예 찬장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-farm-ledger-desk",
+      "name": "농장 출하 장부 책상",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "desk",
+        "ledger",
+        "calendar",
+        "lamp"
+      ],
+      "words": [
+        "농장 출하 장부 책상",
+        "fm-in-farm-ledger-desk"
+      ],
+      "description": "계절 달력·농장 출하 장부·깃펜·탁상 램프가 놓인 책상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-herb-drying-beam",
+      "name": "허브·마늘 건조 들보 걸이",
+      "type": "wall_mounted",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "hanging",
+        "herbs",
+        "lavender",
+        "garlic"
+      ],
+      "words": [
+        "허브·마늘 건조 들보 걸이",
+        "fm-in-herb-drying-beam"
+      ],
+      "description": "라벤더·로즈마리·마늘·고추 다발이 매달린 건조 들보 걸이",
+      "block": []
+    },
+    {
+      "id": "fm-in-braided-hearth-rug",
+      "name": "타원형 컨트리 패브릭 러그",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "rug",
+        "braided",
+        "cozy",
+        "hearth"
+      ],
+      "words": [
+        "타원형 컨트리 패브릭 러그",
+        "fm-in-braided-hearth-rug"
+      ],
+      "description": "타원형으로 엮은 따뜻한 다색 컨트리 패브릭 러그",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-barn-stall-partition",
+      "name": "외양간 건초 목재 칸막이 우리",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "barn",
+        "stall",
+        "hay",
+        "partition"
+      ],
+      "words": [
+        "외양간 건초 목재 칸막이 우리",
+        "fm-in-barn-stall-partition"
+      ],
+      "description": "황금 건초가 깔린 외양간 소/양 목재 칸막이 우리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-in-rocking-chair-yarn",
+      "name": "털실 바구니 원목 흔들의자",
+      "type": "low_furniture",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "farm-valley",
+        "indoor",
+        "chair",
+        "rocking-chair",
+        "yarn",
+        "knitting"
+      ],
+      "words": [
+        "털실 바구니 원목 흔들의자",
+        "fm-in-rocking-chair-yarn"
+      ],
+      "description": "뜨개질 털실 바구니가 옆에 놓인 원목 흔들의자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

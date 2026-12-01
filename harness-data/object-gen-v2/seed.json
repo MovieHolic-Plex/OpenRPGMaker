@@ -231,6 +231,48 @@
       "piecesDir": "tiledata/beodeul-ogv2-v6/pieces",
       "packDir": "tiledata/beodeul-ogv2-v6/dist-pack",
       "count": 60
+    },
+    {
+      "id": "murim-wuxia-ogv2-w12",
+      "spec": "tiledata/murim-wuxia/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/murim-wuxia/ogv2-w12/pieces",
+      "packDir": "tiledata/murim-wuxia/ogv2-w12/dist-pack",
+      "count": 36
+    },
+    {
+      "id": "gothic-manor-ogv2-w12",
+      "spec": "tiledata/gothic-manor/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/gothic-manor/ogv2-w12/pieces",
+      "packDir": "tiledata/gothic-manor/ogv2-w12/dist-pack",
+      "count": 36
+    },
+    {
+      "id": "wasteland-ruins-ogv2-w12",
+      "spec": "tiledata/wasteland-ruins/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/wasteland-ruins/ogv2-w12/pieces",
+      "packDir": "tiledata/wasteland-ruins/ogv2-w12/dist-pack",
+      "count": 36
+    },
+    {
+      "id": "farm-valley-ogv2-w12",
+      "spec": "tiledata/farm-valley/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/farm-valley/ogv2-w12/pieces",
+      "packDir": "tiledata/farm-valley/ogv2-w12/dist-pack",
+      "count": 52
+    },
+    {
+      "id": "hunter-gate-ogv2-w12",
+      "spec": "tiledata/hunter-gate/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/hunter-gate/ogv2-w12/pieces",
+      "packDir": "tiledata/hunter-gate/ogv2-w12/dist-pack",
+      "count": 46
+    },
+    {
+      "id": "occult-zombie-ogv2-w12",
+      "spec": "tiledata/occult-zombie/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/occult-zombie/ogv2-w12/pieces",
+      "packDir": "tiledata/occult-zombie/ogv2-w12/dist-pack",
+      "count": 38
     }
   ]
 }

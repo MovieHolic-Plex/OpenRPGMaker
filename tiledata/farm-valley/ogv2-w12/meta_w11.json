@@ -1,0 +1,214 @@
+[
+  {
+    "id": "fm-crop-golden-wheat",
+    "name": "황금 밀밭 군락",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "crop",
+      "wheat",
+      "grain",
+      "harvest"
+    ],
+    "description": "황금빛으로 익은 밀 이삭이 고개 숙인 밭두둑 군락"
+  },
+  {
+    "id": "fm-crop-pumpkin-patch",
+    "name": "주황 호박 덩굴밭",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "crop",
+      "pumpkin",
+      "vine",
+      "autumn"
+    ],
+    "description": "탐스러운 주황 호박 4통과 넓은 덩굴잎이 어우러진 밭"
+  },
+  {
+    "id": "fm-crop-tomato-trellis",
+    "name": "방울토마토 지주대 밭",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "crop",
+      "tomato",
+      "trellis",
+      "garden"
+    ],
+    "description": "나무 지주대와 가로대에 매달려 빨갛게 익은 방울토마토 밭"
+  },
+  {
+    "id": "fm-crop-corn-stalks",
+    "name": "키 큰 옥수수 밭",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm",
+      "crop",
+      "corn",
+      "stalk",
+      "summer"
+    ],
+    "description": "껍질 사이로 노란 옥수수 알맹이가 드러난 키 큰 옥수수 밭"
+  },
+  {
+    "id": "fm-crop-strawberry-rows",
+    "name": "딸기 두둑 밭",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "crop",
+      "strawberry",
+      "berry",
+      "spring"
+    ],
+    "description": "하얀 꽃과 빨간 딸기가 짚 멀칭 두둑에 주렁주렁 열린 밭"
+  },
+  {
+    "id": "fm-crop-sunflower-bed",
+    "name": "해바라기 꽃밭",
+    "type": "organic",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm",
+      "crop",
+      "sunflower",
+      "flower",
+      "summer"
+    ],
+    "description": "해를 향해 활짝 핀 노란 해바라기 군락 화단"
+  },
+  {
+    "id": "fm-crop-grape-trellis",
+    "name": "포도 시렁 퍼걸러",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm",
+      "orchard",
+      "grape",
+      "trellis",
+      "pergola"
+    ],
+    "description": "보라색 포도송이가 주렁주렁 매달린 목재 아치 퍼걸러 시렁"
+  },
+  {
+    "id": "fm-tree-apple-orchard",
+    "name": "과수원 사과나무",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "farm",
+      "orchard",
+      "tree",
+      "apple",
+      "fruit"
+    ],
+    "description": "다층 잎사귀 군락 사이로 빨간 사과가 탐스럽게 열린 과수원 사과나무"
+  },
+  {
+    "id": "fm-tree-peach-blossom",
+    "name": "과수원 복숭아나무",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "farm",
+      "orchard",
+      "tree",
+      "peach",
+      "blossom"
+    ],
+    "description": "분홍 복사꽃과 잘 익은 복숭아가 잎사귀와 어우러진 과수원 복숭아나무"
+  },
+  {
+    "id": "fm-prop-scarecrow",
+    "name": "허수아비와 까마귀",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm",
+      "prop",
+      "scarecrow",
+      "crow",
+      "field"
+    ],
+    "description": "밀짚모자와 체크 셔츠·멜빵바지를 입은 웃는 허수아비와 팔에 앉은 까마귀"
+  },
+  {
+    "id": "fm-prop-beehive-pair",
+    "name": "양봉 벌통과 꿀단지",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "prop",
+      "beehive",
+      "honey",
+      "apiary"
+    ],
+    "description": "꿀벌이 날아다니는 파스텔 목재 양봉 벌통 2기와 호박빛 유리 꿀단지"
+  },
+  {
+    "id": "fm-prop-sprinkler-rig",
+    "name": "황동 관개 스프링클러",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm",
+      "prop",
+      "sprinkler",
+      "water",
+      "irrigation"
+    ],
+    "description": "물방울이 튀는 석판 위의 황동 회전 노즐 관개 스프링클러"
+  },
+  {
+    "id": "fm-fence-wood-h",
+    "name": "목장 2단 가로 목책 울타리",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm",
+      "fence",
+      "wood",
+      "ranch",
+      "horizontal"
+    ],
+    "description": "원목 기둥과 하얀 페인트 2단 가로목이 조화를 이루는 목장 울타리"
+  },
+  {
+    "id": "fm-fence-wood-gate",
+    "name": "말발굽 아치 나무 울타리 문",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm",
+      "fence",
+      "gate",
+      "arch",
+      "horseshoe"
+    ],
+    "description": "행운의 황동 말발굽 장식이 걸린 목장 아치형 양개 나무 울타리 문"
+  }
+]

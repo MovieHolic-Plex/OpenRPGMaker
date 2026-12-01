@@ -1,0 +1,182 @@
+[
+  {
+    "id": "gm-w12-gargoyle-fountain",
+    "name": "붉은 물 고인 이끼 가고일 분수대",
+    "type": "structure",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "fountain",
+      "gargoyle",
+      "blood"
+    ],
+    "description": "붉은 물이 고인 이끼 낀 가고일 삼단 석조 분수대"
+  },
+  {
+    "id": "gm-w12-weeping-angel-tomb",
+    "name": "통곡의 천사 대리석 묘비상",
+    "type": "structure",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "gothic-manor",
+      "graveyard",
+      "angel",
+      "tomb",
+      "statue"
+    ],
+    "description": "날개 접은 대리석 통곡의 천사 묘비상과 석조 제단"
+  },
+  {
+    "id": "gm-w12-open-grave-coffin",
+    "name": "파헤친 무덤과 반열린 관",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "graveyard",
+      "grave",
+      "coffin",
+      "shovel"
+    ],
+    "description": "파헤쳐진 흙무덤 구덩이와 반쯤 열린 마호가니 관·삽"
+  },
+  {
+    "id": "gm-w12-tombstone-cluster",
+    "name": "고딕 묘비·켈트 석비 군락",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "gothic-manor",
+      "graveyard",
+      "tombstone",
+      "celtic-cross",
+      "candles"
+    ],
+    "description": "기울어진 십자가 묘비·켈트 석비·꺼져가는 양초 무리"
+  },
+  {
+    "id": "gm-w12-dead-oak-ravens",
+    "name": "까마귀 앉은 뒤틀린 고목",
+    "type": "organic",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "gothic-manor",
+      "graveyard",
+      "courtyard",
+      "dead-tree",
+      "raven"
+    ],
+    "description": "까마귀 두 마리가 앉은 뒤틀린 고목과 앙상한 가지·뿌리"
+  },
+  {
+    "id": "gm-w12-hearse-carriage",
+    "name": "빅토리아풍 검은 영구 마차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "graveyard",
+      "hearse",
+      "carriage"
+    ],
+    "description": "검은 휘장과 황동 등불이 달린 빅토리아풍 영구 마차"
+  },
+  {
+    "id": "gm-w12-gas-streetlamp",
+    "name": "창백한 주철 가스 가로등",
+    "type": "prop",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "streetlamp",
+      "gaslight",
+      "iron"
+    ],
+    "description": "창백한 청록·호박 가스등이 켜진 주철 가로등"
+  },
+  {
+    "id": "gm-w12-stone-iron-fence-v",
+    "name": "석조 기단 주철 세로 담장",
+    "type": "structure",
+    "w": 1,
+    "h": 4,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "graveyard",
+      "fence",
+      "wrought-iron"
+    ],
+    "description": "석조 기단 위 주철 창살 세로 담장"
+  },
+  {
+    "id": "gm-w12-thorny-rose-hedge",
+    "name": "검붉은 가시 장미 생울타리",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "hedge",
+      "rose",
+      "thorns"
+    ],
+    "description": "검붉은 장미가 핀 가시 덩굴 생울타리"
+  },
+  {
+    "id": "gm-w12-courtyard-well-cursed",
+    "name": "쇠사슬 봉인 이끼 돌우물",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "well",
+      "cursed",
+      "chains"
+    ],
+    "description": "쇠사슬로 봉인된 저택 뒷마당 이끼 돌우물"
+  },
+  {
+    "id": "gm-w12-gargoyle-plinth",
+    "name": "석조 가고일 수호상 좌대",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "graveyard",
+      "gargoyle",
+      "statue"
+    ],
+    "description": "날개 달린 석조 가고일 수호상 좌대"
+  },
+  {
+    "id": "gm-w12-withered-bench-urn",
+    "name": "깨진 석조 화분과 정원 벤치",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "gothic-manor",
+      "courtyard",
+      "bench",
+      "urn",
+      "garden"
+    ],
+    "description": "깨진 석조 화분과 이끼 낀 주철 정원 벤치"
+  }
+]
