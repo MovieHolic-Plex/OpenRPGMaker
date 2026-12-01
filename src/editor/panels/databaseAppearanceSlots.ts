@@ -156,13 +156,33 @@ export function appearanceSlotCard(record: CharacterAppearanceRecord, slot: Slot
       const belongs = state.appearanceId === record.id && state.slot === slot;
       candidateHost.dataset.status = belongs ? state.status : "idle";
       candidateHost.replaceChildren();
-      const generation = listToolbar([{
-        label: occupied ? `${labels[slot]} 교체 후보 생성` : `${labels[slot]} AI 생성`,
-        testid: `appearance-generate-${slot}`,
-        disabled: state.status === "generating",
-        title: state.status === "generating" ? "현재 후보 생성이 끝나거나 취소된 뒤 다시 생성할 수 있습니다." : "검토할 후보만 생성하며 적용 전에는 프로젝트를 바꾸지 않습니다.",
-        onClick: () => { void appearanceGenerationController.generate({ appearanceId: record.id, slot, replace: occupied }); },
-      }]);
+      const generationButtons = slot === "bust"
+        ? [
+            {
+              label: occupied ? "흉상 교체 (144px 도트 · 추천)" : "흉상 AI 생성 (144px 도트 · 추천)",
+              testid: `appearance-generate-${slot}`,
+              disabled: state.status === "generating",
+              title: state.status === "generating" ? "현재 후보 생성이 끝나거나 취소된 뒤 다시 생성할 수 있습니다." : "144px 고밀도 도트 흉상 후보를 생성합니다(적용 전에는 프로젝트를 바꾸지 않습니다).",
+              onClick: () => { void appearanceGenerationController.generate({ appearanceId: record.id, slot, replace: occupied, portraitStyle: "pixel-hd" }); },
+            },
+            {
+              label: occupied ? "256px Smooth 교체" : "256px Smooth 생성",
+              testid: `appearance-generate-${slot}-smooth`,
+              disabled: state.status === "generating",
+              title: state.status === "generating" ? "현재 후보 생성이 끝나거나 취소된 뒤 다시 생성할 수 있습니다." : "256px 매끈한 일러스트 흉상 후보를 생성합니다(적용 전에는 프로젝트를 바꾸지 않습니다).",
+              onClick: () => { void appearanceGenerationController.generate({ appearanceId: record.id, slot, replace: occupied, portraitStyle: "smooth" }); },
+            },
+          ]
+        : [
+            {
+              label: occupied ? `${labels[slot]} 교체 후보 생성` : `${labels[slot]} AI 생성`,
+              testid: `appearance-generate-${slot}`,
+              disabled: state.status === "generating",
+              title: state.status === "generating" ? "현재 후보 생성이 끝나거나 취소된 뒤 다시 생성할 수 있습니다." : "검토할 후보만 생성하며 적용 전에는 프로젝트를 바꾸지 않습니다.",
+              onClick: () => { void appearanceGenerationController.generate({ appearanceId: record.id, slot, replace: occupied }); },
+            },
+          ];
+      const generation = listToolbar(generationButtons);
       candidateHost.append(generation);
       if (state.status === "generating") {
         candidateHost.append(el("p", { class: "appearance-help", text: belongs ? "후보 생성 중입니다. 적용 전까지 기존 그림이 유지됩니다." : "다른 슬롯의 후보를 생성 중입니다." }));

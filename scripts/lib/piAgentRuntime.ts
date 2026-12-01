@@ -1546,7 +1546,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === APPEARANCE_GENERATION_TOOL) {
           // 얼굴·흉상 칸을 그려 바로 채운다. 외형이 없으면 name 으로 만들고, replace: true 면 기존 칸도 교체한다.
-          const { record, slot, expressions, replace, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
+          const { record, slot, expressions, replace, portraitStyle, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
           if (!options.generateOpeningImage) throw new Error('그림 생성 경로가 없습니다(편집기 연결 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
           if (failedWalkChipAppearanceIds.has(record.id)) {
             throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 초상을 붙이지 않았습니다.`);
@@ -1558,7 +1558,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           const emotions: Array<string | undefined> = requested.length ? requested : [undefined];
           const useCharsetRef = Boolean(record.charset) && !startedWalkChipAppearanceIds.has(record.id);
           const charsetIds = useCharsetRef && record.charset?.resourceId ? [record.charset.resourceId] : [];
-          // 흉상(bust)은 256px 매끈한 일러스트 규격이 기본이다(face-gen). 얼굴(face)은 프로젝트 그림체를 따른다.
+          // 흉상(bust)은 고해상도 JRPG 원화를 그린 뒤 portraitStyle('pixel-hd' 144px 고밀도 도트 기본 / 'smooth' 256px)로 후처리한다.
           const style = slot === 'bust' ? 'painted' : inferAppearanceArtStyle(ctx.project);
           const actorIds = Array.isArray((params as { actorIds?: unknown }).actorIds)
             ? (params as { actorIds: unknown[] }).actorIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
@@ -1585,6 +1585,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
                   description: record.description || record.name,
                   slot,
                   style,
+                  portraitStyle,
                   appearanceId: record.id,
                   ...(emotion ? { emotion } : {}),
                   ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),

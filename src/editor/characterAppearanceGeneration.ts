@@ -13,16 +13,21 @@ import { linkActorsToAppearance, prepareAppearanceGeneration, prepareOrCreateApp
 import { ToolError, type ToolResult } from "@/editor/tools/types";
 
 export type AppearanceGenerationSlot = "face" | "bust";
+/** 흉상 출력 규격: 기본값은 144px 고밀도 도트(pixel-hd), 사용자가 선택하면 256px 매끈한 일러스트(smooth). */
+export type PortraitOutputStyle = "pixel-hd" | "smooth";
 export interface AppearanceGenerationRequest {
   readonly appearanceId: string;
   readonly slot: AppearanceGenerationSlot;
   /** Human per-slot replacement gesture only. Assistant requests never set this: the assistant fills empty slots only (auto-applied), replacing stays human. */
   readonly replace?: boolean;
+  /** 흉상 생성 시 출력 규격. 생략하면 기본 144px 고밀도 도트(pixel-hd). */
+  readonly portraitStyle?: PortraitOutputStyle;
 }
 export interface AppearanceGenerationCandidate {
   readonly dataUrl: string;
   readonly mimeType: string;
   readonly presentation: AppearanceGenerationSlot;
+  readonly portraitStyle?: PortraitOutputStyle;
 }
 export interface AppearanceGenerationState {
   readonly status: "idle" | "generating" | "candidate" | "error";
@@ -98,11 +103,53 @@ export interface AppearancePortraitTarget {
   readonly emotion?: string;
   /** 호출자가 이미 고른 그림체. 없으면 프로젝트에서 추론한다. */
   readonly style?: AppearanceArtStyle;
+  /** 흉상 출력 규격: 기본값은 144px 고밀도 도트(pixel-hd), 선택 시 256px 매끈한 일러스트(smooth). */
+  readonly portraitStyle?: PortraitOutputStyle;
   /** 참조를 모을 외형 id — 있으면 그 레코드의 칩·얼굴과 프로젝트 스타일 표본을 함께 넘긴다. */
   readonly appearanceId?: string;
 }
 
-const PORTRAIT_MAX_SIDE = 256;
+const PORTRAIT_SMOOTH_SIDE = 256;
+const PORTRAIT_HD_PIXEL_SIDE = 144;
+
+function resolveBustOutputStyle(requested: PortraitOutputStyle | undefined): PortraitOutputStyle {
+  return requested === "smooth" ? "smooth" : "pixel-hd";
+}
+
+function appearancePortraitResourceId(slot: AppearanceGenerationSlot, portraitStyle: PortraitOutputStyle): string {
+  if (slot === "face") return genId("appearance-face");
+  return genId(portraitStyle === "smooth" ? "appearance-bust-smooth" : "appearance-bust");
+}
+
+/** 144px 고밀도 도트 후처리: 이진 알파 + 깔끔한 도트 윤곽(눈·장식 원색 보존). */
+function quantizePixelHdRgba(image: import("@/editor/cutsceneArt/imageProcess").RgbaImage): import("@/editor/cutsceneArt/imageProcess").RgbaImage {
+  const data = new Uint8ClampedArray(image.data);
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3]!;
+    if (a < 128) {
+      data[i] = 0;
+      data[i + 1] = 0;
+      data[i + 2] = 0;
+      data[i + 3] = 0;
+    } else {
+      data[i + 3] = 255;
+    }
+  }
+  return { width: image.width, height: image.height, data };
+}
+
+async function postProcessAppearanceDataUrl(
+  rawDataUrl: string,
+  slot: AppearanceGenerationSlot,
+  portraitStyle: PortraitOutputStyle,
+): Promise<string> {
+  const { decodeImage, encodePng, fitWithin } = await import("@/editor/cutsceneArt/imageProcess");
+  const decoded = await decodeImage(rawDataUrl);
+  if (slot === "bust" && portraitStyle === "pixel-hd") {
+    return encodePng(quantizePixelHdRgba(fitWithin(decoded, PORTRAIT_HD_PIXEL_SIDE)));
+  }
+  return encodePng(fitWithin(decoded, PORTRAIT_SMOOTH_SIDE));
+}
 
 /** Pi 실행기 본량(render_request, data.appearancePortrait): 외형 설명(과 faceOnly 일 때 현재 칩 참조)으로 얼굴 한 장 — 편집기는 그리기만, 등록·연결은 실행기가 한다. */
 export async function generateAppearancePortraitStill(
@@ -115,6 +162,8 @@ export async function generateAppearancePortraitStill(
   } = {},
 ): Promise<import("@/editor/openingImageGeneration").CinematicStillResult> {
   const slot = target.slot ?? "face";
+  const portraitStyle = resolveBustOutputStyle(target.portraitStyle);
+  // 흉상은 원화를 고해상도 JRPG 일러스트로 뽑은 뒤 pixel-hd(144px 고밀도 도트) 또는 smooth(256px)로 후처리한다.
   const style = target.style ?? (slot === "bust" ? "painted" : (options.project ? inferAppearanceArtStyle(options.project) : "pixel"));
   const record = options.project && target.appearanceId
     ? options.project.database.characterAppearances?.find((entry) => entry.id === target.appearanceId)
@@ -153,10 +202,9 @@ export async function generateAppearancePortraitStill(
       ...(options.signal ? { signal: options.signal } : {}),
     });
     options.signal?.throwIfAborted();
-    const { decodeImage, encodePng, fitWithin } = await import("@/editor/cutsceneArt/imageProcess");
-    const dataUrl = await encodePng(fitWithin(await decodeImage(image.dataUrl), PORTRAIT_MAX_SIDE));
+    const dataUrl = await postProcessAppearanceDataUrl(image.dataUrl, slot, portraitStyle);
     const label = `${target.name} ${slot === "bust" ? "상반신" : "얼굴"}${target.emotion ? ` (${target.emotion})` : ""}`;
-    return { ok: true, resourceId: genId(slot === "bust" ? "appearance-bust" : "appearance-face"), name: label, prompt, dataUrl };
+    return { ok: true, resourceId: appearancePortraitResourceId(slot, portraitStyle), name: label, prompt, dataUrl };
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     return { ok: false, code: imageGenerationFailureCode(error), summary: `「${target.name}」 ${slot === "bust" ? "흉상" : "얼굴"}을 그리지 못했습니다: ${error instanceof Error ? error.message : String(error)}` };
@@ -210,7 +258,8 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
       const referenceImages = collected.images;
       if (abort !== current) return;
       if (!isCurrent()) { cancel(); return; }
-      const style = inferAppearanceArtStyle(deps.getProject());
+      const portraitStyle = resolveBustOutputStyle(request.portraitStyle);
+      const style = request.slot === "bust" ? "painted" : inferAppearanceArtStyle(deps.getProject());
       const image = await (deps.generateImage ?? generateAiImage)({
         prompt: buildAppearanceImagePrompt(request.slot, snapshot.name, snapshot.description, {
           style,
@@ -226,10 +275,14 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
       if (!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(image.dataUrl)) {
         throw new ImageGenerationError("생성된 그림 데이터가 올바르지 않습니다.");
       }
+      let finalDataUrl = image.dataUrl;
+      if (request.slot === "bust") {
+        finalDataUrl = await postProcessAppearanceDataUrl(image.dataUrl, request.slot, portraitStyle).catch(() => image.dataUrl);
+      }
       publish({
         ...request,
         status: "candidate",
-        candidate: { dataUrl: image.dataUrl, mimeType: image.mimeType, presentation: request.slot },
+        candidate: { dataUrl: finalDataUrl, mimeType: finalDataUrl.startsWith("data:image/png") ? "image/png" : image.mimeType, presentation: request.slot, portraitStyle },
       });
     } catch (error) {
       if (abort !== current) return;
@@ -248,9 +301,12 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
     }
     const record = deps.getProject().database.characterAppearances?.find((entry) => entry.id === appearanceId);
     if (!record) return false;
-    let id = genId(`appearance-${targetSlot}`);
+    const idPrefix = targetSlot === "bust" && candidate.portraitStyle === "smooth"
+      ? "appearance-bust-smooth"
+      : `appearance-${targetSlot}`;
+    let id = genId(idPrefix);
     while (deps.getProject().assets.uploaded[id] || deps.getProject().resourceProfiles.some((entry) => entry.assetId === id)) {
-      id = genId(`appearance-${targetSlot}`);
+      id = genId(idPrefix);
     }
     const kind = targetSlot === "face" ? "faceset" : "picture";
     const name = `${record.name} ${targetSlot === "face" ? "얼굴" : "상반신"}`;
