@@ -141,6 +141,14 @@ describe("ensureNpmCli & extractTgzArchive", () => {
     // Second call reuses the already extracted runtime without failing or changing path.
     const cli2 = ensureNpmCli({ agentsDir: p.agentsDir, npmCli: null, npmArchive: archive });
     expect(cli2).toBe(cli1);
+
+    // If antivirus removes bin/npm-cli.js while leaving other files behind, ensureNpmCli recovers cleanly.
+    rmSync(cli1!, { force: true });
+    expect(existsSync(cli1!)).toBe(false);
+    const cli3 = ensureNpmCli({ agentsDir: p.agentsDir, npmCli: null, npmArchive: archive });
+    expect(cli3).toBe(cli1);
+    expect(existsSync(cli3!)).toBe(true);
+    expect(readFileSync(cli3!, "utf8")).toContain("npm-ok");
   });
 
   it("rejects path traversal entries in .tgz archives", () => {

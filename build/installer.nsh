@@ -294,15 +294,15 @@
     Push $0
     Push $1
     Push $2
-    Push $3
+    Push $7
     ${GetParent} "${_DIR}" $2
     ${If} $2 != ""
       FindFirst $0 $1 "${_DIR}.old-*"
       ${DoWhile} $1 != ""
         ${If} $1 != "."
         ${AndIf} $1 != ".."
-          !insertmacro OPRN_CHECK_PROTECTED_DIR "$2\$1" $3
-          ${If} $3 == "0"
+          !insertmacro OPRN_CHECK_PROTECTED_DIR "$2\$1" $7
+          ${If} $7 == "0"
             RMDir /r "$2\$1"
           ${EndIf}
         ${EndIf}
@@ -310,7 +310,7 @@
       ${Loop}
       FindClose $0
     ${EndIf}
-    Pop $3
+    Pop $7
     Pop $2
     Pop $1
     Pop $0
@@ -388,6 +388,63 @@
       !insertmacro OPRN_WAIT_APP_EXIT 12
     ${EndIf}
     !insertmacro OPRN_FORCE_STOP_PROCESSES
+
+    ; 파괴적 정리(레지스트리 변경·기존 폴더 삭제) 전에 디스크 여유 공간을 먼저 점검한다.
+    ; 기존 설치 폴더가 있으면 정리 후 회수될 크기를 합산해 판정하고, 부족하면 기존 설치를 건드리지 않은 채 종료한다.
+    Push $0
+    Push $1
+    Push $2
+    Push $3
+    Push $4
+    Push $5
+    Push $6
+    Push $7
+    StrCpy $4 0
+    ${If} ${FileExists} "$INSTDIR\*.*"
+      ${GetSize} "$INSTDIR" "/S=0M" $4 $5 $6
+      ${If} $4 == ""
+        StrCpy $4 0
+      ${EndIf}
+    ${EndIf}
+    StrCpy $0 "$INSTDIR" 3
+    ${DriveSpace} "$0" "/D=F /S=M" $1
+    StrCpy $2 "$TEMP" 3
+    ${DriveSpace} "$2" "/D=F /S=M" $3
+    !insertmacro OPRN_LOG "disk_free_mb_pre: inst($0)=$1 temp($2)=$3 existing_mb=$4"
+    ${IfNot} ${Silent}
+      ${If} $1 != ""
+        IntOp $7 $1 + $4
+        ${If} $7 < 2200
+          !insertmacro OPRN_LOG "abort: low disk space on $0 (free=$1 MB + existing=$4 MB = $7 MB < 2200 MB)"
+          MessageBox MB_OK|MB_ICONSTOP|MB_TOPMOST|MB_SETFOREGROUND \
+            "OPRN Studio 설치 공간이 부족합니다.$\r$\n$\r$\n설치 드라이브($0) 여유 공간: $1 MB (기존 버전 정리 시 약 $7 MB)$\r$\n최소 필요 공간: 2,200 MB 이상$\r$\n$\r$\n기존 설치는 그대로 유지되었습니다. 디스크 공간을 확보한 뒤 다시 시도해 주세요."
+          SetErrorLevel 3
+          Quit
+        ${EndIf}
+      ${EndIf}
+      ${If} $3 != ""
+        ${If} $2 == $0
+          IntOp $7 $3 + $4
+        ${Else}
+          StrCpy $7 $3
+        ${EndIf}
+        ${If} $7 < 2200
+          !insertmacro OPRN_LOG "abort: low temp disk space on $2 (free=$3 MB, effective=$7 MB < 2200 MB)"
+          MessageBox MB_OK|MB_ICONSTOP|MB_TOPMOST|MB_SETFOREGROUND \
+            "OPRN Studio 임시 압축 해제 공간이 부족합니다.$\r$\n$\r$\n임시 드라이브($2) 여유 공간: $3 MB$\r$\n최소 필요 공간: 2,200 MB 이상$\r$\n$\r$\n기존 설치는 그대로 유지되었습니다. 디스크 공간을 확보한 뒤 다시 시도해 주세요."
+          SetErrorLevel 3
+          Quit
+        ${EndIf}
+      ${EndIf}
+    ${EndIf}
+    Pop $7
+    Pop $6
+    Pop $5
+    Pop $4
+    Pop $3
+    Pop $2
+    Pop $1
+    Pop $0
 
     ; 구버전 `Uninstall OPRN Studio.exe` 를 타임아웃 없는 `ExecWait` 로 띄우면
     ; 구버전의 WMI(`Get-CimInstance`) 행이나 `SpiderBanner` 뒤에 숨는 `MessageBox` 로 설치가 영구 멈춤에 빠진다.
@@ -572,41 +629,10 @@
     ClearErrors
   ${EndIf}
 
-  ; 메인 설치 경로(SHELL_CONTEXT)에서 압축 해제 직전 디스크 여유 공간을 점검한다.
-  ; 720MB 7z + 1.89GB 해제에 최소 ~2.5GB 가 필요하므로, 명백히 부족하면 28% 정체 대신 즉시 안내한다.
+  ; 메인 설치 경로(SHELL_CONTEXT)에서 압축 해제 직전 배너 문구·로그를 갱신한다.
+  ; (디스크 여유 공간 부족 여부는 파괴적 정리 전 `customCheckAppRunning` 에서 이미 검증했다.)
   ${If} "${_ALLOW_BYPASS}" == "1"
     !ifndef BUILD_UNINSTALLER
-      Push $0
-      Push $1
-      Push $2
-      Push $3
-      StrCpy $0 "$INSTDIR" 3
-      ${DriveSpace} "$0" "/D=F /S=M" $1
-      StrCpy $2 "$TEMP" 3
-      ${DriveSpace} "$2" "/D=F /S=M" $3
-      !insertmacro OPRN_LOG "disk_free_mb: inst($0)=$1 temp($2)=$3"
-      ${IfNot} ${Silent}
-        ${If} $1 != ""
-        ${AndIf} $1 < 2200
-          !insertmacro OPRN_LOG "abort: low disk space on $0 ($1 MB < 2200 MB)"
-          MessageBox MB_OK|MB_ICONSTOP|MB_TOPMOST|MB_SETFOREGROUND \
-            "OPRN Studio 설치 공간이 부족합니다.$\r$\n$\r$\n설치 드라이브($0) 여유 공간: $1 MB$\r$\n최소 필요 공간: 2,200 MB 이상$\r$\n$\r$\n디스크 공간을 확보한 뒤 다시 시도해 주세요."
-          SetErrorLevel 3
-          Quit
-        ${EndIf}
-        ${If} $3 != ""
-        ${AndIf} $3 < 2200
-          !insertmacro OPRN_LOG "abort: low temp disk space on $2 ($3 MB < 2200 MB)"
-          MessageBox MB_OK|MB_ICONSTOP|MB_TOPMOST|MB_SETFOREGROUND \
-            "OPRN Studio 임시 압축 해제 공간이 부족합니다.$\r$\n$\r$\n임시 드라이브($2) 여유 공간: $3 MB$\r$\n최소 필요 공간: 2,200 MB 이상$\r$\n$\r$\n디스크 공간을 확보한 뒤 다시 시도해 주세요."
-          SetErrorLevel 3
-          Quit
-        ${EndIf}
-      ${EndIf}
-      Pop $3
-      Pop $2
-      Pop $1
-      Pop $0
       !insertmacro OPRN_SET_BANNER_TEXT "새 버전 파일 압축을 풀고 있습니다... (잠시만 기다려 주세요)"
       !insertmacro OPRN_LOG "phase: extract_app_package"
     !endif

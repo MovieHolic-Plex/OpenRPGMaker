@@ -267,11 +267,19 @@ export function ensureNpmCli(paths: Pick<InstallerPaths, "agentsDir" | "npmCli" 
     if (!existsSync(join(staging, "bin", "npm-cli.js"))) {
       throw new Error("npm 아카이브에 bin/npm-cli.js 가 없습니다");
     }
+    // 백신이 bin/npm-cli.js 만 지우고 나머지 파일을 남긴 불완전 런타임 폴더가 있으면 교체 전에 비운다.
+    if (existsSync(runtimeDir) && !existsSync(cli)) {
+      rmSync(runtimeDir, { recursive: true, force: true });
+    }
     try {
       renameSync(staging, runtimeDir);
     } catch (error) {
-      if (!existsSync(cli)) throw error;
-      rmSync(staging, { recursive: true, force: true });
+      if (existsSync(cli)) {
+        rmSync(staging, { recursive: true, force: true });
+      } else {
+        rmSync(runtimeDir, { recursive: true, force: true });
+        renameSync(staging, runtimeDir);
+      }
     }
   } catch (error) {
     rmSync(staging, { recursive: true, force: true });

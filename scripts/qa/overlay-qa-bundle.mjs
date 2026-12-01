@@ -227,6 +227,10 @@ function mirrorBundle(bundle, app, unpacked, backup, marker, mirrored) {
     }
   }
 
+  if (files.has("dist-electron/agent-npm.tgz")) {
+    rmSync(join(unpacked, "dist-electron", "agent-npm"), { recursive: true, force: true });
+    rmSync(join(app, "dist-electron", "agent-npm"), { recursive: true, force: true });
+  }
   for (const [path, mode] of files) {
     const dest = join(unpacked, path);
     unpackedParent(dirname(dest));
