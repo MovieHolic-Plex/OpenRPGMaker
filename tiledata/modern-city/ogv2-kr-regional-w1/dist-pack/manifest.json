@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "한국 지역 도시·특수 복합 부지·4방향 버스 72종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 차선·코스·운동장 지형",
-  "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, unified 4-direction 3/4 bus fleet, school campus, 2-tile-lane driving academy course & roads (72 sp",
+  "title": "한국 지역 도시·특수 복합 부지·4방향 버스 79종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 순환 장내코스·차선·운",
+  "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, unified 4-direction 3/4 bus fleet, school campus, connected 2-tile-lane driving academy circuit & r",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_ogv2-kr-regional-w1",
         "name": "ogv2-kr-regional-w1.png",
         "kind": "tileset",
-        "blob": "1307a93c4f67ae17879e8eed500ce3131dd9ee932621e29c2dc15a29aff8cbac",
+        "blob": "f72d41d1dd93dedd583876b4665628a0c5dd8c8290f3ca72d22eb69725fa2c48",
         "mime": "image/png",
         "meta": {
           "width": 320,
-          "height": 800,
+          "height": 848,
           "tileSize": 16,
           "tilesPerRow": 20,
-          "frameCount": 994
+          "frameCount": 1042
         },
         "generation": {
           "method": "generative-model",
@@ -37,7 +37,7 @@
     "tilesets": {
       "ts_ogv2-kr-regional-w1": {
         "id": "ts_ogv2-kr-regional-w1",
-        "name": "한국 지역 도시·특수 복합 부지·4방향 버스 72종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 차선·코스·운동장 지형 12)",
+        "name": "한국 지역 도시·특수 복합 부지·4방향 버스 79종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 순환 장내코스·차선·운동장 지형 19)",
         "image": {
           "type": "uploaded",
           "id": "tex_ogv2-kr-regional-w1"
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 20,
-        "count": 994,
+        "count": 1042,
         "passability": [
           {
             "up": false,
@@ -6010,6 +6010,294 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -7006,9 +7294,105 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "lower"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -23780,6 +24164,678 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (2,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥 (3,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-nw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (2,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥 (3,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-ne. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (2,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥 (3,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-sw. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (2,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥 (3,3)",
+            "description": "Part of kit mc-prop-kr-course-corner-se. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 가로 직선 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-straight-h. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 가로 직선 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-straight-h. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 가로 직선 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-straight-h. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 세로 직선 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-straight-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 세로 직선 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-straight-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 세로 직선 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-straight-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-start-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-start-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-start-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-start-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-start-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-start-v. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -29680,24 +30736,452 @@
                 "dy": 3
               }
             }
+          },
+          {
+            "id": "mc-prop-kr-course-corner-nw",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  994,
+                  995,
+                  996
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  997,
+                  998,
+                  999
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1000,
+                  1001,
+                  1002
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭으로 동쪽과 남쪽 코스를 매끄럽게 잇는 3×3 장내기능 북서 코너 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 북서 코너 검정선 코스 바닥",
+                "mc-prop-kr-course-corner-nw"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-corner-ne",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1003,
+                  1004,
+                  1005
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1006,
+                  1007,
+                  1008
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1009,
+                  1010,
+                  1011
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭으로 서쪽과 남쪽 코스를 매끄럽게 잇는 3×3 장내기능 북동 코너 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 북동 코너 검정선 코스 바닥",
+                "mc-prop-kr-course-corner-ne"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-corner-sw",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1012,
+                  1013,
+                  1014
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1015,
+                  1016,
+                  1017
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1018,
+                  1019,
+                  1020
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭으로 동쪽과 북쪽 코스를 매끄럽게 잇는 3×3 장내기능 남서 코너 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 남서 코너 검정선 코스 바닥",
+                "mc-prop-kr-course-corner-sw"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-corner-se",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1021,
+                  1022,
+                  1023
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1024,
+                  1025,
+                  1026
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1027,
+                  1028,
+                  1029
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭으로 서쪽과 북쪽 코스를 매끄럽게 잇는 3×3 장내기능 남동 코너 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 남동 코너 검정선 코스 바닥",
+                "mc-prop-kr-course-corner-se"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-straight-h",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 가로 직선 검정선 코스 바닥",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1030
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1031
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1032
+                ],
+                "upperTiles": [
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭과 백색 경계선·연석 감지선을 좌우로 연장하는 1×3 가로 직선 코스 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 가로 직선 검정선 코스 바닥",
+                "mc-prop-kr-course-straight-h"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-straight-v",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 세로 직선 검정선 코스 바닥",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1033,
+                  1034,
+                  1035
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭과 백색 경계선·연석 감지선을 상하로 연장하는 3×1 세로 직선 코스 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 세로 직선 검정선 코스 바닥",
+                "mc-prop-kr-course-straight-v"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-start-v",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  1036,
+                  1037,
+                  1038
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  1039,
+                  1040,
+                  1041
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선당 2칸(32화소) 폭 세로 차로에 출발·종료 정지선, 진행 화살표, 전자 채점 감지기를 갖춘 3×2 코스 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 출발·종료 정지선 코스 바닥",
+                "mc-prop-kr-course-start-v"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "1eee03adc854a9df56b55d459822489f8e02b5175f252425145435d05111694f"
+    "eb848fa0f59c5379dc862f24ec3537e193fb17b1ea9ad0b9a8b6160b0b2cbc7d"
   ],
   "blobs": [
     {
-      "sha256": "1307a93c4f67ae17879e8eed500ce3131dd9ee932621e29c2dc15a29aff8cbac",
+      "sha256": "f72d41d1dd93dedd583876b4665628a0c5dd8c8290f3ca72d22eb69725fa2c48",
       "mime": "image/png",
-      "bytes": 126167
+      "bytes": 131851
     },
     {
-      "sha256": "1eee03adc854a9df56b55d459822489f8e02b5175f252425145435d05111694f",
+      "sha256": "eb848fa0f59c5379dc862f24ec3537e193fb17b1ea9ad0b9a8b6160b0b2cbc7d",
       "mime": "image/png",
-      "bytes": 157325
+      "bytes": 164544
     }
   ]
 }

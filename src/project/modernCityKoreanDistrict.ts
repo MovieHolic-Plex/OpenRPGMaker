@@ -218,6 +218,13 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   for (const f of facing) { if (exitAt.size >= wantExits) break; exitAt.set(`${f.band.y0}:${f.s[0]}`, f.s[1] < W - 1 ? f.s[1] - 4 : f.s[0]); }   // 세로 길 쪽 모퉁이(오른쪽 끝이 길에 닿으면 그 끝)
   const landmark = district.landmark; const tallest = [...bBands].sort((p, q) => (q.y1 - q.y0) - (p.y1 - p.y0))[0];
   const uses: string[] = [];
+  const allBandSegs = bBands.flatMap((band) =>
+    segsOf(band).map(([sx0, sx1]) => {
+      const hasEx = exitAt.has(`${band.y0}:${sx0}`);
+      return { band, sx0, sx1, effW: sx1 - sx0 + 1 - (hasEx ? 5 : 0), effH: band.y1 - band.y0 + 1 };
+    }),
+  );
+  let flatSegIdx = -1;
   for (const band of bBands) {
     const mix = D.mixes[band.s.mix ?? "shop"] ?? D.mixes.shop!;
     let anchor: readonly string[] | undefined = [...(landmark && band === tallest ? [landmark] : []), ...(anchors.get(band.s) ?? [])];
@@ -225,6 +232,13 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
     const compoundBounds: { x0: number; x1: number }[] = [];
     st.row = new Map(); st.last = undefined;
     for (const [sx0, sx1] of segsOf(band)) {
+      flatSegIdx++;
+      const laterSegs = allBandSegs.slice(flatSegIdx + 1);
+      const canPlaceCompoundLater = (types: readonly string[]) =>
+        types.some((t) => {
+          const cs = compoundSpecForType(t, pal);
+          return Boolean(cs && laterSegs.some((ls) => ls.effW >= cs.minW && ls.effH >= cs.minH));
+        });
       let x0 = sx0, x1 = sx1; const key = `${band.y0}:${sx0}`;
       const ex = exitAt.get(key);
       if (ex !== undefined) { exitSlots.push({ x: ex, band }); if (ex === sx0) x0 += 5; else x1 -= 5; }
@@ -272,7 +286,20 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
           cur = filled + gapW;
           continue;
         }
-        const placed = fillBuildingRow(b, r, cat, mix, st, cur, x1, band.y0, band.y1, anchor?.length ? anchor : undefined, 2 + Math.floor(r() * 3));
+        const deferredWishes: string[] = [];
+        for (let wi = st.wishes.length - 1; wi >= 0; wi--) {
+          const w = st.wishes[wi]!;
+          if (canPlaceCompoundLater(D.wish[w] ?? [w])) {
+            deferredWishes.unshift(w);
+            st.wishes.splice(wi, 1);
+          }
+        }
+        const rowAnchor = anchor?.filter((t) => {
+          const cs = compoundSpecForType(t, pal);
+          return !(cs && laterSegs.some((ls) => ls.band === band && ls.effW >= cs.minW && ls.effH >= cs.minH));
+        });
+        const placed = fillBuildingRow(b, r, cat, mix, st, cur, x1, band.y0, band.y1, rowAnchor?.length ? rowAnchor : undefined, 2 + Math.floor(r() * 3));
+        if (deferredWishes.length) st.wishes.unshift(...deferredWishes);
         if (anchor?.length && placed[0] && anchor.includes(placed[0].type)) anchor = undefined;   // 제자리 건물은 설 때까지 다음 묶음에서도 먼저 시도한다
         if (!placed.length) {
           // 건물이 더 서지 않는 자리: 넓으면 쓰임(필지)으로, 좁으면 골목 틈으로.
@@ -347,13 +374,20 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   const spot = (on: string, y: number) => (spots[on] ??= []).push({ y, allow: ["walk", "yard", "park"] });
   const poleAlong = (y: number) => {
     const ids = [...new Set(slotKits(b, "pole"))]; if (!ids.length) return;
+    const isLockedYard = (cx: number, cy: number) => b.in(cx, cy) && b.use[b.k(cx, cy)] === "yard" && Boolean(b.keep[b.k(cx, cy)]);
     const poles: { x: number; topY: number }[] = [];
     let prevPole = "";
     for (let x = 2 + Math.floor(r() * 4); x < W - 1; x += 7 + Math.floor(r() * 4)) {
       const pool = ids.filter((i) => i !== prevPole);
       const id = pick(r, pool.length ? pool : ids);
-      const dxHit = [0, 1, -1, 2].find((dx) => x + dx >= 1 && x + dx < W - 1 && putOn(b, id, x + dx, y, ["walk", "yard"]));
-      if (dxHit !== undefined) { const px = x + dxHit; poles.push({ x: px, topY: y - b.kit(id).height + 1 }); prevPole = id; x = px; }
+      const kh = b.kit(id).height;
+      const dxHit = [0, 1, -1, 2].find((dx) => {
+        const px = x + dx;
+        if (px < 1 || px >= W - 1) return false;
+        for (let py = y - kh + 1; py <= y; py++) if (isLockedYard(px, py)) return false;
+        return putOn(b, id, px, y, ["walk", "yard"]);
+      });
+      if (dxHit !== undefined) { const px = x + dxHit; poles.push({ x: px, topY: y - kh + 1 }); prevPole = id; x = px; }
     }
     const wk = pal.kit("mc-prop-kr-wire-span");
     if (!wk || wk.height < 2 || poles.length < 2) return;
@@ -361,6 +395,13 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
       const p0 = poles[i]!, p1 = poles[i + 1]!, span = p1.x - p0.x;
       if (span < 4 || span > 16) continue;
       const wy = Math.max(0, y - 3);
+      let crossesCompound = false;
+      for (let cx = p0.x + 1; cx < p1.x && !crossesCompound; cx++) {
+        for (let ry = 0; ry < wk.height; ry++) {
+          if (isLockedYard(cx, wy + ry)) { crossesCompound = true; break; }
+        }
+      }
+      if (crossesCompound) continue;
       let any = false;
       for (let cx = p0.x + 1; cx < p1.x; cx++) {
         const col = cx === p0.x + 1 ? 0 : cx === p1.x - 1 ? wk.width - 1 : 1 + ((cx - p0.x - 2) % Math.max(1, wk.width - 2));
@@ -589,7 +630,11 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
     }
   }
   const marks = ["stain-oil", "stain-water", "crack-patch", "leaf-litter"].map(D2).filter((id) => pal.kit(id));
-  if (marks.length) for (let k = 0, n = Math.floor(W * H / 260); k < n; k++) putDecal(b, pick(r, marks), Math.floor(r() * W), Math.floor(r() * H), ["walk", "yard"]);
+  if (marks.length) for (let k = 0, n = Math.floor(W * H / 260); k < n; k++) {
+    const mk = pick(r, marks), mx = Math.floor(r() * W), my = Math.floor(r() * H);
+    if (b.in(mx, my) && b.use[b.k(mx, my)] === "yard" && b.keep[b.k(mx, my)]) continue;
+    putDecal(b, mk, mx, my, ["walk", "yard"]);
+  }
   // 시작 칸: 맨 아래 길의 지나는 줄 가운데에서 가장 가까운 빈 칸
   const lastStreet = [...bands].reverse().find((x) => x.s.t !== "B")!;
   const sy = lastStreet.s.t === "blvd" ? lastStreet.y1 - 1 : Math.min(H - 1, lastStreet.y0 + 1);
