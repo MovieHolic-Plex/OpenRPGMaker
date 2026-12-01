@@ -225,7 +225,8 @@ process.stdout.write("staged dist-electron/oprn-agent-mode-mcp.mjs\n");
 
 async function stageWorkerPayloads() {
   // 에이전트 모드 설치기(electron/main/agentInstaller.ts)가 쓰는 npm. 사용자 PC 에 node·npm 이 없어도 앱이 Electron 바이너리로 이 npm 을 돌려
-  // 공식 에이전트 패키지를 앱 전용 폴더에 받는다. 순수 JS 라 OS 마다 같은 것을 싣는다(약 12MB). 무결성 값으로 검증하고 캐시한다.
+  // 공식 에이전트 패키지를 앱 전용 폴더에 받는다. 무결성 검증된 단일 .tgz(약 3MB)로 실어 Windows NSIS 설치/업데이트 시
+  // 1,943개 소형 JS 파일의 이중 압축해제·복사·Defender 스캔 병목을 제거하고, 첫 에이전트 설치 시 1회만 압축을 푼다.
   const AGENT_NPM = { version: "12.2.2", integrity: "sha512-KglgbZyacf7jH+FHuNRqVuCzQi8VhI2a7J87Ix43FsPTuZoGWmIXXGdZtBUOA79vwL+IJREqURVzupA7PsQTcA==" };
   {
     const cacheDir = resolve(REPO_ROOT, "node_modules/.cache/oprn-agent-npm");
@@ -238,13 +239,12 @@ async function stageWorkerPayloads() {
       writeFileSync(tarball, Buffer.from(await response.arrayBuffer()));
       if (!verified(tarball)) throw new Error(`npm ${AGENT_NPM.version} 무결성 값이 맞지 않습니다`);
     }
-    const target = resolve(OUT_DIR, "agent-npm");
-    rmSync(target, { recursive: true, force: true });
-    mkdirSync(target, { recursive: true });
-    const untar = spawnSync("tar", ["-xzf", tarball, "-C", target, "--strip-components=1"], { stdio: "inherit" });
-    if (untar.status !== 0) throw new Error("npm 압축을 풀지 못했습니다");
-    if (!existsSync(resolve(target, "bin/npm-cli.js"))) throw new Error("dist-electron/agent-npm/bin/npm-cli.js 가 없습니다");
-    process.stdout.write(`staged dist-electron/agent-npm (npm ${AGENT_NPM.version})\n`);
+    // 이전 빌드가 남긴 1,943개 전개 폴더(dist-electron/agent-npm/)가 패키지에 섞이지 않게 정리한다.
+    rmSync(resolve(OUT_DIR, "agent-npm"), { recursive: true, force: true });
+    const targetArchive = resolve(OUT_DIR, "agent-npm.tgz");
+    copyFileSync(tarball, targetArchive);
+    if (!verified(targetArchive)) throw new Error("dist-electron/agent-npm.tgz 무결성 값이 맞지 않습니다");
+    process.stdout.write(`staged dist-electron/agent-npm.tgz (npm ${AGENT_NPM.version})\n`);
   }
 
   // 순수 Node AI 워커(dist-electron/ai-worker.mjs)를 esbuild 로 묶는다 — Bun 단일 실행파일·pi_natives 애드온 불필요.

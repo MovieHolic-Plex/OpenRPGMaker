@@ -34,7 +34,7 @@ export default {
   // 각 OS 가 자기 전체 목록을 갖는다.
   // AI 워커(ai-worker.mjs)는 Electron 바이너리(ELECTRON_RUN_AS_NODE=1)가 직접 실행하므로 asar 밖에 둔다.
   // 워커와 프로젝트 코어가 같이 읽는 큰 JSON(worker-data)도 함께 풀어 둔다.
-  asarUnpack: ["scripts/**", "dist-electron/oprn-agent-mode-mcp.mjs", "dist-electron/agent-npm/**", "dist-electron/ai-worker.mjs", "dist-electron/worker-data/**"],
+  asarUnpack: ["scripts/**", "dist-electron/oprn-agent-mode-mcp.mjs", "dist-electron/agent-npm.tgz", "dist-electron/ai-worker.mjs", "dist-electron/worker-data/**"],
   extraMetadata: { main: "dist-electron/main.cjs" },
   asar: true,
   // 메인·preload·AI 워커·렌더러가 모두 번들돼 APP_FILES 에서 `!node_modules/**` 로 런타임 node_modules 를 완전히 뺀다.
