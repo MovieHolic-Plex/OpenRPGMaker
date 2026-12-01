@@ -618,3 +618,8 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 
 `beodeul-fantasy/chipset.png` (2048×368 RGBA, 128 cols × 23 rows, 66 multi-frame fantasy world/dungeon/cooking/abyss kits `bd-v7-kit-*`) and the `beodeul_city` v7 extension (`beodeul-city/beodeul-city-chipset.png` rows up to 2048×8192: 18 terrain & 8f liquid autotiles, 64 tile-modular building parts assembling 60 `bd-v7-mod-*` recipes, and 24 indoor furniture kits `bd-v7-in-*`) are original OPRN pixel artwork authored via `object-gen-v2` (`gemini-4-carbon`, locked `fable-city.json` palette, `pv=0, av=0, #000000=0`, baked by `scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py` under owner waiver `owner-ogv2-beodeul-v7-fantasy-2026-12-01`). No EasyRPG RTP or third-party pixels are used in `beodeul-fantasy/chipset.png`.
 - License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
+
+## Beodeul Water Palettes — 12-color seamless 8-frame animated water sheet (2026-12-01)
+
+`beodeul-water-palettes/chipset.png` (128×192 RGBA, 8 cols × 12 rows = 96 tiles, 12 water styles × 8 seamless looping 16×16 animation frames: crystal azure, emerald lagoon, cobalt lake, spring mint, sunset amber, moonlit indigo, milky onsen, glacial ice, forest marsh, starlight violet, sakura petal, tropical reef) is original OPRN pixel artwork authored via `gemini-4-carbon` (`thought_level: medium`, `#000000=0`, baked by `scripts/content/beodeul-water/bake_palettes.py` and indexed in `src/assets/beodeulWaterPalettes.json`) with user approval. No EasyRPG RTP or third-party pixels are used.
+- License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).

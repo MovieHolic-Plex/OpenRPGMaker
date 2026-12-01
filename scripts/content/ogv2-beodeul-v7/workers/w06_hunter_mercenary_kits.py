@@ -483,7 +483,7 @@ def build_silver_sword_field_forge() -> dict:
         "lower_cells": [],
         "surface": "land",
         "entrances": [],
-        "tags": ["prop", "forge", "anvil", "silver", "야전화덕", "모루", "은검", "대장간"],
+        "tags": ["prop", "forge", "anvil", "silver", "야전화덕", "야전 모루", "은검", "대장간"],
         "themes": ["camp", "fortress", "mountain", "야영지", "성채"],
         "description": "가죽 풀무 불꽃이 타오르는 이동식 석조 화덕과 모루 위 은검, 운석은 괴와 담금질 통을 갖춘 야전 대장간.",
         "worker": "w06_hunter_mercenary_kits.py",

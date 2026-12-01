@@ -977,7 +977,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "f2a3c89cbddee0127f746ed0797482577f4342fb5b5f190dfbee02de96b1791a",
+      "pixelSha256": "c24407301cca32431243cb827a1eaee28061a51a6ae0ae86aa1c53022c53acbe",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-pullman-coach",
       "width": 96,
@@ -1012,14 +1012,14 @@
       "height": 48
     },
     {
-      "pixelSha256": "79eedd361875663cbc733fd21a333c728128a1844b6e135549e697d424cd2c3c",
+      "pixelSha256": "1b8c9074c87868531d06898c2628624e6848da57f26856a37d30a3e1b5f162e8",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-coupe-r",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "0e293adb2a3c02f912d8620080d7c6a8dd308c12d31f9d2812172973225fe888",
+      "pixelSha256": "0a171e1d85f7d98f0c521e5a44a3e2edf30099a880ce96e547e20283dd039bd5",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-locomotive",
       "width": 112,
@@ -1033,7 +1033,7 @@
       "height": 48
     },
     {
-      "pixelSha256": "f9cad05a90309e2cc2ee26f830132660092ac34b91866f86dde9c97ef839a05c",
+      "pixelSha256": "804b35be6a3de3157f1d44822ed7320b4b5bbcde930690bcefc7066ef79c5cb3",
       "kind": "front_prop",
       "label": "steampunk_city/v2/sp-v2-prop-steam-lorry-r",
       "width": 80,
@@ -1145,7 +1145,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "51761149e1c75a3342df527f8334e28de9a0eb6d16735baca5aeec0139c7b0ae",
+      "pixelSha256": "8ae61c6b3e596b03b6d9970c3fe14bcf3672cd23aa7c7b9773d17657b8fed29e",
       "kind": "front_prop",
       "label": "steampunk_city/v3/sp-ogv2-v3-foundry-lorry-copper-r",
       "width": 80,

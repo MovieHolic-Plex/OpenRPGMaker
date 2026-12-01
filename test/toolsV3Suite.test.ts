@@ -301,16 +301,46 @@ describe("constructionToolsV3", () => {
       ]);
     });
 
-    it("버들항: 「물」·「호수」·「강」은 물 준 경작지가 아니라 버들항 물로 채운다", () => {
-      for (const material of ["물", "호수", "강"]) {
-        const ctx: ToolContext = { project: createBlankProject(), currentMapId: "", assistantRun: true };
-        const made = runTool(ctx, "create_map", { name: "물가", width: 30, height: 20, tilesetId: "beodeul_city" });
+    it("버들항: 12종 자연·분위기 물은 8프레임 Carbon 팔레트 + 2층 자연 둑으로, 운하는 석축 벽으로 채운다", () => {
+      const cases: ReadonlyArray<readonly [string, string | null]> = [
+        ["물", "crystal_azure"],
+        ["강", "crystal_azure"],
+        ["연못", "emerald_lagoon"],
+        ["호수", "cobalt_lake"],
+        ["샘물", "spring_mint"],
+        ["노을 호수", "sunset_amber"],
+        ["달빛 호수", "moonlit_indigo"],
+        ["온천", "milky_onsen"],
+        ["빙하 호수", "glacial_ice"],
+        ["늪", "forest_marsh"],
+        ["별빛 마력샘", "starlight_violet"],
+        ["벚꽃 못", "sakura_petal"],
+        ["산호 바다", "tropical_reef"],
+        ["운하", null],
+      ];
+      const ctx: ToolContext = { project: createBlankProject(), currentMapId: "", assistantRun: true };
+      for (const [material, expectedPalette] of cases) {
+        const made = runTool(ctx, "create_map", { name: `물가_${material}`, width: 20, height: 14, tilesetId: "beodeul_city" });
         const mapId = (made.data as { mapId: string }).mapId;
         const result = runTool(ctx, "fill_region", { mapId, rect: { x: 4, y: 4, w: 6, h: 5 }, material, layer: "lower" });
         expect(result.ok, `${material}: ${result.summary}`).toBe(true);
-        expect((result.data as { groupId: string }).groupId, material).toBe("beodeul:water");
+        const data = result.data as { groupId: string; waterPalette?: string };
+        expect(data.groupId, material).toBe("beodeul:water");
+        const map = ctx.project.maps[mapId]!;
+        const ts = ctx.project.tilesets.beodeul_city!;
+        const edgeIdx = 4 * map.width + 4;
+        if (expectedPalette) {
+          expect(data.waterPalette, material).toBe(expectedPalette);
+          const waterTile = map.lowerTiles[edgeIdx]!;
+          expect((ts.animationStrips ?? []).some((s) => s.baseTile === waterTile && s.frames === 8), material).toBe(true);
+          expect(map.lowerOverlayTiles?.[edgeIdx] ?? -1, material).toBeGreaterThanOrEqual(0);
+        } else {
+          expect(data.waterPalette, material).toBeUndefined();
+          const bodyTile = ts.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
+          expect(map.lowerTiles[edgeIdx], material).not.toBe(bodyTile);
+        }
       }
-    });
+    }, 120_000);
 
     it("fill_region shape=circle: 9×9 박스 안 원만 채우고 모서리는 비운다(원형 호수)", () => {
       const { ctx, tileset } = context();

@@ -1,0 +1,137 @@
+{
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "cycle": 1,
+  "items": [
+    {
+      "id": "beodeul_ground_red_ochre",
+      "verdict": "FAIL",
+      "score": 4.5,
+      "sha256": "ee45813133b6f671ce0def6dd3ec09237433a8601872a6f652a71dbbe9aa8922",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE"
+      ],
+      "fix_prescription": "Keep zero green fringe on stone, but replace the dead-straight 2px mitered picture-frame box (and 8px tick notches + 2x2 concave corner blocks) with an irregular, scalloped 1-3px eroded canyon-earth alpha edge, rounded outer corners, and a soft terracotta soil lip. Eliminate the 16px horizontal tan scanline and repeating bright tan slash + dark square dot in b00; render compacted red-ochre hardpan with low-contrast, seamless interlocked clay patches and subtle hairline fissures across both outer ring and inner body."
+    },
+    {
+      "id": "beodeul_ground_wet_mud",
+      "verdict": "FAIL",
+      "score": 4.5,
+      "sha256": "cb661473bd4372ec5b8ea005718637fa68f8bd5c6101898b88a68e16d8cc4c7b",
+      "defects": [
+        "WRONG_HALO",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE"
+      ],
+      "fix_prescription": "Replace the razor-straight 2px beveled rectangular frame and 2x2 square inner-corner blocks with an organic, undulating wet-mud alpha silhouette and soft dark mud rim (zero green pixels). Remove the twin bright 2x2 square clod highlights in b00 that repeat like polka dots every 16px down the 2-wide path and 5x4 perimeter. Replace dry horizontal noise dashes with smooth, low-contrast rain-soaked mud featuring soft squelched depressions and subtle damp dark sheen."
+    },
+    {
+      "id": "beodeul_ground_beach_sand",
+      "verdict": "FAIL",
+      "score": 3.5,
+      "sha256": "3ea5d49104b6cb11f9fd37706fb1fb9f3b19bd0a964a35030bcca639c520d468",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE",
+        "READABILITY"
+      ],
+      "fix_prescription": "Eliminate the bright straight 2px mitered sandbox-tray frame; use a soft, gently scalloped drifted-sand alpha edge with rounded corners and subtle warm-sand shading (zero green fringe). Remove the full-width 8px horizontal cream bars and repeating L-hook notch in b00 that look like Venetian blinds/notebook paper and break abruptly at the inner 3x2 seam. Render warm coastal sand as an ultra-quiet, low-contrast base with gentle, short, staggered wind-ripple arcs that blend seamlessly across outer and inner tiles."
+    },
+    {
+      "id": "beodeul_ground_river_gravel",
+      "verdict": "FAIL",
+      "score": 3.5,
+      "sha256": "faf84b2cb750222b61113f23d7385486e6b11cd33dbed2d8685358aecd698c2f",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT"
+      ],
+      "fix_prescription": "Remove the bright silver-grey 2px riveted metal-box border around the gravel; replace it with an irregular pebbled alpha silhouette where rounded stones naturally define a scalloped outer lip (zero green halo). Eliminate the 16px horizontal dark seam band and remove the warm-tan focal pebbles from b00 that march identically every 16px down the 2-wide path; keep b00 pebbles close in value/hue and reserve warm accent stones exclusively for sparse, non-grid interior variations while matching pebble scale seamlessly between outer ring and inner body."
+    },
+    {
+      "id": "beodeul_ground_forest_humus",
+      "verdict": "FAIL",
+      "score": 4.2,
+      "sha256": "50479b31dd1f34a355280afa36b4fee582a6a7e1df02464d7c3523f3c3247db9",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE"
+      ],
+      "fix_prescription": "Replace the straight 2px notched planter-box frame with an organic, uneven forest-mulch/leaf-litter alpha edge and soft dark humus rim (zero green halo on stone). Remove the high-contrast rust-orange and green 1-2px confetti dots from b00 that repeat every 16px along the path and perimeter, and unify density between the outer ring and inner 3x2 core. Replace bark-like horizontal dashes with soft, low-contrast mulched woodland soil and muted, overlapping decayed-leaf clusters."
+    },
+    {
+      "id": "beodeul_ground_limestone",
+      "verdict": "FAIL",
+      "score": 3.5,
+      "sha256": "8ee9863bdb269cb051fab1028c662f2c5f046621885b858648ebd2a86e20bccd",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE"
+      ],
+      "fix_prescription": "Soften the rigid 90-degree bright bevel box into a weathered, chipped karst rock ledge with chamfered/stepped corners and natural stone edge joints (zero green fringe). Completely remove the corrugated-siding 8px horizontal bars and identical stepped Z-crack repeating in every b00 tile, as well as the abrupt dark-dash seams in the 3x2 core. Render broad, low-contrast weathered pale limestone pavement/karst slabs with irregular, staggered natural bedding fissures that flow cleanly without 8px/16px horizontal striping."
+    },
+    {
+      "id": "beodeul_ground_northern_snow",
+      "verdict": "FAIL",
+      "score": 3.0,
+      "sha256": "52236c7b862c727ead35e71ef6ac4fe63cd7409a14ec1399e192241e1299eb85",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE",
+        "READABILITY"
+      ],
+      "fix_prescription": "Completely remove the 45-degree diagonal barber-pole stripes and repeating 16px hook notch across the snow! Replace the straight 2px icy metal-trim frame and square concave blocks with a soft, rounded, gently scalloped snowbank lip (bright snow top-lip, soft cool-blue underside shadow, zero green fringe). Render wind-packed northern snow as calm, high-readability JRPG snow with broad, subtle, low-contrast horizontal/curved snowdrift swells seamless across outer ring and inner core."
+    },
+    {
+      "id": "beodeul_ter_frost_tundra_scree",
+      "verdict": "FAIL",
+      "score": 3.0,
+      "sha256": "ec698107b6cbf3a2be14c1265e281ab2ae3808379ebd5f296a04ce86388bec16",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE",
+        "READABILITY"
+      ],
+      "fix_prescription": "Eliminate the bright steel-blue 2px riveted metal-box border and the 4px blank horizontal bands every 16px that slice the patch into strips! Use an irregular, jagged slate-scree alpha edge with natural stone lip (zero green halo). Replace the high-contrast checkerboard brick noise and 16px repeating ice-blue pebble clusters in b00 with lower-contrast, clearly readable angular slate talus fragments scattered seamlessly across a muted cold-slate tundra bed."
+    },
+    {
+      "id": "beodeul_ter_trench_mud_track",
+      "verdict": "FAIL",
+      "score": 3.8,
+      "sha256": "2a1aaffceea7644123fc77aa1afc0362c8e4f2964c12e3a9516e05dd67ebdb14",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "READABILITY"
+      ],
+      "fix_prescription": "Remove the continuous 2px straight wooden picture-frame box around the perimeter; transition out via an irregular churned-mud bank/lip (zero green halo). Fix the 16px-wide isolated plank columns that turn a 5x4 patch into 5 parallel vertical ladders and stamp identical twin nailed planks every 16px down the path: lower plank/mud contrast, connect or stagger worn mud-partially-buried sleepers/ruts seamlessly across tile boundaries without vertical mud-channel grid lines every 16px, and avoid high-contrast nail dots in b00."
+    },
+    {
+      "id": "beodeul_ground_scorched_battle",
+      "verdict": "FAIL",
+      "score": 3.8,
+      "sha256": "c4cba5111f82f5ce3fc46e15109dc196bf396109d6b34341130bbddca6c43e9f",
+      "defects": [
+        "WRONG_HALO",
+        "FRAME_SEAM",
+        "B00_LANDMARK_REPEAT",
+        "AMOEBA_BLOB_OR_NOISE"
+      ],
+      "fix_prescription": "Replace the straight 2px riveted cast-iron box frame with an irregular, ragged charred-ash alpha edge and soft dark soot rim (zero green fringe). Remove the bright orange ember dot and horizontal rust bars from b00 that repeat mechanically every 16px down the path and perimeter, and eliminate the density seam against the inner 3x2 soot patches. Replace staggered charcoal brick-dashes with matte scorched ash/charred earth, subtle shallow cratering, and keep rare warm embers strictly inside non-repeating interior variants."
+    }
+  ]
+}

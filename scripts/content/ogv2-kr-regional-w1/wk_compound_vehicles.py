@@ -1,28 +1,31 @@
 #!/usr/bin/env python3
-"""Wave 1 Korean Regional Cities — Worker K: Bus Terminal, Academy & Emergency Vehicles (9 sprites).
+"""Wave 1 Korean Regional Cities — Worker K: Unified 3/4 Academy & Emergency Vehicles (5 sprites).
 
 Pure 1-pass pixel-sculpted generator locked to `fable-city.json` (`pv=0`, `av=0`,
-`pure_black=0`, `warmY <= 2.5..3.0%`), matching the 3/4 top-down proportions,
-`y=26..30` 2-step `asphalt` shadow baseline, wheel arches, multi-spoke rims, and
-foreshortened roof/hood planes of Wave 1 Korean vehicles.
-
-Outputs (9 pieces -> `tiledata/modern-city/ogv2-kr-regional-w1/pieces/`):
-  1. `mc-prop-kr-express-bus-l.png`    (96x32, 6x2, urban_class="bus-side", >= 30 colors)
-  2. `mc-prop-kr-city-bus-blue-r.png`  (80x32, 5x2, urban_class="truck-side", >= 28 colors)
-  3. `mc-prop-kr-bus-nose-a.png`       (48x48, 3x3, urban_class=None, >= 28 colors)
-  4. `mc-prop-kr-bus-nose-b.png`       (48x48, 3x3, urban_class=None, >= 28 colors)
-  5. `mc-prop-kr-edu-car-r.png`        (64x32, 4x2, urban_class="car-side", >= 28 colors, warmY <= 2.5%)
-  6. `mc-prop-kr-edu-car-nose.png`     (32x48, 2x3, urban_class="car-nose", >= 26 colors, warmY <= 2.5%)
-  7. `mc-prop-kr-firetruck-r.png`      (96x32, 6x2, urban_class="bus-side", max_bias=42.0, >= 30 colors, warmY <= 2.5%)
-  8. `mc-prop-kr-ambulance-119-l.png`  (80x32, 5x2, urban_class="truck-side", >= 28 colors)
-  9. `mc-prop-kr-patrol-car-r.png`     (64x32, 4x2, urban_class="car-side", >= 28 colors)
+`pure_black=0`, `warmY <= 2.5..3.0%`), projecting horizontal academy & emergency
+vehicles from the exact same 3/4 top-down camera as `wh_vqa_vehicles_nose.py` and
+`wm_unified_buses_4dir.py`:
+  - `mc-prop-kr-edu-car-r.png` (`64x32`, `4x2`, `urban_class="car-side"`):
+      8px 3/4 roof top plane (`y=3..10`) with cobalt cant-rail borders + 3D yellow
+      `"기능교육"` roof sign box (`y=1..5`) + 5px two-tone cobalt/white `"07"` hood top
+      plane (`y=10..15`), pairing 1:1 with `mc-prop-kr-edu-car-nose.png` (`32x48`, `2x3`).
+  - `mc-prop-kr-firetruck-r.png` (`96x32`, `6x2`, `urban_class="bus-side"`, `max_bias=42.0`):
+      10px 3/4 fire-engine top deck (`y=2..11`) featuring double-cab crimson roof with
+      full-width 3/4 red/white/blue lightbar, black diamond-plate hose bed top, water
+      monitor cannon, and a 3D silver aluminum 2-section extension ladder rack lying
+      visibly across the top deck above crimson side roll-up shutters (`y=12..24`).
+  - `mc-prop-kr-ambulance-119-l.png` (`80x32`, `5x2`, `urban_class="truck-side"`):
+      9px 3/4 high-roof medical box top plane (`y=2..10`) with foreshortened front aero
+      lightbar brow, far & near rear corner roof beacons, 3D rooftop medical vent hatch,
+      and 119 roof stripe/cross.
+  - `mc-prop-kr-patrol-car-r.png` (`64x32`, `4x2`, `urban_class="car-side"`):
+      8px 3/4 pearl-white roof top plane (`y=3..10`) with 3D V-shaped red/white/blue LED
+      lightbar (`y=1..6`), 5px hood top plane with police eagle crest, and 112 livery.
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
-
-from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
@@ -32,7 +35,7 @@ from common import Canvas, PB, RGBA, SpriteReport, color_temp_stats, save_and_ve
 
 
 # ===========================================================================
-# Shared Primitives: Shadows, Wheels, Glass & Plates
+# Shared Primitives: Shadows, 8x8 Alloy/Apparatus Wheels & Gate Verification
 # ===========================================================================
 
 def draw_ground_shadow_side(cv: Canvas, x0: int, x1: int) -> None:
@@ -46,7 +49,13 @@ def draw_ground_shadow_side(cv: Canvas, x0: int, x1: int) -> None:
     cv.hline(x0 + 2, x1 - 1, 30, PB.c("asphalt", 1))
 
 
-def draw_nose_shadow_2step(cv: Canvas, x_left: int, x_right_body: int, y_top_shadow: int, y_bottom_tire: int) -> None:
+def draw_nose_shadow_2step(
+    cv: Canvas,
+    x_left: int,
+    x_right_body: int,
+    y_top_shadow: int,
+    y_bottom_tire: int,
+) -> None:
     """Canonical 2-step opaque `asphalt` right & ground cast shadow for 3/4 nose vehicles."""
     sx0 = x_right_body + 1
     sx1 = x_right_body + 2
@@ -62,11 +71,11 @@ def draw_wheel_8px(
     cv: Canvas,
     cx: int,
     *,
-    style: str = "coach",
+    style: str = "sedan",
     arch_col_top: RGBA | None = None,
     arch_col_side: RGBA | None = None,
 ) -> None:
-    """Sculpted flared wheel arch + 8x8 tire (y=22..29) + 4x4 rim."""
+    """Sculpted flared wheel arch + 8x8 tire (y=22..29) + 4x4 multi-spoke rim."""
     top_c = arch_col_top if arch_col_top is not None else PB.c("steel", 5)
     side_c = arch_col_side if arch_col_side is not None else PB.c("steel", 3)
     cv.hline(cx - 3, cx + 4, 20, top_c)
@@ -100,16 +109,7 @@ def draw_wheel_8px(
             else:
                 cv.set(wx, wy, PB.c("kuro", 1))
 
-    if style == "transit":
-        # Multi-spoke 10-lug brushed transit bus hub
-        rim = [
-            (PB.c("steel", 5), PB.c("white", 5), PB.c("steel", 6), PB.c("steel", 3)),
-            (PB.c("white", 5), PB.c("blue", 2), PB.c("steel", 4), PB.c("steel", 5)),
-            (PB.c("steel", 6), PB.c("steel", 4), PB.c("kuro", 1), PB.c("steel", 3)),
-            (PB.c("steel", 3), PB.c("steel", 5), PB.c("steel", 4), PB.c("steel", 2)),
-        ]
-    elif style == "fire":
-        # Heavy-duty steel fire apparatus hub with crimson axle cap
+    if style == "fire":
         rim = [
             (PB.c("white", 6), PB.c("steel", 5), PB.c("steel", 6), PB.c("steel", 4)),
             (PB.c("steel", 6), PB.c("red", 3), PB.c("red", 4), PB.c("steel", 3)),
@@ -117,7 +117,6 @@ def draw_wheel_8px(
             (PB.c("steel", 4), PB.c("steel", 3), PB.c("steel", 5), PB.c("steel", 2)),
         ]
     elif style == "sedan":
-        # Diamond-cut 5-spoke passenger sedan alloy rim
         rim = [
             (PB.c("steel", 6), PB.c("white", 6), PB.c("steel", 5), PB.c("steel", 4)),
             (PB.c("white", 5), PB.c("kuro", 2), PB.c("steel", 6), PB.c("steel", 3)),
@@ -125,7 +124,6 @@ def draw_wheel_8px(
             (PB.c("steel", 4), PB.c("steel", 3), PB.c("steel", 5), PB.c("steel", 2)),
         ]
     else:
-        # Sculpted 5-spoke silver coach alloy rim
         rim = [
             (PB.c("white", 6), PB.c("steel", 5), PB.c("steel", 6), PB.c("steel", 4)),
             (PB.c("steel", 6), PB.c("kuro", 2), PB.c("white", 5), PB.c("steel", 3)),
@@ -147,7 +145,7 @@ def verify_piece(
     max_wy: float = 3.0,
 ) -> SpriteReport:
     rep = save_and_verify(cv.img, filename, urban_class=urban_class, max_bias=max_bias)
-    bias, wy_pct = color_temp_stats(cv.img)
+    _, wy_pct = color_temp_stats(cv.img)
     if rep.unique_colors < min_colors:
         raise AssertionError(
             f"{filename} FAILED min_colors: {rep.unique_colors} < {min_colors}"
@@ -156,844 +154,183 @@ def verify_piece(
         raise AssertionError(
             f"{filename} FAILED max_wy: warmY={wy_pct:.2f}% > {max_wy:.1f}%"
         )
+    tw, th = cv.w // 16, cv.h // 16
+    for ty in range(th):
+        for tx in range(tw):
+            cell = cv.img.crop((tx * 16, ty * 16, (tx + 1) * 16, (ty + 1) * 16))
+            if cell.getbbox() is None:
+                raise AssertionError(f"{filename} empty 16x16 tile cell ({tx}, {ty})")
+    print(f"       min_colors>={min_colors} OK | cells={tw}x{th} full | sha256={rep.pixel_sha256}")
     return rep
 
 
 # ===========================================================================
-# 1. mc-prop-kr-express-bus-l.png (96x32, 6x2, urban_class="bus-side")
-# "한국 프리미엄 고속버스(왼쪽 향함)" — 6x2 coach facing LEFT (-x)
-# ===========================================================================
-
-def gen_express_bus_l() -> Canvas:
-    cv = Canvas(96, 32)
-    draw_ground_shadow_side(cv, 3, 92)
-
-    # 1. Sleek 3/4 High-Decker Roof Top Plane (y=2..8, x=6..91)
-    cv.hline(9, 89, 3, PB.c("coolwhite", 1))          # Far cant-rail contour
-    cv.hline(7, 90, 4, PB.c("white", 6))              # Sunlit crown highlight
-    cv.hline(6, 91, 5, PB.c("coolwhite", 5))
-    cv.hline(5, 91, 6, PB.c("coolwhite", 4))
-    cv.hline(5, 91, 7, PB.c("coolwhite", 3))          # Longitudinal roof rib
-    cv.hline(4, 91, 8, PB.c("white", 5))              # Near cant-rail specular lip
-
-    # Rear aerodynamic spoiler wing + high-mount brake LED (right tail x=89..92, y=3..6)
-    cv.rect(89, 3, 91, 5, PB.c("navy", 3))
-    cv.set(90, 3, PB.c("blue", 4))
-    cv.vline(92, 4, 5, PB.c("red", 5))
-    cv.set(88, 5, PB.c("coolwhite", 2))
-
-    # 2 Rooftop AC Pods (x=20..41 and x=54..75, y=2..6)
-    for px0, px1 in ((20, 41), (54, 75)):
-        cv.hline(px0 + 2, px1 + 2, 6, PB.c("coolwhite", 1))
-        cv.hline(px0 + 3, px1 + 1, 7, PB.c("coolwhite", 2))
-        cv.vline(px1 + 1, 4, 6, PB.c("coolwhite", 1))
-        cv.hline(px0 + 3, px1 - 3, 2, PB.c("white", 6))
-        cv.hline(px0 + 1, px1 - 1, 3, PB.c("coolwhite", 5))
-        cv.rect(px0, 4, px1, 5, PB.c("coolwhite", 4))
-        cv.hline(px0 + 1, px1, 5, PB.c("steel", 5))
-        cv.set(px0, 3, PB.c("coolwhite", 2))
-        cv.set(px1, 3, PB.c("steel", 3))
-        for gi in range(3):
-            gx = px0 + 3 + gi * 6
-            cv.rect(gx, 3, gx + 3, 4, PB.c("kuro", 1))
-            cv.set(gx + 1, 3, PB.c("steel", 4))
-            cv.set(gx + 2, 4, PB.c("steel", 2))
-
-    # Emergency Escape Hatch (x=45..50 and x=79..84, y=4..6)
-    for hx in (45, 79):
-        cv.hline(hx + 1, hx + 6, 7, PB.c("coolwhite", 2))
-        cv.rect(hx, 4, hx + 5, 5, PB.c("coolwhite", 5))
-        cv.hline(hx, hx + 5, 4, PB.c("white", 6))
-        cv.set(hx, 5, PB.c("steel", 4))
-        cv.set(hx + 3, 5, PB.c("steel", 2))
-        cv.set(hx + 5, 5, PB.c("steel", 3))
-
-    # 2. Front Brow, LED Destination Sign & Left-Facing Nose (x=3..12, y=5..24)
-    cv.hline(6, 9, 5, PB.c("navy", 3))
-    cv.hline(5, 10, 6, PB.c("navy", 2))
-    # Recessed LED destination sign on front brow (x=4..10, y=7..9)
-    cv.rect(4, 7, 10, 9, PB.c("kuro", 0))
-    cv.set(5, 8, PB.c("red", 4))       # Express class badge
-    cv.set(6, 8, PB.c("yellow", 4))    # Glowing destination glyph
-    cv.set(8, 8, PB.c("teal", 4))
-    cv.set(9, 8, PB.c("white", 6))
-
-    # Wraparound front windshield (x=3..10, y=10..17) + bug-horn mirror (x=2..4, y=10..13)
-    for y in range(10, 18):
-        lx = 4 if y <= 11 else 3
-        cv.set(lx, y, PB.c("kuro", 0))
-        for x in range(lx + 1, 10):
-            if x + y in (16, 17):
-                cv.set(x, y, PB.c("glass", 5))
-            elif y <= 13:
-                cv.set(x, y, PB.c("glass", 2))
-            else:
-                cv.set(x, y, PB.c("glass", 1))
-        cv.set(10, y, PB.c("kuro", 0))
-        cv.set(11, y, PB.c("navy", 1))
-    # Bug-horn left mirror overhanging front nose
-    cv.hline(2, 4, 10, PB.c("white", 6))
-    cv.set(2, 11, PB.c("navy", 2))
-    cv.set(2, 12, PB.c("kuro", 0))
-    cv.set(3, 11, PB.c("coolwhite", 4))
-
-    # Front swing boarding door (x=12..17, y=9..24)
-    cv.frame(12, 9, 17, 24, PB.c("kuro", 0))
-    for y in range(10, 24):
-        for x in range(13, 17):
-            if y == 17:
-                cv.set(x, y, PB.c("steel", 4))
-            elif y < 17:
-                cv.set(x, y, PB.c("glass", 4 if (x + y) == 26 else (2 if y <= 13 else 1)))
-            elif y <= 21:
-                cv.set(x, y, PB.c("glass", 1 if x < 15 else 0))
-            else:
-                cv.set(x, y, PB.c("navy", 2))
-
-    # 3. Panoramic Dark-Tinted Side Glass Band (y=9..16, x=18..88) with diagonal sky glints
-    cv.hline(18, 89, 9, PB.c("kuro", 0))
-    cv.hline(18, 89, 16, PB.c("kuro", 0))
-    for y in range(10, 16):
-        for x in range(18, 89):
-            if x in (18, 32, 46, 60, 74, 88):
-                col = PB.c("kuro", 0 if x in (18, 88) else 1)
-            else:
-                bay_dx = (x - 18) % 14
-                diag = bay_dx + (y - 10)
-                if diag == 5:
-                    col = PB.c("glass", 6)
-                elif diag == 6:
-                    col = PB.c("glass", 4)
-                elif diag == 9:
-                    col = PB.c("teal", 2)
-                elif y == 10:
-                    col = PB.c("ink", 0)
-                elif y == 14 and bay_dx in (4, 5, 9, 10):
-                    # Subtle VIP seat headrest silhouette behind tint
-                    col = PB.c("navy", 2)
-                elif y <= 12:
-                    col = PB.c("glass", 1)
-                else:
-                    col = PB.c("glass", 0)
-            cv.set(x, y, col)
-
-    # Rear C-pillar & tail contour (x=89..92, y=9..25)
-    for y in range(9, 26):
-        cv.set(92, y, PB.c("kuro", 0) if y >= 11 else PB.c("navy", 1))
-        cv.set(91, y, PB.c("navy", 2) if y < 17 else PB.c("red", 4))
-        cv.set(90, y, PB.c("red", 3) if y < 17 else PB.c("navy", 1))
-        cv.set(89, y, PB.c("red", 4) if y < 15 else PB.c("coolwhite", 3))
-
-    # 4. Silver-White & Deep-Navy Body + Dynamic Crimson/Cobalt Express Diagonal Livery (y=17..25)
-    cv.hline(3, 91, 17, PB.c("steel", 6))  # Chrome beltline molding
-    for y in range(18, 26):
-        for x in range(3, 91):
-            if 12 <= x <= 17 and y <= 24:
-                continue  # Keep boarding door intact
-            if x == 3:
-                col = PB.c("kuro", 0)
-            elif y == 25:
-                col = PB.c("navy", 0) if x > 10 else PB.c("kuro", 0)
-            elif y >= 23:
-                col = PB.c("navy", 2 if y == 23 else 1)
-            else:
-                # Diagonal express swoosh parameter (sweeps up-right toward rear)
-                s = (x - 22) + (y - 18) * 3
-                if 34 <= s <= 41:
-                    col = PB.c("red", 4 if y <= 19 else 3)
-                elif 42 <= s <= 45:
-                    col = PB.c("maple", 2)
-                elif 46 <= s <= 48:
-                    col = PB.c("white", 6)
-                elif 49 <= s <= 57:
-                    col = PB.c("blue", 4 if y <= 19 else 3)
-                elif 58 <= s <= 63:
-                    col = PB.c("navy", 3 if y <= 20 else 2)
-                else:
-                    if y == 18:
-                        col = PB.c("white", 6)
-                    elif y <= 20:
-                        col = PB.c("coolwhite", 5)
-                    elif y == 21:
-                        col = PB.c("coolwhite", 4)
-                    else:
-                        col = PB.c("steel", 5)
-            cv.set(x, y, col)
-
-    # Diagonal swoosh extension onto rear window C-pillar (x=80..89, y=10..16)
-    for y in range(10, 17):
-        for x in range(79, 90):
-            s = (x - 79) + (16 - y)
-            if 5 <= s <= 7:
-                cv.set(x, y, PB.c("red", 4 if s == 6 else 3))
-            elif s == 8:
-                cv.set(x, y, PB.c("white", 6))
-            elif 9 <= s <= 11:
-                cv.set(x, y, PB.c("blue", 4 if s == 10 else 3))
-
-    # 3 Underfloor Luggage Bay Doors (y=19..24 at x=31..42, x=44..55, x=57..68)
-    for bx0, bx1 in ((31, 42), (44, 55), (57, 68)):
-        cv.vline(bx0, 19, 24, PB.c("steel", 2))
-        cv.vline(bx1, 19, 24, PB.c("steel", 2))
-        cv.hline(bx0, bx1, 19, PB.c("steel", 3))
-        cv.hline(bx0 + 1, bx1 - 1, 24, PB.c("navy", 0))
-        # Recessed chrome bay latch
-        mx = (bx0 + bx1) // 2
-        cv.set(mx, 22, PB.c("kuro", 0))
-        cv.set(mx + 1, 22, PB.c("white", 5))
-
-    # Rear engine cooling louver grille (x=86..89, y=19..23) & tail-lamps (x=91..92, y=18..23)
-    for ly in (19, 21, 23):
-        cv.hline(86, 89, ly, PB.c("kuro", 1))
-    cv.vline(91, 18, 22, PB.c("red", 5))
-    cv.set(91, 20, PB.c("orange", 3))
-    cv.set(91, 23, PB.c("white", 6))
-
-    # Left front projector headlamps & chrome garnish (x=3..7, y=19..23)
-    cv.hline(4, 7, 19, PB.c("white", 6))
-    cv.rect(4, 20, 6, 21, PB.c("glass", 6))
-    cv.set(4, 20, PB.c("white", 6))
-    cv.set(5, 22, PB.c("yellow", 3))  # Fog/turn dot
-    cv.hline(4, 9, 23, PB.c("steel", 4))
-
-    # 5. Front Wheel + Dual Rear Axle (6x2 express coach: cx=23, cx=73, cx=82)
-    draw_wheel_8px(cv, 23, style="coach")
-    draw_wheel_8px(cv, 73, style="coach")
-    draw_wheel_8px(cv, 82, style="coach")
-    return cv
-
-
-# ===========================================================================
-# 2. mc-prop-kr-city-bus-blue-r.png (80x32, 5x2, urban_class="truck-side")
-# "한국 파란 간선 저상 시내버스(오른쪽 향함)" — cobalt-blue low-floor trunk bus R
-# ===========================================================================
-
-def gen_city_bus_blue_r() -> Canvas:
-    cv = Canvas(80, 32)
-    draw_ground_shadow_side(cv, 4, 75)
-
-    # 1. Low-Floor Boxy Roof & CNG/EV Battery Fairing Pod (y=2..8, x=5..73)
-    cv.hline(7, 71, 4, PB.c("blue", 2))
-    cv.hline(6, 72, 5, PB.c("coolwhite", 5))
-    cv.hline(5, 73, 6, PB.c("coolwhite", 4))
-    cv.hline(5, 73, 7, PB.c("blue", 4))
-    cv.hline(5, 74, 8, PB.c("blue", 5))               # Sunlit cobalt cant-rail
-
-    # Iconic full-length CNG / EV battery rooftop fairing pod (x=14..55, y=2..6)
-    cv.hline(16, 56, 6, PB.c("blue", 1))              # Pod shadow on roof
-    cv.hline(17, 52, 2, PB.c("white", 6))             # Sunlit pod crown
-    cv.hline(15, 54, 3, PB.c("coolwhite", 5))
-    cv.rect(14, 4, 55, 5, PB.c("coolwhite", 4))
-    cv.hline(15, 54, 5, PB.c("blue", 4))              # Blue EV/CNG trim band
-    cv.set(14, 3, PB.c("coolwhite", 2))
-    cv.set(55, 3, PB.c("steel", 4))
-    for vx in (21, 31, 41, 49):
-        cv.rect(vx, 3, vx + 3, 4, PB.c("steel", 2))
-        cv.set(vx + 1, 3, PB.c("kuro", 1))
-
-    # Secondary rear HVAC unit (x=58..66, y=3..5)
-    cv.rect(58, 3, 66, 5, PB.c("coolwhite", 4))
-    cv.hline(59, 65, 3, PB.c("white", 6))
-    cv.rect(60, 4, 64, 4, PB.c("kuro", 1))
-
-    # 2. Cobalt-Blue Boxy Body Shell (x=4..75, y=9..25)
-    for y in range(9, 26):
-        for x in range(4, 76):
-            if x in (4, 75):
-                col = PB.c("kuro", 0)
-            elif y <= 16:
-                col = PB.c("blue", 3)
-            elif y == 17:
-                col = PB.c("white", 6) if 6 <= x <= 73 else PB.c("coolwhite", 4)
-            elif y in (18, 19):
-                col = PB.c("blue", 4)
-            elif y in (20, 21, 22):
-                col = PB.c("blue", 3)
-            elif y in (23, 24):
-                col = PB.c("navy", 2 if y == 23 else 1)
-            else:
-                col = PB.c("kuro", 1)
-            cv.set(x, y, col)
-
-    # Front header amber/cyan LED route sign (x=69..74, y=6..8) + bug mirror (x=75..77, y=9..12)
-    cv.rect(69, 6, 74, 8, PB.c("kuro", 0))
-    cv.set(70, 7, PB.c("yellow", 4))
-    cv.set(71, 7, PB.c("orange", 3))
-    cv.set(73, 7, PB.c("teal", 4))
-    cv.hline(75, 77, 9, PB.c("steel", 5))
-    cv.vline(77, 10, 12, PB.c("kuro", 0))
-    cv.set(76, 11, PB.c("blue", 4))
-
-    # Upright panoramic front transit windshield (x=70..74, y=9..17)
-    cv.frame(69, 9, 75, 17, PB.c("kuro", 0))
-    for y in range(10, 17):
-        for x in range(70, 75):
-            if (x - 70) + (y - 10) in (3, 4):
-                cv.set(x, y, PB.c("glass", 6))
-            elif y <= 13:
-                cv.set(x, y, PB.c("glass", 3))
-            else:
-                cv.set(x, y, PB.c("glass", 2))
-
-    # 3. Wide Front & Center Sliding Transit Doors with Full-Height Glass
-    # Center dual-leaf sliding door (x=37..46, y=9..24) + Front boarding door (x=61..68, y=9..24)
-    for dx0, dx1 in ((37, 46), (61, 68)):
-        cv.frame(dx0, 9, dx1, 24, PB.c("kuro", 0))
-        mid = (dx0 + dx1) // 2
-        for y in range(10, 24):
-            for x in range(dx0 + 1, dx1):
-                if x == mid:
-                    col = PB.c("kuro", 1)
-                elif y == 17:
-                    col = PB.c("steel", 5)
-                elif (x - dx0) + (y - 10) in (4, 5):
-                    col = PB.c("glass", 5)
-                elif y < 17:
-                    col = PB.c("glass", 2 if y <= 13 else 1)
-                elif y <= 22:
-                    col = PB.c("glass", 1 if x < mid else 0)
-                else:
-                    col = PB.c("steel", 3)
-                cv.set(x, y, col)
-        # Low-floor boarding step indicator trim
-        cv.hline(dx0 + 1, dx1 - 1, 24, PB.c("yellow", 3) if dx0 == 37 else PB.c("steel", 5))
-
-    # 4. Large Low-Floor Passenger Windows (x=7..35 and x=48..59, y=9..16) + Side LED Route Box
-    for wx0, wx1 in ((7, 35), (48, 59)):
-        cv.frame(wx0, 9, wx1, 16, PB.c("kuro", 0))
-        for y in range(10, 16):
-            for x in range(wx0 + 1, wx1):
-                if x in (16, 26) and wx0 == 7:
-                    col = PB.c("kuro", 1)
-                elif y == 11:
-                    col = PB.c("kuro", 2)  # Upper Hopper transom bar
-                else:
-                    diag = ((x - wx0) % 10) + (y - 10)
-                    if diag == 5:
-                        col = PB.c("glass", 6)
-                    elif diag == 6:
-                        col = PB.c("glass", 4)
-                    elif y == 14 and (x % 5 in (1, 2)):
-                        col = PB.c("blue", 4)  # Transit seat back
-                    elif y <= 13:
-                        col = PB.c("glass", 2)
-                    else:
-                        col = PB.c("glass", 1)
-                cv.set(x, y, col)
-
-    # Side Amber/Cyan LED Route Number Display Box (x=49..58, y=10..12)
-    cv.rect(49, 10, 58, 12, PB.c("kuro", 0))
-    for lx, lcol in ((50, "yellow"), (51, "orange"), (53, "yellow"), (55, "teal"), (56, "blue"), (57, "white")):
-        cv.set(lx, 11, PB.c(lcol, 4 if lcol != "white" else 6))
-
-    # Crisp Trunk Fleet Number & Seoul/Ganseon Badge Markings on Blue Body
-    for fx in (25, 27, 29, 31):
-        cv.set(fx, 19, PB.c("white", 6))
-        cv.set(fx, 20, PB.c("coolwhite", 4))
-    cv.rect(8, 19, 12, 23, PB.c("navy", 1))           # Rear engine vent grille
-    for vy in (19, 21, 23):
-        cv.hline(8, 12, vy, PB.c("kuro", 0))
-    # Rear vertical tail-lamp stack (x=4..5, y=17..22) & front headlamps (x=73..75, y=19..22)
-    cv.vline(5, 18, 22, PB.c("red", 4))
-    cv.set(5, 18, PB.c("red", 5))
-    cv.set(5, 20, PB.c("orange", 3))
-    cv.rect(73, 19, 74, 21, PB.c("white", 6))
-    cv.set(73, 21, PB.c("glass", 6))
-    cv.set(74, 23, PB.c("teal", 4))
-
-    # 5. Multi-Spoke Transit Wheels (rear cx=19, front cx=54)
-    draw_wheel_8px(cv, 19, style="transit", arch_col_top=PB.c("blue", 5), arch_col_side=PB.c("navy", 2))
-    draw_wheel_8px(cv, 54, style="transit", arch_col_top=PB.c("blue", 5), arch_col_side=PB.c("navy", 2))
-    return cv
-
-
-# ===========================================================================
-# 3. mc-prop-kr-bus-nose-a.png (48x80, 3x5, urban_class=None)
-# "한국 터미널 승강장 대기 고속버스(정면)" — elongated 3/4 front-top 12m express coach
-# ===========================================================================
-
-def gen_bus_nose_a() -> Canvas:
-    cv = Canvas(48, 80)
-    # Sleek 34px coach body width (x=7..40, matching 2.5m bus vs 24px 1.8m sedan) + 75px length (y=2..76)
-    draw_nose_shadow_2step(cv, x_left=7, x_right_body=40, y_top_shadow=7, y_bottom_tire=76)
-
-    # 1. Long 3/4 High-Deck Coach Roof Plane (y=2..52, 51px long!)
-    for y in range(2, 53):
-        taper = 2 if y == 2 else (1 if y in (3, 4) else 0)
-        lx, rx = 7 + taper, 40 - taper
-        for x in range(lx, rx + 1):
-            if x in (lx, rx):
-                col = PB.c("kuro", 0) if y >= 5 else PB.c("navy", 1)
-            elif y == 2:
-                col = PB.c("navy", 3) if 12 <= x <= 35 else PB.c("red", 3)
-            elif y == 3:
-                col = PB.c("red", 4) if x in (lx + 1, lx + 2, rx - 2, rx - 1) else PB.c("white", 6)
-            elif x == lx + 1:
-                col = PB.c("red", 4) if (y <= 10 or y >= 45) else PB.c("white", 6)
-            elif x == rx - 1:
-                col = PB.c("red", 2) if (y <= 10 or y >= 45) else PB.c("coolwhite", 2)
-            elif x in (lx + 2, rx - 2) and (y <= 9 or y >= 46):
-                col = PB.c("blue", 4 if x < 24 else 3)
-            elif y >= 49:
-                # Aerodynamic front roof brow curving down to LED destination header
-                if x < 12 or x > 35:
-                    col = PB.c("red", 4 if y <= 50 else 3)
-                elif y == 49:
-                    col = PB.c("white", 6 if x < 26 else 5)
-                elif y == 50:
-                    col = PB.c("coolwhite", 5 if x < 26 else 3)
-                elif y == 51:
-                    col = PB.c("navy", 3 if x < 26 else 2)
-                else:
-                    col = PB.c("navy", 1)
-            else:
-                # Full-length straight coach roof sheet with longitudinal seam ribs at x=12, x=35
-                if x in (12, 35):
-                    col = PB.c("coolwhite", 2 if y % 8 != 0 else 3)
-                elif y in (14, 28, 42) and 13 <= x <= 34:
-                    col = PB.c("coolwhite", 3)  # Subtle transverse roof panel seams
-                elif x < 19:
-                    col = PB.c("white", 6 if y <= 26 else 5)
-                elif x < 30:
-                    col = PB.c("coolwhite", 5 if y <= 34 else 4)
-                else:
-                    col = PB.c("coolwhite", 3)
-            cv.set(x, y, col)
-
-    # Rear Emergency Escape Hatch (x=19..28, y=6..10)
-    cv.rect(20, 7, 29, 11, PB.c("coolwhite", 1))
-    cv.frame(19, 6, 28, 10, PB.c("steel", 3))
-    cv.rect(20, 7, 27, 9, PB.c("white", 6))
-    cv.hline(22, 25, 8, PB.c("steel", 4))
-
-    # Rear Rooftop HVAC Pod (x=13..34, y=13..23)
-    cv.rect(14, 14, 35, 24, PB.c("coolwhite", 1))
-    cv.frame(13, 13, 34, 23, PB.c("steel", 3))
-    cv.hline(14, 33, 13, PB.c("white", 6))
-    cv.rect(14, 14, 33, 22, PB.c("coolwhite", 4))
-    cv.hline(14, 33, 14, PB.c("coolwhite", 5))
-    for fx in (16, 21, 27):
-        cv.rect(fx, 16, fx + 3, 20, PB.c("kuro", 1))
-        cv.set(fx + 1, 17, PB.c("steel", 5))
-        cv.set(fx + 2, 18, PB.c("kuro", 0))
-        cv.set(fx + 1, 19, PB.c("steel", 3))
-
-    # Center Emergency Escape Hatch (x=19..28, y=26..30)
-    cv.rect(20, 27, 29, 31, PB.c("coolwhite", 1))
-    cv.frame(19, 26, 28, 30, PB.c("steel", 3))
-    cv.rect(20, 27, 27, 29, PB.c("coolwhite", 5))
-    cv.hline(22, 25, 28, PB.c("steel", 3))
-
-    # Front Primary Rooftop HVAC Pod (x=12..35, y=33..45)
-    cv.rect(13, 34, 36, 46, PB.c("coolwhite", 1))
-    cv.frame(12, 33, 35, 45, PB.c("steel", 3))
-    cv.hline(13, 34, 33, PB.c("white", 6))
-    cv.rect(13, 34, 34, 44, PB.c("coolwhite", 4))
-    cv.hline(13, 34, 34, PB.c("coolwhite", 5))
-    cv.hline(13, 34, 43, PB.c("red", 4))  # Express accent trim on front pod
-    for fx in (15, 20, 25, 30):
-        cv.rect(fx, 36, fx + 2, 41, PB.c("kuro", 1))
-        cv.set(fx + 1, 37, PB.c("steel", 5))
-        cv.set(fx + 1, 39, PB.c("kuro", 0))
-
-    # 2. Hanging Rabbit-Ear Exterior Coach Mirrors (x=4..6 & x=41..43, y=53..60)
-    cv.hline(5, 7, 53, PB.c("white", 6))
-    cv.hline(4, 6, 54, PB.c("navy", 3))
-    cv.rect(4, 55, 5, 59, PB.c("kuro", 0))
-    cv.vline(5, 55, 58, PB.c("coolwhite", 5))
-
-    cv.hline(40, 42, 53, PB.c("coolwhite", 4))
-    cv.hline(41, 43, 54, PB.c("navy", 2))
-    cv.rect(42, 55, 43, 59, PB.c("kuro", 0))
-    cv.vline(42, 55, 58, PB.c("steel", 4))
-
-    # 3. Glowing LED Destination Header & Tall Panoramic Windshield (y=53..65, x=7..40)
-    cv.rect(7, 53, 40, 56, PB.c("kuro", 0))
-    cv.frame(10, 53, 37, 56, PB.c("navy", 1))
-    cv.rect(11, 54, 36, 55, PB.c("kuro", 0))
-    for lx in (12, 13):
-        cv.set(lx, 54, PB.c("red", 5))
-    for lx in (16, 17, 19, 21, 22):
-        cv.set(lx, 54, PB.c("yellow", 4) if lx in (16, 21) else PB.c("white", 6))
-    cv.set(24, 54, PB.c("teal", 4))
-    for lx in (27, 28, 30, 32, 33, 35):
-        cv.set(lx, 54, PB.c("teal", 5) if lx in (27, 32) else PB.c("glass", 6))
-
-    for y in range(57, 66):
-        for x in range(7, 41):
-            if x in (7, 40):
-                col = PB.c("kuro", 0)
-            elif x in (8, 39):
-                col = PB.c("navy", 1)
-            else:
-                diag = (x - 9) + (y - 57) * 2
-                if diag in (7, 8, 9):
-                    col = PB.c("glass", 6 if diag == 8 else 5)
-                elif diag in (10, 11):
-                    col = PB.c("glass", 4)
-                elif 12 <= x <= 17 and 61 <= y <= 63:
-                    col = PB.c("navy", 2)
-                elif 29 <= x <= 35 and 61 <= y <= 63:
-                    col = PB.c("steel", 4) if (y == 62 and 31 <= x <= 33) else PB.c("kuro", 2)
-                elif y <= 59:
-                    col = PB.c("glass", 1)
-                elif y <= 63:
-                    col = PB.c("glass", 2 if x < 24 else 1)
-                else:
-                    col = PB.c("ink", 0)
-            cv.set(x, y, col)
-
-    # Twin pantograph wipers (y=64..65)
-    cv.hline(11, 21, 64, PB.c("kuro", 0))
-    cv.hline(26, 36, 64, PB.c("kuro", 0))
-    cv.set(16, 65, PB.c("steel", 3))
-    cv.set(31, 65, PB.c("steel", 3))
-    cv.hline(8, 39, 65, PB.c("kuro", 0))
-
-    # 4. Express V-Livery Nose, Chrome Shield, Projector Headlamps & Bumper (y=66..74)
-    for y in range(66, 75):
-        for x in range(7, 41):
-            if x in (7, 40):
-                col = PB.c("kuro", 0)
-            elif y == 74:
-                col = PB.c("navy", 0)
-            elif y <= 69:
-                dist = abs(x - 23.5)
-                if dist > 11 - (y - 66) * 1.3:
-                    col = PB.c("red", 4 if x < 24 else 3) if dist < 14 else PB.c("navy", 2 if x < 24 else 1)
-                elif dist > 8.5 - (y - 66) * 1.3:
-                    col = PB.c("blue", 4 if x < 24 else 3)
-                else:
-                    col = PB.c("white", 6) if y == 66 else PB.c("coolwhite", 5 if x < 24 else 4)
-            elif y <= 71:
-                col = PB.c("navy", 2 if x < 24 else 1)
-            else:
-                col = PB.c("steel", 5 if x < 24 else 4) if y == 72 else PB.c("navy", 1)
-            cv.set(x, y, col)
-
-    cv.rect(22, 68, 25, 68, PB.c("steel", 6))
-    cv.rect(16, 70, 31, 71, PB.c("kuro", 0))
-    cv.hline(17, 30, 70, PB.c("steel", 3))
-
-    for hx0, hx1, is_left in ((8, 14, True), (33, 39, False)):
-        cv.frame(hx0, 69, hx1, 71, PB.c("kuro", 0))
-        cv.hline(hx0 + 1, hx1 - 1, 69, PB.c("white", 6))
-        cv.rect(hx0 + 1, 70, hx1 - 1, 70, PB.c("glass", 6))
-        cv.set(hx0 + 2 if is_left else hx1 - 2, 70, PB.c("blue", 5))
-        cv.set(hx0 + 1 if is_left else hx1 - 1, 71, PB.c("orange", 3))
-
-    # Yellow commercial express bus plate (x=20..27, y=72..73)
-    cv.frame(19, 72, 28, 73, PB.c("kuro", 0))
-    cv.hline(20, 27, 72, PB.c("yellow", 4))
-    cv.hline(20, 27, 73, PB.c("yellow", 3))
-    for px in (22, 24, 26):
-        cv.set(px, 73, PB.c("kuro", 1))
-    cv.rect(9, 73, 10, 73, PB.c("glass", 6))
-    cv.rect(37, 73, 38, 73, PB.c("glass", 6))
-
-    # 5. Front Coach Tires & Undercarriage Shadow (y=74..76)
-    cv.rect(8, 74, 13, 76, PB.c("kuro", 0))
-    cv.rect(9, 74, 11, 75, PB.c("kuro", 2))
-    cv.rect(34, 74, 39, 76, PB.c("kuro", 0))
-    cv.rect(35, 74, 37, 75, PB.c("kuro", 1))
-    cv.rect(14, 75, 33, 76, PB.c("asphalt", 0))
-    return cv
-
-
-# ===========================================================================
-# 4. mc-prop-kr-bus-nose-b.png (48x80, 3x5, urban_class=None)
-# "한국 터미널 승강장 대기 시외직행버스(정면)" — elongated 3/4 two-tone teal/cobalt intercity coach
-# ===========================================================================
-
-def gen_bus_nose_b() -> Canvas:
-    cv = Canvas(48, 80)
-    draw_nose_shadow_2step(cv, x_left=7, x_right_body=40, y_top_shadow=7, y_bottom_tire=76)
-
-    # 1. Long 3/4 Two-Tone Cool-White + Teal/Cobalt Intercity Roof Plane (y=2..51, 50px long!)
-    for y in range(2, 52):
-        taper = 2 if y == 2 else (1 if y in (3, 4) else 0)
-        lx, rx = 7 + taper, 40 - taper
-        for x in range(lx, rx + 1):
-            if x in (lx, rx):
-                col = PB.c("kuro", 0)
-            elif y == 2:
-                col = PB.c("teal", 3)
-            elif x in (lx + 1, lx + 2):
-                col = PB.c("teal", 4 if y <= 38 else 3)
-            elif x in (rx - 2, rx - 1):
-                col = PB.c("teal", 2)
-            elif x in (lx + 3, rx - 3):
-                col = PB.c("blue", 4 if x < 24 else 3)
-            elif y >= 48:
-                col = PB.c("white", 6) if y == 48 else PB.c("teal", 3 if x < 24 else 2)
-            else:
-                if y in (16, 32) and 12 <= x <= 35:
-                    col = PB.c("coolwhite", 3)
-                elif x < 20:
-                    col = PB.c("white", 6 if y <= 26 else 5)
-                elif x < 29:
-                    col = PB.c("coolwhite", 5)
-                else:
-                    col = PB.c("coolwhite", 4 if y <= 28 else 3)
-            cv.set(x, y, col)
-
-    # Rear Escape Hatch (x=19..28, y=5..9)
-    cv.rect(20, 6, 29, 10, PB.c("coolwhite", 1))
-    cv.frame(19, 5, 28, 9, PB.c("steel", 3))
-    cv.rect(20, 6, 27, 8, PB.c("white", 6))
-
-    # Rear HVAC Pod (x=14..33, y=12..21)
-    cv.rect(15, 13, 34, 22, PB.c("coolwhite", 1))
-    cv.frame(14, 12, 33, 21, PB.c("steel", 3))
-    cv.hline(15, 32, 12, PB.c("white", 6))
-    cv.rect(15, 13, 32, 20, PB.c("coolwhite", 4))
-    for fx in (17, 22, 27):
-        cv.rect(fx, 15, fx + 2, 18, PB.c("teal", 1))
-        cv.set(fx + 1, 15, PB.c("steel", 5))
-
-    # Center Escape Hatch (x=19..28, y=24..28)
-    cv.rect(20, 25, 29, 29, PB.c("coolwhite", 1))
-    cv.frame(19, 24, 28, 28, PB.c("steel", 3))
-    cv.rect(20, 25, 27, 27, PB.c("coolwhite", 5))
-
-    # Front Primary HVAC Pod (x=12..35, y=32..44)
-    cv.rect(13, 33, 36, 45, PB.c("coolwhite", 1))
-    cv.frame(12, 32, 35, 44, PB.c("steel", 3))
-    cv.hline(13, 34, 32, PB.c("white", 6))
-    cv.rect(13, 33, 34, 43, PB.c("coolwhite", 5))
-    cv.hline(13, 34, 42, PB.c("teal", 4))
-    for fx in (15, 20, 25, 30):
-        cv.rect(fx, 35, fx + 2, 40, PB.c("kuro", 1))
-        cv.set(fx + 1, 36, PB.c("steel", 4))
-
-    # 2. Color-Keyed Teal & White Rabbit-Ear Mirrors (x=4..6 & x=41..43, y=52..59)
-    cv.hline(5, 7, 52, PB.c("teal", 4))
-    cv.hline(4, 6, 53, PB.c("white", 6))
-    cv.rect(4, 54, 5, 58, PB.c("kuro", 0))
-    cv.vline(5, 54, 57, PB.c("teal", 3))
-
-    cv.hline(40, 42, 52, PB.c("teal", 3))
-    cv.hline(41, 43, 53, PB.c("coolwhite", 4))
-    cv.rect(42, 54, 43, 58, PB.c("kuro", 0))
-    cv.vline(42, 54, 57, PB.c("teal", 2))
-
-    # 3. Intercity LED Header + Panoramic Windshield with Route Placard (y=52..65)
-    cv.rect(7, 52, 40, 55, PB.c("kuro", 0))
-    cv.rect(11, 53, 36, 54, PB.c("ink", 0))
-    for lx in (12, 13, 14):
-        cv.set(lx, 53, PB.c("teal", 5))
-    for lx in (17, 18, 20, 22, 24, 26, 28, 30, 32, 34):
-        cv.set(lx, 53, PB.c("white", 6) if lx % 2 == 0 else PB.c("blue", 5))
-
-    for y in range(56, 66):
-        for x in range(7, 41):
-            if x in (7, 40):
-                col = PB.c("kuro", 0)
-            elif x in (8, 39):
-                col = PB.c("teal", 1)
-            elif 10 <= x <= 17 and 62 <= y <= 63:
-                col = PB.c("white", 6) if y == 62 else PB.c("blue", 4)
-            elif 29 <= x <= 35 and 60 <= y <= 63:
-                col = PB.c("steel", 5) if (y == 62 and 31 <= x <= 33) else PB.c("kuro", 2)
-            else:
-                diag = (x - 9) + (y - 56) * 2
-                if diag in (9, 10, 11):
-                    col = PB.c("glass", 6 if diag == 10 else 5)
-                elif diag in (12, 13):
-                    col = PB.c("glass", 4)
-                elif y <= 58:
-                    col = PB.c("glass", 2)
-                elif y <= 63:
-                    col = PB.c("glass", 3 if x < 23 else 1)
-                else:
-                    col = PB.c("kuro", 1)
-            cv.set(x, y, col)
-
-    cv.hline(10, 20, 64, PB.c("kuro", 0))
-    cv.hline(27, 37, 64, PB.c("kuro", 0))
-    cv.hline(8, 39, 65, PB.c("kuro", 0))
-
-    # 4. Two-Tone Cool-White + Teal/Cobalt Front Fascia, Chrome Garnish & Quad Headlamps (y=66..74)
-    for y in range(66, 75):
-        for x in range(7, 41):
-            if x in (7, 40):
-                col = PB.c("kuro", 0)
-            elif y == 74:
-                col = PB.c("navy", 0)
-            elif y in (66, 67, 68):
-                dist = abs(x - 23.5)
-                if dist > 10:
-                    col = PB.c("teal", 4 if x < 24 else 3)
-                elif dist > 7.5:
-                    col = PB.c("blue", 4 if x < 24 else 3)
-                else:
-                    col = PB.c("white", 6) if y == 66 else PB.c("coolwhite", 5 if x < 24 else 4)
-            elif y == 69:
-                col = PB.c("white", 6) if 10 <= x <= 37 else PB.c("teal", 3)
-            elif y == 70:
-                col = PB.c("steel", 5 if x < 24 else 4) if 10 <= x <= 37 else PB.c("blue", 3)
-            elif y in (71, 72):
-                col = PB.c("blue", 3 if x < 24 else 2)
-            else:
-                col = PB.c("teal", 2 if x < 24 else 1)
-            cv.set(x, y, col)
-
-    cv.rect(22, 67, 25, 68, PB.c("blue", 3))
-    cv.set(23, 67, PB.c("white", 6))
-    cv.rect(16, 70, 31, 71, PB.c("kuro", 1))
-    cv.hline(17, 30, 70, PB.c("steel", 4))
-
-    for hx0, hx1 in ((8, 14), (33, 39)):
-        cv.frame(hx0, 69, hx1, 71, PB.c("kuro", 0))
-        cv.rect(hx0 + 1, 70, hx0 + 2, 70, PB.c("white", 6))
-        cv.rect(hx0 + 3, 70, hx1 - 1, 70, PB.c("glass", 6))
-
-    cv.frame(19, 72, 28, 73, PB.c("kuro", 0))
-    cv.hline(20, 27, 72, PB.c("yellow", 4))
-    cv.hline(20, 27, 73, PB.c("yellow", 3))
-    for px in (21, 24, 26):
-        cv.set(px, 73, PB.c("kuro", 1))
-    for fx in (9, 36):
-        cv.frame(fx, 72, fx + 2, 73, PB.c("kuro", 0))
-        cv.set(fx + 1, 72, PB.c("white", 6))
-        cv.set(fx + 1, 73, PB.c("teal", 5))
-
-    # 5. Front Coach Tires & Undercarriage (y=74..76)
-    cv.rect(8, 74, 13, 76, PB.c("kuro", 0))
-    cv.rect(9, 74, 11, 75, PB.c("kuro", 2))
-    cv.rect(34, 74, 39, 76, PB.c("kuro", 0))
-    cv.rect(35, 74, 37, 75, PB.c("kuro", 1))
-    cv.rect(14, 75, 33, 76, PB.c("asphalt", 0))
-    return cv
-
-
-# ===========================================================================
-# 5. mc-prop-kr-edu-car-r.png (64x32, 4x2, urban_class="car-side")
-# "한국 운전전문학원 기능교육 교습차(오른쪽 향함)" — warmY <= 2.5%
+# 1. mc-prop-kr-edu-car-r.png (64x32, 4x2, urban_class="car-side", warmY<=2.5%)
+# "한국 운전전문학원 기능교육 교습차(오른쪽 향함)" — pairs 1:1 with edu-car-nose!
 # ===========================================================================
 
 def gen_edu_car_r() -> Canvas:
     cv = Canvas(64, 32)
     draw_ground_shadow_side(cv, 4, 59)
 
-    # 1. Rooftop Student-Driver Topper Sign ("도로주행 / 교육중", y=3..6, x=24..34)
-    # Kept crisp and compact (~16 warmY pixels -> ~1.5% warmY <= 2.5%!)
-    cv.hline(23, 35, 7, PB.c("steel", 2))              # Roof rack mounting rail
-    cv.hline(25, 33, 3, PB.c("kuro", 0))
-    cv.vline(24, 4, 6, PB.c("kuro", 0))
-    cv.vline(34, 4, 6, PB.c("kuro", 0))
-    cv.hline(25, 33, 4, PB.c("yellow", 4))
-    cv.hline(25, 33, 5, PB.c("yellow", 3))
-    cv.hline(25, 33, 6, PB.c("yellow", 2))
-    # Dark pixel glyph strokes inside topper sign ("교육")
-    for gx in (26, 28, 30, 32):
-        cv.set(gx, 5, PB.c("navy", 0))
+    # 1. 8px 3/4 Academy Sedan Roof Top Plane (y=3..10, x=15..40) — matches edu-car-nose 1:1!
+    cv.hline(17, 38, 3, PB.c("kuro", 0))                # Far-north roof contour
+    cv.hline(16, 39, 4, PB.c("blue", 4))                # Far cobalt cant-rail border
+    for wy in range(5, 9):
+        cv.hline(15, 40, wy, PB.c("white", 6) if wy == 5 else PB.c("coolwhite", 5 if wy <= 7 else 4))
+    cv.hline(15, 40, 9, PB.c("blue", 4))                # Near cobalt cant-rail border
+    cv.hline(15, 40, 10, PB.c("white", 6))              # Crisp near roof header highlight
 
-    # 2. 3/4 Sedan Roof (y=7..10, x=16..39), Trunk (x=5..13, y=14..16) & Hood (x=43..57, y=14..17)
-    cv.hline(18, 37, 7, PB.c("coolwhite", 2))
-    cv.hline(17, 38, 8, PB.c("white", 6))
-    cv.hline(16, 39, 9, PB.c("coolwhite", 5))
-    cv.hline(15, 40, 10, PB.c("white", 6))
+    # Transverse silver roof-rack bar across 3/4 roof plane (x=27..28, y=4..9)
+    cv.vline(27, 4, 9, PB.c("steel", 5))
+    cv.vline(28, 4, 9, PB.c("steel", 3))
 
-    # Cabin Greenhouse (x=13..44, y=10..15)
-    for y in range(10, 16):
-        lx = 15 - (y - 10) // 2
-        rx = 40 + (y - 10)
-        for x in range(lx, rx + 1):
-            if x in (lx, rx) or x in (28, 29):
-                col = PB.c("kuro", 0 if x != 29 else 1)
+    # 3D Yellow "기능교육" Roof Topper Sign Box centered ON the 3/4 roof plane (x=23..33, y=2..6 + shadow y=7)
+    cv.hline(25, 34, 7, PB.c("coolwhite", 2))           # Cast shadow inside cool-white roof top!
+    cv.frame(23, 2, 33, 6, PB.c("kuro", 0))
+    cv.hline(24, 32, 3, PB.c("yellow", 4))              # Sunlit 3/4 top lid of sign box
+    cv.hline(24, 32, 4, PB.c("yellow", 3))              # Front-south vertical sign face
+    cv.hline(24, 32, 5, PB.c("yellow", 2))
+    # Crisp dark "기능교육" glyph strokes inside sign face (~16px yellow -> ~1.3% warmY <= 2.5%!)
+    for gx in (25, 27, 29, 31):
+        cv.set(gx, 4, PB.c("navy", 0))
+        cv.set(gx, 3, PB.c("steel", 5))
+
+    # 2. Orthographic 3/4 Sloped Windshield (x=40..47, y=4..14) & Rear Glass (x=10..16, y=4..14)
+    for wy in range(4, 15):
+        dy = wy - 4
+        # Front 3/4 windshield parallelogram (40, 4..10) -> (47, 10..14)
+        wx0 = 40 if wy <= 9 else 41 + (wy - 10)
+        wx1 = min(47, 41 + (dy * 2) // 3)
+        cv.set(wx0, wy, PB.c("blue", 4) if wy >= 10 else PB.c("kuro", 0))
+        for wx in range(wx0 + 1, wx1 + 1):
+            rel = (wx - 41) + (dy // 2)
+            if rel in (2, 3):
+                col = PB.c("glass", 6 if rel == 2 else 5)
+            elif wx == wx1 and wy >= 10:
+                col = PB.c("ink", 0)
             else:
-                diag = (x - lx) + (y - 10)
-                if diag in (5, 6, 19, 20):
-                    col = PB.c("glass", 6 if diag in (5, 19) else 4)
-                elif y == 14 and x in (21, 22, 33, 34):
-                    col = PB.c("kuro", 3)              # Student & instructor headrests
-                elif y <= 12:
-                    col = PB.c("glass", 2)
+                col = PB.c("glass", 2 if wy <= 9 else 1)
+            cv.set(wx, wy, col)
+        cv.set(wx1 + 1, wy, PB.c("kuro", 0))
+
+        # Rear 3/4 sloped sedan backlight glass (x=10..16, y=4..13)
+        rx0 = max(10, 15 - (dy * 2) // 3)
+        rx1 = 15 if wy <= 9 else 14 - (wy - 10) // 2
+        if rx0 <= rx1:
+            cv.set(rx0 - 1, wy, PB.c("kuro", 0))
+            for wx in range(rx0, rx1 + 1):
+                cv.set(wx, wy, PB.c("glass", 4 if (wx + wy) % 5 == 0 else (2 if wy <= 9 else 1)))
+            cv.set(rx1 + 1, wy, PB.c("blue", 4) if wy >= 10 else PB.c("kuro", 0))
+
+    # Side Cabin Windows with Student & Instructor Headrests (x=15..44, y=11..15)
+    for wy in range(11, 15):
+        cv.hline(14, 41 + (wy - 11), wy, PB.c("kuro", 0))
+    for wx0, wx1, gx, hx in ((16, 27, 19, 20), (30, 41, 33, 34)):
+        for wy in range(11, 15):
+            for wx in range(wx0, wx1 + 1):
+                rel = (wx - gx) + (wy - 11)
+                if rel in (0, 1):
+                    col = PB.c("glass", 6 if rel == 0 else 4)
+                elif wy in (13, 14) and hx <= wx <= hx + 1:
+                    col = PB.c("coolwhite", 4) if wy == 13 else PB.c("blue", 3)
                 else:
-                    col = PB.c("glass", 1)
-            cv.set(x, y, col)
+                    col = PB.c("glass", 2 if wy <= 12 else 1)
+                cv.set(wx, wy, col)
+    cv.hline(14, 45, 15, PB.c("steel", 6))
 
-    # Dual Instructor + Student Side Mirrors (x=41..44, y=13..15)
-    cv.set(42, 13, PB.c("blue", 4))                    # Auxiliary instructor spotter mirror
-    cv.hline(41, 43, 14, PB.c("white", 6))
-    cv.hline(41, 43, 15, PB.c("kuro", 0))
+    # Dual Instructor Spotter + Student Side Mirrors (x=41..44, y=13..15 — matches edu-car-nose!)
+    cv.set(42, 13, PB.c("blue", 4))
+    cv.hline(41, 44, 14, PB.c("white", 6))
+    cv.hline(41, 44, 15, PB.c("kuro", 0))
 
-    # 3/4 Cobalt-Blue Hood Top Plane (x=44..57, y=14..16) + White Center Stripe
-    cv.hline(44, 55, 14, PB.c("blue", 3))
-    cv.hline(45, 57, 15, PB.c("blue", 5))
-    cv.hline(46, 58, 16, PB.c("white", 6))             # White academy hood accent
-    # 3/4 Cobalt-Blue Rear Trunk Deck (x=5..13, y=14..15)
-    cv.hline(6, 13, 14, PB.c("blue", 4))
-    cv.hline(5, 13, 15, PB.c("blue", 5))
+    # 3. 5px 3/4 Two-Tone Hood Top Plane (x=46..58, y=10..15) & Cobalt Rear Trunk Deck (x=4..13, y=11..15)
+    # Matches edu-car-nose 100%: Cobalt outer fenders + clean Cool-White center hood panel!
+    cv.hline(48, 56, 10, PB.c("kuro", 0))               # Far-north hood contour
+    cv.hline(47, 57, 11, PB.c("blue", 5))               # Far cobalt fender strip
+    cv.hline(47, 58, 12, PB.c("white", 6))              # Cool-white center hood top plane (3px wide!)
+    cv.hline(47, 58, 13, PB.c("coolwhite", 5))
+    cv.hline(47, 58, 14, PB.c("coolwhite", 4))
+    cv.hline(46, 58, 15, PB.c("blue", 5))               # Near sunlit cobalt fender crown ridge
+    # Crisp compact "07" emblem on white center hood top plane (x=51..54, y=13)
+    cv.set(51, 13, PB.c("navy", 2))
+    cv.set(52, 13, PB.c("navy", 2))
+    cv.set(54, 13, PB.c("navy", 2))
+    cv.set(57, 10, PB.c("kuro", 0))
+    cv.set(58, 11, PB.c("kuro", 0))
+    cv.vline(59, 12, 15, PB.c("kuro", 0))
+    cv.set(58, 12, PB.c("glass", 6))                    # Far-right corner headlamp peek
 
-    # 3. Cool-White & Cobalt-Blue Two-Tone Academy Body + Stripe & Fleet Number (y=16..25)
+    # 5px 3/4 Cobalt-Blue Rear Trunk Deck Top Plane (x=4..12, y=11..15)
+    cv.hline(6, 10, 11, PB.c("kuro", 0))
+    cv.hline(5, 11, 12, PB.c("blue", 5))
+    cv.hline(5, 12, 13, PB.c("blue", 4))
+    cv.hline(4, 13, 14, PB.c("blue", 5))
+    cv.hline(4, 13, 15, PB.c("tile", 6))                # Sunlit rear decklid crease
+    cv.set(4, 12, PB.c("red", 4))                       # Far-left tail corner peek
+    cv.set(4, 13, PB.c("kuro", 0))
+
+    # 4. Cool-White & Cobalt-Blue Two-Tone Academy Side Body + "07" Fleet Badge (y=16..25)
     for y in range(16, 26):
-        lx = 4
-        rx = 58 if y == 16 else 59
-        for x in range(lx, rx + 1):
-            if x in (lx, rx):
+        for x in range(4, 60):
+            if x in (4, 59):
                 col = PB.c("kuro", 0)
             elif y == 25:
                 col = PB.c("navy", 0)
             elif x <= 14 or x >= 45:
-                # Cobalt-blue front fender & rear quarter two-tone blocks
                 if y == 16:
-                    col = PB.c("blue", 5)
-                elif y <= 19:
                     col = PB.c("blue", 4)
-                elif y <= 22:
+                elif y <= 19:
                     col = PB.c("blue", 3)
+                elif y <= 22:
+                    col = PB.c("navy", 3)
                 else:
                     col = PB.c("navy", 2)
             else:
-                # Crisp cool-white center doors with cobalt/crimson academy stripe
                 if y == 16:
-                    col = PB.c("white", 6)
-                elif y == 20:
-                    col = PB.c("blue", 4)              # Cobalt horizontal door stripe
-                elif y == 21:
-                    col = PB.c("red", 3)               # Crisp red academy pinstripe
-                elif y <= 19:
                     col = PB.c("coolwhite", 5)
-                elif y == 22:
+                elif y == 20:
+                    col = PB.c("blue", 4)
+                elif y == 21:
+                    col = PB.c("red", 3)
+                elif y <= 19:
                     col = PB.c("coolwhite", 4)
+                elif y == 22:
+                    col = PB.c("coolwhite", 3)
                 elif y == 23:
                     col = PB.c("steel", 5)
                 else:
                     col = PB.c("navy", 2)
             cv.set(x, y, col)
 
-    # Door seam (x=28) + Bold Academy Number "07" on front door (x=32..38, y=17..19)
     cv.vline(28, 16, 23, PB.c("steel", 3))
-    cv.hline(24, 26, 17, PB.c("steel", 4))             # Door handles
-    cv.hline(30, 31, 17, PB.c("steel", 4))
-    # "0" at x=33..35, "7" at x=37..39 in deep navy
+    cv.hline(24, 26, 17, PB.c("white", 6))
+    cv.hline(30, 31, 17, PB.c("white", 6))
+    # Bold "07" academy door number (x=33..39, y=17..19)
     cv.frame(33, 17, 35, 19, PB.c("navy", 1))
     cv.set(34, 18, PB.c("white", 6))
     cv.hline(37, 39, 17, PB.c("navy", 1))
     cv.set(39, 18, PB.c("navy", 1))
     cv.set(38, 19, PB.c("navy", 1))
 
-    # Rear ruby tail-lamp, front projector headlamp, and black learner bumper rub-guards
+    # Lamps + black learner rubber corner bumper guards
     cv.rect(4, 16, 7, 18, PB.c("red", 4))
     cv.set(5, 16, PB.c("red", 5))
     cv.set(6, 18, PB.c("white", 6))
-    cv.rect(56, 17, 59, 19, PB.c("white", 6))
-    cv.rect(56, 18, 58, 19, PB.c("glass", 6))
-    # Learner car rubber corner bumper protectors
+    cv.rect(56, 16, 59, 18, PB.c("white", 6))
+    cv.rect(56, 17, 58, 18, PB.c("glass", 6))
     cv.rect(4, 21, 6, 23, PB.c("kuro", 0))
     cv.rect(57, 21, 59, 23, PB.c("kuro", 0))
 
-    # 4. 8px Alloy Wheels (cx=16, cx=48)
-    draw_wheel_8px(cv, 16, style="sedan", arch_col_top=PB.c("blue", 5), arch_col_side=PB.c("navy", 2))
-    draw_wheel_8px(cv, 48, style="sedan", arch_col_top=PB.c("blue", 5), arch_col_side=PB.c("navy", 2))
+    # 5. 8x8 Sedan Alloy Wheels (cx=16, 48, y=22..29)
+    draw_wheel_8px(cv, 16, style="sedan", arch_col_top=PB.c("blue", 4), arch_col_side=PB.c("navy", 2))
+    draw_wheel_8px(cv, 48, style="sedan", arch_col_top=PB.c("blue", 4), arch_col_side=PB.c("navy", 2))
     return cv
 
 
 # ===========================================================================
-# 6. mc-prop-kr-edu-car-nose.png (32x48, 2x3, urban_class="car-nose")
-# "한국 운전전문학원 기능교육 교습차(정면)" — 3/4 front-top matching edu-car-r, warmY <= 2.5%
+# 2. mc-prop-kr-edu-car-nose.png (32x48, 2x3, urban_class="car-nose", warmY<=2.5%)
+# "한국 운전전문학원 기능교육 교습차(정면)" — 3/4 vertical twin of edu-car-r!
 # ===========================================================================
 
 def gen_edu_car_nose() -> Canvas:
@@ -1009,13 +346,15 @@ def gen_edu_car_nose() -> Canvas:
     cv.rect(7, 7, 24, 8, PB.c("glass", 1))
     cv.hline(9, 14, 7, PB.c("glass", 3))
 
-    # 2. Cool-White 3/4 Roof Plane (y=9..18, x=4..27) + Yellow Student-Driver Topper Sign
+    # 2. Cool-White 3/4 Roof Plane + Cobalt Cant-Rails + 1px Side-Glass Peek (y=9..18, x=4..27)
     for y in range(9, 19):
         cv.set(4, y, PB.c("kuro", 0))
-        cv.set(5, y, PB.c("blue", 4 if y <= 15 else 3))
-        cv.set(26, y, PB.c("blue", 2))
-        cv.set(27, y, PB.c("navy", 0))
-        for x in range(6, 26):
+        cv.set(5, y, PB.c("glass", 2) if 11 <= y <= 17 else PB.c("blue", 4))  # 1px side-window reveal
+        cv.set(6, y, PB.c("blue", 4 if y <= 15 else 3))                       # Left cobalt cant-rail
+        cv.set(25, y, PB.c("blue", 3 if y <= 15 else 2))                      # Right cobalt cant-rail
+        cv.set(26, y, PB.c("navy", 1))
+        cv.set(27, y, PB.c("kuro", 0))
+        for x in range(7, 25):
             if y == 9:
                 col = PB.c("white", 6 if x < 18 else 5)
             elif y == 18:
@@ -1028,17 +367,16 @@ def gen_edu_car_nose() -> Canvas:
                 col = PB.c("coolwhite", 3)
             cv.set(x, y, col)
 
-    # Rooftop Yellow Student-Driver Topper Sign (x=10..21, y=11..15)
-    # 14 warmY pixels -> ~1.4% warmY (<= 2.5%!)
-    cv.rect(11, 12, 22, 16, PB.c("coolwhite", 1))      # Cast shadow on roof
-    cv.hline(8, 23, 14, PB.c("steel", 3))              # Roof rack bar
+    # Rooftop Yellow "기능교육" Topper Sign Box + Silver Roof-Rack Bar (x=10..21, y=11..15)
+    cv.rect(11, 12, 22, 16, PB.c("coolwhite", 2))
+    cv.hline(7, 24, 14, PB.c("steel", 4))
     cv.frame(10, 11, 21, 15, PB.c("kuro", 0))
     cv.hline(11, 20, 12, PB.c("yellow", 4))
     cv.hline(11, 20, 13, PB.c("yellow", 3))
     cv.hline(11, 20, 14, PB.c("yellow", 2))
     for gx in (12, 14, 17, 19):
-        cv.set(gx, 13, PB.c("navy", 0))                # Dark "교육" sign strokes
-        cv.set(gx, 12, PB.c("steel", 5))               # Keeps warmY super crisp (~18px = 1.7%)
+        cv.set(gx, 13, PB.c("navy", 0))
+        cv.set(gx, 12, PB.c("steel", 5))
 
     # 3. Sloped Front Windshield (y=19..27, x=4..27) + Dual Auxiliary Learner Mirrors
     for y in range(19, 28):
@@ -1046,11 +384,11 @@ def gen_edu_car_nose() -> Canvas:
             if x in (4, 27):
                 col = PB.c("kuro", 0)
             elif x in (5, 26):
-                col = PB.c("blue", 3 if x == 5 else 1)
+                col = PB.c("blue", 4 if x == 5 else 2)
             elif 8 <= x <= 12 and 23 <= y <= 25:
-                col = PB.c("kuro", 2)                  # Instructor auxiliary brake/seat side
+                col = PB.c("kuro", 2)
             elif 19 <= x <= 23 and 23 <= y <= 25:
-                col = PB.c("steel", 4) if y == 24 else PB.c("blue", 3)  # Student steering wheel & seat
+                col = PB.c("steel", 4) if y == 24 else PB.c("blue", 3)
             else:
                 diag = (x - 6) + (y - 19)
                 if diag in (5, 6):
@@ -1068,7 +406,7 @@ def gen_edu_car_nose() -> Canvas:
     cv.hline(17, 24, 26, PB.c("kuro", 0))
     cv.hline(5, 26, 27, PB.c("kuro", 0))
 
-    # Dual learner side mirrors (with extra upper instructor spotter mirror on left x=1..3!)
+    # Dual learner side mirrors (auxiliary instructor spotter mirror on top!)
     cv.set(2, 21, PB.c("blue", 4))
     cv.hline(1, 3, 22, PB.c("white", 6))
     cv.rect(1, 23, 3, 24, PB.c("kuro", 0))
@@ -1086,7 +424,6 @@ def gen_edu_car_nose() -> Canvas:
             elif y == 42:
                 col = PB.c("navy", 0)
             elif y <= 36:
-                # Cobalt outer fenders + cool-white center hood V-panel
                 if x <= 9 or x >= 22:
                     col = PB.c("blue", 5 if (x < 10 and y <= 31) else (4 if x < 10 else 3))
                 elif x in (10, 21):
@@ -1099,13 +436,12 @@ def gen_edu_car_nose() -> Canvas:
                 col = PB.c("navy", 2 if x < 16 else 1)
             cv.set(x, y, col)
 
-    # Hood "07" academy number badge (x=13..18, y=30..32)
+    # Hood "07" academy number badge (x=13..19, y=30..32)
     cv.frame(13, 30, 15, 32, PB.c("navy", 1))
     cv.hline(17, 19, 30, PB.c("navy", 1))
     cv.set(18, 31, PB.c("navy", 1))
     cv.set(17, 32, PB.c("navy", 1))
 
-    # Crisp Angular Headlamps (x=4..9 & x=22..27, y=36..38) + Grille + White KR Plate
     for hx0, hx1 in ((4, 9), (22, 27)):
         cv.frame(hx0, 36, hx1, 38, PB.c("kuro", 0))
         cv.hline(hx0 + 1, hx1 - 1, 36, PB.c("white", 6))
@@ -1115,7 +451,6 @@ def gen_edu_car_nose() -> Canvas:
     cv.set(15, 38, PB.c("white", 6))
     cv.set(16, 38, PB.c("steel", 4))
 
-    # Korean passenger/academy plate (x=11..20, y=40..41) + black corner bumper guards
     cv.hline(11, 20, 40, PB.c("white", 6))
     cv.hline(11, 20, 41, PB.c("coolwhite", 5))
     cv.set(11, 40, PB.c("blue", 4))
@@ -1135,246 +470,313 @@ def gen_edu_car_nose() -> Canvas:
 
 
 # ===========================================================================
-# 7. mc-prop-kr-firetruck-r.png (96x32, 6x2, urban_class="bus-side", max_bias=42.0)
-# "한국 119 소방펌프차(오른쪽 향함)" — crimson 119 fire engine R, warmY <= 2.5%
+# 3. mc-prop-kr-firetruck-r.png (96x32, 6x2, urban_class="bus-side", max_bias=42.0)
+# "한국 119 소방펌프차(오른쪽 향함)" — 10px 3/4 top deck + diamond hose bed + 3D ladder!
 # ===========================================================================
 
 def gen_firetruck_r() -> Canvas:
     cv = Canvas(96, 32)
     draw_ground_shadow_side(cv, 3, 92)
 
-    # 1. Rooftop Equipment Deck, Silver Extension Ladder, Water Monitor & Lightbar (y=2..8)
-    # Rear apparatus diamond-plate aluminum deck (x=5..59, y=4..8)
-    cv.hline(6, 59, 4, PB.c("steel", 4))
-    cv.rect(5, 5, 59, 7, PB.c("steel", 5))
-    cv.hline(5, 59, 8, PB.c("white", 6))
+    # 1. 10px 3/4 Fire-Engine Top Deck (y=2..11): Hose Bed + 3D Ladder Rack + Cab Lightbar!
+    # (a) Rear Apparatus Black Diamond-Plate Hose Bed Top Plane (x=5..60, y=2..11)
+    cv.hline(6, 59, 2, PB.c("kuro", 0))                 # Far-north apparatus contour
+    cv.hline(5, 59, 3, PB.c("steel", 6))                # Far brushed-aluminum coping rail
+    for wy in range(4, 10):
+        for wx in range(5, 60):
+            if wx in (5, 59):
+                col = PB.c("steel", 3)
+            elif 48 <= wx <= 58 and wy in (7, 8):
+                # Packed crimson/white canvas supply fire hose folds in rear hose bed!
+                col = PB.c("red", 3) if wy == 7 else PB.c("coolwhite", 4)
+            else:
+                # Textured black/dark-slate diamond-plate apparatus bed
+                col = PB.c("asphalt", 2) if (wx + wy) % 3 == 0 else PB.c("kuro", 1 if wy <= 7 else 0)
+            cv.set(wx, wy, col)
+    cv.hline(5, 59, 10, PB.c("white", 6))               # Near sunlit aluminum diamond-plate coping
+    cv.hline(5, 59, 11, PB.c("red", 5))                 # Upper crimson body bevel
 
-    # Rooftop Silver Extension Ladder Rack (x=6..45, y=2..6)
-    cv.hline(7, 46, 6, PB.c("kuro", 1))                # Ladder shadow on deck
-    cv.hline(6, 45, 2, PB.c("white", 6))               # Top aluminum ladder rail
-    cv.hline(6, 45, 5, PB.c("steel", 6))               # Bottom aluminum ladder rail
-    for rx in range(8, 45, 4):
-        cv.vline(rx, 3, 4, PB.c("steel", 5))
-        cv.vline(rx + 1, 3, 4, PB.c("kuro", 1))
-    cv.rect(6, 2, 7, 5, PB.c("red", 4))                # Safety ladder end-caps
+    # 3D Silver Aluminum 2-Section Extension Ladder Rack lying flat across 3/4 top deck (x=7..46, y=4..9)
+    cv.hline(8, 47, 9, PB.c("kuro", 0))                 # Cast shadow of ladder rack on hose bed
+    cv.hline(7, 46, 4, PB.c("white", 6))                # Far aluminum ladder beam
+    cv.hline(7, 46, 6, PB.c("steel", 4))                # Nested inner fly-section rail
+    cv.hline(7, 46, 8, PB.c("white", 6))                # Near aluminum ladder beam (top edge)
+    cv.hline(7, 46, 9, PB.c("steel", 4))                # Near beam 3D vertical thickness
+    for rx in range(10, 44, 4):
+        cv.vline(rx, 5, 7, PB.c("coolwhite", 5))        # Aluminum rungs spanning across 3/4 width
+        cv.vline(rx + 1, 5, 7, PB.c("kuro", 0))         # Crisp rung shadow
+    # Crimson safety end-caps on ladder tips
+    cv.rect(7, 4, 8, 8, PB.c("red", 5))
+    cv.rect(45, 4, 46, 8, PB.c("red", 4))
 
-    # Rooftop Water Monitor Cannon ("방수포", x=48..59, y=2..6)
-    cv.rect(49, 4, 54, 6, PB.c("kuro", 1))
-    cv.rect(50, 3, 53, 5, PB.c("steel", 4))
-    cv.hline(53, 58, 2, PB.c("white", 6))              # Elevated monitor barrel
-    cv.hline(53, 58, 3, PB.c("steel", 5))
-    cv.vline(59, 2, 3, PB.c("yellow", 3))              # Brass nozzle tip (2px warmY)
+    # 3D Rooftop Water Monitor Cannon ("방수포", x=49..58, y=2..7)
+    cv.rect(50, 4, 54, 7, PB.c("kuro", 0))
+    cv.rect(50, 3, 53, 6, PB.c("steel", 5))
+    cv.hline(53, 58, 3, PB.c("white", 6))               # Elevated silver monitor barrel
+    cv.hline(53, 58, 4, PB.c("steel", 4))
+    cv.vline(59, 3, 4, PB.c("yellow", 4))               # Brass fog nozzle (2px warmY)
 
-    # Double Cab 3/4 Crimson Roof (x=61..88, y=4..8) + Red/Blue Emergency Lightbar (x=76..86, y=2..4)
-    cv.hline(62, 86, 4, PB.c("maple", 2))
-    cv.hline(61, 87, 5, PB.c("red", 5))
-    cv.rect(61, 6, 88, 7, PB.c("red", 4))
-    cv.hline(61, 89, 8, PB.c("red", 5))
-    # Aerial "119" roof markings (x=66..72, y=5..6)
-    for ax in (66, 68, 70, 71):
-        cv.vline(ax, 5, 6, PB.c("white", 6))
-    # Red/Blue Lightbar on cab roof (x=76..86, y=2..4)
-    cv.hline(76, 86, 4, PB.c("kuro", 0))
-    cv.rect(76, 2, 79, 3, PB.c("red", 5))
-    cv.set(77, 2, PB.c("pink", 4))
-    cv.rect(80, 2, 81, 3, PB.c("white", 6))
-    cv.rect(82, 2, 86, 3, PB.c("blue", 4))
-    cv.set(84, 2, PB.c("glass", 6))
+    # (b) Double Crew Cab 3/4 Crimson Roof Top Plane (x=61..89, y=2..11)
+    cv.hline(62, 87, 2, PB.c("kuro", 0))
+    for wy in range(3, 10):
+        rx = 88 if wy <= 5 else 89
+        for wx in range(61, rx + 1):
+            if wx == 61:
+                col = PB.c("maple", 1)
+            elif wy == 3:
+                col = PB.c("red", 4)
+            elif wy <= 6:
+                col = PB.c("red", 3)
+            else:
+                col = PB.c("maple", 3) if wx < 76 else PB.c("maple", 2)
+            cv.set(wx, wy, col)
+    cv.hline(61, 89, 10, PB.c("red", 4))
+    cv.hline(61, 89, 11, PB.c("white", 6))              # Crisp cab roof drip-rail highlight
 
-    # 2. Rich Crimson Body & Double Crew Cab Shell (x=4..91, y=9..25)
-    for y in range(9, 26):
+    # White "119" aerial roof markings painted on 3/4 crimson cab roof (x=65..72, y=5..8)
+    cv.vline(65, 5, 8, PB.c("white", 6))
+    cv.vline(67, 5, 8, PB.c("white", 6))
+    cv.frame(69, 5, 72, 6, PB.c("white", 6))
+    cv.vline(72, 5, 8, PB.c("white", 6))
+
+    # Full-Width 3/4 Emergency Lightbar spanning across cab roof (x=77..84, y=1..9)
+    cv.rect(78, 2, 85, 9, PB.c("maple", 1))             # Lightbar shadow on cab roof
+    cv.frame(77, 1, 84, 8, PB.c("kuro", 0))
+    # Far ruby-red strobe wing (y=2..3)
+    cv.rect(78, 2, 83, 3, PB.c("red", 3))
+    cv.hline(79, 82, 2, PB.c("red", 4))
+    cv.set(80, 2, PB.c("pink", 5))
+    # Center white takedown LED bar (y=4..5)
+    cv.rect(78, 4, 83, 5, PB.c("white", 6))
+    cv.hline(78, 83, 5, PB.c("steel", 5))
+    # Near cobalt-blue strobe wing (y=6..7)
+    cv.rect(78, 6, 83, 7, PB.c("blue", 4))
+    cv.hline(79, 82, 6, PB.c("blue", 5))
+    cv.set(80, 6, PB.c("glass", 6))
+
+    # 2. Crimson Body & Double Crew Cab Shell (x=4..91, y=12..25)
+    for y in range(12, 26):
         for x in range(4, 92):
             if x in (4, 91) or x == 60:
                 col = PB.c("kuro", 0)
             elif y == 25:
                 col = PB.c("kuro", 1) if x < 60 else PB.c("maple", 0)
-            elif x >= 61 and y in (17, 18):
-                # Crisp white horizontal "119" reflective stripe across double cab
-                col = PB.c("white", 6) if y == 17 else PB.c("coolwhite", 5)
-            elif y <= 12:
-                col = PB.c("red", 4 if y == 9 else 3)
+            elif x >= 61 and y in (18, 19):
+                col = PB.c("white", 6) if y == 18 else PB.c("coolwhite", 5)
+            elif y <= 14:
+                col = PB.c("red", 4 if y == 12 else 3)
             elif y <= 20:
-                col = PB.c("red", 3 if y <= 16 else 2)
+                col = PB.c("red", 3 if y <= 17 else 2)
             else:
                 col = PB.c("maple", 2 if y <= 22 else 1)
             cv.set(x, y, col)
 
-    # Bold white "119" strip on upper pump valence (x=21..35, y=10..12) + scene floodlights
-    for wx in (22, 24, 27, 28, 29):
-        cv.vline(wx, 10, 12, PB.c("white", 6))
-    cv.set(27, 11, PB.c("red", 3))
-    for lx in (13, 42):
-        cv.frame(lx, 10, lx + 4, 12, PB.c("kuro", 0))
-        cv.rect(lx + 1, 11, lx + 3, 11, PB.c("glass", 6))
-        cv.set(lx + 1, 11, PB.c("white", 6))
+    # Upper apparatus valence: "119" badge + 2 halogen/LED scene floodlamps (y=12..13)
+    for lx in (12, 42):
+        cv.rect(lx, 12, lx + 4, 13, PB.c("kuro", 0))
+        cv.hline(lx + 1, lx + 3, 12, PB.c("white", 6))
+        cv.hline(lx + 1, lx + 3, 13, PB.c("glass", 6))
+    for wx in (25, 27, 29, 30):
+        cv.vline(wx, 12, 13, PB.c("white", 6))
 
-    # 3. 3 Silver Aluminum Roll-Up Equipment Compartment Shutters (y=14..23) + Pump Control Panel
+    # 3. 3 Silver Aluminum Roll-Up Equipment Compartment Shutters (y=14..23) + Pump Gauge Panel
     for sx0, sx1 in ((7, 19), (22, 34), (37, 49)):
-        cv.frame(sx0, 13, sx1, 24, PB.c("kuro", 0))
-        for sy in range(14, 23):
-            slat = PB.c("steel", 6) if sy % 2 == 0 else PB.c("coolwhite", 3)
-            shade = PB.c("steel", 4) if sy % 2 == 0 else PB.c("steel", 2)
+        cv.frame(sx0, 14, sx1, 24, PB.c("kuro", 0))
+        for sy in range(15, 23):
+            slat = PB.c("steel", 6) if sy % 2 == 1 else PB.c("coolwhite", 3)
+            shade = PB.c("steel", 4) if sy % 2 == 1 else PB.c("steel", 2)
             cv.hline(sx0 + 1, sx1 - 2, sy, slat)
             cv.set(sx1 - 1, sy, shade)
-        # Bottom chrome/yellow latch bar
         cv.hline(sx0 + 1, sx1 - 1, 23, PB.c("steel", 5))
         cv.set((sx0 + sx1) // 2, 23, PB.c("yellow", 4))
 
-    # Dark Recessed Pump Gauge & Hose Valve Panel (x=51..58, y=13..23)
-    cv.frame(51, 13, 58, 23, PB.c("kuro", 0))
-    cv.rect(52, 14, 57, 22, PB.c("kuro", 1))
-    cv.set(53, 15, PB.c("white", 6))                   # Pressure dials
-    cv.set(55, 15, PB.c("teal", 4))
-    cv.set(56, 15, PB.c("red", 4))
-    cv.rect(53, 18, 54, 19, PB.c("steel", 6))          # Large hose intake coupling
-    cv.rect(56, 18, 57, 19, PB.c("blue", 4))
-    cv.hline(52, 57, 21, PB.c("steel", 4))
+    cv.frame(51, 14, 58, 23, PB.c("kuro", 0))
+    cv.rect(52, 15, 57, 22, PB.c("kuro", 1))
+    cv.set(53, 16, PB.c("white", 6))
+    cv.set(55, 16, PB.c("teal", 4))
+    cv.set(56, 16, PB.c("red", 4))
+    cv.rect(53, 19, 54, 20, PB.c("steel", 6))
+    cv.rect(56, 19, 57, 20, PB.c("blue", 4))
+    cv.hline(52, 57, 22, PB.c("steel", 4))
 
-    # 4. Double Cab Windows (x=63..72 & x=75..84) + Upright Windshield (x=86..90) + Mirror
-    for wx0, wx1 in ((63, 72), (75, 84)):
-        cv.frame(wx0, 9, wx1, 15, PB.c("kuro", 0))
-        for y in range(10, 15):
+    # 4. Double Cab Side Windows (y=12..17) + 3/4 Front Cab Windshield (x=85..91, y=5..17) + Mirror
+    for wx0, wx1 in ((63, 72), (75, 83)):
+        cv.frame(wx0, 12, wx1, 17, PB.c("kuro", 0))
+        for y in range(13, 17):
             for x in range(wx0 + 1, wx1):
-                if (x - wx0) + (y - 10) in (3, 4):
+                if (x - wx0) + (y - 13) in (3, 4):
                     cv.set(x, y, PB.c("glass", 6))
-                elif y <= 12:
+                elif y <= 14:
                     cv.set(x, y, PB.c("glass", 2))
                 else:
                     cv.set(x, y, PB.c("glass", 1))
-    cv.vline(73, 16, 24, PB.c("maple", 1))             # Crew door seam
-    cv.hline(65, 66, 16, PB.c("steel", 6))             # Crew door handles
-    cv.hline(76, 77, 16, PB.c("steel", 6))
+    cv.vline(73, 18, 24, PB.c("maple", 1))
+    cv.hline(65, 66, 18, PB.c("steel", 6))
+    cv.hline(76, 77, 18, PB.c("steel", 6))
 
-    # Front cab windshield (x=86..90, y=9..16) & heavy bracket mirror (x=91..93, y=9..13)
-    cv.frame(85, 9, 91, 16, PB.c("kuro", 0))
-    for y in range(10, 16):
-        for x in range(86, 91):
-            cv.set(x, y, PB.c("glass", 5 if (x + y) == 98 else (3 if y <= 12 else 2)))
-    cv.hline(91, 93, 9, PB.c("steel", 5))
-    cv.vline(93, 10, 13, PB.c("kuro", 0))
-    cv.set(92, 11, PB.c("steel", 6))
+    # Wraparound 3/4 cab front windshield (x=85..91, y=5..17) & heavy bracket mirror (x=91..93, y=10..14)
+    for y in range(5, 18):
+        lx = 88 if y <= 7 else (87 if y <= 10 else 85)
+        rx = 90 if y <= 8 else 91
+        cv.set(lx, y, PB.c("kuro", 0))
+        for x in range(lx + 1, rx):
+            cv.set(x, y, PB.c("glass", 6 if (x + y) % 5 == 0 else (3 if y <= 13 else 2)))
+        cv.set(rx, y, PB.c("kuro", 0))
+    cv.hline(91, 93, 10, PB.c("steel", 5))
+    cv.vline(93, 11, 14, PB.c("kuro", 0))
+    cv.set(92, 12, PB.c("white", 6))
 
-    # Heavy Front Grille, Rescue Bumper & Rear Chevron Step
-    cv.rect(88, 19, 91, 24, PB.c("kuro", 0))
-    cv.hline(89, 91, 19, PB.c("white", 6))             # Bi-LED headlamp
-    cv.hline(89, 90, 20, PB.c("glass", 6))
-    cv.set(89, 22, PB.c("blue", 5))                    # Front emergency strobe
+    # Heavy Front Grille, Bi-LED Headlamp, Rescue Bumper & Rear Chevron
+    cv.rect(88, 20, 91, 24, PB.c("kuro", 0))
+    cv.hline(89, 91, 20, PB.c("white", 6))
+    cv.hline(89, 90, 21, PB.c("glass", 6))
+    cv.set(89, 22, PB.c("blue", 5))
     cv.set(90, 22, PB.c("red", 5))
-    cv.rect(89, 23, 92, 25, PB.c("steel", 5))          # Heavy steel rescue bumper
-    # Rear safety chevron & tail-lights (x=3..5, y=15..25)
+    cv.rect(89, 23, 92, 25, PB.c("steel", 5))
     for ry in range(15, 24, 2):
         cv.set(4, ry, PB.c("white", 6))
         cv.set(4, ry + 1, PB.c("red", 5))
     cv.rect(3, 24, 5, 25, PB.c("steel", 4))
 
-    # 5. Heavy-Duty Fire Apparatus Wheels (rear cx=21, front cx=78)
+    # 5. 8x8 Fire Apparatus Wheels (rear cx=21, front cx=78, y=22..29)
     draw_wheel_8px(cv, 21, style="fire", arch_col_top=PB.c("white", 6), arch_col_side=PB.c("steel", 4))
     draw_wheel_8px(cv, 78, style="fire", arch_col_top=PB.c("white", 6), arch_col_side=PB.c("steel", 4))
     return cv
 
 
 # ===========================================================================
-# 8. mc-prop-kr-ambulance-119-l.png (80x32, 5x2, urban_class="truck-side")
-# "한국 119 특수구급차(왼쪽 향함)" — high-roof white 119 ambulance van L
+# 4. mc-prop-kr-ambulance-119-l.png (80x32, 5x2, urban_class="truck-side")
+# "한국 119 특수구급차(왼쪽 향함)" — 9px 3/4 high-roof medical top plane + beacons!
 # ===========================================================================
 
 def gen_ambulance_119_l() -> Canvas:
     cv = Canvas(80, 32)
     draw_ground_shadow_side(cv, 4, 75)
 
-    # 1. High-Roof Medical Module Cap & Integrated Red/Blue Lightbar Domes (y=2..8)
-    cv.hline(15, 73, 3, PB.c("coolwhite", 2))
-    cv.hline(13, 74, 4, PB.c("white", 6))
-    cv.hline(12, 74, 5, PB.c("coolwhite", 5))
-    cv.hline(11, 74, 6, PB.c("coolwhite", 4))
-    cv.hline(10, 74, 7, PB.c("coolwhite", 5))
-    cv.hline(9, 74, 8, PB.c("white", 6))
+    # 1. 9px 3/4 High-Roof Medical Box Top Plane (y=2..10, x=13..75)
+    cv.hline(16, 73, 2, PB.c("kuro", 0))                # Far-north high-roof contour
+    for wy in range(3, 10):
+        lx = 15 if wy == 3 else (14 if wy <= 5 else 13)
+        for wx in range(lx, 75):
+            if wy == 3:
+                col = PB.c("white", 6)
+            elif wy <= 6:
+                col = PB.c("coolwhite", 5)
+            elif wy <= 8:
+                col = PB.c("coolwhite", 4)
+            else:
+                col = PB.c("coolwhite", 3)
+            cv.set(wx, wy, col)
+    cv.hline(13, 74, 10, PB.c("white", 6))              # Crisp near high-roof cant-rail lip
+    cv.vline(75, 3, 10, PB.c("kuro", 0))
 
-    # Front aero lightbar brow (x=11..20, y=2..4) + Rear warning beacons (x=69..74, y=2..4)
-    cv.rect(11, 2, 14, 4, PB.c("red", 5))
-    cv.set(12, 2, PB.c("pink", 4))
-    cv.rect(15, 2, 16, 4, PB.c("white", 6))
-    cv.rect(17, 2, 20, 4, PB.c("blue", 4))
-    cv.set(18, 2, PB.c("glass", 6))
-    cv.hline(11, 20, 5, PB.c("kuro", 0))
+    # Foreshortened Front Aero Emergency Lightbar Brow integrated into curved front high-roof cap (x=13..19, y=2..9)
+    cv.frame(13, 2, 19, 9, PB.c("kuro", 0))
+    # Far cobalt-blue strobe dome (y=3..4)
+    cv.rect(14, 3, 18, 4, PB.c("blue", 4))
+    cv.hline(15, 17, 3, PB.c("glass", 6))
+    # Center white emergency takedown bar (y=5..6)
+    cv.rect(14, 5, 18, 6, PB.c("white", 6))
+    # Near vivid crimson strobe dome (y=7..8)
+    cv.rect(14, 7, 18, 8, PB.c("red", 3))
+    cv.hline(15, 17, 7, PB.c("red", 5))
 
-    cv.rect(69, 2, 71, 3, PB.c("blue", 4))
-    cv.rect(72, 2, 74, 3, PB.c("red", 5))
-    # Rooftop medical ventilator hatch (x=44..51, y=3..5) & side scene floodlamps
-    cv.rect(44, 3, 51, 5, PB.c("steel", 4))
-    cv.hline(45, 50, 3, PB.c("white", 6))
-    for fx in (33, 58):
-        cv.rect(fx, 6, fx + 3, 7, PB.c("glass", 6))
-        cv.set(fx + 1, 6, PB.c("white", 6))
+    # Foreshortened Far & Near Rear Corner Roof Warning Beacons (x=70..74, y=2..4 & y=7..9)
+    cv.frame(70, 2, 74, 4, PB.c("kuro", 0))
+    cv.rect(71, 2, 73, 3, PB.c("blue", 4))
+    cv.set(72, 2, PB.c("glass", 6))
+    cv.frame(70, 7, 74, 9, PB.c("kuro", 0))
+    cv.rect(71, 8, 73, 9, PB.c("red", 3))
+    cv.set(72, 8, PB.c("red", 5))
 
-    # 2. Left-Facing Sloped Cab Nose (x=4..22) + High-Roof White Medical Box (x=23..75)
-    for y in range(9, 26):
-        lx = 10 - (y - 9) if y <= 14 else (5 if y == 15 else 4)
+    # 3D Rooftop Medical Ventilator / Solar Hatch on center of roof plane (x=32..42, y=4..8)
+    cv.rect(33, 5, 43, 9, PB.c("coolwhite", 2))         # Hatch drop shadow on roof
+    cv.frame(32, 4, 42, 8, PB.c("steel", 3))
+    cv.hline(33, 41, 5, PB.c("white", 6))
+    cv.rect(33, 6, 41, 7, PB.c("coolwhite", 5))
+    cv.hline(35, 39, 6, PB.c("kuro", 1))               # Recessed exhaust louver
+
+    # 119 Roof Aerial Identification Stripe & Vivid Crimson Medical Cross on 3/4 Top Plane (x=48..64, y=4..8)
+    cv.rect(50, 4, 52, 8, PB.c("red", 3))              # Vertical arm of roof cross
+    cv.rect(48, 5, 54, 7, PB.c("red", 3))              # Horizontal arm of roof cross
+    cv.hline(49, 53, 5, PB.c("red", 4))
+    cv.vline(59, 4, 8, PB.c("red", 3))                 # Transverse 119 roof band
+    cv.vline(60, 4, 8, PB.c("red", 4))
+    cv.vline(62, 4, 8, PB.c("blue", 4))
+
+    # Side scene floodlights along upper cant-rail (x=27..30 & x=58..61, y=9..10)
+    for fx in (27, 58):
+        cv.rect(fx, 9, fx + 3, 10, PB.c("kuro", 0))
+        cv.hline(fx + 1, fx + 2, 10, PB.c("glass", 6))
+
+    # 2. 3/4 Sloped Cab Windshield (x=8..14, y=8..15) + 5px Cab Hood Nose (x=4..11, y=11..16)
+    for wy in range(8, 15):
+        dy = wy - 8
+        wx0 = max(8, 12 - (dy * 2) // 3)
+        wx1 = 13 if wy <= 10 else 14
+        cv.set(wx0 - 1, wy, PB.c("kuro", 0))
+        for wx in range(wx0, wx1 + 1):
+            cv.set(wx, wy, PB.c("glass", 6 if (wx + wy) % 5 == 0 else (3 if wy <= 11 else 1)))
+
+    # 5px 3/4 White Cab Hood Nose with Crimson Chevron (x=4..11, y=11..16)
+    cv.hline(6, 9, 11, PB.c("kuro", 0))
+    cv.hline(5, 10, 12, PB.c("white", 6))
+    cv.hline(4, 11, 13, PB.c("coolwhite", 5))
+    cv.hline(5, 9, 13, PB.c("red", 3))                 # Vivid 119 crimson hood chevron on 3/4 top!
+    cv.hline(4, 11, 14, PB.c("coolwhite", 4))
+    cv.hline(4, 11, 15, PB.c("white", 6))
+    cv.vline(3, 13, 16, PB.c("kuro", 0))
+
+    # 3. High-Roof White Medical Box Side & Emergency Reflective Livery (y=11..25, x=4..75)
+    for y in range(11, 26):
+        lx = 13 if y <= 14 else 4
         for x in range(lx, 76):
-            if x in (lx, 75):
+            if x in (4, 75):
                 col = PB.c("kuro", 0)
             elif y == 25:
                 col = PB.c("navy", 1) if x > 10 else PB.c("kuro", 0)
-            elif y in (17, 18) and x >= 11:
-                # Vivid 119 Crimson Emergency Reflective Stripe
-                col = PB.c("red", 5 if y == 17 else 4)
-            elif y == 19 and x >= 11:
-                # Cobalt-Blue Secondary Emergency Reflective Stripe
+            elif y in (18, 19) and x >= 10:
+                col = PB.c("red", 4 if y == 18 else 3)
+            elif y == 20 and x >= 10:
                 col = PB.c("blue", 4)
             elif y == 24 and 24 <= x <= 73:
-                # Lower red/cobalt Battenburg safety sill
-                col = PB.c("red", 4) if ((x // 4) % 2 == 0) else PB.c("blue", 4)
-            elif y <= 16:
-                col = PB.c("white", 6 if y == 9 else 5) if x < 45 else PB.c("coolwhite", 5)
-            elif y <= 21:
-                col = PB.c("coolwhite", 5 if y == 20 else 4)
+                col = PB.c("red", 3) if ((x // 4) % 2 == 0) else PB.c("blue", 4)
+            elif y <= 17:
+                col = PB.c("coolwhite", 5 if y == 11 else 4) if x < 48 else PB.c("coolwhite", 4)
             else:
-                col = PB.c("coolwhite", 3)
+                col = PB.c("coolwhite", 4 if y == 21 else 3)
             cv.set(x, y, col)
 
-    # Sloped cab windshield (x=7..13, y=9..15) + driver window (x=14..21, y=9..15) + mirror
-    for y in range(9, 16):
-        lx = max(6, 11 - (y - 9))
-        for x in range(lx, 22):
-            if x in (lx, 13, 21) or y in (9, 15):
-                col = PB.c("kuro", 0)
-            elif (x + y) in (21, 29):
-                col = PB.c("glass", 6)
-            elif y <= 12:
-                col = PB.c("glass", 3)
-            else:
-                col = PB.c("glass", 1)
-            cv.set(x, y, col)
-    cv.hline(5, 7, 13, PB.c("white", 6))
-    cv.rect(5, 14, 6, 15, PB.c("kuro", 0))
+    # Driver cab side window (x=15..22, y=11..16) + cab mirror (x=6..9, y=14..15)
+    cv.frame(15, 11, 22, 16, PB.c("kuro", 0))
+    for y in range(12, 16):
+        for x in range(16, 22):
+            cv.set(x, y, PB.c("glass", 6 if (x + y) == 30 else (2 if y <= 13 else 1)))
+    cv.hline(6, 8, 14, PB.c("white", 6))
+    cv.rect(6, 15, 8, 16, PB.c("kuro", 0))
 
-    # 3. Tinted Medical Bay Window with Frosted Privacy Band (x=26..44, y=10..15)
-    cv.frame(26, 10, 44, 15, PB.c("kuro", 0))
-    for y in range(11, 15):
+    # Tinted Medical Bay Window with Korean 119 Frosted Privacy Band (x=26..44, y=11..16)
+    cv.frame(26, 11, 44, 16, PB.c("kuro", 0))
+    for y in range(12, 16):
         for x in range(27, 44):
             if x == 35:
                 col = PB.c("kuro", 1)
-            elif y == 13:
-                # Signature Korean 119 frosted white/ice privacy band
+            elif y == 14:
                 col = PB.c("white", 6) if (x % 3 != 0) else PB.c("glass", 6)
-            elif (x + y) in (40, 48):
+            elif (x + y) in (41, 49):
                 col = PB.c("glass", 5)
-            elif y <= 12:
-                col = PB.c("glass", 2)
             else:
-                col = PB.c("glass", 1)
+                col = PB.c("glass", 2 if y <= 13 else 1)
             cv.set(x, y, col)
 
-    # Sliding medical door seam (x=25, x=45) + oxygen compartment door (x=64..70, y=20..23)
-    cv.vline(25, 9, 23, PB.c("steel", 3))
-    cv.vline(45, 9, 23, PB.c("steel", 3))
-    cv.hline(42, 43, 16, PB.c("kuro", 1))
-    cv.frame(64, 20, 70, 23, PB.c("steel", 3))
-    cv.set(65, 21, PB.c("kuro", 1))
+    cv.vline(24, 11, 23, PB.c("steel", 3))
+    cv.vline(45, 11, 23, PB.c("steel", 3))
+    cv.hline(42, 43, 17, PB.c("kuro", 1))
+    cv.frame(64, 21, 70, 23, PB.c("steel", 3))
+    cv.set(65, 22, PB.c("kuro", 1))
 
-    # 4. Crisp Star-of-Life Cobalt-Blue Cross Emblem ("생명의 별", x=52..60, y=9..15)
-    # 9x7 6-arm medical star + white Rod of Asclepius center
-    star_rows = [
+    # Crisp Star-of-Life Cobalt-Blue Cross Emblem ("생명의 별", x=52..60, y=11..17)
+    star_rows = (
         "000111000",
         "011010110",
         "001111100",
@@ -1382,155 +784,197 @@ def gen_ambulance_119_l() -> Canvas:
         "001111100",
         "011010110",
         "000111000",
-    ]
+    )
     for dy, row in enumerate(star_rows):
         for dx, bit in enumerate(row):
             if bit == "1":
                 c = PB.c("white", 6) if (dx == 4 and 1 <= dy <= 5) else PB.c("blue", 4 if dy <= 3 else 3)
-                cv.set(52 + dx, 9 + dy, c)
+                cv.set(52 + dx, 11 + dy, c)
 
-    # Crisp White "119" Digits Breaking Across the Red/Blue Stripe (x=31..39, y=17..19)
+    # Crisp White "119" Digits across Red/Blue Stripe (x=31..38, y=18..20)
     for wx in (31, 33, 35, 36, 37):
-        cv.vline(wx, 17, 19, PB.c("white", 6))
-    cv.set(36, 18, PB.c("red", 5))
+        cv.vline(wx, 18, 20, PB.c("white", 6))
+    cv.set(36, 19, PB.c("red", 5))
 
-    # Left front projector headlamp, grille strobes & rear tail-lamps
+    # Left front projector headlamp + strobes & right vertical tail-lamps
     cv.rect(4, 18, 7, 20, PB.c("white", 6))
     cv.rect(5, 19, 7, 20, PB.c("glass", 6))
     cv.set(5, 21, PB.c("red", 5))
     cv.set(6, 21, PB.c("blue", 5))
     cv.set(7, 22, PB.c("yellow", 4))
-    cv.vline(74, 11, 16, PB.c("red", 4))
+    cv.vline(74, 12, 17, PB.c("red", 4))
     cv.vline(74, 20, 22, PB.c("red", 5))
     cv.set(74, 21, PB.c("orange", 3))
 
-    # 5. Heavy Van Alloy/Steel Wheels (front cx=16, rear cx=61)
+    # 4. 8x8 Heavy Van Wheels (front cx=16, rear cx=61, y=22..29)
     draw_wheel_8px(cv, 16, style="coach", arch_col_top=PB.c("coolwhite", 5), arch_col_side=PB.c("steel", 4))
     draw_wheel_8px(cv, 61, style="coach", arch_col_top=PB.c("coolwhite", 5), arch_col_side=PB.c("steel", 4))
     return cv
 
 
 # ===========================================================================
-# 9. mc-prop-kr-patrol-car-r.png (64x32, 4x2, urban_class="car-side")
-# "한국 경찰 112 순찰차(오른쪽 향함)" — Korean National Police 112 sedan R
+# 5. mc-prop-kr-patrol-car-r.png (64x32, 4x2, urban_class="car-side")
+# "한국 경찰 112 순찰차(오른쪽 향함)" — 8px 3/4 roof + 3D V-lightbar + eagle hood!
 # ===========================================================================
 
 def gen_patrol_car_r() -> Canvas:
     cv = Canvas(64, 32)
     draw_ground_shadow_side(cv, 4, 59)
 
-    # 1. Rooftop V-Bar Red & Blue Police Lightbar (y=3..6, x=24..36)
-    cv.hline(25, 35, 6, PB.c("kuro", 0))               # Black aerodynamic mounting pylon
-    cv.hline(27, 33, 7, PB.c("steel", 2))
-    # Rear/left crimson strobe wing (x=24..28, y=3..5)
-    cv.rect(24, 3, 28, 5, PB.c("red", 4))
-    cv.hline(25, 28, 3, PB.c("red", 5))
-    cv.set(26, 4, PB.c("pink", 4))
-    # Center white takedown/alley strobe module (x=29..31, y=3..5)
-    cv.rect(29, 3, 31, 5, PB.c("white", 6))
-    cv.set(30, 5, PB.c("steel", 4))
-    # Front/right cobalt-blue strobe wing (x=32..36, y=3..5)
-    cv.rect(32, 3, 36, 5, PB.c("blue", 4))
-    cv.hline(32, 35, 3, PB.c("blue", 5))
-    cv.set(34, 4, PB.c("glass", 6))
+    # 1. 8px 3/4 Pearl-White Police Sedan Roof Top Plane (y=3..10, x=15..40)
+    cv.hline(17, 38, 3, PB.c("kuro", 0))                # Far-north roof contour
+    cv.hline(16, 39, 4, PB.c("white", 6))               # Far sunlit pearl cant-rail
+    for wy in range(5, 9):
+        cv.hline(15, 40, wy, PB.c("coolwhite", 5 if wy <= 6 else 4))
+    cv.hline(15, 40, 9, PB.c("coolwhite", 5))
+    cv.hline(15, 40, 10, PB.c("white", 6))              # Crisp near cant-rail highlight
+    # Rear police radio shark-fin antenna on 3/4 roof (x=17..19, y=5..6)
+    cv.hline(17, 18, 5, PB.c("kuro", 2))
+    cv.hline(17, 19, 6, PB.c("steel", 4))
 
-    # 2. Sleek Fastback White Roof (y=7..10), Hood (x=44..57, y=14..16) & Sky-Tinted Glass
-    cv.hline(17, 37, 7, PB.c("coolwhite", 3))
-    cv.hline(16, 38, 8, PB.c("white", 6))
-    cv.hline(15, 39, 9, PB.c("coolwhite", 5))
-    cv.hline(14, 40, 10, PB.c("white", 6))
+    # 3D V-Shaped Red / White / Blue Police LED Lightbar centered ON 3/4 roof plane (x=23..35, y=2..7)
+    cv.hline(25, 35, 8, PB.c("coolwhite", 2))           # Cast shadow inside pearl-white roof top!
+    cv.hline(24, 33, 7, PB.c("kuro", 0))                # Sleek aerodynamic black roof pylon
+    # Far (driver/port) V-wing (x=23..29, y=2..4 -> glowing ruby RED LED dome)
+    cv.hline(24, 28, 2, PB.c("kuro", 0))
+    cv.set(23, 3, PB.c("kuro", 0))
+    cv.hline(24, 28, 3, PB.c("red", 4))
+    cv.set(25, 3, PB.c("pink", 5))
+    cv.hline(24, 29, 4, PB.c("red", 3))
+    # Forward V-apex center takedown strobe (x=29..32, y=3..5 -> crisp WHITE LED)
+    cv.hline(29, 32, 3, PB.c("kuro", 0))
+    cv.rect(29, 4, 32, 5, PB.c("white", 6))
+    cv.set(33, 4, PB.c("kuro", 0))
+    # Near (passenger/starboard) V-wing (x=25..34, y=5..6 -> glowing cobalt BLUE LED dome)
+    cv.set(24, 5, PB.c("kuro", 0))
+    cv.hline(25, 33, 5, PB.c("blue", 5))
+    cv.hline(27, 30, 5, PB.c("glass", 6))
+    cv.hline(25, 33, 6, PB.c("blue", 4))
+    cv.set(34, 5, PB.c("kuro", 0))
+    cv.set(34, 6, PB.c("kuro", 0))
 
-    # Sky-Tinted Cabin Greenhouse (x=12..44, y=10..15)
-    for y in range(10, 16):
-        lx = 15 - (y - 10) // 2
-        rx = 40 + (y - 10)
-        for x in range(lx, rx + 1):
-            if x in (lx, rx) or x == 28:
-                col = PB.c("kuro", 0)
-            elif x == 27:
-                col = PB.c("steel", 4)                 # Interior prisoner partition cage bar
+    # 2. Orthographic 3/4 Sloped Windshield (x=40..47, y=4..14) & Rear Glass (x=10..16, y=4..13)
+    for wy in range(4, 15):
+        dy = wy - 4
+        wx0 = 40 if wy <= 9 else 41 + (wy - 10)
+        wx1 = min(47, 41 + (dy * 2) // 3)
+        cv.set(wx0, wy, PB.c("white", 6) if wy >= 10 else PB.c("kuro", 0))
+        for wx in range(wx0 + 1, wx1 + 1):
+            rel = (wx - 41) + (dy // 2)
+            if rel in (2, 3):
+                col = PB.c("glass", 6 if rel == 2 else 5)
+            elif wx == wx1 and wy >= 10:
+                col = PB.c("ink", 0)
             else:
-                diag = (x - lx) + (y - 10)
-                if diag in (5, 6, 18, 19):
-                    col = PB.c("glass", 6 if diag in (5, 18) else 5)
-                elif diag in (7, 20):
-                    col = PB.c("teal", 4)              # Crisp sky-tinted sheen
-                elif y == 14 and x in (20, 21, 33, 34):
-                    col = PB.c("navy", 2)              # Officer headrests
-                elif y <= 12:
-                    col = PB.c("glass", 3)
+                col = PB.c("glass", 3 if wy <= 9 else 2)
+            cv.set(wx, wy, col)
+        cv.set(wx1 + 1, wy, PB.c("kuro", 0))
+
+        rx0 = max(10, 15 - (dy * 2) // 3)
+        rx1 = 15 if wy <= 9 else 14 - (wy - 10) // 2
+        if rx0 <= rx1:
+            cv.set(rx0 - 1, wy, PB.c("kuro", 0))
+            for wx in range(rx0, rx1 + 1):
+                cv.set(wx, wy, PB.c("glass", 5 if (wx + wy) % 5 == 0 else (2 if wy <= 9 else 1)))
+            cv.set(rx1 + 1, wy, PB.c("coolwhite", 5) if wy >= 10 else PB.c("kuro", 0))
+
+    # Sky-Tinted Cabin Side Glass + Prisoner Partition Bar + Officer Headrests (x=15..44, y=11..15)
+    for wy in range(11, 15):
+        cv.hline(14, 41 + (wy - 11), wy, PB.c("kuro", 0))
+    for wx0, wx1, gx, hx in ((16, 26, 19, 20), (29, 41, 33, 34)):
+        for wy in range(11, 15):
+            for wx in range(wx0, wx1 + 1):
+                rel = (wx - gx) + (wy - 11)
+                if rel in (0, 1):
+                    col = PB.c("glass", 6 if rel == 0 else 5)
+                elif rel == 2:
+                    col = PB.c("teal", 4)
+                elif wy in (13, 14) and hx <= wx <= hx + 1:
+                    col = PB.c("navy", 2)
                 else:
-                    col = PB.c("glass", 2)
-            cv.set(x, y, col)
+                    col = PB.c("glass", 3 if wy <= 12 else 2)
+                cv.set(wx, wy, col)
+    cv.vline(27, 11, 14, PB.c("steel", 4))              # Interior prisoner partition cage bar
+    cv.hline(14, 45, 15, PB.c("steel", 6))
 
-    # Aerodynamic side mirror (x=41..43, y=14..15)
-    cv.hline(41, 43, 14, PB.c("white", 6))
-    cv.hline(41, 43, 15, PB.c("navy", 1))
+    # Aerodynamic side mirror (x=41..44, y=14..15)
+    cv.hline(41, 44, 14, PB.c("white", 6))
+    cv.hline(41, 44, 15, PB.c("navy", 1))
 
-    # 3/4 Pearl-White Hood Plane (x=44..57, y=14..16) with Police Crest + Trunk (x=5..12)
-    cv.hline(44, 55, 14, PB.c("coolwhite", 4))
-    cv.hline(45, 57, 15, PB.c("white", 6))
-    cv.hline(46, 58, 16, PB.c("coolwhite", 5))
-    cv.set(52, 15, PB.c("blue", 4))                    # Hood police eagle emblem
-    cv.set(53, 15, PB.c("yellow", 4))
-    cv.hline(6, 12, 14, PB.c("navy", 3))
-    cv.hline(5, 12, 15, PB.c("blue", 4))
+    # 3. 5px 3/4 Pearl-White Hood Top Plane + Police Eagle Crest (x=46..58, y=10..15) & Navy Trunk Deck
+    cv.hline(48, 56, 10, PB.c("kuro", 0))
+    cv.hline(47, 57, 11, PB.c("white", 6))
+    cv.hline(47, 58, 12, PB.c("white", 6))
+    cv.hline(47, 58, 13, PB.c("coolwhite", 5))
+    cv.hline(47, 58, 14, PB.c("white", 6))
+    cv.hline(46, 57, 15, PB.c("coolwhite", 2))          # Crisp clamshell hood-to-fender shutline!
+    cv.set(58, 15, PB.c("white", 6))
+    # Korean National Police Eagle Hood Emblem on 3/4 hood top (x=51..54, y=12..13)
+    cv.hline(51, 54, 12, PB.c("blue", 4))
+    cv.hline(52, 53, 13, PB.c("yellow", 4))
+    cv.set(57, 10, PB.c("kuro", 0))
+    cv.set(58, 11, PB.c("kuro", 0))
+    cv.vline(59, 12, 15, PB.c("kuro", 0))
+    cv.set(58, 12, PB.c("glass", 6))
 
-    # 3. Crisp White Body + Iconic Cobalt-Blue/Navy Diagonal Police Livery Swoosh (y=16..25)
+    # 5px 3/4 Navy/Cobalt Rear Trunk Deck Top Plane (x=4..12, y=11..15)
+    cv.hline(6, 10, 11, PB.c("kuro", 0))
+    cv.hline(5, 11, 12, PB.c("blue", 4))
+    cv.hline(5, 12, 13, PB.c("navy", 3))
+    cv.hline(4, 13, 14, PB.c("blue", 4))
+    cv.hline(4, 13, 15, PB.c("blue", 5))
+    cv.set(4, 12, PB.c("red", 4))
+    cv.set(4, 13, PB.c("kuro", 0))
+
+    # 4. Crisp White Vertical Side Body + Iconic Cobalt/Navy/Gold Police Swoosh + "112" (y=16..25)
     for y in range(16, 26):
-        lx = 4
-        rx = 58 if y == 16 else 59
-        for x in range(lx, rx + 1):
-            if x in (lx, rx):
+        for x in range(4, 60):
+            if x in (4, 59):
                 col = PB.c("kuro", 0)
             elif y == 25:
                 col = PB.c("navy", 0)
             else:
-                # Diagonal Korean National Police swoosh rises toward rear quarter (left -x)
-                # At front door (x=38, y=23) -> rear C-pillar/trunk (x=8, y=16)
                 sw = x + (y - 16) * 4
                 if 20 <= sw <= 27:
                     col = PB.c("navy", 2 if y >= 21 else 3)
                 elif 28 <= sw <= 36:
                     col = PB.c("blue", 4 if y <= 19 else 3)
                 elif sw in (37, 38) and 17 <= y <= 22:
-                    # Golden-amber Podori/eagle ribbon accent (~10px total -> warmY < 1.0%)
                     col = PB.c("yellow", 4 if sw == 37 else 3)
                 elif y == 24:
                     col = PB.c("navy", 1)
                 elif y == 16:
-                    col = PB.c("white", 6)
-                elif y <= 20:
-                    col = PB.c("coolwhite", 5)
-                elif y <= 22:
                     col = PB.c("coolwhite", 4)
+                elif y <= 20:
+                    col = PB.c("coolwhite", 3)
+                elif y <= 22:
+                    col = PB.c("coolwhite", 2)
                 else:
                     col = PB.c("steel", 5)
             cv.set(x, y, col)
 
-    # Door seam (x=28), handles & crisp "112" dark-navy door badge (x=33..39, y=17..19)
     cv.vline(28, 16, 23, PB.c("steel", 3))
-    cv.hline(24, 25, 17, PB.c("steel", 4))
-    cv.hline(30, 31, 17, PB.c("steel", 4))
-    # "112" markings on white front door
+    cv.hline(24, 25, 17, PB.c("white", 6))
+    cv.hline(30, 31, 17, PB.c("white", 6))
+    # Crisp "112" door badge (x=34..39, y=17..19)
     cv.vline(34, 17, 19, PB.c("navy", 1))
     cv.vline(36, 17, 19, PB.c("navy", 1))
     cv.hline(38, 39, 17, PB.c("navy", 1))
     cv.set(39, 18, PB.c("navy", 1))
     cv.hline(38, 39, 19, PB.c("navy", 1))
 
-    # Sonata/Avante DRL & Projector Headlamp, Front Intake & Rear LED Tail-Lamp
-    cv.hline(54, 59, 17, PB.c("white", 6))             # Signature DRL light signature
-    cv.rect(56, 18, 59, 19, PB.c("glass", 6))
-    cv.rect(56, 21, 59, 24, PB.c("kuro", 0))           # Aggressive dark lower intake
-    cv.set(57, 22, PB.c("blue", 5))                    # Grille strobe
+    # DRL + Projector Headlamp, Grille Strobe & Ruby Tail-Lamp
+    cv.hline(54, 58, 16, PB.c("white", 6))
+    cv.rect(56, 17, 58, 18, PB.c("glass", 6))
+    cv.rect(56, 21, 59, 24, PB.c("kuro", 0))
+    cv.set(57, 22, PB.c("blue", 5))
     cv.rect(4, 16, 8, 18, PB.c("red", 4))
     cv.hline(4, 7, 16, PB.c("red", 5))
     cv.set(6, 18, PB.c("white", 6))
 
-    # 4. 8px 5-Spoke Alloy Patrol Wheels (cx=16, cx=48)
-    draw_wheel_8px(cv, 16, style="sedan", arch_col_top=PB.c("coolwhite", 5), arch_col_side=PB.c("navy", 2))
-    draw_wheel_8px(cv, 48, style="sedan", arch_col_top=PB.c("coolwhite", 5), arch_col_side=PB.c("steel", 4))
+    # 5. 8x8 5-Spoke Alloy Patrol Wheels (cx=16, 48, y=22..29)
+    draw_wheel_8px(cv, 16, style="sedan", arch_col_top=PB.c("coolwhite", 4), arch_col_side=PB.c("navy", 2))
+    draw_wheel_8px(cv, 48, style="sedan", arch_col_top=PB.c("coolwhite", 4), arch_col_side=PB.c("steel", 4))
     return cv
 
 
@@ -1552,7 +996,7 @@ def main() -> None:
             max_bias=max_bias,
             max_wy=max_wy,
         )
-    print(f"ALL {len(specs)} Worker K compound vehicle sprites verified!")
+    print(f"ALL {len(specs)} Worker K unified 3/4 compound vehicle sprites verified!")
 
 
 if __name__ == "__main__":

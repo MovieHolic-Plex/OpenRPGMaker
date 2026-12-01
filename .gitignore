@@ -302,3 +302,6 @@ harness-data/object-gate/calibration/answers/eye-*/
 
 # electron-builder 산출물과 npm run qa:bundle 의 release/qa-bundle.tgz. 추적하면 qa:bundle 매니페스트가 늘 dirty 가 되고 실수로 커밋된다.
 /release/
+
+# 지형 오토타일 개편 중간 16×16 조각 캐시(정본은 masters/ · qa/ · manifest.json · vqa-report.json · 생성 스크립트).
+/tiledata/beodeul-terrain-overhaul/*/cells/
