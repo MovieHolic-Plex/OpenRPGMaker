@@ -256,7 +256,13 @@ const server = createServer(async (req, res) => {
       configureWorkerStore(agentRequest.store, String(agentRequest.task ?? ""));
       const held = holdWorkerKeys(body.providerApiKeys, agentRequest.provider, apiKey);
       const stream = createPiAgentNdjsonStream((onEvent) => (
-        agentRequest.assistantVersion === "v2" ? runAssistantV2 : agentRequest.mode === "team" ? runPiTeam : runPiAgent
+        agentRequest.leadOrchestrator === true
+          ? runPiAgent
+          : agentRequest.assistantVersion === "v2"
+            ? runAssistantV2
+            : agentRequest.mode === "team"
+              ? runPiTeam
+              : runPiAgent
       )(agentRequest, {
         apiKey,
         providerApiKeys: held.keys,
@@ -266,7 +272,7 @@ const server = createServer(async (req, res) => {
         renderToolImage: (project, toolName, data, signal, latestBase) => requestPiRender(project, latestBase ?? agentRequest.project, toolName, data, onEvent, signal ?? abortController.signal, undefined, !!latestBase),
         generateOpeningImage: (project, args, signal) => requestPiOpeningGeneration(project, agentRequest.project, args, onEvent, signal ?? abortController.signal),
         onCheckpoint: (checkpoint, signal) => requestPiCheckpoint(checkpoint, onEvent, signal ?? abortController.signal),
-        ...(agentRequest.readOnly ? { readOnlyTools: true } : {}),
+        ...(agentRequest.readOnly || agentRequest.leadOrchestrator === true ? { readOnlyTools: true } : {}),
         ...(agentRequest.timeoutMs ? { timeoutMs: agentRequest.timeoutMs } : {}),
       }).finally(held.release), {
         onBackpressureOverflow: () => abortController.abort(new Error("client stream backpressure overflow")),

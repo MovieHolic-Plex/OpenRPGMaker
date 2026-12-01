@@ -1,6 +1,6 @@
 import { conversationScopeKey } from "@/ai/conversationStore";
 import { addMapFolder, duplicateMap, moveMapInTree, moveMapsInTree, renameMap, setStartMap } from "@/editor/actions";
-import { startAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
+import { viewedAiThreadState } from "@/editor/aiAssistantBridge";
 import { aiThreadList, type ThreadFreshness, type ThreadListSnapshot, type ThreadRow } from "@/editor/aiThreadList";
 import { mapFreshnessFor } from "@/editor/aiThreadSeen";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
@@ -1709,14 +1709,8 @@ function applyTreeSelection(mapId: MapId, event: Event, isFolder: boolean): void
   }
   const renderedBeforeSelection = container ? mapListRenderVersions.get(container) : undefined;
   selectEditorMap(mapId);
-  if (!shift && !chord && variant === "panel") {
-    const viewed = viewedAiThreadState();
-    // 방향 C(2026-11-30): 맵 줄 클릭은 맵을 바꾸고 지금 대화의 집 맵만 따라 옮긴다 — 접힌 조수 도크를 펼치지 않는다.
-    // 아래 바 입력이 그 대화로 보낸다. 대화를 보려면 ✦ 또는 스레드 줄.
-    if (!(viewed.empty && viewed.homeDecided && viewed.homeMapId === mapId)) {
-      startAiThread(mapId, { reveal: false });
-    }
-  }
+  // 리드 오케스트레이션(2026-12-01): 맵 줄 클릭은 편집 중인 맵(currentMapId)만 전환하고,
+  // 우하단 상주 리드 대화를 새 맵 스레드로 갈아엎지 않는다(현재 맵은 리드 컨텍스트로 자동 전달).
   // Same-map/chord selection and unsubscribed surfaces still need an explicit
   // refresh. A different-map click in the activity pane has already refreshed it.
   if (container && mapListRenderVersions.get(container) === renderedBeforeSelection) {

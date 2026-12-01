@@ -170,6 +170,7 @@ import {
   loadConversation,
   loadConversationForScope,
   loadLatestConversationForScope,
+  loadLatestLeadConversationForScope,
   renameConversationForScope,
   saveConversation,
   type ConversationRecord,
@@ -181,6 +182,7 @@ import {
   storedCustomTitle,
   storedDatabaseTarget,
   storedHomeMapId,
+  storedThreadRole,
   type ConversationMapIndex,
 } from "@/ai/mapConversationStore";
 import {
@@ -267,7 +269,9 @@ import { narrateAiActivity } from "@/editor/aiActivityNarration";
 import { formatAiRunningStatus, formatToolActivityLine, renderWorkPlanChecklist, renderRunOutcome, type AutonomousRunBudget } from "./aiChatRenderers";
 import { closeWorkPlanBook, openWorkPlanBook, updateWorkPlanBook } from "./aiWorkPlanModal";
 import type { AiBubbleRole, ConversationLogHost } from "./aiConversationLog";
-import { createAiThread, isBlankIdleThread, type AiThread, type AiThreadHooks, type AiThreadInit } from "./aiThread";
+import { createAiThread, isBlankIdleThread, isLeadThread, type AiThread, type AiThreadHooks, type AiThreadInit } from "./aiThread";
+import type { LeadActionEvent, LeadWorkerRegion, LeadWorkerSummary } from "@/ai/piAgent/leadOrchestrator";
+import { createAiLeadOrchestrator } from "./aiLeadOrchestrator";
 import { decidedThreadHomeMapId } from "@/ai/threadHome";
 import { anchoredPopupPosition } from "./popupPosition";
 import { createProposalHost, setAssistantMessageBadge } from "./aiProposalCard";
@@ -462,6 +466,7 @@ let activeAiChatPanelCleanup: (() => void) | null = null;
 let activePanelThreads: {
   readonly startThreadFor: (homeMapId: string | null) => AiThread;
   readonly openThread: (id: string) => Promise<void>;
+  readonly openLead: () => AiThread;
   readonly renameThread: (id: string, title: string) => Promise<boolean>;
   readonly deleteThread: (id: string) => Promise<boolean>;
 } | null = null;
@@ -500,6 +505,11 @@ export function startThreadFor(homeMapId: string | null): AiThread | null {
 /** 마운트된 조수 창에서 지정한 스레드(대화 id)를 연다. */
 export function openThread(id: string): Promise<void> {
   return activePanelThreads ? activePanelThreads.openThread(id) : Promise.resolve();
+}
+
+/** 마운트된 조수 창에서 프로젝트 상주 리드 오케스트레이터 대화로 돌아간다. */
+export function openLead(): AiThread | null {
+  return activePanelThreads?.openLead() ?? null;
 }
 
 /** 마운트된 조수 창에서 스레드 이름을 바꾼다(저장소 + 열린 대화 머리 갱신). */
@@ -591,7 +601,48 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // '새 대화' 는 새 스레드를 만들고, 부팅 복원(패널 조립 끝의 restoreLatestForBoot)은 이어받은 대화의 스레드로 바꾼다.
   // 스레드의 scope 는 이 대화가 속한 프로젝트다. 저장 시점의 store 를 다시 읽으면, 프로젝트를 바꾼 직후 저장되는
   // 이전 대화가 **새 프로젝트 키로** 기록돼 다음 부팅에서 남의 프로젝트에 복원된다.
-  let viewed: AiThread = newThread({ id: genId("conv"), scope: currentProjectContextKey, homeMapId: null, homeDecided: false });
+  // 프로젝트 상주 「리드」 오케스트레이터 스레드 — 단일 맵·세션에 종속되지 않고 프로젝트 전체를 조율한다.
+  // 워커 스레드는 리드 위임·영역 드래그·사이드바 열기로 별도 생성/열람되며 언제든 「← 리드로 돌아가기」로 복귀한다.
+  let leadThread: AiThread = newThread({ id: genId("conv"), scope: currentProjectContextKey, homeMapId: null, homeDecided: true, role: "lead" });
+  let viewed: AiThread = leadThread;
+  let openLeadThreadHook: () => AiThread = () => leadThread;
+  let openWorkerThreadHook: (id: string) => void = () => {};
+  let abortWorkerThreadHook: (id: string) => void = () => {};
+  let handleLeadActionHook: (action: LeadActionEvent, ownerThread: AiThread, ownerIdentity: string) => void = () => {};
+  let setRailRoleNameHook: (name: string) => void = () => {};
+  let syncThreadChromeHook: () => void = () => {};
+  const leadOrchestrator = createAiLeadOrchestrator({
+    openWorkerThread: (threadId) => openWorkerThreadHook(threadId),
+    abortWorkerThread: (threadId) => abortWorkerThreadHook(threadId),
+    locateMap: (mapId, region) => {
+      if (!store.getCurrent().maps[mapId]) return;
+      closeDatabaseModalLazyIfOpen();
+      clearMapDissolveVeil();
+      if (region) {
+        focusEditorRegion({ mapId, x: region.x, y: region.y, w: region.width, h: region.height }, { highlight: true });
+      } else {
+        selectEditorMap(mapId);
+      }
+    },
+    onFollowLog: (log) => followConversationLog(log),
+  }, now);
+  const offLeadOrchestrator = leadOrchestrator.subscribe(() => {
+    if (!disposed && isLeadThread(viewed)) syncThreadChromeHook();
+  });
+  const backToLeadText = el("span", { class: "ai-status-back-to-lead-text", text: "워커 스레드 열람 중" });
+  const backToLeadButton = el("button", {
+    class: "ai-status-back-to-lead-btn",
+    text: "← 리드로 돌아가기",
+    attrs: { type: "button" },
+    dataset: { testid: "ai-back-to-lead" },
+    on: { click: () => { openLeadThreadHook(); } },
+  });
+  const backToLeadBar = el("div", {
+    class: "ai-status-back-to-lead",
+    attrs: { hidden: "" },
+    dataset: { testid: "ai-back-to-lead-bar" },
+    children: [backToLeadText, backToLeadButton],
+  });
   /** 공용 팀 활동 버스(teamActivity)를 쓰는 앞 실행 스레드 하나 — 나머지 동시·대기 스레드는 background 보드로 간다. */
   let teamBusOwner: AiThread | null = null;
   const scopeOf = (thread: AiThread): string =>
@@ -980,6 +1031,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const hasThreadMeta =
       savedFrom.id === id && (
         savedFrom.homeDecided
+        || savedFrom.role === "lead"
         || Boolean(savedFrom.customTitle)
         || Object.keys(savedFrom.changedRegions).length > 0
         || Boolean(savedFrom.databaseTarget)
@@ -990,6 +1042,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         targetMapIds: [],
         mapAttribution: "unknown",
         ...(savedFrom.homeDecided ? { homeMapId: savedFrom.homeMapId } : {}),
+        ...(savedFrom.role === "lead" ? { role: "lead" as const } : {}),
         ...(savedFrom.customTitle ? { customTitle: savedFrom.customTitle } : {}),
         ...(Object.keys(savedFrom.changedRegions).length > 0 ? { changedRegions: { ...savedFrom.changedRegions } } : {}),
         ...(savedFrom.databaseTarget ? { databaseTarget: savedFrom.databaseTarget } : {}),
@@ -1086,6 +1139,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   });
   const viewedThreadPresentation = (): {
     readonly empty: boolean;
+    readonly isLead: boolean;
+    readonly currentMapName: string | null;
     readonly title: string;
     readonly titleAuthored: boolean;
     readonly homeLabel: string;
@@ -1096,6 +1151,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const project = store.getCurrent();
     const rawCurrentMapId = editorState.get().currentMapId;
     const currentMapId = rawCurrentMapId && project.maps[rawCurrentMapId] ? rawCurrentMapId : null;
+    const currentMapName = currentMapId ? (project.maps[currentMapId]?.name?.trim() || null) : null;
+    const isLead = isLeadThread(viewed);
     const entries = threadEntriesWithPending(viewed);
     const hasSpoken = entries.some((entry) => entry.kind === "user" || entry.kind === "assistant")
       || viewed.turnBusy
@@ -1111,12 +1168,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       : (viewed.log.querySelector("[data-testid=ai-command-row-user]")?.textContent?.replace(/\s+/gu, " ").trim() ?? "");
     const candidateTitle = fallbackTitle || firstUserBubble.slice(0, 40);
     const titleAuthored = (!empty || Boolean(customTitle)) && Boolean(candidateTitle);
-    const title = titleAuthored ? candidateTitle : "새 스레드";
+    const title = isLead ? "리드" : (titleAuthored ? candidateTitle : "새 스레드");
 
     let homeLabel: string;
     let homeAuthored = false;
     let decidedMapHome: { readonly id: string; readonly name: string } | null = null;
-    if (viewed.homeDecided) {
+    if (isLead) {
+      const activeWorkers = leadOrchestrator.activeCount();
+      homeLabel = activeWorkers > 0 ? `워커 ${activeWorkers} 실행 중` : "오케스트레이션";
+    } else if (viewed.homeDecided) {
       const map = viewed.homeMapId ? project.maps[viewed.homeMapId] : undefined;
       if (viewed.homeMapId && map) {
         homeLabel = map.name;
@@ -1135,16 +1195,22 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
     }
 
-    const viewingOtherMap = decidedMapHome && currentMapId && currentMapId !== decidedMapHome.id
+    const viewingOtherMap = !isLead && decidedMapHome && currentMapId && currentMapId !== decidedMapHome.id
       ? { id: currentMapId, name: project.maps[currentMapId]!.name }
       : null;
 
-    return { empty, title, titleAuthored, homeLabel, homeAuthored, decidedMapHome, viewingOtherMap };
+    return { empty, isLead, currentMapName, title, titleAuthored: isLead ? false : titleAuthored, homeLabel, homeAuthored, decidedMapHome, viewingOtherMap };
   };
   let lastHeadSig = "";
   let lastElsewhereSig = "";
   const syncThreadChrome = (precomputedInfo?: ReturnType<typeof viewedThreadPresentation>): void => {
     const info = precomputedInfo ?? viewedThreadPresentation();
+    setRailRoleNameHook(info.isLead ? "리드" : "워커");
+    backToLeadBar.hidden = info.isLead;
+    if (!info.isLead) {
+      const workerScope = info.homeLabel ? `${info.homeLabel} 워커 스레드` : "워커 스레드";
+      if (backToLeadText.textContent !== workerScope) backToLeadText.textContent = workerScope;
+    }
     const headSig = `${info.titleAuthored ? "1" : "0"}:${info.title}\0${info.homeAuthored ? "1" : "0"}:${info.homeLabel}`;
     if (headSig !== lastHeadSig) {
       lastHeadSig = headSig;
@@ -1183,6 +1249,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (threadElsewhere.parentElement) threadElsewhere.remove();
     }
   };
+  syncThreadChromeHook = () => syncThreadChrome();
   // 빈 로그 껍데기(.ai-glass-log·.ai-history-log-mount)를 접고 시작 블록을 가운데로 올리는 CSS 훅.
   // 턴 행 testid 가 아니라 **로그의 자식 유무**로 판정해야 한다 — 복원된 대화는 그 testid 를 달지
   // 않아 testid 로 세면 복원된 로그를 숨긴다. `:empty` 로도 못 잡는다 — 껍데기 안에 빈
@@ -1194,6 +1261,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       homeMapId: viewed.homeMapId,
       homeDecided: viewed.homeDecided,
       empty: isBlankIdleThread(viewed),
+      role: viewed.role,
     });
     syncThreadChrome(precomputedInfo);
     if (!panelRoot) return;
@@ -1942,7 +2010,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     viewed = thread;
     if (thread.scroll.following()) followConversationLog(thread.log);
     // 아무것도 남기지 않은 빈 스레드는 버린다 — 「새 대화」를 거듭 눌러도 빈 스레드가 쌓이지 않게.
-    if (isBlankIdleThread(prev) && threads.get(prev.id) === prev) {
+    // 단, 프로젝트 상주 리드 스레드는 비어 있어도 항상 유지한다.
+    if (prev !== leadThread && isBlankIdleThread(prev) && threads.get(prev.id) === prev) {
       prev.scroll.dispose();
       threads.delete(prev.id);
     }
@@ -2017,15 +2086,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   /** 저장된 대화에서 스레드를 만든다(로그까지 그린다). 범위는 기록의 것, 없으면 지금 프로젝트의 것. */
   const threadFromRecord = (record: ConversationRecord, announce: boolean): AiThread => {
     const index = isConversationMapIndex(record.mapIndex) ? record.mapIndex : undefined;
+    const role = storedThreadRole(index) ?? "worker";
     const stored = storedHomeMapId(index);
-    const decided = stored !== undefined ? stored : decidedThreadHomeMapId(record.entries);
+    const decided = role === "lead" ? null : (stored !== undefined ? stored : decidedThreadHomeMapId(record.entries));
     const changedRegions = storedChangedRegions(index) ?? extractStructuredChangedRegions(record.entries);
     const databaseTarget = storedDatabaseTarget(index) ?? extractDatabaseTargetFromEntries(record.entries) ?? null;
     const thread = newThread({
       id: record.id,
       scope: record.projectContextKey ?? conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
       homeMapId: decided ?? null,
-      homeDecided: decided !== undefined,
+      homeDecided: role === "lead" || decided !== undefined,
+      role,
       customTitle: storedCustomTitle(index) ?? null,
       ...(changedRegions ? { changedRegions } : {}),
       databaseTarget,
@@ -2069,7 +2140,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     hydrateAbort?.abort();
     hydrateAbort = null;
   };
-  const resetConversationState = (reason: "project-switch", resumeTarget: ConversationRecord | null = null): boolean => {
+  const resetConversationState = (
+    reason: "project-switch",
+    resumeTarget: ConversationRecord | null = null,
+    resumeLeadTarget: ConversationRecord | null = null,
+  ): boolean => {
     cancelConversationRecovery();
     closeAiAuthoringModal();
     clearPromptInspection();
@@ -2089,7 +2164,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         discardedEntries,
         abortedTurn: all.some((thread) => thread.turnBusy),
         droppedQueue: all.reduce((count, thread) => count + thread.pendingSends.length, 0),
-        resumed: resumeTarget !== null,
+        resumed: resumeTarget !== null || resumeLeadTarget !== null,
       },
     });
     // 먼저 ownership을 끊고 abort한 뒤 큐를 버린다. 늦은 finally는 시작 당시 붙잡은 스레드와 감사 항목에만 저장한다.
@@ -2101,18 +2176,29 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       thread.creationFeedRelease = null;
     }
     threads.clear();
+    leadOrchestrator.reset();
     const nextIdentity = store.getProjectIdentity();
     projectIdentityId = nextIdentity.id;
     const nextScope = conversationScopeKey(nextIdentity, store.getCurrent());
     aiThreadList().setScope(nextScope);
     void panelPendingWork.track(ensureThreadSeenScope(nextScope));
-    // 이어받을 대화가 있으면 그 스레드로 곧장 간다 — 버릴 id 를 발급하지 않는다.
-    viewThread(resumeTarget
+    // 새 프로젝트의 상주 리드 스레드를 복원하거나 생성한다(워커 스레드가 더 최근이어도 리드 기록을 잃지 않는다).
+    const leadRecord = resumeLeadTarget
+      ?? (resumeTarget && storedThreadRole(isConversationMapIndex(resumeTarget.mapIndex) ? resumeTarget.mapIndex : undefined) === "lead" ? resumeTarget : null);
+    const hydratedLead = leadRecord
+      ? threadFromRecord({ ...leadRecord, projectContextKey: leadRecord.projectContextKey ?? nextScope }, false)
+      : newThread({ id: genId("conv"), scope: nextScope, homeMapId: null, homeDecided: true, role: "lead" });
+    hydratedLead.role = "lead";
+    hydratedLead.homeMapId = null;
+    hydratedLead.homeDecided = true;
+    leadThread = hydratedLead;
+    const resumedThread = resumeTarget && resumeTarget.id !== hydratedLead.id
       ? threadFromRecord({ ...resumeTarget, projectContextKey: resumeTarget.projectContextKey ?? nextScope }, false)
-      : newThread({ id: genId("conv"), scope: nextScope, homeMapId: null, homeDecided: false }));
+      : hydratedLead;
+    viewThread(resumedThread);
     // 이어받는 전환은 시작 화면을 깔지 않는다 — 복원된 대화가 그 자리를 채운다(깜빡임 제거).
-    if (!resumeTarget) ensureStartScreen();
-    setStatus(resumeTarget ? "대화 복원됨" : "새 프로젝트 — 새 대화");
+    if (!resumeTarget && !leadRecord) ensureStartScreen();
+    setStatus(resumeTarget || leadRecord ? "대화 복원됨" : "새 프로젝트 — 새 대화");
     return hadConversation;
   };
 
@@ -2127,7 +2213,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     closeAiAuthoringModal();
     clearPromptInspection();
-    if (isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
+    if (!isLeadThread(viewed) && isBlankIdleThread(viewed) && viewed.homeDecided && viewed.homeMapId === homeMapId) {
       threadViewGeneration += 1;
       refreshComposerPlaceholderHook();
       return viewed;
@@ -2140,12 +2226,39 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       scope: conversationScopeKey(identity, store.getCurrent()),
       homeMapId,
       homeDecided: true,
+      role: "worker",
     });
     viewThread(thread);
     ensureStartScreen();
     setStatus("새 대화");
     return thread;
   };
+
+  /** 프로젝트 상주 리드 오케스트레이터 대화로 돌아간다(돌고 있는 워커 스레드는 유지). */
+  const openLeadThread = (): AiThread => {
+    workspace.showChat();
+    restoreCollapsed();
+    closeAiAuthoringModal();
+    clearPromptInspection();
+    if (!threads.has(leadThread.id)) {
+      const identity = store.getProjectIdentity();
+      leadThread = newThread({
+        id: genId("conv"),
+        scope: conversationScopeKey(identity, store.getCurrent()),
+        homeMapId: null,
+        homeDecided: true,
+        role: "lead",
+      });
+    }
+    if (viewed !== leadThread) {
+      persistThread(viewed);
+      viewThread(leadThread);
+    } else {
+      syncConversationState();
+    }
+    return leadThread;
+  };
+  openLeadThreadHook = openLeadThread;
 
   /** 스레드를 연다 — 메모리에 들고 있으면 즉시 바꾸고, 없으면 저장소에서 읽어 복원한다. 집 맵·바꾼 영역·자료집 항목도 함께 비춘다. */
   const openPanelThread = (id: string): Promise<void> => {
@@ -2248,18 +2361,39 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       holder.creationFeedRelease = null;
       threads.delete(id);
       if (wasViewed) {
-        const project = store.getCurrent();
-        const rawMapId = editorState.get().currentMapId;
-        const homeMapId = rawMapId && project.maps[rawMapId] ? rawMapId : null;
-        const replacement = newThread({
-          id: genId("conv"),
-          scope,
-          homeMapId,
-          homeDecided: homeMapId !== null,
-        });
-        viewThread(replacement);
+        if (holder === leadThread) {
+          const replacement = newThread({
+            id: genId("conv"),
+            scope,
+            homeMapId: null,
+            homeDecided: true,
+            role: "lead",
+          });
+          leadThread = replacement;
+          viewThread(replacement);
+        } else {
+          const project = store.getCurrent();
+          const rawMapId = editorState.get().currentMapId;
+          const homeMapId = rawMapId && project.maps[rawMapId] ? rawMapId : null;
+          const replacement = newThread({
+            id: genId("conv"),
+            scope,
+            homeMapId,
+            homeDecided: homeMapId !== null,
+            role: "worker",
+          });
+          viewThread(replacement);
+        }
         ensureStartScreen();
         setStatus("새 대화");
+      } else if (holder === leadThread) {
+        leadThread = newThread({
+          id: genId("conv"),
+          scope,
+          homeMapId: null,
+          homeDecided: true,
+          role: "lead",
+        });
       }
     }
     return panelPendingWork.track((async () => {
@@ -2278,8 +2412,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   activePanelThreads = {
     startThreadFor: startPanelThreadFor,
     openThread: openPanelThread,
+    openLead: openLeadThread,
     renameThread: renamePanelThread,
     deleteThread: deletePanelThread,
+  };
+  openWorkerThreadHook = (threadId) => { void openPanelThread(threadId); };
+  abortWorkerThreadHook = (threadId) => {
+    const target = threads.get(threadId);
+    if (target) abortThreadTurn(target);
   };
   triggerStartPanelThreadFor = (homeMapId) => { startPanelThreadFor(homeMapId); };
 
@@ -2305,7 +2445,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     persistThread(prev);
     const identity = store.getProjectIdentity();
     projectIdentityId = identity.id;
-    viewThread(newThread({ id: genId("conv"), scope: conversationScopeKey(identity, store.getCurrent()), homeMapId: null, homeDecided: false }));
+    const nextLead = newThread({ id: genId("conv"), scope: conversationScopeKey(identity, store.getCurrent()), homeMapId: null, homeDecided: true, role: "lead" });
+    leadThread = nextLead;
+    viewThread(nextLead);
     ensureStartScreen();
     setStatus("새 대화");
     toast("새 대화를 시작했습니다. 이전 대화는 기록에 저장됐습니다.", "ok");
@@ -2327,10 +2469,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 조회는 비동기(IndexedDB)다. 그 사이 또 전환됐으면 뒤의 전환이 처리한다 — 낡은 결과로 리셋하지 않는다.
     const generation = ++adoptGeneration;
     const nextScope = conversationScopeKey(store.getProjectIdentity(), store.getCurrent());
-    const resumed = await loadLatestConversationForScope(nextScope);
+    const [resumedLead, resumed] = await Promise.all([
+      loadLatestLeadConversationForScope(nextScope),
+      loadLatestConversationForScope(nextScope),
+    ]);
     if (disposed || generation !== adoptGeneration) return;
-    const hadConversation = resetConversationState("project-switch", resumed);
-    if (resumed) {
+    const hadConversation = resetConversationState("project-switch", resumed, resumedLead);
+    if (resumed || resumedLead) {
       // 부팅 지연 로드에서도 매번 뜨면 소음이다 — 정말 다른 대화를 밀어냈을 때만 알린다.
       if (hadConversation) toast("프로젝트를 바꿔 그 프로젝트의 이전 대화를 이어갑니다.", "ok");
       return;
@@ -3363,7 +3508,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     readonly slotTicket?: MapRunTicket;
     /** 대기열·분류 단계에서 미리 만든 사용자 항목과 꼬리 — 이어받아 표지가 끊기지 않게 한다. */
     readonly preTurnUserEntry?: AuditEntry;
-    readonly preTail?: (entries: readonly AuditEntry[]) => AuditEntry[] }): Promise<void> => {
+    readonly preTail?: (entries: readonly AuditEntry[]) => AuditEntry[];
+    /** 프로젝트 상주 리드 오케스트레이터 턴 옵션. */
+    readonly leadOrchestrator?: boolean;
+    readonly leadWorkers?: readonly LeadWorkerSummary[];
+    readonly leadSelection?: LeadWorkerRegion & { readonly mapId: string };
+    readonly onLeadAction?: (action: LeadActionEvent) => void;
+    /** 단일 맵 워커가 트리 루트(startMapId)여도 다른 독립 맵을 잠그지 않게 분리할 맵 id 목록. */
+    readonly independentMapIds?: readonly string[]; }): Promise<void> => {
     // 보낸 스레드를 붙잡는다 — 감사 행·저장·말풍선은 끝날 때 보이는 스레드가 아니라 이 스레드에 붙는다.
     const thread = opts.thread ?? viewed;
     // 프로젝트를 바꿔 접힌 스레드(창이 더는 들고 있지 않다)에서는 새 실행을 시작하지 않는다 — 분류가 전환 뒤에 끝난 경우.
@@ -3413,7 +3565,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     thread.liveStatus?.root.remove();
     // 작업 스트림 카드(목업 v4): 조수별 도구 호출·실제 인자·결과·걸린 시간·모델 글·할 일·일꾼 미리보기. 옛 한 줄 상태는 머리줄로 품는다.
     const turnBase = store.getCurrent();
-    const turnFirstMvp = firstMvpRoute(turnBase, command.task).firstMvp;
+    const turnFirstMvp = !opts.leadOrchestrator && firstMvpRoute(turnBase, command.task).firstMvp;
     const turnLiveStatus = createAiRunStream({
       live: createAiLiveStatus({ baseProject: turnBase }),
       team: command.mode === "team",
@@ -3437,8 +3589,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     thread.creationFeedRelease?.();
     thread.creationFeedRelease = watchCharacterMaking(turnCreations);
     // 작업 스트림·만든 것 카드는 컴포저 위 공용 자리에 선다 — 보이는 스레드의 것만.
+    // 리드 오케스트레이터 턴은 읽기 전용이므로 백그라운드 워커의 스토어 반영을 리드 생성 카드로 귀속시키지 않는다.
     mountTurnChrome(thread);
-    const unsubscribeCreations = store.subscribe((project) => turnCreations.observe(project));
+    const unsubscribeCreations = opts.leadOrchestrator
+      ? () => {}
+      : store.subscribe((project) => turnCreations.observe(project));
     // 호출자(dispatch·부팅)가 이미 잠갔으면 그 번호를 쓴다. 아니면 이 턴이 잠근다.
     // 어느 쪽이든 finally 가 그 번호일 때만 연다 — 늦게 끝난 턴이 다음 턴을 풀지 않는다.
     if (!thread.composerOwner) claimThreadComposer(thread, new AbortController(), (value) => setThreadBusy(thread, value));
@@ -3497,12 +3652,28 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       },
     });
     const isBackgroundTicket = opts.slotTicket ? !opts.slotTicket.foreground : false;
+    const isolateSurface = isBackgroundTicket || opts.leadOrchestrator === true;
     let turnPhase: string | undefined;
+    let lastWorkerAssistant = "";
+    let lastWorkerError = "";
     beginAiBackgroundActivity();
     try {
       await runPiCommand(command, {
-        ...(isBackgroundTicket ? { background: true, focus: "visible-only" as const } : {}),
-        onEvent: event => { if (noteTeamProgress(teamProgress, event)) persistInFlight(); progress.event(event); featureChecklist.event(event); turnLiveStatus.event(event); turnReference.event(event); reportPiImageUnavailable(event); thread.regionWarnings = regionWarningsFromEvent(event) ?? thread.regionWarnings; },
+        ...(isolateSurface ? { background: true, focus: "visible-only" as const } : {}),
+        onEvent: event => {
+          let nested = event;
+          while (nested.type === "agent_event") nested = nested.event;
+          if (nested.type === "lead_action") opts.onLeadAction?.(nested.action);
+          if (nested.type === "assistant" && nested.text.trim()) lastWorkerAssistant = nested.text.trim();
+          if (nested.type === "error" && nested.message.trim()) lastWorkerError = nested.message.trim();
+          if (noteTeamProgress(teamProgress, event)) persistInFlight();
+          progress.event(event);
+          featureChecklist.event(event);
+          turnLiveStatus.event(event);
+          turnReference.event(event);
+          reportPiImageUnavailable(event);
+          thread.regionWarnings = regionWarningsFromEvent(event) ?? thread.regionWarnings;
+        },
         onActivity: (state) => {
           turnPhase = state.phase;
           if (isBackgroundTicket && opts.slotTicket) reportBackgroundBoard(opts.slotTicket.id, state);
@@ -3528,7 +3699,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         threadId: thread.id,
         signal: piRun.signal,
         showChangeReceipt: (receipt) => showPiChangeReceipt(thread, receipt, reviewCard ?? undefined),
-        onReviewResolved: (applied) => { reviewCard?.finish({ ok: true, message: applied ? "적용 완료" : "버림" }); },
+        onReviewResolved: (applied) => {
+          reviewCard?.finish({ ok: true, message: applied ? "적용 완료" : "버림" });
+          if (thread.leadWorkerId) leadOrchestrator.resolveReview(thread.id, applied);
+        },
         // 종료 4축 — 세션이 없는 Pi 경로가 직접 게시한다(2026-09-11 실측: 20턴 내내 미렌더).
         setRunOutcome: (outcome) => { thread.piRunOutcome = outcome; if (thread === viewed) refreshRunOutcome(); },
         // Pi 경로는 세션도 없고 auditHistory 를 채우는 곳도 없어서, 브리지 audit() 이 늘 빈 배열이었다
@@ -3562,6 +3736,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         },
       }, {
         ...piRunOptionsFor(plan, opts),
+        ...(opts.leadOrchestrator ? { leadOrchestrator: true, ...(opts.leadWorkers ? { leadWorkers: opts.leadWorkers } : {}), ...(opts.leadSelection ? { leadSelection: opts.leadSelection } : {}) } : {}),
+        ...(opts.independentMapIds?.length ? { independentMapIds: opts.independentMapIds } : {}),
         resume: { key: runResumeKey, ...(resumed ? { from: resumed.from, ...(resumed.doneMapIds.length ? { doneMapIds: resumed.doneMapIds } : {}) } : {}) },
         ...(opts?.images?.length ? { userImages: opts.images } : {}),
         ...(command.goalMode ? { maxTurns: GOAL_MAX_TURNS, timeoutMs: GOAL_TIMEOUT_MS } : {}),
@@ -3573,7 +3749,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       unsubscribeCreations();
       turnCreations.observe(store.getCurrent());
       progress.finish();
-      const phase = isBackgroundTicket ? turnPhase : (turnPhase ?? currentTeamActivity()?.phase);
+      const phase = isolateSurface ? turnPhase : (turnPhase ?? currentTeamActivity()?.phase);
       if (isBackgroundTicket && opts.slotTicket && phase !== "검토 대기") {
         reportBackgroundBoard(opts.slotTicket.id, null);
       }
@@ -3598,6 +3774,34 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         thread.controller.auditHistory.push(turnUserEntry);
       }
       persistThread(thread);
+      if (thread.leadWorkerId && !disposed && threads.get(leadThread.id) === leadThread) {
+        const stopped = phase !== "검토 대기" && (phase === "중단" || piRun.signal.aborted);
+        const settlementStatus = phase === "검토 대기"
+          ? "review" as const
+          : phase === "실패"
+            ? "failed" as const
+            : stopped
+              ? "cancelled" as const
+              : "done" as const;
+        const reported = leadOrchestrator.reportWorkerSettled(
+          thread.id,
+          {
+            status: settlementStatus,
+            ...(lastWorkerAssistant ? { summary: lastWorkerAssistant.slice(0, 220) } : {}),
+            ...(lastWorkerError ? { error: lastWorkerError.slice(0, 220) } : {}),
+          },
+          leadThread.log,
+        );
+        if (reported) {
+          leadThread.controller.auditHistory.push({
+            kind: "status",
+            text: reported.auditText,
+            at: new Date(now()).toISOString(),
+          });
+          persistThread(leadThread);
+          syncGlassIdle();
+        }
+      }
       if (thread === viewed) refreshComposerPlaceholderHook();
     }
     } finally {
@@ -3889,11 +4093,27 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     });
   };
   const threadTitleOf = (threadId: string): string => knownThreadTitle(threadId) ?? "다른 스레드";
+  const leadHistoryNote = (entries: readonly AuditEntry[]): string | null => {
+    const lines: string[] = [];
+    for (const entry of entries) {
+      if (entry.kind === "user") {
+        lines.push(`- 사용자: ${entry.text.replace(/\s+/gu, " ").trim().slice(0, 260)}`);
+      } else if (entry.kind === "assistant") {
+        lines.push(`- 리드: ${entry.text.replace(/\s+/gu, " ").trim().slice(0, 260)}`);
+      } else if (entry.kind === "status" && /^\[(완료|실패|취소됨|검토 대기|워커 )/u.test(entry.text)) {
+        lines.push(`- 보고: ${entry.text.replace(/\s+/gu, " ").trim().slice(0, 260)}`);
+      }
+    }
+    const recent = lines.slice(-16);
+    if (recent.length === 0) return null;
+    return `[이전 리드 대화 및 워커 보고]\n${recent.join("\n")}`;
+  };
   const dispatchPiSendInner = async (thread: AiThread, req: {
     readonly text: string;
     readonly closedDecisionNote?: string;
     readonly handoff: { readonly display: string; readonly full: string; readonly team?: boolean; readonly images?: readonly string[] } | null;
     readonly selection: PanelMapContext["selection"];
+    readonly delegatedWorker?: { readonly workerId: string; readonly role: "builder" | "reviewer" };
   }): Promise<void> => {
     if (disposed || threads.get(thread.id) !== thread) return;
     warmDialogueMeasurerOnce();
@@ -3907,18 +4127,30 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const shown = req.handoff || clarified ? req.text : baseText;
     const runText = req.closedDecisionNote ? `${baseText}\n\n${req.closedDecisionNote}` : baseText;
     const project = store.getCurrent();
-    const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;
+    const isDelegated = Boolean(req.delegatedWorker);
+    const isLead = isLeadThread(thread) && !isDelegated;
+    const rawCurrentMapId = editorState.get().currentMapId;
+    const currentMapId = rawCurrentMapId && project.maps[rawCurrentMapId] ? rawCurrentMapId : null;
+    const runMapId = isLead
+      ? currentMapId
+      : (thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null);
     const mapKey = runMapId ?? "__project__";
-    const turnSelection = req.selection && (runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
-    thread.regionTurn = turnSelection
+    const turnSelection = req.selection && (isLead || runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
+    thread.regionTurn = !isLead && turnSelection
       ? { mapId: turnSelection.mapId, region: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }, instruction: shown }
       : null;
     thread.regionWarnings = [];
-    const explicit = parsePiCommand(runText, project, runMapId);
-    const exclusive = req.handoff?.team === true || explicit?.mode === "team"
-      || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team;
+    const explicit = isDelegated ? null : parsePiCommand(runText, project, runMapId);
+    const isWelcomeHandoff = Boolean(req.handoff && req.handoff.full.trim() !== req.handoff.display.trim());
+    const isLeadOrchestrationTurn = isLead && !explicit && req.handoff?.team !== true && !isWelcomeHandoff;
+    const exclusive = isLeadOrchestrationTurn
+      ? false
+      : isDelegated
+        ? (runMapId === null && req.delegatedWorker?.role !== "reviewer")
+        : (req.handoff?.team === true || explicit?.mode === "team"
+          || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team);
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
+    const runRegion: MapRunRegion | null = !isLeadOrchestrationTurn && !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
       ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
       : null;
     const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
@@ -3926,20 +4158,26 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         ? { ...cmd, region: { mapId: runMapId, ...runRegion } }
         : cmd;
     const queue = mapRunQueue();
-    const otherBlocking = openAssistantDecisions().filter((d) => {
+    const otherBlocking = isLeadOrchestrationTurn ? [] : openAssistantDecisions().filter((d) => {
       if (d.threadId === undefined || d.threadId === thread.id) return false;
       if (exclusive || d.runKey === undefined || d.runKey === "*") return true;
       if (d.runKey !== mapKey) return false;
       if (runRegion && d.region) return mapRunRegionsOverlap(runRegion, d.region);
       return true;
     });
-    const canClaimForeground = teamBusOwner === null && thread === viewed
+    const canClaimForeground = !isDelegated && !isLeadOrchestrationTurn
+      && teamBusOwner === null && thread === viewed
       && queue.forMap(mapKey, runRegion ?? undefined).length === 0 && !(exclusive && queue.running().length > 0)
       && queue.running().length < MAP_RUN_CONCURRENCY;
     if (canClaimForeground) teamBusOwner = thread;
-    const slot = acquireThreadMapSlot(thread, mapKey, shown, exclusive, canClaimForeground, runRegion);
-    thread.foregroundRunKey = exclusive ? "*" : mapKey;
-    thread.foregroundRunRegion = runRegion ?? undefined;
+    const slot = isLeadOrchestrationTurn
+      ? null
+      : acquireThreadMapSlot(thread, mapKey, shown, exclusive, canClaimForeground, runRegion);
+    if (req.delegatedWorker && slot) {
+      leadOrchestrator.attachTicket(req.delegatedWorker.workerId, slot.ticket.id);
+    }
+    thread.foregroundRunKey = isLeadOrchestrationTurn ? undefined : (exclusive ? "*" : mapKey);
+    thread.foregroundRunRegion = isLeadOrchestrationTurn ? undefined : (runRegion ?? undefined);
     const turnGate = new AbortController();
     const turnOwner = claimThreadComposer(thread, turnGate, (value) => setThreadBusy(thread, value));
     thread.abortNoticeShown = false;
@@ -3987,35 +4225,71 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     thread.pendingTails.add(queuedTail);
     persistThread(thread);
     if (thread === viewed) refreshComposerPlaceholderHook();
-    if (slot.ticket.status === "waiting") {
+    if (slot && slot.ticket.status === "waiting") {
       setStatusFor(thread, "앞 작업 끝나는 중…");
     }
     let progress: AiCanvasProgress | null = null;
     let claimedSlot: { readonly signal: AbortSignal; readonly release: () => void } | null = null;
     let settledInRunPiTurn = false;
+    let earlySettlement: { readonly status: "done" | "review" | "failed" | "cancelled"; readonly summary?: string; readonly error?: string } | null = null;
     try {
-      claimedSlot = await slot.waitForStart();
-      if (!claimedSlot || turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
-        if (!disposed && threads.get(thread.id) === thread) {
-          if (!thread.abortNoticeShown) {
-            thread.logHost.appendBubble("system", "사용자가 중단했습니다.");
-            thread.abortNoticeShown = true;
+      if (slot) {
+        claimedSlot = await slot.waitForStart();
+        if (!claimedSlot || turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+          earlySettlement = { status: "cancelled" };
+          if (!disposed && threads.get(thread.id) === thread) {
+            if (!thread.abortNoticeShown) {
+              thread.logHost.appendBubble("system", "사용자가 중단했습니다.");
+              thread.abortNoticeShown = true;
+            }
+            finishWorkCard({ ok: false, message: "중단" }, thread);
+            setStatusFor(thread, "대기");
           }
-          finishWorkCard({ ok: false, message: "중단" }, thread);
-          setStatusFor(thread, "대기");
+          return;
         }
-        return;
       }
       progress = startThreadCanvasProgress(thread, shown);
       thread.canvasProgress = progress;
       await progress.paint();
       if (turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread || thread.canvasProgress !== progress) {
+        earlySettlement = { status: "cancelled" };
         return;
       }
+      if (isLeadOrchestrationTurn) {
+        const ownerIdentity = projectIdentityId;
+        const historyNote = leadHistoryNote(threadEntries(thread));
+        settledInRunPiTurn = true;
+        await runPiTurn(
+          { mode: "single", mapIds: [], task: runText },
+          shown,
+          { readOnly: true, planOnly: false, maxTurns: 16, thinkingLevel: "medium" },
+          {
+            thread,
+            slotClaimed: true,
+            echoed: true,
+            runMapId,
+            leadOrchestrator: true,
+            leadWorkers: leadOrchestrator.snapshot(),
+            ...(turnSelection ? { leadSelection: turnSelection } : {}),
+            ...(historyNote ? { intentNote: historyNote } : {}),
+            onLeadAction: (action) => handleLeadActionHook(action, thread, ownerIdentity),
+            preTurnUserEntry: turnUserEntry,
+            preTail: queuedTail,
+            ...(req.handoff ? { sentText: baseText } : {}),
+            ...(req.handoff?.images?.length ? { images: req.handoff.images } : {}),
+          },
+        );
+        if (!thread.turnBusy) finishWorkCard({ ok: true }, thread);
+        return;
+      }
+      const independentMapIds = isDelegated && runMapId
+        ? Object.keys(store.getCurrent().maps).filter((id) => id !== runMapId)
+        : undefined;
       if (explicit) {
         settledInRunPiTurn = true;
         await runPiTurn(withRunRegion(explicit), shown, null, {
-          thread, slotClaimed: true, echoed: true, runMapId, slotTicket: slot.ticket,
+          thread, slotClaimed: true, echoed: true, runMapId, ...(slot ? { slotTicket: slot.ticket } : {}),
+          ...(independentMapIds?.length ? { independentMapIds } : {}),
           preTurnUserEntry: turnUserEntry, preTail: queuedTail,
           ...(req.handoff ? { sentText: baseText } : {}),
           ...(req.handoff?.images?.length ? { images: req.handoff.images } : {}),
@@ -4030,9 +4304,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
       } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        earlySettlement = { status: "failed", error: reason.slice(0, 220) };
         if (thread.composerOwner !== turnOwner || disposed || threads.get(thread.id) !== thread) return;
         if (turnSelection) restoreSubmittedSelectionIfUntouched(turnSelection);
-        const reason = error instanceof Error ? error.message : String(error);
         finishWorkCard({ ok: false, message: aiFailureTitle(describeAiFailure(reason).kind) }, thread);
         refreshSendEnabled();
         setStatusFor(thread, "대기");
@@ -4041,6 +4316,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         return;
       }
       if (turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+        earlySettlement = { status: "cancelled" };
         return;
       }
       if (classified.clarify) {
@@ -4050,6 +4326,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         renderQuickReplies(classified.clarify, thread);
         finishWorkCard({ ok: true, message: "되묻기" }, thread);
         setStatusFor(thread, "대기");
+        earlySettlement = { status: "review", summary: `추가 확인 필요: ${classified.clarify.slice(0, 200)}` };
         return;
       }
       const beforeWorkCard = (line: HTMLElement): void => {
@@ -4059,14 +4336,29 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (classified.widenLine) beforeWorkCard(say("assistant", classified.widenLine));
       const planImages = await imagePlanImages(classified.widen, (note) => beforeWorkCard(say("system", note)), (line) => setStatusFor(thread, line));
       if (turnGate.signal.aborted || disposed || threads.get(thread.id) !== thread) {
+        earlySettlement = { status: "cancelled" };
         return;
       }
       const turnImages = [...(req.handoff?.images ?? []), ...planImages.images];
       const beforePlanTurn = planImages.images.length ? structuredClone(store.getCurrent()) : null;
+      const workerCommand: ParsedPiCommand = isDelegated
+        ? {
+          ...withRunRegion(classified.command),
+          mode: "single",
+          ...(runMapId ? { mapIds: [runMapId], scopedByUser: true } : {}),
+        }
+        : withRunRegion(classified.command);
+      const effectivePlan: PiRunPlan = isDelegated
+        ? (req.delegatedWorker?.role === "reviewer"
+          ? { ...classified.plan, readOnly: true, planOnly: false }
+          : { ...classified.plan, readOnly: false, planOnly: false })
+        : classified.plan;
       settledInRunPiTurn = true;
-      await runPiTurn(withRunRegion(classified.command), shown, classified.plan, {
+      await runPiTurn(workerCommand, shown, effectivePlan, {
         thread, questionPromoted: classified.questionPromoted, slotClaimed: true, echoed: true, runMapId,
-        slotTicket: slot.ticket, preTurnUserEntry: turnUserEntry, preTail: queuedTail,
+        ...(slot ? { slotTicket: slot.ticket } : {}),
+        ...(independentMapIds?.length ? { independentMapIds } : {}),
+        preTurnUserEntry: turnUserEntry, preTail: queuedTail,
         ...(classified.initialToolNames ? { initialToolNames: classified.initialToolNames } : {}),
         intentNote: planImages.note ? [planImages.note, classified.intentNote].filter(Boolean).join("\n\n") : classified.intentNote,
         timing: classified.timing,
@@ -4077,8 +4369,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (beforePlanTurn) void planFollowAfterTurn(beforePlanTurn, planImages, thread);
     } catch (error) {
       // runPiTurn 이 거절해도 잠금 finally 는 돈다. 여기서 삼키지 않으면 클릭 핸들러의 약속이 미처리 거절이 된다.
+      const msg = error instanceof Error ? error.message : String(error);
+      earlySettlement ??= { status: "failed", error: msg.slice(0, 220) };
       if (!disposed && threads.get(thread.id) === thread) {
-        say("system", `실행하지 못했습니다: ${error instanceof Error ? error.message : String(error)}`);
+        say("system", `실행하지 못했습니다: ${msg}`);
       }
     } finally {
       thread.pendingTails.delete(queuedTail);
@@ -4087,6 +4381,19 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           thread.controller.auditHistory.push(turnUserEntry);
         }
         persistThread(thread);
+      }
+      if (req.delegatedWorker && !settledInRunPiTurn && !disposed && threads.get(leadThread.id) === leadThread) {
+        const outcome = earlySettlement ?? { status: turnGate.signal.aborted ? "cancelled" as const : "failed" as const };
+        const reported = leadOrchestrator.reportWorkerSettled(thread.id, outcome, leadThread.log);
+        if (reported) {
+          leadThread.controller.auditHistory.push({
+            kind: "status",
+            text: reported.auditText,
+            at: new Date(now()).toISOString(),
+          });
+          persistThread(leadThread);
+          syncGlassIdle();
+        }
       }
       claimedSlot?.release();
       progress?.finish();
@@ -4111,6 +4418,53 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   };
   const dispatchPiSend: typeof dispatchPiSendInner = (thread, req) =>
     withActivePiForeground(() => dispatchPiSendInner(thread, req));
+  // 리드의 `delegate_worker` / `cancel_worker` 액션 처리 — 독립 워커 스레드를 백그라운드 병렬 실행한다.
+  handleLeadActionHook = (action: LeadActionEvent, ownerThread: AiThread, ownerIdentity: string): void => {
+    if (disposed || projectIdentityId !== ownerIdentity || threads.get(ownerThread.id) !== ownerThread) return;
+    if (action.kind === "cancel") {
+      leadOrchestrator.cancelWorker(action.workerId);
+      return;
+    }
+    const project = store.getCurrent();
+    // 리드가 턴 도중 참조한 맵이 그 사이 삭제됐으면 프로젝트 전체로 넓히지 않고 즉시 실패 보고한다.
+    if (action.mapId && !project.maps[action.mapId]) {
+      const failedThreadId = `missing_${action.workerId}`;
+      const missingAction = { ...action, mapId: null };
+      leadOrchestrator.registerDelegation(missingAction, failedThreadId, ownerThread.log);
+      const reported = leadOrchestrator.reportWorkerSettled(
+        failedThreadId,
+        { status: "failed", error: `대상 맵('${action.mapId}')이 삭제되어 위임 작업을 시작할 수 없습니다.` },
+        ownerThread.log,
+      );
+      if (reported) {
+        ownerThread.controller.auditHistory.push({ kind: "status", text: reported.auditText, at: new Date(now()).toISOString() });
+        persistThread(ownerThread);
+      }
+      syncGlassIdle();
+      return;
+    }
+    const targetMapId = action.mapId ?? null;
+    const workerThread = newThread({
+      id: genId("conv"),
+      scope: scopeOf(ownerThread),
+      homeMapId: targetMapId,
+      homeDecided: true,
+      role: "worker",
+      leadWorkerId: action.workerId,
+      customTitle: action.title,
+    });
+    leadOrchestrator.registerDelegation(action, workerThread.id, ownerThread.log);
+    syncGlassIdle();
+    const workerSelection = targetMapId && action.region
+      ? { mapId: targetMapId, ...action.region }
+      : null;
+    void dispatchPiSend(workerThread, {
+      text: action.task,
+      handoff: null,
+      selection: workerSelection,
+      delegatedWorker: { workerId: action.workerId, role: action.role ?? "builder" },
+    });
+  };
   /**
    * 영역 드래그 지시가 현재 스레드를 이어 쓸지, 새 스레드로 분기할지 결정한다.
    * - 다른 맵 스레드·작업/대기 중인 스레드면 분기한다.
@@ -4152,17 +4506,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     if (!ensureConfigReadyForSend()) return;
     const turnSelection = activeTurnSelection();
-    // 영역 드래그로 시킨 일은 이미 작업 중인 스레드(또는 다른 맵 스레드)에 줄 세우지 않고 새 스레드로 분기한다.
-    // 겹치지 않는 영역이면 aiMapRunQueue 가 같은 맵에서도 동시에 실행하고, 겹치면 각 스레드로 분리된 채 차례를 기다린다.
-    if (turnSelection && store.getCurrent().maps[turnSelection.mapId]) {
+    // 영역 드래그로 시킨 일은 이미 작업 중인 워커 스레드(또는 다른 맵 워커 스레드)에 줄 세우지 않고 새 스레드로 분기한다.
+    // 리드 입력창에서 직접 보낸 경우에는 리드 세션을 벗어나지 않고 선택 영역을 leadSelection 컨텍스트로 넘긴다.
+    if (!isLeadThread(thread) && turnSelection && store.getCurrent().maps[turnSelection.mapId]) {
       if (shouldBranchRegionThread(thread, turnSelection.mapId, turnSelection)) {
         thread = startPanelThreadFor(turnSelection.mapId);
       }
     }
     const say = (role: AiBubbleRole, text: string): HTMLElement => thread.logHost.appendBubble(role, text);
     // 첫 사용자 말이면 이 순간의 현재 맵을 이 스레드의 집 맵으로 굳힌다.
-    // `startThreadFor(null)` 이나 기록에서 이미 확정된 스레드(`homeDecided === true`)는 그대로 둔다.
-    if (!thread.homeDecided) {
+    // 리드 스레드와 `startThreadFor(null)`·기록 확정 스레드(`homeDecided === true`)는 그대로 둔다.
+    if (!isLeadThread(thread) && !thread.homeDecided) {
       thread.homeMapId = turnSelection?.mapId ?? editorState.get().currentMapId ?? null;
       thread.homeDecided = true;
       syncConversationState();
@@ -4422,7 +4776,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const info = viewedThreadPresentation();
     const placeholder = formatComposerPlaceholder(
       isAiConfigReady(aiConfig, getAiConnectionStatus(aiConfig)),
-      { empty: info.empty, homeLabel: info.homeLabel },
+      { empty: info.empty, homeLabel: info.homeLabel, isLead: info.isLead, currentMapLabel: info.currentMapName },
     );
     setComposerPlaceholder(placeholder);
     syncConversationState(info);
@@ -5227,6 +5581,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
 
   // ── 데크: 레일 → 기록 → 컴포저를 한 유리 표면에 담는다(제안서 A, D1) ──
   const rail = createDeckRail();
+  setRailRoleNameHook = (name) => rail.setRoleName(name);
   rail.root.querySelector(".ai-deck-rail-who")?.append(threadHead);
   // Primary actions stay in the header; secondary controls keep their original
   // handlers and popovers, but live in the labelled overflow menu.
@@ -5282,6 +5637,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     },
   });
   rail.root.after(laneSummary.root);
+  laneSummary.root.after(backToLeadBar);
 
   /**
    * AI 미연결 잠금 막. 채팅창 위를 덮어 "지금은 쓸 수 없다" 를 몸으로 알게 한다.
@@ -6091,6 +6447,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     },
     abort: () => abortActiveTurn(),
     openThread: (id) => { void openPanelThread(id); },
+    openLead: () => { openLeadThread(); },
     startThread: (homeMapId, options) => { startPanelThreadFor(homeMapId, options?.reveal !== false); },
     renameThread: (id, title) => renamePanelThread(id, title),
     deleteThread: (id) => deletePanelThread(id),
@@ -6136,12 +6493,26 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       // must complete before the preset enters the composer or starts a turn.
       await whenAiChatPanelSettled();
       if (!current()) return;
-      // Boot handoffs use the same slot as typed turns, including classification.
+      const isWelcomeHandoff = Boolean(displayText && displayText.trim() !== text.trim()) || runOptions?.team === true || Boolean(runOptions?.images?.length);
+      const config = loadAiConfig();
+      if (!isAiConfigReady(config, getAiConnectionStatus(config))) { preserve(); return; }
+      // 하단 캔버스 명령 바("리드에게 시키기")는 워커 스레드 열람 중이어도 항상 상주 리드로 라우팅하며,
+      // 리드가 작업 중이면 드롭하지 않고 leadThread.pendingSends 대기열에 쌓는다.
+      if (!isWelcomeHandoff) {
+        const targetLead = openLeadThread();
+        if (input.value.trim() === shown) { input.value = ""; composerHandoff = null; syncInputHeight(); }
+        if (targetLead.turnBusy) {
+          targetLead.pendingSends.push({ kind: "pi", text, handoff: null, selection: activeTurnSelection() });
+          refreshQueueIndicator();
+          return;
+        }
+        await dispatchPiSend(targetLead, { text, handoff: null, selection: activeTurnSelection() });
+        return;
+      }
+      // Welcome boot handoffs use the same slot as typed turns, including classification.
       if (!(await waitUntilIdle(120_000)) || !current()) { preserve(); return; }
       const thread = viewed;
       if (thread.turnBusy) { preserve(); return; }
-      const config = loadAiConfig();
-      if (!isAiConfigReady(config, getAiConnectionStatus(config))) { preserve(); return; }
       if (input.value.trim() === shown) { input.value = ""; composerHandoff = null; syncInputHeight(); }
       const bootAbort = new AbortController();
       const bootOwner = claimThreadComposer(thread, bootAbort, (value) => setThreadBusy(thread, value));
@@ -6197,10 +6568,30 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // Transcript adoption is not execution admission; an interrupted request must not be resent at boot.
   const restoreLatestForBoot = async (): Promise<void> => {
     const bootGeneration = threadViewGeneration;
-    const record = await loadLatestConversationForScope(currentProjectContextKey);
+    const [leadRecord, latestRecord] = await Promise.all([
+      loadLatestLeadConversationForScope(currentProjectContextKey),
+      loadLatestConversationForScope(currentProjectContextKey),
+    ]);
+    const record = leadRecord ?? latestRecord;
     if (disposed || !record || bootGeneration !== threadViewGeneration) return;
     if (scopeOf(viewed) !== currentProjectContextKey) return; // 프로젝트가 바뀌었다 — adopt 가 처리했다.
     if (viewed.turnBusy || viewed.controller.session !== null || viewed.controller.auditHistory.length > 0 || input.value.trim().length > 0) return;
+    if (leadRecord) {
+      const hydrated = threads.get(leadRecord.id) ?? threadFromRecord(leadRecord, false);
+      hydrated.role = "lead";
+      hydrated.homeMapId = null;
+      hydrated.homeDecided = true;
+      const oldLead = leadThread;
+      leadThread = hydrated;
+      viewThread(hydrated);
+      if (oldLead !== hydrated && isBlankIdleThread(oldLead)) {
+        oldLead.scroll.dispose();
+        threads.delete(oldLead.id);
+      }
+      if (!collapsed) void markThreadSeen(scopeOf(hydrated), hydrated.id, Math.max(now(), leadRecord.savedAt));
+      setStatusFor(hydrated, "대화 복원됨");
+      return;
+    }
     restoreConversationRecord(record, "auto");
   };
   void panelPendingWork.track(restoreLatestForBoot());
@@ -6213,6 +6604,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     cancelInputHeightSync();
     activePanelThreads = null;
     teamBusOwner = null;
+    offLeadOrchestrator();
+    leadOrchestrator.dispose();
     quotaChip.dispose();
     const allThreads = [...new Set([...threads.values(), viewed])];
     for (const thread of allThreads) {

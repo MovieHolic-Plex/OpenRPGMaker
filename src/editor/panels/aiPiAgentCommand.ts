@@ -44,6 +44,7 @@ import type { StoreCardRequest } from "@/editor/tools/storeTools";
 import { mergeMapBundles } from "@/ai/piAgent/mapBundle";
 import { USER_IMAGES_DROPPED_STATUS } from "@/ai/piAgent/userImages";
 import { changedProjectKeys, restoreCheckpointProject, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentMode, type PiAgentStats, type PiAgentThinkingLevel } from "@/ai/piAgent/protocol";
+import type { LeadWorkerRegion, LeadWorkerSummary } from "@/ai/piAgent/leadOrchestrator";
 import {
   createTeamBoardState,
   markTeamBoardAborted,
@@ -257,6 +258,12 @@ export interface PiRunOptions {
   readonly sessionKey?: string;
   /** 앱 재시작 뒤 이어 하기 열쇠(src/ai/piAgent/runResume.ts). 실행 단계가 워커 하나일 때만 싣는다 — 여럿이면 기록이 서로 덮는다. */
   readonly resume?: import("@/ai/piAgent/runResume").PiRunResumeRequest;
+  /** 프로젝트 상주 리드 오케스트레이터 실행(읽기 전용 + 비동기 워커 위임/조회/취소). 잠금 없이 동시 실행한다. */
+  readonly leadOrchestrator?: boolean;
+  readonly leadWorkers?: readonly LeadWorkerSummary[];
+  readonly leadSelection?: LeadWorkerRegion & { readonly mapId: string };
+  /** 단일 맵 워커가 시작 맵(트리 루트)일 때도 다른 독립 맵을 함께 잠그지 않도록 분리할 맵 id 목록. */
+  readonly independentMapIds?: readonly string[];
 }
 
 /** 적용 뒤 영수증(지금 → 적용 후) 재료. 렌더는 패널이 한다 — 되돌리기와 스튜디오 「변경」 탭이 거기 있다. */
@@ -370,16 +377,19 @@ export async function runPiCommand(
   options: PiRunOptions = {},
 ): Promise<boolean> {
   if (command.goalMode) options = { ...options, maxTurns: GOAL_MAX_TURNS, timeoutMs: GOAL_TIMEOUT_MS };
-  // v2 스위치(기본 켜짐, 2026-11-24) — 단독 평문 턴만 v2 로 간다. 목표·팀·다듬기는 v1 그대로.
-  if (!command.goalMode && command.mode !== "team" && !options.polish && isAssistantV2Enabled()) options = { ...options, assistantVersion: "v2", skipPlanTurn: true };
+  // v2 스위치(기본 켜짐, 2026-11-24) — 단독 평문 턴만 v2 로 간다. 목표·팀·다듬기·리드 오케스트레이터는 v1 단일 루프.
+  if (!options.leadOrchestrator && !command.goalMode && command.mode !== "team" && !options.polish && isAssistantV2Enabled()) options = { ...options, assistantVersion: "v2", skipPlanTurn: true };
+  if (options.leadOrchestrator) options = { ...options, readOnly: true, skipPlanTurn: true };
   const projectKey = aiProjectRunKey();
   const lockRegion = command.mode !== "team" && command.region ? command.region : null;
   const attempt = () => {
     editorAiMapRuns.refreshBundles(projectKey, store.getCurrent());
     return editorAiMapRuns.acquire(projectKey, mapRunScope({
       mode: command.mode, mapIds: command.mapIds, project: store.getCurrent(), scopeStrict: command.scopedByUser === true,
+      ...(options.leadOrchestrator ? { leadOrchestrator: true } : {}),
+      ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}),
       ...(lockRegion ? { region: lockRegion } : {}),
-    }), "Pi", [], lockRegion);
+    }), "Pi", options.independentMapIds ?? [], lockRegion);
   };
   // 대기열(맵 하나 키)과 잠금(하위 트리·프로젝트 전체)의 범위가 달라 대기열을 통과해도 여기서 막힐 수 있다 — 버리지 않고 기다린다.
   // 비어 있으면 바로 잡는다 — 이미 끊긴 신호도 실행 본문이 「중단」 결과를 게시하게 둔다. 기다림만 신호로 끊는다.
@@ -839,7 +849,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
       return;
     }
     if (event.type === "start") {
-      push({ type: "agent_spawn", agentId, role: "builder", mapId: mapIds[0] ?? null, mapName: mapIds[0] ? base.maps[mapIds[0]]?.name ?? null : null, task: command.task });
+      if (options.leadOrchestrator) {
+        push({ type: "agent_spawn", agentId, role: "orchestrator", mapId: null, mapName: null, task: command.task, label: "리드" });
+      } else {
+        push({ type: "agent_spawn", agentId, role: "builder", mapId: mapIds[0] ?? null, mapName: mapIds[0] ? base.maps[mapIds[0]]?.name ?? null : null, task: command.task });
+      }
     }
     if (event.type === "error") { push({ type: "agent_event", agentId, event }); push(event); return; }
     if (event.type === "done") { push({ type: "agent_event", agentId, event }); return; }
@@ -878,7 +892,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   try {
     // 모델이 읽는 지시문 = 사용자 문장 + 의도 노트. 계획 턴도 같은 것을 읽어야 계획에 author_village 같은
     // 이름이 남고, 실행 턴이 그 이름을 따라간다(노트 없이는 산문 계획 → paint_road 손작업으로 흘렀다).
-    if (!options.polish && !(options.skipPlanTurn && !readOnly && !team) && needsUltrabrainPlanTurn({ readOnly, team, routineEdit, applyMode })) {
+    if (!options.leadOrchestrator && !options.polish && !(options.skipPlanTurn && !readOnly && !team) && needsUltrabrainPlanTurn({ readOnly, team, routineEdit, applyMode })) {
       surface.setStatus("어떻게 바꿀지 정리하고 있어요.");
       let plan = "";
       let planError = "";
@@ -943,7 +957,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         ...(options.thinkingLevel ? { callerThinkingLevel: options.thinkingLevel } : {}),
         ...(options.polish ? { polish: options.polish } : {}),
         sessionKey,
-      }), ...userImagesPart, ...sessionPart, ...(options.resume && groups.length === 1 ? { resume: options.resume } : {}), ...(config.dialoguePolishAfterBuild === false ? { dialoguePolish: false } : {}), ...(options.assistantVersion ? { assistantVersion: options.assistantVersion } : {}), ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) },
+      }), ...userImagesPart, ...sessionPart, ...(options.leadOrchestrator ? { leadOrchestrator: true, ...(options.leadWorkers ? { leadWorkers: options.leadWorkers } : {}), ...(options.leadSelection ? { leadSelection: options.leadSelection } : {}) } : {}), ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}), ...(options.resume && groups.length === 1 ? { resume: options.resume } : {}), ...(config.dialoguePolishAfterBuild === false ? { dialoguePolish: false } : {}), ...(options.assistantVersion ? { assistantVersion: options.assistantVersion } : {}), ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) },
       { signal: surface.signal, returnIncompleteResult: command.goalMode === true, onEvent: wrap(mapIds, index),
         onCheckpoint: readOnly || applyMode === "review" ? undefined : async checkpoint => stage("checkpoint", async () => {
           // 이 체크포인트를 낳은 도구의 실제 시공 단계 — 적용 직후 맵 위에서 그 순서대로 다시 튼다(agentConstructionReveal).
@@ -953,7 +967,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
           if (mergedFromBundles) {
             const workerBase = workerBases[index]!;
             const workerDraft = restoreCheckpointProject(workerBase, checkpoint.project, checkpoint.unchangedKeys, checkpoint.unchangedTilesetIds);
-            const next = mergeMapBundles(publication.project, [{ mapIds, project: workerDraft, base: workerBase }], { allowRegionGlobals: Boolean(lockRegion) }).project;
+            const next = mergeMapBundles(
+              publication.project,
+              [{ mapIds, project: workerDraft, base: workerBase, ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}) }],
+              { allowRegionGlobals: Boolean(lockRegion) },
+            ).project;
             authorMergedSpatialProposal(next, publication.project);
             const published = await publication.publish({
               ...checkpoint,
@@ -1030,7 +1048,12 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   let merged = mergedFromBundles
     ? mergeMapBundles(
         mergeTarget,
-        results.map((done, index) => ({ mapIds: groups[index]!, project: done.project, base: workerBases[index]! })),
+        results.map((done, index) => ({
+          mapIds: groups[index]!,
+          project: done.project,
+          base: workerBases[index]!,
+          ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}),
+        })),
         { allowRegionGlobals: Boolean(lockRegion) },
       )
     : { project: results[0]!.project, spills: [], conflicts: [] as string[] };
@@ -1194,7 +1217,9 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
       if (!stoppedByLimit && reason !== GENERIC_EXECUTION_ERROR) surface.appendBubble("system", reason);
     }
     if (droppedEverything) surface.appendProcess?.(spillReason);
-    surface.appendBubble("system", droppedEverything ? "요청한 변경이 선택한 작업 범위를 벗어나 적용하지 않았어요. 작업 범위를 바꿔 다시 요청해 주세요." : caption);
+    if (!(options.leadOrchestrator && !failed && !droppedEverything)) {
+      surface.appendBubble("system", droppedEverything ? "요청한 변경이 선택한 작업 범위를 벗어나 적용하지 않았어요. 작업 범위를 바꿔 다시 요청해 주세요." : caption);
+    }
     return !failed;
   }
   // 삭제된 시작 맵은 전체 생성의 첫 변경이 될 수 있다. 적용 후 존재하는 맵만 영수증에 쓴다.

@@ -14,6 +14,7 @@ import type { ConstructionLog } from "@/editor/tools/constructionLog";
 import type { GameMap, Project, Rect } from "@/project/types";
 import type { PiMapDelta } from "./mapDelta";
 import type { PiTeamSpec } from "./teamSpec";
+import type { LeadActionEvent, LeadWorkerRegion, LeadWorkerSummary } from "./leadOrchestrator";
 import { jsonEqual } from "../../util/structuralJson";
 
 // "minimal" 은 antigravity 가 "off" 를 거부할 때 낮추는 자리다(`normalizePiThinkingLevel`). 실측(2026-09-26):
@@ -167,6 +168,12 @@ export interface PiAgentRequest {
   readonly team?: PiTeamSpec;
   /** 읽기 전용 실행: 쓰기 툴을 주지 않고 조회·보고만 한다(자율성 「읽기 전용」·계획 턴). */
   readonly readOnly?: boolean;
+  /** 세션 비종속 리드 오케스트레이터 실행 여부. true 면 읽기·위임 툴만 제공하고 맵 잠금을 잡지 않는다. */
+  readonly leadOrchestrator?: boolean;
+  /** 리드 오케스트레이터 턴 시작 시점의 활성·최근 워커 목록 스냅샷. */
+  readonly leadWorkers?: readonly LeadWorkerSummary[];
+  /** 리드 오케스트레이터가 참조할 현재 편집기 선택 영역(맵 ID + 사각형). */
+  readonly leadSelection?: LeadWorkerRegion & { readonly mapId: string };
   /** 한 실행의 시간 상한(ms). 비우면 런타임 기본 PI_AGENT_DEFAULT_TIMEOUT_MS(3000초). 팀에서는 팀 전체 벽시계 상한이다 — 하위 에이전트는 팀 시작 뒤 남은 시간만 받는다(장기 목표 제외). */
   readonly timeoutMs?: number;
 }
@@ -316,6 +323,7 @@ type PiAgentEventPayload =
    * 맵 밖 변경(데이터베이스·퀘스트·스위치)은 그릴 자리가 없어 담지 않는다.
    */
   | { readonly type: "map_delta"; readonly maps: readonly PiMapDelta[] }
+  | { readonly type: "lead_action"; readonly action: LeadActionEvent }
   | { readonly type: "error"; readonly message: string }
   /**
    * 쓰기 실행의 정본 증거. 프루프가 객체 정체성에 살아 이 경계를 넘지 못하므로 다이제스트로
