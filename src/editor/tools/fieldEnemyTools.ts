@@ -13,7 +13,7 @@ import { genId } from '@/util/id';
 import { buildMapPlacementContext } from '@/ai/mapPlacementContext';
 import { readOnlyProjectView } from './changeset';
 import { normalizeLightingState } from '@/project/lightingRules';
-import { ToolError, type ToolDefinition, type ToolExecResult, type JsonSchema } from './types';
+import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolExecResult, type JsonSchema } from './types';
 import { readFootstepsArg, resolveFootstepsSe } from './horrorSoundAssets';
 import { inMapBounds, requireMap } from './mapHelpers';
 import { graphicSpecArg, resolveGraphic } from './eventCompile';
@@ -708,17 +708,24 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
             }
           }
         }
-        const fit = fitGiantBossPlacement(draft, map, start, {
+        const lock = activeToolLockRegion(draft);
+        const allowedBounds = lock && lock.mapId === map.id
+          ? { left: lock.x, top: lock.y, right: lock.x + lock.width - 1, bottom: lock.y + lock.height - 1 }
+          : undefined;
+        const giantFitOptions = {
           footprint: chosenGiant.footprint,
           passRows: chosenGiant.passRows,
           ignoreEventId: id,
           allowMove: behavior === 'stationary' && !patrol,
           maxMoveDist: 4,
           protectedCells: unsafeSet,
-        });
-        if (!reach || reach.has(fit.y * map.width + fit.x)) {
-          finalPos = { x: fit.x, y: fit.y };
+          allowedBounds,
+        };
+        let fit = fitGiantBossPlacement(draft, map, start, giantFitOptions);
+        if (reach && !reach.has(fit.y * map.width + fit.x)) {
+          fit = fitGiantBossPlacement(draft, map, start, { ...giantFitOptions, allowMove: false });
         }
+        finalPos = { x: fit.x, y: fit.y };
         bossFootprint = fit.footprint;
         bossPassRows = fit.passRows;
       }

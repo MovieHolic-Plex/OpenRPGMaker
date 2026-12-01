@@ -18,6 +18,7 @@ import { buildPeople } from "../place/people";
 import { eventsOf } from "../place/cells";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { findGiantBossCharsetAsset, giantBossPageGraphic, matchGiantBossCharset } from "@/assets/giantBossCharsets";
+import { activeToolLockRegion } from "@/editor/tools/types";
 import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { ensureFoeTroop, enemyArtFor } from "../place/builders/dungeonFoes";
 import { bossArtInUse, currentFoe, distinctBossFoe, leadEnemyId, namedFoe, namedFoeArt, wantedArtName } from "./currentFoes";
@@ -171,19 +172,35 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
     const dir = (existingPageGraphic?.direction as "down" | "left" | "right" | "up" | undefined) ?? "down";
     giantLook = giantBossPageGraphic(slot, dir);
     const bossAsset = matchedGiant?.asset ?? existingGiant!;
-    const fit = fitGiantBossPlacement(run.ctx.project, run.ctx.project.maps[mapId]!, { x: ev.x, y: ev.y }, {
+    const rawLock = run.ctx.lockRegion ?? activeToolLockRegion(run.ctx.project);
+    const allowedBounds = rawLock && rawLock.mapId === mapId
+      ? { left: rawLock.x, top: rawLock.y, right: rawLock.x + rawLock.width - 1, bottom: rawLock.y + rawLock.height - 1 }
+      : undefined;
+    const baseFitOpts = {
       footprint: bossAsset.footprint,
       passRows: bossAsset.passRows,
       ignoreEventId: ev.id,
+      allowedBounds,
+    };
+    let fit = fitGiantBossPlacement(run.ctx.project, run.ctx.project.maps[mapId]!, { x: ev.x, y: ev.y }, {
+      ...baseFitOpts,
       allowMove: !spec.boss.blocks && !pathBars && !spec.boss.at,
     });
     if (fit.moved) {
       const moved = run.call("move_event", { mapId, eventId: ev.id, x: fit.x, y: fit.y });
       const now = run.ctx.project.maps[mapId]?.events?.find((e) => e.id === ev!.id);
-      if (moved.ok && now && now.x === fit.x && now.y === fit.y) ev = now;
+      if (moved.ok && now && now.x === fit.x && now.y === fit.y) {
+        ev = now;
+      } else {
+        if (now) ev = now;
+        fit = fitGiantBossPlacement(run.ctx.project, run.ctx.project.maps[mapId]!, { x: ev.x, y: ev.y }, {
+          ...baseFitOpts,
+          allowMove: false,
+        });
+      }
     }
-    if (!body || !fit.downgraded) {
-      body = body ?? fit.footprint;
+    if (!body) {
+      body = fit.footprint;
       giantPassRows = fit.passRows;
     }
   }

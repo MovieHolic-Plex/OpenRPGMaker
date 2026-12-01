@@ -1,9 +1,15 @@
 import { GIANT_BOSS_FOOTPRINT, GIANT_BOSS_PASS_ROWS } from "@/assets/giantBossCharsets";
-import { isPassable } from "./collision";
+import { canMove, isPassable } from "./collision";
 import { passageBounds } from "./footprint";
 import { objectClusterAt } from "./objectFootprint";
-import { terrainReachability } from "./terrainReachability";
-import type { CharacterFootprint, GameMap, Project } from "./types";
+import type { CharacterFootprint, GameEvent, GameMap, Project } from "./types";
+
+export interface GiantBossBounds {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
 
 export interface FitGiantBossOptions {
   readonly footprint?: CharacterFootprint;
@@ -12,6 +18,9 @@ export interface FitGiantBossOptions {
   readonly allowMove?: boolean;
   readonly maxMoveDist?: number;
   readonly protectedCells?: ReadonlySet<string>;
+  readonly seedHint?: { readonly x: number; readonly y: number };
+  readonly allowedBounds?: GiantBossBounds;
+  readonly allowedCell?: (x: number, y: number) => boolean;
 }
 
 export interface FitGiantBossResult {
@@ -23,26 +32,25 @@ export interface FitGiantBossResult {
   readonly downgraded: boolean;
 }
 
-function findReachSeed(project: Project, map: GameMap, target: { x: number; y: number }): { seed?: { x: number; y: number }; reach?: Uint8Array } {
-  const w = map.width;
-  if (project.startMapId === map.id && project.startPos && isPassable(project, map, project.startPos.x, project.startPos.y)) {
-    const reach = terrainReachability(project, map, project.startPos);
-    if (reach[target.y * w + target.x]) return { seed: project.startPos, reach };
-  }
-  const local = terrainReachability(project, map, target);
-  let far: { x: number; y: number } | undefined;
-  let best = -1;
-  for (let k = 0; k < local.length; k++) {
-    if (!local[k]) continue;
-    const x = k % w;
-    const y = Math.floor(k / w);
-    const dd = Math.abs(x - target.x) + Math.abs(y - target.y);
-    if (dd > best) {
-      best = dd;
-      far = { x, y };
+function commandsContainTransfer(commands: readonly unknown[] | undefined): boolean {
+  for (const raw of commands ?? []) {
+    if (!raw || typeof raw !== "object") continue;
+    const cmd = raw as Record<string, unknown>;
+    if (cmd.kind === "transfer") return true;
+    for (const val of Object.values(cmd)) {
+      if (Array.isArray(val) && commandsContainTransfer(val)) return true;
+      if (val && typeof val === "object" && !Array.isArray(val)) {
+        for (const inner of Object.values(val as Record<string, unknown>)) {
+          if (Array.isArray(inner) && commandsContainTransfer(inner)) return true;
+        }
+      }
     }
   }
-  return far ? { seed: far, reach: terrainReachability(project, map, far) } : {};
+  return false;
+}
+
+function isTransferEvent(ev: GameEvent): boolean {
+  return commandsContainTransfer(ev.commands) || (ev.pages ?? []).some((pg) => commandsContainTransfer(pg.commands));
 }
 
 function occupiedCellsOnMap(map: GameMap, ignoreEventId?: string): Set<string> {
@@ -62,8 +70,116 @@ function occupiedCellsOnMap(map: GameMap, ignoreEventId?: string): Set<string> {
   return out;
 }
 
+function existingBlockingIndices(map: GameMap, ignoreEventId?: string): Set<number> {
+  const w = map.width;
+  const h = map.height;
+  const out = new Set<number>();
+  const addCell = (x: number, y: number): void => {
+    if (x >= 0 && y >= 0 && x < w && y < h) out.add(y * w + x);
+  };
+  for (const ev of map.events ?? []) {
+    if (ev.id === ignoreEventId || isTransferEvent(ev)) continue;
+    if (!ev.pages?.length) {
+      addCell(ev.x, ev.y);
+      continue;
+    }
+    for (const pg of ev.pages) {
+      if ((pg.priority ?? "same") !== "same" || pg.overlapForbidden === false) continue;
+      if (pg.footprint && (pg.footprint.width > 1 || pg.footprint.height > 1)) {
+        const rect = passageBounds(ev.x, ev.y, pg.footprint, pg.passRows ?? pg.footprint.height);
+        for (let ry = rect.top; ry <= rect.bottom; ry++) {
+          for (let rx = rect.left; rx <= rect.right; rx++) addCell(rx, ry);
+        }
+      } else {
+        addCell(ev.x, ev.y);
+      }
+    }
+  }
+  return out;
+}
+
+function directedReach(
+  project: Project,
+  map: GameMap,
+  seed: { readonly x: number; readonly y: number },
+  blocked: ReadonlySet<number>,
+): Uint8Array {
+  const w = map.width;
+  const h = map.height;
+  const seen = new Uint8Array(w * h);
+  if (seed.x < 0 || seed.y < 0 || seed.x >= w || seed.y >= h) return seen;
+  const startIdx = seed.y * w + seed.x;
+  if (blocked.has(startIdx) || !isPassable(project, map, seed.x, seed.y)) return seen;
+  const q: Array<{ x: number; y: number }> = [{ x: seed.x, y: seed.y }];
+  seen[startIdx] = 1;
+  for (let i = 0; i < q.length; i++) {
+    const cur = q[i]!;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = cur.x + dx;
+      const ny = cur.y + dy;
+      if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+      if (!canMove(project, map, cur.x, cur.y, nx, ny)) continue;
+      const nk = ny * w + nx;
+      if (seen[nk] || blocked.has(nk)) continue;
+      seen[nk] = 1;
+      q.push({ x: nx, y: ny });
+    }
+  }
+  return seen;
+}
+
+function findReachSeed(
+  project: Project,
+  map: GameMap,
+  target: { readonly x: number; readonly y: number },
+  baseBlocked: ReadonlySet<number>,
+  seedHint?: { readonly x: number; readonly y: number },
+): { seed?: { x: number; y: number }; reach?: Uint8Array } {
+  const w = map.width;
+  const targetIdx = target.y * w + target.x;
+  const trySeed = (cand: { readonly x: number; readonly y: number } | undefined): { seed: { x: number; y: number }; reach: Uint8Array } | undefined => {
+    if (!cand || cand.x < 0 || cand.y < 0 || cand.x >= w || cand.y >= map.height) return undefined;
+    if (!isPassable(project, map, cand.x, cand.y)) return undefined;
+    const unseeded = new Set(baseBlocked);
+    unseeded.delete(cand.y * w + cand.x);
+    const reach = directedReach(project, map, cand, unseeded);
+    if (reach[targetIdx]) return { seed: { x: cand.x, y: cand.y }, reach };
+    return undefined;
+  };
+
+  if (project.startMapId === map.id && project.startPos) {
+    const hit = trySeed(project.startPos);
+    if (hit) return hit;
+  }
+  if (seedHint) {
+    const hit = trySeed(seedHint);
+    if (hit) return hit;
+  }
+
+  const localBlocked = new Set(baseBlocked);
+  localBlocked.delete(targetIdx);
+  const local = directedReach(project, map, target, localBlocked);
+  let bestSeed: { x: number; y: number } | undefined;
+  let bestReach: Uint8Array | undefined;
+  let bestDist = -1;
+  for (let k = 0; k < local.length; k++) {
+    if (!local[k]) continue;
+    const x = k % w;
+    const y = Math.floor(k / w);
+    const dd = Math.abs(x - target.x) + Math.abs(y - target.y);
+    if (dd <= bestDist) continue;
+    const candReach = directedReach(project, map, { x, y }, baseBlocked);
+    if (candReach[targetIdx]) {
+      bestDist = dd;
+      bestSeed = { x, y };
+      bestReach = candReach;
+    }
+  }
+  return bestSeed && bestReach ? { seed: bestSeed, reach: bestReach } : {};
+}
+
 /**
- * 3×3 거대 보스가 벽·기물·다른 이벤트와 겹치지 않고 길을 끊지 않는 칸과 충돌 행(`passRows`)을 고른다.
+ * 3×3 거대 보스가 벽·기물·다른 이벤트·시작점과 겹치지 않고 일방통행(`canMove`) 및 기존 차단 이벤트를 포함한 길을 끊지 않는 칸과 충돌 행(`passRows`)을 고른다.
  * 1순위: (3×3, passRows=2) 현재 칸 → 반경 내 이동
  * 2순위: (3×3, passRows=1) 현재 칸 → 반경 내 이동 (좁은 통로에서 상체 위 줄만 통과 허용)
  * 3순위: (1×1, passRows=1) 현재 칸 유지 (1칸 외길 등 3×3 몸이 아예 못 서는 지형에서 길 끊김 방지)
@@ -83,12 +199,24 @@ export function fitGiantBossPlacement(
   const halfLeft = Math.floor((targetFp.width - 1) / 2);
   const dxList = Array.from({ length: targetFp.width }, (_, i) => i - halfLeft);
 
-  const { seed, reach } = findReachSeed(project, map, at);
+  const baseBlocked = existingBlockingIndices(map, opts?.ignoreEventId);
+  const { seed, reach } = findReachSeed(project, map, at, baseBlocked, opts?.seedHint);
   const occupied = occupiedCellsOnMap(map, opts?.ignoreEventId);
   const protectedSet = opts?.protectedCells;
+  const startOnMap = project.startMapId === map.id && project.startPos ? project.startPos : undefined;
+
+  const inAllowed = (cx: number, cy: number): boolean => {
+    if (opts?.allowedBounds) {
+      const b = opts.allowedBounds;
+      if (cx < b.left || cx > b.right || cy < b.top || cy > b.bottom) return false;
+    }
+    if (opts?.allowedCell && !opts.allowedCell(cx, cy)) return false;
+    return true;
+  };
 
   const cellFree = (x: number, y: number): boolean =>
     x >= 0 && y >= 0 && x < w && y < h
+    && (!startOnMap || x !== startOnMap.x || y !== startOnMap.y)
     && isPassable(project, map, x, y)
     && !objectClusterAt(project, map, x, y)
     && !occupied.has(`${x},${y}`)
@@ -96,7 +224,7 @@ export function fitGiantBossPlacement(
 
   const keepsConnected = (bx: number, by: number, blockRows: number): boolean => {
     if (!reach || !seed) return true;
-    const blocked = new Set<number>();
+    const bossBlocked = new Set<number>();
     for (let r = 0; r < blockRows; r++) {
       const ry = by - r;
       if (ry < 0 || ry >= h) return false;
@@ -104,25 +232,17 @@ export function fitGiantBossPlacement(
         const rx = bx + dx;
         if (rx < 0 || rx >= w) return false;
         if (protectedSet?.has(`${rx},${ry}`)) return false;
-        blocked.add(ry * w + rx);
+        bossBlocked.add(ry * w + rx);
       }
     }
-    if (blocked.has(seed.y * w + seed.x)) return false;
-    const seen = new Uint8Array(reach.length);
-    const q: Array<{ x: number; y: number }> = [seed];
-    seen[seed.y * w + seed.x] = 1;
-    for (let i = 0; i < q.length; i++) {
-      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-        const nx = q[i]!.x + dx;
-        const ny = q[i]!.y + dy;
-        const k = ny * w + nx;
-        if (nx < 0 || ny < 0 || nx >= w || ny >= h || seen[k] || !reach[k] || blocked.has(k)) continue;
-        seen[k] = 1;
-        q.push({ x: nx, y: ny });
-      }
-    }
+    const seedIdx = seed.y * w + seed.x;
+    if (bossBlocked.has(seedIdx)) return false;
+    const combinedBlocked = new Set(baseBlocked);
+    combinedBlocked.delete(seedIdx);
+    for (const idx of bossBlocked) combinedBlocked.add(idx);
+    const seen = directedReach(project, map, seed, combinedBlocked);
     for (let k = 0; k < reach.length; k++) {
-      if (reach[k] && !blocked.has(k) && !seen[k]) return false;
+      if (reach[k] && !bossBlocked.has(k) && !seen[k]) return false;
     }
     const leftEdge = bx - halfLeft - 1;
     const rightEdge = bx - halfLeft + targetFp.width;
@@ -137,6 +257,7 @@ export function fitGiantBossPlacement(
   };
 
   const fitsAt = (x: number, y: number, blockRows: number): boolean => {
+    if (!inAllowed(x, y)) return false;
     if (protectedSet?.has(`${x},${y}`)) return false;
     for (const dx of dxList) {
       for (let r = 0; r < targetFp.height; r++) {
@@ -160,7 +281,7 @@ export function fitGiantBossPlacement(
           const key = `${nx},${ny}`;
           if (visited.has(key) || nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
           visited.add(key);
-          if (isPassable(project, map, nx, ny)) next.push({ x: nx, y: ny });
+          if (canMove(project, map, cur.x, cur.y, nx, ny)) next.push({ x: nx, y: ny });
         }
       }
       const hit = [...next].sort((a, b) => a.y - b.y || a.x - b.x).find((c) => fitsAt(c.x, c.y, blockRows));

@@ -1790,12 +1790,17 @@ const placeNpc: ToolDefinition = {
       normalizationWarnings.push(`병합 → 기존 위치 (${finalX}, ${finalY}) 유지, schedule ${similar.schedule?.length ?? 0}개 보존`);
     } else {
       if (giantPageAsset) {
+        const lock = activeToolLockRegion(draft);
+        const allowedBounds = lock && lock.mapId === map.id
+          ? { left: lock.x, top: lock.y, right: lock.x + lock.width - 1, bottom: lock.y + lock.height - 1 }
+          : undefined;
         const fit = fitGiantBossPlacement(draft, map, { x, y }, {
           footprint: giantPageAsset.footprint,
           passRows: giantPageAsset.passRows,
           ignoreEventId: id,
           allowMove: true,
           maxMoveDist: 4,
+          allowedBounds,
         });
         finalX = fit.x;
         finalY = fit.y;

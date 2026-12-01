@@ -22,6 +22,7 @@ import {
   footprintPreviewLayout,
 } from "@/editor/panels/eventEditor/eventGraphicPreview";
 import { derivedScaleForBody } from "@/editor/panels/eventEditor/pageFootprint";
+import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { store } from "@/project/store";
 import { charsetWalkFrameIndex, isCharsetLikeTextureKey } from "@/player/charsetMotion";
 import { eventSpriteScale, isCharsetSpriteTexture, resolveEventSpriteTexture } from "@/player/eventSpriteResources";
@@ -238,5 +239,101 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     expect(decodeCharsetFrameIndex(dBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(2);
     expect(dBoss.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
     expect(dBoss.pages?.[0]?.passRows).toBe(2);
+  });
+
+  it("accounts for existing blocking events, drag-region lock bounds, and 1x1 corridor graphic fallback", () => {
+    const project = createBlankProject();
+    const mapId = project.startMapId;
+    const map = project.maps[mapId]!;
+    map.width = 5;
+    map.height = 7;
+    const ts = project.tilesets[map.tilesetId]!;
+    const walkTile = ts.passability.findIndex((p) => (p && typeof p === "object" ? p.up && p.down && p.left && p.right : p === 15));
+    const wallTile = ts.passability.findIndex((p) => (p && typeof p === "object" ? !p.up && !p.down && !p.left && !p.right : p === 0));
+    map.lowerTiles = new Array(35).fill(walkTile >= 0 ? walkTile : 0);
+    map.upperTiles = new Array(35).fill(-1);
+    map.name = "지하 회랑";
+    project.startPos = { x: 2, y: 6 };
+
+    // Blocking NPCs at (0,3) and (4,3) prevent a stationary 3x3 body at (2,4) from sealing the row
+    const npcPage = {
+      id: "p_npc",
+      name: "npc",
+      conditions: [],
+      graphic: { sprite: { type: "bundled" as const, id: "tex_easyrpg_charset_people1" }, direction: "down" as const, pattern: 1 },
+      trigger: { kind: "action" as const },
+      priority: "same" as const,
+      overlapForbidden: true,
+      movement: { type: "fixed" as const, speed: 3 as const, frequency: 3 as const },
+      commands: [],
+    };
+    map.events = [
+      { id: "npc_l", name: "좌측 파수꾼", x: 0, y: 3, trigger: { kind: "action" }, commands: [], pages: [npcPage] },
+      { id: "npc_r", name: "우측 파수꾼", x: 4, y: 3, trigger: { kind: "action" }, commands: [], pages: [npcPage] },
+    ];
+    const fitBlocked = fitGiantBossPlacement(project, map, { x: 2, y: 4 }, { allowMove: false });
+    expect(fitBlocked.footprint).toEqual({ width: 1, height: 1 });
+
+    // 1x1 corridor fallback in enlargeBoss still upgrades the boss graphic to UndeadBoss1
+    if (wallTile >= 0) {
+      map.lowerTiles = new Array(35).fill(wallTile);
+      for (let y = 1; y <= 5; y++) map.lowerTiles[y * 5 + 2] = walkTile;
+      project.startPos = { x: 2, y: 5 };
+      const troopId = project.database.troops[0]!.id;
+      map.events = [{
+        id: `${mapId}_boss`,
+        name: "심연 사령 기마왕",
+        x: 2,
+        y: 3,
+        trigger: { kind: "eventTouch" },
+        commands: [],
+        pages: [{
+          id: "p_boss",
+          name: "보스",
+          conditions: [],
+          graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" }, direction: "down", pattern: 1 },
+          trigger: { kind: "eventTouch" },
+          priority: "same",
+          movement: { type: "fixed", speed: 3, frequency: 3 },
+          commands: [{ kind: "battleProcessing", troopId, canEscape: false, canLose: false }],
+        }],
+      }];
+      const run = createBuildRun({ project, currentMapId: mapId });
+      const warnings: string[] = [];
+      expect(enlargeBoss(run, mapId, undefined, /_boss$/, 2.5, warnings, true, "심연 사령 기마왕")).toBeUndefined();
+      const corridorBoss = run.ctx.project.maps[mapId]!.events[0]!;
+      expect(corridorBoss.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+      expect(decodeCharsetFrameIndex(corridorBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(3);
+      expect(corridorBoss.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
+    }
+
+    // Drag-region lock bounds prevent moving outside the locked region
+    const lockedProject = createBlankProject();
+    const lMap = lockedProject.maps[lockedProject.startMapId]!;
+    lMap.width = 20;
+    lMap.height = 16;
+    lMap.lowerTiles = new Array(320).fill(walkTile >= 0 ? walkTile : 0);
+    lMap.upperTiles = new Array(320).fill(-1);
+    lMap.name = "봉인 구역";
+    lockedProject.startPos = { x: 2, y: 14 };
+    if (wallTile >= 0) lMap.lowerTiles[6 * 20 + 9] = wallTile;
+    const lockRun = createBuildRun({
+      project: lockedProject,
+      currentMapId: lMap.id,
+      lockRegion: { mapId: lMap.id, x: 10, y: 6, width: 1, height: 1 },
+    });
+    const lockRes = lockRun.call("place_field_enemy", {
+      mapId: lMap.id,
+      x: 10,
+      y: 6,
+      troopId: lockRun.ctx.project.database.troops[0]!.id,
+      graphic: { query: "리치 대군주" },
+      behavior: "stationary",
+      canEscape: false,
+    });
+    expect(lockRes.ok).toBe(true);
+    const lockEv = lockRun.ctx.project.maps[lMap.id]!.events.find((e) => e.id === (lockRes.data as { eventId: string }).eventId)!;
+    expect([lockEv.x, lockEv.y]).toEqual([10, 6]);
+    expect(lockEv.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
   });
 });
