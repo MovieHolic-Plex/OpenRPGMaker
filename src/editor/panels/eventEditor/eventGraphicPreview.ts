@@ -1,6 +1,7 @@
 import type { CharsetPickerAsset } from "@/assets/charsetCatalog";
 import { applyCharsetFrameCrop, charsetFrameCropPosition, type CharsetCellDimensions } from "@/assets/charsetFrameCrop";
 import { isGiantBossCharsetTextureKey } from "@/assets/giantBossCharsets";
+import { isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import {
   decodeCharsetFrameIndex,
   type CharsetFrameSelection,
@@ -264,7 +265,7 @@ export function eventGraphicRenderScale(graphic: EventPageGraphic, tileSize: num
   const resolved = resolveEventAppearanceGraphic(store.getCurrent(), graphic);
   const resource = eventGraphicPreviewResource(store.getCurrent(), resolved);
   const scale = normalizeCharacterScale(resolved.scale);
-  if (resource?.kind === "charset" && isGiantBossCharsetTextureKey(resource.asset.textureKey)) {
+  if (resource?.kind === "charset" && (isGiantBossCharsetTextureKey(resource.asset.textureKey) || isGiantAirshipCharsetTextureKey(resource.asset.textureKey))) {
     return scale * (tileSize / TILE_PX);
   }
   if (resource?.kind === "charset") return characterRenderScale(CELL_PX, tileSize, resolved, projectReferenceTileSize(store.getCurrent()));
@@ -274,13 +275,13 @@ export function eventGraphicRenderScale(graphic: EventPageGraphic, tileSize: num
 
 /**
  * `pageFootprint` 배율 입력창에 표시할 편집 배율.
- * 16px 격자 기반 거대 보스는 렌더 시 `tileSize / 16` 이 자동 곱해지므로,
+ * 16px 격자 기반 거대 보스·대형 비행선은 렌더 시 `tileSize / 16` 이 자동 곱해지므로,
  * 입력창에는 저작 배율(`scale`)을 그대로 보여 수동 배율 토글 시 `tileSize / 16` 이 중복 저장되지 않게 한다.
  */
 export function eventGraphicEditableScale(graphic: EventPageGraphic, tileSize: number): number {
   const resolved = resolveEventAppearanceGraphic(store.getCurrent(), graphic);
   const resource = eventGraphicPreviewResource(store.getCurrent(), resolved);
-  if (resource?.kind === "charset" && isGiantBossCharsetTextureKey(resource.asset.textureKey)) {
+  if (resource?.kind === "charset" && (isGiantBossCharsetTextureKey(resource.asset.textureKey) || isGiantAirshipCharsetTextureKey(resource.asset.textureKey))) {
     return normalizeCharacterScale(resolved.scale);
   }
   return eventGraphicRenderScale(graphic, tileSize);

@@ -32,6 +32,7 @@ import type { Project } from "@/project/types";
 import type { WebExportAsset } from "@/project/webExportTypes";
 import { webUploadedAssetPath } from './webUploadedAssetPath';
 import { transitVehicle } from "@/project/mapTransit";
+import { vehicleSheet } from "@/project/vehicles";
 import { parseFieldFxId } from "@/project/containerFx";
 import { inferInteractivePropEra, interactivePropById, interactivePropForContainer, parseInteractivePropSpriteId } from "@/project/interactiveProps";
 import battleTrainerSpriteFiles from "@/assets/battleTrainerSpriteFiles.json" with { type: "json" };
@@ -69,6 +70,8 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   // The player always loads the placeable overlay textures (rock/gem charset, tree) — see
   // projectBundledTextureKeys in bundled.ts — so the export must always ship them.
   for (const key of PLACEABLE_OVERLAY_TEXTURE_KEYS) ids.add(key);
+  // 탈것(system.vehicles) 그림 시트는 id·size 만 저장하므로 문자열 수집에 안 걸린다(bundled.ts 와 동일).
+  for (const vehicle of project.system.vehicles ?? []) ids.add(vehicleSheet(vehicle.id, vehicle).textureKey);
   // 연계기 「얼굴 교차」 컷인은 런타임이 배우의 결의 흉상을 고른다 — 데이터에 이름이 없으니 같이 싣는다(project/comboBust.ts).
   if (resolveBattleStaging(project.system.battleStaging).comboCutIn === "faces") {
     for (const actorId of comboMemberActorIds(project)) for (const candidate of comboBustResourceId(project, actorId)) ids.add(candidate.resourceId);

@@ -8,7 +8,7 @@ import { parseActorGraphicOverride } from "@/project/actorGraphicOverride";
 import { DEFAULT_EASYRPG_CHARSET_ID } from "@/project/defaults/constants";
 import type { PlaySession } from "@/project/session";
 import type { Project } from "@/project/types";
-import { boardedVehicleId, vehicleCharacterIndex, vehicleSheet } from "@/project/vehicles";
+import { boardedVehicleId, vehicleCharacterIndex, vehicleSheetForProject } from "@/project/vehicles";
 
 const CHARSET_IDLE_PATTERN = 1;
 const CHARSET_WALK_SEQUENCE = [0, 1, 2, 1] as const;
@@ -29,7 +29,7 @@ export type PlayerSpriteResource = {
 export function resolvePlayerSpriteResource(project: Project, session: PlaySession): PlayerSpriteResource {
   const vehicleId = boardedVehicleId(session);
   if (vehicleId) {
-    const sheet = vehicleSheet(vehicleId);
+    const sheet = vehicleSheetForProject(project, vehicleId);
     return createCharsetSpriteResource(sheet.resourceId, sheet.textureKey, vehicleCharacterIndex(project, vehicleId));
   }
   const actorId = session.partyActorIds[0];

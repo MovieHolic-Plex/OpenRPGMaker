@@ -17,6 +17,7 @@ import { eventGraphicEditableScale, renderFootprintPreview } from "./eventGraphi
 import { isAutomaticCharacterScale } from "@/project/characterScale";
 import { resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset } from "@/assets/giantAirshipCharsets";
 import { BLEND_MODE_LABELS, BLEND_MODE_NAMES, normalizeBlendMode } from "@/project/blendMode";
 import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
@@ -34,11 +35,11 @@ import type { CharacterFootprint, EventPage, MapId } from "@/project/types";
  */
 export function derivedScaleForBody(footprint: CharacterFootprint, graphic?: EventPage["graphic"]): number {
   const effective = graphic ? resolveEventAppearanceGraphic(store.getCurrent(), graphic) : undefined;
-  const giantBoss = findGiantBossCharsetAsset(effective?.sprite?.id);
-  if (giantBoss) {
+  const giant = findGiantBossCharsetAsset(effective?.sprite?.id) ?? findGiantAirshipCharsetAsset(effective?.sprite?.id);
+  if (giant) {
     const ratio = Math.max(
-      footprint.width / giantBoss.footprint.width,
-      footprint.height / giantBoss.footprint.height,
+      footprint.width / giant.footprint.width,
+      footprint.height / giant.footprint.height,
     );
     return normalizeCharacterScale(Math.max(0.5, Math.round(ratio * 4) / 4));
   }

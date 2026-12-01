@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "format": "rm2k3-giant-48x48-charset",
+  "sheets": [
+    {
+      "sheet": 1,
+      "id": "oprn-giant-airship1",
+      "textureKey": "tex_oprn_giant_airship1",
+      "fileName": "GiantAirships1.png",
+      "path": "assets/generated/vehicles/GiantAirships1.png",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "giant_fantasy_airship",
+      "name": "그랜드 비공정",
+      "desc": "마호가니 목조 선체, 붉은 테두리 돛, 쌍발 황동 프로펠러, 황금 용두 뱃머리와 빛나는 선실 창을 갖춘 3×3 클래식 판타지 대형 비공정",
+      "genre": "fantasy",
+      "role": "vehicle",
+      "tags": [
+        "비공정",
+        "비행선",
+        "대형 비행선",
+        "대형 비공정",
+        "판타지",
+        "범선",
+        "하늘배",
+        "3x3",
+        "airship",
+        "giant airship",
+        "skyship",
+        "galleon",
+        "fantasy",
+        "vehicle"
+      ],
+      "sheet": 1,
+      "index": 0
+    },
+    {
+      "id": "giant_steampunk_dirigible",
+      "name": "빅토리아 증기 비행선",
+      "desc": "상아색 경식 기낭에 청동 골격과 버건디 줄무늬, 호박빛 창문의 곤돌라, 쌍발 연통과 프로펠러를 갖춘 3×3 스팀펑크 대형 비행선",
+      "genre": "steampunk",
+      "role": "vehicle",
+      "tags": [
+        "비행선",
+        "증기 비행선",
+        "대형 비행선",
+        "스팀펑크",
+        "제플린",
+        "기구",
+        "3x3",
+        "airship",
+        "giant airship",
+        "dirigible",
+        "zeppelin",
+        "steampunk",
+        "vehicle"
+      ],
+      "sheet": 1,
+      "index": 1
+    },
+    {
+      "id": "giant_imperial_dreadnought",
+      "name": "황실 전함 비공정",
+      "desc": "철갑 청회색 장갑 선체와 금장 테두리, 중앙 함교, 쌍포탑, 화염 분사 후미 엔진과 황실 독수리 깃발을 단 3×3 제국 대형 비행전함",
+      "genre": "fantasy",
+      "role": "vehicle",
+      "tags": [
+        "비공정",
+        "비행전함",
+        "전함",
+        "제국",
+        "황실",
+        "대형 비행선",
+        "철갑선",
+        "3x3",
+        "airship",
+        "giant airship",
+        "dreadnought",
+        "battleship",
+        "imperial",
+        "vehicle"
+      ],
+      "sheet": 1,
+      "index": 2
+    },
+    {
+      "id": "giant_star_cruiser",
+      "name": "성간 스타크루저",
+      "desc": "진주빛 은색과 코발트블루 델타익 동체, 사파이어 조종석 캐노피, 시안 플라즈마 추진기를 갖춘 3×3 레트로 SF 대형 우주비행선",
+      "genre": "scifi",
+      "role": "vehicle",
+      "tags": [
+        "비행선",
+        "우주선",
+        "스타크루저",
+        "대형 비행선",
+        "SF",
+        "사이파이",
+        "전투함",
+        "3x3",
+        "airship",
+        "giant airship",
+        "starship",
+        "star cruiser",
+        "scifi",
+        "vehicle"
+      ],
+      "sheet": 1,
+      "index": 3
+    }
+  ]
+}
