@@ -6,6 +6,20 @@
 
 <!-- releases -->
 
+## 0.503.0 — 2026-12-01
+
+### 주요 변경
+
+- **transit** — smooth 60fps vehicle physics, engine headlight lighting, and Korean city traffic options (#5680) (`3d672c1`)
+- **ai-ui** — collapse technical tool details by default while keeping plain progress visible (#5681) (`d4893f9`)
+- **themes** — ship Wave 1+2 6-genre Carbon object-gen-v2 overhaul & 3 new bundles (#5679) (`7317ef2`)
+
+### 기능
+
+- **transit** — smooth 60fps vehicle physics, engine headlight lighting, and Korean city traffic options (#5680) (`3d672c1`)
+- **ai-ui** — collapse technical tool details by default while keeping plain progress visible (#5681) (`d4893f9`)
+- **themes** — ship Wave 1+2 6-genre Carbon object-gen-v2 overhaul & 3 new bundles (#5679) (`7317ef2`)
+
 ## 0.502.0 — 2026-12-01
 
 ### 주요 변경
