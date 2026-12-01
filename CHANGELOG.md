@@ -6,6 +6,23 @@
 
 <!-- releases -->
 
+## 0.491.0 — 2026-12-01
+
+### 주요 변경
+
+- **opening** — unlock custom freeform shots, template remixing, and multi-resolution stages (#5649) (`6154bdb`)
+- **opening** — preserve center anchor on custom background layers and default glow config (#5652) (`0072767`)
+- **editor** — clearly distinguish in-progress and completed threads in popover (#5651) (`3ea6d81`)
+
+### 기능
+
+- **opening** — unlock custom freeform shots, template remixing, and multi-resolution stages (#5649) (`6154bdb`)
+
+### 수정
+
+- **opening** — preserve center anchor on custom background layers and default glow config (#5652) (`0072767`)
+- **editor** — clearly distinguish in-progress and completed threads in popover (#5651) (`3ea6d81`)
+
 ## 0.490.0 — 2026-12-01
 
 ### 주요 변경
