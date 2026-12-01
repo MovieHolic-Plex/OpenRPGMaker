@@ -6,7 +6,7 @@
     "textureKey": "tex_emerald_monster_overworld",
     "name": "에메랄드 몬스터 · overworld",
     "path": "assets/emerald-monster/tiles/overworld.png",
-    "count": 2272,
+    "count": 2384,
     "tilesPerRow": 16,
     "tileSize": 16
   },
@@ -17,7 +17,7 @@
     "textureKey": "tex_emerald_monster_wild",
     "name": "에메랄드 몬스터 · wild",
     "path": "assets/emerald-monster/tiles/wild.png",
-    "count": 2064,
+    "count": 2096,
     "tilesPerRow": 16,
     "tileSize": 16
   },
@@ -28,7 +28,7 @@
     "textureKey": "tex_emerald_monster_coast",
     "name": "에메랄드 몬스터 · coast",
     "path": "assets/emerald-monster/tiles/coast.png",
-    "count": 2544,
+    "count": 2752,
     "tilesPerRow": 16,
     "tileSize": 16
   },
@@ -39,7 +39,7 @@
     "textureKey": "tex_emerald_monster_climate",
     "name": "에메랄드 몬스터 · climate",
     "path": "assets/emerald-monster/tiles/climate.png",
-    "count": 2560,
+    "count": 2576,
     "tilesPerRow": 16,
     "tileSize": 16
   },
@@ -50,7 +50,7 @@
     "textureKey": "tex_emerald_monster_rooms",
     "name": "에메랄드 몬스터 · rooms",
     "path": "assets/emerald-monster/tiles/rooms.png",
-    "count": 1392,
+    "count": 1632,
     "tilesPerRow": 16,
     "tileSize": 16
   },
@@ -61,7 +61,7 @@
     "textureKey": "tex_emerald_monster_dungeon",
     "name": "에메랄드 몬스터 · dungeon",
     "path": "assets/emerald-monster/tiles/dungeon.png",
-    "count": 1952,
+    "count": 2096,
     "tilesPerRow": 16,
     "tileSize": 16
   },
@@ -72,7 +72,7 @@
     "textureKey": "tex_emerald_monster_gyms",
     "name": "에메랄드 몬스터 · gyms",
     "path": "assets/emerald-monster/tiles/gyms.png",
-    "count": 2208,
+    "count": 2304,
     "tilesPerRow": 16,
     "tileSize": 16
   }

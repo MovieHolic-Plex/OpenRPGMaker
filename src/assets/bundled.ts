@@ -1305,7 +1305,11 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
     referencedTilesets.push(tileset);
     for (const strip of tileset.animationStrips ?? []) {
       if (!numbers.has(strip.baseTile)) continue;
-      for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
+      if (strip.tailTile !== undefined) {
+        for (let frame = 1; frame < strip.frames; frame += 1) numbers.add(strip.tailTile + frame - 1);
+      } else {
+        for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
+      }
     }
   }
   const outside = new Set<string>();

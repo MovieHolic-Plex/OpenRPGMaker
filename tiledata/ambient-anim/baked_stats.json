@@ -1,0 +1,161 @@
+{
+  "totalProps": 308,
+  "sheets": {
+    "atlas_biome_interior": {
+      "props": 14,
+      "strips": 48,
+      "tailTiles": 500,
+      "count": "7971->8471"
+    },
+    "beodeul_city": {
+      "props": 24,
+      "strips": 173,
+      "tailTiles": 1795,
+      "count": "61824->63619"
+    },
+    "cyberpunk_city": {
+      "props": 21,
+      "strips": 154,
+      "tailTiles": 1142,
+      "count": "4053->5195"
+    },
+    "desert_east": {
+      "props": 17,
+      "strips": 55,
+      "tailTiles": 509,
+      "count": "1874->2383"
+    },
+    "gothic_manor": {
+      "props": 7,
+      "strips": 30,
+      "tailTiles": 282,
+      "count": "1853->2135"
+    },
+    "joseon_baram": {
+      "props": 9,
+      "strips": 34,
+      "tailTiles": 318,
+      "count": "16780->17098"
+    },
+    "jp_city": {
+      "props": 38,
+      "strips": 166,
+      "tailTiles": 1294,
+      "count": "33390->34684"
+    },
+    "modern_campus": {
+      "props": 21,
+      "strips": 82,
+      "tailTiles": 630,
+      "count": "2459->3089"
+    },
+    "modern_city": {
+      "props": 17,
+      "strips": 96,
+      "tailTiles": 844,
+      "count": "20514->21358"
+    },
+    "monster_climate": {
+      "props": 1,
+      "strips": 2,
+      "tailTiles": 14,
+      "count": "2560->2576"
+    },
+    "monster_coast": {
+      "props": 5,
+      "strips": 22,
+      "tailTiles": 202,
+      "count": "2544->2752"
+    },
+    "monster_dungeon": {
+      "props": 6,
+      "strips": 18,
+      "tailTiles": 142,
+      "count": "1952->2096"
+    },
+    "monster_gyms": {
+      "props": 6,
+      "strips": 12,
+      "tailTiles": 92,
+      "count": "2208->2304"
+    },
+    "monster_overworld": {
+      "props": 6,
+      "strips": 15,
+      "tailTiles": 105,
+      "count": "2272->2384"
+    },
+    "monster_rooms": {
+      "props": 9,
+      "strips": 33,
+      "tailTiles": 231,
+      "count": "1392->1632"
+    },
+    "monster_wild": {
+      "props": 3,
+      "strips": 3,
+      "tailTiles": 21,
+      "count": "2064->2096"
+    },
+    "murim_wuxia": {
+      "props": 7,
+      "strips": 38,
+      "tailTiles": 306,
+      "count": "1013->1319"
+    },
+    "pirate_isles": {
+      "props": 9,
+      "strips": 22,
+      "tailTiles": 198,
+      "count": "1417->1615"
+    },
+    "prehistoric": {
+      "props": 5,
+      "strips": 24,
+      "tailTiles": 188,
+      "count": "883->1071"
+    },
+    "sengoku_edo": {
+      "props": 12,
+      "strips": 51,
+      "tailTiles": 469,
+      "count": "1701->2170"
+    },
+    "sf_station": {
+      "props": 13,
+      "strips": 43,
+      "tailTiles": 305,
+      "count": "1532->1837"
+    },
+    "sky_island": {
+      "props": 8,
+      "strips": 65,
+      "tailTiles": 595,
+      "count": "872->1467"
+    },
+    "snow_north": {
+      "props": 12,
+      "strips": 51,
+      "tailTiles": 425,
+      "count": "1180->1605"
+    },
+    "steampunk_city": {
+      "props": 21,
+      "strips": 149,
+      "tailTiles": 1339,
+      "count": "8263->9602"
+    },
+    "wasteland_ruins": {
+      "props": 6,
+      "strips": 37,
+      "tailTiles": 339,
+      "count": "3098->3437"
+    },
+    "wizarding_world": {
+      "props": 11,
+      "strips": 64,
+      "tailTiles": 560,
+      "count": "5102->5662"
+    }
+  }
+}
