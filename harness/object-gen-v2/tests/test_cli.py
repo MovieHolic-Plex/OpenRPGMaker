@@ -375,6 +375,17 @@ class ObjectGenV2CliTest(unittest.TestCase):
                 1,
             )
 
+            # Receipt omitting masterSha256s must fail when CLI enforces require_master_digests=True
+            no_msha_item = {k: v for k, v in valid_item.items() if k != "masterSha256s"}
+            vqa_p.write_text(
+                json.dumps({"model": "gemini-4-carbon (thought_level: medium)", "items": [no_msha_item]}),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(["verify-terrain", str(good_p), "--manifest", str(manifest_p), "--require-vqa", str(vqa_p)]),
+                1,
+            )
+
             # Stale SHA must fail
             vqa_p.write_text(
                 json.dumps(

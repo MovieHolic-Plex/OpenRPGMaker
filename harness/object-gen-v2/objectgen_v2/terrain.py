@@ -1019,6 +1019,9 @@ def verify_vqa_receipts(
         if must_bind_master:
             for rel_key, mpath in masters_to_check:
                 rec_b = rec_mshas.get(rel_key) or rec_mshas.get(mpath.name) or (rec.get("masterSha256") if len(all_ms) == 1 else None)
+                if require_master_digests and not rec_b:
+                    errors.append(f"{tid}: receipt lacks master digest for {rel_key}")
+                    continue
                 item_b = item_mshas.get(rel_key) or item_mshas.get(mpath.name) or (item.get("masterSha256") if len(all_ms) == 1 else None)
                 if rec_b and item_b and str(rec_b) != str(item_b):
                     errors.append(f"{tid}: master digest mismatch between manifest and receipt for {rel_key}")

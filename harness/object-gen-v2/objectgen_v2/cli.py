@@ -167,6 +167,7 @@ def cmd_verify_terrain(args: argparse.Namespace) -> int:
             args.require_vqa,
             min_score=args.min_vqa_score,
             selected_masters=pngs,
+            require_master_digests=True,
         )
         if not vqa_ok:
             for e in vqa_errs:
