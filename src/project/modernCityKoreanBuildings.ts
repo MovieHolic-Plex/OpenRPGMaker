@@ -67,8 +67,10 @@ export function fillBuildingRow(b: Board, r: () => number, cat: readonly KRCand[
     }
     if (!chosen) {
       const rem = x1 - x + 1;
+      const compoundOnly = Boolean(b.pal.kit("mc-prop-kr-edu-car-r") || b.pal.kit("mc-prop-kr-soccer-goal-l") || b.pal.kit("mc-prop-kr-bus-nose-a"));
       const weight = (c: KRCand, onlyKr: boolean): number => {
         if (onlyKr && !c.type.startsWith("kr-")) return 0;
+        if (compoundOnly && (c.type === "kr-terminal" || c.type === "kr-drivingschool" || c.type === "kr-elementary" || c.type === "school")) return 0;
         if ((c.type === prev?.type && !mix.repeat) || !usable(c, x)) return 0;
         if (mix.only ? !mix.only.includes(c.type) : mix.avoid?.includes(c.type)) return 0;
         let w = mix.tiers[c.tier] ?? 0; if (w <= 0) return 0;

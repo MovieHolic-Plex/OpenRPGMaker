@@ -8,6 +8,7 @@ import { autoTrafficRoutes, DEFAULT_MODERN_CAR_MIX, type RoadBand, type StopAnch
 import { BIG_STREET_TREES, Board, mulberry, pick, shuffle, type MCPalette } from "./modernCityBoard";
 import { KR_DISTRICT_DATA, pickDistrictKind, type KRDistrictKind, type KRStrip } from "./modernCityDistrictKinds";
 import { fillBuildingRow, koreanBuildingCatalog, type KRPlaced, type KRRowState } from "./modernCityKoreanBuildings";
+import { compoundSpecForType, tryPlaceSpecialCompound } from "./modernCityKoreanCompounds";
 import { koreanGround, type KRGround } from "./modernCityKoreanGround";
 import { backYard, fillLot, lineProps, parkingLane, putDecal, putOn, putScene, roofScene, slotKits } from "./modernCityKoreanLots";
 import type { MCStreetResult, MCStreetSpec, MCSubwayExit } from "./modernCityStreetComposer";
@@ -126,13 +127,19 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
   const wide = W >= 56 && H >= 46 && kind.blvdLanes !== 4;
   // 바란 가게·랜드마크가 서려면 그 키트 높이의 건물 줄이 하나는 있어야 한다 — 가장 낮은 후보의 높이를 줄 하나에 먼저 준다.
   const cat = koreanBuildingCatalog(pal);
+  const wantHeightFor = (t: string): number => {
+    const bldH = Math.min(99, ...cat.filter((c) => c.type === t).map((c) => c.h));
+    if (bldH >= 99) return 0;
+    const cs = H >= 44 ? compoundSpecForType(t, pal) : undefined;
+    return cs ? Math.max(bldH, cs.idealH) : bldH;
+  };
   const wishTypes = [...(spec.shops ?? []).map((w) => w.replace(/^mc-bld-/, "")), ...(district.landmark ? [district.landmark] : [])];
-  const tall = Math.min(14, Math.max(0, ...wishTypes.map((w) => Math.min(99, ...cat.filter((c) => (D.wish[w] ?? [w]).includes(c.type)).map((c) => c.h))).filter((h) => h < 99)));
-  // 제자리 건물 순서: 시트에 있는 한국 키트를 씨앗으로 섞어 먼저, 그다음 자료 순서(공용 키트). 줄 높이는 그 첫 후보가 서도록 잡는다.
+  const tall = Math.min(14, Math.max(0, ...wishTypes.flatMap((w) => (D.wish[w] ?? [w]).map(wantHeightFor)).filter((h) => h > 0 && h < 99)));
+  // 제자리 건물 순서: 시트에 있는 한국 키트를 씨앗으로 섞어 먼저, 그다음 자료 순서(공용 키트). 줄 높이는 그 첫 후보(복합 부지 포함)가 서도록 잡는다.
   const have = new Set(cat.map((c) => c.type));
   const anchors = new Map<KRStrip, string[]>();
   for (const s of kind.strips) if (s.anchor?.length) { const here = s.anchor.filter((t) => have.has(t)); anchors.set(s, [...shuffle(r, here.filter((t) => t.startsWith("kr-"))), ...here.filter((t) => !t.startsWith("kr-"))]); }
-  const anchorH = (s: KRStrip) => { const t = anchors.get(s)?.[0]; return t ? Math.min(...cat.filter((c) => c.type === t).map((c) => c.h)) : 0; };
+  const anchorH = (s: KRStrip) => { const t = anchors.get(s)?.[0]; return t ? wantHeightFor(t) : 0; };
   const bands = fitStrips(kind, H, wide, r, tall, anchorH);
   for (const band of bands) paintBand(b, g, band, wide);
   // 세로 길 — 종류마다 뼈대가 다르다(씨앗이 후보 가운데 하나를 고른다): 맵을 꿰는 이면도로 · 한 길에서 끝나는 T자 · 위아래가 어긋난 두 T자 · 차 없는 보행 통로 · 없음(골목 틈으로만 잇는다).
@@ -215,12 +222,17 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
     const mix = D.mixes[band.s.mix ?? "shop"] ?? D.mixes.shop!;
     let anchor: readonly string[] | undefined = [...(landmark && band === tallest ? [landmark] : []), ...(anchors.get(band.s) ?? [])];
     const placedAll: KRPlaced[] = [];
+    const compoundBounds: { x0: number; x1: number }[] = [];
     st.row = new Map(); st.last = undefined;
     for (const [sx0, sx1] of segsOf(band)) {
       let x0 = sx0, x1 = sx1; const key = `${band.y0}:${sx0}`;
       const ex = exitAt.get(key);
       if (ex !== undefined) { exitSlots.push({ x: ex, band }); if (ex === sx0) x0 += 5; else x1 -= 5; }
-      const lot = lotAt.get(key);
+      const hasCompoundGoal = Boolean(
+        anchor?.some((t) => compoundSpecForType(t, pal)) ||
+        st.wishes.some((w) => (D.wish[w] ?? [w]).some((t) => compoundSpecForType(t, pal))),
+      );
+      const lot = hasCompoundGoal ? undefined : lotAt.get(key);
       if (lot) {
         const [lo, hi] = (D as unknown as { lots: Record<string, { w: [number, number] }> }).lots[lot]?.w ?? [6, 9];
         const lw = Math.min(x1 - x0 - 7, lo + Math.floor(r() * (hi - lo + 1)));
@@ -234,6 +246,32 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
         if (g1 > g0 && ids.length) for (let y = band.y0 + 1; y <= band.y1; y += 2 + Math.floor(r() * 2)) putOn(b, pick(r, ids), g1, y, ["walk"]);
       };
       while (cur <= x1) {
+        // 특수 복합 부지(버스터미널·학교·운전전문학원·소방서·파출소·주유소·농협): 본관과 주변 마당·코스를 한 단위로 먼저 배치한다.
+        let compResult: ReturnType<typeof tryPlaceSpecialCompound>;
+        for (let wi = 0; wi < st.wishes.length && !compResult; wi++) {
+          const wTypes = (D.wish[st.wishes[wi]!] ?? [st.wishes[wi]!]).filter((t) => compoundSpecForType(t, pal));
+          if (wTypes.length) {
+            compResult = tryPlaceSpecialCompound(b, r, g, cat, st, wTypes, cur, x1, band.y0, band.y1);
+            if (compResult) st.wishes.splice(wi, 1);
+          }
+        }
+        if (!compResult && anchor?.length && compoundSpecForType(anchor[0]!, pal)) {
+          compResult = tryPlaceSpecialCompound(b, r, g, cat, st, [anchor[0]!], cur, x1, band.y0, band.y1);
+          if (compResult) {
+            const rest = anchor.slice(1);
+            anchor = rest.length ? rest : undefined;
+          }
+        }
+        if (compResult) {
+          placedAll.push(compResult.placed);
+          compoundBounds.push({ x0: cur, x1: compResult.endX });
+          const filled = compResult.endX + 1;
+          if (filled > x1) break;
+          const gapW = x1 - filled + 1 <= 4 ? x1 - filled + 1 : 1;
+          gapCells(filled, filled + gapW - 1);
+          cur = filled + gapW;
+          continue;
+        }
         const placed = fillBuildingRow(b, r, cat, mix, st, cur, x1, band.y0, band.y1, anchor?.length ? anchor : undefined, 2 + Math.floor(r() * 3));
         if (anchor?.length && placed[0] && anchor.includes(placed[0].type)) anchor = undefined;   // 제자리 건물은 설 때까지 다음 묶음에서도 먼저 시도한다
         if (!placed.length) {
@@ -263,12 +301,15 @@ function build(spec: MCStreetSpec, pal: MCPalette, kind: KRDistrictKind, r: () =
     for (const p of placedAll) roofScene(b, r, p.kit, p.x, p.y);
     // 가게 앞 타일(작은·중간 가게 문 앞 한 줄)과 시장 통로의 차양(가게 앞머리 위, 밑으로 지나간다).
     const front = below(band);
-    if (front && front.s.t !== "B") for (const p of placedAll) {
+    if (front && front.s.t !== "B") for (const p of placedAll) if (p.y + p.h - 1 === band.y1) {
       if (kind.frontTile && p.h <= 8 && r() < 0.6) for (let x = p.x; x < p.x + p.w; x++) g.front(x, band.y1 + 1);
       const awn = front.s.arcade ? slotKits(b, "awning") : [];
       if (awn.length) for (let x = p.x; x + 3 <= p.x + p.w; x += 3) if (r() < 0.75) b.propOver(pick(r, awn), x, band.y1 + 1, ["walk"]);
     }
-    for (const p of placedAll) if (band.y1 - p.h + 1 > band.y0) backYard(b, r, g, { x0: p.x, x1: p.x + p.w - 1, y0: band.y0, y1: band.y1 - p.h }, kind.parked);
+    for (const p of placedAll) {
+      if (compoundBounds.some((cb) => p.x >= cb.x0 && p.x <= cb.x1)) continue;
+      if (band.y1 - p.h + 1 > band.y0) backYard(b, r, g, { x0: p.x, x1: p.x + p.w - 1, y0: band.y0, y1: band.y1 - p.h }, kind.parked);
+    }
     for (let y = band.y0; y <= band.y1; y++) for (let x = 0; x < W; x++) if (b.use[b.k(x, y)] === "ground") g.yard(x, y);
   }
   // 막다른 골목: 골목 하나를 가운데쯤에서 울타리로 막는다 — 모든 문이 여전히 서로 닿을 때만(골목 틈·다른 길로 돌아간다).

@@ -48,7 +48,10 @@ const SHOP_WORDS: readonly [RegExp, string][] = [
   [/편의점|konbini|conv/iu, "conv"], [/카페|커피|cafe/iu, "cafe"], [/은행|bank/iu, "bank"], [/병원|의원|hospital|clinic/iu, "hospital"],
   [/대형\s*오피스|office-wide/iu, "office-wide"], [/사무|오피스|회사|office/iu, "office"], [/호텔|hotel/iu, "hotel"], [/백화점|dept/iu, "dept"],
   [/아파트|apartment|맨션/iu, "apartment"], [/주택|집|house/iu, "house"], [/창고|warehouse/iu, "warehouse"], [/이자카야|술집|izakaya/iu, "izakaya"],
-  [/빵집|베이커리|bakery/iu, "bakery"], [/우체국|post/iu, "post"], [/경찰|파출소|police/iu, "police"], [/소방|fire/iu, "fire"], [/주차|parking/iu, "parking"],
+  [/빵집|베이커리|bakery/iu, "bakery"], [/우체국|post/iu, "post"], [/경찰|파출소|지구대|police/iu, "police"], [/소방|119|fire/iu, "fire"], [/주차|parking/iu, "parking"],
+  [/학교|초등학교|중학교|고등학교|school/iu, "school"], [/버스터미널|고속터미널|시외버스터미널|터미널|terminal/iu, "terminal"],
+  [/운전면허교습소|운전전문학원|운전학원|자동차학원|drivingschool/iu, "drivingschool"], [/주유소|세차장|gas/iu, "gas"],
+  [/농협|하나로마트|nonghyup/iu, "nonghyup"], [/군청|구청|시청|관공서/iu, "kr-guncheong"],
   [/상점|가게|shop/iu, "shop"], [/타워|tower/iu, "tower10"],
 ];
 function shopType(word: string): string | null {

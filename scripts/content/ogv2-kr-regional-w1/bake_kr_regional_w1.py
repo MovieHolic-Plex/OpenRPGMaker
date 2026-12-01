@@ -80,6 +80,15 @@ NEW_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, s
      "외벽 철제 계단과 쿨화이트·민트 투톤 외벽, 화강석 기단을 갖춘 산복도로 2층 다세대 주택."),
 ]
 
+# Special Compound Expansion Building (kept separate so pack_batch() emits existing 45 items at local tiles 0..652 first)
+COMPOUND_BUILDINGS: list[tuple[str, int, int, str, str | None, int, int, bool, str, str]] = [
+    ("mc-bld-kr-drivingschool", 6, 6, "medium", "mc_kr_drivingschool", 2, 2, False, "한국 한솔자동차운전전문학원 본관",
+     "옥상 기능검정 관제 테라스와 남색 운전학원 간판, 시뮬레이터 실습창과 원서접수 출입문을 갖춘 2층 자동차운전전문학원."),
+]
+
+BASE_BUILDINGS = NEW_BUILDINGS
+NEW_BUILDINGS = [*BASE_BUILDINGS, *COMPOUND_BUILDINGS]
+
 # (id, gate_kind, mode, urban_class, w, h, extra_tags, ko_name, desc)
 REGIONAL_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, str]] = [
     ("mc-prop-kr-intercity-bus-r", "structure", "solid_all", "bus-side", 6, 2, ["slot:parked", "set:common", "max:2"],
@@ -135,8 +144,46 @@ VQA_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, str]]
      "한국 전신주 가공 배전선·광케이블 연결 경간", "전신주 사이를 포물선으로 잇는 3상 고압 배전선과 광접속함·여장 코일 통신선 4×2 공중 가선(밑으로 통행)."),
 ]
 
+# Special Compound Expansion Props (17 sprites: school campus 6 + terminal/academy/emergency vehicles 9 + platform/carwash 2)
+COMPOUND_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, str]] = [
+    ("mc-prop-kr-school-gate", "structure", "prop", None, 4, 2, ["slot:school", "set:campus", "max:4"],
+     "한국 학교 화강석 교문 기둥과 명패", "좌우 화강석 기둥과 학교 명패·등기구를 갖추고 가운데 2칸이 통행으로 열린 4×2 한국 학교 교문."),
+    ("mc-prop-kr-school-wall", "structure", "prop", None, 2, 2, ["slot:school", "set:campus", "max:40"],
+     "한국 학교 화강석 기단 투시형 주철 담장", "화강석 기단 위에 검푸른 주철 창살을 세워 교정 안쪽 운동장이 비치는 2×2 학교 담장."),
+    ("mc-prop-kr-soccer-goal-l", "structure", "prop", None, 2, 3, ["slot:school", "set:campus", "max:4"],
+     "한국 학교 운동장 백색 축구 골대(오른쪽 향함)", "운동장 서편에 놓여 오른쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대."),
+    ("mc-prop-kr-soccer-goal-r", "structure", "prop", None, 2, 3, ["slot:school", "set:campus", "max:4"],
+     "한국 학교 운동장 백색 축구 골대(왼쪽 향함)", "운동장 동편에 놓여 왼쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대."),
+    ("mc-prop-kr-assembly-podium", "structure", "solid_all", None, 3, 2, ["slot:school", "set:campus", "max:3"],
+     "한국 학교 화강석 구령대와 국기게양대", "3단 화강석 조회 단상과 연단, 우측 은색 국기게양대 태극기를 갖춘 3×2 학교 구령대."),
+    ("mc-prop-kr-horizontal-bars", "structure", "prop", None, 3, 2, ["slot:school", "set:campus", "max:6"],
+     "한국 학교 운동장 3단 높이별 철봉 체육기구", "청색 강관 지주 4개에 높낮이가 다른 3단 스테인리스 철봉을 건 3×2 운동장 체육시설."),
+    ("mc-prop-kr-express-bus-l", "structure", "solid_all", "bus-side", 6, 2, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 우등 고속버스(왼쪽 향함)", "은백·남색 차체에 진홍 사선 도색, 루프 냉방기 2기와 화물칸을 갖춘 6×2 우등 고속버스."),
+    ("mc-prop-kr-city-bus-blue-r", "structure", "solid_all", "truck-side", 5, 2, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 파란 간선 저상 시내버스(오른쪽 향함)", "코발트블루 저상 차체와 상부 배터리 페어링, 전·중 슬라이딩 도어를 갖춘 5×2 간선 시내버스."),
+    ("mc-prop-kr-bus-nose-a", "structure", "solid_all", None, 3, 5, ["slot:terminalBusNose", "set:common", "max:6"],
+     "한국 터미널 승강장 대기 고속버스(정면)", "긴 3/4 천장 냉방기 2기와 비상탈출 해치, 대형 파노라마 전면유리와 더블암 미러를 갖춘 3×5 정면 정차 고속버스."),
+    ("mc-prop-kr-bus-nose-b", "structure", "solid_all", None, 3, 5, ["slot:terminalBusNose", "set:common", "max:6"],
+     "한국 터미널 승강장 대기 시외직행버스(정면)", "긴 3/4 청백 투톤 루프와 냉방기 2기, 행선 전광판과 프로젝션 전조등을 갖춘 3×5 정면 정차 시외직행버스."),
+    ("mc-prop-kr-edu-car-r", "structure", "solid_all", "car-side", 4, 2, ["slot:drivingCourse", "set:common", "max:6"],
+     "한국 운전전문학원 기능교육 교습차(오른쪽 향함)", "쿨화이트·코발트 투톤 학원 도색과 지붕 노란 교육 표지등을 장착한 4×2 측면 기능교육 승용차."),
+    ("mc-prop-kr-edu-car-nose", "structure", "solid_all", "car-nose", 2, 3, ["slot:drivingCourse", "set:common", "max:6"],
+     "한국 운전전문학원 기능교육 교습차(정면)", "지붕 노란 교육 표지등과 전면 센서 범퍼를 갖춘 2×3 정면 기능교육 승용차."),
+    ("mc-prop-kr-firetruck-r", "structure", "solid_all", "bus-side", 6, 2, ["slot:fireStation", "set:common", "max:2"],
+     "한국 119 소방펌프차(오른쪽 향함)", "진홍 차체와 백색 119 마킹, 상부 복식사다리·방수포와 롤셔터 장비함을 갖춘 6×2 소방펌프차."),
+    ("mc-prop-kr-ambulance-119-l", "structure", "solid_all", "truck-side", 5, 2, ["slot:fireStation", "set:common", "max:2"],
+     "한국 119 특수구급차(왼쪽 향함)", "순백 하이루프 차체에 적·청 응급 반사띠와 경광등 바를 갖춘 5×2 119 구급차."),
+    ("mc-prop-kr-patrol-car-r", "structure", "solid_all", "car-side", 4, 2, ["slot:policeStation", "set:common", "max:3"],
+     "한국 경찰 112 순찰차(오른쪽 향함)", "백색·코발트블루 대각 경찰 리버리와 지붕 적·청 경광등 바를 갖춘 4×2 순찰차."),
+    ("mc-prop-kr-bus-platform-canopy", "structure", "prop", None, 4, 2, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 버스터미널 승강장 캐노피와 홈 안내판", "청회색 철골 유리 지붕 아래 승강장 홈 번호판과 대기 벤치가 놓인 4×2 승강장 캐노피."),
+    ("mc-prop-kr-carwash-tunnel", "structure", "solid_all", None, 4, 3, ["slot:gasStation", "set:common", "max:2"],
+     "한국 주유소 자동 세차기 터널 부스", "코발트·백색 외장 게이트 안쪽에 파란 회전 세차 브러시 롤러가 보이는 4×3 자동세차 부스."),
+]
+
 BASE_REGIONAL_PROPS = REGIONAL_PROPS
-REGIONAL_PROPS = [*BASE_REGIONAL_PROPS, *VQA_PROPS]
+REGIONAL_PROPS = [*BASE_REGIONAL_PROPS, *VQA_PROPS, *COMPOUND_PROPS]
 
 # (id, w, h, blocked, is_road, ko_name, desc)
 BASE_REGIONAL_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
@@ -161,7 +208,18 @@ VQA_ROAD_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
      "백색 점선 중앙 차선이 도색된 남북향 왕복 2차선 아스팔트 이면 차도(2×2 반복)."),
 ]
 
-REGIONAL_GROUND_TILES = [*BASE_REGIONAL_GROUND_TILES, *VQA_ROAD_TILES]
+COMPOUND_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
+    ("mc-prop-kr-compound-asphalt", 2, 2, False, False, "한국 터미널·운전학원 구내 포장 마당 바닥",
+     "차선이 없는 어두운 슬레이트 구내 포장면으로 버스터미널 박차장과 운전학원 코스에 까는 저대비 2×2 바닥."),
+    ("mc-prop-kr-schoolyard-sand", 2, 2, False, False, "한국 학교 다져진 마사토 운동장 바닥",
+     "화강풍화토 마사토를 평탄하게 다진 저대비 2×2 한국 학교 운동장 흙바닥."),
+    ("mc-prop-kr-course-tpark", 4, 3, False, False, "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
+     "구내 포장면 위에 백색 경계선과 연석·검정 감지선이 시공된 4×3 장내기능 직각주차 코스 바닥."),
+    ("mc-prop-kr-course-scurve", 4, 3, False, False, "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
+     "구내 포장면 위에 곡선·굴절 유도 백색 라인과 연석 감지선이 시공된 4×3 장내기능 코스 바닥."),
+]
+
+REGIONAL_GROUND_TILES = [*BASE_REGIONAL_GROUND_TILES, *VQA_ROAD_TILES, *COMPOUND_GROUND_TILES]
 
 
 def assert_no_pure_black(im: Image.Image, label: str) -> None:
@@ -239,36 +297,44 @@ def _ground_pack_entry(row: tuple[str, int, int, bool, bool, str, str]) -> dict:
     return g_entry
 
 
+def _building_pack_entry(row: tuple[str, int, int, str, str | None, int, int, bool, str, str]) -> dict:
+    bid, w, h, tier, prog, *_r, ko, desc = row
+    assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
+    im = Image.open(PIECES_DIR / f"{bid}.png").convert("RGBA")
+    tags = ["country:kr", f"tier:{tier}", "한국", "건물"]
+    if prog:
+        tags.append(f"program:{prog}")
+    return {
+        "id": bid,
+        "name": ko,
+        "type": "building",
+        "w": w,
+        "h": h,
+        "block": building_solid_cells(im, w, h),
+        "tags": tags,
+        "words": [ko, bid],
+        "description": desc,
+    }
+
+
 def pack_batch() -> None:
     items = []
-    for bid, w, h, tier, prog, *_r, ko, desc in NEW_BUILDINGS:
-        assert not ENGLISH_WORD_RE.search(ko), f"ASCII word in {ko}"
-        im = Image.open(PIECES_DIR / f"{bid}.png").convert("RGBA")
-        tags = ["country:kr", f"tier:{tier}", "한국", "건물"]
-        if prog:
-            tags.append(f"program:{prog}")
-        items.append({
-            "id": bid,
-            "name": ko,
-            "type": "building",
-            "w": w,
-            "h": h,
-            "block": building_solid_cells(im, w, h),
-            "tags": tags,
-            "words": [ko, bid],
-            "description": desc,
-        })
-    # Emit original 30 items first (14 buildings + 12 props + 4 ground tiles) so local tile indices 0..542 stay fixed.
+    # 1) Original 30 items (local tile indices 0..542)
+    items.extend(_building_pack_entry(row) for row in BASE_BUILDINGS)
     items.extend(_prop_pack_entry(row) for row in BASE_REGIONAL_PROPS)
     items.extend(_ground_pack_entry(row) for row in BASE_REGIONAL_GROUND_TILES)
-    # Append 15 new VQA items (11 vehicles/wires + 4 multi-lane roads) at indices >= 543.
+    # 2) VQA 15 items (local tile indices 543..652)
     items.extend(_prop_pack_entry(row) for row in VQA_PROPS)
     items.extend(_ground_pack_entry(row) for row in VQA_ROAD_TILES)
-    assert len(items) == 45, len(items)
+    # 3) Special Compound 22 items (appended at local tile indices >= 653 so 0..652 never shift)
+    items.extend(_building_pack_entry(row) for row in COMPOUND_BUILDINGS)
+    items.extend(_prop_pack_entry(row) for row in COMPOUND_PROPS)
+    items.extend(_ground_pack_entry(row) for row in COMPOUND_GROUND_TILES)
+    assert len(items) == 67, len(items)
     spec = {
         "packId": "ogv2-kr-regional-w1",
-        "title": "한국 지역 도시 Wave 1 45종 (지방 읍내·부산 항구·산복도로 건물 14 · 차량·배·전선·기물 23 · 다차선 차도·지형 8)",
-        "summary": "Carbon Medium 1-pass cool-palette Korean provincial town (eupnae), coastal harbor & hillside village buildings, diverse Korean vehicles, overhead utility wires, multi-lane roads & terrain (45 sprites)",
+        "title": "한국 지역 도시·특수 복합 부지 67종 (건물 15 · 버스·교습차·긴급차·학교·기물 40 · 다차선·코스·운동장 지형 12)",
+        "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, bus terminal fleet, school campus, driving academy course, emergency fleet, overhead wires & multi-lane roads (67 sprites)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -307,14 +373,14 @@ def all_manifest_entries() -> list[tuple[Path, str, str]]:
         assert im.size == (w * T, h * T), f"{gid}: {im.size}"
         assert_no_pure_black(im, gid)
         out.append((p, "terrain", f"modern_city/ogv2_kr_regional_w1_ground/{gid}"))
-    assert len(out) == 45, len(out)
+    assert len(out) == 67, len(out)
     return out
 
 
 def write_manifest() -> None:
     items = [{"png": str(p.relative_to(ROOT)), "kind": gk, "label": lbl} for p, gk, lbl in all_manifest_entries()]
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA Fleet/Roads/Wires: 45 cool-palette sprites).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA + Special Compounds: 67 cool-palette sprites).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
@@ -709,6 +775,9 @@ def run_generators() -> None:
         "wg_vqa_vehicles_side.py",
         "wh_vqa_vehicles_nose.py",
         "wi_vqa_roads_wires.py",
+        "wj_school_drivingschool.py",
+        "wk_compound_vehicles.py",
+        "wl_compound_grounds_props.py",
     ):
         subprocess.run([sys.executable, str(HERE / script_name)], cwd=ROOT, check=True)
 

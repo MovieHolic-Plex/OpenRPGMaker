@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
-  "title": "한국 지역 도시 Wave 1 45종 (지방 읍내·부산 항구·산복도로 건물 14 · 차량·배·전선·기물 23 · 다차선 차도·지형 8)",
-  "summary": "Carbon Medium 1-pass cool-palette Korean provincial town (eupnae), coastal harbor & hillside village buildings, diverse Korean vehicles, overhead utility wires,",
+  "title": "한국 지역 도시·특수 복합 부지 67종 (건물 15 · 버스·교습차·긴급차·학교·기물 40 · 다차선·코스·운동장 지형 12)",
+  "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, bus terminal fleet, school campus, driving academy course, emergency fleet, overhead wires & multi-",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_ogv2-kr-regional-w1",
         "name": "ogv2-kr-regional-w1.png",
         "kind": "tileset",
-        "blob": "5e43552354173f2c146e6f02410c694da7252c80063f6588c6ec28994156f6ac",
+        "blob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
         "mime": "image/png",
         "meta": {
           "width": 320,
-          "height": 528,
+          "height": 704,
           "tileSize": 16,
           "tilesPerRow": 20,
-          "frameCount": 653
+          "frameCount": 869
         },
         "generation": {
           "method": "generative-model",
@@ -37,7 +37,7 @@
     "tilesets": {
       "ts_ogv2-kr-regional-w1": {
         "id": "ts_ogv2-kr-regional-w1",
-        "name": "한국 지역 도시 Wave 1 45종 (지방 읍내·부산 항구·산복도로 건물 14 · 차량·배·전선·기물 23 · 다차선 차도·지형 8)",
+        "name": "한국 지역 도시·특수 복합 부지 67종 (건물 15 · 버스·교습차·긴급차·학교·기물 40 · 다차선·코스·운동장 지형 12)",
         "image": {
           "type": "uploaded",
           "id": "tex_ogv2-kr-regional-w1"
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 20,
-        "count": 653,
+        "count": 869,
         "passability": [
           {
             "up": false,
@@ -3964,6 +3964,1302 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -4619,9 +5915,441 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "lower"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -15720,6 +17448,3398 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (1,1)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (2,1)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (3,1)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (4,1)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (5,1)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (6,1)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (1,2)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (2,2)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (3,2)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (4,2)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (5,2)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (6,2)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (1,3)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (2,3)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (3,3)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (4,3)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (5,3)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (6,3)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (1,4)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (2,4)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (3,4)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (4,4)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (5,4)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (6,4)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (1,5)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (2,5)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (3,5)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (4,5)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (5,5)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (6,5)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (1,6)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (2,6)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (3,6)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (4,6)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (5,6)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 한솔자동차운전전문학원 본관 (6,6)",
+            "description": "Part of kit mc-bld-kr-drivingschool. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "tier:medium",
+              "한국",
+              "건물",
+              "program:mc_kr_drivingschool"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 교문 기둥과 명패 (1,1)",
+            "description": "Part of kit mc-prop-kr-school-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 교문 기둥과 명패 (4,1)",
+            "description": "Part of kit mc-prop-kr-school-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 교문 기둥과 명패 (1,2)",
+            "description": "Part of kit mc-prop-kr-school-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 교문 기둥과 명패 (4,2)",
+            "description": "Part of kit mc-prop-kr-school-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 기단 투시형 주철 담장 (1,1)",
+            "description": "Part of kit mc-prop-kr-school-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:40"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 기단 투시형 주철 담장 (2,1)",
+            "description": "Part of kit mc-prop-kr-school-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:40"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 기단 투시형 주철 담장 (1,2)",
+            "description": "Part of kit mc-prop-kr-school-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:40"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 기단 투시형 주철 담장 (2,2)",
+            "description": "Part of kit mc-prop-kr-school-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:40"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(오른쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(오른쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(오른쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(오른쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(오른쪽 향함) (1,3)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(오른쪽 향함) (2,3)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(왼쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(왼쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(왼쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(왼쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(왼쪽 향함) (1,3)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 백색 축구 골대(왼쪽 향함) (2,3)",
+            "description": "Part of kit mc-prop-kr-soccer-goal-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 구령대와 국기게양대 (1,1)",
+            "description": "Part of kit mc-prop-kr-assembly-podium. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 구령대와 국기게양대 (2,1)",
+            "description": "Part of kit mc-prop-kr-assembly-podium. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 구령대와 국기게양대 (3,1)",
+            "description": "Part of kit mc-prop-kr-assembly-podium. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 구령대와 국기게양대 (1,2)",
+            "description": "Part of kit mc-prop-kr-assembly-podium. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 구령대와 국기게양대 (2,2)",
+            "description": "Part of kit mc-prop-kr-assembly-podium. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 화강석 구령대와 국기게양대 (3,2)",
+            "description": "Part of kit mc-prop-kr-assembly-podium. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 3단 높이별 철봉 체육기구 (1,1)",
+            "description": "Part of kit mc-prop-kr-horizontal-bars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 3단 높이별 철봉 체육기구 (2,1)",
+            "description": "Part of kit mc-prop-kr-horizontal-bars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 3단 높이별 철봉 체육기구 (3,1)",
+            "description": "Part of kit mc-prop-kr-horizontal-bars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 3단 높이별 철봉 체육기구 (1,2)",
+            "description": "Part of kit mc-prop-kr-horizontal-bars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 3단 높이별 철봉 체육기구 (2,2)",
+            "description": "Part of kit mc-prop-kr-horizontal-bars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 운동장 3단 높이별 철봉 체육기구 (3,2)",
+            "description": "Part of kit mc-prop-kr-horizontal-bars. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:school",
+              "set:campus",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (3,1)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (4,1)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (5,1)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (6,1)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (3,2)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (4,2)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (5,2)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 우등 고속버스(왼쪽 향함) (6,2)",
+            "description": "Part of kit mc-prop-kr-express-bus-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (3,1)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (4,1)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (5,1)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (3,2)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (4,2)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 파란 간선 저상 시내버스(오른쪽 향함) (5,2)",
+            "description": "Part of kit mc-prop-kr-city-bus-blue-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (1,1)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (2,1)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (3,1)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (1,2)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (2,2)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (3,2)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (1,3)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (2,3)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (3,3)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (1,4)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (2,4)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (3,4)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (1,5)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (2,5)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 고속버스(정면) (3,5)",
+            "description": "Part of kit mc-prop-kr-bus-nose-a. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (1,1)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (2,1)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (3,1)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (1,2)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (2,2)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (3,2)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (1,3)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (2,3)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (3,3)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (1,4)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (2,4)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (3,4)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (1,5)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (2,5)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널 승강장 대기 시외직행버스(정면) (3,5)",
+            "description": "Part of kit mc-prop-kr-bus-nose-b. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBusNose",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (3,1)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (4,1)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (3,2)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(오른쪽 향함) (4,2)",
+            "description": "Part of kit mc-prop-kr-edu-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(정면) (1,1)",
+            "description": "Part of kit mc-prop-kr-edu-car-nose. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(정면) (2,1)",
+            "description": "Part of kit mc-prop-kr-edu-car-nose. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(정면) (1,2)",
+            "description": "Part of kit mc-prop-kr-edu-car-nose. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(정면) (2,2)",
+            "description": "Part of kit mc-prop-kr-edu-car-nose. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(정면) (1,3)",
+            "description": "Part of kit mc-prop-kr-edu-car-nose. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전전문학원 기능교육 교습차(정면) (2,3)",
+            "description": "Part of kit mc-prop-kr-edu-car-nose. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:drivingCourse",
+              "set:common",
+              "max:6"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (3,1)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (4,1)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (5,1)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (6,1)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (3,2)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (4,2)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (5,2)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 소방펌프차(오른쪽 향함) (6,2)",
+            "description": "Part of kit mc-prop-kr-firetruck-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (3,1)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (4,1)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (5,1)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (3,2)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (4,2)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 119 특수구급차(왼쪽 향함) (5,2)",
+            "description": "Part of kit mc-prop-kr-ambulance-119-l. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:fireStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (1,1)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (2,1)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (3,1)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (4,1)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (1,2)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (2,2)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (3,2)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 경찰 112 순찰차(오른쪽 향함) (4,2)",
+            "description": "Part of kit mc-prop-kr-patrol-car-r. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:policeStation",
+              "set:common",
+              "max:3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (1,1)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (2,1)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (3,1)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (4,1)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (1,2)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (2,2)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (3,2)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 버스터미널 승강장 캐노피와 홈 안내판 (4,2)",
+            "description": "Part of kit mc-prop-kr-bus-platform-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:terminalBus",
+              "set:common",
+              "max:4"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (1,1)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (2,1)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (3,1)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (4,1)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (1,2)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (2,2)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (3,2)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (4,2)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (1,3)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (2,3)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (3,3)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 주유소 자동 세차기 터널 부스 (4,3)",
+            "description": "Part of kit mc-prop-kr-carwash-tunnel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "country:kr",
+              "한국",
+              "slot:gasStation",
+              "set:common",
+              "max:2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널·운전학원 구내 포장 마당 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-compound-asphalt. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널·운전학원 구내 포장 마당 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-compound-asphalt. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널·운전학원 구내 포장 마당 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-compound-asphalt. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 터미널·운전학원 구내 포장 마당 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-compound-asphalt. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 다져진 마사토 운동장 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-schoolyard-sand. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 다져진 마사토 운동장 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-schoolyard-sand. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 다져진 마사토 운동장 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-schoolyard-sand. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 학교 다져진 마사토 운동장 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-schoolyard-sand. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (4,1)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (4,2)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (2,3)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (3,3)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥 (4,3)",
+            "description": "Part of kit mc-prop-kr-course-tpark. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (1,1)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (2,1)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (3,1)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (4,1)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (1,2)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (2,2)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (3,2)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (4,2)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (1,3)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (2,3)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (3,3)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥 (4,3)",
+            "description": "Part of kit mc-prop-kr-course-scurve. Stamp as a whole kit.",
+            "role": "terrain",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "country:kr",
+              "한국",
+              "ground"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -19516,24 +24636,1564 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "mc-bld-kr-drivingschool",
+            "kind": "section",
+            "name": "한국 한솔자동차운전전문학원 본관",
+            "width": 6,
+            "height": 6,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  653,
+                  654,
+                  655,
+                  656,
+                  657,
+                  658
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  659,
+                  660,
+                  661,
+                  662,
+                  663,
+                  664
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  665,
+                  666,
+                  667,
+                  668,
+                  669,
+                  670
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  671,
+                  672,
+                  673,
+                  674,
+                  675,
+                  676
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  677,
+                  678,
+                  679,
+                  680,
+                  681,
+                  682
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  683,
+                  684,
+                  685,
+                  686,
+                  687,
+                  688
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "옥상 기능검정 관제 테라스와 남색 운전학원 간판, 시뮬레이터 실습창과 원서접수 출입문을 갖춘 2층 자동차운전전문학원.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "tier:medium",
+                "한국",
+                "건물",
+                "program:mc_kr_drivingschool",
+                "한국 한솔자동차운전전문학원 본관",
+                "mc-bld-kr-drivingschool"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 5
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-school-gate",
+            "kind": "section",
+            "name": "한국 학교 화강석 교문 기둥과 명패",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  689,
+                  -1,
+                  -1,
+                  690
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  691,
+                  -1,
+                  -1,
+                  692
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "좌우 화강석 기둥과 학교 명패·등기구를 갖추고 가운데 2칸이 통행으로 열린 4×2 한국 학교 교문.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:school",
+                "set:campus",
+                "max:4",
+                "한국 학교 화강석 교문 기둥과 명패",
+                "mc-prop-kr-school-gate"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-school-wall",
+            "kind": "section",
+            "name": "한국 학교 화강석 기단 투시형 주철 담장",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  693,
+                  694
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  695,
+                  696
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "화강석 기단 위에 검푸른 주철 창살을 세워 교정 안쪽 운동장이 비치는 2×2 학교 담장.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:school",
+                "set:campus",
+                "max:40",
+                "한국 학교 화강석 기단 투시형 주철 담장",
+                "mc-prop-kr-school-wall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-soccer-goal-l",
+            "kind": "section",
+            "name": "한국 학교 운동장 백색 축구 골대(오른쪽 향함)",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  697,
+                  698
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  699,
+                  700
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  701,
+                  702
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "운동장 서편에 놓여 오른쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:school",
+                "set:campus",
+                "max:4",
+                "한국 학교 운동장 백색 축구 골대(오른쪽 향함)",
+                "mc-prop-kr-soccer-goal-l"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-soccer-goal-r",
+            "kind": "section",
+            "name": "한국 학교 운동장 백색 축구 골대(왼쪽 향함)",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  703,
+                  704
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  705,
+                  706
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  707,
+                  708
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "운동장 동편에 놓여 왼쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:school",
+                "set:campus",
+                "max:4",
+                "한국 학교 운동장 백색 축구 골대(왼쪽 향함)",
+                "mc-prop-kr-soccer-goal-r"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-assembly-podium",
+            "kind": "section",
+            "name": "한국 학교 화강석 구령대와 국기게양대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  709,
+                  710,
+                  711
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  712,
+                  713,
+                  714
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "3단 화강석 조회 단상과 연단, 우측 은색 국기게양대 태극기를 갖춘 3×2 학교 구령대.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:school",
+                "set:campus",
+                "max:3",
+                "한국 학교 화강석 구령대와 국기게양대",
+                "mc-prop-kr-assembly-podium"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-horizontal-bars",
+            "kind": "section",
+            "name": "한국 학교 운동장 3단 높이별 철봉 체육기구",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  715,
+                  716,
+                  717
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  718,
+                  719,
+                  720
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청색 강관 지주 4개에 높낮이가 다른 3단 스테인리스 철봉을 건 3×2 운동장 체육시설.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:school",
+                "set:campus",
+                "max:6",
+                "한국 학교 운동장 3단 높이별 철봉 체육기구",
+                "mc-prop-kr-horizontal-bars"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-express-bus-l",
+            "kind": "section",
+            "name": "한국 우등 고속버스(왼쪽 향함)",
+            "width": 6,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  721,
+                  722,
+                  723,
+                  724,
+                  725,
+                  726
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  727,
+                  728,
+                  729,
+                  730,
+                  731,
+                  732
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "은백·남색 차체에 진홍 사선 도색, 루프 냉방기 2기와 화물칸을 갖춘 6×2 우등 고속버스.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:terminalBus",
+                "set:common",
+                "max:4",
+                "한국 우등 고속버스(왼쪽 향함)",
+                "mc-prop-kr-express-bus-l"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-city-bus-blue-r",
+            "kind": "section",
+            "name": "한국 파란 간선 저상 시내버스(오른쪽 향함)",
+            "width": 5,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  733,
+                  734,
+                  735,
+                  736,
+                  737
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  738,
+                  739,
+                  740,
+                  741,
+                  742
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "코발트블루 저상 차체와 상부 배터리 페어링, 전·중 슬라이딩 도어를 갖춘 5×2 간선 시내버스.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:terminalBus",
+                "set:common",
+                "max:4",
+                "한국 파란 간선 저상 시내버스(오른쪽 향함)",
+                "mc-prop-kr-city-bus-blue-r"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-bus-nose-a",
+            "kind": "section",
+            "name": "한국 터미널 승강장 대기 고속버스(정면)",
+            "width": 3,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  743,
+                  744,
+                  745
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  746,
+                  747,
+                  748
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  749,
+                  750,
+                  751
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  752,
+                  753,
+                  754
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  755,
+                  756,
+                  757
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "긴 3/4 천장 냉방기 2기와 비상탈출 해치, 대형 파노라마 전면유리와 더블암 미러를 갖춘 3×5 정면 정차 고속버스.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:terminalBusNose",
+                "set:common",
+                "max:6",
+                "한국 터미널 승강장 대기 고속버스(정면)",
+                "mc-prop-kr-bus-nose-a"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-bus-nose-b",
+            "kind": "section",
+            "name": "한국 터미널 승강장 대기 시외직행버스(정면)",
+            "width": 3,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  758,
+                  759,
+                  760
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  761,
+                  762,
+                  763
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  764,
+                  765,
+                  766
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  767,
+                  768,
+                  769
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  770,
+                  771,
+                  772
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "긴 3/4 청백 투톤 루프와 냉방기 2기, 행선 전광판과 프로젝션 전조등을 갖춘 3×5 정면 정차 시외직행버스.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:terminalBusNose",
+                "set:common",
+                "max:6",
+                "한국 터미널 승강장 대기 시외직행버스(정면)",
+                "mc-prop-kr-bus-nose-b"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-edu-car-r",
+            "kind": "section",
+            "name": "한국 운전전문학원 기능교육 교습차(오른쪽 향함)",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  773,
+                  774,
+                  775,
+                  776
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  777,
+                  778,
+                  779,
+                  780
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "쿨화이트·코발트 투톤 학원 도색과 지붕 노란 교육 표지등을 장착한 4×2 측면 기능교육 승용차.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:drivingCourse",
+                "set:common",
+                "max:6",
+                "한국 운전전문학원 기능교육 교습차(오른쪽 향함)",
+                "mc-prop-kr-edu-car-r"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-edu-car-nose",
+            "kind": "section",
+            "name": "한국 운전전문학원 기능교육 교습차(정면)",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  781,
+                  782
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  783,
+                  784
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  785,
+                  786
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "지붕 노란 교육 표지등과 전면 센서 범퍼를 갖춘 2×3 정면 기능교육 승용차.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:drivingCourse",
+                "set:common",
+                "max:6",
+                "한국 운전전문학원 기능교육 교습차(정면)",
+                "mc-prop-kr-edu-car-nose"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-firetruck-r",
+            "kind": "section",
+            "name": "한국 119 소방펌프차(오른쪽 향함)",
+            "width": 6,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  787,
+                  788,
+                  789,
+                  790,
+                  791,
+                  792
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  793,
+                  794,
+                  795,
+                  796,
+                  797,
+                  798
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "진홍 차체와 백색 119 마킹, 상부 복식사다리·방수포와 롤셔터 장비함을 갖춘 6×2 소방펌프차.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:fireStation",
+                "set:common",
+                "max:2",
+                "한국 119 소방펌프차(오른쪽 향함)",
+                "mc-prop-kr-firetruck-r"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 3,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-ambulance-119-l",
+            "kind": "section",
+            "name": "한국 119 특수구급차(왼쪽 향함)",
+            "width": 5,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  799,
+                  800,
+                  801,
+                  802,
+                  803
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  804,
+                  805,
+                  806,
+                  807,
+                  808
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "순백 하이루프 차체에 적·청 응급 반사띠와 경광등 바를 갖춘 5×2 119 구급차.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:fireStation",
+                "set:common",
+                "max:2",
+                "한국 119 특수구급차(왼쪽 향함)",
+                "mc-prop-kr-ambulance-119-l"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-patrol-car-r",
+            "kind": "section",
+            "name": "한국 경찰 112 순찰차(오른쪽 향함)",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  809,
+                  810,
+                  811,
+                  812
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  813,
+                  814,
+                  815,
+                  816
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백색·코발트블루 대각 경찰 리버리와 지붕 적·청 경광등 바를 갖춘 4×2 순찰차.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:policeStation",
+                "set:common",
+                "max:3",
+                "한국 경찰 112 순찰차(오른쪽 향함)",
+                "mc-prop-kr-patrol-car-r"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-bus-platform-canopy",
+            "kind": "section",
+            "name": "한국 버스터미널 승강장 캐노피와 홈 안내판",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  817,
+                  818,
+                  819,
+                  820
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  821,
+                  822,
+                  823,
+                  824
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청회색 철골 유리 지붕 아래 승강장 홈 번호판과 대기 벤치가 놓인 4×2 승강장 캐노피.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:terminalBus",
+                "set:common",
+                "max:4",
+                "한국 버스터미널 승강장 캐노피와 홈 안내판",
+                "mc-prop-kr-bus-platform-canopy"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-carwash-tunnel",
+            "kind": "section",
+            "name": "한국 주유소 자동 세차기 터널 부스",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  825,
+                  826,
+                  827,
+                  828
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  829,
+                  830,
+                  831,
+                  832
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  833,
+                  834,
+                  835,
+                  836
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "코발트·백색 외장 게이트 안쪽에 파란 회전 세차 브러시 롤러가 보이는 4×3 자동세차 부스.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "slot:gasStation",
+                "set:common",
+                "max:2",
+                "한국 주유소 자동 세차기 터널 부스",
+                "mc-prop-kr-carwash-tunnel"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-compound-asphalt",
+            "kind": "section",
+            "name": "한국 터미널·운전학원 구내 포장 마당 바닥",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  837,
+                  838
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  839,
+                  840
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "차선이 없는 어두운 슬레이트 구내 포장면으로 버스터미널 박차장과 운전학원 코스에 까는 저대비 2×2 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 터미널·운전학원 구내 포장 마당 바닥",
+                "mc-prop-kr-compound-asphalt"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-schoolyard-sand",
+            "kind": "section",
+            "name": "한국 학교 다져진 마사토 운동장 바닥",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  841,
+                  842
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  843,
+                  844
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "화강풍화토 마사토를 평탄하게 다진 저대비 2×2 한국 학교 운동장 흙바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 학교 다져진 마사토 운동장 바닥",
+                "mc-prop-kr-schoolyard-sand"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-tpark",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  845,
+                  846,
+                  847,
+                  848
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  849,
+                  850,
+                  851,
+                  852
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  853,
+                  854,
+                  855,
+                  856
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "구내 포장면 위에 백색 경계선과 연석·검정 감지선이 시공된 4×3 장내기능 직각주차 코스 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
+                "mc-prop-kr-course-tpark"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-prop-kr-course-scurve",
+            "kind": "section",
+            "name": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  857,
+                  858,
+                  859,
+                  860
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  861,
+                  862,
+                  863,
+                  864
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  865,
+                  866,
+                  867,
+                  868
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "구내 포장면 위에 곡선·굴절 유도 백색 라인과 연석 감지선이 시공된 4×3 장내기능 코스 바닥.",
+              "placementRules": "",
+              "tags": [
+                "country:kr",
+                "한국",
+                "ground",
+                "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
+                "mc-prop-kr-course-scurve"
+              ],
+              "role": "terrain",
+              "repeatability": "repeat",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "19895c4ed240cfb221daba421865fbb0f06bdf221c902dc9aa17106075d67e30"
+    "d0f70ac6ef92a40c0d31938cbb59aeb94304f8ab94e82f938eee74869d1d51f9"
   ],
   "blobs": [
     {
-      "sha256": "5e43552354173f2c146e6f02410c694da7252c80063f6588c6ec28994156f6ac",
+      "sha256": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
       "mime": "image/png",
-      "bytes": 90201
+      "bytes": 118471
     },
     {
-      "sha256": "19895c4ed240cfb221daba421865fbb0f06bdf221c902dc9aa17106075d67e30",
+      "sha256": "d0f70ac6ef92a40c0d31938cbb59aeb94304f8ab94e82f938eee74869d1d51f9",
       "mime": "image/png",
-      "bytes": 110619
+      "bytes": 145991
     }
   ]
 }

@@ -32,6 +32,10 @@ export interface KRGround {
   quay(x: number, y: number): void;
   sea(x: number, y: number): void;
   hillWall(x: number, y: number): void;
+  /** 터미널 승강장·운전학원 코스·출동마당 등 구내 포장 바닥(차선 아님, use = "yard"). */
+  compound(x: number, y: number): void;
+  /** 학교 마사토 운동장 바닥(잔디 아님, use = "park"). */
+  schoolSand(x: number, y: number): void;
   /** 가게 앞 타일: 이미 걷는 칸의 바닥 그림만 바꾼다(그림이 없으면 그대로). */
   front(x: number, y: number): void;
 }
@@ -41,7 +45,7 @@ export type KRGroundNames = Readonly<Partial<Record<"walk" | "alley" | "yard" | 
 export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}): KRGround {
   // 바닥 그림 키트의 아래층 칸 배열을 가로·세로로 되풀이한다.
   const pat = (name: string | undefined) => { const k = name ? pal.kit(`mc-prop-kr-${name}`) : undefined; return k && k.rows.every((r) => r.tiles.every((t) => t >= 0)) ? (x: number, y: number) => k.rows[y % k.height]!.tiles[x % k.width]! : undefined; };
-  const P = { walk: pat(names.walk), alley: pat(names.alley), yard: pat(names.yard), lot: pat(names.lot), plaza: pat(names.plaza ?? "plaza-stone"), tactile: pat("tactile-strip"), arcade: pat(names.arcade), bike: pat(names.bike), deck: pat(names.deck), play: pat(names.play), front: pat(names.front), quay: pat(names.quay ?? "quay-stone"), sea: pat(names.sea ?? "sea-water"), hillWall: pat(names.hillWall ?? "hill-wall") };
+  const P = { walk: pat(names.walk), alley: pat(names.alley), yard: pat(names.yard), lot: pat(names.lot), plaza: pat(names.plaza ?? "plaza-stone"), tactile: pat("tactile-strip"), arcade: pat(names.arcade), bike: pat(names.bike), deck: pat(names.deck), play: pat(names.play), front: pat(names.front), quay: pat(names.quay ?? "quay-stone"), sea: pat(names.sea ?? "sea-water"), hillWall: pat(names.hillWall ?? "hill-wall"), compound: pat("compound-asphalt"), schoolSand: pat("schoolyard-sand") };
   const side = pal.group("mc:sidewalk"), road = pal.group("mc:road"), curb = pal.group("mc:curb"), cross = pal.group("mc:crosswalk"), plaza = pal.group("mc:plaza");
   const green = pal.group("mc:green"), water = pal.group("mc:water"), manhole = pal.group("mc:marking-manhole");
   const lobbyWall = pal.group("mc:interior-wall-mci-wall-lobby");
@@ -122,6 +126,8 @@ export function koreanGround(b: Board, pal: MCPalette, names: KRGroundNames = {}
     quay: (x, y) => set(x, y, P.quay?.(x, y) ?? P.plaza?.(x, y) ?? outdoorFloor(granite, 2, x, y) ?? side[0], "walk"),
     sea: (x, y) => set(x, y, P.sea?.(x, y) ?? water[0] ?? road[0], "bld"),
     hillWall: (x, y) => set(x, y, P.hillWall?.(x, y) ?? lobbyWall[0] ?? water[0] ?? road[0], "bld"),
+    compound: (x, y) => set(x, y, P.compound?.(x, y) ?? P.lot?.(x, y) ?? lotGround, "yard"),
+    schoolSand: (x, y) => set(x, y, P.schoolSand?.(x, y) ?? green[3] ?? plaza[0] ?? side[0], "park"),
     front: (x, y) => { if (P.front && b.in(x, y) && b.use[b.k(x, y)] === "walk") b.lower[b.k(x, y)] = P.front(x, y); },
     manhole: (x, y) => { const t = manhole[Math.floor(cellHash(x, y, 11) * Math.min(2, manhole.length))]; if (t !== undefined && b.in(x, y) && b.upper[b.k(x, y)] < 0 && !b.keep[b.k(x, y)]) b.upper[b.k(x, y)] = t; },
   };

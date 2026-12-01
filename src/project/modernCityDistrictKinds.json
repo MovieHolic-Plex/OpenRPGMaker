@@ -87,7 +87,8 @@
   "kr-guncheong",
   "kr-nonghyup",
   "kr-fishmarket",
-  "kr-ferryterm"
+  "kr-ferryterm",
+  "kr-drivingschool"
  ],
  "wish": {
   "conv": [
@@ -174,6 +175,47 @@
   "tower10": [
    "tower10",
    "kr-tower"
+  ],
+  "school": [
+   "kr-elementary",
+   "school"
+  ],
+  "학교": [
+   "kr-elementary",
+   "school"
+  ],
+  "초등학교": [
+   "kr-elementary",
+   "school"
+  ],
+  "terminal": [
+   "kr-terminal"
+  ],
+  "버스터미널": [
+   "kr-terminal"
+  ],
+  "drivingschool": [
+   "kr-drivingschool"
+  ],
+  "운전학원": [
+   "kr-drivingschool"
+  ],
+  "운전면허교습소": [
+   "kr-drivingschool"
+  ],
+  "gas": [
+   "kr-gas",
+   "gas-v2"
+  ],
+  "주유소": [
+   "kr-gas",
+   "gas-v2"
+  ],
+  "nonghyup": [
+   "kr-nonghyup"
+  ],
+  "농협": [
+   "kr-nonghyup"
   ]
  },
  "mixes": {
@@ -321,7 +363,8 @@
     "kr-driedfish",
     "kr-oceancafe",
     "kr-ferryterm",
-    "kr-hillhouse"
+    "kr-hillhouse",
+    "kr-drivingschool"
    ],
    "limit": 4,
    "space": 0,
@@ -525,7 +568,8 @@
     "kr-driedfish",
     "kr-oceancafe",
     "kr-ferryterm",
-    "kr-hillhouse"
+    "kr-hillhouse",
+    "kr-drivingschool"
    ],
    "rowLimit": 4
   },
@@ -544,6 +588,7 @@
     "kr-barber",
     "kr-guncheong",
     "kr-terminal",
+    "kr-drivingschool",
     "kr-hardware",
     "kr-bathhouse",
     "kr-ricecake",
@@ -996,9 +1041,13 @@
     },
     {
      "t": "B",
-     "min": 7,
+     "min": 8,
      "max": 10,
-     "mix": "shop"
+     "mix": "shop",
+     "anchor": [
+      "kr-firestation",
+      "kr-gas"
+     ]
     },
     {
      "t": "sidep"
@@ -1074,12 +1123,16 @@
    "strips": [
     {
      "t": "B",
-     "min": 7,
-     "max": 9,
-     "mix": "villa"
+     "min": 11,
+     "max": 12,
+     "mix": "villa",
+     "anchor": [
+      "kr-elementary",
+      "school"
+     ]
     },
     {
-     "t": "alley"
+     "t": "sidep"
     },
     {
      "t": "B",
@@ -1099,16 +1152,11 @@
      "t": "B",
      "min": 7,
      "max": 9,
-     "mix": "villa"
-    },
-    {
-     "t": "sidep"
-    },
-    {
-     "t": "B",
-     "min": 6,
-     "max": 8,
-     "mix": "villa"
+     "mix": "villa",
+     "anchor": [
+      "kr-drivingschool",
+      "kr-policebox"
+     ]
     },
     {
      "t": "alley"
@@ -1712,15 +1760,15 @@
    "id": "eupnae",
    "ko": "지방 읍내",
    "en": "provincial town main street",
+   "blvdLanes": 4,
    "strips": [
     {
      "t": "B",
      "min": 8,
-     "max": 10,
+     "max": 9,
      "mix": "eupnae",
      "anchor": [
-      "kr-guncheong",
-      "kr-terminal"
+      "kr-guncheong"
      ]
     },
     {
@@ -1728,26 +1776,30 @@
     },
     {
      "t": "B",
-     "min": 7,
-     "max": 9,
+     "min": 12,
+     "max": 13,
      "mix": "eupnae",
      "anchor": [
-      "kr-nonghyup"
+      "kr-terminal"
      ]
     },
     {
      "t": "alley",
-     "h": 4,
+     "h": 3,
      "stalls": true
     },
     {
      "t": "B",
-     "min": 7,
-     "max": 9,
-     "mix": "eupnae"
+     "min": 8,
+     "max": 10,
+     "mix": "eupnae",
+     "anchor": [
+      "kr-drivingschool",
+      "kr-nonghyup"
+     ]
     },
     {
-     "t": "sidep"
+     "t": "side"
     }
    ],
    "ns": [

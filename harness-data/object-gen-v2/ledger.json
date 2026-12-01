@@ -3,7 +3,7 @@
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
   "totalBatches": 28,
-  "totalSprites": 988,
+  "totalSprites": 1010,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -15341,7 +15341,7 @@
       "spec": "tiledata/modern-city/ogv2-kr-regional-w1/spec.json",
       "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
       "model": "gemini-4-carbon (thought_level: medium)",
-      "count": 45,
+      "count": 67,
       "items": [
         {
           "id": "mc-bld-kr-barber",
@@ -15355,7 +15355,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-barber"
           }
         },
@@ -15371,7 +15371,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-dabang"
           }
         },
@@ -15387,8 +15387,24 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-driedfish"
+          }
+        },
+        {
+          "id": "mc-bld-kr-drivingschool",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-drivingschool.png",
+          "width": 96,
+          "height": 96,
+          "pixelSha256": "3bff6d5574cf88b8e3d8e87245f5b76302551d490a7f4d222a775852679ca3bb",
+          "fileSha256": "135a023e8efde806bdf3bdf85d53163930a9d09ca4cb59c62d188d98e652af5b",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "옥상 기능검정 관제 테라스와 남색 운전학원 간판, 시뮬레이터 실습창과 원서접수 출입문을 갖춘 2층 자동차운전전문학원.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-bld-kr-drivingschool"
           }
         },
         {
@@ -15403,7 +15419,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-ferryterm"
           }
         },
@@ -15419,7 +15435,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-fishmarket"
           }
         },
@@ -15435,7 +15451,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-gukbap"
           }
         },
@@ -15451,7 +15467,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-guncheong"
           }
         },
@@ -15467,7 +15483,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-hillhouse-A"
           }
         },
@@ -15483,7 +15499,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-hillhouse-B"
           }
         },
@@ -15499,7 +15515,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-hoehouse"
           }
         },
@@ -15515,7 +15531,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-nonghyup"
           }
         },
@@ -15531,7 +15547,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-oceancafe"
           }
         },
@@ -15547,7 +15563,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-seedshop"
           }
         },
@@ -15563,8 +15579,200 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-bld-kr-yeogwan"
+          }
+        },
+        {
+          "id": "mc-prop-kr-ambulance-119-l",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-ambulance-119-l.png",
+          "width": 80,
+          "height": 32,
+          "pixelSha256": "0477987001938cabc057765d7890c953f556bbe3a8ead4089b197039d4ce2949",
+          "fileSha256": "c88984b148f20fed2f8c0c55663ef00838dcee67a2a65069b723842c693774a2",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "순백 하이루프 차체에 적·청 응급 반사띠와 경광등 바를 갖춘 5×2 119 구급차.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-ambulance-119-l"
+          }
+        },
+        {
+          "id": "mc-prop-kr-assembly-podium",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-assembly-podium.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "7cff8b800d625e877e15be14f0ff39ad08320256c87aee98c4ab55b48d932a94",
+          "fileSha256": "174f745a7bac6616d43eb828d7efe797e4e868d2ee81963be0b917e1087e220e",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "3단 화강석 조회 단상과 연단, 우측 은색 국기게양대 태극기를 갖춘 3×2 학교 구령대.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-assembly-podium"
+          }
+        },
+        {
+          "id": "mc-prop-kr-bus-nose-a",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-nose-a.png",
+          "width": 48,
+          "height": 80,
+          "pixelSha256": "6f821889a858b270edd5d81c9851ac8febc193f885695596811e0f4a3171aed0",
+          "fileSha256": "d91e50d8db59c96a039cd25ac2c188e455fec9e60ccb848ead55f7ad127dd4fb",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "긴 3/4 천장 냉방기 2기와 비상탈출 해치, 대형 파노라마 전면유리와 더블암 미러를 갖춘 3×5 정면 정차 고속버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-bus-nose-a"
+          }
+        },
+        {
+          "id": "mc-prop-kr-bus-nose-b",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-nose-b.png",
+          "width": 48,
+          "height": 80,
+          "pixelSha256": "369a84d1563a44996ac53aec144ae94451b893316150edcc8f04b1bf3c12ae2d",
+          "fileSha256": "018d1ba4fe88ca93cccd414e75b3959012128bf87ae5475a50d19744d45a1e2a",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "긴 3/4 청백 투톤 루프와 냉방기 2기, 행선 전광판과 프로젝션 전조등을 갖춘 3×5 정면 정차 시외직행버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-bus-nose-b"
+          }
+        },
+        {
+          "id": "mc-prop-kr-bus-platform-canopy",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-platform-canopy.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "e271a23c610fd76caf0df244245f1168947b21fe2cb7b3b81b633a0314eb8c10",
+          "fileSha256": "268f40c0e4b16921f6aba3d25d5b6488f1b66637ed1a11678045e35bf7f02dbd",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "promptBrief": "청회색 철골 유리 지붕 아래 승강장 홈 번호판과 대기 벤치가 놓인 4×2 승강장 캐노피.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-bus-platform-canopy"
+          }
+        },
+        {
+          "id": "mc-prop-kr-carwash-tunnel",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-carwash-tunnel.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "e001a76d3180845d92e57759ce3b0d3dfc18d251e5f187d46072fb72e0213069",
+          "fileSha256": "558b2440838ffae97ef7e564cd8cf1ed0fd4f8a4ac7e018a7a7a105d41d52acd",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "promptBrief": "코발트·백색 외장 게이트 안쪽에 파란 회전 세차 브러시 롤러가 보이는 4×3 자동세차 부스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-carwash-tunnel"
+          }
+        },
+        {
+          "id": "mc-prop-kr-city-bus-blue-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-city-bus-blue-r.png",
+          "width": 80,
+          "height": 32,
+          "pixelSha256": "14e9ab6613491845249998c9b87a6cdf136f81363dc2f850a675aae77d0cac38",
+          "fileSha256": "843b964f9d207248f6fe779dd7f7f3dcedf5bc2eaa4e8773039680caa030d679",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "코발트블루 저상 차체와 상부 배터리 페어링, 전·중 슬라이딩 도어를 갖춘 5×2 간선 시내버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-city-bus-blue-r"
+          }
+        },
+        {
+          "id": "mc-prop-kr-compound-asphalt",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-compound-asphalt.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "537ea4d4f0a033b387ed4840d173438942f293bf6d2d1fe724f9127e071e3a14",
+          "fileSha256": "fbeebe0afdc836675e1e6738ad4aacd55a93a1ee942e81c0fc2197b844fa390f",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "promptBrief": "차선이 없는 어두운 슬레이트 구내 포장면으로 버스터미널 박차장과 운전학원 코스에 까는 저대비 2×2 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-compound-asphalt"
+          }
+        },
+        {
+          "id": "mc-prop-kr-course-scurve",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-scurve.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "54645527c3fb28a0c04a3b94f78f3222556c9868b75754ef8476331ff372490f",
+          "fileSha256": "288e5b4e350c4f662f63f9c397d5a516f13c96dd081fefc27f304a639ec62fef",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "promptBrief": "구내 포장면 위에 곡선·굴절 유도 백색 라인과 연석 감지선이 시공된 4×3 장내기능 코스 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-course-scurve"
+          }
+        },
+        {
+          "id": "mc-prop-kr-course-tpark",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-tpark.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "7d293d7e1981ddbd3f81d167746c7e7b3468e7fbf8a3d95220227da756f98f21",
+          "fileSha256": "ad447c7e24e0a8cf64d1f9447e65174acfeb482e374fcf5131a92975019cbe83",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "promptBrief": "구내 포장면 위에 백색 경계선과 연석·검정 감지선이 시공된 4×3 장내기능 직각주차 코스 바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-course-tpark"
+          }
+        },
+        {
+          "id": "mc-prop-kr-edu-car-nose",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-edu-car-nose.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "6e8115eb2b8dd6f78eee2b9c2263bc73581726fa3ad19a1ba19751577105a570",
+          "fileSha256": "c526a943f7aeb25767a4b7b8a5766b0aa3a352e6eed555d620d3fa62d91588fd",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "지붕 노란 교육 표지등과 전면 센서 범퍼를 갖춘 2×3 정면 기능교육 승용차.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-edu-car-nose"
+          }
+        },
+        {
+          "id": "mc-prop-kr-edu-car-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-edu-car-r.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "a7d744f8883bc3f338b2e20ffea09883459179938efab1ccb5984c90dcb3ae67",
+          "fileSha256": "5d250bcd296035c7d7ed1e58055acea8055768789bce5090c99471e4393fdf9c",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "쿨화이트·코발트 투톤 학원 도색과 지붕 노란 교육 표지등을 장착한 4×2 측면 기능교육 승용차.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-edu-car-r"
           }
         },
         {
@@ -15579,7 +15787,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-ev-silver-nose"
           }
         },
@@ -15595,8 +15803,24 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-ev-silver-r"
+          }
+        },
+        {
+          "id": "mc-prop-kr-express-bus-l",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-express-bus-l.png",
+          "width": 96,
+          "height": 32,
+          "pixelSha256": "77f516b47fc15ba12a38ff2052fe619c749ea8ad91ad5e868c221b8ca7fa4ded",
+          "fileSha256": "a9bd367f69c3485f790fe92aa746b84ca9f1651b243805098ef4bfe94f9923fc",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "은백·남색 차체에 진홍 사선 도색, 루프 냉방기 2기와 화물칸을 갖춘 6×2 우등 고속버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-express-bus-l"
           }
         },
         {
@@ -15611,8 +15835,24 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-fertilizer-pallet"
+          }
+        },
+        {
+          "id": "mc-prop-kr-firetruck-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-firetruck-r.png",
+          "width": 96,
+          "height": 32,
+          "pixelSha256": "1481ea5025265d343e38f240cb5fe2c074782c9d622ef9bc093165618fd401e4",
+          "fileSha256": "8e9100a2ae7607cdd59d9a4bf77649a8a795756871c6b2b32dc74dd4011c6f5d",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "진홍 차체와 백색 119 마킹, 상부 복식사다리·방수포와 롤셔터 장비함을 갖춘 6×2 소방펌프차.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-firetruck-r"
           }
         },
         {
@@ -15627,7 +15867,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-fish-tank-blue"
           }
         },
@@ -15643,7 +15883,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-fishing-boat-r"
           }
         },
@@ -15659,7 +15899,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-hatch-cobalt-r"
           }
         },
@@ -15675,7 +15915,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-hatch-mint-nose"
           }
         },
@@ -15691,7 +15931,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-hill-railing"
           }
         },
@@ -15707,8 +15947,24 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-hill-wall"
+          }
+        },
+        {
+          "id": "mc-prop-kr-horizontal-bars",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-horizontal-bars.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "ccd7254473b8e92a82b1eec416342504db48e5ea10f5d77226ac1fdc885cda39",
+          "fileSha256": "db8b0ad50ccfe071b9f27e314e9f3c2104d3f28103e2f30920129d7e7556d9d9",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "청색 강관 지주 4개에 높낮이가 다른 3단 스테인리스 철봉을 건 3×2 운동장 체육시설.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-horizontal-bars"
           }
         },
         {
@@ -15723,7 +15979,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-icebox-stack"
           }
         },
@@ -15739,7 +15995,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-intercity-bus-r"
           }
         },
@@ -15755,7 +16011,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-lighthouse-red"
           }
         },
@@ -15771,7 +16027,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-mooring-bitt"
           }
         },
@@ -15787,7 +16043,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-oiljang-tent-a"
           }
         },
@@ -15803,8 +16059,24 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-oiljang-tent-b"
+          }
+        },
+        {
+          "id": "mc-prop-kr-patrol-car-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-patrol-car-r.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "8e1494b46fbabbabe109706a7dbfb1591690313a7acc5f601500f8e2f079e503",
+          "fileSha256": "5ff05c21169f304a8d101f17fb4eb6099d2a90dabdb7423d3dff7f241b8348c7",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
+          "promptBrief": "백색·코발트블루 대각 경찰 리버리와 지붕 적·청 경광등 바를 갖춘 4×2 순찰차.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-patrol-car-r"
           }
         },
         {
@@ -15819,7 +16091,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-pave-eupnae"
           }
         },
@@ -15835,7 +16107,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-quay-stone"
           }
         },
@@ -15846,12 +16118,12 @@
           "height": 32,
           "pixelSha256": "87773db3414c373bb241ab2002b2c3fbdce7c1ceea576e56c9bb7e3827ea7e5f",
           "fileSha256": "d23daaa900a83416419daf3ab43a9a6edcfab3c6023e956ebd320db6a8b3e734",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wi_vqa_roads_wires.py",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "백색 점선 중앙 차선이 도색된 동서향 왕복 2차선 아스팔트 이면 차도(2×2 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-road-2lane-ew"
           }
         },
@@ -15862,12 +16134,12 @@
           "height": 32,
           "pixelSha256": "14a859d811d92d72a2dd257af05b45ce67bac1dd6c98e1818fe01c86988e76e9",
           "fileSha256": "c0e1502163372c17afbbce0aa11adff4c572f84bebe445e04738f3392fa8ab8e",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wi_vqa_roads_wires.py",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "백색 점선 중앙 차선이 도색된 남북향 왕복 2차선 아스팔트 이면 차도(2×2 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-road-2lane-ns"
           }
         },
@@ -15878,12 +16150,12 @@
           "height": 64,
           "pixelSha256": "b7950a31d89596ffe4c5a23fac5d66124f1d024d23d4a7d4e9a795095c897af2",
           "fileSha256": "7912753f08877198a3193bbc7dee6180a56a296aad565fd7df9fe3e976b8cff0",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wi_vqa_roads_wires.py",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "백색 점선 차선 분리선과 황색 복선 중앙선이 도색된 왕복 4차선 아스팔트 간선 차도(2×4 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-road-4lane"
           }
         },
@@ -15894,13 +16166,61 @@
           "height": 96,
           "pixelSha256": "e65af7e318cb348dbbf76ee7a27350a260a071ba91eb01b0c97b22a06a5ccea3",
           "fileSha256": "525fab1b5343694532029b1ee08141b3577fa0fc51f94ea4339924bcf22dd96d",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wi_vqa_roads_wires.py",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "편도 3차로 백색 점선 차선과 황색 복선 중앙선이 도색된 왕복 6차선 아스팔트 대로 차도(2×6 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-road-6lane"
+          }
+        },
+        {
+          "id": "mc-prop-kr-school-gate",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-school-gate.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "32205fa7be76dbc4c86bbc0ee6591b0c1de126c58fb57896d0ac5191a479fb32",
+          "fileSha256": "46745588cb3e94fbf6bce3c80f040c78db40f1516b19a66afa6b59f12f8079c8",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "좌우 화강석 기둥과 학교 명패·등기구를 갖추고 가운데 2칸이 통행으로 열린 4×2 한국 학교 교문.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-school-gate"
+          }
+        },
+        {
+          "id": "mc-prop-kr-school-wall",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-school-wall.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "570fab01b716f7ed8a54bfb71418d8c0780c4f936db5f89a263d8ef78060bd6b",
+          "fileSha256": "178496547e95055709b8b8bb1369c0db20dac99f8f1513e39761dc6e1e3ebf86",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "화강석 기단 위에 검푸른 주철 창살을 세워 교정 안쪽 운동장이 비치는 2×2 학교 담장.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-school-wall"
+          }
+        },
+        {
+          "id": "mc-prop-kr-schoolyard-sand",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-schoolyard-sand.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "90cd2525d5defbe9751043e7b44d88f84bb854ad04c365aa9a5aa3a0454d332e",
+          "fileSha256": "f1d4c8284ba827cf9df241b21e5136abbe4b8b3d8a3532b388f3912c380cf3dd",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
+          "promptBrief": "화강풍화토 마사토를 평탄하게 다진 저대비 2×2 한국 학교 운동장 흙바닥.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-schoolyard-sand"
           }
         },
         {
@@ -15915,7 +16235,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-sea-water"
           }
         },
@@ -15931,7 +16251,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-sedan-black-nose"
           }
         },
@@ -15947,7 +16267,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-sedan-silver-l"
           }
         },
@@ -15963,8 +16283,40 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-sedan-white-back"
+          }
+        },
+        {
+          "id": "mc-prop-kr-soccer-goal-l",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-soccer-goal-l.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "16ace42a845495fbc2fdcc53e39298f8db5e11094d309db409cd10f6655fb6f3",
+          "fileSha256": "f71cc4fcf13981c117f789cf74b16e9e8975fef9c5bbec9519a295fa405cfe52",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "운동장 서편에 놓여 오른쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-soccer-goal-l"
+          }
+        },
+        {
+          "id": "mc-prop-kr-soccer-goal-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-soccer-goal-r.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "316e05befe4baa7e9fd7433ddddffc659b5a188c0224124a27472d8f210d80cc",
+          "fileSha256": "ebfe1b9b927ffae99adf567c9fc0e48d549f50a5804e9369a7101becf9c3c59f",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wj_school_drivingschool.py",
+          "promptBrief": "운동장 동편에 놓여 왼쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "kitId": "mc-prop-kr-soccer-goal-r"
           }
         },
         {
@@ -15979,7 +16331,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-suv-navy-nose"
           }
         },
@@ -15995,7 +16347,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-suv-white-r"
           }
         },
@@ -16011,7 +16363,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-tetrapod-pair"
           }
         },
@@ -16027,7 +16379,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-trawler-l"
           }
         },
@@ -16043,7 +16395,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-van-silver-l"
           }
         },
@@ -16059,7 +16411,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "32835fc4f1d1284e6f6163fc4e1d9a4f903ba0eaa6678dcb58c7df7cbe8e3721",
+            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
             "kitId": "mc-prop-kr-wire-span"
           }
         }
