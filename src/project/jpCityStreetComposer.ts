@@ -607,7 +607,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
   const yard = (gx: number, gw: number, foot: number, top: number, paver = false) => {
     const parking = gw >= 6 && rng() < 0.55;                     // (난수 사용 순서는 예전과 같다: 주차장이면 차, 아니고 나무가 설 만하면 나무)
     const car = parking ? pick(rng, carsYard) : carsYard[0]!;
-    const tree = !parking && gw >= 4 && foot - 4 >= top ? `jp-c-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}` : "jp-c-tree-zelkova";
+    const tree = !parking && gw >= 4 && foot - 6 >= top ? `jp-c-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}` : "jp-c-tree-zelkova";
     yardDescs.push({ gx, gw, foot, top, paver, parking, car, tree, noLawn: false });
   };
   const emitYards = () => {
@@ -621,10 +621,10 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
         put(y.car, gx + Math.floor((gw - 4) / 2), foot - 1);
       } else if (y.paver) {                                     // 판석 광장 띠: 잔디 대신 광장 꾸밈(나무 + 벤치/화분/돌등롱) — 판석 위 풀 조각이 스티커처럼 붙던 문제
         f(gx, foot, gw, 1, hedge);
-        if (gw >= 4 && foot - 4 >= top) put(y.tree, gx + Math.floor((gw - 3) / 2), foot - 3);
+        if (gw >= 4 && foot - 6 >= top) put(y.tree, gx + Math.floor((gw - 3) / 2), foot - 3);
         if (gw >= 4) put(gx % 2 ? "jp-c-bench" : "jp-prop-planter", gx + (gw >= 7 ? 1 : Math.floor((gw - 2) / 2)), foot - 1);
         if (gw >= 7) put("jp-c-stone-lantern", gx + gw - 2, foot - 2);
-      } else if (gw >= 4 && foot - 4 >= top && !y.noLawn && !flavor) {             // 앞마당: 폭 4+ 이고 나무가 설 만한 빈터만 — 위는 블록담, 아래는 생울타리로 경계 지은 잔디 줄 + 가로수
+      } else if (gw >= 4 && foot - 6 >= top && !y.noLawn && !flavor) {             // 앞마당: 폭 4+ 이고 나무가 설 만한 빈터만 — 위는 블록담, 아래는 생울타리로 경계 지은 잔디 줄 + 가로수
         const rows = Math.min(4, foot - top);
         f(gx, Math.max(top, foot - 4), gw, rows, "잔디");
         if (foot - 5 >= top) f(gx, foot - 5, gw, 1, "블록담");
@@ -648,9 +648,9 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       if (w >= 12 && rng() < 0.6) fill(sx + 1 + Math.floor(rng() * 2), b.top + 2, 5, 3, "연못", true);
       const nTrees = 2 + Math.floor(rng() * 2);
       for (let t = 0; t < nTrees; t++) {
-        const tx = sx + 1 + Math.floor(rng() * Math.max(1, w - 4));
-        if (tx + 3 > px && tx < px + 2 + 1 && b.top + 1 + 4 > b.top + Math.floor(h / 2)) continue;
-        stamp(`jp-c-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}`, tx, b.top + 1 + Math.floor(rng() * Math.max(1, h - 7)));
+        const tx = sx + 1 + Math.floor(rng() * Math.max(1, w - 5));
+        if (tx + 4 > px && tx < px + 2 + 1 && b.top + 1 + 6 > b.top + Math.floor(h / 2)) continue;
+        stamp(`jp-c-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}`, tx, b.top + 1 + Math.floor(rng() * Math.max(1, h - 9)));
       }
       stamp("jp-c-bench", px - 3, b.foot - 1);
       stamp("jp-c-bench", px + 3, b.foot - 1);
@@ -659,10 +659,14 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       fill(sx, b.foot - lotH + 1, w, lotH, "생활도로", true);
       fill(sx, b.foot - lotH, w, 1, "블록담", true);
       let cx = sx + 1, first = true;
-      while (cx + 4 <= sx + w) {
-        if (first || rng() < 0.7) stamp(pick(rng, carsYard), cx, b.foot - 1);
+      while (cx + 5 <= sx + w) {
+        if (first || rng() < 0.7) {
+          const id = pick(rng, carsYard);
+          void (rng() < 0.5);                                   // 난수 소비 순서 보존
+          stamp(id, cx, b.foot - 1);
+        }
         first = false;
-        cx += 5;
+        cx += 6;
       }
     }
   };
@@ -842,9 +846,9 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
     }
     const nCars = 1 + Math.floor(rng() * 3);
     for (let c = 0; c < nCars; c++) {
-      const cx = 1 + Math.floor(rng() * Math.max(1, W - 6));
-      if (spans.some(([a, e]) => cx < e && cx + 4 > a)) continue;
-      spans.push([cx, cx + 4]);
+      const cx = 1 + Math.floor(rng() * Math.max(1, W - 7));
+      if (spans.some(([a, e]) => cx < e && cx + 5 > a)) continue;
+      spans.push([cx, cx + 5]);
       stamp(pick(rng, cars), cx, laneY);
     }
   });
