@@ -6,6 +6,23 @@
 
 <!-- releases -->
 
+## 0.504.0 — 2026-12-01
+
+### 주요 변경
+
+- **modern-city** — connect Korean driving academy floor tiles into a closed-loop circuit (#5703) (`2566783`)
+- **ai,editor,project** — prevent slime-only monster fallback and match field biomes (#5704) (`3874558`)
+- **test** — eventEditorLayoutHierarchy 를 지금 명령 열 머리·이름 줄 배치에 맞춘다 — 기준선에서 뺌 (#5185) (#5702) (`60d2433`)
+
+### 기능
+
+- **modern-city** — connect Korean driving academy floor tiles into a closed-loop circuit (#5703) (`2566783`)
+
+### 수정
+
+- **ai,editor,project** — prevent slime-only monster fallback and match field biomes (#5704) (`3874558`)
+- **test** — eventEditorLayoutHierarchy 를 지금 명령 열 머리·이름 줄 배치에 맞춘다 — 기준선에서 뺌 (#5185) (#5702) (`60d2433`)
+
 ## 0.503.0 — 2026-12-01
 
 ### 주요 변경
