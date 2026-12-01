@@ -34,6 +34,7 @@ import {
   type IntentNoteTargetMap,
   type IntentSelectionFact,
 } from "@/ai/intentDeclaration";
+import { resolveEffectiveRegionScope } from "@/ai/regionScopePolicy";
 import type { Project } from "@/project/types";
 import type { PiAgentThinkingLevel } from "./protocol";
 import { INTENT_NOTE_BOUNDARY } from "./monsterGameRequest";
@@ -173,8 +174,12 @@ export function buildPiIntentNote(input: PiIntentNoteInput): string | null {
     : input.villagePool ? formatVillagePoolNote(input.villagePool)
     : input.beodeulTown ? formatBeodeulTownNote(input.beodeulTown, input.targetMap)
     : null;
+  const resolvedScope = input.selection && input.project?.maps && input.project?.tilesets
+    ? resolveEffectiveRegionScope(input.project as Project, input.selection.mapId, input.selection, input.requestText ?? "")
+    : null;
+  const scopeTilesetId = input.selection ? input.project?.maps?.[input.selection.mapId]?.tilesetId ?? null : null;
   const scopeNote = input.selection
-    ? formatScopeNote({ mapId: input.selection.mapId, region: input.selection }, input.intent, input.requestText)
+    ? formatScopeNote({ mapId: input.selection.mapId, region: input.selection }, input.intent, input.requestText, scopeTilesetId, resolvedScope)
     : null;
   const villageTypeNote = input.villageType ? formatVillageTypeNote(input.villageType) : null;
   const parts = [conceptNote, worldmapNote, intentNote, villageNote, villageTypeNote, scopeNote].filter((part): part is string => typeof part === "string" && part.length > 0);

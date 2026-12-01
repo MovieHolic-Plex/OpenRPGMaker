@@ -276,9 +276,9 @@ describe("cluster AI range-classify modal", () => {
     await rebased;
 
     expect(recordProjectSnapshot).toHaveBeenCalledWith("클러스터 수정: 범위 분류 — 4개 타일", store.getCurrent().startMapId);
-    expect(replaceSpy).toHaveBeenCalledExactlyOnceWith(proposed, {
+    expect(replaceSpy).toHaveBeenCalledExactlyOnceWith(proposed, expect.objectContaining({
       change: expect.objectContaining({ origin: "ai" }), onApplied: expect.any(Function),
-    });
+    }));
     expect(mocks.instances[0]?.rebaseProject).toHaveBeenCalledWith(store.getCurrent());
   });
 });

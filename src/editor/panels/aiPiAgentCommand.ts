@@ -1466,6 +1466,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     rebase: { lineage: publication.count ? publication.project : base },
     ownedProposal: true,
     ...(surface.focus ? { focus: surface.focus } : {}),
+    ...(lockRegion ? { lockRegion } : {}),
   }));
     if (!appliedResult.ok) {
       const reason = `적용 실패(${appliedResult.reason}): ${appliedResult.issue ?? "무결성 오류"}`;
