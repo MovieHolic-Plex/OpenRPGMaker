@@ -1,0 +1,218 @@
+{
+  "item": {
+    "key": "noble-ballroom-night",
+    "ko": "북부 성채 야간 연회장",
+    "en": "Northern Castle Ballroom",
+    "indoor": true,
+    "timeOfDay": "night",
+    "light": "dim",
+    "placeWords": [
+      "castle ballroom",
+      "arched midnight windows",
+      "marble columns",
+      "candle chandeliers",
+      "smooth stone"
+    ],
+    "paletteHex": [
+      "#1a1226",
+      "#2b203f",
+      "#3d2f52",
+      "#0e1630",
+      "#162a4a",
+      "#224868",
+      "#3a3452",
+      "#544c68",
+      "#706a80",
+      "#767084",
+      "#948e98",
+      "#b2aca8",
+      "#c4b8ac",
+      "#dcd4c4",
+      "#7a5420",
+      "#aa8024",
+      "#d4ac38",
+      "#f2e8c4"
+    ],
+    "candidates": 2,
+    "note": "Eye-level side view across a northern stone ballroom toward tall arched windows showing midnight blue, with slim marble columns and candle chandeliers high in the rear. Balance the candles with deep cool shadows and keep the wall base above 48% of frame height. The bottom 45% is a full-width empty matte gray-lavender stone dance floor. Use broad subtle horizontal bands, with no reflections, inlay, or checker pattern."
+  },
+  "facts": {
+    "mapId": "map_noble_ballroom_night",
+    "mapName": "북부 성채 야간 연회장",
+    "tilesetName": "버들항 v7",
+    "indoor": true,
+    "timeOfDay": "night",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "castle ballroom",
+      "arched midnight windows",
+      "marble columns",
+      "candle chandeliers",
+      "smooth stone"
+    ],
+    "captureLuma": 0.24,
+    "palette": [
+      "#1a1226",
+      "#2b203f",
+      "#3d2f52",
+      "#0e1630",
+      "#162a4a",
+      "#224868",
+      "#3a3452",
+      "#544c68",
+      "#706a80",
+      "#767084",
+      "#948e98",
+      "#b2aca8",
+      "#c4b8ac",
+      "#dcd4c4",
+      "#7a5420",
+      "#aa8024",
+      "#d4ac38",
+      "#f2e8c4"
+    ],
+    "note": "Eye-level side view across a northern stone ballroom toward tall arched windows showing midnight blue, with slim marble columns and candle chandeliers high in the rear. Balance the candles with deep cool shadows and keep the wall base above 48% of frame height. The bottom 45% is a full-width empty matte gray-lavender stone dance floor. Use broad subtle horizontal bands, with no reflections, inlay, or checker pattern."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "3f12f1742cae8d5acddfdcf62d0f4288305a1675e1aeba703e634fcd42d7df8d",
+      "rawSha256": "865e5f6935296eb668f8ff2798fe6d9c642c526c3ebdf6e98ec89cdae8e26b41",
+      "nativePixelSha256": "73022085d3487a91d187d6d4a26987abc1605a9851c08ab1a412c45f294adfbc",
+      "storedPixelSha256": "fe25644475c017e94ced6846e6d060cbe0b9d88d7b6ceab8e5adc15069588733",
+      "colors": 26,
+      "palette": [
+        "#1a1226",
+        "#2b203f",
+        "#3d2f52",
+        "#0e1630",
+        "#162a4a",
+        "#224868",
+        "#3a3452",
+        "#544c68",
+        "#706a80",
+        "#767084",
+        "#948e98",
+        "#b2aca8",
+        "#c4b8ac",
+        "#dcd4c4",
+        "#7a5420",
+        "#aa8024",
+        "#d4ac38",
+        "#f2e8c4",
+        "#030523",
+        "#030624",
+        "#030625",
+        "#3f57a5",
+        "#5a5a88",
+        "#5d5c8d",
+        "#8581ad",
+        "#a79fc1"
+      ],
+      "extras": [
+        "#030523",
+        "#030624",
+        "#030625",
+        "#3f57a5",
+        "#5a5a88",
+        "#5d5c8d",
+        "#8581ad",
+        "#a79fc1"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "26",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.204 / 위 0.586",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.34 (캡처 0.24)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "3f8a2e497c29b48b23cc01d8dac71e043f86172a4bf991591c7e13d4bc06067c",
+      "rawSha256": "3e0660feda2df5284e22f9e85e65a8d7389ee1bccbbd7abbdc63ccb8238020a5",
+      "nativePixelSha256": "12ec3b17bf8d73cbb081c76771c551d1c98556c46b1aae821939bdb4a2b0eb5a",
+      "storedPixelSha256": "f779ef7799d24f0f50239192a33f055f6981fc24b75b0f8218b56522577739a2",
+      "colors": 23,
+      "palette": [
+        "#1a1226",
+        "#2b203f",
+        "#3d2f52",
+        "#0e1630",
+        "#162a4a",
+        "#224868",
+        "#3a3452",
+        "#544c68",
+        "#706a80",
+        "#767084",
+        "#948e98",
+        "#7a5420",
+        "#aa8024",
+        "#d4ac38",
+        "#f2e8c4",
+        "#020327",
+        "#030428",
+        "#04052b",
+        "#755156",
+        "#775254",
+        "#857da4",
+        "#ce968a",
+        "#f5aa74"
+      ],
+      "extras": [
+        "#020327",
+        "#030428",
+        "#04052b",
+        "#755156",
+        "#775254",
+        "#857da4",
+        "#ce968a",
+        "#f5aa74"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "23",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.145 / 위 0.586",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.33 (캡처 0.24)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

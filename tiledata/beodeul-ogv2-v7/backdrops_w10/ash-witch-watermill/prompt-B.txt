@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "잿빛 마녀의 수차 은신처" (indoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "old watermill workshop", "stone-and-timber wall", "violet crucible", "hanging herb bundles", "mill gears". Scene palette: #171520, #221d2c, #312638, #463748, #625063, #7c6c7a, #958892, #382825, #4a342d, #5e4539, #795947, #9c795e, #3b3d32, #5a6144, #82835c, #694b82, #9870ab, #d6ade3.
+
+Time and light: NIGHT (deep blue-black sky or dark windows, artificial lights only), dark scene, only a few glowing light sources. Use the specified time of day and lighting.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: An unoccupied rustic watermill workshop at night, with a dormant drive shaft, stone and timber walls, hanging herbs, and a small luminous violet crucible on a rear workbench. Use compact violet light against deep plum and brown shadows. The bottom 45% is continuous calm dark wood, with only a few low-contrast long board seams. Keep gear parts, bottles, furniture, bright spill, and reflections beyond it. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

@@ -1544,7 +1544,7 @@
     {
       "id": "bd-v4-barrier-hex",
       "name": "버들항 마법·기믹 · 육각 방어 마법 결계 3×3",
-      "description": "정통 마법사의 기본 방어 마법처럼 육각형 마력 격자가 물결치듯 반짝이는 방어 결계(12프레임).",
+      "description": "정통 마법사의 육각 방어 마법처럼 육각형 마력 격자가 물결치듯 반짝이는 방어 결계(12프레임).",
       "generatorScript": "scripts/content/ogv2-beodeul-v4/workers/w08_arcane_circles_traps.py",
       "type": "structure",
       "place": "prop",

@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Depict this original location: "북부 제국 흑백 대연회관" (indoor), seen from the side at eye level.
+
+Place words: "imperial night pavilion", "striped marble archways", "twin arc lamps", "midnight-blue recesses", "smooth gray marble".
+
+Time and light: NIGHT (deep blue-black sky or dark windows, artificial lights only), dim, moody lighting with strong local light sources.
+
+Composition: Wide view showing the whole place from the middle of the floor. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Eye-level side view into a high imperial pavilion at night. Black-and-white striped marble arches and a pair of small cyan arc lamps define the upper rear wall, with midnight-blue recesses between columns. Keep architectural contrast and all stripes above the 48% floor line. The lower 45% stays a continuous medium-gray matte marble battler floor. Use minimal broad subtle tone bands without stripes, reflections or checkerboard.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

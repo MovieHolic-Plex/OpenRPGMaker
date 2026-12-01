@@ -1,0 +1,200 @@
+{
+  "item": {
+    "key": "golden-transmuted-plaza",
+    "ko": "순금 화석화 성곽 광장",
+    "en": "Golden Transmuted Plaza",
+    "indoor": false,
+    "timeOfDay": "day",
+    "light": "bright",
+    "placeWords": [
+      "transmuted gold city",
+      "baroque facades",
+      "golden stone trees",
+      "clear daytime sky",
+      "muted gold paving"
+    ],
+    "paletteHex": [
+      "#4a3020",
+      "#7a5420",
+      "#aa8024",
+      "#d4ac38",
+      "#ecd060",
+      "#f8eca0",
+      "#5f5230",
+      "#857644",
+      "#aa9c5c",
+      "#cabe7c",
+      "#e4dca4",
+      "#ab9a78",
+      "#cdbd92",
+      "#e4d6a8",
+      "#7e5c44",
+      "#9c7a5a",
+      "#7088a0",
+      "#a0c0e0",
+      "#c4e0e4"
+    ],
+    "candidates": 2,
+    "note": "Eye-level side view across a silent plaza. Solid-gold transmuted baroque facades and gold-leaf tree silhouettes form the rear skyline. Small sharp glints accent the sun-facing moldings, with deep amber shadows so the city reads as metal. Street frontage and trees stop above 49% of the image. The full bottom 45% is uninterrupted matte golden-stone paving, mostly broad subdued ochre slabs. Suggest cobbles with a few faint horizontal join clusters near the far edge, leaving clear standing space across the floor."
+  },
+  "facts": {
+    "mapId": "map_golden_transmuted_plaza",
+    "mapName": "순금 화석화 성곽 광장",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "day",
+    "timeCertain": true,
+    "light": "bright",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "transmuted gold city",
+      "baroque facades",
+      "golden stone trees",
+      "clear daytime sky",
+      "muted gold paving"
+    ],
+    "captureLuma": 0.52,
+    "palette": [
+      "#4a3020",
+      "#7a5420",
+      "#aa8024",
+      "#d4ac38",
+      "#ecd060",
+      "#f8eca0",
+      "#5f5230",
+      "#857644",
+      "#aa9c5c",
+      "#cabe7c",
+      "#e4dca4",
+      "#ab9a78",
+      "#cdbd92",
+      "#e4d6a8",
+      "#7e5c44",
+      "#9c7a5a",
+      "#7088a0",
+      "#a0c0e0",
+      "#c4e0e4"
+    ],
+    "note": "Eye-level side view across a silent plaza. Solid-gold transmuted baroque facades and gold-leaf tree silhouettes form the rear skyline. Small sharp glints accent the sun-facing moldings, with deep amber shadows so the city reads as metal. Street frontage and trees stop above 49% of the image. The full bottom 45% is uninterrupted matte golden-stone paving, mostly broad subdued ochre slabs. Suggest cobbles with a few faint horizontal join clusters near the far edge, leaving clear standing space across the floor."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "d8a13792f02643b9bce795f7bebdd776c8019f0dc2afa9a0306fb21ac4a2949e",
+      "rawSha256": "29900fdba524a8cb277922c5cb432674353180034a548509a8d2cb689b57b714",
+      "nativePixelSha256": "d3f1e9c653880725766ca8e25dc9390bbb0e3d7f43af0f320d8de6d37b70b552",
+      "storedPixelSha256": "73c2c381de7a54df10683ff126e84cedf8511da6aa9b402656c1a8c7349de6e5",
+      "colors": 17,
+      "palette": [
+        "#4a3020",
+        "#7a5420",
+        "#aa8024",
+        "#d4ac38",
+        "#ecd060",
+        "#f8eca0",
+        "#7088a0",
+        "#a0c0e0",
+        "#c4e0e4",
+        "#763702",
+        "#9e5603",
+        "#4c99fd",
+        "#4c98fc",
+        "#4d99fd",
+        "#4d9afe",
+        "#fddd17",
+        "#ffffff"
+      ],
+      "extras": [
+        "#763702",
+        "#9e5603",
+        "#4c99fd",
+        "#4c98fc",
+        "#4d99fd",
+        "#4d9afe",
+        "#fddd17",
+        "#ffffff"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "17",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.011 / 위 0.633",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.63 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "098858026a603a4031850a7340985d5bdc4c955a25b75688eb467a893b1f35bd",
+      "rawSha256": "9a680c8a30bf31789957038a3384f2f19c87fc1d21845ab18305456c9db5d3f8",
+      "nativePixelSha256": "af7aac4ded46c0c18f0b4e51d3806173b937e4964e5397a5318fcdcc3fbecc32",
+      "storedPixelSha256": "7109dd515266c6f586abb403c422cbf252ae51f849907eb3878c968c1d3a1ec0",
+      "colors": 13,
+      "palette": [
+        "#4a3020",
+        "#7a5420",
+        "#aa8024",
+        "#d4ac38",
+        "#ecd060",
+        "#f8eca0",
+        "#753c01",
+        "#763d01",
+        "#0982fd",
+        "#0a82fd",
+        "#ad6001",
+        "#0983fd",
+        "#d68503"
+      ],
+      "extras": [
+        "#753c01",
+        "#763d01",
+        "#0982fd",
+        "#0a82fd",
+        "#ad6001",
+        "#0983fd",
+        "#d68503"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "13",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.121 / 위 0.585",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.54 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

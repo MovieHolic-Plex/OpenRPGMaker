@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Depict this original location: "여신의 고대 석비 숲터" (outdoor), seen from the side at eye level.
+
+Place words: "ancient forest opening", "white stone obelisk", "moss-covered base", "sunbeams", "quiet mossy turf".
+
+Time and light: daytime, evenly lit.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Show an eye-level view across a broad forest glade. An unlettered tall mossy white obelisk stands toward one side of the far bank, lit by a few angular sunbeams through the ancient canopy. Stop shafts of light, roots and the monument base before the midpoint. Keep the lower 45% open across the canvas, with flat mossy turf rendered in a few wide matte olive-green shapes. Avoid speckling, exposed roots, raised mounds and stark patches of light in the standing area.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

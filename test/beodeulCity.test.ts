@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { BEODEUL_CITY_TILE_COUNT, BEODEUL_TOWN_WALL_BASE, createBeodeulCityTileset, ensureBeodeulCityTileset, BEODEUL_CITY_BASE_COUNT, BEODEUL_PICK_KIT_PREFIX, ensureBeodeulCityReferences, BEODEUL_REF_BUILDING_KIT_PREFIX, BEODEUL_V3_TERRAIN_AUTOTILE_IDS, BEODEUL_V3_TERRAIN_GROUP_IDS } from "@/project/defaults/beodeulCity";
+import { BEODEUL_CITY_TILE_COUNT, BEODEUL_TOWN_WALL_BASE, createBeodeulCityTileset, ensureBeodeulCityTileset, BEODEUL_CITY_BASE_COUNT, BEODEUL_PICK_KIT_PREFIX, ensureBeodeulCityReferences, BEODEUL_REF_BUILDING_KIT_PREFIX, BEODEUL_V3_TERRAIN_AUTOTILE_IDS, BEODEUL_V3_TERRAIN_GROUP_IDS, BEODEUL_V7_TERRAIN_AUTOTILE_IDS, BEODEUL_V7_TERRAIN_GROUP_IDS, BEODEUL_V7_MOD_KIT_PREFIX, BEODEUL_V7_IN_KIT_PREFIX } from "@/project/defaults/beodeulCity";
+import { BEODEUL_V7_KIT_PREFIX } from "@/project/defaults/beodeulFantasy";
 import { paletteBrushCards } from "@/editor/panels/tilePaletteCatalog";
 import { townWallAvailable } from "@/editor/tools/beodeulTownWall";
 import type { StructureKitDef, TilesetDef } from "@/project/types";
@@ -351,5 +352,26 @@ describe("beodeulV3Terrains", () => {
     expect(brushes.filter((b) => b.use === "earth").map((b) => b.title)).toEqual(
       expect.arrayContaining(["달맞이꽃밭", "하얀 꽃밭", "토끼풀밭", "우거진 풀", "이끼 풀밭", "마른 풀밭", "고원 들풀", "적토 땅", "진흙 땅", "해변 모래", "불탄 전장", "자갈 돌밭", "낙엽 흙", "석회암 땅", "북부 눈밭", "마족 독기땅"]),
     );
+    // v7 6대 판타지 서브장르 지형 18종 · 모듈형 조립 건물 60종 · 실내 가구 24종 · 동반 시트 기물 66종 계약
+    for (const id of BEODEUL_V7_TERRAIN_AUTOTILE_IDS) {
+      const group = ts.autotileGroups!.find((g) => g.id === id);
+      expect(group, id).toBeDefined();
+      expect(group!.memberTileIds).toHaveLength(62);
+      expect(group!.phaseVariants?.w, id).toBe(4);
+      expect(group!.phaseVariants?.h, id).toBe(4);
+      const isLiquid = id.startsWith("beodeul_liquid_");
+      for (const tid of group!.memberTileIds) {
+        if (isLiquid) {
+          expect(stripByBase.get(tid), `${id}:${tid}`).toMatchObject({ frames: 8, fps: 8 });
+          expect(ts.tileMeta?.[tid]?.tags).toContain("water");
+        }
+      }
+    }
+    for (const tgId of BEODEUL_V7_TERRAIN_GROUP_IDS) {
+      expect(ts.tileGroups!.some((g) => g.id === tgId), tgId).toBe(true);
+    }
+    expect((ts.structureKits ?? []).filter((k) => k.id.startsWith(BEODEUL_V7_MOD_KIT_PREFIX))).toHaveLength(60);
+    expect((ts.structureKits ?? []).filter((k) => k.id.startsWith(BEODEUL_V7_IN_KIT_PREFIX))).toHaveLength(24);
+    expect((ts.structureKits ?? []).filter((k) => k.id.startsWith(BEODEUL_V7_KIT_PREFIX))).toHaveLength(66);
   });
 });
