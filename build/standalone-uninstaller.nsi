@@ -67,23 +67,37 @@ Var oprnRegMenuDir
 !macro STANDALONE_STOP_PROCESSES
   Push $0
   Push $1
+  Push $2
   Push $9
   System::Call 'kernel32::GetCurrentProcessId()i.r9'
   DetailPrint "실행 중인 ${PRODUCT_NAME} 프로세스 종료 중..."
   ReadEnvStr $1 "USERNAME"
   ${If} $1 != ""
-    nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}" /FI "USERNAME eq $1"`
+    nsExec::Exec /TIMEOUT=5000 `"$SYSDIR\taskkill.exe" /F /IM "${APP_EXECUTABLE_FILENAME}" /FI "USERNAME eq $1"`
   ${Else}
-    nsExec::Exec `"$SYSDIR\taskkill.exe" /F /T /IM "${APP_EXECUTABLE_FILENAME}"`
+    nsExec::Exec /TIMEOUT=5000 `"$SYSDIR\taskkill.exe" /F /IM "${APP_EXECUTABLE_FILENAME}"`
   ${EndIf}
   Pop $0
-  IfFileExists "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" 0 +5
+  StrCpy $2 ""
+  ${If} ${RunningX64}
+    ${If} ${FileExists} "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+      StrCpy $2 "$WINDIR\Sysnative\WindowsPowerShell\v1.0\powershell.exe"
+    ${EndIf}
+  ${EndIf}
+  ${If} $2 == ""
+    ${If} ${FileExists} "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe"
+      StrCpy $2 "$SYSDIR\WindowsPowerShell\v1.0\powershell.exe"
+    ${EndIf}
+  ${EndIf}
+  ${If} $2 != ""
     System::Call 'kernel32::SetEnvironmentVariable(t "OPRN_UNINST_DIR", t "$oprnRegInstallDir")'
     System::Call 'kernel32::SetEnvironmentVariable(t "OPRN_UNINST_SELF_PID", t "$9")'
-    nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$$me=[int]$$env:OPRN_UNINST_SELF_PID; $$la=$$env:LOCALAPPDATA; $$roots=@($$env:OPRN_UNINST_DIR,(Join-Path $$la 'Programs\${APP_PACKAGE_NAME}'),(Join-Path $$la 'Programs\${PRODUCT_NAME}'),(Join-Path $$la '${PRODUCT_NAME}\agents')) | Where-Object { $$_ -and $$_.Length -gt 4 } | ForEach-Object { $$_.TrimEnd('\') + '\' }; Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $$_.ProcessId -ne $$me -and $$_.ExecutablePath } | ForEach-Object { $$p=$$_.ExecutablePath; foreach($$r in $$roots){ if($$p.StartsWith($$r,[System.StringComparison]::OrdinalIgnoreCase)){ Stop-Process -Id $$_.ProcessId -Force -ErrorAction SilentlyContinue; break } } }"`
+    nsExec::Exec /TIMEOUT=5000 `"$2" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$$me=[int]$$env:OPRN_UNINST_SELF_PID; $$la=$$env:LOCALAPPDATA; $$roots=@($$env:OPRN_UNINST_DIR,(Join-Path $$la 'Programs\${APP_PACKAGE_NAME}'),(Join-Path $$la 'Programs\${PRODUCT_NAME}'),(Join-Path $$la '${PRODUCT_NAME}\agents')) | Where-Object { $$_ -and $$_.Length -gt 4 } | ForEach-Object { $$_.TrimEnd('\') + '\' }; foreach($$p in [System.Diagnostics.Process]::GetProcesses()){ if($$p.Id -eq $$me){ continue }; $$f=$$null; try{ $$f=$$p.MainModule.FileName }catch{}; if(-not $$f){ continue }; foreach($$r in $$roots){ if($$f.StartsWith($$r,[System.StringComparison]::OrdinalIgnoreCase)){ try{ $$p.Kill() }catch{}; break } } }"`
     Pop $0
-  Sleep 400
+  ${EndIf}
+  Sleep 250
   Pop $9
+  Pop $2
   Pop $1
   Pop $0
 !macroend
@@ -143,22 +157,32 @@ Var oprnRegMenuDir
   ${If} $1 == "0"
   ${AndIf} ${FileExists} "$0\*.*"
     DetailPrint "폴더 정리 중: $0"
-    StrCpy $2 0
-    ${Do}
-      IntOp $2 $2 + 1
-      IfFileExists "$SYSDIR\attrib.exe" 0 +3
-        nsExec::Exec `"$SYSDIR\attrib.exe" -R -H -S "$0\*.*" /S /D`
-        Pop $8
-      SetOutPath $TEMP
-      ClearErrors
-      RMDir /r "$0"
-      ${IfNot} ${FileExists} "$0\*.*"
-        ${Break}
-      ${EndIf}
-      DetailPrint "잠긴 파일 해제 재시도 ($2/5): $0"
-      !insertmacro STANDALONE_STOP_PROCESSES
-      Sleep 500
-    ${LoopUntil} $2 >= 5
+    SetOutPath $TEMP
+    ClearErrors
+    RMDir /r "$0"
+    ${If} ${FileExists} "$0\*.*"
+      StrCpy $2 0
+      ${Do}
+        IntOp $2 $2 + 1
+        ${If} $2 == 1
+          DetailPrint "잠긴 파일 해제 재시도 ($2/3): $0"
+          !insertmacro STANDALONE_STOP_PROCESSES
+          ${If} ${FileExists} "$SYSDIR\attrib.exe"
+            nsExec::Exec /TIMEOUT=10000 `"$SYSDIR\attrib.exe" -R -H -S "$0\*.*" /S /D`
+            Pop $8
+          ${EndIf}
+        ${Else}
+          DetailPrint "잠긴 파일 해제 재시도 ($2/3): $0"
+        ${EndIf}
+        SetOutPath $TEMP
+        ClearErrors
+        RMDir /r "$0"
+        ${IfNot} ${FileExists} "$0\*.*"
+          ${Break}
+        ${EndIf}
+        Sleep 400
+      ${LoopUntil} $2 >= 3
+    ${EndIf}
 
     ${If} ${FileExists} "$0\*.*"
       System::Call 'kernel32::GetTickCount()i.r8'

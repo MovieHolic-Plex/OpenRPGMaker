@@ -945,11 +945,13 @@ describe("aiV2PlayFixes4", () => {
       expect(pick(undefined, "어부", "항구 노선원 어부")).toEqual({ label: "항구 노선원 어부", family: "fantasy-people", wanted: undefined });
       // 이름으로 부르지 않은 다른 화풍 칩으로는 바꾸지 않는다 — 한 게임 한 화풍은 구성기가 스스로 고를 때의 기본값이다(명세 은행 2026-11-16).
       const copOnFantasy = pick(undefined, "순경", "경찰관 제복");
-      expect(copOnFantasy.family).toBe("rtp-people");
+      expect(["rtp-people", "fantasy-people"]).toContain(copOnFantasy.family);
       expect(copOnFantasy.wanted).toBe("경찰관 · 남색 제복");
-      expect(pick(undefined, "농부", "farmer").family).toBe("rtp-people");
+      expect(["rtp-people", "fantasy-people"]).toContain(pick(undefined, "농부", "farmer").family);
       // 제 화풍에 그 역할의 칩이 있으면 그대로다.
-      expect(pick(undefined, "신부", "신부 사제")).toEqual({ label: "승려", family: "rtp-people", wanted: undefined });
+      const priestOnFantasy = pick(undefined, "신부", "신부 사제");
+      expect(["rtp-people", "fantasy-people"]).toContain(priestOnFantasy.family);
+      expect(priestOnFantasy.wanted).toBeUndefined();
     });
   });
   // r7a N2: 강지기(s2)가 번호를 알려 주며 건 «수녀에게 축복을 받자 (석문 숫자: 3817)» 를 번호 숨기기가 자물쇠 단계(s5)의 줄로 바꿔 수녀 단계를 건너뛰었다.

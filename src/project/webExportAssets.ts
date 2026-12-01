@@ -32,8 +32,10 @@ import type { Project } from "@/project/types";
 import type { WebExportAsset } from "@/project/webExportTypes";
 import { webUploadedAssetPath } from './webUploadedAssetPath';
 import { transitVehicle } from "@/project/mapTransit";
+import { vehicleSheet } from "@/project/vehicles";
 import { parseFieldFxId } from "@/project/containerFx";
 import { inferInteractivePropEra, interactivePropById, interactivePropForContainer, parseInteractivePropSpriteId } from "@/project/interactiveProps";
+import { opening3DBundledPublicPaths } from "@/project/openingEngineCatalog";
 import battleTrainerSpriteFiles from "@/assets/battleTrainerSpriteFiles.json" with { type: "json" };
 export { safeFileName } from './webUploadedAssetPath';
 
@@ -69,6 +71,8 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   // The player always loads the placeable overlay textures (rock/gem charset, tree) — see
   // projectBundledTextureKeys in bundled.ts — so the export must always ship them.
   for (const key of PLACEABLE_OVERLAY_TEXTURE_KEYS) ids.add(key);
+  // 탈것(system.vehicles) 그림 시트는 id·size 만 저장하므로 문자열 수집에 안 걸린다(bundled.ts 와 동일).
+  for (const vehicle of project.system.vehicles ?? []) ids.add(vehicleSheet(vehicle.id, vehicle).textureKey);
   // 연계기 「얼굴 교차」 컷인은 런타임이 배우의 결의 흉상을 고른다 — 데이터에 이름이 없으니 같이 싣는다(project/comboBust.ts).
   if (resolveBattleStaging(project.system.battleStaging).comboCutIn === "faces") {
     for (const actorId of comboMemberActorIds(project)) for (const candidate of comboBustResourceId(project, actorId)) ids.add(candidate.resourceId);
@@ -157,6 +161,15 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   for (const path of trainerSpriteImagePaths(project)) assets.set(path, { kind: "public", sourcePath: path, zipPath: path });
   // 상호작용 오브젝트 100종 멀티프레임 PNG 스트립(interaction.propId / fx:prop:<id> / wardrobe 자동 업그레이드)을 출하 판본에 싣는다.
   for (const path of interactivePropStripPaths(project)) assets.set(path, { kind: "public", sourcePath: path, zipPath: path });
+  // HD-2D 3D 오프닝(engine3d)이 런타임에 읽는 번들 건물·지형·FantasyPeople 캐릭터 시트를 출하 판본에 싣는다.
+  for (const seq of [project.system.opening, project.system.titleIntro]) {
+    for (const scene of seq?.scenes ?? []) {
+      if (scene.kind !== "animatic" || !scene.composition?.engine3d) continue;
+      for (const path of opening3DBundledPublicPaths(scene.composition.engine3d)) {
+        assets.set(path, { kind: "public", sourcePath: path, zipPath: path });
+      }
+    }
+  }
   if (ids.has('tex_worldmap_selected')) {
     const path = 'assets/worldmap-icons/ATTRIBUTION.md';
     assets.set(path, { kind: 'public', sourcePath: path, zipPath: path });

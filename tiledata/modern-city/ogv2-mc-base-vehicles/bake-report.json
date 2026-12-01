@@ -1,0 +1,18 @@
+{
+  "gate": {
+    "bundle_open": 191,
+    "owner_waiver": {
+      "batch": "owner-ogv2-mc-base-vehicles-2026-12-01",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 191
+    }
+  },
+  "tiles_before": 21358,
+  "tiles_after": 23476,
+  "unique_tiles_written": 2118,
+  "sheet_size": [
+    768,
+    7840
+  ],
+  "mc_veh_kits_replaced": 191
+}

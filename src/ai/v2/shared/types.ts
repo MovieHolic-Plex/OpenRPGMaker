@@ -208,10 +208,16 @@ export interface PersonSpec {
 export interface EventSpec {
   readonly kind: "cutscene" | "talk" | "trigger";
   readonly mapId?: string;
-  /** 언제: 게임 시작 자동 재생 / 칸을 밟으면 / 말을 걸면. */
-  readonly when?: "game-start" | "enter" | "touch" | "talk";
+  /** 언제: 게임 시작 자동 재생 / 맵 진입 / 특정 구역 접근(보편적 컷신 기본) / 단일 1칸 밟기 / 말을 걸면. */
+  readonly when?: "game-start" | "enter" | "area" | "touch" | "talk";
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
+  /** when:'area' 일 때 대상 기존 명명 로케이션 ID 또는 이름. 생략 시 where 로 매칭하거나 자동 구역 생성. */
+  readonly location?: string;
+  /** when:'area' 일 때 직접 지정하는 트리거 구역 사각형({x,y,w,h,name?}). */
+  readonly area?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly name?: string };
+  /** when:'area' 로 자동 구역을 만들 때 중심 기준 반경(1~4칸, 기본 1 = 3×3 이상 또는 길목 폭). */
+  readonly radius?: number;
   /** 이 NPC(이름)와 대화가 끝나면 이어서 재생 — 그 NPC 의 말 걸기 끝에 붙는다(한 번만). */
   readonly after?: string;
   /** after 장면 뒤 그 NPC 가 하는 말(없으면 원래 대사). */

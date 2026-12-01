@@ -1019,7 +1019,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "c75ab9fbd4c9f87379b56249338b3204b09202a3e56e56d7edb2264f6f715f94",
+      "pixelSha256": "b315d0bd52599ca5248a75613d9e3c27415207fc61f8e7441deeb7ddfcb59c53",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-corp-apc-r",
       "width": 80,
@@ -1040,14 +1040,14 @@
       "height": 48
     },
     {
-      "pixelSha256": "05c6d9e116371ffdd7d181ed38e5d018124e34d9b33b4d0f236177df657604db",
+      "pixelSha256": "7c82998c6756d2e18058f4e6df3cc0377489d7478670e27db1b6342d5870baee",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-cyber-bike-n",
       "width": 16,
       "height": 32
     },
     {
-      "pixelSha256": "4a27d9c582852c267562881986a451067c8d4e3d79c90e2b1a853376f212f630",
+      "pixelSha256": "073d2d2d63edb32d50fafda1adc85e7d1456e4f2bb5ad2d6f3a2cd04c99a26a0",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-cyber-bike-r",
       "width": 32,
@@ -1068,14 +1068,14 @@
       "height": 32
     },
     {
-      "pixelSha256": "95889abb20f8aff4da9debc3d34254e211a5c071b4d7552c0d17200798f432c1",
+      "pixelSha256": "114221dcc92a5d17d06f1179574bc38ddbe3a416baaaf3a329f6a63802319a47",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-cyber-taxi-n",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "32d2a589ae916e64e36ad9212fedeaa357b84bbf5ab1058aff5a7058c9e69ef0",
+      "pixelSha256": "e007ad8e9d3d8da4a0743b57e8bbf3e96c31eda2119594cb70a7d6f345ae4e0c",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-cyber-taxi-r",
       "width": 64,
@@ -1159,7 +1159,7 @@
       "height": 32
     },
     {
-      "pixelSha256": "620983987f1634874640004346fd853862b33b9251e206d3168239f92dfc9231",
+      "pixelSha256": "bf2ff57e1a7ecc7c08b19b466951c144da6ccade7c6b783d54e7a77582c013d4",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-maglev-car",
       "width": 112,
@@ -1173,14 +1173,14 @@
       "height": 32
     },
     {
-      "pixelSha256": "cdee99f2a822cb147ab0fcbee161fe76854d672c091da8da5af0c7f1688c42cf",
+      "pixelSha256": "ee7ef813692cdd30147375f9eb268608260d097db988d903c5567747b259f7e8",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-neon-coupe-n",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "6441b3b2903172c6646a00334341bf2738e3033777358621e4c612e2038f83d2",
+      "pixelSha256": "84b70fad9190adab760abbce14c9ae6f8be9a00e2a1eed1c7486c11243358efb",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-neon-coupe-r",
       "width": 64,
@@ -1313,14 +1313,14 @@
       "height": 64
     },
     {
-      "pixelSha256": "290667ffb3e7ed91a36c1537070aeb43fcb60ba75521e8d4755708b39096a503",
+      "pixelSha256": "35fce69e71b64f4570d985468f7f9087a47c4762d6adf7a67134473e03932c69",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-spinner-police-n",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "6a5f667b36e6b12dbd9993e3733202064497a4fdceebe90e6c621dd1f6bf4823",
+      "pixelSha256": "72c8c7a0af512567b439495a5012eba376f3ba7bd955d97e5e65e8d8d56434a0",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-spinner-police-r",
       "width": 64,
@@ -1355,14 +1355,14 @@
       "height": 16
     },
     {
-      "pixelSha256": "155993fb15b850fcfd946386c947a87f10cc52d480ca3a3ef8961d14bc780c32",
+      "pixelSha256": "5d5007bcaf03ad21a6e1b2eef3aa7256ec06c96bffeb3dd85d656660a06b40aa",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-trauma-van-n",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "313ef0b96ce491e6e79b1518ecf525fc30d77193cd33df68af5a8ead31755718",
+      "pixelSha256": "8ecb4ec952958cc1ef29895ff553eed86ee82a288ce26042b0f8f9f4e8ed929b",
       "kind": "front_prop",
       "label": "cyberpunk_city/v1/cp-v1-prop-trauma-van-r",
       "width": 80,

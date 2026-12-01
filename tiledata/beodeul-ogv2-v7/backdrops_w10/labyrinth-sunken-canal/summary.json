@@ -1,0 +1,202 @@
+{
+  "item": {
+    "key": "labyrinth-sunken-canal",
+    "ko": "미궁 지하 수로 회랑",
+    "en": "Labyrinth Sunken Canal",
+    "indoor": true,
+    "timeOfDay": "night",
+    "light": "dark",
+    "placeWords": [
+      "subterranean emerald canal",
+      "stone and brick colonnade",
+      "dark aqueduct arches",
+      "dry stone walkway"
+    ],
+    "paletteHex": [
+      "#141c24",
+      "#1d292e",
+      "#26373b",
+      "#324548",
+      "#435353",
+      "#566763",
+      "#73817a",
+      "#9ba59a",
+      "#173733",
+      "#245248",
+      "#326d57",
+      "#4c9070",
+      "#72b093",
+      "#31282a",
+      "#4b3737",
+      "#684c48",
+      "#967063",
+      "#b5a384"
+    ],
+    "note": "Ancient brick vaults and rough stone pillars form a colonnade along a dark emerald underground canal. Put the canal crosswise behind the dry near bank and use subtle reflected lines only over that distant water. The entire bottom 45% is a broad, flat, matte stone walkway with very few subdued seams. All water, columns, glints, bright highlights, and broken stone belong behind it. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_labyrinth_sunken_canal",
+    "mapName": "미궁 지하 수로 회랑",
+    "tilesetName": "버들항 v7",
+    "indoor": true,
+    "timeOfDay": "night",
+    "timeCertain": true,
+    "light": "dark",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "subterranean emerald canal",
+      "stone and brick colonnade",
+      "dark aqueduct arches",
+      "dry stone walkway"
+    ],
+    "captureLuma": 0.24,
+    "palette": [
+      "#141c24",
+      "#1d292e",
+      "#26373b",
+      "#324548",
+      "#435353",
+      "#566763",
+      "#73817a",
+      "#9ba59a",
+      "#173733",
+      "#245248",
+      "#326d57",
+      "#4c9070",
+      "#72b093",
+      "#31282a",
+      "#4b3737",
+      "#684c48",
+      "#967063",
+      "#b5a384"
+    ],
+    "note": "Ancient brick vaults and rough stone pillars form a colonnade along a dark emerald underground canal. Put the canal crosswise behind the dry near bank and use subtle reflected lines only over that distant water. The entire bottom 45% is a broad, flat, matte stone walkway with very few subdued seams. All water, columns, glints, bright highlights, and broken stone belong behind it. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "01a50e89244041b2acbb893d496412edbffc4e8c9f2766e1a5da8d98c5315f84",
+      "rawSha256": "6530c82a8b5d88e6d7c9f6ad789cdc861c1c63b00e26eeef6b9ea6e3e4266b16",
+      "nativePixelSha256": "75e0770b2a77ae7401e79b001506eaaf83cdba1ea26c2be987a9e71251fddbc7",
+      "storedPixelSha256": "0332fd9ce6ddd98fbec45be95f2e2d60d6925ad036bfe22a5389012e312465d1",
+      "colors": 18,
+      "palette": [
+        "#141c24",
+        "#1d292e",
+        "#26373b",
+        "#324548",
+        "#435353",
+        "#566763",
+        "#73817a",
+        "#173733",
+        "#245248",
+        "#326d57",
+        "#4c9070",
+        "#31282a",
+        "#4b3737",
+        "#684c48",
+        "#789683",
+        "#55ad6a",
+        "#60b972",
+        "#d0f6d0"
+      ],
+      "extras": [
+        "#789683",
+        "#55ad6a",
+        "#60b972",
+        "#d0f6d0"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "18",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.135 / 위 0.328",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.19 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "11da8281626394120892b5bf99f7164ab2a539f1d468e3d13e89fe9e5c516784",
+      "rawSha256": "24a61b1a56447dfd856c29fe3db5f5c68726d2299a66644de4d2ec15091f7545",
+      "nativePixelSha256": "25788d395cb0511db2e0681962008970b5be05f0315ea1509c37c59a769493ef",
+      "storedPixelSha256": "87b4b92959f17cc159b1e75948d992797867a89464d72b430bd3af154f093b51",
+      "colors": 22,
+      "palette": [
+        "#141c24",
+        "#1d292e",
+        "#26373b",
+        "#324548",
+        "#435353",
+        "#566763",
+        "#73817a",
+        "#173733",
+        "#245248",
+        "#326d57",
+        "#4c9070",
+        "#31282a",
+        "#4b3737",
+        "#684c48",
+        "#967063",
+        "#040e1d",
+        "#83584d",
+        "#875b4d",
+        "#899878",
+        "#65be6e",
+        "#66c16f",
+        "#ffffff"
+      ],
+      "extras": [
+        "#040e1d",
+        "#83584d",
+        "#875b4d",
+        "#899878",
+        "#65be6e",
+        "#66c16f",
+        "#ffffff"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "22",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.088 / 위 0.492",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.20 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

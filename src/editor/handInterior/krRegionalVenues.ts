@@ -487,4 +487,38 @@ export const KR_REGIONAL_FACILITIES: readonly FacilityVenue[] = [
       }),
     ],
   }),
+
+  // 14. 자동차운전전문학원 — 수강접수·배차 로비 + 교통법규 학과강의실 + 실내 운전시뮬레이터 실습실
+  facility({
+    cat: "교육시설", p: "mc_kr_drivingschool", map: "kr-drivingschool", ko: "자동차운전전문학원",
+    aliases: ["운전학원", "운전면허교습소", "운전면허학원", "자동차학원"],
+    shape: "L자형", entrance: "ds-lobby", hall: false, plainDoorways: true,
+    rows: [["ds-lecture", "~"], ["ds-lobby", "ds-sim"]],
+    open: [["ds-lobby", "ds-sim"]],
+    rooms: [
+      R("ds-lecture", 16, 9, F.vinyl, W.office, {
+        hang: ["projector-screen", "m:whiteboard", "m:wall-clock"],
+        at: [
+          ["m:filing", 1, 2], ["m:shelf-office", 13, 2],
+          ["lecture-podium", 7, 3],
+        ],
+        grid: [["lecture-desk-row", 1, 5, 3, 2, 5, 2]],
+      }),
+      R("ds-lobby", 16, 11, F.stone, W.lobby, {
+        hang: ["hosp-number-display", "m:route-map", "m:wall-clock"],
+        at: [
+          ["office-water-cooler", 0, 2], ["dept-directory-kiosk", 12, 2], ["subway-vending-machine", 14, 2],
+          ["pub-service-window", 2, 3], ["pub-ticket-dispenser", 9, 4],
+          ["hosp-wait-row-s", 1, 7], ["hosp-wait-row-s", 11, 7],
+        ],
+      }),
+      R("ds-sim", 13, 9, F.pcbDark, W.office, {
+        hang: ["m:notice-board", "m:wall-clock", "m:ac-wall"],
+        at: [
+          ["m:shelf-office", 1, 2], ["office-copier", 10, 2],
+          ["pcb3-b2b-red-4", 2, 4],
+        ],
+      }),
+    ],
+  }),
 ];

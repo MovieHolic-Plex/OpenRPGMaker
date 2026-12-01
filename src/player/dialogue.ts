@@ -2165,7 +2165,7 @@ function setFaceImage(node: HTMLElement, resourceId: string): void {
     }
   }
   node.dataset.resourceId = resourceId;
-  if (node.dataset.portraitRender) node.dataset.portraitRender = sharedPortraitRendering(resourceId);
+  if (node.dataset.portraitRender) node.dataset.portraitRender = sharedPortraitRendering(resourceId, store.getCurrent().system.portraitStyle);
 }
 
 /** 이름표 옆 작은 이모트(맵 이모트와 같은 시트). */
@@ -2695,7 +2695,7 @@ function renderFace(face: FaceGraphic): HTMLElement {
         faceMode: mode,
         position: side,
         resourceId: face.resourceId,
-        portraitRender: sharedPortraitRendering(face.resourceId),
+        portraitRender: sharedPortraitRendering(face.resourceId, store.getCurrent().system.portraitStyle),
       },
     });
     // 그림(또는 에메랄드 화면의 도트 변환본)이 준비될 때까지 숨긴다 — 빈 틀이 먼저 보였다(2026-10-21 아스트라 첫 10분 녹화).

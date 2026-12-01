@@ -1,0 +1,202 @@
+[
+  {
+    "id": "fm-veh-farm-tractor",
+    "name": "농장 트랙터",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "urbanClass": "car-side",
+    "tags": [
+      "farm",
+      "vehicle",
+      "tractor",
+      "machinery",
+      "yard"
+    ],
+    "description": "큰 뒷바퀴와 굴뚝 배기관을 갖춘 초록/빨강 농장 트랙터."
+  },
+  {
+    "id": "fm-veh-harvest-pickup",
+    "name": "수확물 픽업트럭",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "urbanClass": "truck-side",
+    "tags": [
+      "farm",
+      "vehicle",
+      "truck",
+      "pickup",
+      "harvest"
+    ],
+    "description": "적재함에 사과·호박 나무상자를 가득 실은 목장 픽업트럭."
+  },
+  {
+    "id": "fm-prop-hay-bale-stack",
+    "name": "황금 건초 롤 더미",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "livestock",
+      "hay",
+      "bale",
+      "pitchfork"
+    ],
+    "description": "둥글게 말아 묶은 황금 건초 롤 더미와 쇠스랑."
+  },
+  {
+    "id": "fm-prop-stone-roof-well",
+    "name": "너와 지붕 돌우물",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm",
+      "well",
+      "water",
+      "stone",
+      "yard"
+    ],
+    "description": "너와 지붕과 나무 두레박 물레가 달린 시골 돌우물."
+  },
+  {
+    "id": "fm-prop-water-windmill-trough",
+    "name": "풍차 펌프와 가축 물구유",
+    "type": "structure",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "farm",
+      "livestock",
+      "windmill",
+      "trough",
+      "water"
+    ],
+    "description": "소형 철제 풍차 펌프와 가축용 긴 물구유."
+  },
+  {
+    "id": "fm-prop-produce-stand",
+    "name": "농산물 무인 직판대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm",
+      "market",
+      "stand",
+      "produce",
+      "artisan"
+    ],
+    "description": "수박·호박·당근·우유병을 진열한 길가 무인 직판 가판대."
+  },
+  {
+    "id": "fm-prop-firewood-shed",
+    "name": "장작 헛간과 도끼 그루터기",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "firewood",
+      "shed",
+      "axe",
+      "yard"
+    ],
+    "description": "지붕 아래 차곡차곡 쌓은 통나무 장작더미와 도끼 그루터기."
+  },
+  {
+    "id": "fm-prop-milk-churn-cart",
+    "name": "원유 깡통 손수레",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "dairy",
+      "milk",
+      "cart",
+      "livestock"
+    ],
+    "description": "은빛 알루미늄 원유 깡통 4개와 건초를 실은 나무 손수레."
+  },
+  {
+    "id": "fm-prop-sheep-wool-loom",
+    "name": "양털 물레와 원목 베틀",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm",
+      "artisan",
+      "wool",
+      "loom",
+      "textile"
+    ],
+    "description": "양털 타래와 무지개 직물이 짜여 나오는 원목 베틀·물레."
+  },
+  {
+    "id": "fm-prop-preserve-jars-rack",
+    "name": "수제 잼·피클 병 진열장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm",
+      "artisan",
+      "preserves",
+      "jam",
+      "rack"
+    ],
+    "description": "딸기잼·복숭아청·피클 유리병이 색색이 찬 목재 진열장."
+  },
+  {
+    "id": "fm-prop-doghouse-bowl",
+    "name": "목장 개집과 사료 그릇",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm",
+      "doghouse",
+      "pet",
+      "shepherd",
+      "yard"
+    ],
+    "description": "빨간 지붕 목장 양치기 개집과 사료 그릇·뼈다귀."
+  },
+  {
+    "id": "fm-fence-wood-v",
+    "name": "원목 세로 목책 울타리",
+    "type": "structure",
+    "w": 1,
+    "h": 4,
+    "block": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ]
+    ],
+    "tags": [
+      "farm",
+      "fence",
+      "wood",
+      "paddock",
+      "vertical"
+    ],
+    "description": "목장 원목 세로 목책 울타리."
+  }
+]

@@ -257,9 +257,10 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
 
 /**
  * 영역을 놓은 순간 입력창에 초점을 준다.
- * 구역 태그 편집처럼 입력창이 숨은 상태에서는 건드리지 않는다.
+ * 구역 태그 편집처럼 입력창이 숨은 상태나, 도킹 퀵 액션 모드(안 D)에서 직접 지시가 아직 열리지 않은 상태에서는 건드리지 않는다.
  */
 export function focusSelectionActionPrompt(bar: HTMLElement): void {
+  if (bar.classList?.contains("is-docked") && !bar.classList.contains("is-direct-prompt-open")) return;
   const composer = bar.querySelector?.(".selection-action-drawer-composer") as HTMLElement | null | undefined;
   if (!composer || composer.hidden) return;
   const prompt = bar.querySelector?.(".selection-action-prompt") as HTMLTextAreaElement | null | undefined;
@@ -748,13 +749,54 @@ export function renderSelectionActionChips(
     onClick: dismiss,
   });
 
+  const openDirectPrompt = (): void => {
+    if (!morePopover.hidden) closeMorePopover();
+    // 직접 지시는 순수 자연어 입력 진입점이므로 열려 있던 아키타입·구역 태그 서랍 컨텍스트를 모두 비운다.
+    if (drawerMode !== null) setDrawerMode(null);
+    bar.classList.add("is-direct-prompt-open");
+    bar.classList.remove("is-actions-open");
+    sizeChip.setAttribute("aria-expanded", "false");
+    drawerComposer.hidden = false;
+    prompt.focus?.({ preventScroll: true });
+  };
+  const closeDirectPrompt = (): void => {
+    bar.classList.remove("is-direct-prompt-open");
+    if (isArchetypeDrawer(drawerMode)) {
+      setDrawerMode(null);
+    }
+    if (document.activeElement === prompt) prompt.blur();
+  };
+
+  // 안 D(퀵액션 + ⌘K 분리): 도킹된 하단 바에서는 텍스트 입력창 대신 영역 크기 + 원클릭 퀵 액션 + 「✦ 직접 지시」가 먼저 뜬다.
+  const dockedSizeBadge = el("span", {
+    class: "selection-action-docked-size",
+    attrs: { "aria-label": `선택 영역 ${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` },
+    children: [
+      buildSvgIcon(ICON_REGION),
+      el("span", { text: `${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` }),
+    ],
+  });
+  const directPromptButton = el("button", {
+    class: "selection-action-direct-prompt",
+    attrs: { type: "button", title: "이 영역에 직접 지시 입력 (Ctrl+Shift+K)" },
+    dataset: { testid: "selection-chip-direct-prompt" },
+    children: [makeAiSparkIcon(), el("span", { text: "직접 지시" })],
+    on: {
+      click: (event) => {
+        event.stopPropagation();
+        openDirectPrompt();
+      },
+    },
+  }) as HTMLButtonElement;
+
   const primaryRow = el("div", {
     class: "selection-action-compact-row",
     dataset: { testid: "selection-context-row" },
     children: [
+      dockedSizeBadge,
       el("div", { class: "selection-action-context-actions", children: [...quickButtons] }),
       el("span", { class: "selection-action-sep", attrs: { "aria-hidden": "true" } }),
-      el("div", { class: "selection-action-compact-utils", children: [zoneTagButton, moreButton, dismissButton] }),
+      el("div", { class: "selection-action-compact-utils", children: [zoneTagButton, moreButton, directPromptButton, dismissButton] }),
     ],
   });
 
@@ -785,7 +827,7 @@ export function renderSelectionActionChips(
   });
   npcPalette.append(npcCatRow, npcGrid, npcSpecBar, npcSpecPreview);
 
-  // 아래 한 줄 바에 꽂혔을 때(방향 C) 입력창 앞에 붙는 「선택한 W×H」 조각.
+  // 아래 한 줄 바에 꽂혔을 때 입력창 앞에 붙는 「선택한 W×H」 조각.
   // 누르면 빠른 동작·구역 태그·더 보기·선택 해제 줄이 바 위로 펼쳐진다 — 기능은 그대로다.
   const sizeChip = el("button", {
     class: "selection-action-size-chip",
@@ -802,10 +844,25 @@ export function renderSelectionActionChips(
     bar.classList.toggle("is-actions-open", open);
     sizeChip.setAttribute("aria-expanded", String(open));
   });
+  const backToQuickButton = el("button", {
+    class: "selection-action-back-quick",
+    text: "퀵 액션",
+    attrs: { type: "button", title: "원클릭 퀵 액션 바로 돌아가기 (Esc)" },
+    dataset: { testid: "selection-chip-back-quick" },
+    on: {
+      click: (event) => {
+        event.stopPropagation();
+        closeDirectPrompt();
+      },
+    },
+  }) as HTMLButtonElement;
   const drawerComposer = el("div", {
     class: "selection-action-drawer-composer",
     dataset: { testid: "selection-chip-composer" },
-    children: [makeAiSparkIcon(), sizeChip, prompt, send],
+    children: [makeAiSparkIcon(), sizeChip, prompt, send, backToQuickButton],
+  });
+  bar.addEventListener("oprn:open-selection-direct-prompt", () => {
+    openDirectPrompt();
   });
 
   const tagInput = el("input", {
@@ -1113,6 +1170,7 @@ export function renderSelectionActionChips(
   };
 
   function setDrawerMode(next: DrawerMode): void {
+    const prevMode = drawerMode;
     drawerMode = next === "ai" ? null : next;
     for (const [kind, btn] of quickButtonMap) {
       btn.classList?.toggle?.("is-active", drawerMode === kind);
@@ -1128,12 +1186,20 @@ export function renderSelectionActionChips(
       tagEditor.hidden = true;
       prompt.setAttribute("placeholder", defaultPlaceholder());
       syncSendState();
-      prompt.focus?.({ preventScroll: true });
+      if (bar.classList.contains("is-docked") && isArchetypeDrawer(prevMode)) {
+        bar.classList.remove("is-direct-prompt-open");
+      } else if (!bar.classList.contains("is-docked") || bar.classList.contains("is-direct-prompt-open")) {
+        prompt.focus?.({ preventScroll: true });
+      }
       return;
     }
 
     drawer.hidden = false;
     if (drawerMode === "tag") {
+      if (bar.classList.contains("is-docked")) {
+        bar.classList.remove("is-direct-prompt-open", "is-actions-open");
+        sizeChip.setAttribute("aria-expanded", "false");
+      }
       drawerGuardrail.hidden = true;
       npcPalette.hidden = true;
       drawerComposer.hidden = true;
@@ -1153,6 +1219,9 @@ export function renderSelectionActionChips(
     if (isArchetypeDrawer(drawerMode)) {
       npcPalette.hidden = false;
       renderArchetypePalette(drawerMode);
+      if (bar.classList.contains("is-docked")) {
+        bar.classList.add("is-direct-prompt-open");
+      }
     } else {
       npcPalette.hidden = true;
     }
@@ -1190,6 +1259,10 @@ export function renderSelectionActionChips(
       }
       if (isArchetypeDrawer(drawerMode)) {
         setDrawerMode(null);
+        return;
+      }
+      if (bar.classList.contains("is-docked") && bar.classList.contains("is-direct-prompt-open")) {
+        closeDirectPrompt();
         return;
       }
       dismiss();

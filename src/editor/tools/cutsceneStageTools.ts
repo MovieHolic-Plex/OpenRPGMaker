@@ -145,7 +145,16 @@ const scriptCutsceneStaged: ToolDefinition = {
       actors: { type: "array", items: ACTOR_SCHEMA },
       steps: { type: "array", items: STEP_SCHEMA },
       eventId: { type: "string" }, x: { type: "integer" }, y: { type: "integer" },
-      trigger: { type: "string", enum: ["auto", "action"], description: "기본 auto(한 번만)" },
+      trigger: { type: "string", enum: ["auto", "action", "locationEnter", "locationLeave"], description: "기본 auto(한 번만; locationId/area를 주면 locationEnter). 특정 구역 진입 시 재생은 locationEnter + locationId 또는 area." },
+      locationId: { type: "string", description: "locationEnter/locationLeave 대상 명명 로케이션 ID 또는 이름." },
+      area: {
+        type: "object",
+        description: "locationEnter/locationLeave 구역을 한 번에 생성({x,y,w,h,name?}).",
+        properties: { x: { type: "integer" }, y: { type: "integer" }, w: { type: "integer", minimum: 1 }, h: { type: "integer", minimum: 1 }, name: { type: "string" } },
+        required: ["x", "y", "w", "h"],
+        additionalProperties: false,
+      },
+      once: { type: "boolean", description: "한 번만 재생 여부(auto·locationEnter·locationLeave 기본 true)" },
       skippable: { type: "boolean" },
     },
   },
@@ -302,8 +311,25 @@ const scriptCutsceneStaged: ToolDefinition = {
       if (error instanceof StageError) throw new ToolError(error.message, { code: "stage-invalid" });
       throw error;
     }
-    const trigger = args.trigger === "action" ? "action" : "auto";
-    const cutsceneArgs: Raw = { _composedByStageTool: true, mapId: map.id, beats: result.beats, skippable: args.skippable !== false, trigger, ...(trigger === "auto" ? { once: true } : {}) };
+    const hasAreaTarget = (typeof args.locationId === "string" && args.locationId.trim().length > 0) || (args.area !== undefined && args.area !== null);
+    const trigger = args.trigger === "action"
+      ? "action"
+      : args.trigger === "locationEnter" || args.trigger === "locationLeave"
+        ? args.trigger
+        : hasAreaTarget && args.trigger !== "auto"
+          ? "locationEnter"
+          : "auto";
+    const once = args.once === false ? false : args.once === true || trigger === "auto" || trigger === "locationEnter" || trigger === "locationLeave";
+    const cutsceneArgs: Raw = {
+      _composedByStageTool: true,
+      mapId: map.id,
+      beats: result.beats,
+      skippable: args.skippable !== false,
+      trigger,
+      once,
+      ...(typeof args.locationId === "string" && args.locationId.trim() ? { locationId: args.locationId.trim() } : {}),
+      ...(args.area && typeof args.area === "object" ? { area: args.area } : {}),
+    };
     if (typeof args.eventId === "string" && args.eventId.trim()) cutsceneArgs.eventId = args.eventId.trim();
     if (typeof args.x === "number") cutsceneArgs.x = Math.trunc(args.x);
     if (typeof args.y === "number") cutsceneArgs.y = Math.trunc(args.y);

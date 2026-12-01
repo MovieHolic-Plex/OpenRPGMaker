@@ -1,0 +1,194 @@
+[
+  {
+    "id": "gm-w12-in-wall-wainscot",
+    "name": "고딕 다마스크 벽지·웨인스코팅 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "interior",
+      "wall",
+      "wainscot",
+      "damask",
+      "sconce"
+    ],
+    "description": "촛대 벽등과 진홍 다마스크 벽지·어두운 참나무 웨인스코팅 실내 벽체"
+  },
+  {
+    "id": "gm-w12-in-crime-scene-rug",
+    "name": "페르시아 융단 사건 현장",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "detective",
+      "crime-scene",
+      "rug",
+      "clue",
+      "mystery"
+    ],
+    "description": "진홍 페르시아 융단 위 사건 현장(쓰러진 촛대·열쇠·단서 편지·검붉은 얼룩)"
+  },
+  {
+    "id": "gm-w12-in-detective-clue-board",
+    "name": "추리 사건 칠판과 책상",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "detective",
+      "clue-board",
+      "desk",
+      "mystery",
+      "investigation"
+    ],
+    "description": "붉은 실로 용의자 사진과 신문 스크랩을 연결한 추리 사건 칠판 & 책상"
+  },
+  {
+    "id": "gm-w12-in-secret-bookcase",
+    "name": "회전 비밀 통로 고서적 책장",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "detective",
+      "secret-passage",
+      "bookcase",
+      "stairs",
+      "library"
+    ],
+    "description": "반쯤 회전해 어두운 비밀 통로 계단이 드러난 고서적 책장"
+  },
+  {
+    "id": "gm-w12-in-gothic-fireplace",
+    "name": "사슴 박제 고딕 대리석 벽난로",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "interior",
+      "fireplace",
+      "stag",
+      "marble",
+      "hearth"
+    ],
+    "description": "사슴 박제 머리와 타오르는 장작불이 있는 대리석 벽난로"
+  },
+  {
+    "id": "gm-w12-in-vampire-sarcophagus",
+    "name": "벨벳 단상 뱀파이어 대리석 석관",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "horror",
+      "vampire",
+      "sarcophagus",
+      "crypt",
+      "candelabra"
+    ],
+    "description": "붉은 벨벳 단상 위 부조가 새겨진 대리석 석관과 촛대 4기"
+  },
+  {
+    "id": "gm-w12-in-alchemy-autopsy-table",
+    "name": "연금술·해부 지하 실험 작업대",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "gothic-manor",
+      "horror",
+      "alchemy",
+      "autopsy",
+      "laboratory",
+      "workbench"
+    ],
+    "description": "지하 실험실 해부·연금술 작업대(유리 증류기·녹색 시약병·고서)"
+  },
+  {
+    "id": "gm-w12-in-cursed-mirror-vanity",
+    "name": "금 간 금장 거울 저주받은 화장대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "horror",
+      "mirror",
+      "vanity",
+      "cursed",
+      "bedroom"
+    ],
+    "description": "금이 간 금장 거울 화장대와 보석함"
+  },
+  {
+    "id": "gm-w12-in-long-banquet-table",
+    "name": "대식당 만찬 긴 식탁",
+    "type": "low_furniture",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "interior",
+      "banquet",
+      "dining-table",
+      "candelabra",
+      "feast"
+    ],
+    "description": "대식당 만찬 긴 식탁(은촛대·와인잔·덮개 접시·벨벳 하이백 의자)"
+  },
+  {
+    "id": "gm-w12-in-grandfather-clock",
+    "name": "마호가니 대형 황동 괘종시계",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "interior",
+      "clock",
+      "grandfather-clock",
+      "mahogany",
+      "pendulum"
+    ],
+    "description": "황동 진자가 보이는 마호가니 대형 괘종시계"
+  },
+  {
+    "id": "gm-w12-in-canopy-fourposter",
+    "name": "진홍 벨벳 천개 4주 침대",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "gothic-manor",
+      "interior",
+      "bed",
+      "four-poster",
+      "canopy",
+      "velvet"
+    ],
+    "description": "검붉은 벨벳 천개 커튼이 드리운 귀족 침실 4주 침대"
+  },
+  {
+    "id": "gm-w12-in-suit-of-armor-pair",
+    "name": "중세 판금 갑옷 전시대 한 쌍",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "gothic-manor",
+      "interior",
+      "armor",
+      "halberd",
+      "knight",
+      "hallway"
+    ],
+    "description": "도끼창을 든 중세 판금 갑옷 전시대 한 쌍"
+  }
+]

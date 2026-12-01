@@ -1,0 +1,2969 @@
+{
+  "items": [
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-viewing-hill-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-viewing-hill-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-triumphal-flower-arch-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-triumphal-flower-arch-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-demon-lord-broken-throne-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-demon-lord-broken-throne-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sundial-century-clock-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-sundial-century-clock-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-old-priest-cottage-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-old-priest-cottage-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-coastal-sunrise-bell-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-coastal-sunrise-bell-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-beach-wreckage-junk.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-beach-wreckage-junk"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-split-boulder-target-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-split-boulder-target-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-canyon-axe-cleave.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-canyon-axe-cleave"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-solar-dragon-nest-hoard-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-solar-dragon-nest-hoard-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-master-tree-grave-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-master-tree-grave-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-phantom-mirror-mist-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-phantom-mirror-mist-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-noble-ballroom-hall-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-noble-ballroom-hall-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-obedience-scales-altar-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-obedience-scales-altar-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-headless-armor-platoon-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-headless-armor-platoon-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-stone-dungeon-cell-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-stone-dungeon-cell-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-crimson-lance-barricade-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-crimson-lance-barricade-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-peace-envoy-carriage-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-peace-envoy-carriage-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-blizzard-log-shelter-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-blizzard-log-shelter-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-sacred-cave-blade-shrine-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-sacred-cave-blade-shrine-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-frozen-waterfall-cliff-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-frozen-waterfall-cliff-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-lotus-ring-pedestal-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-lotus-ring-pedestal-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-hot-pot-hearth-table-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-hot-pot-hearth-table-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-party-camp-memory-log-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-party-camp-memory-log-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-magic-association-hq-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-magic-association-hq-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-barrier-rain-dome-pylon-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-barrier-rain-dome-pylon-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-meteor-bird-roost-spring-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-meteor-bird-roost-spring-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-broken-staff-repair-bench-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-broken-staff-repair-bench-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-grimoire-peddler-cart-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-grimoire-peddler-cart-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-first-class-scroll-podium-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-first-class-scroll-podium-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-ruined-king-tomb-entry-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-ruined-king-tomb-entry-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-clone-mirror-chamber-core-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-clone-mirror-chamber-core-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golem-escape-bottle-altar-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golem-escape-bottle-altar-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-elf-flower-throne-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-elf-flower-throne-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-labyrinth-gargoyle-statue-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-labyrinth-gargoyle-statue-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-black-hole-spell-scorch-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-black-hole-spell-scorch-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-golden-villa-manor-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-golden-villa-manor-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-petrified-citizens-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-petrified-citizens-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-tree-park-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-tree-park-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-golden-fountain-plaza-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-golden-fountain-plaza-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-city-barrier-crystal-spire-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-city-barrier-crystal-spire-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-memory-bracelet-lectern-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-memory-bracelet-lectern-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-goddess-monument-obelisk-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-goddess-monument-obelisk-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-illusion-blossom-altar-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-illusion-blossom-altar-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-ancient-script-rubbing-tent-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-ancient-script-rubbing-tent-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-forest-log-crossing-ew.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-forest-log-crossing-ew"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-corrupt-crystal-thorn-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-corrupt-crystal-thorn-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-tea-balcony-golden-table-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-tea-balcony-golden-table-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-bld-imperial-palace-pavilion-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-bld-imperial-palace-pavilion-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f8.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f9.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f10.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-imperial-street-arc-lamp-f11.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-imperial-street-arc-lamp-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-shadow-dagger-alley-cache-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-shadow-dagger-alley-cache-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-magic-detection-gate-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-magic-detection-gate-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-silver-coin-fountain-court-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-silver-coin-fountain-court-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-northern-plateau-fort-wall.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-northern-plateau-fort-wall"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-soul-dialogue-gazebo-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-soul-dialogue-gazebo-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-eternal-flower-hill-mound-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-eternal-flower-hill-mound-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f0.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f1.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f2.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f3.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f4.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f5.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f6.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f7.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f8.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f8"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f9.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f9"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f10.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f10"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-starry-reflection-bridge-f11.png",
+      "kind": "structure",
+      "label": "beodeul_city/v6/kits/bd-v6-starry-reflection-bridge-f11"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-royal-banquet-stage-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-royal-banquet-stage-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f0.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f0"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f1.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f1"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f2.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f2"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f3.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f3"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f4.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f4"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f5.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f5"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f6.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f6"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-seed-rat-granary-f7.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-seed-rat-granary-f7"
+    },
+    {
+      "png": "tiledata/beodeul-ogv2-v6/kit_frames/bd-v6-snow-buried-signpost.png",
+      "kind": "other",
+      "label": "beodeul_city/v6/kits/bd-v6-snow-buried-signpost"
+    }
+  ]
+}

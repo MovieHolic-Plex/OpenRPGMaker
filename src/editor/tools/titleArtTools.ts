@@ -83,7 +83,7 @@ export function buildTitleArtPrompt(request: Pick<TitleArtRequest, "preset" | "p
     ...(request.palette ? [`Palette: ${request.palette}.`] : []),
     request.artStyle
       ? `Rendering technique (follow exactly, this is the game's own look, not generic anime art): ${request.artStyle}. Avoid photographic rendering and 3D-rendered surfaces. Avoid generic fantasy-wallpaper signs: glowing floating particles everywhere, symmetrical hero silhouette on a cliff, teal-and-orange haze.`
-      : "Render it as richly painted 2D anime-style game key art: soft atmospheric depth, warm coherent lighting, crisp foreground, hazy distance. Avoid photographic rendering and 3D-rendered surfaces.",
+      : "Render it as rich modern 16-bit/32-bit pixel art key visual (SNES/GBA/Sea of Stars RPG craft): crisp intentional pixel clusters, atmospheric dithered lighting, coherent foreground and distant haze that harmonizes naturally with pixel-art RPG maps and sprites. Avoid photographic rendering, smooth airbrushed gradients, and 3D-rendered surfaces.",
     "Do not add any text, letters, logos, titles, watermarks, signatures, menus, buttons, borders or letterboxing.",
   ].join("\n\n");
 }

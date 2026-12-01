@@ -1,0 +1,194 @@
+[
+  {
+    "id": "wl-w12-in-bunker-wall",
+    "name": "지하 벙커 격벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "vault",
+      "wall",
+      "indoor",
+      "steel"
+    ],
+    "description": "리벳 강철 격벽과 황색 배관·경고등이 붙은 지하 벙커 실내 벽체"
+  },
+  {
+    "id": "wl-w12-in-shanty-wall",
+    "name": "판잣집 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "shanty",
+      "scrap",
+      "wall",
+      "indoor",
+      "corrugated"
+    ],
+    "description": "골강판과 합판 패치·배선관이 드러난 지상 판잣집 실내 벽체"
+  },
+  {
+    "id": "wl-w12-in-hydroponics-rack",
+    "name": "수경재배 3단 선반",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "hydroponics",
+      "plants",
+      "indoor",
+      "rack"
+    ],
+    "description": "자외선 식물생장등 아래 푸른 채소가 자라는 3단 수경재배 선반"
+  },
+  {
+    "id": "wl-w12-in-weapon-mod-bench",
+    "name": "무기 개조 작업대",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "workbench",
+      "weapon",
+      "tools",
+      "indoor"
+    ],
+    "description": "바이스·용접 토치·총기 설계도·공구 타공판이 달린 무기 개조 작업대"
+  },
+  {
+    "id": "wl-w12-in-decon-shower",
+    "name": "방사능 제독 샤워부스",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "decon",
+      "radiation",
+      "shower",
+      "indoor"
+    ],
+    "description": "황색 안전 프레임과 노즐 파이프·경고등이 달린 방사능 제독 샤워부스"
+  },
+  {
+    "id": "wl-w12-in-ham-radio-desk",
+    "name": "무전 통신 콘솔",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "radio",
+      "console",
+      "crt",
+      "indoor"
+    ],
+    "description": "브라운관 오실로스코프·마이크·황무지 지도가 놓인 무전 통신 콘솔"
+  },
+  {
+    "id": "wl-w12-in-bunk-bed-iron",
+    "name": "방공호 2층 철침대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "bed",
+      "bunk",
+      "military",
+      "indoor"
+    ],
+    "description": "군용 국방색 모포와 철제 사다리가 달린 방공호 2층 철침대"
+  },
+  {
+    "id": "wl-w12-in-ration-shelf",
+    "name": "비상식량 앵글 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "rations",
+      "shelf",
+      "supplies",
+      "indoor"
+    ],
+    "description": "통조림·생수통·구급상자가 빽빽한 비상식량 철제 앵글 선반"
+  },
+  {
+    "id": "wl-w12-in-water-filter-rig",
+    "name": "실내 정수 설비",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "water",
+      "filter",
+      "purifier",
+      "indoor"
+    ],
+    "description": "유리 여과 실린더와 압력 게이지가 연결된 실내 정수기"
+  },
+  {
+    "id": "wl-w12-in-medbay-cot",
+    "name": "의무실 야전 들것 침대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "medbay",
+      "cot",
+      "medical",
+      "indoor"
+    ],
+    "description": "야전 들것 침대와 수액 걸이·심전도 모니터"
+  },
+  {
+    "id": "wl-w12-in-ammo-crate-stack",
+    "name": "탄약 상자·보급품 더미",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "bunker",
+      "ammo",
+      "crate",
+      "jerrycan",
+      "container"
+    ],
+    "description": "국방색 탄약 상자·연료 제리캔·방독면 보관함 더미"
+  },
+  {
+    "id": "wl-w12-in-vault-overseer-desk",
+    "name": "볼트 관리자 데스크",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "vault",
+      "overseer",
+      "desk",
+      "terminal",
+      "indoor"
+    ],
+    "description": "볼트 관리자용 둥근 강철 데스크와 브라운관 단말기"
+  }
+]

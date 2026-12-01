@@ -234,6 +234,63 @@ export function evaluateReleaseCiFastReuse({
   };
 }
 
+/**
+ * 자동 릴리스에서 release/next 봇 PR 을 거치지 않고 origin/main 에 버전·CHANGELOG 커밋을
+ * fast-forward 로 직접 푸시해도 안전한지 순수 판정한다.
+ *
+ * 왜 (2026-12-01):
+ *   GITHUB_TOKEN(github-actions[bot])으로 release/next PR 을 연 뒤 origin/main ci-fast 초록을 재사용해
+ *   10~20초 만에 즉시 squash 머지하면, GitHub 가 pull_request 런 3건(ci-fast·ci-related-tests·app-update-e2e)을
+ *   잡 0개 failure("workflow file issue")로 마감해 Actions 탭에 하루 30건+ 가짜 빨간불을 쌓았다.
+ *   app-update-e2e 도 불필요하고 origin/main ci-fast 가 이미 초록이면 PR 없이 fast-forward 직접 푸시한다.
+ *   동시 머지로 fast-forward 가 거절되거나 예외 조건이면 기존 release/next PR 경로로 폴백한다.
+ */
+export function evaluateDirectMainRelease({
+  mainSha = null,
+  baseChecksEvaluation = null,
+  baseCiFastActive = false,
+  e2eRequired = true,
+  holdPrs = [],
+  openReleasePr = null,
+} = {}) {
+  if (e2eRequired) {
+    return { direct: false, waitForBase: false, reason: "app-update-e2e 검증 필요 — release/next PR 경로" };
+  }
+  if (Array.isArray(holdPrs) && holdPrs.length > 0) {
+    return { direct: false, waitForBase: false, reason: "hold-release 라벨 활성" };
+  }
+  if (openReleasePr) {
+    return { direct: false, waitForBase: false, reason: "열린 release/next PR 존재" };
+  }
+  const sha = typeof mainSha === "string" ? mainSha.trim().toLowerCase() : "";
+  if (!/^[0-9a-f]{40}$/u.test(sha)) {
+    return { direct: false, waitForBase: false, reason: "origin/main SHA 확인 불가" };
+  }
+  if (!baseChecksEvaluation || typeof baseChecksEvaluation !== "object") {
+    return { direct: false, waitForBase: false, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = baseChecksEvaluation.missing ?? [];
+  const pending = baseChecksEvaluation.pending ?? [];
+  const failed = baseChecksEvaluation.failed ?? [];
+  if (failed.length > 0) {
+    return { direct: false, waitForBase: false, reason: `origin/main(${sha.slice(0, 9)}) ci-fast 실패/취소 있음` };
+  }
+  if (pending.length > 0 || (missing.length > 0 && baseCiFastActive)) {
+    const detail = pending.length > 0
+      ? (missing.length > 0 ? `${pending.length}잡 진행·${missing.length}잡 등록 중` : `${pending.length}잡`)
+      : `체크 등록 대기 (${missing.join(", ")})`;
+    return { direct: false, waitForBase: true, reason: `origin/main(${sha.slice(0, 9)}) ci-fast 진행 중 (${detail})` };
+  }
+  if (missing.length > 0) {
+    return { direct: false, waitForBase: false, reason: `origin/main(${sha.slice(0, 9)}) ci-fast 미실행 (${missing.join(", ")})` };
+  }
+  return {
+    direct: true,
+    waitForBase: false,
+    reason: `app-update-e2e 생략 · origin/main(${sha.slice(0, 9)}) ci-fast 초록 확인 — main 직접 커밋`,
+  };
+}
+
 const TRUSTED_RECOVERY_MARKER_AUTHORS = new Set(["github-actions[bot]"]);
 
 /**
@@ -374,6 +431,95 @@ export function evaluateDraftRecovery({
   };
 }
 
+/**
+ * 앞 회차 자동 릴리스가 CI·머지 실패 등으로 남긴 열린 `release/next` PR 을
+ * 자동으로 닫고 정리해도 안전한지 순수 판정한다.
+ *
+ * 왜 (2026-12-01, PR #5687 7시간 차단 실측):
+ *   일시 깨진 main 위에서 열린 자동 `release/next` PR 이 ci-fast 실패로 멈춘 뒤 닫히지 않으면,
+ *   이후 main 이 초록으로 복구돼도 `no-open-release-pr` 규칙이 모든 후속 자동 릴리스를 영구 차단했다.
+ *   새 초록 origin/main 커밋이 들어왔고 사람이 연 PR 이 아니며 진행 중인 워크플로도 없을 때만
+ *   자동으로 닫아 자가 복구한다. 같은 커밋(`prBaseSha === currentMainSha`)에서는 절대 닫지 않아 무한 재시도를 막는다.
+ *
+ * @param {object} input
+ * @param {{ number: number, auto?: boolean, headRefOid?: string | null, baseRefOid?: string | null, createdAt?: string | null } | null} input.openReleasePr
+ * @param {{ number: number }[]} input.holdPrs
+ * @param {{ tag: string }[]} input.draftReleases
+ * @param {string | null} input.currentMainSha
+ * @param {string | null} [input.prBaseSha]
+ * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.mainChecksEvaluation
+ * @param {boolean | null} input.hasActivePrWorkflow
+ * @param {Date | string | number} input.now
+ * @param {number} [input.minAgeMinutes]
+ */
+export function evaluateStaleAutoReleasePrRecovery({
+  openReleasePr = null,
+  holdPrs = [],
+  draftReleases = [],
+  currentMainSha = null,
+  prBaseSha = null,
+  mainChecksEvaluation = null,
+  hasActivePrWorkflow = null,
+  now = new Date(),
+  minAgeMinutes = 5,
+} = {}) {
+  if (!openReleasePr || !Number.isInteger(openReleasePr.number)) {
+    return { recover: false, prNumber: null, mainSha: null, reason: "열린 release/next PR 없음" };
+  }
+  const prNumber = openReleasePr.number;
+  if (!openReleasePr.auto) {
+    return { recover: false, prNumber, mainSha: null, reason: `PR #${prNumber} 는 사람이 진행 중(auto-release 라벨 없음)` };
+  }
+  if (Array.isArray(holdPrs) && holdPrs.length > 0) {
+    return { recover: false, prNumber, mainSha: null, reason: "hold-release 라벨 활성" };
+  }
+  if (Array.isArray(draftReleases) && draftReleases.length > 0) {
+    return { recover: false, prNumber, mainSha: null, reason: "산출물 대기 중인 초안 존재" };
+  }
+  if (hasActivePrWorkflow === null || hasActivePrWorkflow === undefined) {
+    return { recover: false, prNumber, mainSha: null, reason: `PR #${prNumber} 워크플로 상태 조회 실패` };
+  }
+  if (hasActivePrWorkflow) {
+    return { recover: false, prNumber, mainSha: null, reason: `PR #${prNumber} 워크플로 실행 중 — 완료 대기` };
+  }
+  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
+  if (!isSha(currentMainSha)) {
+    return { recover: false, prNumber, mainSha: null, reason: "origin/main SHA 확인 불가" };
+  }
+  const mainSha = currentMainSha.trim().toLowerCase();
+  const baseCandidate = isSha(prBaseSha) ? prBaseSha.trim().toLowerCase() : isSha(openReleasePr.baseRefOid) ? openReleasePr.baseRefOid.trim().toLowerCase() : null;
+  if (!baseCandidate) {
+    return { recover: false, prNumber, mainSha, reason: `PR #${prNumber} 기준 커밋 SHA 확인 불가` };
+  }
+  if (baseCandidate === mainSha) {
+    return { recover: false, prNumber, mainSha, reason: `origin/main(${mainSha.slice(0, 9)}) 이 PR #${prNumber} 분기 시점과 동일 — 새 커밋 대기` };
+  }
+  if (!mainChecksEvaluation || typeof mainChecksEvaluation !== "object") {
+    return { recover: false, prNumber, mainSha, reason: "origin/main ci-fast 체크 조회 실패" };
+  }
+  const missing = mainChecksEvaluation.missing ?? [];
+  const pending = mainChecksEvaluation.pending ?? [];
+  const failed = mainChecksEvaluation.failed ?? [];
+  if (failed.length > 0 || missing.length > 0 || pending.length > 0) {
+    return { recover: false, prNumber, mainSha, reason: `origin/main(${mainSha.slice(0, 9)}) ci-fast 미통과/진행 중` };
+  }
+  const nowMs = new Date(now).getTime();
+  const createdMs = openReleasePr.createdAt ? new Date(openReleasePr.createdAt).getTime() : Number.NaN;
+  if (!Number.isFinite(createdMs) || !Number.isFinite(nowMs)) {
+    return { recover: false, prNumber, mainSha, reason: `PR #${prNumber} 생성 시각 확인 불가` };
+  }
+  if (nowMs - createdMs < minAgeMinutes * 60_000) {
+    return { recover: false, prNumber, mainSha, reason: `PR #${prNumber} 생성 후 ${minAgeMinutes}분 미만 대기 중` };
+  }
+  return {
+    recover: true,
+    prNumber,
+    mainSha,
+    prBaseSha: baseCandidate,
+    reason: `뒤처진 실패 자동 PR #${prNumber}(${baseCandidate.slice(0, 9)}) 감지 · 새 초록 origin/main(${mainSha.slice(0, 9)}) 로 복구`,
+  };
+}
+
 /** 사용자가 체감하지 않는 범위. `fix(test): …`·`feat(ci): …` 는 앱을 바꾸지 않는다. */
 const NON_USER_SCOPES = new Set(["test", "tests", "ci", "ci-fast", "ci-full", "gates", "release", "deps-dev", "openwiki", "docs"]);
 
@@ -509,6 +655,31 @@ export function decideAutoRelease(input) {
     add("ci-full", "main 마지막 ci-full 대 기준 판", Boolean(diff && !diff.error && diff.ok), ciValue, "새 실패 0");
   } else {
     add("ci-full", "ci-full 게이트", true, "게이트 분리 (밤 1회 감시 · 릴리스는 ci-fast + 필요 시 app-update-e2e)", "분리됨");
+  }
+
+  if (input.mainCiFast !== undefined) {
+    const evalFast = input.mainCiFast;
+    const shaLabel = typeof evalFast?.sha === "string" && evalFast.sha.trim() ? evalFast.sha.trim().slice(0, 9) : "?";
+    if (!evalFast || typeof evalFast !== "object") {
+      add("main-ci-fast", "origin/main ci-fast", true, "조회 생략 (실행 시 재확인)", "실패 없음");
+    } else {
+      const failed = Array.isArray(evalFast.failed) ? evalFast.failed : [];
+      const hardFailed = failed.filter((run) => run?.conclusion !== "cancelled");
+      const pending = Array.isArray(evalFast.pending) ? evalFast.pending : [];
+      const missing = Array.isArray(evalFast.missing) ? evalFast.missing : [];
+      if (hardFailed.length > 0) {
+        const names = hardFailed.map((run) => run?.name || "ci-fast").slice(0, 3).join(", ");
+        add("main-ci-fast", "origin/main ci-fast", false, `실패 (${shaLabel}: ${names})`, "실패 없음");
+      } else if (pending.length > 0) {
+        add("main-ci-fast", "origin/main ci-fast", true, `진행 중 (${shaLabel}, ${pending.length}잡)`, "실패 없음");
+      } else if (missing.length > 0) {
+        add("main-ci-fast", "origin/main ci-fast", true, `미완료 (${shaLabel}, 실행 시 검증)`, "실패 없음");
+      } else if (failed.length > 0) {
+        add("main-ci-fast", "origin/main ci-fast", true, `취소됨 (${shaLabel}, 실행 시 재검증)`, "실패 없음");
+      } else {
+        add("main-ci-fast", "origin/main ci-fast", true, `초록 (${shaLabel})`, "실패 없음");
+      }
+    }
   }
 
   let elapsedMs = null;

@@ -1,3 +1,5 @@
+import { isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
+import { isGiantBossCharsetTextureKey } from "@/assets/giantBossCharsets";
 import { mapCharacterScale, mapCharacterSizeFactor } from "@/project/characterScale";
 import { projectReferenceTileSize } from "@/project/mapViewScale";
 import { store } from "@/project/store";
@@ -9,15 +11,20 @@ const appliedScales = new WeakMap<object, number>();
 /** The player's map-derived scale; swing/jump tweens return to this value. */
 export function playerCharacterScale(scene: {
   readonly map: GameMap;
-  readonly player?: { readonly width?: number };
+  readonly player?: { readonly width?: number; readonly texture?: { readonly key?: string } };
 }): number {
-  return mapCharacterScale(scene.player?.width, mapTileSize(scene.map), projectReferenceTileSize(store.getCurrent())) * mapCharacterSizeFactor(scene.map);
+  const tileSize = mapTileSize(scene.map);
+  const textureKey = scene.player?.texture?.key;
+  if (isGiantAirshipCharsetTextureKey(textureKey) || isGiantBossCharsetTextureKey(textureKey)) {
+    return (tileSize / 16) * mapCharacterSizeFactor(scene.map);
+  }
+  return mapCharacterScale(scene.player?.width, tileSize, projectReferenceTileSize(store.getCurrent())) * mapCharacterSizeFactor(scene.map);
 }
 
 /** Update on map/graphic changes, without resetting active swing/jump animation every refresh. */
 export function syncPlayerCharacterScale(scene: {
   readonly map: GameMap;
-  readonly player?: { readonly width?: number; setScale?(scale: number): unknown };
+  readonly player?: { readonly width?: number; readonly texture?: { readonly key?: string }; setScale?(scale: number): unknown };
 }): void {
   const player = scene.player;
   if (!player?.setScale) return;

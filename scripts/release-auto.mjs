@@ -17,6 +17,7 @@
 //   node scripts/release-auto.mjs                  # ① + ②
 //   node scripts/release-auto.mjs --dry-run        # 계획만 (아무것도 쓰지 않음)
 //   node scripts/release-auto.mjs --skip-publish   # 제안만
+//   node scripts/release-auto.mjs --skip-publish --direct-main [--expected-base <sha>]  # fast-forward 로 main 직접 커밋·푸시
 //   node scripts/release-auto.mjs --skip-propose   # 발행만
 //   node scripts/release-auto.mjs --no-gh          # PR 없이 브랜치 푸시까지만
 //   node scripts/release-auto.mjs --kind minor     # 자동 판정 덮어쓰기
@@ -47,13 +48,21 @@ const git = (args, options) => run("git", args, options);
 const gh = (args, options = {}) => run("gh", args, options);
 
 function parseArgs(argv) {
-  const args = { dryRun: false, skipPublish: false, skipPropose: false, useGh: true, kind: null };
+  const args = { dryRun: false, skipPublish: false, skipPropose: false, useGh: true, kind: null, directMain: false, expectedBase: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--dry-run") args.dryRun = true;
     else if (arg === "--skip-publish") args.skipPublish = true;
     else if (arg === "--skip-propose") args.skipPropose = true;
     else if (arg === "--no-gh") args.useGh = false;
+    else if (arg === "--direct-main") args.directMain = true;
+    else if (arg === "--expected-base") {
+      const value = argv[++i];
+      if (!value || !/^[0-9a-f]{40}$/iu.test(value.trim())) {
+        throw new Error(`--expected-base 에는 40자리 전체 커밋 SHA 가 필요합니다: ${value ?? "(없음)"}`);
+      }
+      args.expectedBase = value.trim().toLowerCase();
+    }
     else if (arg === "--kind") args.kind = argv[++i] ?? null;
     else throw new Error(`모르는 인자입니다: ${arg}`);
   }
@@ -226,15 +235,24 @@ function propose(args) {
     return { step: "propose", result: `${nextTag} 제안(커밋 ${commits.length}건)`, dryRun: true, notes };
   }
 
-  const scratch = join(tmpdir(), "oprn-release-next");
+  const scratch = join(tmpdir(), args.directMain ? "oprn-release-direct-main" : "oprn-release-next");
   if (existsSync(scratch)) rmSync(scratch, { recursive: true, force: true });
   git(["worktree", "prune"]);
+  const baseSha = git(["rev-parse", base]);
+  if (args.directMain && args.expectedBase && baseSha.toLowerCase() !== args.expectedBase.trim().toLowerCase()) {
+    throw new Error(`origin/main 이동 감지 (${args.expectedBase.trim().slice(0, 9)} → ${baseSha.slice(0, 9)})`);
+  }
   // 전체 워킹 트리(수 GB)를 체크아웃하지 않고 릴리스 파일 3개만 sparse-checkout 한다 — write-tree 해시는 전체 트리와 동일하다.
-  git(["worktree", "add", "--no-checkout", "--force", "-B", PROPOSE_BRANCH, scratch, base]);
+  if (args.directMain) {
+    git(["worktree", "add", "--no-checkout", "--detach", scratch, baseSha]);
+  } else {
+    git(["worktree", "add", "--no-checkout", "--force", "-B", PROPOSE_BRANCH, scratch, base]);
+  }
   let tree;
+  let directCommitSha = null;
   try {
     git(["-C", scratch, "sparse-checkout", "set", "--no-cone", "/package.json", "/package-lock.json", "/CHANGELOG.md"]);
-    git(["-C", scratch, "checkout", "--force", PROPOSE_BRANCH]);
+    git(["-C", scratch, "checkout", "--force", args.directMain ? baseSha : PROPOSE_BRANCH]);
     const touched = ["package.json", "CHANGELOG.md"];
     bumpManifestVersion(scratch, "package.json", version, next, 1);
     if (existsSync(join(scratch, "package-lock.json"))) {
@@ -244,14 +262,26 @@ function propose(args) {
     writeChangelog(scratch, notes);
     git(["-C", scratch, "add", "--", ...touched]);
     tree = git(["-C", scratch, "write-tree"]);
-    const remoteTree = git(["rev-parse", `refs/remotes/origin/${PROPOSE_BRANCH}^{tree}`], { allowFailure: true });
-    if (remoteTree && remoteTree === tree) {
-      return { step: "propose", result: `${nextTag} 제안이 이미 열려 있음` };
+    if (!args.directMain) {
+      const remoteTree = git(["rev-parse", `refs/remotes/origin/${PROPOSE_BRANCH}^{tree}`], { allowFailure: true });
+      if (remoteTree && remoteTree === tree) {
+        return { step: "propose", result: `${nextTag} 제안이 이미 열려 있음` };
+      }
     }
     git(["-C", scratch, "commit", "-qm", `chore(release): ${nextTag}`]);
-    git(["push", "--force-with-lease", "origin", `${PROPOSE_BRANCH}:${PROPOSE_BRANCH}`]);
+    if (args.directMain) {
+      directCommitSha = git(["-C", scratch, "rev-parse", "HEAD"]);
+      // 순수 fast-forward push 만 허용(절대 force 하지 않는다). 동시 머지로 거절되면 상위 스크립트가 PR 경로로 폴백한다.
+      git(["-C", scratch, "push", "origin", "HEAD:refs/heads/main"]);
+    } else {
+      git(["push", "--force-with-lease", "origin", `${PROPOSE_BRANCH}:${PROPOSE_BRANCH}`]);
+    }
   } finally {
     git(["worktree", "remove", "--force", scratch], { allowFailure: true });
+  }
+
+  if (args.directMain) {
+    return { step: "propose", result: `${nextTag} main 직접 푸시`, version: next, commit: directCommitSha?.slice(0, 9) };
   }
 
   if (!args.useGh) return { step: "propose", result: `${nextTag} 브랜치 푸시(--no-gh)`, version: next };

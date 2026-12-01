@@ -127,6 +127,10 @@ function kitObjects(tileset: TilesetDef): SharedObjectEntry[] {
     const extra = [
       ...(/분수|우물|수반|fountain|well/iu.test(label) ? ["분수", "분수대", "우물", "fountain"] : []),
       ...(/벤치|긴의자|bench/iu.test(label) ? ["벤치", "의자", "bench"] : []),
+      ...(/초가|thatch|minka|hut|오두막|농가/iu.test(label) ? ["초가", "초가집", "오두막", "thatch", "hut"] : []),
+      ...(/기와|한옥|giwa|hanok/iu.test(label) ? ["기와집", "한옥", "hanok"] : []),
+      ...(/꽃|화단|flower|garden/iu.test(label) ? ["꽃밭", "화단", "정원", "flower"] : []),
+      ...(/울타리|담장|fence|hedge/iu.test(label) ? ["울타리", "담장", "fence"] : []),
     ];
     const stair = stairContractOf(tileset.id, kit as { id: string });
     return {

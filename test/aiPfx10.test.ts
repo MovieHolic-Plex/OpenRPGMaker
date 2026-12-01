@@ -442,7 +442,8 @@ describe("aiV2PromptBudget", () => {
     it("a whole-game prompt does not grow (main 2026-11-11 after #4556: 35,491 · 67,349 chars; 2026-11-12: 66,610; 2026-11-13: 35,328; 2026-11-26: 38,024)", () => {
       const fantasy = shoot("판타지 RPG 게임 하나 만들어 줘.", "blank");
       // 2026-11-30: +222 — 선언을 부르는 한 줄(DECLARE_TURN_LINE, §10 1번).
-      expect(fantasy.chars).toBeLessThanOrEqual(38_246);
+      // 2026-12-01: +276 — origin/main(#5683/#5688/#5692)에서 추가된 컷신·오프닝·물 팔레트 안내 줄 반영.
+      expect(fantasy.chars).toBeLessThanOrEqual(38_522);
       // 뺀 말은 write_blueprint · build_blueprint_path 의 칸 설명이 한다 — 두 도구가 처음부터 실려야 한다.
       expect(fantasy.upFront).toContain("build_blueprint_path");
       expect(fantasy.text).toContain("[Fallen-Star-style jobs");

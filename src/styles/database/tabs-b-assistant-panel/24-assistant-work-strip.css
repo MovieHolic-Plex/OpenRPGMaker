@@ -175,6 +175,8 @@ body.has-assistant-open .ai-work-strip {
 }
 .ai-work-inline-spinner { align-items: center; color: var(--gold-deep); display: inline-flex; flex: none; }
 .ai-work-inline-spinner .ai-deck-icon { animation: ai-work-card-spin 1.6s linear infinite; }
+.ai-work-inline-chevron { align-items: center; color: var(--text-3); display: inline-flex; flex: none; transition: transform 140ms ease; }
+.ai-work-inline > .ai-work-inline-head[aria-expanded="true"] .ai-work-inline-chevron { transform: rotate(180deg); }
 /* 진행 중은 대화 흐름 안 한 줄이다 — 「시계 작업 중 0:03 · 하는 일 …… 중지」. 알약 테두리·따로 떠 있는 줄·테두리 칭 버튼을 두지 않는다.
    결과·실패 카드는 이 규칙을 타지 않는다(data-state="running" 만). */
 .ai-work-inline[data-state="running"] { align-items: center; display: flex; flex-wrap: wrap; gap: 0 8px; }
@@ -193,13 +195,20 @@ body.has-assistant-open .ai-work-strip {
 .ai-work-inline[data-state="failed"] .ai-work-inline-spinner { color: var(--success); animation: none; }
 @keyframes ai-work-card-spin { to { transform: rotate(360deg); } }
 .ai-work-inline > .ai-work-inline-head[aria-expanded="true"] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="true"] { border-radius: 999px; }
 .ai-work-inline > .ai-work-inline-head[aria-expanded="true"] .ai-work-inline-status { display: none; }
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="true"] .ai-work-inline-status { display: inline; }
 .ai-work-inline > .ai-work-inline-head[aria-expanded="true"] + .ai-activity-view,
 .ai-work-inline > .ai-work-inline-head[aria-expanded="true"] ~ .ai-work-inline-actions,
 .ai-work-inline > .ai-work-inline-head[aria-expanded="true"] ~ details { display: block; }
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="true"] ~ .ai-work-inline-actions { display: flex; }
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="true"] ~ .ai-work-inline-actions:empty,
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="true"] ~ details[hidden] { display: none; }
 .ai-work-inline.has-activity > .ai-work-inline-head[aria-expanded="false"] ~ .ai-activity-view,
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="false"] ~ .ai-team-board > [data-work-activity],
 .ai-work-inline.has-activity > .ai-work-inline-head[aria-expanded="false"] ~ .ai-work-inline-actions,
 .ai-work-inline.has-activity > .ai-work-inline-head[aria-expanded="false"] ~ details { display: none; }
+.ai-work-inline.has-board > .ai-work-inline-head[aria-expanded="false"] ~ .ai-team-board { margin: 0; }
 .ai-work-inline:not(.has-activity) > .ai-work-inline-head[aria-expanded="false"] ~ .ai-activity-view { display: none; }
 .ai-work-inline[data-state="done"] > .ai-work-inline-head[aria-expanded="false"] ~ .ai-work-inline-actions { display: flex; margin-top: 8px; }
 

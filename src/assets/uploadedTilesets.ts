@@ -14,7 +14,16 @@ export function uploadedTilesetTextureKey(tileset: TilesetDef): string {
 }
 
 function animationName(strip: TilesetAnimationStrip): string {
-  return `uploaded_tiles_${strip.baseTile}_${strip.frames}_${strip.fps}`;
+  return strip.tailTile !== undefined
+    ? `uploaded_tiles_${strip.baseTile}_t${strip.tailTile}_${strip.frames}_${strip.fps}`
+    : `uploaded_tiles_${strip.baseTile}_${strip.frames}_${strip.fps}`;
+}
+
+export function stripFrameTileIds(strip: TilesetAnimationStrip): number[] {
+  if (strip.tailTile === undefined) {
+    return Array.from({ length: strip.frames }, (_, frame) => strip.baseTile + frame);
+  }
+  return Array.from({ length: strip.frames }, (_, frame) => (frame === 0 ? strip.baseTile : strip.tailTile! + frame - 1));
 }
 
 export function uploadedTilesetAnimationName(tileset: TilesetDef, tile: number): string | null {
@@ -30,8 +39,7 @@ function stripAnimationLookup(strips: readonly TilesetAnimationStrip[]): Map<num
   const byTile = new Map<number, string>();
   for (const strip of strips) {
     const name = animationName(strip);
-    for (let offset = 0; offset < strip.frames; offset += 1) {
-      const tileId = strip.baseTile + offset;
+    for (const tileId of stripFrameTileIds(strip)) {
       if (!byTile.has(tileId)) byTile.set(tileId, name);
     }
   }
@@ -51,17 +59,20 @@ export function tilesetStripAnimationName(tileset: TilesetDef, tile: number): st
 
 /** 스트립마다 `${textureKey}:${이름}` 애니메이션을 한 번만 만든다. 프레임(tile_N)은 이미 등록돼 있어야 한다. */
 const LAZY_STRIP_ANIMATION_THRESHOLD = 256;
-const STRIP_ANIMATION_NAME = /^(.*):uploaded_tiles_(\d+)_(\d+)_(\d+(?:\.\d+)?)$/u;
+const STRIP_ANIMATION_NAME = /^(.*):uploaded_tiles_(\d+)(?:_t(\d+))?_(\d+)_(\d+(?:\.\d+)?)$/u;
 
-/** 스트립 애니메이션 이름(`${텍스처}:uploaded_tiles_${첫칸}_${프레임수}_${fps}`)만으로 그 애니메이션을 처음 쓸 때 만든다. */
+/** 스트립 애니메이션 이름(`${텍스처}:uploaded_tiles_${첫칸}[_t${꼬리칸}]_${프레임수}_${fps}`)만으로 그 애니메이션을 처음 쓸 때 만든다. */
 export function ensureTilesetStripAnimation(scene: Pick<Phaser.Scene, "anims" | "textures">, name: string): void {
   if (!scene.anims || scene.anims.exists(name)) return;
   const match = STRIP_ANIMATION_NAME.exec(name);
   if (!match) return;
-  const key = match[1]!, base = Number(match[2]), frames = Number(match[3]), fps = Number(match[4]);
+  const key = match[1]!, base = Number(match[2]), tail = match[3] !== undefined ? Number(match[3]) : undefined, frames = Number(match[4]), fps = Number(match[5]);
   if (!scene.textures?.exists(key)) return;
   scene.anims.create({ key: name, frameRate: fps, repeat: -1,
-    frames: Array.from({ length: frames }, (_, frame) => ({ key, frame: `tile_${base + frame}` })),
+    frames: Array.from({ length: frames }, (_, frame) => ({
+      key,
+      frame: `tile_${tail === undefined ? base + frame : (frame === 0 ? base : tail + frame - 1)}`,
+    })),
   });
 }
 
@@ -74,7 +85,7 @@ export function registerTilesetStripAnimations(scene: Phaser.Scene, tileset: Til
     const name = `${key}:${animationName(strip)}`;
     if (scene.anims.exists(name)) continue;
     scene.anims.create({ key: name, frameRate: strip.fps, repeat: -1,
-      frames: Array.from({ length: strip.frames }, (_, frame) => ({ key, frame: `tile_${strip.baseTile + frame}` })),
+      frames: stripFrameTileIds(strip).map((tileId) => ({ key, frame: `tile_${tileId}` })),
     });
   }
 }

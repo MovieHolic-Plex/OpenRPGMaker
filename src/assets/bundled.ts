@@ -26,6 +26,7 @@ import beodeulArchitectureCatalog from './beodeulArchitectureCatalog.json' with 
 import beodeulFormsCatalog from './beodeulFormsCatalog.json' with { type: "json" };
 import beodeulOrganicCatalog from './beodeulOrganicCatalog.json' with { type: "json" };
 import beodeulSpiritCatalog from './beodeulSpiritCatalog.json' with { type: "json" };
+import beodeulFantasySheet from "./beodeulFantasySheet.json" with { type: "json" };
 import joseonBaramSheet from "./joseonBaramSheet.json" with { type: "json" };
 import modernCitySheet from "./modernCitySheet.json" with { type: "json" };
 import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
@@ -37,6 +38,9 @@ import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
 import cyberpunkCitySheet from "./cyberpunkCitySheet.json" with { type: "json" };
+import farmValleySheet from "./farmValleySheet.json" with { type: "json" };
+import hunterGateSheet from "./hunterGateSheet.json" with { type: "json" };
+import occultZombieSheet from "./occultZombieSheet.json" with { type: "json" };
 import modernCampusSheet from "./modernCampusSheet.json" with { type: "json" };
 import sfStationSheet from "./sfStationSheet.json" with { type: "json" };
 import wastelandRuinsSheet from "./wastelandRuinsSheet.json" with { type: "json" };
@@ -76,6 +80,7 @@ import {
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
 import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
 import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
 import { vehicleSheet } from "@/project/vehicles";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
@@ -167,9 +172,15 @@ export const BUNDLED_REFERENCE_CHIPSET_ASSETS: readonly BundledImageAsset[] = [
   // 버들항 물 그림판(2026-11-14) — 물가 둑·깊은 물 띠·폭포 덧그림 칸이 이식 원본으로 가리키고, 물빛을 고른 게임의 물 칸이 겹쳐 그린다
   // (assets/tilesetWater.ts, 굽기 scripts/content/beodeul-water/bake.py). 쓰는 프로젝트만 싣는다(이식 원본 이름·tileset.look.waterKey 문자열로 찾는다).
   {textureKey:"tex_beodeul_water",path:"assets/beodeul-water/chipset.png",name:"버들항 · 물가 둑·깊은 물·폭포와 게임마다 다른 물빛"},
+  // 버들항 12종 물 색깔 팔레트(2026-12-01) — Carbon(gemini-4-carbon) 8프레임 심리스 물결 시트(12종×8프레임=96칸).
+  // 굽기 scripts/content/beodeul-water/bake_palettes.py, 메타 src/assets/beodeulWaterPalettes.json. 쓰는 프로젝트만 싣는다.
+  {textureKey:"tex_beodeul_water_palettes",path:"assets/beodeul-water-palettes/chipset.png",name:"버들항 · 12종 자연·분위기 물 색깔 팔레트 (8프레임 물결, Carbon 도트)"},
   // 버들항 정령 숲 기물(2026-11-16) — 깎아지른 지형의 정령 숲 갈래가 beodeul_city 에 이식할 때 이식 원본으로 가리킨다
   // (project/defaults/beodeulSpirit.ts, 굽기 scripts/content/sheer-terrain/bake_spirit.py). 이식한 프로젝트만 싣는다.
   {textureKey:"tex_beodeul_spirit",path:"assets/beodeul-spirit/chipset.png",name:"버들항 · 정령 숲 기물(큰 활엽수·고목·정령 버섯·꽃)"},
+  // 버들항 판타지 대서사 기물(2026-12-01) — 6대 판타지 서브장르 멀티프레임 기물 66종(bd-v7-kit-*). beodeul_city 가 이식 원본으로 가리킨다
+  // (project/defaults/beodeulFantasy.ts, 굽기 scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py).
+  {textureKey:"tex_beodeul_fantasy",path:"assets/beodeul-fantasy/chipset.png",name:"버들항 · 판타지 대서사 세계관 기물 66종 (Carbon 도트)"},
 ];
 
 export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
@@ -222,6 +233,9 @@ export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
   // 사이버펑크 네온 시티(2026-11) — 잠긴 fable-city 팔레트 Carbon Medium 야외(42종 3/4 네온 빌딩·야시장·구룡 뒷골목·메가코프 광장·운하·차량)와 실내(리퍼닥·네온 클럽·넷러너 아지트·캡슐 햅·라멘 바)를 48열 16px 칸으로 구운 독립 시트.
   // 재생성: scripts/content/ogv2-cyberpunk-v1/bake_cp_v1.py, 정의는 project/defaults/cyberpunkCity.ts.
   {textureKey:"tex_cyberpunk_city",path:"assets/cyberpunk-city/cyberpunk-city-chipset.png",name:"사이버펑크 네온 시티 · 메가코프 & 뒷골목 (Carbon 도트)"},
+  {textureKey:"tex_farm_valley",path:"assets/farm-valley/farm-valley-chipset.png",name:"농장·목장 힐링 라이프 (Carbon 도트)"},
+  {textureKey:"tex_hunter_gate",path:"assets/hunter-gate/hunter-gate-chipset.png",name:"헌터·현대 던전 게이트 (Carbon 도트)"},
+  {textureKey:"tex_occult_zombie",path:"assets/occult-zombie/occult-zombie-chipset.png",name:"K-오컬트 퇴마 & 도심 격리 (Carbon 도트)"},
   // 현대 학교·캠퍼스(2026-10) — modern3 팔레트 손 도트 야외(교문·담·교사 15종·운동장·교정 소품·바닥·도로)와 실내(교실·복도·도서관·보건실·급식실·기숙사 가구·바닥·벽면)를 48열 16px 칸으로 구운 시트. 칸 번호는 덧붙이기 전용(자리 키 핀).
   // 재생성: scripts/content/modern-campus/bake_mc.py (object-gate 통과 조각만), 정의는 project/defaults/modernCampus.ts, openwiki/modern-campus.md.
   {textureKey:"tex_modern_campus",path:"assets/modern-campus/modern-campus-chipset.png",name:"현대 학교·캠퍼스 (손 도트)"},
@@ -274,12 +288,14 @@ export function bundledChipsetFrameCount(key: string): number {
   if (houseSetSheetCount(key) !== undefined) return houseSetSheetCount(key)!;
   if (tilesetStandSheetCount(key) !== undefined) return tilesetStandSheetCount(key)!;
   if (tilesetWaterSheetCount(key) !== undefined) return tilesetWaterSheetCount(key)!;
+  if (key === "tex_beodeul_water_palettes") return 96;
   if (key === 'tex_beodeul_architecture') return beodeulArchitectureCatalog.count;
   if (key === 'tex_beodeul_forms') return beodeulFormsCatalog.count;
   if (key === 'tex_beodeul_reviewed') return bundledSheetCounts.tex_beodeul_reviewed.count;
   if (key === 'tex_beodeul_massing') return bundledSheetCounts.tex_beodeul_massing.count;
   if (key === 'tex_beodeul_organic') return beodeulOrganicCatalog.count;
   if (key === 'tex_beodeul_spirit') return beodeulSpiritCatalog.count;
+  if (key === "tex_beodeul_fantasy") return beodeulFantasySheet.count;
   if (key === "tex_oprn_atlas_vehicles") return bundledSheetCounts.tex_oprn_atlas_vehicles.count;
   if (key === "tex_beodeul_city") return beodeulCitySheet.count;
   if (key === "tex_joseon_baram") return joseonBaramSheet.count;
@@ -293,6 +309,9 @@ export function bundledChipsetFrameCount(key: string): number {
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.count;
   if (key === "tex_steampunk_city") return steampunkCitySheet.count;
   if (key === "tex_cyberpunk_city") return cyberpunkCitySheet.count;
+  if (key === "tex_farm_valley") return farmValleySheet.count;
+  if (key === "tex_hunter_gate") return hunterGateSheet.count;
+  if (key === "tex_occult_zombie") return occultZombieSheet.count;
   if (key === "tex_modern_campus") return modernCampusSheet.count;
   if (key === "tex_sf_station") return sfStationSheet.count;
   if (key === "tex_wasteland_ruins") return wastelandRuinsSheet.count;
@@ -325,6 +344,7 @@ const EXTRA_BUNDLED_IMAGE_ASSETS = [
   ...BUNDLED_REFERENCE_CHIPSET_ASSETS,
   ...BUNDLED_EASYRPG_CHARSET_ASSETS,
   ...GIANT_BOSS_CHARSET_ASSETS,
+  ...GIANT_AIRSHIP_CHARSET_ASSETS,
   ...PLACEABLE_OVERLAY_IMAGE_ASSETS,
 ] as const satisfies readonly BundledImageAsset[];
 
@@ -360,7 +380,7 @@ export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.Loa
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
   }
-  for (const asset of GIANT_BOSS_CHARSET_ASSETS) {
+  for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
   }
@@ -633,7 +653,7 @@ function registerTransparentChipsetTexture(scene: Phaser.Scene, asset: BundledIm
 }
 
 function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: ReadonlySet<string> | null = null): void {
-  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS]) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     if (scene.textures.exists(asset.textureKey)) continue;
     const rawKey = rawCharsetTextureKey(asset.textureKey);
@@ -884,7 +904,7 @@ export function ensureBundledProjectTextures(
     }
     chipsets.push(asset);
   }
-  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS]) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (!used.has(asset.textureKey) || scene.textures.exists(asset.textureKey)) continue;
     const loadKey = rawCharsetTextureKey(asset.textureKey);
     if (scene.textures.exists(loadKey)) continue;
@@ -1175,7 +1195,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
-  for (const asset of GIANT_BOSS_CHARSET_ASSETS) {
+  for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
   // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 해당 인물의 런타임 자동 포즈(액션 전투·점프·밀기·빙판 슬라이드) 시트를 함께 적재한다.
@@ -1214,7 +1234,7 @@ function projectBundledTextureKeys(project: Project): Set<string> {
     }
   }
   // 탈것 그림은 system.vehicles 가 있으면 쓴다(id 만 저장하므로 문자열 수집에 안 걸린다).
-  for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id).textureKey);
+  for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id, vehicle).textureKey);
   // 자동 배선된 작물 그래픽은 프로젝트 문자열에 없다(저장하지 않는다) — 그래서 해석해서 더한다.
   const cropAssetIds = new Set<string>();
   for (const crop of project.database.crops ?? []) {
@@ -1302,8 +1322,14 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
     if (!tileset) continue;
     referencedTilesets.push(tileset);
     for (const strip of tileset.animationStrips ?? []) {
-      if (!numbers.has(strip.baseTile)) continue;
-      for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
+      const members: number[] = [strip.baseTile];
+      if (strip.tailTile !== undefined) {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.tailTile + frame - 1);
+      } else {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.baseTile + frame);
+      }
+      if (!members.some((tileId) => numbers.has(tileId))) continue;
+      for (const tileId of members) numbers.add(tileId);
     }
   }
   const outside = new Set<string>();

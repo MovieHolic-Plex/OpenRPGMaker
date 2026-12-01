@@ -10,6 +10,7 @@
 // 「무엇이 사실인가」(열린 모달, 선택 사각형, 현재 맵, 타일셋 라벨)와 「지켜졌나」(승인·클립·스펙·검증)는
 // 코드가 그대로 맡는다. 이 모듈은 순수 함수만 둔다 — 네트워크는 intentDeclarationClient 가 안다.
 import { regionPlaceRequest, type RegionPlaceKind } from "./regionPlaceIntent";
+import { formatRegionSnapshotLines, type EffectiveRegionScope } from "./regionScopePolicy";
 import { COMBINED_TOWN_TILESET_ID } from "@/project/defaults/constants";
 import { parseFunctionalRequirements, parseFunctionalRefinements, type FunctionalCriterion, type FunctionalRefinement, type UnresolvedFunctionalRequirement } from "./functionalAcceptance";
 import type { AdventureRequirements } from "./adventureCompletion";
@@ -652,14 +653,32 @@ export function formatRegionPlaceNote(scope: ScopeNoteInput, requestText: string
  * 조수 v2 턴의 선택 영역 노트. v2 는 의도 선언을 건너뛰므로 선택 사각형이 모델에 전혀 닿지 않았다(「여기에」가 가리킬 곳이 없었다).
  * 장소 짓기면 레시피 노트, 아니면 「이 사각형이 대상, 나머지는 보존」.
  */
-export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string, tilesetId?: string | null): string {
-  const place = formatRegionPlaceNote(scope, requestText, tilesetId);
+export function formatV2RegionNote(
+  scope: ScopeNoteInput,
+  requestText: string,
+  tilesetId?: string | null,
+  resolvedScope?: EffectiveRegionScope | null,
+): string {
+  // 선택한 영역 안에 이미 건물·기물·문 연결이 있으면 빈 땅 신축용 build_region_place 단축 경로로 보내지 않는다
+  // (기존 대상 교체·실내 신축·주변 꾸미기 모두 스냅샷의 실물 좌표를 받아 LLM이 직접 판단해 처리한다).
+  const hasExistingContent = (resolvedScope?.overlappingHouses.length ?? 0) > 0
+    || (resolvedScope?.tileBreakdown?.buildingCount ?? 0) > 0
+    || (resolvedScope?.doorTransfers.length ?? 0) > 0;
+  const place = hasExistingContent ? null : formatRegionPlaceNote(scope, requestText, tilesetId);
   if (place) return place;
   const { mapId, region } = scope;
+  const writeBox = resolvedScope?.effective ?? region;
+  const snapshotLines = resolvedScope ? formatRegionSnapshotLines(resolvedScope) : [];
+  const hasExistingDoorLinks = (resolvedScope?.doorTransfers.length ?? 0) > 0;
   return [
     `[선택 영역] 사용자가 맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height} 사각형을 고르고 이 요청을 보냈다 — 「여기」「이 자리」는 이 사각형이다.`,
-    "- 이 사각형 밖의 바깥 맵 타일·이벤트는 바꾸지 않는다. 좌표를 받는 도구에는 이 사각형 안의 칸을 쓴다.",
-    "- 집·상점·건물을 짓는 경우(외관만 요청한 게 아니라면) 새 실내 맵을 함께 만들고, 건물의 실제 문 칸(entrances/doorFront)과 실내 출구를 create_transfer_pair(또는 link_*_interior)로 잇는다.",
+    ...snapshotLines,
+    resolvedScope?.expanded
+      ? `- 바깥 맵 수정은 위 작업 허용 범위 (${writeBox.x},${writeBox.y}) ${writeBox.width}×${writeBox.height} 안에서만 한다. 좌표를 받는 도구에는 이 허용 범위 안의 칸을 쓴다.`
+      : "- 이 사각형 밖의 바깥 맵 타일·이벤트는 바꾸지 않는다. 좌표를 받는 도구에는 이 사각형 안의 칸을 쓴다.",
+    hasExistingDoorLinks
+      ? "- 기존 실내 연결이 이미 있으므로, 집을 교체할 때는 새 실내 맵을 중복으로 만들지 말고 기존 실내 연결의 입구·복귀 좌표만 새 문에 맞춘다."
+      : "- 새 집·상점·건물을 짓는 경우(외관만 요청하거나 기존 집 교체가 아니라면) 새 실내 맵을 함께 만들고, 건물의 실제 문 칸(entrances/doorFront)과 실내 출구를 create_transfer_pair(또는 link_*_interior)로 잇는다.",
   ].join("\n");
 }
 
@@ -668,21 +687,34 @@ export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string, t
  * 마을 시공 시그니처를, 새 맵/실내 시공이면 참고용임을 알린다. 옛 가이드의 키워드 분기(bare 집 → 야외 집
  * 강제)는 없다 — 「수집 이벤트 놔줘」가 집 시공 지시를 받던 경로다.
  */
-export function formatScopeNote(scope: ScopeNoteInput, intent: IntentDeclaration, requestText?: string, tilesetId?: string | null): string {
+export function formatScopeNote(
+  scope: ScopeNoteInput,
+  intent: IntentDeclaration,
+  requestText?: string,
+  tilesetId?: string | null,
+  resolvedScope?: EffectiveRegionScope | null,
+): string {
   const { mapId, region } = scope;
   const where = `맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height}`;
-  const place = requestText ? formatRegionPlaceNote(scope, requestText, tilesetId) : null;
+  const hasExistingHouse = (resolvedScope?.overlappingHouses.length ?? 0) > 0;
+  const place = requestText && !hasExistingHouse ? formatRegionPlaceNote(scope, requestText, tilesetId) : null;
   if (place) return place;
   const inside = intent.source !== "llm" || intent.useSelection;
+  const snapshotLines = resolvedScope ? formatRegionSnapshotLines(resolvedScope) : [];
   if (inside) {
+    const writeBox = resolvedScope?.effective ?? region;
     return [
       `[선택 영역] 이 작업의 대상은 ${where} 사각형이다.`,
-      "- 영역 밖 타일·이벤트는 수정하지 말 것. create_map·duplicate_map 으로 새 맵을 만들지 말고 이 맵 안에서 끝낸다.",
+      ...snapshotLines,
+      resolvedScope?.expanded
+        ? `- 바깥 맵 수정은 작업 허용 범위 (${writeBox.x},${writeBox.y}) ${writeBox.width}×${writeBox.height} 안에서만 한다. create_map·duplicate_map 으로 새 맵을 만들지 말고 이 맵 안에서 끝낸다(기존 집 교체 시 기존 실내 연결 유지).`
+        : "- 영역 밖 타일·이벤트는 수정하지 말 것. create_map·duplicate_map 으로 새 맵을 만들지 말고 이 맵 안에서 끝낸다.",
       `- tile_query ask:"labels" 는 mapId:"${mapId}" 를 넣어 이 맵 타일셋 라벨만 조회.`,
     ].join("\n");
   }
   return [
     `[선택 영역] 사용자가 ${where} 를 선택했지만 이 요청은 새 맵/실내 시공이다.`,
+    ...snapshotLines,
     "- 선택 영역은 참고용이며 영역 밖 작업을 허용한다. 현재 맵 타일은 불필요하면 건드리지 말 것.",
   ].join("\n");
 }

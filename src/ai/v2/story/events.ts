@@ -11,7 +11,9 @@
 //  - 게임 시작 컷신은 맵마다 하나 — add_event 를 다시 부르면 앞 컷신(과 그 컷신이 만든 사람)을 바꾼다(겹쳐 쌓지 않는다).
 //  - 결과에 무대(stage: 걷기 기록·기계 검사 cutscene-walk·장면 그림 틀)를 싣는다 — 동사가 그 틀을 1배로 그려 비평가에게 보인다.
 // «나타남»은 컷신 비트에 따로 없다 — 처음에 투명(look alpha 0)으로 두었다가 그 순간 alpha 1 로 켠다(걸어 들어오는 게 아니라 «팍» 나타남).
-import type { Command, Project } from "@/project/types";
+import type { Command, GameMap, MapNamedLocation, Project } from "@/project/types";
+import { isPassable } from "@/project/collision";
+import { findLocationById, resolveLocation } from "@/project/mapNamedLocations";
 import { chebyshev } from "@/project/staging/approach";
 import { probeCutscene } from "@/editor/cutscenePreview/probe";
 import { searchResources } from "@/assets/resourceSearch";
@@ -29,9 +31,9 @@ import { AFTER_SCENE_LABEL, isHero, leaderCharset, npcFace, heroFace, defaultFol
 import { planClashBeat } from "./eventClash";
 
 export const EVENT_CARD =
-  "Events spec: {kind:'cutscene'|'talk'|'trigger', when?:'game-start'|'enter'|'touch'|'talk', mapId?, where?, at?, after?, afterPage?, afterTalk?, beats:[…]}. " +
+  "Events spec: {kind:'cutscene'|'talk'|'trigger', when?:'game-start'|'enter'|'area'|'touch'|'talk', mapId?, where?, at?, location?, area?, radius?, after?, afterPage?, afterTalk?, beats:[…]}. " +
   "after:'촌장' appends once to that NPC's talk (use afterPage when multi-page; afterTalk updates their later lines). " +
-  "game-start/enter replace any earlier auto cutscene on that map; touch starts with the hero on the scene cell. Spot words 주인공 옆/앞 put a person 2–3 cells from the hero. Beat do: " +
+  "game-start/enter replace any earlier auto cutscene on that map; area plays once when the player enters a named zone (location/where) or auto-sized area around where/at (preferred for approach/zone cutscenes so the player cannot sidestep a single tile); touch is only for exact single-tile step triggers. Spot words 주인공 옆/앞 put a person 2–3 cells from the hero. Beat do: " +
   "walk{who,to} = walk (to = spot word or person's name; {x,y} only when needed) / " +
   "say{who,text} = line (empty who = narration) / appear{who,where?,looks?,talk?} = «pops» into spot (omitted where picks a road cell 4–8 away before walking to hero; talk = post-cutscene lines) / " +
   "face{who,toward} / wait{ms} / fade{dir:'in'|'out'} / " +
@@ -69,6 +71,92 @@ const TINT_TONES: Record<string, string> = { night: "20,30,80,0.3", dusk: "170,8
 const NARRATOR = /^(내레이션|나레이션|해설|narration|narrator|-)?$/iu;
 export type EventBuildResult = ContentBuildResult & { readonly stage?: CutsceneStage };
 
+/** 구역 트리거로 쓰면 안 되는 빌더 내부 메타 로케이션 태그. */
+const META_LOCATION_TAGS = new Set(["interior-layout", "room-graph", "decl"]);
+
+function isTriggerableLocation(map: GameMap, loc: MapNamedLocation): boolean {
+  const tags = loc.tags ?? [];
+  if (tags.some((t) => META_LOCATION_TAGS.has(t) || t.startsWith("template:"))) return false;
+  // 맵 거의 전체(75% 이상)를 덮는 구역은 접근 트리거가 아니라 맵 전체이므로 제외한다.
+  return loc.w * loc.h < map.width * map.height * 0.75;
+}
+
+/**
+ * 중심 칸 주변의 컷신 진입 트리거 사각형을 계산한다.
+ * - 기본 반경(기본 1 → 3×3)에서 시작하되, 양옆이 막힌 통로(폭 2~5칸)이면 길목 전체 폭을 가로막도록 확장한다.
+ * - 시작점·착지점이 안에 들어가면 진입 판정이 씹히거나 워프 직후 오발동하므로 그 칸을 피하도록 변을 잘라낸다.
+ */
+function computeCutsceneAreaRect(
+  project: Project,
+  map: GameMap,
+  center: Cell,
+  radius: number | undefined,
+  avoidPoints: readonly Cell[],
+): { x: number; y: number; w: number; h: number } {
+  const r = Math.max(1, Math.min(4, Math.trunc(radius ?? 1)));
+  let left = Math.max(0, center.x - r);
+  let right = Math.min(map.width - 1, center.x + r);
+  let top = Math.max(0, center.y - r);
+  let bottom = Math.min(map.height - 1, center.y + r);
+
+  // 통로 폭 자동 확장(가로·세로): 중심 행/열에서 연속 통행 폭이 2~5칸이고 양쪽 끝이 벽이면 길목 전체를 덮는다.
+  const scanSpan = (axis: "x" | "y"): [number, number] | undefined => {
+    const limit = axis === "x" ? map.width : map.height;
+    const origin = axis === "x" ? center.x : center.y;
+    const pass = (v: number) => (axis === "x" ? isPassable(project, map, v, center.y) : isPassable(project, map, center.x, v));
+    if (!pass(origin)) return undefined;
+    let lo = origin;
+    let hi = origin;
+    while (lo > 0 && pass(lo - 1) && hi - (lo - 1) + 1 <= 6) lo -= 1;
+    while (hi + 1 < limit && pass(hi + 1) && (hi + 1) - lo + 1 <= 6) hi += 1;
+    const span = hi - lo + 1;
+    const wallLo = lo === 0 || !pass(lo - 1);
+    const wallHi = hi === limit - 1 || !pass(hi + 1);
+    return span >= 2 && span <= 5 && wallLo && wallHi ? [lo, hi] : undefined;
+  };
+  const hSpan = scanSpan("x");
+  if (hSpan) { left = Math.min(left, hSpan[0]); right = Math.max(right, hSpan[1]); }
+  const vSpan = scanSpan("y");
+  if (vSpan) { top = Math.min(top, vSpan[0]); bottom = Math.max(bottom, vSpan[1]); }
+
+  // 플레이어 시작점/착지점은 구역 밖으로 클리핑(중심과 같을 때 제외).
+  for (const avoid of avoidPoints) {
+    if (avoid.x < left || avoid.x > right || avoid.y < top || avoid.y > bottom) continue;
+    if (avoid.x === center.x && avoid.y === center.y) continue;
+    const dx = center.x - avoid.x;
+    const dy = center.y - avoid.y;
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      if (dx > 0) left = Math.max(left, avoid.x + 1);
+      else right = Math.min(right, avoid.x - 1);
+    } else {
+      if (dy > 0) top = Math.max(top, avoid.y + 1);
+      else bottom = Math.min(bottom, avoid.y - 1);
+    }
+  }
+  if (right < left) { left = center.x; right = center.x; }
+  if (bottom < top) { top = center.y; bottom = center.y; }
+  return { x: left, y: top, w: right - left + 1, h: bottom - top + 1 };
+}
+
+/** 구역 안에서 플레이어가 접근해 처음 발을 들일 가능성이 높은 통행 가능 칸(모의 기준). */
+function entryCellForRect(
+  project: Project,
+  map: GameMap,
+  rect: { readonly x: number; readonly y: number; readonly w: number; readonly h: number },
+  approachFrom: Cell,
+): Cell {
+  let best: Cell | undefined;
+  let bestDist = Infinity;
+  for (let y = rect.y; y < rect.y + rect.h; y += 1) {
+    for (let x = rect.x; x < rect.x + rect.w; x += 1) {
+      if (x < 0 || y < 0 || x >= map.width || y >= map.height || !isPassable(project, map, x, y)) continue;
+      const d = Math.abs(x - approachFrom.x) + Math.abs(y - approachFrom.y);
+      if (d < bestDist) { bestDist = d; best = { x, y }; }
+    }
+  }
+  return best ?? { x: rect.x + Math.floor(rect.w / 2), y: rect.y + Math.floor(rect.h / 2) };
+}
+
 export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   const firstCall = run.calls.length;
   const warnings: string[] = [];
@@ -86,13 +174,33 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
     const scenes = eventsOf(map).filter((e) => (e.pages ?? []).some((pg) => (pg.commands ?? []).some((c) => (c as { kind?: string }).kind === "text"))).map((e) => `${e.id}${e.name ? ` «${e.name}»` : ""}`);
     return fail(`redo: there is no event '${spec.redo}' on map '${mapId}'. Events with lines on this map: ${scenes.slice(0, 10).join(", ") || "none"}.`, [mapId]);
   }
-  const redoTrigger = redoEv ? String(((redoEv.pages ?? []).find((pg) => pg.name === "컷신") ?? redoEv.pages?.[0])?.trigger?.kind ?? "") : "";
-  const redoWhen = redoTrigger === "action" ? "talk" : redoTrigger === "playerTouch" || redoTrigger === "eventTouch" ? "touch" : redoTrigger === "auto" && redoEv?.id === START_HOST_ID ? "game-start" : redoTrigger === "auto" ? "enter" : redoTrigger ? "touch" : undefined;
+  const redoPage = redoEv ? ((redoEv.pages ?? []).find((pg) => pg.name === "컷신") ?? redoEv.pages?.[0]) : undefined;
+  const redoTriggerObj = redoPage?.trigger;
+  const redoTrigger = redoEv ? String(redoTriggerObj?.kind ?? "") : "";
+  const redoWhen = redoTrigger === "action"
+    ? "talk"
+    : redoTrigger === "locationTransition"
+      ? "area"
+      : redoTrigger === "playerTouch" || redoTrigger === "eventTouch"
+        ? "touch"
+        : redoTrigger === "auto" && redoEv?.id === START_HOST_ID
+          ? "game-start"
+          : redoTrigger === "auto"
+            ? "enter"
+            : redoTrigger
+              ? "touch"
+              : undefined;
   // enter = 그 맵에 들어오면 한 번 저절로(맵마다 하나) — 안에서는 게임 시작 컷신과 같은 자리(맵의 자동 컷신)를 쓴다. 다른 점은 주인공이 서는 칸:
   // 시작 맵의 게임 시작은 시작 칸, 그 밖은 그 맵으로 들어오는 이동의 착지 칸이다(2026-10-31 마왕 등장 terra: «들어가면» 을 touch 칸 하나로 짓다 막혔다).
-  const whenRaw = spec.after ? "talk" : spec.when ?? redoWhen ?? (spec.kind === "talk" ? "talk" : spec.kind === "trigger" ? "touch" : "game-start");
+  // area = 특정 영역(기존 명명 로케이션 또는 자동 생성 사각형)에 접근 시 1회 재생 — 보편적 접근 컷신 기본값.
+  const whenRaw = spec.after
+    ? "talk"
+    : spec.when
+      ?? (spec.location || spec.area ? "area" : undefined)
+      ?? redoWhen
+      ?? (spec.kind === "talk" ? "talk" : spec.kind === "trigger" ? "area" : (spec.where || spec.at) ? "area" : "game-start");
   const entering = whenRaw === "enter" || (whenRaw === "game-start" && mapId !== run.ctx.project.startMapId);
-  const when: "game-start" | "touch" | "talk" = whenRaw === "enter" ? "game-start" : whenRaw;
+  const when: "game-start" | "area" | "touch" | "talk" = whenRaw === "enter" ? "game-start" : whenRaw;
   if (spec.beats.length === 0) return fail("비트가 비었다.");
   if (whenRaw === "game-start" && mapId !== run.ctx.project.startMapId) {
     warnings.push(`game-start 는 시작 맵(${run.ctx.project.startMapId}) 에서만 게임이 열 때 돈다 — '${mapId}' 의 자동 컷신은 그 맵에 들어갈 때 돈다.`);
@@ -141,10 +249,63 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   // 「누구와 대화가 끝나면」 장면은 주인공이 그 NPC 바로 앞에서 시작한다(말을 건 자리).
   const afterNpc = spec.after ? findNpcByName(map, spec.after) : undefined;
   if (afterNpc) start = resolveWhere(project(), map, undefined, { at: { x: afterNpc.x, y: afterNpc.y + 1 }, avoid: [{ x: afterNpc.x, y: afterNpc.y }] }).cell;
-  // 밟으면 도는 장면: 주인공은 그 칸 위에 있다 — 무대 모의도 그 칸에서 시작한다. 전에는 맵 왼쪽 위 아무 칸에서 모의해 «주인공 옆»에 나타난
-  // 사람이 장면 자리에서 스무 칸 떨어져 섰다(2026-10-31 씬 벤치 terra 마왕 등장: 「주인공과 3칸(안 보임)」 무대 문제 → 장면을 지우고 포기).
+  // 밟으면 / 구역 진입 시 도는 장면: 주인공은 그 칸(또는 구역 진입 경계 칸) 위에 있다 — 무대 모의도 그 칸에서 시작한다.
   let earlyHost: { cell: Cell; note?: string } | undefined;
-  if (!afterNpc && when === "touch" && !redoEv && (spec.where || spec.at)) {
+  let triggerLocationId: string | undefined;
+  let triggerArea: { x: number; y: number; w: number; h: number; name?: string } | undefined;
+  if (!afterNpc && when === "area") {
+    const avoidPoints: Cell[] = [];
+    if (project().startMapId === map.id) avoidPoints.push(project().startPos);
+    const arrival = arrivalCell(project(), map);
+    if (arrival) avoidPoints.push(arrival);
+    const approachOrigin = arrival ?? start;
+    // 1) redo 시 새 위치(location/area/where/at)를 주지 않았을 때만 기존 locationTransition 구역을 유지한다.
+    const redoLocId = redoTriggerObj?.kind === "locationTransition" ? redoTriggerObj.locationId : undefined;
+    const redoLoc = redoLocId && !spec.location && !spec.area && !spec.where && !spec.at ? findLocationById(map, redoLocId) : undefined;
+    const explicitLoc = spec.location ? resolveLocation(map, spec.location) : undefined;
+    if (spec.location && !explicitLoc) {
+      const m = map;
+      const known = (m.locations ?? []).filter((l) => isTriggerableLocation(m, l)).map((l) => `${l.name}(${l.id})`).join(", ") || "(없음)";
+      return fail(`구역 '${spec.location}' 을(를) '${m.name}' 에서 찾을 수 없다 — 있는 구역: ${known}. 기존 구역 이름을 쓰거나 area:{x,y,w,h} 또는 where 자리 낱말을 주라.`, [mapId]);
+    }
+    const whereLoc = !spec.area && !explicitLoc && spec.where ? resolveLocation(map, spec.where) : undefined;
+    const matchedLoc = redoLoc ?? explicitLoc ?? (whereLoc && isTriggerableLocation(map, whereLoc) ? whereLoc : undefined);
+    if (matchedLoc) {
+      triggerLocationId = matchedLoc.id;
+      const entry = entryCellForRect(project(), map, matchedLoc, approachOrigin);
+      earlyHost = { cell: entry };
+      start = entry;
+    } else if (spec.area) {
+      const ix = Math.trunc(spec.area.x);
+      const iy = Math.trunc(spec.area.y);
+      const iw = Math.trunc(spec.area.w);
+      const ih = Math.trunc(spec.area.h);
+      if (iw < 1 || ih < 1) {
+        return fail(`컷신 구역 area 의 w, h 는 1 이상이어야 한다: w=${iw}, h=${ih}`, [mapId]);
+      }
+      if (ix >= map.width || iy >= map.height || ix + iw <= 0 || iy + ih <= 0) {
+        return fail(`컷신 구역 area (${ix},${iy} ${iw}×${ih}) 가 맵 '${map.name}' (${map.width}×${map.height}) 범위 밖이다.`, [mapId]);
+      }
+      const ax1 = Math.max(0, ix);
+      const ay1 = Math.max(0, iy);
+      const ax2 = Math.min(map.width - 1, ix + iw - 1);
+      const ay2 = Math.min(map.height - 1, iy + ih - 1);
+      triggerArea = { x: ax1, y: ay1, w: ax2 - ax1 + 1, h: ay2 - ay1 + 1, ...(spec.area.name ? { name: spec.area.name } : {}) };
+      const entry = entryCellForRect(project(), map, triggerArea, approachOrigin);
+      earlyHost = { cell: entry };
+      start = entry;
+    } else {
+      const centerRes = redoEv && !spec.where && !spec.at
+        ? { cell: { x: redoEv.x, y: redoEv.y }, note: undefined as string | undefined }
+        : resolveWhere(project(), map, spec.where, { ...(spec.at ? { at: spec.at } : {}), avoid: avoidPoints, lockRegion: run.ctx.lockRegion });
+      const rect = computeCutsceneAreaRect(project(), map, centerRes.cell, spec.radius, avoidPoints);
+      const areaName = spec.where ? `${spec.where.trim()} 진입` : "컷신 구역";
+      triggerArea = { ...rect, name: areaName };
+      const entry = entryCellForRect(project(), map, rect, approachOrigin);
+      earlyHost = { cell: centerRes.cell, ...(centerRes.note ? { note: centerRes.note } : {}) };
+      start = entry;
+    }
+  } else if (!afterNpc && when === "touch" && !redoEv && (spec.where || spec.at)) {
     const eh = resolveWhere(project(), map, spec.where, { ...(spec.at ? { at: spec.at } : {}), avoid: [], lockRegion: run.ctx.lockRegion });
     earlyHost = eh;
     start = eh.cell;
@@ -615,7 +776,8 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   }
 
   // 5) 컷신 이벤트 자리(보이지 않는 연출 이벤트) — 사람·주인공 칸을 피한 빈 칸.
-  const trigger = when === "game-start" ? "auto" : when === "talk" ? "action" : "playerTouch";
+  const areaTrigger = redoTriggerObj?.kind === "locationTransition" && redoTriggerObj.transition === "leave" ? "locationLeave" : "locationEnter";
+  const trigger = when === "game-start" ? "auto" : when === "talk" ? "action" : when === "area" ? areaTrigger : "playerTouch";
   // 말 걸기 장면의 where 가 그 맵에 이미 있는 물건·사람 이벤트 이름 하나와 같으면 그 이벤트가 자리다(새 투명 칸을 만들지 않는다).
   // 2026-11-01 cheap r6 flash: add_event({kind:"talk", where:"책상"}) 이 「자리 낱말 '책상' 을 몰라」 시작 근처 빈 칸에 새 이벤트를 세워
   // 플레이어가 책상을 조사해도 단서가 안 나왔다.
@@ -629,7 +791,10 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   if (hostCell.note && when !== "game-start") warnings.push(`컷신 자리: ${hostCell.note}`);
   const args: Record<string, unknown> = {
     mapId, x: hostCell.cell.x, y: hostCell.cell.y, trigger, beats, skippable: true, mode: "replace",
-    once: when === "game-start" || when === "touch", ...(existingHost ? { eventId: existingHost.id } : hostId ? { eventId: hostId } : {}),
+    once: when === "game-start" || when === "area" || when === "touch",
+    ...(when === "area" && triggerLocationId ? { locationId: triggerLocationId } : {}),
+    ...(when === "area" && !triggerLocationId && triggerArea ? { area: triggerArea } : {}),
+    ...(existingHost ? { eventId: existingHost.id } : hostId ? { eventId: hostId } : {}),
   };
   // after NPC 의 페이지를 못 고르면 장면을 만들기 전에 멈춘다(장면 배우·투명 이벤트를 남기지 않는다).
   if (spec.after) {

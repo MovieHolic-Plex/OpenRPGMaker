@@ -7,8 +7,10 @@ import {
   decideAutoRelease,
   diffFailedFiles,
   evaluateAppUpdateE2eNeed,
+  evaluateDirectMainRelease,
   evaluateDraftRecovery,
   evaluateReleaseCiFastReuse,
+  evaluateStaleAutoReleasePrRecovery,
   isManifestDiffOnlyRootVersion,
   isTransientGhError,
   layerBaselines,
@@ -611,6 +613,26 @@ describe("releaseTooling", () => {
         expect(decision.checks.filter((check) => !check.ok).map((check) => check.id)).toEqual(["ci-full"]);
       }
     });
+
+    it("mainCiFast 가 실제 실패면 깨진 main 위에 release/next PR 을 열지 않고 보류한다(취소·진행 중·누락은 허용)", () => {
+      const sha = "a".repeat(40);
+      const red = decideAutoRelease({
+        ...passing(),
+        mainCiFast: { sha, missing: [], pending: [], failed: [{ name: "fast-parity (1/2)", conclusion: "failure" }] },
+      });
+      expect(red.release).toBe(false);
+      expect(red.checks.filter((check) => !check.ok).map((check) => check.id)).toEqual(["main-ci-fast"]);
+
+      for (const mainCiFast of [
+        { sha, missing: [], pending: [], failed: [] },
+        { sha, missing: [], pending: [{ name: "fast" }], failed: [] },
+        { sha, missing: ["fast"], pending: [], failed: [] },
+        { sha, missing: [], pending: [], failed: [{ name: "fast", conclusion: "cancelled" }] },
+        null,
+      ]) {
+        expect(decideAutoRelease({ ...passing(), mainCiFast }).release).toBe(true);
+      }
+    });
   });
 
   describe("app-update-e2e 중복 실행 판정 (releaseGate)", () => {
@@ -733,6 +755,50 @@ describe("releaseTooling", () => {
       for (const override of rejected) {
         expect(evaluateReleaseCiFastReuse({ ...base, ...override })).toMatchObject({
           reuse: false,
+          waitForBase: false,
+        });
+      }
+    });
+
+    it("evaluateDirectMainRelease 는 e2e 불필요 + origin/main ci-fast 초록일 때만 직접 푸시를 허용한다", () => {
+      const directBase = {
+        mainSha: shaA,
+        baseChecksEvaluation: green,
+        baseCiFastActive: false,
+        e2eRequired: false,
+        holdPrs: [],
+        openReleasePr: null,
+      };
+      expect(evaluateDirectMainRelease(directBase)).toMatchObject({ direct: true, waitForBase: false });
+
+      // origin/main ci-fast 진행 중 또는 등록 대기 → PR 열기 전에 대기
+      expect(
+        evaluateDirectMainRelease({
+          ...directBase,
+          baseChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] },
+        }),
+      ).toMatchObject({ direct: false, waitForBase: true });
+      expect(
+        evaluateDirectMainRelease({
+          ...directBase,
+          baseChecksEvaluation: { missing: ["fast"], pending: [], failed: [] },
+          baseCiFastActive: true,
+        }),
+      ).toMatchObject({ direct: false, waitForBase: true });
+
+      // e2e 필요·hold-release·열린 PR·체크 실패/누락·잘못된 SHA → PR 경로로 폴백
+      const rejected = [
+        { e2eRequired: true },
+        { holdPrs: [{ number: 123 }] },
+        { openReleasePr: { number: 456 } },
+        { mainSha: "short" },
+        { baseChecksEvaluation: null },
+        { baseChecksEvaluation: { missing: ["fast"], pending: [], failed: [] } },
+        { baseChecksEvaluation: { missing: [], pending: [], failed: [{ name: "fast" }] } },
+      ];
+      for (const override of rejected) {
+        expect(evaluateDirectMainRelease({ ...directBase, ...override })).toMatchObject({
+          direct: false,
           waitForBase: false,
         });
       }
@@ -912,6 +978,65 @@ describe("releaseTooling", () => {
           now: "2026-11-29T14:35:00Z",
         }).recover,
       ).toBe(false);
+    });
+
+    it("evaluateStaleAutoReleasePrRecovery 는 뒤처진 실패 자동 PR 뒤 새 초록 origin/main 이 들어오면 안전하게 정리한다", () => {
+      const brokenSha = "3".repeat(40);
+      const fixedSha = "4".repeat(40);
+      const headSha = "5".repeat(40);
+      const green = { missing: [], pending: [], failed: [] };
+      const staleAutoPr = {
+        number: 5687,
+        auto: true,
+        headRefOid: headSha,
+        baseRefOid: brokenSha,
+        createdAt: "2026-12-01T12:27:48Z",
+      };
+      const base = {
+        openReleasePr: staleAutoPr,
+        holdPrs: [],
+        draftReleases: [],
+        currentMainSha: fixedSha,
+        prBaseSha: brokenSha,
+        mainChecksEvaluation: green,
+        hasActivePrWorkflow: false,
+        now: "2026-12-01T12:55:00Z",
+      };
+
+      // 뒤처진 실패 자동 PR + 새 초록 main + 활성 워크플로 없음 → 자동 정리 대상
+      expect(evaluateStaleAutoReleasePrRecovery(base)).toMatchObject({
+        recover: true,
+        prNumber: 5687,
+        mainSha: fixedSha,
+        prBaseSha: brokenSha,
+      });
+
+      // 사람이 연 release/next PR (auto-release 라벨 없음) 은 절대 건드리지 않는다
+      expect(
+        evaluateStaleAutoReleasePrRecovery({ ...base, openReleasePr: { ...staleAutoPr, auto: false } }).recover,
+      ).toBe(false);
+
+      // 같은 커밋(main 미이동)에서는 닫지 않아 무한 재시도를 막는다
+      expect(
+        evaluateStaleAutoReleasePrRecovery({ ...base, currentMainSha: brokenSha }).recover,
+      ).toBe(false);
+
+      // hold-release·초안 대기·워크플로 진행/조회 실패·main ci-fast 미통과·생성 5분 미만 → 보수적으로 보류
+      const blocked = [
+        { holdPrs: [{ number: 5700 }] },
+        { draftReleases: [{ tag: "v0.503.0" }] },
+        { hasActivePrWorkflow: true },
+        { hasActivePrWorkflow: null },
+        { mainChecksEvaluation: null },
+        { mainChecksEvaluation: { missing: [], pending: [{ name: "fast" }], failed: [] } },
+        { mainChecksEvaluation: { missing: [], pending: [], failed: [{ name: "fast-parity (1/2)", conclusion: "failure" }] } },
+        { mainChecksEvaluation: { missing: ["fast"], pending: [], failed: [] } },
+        { now: "2026-12-01T12:30:00Z" },
+        { openReleasePr: { ...staleAutoPr, createdAt: null } },
+      ];
+      for (const override of blocked) {
+        expect(evaluateStaleAutoReleasePrRecovery({ ...base, ...override }).recover).toBe(false);
+      }
     });
   });
 

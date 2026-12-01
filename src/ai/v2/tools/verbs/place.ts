@@ -59,17 +59,32 @@ export function placeVerbs(c: VerbContext) {
     if (!bp0 || !world) return text({ ok: false, summary: "No blueprint with a world yet — call write_blueprint first (places:[{name, kind}] from the [World of this game] card)." });
     const places: GameBlueprintPlace[] = [...(bp0.places ?? [])];
     const adjusted: string[] = [];
+    let bpChanged = false;
     for (const raw of add) {
       const name = typeof raw.name === "string" ? raw.name.trim().slice(0, 60) : "";
-      if (!name || places.some((pl) => pl.name === name)) continue;
+      if (!name) continue;
+      const existingIdx = places.findIndex((pl) => pl.name === name);
+      if (existingIdx >= 0) {
+        const asked = typeof raw.kind === "string" ? worldKind(world, raw.kind) : undefined;
+        const existing = places[existingIdx]!;
+        if (asked && asked.id !== existing.kind) {
+          if (blueprintMapFor(env.ctx.project, name)) {
+            return text({ ok: false, summary: `«${name}» already stands as kind «${existing.kind}» and cannot be rebuilt as «${asked.id}». Call make_place or build_places with a new place name for kind «${asked.id}».` });
+          }
+          places[existingIdx] = { ...existing, kind: asked.id };
+          bpChanged = true;
+        }
+        continue;
+      }
       const asked = typeof raw.kind === "string" ? worldKind(world, raw.kind) : undefined;
       const used = places.map((pl) => pl.kind);
       const kind = asked ?? spareKind(world, used, { ...(raw.indoor !== undefined ? { indoor: raw.indoor } : {}), ...(raw.danger ? { danger: true } : {}) });
       if (!asked) adjusted.push(`«${name}» → ${kind.id}${typeof raw.kind === "string" && raw.kind.trim() ? ` (unknown kind «${raw.kind}»)` : ""}`);
       const from = typeof raw.from === "string" && places.some((pl) => pl.name === raw.from) ? raw.from : undefined;
       places.push({ name, kind: kind.id, ...(from ? { from } : {}) });
+      bpChanged = true;
     }
-    if (places.length !== (bp0.places?.length ?? 0)) env.ctx.project = { ...env.ctx.project, gameBlueprint: { ...bp0, places } };
+    if (bpChanged) env.ctx.project = { ...env.ctx.project, gameBlueprint: { ...bp0, places } };
     const before = new Set(Object.keys(env.ctx.project.maps));
     const notes = await session.buildPlaces!();
     const project = env.ctx.project;
@@ -144,12 +159,16 @@ export function placeVerbs(c: VerbContext) {
         }
       }
       // 구성기 세계의 게임이면 장소는 그 세계의 종류로 짓는다 — 다른 칩셋(버들항 마을·동굴)이 섞이지 않게 make_place 도 세계 짓기로 보낸다.
+      // 모델이 style:"world:<이 게임 세계>:<종류>" 로 부른 호출도 손 도트 실내 설계로 튕기지 않고 해당 종류로 바로 짓는다.
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
-        if (isComposedWorld(worldOf(env.ctx.project)) && asked?.name && !parseWorldStyle(asked.style)) {
+        const world = worldOf(env.ctx.project);
+        const styled = parseWorldStyle(asked?.style);
+        if (isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
           if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]}.` });
-          const indoor = asked.type === "interior" || asked.type === "house";
-          return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, indoor, danger: asked.type === "dungeon" || asked.type === "cave" }]);
+          const indoor = styled ? !!styled.kind.indoor : asked.type === "interior" || asked.type === "house";
+          const danger = styled ? !!styled.kind.danger : asked.type === "dungeon" || asked.type === "cave";
+          return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, ...(styled ? { kind: styled.kind.id } : {}), indoor, danger }]);
         }
       }
       // 청사진 없이도: 손댄 맵이 구성기 세계의 칩셋이면(낱말 없는 마을이 칩셋 풀에서 그 세계로 지어졌다) 뒤이은 새 장소는 그 세계의 종류로 짓는다.

@@ -124,6 +124,7 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
       rebase: { lineage: project },
       ownedProposal: true,
       ...(surface.focus ? { focus: surface.focus } : {}),
+      ...(presentation?.lockRegion ? { lockRegion: presentation.lockRegion } : {}),
       onApplied: applied => {
         project = applied.commitProject ?? applied.applied;
         // Invoked at the actual mutation boundary, before subscribers can edit the store.

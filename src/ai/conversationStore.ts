@@ -23,6 +23,7 @@ import {
   storedDatabaseTarget,
   storedHomeMapId,
   storedResultAt,
+  storedThreadRole,
   type ConversationChangedRegion,
   type ConversationDatabaseTarget,
   type ConversationMapIndex,
@@ -316,6 +317,7 @@ async function persistLocalConversation(record: ConversationRecord & { mapIndex:
     // 이미 저장된 집 맵이 이긴다 — 뒤 저장의 entries 가 접혀 첫 발화가 바뀌어도 스레드는 제자리에 있다.
     const priorHome = storedHomeMapId(prior);
     const homeMapId = priorHome !== undefined ? priorHome : storedHomeMapId(record.mapIndex);
+    const role = storedThreadRole(prior) ?? storedThreadRole(record.mapIndex);
     // 다른 창이 renameConversationForScope 로 먼저 저장한 제목이 옛 메모리 holder 의 재저장에 덮이지 않게 한다.
     const customTitle = storedCustomTitle(prior) ?? storedCustomTitle(record.mapIndex);
     const priorRegions = storedChangedRegions(prior);
@@ -343,6 +345,7 @@ async function persistLocalConversation(record: ConversationRecord & { mapIndex:
         targetMapIds,
         mapAttribution,
         ...(homeMapId === undefined ? {} : { homeMapId }),
+        ...(role === undefined ? {} : { role }),
         ...(customTitle === undefined ? {} : { customTitle }),
         ...(changedRegions === undefined ? {} : { changedRegions }),
         ...(databaseTarget === undefined ? {} : { databaseTarget }),
@@ -517,6 +520,22 @@ export async function loadLatestConversationForScope(scopeKey: string): Promise<
   try {
     await ensureLegacyMigrated();
     const latest = (await queryConversationSummaries<ConversationArchiveSummary>({ scope: scopeKey, offset: 0, limit: 1 })).records[0];
+    return latest ? loadConversationForScope(latest.id, scopeKey) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 이 프로젝트 범위에서 가장 최근에 저장된 상주 리드(`role === "lead"`) 대화를 불러온다. */
+export async function loadLatestLeadConversationForScope(scopeKey: string): Promise<ConversationRecord | null> {
+  try {
+    await ensureLegacyMigrated();
+    const latest = (await queryConversationSummaries<ConversationArchiveSummary>({
+      scope: scopeKey,
+      offset: 0,
+      limit: 1,
+      matches: (row: ConversationArchiveSummary) => row.role === "lead",
+    })).records[0];
     return latest ? loadConversationForScope(latest.id, scopeKey) : null;
   } catch {
     return null;

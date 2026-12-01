@@ -44,16 +44,21 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
   const actions = el("div", { class: "ai-work-inline-actions" });
   const stop = el("button", { text: "중지", attrs: { type: "button" }, on: { click: input.onStop } });
   actions.append(stop);
+  const chevron = el("span", {
+    class: "ai-work-inline-chevron",
+    attrs: { "aria-hidden": "true" },
+    children: [deckIcon("chevron-down", { size: 15 })],
+  });
   const head = el("button", {
     class: "ai-work-inline-head", attrs: { type: "button", "aria-expanded": "false", title: "작업 과정 펼치기" },
     dataset: { testid: "ai-work-card-toggle" },
     on: { click: () => {
-      const next = !details.open;
+      const next = head.getAttribute("aria-expanded") !== "true";
       details.open = next;
       head.setAttribute("aria-expanded", String(next));
       head.setAttribute("title", next ? "작업 과정 접기" : "작업 과정 펼치기");
     } },
-    children: [el("span", { class: "ai-work-inline-spinner", attrs: { "aria-hidden": "true" }, children: [spinner] }), title, status],
+    children: [el("span", { class: "ai-work-inline-spinner", attrs: { "aria-hidden": "true" }, children: [spinner] }), title, status, chevron],
   });
   const root = el("article", {
     class: "ai-work-inline has-activity", dataset: { testid: "ai-work-card", state: "running" },
@@ -104,7 +109,16 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     appendStep: (entry) => { writes += 1; hasExtraProcess = true; steps.append(entry); root.dispatchEvent(new Event("ai-activity-level")); },
     attachElement: (element) => {
       hasContent = true;
-      if (element.dataset.activityBoard) { hasBoard = true; summary.textContent = "추가 안내"; root.dispatchEvent(new Event("ai-activity-level")); activity.root.remove(); root.insertBefore(element, actions); }
+      if (element.dataset.activityBoard) {
+        hasBoard = true;
+        root.classList.add("has-board");
+        head.setAttribute("aria-expanded", "true");
+        head.setAttribute("title", "작업 과정 접기");
+        summary.textContent = "추가 안내";
+        root.dispatchEvent(new Event("ai-activity-level"));
+        activity.root.remove();
+        root.insertBefore(element, actions);
+      }
       else {
         hasExtraProcess = true;
         details.append(element);

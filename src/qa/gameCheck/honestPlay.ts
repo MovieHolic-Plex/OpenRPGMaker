@@ -151,8 +151,11 @@ export function honestRefusal(moment: HonestMoment, event: GameEvent, touch: boo
   const name = event.name?.trim() || event.id;
   const texts = shownTexts(moment);
   const sight = eventSight(project, map, event, page, at);
+  const isLocationTransition = (page.trigger ?? event.trigger)?.kind === "locationTransition";
   const leaves = JSON.stringify(page.commands ?? []).includes('"kind":"transfer"');
-  if (leaves && (sight.seen !== "none" || sight.under)) {
+  if (isLocationTransition) {
+    // 구역 진입·이탈(locationTransition) 컷신은 1타일 그림이 아니라 구역 경계로 발동하므로 단일 타일 가시성 검사만 생략한다(아래 숫자 입력 지식 검사는 유지).
+  } else if (leaves && (sight.seen !== "none" || sight.under)) {
     // 다른 곳으로 옮기는 이벤트가 그려진 것(문짝·건물 벽의 문) 위에 있다 — 문은 이름을 부르지 않아도 문이다.
   } else if (touch) {
     if (sight.seen === "none" && !leaves && !onWalkingLine(moment, at, event.id)) {

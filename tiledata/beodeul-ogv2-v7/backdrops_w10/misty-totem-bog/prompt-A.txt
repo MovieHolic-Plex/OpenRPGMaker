@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "안개 늪지 고목 성소" (outdoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "swamp mudbank", "gnarled dead willows", "antler-shaped wooden totems", "pale lanterns", "low violet mist". Scene palette: #161b22, #222832, #303641, #414955, #585b68, #747382, #9895a0, #b6b6b5, #283b37, #3b5148, #52685c, #6e8172, #2b2428, #3b3031, #50433e, #64564b, #aab694, #e2dfb3.
+
+Time and light: dusk, low warm sunlight, dim, moody lighting with strong local light sources. Use the specified time of day and lighting.
+
+Composition: Wide view showing the whole place from the middle of the floor. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Stage gnarled dead swamp willows, antler-shaped wooden totems without carvings, and pale lanterns in receding layers of dusk mist behind the bank. A few pale glows should punctuate the soft violet and green silhouettes. The bottom 45% is one continuous matte dark mudbank with two or three very broad, close-value patches. Keep all roots, props, fog, puddles, and reflections out of that floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

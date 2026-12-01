@@ -665,9 +665,11 @@ export interface TilesetDef {
 // 이웃 판정 범위: 4방향(상하좌우) 또는 8방향(대각 포함).
 export type AutotileNeighborhood = 4 | 8;
 
-// 타일셋 타일 애니메이션 스트립 정의(가로 연속 프레임). TilesetDef.animationStrips 참조.
+// 타일셋 타일 애니메이션 스트립 정의(가로 연속 프레임 또는 baseTile + tailTile 꼬리 연속 프레임). TilesetDef.animationStrips 참조.
 export interface TilesetAnimationStrip {
   baseTile: number;
+  /** 생략 시 baseTile..baseTile+frames-1 연속, 지정 시 0번 프레임=baseTile, 1..frames-1번 프레임=tailTile..tailTile+frames-2. */
+  tailTile?: number;
   frames: number;
   fps: number;
 }

@@ -302,6 +302,9 @@ describe("aiMapPresence clickable badge → live progress popover", () => {
       expect(icons.length).toBe(4);
       expect(icons[0]?.dataset.state).toBe("working");
       expect(more?.textContent).toBe("+1");
+      // 영역 없는 작업은 좌상단 원형 도크만 표시하고 중복 구석 라벨(.ai-map-region-tag)을 띄우지 않는다.
+      expect(document.querySelectorAll('[data-testid="ai-map-region"]').length).toBe(0);
+      expect(document.querySelectorAll('[data-testid="ai-map-region-tag"]').length).toBe(0);
     } finally {
       for (const release of releases) release();
     }

@@ -30,6 +30,8 @@ import type { Command, GameEvent, GameMap, Project, TilesetDef } from "@/project
 import { workshopHandObjects } from "@/project/workshopTiles";
 import { referenceOwner } from "@/project/tilesetReferences";
 import { handInteriorPlanExits } from '@/editor/handInterior/exits';
+import { activeToolLockRegion } from "./types";
+import { describeEraDriftWarning } from "@/project/mapSettingIntent";
 import { withComposedRooms } from '@/editor/handInterior/rooms';
 import { ROOM_GRAPH_TAG, roomGraphDrafts, type RoomGraphDecl } from '@/editor/handInterior/designAreaRecord';
 import { layoutAscii, layoutCandidates, LayoutError, type LayoutCandidate, type LayoutRequest } from '@/editor/handInterior/layout';
@@ -113,6 +115,13 @@ function inferTileset(project: Project, args: Record<string, unknown>): string {
   if (nameWantsJp) return JP_INTERIOR_TILESET_ID;
   if (nameWantsCampus) return "modern_campus";
   if (nameWantsModernCity) return MODERN_CITY_INTERIOR_TILESET_ID;
+  // 드래그 영역 작업 중 tileset 인자를 생략한 경우 startMapId(빈 시작 맵일 수 있음)보다 활성 바깥 맵의 칩셋 시대를 우선한다.
+  const activeLock = activeToolLockRegion(project);
+  const activeMap = activeLock ? project.maps[activeLock.mapId] : undefined;
+  if (activeMap) {
+    if (HAND_INTERIOR_SPECS[activeMap.tilesetId]) return activeMap.tilesetId;
+    if (/^(?:beodeul_city|joseon_baram)/iu.test(activeMap.tilesetId)) return HAND_INTERIOR_TILESET_ID;
+  }
   const startMap = project.maps[project.startMapId];
   if (startMap && INFER_IDS.includes(startMap.tilesetId) && startMap.tilesetId !== HAND_INTERIOR_TILESET_ID) {
     return startMap.tilesetId;
@@ -853,6 +862,16 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     const mapName = typeof args.name === "string" && args.name.trim()
       ? args.name.trim()
       : (typeof args.mapId === "string" ? draft.maps[args.mapId]?.name ?? "" : "");
+    // 비차단 시대 참고: 드래그 영역 작업 중 바깥 맵/집과 시대가 어긋나는 실내 칩셋이면 에러 없이 참고 메모만 남긴다.
+    const lockForEra = activeToolLockRegion(draft);
+    const outerMapForEra = lockForEra ? draft.maps[lockForEra.mapId] : undefined;
+    if (outerMapForEra && outerMapForEra.id !== args.mapId) {
+      const hitPlacement = (outerMapForEra.structurePlacements ?? []).find(
+        (p) => p.x < lockForEra!.x + lockForEra!.width && p.x + p.w > lockForEra!.x && p.y < lockForEra!.y + lockForEra!.height && p.y + p.h > lockForEra!.y,
+      );
+      const eraNote = describeEraDriftWarning(draft, outerMapForEra.tilesetId, tilesetId, hitPlacement?.kitId);
+      if (eraNote) fitNotes.push(eraNote);
+    }
     const briefText = [draft.gameDesignBrief?.summary, draft.gameDesignBrief?.interview?.concept, draft.gameDesignBrief?.interview?.notes].filter(Boolean).join("\n");
     if (tilesetId === "modern_campus") {
       const isSchool = /교실|학생회|고등학교|중학교|학급/u.test(mapName);

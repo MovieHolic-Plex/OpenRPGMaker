@@ -131,11 +131,16 @@ export function readAgentBrief(): AgentBrief {
 export type ComposerThreadHint = {
   readonly empty: boolean;
   readonly homeLabel: string;
+  readonly isLead?: boolean;
+  readonly currentMapLabel?: string | null;
 };
 
 export function formatComposerPlaceholder(aiReady = true, thread?: ComposerThreadHint): string {
   if (!aiReady) return "AI 연결 후 지시할 수 있어요";
   if (!thread) return "한 문장으로 지시";
+  if (thread.isLead) {
+    return thread.currentMapLabel ? `리드에게 시키기 (현재: ${thread.currentMapLabel})…` : "리드에게 시키기…";
+  }
   return thread.empty ? `${thread.homeLabel}에 시키기…` : "이 스레드에 이어서 시키기…";
 }
 

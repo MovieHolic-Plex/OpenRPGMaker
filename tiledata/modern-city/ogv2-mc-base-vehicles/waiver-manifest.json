@@ -1,0 +1,960 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-mc-base-vehicles-2026-12-01 (191 unified 3/4 mc-veh-* base kits).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-a-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-a-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-b-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-b-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-c-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-c-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-d-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-d-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-sedan-e-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-sedan-e-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-a-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-a-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-front-c-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-front-c-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-a-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-a-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-b-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-b-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car-back-c-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car-back-c-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-truck-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-truck-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-truck-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-truck-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-truck-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-truck-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-truck-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-truck-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-truck-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-truck-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-truck-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-truck-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-bus-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-bus-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-bus-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-bus-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-bus-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-bus-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-bus-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-bus-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-van-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-van-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-van-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-van-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-van-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-van-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-van-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-van-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-van-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-van-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-van-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-van-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-ambulance-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-ambulance-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-ambulance-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-ambulance-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-ambulance-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-ambulance-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-ambulance-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-ambulance-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-ambulance-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-ambulance-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-ambulance-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-ambulance-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-firetruck-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-firetruck-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-firetruck-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-firetruck-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-firetruck-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-firetruck-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-firetruck-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-firetruck-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-firetruck-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-firetruck-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-firetruck-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-firetruck-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-police-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-police-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-police-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-police-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-police-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-police-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-police-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-police-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-police-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-police-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-police-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-police-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-scooter-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-scooter-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-scooter-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-scooter-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-scooter-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-scooter-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-scooter-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-scooter-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-scooter-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-scooter-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-scooter-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-scooter-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-c-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-c-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-a-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-a-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-black.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-black"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-navy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-navy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-red.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-red-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-red-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-white.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-white"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-beige.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-beige"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-beige-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-beige-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-green.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-green"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-car2-b-green-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-car2-b-green-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-taxi-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-taxi-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-taxi-b-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-taxi-b-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-taxi-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-taxi-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces/mc-veh-taxi-a-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_mc_base_veh/mc-veh-taxi-a-l"
+    }
+  ]
+}

@@ -6,9 +6,22 @@ import type { ObjectSpec } from "../../shared/types";
 import { drawObject } from "../../place/drawObject";
 import { rememberObjectPlan, type DrawObjectResult } from "../../place/drawObject";
 import { DUNGEON_PLACE_WORD, requestedDungeonSide } from "../../request/place";
+import { resolveOpeningStageSize } from "@/editor/tools/openingStageAdapt";
 import { POINT } from "../placeSchema";
 import { text } from "../support";
 import type { VerbContext } from "../context";
+
+const DEFAULT_PIXEL_GAME_ART_STYLE =
+  "rich modern 16-bit/32-bit pixel art key illustration (SNES/GBA/Sea of Stars/Eastward/Katana Zero craft): crisp intentional pixel clusters, tactile dithered atmospheric lighting, expressive silhouettes, and a cohesive palette that harmonizes seamlessly with 16px pixel-art RPG maps and sprites. Avoid photographic rendering, smooth 3D/airbrushed painting, and blurry plastic gradients.";
+
+function aspectLabelFor(width: number, height: number): string {
+  const ratio = width / Math.max(1, height);
+  if (Math.abs(ratio - 4 / 3) < 0.08) return "4:3";
+  if (Math.abs(ratio - 16 / 9) < 0.1) return "16:9";
+  if (Math.abs(ratio - 1) < 0.08) return "1:1";
+  if (ratio < 0.8) return "9:16 vertical";
+  return `${width}:${height}`;
+}
 
 /** createV2Tools 에서 뗀 것 — generateArtVerb · drawObjectVerb. (artVerbs) */
 export function artVerbs(c: VerbContext) {
@@ -19,12 +32,12 @@ export function artVerbs(c: VerbContext) {
    */
   const generateArtVerb: PiToolShape = {
     name: "generate_art", label: "타이틀·엔딩·오프닝 그림 만들기", concurrency: "exclusive",
-    description: "Generate one 16:9 key-art illustration with the image model and register it as this game's title background, ending background, or opening scene CG (target:'opening' returns resourceId for compose_opening's key-cg/title-card shots). Pass style to match the game's genre, and pass referenceResourceId from the first shot to keep art style and palette consistent across multiple opening CGs. No text or letters in the picture.",
+    description: "Generate one key-art illustration (matching the project's aspect ratio) with the image model and register it as this game's title background, ending background, or opening scene CG (target:'opening' returns resourceId for compose_opening). DEFAULT STYLE IS PIXEL ART (harmonizes with pixel-art RPG maps and sprites): omit style or pass a genre-matched pixel-art style unless the user explicitly requested a different medium (watercolor, oil, anime cel, ink wash, photoreal). Pass referenceResourceId from the first shot to keep art style and palette consistent across multiple opening CGs. No text or letters in the picture.",
     parameters: { type: "object", properties: {
       target: { type: "string", enum: ["title", "ending", "opening"] },
       prompt: { type: "string", description: "the scene of THIS game's story, 1-2 sentences matching this game's exact genre and setting; no text, logos or borders" },
-      style: { type: "string", description: "optional art direction / visual style matching this game's genre (e.g. 'rainy neo-noir anime cel art', 'warm Ghibli-like watercolor', 'gritty medieval dark fantasy oil illustration', 'retro 16-bit pixel art key visual')" },
-      referenceResourceId: { type: "string", description: "optional resourceId of an earlier generated CG in this project to match its exact art style, line weight, lighting, and palette" },
+      style: { type: "string", description: "optional visual style; defaults to high-craft 16-bit/32-bit pixel art harmonizing with the pixel-art game (e.g. 'rainy noir 32-bit pixel art', 'warm 16-bit JRPG pixel art', 'moody dark-fantasy 16-bit pixel art'). Only pass a non-pixel medium (anime cel, watercolor, oil, ink wash) when the user explicitly asked for it." },
+      referenceResourceId: { type: "string", description: "optional resourceId of an earlier generated CG in this project to match its exact art style, pixel density, lighting, and palette" },
       endingId: { type: "string", description: "ending target only: the ending id (default: every ending without its own picture)" },
     }, required: ["target", "prompt"] },
     async execute(_id, params, signal) {
@@ -47,20 +60,24 @@ export function artVerbs(c: VerbContext) {
         const m = refAsset?.dataUrl ? /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/u.exec(refAsset.dataUrl) : null;
         if (m) referenceImages.push({ mimeType: m[1] as ImageReference["mimeType"], data: m[2]! });
       }
-      const styleLine = style ? `Visual style & art direction: ${JSON.stringify(style)}.` : "Visual style: cohesive, rich 2D game key-art illustration matching this specific genre and setting.";
+      const stageSize = resolveOpeningStageSize(env.ctx.project);
+      const aspect = aspectLabelFor(stageSize.width, stageSize.height);
+      const styleLine = style
+        ? `Visual style & art direction: ${JSON.stringify(style)}.`
+        : `Visual style & art direction: ${DEFAULT_PIXEL_GAME_ART_STYLE}`;
       const continuityLine = referenceImages.length
-        ? "Match the exact art style, brushwork, character/environment proportions, and color grading of the attached reference image, while depicting a NEW scene and camera angle described below."
+        ? "Match the exact art style, pixel/line craft, character/environment proportions, and color grading of the attached reference image, while depicting a NEW scene and camera angle described below."
         : "";
       const full = target === "opening"
         ? [
-          "Create exactly one 16:9 cinematic key-art still for the opening sequence of a 2D game.",
+          `Create exactly one ${aspect} cinematic key-art still for the opening sequence of a 2D pixel-art RPG.`,
           styleLine,
           ...(continuityLine ? [continuityLine] : []),
           `Scene (this game's own story): ${JSON.stringify(prompt)}.`,
           "Keep the lower 15% calm and uncluttered so a subtitle caption stays readable. Do not add any text, letters, logos, titles, watermarks, menus, buttons, borders or letterboxing.",
         ].join("\n\n")
         : [
-          "Create exactly one 16:9 key-art background for the " + (target === "title" ? "title screen" : "ending screen") + " of a 2D game.",
+          `Create exactly one ${aspect} key-art background for the ${target === "title" ? "title screen" : "ending screen"} of a 2D pixel-art RPG.`,
           styleLine,
           ...(continuityLine ? [continuityLine] : []),
           `Scene (this game's own story): ${JSON.stringify(prompt)}.`,

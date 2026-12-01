@@ -209,13 +209,13 @@ export class PiOpeningProduction {
     }
     // 사용자가 도트/픽셀 오프닝을 분명히 원했으면 그 화풍을 지킨다 — 도트 격자(pixelGrid) 또는 nearest 정수배 확대 도트 그림(폴른 스타) 둘 다 인정한다.
     if (/도트|픽셀|pixel/iu.test(this.task) && !/그림책|storybook|패널|언더테일|undertale/iu.test(this.task)
-      && !opening?.scenes.some(s => isMovingPictureShot(s) && (Boolean(s.composition.pixelGrid) || s.composition.upscale === 'nearest' || s.composition.layers.some(l => l.kind === 'image' && l.role === 'background' && l.sampling === 'nearest')))) {
-      issues.push('도트/픽셀 오프닝을 요청받았습니다. 움직이는 도트 그림 샷이 필요합니다 — compose_opening 샷에 도트 그림(nearest)을 쓰거나, 레트로 격자를 원하면 create_opening_animatic_shot(384×216) → set_opening_pixel_grid 를 쓰세요.');
+      && !opening?.scenes.some(s => isMovingPictureShot(s) && (Boolean(s.composition.engine3d) || Boolean(s.composition.pixelGrid) || s.composition.upscale === 'nearest' || s.composition.layers.some(l => l.kind === 'image' && l.role === 'background' && l.sampling === 'nearest')))) {
+      issues.push('도트/픽셀 오프닝을 요청받았습니다. 움직이는 도트 그림 샷이 필요합니다 — compose_opening 샷에 도트 그림(nearest)을 쓰거나, 3D 픽셀 엔진(compose_3d_opening) 또는 create_opening_animatic_shot(384×216) → set_opening_pixel_grid 를 쓰세요.');
     }
     for (const scene of opening?.scenes ?? []) if (scene.kind === 'animatic') {
       const preview = this.animatics.get(scene.id);
       if (preview?.fingerprint !== this.animaticFingerprint(project, scene.id) || preview.times.length < 2 || Math.max(...preview.times) - Math.min(...preview.times) < scene.durationMs * 0.25) issues.push(`${scene.id}: 마지막 변경 뒤 preview_opening_animatic으로 충분히 떨어진2개 이상의 실제 시간 표본을 보세요.`);
-      if (!scene.composition.layers.length) issues.push(`${scene.id}: 애니메틱 무대가 비어 있습니다.`);
+      if (!scene.composition.layers.length && !scene.composition.engine3d) issues.push(`${scene.id}: 애니메틱 무대가 비어 있습니다.`);
       for (const voice of [scene.narration, ...animaticCaptionText(scene.composition)].filter(Boolean)) {
         const characters = [...voice.trim()].length, estimate = characters ? Math.ceil(1000 + characters / 6 * 1000) : 0;
         if (scene.durationMs > 0 && estimate > scene.durationMs) issues.push(`${scene.id}: 샷 ${scene.durationMs}ms 안에 자막·내레이션 ${characters}자를 읽어야 합니다(추정 ${estimate}ms). 큐 시각을 늘리거나 문장을 줄이세요.`);

@@ -1,7 +1,7 @@
 {
   "packId": "ogv2-kr-regional-w1",
-  "title": "한국 지역 도시 Wave 1 45종 (지방 읍내·부산 항구·산복도로 건물 14 · 차량·배·전선·기물 23 · 다차선 차도·지형 8)",
-  "summary": "Carbon Medium 1-pass cool-palette Korean provincial town (eupnae), coastal harbor & hillside village buildings, diverse Korean vehicles, overhead utility wires, multi-lane roads & terrain (45 sprites)",
+  "title": "한국 지역 도시·특수 복합 부지·4방향 버스 72종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 차선·코스·운동장 지형 12)",
+  "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, unified 4-direction 3/4 bus fleet, school campus, 2-tile-lane driving academy course & roads (72 sprites)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -3380,6 +3380,1520 @@
         "mc-prop-kr-road-2lane-ns"
       ],
       "description": "백색 점선 중앙 차선이 도색된 남북향 왕복 2차선 아스팔트 이면 차도(2×2 반복)."
+    },
+    {
+      "id": "mc-bld-kr-drivingschool",
+      "name": "한국 한솔자동차운전전문학원 본관",
+      "type": "building",
+      "w": 6,
+      "h": 6,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "tier:medium",
+        "한국",
+        "건물",
+        "program:mc_kr_drivingschool"
+      ],
+      "words": [
+        "한국 한솔자동차운전전문학원 본관",
+        "mc-bld-kr-drivingschool"
+      ],
+      "description": "옥상 기능검정 관제 테라스와 남색 운전학원 간판, 시뮬레이터 실습창과 원서접수 출입문을 갖춘 2층 자동차운전전문학원."
+    },
+    {
+      "id": "mc-prop-kr-school-gate",
+      "name": "한국 학교 화강석 교문 기둥과 명패",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:school",
+        "set:campus",
+        "max:4"
+      ],
+      "words": [
+        "한국 학교 화강석 교문 기둥과 명패",
+        "mc-prop-kr-school-gate"
+      ],
+      "description": "좌우 화강석 기둥과 학교 명패·등기구를 갖추고 가운데 2칸이 통행으로 열린 4×2 한국 학교 교문."
+    },
+    {
+      "id": "mc-prop-kr-school-wall",
+      "name": "한국 학교 화강석 기단 투시형 주철 담장",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:school",
+        "set:campus",
+        "max:40"
+      ],
+      "words": [
+        "한국 학교 화강석 기단 투시형 주철 담장",
+        "mc-prop-kr-school-wall"
+      ],
+      "description": "화강석 기단 위에 검푸른 주철 창살을 세워 교정 안쪽 운동장이 비치는 2×2 학교 담장."
+    },
+    {
+      "id": "mc-prop-kr-soccer-goal-l",
+      "name": "한국 학교 운동장 백색 축구 골대(오른쪽 향함)",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:school",
+        "set:campus",
+        "max:4"
+      ],
+      "words": [
+        "한국 학교 운동장 백색 축구 골대(오른쪽 향함)",
+        "mc-prop-kr-soccer-goal-l"
+      ],
+      "description": "운동장 서편에 놓여 오른쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대."
+    },
+    {
+      "id": "mc-prop-kr-soccer-goal-r",
+      "name": "한국 학교 운동장 백색 축구 골대(왼쪽 향함)",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:school",
+        "set:campus",
+        "max:4"
+      ],
+      "words": [
+        "한국 학교 운동장 백색 축구 골대(왼쪽 향함)",
+        "mc-prop-kr-soccer-goal-r"
+      ],
+      "description": "운동장 동편에 놓여 왼쪽 필드를 바라보는 백색 강관 프레임·그물망 2×3 축구 골대."
+    },
+    {
+      "id": "mc-prop-kr-assembly-podium",
+      "name": "한국 학교 화강석 구령대와 국기게양대",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:school",
+        "set:campus",
+        "max:3"
+      ],
+      "words": [
+        "한국 학교 화강석 구령대와 국기게양대",
+        "mc-prop-kr-assembly-podium"
+      ],
+      "description": "3단 화강석 조회 단상과 연단, 우측 은색 국기게양대 태극기를 갖춘 3×2 학교 구령대."
+    },
+    {
+      "id": "mc-prop-kr-horizontal-bars",
+      "name": "한국 학교 운동장 3단 높이별 철봉 체육기구",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:school",
+        "set:campus",
+        "max:6"
+      ],
+      "words": [
+        "한국 학교 운동장 3단 높이별 철봉 체육기구",
+        "mc-prop-kr-horizontal-bars"
+      ],
+      "description": "청색 강관 지주 4개에 높낮이가 다른 3단 스테인리스 철봉을 건 3×2 운동장 체육시설."
+    },
+    {
+      "id": "mc-prop-kr-express-bus-l",
+      "name": "한국 우등 고속버스(서향 3/4)",
+      "type": "prop",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBus",
+        "set:common",
+        "max:4"
+      ],
+      "words": [
+        "한국 우등 고속버스(서향 3/4)",
+        "mc-prop-kr-express-bus-l"
+      ],
+      "description": "넓은 3/4 루프 냉방기 2기·해치와 은백·진홍·남색 사선 도색을 갖춘 6×3 서향 우등 고속버스."
+    },
+    {
+      "id": "mc-prop-kr-city-bus-blue-r",
+      "name": "한국 파란 간선 저상 시내버스(동향 3/4)",
+      "type": "prop",
+      "place": "prop",
+      "w": 5,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBus",
+        "set:common",
+        "max:4"
+      ],
+      "words": [
+        "한국 파란 간선 저상 시내버스(동향 3/4)",
+        "mc-prop-kr-city-bus-blue-r"
+      ],
+      "description": "3/4 루프 배터리 페어링과 코발트블루 저상 차체, 전·중 슬라이딩 도어를 갖춘 5×3 간선 시내버스."
+    },
+    {
+      "id": "mc-prop-kr-bus-nose-a",
+      "name": "한국 터미널 승강장 대기 우등고속버스(남향 정면)",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 5,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBusNose",
+        "set:common",
+        "max:6"
+      ],
+      "words": [
+        "한국 터미널 승강장 대기 우등고속버스(남향 정면)",
+        "mc-prop-kr-bus-nose-a"
+      ],
+      "description": "측면 6×3 버스와 통일된 3/4 루프·냉방기 2기·측면 창 비침과 전면 전광판을 갖춘 3×5 남향 정면 고속버스."
+    },
+    {
+      "id": "mc-prop-kr-bus-nose-b",
+      "name": "한국 터미널 승강장 대기 시외직행버스(남향 정면)",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 5,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBusNose",
+        "set:common",
+        "max:6"
+      ],
+      "words": [
+        "한국 터미널 승강장 대기 시외직행버스(남향 정면)",
+        "mc-prop-kr-bus-nose-b"
+      ],
+      "description": "측면 6×3 버스와 통일된 3/4 청록·코발트 루프와 냉방기 2기·행선 전광판을 갖춘 3×5 남향 정면 시외버스."
+    },
+    {
+      "id": "mc-prop-kr-edu-car-r",
+      "name": "한국 운전전문학원 기능교육 교습차(오른쪽 향함)",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:drivingCourse",
+        "set:common",
+        "max:6"
+      ],
+      "words": [
+        "한국 운전전문학원 기능교육 교습차(오른쪽 향함)",
+        "mc-prop-kr-edu-car-r"
+      ],
+      "description": "쿨화이트·코발트 투톤 학원 도색과 지붕 노란 교육 표지등을 장착한 4×2 측면 기능교육 승용차.",
+      "urbanClass": "car-side"
+    },
+    {
+      "id": "mc-prop-kr-edu-car-nose",
+      "name": "한국 운전전문학원 기능교육 교습차(정면)",
+      "type": "prop",
+      "place": "prop",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:drivingCourse",
+        "set:common",
+        "max:6"
+      ],
+      "words": [
+        "한국 운전전문학원 기능교육 교습차(정면)",
+        "mc-prop-kr-edu-car-nose"
+      ],
+      "description": "지붕 노란 교육 표지등과 전면 센서 범퍼를 갖춘 2×3 정면 기능교육 승용차.",
+      "urbanClass": "car-nose"
+    },
+    {
+      "id": "mc-prop-kr-firetruck-r",
+      "name": "한국 119 소방펌프차(오른쪽 향함)",
+      "type": "prop",
+      "place": "prop",
+      "w": 6,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:fireStation",
+        "set:common",
+        "max:2"
+      ],
+      "words": [
+        "한국 119 소방펌프차(오른쪽 향함)",
+        "mc-prop-kr-firetruck-r"
+      ],
+      "description": "진홍 차체와 백색 119 마킹, 상부 복식사다리·방수포와 롤셔터 장비함을 갖춘 6×2 소방펌프차.",
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "mc-prop-kr-ambulance-119-l",
+      "name": "한국 119 특수구급차(왼쪽 향함)",
+      "type": "prop",
+      "place": "prop",
+      "w": 5,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:fireStation",
+        "set:common",
+        "max:2"
+      ],
+      "words": [
+        "한국 119 특수구급차(왼쪽 향함)",
+        "mc-prop-kr-ambulance-119-l"
+      ],
+      "description": "순백 하이루프 차체에 적·청 응급 반사띠와 경광등 바를 갖춘 5×2 119 구급차.",
+      "urbanClass": "truck-side"
+    },
+    {
+      "id": "mc-prop-kr-patrol-car-r",
+      "name": "한국 경찰 112 순찰차(오른쪽 향함)",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:policeStation",
+        "set:common",
+        "max:3"
+      ],
+      "words": [
+        "한국 경찰 112 순찰차(오른쪽 향함)",
+        "mc-prop-kr-patrol-car-r"
+      ],
+      "description": "백색·코발트블루 대각 경찰 리버리와 지붕 적·청 경광등 바를 갖춘 4×2 순찰차.",
+      "urbanClass": "car-side"
+    },
+    {
+      "id": "mc-prop-kr-bus-platform-canopy",
+      "name": "한국 버스터미널 승강장 캐노피와 홈 안내판",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBus",
+        "set:common",
+        "max:4"
+      ],
+      "words": [
+        "한국 버스터미널 승강장 캐노피와 홈 안내판",
+        "mc-prop-kr-bus-platform-canopy"
+      ],
+      "description": "청회색 철골 유리 지붕 아래 승강장 홈 번호판과 대기 벤치가 놓인 4×2 승강장 캐노피."
+    },
+    {
+      "id": "mc-prop-kr-carwash-tunnel",
+      "name": "한국 주유소 자동 세차기 터널 부스",
+      "type": "prop",
+      "place": "prop",
+      "w": 4,
+      "h": 3,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:gasStation",
+        "set:common",
+        "max:2"
+      ],
+      "words": [
+        "한국 주유소 자동 세차기 터널 부스",
+        "mc-prop-kr-carwash-tunnel"
+      ],
+      "description": "코발트·백색 외장 게이트 안쪽에 파란 회전 세차 브러시 롤러가 보이는 4×3 자동세차 부스."
+    },
+    {
+      "id": "mc-prop-kr-express-bus-r",
+      "name": "한국 우등 고속버스(동향 3/4)",
+      "type": "prop",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBus",
+        "set:common",
+        "max:4"
+      ],
+      "words": [
+        "한국 우등 고속버스(동향 3/4)",
+        "mc-prop-kr-express-bus-r"
+      ],
+      "description": "넓은 3/4 루프 냉방기 2기·해치와 은백·진홍·남색 사선 도색을 갖춘 6×3 동향 우등 고속버스."
+    },
+    {
+      "id": "mc-prop-kr-bus-back-a",
+      "name": "한국 터미널 승강장 대기 우등고속버스(북향 후면)",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 5,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBusNose",
+        "set:common",
+        "max:6"
+      ],
+      "words": [
+        "한국 터미널 승강장 대기 우등고속버스(북향 후면)",
+        "mc-prop-kr-bus-back-a"
+      ],
+      "description": "통일된 3/4 루프와 후면 엔진 방열 루버·수직 제동등·복륜 타이어를 갖춘 3×5 북향 후면 고속버스."
+    },
+    {
+      "id": "mc-prop-kr-intercity-bus-3d-r",
+      "name": "한국 시외직행버스(동향 3/4)",
+      "type": "prop",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBus",
+        "set:common",
+        "max:4"
+      ],
+      "words": [
+        "한국 시외직행버스(동향 3/4)",
+        "mc-prop-kr-intercity-bus-3d-r"
+      ],
+      "description": "넓은 3/4 청록·코발트 루프 냉방기 2기와 투톤 도색을 갖춘 6×3 동향 시외직행버스."
+    },
+    {
+      "id": "mc-prop-kr-intercity-bus-3d-l",
+      "name": "한국 시외직행버스(서향 3/4)",
+      "type": "prop",
+      "place": "prop",
+      "w": 6,
+      "h": 3,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBus",
+        "set:common",
+        "max:4"
+      ],
+      "words": [
+        "한국 시외직행버스(서향 3/4)",
+        "mc-prop-kr-intercity-bus-3d-l"
+      ],
+      "description": "넓은 3/4 청록·코발트 루프 냉방기 2기와 투톤 도색을 갖춘 6×3 서향 시외직행버스."
+    },
+    {
+      "id": "mc-prop-kr-bus-back-b",
+      "name": "한국 터미널 승강장 대기 시외직행버스(북향 후면)",
+      "type": "prop",
+      "place": "prop",
+      "w": 3,
+      "h": 5,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "tags": [
+        "country:kr",
+        "한국",
+        "slot:terminalBusNose",
+        "set:common",
+        "max:6"
+      ],
+      "words": [
+        "한국 터미널 승강장 대기 시외직행버스(북향 후면)",
+        "mc-prop-kr-bus-back-b"
+      ],
+      "description": "통일된 3/4 청록·코발트 루프와 후면 방열 루버·수직 테일램프를 갖춘 3×5 북향 후면 시외버스."
+    },
+    {
+      "id": "mc-prop-kr-compound-asphalt",
+      "name": "한국 터미널·운전학원 구내 포장 마당 바닥",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 2,
+      "h": 2,
+      "block": [],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 터미널·운전학원 구내 포장 마당 바닥",
+        "mc-prop-kr-compound-asphalt"
+      ],
+      "description": "차선이 없는 어두운 슬레이트 구내 포장면으로 버스터미널 박차장과 운전학원 코스에 까는 저대비 2×2 바닥."
+    },
+    {
+      "id": "mc-prop-kr-schoolyard-sand",
+      "name": "한국 학교 다져진 마사토 운동장 바닥",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 2,
+      "h": 2,
+      "block": [],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 학교 다져진 마사토 운동장 바닥",
+        "mc-prop-kr-schoolyard-sand"
+      ],
+      "description": "화강풍화토 마사토를 평탄하게 다진 저대비 2×2 한국 학교 운동장 흙바닥."
+    },
+    {
+      "id": "mc-prop-kr-course-tpark",
+      "name": "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 6,
+      "h": 5,
+      "block": [],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
+        "mc-prop-kr-course-tpark"
+      ],
+      "description": "차선당 2칸(32화소) 폭을 보장한 백색 경계선과 연석·검정 감지선이 시공된 6×5 장내기능 직각주차 코스 바닥."
+    },
+    {
+      "id": "mc-prop-kr-course-scurve",
+      "name": "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
+      "type": "terrain",
+      "place": "ground",
+      "repeatability": "repeat",
+      "w": 6,
+      "h": 4,
+      "block": [],
+      "tags": [
+        "country:kr",
+        "한국",
+        "ground"
+      ],
+      "words": [
+        "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
+        "mc-prop-kr-course-scurve"
+      ],
+      "description": "차선당 2칸(32화소) 폭을 보장한 곡선 유도 백색 라인과 연석 감지선이 시공된 6×4 장내기능 코스 바닥."
     }
   ]
 }

@@ -1,0 +1,208 @@
+{
+  "item": {
+    "key": "magic-exam-rain-dome",
+    "ko": "마법시험 결계 우천 숲",
+    "en": "Barrier Dome Rain Forest",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "light": "dim",
+    "placeWords": [
+      "stormy forest clearing",
+      "distant mana lattice",
+      "dusk rain",
+      "mossy stone",
+      "flat turf"
+    ],
+    "paletteHex": [
+      "#1e2440",
+      "#2c3858",
+      "#3e5070",
+      "#546a88",
+      "#7088a0",
+      "#92a8b8",
+      "#c4e0e4",
+      "#0e2024",
+      "#163428",
+      "#204c2c",
+      "#2f6a36",
+      "#232a1c",
+      "#3a4526",
+      "#566432",
+      "#768644",
+      "#44443e",
+      "#605f52",
+      "#7e7c68"
+    ],
+    "candidates": 2,
+    "note": "Side-view clearing at eye level, dusk storm clouds behind a mossy tree line. A faint curved mint geometric barrier lattice appears high in the sky and stays well clear of the ground. Place sparse rain streaks behind the tree line, visible only in the upper half. The far bank begins about 45% down. The whole bottom 45% is a level continuous moss-covered stone and turf battler floor in restrained olive bands. Keep it matte and dry-looking, with no puddle glare, loose leaves, or all-over rain texture."
+  },
+  "facts": {
+    "mapId": "map_magic_exam_rain_dome",
+    "mapName": "마법시험 결계 우천 숲",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "stormy forest clearing",
+      "distant mana lattice",
+      "dusk rain",
+      "mossy stone",
+      "flat turf"
+    ],
+    "captureLuma": 0.42,
+    "palette": [
+      "#1e2440",
+      "#2c3858",
+      "#3e5070",
+      "#546a88",
+      "#7088a0",
+      "#92a8b8",
+      "#c4e0e4",
+      "#0e2024",
+      "#163428",
+      "#204c2c",
+      "#2f6a36",
+      "#232a1c",
+      "#3a4526",
+      "#566432",
+      "#768644",
+      "#44443e",
+      "#605f52",
+      "#7e7c68"
+    ],
+    "note": "Side-view clearing at eye level, dusk storm clouds behind a mossy tree line. A faint curved mint geometric barrier lattice appears high in the sky and stays well clear of the ground. Place sparse rain streaks behind the tree line, visible only in the upper half. The far bank begins about 45% down. The whole bottom 45% is a level continuous moss-covered stone and turf battler floor in restrained olive bands. Keep it matte and dry-looking, with no puddle glare, loose leaves, or all-over rain texture."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "4924b341cf9459fba75ba8c29c24e3f79bd2ab0ebd269b4b4f1fb8f7b7abaadf",
+      "rawSha256": "189d934e54675cc4b16e182c66db9fcd00e62ace15a57d8474e7921eb27f10da",
+      "nativePixelSha256": "ebcb02492ffb26c01462f0a92b1a944847b40f79542d8c99a4681be697ce398e",
+      "storedPixelSha256": "294397402e6f48264486006a4005007888775bcffea86b4891df0bcfa05c6df1",
+      "colors": 19,
+      "palette": [
+        "#2c3858",
+        "#3e5070",
+        "#546a88",
+        "#163428",
+        "#232a1c",
+        "#3a4526",
+        "#566432",
+        "#768644",
+        "#44443e",
+        "#605f52",
+        "#7e7c68",
+        "#3b3231",
+        "#9c6466",
+        "#9b6668",
+        "#9c6567",
+        "#d38f39",
+        "#e18359",
+        "#e3895b",
+        "#e4895b"
+      ],
+      "extras": [
+        "#3b3231",
+        "#9c6466",
+        "#9b6668",
+        "#9c6567",
+        "#d38f39",
+        "#e18359",
+        "#e3895b",
+        "#e4895b"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "19",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.105 / 위 0.310",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.30 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "7e9b75dc0a7e0979b5222d151dd26b75b502c67b8b162d9de529d4619e858a5f",
+      "rawSha256": "73cabc109ca2ad9939306e51d05f5e307e0e7e3576a29bcfa64a2f09db062b5c",
+      "nativePixelSha256": "9c0e80f66874e610c133608fbccfbdefe224bc9acd95c5e4282d14d0ca314b58",
+      "storedPixelSha256": "de177dcb707ef27b6c7229d91c6cf137a5b321516c659e835eae72c6511aa678",
+      "colors": 20,
+      "palette": [
+        "#1e2440",
+        "#2c3858",
+        "#3e5070",
+        "#546a88",
+        "#163428",
+        "#204c2c",
+        "#3a4526",
+        "#566432",
+        "#768644",
+        "#44443e",
+        "#605f52",
+        "#7e7c68",
+        "#966f7c",
+        "#bb745c",
+        "#5b9f7e",
+        "#c07c61",
+        "#5aa480",
+        "#e0ac57",
+        "#c8805c",
+        "#e0aa57"
+      ],
+      "extras": [
+        "#966f7c",
+        "#bb745c",
+        "#5b9f7e",
+        "#c07c61",
+        "#5aa480",
+        "#e0ac57",
+        "#c8805c",
+        "#e0aa57"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "20",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.087 / 위 0.380",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.32 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

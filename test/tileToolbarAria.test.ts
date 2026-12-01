@@ -20,6 +20,7 @@ vi.mock("@/project/lint/clusterRuleLint", () => ({
 
 import { makeLeftLayerSwitcher } from "@/editor/panels/leftLayerSwitcher";
 import { makeOverflowDropdown, resetTileToolbarMenusForTests } from "@/editor/panels/tileToolbarMenus";
+import { ruleAuditViolationCount } from "@/editor/panels/ruleAuditPanel";
 
 function toolbarModel(): TileToolbarModel {
   const project = store.getCurrent();
@@ -54,6 +55,9 @@ describe("표준/전문가 사이드바 접근성", () => {
       { code: "cluster-rule-spacing", message: "창문 간격", severity: "warning" },
     ];
 
+    // 배지 수는 감사 결과 캐시에서 읽는다(첫 툴바는 감사를 미뤄 0 을 그린다, ruleAuditViolationCountCached).
+    // 감사 패널이 쓰는 동기 경로로 한 번 감사해 캐시를 채운 뒤 그린다(#5185).
+    expect(ruleAuditViolationCount()).toBe(2);
     const overflow = makeOverflowDropdown(toolbarModel());
     const toggle = overflow.querySelector<HTMLElement>('[data-testid="oprn-tool-overflow"]');
     const badge = overflow.querySelector<HTMLElement>('[data-testid="rule-audit-badge"]');
@@ -62,12 +66,16 @@ describe("표준/전문가 사이드바 접근성", () => {
     expect(toggle?.getAttribute("aria-label")).toContain(`규칙 위반 ${badge?.textContent}건`);
   });
 
-  it("활성 레이어만 aria-current로 표시하고 독립 토글 상태는 노출하지 않는다", () => {
-    const switcher = makeLeftLayerSwitcher("upper");
-    const buttons = Array.from(switcher.querySelectorAll("button"));
+  // 레이어 고르기는 radiogroup 이 됐다(leftLayerSwitcher.ts): 켜진 레이어는 aria-checked, 지형 붓만 따로 aria-pressed 토글이다(#5185).
+  it("활성 레이어만 aria-checked로 표시하고 레이어 단추에는 독립 토글 상태를 노출하지 않는다", () => {
+    const [relief, switcher] = makeLeftLayerSwitcher({ layer: "upper", tool: "paint" });
+    const buttons = Array.from(switcher.querySelectorAll<HTMLElement>("button"));
     const active = switcher.querySelector<HTMLElement>('[data-testid="layer-upper"]');
 
-    expect(active?.getAttribute("aria-current")).toBe("true");
+    expect(switcher.getAttribute("role")).toBe("radiogroup");
+    expect(active?.getAttribute("aria-checked")).toBe("true");
+    expect(buttons.filter((button) => button.getAttribute("aria-checked") === "true")).toEqual([active]);
     expect(buttons.every((button) => button.getAttribute("aria-pressed") === null)).toBe(true);
+    expect(relief.getAttribute("aria-pressed")).toBe("false");
   });
 });

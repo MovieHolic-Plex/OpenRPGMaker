@@ -34,7 +34,7 @@ export default {
   // 각 OS 가 자기 전체 목록을 갖는다.
   // AI 워커(ai-worker.mjs)는 Electron 바이너리(ELECTRON_RUN_AS_NODE=1)가 직접 실행하므로 asar 밖에 둔다.
   // 워커와 프로젝트 코어가 같이 읽는 큰 JSON(worker-data)도 함께 풀어 둔다.
-  asarUnpack: ["scripts/**", "dist-electron/oprn-agent-mode-mcp.mjs", "dist-electron/agent-npm/**", "dist-electron/ai-worker.mjs", "dist-electron/worker-data/**"],
+  asarUnpack: ["scripts/**", "dist-electron/oprn-agent-mode-mcp.mjs", "dist-electron/agent-npm.tgz", "dist-electron/ai-worker.mjs", "dist-electron/worker-data/**"],
   extraMetadata: { main: "dist-electron/main.cjs" },
   asar: true,
   // 메인·preload·AI 워커·렌더러가 모두 번들돼 APP_FILES 에서 `!node_modules/**` 로 런타임 node_modules 를 완전히 뺀다.
@@ -79,6 +79,10 @@ export default {
   nsis: {
     oneClick: true,
     perMachine: false,
+    // perMachine: false(사용자 폴더 무권한 설치)에서는 elevate.exe 가 불필요하다.
+    // 기본값 true 면 CopyElevateHelper 가 719MB .nsis.7z 아카이브에 105KB elevate.exe 를 끼워 넣기 위해
+    // nsis·portable 각각 7za a 를 다시 돌려 1.44GB 를 재작성한다(SEVENZIP_REUSE_NSIS_ARCHIVE reflink 도 깨짐).
+    packElevateHelper: false,
     runAfterFinish: true,
     createDesktopShortcut: true,
     createStartMenuShortcut: true,
