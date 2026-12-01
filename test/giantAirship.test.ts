@@ -4,7 +4,7 @@ import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
 import { projectCharsetAssets } from "@/assets/charsetCatalog";
 import { pickNpcGraphic, queryNpcGraphics } from "@/assets/charsetQuery";
-import { charsetFrameIndex } from "@/assets/easyrpgRtp";
+import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import {
   GIANT_AIRSHIP_CHARSET_ASSETS,
   GIANT_AIRSHIP_CHARSET_RESOURCE_ID,
@@ -19,6 +19,7 @@ import {
   eventGraphicRenderScale,
 } from "@/editor/panels/eventEditor/eventGraphicPreview";
 import { derivedScaleForBody } from "@/editor/panels/eventEditor/pageFootprint";
+import { charsetGraphic } from "@/editor/tools/eventCompile";
 import { VEHICLE_TOOLS } from "@/editor/tools/vehicleTools";
 import { charsetWalkFrameIndex, isCharsetLikeTextureKey } from "@/player/charsetMotion";
 import { eventSpriteScale, isCharsetSpriteTexture, resolveEventSpriteTexture } from "@/player/eventSpriteResources";
@@ -71,8 +72,13 @@ describe("3x3 Giant Airship Charset & Vehicle System (GiantAirships1, 48x48 nati
     expect(pickNpcGraphic("황실 전함 비공정")?.characterIndex).toBe(2);
     expect(pickNpcGraphic("성간 스타크루저")?.characterIndex).toBe(3);
     expect(queryNpcGraphics("대형 비행선", 10).length).toBeGreaterThanOrEqual(4);
+    expect(
+      queryNpcGraphics("vehicle", 20).filter((m) => m.entry.textureKey === GIANT_AIRSHIP_CHARSET_TEXTURE_KEY),
+    ).toHaveLength(4);
     expect(charsetFamilyOf(undefined, GIANT_AIRSHIP_CHARSET_RESOURCE_ID)).toBe("object");
     expect(charsetFamilyOf(undefined, GIANT_AIRSHIP_CHARSET_TEXTURE_KEY)).toBe("object");
+    const clampedGraphic = charsetGraphic(GIANT_AIRSHIP_CHARSET_TEXTURE_KEY, 7);
+    expect(decodeCharsetFrameIndex(clampedGraphic.pattern as number).characterIndex).toBe(3);
   });
 
   it("wires size:'giant' through place_vehicle, normalizeVehicleConfigs, player sprite resolution, native 1:1 scaling, and web export", () => {

@@ -170,7 +170,7 @@ export function renderNpcGraphicPicker(
   return root;
 
   function applySelection(next: NpcGraphicSelection): void {
-    const indices = sharedCharacterIndices(next.asset.textureKey) ?? giantBossOccupiedSlots(next.asset.textureKey);
+    const indices = occupiedSlotsFor(next.asset.textureKey);
     selection = indices && !indices.includes(next.characterIndex) ? {...next, characterIndex:indices[0] ?? 0} : next;
     directSpriteId = next.asset.textureKey;
     clearRecovery();
@@ -215,9 +215,7 @@ export function renderNpcGraphicPicker(
     applyWalkPreviewStyle(walkPreview, selection);
     for (const button of slotButtons) {
       const slot = Number(button.dataset.slot ?? "-1");
-      const indices = sharedCharacterIndices(selection.asset.textureKey)
-        ?? giantBossOccupiedSlots(selection.asset.textureKey)
-        ?? giantAirshipOccupiedSlots(selection.asset.textureKey);
+      const indices = occupiedSlotsFor(selection.asset.textureKey);
       button.hidden = indices !== undefined && !indices.includes(slot);
       setClass(button, "active", slot === selection.characterIndex);
       applyPreviewStyle(button, { ...selection, characterIndex: slot }, SLOT_SCALE);
@@ -229,13 +227,19 @@ export function renderNpcGraphicPicker(
   }
 }
 
+function occupiedSlotsFor(textureKey: string): readonly number[] | undefined {
+  return sharedCharacterIndices(textureKey)
+    ?? giantBossOccupiedSlots(textureKey)
+    ?? giantAirshipOccupiedSlots(textureKey);
+}
+
 function initialSelection(page: EventPage, assets: readonly CharsetPickerAsset[], first: CharsetPickerAsset): NpcGraphicSelection {
   const asset = page.graphic.sprite ? assets.find((a) => a.textureKey === page.graphic.sprite?.id) : undefined;
   if (!asset) {
     return { asset: first, ...DEFAULT_SELECTION };
   }
   const decoded = decodeCharsetFrameIndex(page.graphic.pattern ?? charsetFrameIndex(DEFAULT_SELECTION));
-  const indices = sharedCharacterIndices(asset.textureKey) ?? giantBossOccupiedSlots(asset.textureKey);
+  const indices = occupiedSlotsFor(asset.textureKey);
   const characterIndex = indices && !indices.includes(decoded.characterIndex) ? (indices[0] ?? 0) : decoded.characterIndex;
   return { asset, ...decoded, characterIndex };
 }
@@ -292,7 +296,7 @@ function graphicForConfirmedSelection(
   }
   const assets = currentCharsetAssets();
   if (!assets.some((a) => a.textureKey === id)) return { status: "no-match" };
-  const indices = sharedCharacterIndices(id) ?? giantBossOccupiedSlots(id);
+  const indices = occupiedSlotsFor(id);
   const characterIndex = indices && !indices.includes(selection.characterIndex)
     ? (indices[0] ?? 0)
     : selection.characterIndex;

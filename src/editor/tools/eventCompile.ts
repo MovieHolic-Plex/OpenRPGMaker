@@ -9,7 +9,11 @@ import { appearancePrimaryPortrait, findAppearanceForCharset, getCharacterAppear
 import { EASYRPG_RTP_ASSETS, charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
 import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
-import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
+import {
+  GIANT_AIRSHIP_CHARSET_ASSETS,
+  GIANT_AIRSHIP_MAX_CHARACTER_INDEX,
+  isGiantAirshipCharsetTextureKey,
+} from "@/assets/giantAirshipCharsets";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
@@ -183,7 +187,10 @@ function resolveCharsetGraphicSelection(textureKey: string, characterIndex: numb
   // 보물상자가 나무 문(object1#0)이 됐다(2026-09-27 전수 조사). 검색 결과의 칸을 함께 쓴다.
   const parsed = parseCharsetSearchId(textureKey) ?? searchedCharsetSelection(textureKey);
   const resolvedTextureKey = resolveCharsetTextureKey(textureKey);
-  const resolvedCharacterIndex = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const rawIndex = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const resolvedCharacterIndex = isGiantAirshipCharsetTextureKey(resolvedTextureKey)
+    ? Math.min(GIANT_AIRSHIP_MAX_CHARACTER_INDEX, Math.max(0, Math.trunc(rawIndex)))
+    : rawIndex;
   return { textureKey: resolvedTextureKey, characterIndex: resolvedCharacterIndex };
 }
 
