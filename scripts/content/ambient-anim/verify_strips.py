@@ -19,6 +19,16 @@ def resolve_path(p: str, root: Path = ROOT) -> Path:
     path = Path(p)
     return path if path.is_absolute() else (root / path)
 
+def normalized_rgba_bytes(img: Image.Image) -> bytes:
+    """Zero RGB on alpha-0 pixels so invisible RGB differences never count as visible motion."""
+    data = bytearray(img.tobytes())
+    for i in range(0, len(data), 4):
+        if data[i + 3] == 0:
+            data[i] = 0
+            data[i + 1] = 0
+            data[i + 2] = 0
+    return bytes(data)
+
 def validate_strip_item(it: dict, root: Path = ROOT, write_gif: bool = False):
     """Return (ok: bool, error_reason: str | None) for one manifest item."""
     orig_p = resolve_path(it["origPng"], root)
@@ -51,11 +61,11 @@ def validate_strip_item(it: dict, root: Path = ROOT, write_gif: bool = False):
     alpha_bad = 0
     black_bad = 0
     frames_imgs = [f0]
-    frame_bytes = [f0.tobytes()]
+    frame_bytes = [normalized_rgba_bytes(f0)]
     for fi in range(1, N):
         fr = strip.crop((fi * W, 0, (fi + 1) * W, H))
         frames_imgs.append(fr)
-        frame_bytes.append(fr.tobytes())
+        frame_bytes.append(normalized_rgba_bytes(fr))
         for y in range(H):
             for x in range(W):
                 r, g, b, a = spx[fi * W + x, y]
@@ -73,15 +83,14 @@ def validate_strip_item(it: dict, root: Path = ROOT, write_gif: bool = False):
     if unique_frames < max(4, N // 2):
         return False, f"TOO STATIC: only {unique_frames}/{N} unique frames"
 
-    f0_px = f0.load()
+    f0_norm = frame_bytes[0]
     max_diff = 0
     for fi in range(1, N):
-        fpx = frames_imgs[fi].load()
+        fn_norm = frame_bytes[fi]
         d = 0
-        for y in range(H):
-            for x in range(W):
-                if fpx[x, y] != f0_px[x, y]:
-                    d += 1
+        for i in range(0, len(f0_norm), 4):
+            if fn_norm[i:i + 4] != f0_norm[i:i + 4]:
+                d += 1
         if d > max_diff:
             max_diff = d
     if max_diff < 4:

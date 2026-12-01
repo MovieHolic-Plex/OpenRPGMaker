@@ -18,7 +18,7 @@ BASE = ROOT / "tiledata/ambient-anim"
 # Import SHEETS & strip validator
 sys.path.insert(0, str(ROOT / "scripts/content/ambient-anim"))
 from prepare_workpacks import SHEETS
-from verify_strips import resolve_path, validate_strip_item
+from verify_strips import normalized_rgba_bytes, resolve_path, validate_strip_item
 
 EMERALD_MIRROR = {
     "monster_climate": "public/assets/emerald-monster/tiles/climate.png",
@@ -154,12 +154,12 @@ def main():
                     continue
                 tx, ty = (idx % w) * tsize, (idx // w) * tsize
                 t0 = strip.crop((tx, ty, tx + tsize, ty + tsize))
-                t0_bytes = t0.tobytes()
+                t0_bytes = normalized_rgba_bytes(t0)
                 frame_crops = []
                 differs = False
                 for fi in range(1, N):
                     tf = strip.crop((fi * W + tx, ty, fi * W + tx + tsize, ty + tsize))
-                    if tf.tobytes() != t0_bytes:
+                    if normalized_rgba_bytes(tf) != t0_bytes:
                         differs = True
                     frame_crops.append(tf)
                 if not differs:

@@ -6,7 +6,7 @@ and write manifests into tiledata/ambient-anim/w1..w8/.
 
 Zero 4f! All targets are 8f (standard) or 12f (fire, large fountains, lighthouses, waterwheels).
 """
-import json, os, re, shutil
+import argparse, json, os, re, shutil
 from pathlib import Path
 from PIL import Image
 
@@ -240,6 +240,17 @@ def extract_kit_grid(kit):
     return None
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Refresh ambient animation orig PNGs from committed manifests, or reselect targets with --reselect."
+    )
+    parser.add_argument(
+        "--reselect",
+        action="store_true",
+        help="Rebuild target selection and overwrite manifest files (preserves tracked gen_wave*.py scripts).",
+    )
+    args = parser.parse_args()
+    reselect = args.reselect
+
     spc = json.load(open(ROOT / "src/assets/sharedPrefabCatalog.json"))
     spc_by_sheet = {}
     for it in spc["items"]:
@@ -272,8 +283,6 @@ def main():
 
     # Default mode: if committed all_manifest.json files already exist (and --reselect is not passed),
     # refresh orig/*.png in place without deleting tracked gen_wave*.py scripts or re-selecting targets.
-    import sys
-    reselect = "--reselect" in sys.argv[1:]
     existing_manifests = sorted(OUT_BASE.glob("w*/all_manifest.json"))
     if existing_manifests and not reselect:
         refreshed = 0
