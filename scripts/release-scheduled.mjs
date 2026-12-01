@@ -201,22 +201,22 @@ function waitDispatchedRun(workflow, headSha, timeoutMin) {
   return `run ${id} 초록`;
 }
 
-function checkAppUpdateE2eNeed(repo, sinceTag, now) {
+function checkAppUpdateE2eNeed(repo, sinceTag, now, targetRef = "origin/main") {
   let changedFiles = null;
   let packageManifestDiffOnlyVersion = true;
   let lockfileDiffOnlyVersion = true;
   if (sinceTag) {
-    const rawDiff = git(["diff", "--name-only", `${sinceTag}..origin/main`], { allowFailure: true });
+    const rawDiff = git(["diff", "--name-only", `${sinceTag}..${targetRef}`], { allowFailure: true });
     if (rawDiff !== null) {
       changedFiles = rawDiff.split("\n").map((line) => line.trim()).filter(Boolean);
       if (changedFiles.includes("package.json")) {
         const beforePkg = git(["show", `${sinceTag}:package.json`], { allowFailure: true });
-        const afterPkg = git(["show", "origin/main:package.json"], { allowFailure: true });
+        const afterPkg = git(["show", `${targetRef}:package.json`], { allowFailure: true });
         packageManifestDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforePkg, afterPkg);
       }
       if (changedFiles.includes("package-lock.json")) {
         const beforeLock = git(["show", `${sinceTag}:package-lock.json`], { allowFailure: true });
-        const afterLock = git(["show", "origin/main:package-lock.json"], { allowFailure: true });
+        const afterLock = git(["show", `${targetRef}:package-lock.json`], { allowFailure: true });
         lockfileDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforeLock, afterLock);
       }
     }
@@ -427,16 +427,26 @@ function execute(repo, decision, inputs, now) {
     console.log(`[release-scheduled] ${name}: ${result}`);
     return result;
   };
-  const e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now);
-
   // 고속 직행 경로: app-update-e2e 불필요 + origin/main ci-fast 초록이면 release/next 봇 PR 을 생략하고
   // fast-forward 로 origin/main 에 버전·CHANGELOG 만 직접 커밋·푸시한다.
   // (GITHUB_TOKEN 봇 PR 을 10~20초 만에 닫을 때 생기는 pull_request 잡 0개 유령 실패 3건/릴리스 제거)
+  const initialMainSha = readRemoteMainSha(repo);
+  let e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now, initialMainSha || "origin/main");
+
   if (!e2eNeed.required) {
     const directPlan = inspectDirectMainPlan(repo, e2eNeed, inputs);
     let directReady = directPlan.direct;
     let directReason = directPlan.reason;
-    if (!directReady && directPlan.waitForBase && directPlan.mainSha) {
+    // 스캔 시점 SHA 와 directPlan 이 선택한 SHA 가 달라졌으면 그 커밋 기준으로 app-update-e2e 필요 여부를 재평가한다.
+    if (directPlan.mainSha && initialMainSha && directPlan.mainSha !== initialMainSha) {
+      git(["fetch", "origin", "main", "--quiet"], { allowFailure: true });
+      e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now, directPlan.mainSha);
+      if (e2eNeed.required) {
+        directReady = false;
+        step("app-update-e2e-recheck", () => `origin/main 이동(${initialMainSha.slice(0, 9)} → ${directPlan.mainSha.slice(0, 9)})으로 E2E 필요 — release/next PR 경로`);
+      }
+    }
+    if (!e2eNeed.required && !directReady && directPlan.waitForBase && directPlan.mainSha) {
       step("ci-fast", () => `대기 (${directPlan.reason})`);
       const waited = waitForBaseCiFast(repo, directPlan.mainSha, 20);
       if (waited.reuse) {
@@ -447,10 +457,16 @@ function execute(repo, decision, inputs, now) {
         step("ci-fast-base-wait", () => `직접 푸시 보류 (${waited.reason}) — release/next PR 경로로 전환`);
       }
     }
-    if (directReady && directPlan.mainSha) {
+    if (!e2eNeed.required && directReady && directPlan.mainSha) {
       assertNoHold("direct-push");
+      // 폴백은 푸시 전/거절 오류에만 허용한다. 푸시가 성공한 뒤(publish·hold) 실패는 PR 폴백으로 보내지 않고 즉시 중단한다.
+      let directOut = null;
       try {
-        const directOut = run("node", ["scripts/release-auto.mjs", "--skip-publish", "--direct-main", "--expected-base", directPlan.mainSha]);
+        directOut = run("node", ["scripts/release-auto.mjs", "--skip-publish", "--direct-main", "--expected-base", directPlan.mainSha]);
+      } catch (error) {
+        step("direct-main-fallback", () => `직접 푸시 불가 — release/next PR 경로로 폴백 (${error instanceof Error ? error.message : String(error)})`);
+      }
+      if (directOut !== null) {
         step("app-update-e2e", () => `건너뜀 (${e2eNeed.reason})`);
         if (!directPlan.waitForBase) step("ci-fast", () => `건너뜀 (${directReason})`);
         step("direct-main", () => directOut);
@@ -461,8 +477,6 @@ function execute(repo, decision, inputs, now) {
         const tag = `v${version}`;
         step("desktop-release", () => gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${tag}`], { allowFailure: true, retryTransient: false }) ?? "디스패치 실패 — 30분 cron 이 집는다");
         return { tag, pr: null, prUrl: null, directMain: true, steps };
-      } catch (error) {
-        step("direct-main-fallback", () => `직접 푸시 불가 — release/next PR 경로로 폴백 (${error instanceof Error ? error.message : String(error)})`);
       }
     }
   }
@@ -473,6 +487,10 @@ function execute(repo, decision, inputs, now) {
   gh(["label", "create", AUTO_RELEASE_RULES.autoLabel, "--color", "0e8a16", "--description", "조건 기반 자동 릴리스", "--force"], { allowFailure: true });
   // 라벨 부착 실패(일시적 GitHub 504 등)로 이미 열린 release/next PR 을 라벨 없이 방치해 후속 릴리스를 영구 차단하지 않는다.
   step("label", () => gh(["pr", "edit", String(pr.number), "--add-label", AUTO_RELEASE_RULES.autoLabel], { allowFailure: true }) ?? `라벨 생략 (#${pr.number})`);
+
+  // PR 기준 커밋(baseRefOid)으로 app-update-e2e 필요 여부를 최종 확인한다(스캔 이후 main 이동 시 stale 판단 방지).
+  git(["fetch", "origin", "main", "--quiet"], { allowFailure: true });
+  e2eNeed = checkAppUpdateE2eNeed(repo, inputs.sinceTag, now, pr.baseRefOid || "origin/main");
 
   // 봇(GITHUB_TOKEN)이 연 PR 의 pull_request 런은 잡 0개로 멈췄다가 머지 때 실패로 닫힌다.
   // 각 기능 PR 은 머지 전에 이미 ci-related-tests 를 돌고 들어오므로, 버전 범프만 올리는 release/next 에서는

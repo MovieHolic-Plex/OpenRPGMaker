@@ -56,7 +56,13 @@ function parseArgs(argv) {
     else if (arg === "--skip-propose") args.skipPropose = true;
     else if (arg === "--no-gh") args.useGh = false;
     else if (arg === "--direct-main") args.directMain = true;
-    else if (arg === "--expected-base") args.expectedBase = argv[++i] ?? null;
+    else if (arg === "--expected-base") {
+      const value = argv[++i];
+      if (!value || !/^[0-9a-f]{40}$/iu.test(value.trim())) {
+        throw new Error(`--expected-base 에는 40자리 전체 커밋 SHA 가 필요합니다: ${value ?? "(없음)"}`);
+      }
+      args.expectedBase = value.trim().toLowerCase();
+    }
     else if (arg === "--kind") args.kind = argv[++i] ?? null;
     else throw new Error(`모르는 인자입니다: ${arg}`);
   }

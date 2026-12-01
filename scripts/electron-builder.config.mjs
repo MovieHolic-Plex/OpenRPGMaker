@@ -92,7 +92,6 @@ export default {
     artifactName: "OPRN.Studio-Setup-${version}.${ext}",
   },
   portable: {
-    packElevateHelper: false,
     splashImage: "build/portable-splash.bmp",
   },
   // 자동 업데이트 공급자(2026-11-24, electron/main/appUpdate.ts). 패키지 안 app-update.yml 과 dist-packages 의
