@@ -139,6 +139,12 @@ describe("선택 영역 오브젝트 수정·교체·주변 꾸미기", () => {
     expect(scope.effective.x).toBe(4);
     expect(scope.effective.y).toBe(1);
     expect(scope.effective.y + scope.effective.height).toBe(15);
+
+    // 모서리 1칸만 스친 이웃 집(8,5 5x5 vs 선택 7,4 2x2)은 그 방향으로 확장해 집 전체를 삼키지 않는다
+    const grazed = resolveEffectiveRegionScope(project, mapId, { x: 7, y: 4, width: 2, height: 2 });
+    expect(grazed.overlappingHouses).toHaveLength(0);
+    expect(grazed.effective.x + grazed.effective.width).toBe(9);
+    expect(grazed.effective.y + grazed.effective.height).toBe(6);
   });
 
   it("tile_erase(includeHouses:true) 는 드래그 영역 안의 기존 집만 철거하고, 영역 밖·일반 호출의 집 보호는 유지한다", () => {

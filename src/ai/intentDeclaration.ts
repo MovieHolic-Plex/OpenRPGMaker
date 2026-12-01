@@ -662,7 +662,7 @@ export function formatV2RegionNote(
   // 선택한 영역 안에 이미 건물·기물·문 연결이 있으면 빈 땅 신축용 build_region_place 단축 경로로 보내지 않는다
   // (기존 대상 교체·실내 신축·주변 꾸미기 모두 스냅샷의 실물 좌표를 받아 LLM이 직접 판단해 처리한다).
   const hasExistingContent = (resolvedScope?.overlappingHouses.length ?? 0) > 0
-    || (resolvedScope?.tileBreakdown?.buildingPct ?? 0) > 0
+    || (resolvedScope?.tileBreakdown?.buildingCount ?? 0) > 0
     || (resolvedScope?.doorTransfers.length ?? 0) > 0;
   const place = hasExistingContent ? null : formatRegionPlaceNote(scope, requestText, tilesetId);
   if (place) return place;

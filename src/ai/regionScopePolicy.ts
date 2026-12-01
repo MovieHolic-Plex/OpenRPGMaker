@@ -54,6 +54,7 @@ export interface SelectedEventBrief {
 }
 
 export interface RegionTileBreakdown {
+  readonly buildingCount: number;
   readonly buildingPct: number;
   readonly forestPct: number;
   readonly roadPct: number;
@@ -276,12 +277,21 @@ function expandAvoidingNeighbors(
   let x1 = Math.min(map.width, cx1 + pad);
   let y1 = Math.min(map.height, cy1 + pad);
 
-  // 1) core 와 같은 행/열 띠에 놓인 상하좌우 이웃 집은 해당 방향 여유만 이웃 경계까지 줄인다.
+  // 1) core 와 이미 모서리가 겹친 이웃 집은 그 이웃 쪽으로 절대 더 확장하지 않는다.
+  //    core 와 같은 행/열 띠에 놓인 상하좌우 이웃 집은 해당 방향 여유만 이웃 경계까지 줄인다.
   for (const nb of neighborFootprints) {
     const nx0 = nb.x;
     const ny0 = nb.y;
     const nx1 = nb.x + nb.width;
     const ny1 = nb.y + nb.height;
+    const coreIntersects = nx0 < cx1 && nx1 > cx0 && ny0 < cy1 && ny1 > cy0;
+    if (coreIntersects) {
+      if (nx1 > cx1) x1 = cx1;
+      if (nx0 < cx0) x0 = cx0;
+      if (ny1 > cy1) y1 = cy1;
+      if (ny0 < cy0) y0 = cy0;
+      continue;
+    }
     if (ny0 < cy1 && ny1 > cy0) {
       if (nx0 >= cx1 && nx0 < x1) x1 = Math.max(cx1, nx0);
       if (nx1 <= cx0 && nx1 > x0) x0 = Math.min(cx0, nx1);
@@ -457,6 +467,7 @@ function summarizeTiles(map: GameMap, ts: TilesetDef | undefined, box: RegionBox
   const pct = (n: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
   const strip = 2;
   return {
+    buildingCount: counts.building,
     buildingPct: pct(counts.building),
     forestPct: pct(counts.forest),
     roadPct: pct(counts.road),
