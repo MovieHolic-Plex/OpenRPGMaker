@@ -61,12 +61,21 @@ export type CutsceneBeat =
  * pace(slow/normal/fast) · mood(comic/serious/heavy/desperate) · style(duel/brawl/shove/cross) 조합으로
  * 가벼운 실랑이부터 느리고 묵직한 검극·일섬까지 연출한다. Actor1 기반 NPC는 자동으로 ActorPoses가 적용된다.
  */
+export type CutsceneClashPair = {
+  readonly a: string;
+  readonly b: string;
+  /** A가 B를 바라보는 방향(생략 시 상위 beat.dir 또는 "right"). */
+  readonly dir?: Dir;
+};
+
 export type CutsceneClashBeat = {
   readonly kind: "clash";
   /** 첫 인물("player"·이벤트 id). */
   readonly a: string;
   /** 둘째 인물("player"·이벤트 id). */
   readonly b: string;
+  /** 동시 다인 난투용 추가 페어(최대 3쌍 추가 = 총 4쌍·8명 동시 격돌). */
+  readonly extraPairs?: readonly CutsceneClashPair[];
   /** 공방 합 수(1~4, 기본 2; cross 스타일은 1). */
   readonly rounds?: number;
   /** duel=교대 돌진 공방(기본), brawl=만화식 몸싸움 난투, shove=밀치기, cross=긴 대치 후 스쳐 지나는 일섬. */
@@ -592,10 +601,26 @@ function clashVector(dir: Dir): { readonly dx: number; readonly dy: number } {
 }
 
 function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command[] {
-  const aRef = stageRef(beat.a);
-  const bRef = stageRef(beat.b);
-  const aTarget = beat.a;
-  const bTarget = beat.b;
+  const extraInput = Array.isArray(beat.extraPairs) ? beat.extraPairs : [];
+  const rawPairs: ReadonlyArray<{ readonly a: string; readonly b: string; readonly dir: Dir }> = [
+    { a: beat.a.trim(), b: beat.b.trim(), dir: beat.dir ?? "right" },
+    ...extraInput
+      .filter((p) => p && typeof p.a === "string" && p.a.trim() && typeof p.b === "string" && p.b.trim())
+      .slice(0, 3)
+      .map((p) => ({ a: p.a.trim(), b: p.b.trim(), dir: p.dir ?? beat.dir ?? "right" })),
+  ];
+  const pairs = rawPairs.map((p) => ({
+    a: p.a,
+    b: p.b,
+    aRef: stageRef(p.a),
+    bRef: stageRef(p.b),
+    vec: clashVector(p.dir),
+  }));
+  const primary = pairs[0]!;
+  const aTarget = primary.a;
+  const bTarget = primary.b;
+  const vec = primary.vec;
+  const multi = pairs.length > 1;
   const style = beat.style ?? "duel";
   const mood = beat.mood ?? (style === "brawl" ? "comic" : style === "cross" ? "serious" : "comic");
   const pace = beat.pace ?? (mood === "desperate" || mood === "heavy" ? "slow" : "normal");
@@ -603,7 +628,6 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
   const ms = (base: number): number => Math.max(45, Math.round(base * paceMul));
   const rounds = Math.max(1, Math.min(4, Math.round(beat.rounds ?? (style === "cross" ? 1 : 2))));
   const finisher = beat.finisher ?? "none";
-  const vec = clashVector(beat.dir ?? "right");
   const seId = beat.se !== undefined ? beat.se.trim() : "cc0-se-osx-hit-03";
   const showComicEmotes = mood === "comic";
   const commands: Command[] = [];
@@ -611,6 +635,11 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     const f = lookFields({ kind: "look", target, ...fields });
     state.looks.push(f);
     return m2Command("Sprite Look", f);
+  };
+  const pushLookUnique = (touched: Set<string>, target: string, fields: Omit<CutsceneLookBeat, "kind" | "target">): void => {
+    if (touched.has(target)) return;
+    touched.add(target);
+    commands.push(lookCmd(target, fields));
   };
   const particlesCmd = (target: string, preset: ParticlePreset, durationMs: number, sizePercent = 80): Command =>
     m2Command("Particle Effect", particleFields({ kind: "particles", target, preset, durationMs, sizePercent }, true));
@@ -625,68 +654,132 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     return [{ kind: "showAnimation", target: t, animationId: beat.animationId, wait: false }];
   };
 
-  // 먼저 마주 보기
-  commands.push({ kind: "moveEvent", eventId: aRef, route: { moves: [{ kind: "turnToward", target: bRef }], repeat: false, wait: false } });
-  commands.push({ kind: "moveEvent", eventId: bRef, route: { moves: [{ kind: "turnToward", target: aRef }], repeat: false, wait: true } });
+  // 먼저 모든 페어 마주 보기 (마지막 이동만 wait: true)
+  const turned = new Set<string>();
+  const turnSteps: Array<{ eventId: string; target: string }> = [];
+  for (const p of pairs) {
+    if (!turned.has(p.aRef)) { turned.add(p.aRef); turnSteps.push({ eventId: p.aRef, target: p.bRef }); }
+    if (!turned.has(p.bRef)) { turned.add(p.bRef); turnSteps.push({ eventId: p.bRef, target: p.aRef }); }
+  }
+  turnSteps.forEach((step, idx) => {
+    commands.push({
+      kind: "moveEvent",
+      eventId: step.eventId,
+      route: { moves: [{ kind: "turnToward", target: step.target }], repeat: false, wait: idx === turnSteps.length - 1 },
+    });
+  });
 
   if (style === "cross") {
     // 진지한 일섬(엇갈림 결투): 말풍선 없음 → 긴 대치 정적 → 낮게 자세 잡기 → 잔상 긋고 엇갈림 → 정적 뒤 피격
     commands.push({ kind: "wait", ms: ms(420) });
     // 1) 자세 낮추고 기 모음
-    commands.push(
-      lookCmd(aTarget, { reset: true, pose: "crouch", offsetX: -vec.dx * 5, offsetY: -vec.dy * 5 }),
-      lookCmd(bTarget, { reset: true, pose: "crouch", offsetX: vec.dx * 5, offsetY: vec.dy * 5 }),
-      { kind: "wait", ms: ms(280) },
-    );
+    let touched = new Set<string>();
+    for (const p of pairs) {
+      pushLookUnique(touched, p.a, { reset: true, pose: "crouch", offsetX: -p.vec.dx * 5, offsetY: -p.vec.dy * 5 });
+      pushLookUnique(touched, p.b, { reset: true, pose: "crouch", offsetX: p.vec.dx * 5, offsetY: p.vec.dy * 5 });
+    }
+    commands.push({ kind: "wait", ms: ms(280) });
     // 2) 고속 교차 일섬(잔상 + 날카로운 작은 섬광 + 짧은 히트스톱)
+    touched = new Set<string>();
+    for (const p of pairs) {
+      pushLookUnique(touched, p.a, { reset: true, pose: "slash", offsetX: p.vec.dx * 22, offsetY: p.vec.dy * 22, afterimage: true, squash: 1.08 });
+      pushLookUnique(touched, p.b, { reset: true, pose: "slash", offsetX: -p.vec.dx * 22, offsetY: -p.vec.dy * 22, afterimage: true, squash: 1.08 });
+      commands.push(particlesCmd(p.b, "sparkle", 260, multi ? 60 : 75));
+    }
     commands.push(
-      lookCmd(aTarget, { reset: true, pose: "slash", offsetX: vec.dx * 22, offsetY: vec.dy * 22, afterimage: true, squash: 1.08 }),
-      lookCmd(bTarget, { reset: true, pose: "slash", offsetX: -vec.dx * 22, offsetY: -vec.dy * 22, afterimage: true, squash: 1.08 }),
-      particlesCmd(bTarget, "sparkle", 260, 75),
       ...animCmd(bTarget),
       ...seCmd(),
       shakeCmd(mood === "heavy" ? 6 : 3, 130),
       { kind: "wait", ms: ms(120) },
     );
-    // 3) 스쳐 지나간 뒤 정적 (둘 다 반대편에 선 채 잠시 침묵)
-    commands.push(
-      lookCmd(aTarget, { reset: true, offsetX: vec.dx * 22, offsetY: vec.dy * 22 }),
-      lookCmd(bTarget, { reset: true, offsetX: -vec.dx * 22, offsetY: -vec.dy * 22 }),
-      { kind: "wait", ms: ms(380) },
-    );
+    // 3) 스쳐 지나간 뒤 정적 (반대편에 선 채 잠시 침묵)
+    touched = new Set<string>();
+    for (const p of pairs) {
+      pushLookUnique(touched, p.a, { reset: true, offsetX: p.vec.dx * 22, offsetY: p.vec.dy * 22 });
+      pushLookUnique(touched, p.b, { reset: true, offsetX: -p.vec.dx * 22, offsetY: -p.vec.dy * 22 });
+    }
+    commands.push({ kind: "wait", ms: ms(380) });
     // 4) 뒤늦게 승부가 갈리는 피격 충격
     const loser = finisher === "fallA" || finisher === "kneelA" ? aTarget : bTarget;
     const loserSign = loser === aTarget ? 1 : -1;
+    touched = new Set<string>();
+    pushLookUnique(touched, loser, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: vec.dx * 22 * loserSign, offsetY: vec.dy * 22 * loserSign, squash: 0.8 });
+    for (let pi = 1; pi < pairs.length; pi += 1) {
+      const p = pairs[pi]!;
+      pushLookUnique(touched, p.b, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: -p.vec.dx * 22, offsetY: -p.vec.dy * 22, squash: 0.8 });
+    }
     commands.push(
-      lookCmd(loser, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: vec.dx * 22 * loserSign, offsetY: vec.dy * 22 * loserSign, squash: 0.8 }),
       particlesCmd(loser, "dust", 280, 70),
       ...seCmd(),
       shakeCmd(3, 140),
       { kind: "wait", ms: 90 },
-      lookCmd(loser, { reset: true, pose: "hurt", offsetX: vec.dx * 22 * loserSign, offsetY: vec.dy * 22 * loserSign, shiver: true, squash: 0.82 }),
-      { kind: "wait", ms: ms(220) },
     );
+    touched = new Set<string>();
+    pushLookUnique(touched, loser, { reset: true, pose: "hurt", offsetX: vec.dx * 22 * loserSign, offsetY: vec.dy * 22 * loserSign, shiver: true, squash: 0.82 });
+    for (let pi = 1; pi < pairs.length; pi += 1) {
+      const p = pairs[pi]!;
+      pushLookUnique(touched, p.b, { reset: true, pose: "hurt", offsetX: -p.vec.dx * 22, offsetY: -p.vec.dy * 22, shiver: true, squash: 0.82 });
+    }
+    commands.push({ kind: "wait", ms: ms(220) });
   } else if (style === "brawl") {
-    // 담백한 만화식 투닥투닥 난투
-    if (showComicEmotes) commands.push(emoteCmd(aTarget, "anger", 700), emoteCmd(bTarget, "exclamation", 700));
+    // 담백한 만화식 투닥투닥 난투 (다인 페어는 위상을 엇갈리게 배치해 동시 난투감 강조)
+    if (showComicEmotes) {
+      const emoted = new Set<string>();
+      for (let pi = 0; pi < pairs.length; pi += 1) {
+        const p = pairs[pi]!;
+        if (!emoted.has(p.a)) { emoted.add(p.a); commands.push(emoteCmd(p.a, pi % 2 === 0 ? "anger" : "exclamation", 700)); }
+        if (!emoted.has(p.b)) { emoted.add(p.b); commands.push(emoteCmd(p.b, pi % 2 === 0 ? "exclamation" : "anger", 700)); }
+      }
+    }
     for (let r = 0; r < rounds; r += 1) {
-      const swap = r % 2 === 1 ? -1 : 1;
+      // 겹치는 인물이 있는 페어(예: 3인 난투 (A,B)+(C,B))는 역할(push/hurt)이 충돌하지 않도록 위상을 정렬한다.
+      const roles = new Map<string, "push" | "hurt">();
+      const roundPlans: Array<{ p: (typeof pairs)[number]; aPushes: boolean; swap: number }> = [];
+      for (let pi = 0; pi < pairs.length; pi += 1) {
+        const p = pairs[pi]!;
+        let aPushes = (r + pi) % 2 === 0;
+        const knownA = roles.get(p.a);
+        const knownB = roles.get(p.b);
+        if (knownA !== undefined && knownB !== undefined && knownA === knownB) {
+          // 두 인물이 이미 같은 역할이면 이 라운드에서 충돌하는 타격을 생략
+          continue;
+        }
+        if (knownA !== undefined) aPushes = knownA === "push";
+        else if (knownB !== undefined) aPushes = knownB === "hurt";
+        roles.set(p.a, aPushes ? "push" : "hurt");
+        roles.set(p.b, aPushes ? "hurt" : "push");
+        roundPlans.push({ p, aPushes, swap: aPushes ? 1 : -1 });
+      }
+      let touched = new Set<string>();
+      const dusted = new Set<string>();
+      for (const { p, aPushes, swap } of roundPlans) {
+        pushLookUnique(touched, p.a, { reset: true, pose: aPushes ? "push" : "hurt", offsetX: p.vec.dx * 13 * swap, offsetY: p.vec.dy * 13 * swap, shiver: true, squash: 0.9, ...(!aPushes ? { tint: "white", tintFill: true } : {}) });
+        pushLookUnique(touched, p.b, { reset: true, pose: aPushes ? "hurt" : "push", offsetX: -p.vec.dx * 13 * swap, offsetY: -p.vec.dy * 13 * swap, shiver: true, squash: 0.86, ...(aPushes ? { tint: "white", tintFill: true } : {}) });
+        const hitTarget = aPushes ? p.b : p.a;
+        if (!dusted.has(hitTarget)) {
+          dusted.add(hitTarget);
+          commands.push(particlesCmd(hitTarget, "dust", 320, multi ? 65 : 85));
+        }
+      }
       commands.push(
-        lookCmd(aTarget, { reset: true, pose: r % 2 === 0 ? "push" : "hurt", offsetX: vec.dx * 13 * swap, offsetY: vec.dy * 13 * swap, shiver: true, squash: 0.9, ...(r % 2 === 1 ? { tint: "white", tintFill: true } : {}) }),
-        lookCmd(bTarget, { reset: true, pose: r % 2 === 0 ? "hurt" : "push", offsetX: -vec.dx * 13 * swap, offsetY: -vec.dy * 13 * swap, shiver: true, squash: 0.86, ...(r % 2 === 0 ? { tint: "white", tintFill: true } : {}) }),
-        particlesCmd(r % 2 === 0 ? bTarget : aTarget, "dust", 320, 85),
         ...animCmd(r % 2 === 0 ? bTarget : aTarget),
         ...seCmd(),
         shakeCmd(3, 120),
         { kind: "wait", ms: ms(90) },
-        lookCmd(aTarget, { tint: "none", offsetX: vec.dx * 8 * swap, offsetY: vec.dy * 8 * swap, shiver: true }),
-        lookCmd(bTarget, { tint: "none", offsetX: -vec.dx * 8 * swap, offsetY: -vec.dy * 8 * swap, shiver: true }),
-        { kind: "wait", ms: ms(170) },
       );
+      touched = new Set<string>();
+      for (const { p, swap } of roundPlans) {
+        pushLookUnique(touched, p.a, { tint: "none", offsetX: p.vec.dx * 8 * swap, offsetY: p.vec.dy * 8 * swap, shiver: true });
+        pushLookUnique(touched, p.b, { tint: "none", offsetX: -p.vec.dx * 8 * swap, offsetY: -p.vec.dy * 8 * swap, shiver: true });
+      }
+      commands.push({ kind: "wait", ms: ms(170) });
+    }
+    const endTouched = new Set<string>();
+    for (const p of pairs) {
+      pushLookUnique(endTouched, p.a, { reset: true, offsetX: -p.vec.dx * 7, offsetY: -p.vec.dy * 7, squash: 0.9 });
+      pushLookUnique(endTouched, p.b, { reset: true, offsetX: p.vec.dx * 10, offsetY: p.vec.dy * 10, pose: "hurt", squash: 0.82 });
     }
     commands.push(
-      lookCmd(aTarget, { reset: true, offsetX: -vec.dx * 7, offsetY: -vec.dy * 7, squash: 0.9 }),
-      lookCmd(bTarget, { reset: true, offsetX: vec.dx * 10, offsetY: vec.dy * 10, pose: "hurt", squash: 0.82 }),
       particlesCmd(bTarget, "dust", 300, 80),
       ...seCmd(),
       shakeCmd(3, 140),
@@ -705,65 +798,116 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     // 진지·묵직·지침 분위기는 첫 합 전 대치 정적(눈싸움)을 둔다
     if (serious) {
       if (mood === "desperate") {
-        commands.push(
-          lookCmd(aTarget, { reset: true, pose: "crouch", shiver: true }),
-          lookCmd(bTarget, { reset: true, pose: "crouch" }),
-          { kind: "wait", ms: ms(300) },
-          lookCmd(aTarget, { reset: true }),
-          lookCmd(bTarget, { reset: true }),
-        );
+        let touched = new Set<string>();
+        for (const p of pairs) {
+          pushLookUnique(touched, p.a, { reset: true, pose: "crouch", shiver: true });
+          pushLookUnique(touched, p.b, { reset: true, pose: "crouch" });
+        }
+        commands.push({ kind: "wait", ms: ms(300) });
+        touched = new Set<string>();
+        for (const p of pairs) {
+          pushLookUnique(touched, p.a, { reset: true });
+          pushLookUnique(touched, p.b, { reset: true });
+        }
       } else {
         commands.push({ kind: "wait", ms: ms(280) });
       }
     }
 
     for (let r = 0; r < rounds; r += 1) {
-      const aAttacks = r % 2 === 0;
-      const atk = aAttacks ? aTarget : bTarget;
-      const def = aAttacks ? bTarget : aTarget;
-      const dirSign = aAttacks ? 1 : -1;
-      const adx = vec.dx * dirSign;
-      const ady = vec.dy * dirSign;
+      // 겹치는 인물이 있는 페어(예: 3인 duel/shove (A,B)+(C,B))는 공격자/방어자 역할이 충돌하지 않도록 위상을 정렬한다.
+      const roles = new Map<string, "atk" | "def">();
+      const roundPlans: Array<{ p: (typeof pairs)[number]; atk: string; def: string; adx: number; ady: number }> = [];
+      for (let pi = 0; pi < pairs.length; pi += 1) {
+        const p = pairs[pi]!;
+        let aAttacks = (r + pi) % 2 === 0;
+        const knownA = roles.get(p.a);
+        const knownB = roles.get(p.b);
+        if (knownA !== undefined && knownB !== undefined && knownA === knownB) continue;
+        if (knownA !== undefined) aAttacks = knownA === "atk";
+        else if (knownB !== undefined) aAttacks = knownB === "def";
+        roles.set(p.a, aAttacks ? "atk" : "def");
+        roles.set(p.b, aAttacks ? "def" : "atk");
+        const dirSign = aAttacks ? 1 : -1;
+        roundPlans.push({
+          p,
+          atk: aAttacks ? p.a : p.b,
+          def: aAttacks ? p.b : p.a,
+          adx: p.vec.dx * dirSign,
+          ady: p.vec.dy * dirSign,
+        });
+      }
 
       // 1) 예비 동작
-      if (r === 0 && showComicEmotes) commands.push(emoteCmd(atk, "anger", 520));
-      commands.push(
-        lookCmd(atk, { reset: true, ...(mood === "heavy" ? { pose: "crouch" } : {}), offsetX: -adx * windupPx, offsetY: -ady * windupPx, squash: mood === "heavy" ? 0.85 : 0.91, ...(mood === "desperate" ? { shiver: true } : {}) }),
-        lookCmd(def, { reset: true, pose: style === "duel" && (r > 0 || mood === "serious") ? "guard" : "normal" }),
-        { kind: "wait", ms: ms(mood === "heavy" ? 190 : mood === "desperate" ? 180 : 120) },
-      );
+      let touched = new Set<string>();
+      for (const { atk, def, adx, ady } of roundPlans) {
+        if (r === 0 && showComicEmotes && !touched.has(atk)) commands.push(emoteCmd(atk, "anger", 520));
+        pushLookUnique(touched, atk, { reset: true, ...(mood === "heavy" ? { pose: "crouch" } : {}), offsetX: -adx * windupPx, offsetY: -ady * windupPx, squash: mood === "heavy" ? 0.85 : 0.91, ...(mood === "desperate" ? { shiver: true } : {}) });
+        pushLookUnique(touched, def, { reset: true, pose: style === "duel" && (r > 0 || mood === "serious") ? "guard" : "normal" });
+      }
+      commands.push({ kind: "wait", ms: ms(mood === "heavy" ? 190 : mood === "desperate" ? 180 : 120) });
+
       // 2) 돌진 & 충돌
+      touched = new Set<string>();
+      const sparked = new Set<string>();
+      for (const { atk, def, adx, ady } of roundPlans) {
+        pushLookUnique(touched, atk, { reset: true, pose: attackPose, offsetX: adx * lungePx, offsetY: ady * lungePx, squash: mood === "heavy" ? 1.1 : 1.05, ...(mood === "serious" ? { afterimage: true } : {}) });
+        pushLookUnique(touched, def, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: adx * 4, offsetY: ady * 4, squash: mood === "heavy" ? 0.76 : 0.82 });
+        if (!sparked.has(def)) {
+          sparked.add(def);
+          commands.push(particlesCmd(def, style === "shove" || mood === "desperate" ? "dust" : "sparkle", 240, multi ? 55 : mood === "heavy" ? 85 : 65));
+        }
+      }
       commands.push(
-        lookCmd(atk, { reset: true, pose: attackPose, offsetX: adx * lungePx, offsetY: ady * lungePx, squash: mood === "heavy" ? 1.1 : 1.05, ...(mood === "serious" ? { afterimage: true } : {}) }),
-        lookCmd(def, { reset: true, pose: "hurt", tint: "white", tintFill: true, offsetX: adx * 4, offsetY: ady * 4, squash: mood === "heavy" ? 0.76 : 0.82 }),
-        particlesCmd(def, style === "shove" || mood === "desperate" ? "dust" : "sparkle", 240, mood === "heavy" ? 85 : 65),
-        ...animCmd(def),
+        ...animCmd(r % 2 === 0 ? bTarget : aTarget),
         ...seCmd(),
         shakeCmd(shakePower, mood === "heavy" ? 180 : 110),
         { kind: "wait", ms: ms(hitStopBase) },
       );
+
       // 3) 피격 반동 & 떨림
-      commands.push(
-        lookCmd(atk, { reset: true, pose: attackPose, offsetX: adx * Math.round(lungePx * 0.5), offsetY: ady * Math.round(lungePx * 0.5) }),
-        lookCmd(def, { reset: true, pose: "hurt", offsetX: adx * recoilPx, offsetY: ady * recoilPx, shiver: true, squash: mood === "heavy" ? 0.76 : 0.8 }),
-        particlesCmd(def, "dust", 240, mood === "heavy" ? 85 : 65),
-        { kind: "wait", ms: ms(mood === "heavy" ? 210 : 170) },
-      );
+      touched = new Set<string>();
+      const dusted = new Set<string>();
+      for (const { atk, def, adx, ady } of roundPlans) {
+        pushLookUnique(touched, atk, { reset: true, pose: attackPose, offsetX: adx * Math.round(lungePx * 0.5), offsetY: ady * Math.round(lungePx * 0.5) });
+        pushLookUnique(touched, def, { reset: true, pose: "hurt", offsetX: adx * recoilPx, offsetY: ady * recoilPx, shiver: true, squash: mood === "heavy" ? 0.76 : 0.8 });
+        if (!dusted.has(def)) {
+          dusted.add(def);
+          commands.push(particlesCmd(def, "dust", 240, multi ? 55 : mood === "heavy" ? 85 : 65));
+        }
+      }
+      commands.push({ kind: "wait", ms: ms(mood === "heavy" ? 210 : 170) });
+
       // 4) 원위치 복귀 & 호흡 (지친/느린 싸움은 다음 합 전 숨 고르기)
-      commands.push(
-        lookCmd(atk, { reset: true, ...(mood === "desperate" ? { pose: "crouch" } : {}) }),
-        lookCmd(def, { reset: true, ...(mood === "desperate" ? { pose: "crouch", shiver: true } : {}) }),
-        { kind: "wait", ms: ms(mood === "desperate" ? 260 : serious ? 200 : 130) },
-      );
+      touched = new Set<string>();
+      for (const { atk, def } of roundPlans) {
+        pushLookUnique(touched, atk, { reset: true, ...(mood === "desperate" ? { pose: "crouch" } : {}) });
+        pushLookUnique(touched, def, { reset: true, ...(mood === "desperate" ? { pose: "crouch", shiver: true } : {}) });
+      }
+      commands.push({ kind: "wait", ms: ms(mood === "desperate" ? 260 : serious ? 200 : 130) });
     }
   }
 
-  // 마무리 처리 (진지한 분위기는 땀 말풍선 없이 무릎 꿇기/쓰러짐으로 여운 유지)
+  // 마무리 처리 (진지한 분위기는 땀 말풍선 없이 무릎 꿇기/쓰러짐으로 여운 유지; 추가 페어는 깔끔히 원복)
   const crossShift = style === "cross" ? 22 : 0;
+  const resetExtras = (skip: ReadonlySet<string>): Command[] => {
+    const out: Command[] = [];
+    const seen = new Set(skip);
+    for (let pi = 1; pi < pairs.length; pi += 1) {
+      const p = pairs[pi]!;
+      for (const actor of [p.a, p.b]) {
+        if (seen.has(actor)) continue;
+        seen.add(actor);
+        out.push(lookCmd(actor, { reset: true }));
+      }
+    }
+    return out;
+  };
   if (finisher === "kneelA") {
     commands.push(
       lookCmd(aTarget, { reset: true, pose: "crouch", offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift, shiver: true }),
       lookCmd(bTarget, { reset: true, offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+      ...resetExtras(new Set([aTarget, bTarget])),
       { kind: "wait", ms: ms(300) },
       lookCmd(aTarget, { reset: true, pose: "crouch", offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
     );
@@ -771,6 +915,7 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     commands.push(
       lookCmd(aTarget, { reset: true, offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
       lookCmd(bTarget, { reset: true, pose: "crouch", offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift, shiver: true }),
+      ...resetExtras(new Set([aTarget, bTarget])),
       { kind: "wait", ms: ms(300) },
       lookCmd(bTarget, { reset: true, pose: "crouch", offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
     );
@@ -778,6 +923,7 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     commands.push(
       lookCmd(aTarget, { reset: true, pose: vec.dx >= 0 ? "fallenLeft" : "fallen", offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
       lookCmd(bTarget, { reset: true, offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+      ...resetExtras(new Set([aTarget, bTarget])),
       ...(showComicEmotes ? [emoteCmd(aTarget, "sweat", 700)] : []),
       { kind: "wait", ms: ms(260) },
     );
@@ -785,6 +931,7 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     commands.push(
       lookCmd(aTarget, { reset: true, offsetX: vec.dx * crossShift, offsetY: vec.dy * crossShift }),
       lookCmd(bTarget, { reset: true, pose: vec.dx >= 0 ? "fallen" : "fallenLeft", offsetX: -vec.dx * crossShift, offsetY: -vec.dy * crossShift }),
+      ...resetExtras(new Set([aTarget, bTarget])),
       ...(showComicEmotes ? [emoteCmd(bTarget, "sweat", 700)] : []),
       { kind: "wait", ms: ms(260) },
     );
@@ -792,12 +939,13 @@ function compileClashBeat(beat: CutsceneClashBeat, state: CompileState): Command
     commands.push(
       lookCmd(aTarget, { reset: true }),
       lookCmd(bTarget, { reset: true, pose: "hurt", offsetX: vec.dx * 12, offsetY: vec.dy * 12, shiver: true, squash: 0.82 }),
+      ...resetExtras(new Set([aTarget, bTarget])),
       particlesCmd(bTarget, "dust", 320, 75),
       { kind: "wait", ms: ms(220) },
       lookCmd(bTarget, { reset: true }),
     );
   } else {
-    commands.push(lookCmd(aTarget, { reset: true }), lookCmd(bTarget, { reset: true }));
+    commands.push(lookCmd(aTarget, { reset: true }), lookCmd(bTarget, { reset: true }), ...resetExtras(new Set([aTarget, bTarget])));
   }
   return commands;
 }
@@ -1522,6 +1670,20 @@ function validateKnownBeat(beat: CutsceneBeat, path: string, errors: string[]): 
   if ((beat.kind === "faceEachOther" || beat.kind === "clash") && (typeof beat.a !== "string" || !beat.a.trim() || typeof beat.b !== "string" || !beat.b.trim())) {
     errors.push(`${path}: ${beat.kind} 에는 두 인물 a·b('player' 또는 이벤트 id)가 필요합니다.`);
   }
+  if (beat.kind === "clash" && beat.extraPairs !== undefined) {
+    if (!Array.isArray(beat.extraPairs)) {
+      errors.push(`${path}.extraPairs: 배열이어야 합니다(최대 3쌍).`);
+    } else {
+      if (beat.extraPairs.length > 3) {
+        errors.push(`${path}.extraPairs: 최대 3쌍까지 지정할 수 있습니다(현재 ${beat.extraPairs.length}쌍).`);
+      }
+      beat.extraPairs.forEach((p, idx) => {
+        if (!isRecord(p) || typeof p.a !== "string" || !p.a.trim() || typeof p.b !== "string" || !p.b.trim()) {
+          errors.push(`${path}.extraPairs[${idx}]: 동시 난투 페어에는 두 인물 a·b가 필요합니다.`);
+        }
+      });
+    }
+  }
   // fade 는 색을 못 고른다(검정뿐). 모델이 tint/fade/color 로 흰색을 요청하면 조용히 검정이 됐다.
   if (beat.kind === "fade") {
     const stray = (["color", "tint", "fade"] as const).filter((key) => (beat as Record<string, unknown>)[key] !== undefined);
@@ -1585,7 +1747,9 @@ function referencedEventIds(beat: CutsceneBeat): readonly string[] {
     return target && target !== "player" && target !== "this-event" ? [target] : [];
   }
   if (beat.kind === "approach" || beat.kind === "faceToward" || beat.kind === "faceEachOther" || beat.kind === "clash" || beat.kind === "say" || beat.kind === "exitVia" || beat.kind === "enterVia") {
-    const refs = beat.kind === "faceEachOther" || beat.kind === "clash" ? [beat.a, beat.b]
+    const refs = beat.kind === "clash"
+      ? [beat.a, beat.b, ...(Array.isArray(beat.extraPairs) ? beat.extraPairs : []).flatMap((p) => (isRecord(p) ? [p.a, p.b] : []))]
+      : beat.kind === "faceEachOther" ? [beat.a, beat.b]
       : beat.kind === "say" ? [beat.actor, beat.to]
       : beat.kind === "approach" || beat.kind === "faceToward" ? [beat.actor, beat.target]
       : [beat.actor, beat.door];

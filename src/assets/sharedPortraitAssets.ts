@@ -114,44 +114,44 @@ const modernPortraits = MODERN_PORTRAIT_SETS.flatMap((set) => {
  * 한 게임의 캐스트를 위해 같은 경로(portraits2 시트 → 정리)로 새로 그린 흉상 세트. 대사 표정 5개·흉상만.
  * 폴른 스타 심문관 발렌(2026-10-25, scripts/content/portraits/fallen_valen.py → cast-portrait 하네스 눈가림 검수 통과).
  */
-export const CAST_PORTRAIT_SETS: readonly { readonly stem: string; readonly name: string }[] = [
+export const CAST_PORTRAIT_SETS: readonly { readonly stem: string; readonly name: string; readonly hasFull?: boolean }[] = [
   { stem: "fs-inquisitor-valen", name: "심문관 · 푸른 장발 금테" },
-  { stem: "sc-blaze-ace", name: "열혈 에이스 카이" },
-  { stem: "sc-flora-botanist", name: "약초 원예사 플로라" },
-  { stem: "sc-volt-skater", name: "일렉트릭 보더 볼트" },
-  { stem: "sc-nurse-serena", name: "몬스터 치유사 세레나" },
-  { stem: "sc-bug-leo", name: "곤충채집 소년 레오" },
-  { stem: "sc-prof-cedar", name: "몬스터 생태박사 시더" },
-  { stem: "sc-frost-kimono", name: "설산 무녀 관장 유키" },
-  { stem: "sc-ruin-hiker", name: "고대유적 탐사가 바위" },
-  { stem: "sc-pyro-leader", name: "화염 관장 볼케이노" },
-  { stem: "sc-aqua-diver", name: "심해 관장 코랄" },
-  { stem: "sc-thunder-dj", name: "일렉트로 관장 비트" },
-  { stem: "sc-fighting-sensei", name: "격투 사범 강철" },
-  { stem: "sc-psychic-oracle", name: "점성술 관장 루나" },
-  { stem: "sc-steel-knight", name: "강철 관장 아이언" },
-  { stem: "sc-dragon-tamer", name: "드래곤 관장 드레이크" },
-  { stem: "sc-fairy-idol", name: "페어리 스타 리본" },
-  { stem: "sc-rival-silver", name: "냉혹한 라이벌 실버" },
-  { stem: "sc-rival-bianca", name: "명랑 라이벌 벨라" },
-  { stem: "sc-nebula-grunt-m", name: "네뷸라단 단원 남" },
-  { stem: "sc-nebula-grunt-f", name: "네뷸라단 단원 여" },
-  { stem: "sc-nebula-admin", name: "네뷸라단 간부 아레스" },
-  { stem: "sc-ranger-red", name: "몬스터 레인저 레온" },
-  { stem: "sc-biker-punk", name: "폭주 배틀러 스파크" },
-  { stem: "sc-hex-medium", name: "영계 영매사 미즈키" },
-  { stem: "sc-mart-clerk", name: "상점 점원 민트" },
-  { stem: "sc-breeder-hana", name: "몬스터 브리더 하나" },
-  { stem: "sc-chef-pierre", name: "배틀 카페 셰프 피에르" },
-  { stem: "sc-sailor-anchovy", name: "항구 선원 마린" },
-  { stem: "sc-gentleman-duke", name: "신사 수집가 아서" },
-  { stem: "sc-school-kid", name: "트레이너 스쿨 유나" },
-  { stem: "sc-archaeo-curator", name: "박물관 학예사 올리비아" },
-  { stem: "sc-officer-patrol", name: "마을 순찰경관 제니" },
+  { stem: "sc-blaze-ace", name: "열혈 에이스 카이", hasFull: true },
+  { stem: "sc-flora-botanist", name: "약초 원예사 플로라", hasFull: true },
+  { stem: "sc-volt-skater", name: "일렉트릭 보더 볼트", hasFull: true },
+  { stem: "sc-nurse-serena", name: "몬스터 치유사 세레나", hasFull: true },
+  { stem: "sc-bug-leo", name: "곤충채집 소년 레오", hasFull: true },
+  { stem: "sc-prof-cedar", name: "몬스터 생태박사 시더", hasFull: true },
+  { stem: "sc-frost-kimono", name: "설산 무녀 관장 유키", hasFull: true },
+  { stem: "sc-ruin-hiker", name: "고대유적 탐사가 바위", hasFull: true },
+  { stem: "sc-pyro-leader", name: "화염 관장 볼케이노", hasFull: true },
+  { stem: "sc-aqua-diver", name: "심해 관장 코랄", hasFull: true },
+  { stem: "sc-thunder-dj", name: "일렉트로 관장 비트", hasFull: true },
+  { stem: "sc-fighting-sensei", name: "격투 사범 강철", hasFull: true },
+  { stem: "sc-psychic-oracle", name: "점성술 관장 루나", hasFull: true },
+  { stem: "sc-steel-knight", name: "강철 관장 아이언", hasFull: true },
+  { stem: "sc-dragon-tamer", name: "드래곤 관장 드레이크", hasFull: true },
+  { stem: "sc-fairy-idol", name: "페어리 스타 리본", hasFull: true },
+  { stem: "sc-rival-silver", name: "냉혹한 라이벌 실버", hasFull: true },
+  { stem: "sc-rival-bianca", name: "명랑 라이벌 벨라", hasFull: true },
+  { stem: "sc-nebula-grunt-m", name: "네뷸라단 단원 남", hasFull: true },
+  { stem: "sc-nebula-grunt-f", name: "네뷸라단 단원 여", hasFull: true },
+  { stem: "sc-nebula-admin", name: "네뷸라단 간부 아레스", hasFull: true },
+  { stem: "sc-ranger-red", name: "몬스터 레인저 레온", hasFull: true },
+  { stem: "sc-biker-punk", name: "폭주 배틀러 스파크", hasFull: true },
+  { stem: "sc-hex-medium", name: "영계 영매사 미즈키", hasFull: true },
+  { stem: "sc-mart-clerk", name: "상점 점원 민트", hasFull: true },
+  { stem: "sc-breeder-hana", name: "몬스터 브리더 하나", hasFull: true },
+  { stem: "sc-chef-pierre", name: "배틀 카페 셰프 피에르", hasFull: true },
+  { stem: "sc-sailor-anchovy", name: "항구 선원 마린", hasFull: true },
+  { stem: "sc-gentleman-duke", name: "신사 수집가 아서", hasFull: true },
+  { stem: "sc-school-kid", name: "트레이너 스쿨 유나", hasFull: true },
+  { stem: "sc-archaeo-curator", name: "박물관 학예사 올리비아", hasFull: true },
+  { stem: "sc-officer-patrol", name: "마을 순찰경관 제니", hasFull: true },
 ];
 const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
-  return SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.map((expression) => ({
+  const busts = SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.map((expression) => ({
     id: sharedPortraitId(setId, "bust", expression),
     name: `${set.name} · ${MODE_LABELS.bust} ${SHARED_PORTRAIT_EXPRESSION_LABELS[expression]}`,
     path: `assets/shared/portraits/${set.stem}/bust-${expression}.png`,
@@ -160,6 +160,19 @@ const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
     expression,
     rendering: "pixel" as const,
   }));
+  if (!set.hasFull) return busts;
+  return [
+    ...busts,
+    {
+      id: sharedPortraitId(setId, "full", "base"),
+      name: `${set.name} · ${MODE_LABELS.full} ${SHARED_PORTRAIT_EXPRESSION_LABELS.base}`,
+      path: `assets/shared/portraits/${set.stem}/full-base.png`,
+      setId,
+      mode: "full" as const,
+      expression: "base" as const,
+      rendering: "pixel" as const,
+    },
+  ];
 });
 /**
  * FantasyPeople 칩셋(oprn-charset-fantasy-people1~)의 짝 흉상·전신 도트 초상(2026-11-29, 72px 흉상·144px 전신·24색 이진 알파).
@@ -612,6 +625,18 @@ export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
   { stem: "mon-m6-5", name: "지니", faceId: "generated-faceset-missing-party-monster2-07" },
   { stem: "mon-m6-6", name: "키메라", faceId: "generated-faceset-missing-party-monster2-08" },
   { stem: "mon-m6-7", name: "타락 천사", faceId: "generated-faceset-missing-party-monster2-09" },
+  { stem: "ub-archlich-overlord", name: "리치 대군주", faceId: "generated-faceset-missing-undead-boss1-00" },
+  { stem: "ub-bone-dragon", name: "고대 해골 드래곤", faceId: "generated-faceset-missing-undead-boss1-01" },
+  { stem: "ub-flesh-abomination", name: "거대 시체 누더기 괴수", faceId: "generated-faceset-missing-undead-boss1-02" },
+  { stem: "ub-dread-deathlord", name: "심연 사령 기마왕", faceId: "generated-faceset-missing-undead-boss1-03" },
+  { stem: "veh-raft", name: "뗏목", faceId: "generated-faceset-missing-party-vehicles-00" },
+  { stem: "veh-boat", name: "배", faceId: "generated-faceset-missing-party-vehicles-01" },
+  { stem: "veh-ship", name: "함선", faceId: "generated-faceset-missing-party-vehicles-02" },
+  { stem: "veh-balloon", name: "열기구", faceId: "generated-faceset-missing-party-vehicles-03" },
+  { stem: "veh-airship", name: "굴착기", faceId: "generated-faceset-missing-party-vehicles-04" },
+  { stem: "veh-tank", name: "탱크", faceId: "generated-faceset-missing-party-vehicles-05" },
+  { stem: "veh-seaplane", name: "비공정", faceId: "generated-faceset-missing-party-vehicles-06" },
+  { stem: "veh-spaceship", name: "우주선", faceId: "generated-faceset-missing-party-vehicles-07" },
 ];
 const pairedCharsetPortraits = PAIRED_CHARSET_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;

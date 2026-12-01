@@ -6,6 +6,53 @@
 
 <!-- releases -->
 
+## 0.493.0 — 2026-12-01
+
+### 주요 변경
+
+- **opening,art** — default generated key art to cohesive pixel art matching game resolution (#5657) (`9c41ac6`)
+
+### 기능
+
+- **opening,art** — default generated key art to cohesive pixel art matching game resolution (#5657) (`9c41ac6`)
+
+## 0.492.0 — 2026-12-01
+
+### 주요 변경
+
+- **cutscene,ai** — support simultaneous multi-NPC clash, auto-approach, and page.name NPC reuse (#5647) (`ad998ac`)
+
+### 기능
+
+- **cutscene,ai** — support simultaneous multi-NPC clash, auto-approach, and page.name NPC reuse (#5647) (`ad998ac`)
+
+## 0.491.0 — 2026-12-01
+
+### 주요 변경
+
+- **opening** — unlock custom freeform shots, template remixing, and multi-resolution stages (#5649) (`6154bdb`)
+- **opening** — preserve center anchor on custom background layers and default glow config (#5652) (`0072767`)
+- **editor** — clearly distinguish in-progress and completed threads in popover (#5651) (`3ea6d81`)
+
+### 기능
+
+- **opening** — unlock custom freeform shots, template remixing, and multi-resolution stages (#5649) (`6154bdb`)
+
+### 수정
+
+- **opening** — preserve center anchor on custom background layers and default glow config (#5652) (`0072767`)
+- **editor** — clearly distinguish in-progress and completed threads in popover (#5651) (`3ea6d81`)
+
+## 0.490.0 — 2026-12-01
+
+### 주요 변경
+
+- **assets** — complete final 44 portraits — UndeadBoss1 3×3 bosses (4), ScarloxyPeople 15–18 full-body (32), and Vehicles (8) (#5646) (`73f14e0`)
+
+### 기능
+
+- **assets** — complete final 44 portraits — UndeadBoss1 3×3 bosses (4), ScarloxyPeople 15–18 full-body (32), and Vehicles (8) (#5646) (`73f14e0`)
+
 ## 0.489.0 — 2026-11-30
 
 ### 주요 변경

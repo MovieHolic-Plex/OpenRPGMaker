@@ -9,6 +9,8 @@ import { V2Session } from "@/ai/v2/turn/session";
 import { DIRECTOR_TEMPLATES, OPENING_DIRECTOR_TOOLS } from "@/editor/tools/openingDirectorTools";
 import { validateOpeningAnimatic } from "@/project/openingAnimatic";
 import { isMovingPictureShot } from "@/project/openingQuality";
+import { buildCinematicStillPrompt } from "@/editor/openingImageGeneration";
+import { buildTitleArtPrompt } from "@/editor/tools/titleArtTools";
 import { OPENING_STAGE_TOOLS } from "@/editor/tools/openingStageTools";
 import { coerceToolArgs } from "@/ai/piAgent/argCoerce";
 import { declared } from "./support/declare";
@@ -176,6 +178,7 @@ describe("openingPolicy", () => {
     p.assets.uploaded["cg-2"] = { ...p.assets.uploaded["cg-1"], id: "cg-2", name: "cg2.png" };
     expect(DIRECTOR_TEMPLATES.length).toBeGreaterThanOrEqual(66);
     for (const template of DIRECTOR_TEMPLATES) {
+      if (template === "custom") continue;
       compose.run(p, {
         bpm: 92,
         shots: [
@@ -183,6 +186,7 @@ describe("openingPolicy", () => {
             template,
             resourceId: "cg-1",
             afterResourceId: "cg-2",
+            labels: ["고유 헤드라인 1", "고유 헤드라인 2", "고유 헤드라인 3", "고유 헤드라인 4"],
             title: "테스트 타이틀",
             subtitle: "부제목",
             captions: ["첫 번째 대사", "두 번째 대사"],
@@ -198,5 +202,124 @@ describe("openingPolicy", () => {
         expect(isMovingPictureShot(scene!), `${template} should count as moving shot`).toBe(true);
       }
     }
+  });
+
+  it("supports custom freeform shots, hybrid extraLayers/labels remix, and multi-resolution stages", () => {
+    const compose = OPENING_DIRECTOR_TOOLS.find((t) => t.name === "compose_opening")!;
+    const p = createBlankProject() as Project;
+    p.system.playResolution = { width: 1024, height: 768 };
+    p.assets.uploaded["cg-1"] = {
+      id: "cg-1",
+      kind: "backdrop",
+      name: "cg1.png",
+      mimeType: "image/png",
+      dataUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=",
+      width: 1024,
+      height: 768,
+    };
+
+    // 1) Auto-matches project playResolution (1024×768 4:3) + custom shot + remixed newspaper-montage
+    compose.run(p, {
+      bpm: 84,
+      shots: [
+        {
+          id: "bespoke_vinyl",
+          template: "custom",
+          background: "#0d0a16",
+          paper: { kind: "halftone", opacity: 0.25 },
+          resourceId: "cg-1",
+          layers: [
+            { id: "disc", kind: "shape", shape: "ring", x: 512, y: 384, width: 320, height: 320, color: "#f59e0b", keys: { rotation: [{ atMs: 0, value: 0 }, { atMs: 4000, value: 360 }] } },
+            { id: "crack", kind: "path", x: 0, y: 0, width: 1024, height: 768, anchorX: 0, anchorY: 0, color: "#fef08a", path: { points: [[120, 120], [512, 384], [890, 620]], lineWidth: 4, drawMs: 1200, smooth: true } },
+          ],
+          captions: ["바늘이 떨어지자 잊힌 선율이 깨어났다."],
+          durationMs: 4000,
+        },
+        {
+          id: "remixed_news",
+          template: "newspaper-montage",
+          labels: ["호외 · 1948 야간열차 실종", "붉은 악보의 마지막 마디"],
+          extraLayers: [
+            { id: "stamp_custom", kind: "text", x: 512, y: 600, width: 420, height: 48, text: "CASE #48", color: "#ef4444", typography: { fontSize: 28, align: "center", weight: 900, style: "ink" } },
+          ],
+          durationMs: 4000,
+        },
+      ],
+    });
+    const [s0, s1] = p.system.opening!.scenes;
+    expect(s0?.composition?.width).toBe(1024);
+    expect(s0?.composition?.height).toBe(768);
+    expect(s1?.composition?.width).toBe(1024);
+    expect(s1?.composition?.height).toBe(768);
+    expect(() => validateOpeningAnimatic(s0!.composition!, s0!.durationMs)).not.toThrow();
+    expect(() => validateOpeningAnimatic(s1!.composition!, s1!.durationMs)).not.toThrow();
+    expect(isMovingPictureShot(s0!)).toBe(true);
+    const newsTexts = (s1!.composition!.layers.filter((l) => l.kind === "text").map((l) => l.text ?? "")).join(" ");
+    expect(newsTexts).toContain("호외 · 1948 야간열차 실종");
+    expect(newsTexts).toContain("CASE #48");
+    expect(newsTexts).not.toContain("시계탑의 실종");
+
+    // 2) Explicit portrait & retro pixelGrid resolution override + centered custom background anchor & default glow
+    compose.run(p, {
+      width: 1280,
+      height: 720,
+      shots: [{
+        template: "custom",
+        layers: [
+          { id: "bg_center", kind: "image", role: "background", resourceId: "cg-1", x: 640, y: 360, width: 1280, height: 720 },
+          { id: "auto_glow", kind: "glow", x: 640, y: 360, width: 240, height: 240, color: "#38bdf8" },
+        ],
+        durationMs: 3000,
+      }],
+    });
+    const centered = p.system.opening!.scenes[0]!;
+    expect(centered.composition!.layers[0]?.anchorX).toBe(0.5);
+    expect(centered.composition!.layers[0]?.anchorY).toBe(0.5);
+    expect(centered.composition!.layers[1]?.glow).toBeDefined();
+    expect(() => validateOpeningAnimatic(centered.composition!, centered.durationMs)).not.toThrow();
+
+    compose.run(p, {
+      width: 320,
+      height: 240,
+      pixelGrid: { width: 320, height: 240 },
+      shots: [{ template: "clockwork-gears", durationMs: 3000 }],
+    });
+    const retro = p.system.opening!.scenes[0]!;
+    expect(retro.composition?.width).toBe(320);
+    expect(retro.composition?.height).toBe(240);
+    expect(retro.composition?.pixelGrid).toEqual({ width: 320, height: 240 });
+    expect(retro.composition?.upscale).toBe("nearest");
+    expect(() => validateOpeningAnimatic(retro.composition!, retro.durationMs)).not.toThrow();
+  });
+
+  it("defaults generated opening/title/ending art prompts to pixel art matching project aspect unless user specifies another style", async () => {
+    const PNG = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+    const captured: string[] = [];
+    const p = createBlankProject() as Project;
+    p.system.playResolution = { width: 1024, height: 768 };
+    const env = {
+      ctx: { project: p, currentMapId: p.startMapId, assistantRun: true },
+      request: { task: "새 게임 오프닝 만들어 줘", provider: "local-cli:codex", model: "gpt-6.2-sol", mapIds: [], project: p, projectKey: "pixel-default-test" },
+      canGenerateImages: true,
+      generateImage: async (req: { prompt: string }) => { captured.push(req.prompt); return { dataUrl: PNG, mimeType: "image/png", model: "mock", provider: "mock" }; },
+      emit() {},
+      record() {},
+      sideChat: async () => "{}",
+      render: async () => "",
+      checkpoint: async () => {},
+    } as never;
+    const genArt = createV2Tools(env, new V2Session()).find((t) => t.name === "generate_art")!;
+    // 1) Default (no style specified) -> pixel art + 4:3 matching playResolution
+    await genArt.execute("t1", { target: "opening", prompt: "비 내리는 항구 마을의 등대 앞에서 소년이 나침반을 바라본다" } as never, undefined as never);
+    expect(captured[0]).toContain("pixel art");
+    expect(captured[0]).toContain("4:3");
+    // 2) Explicit non-pixel style requested -> honors user's explicit style
+    await genArt.execute("t2", { target: "opening", prompt: "비 내리는 항구 마을의 등대 앞에서 소년이 나침반을 바라본다", style: "warm watercolor storybook illustration" } as never, undefined as never);
+    expect(captured[1]).toContain("warm watercolor storybook illustration");
+    expect(captured[1]).not.toContain("SNES/GBA/Sea of Stars");
+    // 3) Title & opening still prompt helpers also default to pixel art when artStyle is omitted
+    expect(buildCinematicStillPrompt("달빛 아래 성문", "opening")).toContain("pixel art");
+    expect(buildTitleArtPrompt({ prompt: "달빛 아래 성문" })).toContain("pixel art");
+    expect(buildTitleArtPrompt({ prompt: "달빛 아래 성문", artStyle: "oil painting" })).toContain("oil painting");
   });
 });
