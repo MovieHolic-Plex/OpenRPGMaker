@@ -154,16 +154,16 @@ const ABOMINATION_RE =
 const DEATHLORD_RE =
   /(?:심연\s*)?(?:사령|망자|해골|언데드|죽음의)\s*기마(?:왕|병|군주)|기마왕|데스\s*나이트|죽음의\s*(?:기사|기마\s*군주|군주)|해골\s*기병\s*(?:왕|보스|군주)|death\s*-?\s*knight\b|death\s*-?\s*lord\b|dread\s*(?:death)?lord\b/iu;
 const ARCHLICH_EXPLICIT_RE =
-  /리치\s*(?:대군주|군주|마왕|보스|왕)|고위\s*리치|아크\s*리치|대리치|사령\s*대마도사|arch\s*-?\s*lich\b|lich\s*(?:over)?lord\b|lich\s*king\b/iu;
+  /리치\s*(?:대군주|군주|마왕|보스|왕)|고위\s*리치|아크\s*리치|대리치|사령\s*대마도사|\barch\s*-?\s*lich\b|\blich\s*(?:over)?lord\b|\blich\s*king\b/iu;
 const ARCHLICH_BOSS_CONTEXT_RE =
   /리치(?=$|[\s·,/()（）]|대군주|군주|마왕|보스|왕|술사)|\blich\b|네크로맨서\s*(?:군주|마왕|보스)|사령술사\s*(?:군주|마왕|보스)|necromancer\s*(?:lord|boss)\b/iu;
 
-/** 던전 보스 매핑(`BOSS_WORDS`)과 1:1 공유하는 [정규식, 적 ID, 대표 보스명] 정본. */
+/** 던전 보스 매핑(`BOSS_WORDS`)과 1:1 공유하는 [정규식, 적 ID, 대표 보스명] 정본 (`matchGiantBossCharset` 우선순위와 동일). */
 export const GIANT_BOSS_FOE_PATTERNS: readonly [RegExp, string, string][] = [
-  [ARCHLICH_EXPLICIT_RE, "enemy_lich_frost", "리치 대군주"],
   [BONE_DRAGON_RE, "enemy_dragon_bone", "고대 해골 드래곤"],
   [ABOMINATION_RE, "enemy_behemoth_horn", "거대 시체 누더기 괴수"],
   [DEATHLORD_RE, "enemy_skeleton_knight", "심연 사령 기마왕"],
+  [ARCHLICH_EXPLICIT_RE, "enemy_lich_frost", "리치 대군주"],
 ];
 
 export function giantBossMatchesEnemy(
@@ -172,10 +172,12 @@ export function giantBossMatchesEnemy(
 ): boolean {
   const slugs = GIANT_BOSS_BATTLE_SLUGS[characterIndex];
   if (!slugs || !enemy) return false;
+  const res = enemy.monsterResourceId?.trim();
+  if (res) {
+    return slugs.some((slug) => res === `generated-enemy-${slug}`);
+  }
   const enemyTail = (enemy.id ?? "").replace(/^enemy_(?:v2_(?:boss|midBoss|field)_|path_[^_]+_)?/u, "").replace(/_/gu, "-");
-  return slugs.some(
-    (slug) => enemy.monsterResourceId === `generated-enemy-${slug}` || enemyTail === slug,
-  );
+  return slugs.some((slug) => enemyTail === slug);
 }
 
 /**

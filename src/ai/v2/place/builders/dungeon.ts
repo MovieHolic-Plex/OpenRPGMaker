@@ -220,22 +220,29 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
     warnings.push(`보스(${ev.name ?? ev.id}): ${targetFp.width}×${targetFp.height} 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`);
     return undefined;
   }
+  let intendedPages = 0;
+  let patchedPages = 0;
   (cur.pages ?? []).forEach((page, pageIndex) => {
     if (!page.graphic?.sprite) return;
+    intendedPages += 1;
     const nextGraphic = findGiantBossCharsetAsset(page.graphic.sprite.id)
       ? { ...page.graphic, scale: 1, scaleMode: "auto" }
       : matchedGiant
         ? giantBossPageGraphic(matchedGiant.characterIndex, page.graphic.direction ?? "down")
         : { ...page.graphic, scale, scaleMode: "auto" };
-    const patchSet = { graphic: nextGraphic, footprint: fit.footprint, passRows: fit.passRows };
+    const patchSet: Record<string, unknown> = { graphic: nextGraphic, footprint: fit.footprint, passRows: fit.passRows };
+    if (fit.cutsPassage) patchSet.overlapForbidden = false;
     const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: patchSet });
-    if (!res.ok) warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
+    if (res.ok) patchedPages += 1;
+    else warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
   });
+  if (patchedPages === 0) return undefined;
   if (fellBackToSingleTile) {
     warnings.push(`보스(${ev.name ?? ev.id}): ${targetFp.width}×${targetFp.height} 몸이 들어갈 빈 바닥이 없어 1칸 충돌로 둔다`);
     return undefined;
   }
-  return `${cur.name ?? cur.id} ${giantMeta ? 1 : scale}배·몸 ${fit.footprint.width}×${fit.footprint.height} (${fit.x},${fit.y})`;
+  const partialNote = patchedPages < intendedPages ? ` (일부 ${patchedPages}/${intendedPages} 페이지만 반영)` : "";
+  return `${cur.name ?? cur.id} ${giantMeta ? 1 : scale}배·몸 ${fit.footprint.width}×${fit.footprint.height} (${fit.x},${fit.y})${partialNote}`;
 }
 
 /** 층마다 보이는 적 수·가장 깊은 곳 상자를 맞춘다(도구 손잡이가 없는 것만). */
@@ -526,7 +533,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   // 16px 파티 옆에서 확대한 그림으로 읽혔다(2026-10-25 심사 J23 jrpg-herb 동굴 수문장).
   {
     const lastIdx = floors.length - 1;
-    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, plan.boss?.[1]);
+    const bEv = run.ctx.project.maps[floors[lastIdx]!]?.events.find((e) => /_boss$/.test(e.id));
+    const bTroopId = bEv ? JSON.stringify(bEv).match(/troop_[a-z0-9_]+/)?.[0] : undefined;
+    const bTroop = run.ctx.project.database.troops.find((t) => t.id === bTroopId);
+    const bLead = bTroop?.members?.[0]?.enemyId ?? bTroop?.enemyIds?.[0];
+    const reqShort = plan.boss?.[0]?.replace(/^enemy_/, "");
+    const hint = plan.boss && bLead && (bLead === plan.boss[0] || bLead === `enemy_v2_boss_${reqShort}`) ? plan.boss[1] : bTroop?.name;
+    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, hint);
     if (big) warnings.push(`보스를 크게: ${big}`);
   }
   // 보스 그림 확인: 보스가 잡몹·수문장과 같은 그림이면 보고한다.

@@ -699,6 +699,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       let finalPos = start;
       let bossFootprint: CharacterFootprint | undefined;
       let bossPassRows: number | undefined;
+      let bossCutsPassage = false;
       if (chosenGiant) {
         const unsafeSet = new Set<string>();
         for (const p of protectedAt) {
@@ -728,6 +729,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         finalPos = { x: fit.x, y: fit.y };
         bossFootprint = fit.footprint;
         bossPassRows = fit.passRows;
+        bossCutsPassage = Boolean(fit.cutsPassage);
         if (behavior === 'patrol' && patrol && (bossFootprint.width > 1 || bossFootprint.height > 1)) {
           const effRows = bossPassRows ?? bossFootprint.height;
           const forward = patrol.cells;
@@ -749,6 +751,11 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         pages: fieldEnemyPages({ id, troopId, graphic, clearSwitchId, movement, alert, canEscape, respawnSec, appearSwitchId, vanishSwitchId, footprint: bossFootprint, passRows: bossPassRows }),
         ...(fieldFactionId ? { fieldFactionId } : {}),
       };
+      if (bossCutsPassage) {
+        for (const page of event.pages ?? []) {
+          if (page.id.endsWith('_fight')) page.overlapForbidden = false;
+        }
+      }
       if (behavior === 'chase') {
         // 종족마다 다른 몸짓으로 다가온다(질주·도약·통통·급강하·육중·부유·기기). 생략 = 종족으로.
         const style = resolveApproachArg(draft, event, args.approachStyle ?? 'auto');

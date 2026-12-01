@@ -19,6 +19,7 @@ import { eventsOf } from "../place/cells";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import {
   findGiantBossCharsetAsset,
+  findGiantBossCharsetSemantic,
   giantBossMatchesEnemy,
   giantBossPageGraphic,
   matchGiantBossCharset,
@@ -179,6 +180,7 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
   const resetOverriddenGiantBody = Boolean(existingGiantRaw && !matchedGiant && !existingGiant);
   let giantLook: Record<string, unknown> | undefined;
   let giantPassRows: number | undefined;
+  let giantCutsPassage = false;
   if (matchedGiant || existingGiant) {
     const slot = matchedGiant ? matchedGiant.characterIndex : existingSlot;
     const dir = (existingPageGraphic?.direction as "down" | "left" | "right" | "up" | undefined) ?? "down";
@@ -215,6 +217,7 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
       body = fit.footprint;
       giantPassRows = fit.passRows;
     }
+    giantCutsPassage = Boolean(fit.cutsPassage);
   }
   const bossEv = ev;
   const look = giantLook ?? foeGraphic(run.ctx.project, own.troopId ?? "");
@@ -233,6 +236,7 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
       ...(look ? { graphic: look } : {}),
       ...(body ? { footprint: body } : {}),
       ...(giantPassRows !== undefined ? { passRows: giantPassRows } : {}),
+      ...(giantCutsPassage ? { overlapForbidden: false } : {}),
       commands: [...cmds, structuredClone(battle)] as unknown as typeof p.commands,
     };
   });
@@ -310,6 +314,7 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
   const won = clean(spec.afterWin).map((body) => ({ kind: "text", speaker: name, body }));
   let sw: string | undefined;
   let fightTroop: string | undefined;
+  let currentPageTroop: string | undefined;
   const dress = (list: unknown[]): unknown[] => {
     const out: unknown[] = [];
     for (const raw of said(list)) {
@@ -318,7 +323,9 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
         out.push(...structuredClone(talk));
         const pick = spec.boss.troopId && run.ctx.project.database.troops.some((t) => t.id === spec.boss.troopId) ? spec.boss.troopId : swapTo;
         if (pick) cmd.troopId = pick;
-        fightTroop ??= String(cmd.troopId ?? "");
+        const tId = String(cmd.troopId ?? "");
+        currentPageTroop ??= tId;
+        fightTroop ??= tId;
         if (Array.isArray(cmd.victoryBranch)) { cmd.victoryBranch = [...structuredClone(won), ...said(cmd.victoryBranch)]; sw ??= (cmd.victoryBranch as Obj[]).find((c) => c.kind === "setSwitch")?.switchId as string | undefined; }
       }
       const win = cmd.kind === "fork" && (cmd.condition as Obj | undefined)?.kind === "battleResult" && (cmd.condition as Obj).result === "victory";
@@ -328,38 +335,65 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
     }
     return out;
   };
-  const dressedPages = (ev.pages ?? []).map((p) => JSON.stringify(p.commands ?? []).includes('"battleProcessing"')
-    ? { ...p, battlePage: true as const, commands: dress((p.commands ?? []) as unknown[]) as typeof p.commands }
-    : { ...p, battlePage: false as const });
-  const fightLead = run.ctx.project.database.enemies.find((e) => e.id === leadEnemyId(run.ctx.project, fightTroop));
-  // 이름으로 고른 적으로 바꿨거나 기존 트룹이 3×3 거대 보스와 같은 종일 때만 3×3 거대 보스 칩·발자국을 얹는다.
+  const dressedPages = (ev.pages ?? []).map((p) => {
+    if (!JSON.stringify(p.commands ?? []).includes('"battleProcessing"')) {
+      return { ...p, battlePage: false as const, pageTroop: undefined };
+    }
+    currentPageTroop = undefined;
+    const commands = dress((p.commands ?? []) as unknown[]) as typeof p.commands;
+    return { ...p, battlePage: true as const, pageTroop: currentPageTroop, commands };
+  });
+  const existingBattleGiantPg = dressedPages.find((p) => p.battlePage && Boolean(findGiantBossCharsetAsset(p.graphic?.sprite?.id)));
+  const existingBattleGiant = existingBattleGiantPg ? (() => {
+    const asset = findGiantBossCharsetAsset(existingBattleGiantPg.graphic?.sprite?.id);
+    const idx = typeof existingBattleGiantPg.graphic?.pattern === "number" ? decodeCharsetFrameIndex(existingBattleGiantPg.graphic.pattern).characterIndex : 0;
+    const semantic = asset ? findGiantBossCharsetSemantic(asset.textureKey, idx) : undefined;
+    return asset && semantic ? { asset, semantic, characterIndex: idx } : undefined;
+  })() : undefined;
+  // 이름으로 고른 적으로 바꿨거나 각 페이지의 트룹이 3×3 거대 보스와 같은 종일 때만 3×3 거대 보스 칩·발자국을 얹는다.
   const rawAdoptedGiant = !spec.boss.troopId
     ? (matchGiantBossCharset(spec.boss.enemy, { bossContext: true })
       ?? matchGiantBossCharset(name, { bossContext: true })
-      ?? matchGiantBossCharset(spec.boss.looks, { bossContext: true }))
+      ?? matchGiantBossCharset(spec.boss.looks, { bossContext: true })
+      ?? existingBattleGiant)
+    : existingBattleGiant;
+  const rawLock = run.ctx.lockRegion ?? activeToolLockRegion(run.ctx.project);
+  const lockBounds = rawLock && rawLock.mapId === mapId
+    ? { left: rawLock.x, top: rawLock.y, right: rawLock.x + rawLock.width - 1, bottom: rawLock.y + rawLock.height - 1 }
     : undefined;
-  const adoptedGiant = rawAdoptedGiant && giantBossMatchesEnemy(rawAdoptedGiant.characterIndex, fightLead)
-    ? rawAdoptedGiant
-    : undefined;
-  const adoptedFit = adoptedGiant
+  const adoptedFit = rawAdoptedGiant
     ? fitGiantBossPlacement(run.ctx.project, run.ctx.project.maps[mapId]!, { x: ev.x, y: ev.y }, {
-      footprint: adoptedGiant.asset.footprint,
-      passRows: adoptedGiant.asset.passRows,
+      footprint: rawAdoptedGiant.asset.footprint,
+      passRows: rawAdoptedGiant.asset.passRows,
       ignoreEventId: ev.id,
       allowMove: false,
+      allowedBounds: lockBounds,
     })
     : undefined;
-  const look = adoptedGiant
-    ? giantBossPageGraphic(adoptedGiant.characterIndex)
-    : swapTo ? foeGraphic(run.ctx.project, swapTo) : undefined;
   if (swapTo) figure = ` It now fights and stands as «${run.ctx.project.database.enemies.find((e) => e.id === leadEnemyId(run.ctx.project, swapTo))?.name ?? swapTo}» (the figure its name and looks describe) instead of «${hadName}»; send boss.troopId to keep a fight as it is.`;
-  const pages = dressedPages.map(({ battlePage, ...p }) => battlePage
-    ? {
-      ...p,
-      ...(look ? { graphic: look } : {}),
-      ...(adoptedFit ? { footprint: adoptedFit.footprint, passRows: adoptedFit.passRows } : {}),
+  const pages = dressedPages.map(({ battlePage, pageTroop, ...p }) => {
+    if (!battlePage) return p;
+    const pLead = run.ctx.project.database.enemies.find((e) => e.id === leadEnemyId(run.ctx.project, pageTroop ?? fightTroop));
+    const pageGiant = rawAdoptedGiant && giantBossMatchesEnemy(rawAdoptedGiant.characterIndex, pLead)
+      ? rawAdoptedGiant
+      : undefined;
+    const pageHadGiant = Boolean(findGiantBossCharsetAsset(p.graphic?.sprite?.id));
+    const stripStaleGiant = pageHadGiant && !pageGiant;
+    const baseP = { ...p };
+    if (stripStaleGiant) {
+      delete baseP.footprint;
+      delete baseP.passRows;
     }
-    : p);
+    const pLook = pageGiant
+      ? giantBossPageGraphic(pageGiant.characterIndex)
+      : (swapTo || (stripStaleGiant && (pageTroop ?? fightTroop))) ? foeGraphic(run.ctx.project, pageTroop ?? fightTroop ?? swapTo ?? "") : undefined;
+    return {
+      ...baseP,
+      ...(pLook ? { graphic: pLook } : {}),
+      ...(pageGiant && adoptedFit ? { footprint: adoptedFit.footprint, passRows: adoptedFit.passRows } : {}),
+      ...(pageGiant && adoptedFit?.cutsPassage ? { overlapForbidden: false } : {}),
+    };
+  });
   run.ctx.project = nameFightAfter(replaceEvent(run.ctx.project, mapId, { ...ev, name, pages } as GameEvent), fightTroop, name, ev.id).project;
   const map = run.ctx.project.maps[mapId]!;
   const troop = run.ctx.project.database.troops.find((t) => t.id === fightTroop);

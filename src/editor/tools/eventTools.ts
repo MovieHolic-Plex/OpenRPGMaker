@@ -1645,37 +1645,46 @@ function fitGiantNpcPages(
   });
   let effFp = fit.footprint;
   let effRows = fit.passRows;
-  if (opts.schedule?.length && (effFp.width > 1 || effFp.height > 1)) {
+  let cutsPassage = Boolean(fit.cutsPassage);
+  if (opts.schedule?.length) {
     const nextSchedule: NpcScheduleEntry[] = [];
+    let allMultiTile = effFp.width > 1 || effFp.height > 1;
     for (const entry of opts.schedule) {
       const destMap = draft.maps[entry.at.mapId];
       const sFit = destMap
         ? fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
-            footprint: effFp,
-            passRows: effRows,
+            footprint: allMultiTile ? effFp : { width: 1, height: 1 },
+            passRows: allMultiTile ? effRows : 1,
             ignoreEventId: eventId,
             allowMove: true,
             maxMoveDist: 3,
             allowedBounds: boundsForMap(entry.at.mapId),
           })
         : undefined;
+      if (sFit?.cutsPassage) cutsPassage = true;
       if (!sFit || (sFit.footprint.width === 1 && sFit.footprint.height === 1)) {
+        allMultiTile = false;
         effFp = { width: 1, height: 1 };
         effRows = 1;
-        break;
+        continue;
       }
       nextSchedule.push({ ...entry, at: { ...entry.at, x: sFit.x, y: sFit.y } });
       effRows = Math.min(effRows, sFit.passRows);
     }
-    if (nextSchedule.length === opts.schedule.length) {
+    if (allMultiTile && nextSchedule.length === opts.schedule.length) {
       opts.schedule.splice(0, opts.schedule.length, ...nextSchedule);
     }
   }
   for (const pg of pages) {
     if (!pg.graphic.transparent && findGiantBossCharsetAsset(pg.graphic.sprite?.id)) {
       pg.graphic = { ...pg.graphic, scale: pg.graphic.scale ?? 1, scaleMode: pg.graphic.scaleMode ?? "auto" };
-      pg.footprint = effFp;
-      pg.passRows = effRows;
+      const curW = pg.footprint?.width ?? effFp.width;
+      const curH = pg.footprint?.height ?? effFp.height;
+      const nextFp = { width: Math.min(curW, effFp.width), height: Math.min(curH, effFp.height) };
+      const curRows = pg.passRows ?? curH;
+      pg.footprint = nextFp;
+      pg.passRows = Math.min(curRows, effRows, nextFp.height);
+      if (cutsPassage) pg.overlapForbidden = false;
     }
   }
   return { x: fit.x, y: fit.y };

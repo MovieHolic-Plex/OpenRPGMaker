@@ -1,6 +1,6 @@
 import { GIANT_BOSS_FOOTPRINT, GIANT_BOSS_PASS_ROWS } from "@/assets/giantBossCharsets";
 import { canMove, isPassable } from "./collision";
-import { passageBounds } from "./footprint";
+import { footprintBounds, passageBounds } from "./footprint";
 import { objectClusterAt } from "./objectFootprint";
 import type { CharacterFootprint, GameEvent, GameMap, Project } from "./types";
 
@@ -30,6 +30,8 @@ export interface FitGiantBossResult {
   readonly passRows: number;
   readonly moved: boolean;
   readonly downgraded: boolean;
+  /** 1×1 폴백조차 통행을 끊는 외길이어서 차단(`overlapForbidden`)을 풀어야 함을 뜻한다. */
+  readonly cutsPassage?: boolean;
 }
 
 function commandsContainTransfer(commands: readonly unknown[] | undefined): boolean {
@@ -61,7 +63,7 @@ function occupiedCellsOnMap(map: GameMap, ignoreEventId?: string): Set<string> {
     for (const pg of ev.pages ?? []) {
       if (!pg.graphic || ("transparent" in pg.graphic && pg.graphic.transparent) || !pg.footprint) continue;
       if (pg.footprint.width <= 1 && pg.footprint.height <= 1) continue;
-      const rect = passageBounds(ev.x, ev.y, pg.footprint, pg.passRows ?? pg.footprint.height);
+      const rect = footprintBounds(ev.x, ev.y, pg.footprint);
       for (let ry = rect.top; ry <= rect.bottom; ry++) {
         for (let rx = rect.left; rx <= rect.right; rx++) out.add(`${rx},${ry}`);
       }
@@ -196,8 +198,6 @@ export function fitGiantBossPlacement(
   const maxDist = opts?.maxMoveDist ?? 6;
   const w = map.width;
   const h = map.height;
-  const halfLeft = Math.floor((targetFp.width - 1) / 2);
-  const dxList = Array.from({ length: targetFp.width }, (_, i) => i - halfLeft);
 
   const baseBlocked = existingBlockingIndices(map, opts?.ignoreEventId);
   const { seed, reach } = findReachSeed(project, map, at, baseBlocked, opts?.seedHint);
@@ -222,8 +222,10 @@ export function fitGiantBossPlacement(
     && !occupied.has(`${x},${y}`)
     && (map.upperTiles?.[y * w + x] ?? -1) < 0;
 
-  const keepsConnected = (bx: number, by: number, blockRows: number): boolean => {
+  const keepsConnected = (bx: number, by: number, fp: CharacterFootprint, blockRows: number): boolean => {
     if (!reach || !seed) return true;
+    const halfLeft = Math.floor((fp.width - 1) / 2);
+    const dxList = Array.from({ length: fp.width }, (_, i) => i - halfLeft);
     const bossBlocked = new Set<number>();
     for (let r = 0; r < blockRows; r++) {
       const ry = by - r;
@@ -245,7 +247,7 @@ export function fitGiantBossPlacement(
       if (reach[k] && !bossBlocked.has(k) && !seen[k]) return false;
     }
     const leftEdge = bx - halfLeft - 1;
-    const rightEdge = bx - halfLeft + targetFp.width;
+    const rightEdge = bx - halfLeft + fp.width;
     const canStandFront = by + 1 < h && dxList.some((dx) => {
       const rx = bx + dx;
       return rx >= 0 && rx < w && seen[(by + 1) * w + rx] === 1;
@@ -256,19 +258,27 @@ export function fitGiantBossPlacement(
     return canStandFront || canStandSide;
   };
 
-  const fitsAt = (x: number, y: number, blockRows: number): boolean => {
+  const fitsAt = (x: number, y: number, fp: CharacterFootprint, blockRows: number): boolean => {
     if (!inAllowed(x, y)) return false;
     if (protectedSet?.has(`${x},${y}`)) return false;
-    for (const dx of dxList) {
-      for (let r = 0; r < targetFp.height; r++) {
-        if (!cellFree(x + dx, y - r)) return false;
+    const halfLeft = Math.floor((fp.width - 1) / 2);
+    for (let i = 0; i < fp.width; i++) {
+      const dx = i - halfLeft;
+      for (let r = 0; r < fp.height; r++) {
+        const cx = x + dx;
+        const cy = y - r;
+        if (opts?.allowedBounds) {
+          const b = opts.allowedBounds;
+          if (cx < b.left || cx > b.right || cy < b.top || cy > b.bottom) return false;
+        }
+        if (!cellFree(cx, cy)) return false;
       }
     }
-    return keepsConnected(x, y, blockRows);
+    return keepsConnected(x, y, fp, blockRows);
   };
 
-  const searchWith = (blockRows: number): { x: number; y: number; moved: boolean } | undefined => {
-    if (fitsAt(at.x, at.y, blockRows)) return { x: at.x, y: at.y, moved: false };
+  const searchWith = (fp: CharacterFootprint, blockRows: number): { x: number; y: number; moved: boolean } | undefined => {
+    if (fitsAt(at.x, at.y, fp, blockRows)) return { x: at.x, y: at.y, moved: false };
     if (!allowMove) return undefined;
     const visited = new Set<string>([`${at.x},${at.y}`]);
     let frontier: Array<{ x: number; y: number }> = [{ x: at.x, y: at.y }];
@@ -285,22 +295,27 @@ export function fitGiantBossPlacement(
           next.push({ x: nx, y: ny });
         }
       }
-      const hit = [...next].sort((a, b) => a.y - b.y || a.x - b.x).find((c) => fitsAt(c.x, c.y, blockRows));
+      const hit = [...next].sort((a, b) => a.y - b.y || a.x - b.x).find((c) => fitsAt(c.x, c.y, fp, blockRows));
       if (hit) return { x: hit.x, y: hit.y, moved: true };
       frontier = next;
     }
     return undefined;
   };
 
-  const primary = searchWith(targetRows);
+  const primary = searchWith(targetFp, targetRows);
   if (primary) {
-    return { x: primary.x, y: primary.y, footprint: targetFp, passRows: targetRows, moved: primary.moved, downgraded: false };
+    return { x: primary.x, y: primary.y, footprint: targetFp, passRows: targetRows, moved: primary.moved, downgraded: false, cutsPassage: false };
   }
   if (targetRows > 1) {
-    const singleRow = searchWith(1);
+    const singleRow = searchWith(targetFp, 1);
     if (singleRow) {
-      return { x: singleRow.x, y: singleRow.y, footprint: targetFp, passRows: 1, moved: singleRow.moved, downgraded: true };
+      return { x: singleRow.x, y: singleRow.y, footprint: targetFp, passRows: 1, moved: singleRow.moved, downgraded: true, cutsPassage: false };
     }
   }
-  return { x: at.x, y: at.y, footprint: { width: 1, height: 1 }, passRows: 1, moved: false, downgraded: true };
+  const unitSafe = searchWith({ width: 1, height: 1 }, 1);
+  if (unitSafe) {
+    return { x: unitSafe.x, y: unitSafe.y, footprint: { width: 1, height: 1 }, passRows: 1, moved: unitSafe.moved, downgraded: true, cutsPassage: false };
+  }
+  const cutsPassage = !keepsConnected(at.x, at.y, { width: 1, height: 1 }, 1);
+  return { x: at.x, y: at.y, footprint: { width: 1, height: 1 }, passRows: 1, moved: false, downgraded: true, cutsPassage };
 }

@@ -318,7 +318,6 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     lMap.upperTiles = new Array(320).fill(-1);
     lMap.name = "봉인 구역";
     lockedProject.startPos = { x: 2, y: 14 };
-    lMap.lowerTiles[6 * 20 + 9] = wallTile;
     const lockRun = createBuildRun({
       project: lockedProject,
       currentMapId: lMap.id,
@@ -342,9 +341,12 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
   it("enforces word boundaries, hostile name disambiguation, explicit troop precedence, villager/schedule fitting, and patrol footprint checks", () => {
     expect(matchGiantBossCharset("Bone Dragonfly")).toBeUndefined();
     expect(matchGiantBossCharset("Undead-Dragon")?.characterIndex).toBe(1);
+    expect(matchGiantBossCharset("Dracolich King")?.characterIndex).toBe(1);
 
     const project = createBlankProject();
     expect(enemyArtFor(project, "undead-dragon")).toBe("enemy_dragon_bone");
+    expect(enemyArtFor(project, "Dracolich King")).toBe("enemy_dragon_bone");
+    expect(enemyArtFor(project, "Bone Dragonfly")).not.toBe("enemy_dragon_bone");
 
     const mapId = project.startMapId;
     const map = project.maps[mapId]!;
@@ -360,22 +362,38 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     map.name = "검증 광장";
     project.startPos = { x: 10, y: 14 };
 
-    // "여관 주인 리치몬드" stays non-hostile human, while "Corpse Giant" picks UndeadBoss1 slot 2
+    // "여관 주인 리치몬드" and "사령부 경비병" stay non-hostile humans, while "Corpse Giant" picks UndeadBoss1 slot 2
     const peopleRun = createBuildRun({ project: structuredClone(project), currentMapId: mapId });
     const pRes = buildPeople(peopleRun, [
       { mapId, name: "여관 주인 리치몬드", role: "여관 주인 리치몬드", at: { x: 4, y: 6 }, firstTalk: ["어서 오세요."] },
+      { mapId, name: "사령부 경비병", role: "사령부 경비병", looks: "경비병", at: { x: 8, y: 6 }, firstTalk: ["이상이 없습니다."] },
       { mapId, name: "Corpse Giant", role: "Corpse Giant", at: { x: 14, y: 6 }, firstTalk: ["크오오..."] },
     ]);
     expect(pRes.ok).toBe(true);
     const richmond = peopleRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "여관 주인 리치몬드")!;
+    const hqGuard = peopleRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "사령부 경비병")!;
     const corpseGiant = peopleRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "Corpse Giant")!;
     expect(richmond.pages?.[0]?.graphic.sprite?.id).not.toBe("tex_oprn_boss_charset_undead1");
+    expect(hqGuard.pages?.[0]?.graphic.sprite?.id).not.toBe("tex_oprn_boss_charset_undead1");
     expect(corpseGiant.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
     expect(decodeCharsetFrameIndex(corpseGiant.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(2);
 
-    // Explicit non-undead boss.troopId is respected without forcing UndeadBoss1
+    // Explicit non-undead boss.troopId is respected without forcing UndeadBoss1 (and clears stale giant body when adopting)
     const explicitRun = createBuildRun({ project: structuredClone(project), currentMapId: mapId });
     const slimeTroop = explicitRun.ctx.project.database.troops[0]!;
+    const firstBoss = buildBossEncounter(explicitRun, {
+      mapId,
+      boss: { name: "Deathlord", where: "북쪽" },
+      lines: ["덤벼라!"],
+      afterWin: ["물러가마."],
+      laterTalk: ["이제 조용하다."],
+    });
+    expect(firstBoss.ok).toBe(true);
+    const adoptedEvId = firstBoss.eventIds?.[0]?.eventId!;
+    // Defeated laterTalk page preserves its 1x1 footprint even after set_npc_schedule
+    expect(explicitRun.call("set_npc_schedule", { mapId, eventId: adoptedEvId, schedule: [] }).ok).toBe(true);
+    expect(explicitRun.ctx.project.maps[mapId]!.events.find((e) => e.id === adoptedEvId)!.pages?.at(-1)?.footprint).toEqual({ width: 1, height: 1 });
+
     const expRes = buildBossEncounter(explicitRun, {
       mapId,
       boss: { name: "Deathlord", troopId: slimeTroop.id, where: "북쪽" },
@@ -383,8 +401,9 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
       afterWin: ["물러가마."],
     });
     expect(expRes.ok).toBe(true);
-    const expEv = explicitRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "Deathlord")!;
+    const expEv = explicitRun.ctx.project.maps[mapId]!.events.find((e) => e.id === adoptedEvId)!;
     expect(expEv.pages?.[0]?.graphic.sprite?.id).not.toBe("tex_oprn_boss_charset_undead1");
+    expect(expEv.pages?.[0]?.footprint).toBeUndefined();
 
     // make_villager shifts a giant sprite away from a wall, and set_npc_schedule downgrades to 1x1 when a destination is tight
     const vilProject = structuredClone(project);
@@ -419,9 +438,10 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const schedEv = vilRun.ctx.project.maps[mapId]!.events.find((e) => e.id === vilId)!;
     expect(schedEv.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
 
-    // Patrol through a wall cell rejects a 3x3 giant field enemy
+    // Patrol with clear starting 3x3 body at (6,6) rejects a rightward step whose 3x3 body hits a wall at (8,6)
     const patProject = structuredClone(project);
-    patProject.maps[mapId]!.lowerTiles[6 * 20 + 7] = wallTile;
+    patProject.maps[mapId]!.name = "지하 묘지";
+    patProject.maps[mapId]!.lowerTiles[6 * 20 + 8] = wallTile;
     const patRun = createBuildRun({ project: patProject, currentMapId: mapId });
     const patRes = patRun.call("place_field_enemy", {
       mapId,
@@ -430,10 +450,10 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
       troopId: patRun.ctx.project.database.troops[0]!.id,
       graphic: { query: "리치 대군주" },
       behavior: "patrol",
-      patrolAxis: "horizontal",
-      patrolRange: 2,
+      patrol: { directions: ["right", "left"] },
       canEscape: false,
     });
     expect(patRes.ok).toBe(false);
+    expect(JSON.stringify(patRes)).toContain("field-enemy-patrol-blocked");
   });
 });
