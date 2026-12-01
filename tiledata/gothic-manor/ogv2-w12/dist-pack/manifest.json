@@ -2184,10 +2184,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -2214,10 +2220,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -2244,28 +2256,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -4185,20 +4185,20 @@
           "upper",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "upper",
@@ -10809,7 +10809,7 @@
             "label": "대저택 정문 주철 아치 대문과 가고일 석기둥 (3,2)",
             "description": "Part of kit gm-w12-wrought-iron-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "gothic-manor",
@@ -10825,7 +10825,7 @@
             "label": "대저택 정문 주철 아치 대문과 가고일 석기둥 (4,2)",
             "description": "Part of kit gm-w12-wrought-iron-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "gothic-manor",
@@ -10905,7 +10905,7 @@
             "label": "대저택 정문 주철 아치 대문과 가고일 석기둥 (3,3)",
             "description": "Part of kit gm-w12-wrought-iron-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "gothic-manor",
@@ -10921,7 +10921,7 @@
             "label": "대저택 정문 주철 아치 대문과 가고일 석기둥 (4,3)",
             "description": "Part of kit gm-w12-wrought-iron-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "gothic-manor",
@@ -11001,7 +11001,7 @@
             "label": "대저택 정문 주철 아치 대문과 가고일 석기둥 (3,4)",
             "description": "Part of kit gm-w12-wrought-iron-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "gothic-manor",
@@ -11017,7 +11017,7 @@
             "label": "대저택 정문 주철 아치 대문과 가고일 석기둥 (4,4)",
             "description": "Part of kit gm-w12-wrought-iron-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "gothic-manor",

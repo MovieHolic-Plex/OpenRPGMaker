@@ -200,9 +200,12 @@ def compile_ogv2_pack(theme_slug: str, title: str, items: list[dict]) -> None:
     spec_items = []
     for it in items:
         w, h = int(it["w"]), int(it["h"])
+        pid = it["id"]
         is_ground = it.get("place") == "ground"
         is_blocked = it.get("passage") == "blocked"
         hang = bool(it.get("hang")) or it["type"] == "sign_overlay"
+        is_bridge = "bridge" in pid
+        is_arch_gate = any(x in pid for x in ("wrought-iron-gate", "scrap-gatehouse", "fence-wood-gate", "shanmen-pailou", "checkpoint"))
         if is_ground and not is_blocked:
             place = "ground"
             block = []
@@ -212,6 +215,16 @@ def compile_ogv2_pack(theme_slug: str, title: str, items: list[dict]) -> None:
         elif hang:
             place = None
             block = []
+        elif is_bridge:
+            place = "ground"
+            if w >= h:
+                block = [[x, y] for y in range(h) for x in range(w) if not (0 < y < h - 1 if h >= 3 else True)]
+            else:
+                block = [[x, y] for y in range(h) for x in range(w) if not (0 < x < w - 1 if w >= 3 else True)]
+        elif is_arch_gate:
+            place = None
+            lane_cols = {3, 4} if "checkpoint" in pid else set(range(max(0, (w - 1) // 2), w // 2 + 1))
+            block = [[x, y] for y in range(1 if h > 1 else 0, h) for x in range(w) if x not in lane_cols]
         else:
             place = None
             block = [[x, y] for y in range(1 if h > 1 else 0, h) for x in range(w)]
@@ -409,8 +422,12 @@ def build_kit_and_slots(
                 else:
                     # Vertical bridge: center col(s) passable
                     is_pass = 0 < rx < w - 1 if w >= 3 else True
-            elif is_arch_gate and ry >= h - 2 and (w // 2 - 1 <= rx <= w // 2):
-                is_pass = True
+            elif is_arch_gate:
+                lane_cols = {3, 4} if "checkpoint" in pid else set(range(max(0, (w - 1) // 2), w // 2 + 1))
+                if rx in lane_cols:
+                    is_pass = True
+                else:
+                    is_pass = ry == 0 and h >= 2 and not fully_opaque
             elif itype == "building":
                 # Roof top row overhang passable; body & door row solid (door tile triggers transfer!)
                 is_pass = ry == 0 and not fully_opaque

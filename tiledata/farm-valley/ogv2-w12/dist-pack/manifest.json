@@ -2424,66 +2424,6 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
             "up": false,
             "down": false,
             "left": false,
@@ -2530,6 +2470,30 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -2658,60 +2622,6 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
             "up": true,
             "down": true,
             "left": true,
@@ -2784,42 +2694,6 @@
             "right": true
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
             "up": false,
             "down": false,
             "left": false,
@@ -2860,6 +2734,60 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -2994,42 +2922,6 @@
             "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
             "up": true,
             "down": true,
             "left": true,
@@ -3054,16 +2946,16 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -3078,16 +2970,16 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": true,
@@ -3144,6 +3036,66 @@
             "right": true
           },
           {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": true,
             "down": true,
             "left": true,
@@ -3166,6 +3118,54 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -4867,11 +4867,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -4882,9 +4877,8 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -4906,15 +4900,6 @@
           "lower",
           "lower",
           "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
           "upper",
           "upper",
           "upper",
@@ -4927,12 +4912,6 @@
           "upper",
           "upper",
           "upper",
-          "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
           "lower",
           "lower",
           "lower",
@@ -4940,6 +4919,15 @@
           "upper",
           "upper",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4962,22 +4950,16 @@
           "lower",
           "upper",
           "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "upper",
-          "upper",
           "upper",
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
           "lower",
           "lower",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "lower",
@@ -4987,10 +4969,28 @@
           "upper",
           "upper",
           "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
           "upper",
           "lower",
           "lower",
           "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
           "lower",
           "upper",
           "upper",
@@ -12289,8 +12289,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (1,1)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12305,8 +12305,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (2,1)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12321,8 +12321,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (3,1)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12337,8 +12337,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (4,1)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12353,8 +12353,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (5,1)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12369,8 +12369,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (1,2)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12385,8 +12385,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (2,2)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12401,8 +12401,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (3,2)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12417,8 +12417,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (4,2)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12433,8 +12433,8 @@
             "label": "개울 위 통나무 난간 목조 다리 (5,2)",
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12450,7 +12450,7 @@
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12466,7 +12466,7 @@
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12482,7 +12482,7 @@
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12498,7 +12498,7 @@
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -12514,7 +12514,7 @@
             "description": "Part of kit fm-str-creek-wood-bridge. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "farm-valley",
               "structure",
@@ -14241,7 +14241,7 @@
             "label": "말발굽 아치 나무 울타리 문 (2,2)",
             "description": "Part of kit fm-fence-wood-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "farm",
@@ -14257,7 +14257,7 @@
             "label": "말발굽 아치 나무 울타리 문 (3,2)",
             "description": "Part of kit fm-fence-wood-gate. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "farm",
@@ -19576,50 +19576,50 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   396,
                   397,
                   398,
                   399,
                   400
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   401,
                   402,
                   403,
                   404,
                   405
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   406,
                   407,
                   408,
                   409,
                   410
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -19638,7 +19638,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",

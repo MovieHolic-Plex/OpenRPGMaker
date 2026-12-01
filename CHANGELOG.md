@@ -6,6 +6,46 @@
 
 <!-- releases -->
 
+## 0.503.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai,jp_city,gothic** — LLM-first world selection, Carbon passability sync, VQA collision fixes & 40 Carbon Medium remakes (#5698) (`f7e3b98`)
+- **object-gen-v2,beodeul** — add Carbon adversarial VQA terrain toolkit & overhaul 45 autotiles (#5695) (`25bb1e5`)
+- **beodeul,ai** — 12 Carbon 8-frame water palettes, curved shores, solid tree shadows & parallel graft merge fix (#5692) (`abbb0e7`)
+- **vehicles** — 전 칩셋·주행 시트 차량 247종(주행 482프레임 포함) 통일 3/4 탑뷰 전면 재작화 (#5675) (`6ff26dd`)
+- **opening** — integrate 5-core multi-engine Pro opening system (HD-2D, 2D+Depth, PS1, Pixel3D, Ultra-HD Voxel) (#5688) (`85a89cc`)
+
+### 기능
+
+- **ai,jp_city,gothic** — LLM-first world selection, Carbon passability sync, VQA collision fixes & 40 Carbon Medium remakes (#5698) (`f7e3b98`)
+- **object-gen-v2,beodeul** — add Carbon adversarial VQA terrain toolkit & overhaul 45 autotiles (#5695) (`25bb1e5`)
+- **beodeul,ai** — 12 Carbon 8-frame water palettes, curved shores, solid tree shadows & parallel graft merge fix (#5692) (`abbb0e7`)
+- **vehicles** — 전 칩셋·주행 시트 차량 247종(주행 482프레임 포함) 통일 3/4 탑뷰 전면 재작화 (#5675) (`6ff26dd`)
+- **opening** — integrate 5-core multi-engine Pro opening system (HD-2D, 2D+Depth, PS1, Pixel3D, Ultra-HD Voxel) (#5688) (`85a89cc`)
+- **tilesets,player** — add 308 8f/12f ambient prop animations via tailTile strips and cross-tileset grafting (#5686) (`80d256e`)
+- **ai,editor** — default cutscene triggers to area-based locationTransition (#5683) (`7db71d6`)
+- **editor** — 안 D — 하단 중복 입력창 숨김·영역 원클릭 퀵액션·⌘K/⌘⇧K 스포트라이트 분리 (#5684) (`38c24ab`)
+- **transit** — smooth 60fps vehicle physics, engine headlight lighting, and Korean city traffic options (#5680) (`3d672c1`)
+- **ai-ui** — collapse technical tool details by default while keeping plain progress visible (#5681) (`d4893f9`)
+- **themes** — ship Wave 1+2 6-genre Carbon object-gen-v2 overhaul & 3 new bundles (#5679) (`7317ef2`)
+
+### 수정
+
+- **release** — guard red main and auto-recover stale failed auto-release PRs (#5699) (`f84e34e`)
+- **test** — sidebarBrushUi 합본 마을 정의·실제 교체 시트로 판정 — 기준선에서 뺌 (#5185) (#5697) (`72fd059`)
+- **test** — tileToolbarAria 를 지금 배지 캐시·radiogroup 계약에 맞춘다 — 기준선에서 뺌 (#5185) (#5689) (`7bff075`)
+- **installer** — Windows 설치/업데이트 진행 창 멈춤(행) 근본 수정(WMI·무제한 대기·구버전 언인스톨러 모달 우회·`taskkill /T` 경합 제거·단계 문구 및 진단 로그 추가) 및 `agent-npm` 단일 `.tgz` 번들화로 설치 파일 수 87% 감축 (#5685) (`e3a71ec`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **vehicles** — replace GiantAirships1 with pure 1:1 48x48 Carbon Medium pixel art (#5690) (`c89786d`)
+
+</details>
+
 ## 0.502.0 — 2026-12-01
 
 ### 주요 변경

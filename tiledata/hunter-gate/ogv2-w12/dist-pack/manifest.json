@@ -4074,36 +4074,6 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
             "up": false,
             "down": false,
             "left": false,
@@ -4132,6 +4102,36 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -5772,11 +5772,11 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -18082,8 +18082,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (1,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18099,8 +18099,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (2,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18116,8 +18116,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (3,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18133,8 +18133,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (4,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18150,8 +18150,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (5,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18167,8 +18167,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (1,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18184,8 +18184,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (2,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18201,8 +18201,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (3,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18218,8 +18218,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (4,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18235,8 +18235,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (5,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18253,7 +18253,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18270,7 +18270,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18287,7 +18287,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18304,7 +18304,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18321,7 +18321,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -24296,50 +24296,50 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   671,
                   672,
                   673,
                   674,
                   675
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   676,
                   677,
                   678,
                   679,
                   680
-                ]
-              },
-              {
-                "tiles": [
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
+                ]
+              },
+              {
+                "tiles": [
                   681,
                   682,
                   683,
                   684,
                   685
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -24359,7 +24359,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",

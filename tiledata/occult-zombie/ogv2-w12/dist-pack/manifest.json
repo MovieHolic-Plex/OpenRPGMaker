@@ -1884,10 +1884,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1920,10 +1926,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1956,10 +1968,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1992,34 +2010,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -4201,29 +4201,29 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "upper",
@@ -10291,7 +10291,7 @@
             "label": "군 방역 격리구역 검문소 (4,2)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10308,7 +10308,7 @@
             "label": "군 방역 격리구역 검문소 (5,2)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10410,7 +10410,7 @@
             "label": "군 방역 격리구역 검문소 (4,3)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10427,7 +10427,7 @@
             "label": "군 방역 격리구역 검문소 (5,3)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10529,7 +10529,7 @@
             "label": "군 방역 격리구역 검문소 (4,4)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10546,7 +10546,7 @@
             "label": "군 방역 격리구역 검문소 (5,4)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10648,7 +10648,7 @@
             "label": "군 방역 격리구역 검문소 (4,5)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10665,7 +10665,7 @@
             "label": "군 방역 격리구역 검문소 (5,5)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",

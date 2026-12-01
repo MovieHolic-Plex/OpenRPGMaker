@@ -1746,10 +1746,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1776,10 +1782,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1806,28 +1818,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -3566,20 +3566,20 @@
           "upper",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "upper",
@@ -9196,7 +9196,7 @@
             "label": "가시철망·표지판 보강 고철 성문 (3,2)",
             "description": "Part of kit wl-w12-scrap-gatehouse. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "wasteland",
@@ -9213,7 +9213,7 @@
             "label": "가시철망·표지판 보강 고철 성문 (4,2)",
             "description": "Part of kit wl-w12-scrap-gatehouse. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "wasteland",
@@ -9298,7 +9298,7 @@
             "label": "가시철망·표지판 보강 고철 성문 (3,3)",
             "description": "Part of kit wl-w12-scrap-gatehouse. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "wasteland",
@@ -9315,7 +9315,7 @@
             "label": "가시철망·표지판 보강 고철 성문 (4,3)",
             "description": "Part of kit wl-w12-scrap-gatehouse. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "wasteland",
@@ -9400,7 +9400,7 @@
             "label": "가시철망·표지판 보강 고철 성문 (3,4)",
             "description": "Part of kit wl-w12-scrap-gatehouse. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "wasteland",
@@ -9417,7 +9417,7 @@
             "label": "가시철망·표지판 보강 고철 성문 (4,4)",
             "description": "Part of kit wl-w12-scrap-gatehouse. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "wasteland",

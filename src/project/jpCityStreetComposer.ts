@@ -106,16 +106,16 @@ const ROLE_DOORS: Readonly<Record<string, readonly string[]>> = {
 const ENTRANCE_PROPS: Readonly<Record<string, readonly (readonly [string, number, number])[]>> = {
   tower: [["jp-prop-planter", 2, 1], ["jp-prop-bollard", 1, 1]],
   house: [["jp-prop-pot", 1, 2], ["jp-prop-post-box", 1, 2], ["jp-pots", 2, 1], ["jp-prop-planter", 2, 1]],
-  machiya: [["jp-prop-pot", 1, 2], ["jp-pots", 2, 1], ["jp-prop-stone-lantern", 1, 2]],
-  apartment: [["jp-prop-post-box", 1, 2], ["jp-prop-bike-sora", 2, 2], ["jp-prop-bike-aka", 2, 2], ["jp-prop-planter", 2, 1]],
+  machiya: [["jp-prop-pot", 1, 2], ["jp-pots", 2, 1], ["jp-c-stone-lantern", 1, 2]],
+  apartment: [["jp-prop-post-box", 1, 2], ["jp-c-bike-sora", 2, 2], ["jp-c-bike-aka", 2, 2], ["jp-prop-planter", 2, 1]],
   office: [["jp-prop-planter", 2, 1], ["jp-prop-bollard", 1, 1], ["jp-prop-post-box", 1, 2]],
-  konbini: [["jp-prop-bike-rack", 2, 1], ["jp-prop-vending-aka", 2, 2], ["jp-prop-a-frame", 1, 1]],
+  konbini: [["jp-prop-bike-rack", 2, 1], ["jp-c-vending-aka", 2, 2], ["jp-prop-a-frame", 1, 1]],
   cafe: [["jp-prop-a-frame", 1, 1], ["jp-prop-planter", 2, 1], ["jp-prop-pot", 1, 2]],
   izakaya: [["jp-prop-a-frame", 1, 1], ["jp-prop-pot", 1, 2], ["jp-prop-garbage-net", 2, 1]],
-  ramen: [["jp-prop-a-frame", 1, 1], ["jp-prop-bike-rack", 2, 1], ["jp-prop-vending-sora", 2, 2]],
+  ramen: [["jp-prop-a-frame", 1, 1], ["jp-prop-bike-rack", 2, 1], ["jp-c-vending-sora", 2, 2]],
   shop: [["jp-prop-a-frame", 1, 1], ["jp-prop-planter", 2, 1], ["jp-prop-pot", 1, 2]],
   garage: [["jp-prop-cone", 1, 1], ["jp-prop-barricade3", 3, 1]],
-  sento: [["jp-prop-pot", 1, 2], ["jp-prop-bench", 2, 1], ["jp-prop-stone-lantern", 1, 2]],
+  sento: [["jp-prop-pot", 1, 2], ["jp-c-bench", 2, 1], ["jp-c-stone-lantern", 1, 2]],
   bento: [["jp-prop-a-frame", 1, 1], ["jp-prop-bike-rack", 2, 1]],
 };
 
@@ -138,6 +138,11 @@ const PROP_SIZE: Readonly<Record<string, readonly [number, number]>> = {
   "jp-prop-blade-sign-0": [1, 3], "jp-prop-blade-sign-1": [1, 3], "jp-prop-street-flag": [1, 3], "jp-prop-bike-cluster": [3, 1], "jp-prop-cat-sit": [1, 1], "jp-prop-cat-loaf": [1, 1], "jp-prop-neon-stack-0": [2, 8], "jp-prop-neon-stack-1": [2, 10], "jp-prop-neon-stack-2": [2, 6], "jp-prop-led-tower-0": [3, 8], "jp-prop-smoking-area": [2, 2], "jp-prop-vend-pair": [3, 2],
   "jp-prop-nobori-aka": [1, 2], "jp-prop-nobori-sora": [1, 2], "jp-prop-nobori-midori": [1, 2], "jp-hokora-jizo": [2, 2],
   "jp-prop-tree-zelkova": [4, 6], "jp-prop-tree-ginkgo": [4, 6], "jp-prop-tree-sakura": [4, 6], "jp-road-signal-ped": [1, 2], "jp-road-signal-ped-green": [1, 2],
+  "jp-c-car-white": [4, 2], "jp-c-car-silver": [4, 2], "jp-c-car-black": [4, 2], "jp-c-car-red": [4, 2], "jp-c-car-blue": [4, 2],
+  "jp-c-tree-zelkova": [3, 4], "jp-c-tree-ginkgo": [3, 4], "jp-c-tree-sakura": [3, 4],
+  "jp-c-bike-sora": [2, 2], "jp-c-bike-aka": [2, 2], "jp-c-bike-midori": [2, 2],
+  "jp-c-vending-aka": [2, 2], "jp-c-vending-sora": [2, 2], "jp-c-vending-midori": [2, 2],
+  "jp-c-bench": [2, 1], "jp-c-lamp-post": [1, 4], "jp-c-stone-lantern": [1, 2], "jp-c-curve-mirror": [1, 3], "jp-c-gaado-light": [1, 2],
 };
 
 const SHOPPING_MIX = ["konbini", "izakaya", "ramen", "cafe", "shop", "office", "shop", "izakaya", "apartment", "bento", "cafe", "garage"];
@@ -460,17 +465,17 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
     // 강변 소품: 건너편 산책로의 벤치·가로등·자전거, 북쪽 산책로 둑가의 가로등. 다리 어귀(상판 양끝)에 가로등 쌍.
     for (let px = 3 + Math.floor(rng() * 4); px + 3 < W; px += 7 + Math.floor(rng() * 5)) {
       if (!free(px, 3) || riverTrees.some((t) => px + 3 > t.x - 1 && px < t.x + 5)) continue;
-      stamp(pick(rng, ["jp-prop-bench", "jp-prop-bike-rack", "jp-prop-planter", "jp-prop-bench"]), px + 1, rv.prom0 + 1, "bank");
+      stamp(pick(rng, ["jp-c-bench", "jp-prop-bike-rack", "jp-prop-planter", "jp-c-bench"]), px + 1, rv.prom0 + 1, "bank");
     }
-    for (let px = 6 + Math.floor(rng() * 4); px + 2 < W; px += 12 + Math.floor(rng() * 4)) if (free(px, 2) && !riverTrees.some((t) => px + 2 > t.x - 1 && px < t.x + 5)) stamp("jp-prop-lamp-post", px, rv.prom0 + 1 - 1, "bank");
+    for (let px = 6 + Math.floor(rng() * 4); px + 2 < W; px += 12 + Math.floor(rng() * 4)) if (free(px, 2) && !riverTrees.some((t) => px + 2 > t.x - 1 && px < t.x + 5)) stamp("jp-c-lamp-post", px, rv.prom0 + 1 - 1, "bank");
     for (let lx = 4 + Math.floor(rng() * 3); lx + 1 < W; lx += 6 + Math.floor(rng() * 3)) {
       if (!free(lx, 1) || riverTrees.some((t) => lx + 1 > t.x - 1 && lx < t.x + 5)) continue;
-      stamp("jp-prop-stone-lantern", lx, rv.prom0 + 1 - 1, "bank");                  // 건너편 산책로 돌등롱
+      stamp("jp-c-stone-lantern", lx, rv.prom0 + 1 - 1, "bank");                  // 건너편 산책로 돌등롱
       if (rng() < 0.5) stamp("jp-prop-lantern-post", lx + 3, rv.rail - 3, "bank");   // 북쪽 산책로 초롱 기둥
     }
     for (const s2 of streets) if (s2.from <= bands.indexOf(b) && s2.to > bands.indexOf(b)) {
-      stamp("jp-prop-lamp-post", s2.x - 1, rv.rail - 3, "bridge");
-      stamp("jp-prop-lamp-post", s2.x + s2.w, rv.prom0 + 1 - 1, "bridge");
+      stamp("jp-c-lamp-post", s2.x - 1, rv.rail - 3, "bridge");
+      stamp("jp-c-lamp-post", s2.x + s2.w, rv.prom0 + 1 - 1, "bridge");
     }
   });
   const obstacles: { x: number; w: number }[] = streets.map((s2) => ({ x: s2.x, w: s2.w }));
@@ -593,7 +598,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       x += hw;
     }
   };
-  const carsYard = ["jp-prop-car-white", "jp-prop-car-silver", "jp-prop-car-black", "jp-prop-car-blue", "jp-prop-car-red"];
+  const carsYard = ["jp-c-car-white", "jp-c-car-silver", "jp-c-car-black", "jp-c-car-blue", "jp-c-car-red"];
   // 건물 사이 빈터(yard)는 구성이 다 정해진 뒤(가로등·전봇대 자리 확정 뒤)에 칠한다 — 기둥이 선 빈터는 잔디를 걷어 낸다(기둥 머리가 풀밭 위에 뜨던 문제).
   interface YardDesc { gx: number; gw: number; foot: number; top: number; paver: boolean; parking: boolean; car: string; tree: string; noLawn: boolean }
   const yardDescs: YardDesc[] = [];
@@ -602,7 +607,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
   const yard = (gx: number, gw: number, foot: number, top: number, paver = false) => {
     const parking = gw >= 6 && rng() < 0.55;                     // (난수 사용 순서는 예전과 같다: 주차장이면 차, 아니고 나무가 설 만하면 나무)
     const car = parking ? pick(rng, carsYard) : carsYard[0]!;
-    const tree = !parking && gw >= 4 && foot - 6 >= top ? `jp-prop-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}` : "jp-prop-tree-zelkova";
+    const tree = !parking && gw >= 4 && foot - 6 >= top ? `jp-c-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}` : "jp-c-tree-zelkova";
     yardDescs.push({ gx, gw, foot, top, paver, parking, car, tree, noLawn: false });
   };
   const emitYards = () => {
@@ -613,18 +618,18 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       if (y.parking) {                                          // 넓으면 주차장(아스팔트 3줄+블록담+차 한 대)
         f(gx, foot - 2, gw, 3, "생활도로");
         f(gx, foot - 3, gw, 1, "블록담");
-        put(y.car, gx + Math.floor((gw - 5) / 2), foot - 2);
+        put(y.car, gx + Math.floor((gw - 4) / 2), foot - 1);
       } else if (y.paver) {                                     // 판석 광장 띠: 잔디 대신 광장 꾸밈(나무 + 벤치/화분/돌등롱) — 판석 위 풀 조각이 스티커처럼 붙던 문제
         f(gx, foot, gw, 1, hedge);
-        if (gw >= 4 && foot - 6 >= top) put(y.tree, gx + Math.floor((gw - 4) / 2), foot - 5);
-        if (gw >= 4) put(gx % 2 ? "jp-prop-bench" : "jp-prop-planter", gx + (gw >= 7 ? 1 : Math.floor((gw - 2) / 2)), foot - 1);
-        if (gw >= 7) put("jp-prop-stone-lantern", gx + gw - 2, foot - 2);
+        if (gw >= 4 && foot - 6 >= top) put(y.tree, gx + Math.floor((gw - 3) / 2), foot - 3);
+        if (gw >= 4) put(gx % 2 ? "jp-c-bench" : "jp-prop-planter", gx + (gw >= 7 ? 1 : Math.floor((gw - 2) / 2)), foot - 1);
+        if (gw >= 7) put("jp-c-stone-lantern", gx + gw - 2, foot - 2);
       } else if (gw >= 4 && foot - 6 >= top && !y.noLawn && !flavor) {             // 앞마당: 폭 4+ 이고 나무가 설 만한 빈터만 — 위는 블록담, 아래는 생울타리로 경계 지은 잔디 줄 + 가로수
         const rows = Math.min(4, foot - top);
         f(gx, Math.max(top, foot - 4), gw, rows, "잔디");
         if (foot - 5 >= top) f(gx, foot - 5, gw, 1, "블록담");
         f(gx, foot, gw, 1, "생울타리");
-        put(y.tree, gx + Math.floor((gw - 4) / 2), foot - 5);
+        put(y.tree, gx + Math.floor((gw - 3) / 2), foot - 3);
       } else {                                                  // 좁은 틈·기둥 선 틈·변형 거리: 대지 그대로 + 경계 한 줄(잔디 조각을 남기지 않는다)
         f(gx, foot, gw, 1, hedge);
       }
@@ -645,17 +650,21 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       for (let t = 0; t < nTrees; t++) {
         const tx = sx + 1 + Math.floor(rng() * Math.max(1, w - 5));
         if (tx + 4 > px && tx < px + 2 + 1 && b.top + 1 + 6 > b.top + Math.floor(h / 2)) continue;
-        stamp(`jp-prop-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}`, tx, b.top + 1 + Math.floor(rng() * Math.max(1, h - 9)));
+        stamp(`jp-c-tree-${pick(rng, ["zelkova", "ginkgo", "sakura"])}`, tx, b.top + 1 + Math.floor(rng() * Math.max(1, h - 9)));
       }
-      stamp("jp-prop-bench", px - 3, b.foot - 1);
-      stamp("jp-prop-bench", px + 3, b.foot - 1);
+      stamp("jp-c-bench", px - 3, b.foot - 1);
+      stamp("jp-c-bench", px + 3, b.foot - 1);
     } else {
       const lotH = Math.min(h, 7);
       fill(sx, b.foot - lotH + 1, w, lotH, "생활도로", true);
       fill(sx, b.foot - lotH, w, 1, "블록담", true);
       let cx = sx + 1, first = true;
       while (cx + 5 <= sx + w) {
-        if (first || rng() < 0.7) stamp(pick(rng, carsYard) + (rng() < 0.5 ? "-r" : ""), cx, b.foot - 2);
+        if (first || rng() < 0.7) {
+          const id = pick(rng, carsYard);
+          void (rng() < 0.5);                                   // 난수 소비 순서 보존
+          stamp(id, cx, b.foot - 1);
+        }
         first = false;
         cx += 6;
       }
@@ -694,8 +703,8 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
         }
       }
       if (bi === 0 && w >= 8 && !rear) {                              // 맨 뒷줄 뒷마당: 건물이 닿지 않는 지붕 위 빈 대지에 가로수를 드문드문(건물 칸은 나중에 덮는다) — 자갈 한 판이 비어 보이지 않게
-        for (let tx = sx + 1 + Math.floor(rng2() * 4); tx + 4 <= ex; tx += 6 + Math.floor(rng2() * 5)) {
-          if (rng2() < 0.75) yardSteps.push({ tool: "stamp_object", args: { objectId: `kit:jp_city/jp-prop-tree-${pick(rng2, ["zelkova", "ginkgo", "sakura"])}`, mapId, x: tx, y: b.top + 1 + Math.floor(rng2() * 2) }, optional: true, note: "prop" });
+        for (let tx = sx + 1 + Math.floor(rng2() * 4); tx + 3 <= ex; tx += 6 + Math.floor(rng2() * 5)) {
+          if (rng2() < 0.75) yardSteps.push({ tool: "stamp_object", args: { objectId: `kit:jp_city/jp-c-tree-${pick(rng2, ["zelkova", "ginkgo", "sakura"])}`, mapId, x: tx, y: b.top + 1 + Math.floor(rng2() * 2) }, optional: true, note: "prop" });
         }
       }
       if (zone === "house" && b.foot - b.top >= 6 && !rear) fill(sx, b.top, w, 1, "블록담", true);          // 주택 구획: 잔디를 통으로 깔지 않고 뒷담만(대지는 자갈 그대로)
@@ -787,23 +796,25 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
   }
 
   // ── 4. 보도 소품: 띠 아래 보도 바깥줄에 낮은 소품. 문 앞 접근칸(건물 발 바로 아래 줄)은 비운다.
-  const props = ["jp-prop-vending-aka", "jp-prop-vending-sora", "jp-prop-vending-midori", "jp-prop-bike-sora", "jp-prop-bike-aka", "jp-prop-bike-midori", "jp-prop-planter", "jp-prop-pot", "jp-prop-bench", "jp-prop-post-box", "jp-prop-bike-rack", "jp-prop-a-frame", "jp-prop-garbage-net", "jp-prop-bollard", ...(flavor ? [FLAVOR_POSTBOX.id] : [])];
-  const propH: Record<string, number> = { "jp-prop-vending-aka": 2, "jp-prop-vending-sora": 2, "jp-prop-vending-midori": 2, "jp-prop-bike-sora": 2, "jp-prop-bike-aka": 2, "jp-prop-bike-midori": 2, "jp-prop-planter": 1, "jp-prop-pot": 2, "jp-prop-bench": 1, "jp-prop-post-box": 2, "jp-prop-bike-rack": 1, "jp-prop-a-frame": 1, "jp-prop-garbage-net": 1, "jp-prop-bollard": 1 };
-  const propW: Record<string, number> = { "jp-prop-vending-aka": 2, "jp-prop-vending-sora": 2, "jp-prop-vending-midori": 2, "jp-prop-bike-sora": 2, "jp-prop-bike-aka": 2, "jp-prop-bike-midori": 2, "jp-prop-planter": 2, "jp-prop-pot": 1, "jp-prop-bench": 2, "jp-prop-post-box": 1, "jp-prop-bike-rack": 2, "jp-prop-a-frame": 1, "jp-prop-garbage-net": 2, "jp-prop-bollard": 1 };
+  const props = ["jp-c-vending-aka", "jp-c-vending-sora", "jp-c-vending-midori", "jp-c-bike-sora", "jp-c-bike-aka", "jp-c-bike-midori", "jp-prop-planter", "jp-prop-pot", "jp-c-bench", "jp-prop-post-box", "jp-prop-bike-rack", "jp-prop-a-frame", "jp-prop-garbage-net", "jp-prop-bollard", ...(flavor ? [FLAVOR_POSTBOX.id] : [])];
+  const propH: Record<string, number> = { "jp-c-vending-aka": 2, "jp-c-vending-sora": 2, "jp-c-vending-midori": 2, "jp-c-bike-sora": 2, "jp-c-bike-aka": 2, "jp-c-bike-midori": 2, "jp-prop-planter": 1, "jp-prop-pot": 2, "jp-c-bench": 1, "jp-prop-post-box": 2, "jp-prop-bike-rack": 1, "jp-prop-a-frame": 1, "jp-prop-garbage-net": 1, "jp-prop-bollard": 1 };
+  const propW: Record<string, number> = { "jp-c-vending-aka": 2, "jp-c-vending-sora": 2, "jp-c-vending-midori": 2, "jp-c-bike-sora": 2, "jp-c-bike-aka": 2, "jp-c-bike-midori": 2, "jp-prop-planter": 2, "jp-prop-pot": 1, "jp-c-bench": 2, "jp-prop-post-box": 1, "jp-prop-bike-rack": 2, "jp-prop-a-frame": 1, "jp-prop-garbage-net": 2, "jp-prop-bollard": 1 };
   const doorZone = (x: number, foot: number) => placed.some((b) => b.foot === foot && (b.doorX !== undefined ? x >= b.doorX - 1 && x <= b.doorX + 2 : x >= b.x + b.w - 3 && x <= b.x + b.w));
+  const parkingZone = (x: number, w: number, foot: number) => yardDescs.some((yd) => yd.foot === foot && yd.parking && x < yd.gx + yd.gw && x + w > yd.gx);
   bands.forEach((b, bi) => {
     const rowY = b.foot + 2;
     let px = 1 + Math.floor(rng() * 3);
     while (px < W - 3) {
       const id = pick(rng, props);
       const w = propW[id] ?? 1, h = propH[id] ?? 1;
-      if (!inStreet(px + w - 1, bi) && !inStreet(px, bi)) stamp(id, px, rowY - h + 1);
+      const blockedByDoorOrLot = doorZone(px, b.foot) || doorZone(px + w - 1, b.foot) || parkingZone(px, w, b.foot);
+      if (!blockedByDoorOrLot && !inStreet(px + w - 1, bi) && !inStreet(px, bi)) stamp(id, px, rowY - h + 1);
       px += w + 2 + Math.floor(rng() * 5);
     }
   });
 
   // 큰길 건너편(다음 띠 위) 보도에도 낮은 소품을 드문드문 — 양쪽 보도가 같은 밀도로 읽히게(하천 구간은 제외).
-  const lowProps = ["jp-prop-planter", "jp-prop-bench", "jp-prop-bike-rack", "jp-prop-a-frame", "jp-prop-garbage-net", "jp-prop-bollard", "jp-prop-planter"];
+  const lowProps = ["jp-prop-planter", "jp-c-bench", "jp-prop-bike-rack", "jp-prop-a-frame", "jp-prop-garbage-net", "jp-prop-bollard", "jp-prop-planter"];
   bands.forEach((b, bi) => {
     const g = b.gap, nb = bands[bi + 1];
     if (!g || g.river || !nb) return;
@@ -820,7 +831,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
   });
 
   // ── 5. 차·노면: 큰길마다 일방통행 한 줄(중앙선 없음), 길 위 「30」 표시.
-  const cars = ["jp-prop-car-white", "jp-prop-car-silver", "jp-prop-car-black", "jp-prop-car-red", "jp-prop-car-blue", "jp-prop-car-taxi", "jp-prop-car-green", "jp-prop-car-navy"];
+  const cars = ["jp-c-car-white", "jp-c-car-silver", "jp-c-car-black", "jp-c-car-red", "jp-c-car-blue"];
   bands.forEach((b, bi) => {
     if (!b.gap || b.gap.river || flavor) return;                   // 변형 골목에는 「30」 노면 표시·차를 두지 않는다
     const eastbound = rng() < 0.5;
@@ -838,7 +849,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       const cx = 1 + Math.floor(rng() * Math.max(1, W - 7));
       if (spans.some(([a, e]) => cx < e && cx + 5 > a)) continue;
       spans.push([cx, cx + 5]);
-      stamp(`${pick(rng, cars)}${eastbound ? "" : "-r"}`, cx, laneY);
+      stamp(pick(rng, cars), cx, laneY);
     }
   });
 
@@ -859,7 +870,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
     while (lx < W - 2) {
       let x = lx;
       while (x < W - 2 && (doorZone(x, b.foot) || inStreet(x, bi) || !clearAround(x, 1, b.foot) || yardBlocks(x, 1, b.foot))) x++;
-      if (x < W - 2) { stamp("jp-prop-lamp-post", x, b.foot + 2 - 3); claimYards(x, 1, b.foot); }
+      if (x < W - 2) { stamp("jp-c-lamp-post", x, b.foot + 2 - 3); claimYards(x, 1, b.foot); }
       lx = x + 8 + Math.floor(rng() * 3);
     }
     const cand: number[] = [];
@@ -891,7 +902,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       if (wireOk[i]) wireSteps.push({ tool: "stamp_object", args: { objectId: `kit:jp_city/jp-wire-${nx! - (x + 2) + 3}`, mapId, x: x + 2, y: b.foot + 2 - 4 }, optional: true, note: "prop" });
     });
     poleXsByBand.push(poleXs);
-    for (const s of streets) if (!s.arcade && bi >= s.from && bi <= s.to) stamp("jp-prop-curve-mirror", s.x + s.w, b.foot + 2 - 2);
+    for (const s of streets) if (!s.arcade && bi >= s.from && bi <= s.to) stamp("jp-c-curve-mirror", s.x + s.w, b.foot + 2 - 2);
     const busStop = flavor ? FLAVOR_BUS_STOP.id : "jp-bus-stop";
     for (const id of bi === 0 ? [busStop, "jp-hydrant-sign"] : rng() < 0.4 ? [busStop] : []) {
       for (let t = 0; t < 12; t++) {
@@ -934,11 +945,12 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
   emitShade();
   steps.splice(yardAt, 0, ...yardSteps);
   steps.splice(wireAt, 0, ...wireSteps);
-  for (const t of riverTrees) {                                   // 하천 건너편 벚나무: 아래 띠의 건물·큰 건물과 안 겹치는 자리에만
+  const riverSpecies = ["sakura", "zelkova", "ginkgo"] as const;
+  riverTrees.forEach((t, ti) => {                                 // 하천 건너편 가로수: 수종을 번갈아 심어 동일 복제감을 없애고 3×4 군집 수관으로 정렬
     const nb = bands[t.band + 1];
-    if (!nb) continue;
-    stamp(`jp-prop-tree-${rng() < 0.6 ? "sakura" : "zelkova"}`, t.x, t.y, "bank");
-  }
+    if (!nb) return;
+    stamp(`jp-c-tree-${riverSpecies[ti % riverSpecies.length]}`, t.x, t.y + 1, "bank");
+  });
   const propRectsOut: { x: number; y: number; w: number; h: number }[] = [];
   // 겹침 정리: 키 큰 소품·보도 소품이 건물 1층 칸(발 위 3줄) 위에 서거나 다른 소품과 같은 칸을 쓰면 뒤에 놓은 것을 뺀다 — 「건물과 가로등이 겹쳐 문·외벽을 가린다」 방지.
   {

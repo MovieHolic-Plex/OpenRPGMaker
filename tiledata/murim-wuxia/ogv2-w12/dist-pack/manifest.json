@@ -2946,18 +2946,48 @@
             "right": false
           },
           {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": true,
             "down": true,
             "left": true,
             "right": true
           },
           {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": true,
             "down": true,
             "left": true,
             "right": true
           },
           {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": true,
             "down": true,
             "left": true,
@@ -2976,10 +3006,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -2994,40 +3024,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -4720,9 +4720,9 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
+          "lower",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -13658,8 +13658,8 @@
             "label": "산곡 청죽 세로 출렁다리 (1,1)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13675,8 +13675,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,1)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13692,8 +13692,8 @@
             "label": "산곡 청죽 세로 출렁다리 (3,1)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13710,7 +13710,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13726,8 +13726,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,2)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13744,7 +13744,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13761,7 +13761,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13777,8 +13777,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,3)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13795,7 +13795,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13812,7 +13812,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13828,8 +13828,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,4)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13846,7 +13846,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13863,7 +13863,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13879,8 +13879,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,5)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13897,7 +13897,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -19557,62 +19557,62 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   483,
                   484,
                   485
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   486,
                   487,
                   488
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   489,
                   490,
                   491
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   492,
                   493,
                   494
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   495,
                   496,
                   497
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -19632,7 +19632,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
