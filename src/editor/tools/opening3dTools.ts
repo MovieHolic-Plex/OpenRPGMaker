@@ -67,6 +67,13 @@ const compose3dSchema: JsonSchema = {
                   w: { type: "number" },
                   d: { type: "number" },
                   h: { type: "number" },
+                  stairs: {
+                    type: "object",
+                    properties: {
+                      x: { type: "number" },
+                      w: { type: "number" },
+                    },
+                  },
                 },
               },
             },
@@ -187,6 +194,15 @@ const compose3dSchema: JsonSchema = {
               chapterTitle: { type: "string" },
               chapterCoords: { type: "string" },
               rain: { type: "boolean" },
+              camera: {
+                type: "object",
+                properties: {
+                  from: { type: "array", items: { type: "number" } },
+                  to: { type: "array", items: { type: "number" } },
+                  lookFrom: { type: "array", items: { type: "number" } },
+                  lookTo: { type: "array", items: { type: "number" } },
+                },
+              },
             },
           },
         },

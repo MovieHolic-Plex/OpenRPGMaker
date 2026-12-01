@@ -517,6 +517,20 @@ export function validateOpening3DSpec(value: unknown, path = "animatic.engine3d"
         if (pl.y !== undefined) checkFiniteRange(pl.y, `${path}.placements[${i}].y`, -50, 100);
         if (pl.scale !== undefined) checkFiniteRange(pl.scale, `${path}.placements[${i}].scale`, 0.1, 10);
       }
+      if (s.actors !== undefined) {
+        if (!Array.isArray(s.actors) || s.actors.length > 32) {
+          throw Error(`${path}.actors: array of <= 32 actors required`);
+        }
+        for (const [i, item] of s.actors.entries()) {
+          if (!item || typeof item !== "object" || Array.isArray(item)) {
+            throw Error(`${path}.actors[${i}]: object required`);
+          }
+          const ac = item as Record<string, unknown>;
+          if (typeof ac.characterId !== "string" || !ac.characterId.trim()) {
+            throw Error(`${path}.actors[${i}].characterId: required`);
+          }
+        }
+      }
       checkShots3D(s.shots, `${path}.shots`);
       return;
     }
@@ -609,8 +623,17 @@ export function opening3DResourceIds(spec: Opening3DEngineSpec | undefined): str
  * so web/desktop exports ship HD-2D buildings, ground tiles, and FantasyPeople charset sheets.
  */
 export function opening3DBundledPublicPaths(spec: Opening3DEngineSpec | undefined): string[] {
-  if (!spec || spec.engine !== "hd2d-diorama") return [];
+  if (!spec) return [];
   const paths = new Set<string>();
+  if (spec.engine === "depth-mesh-25d") {
+    for (const sh of spec.shots) {
+      for (const id of [sh.resourceId, sh.depthResourceId]) {
+        if (typeof id === "string" && id.startsWith("assets/")) paths.add(id);
+      }
+    }
+    return [...paths];
+  }
+  if (spec.engine !== "hd2d-diorama") return [];
   const groundKey = spec.world?.groundTile ?? "hamlet-meadow-0";
   if (HD2D_BUNDLED_ASSET_MAP[groundKey]) paths.add(HD2D_BUNDLED_ASSET_MAP[groundKey]!);
   if (HD2D_BUNDLED_ASSET_MAP["hamlet-stone-0"]) paths.add(HD2D_BUNDLED_ASSET_MAP["hamlet-stone-0"]!);
@@ -619,7 +642,9 @@ export function opening3DBundledPublicPaths(spec: Opening3DEngineSpec | undefine
     if (mapped) paths.add(mapped);
   }
   const presetById = new Map(HD2D_CHARACTER_PRESETS.map((c) => [c.id, c]));
-  for (const ac of spec.actors ?? []) {
+  const actors = Array.isArray(spec.actors) ? spec.actors : [];
+  for (const ac of actors) {
+    if (!ac || typeof ac !== "object") continue;
     const info = presetById.get(ac.characterId) ?? HD2D_CHARACTER_PRESETS[0]!;
     const sheet = Math.max(1, Math.min(3, Number(info.sheet) || 1));
     paths.add(`assets/generated/charsets/FantasyPeople${sheet}.png`);
