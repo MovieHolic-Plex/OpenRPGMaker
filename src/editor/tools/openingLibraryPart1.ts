@@ -39,6 +39,8 @@ export type LibraryPart1Template = (typeof LIBRARY_PART1_TEMPLATES)[number];
 
 export type LibraryShotInput = Omit<ExtendedTemplateShotInput, "template"> & {
   readonly template: string;
+  readonly labels?: readonly string[];
+  readonly captions?: readonly string[];
 };
 
 function hasImg(project: Project, id: string | undefined): id is string {
@@ -320,17 +322,22 @@ export function buildLibraryPart1(
 
     // 28. 호외 신문 1면 몽타주
     case "newspaper-montage": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
+      const caps = (input.captions ?? []).map((s) => s.trim()).filter(Boolean);
+      const head0 = lb[0] || caps[0] || `EXTRA! ${title}`;
+      const head1 = lb[1] || caps[1] || sub || `${title} — 속보`;
+      const head2 = lb[2] || title;
       const papers = [
-        { rot: -8, x: 156, y: 124, head: "EXTRA! 시계탑의 실종", s: 120 },
-        { rot: 6, x: 312, y: 144, head: "속보 · 봉인의 균열 확인", s: Math.round(d * 0.34) },
-        { rot: -2, x: CX, y: CY, head: title, s: Math.round(d * 0.64) },
+        { rot: -8, x: 156, y: 124, head: head0, s: 120 },
+        { rot: 6, x: 312, y: 144, head: head1, s: Math.round(d * 0.34) },
+        { rot: -2, x: CX, y: CY, head: head2, s: Math.round(d * 0.64) },
       ];
       const layers: AnimaticLayer[] = [];
       papers.forEach((p, i) => {
         const settle = Math.min(d, p.s + 260);
         layers.push(
           { id: `np-p-${i}`, kind: "shape", shape: "rect", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: p.x, y: p.y, width: 230, height: 146, rotation: p.rot, color: "#ece3cf", outline: { color: "#1c1917", width: 2.5 }, startMs: p.s, keys: { scaleX: [{ atMs: p.s, value: 1.8 }, { atMs: settle, value: 1, ease: "back-out" }], scaleY: [{ atMs: p.s, value: 1.8 }, { atMs: settle, value: 1, ease: "back-out" }] } },
-          { id: `np-h-${i}`, kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: p.x, y: p.y - 36, width: 210, height: 32, rotation: p.rot, text: p.head, color: "#1c1917", typography: { fontSize: 15, align: "center", weight: 900, style: "ink" }, startMs: p.s },
+          { id: `np-h-${i}`, kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: p.x, y: p.y - 36, width: 210, height: 32, rotation: p.rot, text: p.head, color: "#1c1917", typography: { fontSize: 14, align: "center", weight: 900, style: "ink" }, startMs: p.s },
         );
       });
       return { layers, background: "#1b1713", defaultFx: ["dust"], paper: { kind: "newspaper", opacity: 0.45 }, grain: 0.09, vignette: 0.46, suppressTitleOverlay: true, shakeAtMs: Math.round(d * 0.64) };
@@ -338,10 +345,11 @@ export function buildLibraryPart1(
 
     // 29. 폴라로이드 회상 사진 3장 셔터 현상
     case "polaroid-memory": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const shots = [
-        { x: 118, y: 136, rot: -10, rid: input.resourceId, cap: "여름의 기억" },
-        { x: 242, y: 126, rot: 4, rid: input.afterResourceId ?? input.resourceId, cap: "약속의 날" },
-        { x: 362, y: 140, rot: 9, rid: input.foregroundResourceId ?? input.resourceId, cap: "그리운 얼굴" },
+        { x: 118, y: 136, rot: -10, rid: input.resourceId, cap: lb[0] || "기억 01" },
+        { x: 242, y: 126, rot: 4, rid: input.afterResourceId ?? input.resourceId, cap: lb[1] || "기억 02" },
+        { x: 362, y: 140, rot: 9, rid: input.foregroundResourceId ?? input.resourceId, cap: lb[2] || "기억 03" },
       ];
       const layers: AnimaticLayer[] = [];
       shots.forEach((p, i) => {
@@ -390,10 +398,11 @@ export function buildLibraryPart1(
 
     // 32. 서부/해적 현상수배 포스터
     case "wanted-bounty": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const layers: AnimaticLayer[] = [
         { id: "wb-card", kind: "shape", shape: "rect", role: "prop", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 196, height: 224, color: "#e8d6b3", outline: { color: "#451a03", width: 3 } },
-        { id: "wb-head", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: 56, width: 180, height: 28, text: "WANTED", color: "#451a03", typography: { fontSize: 24, align: "center", weight: 900, style: "ink" } },
-        { id: "wb-price", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: 214, width: 180, height: 24, text: sub || "DEAD OR ALIVE · 100,000 G", color: "#991b1b", typography: { fontSize: 11.5, align: "center", weight: 800, style: "ink", typewriterMs: 900 } },
+        { id: "wb-head", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: 56, width: 180, height: 28, text: lb[0] || input.stampText || "WANTED", color: "#451a03", typography: { fontSize: 24, align: "center", weight: 900, style: "ink" } },
+        { id: "wb-price", kind: "text", role: "credit", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: 214, width: 180, height: 24, text: lb[1] || sub || title, color: "#991b1b", typography: { fontSize: 11.5, align: "center", weight: 800, style: "ink", typewriterMs: 900 } },
       ];
       if (hasImg(project, input.resourceId)) {
         layers.push({ id: "wb-mug", kind: "image", role: "foreground", space: "screen", resourceId: input.resourceId.trim(), anchorX: 0.5, anchorY: 0.5, x: CX, y: 134, width: 116, height: 116, sampling: "nearest", outline: { color: "#451a03", width: 2 } });
@@ -414,10 +423,12 @@ export function buildLibraryPart1(
 
     // 34. 청사진 기체/유물 설계도 (메카·스팀펑크)
     case "blueprint-spec": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
+      const specText = lb.length ? lb.join("\n") : `SPEC // ${title}\n${sub || "UNIT ARCHIVE"}`;
       const layers: AnimaticLayer[] = [
         { id: "bp-frame", kind: "path", role: "effect", space: "screen", anchorX: 0, anchorY: 0, x: 0, y: 0, width: W, height: H, color: "#bfdbfe", path: { points: [[42, 46], [286, 46], [286, 212], [42, 212], [42, 46]], lineWidth: 1.6, drawMs: 900 } },
         { id: "bp-dim", kind: "path", role: "effect", space: "screen", anchorX: 0, anchorY: 0, x: 0, y: 0, width: W, height: H, color: "#93c5fd", path: { points: [[308, 72], [442, 72], [442, 192]], lineWidth: 1.4, dash: [4, 4], arrowHead: true, drawMs: 1100 } },
-        { id: "bp-spec", kind: "text", role: "credit", space: "screen", anchorX: 0, anchorY: 0, x: 306, y: 84, width: 150, height: 110, text: `SPEC // MK-IV\n${title}\nOUTPUT: 4.8 GW`, color: "#dbeafe", typography: { fontSize: 10.5, align: "left", weight: 700, style: "neon", typewriterMs: 1400 } },
+        { id: "bp-spec", kind: "text", role: "credit", space: "screen", anchorX: 0, anchorY: 0, x: 306, y: 84, width: 150, height: 110, text: specText, color: "#dbeafe", typography: { fontSize: 10.5, align: "left", weight: 700, style: "neon", typewriterMs: 1400 } },
       ];
       if (hasImg(project, input.resourceId)) {
         layers.push({ id: "bp-unit", kind: "image", role: "foreground", space: "screen", resourceId: input.resourceId.trim(), anchorX: 0.5, anchorY: 0.5, x: 164, y: 130, width: 140, height: 140, sampling: "nearest", tint: { color: "#e0f2fe", amount: 0.85 }, outline: { color: "#60a5fa", width: 1.5 } });
@@ -427,22 +438,24 @@ export function buildLibraryPart1(
 
     // 35. 녹색 회전 레이더 소나 + 적 블립
     case "radar-sonar": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const layers: AnimaticLayer[] = [
         { id: "rd-sweep", kind: "path", role: "effect", space: "screen", anchorX: 0.5, anchorY: 0.5, x: CX, y: CY, width: 240, height: 240, color: "#34d399", path: { points: [[120, 120], [120, 4]], lineWidth: 3 }, keys: { rotation: [{ atMs: 0, value: 0 }, { atMs: d, value: 720 }] } },
         { id: "rd-blip-1", kind: "glow", role: "effect", space: "screen", anchorX: 0.5, anchorY: 0.5, x: 294, y: 98, width: 26, height: 26, color: "#ef4444", blend: "lighter", opacity: 0.95, glow: { inner: 0.3, pulse: { hz: 2.2, amount: 0.65, pattern: "pulse", seed: 5 } } },
         { id: "rd-blip-2", kind: "glow", role: "effect", space: "screen", anchorX: 0.5, anchorY: 0.5, x: 174, y: 164, width: 22, height: 22, color: "#34d399", blend: "lighter", opacity: 0.9, glow: { inner: 0.3, pulse: { hz: 1.6, amount: 0.6, pattern: "pulse", seed: 11 } } },
-        { id: "rd-txt", kind: "text", role: "credit", space: "screen", anchorX: 0, anchorY: 0, x: 22, y: 38, width: 210, height: 24, text: "SONAR ACTIVE · 2 CONTACTS", color: "#34d399", typography: { fontSize: 10.5, align: "left", weight: 700, style: "neon", typewriterMs: 1000 } },
+        { id: "rd-txt", kind: "text", role: "credit", space: "screen", anchorX: 0, anchorY: 0, x: 22, y: 38, width: 210, height: 24, text: lb[0] || "SCAN ACTIVE · 2 CONTACTS", color: "#34d399", typography: { fontSize: 10.5, align: "left", weight: 700, style: "neon", typewriterMs: 1000 } },
       ];
       return { layers, background: "#03120b", defaultFx: [], paper: { kind: "radar", opacity: 0.72 }, scanlines: { opacity: 0.3, step: 3, glitch: 0.2, tint: "#10b981" }, vignette: 0.56, suppressTitleOverlay: true };
     }
 
     // 36. 4분할 CCTV 감시카메라 (호러·잠입)
     case "cctv-quad": {
+      const lb = (input.labels ?? []).map((s) => s.trim()).filter(Boolean);
       const cams = [
-        { x: 16, y: 36, label: "CAM-01 · LOBBY", rid: input.resourceId },
-        { x: 246, y: 36, label: "CAM-02 · CORRIDOR", rid: input.afterResourceId ?? input.resourceId },
-        { x: 16, y: 138, label: "CAM-03 · ARCHIVE", rid: input.foregroundResourceId ?? input.resourceId },
-        { x: 246, y: 138, label: "CAM-04 · [SIGNAL LOST]", rid: undefined },
+        { x: 16, y: 36, label: lb[0] || "CAM-01", rid: input.resourceId },
+        { x: 246, y: 36, label: lb[1] || "CAM-02", rid: input.afterResourceId ?? input.resourceId },
+        { x: 16, y: 138, label: lb[2] || "CAM-03", rid: input.foregroundResourceId ?? input.resourceId },
+        { x: 246, y: 138, label: lb[3] || "CAM-04 · [SIGNAL LOST]", rid: undefined },
       ];
       const layers: AnimaticLayer[] = [];
       cams.forEach((c, i) => {

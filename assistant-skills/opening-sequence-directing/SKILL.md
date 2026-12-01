@@ -12,10 +12,12 @@ description: Use when authoring or reviewing openings, title art, CG, animatics,
 `get_opening`·`get_title_screen`·`list_opening_media` 확인 후 `plan_opening` 설계(`get_opening_direction`·`get_animatic_capabilities`·`get_opening_references`, 계획 `shots` 수=`scenes` 수).
 
 - **인게임 무대 (`author_opening_stage`):** 인물 보행·대사 **기본**. 앞 `scenes` 직후 `mapId` 1회 재생, 끝(스킵 포함)에 `startMapId`·`startPos` 이동.
-- **시네마틱 (`compose_opening`):** 480×270 원색 1회 조립(`vignette`·`grain`·`bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`).
+- **시네마틱 (`compose_opening`):** **전 해상도 자동 맞춤**(`project.system.playResolution` — 4:3 `320×240`·`640×480`·`1024×768`, 16:9 `480×270`·`1280×720`·`1920×1080`, 세로·정사각, 또는 `width`/`height`/`pixelGrid` 직접 지정) 1회 조립(`vignette`·`grain`·`bpm`·`motion`·`fx`·`sfx`·`captions`·`transition`).
+  - **자유 창작 우선 (`template:"custom"` + `layers[]`):** 고정 템플릿에 종속되지 말고 게임 고유 메타포를 백지 무대에 직접 작곡한다. 생성 CG + `clip`(다각형·사각 분할 마스크) + `path`(점진 선화·균열·궤적·마법진 `drawMs`/`smooth`/`dash`) + `boil`(손그림 떨림) + `outline`(스티커 외곽선) + `back-out` 탄성 키 + `ground`(Mode-7 7종) + `paper`(질감 9종) + `scanlines` + `typography.style`(`cinematic|ink|neon`)를 자유 조합.
+  - **하이브리드 리믹스 (`extraLayers[]` · `labels[]` · `paper`/`ground`/`scanlines`/`camera` 오버라이드):** 아래 60종은 의무 메뉴가 아니라 **영감 서재·빠른 시작 블록**이다. 어떤 템플릿이든 `labels[]`로 게임 고유 헤드라인·카메라명·문구를 주입하고 `extraLayers[]`·재질 오버라이드로 독창적으로 변형한다.
   - 이미지 기반: `key-cg`(Ken Burns) · `diorama`(2.5D 원경/중경실루엣/전경 시차) · `before-after`(동일 구도 평온→사건 크로스모프+플래시/흔들림) · `living-still`(시네마그래프: `livingRegion`+`glowSpot`)
   - 애니메이틱·엔진: `split-panels`(BPM 사선 만화 컷 2~4분할) · `kinetic-beat`(0.8~2.6초 비트 컷 타이포+실루엣) · `map-tour`(`matchCut:true`로 `author_opening_stage` 직결) · `title-card` · 자연 파노라마(`day-sky`~`sea`)
-  - 2D 명작 확장 60종 라이브러리(`compose_opening` template):
+  - 2D 명작 영감 60종 카탈로그(`compose_opening` template — 자유 변형 가능):
     - **시네마틱/공간(10):** `diorama` · `before-after` · `living-still` · `map-tour`(`matchCut:true`) · `long-march` · `clockwork-gears` · `vertical-ascent` · `underwater-descent` · `train-window` · `campfire-cosmos`
     - **신화/예술/동양화(10):** `tactical-map` · `stained-glass` · `shadow-puppet` · `sumi-ink-scroll` · `tarot-spread` · `constellation-draw` · `woodcut-fable` · `mosaic-tiles` · `ukiyo-waves` · `alchemy-circle`
     - **그래픽/애니OP/팝(10):** `split-panels` · `kinetic-beat` · `popup-collage` · `saul-bass-noir` · `newspaper-montage` · `polaroid-memory` · `film-strip-reel` · `duotone-clash` · `wanted-bounty` · `neon-billboard`

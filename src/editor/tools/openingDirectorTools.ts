@@ -35,6 +35,7 @@ import {
   isLibraryDirectorTemplate,
   LIBRARY_DIRECTOR_TEMPLATES,
 } from "./openingLibraryTemplates";
+import { adaptAnimaticStage, normalizeCustomLayer, resolveOpeningStageSize } from "./openingStageAdapt";
 import { openingMapViewCrop, openingMapViewResourceId } from "@/project/openingMapView";
 import type { GameMap, Project } from "@/project/types";
 import { catalogLookup, hasOpeningImage } from "./cinematicTools";
@@ -48,6 +49,7 @@ const DEFAULT_LETTERBOX = 0.12;
 const DEFAULT_CAPTION_COLOR = "#fff0dc";
 
 export const DIRECTOR_TEMPLATES = [
+  "custom",
   "key-cg",
   "diorama",
   "before-after",
@@ -146,10 +148,27 @@ export interface DirectorGlowSpotInput {
 
 export interface DirectorShotInput {
   readonly id?: string;
-  readonly template: DirectorTemplate;
+  /** Optional when layers[] is provided (defaults to "custom"). */
+  readonly template?: DirectorTemplate;
   readonly mood?: DirectorMood;
   readonly durationMs?: number;
   readonly resourceId?: string;
+  /** Story-specific headlines, camera names, card labels, or glitch text for templates. */
+  readonly labels?: readonly string[];
+  /** Custom stage background #RRGGBB override (for custom shots or remixing templates). */
+  readonly background?: string;
+  /** Full freeform AnimaticLayer[] for template:"custom" in native stage width×height coordinates. */
+  readonly layers?: readonly Partial<AnimaticLayer>[];
+  /** Hybrid remix layers appended on top of ANY template in native stage width×height coordinates. */
+  readonly extraLayers?: readonly Partial<AnimaticLayer>[];
+  /** Optional custom camera track/shake override in native stage coordinates. */
+  readonly camera?: AnimaticCamera;
+  /** Optional paper/substrate overlay override (parchment|notebook|woodcut|halftone|blueprint|film-sprocket|newspaper|hanji|radar). */
+  readonly paper?: AnimaticPaper;
+  /** Optional Mode-7 scrolling perspective ground override (snow|desert|grid|water|road|ocean|starfield). */
+  readonly ground?: AnimaticGround;
+  /** Optional CRT/VHS scanlines override. */
+  readonly scanlines?: AnimaticScanlines;
   /** diorama: transparent foreground layer moving faster in parallax. */
   readonly foregroundResourceId?: string;
   /** diorama: midground silhouette layer (tinted or raw). */
@@ -1562,21 +1581,42 @@ function buildKineticBeatLayers(
   return { layers, background, defaultFx: ["sparks"] };
 }
 
+interface DirectorStageConfig {
+  readonly width: number;
+  readonly height: number;
+  readonly pixelGrid?: { readonly width: number; readonly height: number };
+  readonly upscale: "smooth" | "nearest";
+}
+
+function appendUniqueLayers(target: AnimaticLayer[], extras: readonly AnimaticLayer[]): void {
+  const seen = new Set(target.map((l) => l.id));
+  for (const raw of extras) {
+    let id = raw.id;
+    let n = 2;
+    while (seen.has(id)) {
+      id = `${raw.id}_${n++}`;
+    }
+    seen.add(id);
+    target.push(id === raw.id ? raw : { ...raw, id });
+  }
+}
+
 function buildDirectorShot(
   project: Project,
   input: DirectorShotInput,
   index: number,
   beatMs: number,
   letterbox: number,
+  stage: DirectorStageConfig,
   globalVignette?: number,
   globalGrain?: number,
 ): CinematicScene {
-  const template = input.template;
+  const template: DirectorTemplate = input.template ?? (Array.isArray(input.layers) && input.layers.length > 0 ? "custom" : ("key-cg" as DirectorTemplate));
   if (!(DIRECTOR_TEMPLATES as readonly string[]).includes(template)) {
     throw new ToolError(`shots[${index}].template 은 ${DIRECTOR_TEMPLATES.join("/")} 중 하나여야 합니다.`, { code: "invalid-args" });
   }
   const id = (input.id?.trim() || `op_shot_${index + 1}`).slice(0, 100);
-  const durationMs = defaultDurationMs(input, beatMs);
+  const durationMs = defaultDurationMs({ ...input, template }, beatMs);
   const motion: DirectorMotion = input.motion && (DIRECTOR_MOTIONS as readonly string[]).includes(input.motion)
     ? input.motion
     : defaultMotionFor(template, index);
@@ -1584,29 +1624,117 @@ function buildDirectorShot(
   const isParallax = template === "night-sky" || template === "sunset-sky" || template === "day-sky" || template === "cloud-sea" || template === "mountains" || template === "sea";
   const cam = buildCamera(motion, durationMs, isParallax || template === "diorama", fxInput.includes("shake"), beatMs);
 
-  let background = "#04060e";
+  let background = typeof input.background === "string" && /^#[0-9a-f]{6}$/iu.test(input.background.trim()) ? input.background.trim() : "#04060e";
   const layers: AnimaticLayer[] = [];
   let autoFx: DirectorFx[] = [];
   let customSfxAtMs: number | undefined;
   let autoVignette: number | undefined;
   let autoGrain: number | undefined;
-  let paper: AnimaticPaper | undefined;
-  let scanlines: AnimaticScanlines | undefined;
-  let ground: AnimaticGround | undefined;
+  let paper: AnimaticPaper | undefined = input.paper;
+  let scanlines: AnimaticScanlines | undefined = input.scanlines;
+  let ground: AnimaticGround | undefined = input.ground;
   let suppressTitleOverlay = template === "kinetic-beat";
+
+  if (template === "custom") {
+    const rawCustom = [
+      ...(Array.isArray(input.layers) ? input.layers : []),
+      ...(Array.isArray(input.extraLayers) ? input.extraLayers : []),
+    ];
+    const normalized = rawCustom.map((l, li) => normalizeCustomLayer(l, li, stage.width, stage.height, "cl"));
+    const bgRes = input.resourceId?.trim();
+    const hasBgImage = normalized.some((l) => l.kind === "image" && l.role === "background");
+    if (bgRes && hasOpeningImage(project, bgRes) && !hasBgImage) {
+      layers.push({
+        id: "custom-bg",
+        kind: "image",
+        role: "background",
+        resourceId: bgRes,
+        anchorX: 0,
+        anchorY: 0,
+        x: 0,
+        y: 0,
+        width: stage.width,
+        height: stage.height,
+        sampling: stage.pixelGrid ? "nearest" : "linear",
+      });
+    }
+    appendUniqueLayers(layers, normalized);
+    if (layers.length === 0 && !ground) {
+      throw new ToolError(`shots[${index}] (custom) 에는 layers[], ground, 또는 resourceId 중 하나 이상이 필요합니다.`, { code: "invalid-args" });
+    }
+    // Scale optional director FX/title/caption helpers to native stage size without touching AI's custom coordinates.
+    const helperLayers: AnimaticLayer[] = [];
+    if (fxInput.length > 0) helperLayers.push(...buildFxLayers(fxInput, durationMs, beatMs, (index + 1) * 53));
+    if (input.title?.trim()) helperLayers.push(...buildTitleOverlayLayers(input.title.trim(), input.subtitle, durationMs, beatMs, false));
+    const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
+    const captionLayer = buildCaptionLayer(input.captions ?? [], durationMs, beatMs, captionColor);
+    if (captionLayer) helperLayers.push(captionLayer);
+    if (helperLayers.length > 0) {
+      const adaptedHelpers = adaptAnimaticStage(
+        { width: STAGE_W, height: STAGE_H, background, layers: helperLayers },
+        stage.width,
+        stage.height,
+      );
+      appendUniqueLayers(layers, adaptedHelpers.layers);
+    }
+    const transKind = input.transition && (TRANSITION_KINDS as readonly string[]).includes(input.transition)
+      ? input.transition
+      : defaultTransitionFor(template, index);
+    const transition: OpeningAnimatic["transition"] = transKind === "cut"
+      ? { kind: "cut", durationMs: 0 }
+      : {
+        kind: transKind,
+        durationMs: Math.min(durationMs, transKind === "flash" ? 260 : transKind === "dither" ? 600 : 550),
+        color: transKind === "flash" ? "#fff6de" : "#04060e",
+      };
+    const audioCues = buildSfxCue(project, input.sfx, durationMs, beatMs, false);
+    const defaultCam = adaptAnimaticStage(
+      { width: STAGE_W, height: STAGE_H, background, layers: [], camera: cam.camera },
+      stage.width,
+      stage.height,
+    ).camera;
+    const effectiveCamera = input.camera ?? defaultCam;
+    const effectiveVignette = globalVignette !== undefined ? globalVignette : autoVignette;
+    const effectiveGrain = globalGrain !== undefined ? globalGrain : autoGrain;
+    const composition: OpeningAnimatic = {
+      width: stage.width,
+      height: stage.height,
+      background,
+      letterbox,
+      upscale: stage.upscale,
+      ...(stage.pixelGrid ? { pixelGrid: stage.pixelGrid } : {}),
+      layers,
+      ...(effectiveCamera ? { camera: effectiveCamera } : {}),
+      transition,
+      ...(audioCues.length ? { audioCues } : {}),
+      ...(effectiveVignette !== undefined && effectiveVignette > 0 ? { vignette: { strength: Math.min(1, effectiveVignette), color: "#000000" } } : {}),
+      ...(effectiveGrain !== undefined && effectiveGrain > 0 ? { grain: { strength: Math.min(0.35, effectiveGrain), seed: (index + 1) * 31 } } : {}),
+      ...(paper ? { paper } : {}),
+      ...(scanlines ? { scanlines } : {}),
+      ...(ground ? { ground } : {}),
+    };
+    validateOpeningAnimatic(composition, durationMs, `shots[${index}]`);
+    return {
+      id,
+      kind: "animatic",
+      narration: (input.captions ?? []).join(" ").trim(),
+      durationMs,
+      composition,
+    };
+  }
 
   if ((EXTENDED_DIRECTOR_TEMPLATES as readonly string[]).includes(template) || isLibraryDirectorTemplate(template)) {
     const ext = isLibraryDirectorTemplate(template)
-      ? buildLibraryDirectorTemplate(project, input, durationMs, beatMs)
+      ? buildLibraryDirectorTemplate(project, { ...input, template }, durationMs, beatMs)
       : buildExtendedDirectorTemplate(project, { ...input, template: template as ExtendedDirectorTemplate }, durationMs, beatMs);
-    background = ext.background;
+    if (!input.background) background = ext.background;
     layers.push(...ext.layers);
     autoFx = ext.defaultFx as DirectorFx[];
     autoVignette = ext.vignette;
     autoGrain = ext.grain;
-    paper = ext.paper;
-    scanlines = ext.scanlines;
-    ground = ext.ground;
+    paper = input.paper ?? ext.paper;
+    scanlines = input.scanlines ?? ext.scanlines;
+    ground = input.ground ?? ext.ground;
     if (ext.suppressTitleOverlay) suppressTitleOverlay = true;
     if (ext.shakeAtMs !== undefined && !cam.camera.shake && durationMs >= 800) {
       const at = Math.max(0, Math.min(durationMs - 240, ext.shakeAtMs));
@@ -1791,12 +1919,13 @@ function buildDirectorShot(
   }
   const effectiveVignette = globalVignette !== undefined ? globalVignette : autoVignette;
   const effectiveGrain = globalGrain !== undefined ? globalGrain : autoGrain;
-  const composition: OpeningAnimatic = {
+  const baseComposition: OpeningAnimatic = {
     width: STAGE_W,
     height: STAGE_H,
     background,
     letterbox,
-    upscale: "smooth",
+    upscale: stage.upscale,
+    ...(stage.pixelGrid ? { pixelGrid: stage.pixelGrid } : {}),
     layers,
     camera: cam.camera,
     transition,
@@ -1806,6 +1935,17 @@ function buildDirectorShot(
     ...(paper ? { paper } : {}),
     ...(scanlines ? { scanlines } : {}),
     ...(ground ? { ground } : {}),
+  };
+  const adapted = adaptAnimaticStage(baseComposition, stage.width, stage.height);
+  const finalLayers = [...adapted.layers];
+  if (Array.isArray(input.extraLayers) && input.extraLayers.length > 0) {
+    const normalizedExtras = input.extraLayers.map((l, li) => normalizeCustomLayer(l, li, stage.width, stage.height, "xl"));
+    appendUniqueLayers(finalLayers, normalizedExtras);
+  }
+  const composition: OpeningAnimatic = {
+    ...adapted,
+    layers: finalLayers,
+    ...(input.camera ? { camera: input.camera } : {}),
   };
   validateOpeningAnimatic(composition, durationMs, `shots[${index}]`);
   return {
@@ -1817,6 +1957,35 @@ function buildDirectorShot(
   };
 }
 
+const CUSTOM_LAYER_SCHEMA: JsonSchema = {
+  type: "object",
+  additionalProperties: true,
+  properties: {
+    id: { type: "string" },
+    kind: { type: "string", enum: ["image", "text", "shape", "path", "particles", "shaft", "glow", "emote", "caption"] },
+    role: { type: "string", enum: ["background", "actor", "foreground", "prop", "effect", "credit"] },
+    resourceId: { type: "string" },
+    shape: { type: "string", enum: ["rect", "ellipse", "line", "ring", "diamond"] },
+    text: { type: "string" },
+    color: { type: "string" },
+    x: { type: "number" },
+    y: { type: "number" },
+    width: { type: "number" },
+    height: { type: "number" },
+    anchorX: { type: "number" },
+    anchorY: { type: "number" },
+    rotation: { type: "number" },
+    opacity: { type: "number" },
+    startMs: { type: "integer" },
+    endMs: { type: "integer" },
+    space: { type: "string", enum: ["world", "screen"] },
+    parallax: { type: "number" },
+    blend: { type: "string", enum: ["source-over", "lighter", "screen", "multiply"] },
+    sampling: { type: "string", enum: ["linear", "nearest"] },
+  },
+  description: "Full AnimaticLayer (also accepts keys, clip, path, boil, outline, typography, particles, glow, shaft, tint, region, sheet, crop, walk — see get_animatic_capabilities). Coordinates are in native stage width×height px.",
+};
+
 const SHOT_SCHEMA: JsonSchema = {
   type: "object",
   additionalProperties: false,
@@ -1825,7 +1994,7 @@ const SHOT_SCHEMA: JsonSchema = {
     template: {
       type: "string",
       enum: [...DIRECTOR_TEMPLATES],
-      description: "key-cg (full-bleed bespoke CG + Ken Burns) · diorama (2.5D depth-separated parallax backdrop + silhouette + foreground) · before-after (same-framing calm→crisis cross-morph + flash/shake) · living-still (cinemagraph with localized region loop + flicker/pulse glow) · split-panels (2–4 diagonal manga/comic panels popping on BPM beats) · kinetic-beat (fast 0.8–2.6s bold typography + silhouette beat cut, zero CG needed) · map-tour (live game map panning, optional matchCut zoom-in) · title-card · landscape parallax (day-sky/sunset-sky/night-sky/cloud-sea/mountains/sea).",
+      description: "Use 'custom' (or omit when layers[] is given) to invent any original bespoke shot from scratch using generated CGs + clip/path/boil/outline/paper/ground/scanlines/keys! Or pick any of the 60 catalog inspirations as a fast starting block (key-cg, diorama, before-after, living-still, split-panels, kinetic-beat, map-tour, title-card, etc.) and remix freely with extraLayers[], labels[], paper, ground, scanlines, background, camera.",
     },
     mood: {
       type: "string",
@@ -1833,7 +2002,69 @@ const SHOT_SCHEMA: JsonSchema = {
       description: "Optional backdrop mood for title-card/kinetic-beat: dark | noir | warm | dusk | bright.",
     },
     durationMs: { type: "integer", description: "Optional shot duration in ms (800..20000 for kinetic-beat, 1200..20000 otherwise)." },
-    resourceId: { type: "string", description: "Primary image resourceId (key-cg/diorama/before-after/living-still; optional silhouette for kinetic-beat or backdrop for title-card)." },
+    resourceId: { type: "string", description: "Primary image resourceId (key-cg/diorama/before-after/living-still/cctv-quad/evidence-board/polaroid-memory/custom backdrop; optional silhouette for kinetic-beat or backdrop for title-card)." },
+    labels: {
+      type: "array",
+      items: { type: "string" },
+      description: "Story-specific headlines, camera names, card captions, alert/glitch text, or blueprint specs injected into templates (replaces any default placeholder text).",
+    },
+    background: { type: "string", description: "Custom #RRGGBB stage background color override." },
+    layers: {
+      type: "array",
+      items: CUSTOM_LAYER_SCHEMA,
+      description: "For template:'custom' — build any original multi-layer scene directly in stage width×height px (image/shape/path/text/particles/glow/shaft + clip/boil/outline/keys).",
+    },
+    extraLayers: {
+      type: "array",
+      items: CUSTOM_LAYER_SCHEMA,
+      description: "Hybrid remix: append custom AnimaticLayer[] on top of ANY template in native stage width×height px.",
+    },
+    camera: {
+      type: "object",
+      additionalProperties: true,
+      properties: {
+        x: { type: "number" },
+        y: { type: "number" },
+        zoom: { type: "number" },
+        rotation: { type: "number" },
+      },
+      description: "Optional custom camera override (also accepts keys:{x,y,zoom,rotation} and shake:{atMs,durationMs,amplitude,frequency,seed}).",
+    },
+    paper: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        kind: { type: "string", enum: ["parchment", "notebook", "woodcut", "halftone", "blueprint", "film-sprocket", "newspaper", "hanji", "radar"] },
+        opacity: { type: "number" },
+      },
+      required: ["kind"],
+      description: "Optional substrate/paper overlay for custom shots or template remixing.",
+    },
+    ground: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        horizonY: { type: "number" },
+        colorA: { type: "string" },
+        colorB: { type: "string" },
+        fogColor: { type: "string" },
+        speed: { type: "number" },
+        style: { type: "string", enum: ["snow", "desert", "grid", "water", "road", "ocean", "starfield"] },
+      },
+      required: ["horizonY", "colorA", "colorB"],
+      description: "Optional Mode-7 scrolling perspective ground plane for custom shots or template remixing.",
+    },
+    scanlines: {
+      type: "object",
+      additionalProperties: false,
+      properties: {
+        opacity: { type: "number" },
+        step: { type: "integer" },
+        glitch: { type: "number" },
+        tint: { type: "string" },
+      },
+      description: "Optional CRT/VHS scanlines & glitch overlay.",
+    },
     foregroundResourceId: { type: "string", description: "Optional transparent foreground PNG for diorama (moves at 1.24x parallax)." },
     silhouetteResourceId: { type: "string", description: "Optional midground silhouette image for diorama (moves at 0.72x parallax)." },
     afterResourceId: { type: "string", description: "Required for before-after: the second image revealed over resourceId." },
@@ -1942,24 +2173,33 @@ const SHOT_SCHEMA: JsonSchema = {
     title: { type: "string", description: "Heading text for title-card (or overlay title on key-cg)." },
     subtitle: { type: "string", description: "Optional subtitle under title." },
   },
-  required: ["template"],
 };
 
 const composeOpening: ToolDefinition = {
   name: "compose_opening",
   description:
-    "Compose a full-bleed 480×270 cinema-grade opening sequence in ONE call (full-color Ken Burns key-cg without 64-color posterization, live map-tour, beat-synced title-card, optional landscape parallax, captions, transitions, and bundled SFX with BGM ducking). " +
-    "Match this game's own genre and story: when image generation is available, pair with 2–4 style-matched key-cg shots from generate_art{target:'opening'}; when image generation is unavailable, finish cleanly with map-tour, mood title-card, and fitting parallax. Preserves any authored author_opening_stage.",
+    "Compose a complete, cinema-grade opening sequence in ONE call at ANY resolution (auto-matches the project's playResolution — 4:3 320×240/640×480/1024×768, 16:9 480×270/1280×720/1920×1080, portrait, square, or explicit width×height & optional pixelGrid). " +
+    "You are NEVER locked into preset templates: mix original template:'custom' shots (direct layers[] with generated CGs, polygon clip masks, draw-on path curves, boil, outline, Mode-7 ground, 9 paper textures, scanlines, back-out keys) freely with any of the 60 catalog inspirations (and remix templates with extraLayers[] and story-specific labels[]). Preserves any authored author_opening_stage.",
   mode: "write",
   parameters: {
     type: "object",
     additionalProperties: false,
     properties: {
-      shots: { type: "array", items: SHOT_SCHEMA, minItems: 1, maxItems: 10, description: "Ordered list of 2–6 cinematic shots." },
+      shots: { type: "array", items: SHOT_SCHEMA, minItems: 1, maxItems: 10, description: "Ordered list of 2–8 cinematic shots (mix custom bespoke shots, generated CGs, and remixed inspirations freely)." },
+      width: { type: "integer", description: "Optional stage width 64..1920 (defaults to project playResolution if set, otherwise 480)." },
+      height: { type: "integer", description: "Optional stage height 64..1920 (defaults to project playResolution if set, otherwise 270)." },
+      pixelGrid: {
+        type: "object",
+        additionalProperties: false,
+        properties: { width: { type: "integer" }, height: { type: "integer" } },
+        required: ["width", "height"],
+        description: "Optional retro integer pixel-art raster (e.g. {width:320,height:240} or {width:384,height:216}); omit for full-color smooth CGs.",
+      },
+      upscale: { type: "string", enum: ["smooth", "nearest"], description: "Stage scaling mode (defaults to 'nearest' when pixelGrid is set, else 'smooth')." },
       bpm: { type: "integer", description: "Optional music tempo for beat-aligned timing (default 80 BPM = 750ms/beat)." },
       musicResourceId: { type: "string", description: "Looping BGM resource id across the whole opening (omit to keep current or use starter track)." },
       entry: { type: "string", enum: ["new-game", "before-title", "attract"], description: "Playback entry timing (default new-game)." },
-      letterbox: { type: "number", description: "Top/bottom cinematic bar ratio 0..0.2 (default 0.12)." },
+      letterbox: { type: "number", description: "Top/bottom cinematic bar ratio 0..0.2 (default 0.12; use 0 for full 4:3/portrait framing)." },
       vignette: { type: "number", description: "Optional cinema vignette strength 0..1 applied across shots." },
       grain: { type: "number", description: "Optional subtle film grain strength 0..0.35 applied across shots." },
     },
@@ -1970,6 +2210,19 @@ const composeOpening: ToolDefinition = {
     if (!Array.isArray(rawShots) || rawShots.length === 0) {
       throw new ToolError("shots 배열에 최소 1개 이상의 샷을 넣으세요.", { code: "invalid-args" });
     }
+    const stageSize = resolveOpeningStageSize(draft, { width: args.width, height: args.height });
+    const rawGrid = args.pixelGrid as { width?: unknown; height?: unknown } | undefined;
+    const pixelGrid = rawGrid && typeof rawGrid.width === "number" && typeof rawGrid.height === "number"
+      ? {
+        width: Math.max(16, Math.min(stageSize.width, Math.round(rawGrid.width))),
+        height: Math.max(16, Math.min(stageSize.height, Math.round(rawGrid.height))),
+      }
+      : undefined;
+    const upscale: "smooth" | "nearest" = args.upscale === "nearest" || args.upscale === "smooth"
+      ? args.upscale
+      : (pixelGrid ? "nearest" : "smooth");
+    const stage: DirectorStageConfig = { width: stageSize.width, height: stageSize.height, ...(pixelGrid ? { pixelGrid } : {}), upscale };
+
     const bpm = typeof args.bpm === "number" && Number.isFinite(args.bpm) ? Math.max(50, Math.min(180, Math.round(args.bpm))) : 80;
     const beatMs = Math.round(60_000 / bpm);
     const letterbox = typeof args.letterbox === "number" && Number.isFinite(args.letterbox)
@@ -1982,7 +2235,7 @@ const composeOpening: ToolDefinition = {
       ? Math.max(0, Math.min(0.35, args.grain))
       : undefined;
 
-    const scenes: CinematicScene[] = rawShots.map((shot, idx) => buildDirectorShot(draft, shot, idx, beatMs, letterbox, vignette, grain));
+    const scenes: CinematicScene[] = rawShots.map((shot, idx) => buildDirectorShot(draft, shot, idx, beatMs, letterbox, stage, vignette, grain));
 
     let musicResourceId = draft.system.opening?.musicResourceId;
     if (typeof args.musicResourceId === "string" && args.musicResourceId.trim()) {
@@ -2018,8 +2271,10 @@ const composeOpening: ToolDefinition = {
 
     const totalSec = (scenes.reduce((sum, s) => sum + s.durationMs, 0) / 1000).toFixed(1);
     return {
-      summary: `시네마틱 오프닝 ${scenes.length}샷(${totalSec}초 · 480×270 풀스크린 · ${bpm} BPM)을 조립했습니다.${next.stage ? ` 뒤에 엔진 무대(${next.stage.mapId})가 이어집니다.` : ""}`,
+      summary: `시네마틱 오프닝 ${scenes.length}샷(${totalSec}초 · ${stage.width}×${stage.height}${pixelGrid ? ` · 도트격자 ${pixelGrid.width}×${pixelGrid.height}` : ""} · ${bpm} BPM)을 조립했습니다.${next.stage ? ` 뒤에 엔진 무대(${next.stage.mapId})가 이어집니다.` : ""}`,
       data: {
+        stageSize: { width: stage.width, height: stage.height },
+        ...(pixelGrid ? { pixelGrid } : {}),
         shots: scenes.map((s) => ({ id: s.id, durationMs: s.durationMs })),
         totalDurationMs: scenes.reduce((sum, s) => sum + s.durationMs, 0),
         musicResourceId: next.musicResourceId ?? null,
