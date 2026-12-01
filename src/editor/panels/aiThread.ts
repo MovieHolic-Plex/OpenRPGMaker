@@ -74,6 +74,10 @@ export interface AiThread {
   role: "lead" | "worker";
   /** 리드가 위임해 만든 워커 스레드일 때 부여된 워커 식별자. */
   leadWorkerId: string | null;
+  /** 리드가 위임한 워커 역할(되묻기 응답·재시도에서도 reviewer 읽기 전용 제약을 유지한다). */
+  leadWorkerRole?: "builder" | "reviewer";
+  /** 이 워커를 위임한 소유 리드 스레드 id. */
+  leadOwnerThreadId?: string;
   /** 사용자가 우클릭 「이름 바꾸기」로 직접 정한 제목(없으면 null). 자동 제목이 덮어쓰지 않는다. */
   customTitle: string | null;
   /** 맵별로 조수가 바꾼 확실한 영역(타일·이벤트 diff 또는 구조화된 도구 인자). 짐작값은 넣지 않는다. */
@@ -155,6 +159,8 @@ export interface AiThreadInit {
   readonly homeDecided?: boolean;
   readonly role?: "lead" | "worker";
   readonly leadWorkerId?: string | null;
+  readonly leadWorkerRole?: "builder" | "reviewer";
+  readonly leadOwnerThreadId?: string;
   readonly customTitle?: string | null;
   readonly changedRegions?: Readonly<Record<string, ConversationChangedRegion>>;
   readonly databaseTarget?: ConversationDatabaseTarget | null;
@@ -186,6 +192,8 @@ export function createAiThread(init: AiThreadInit, hooks: AiThreadHooks = {}): A
     homeDecided: init.homeDecided ?? init.homeMapId !== null,
     role: init.role ?? "worker",
     leadWorkerId: init.leadWorkerId ?? null,
+    ...(init.leadWorkerRole ? { leadWorkerRole: init.leadWorkerRole } : {}),
+    ...(init.leadOwnerThreadId ? { leadOwnerThreadId: init.leadOwnerThreadId } : {}),
     customTitle: init.customTitle?.trim() || null,
     changedRegions: init.changedRegions ? { ...init.changedRegions } : {},
     databaseTarget: init.databaseTarget ?? null,

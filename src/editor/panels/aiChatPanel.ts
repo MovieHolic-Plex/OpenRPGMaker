@@ -3706,7 +3706,21 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         showChangeReceipt: (receipt) => showPiChangeReceipt(thread, receipt, reviewCard ?? undefined),
         onReviewResolved: (applied) => {
           reviewCard?.finish({ ok: true, message: applied ? "적용 완료" : "버림" });
-          if (thread.leadWorkerId) leadOrchestrator.resolveReview(thread.id, applied);
+          if (thread.leadWorkerId) {
+            const resolved = leadOrchestrator.resolveReview(thread.id, applied);
+            const targetLead = opts.delegatedLeadThread
+              ?? (thread.leadOwnerThreadId ? threads.get(thread.leadOwnerThreadId) : undefined)
+              ?? leadThread;
+            if (resolved && !disposed && threads.get(targetLead.id) === targetLead) {
+              targetLead.controller.auditHistory.push({
+                kind: "status",
+                text: resolved.auditText,
+                at: new Date(now()).toISOString(),
+              });
+              persistThread(targetLead);
+              syncGlassIdle();
+            }
+          }
         },
         // 종료 4축 — 세션이 없는 Pi 경로가 직접 게시한다(2026-09-11 실측: 20턴 내내 미렌더).
         setRunOutcome: (outcome) => { thread.piRunOutcome = outcome; if (thread === viewed) refreshRunOutcome(); },
@@ -4145,7 +4159,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const shown = req.handoff || clarified ? req.text : baseText;
     const runText = req.closedDecisionNote ? `${baseText}\n\n${req.closedDecisionNote}` : baseText;
     const project = store.getCurrent();
-    const isDelegated = Boolean(req.delegatedWorker);
+    const delegatedWorkerId = req.delegatedWorker?.workerId ?? thread.leadWorkerId ?? null;
+    const delegatedRole = req.delegatedWorker?.role ?? thread.leadWorkerRole;
+    const delegatedOwnerLead = req.delegatedWorker?.ownerLeadThread
+      ?? (thread.leadOwnerThreadId ? threads.get(thread.leadOwnerThreadId) : undefined);
+    const isDelegated = Boolean(delegatedWorkerId);
     const isLead = isLeadThread(thread) && !isDelegated;
     const rawCurrentMapId = editorState.get().currentMapId;
     const currentMapId = rawCurrentMapId && project.maps[rawCurrentMapId] ? rawCurrentMapId : null;
@@ -4171,7 +4189,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const exclusive = isLeadOrchestrationTurn
       ? false
       : isDelegated
-        ? (runMapId === null && req.delegatedWorker?.role !== "reviewer")
+        ? (runMapId === null && delegatedRole !== "reviewer")
         : (req.handoff?.team === true || explicit?.mode === "team"
           || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team);
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
@@ -4198,8 +4216,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const slot = isLeadOrchestrationTurn
       ? null
       : acquireThreadMapSlot(thread, mapKey, shown, exclusive, canClaimForeground, runRegion);
-    if (req.delegatedWorker && slot) {
-      leadOrchestrator.attachTicket(req.delegatedWorker.workerId, slot.ticket.id);
+    if (delegatedWorkerId && slot) {
+      leadOrchestrator.attachTicket(delegatedWorkerId, slot.ticket.id);
     }
     thread.foregroundRunKey = isLeadOrchestrationTurn ? undefined : (exclusive ? "*" : mapKey);
     thread.foregroundRunRegion = isLeadOrchestrationTurn ? undefined : (runRegion ?? undefined);
@@ -4256,6 +4274,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     let progress: AiCanvasProgress | null = null;
     let claimedSlot: { readonly signal: AbortSignal; readonly release: () => void } | null = null;
     let settledInRunPiTurn = false;
+    let waitingClarify = false;
     let earlySettlement: { readonly status: "done" | "review" | "failed" | "cancelled"; readonly summary?: string; readonly error?: string } | null = null;
     try {
       if (slot) {
@@ -4325,7 +4344,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       try {
         classified = await plainPiTurn(runText, {
           thread, mapId: runMapId, selection: turnSelection, resolvedScope, signal: turnGate.signal,
-          ...(req.delegatedWorker?.role === "reviewer" ? { forceReadOnly: true } : {}),
+          ...(delegatedRole === "reviewer" ? { forceReadOnly: true } : {}),
           ...(req.handoff?.team ? { team: true } : {}),
           ...(req.handoff?.images?.length ? { hasUserImages: true } : {}),
         });
@@ -4352,7 +4371,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         renderQuickReplies(classified.clarify, thread);
         finishWorkCard({ ok: true, message: "되묻기" }, thread);
         setStatusFor(thread, "대기");
-        earlySettlement = { status: "review", summary: `추가 확인 필요: ${classified.clarify.slice(0, 200)}` };
+        if (delegatedWorkerId) {
+          waitingClarify = true;
+          leadOrchestrator.markWorkerClarifying(thread.id, classified.clarify);
+        }
         return;
       }
       const beforeWorkCard = (line: HTMLElement): void => {
@@ -4375,14 +4397,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         }
         : withRunRegion(classified.command);
       // reviewer 위임은 항상 읽기 전용으로 제한하고, builder 위임은 사용자의 자율성(readOnly/planOnly) 제한을 덮어쓰지 않는다.
-      const effectivePlan: PiRunPlan = isDelegated && req.delegatedWorker?.role === "reviewer"
+      const effectivePlan: PiRunPlan = isDelegated && delegatedRole === "reviewer"
         ? { ...classified.plan, readOnly: true, planOnly: false }
         : classified.plan;
       settledInRunPiTurn = true;
       await runPiTurn(workerCommand, shown, effectivePlan, {
         thread, questionPromoted: classified.questionPromoted, slotClaimed: true, echoed: true, runMapId,
         ...(slot ? { slotTicket: slot.ticket } : {}),
-        ...(req.delegatedWorker?.ownerLeadThread ? { delegatedLeadThread: req.delegatedWorker.ownerLeadThread } : {}),
+        ...(delegatedOwnerLead ? { delegatedLeadThread: delegatedOwnerLead } : {}),
         ...(independentMapIds?.length ? { independentMapIds } : {}),
         preTurnUserEntry: turnUserEntry, preTail: queuedTail,
         ...(classified.initialToolNames ? { initialToolNames: classified.initialToolNames } : {}),
@@ -4408,8 +4430,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         }
         persistThread(thread);
       }
-      const earlyReportLead = req.delegatedWorker?.ownerLeadThread ?? leadThread;
-      if (req.delegatedWorker && !settledInRunPiTurn && !disposed && threads.get(earlyReportLead.id) === earlyReportLead) {
+      const earlyReportLead = delegatedOwnerLead ?? leadThread;
+      if (delegatedWorkerId && !settledInRunPiTurn && !waitingClarify && !disposed && threads.get(earlyReportLead.id) === earlyReportLead) {
         const outcome = earlySettlement ?? { status: turnGate.signal.aborted ? "cancelled" as const : "failed" as const };
         const reported = leadOrchestrator.reportWorkerSettled(thread.id, outcome, earlyReportLead.log);
         if (reported) {
@@ -4471,6 +4493,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       return;
     }
     const targetMapId = action.mapId ?? null;
+    const workerRole = action.role ?? "builder";
     const workerThread = newThread({
       id: genId("conv"),
       scope: scopeOf(ownerThread),
@@ -4478,6 +4501,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       homeDecided: true,
       role: "worker",
       leadWorkerId: action.workerId,
+      leadWorkerRole: workerRole,
+      leadOwnerThreadId: ownerThread.id,
       customTitle: action.title,
     });
     leadOrchestrator.registerDelegation(action, workerThread.id, ownerThread.log);
@@ -4489,7 +4514,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       text: action.task,
       handoff: null,
       selection: workerSelection,
-      delegatedWorker: { workerId: action.workerId, role: action.role ?? "builder", ownerLeadThread: ownerThread },
+      delegatedWorker: { workerId: action.workerId, role: workerRole, ownerLeadThread: ownerThread },
     });
   };
   /**

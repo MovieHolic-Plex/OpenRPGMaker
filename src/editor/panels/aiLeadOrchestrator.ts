@@ -119,14 +119,16 @@ export interface AiLeadOrchestrator {
   workerIdForThread(threadId: string): string | null;
   /** 리드가 `cancel_worker` 를 부르거나 사용자가 카드에서 중단을 눌렀을 때. */
   cancelWorker(workerId: string): boolean;
+  /** 워커가 사용자에게 되묻기 응답을 기다리는 중임을 표시한다(최종 정산 전이므로 settledReported 는 올리지 않는다). */
+  markWorkerClarifying(threadId: string, question: string): void;
   /** 위임 워커가 종료(완료·검토·실패·중단)됐을 때 리드 로그에 자동 보고 카드를 붙이고 감사 요약 문장을 돌려준다. */
   reportWorkerSettled(
     threadId: string,
     outcome: LeadWorkerSettlement,
     leadLog: HTMLElement,
   ): { readonly workerId: string; readonly auditText: string } | null;
-  /** 검토 대기("review") 워커가 사용자에 의해 적용/버리기 완료됐을 때 상태를 갱신한다. */
-  resolveReview(threadId: string, applied: boolean): boolean;
+  /** 검토 대기("review") 워커가 사용자에 의해 적용/버리기 완료됐을 때 상태·카드를 갱신하고 감사 요약 문장을 돌려준다. */
+  resolveReview(threadId: string, applied: boolean): { readonly workerId: string; readonly auditText: string } | null;
   /** 활성 워커 수·상태 변화를 구독한다. */
   subscribe(listener: () => void): () => void;
   /** 프로젝트 전환 시 추적 레지스트리를 비운다. */
@@ -391,7 +393,24 @@ export function createAiLeadOrchestrator(
       const entry = workers.get(workerId);
       if (!entry) return;
       entry.ticketId = ticketId;
+      if (!entry.settledReported && entry.status === "review") {
+        entry.status = "waiting";
+        entry.action = undefined;
+        syncCard(entry);
+      }
       syncFromLiveSignals();
+    },
+
+    markWorkerClarifying(threadId, question): void {
+      if (disposed) return;
+      const workerId = byThreadId.get(threadId);
+      if (!workerId) return;
+      const entry = workers.get(workerId);
+      if (!entry || entry.settledReported || entry.cancelRequested) return;
+      entry.status = "review";
+      entry.action = `추가 확인 대기 중: ${question.replace(/\s+/gu, " ").trim().slice(0, 120)}`;
+      syncCard(entry);
+      notify();
     },
 
     workerIdForThread(threadId): string | null {
@@ -480,12 +499,12 @@ export function createAiLeadOrchestrator(
       return { workerId: entry.workerId, auditText };
     },
 
-    resolveReview(threadId, applied): boolean {
-      if (disposed) return false;
+    resolveReview(threadId, applied): { readonly workerId: string; readonly auditText: string } | null {
+      if (disposed) return null;
       const workerId = byThreadId.get(threadId);
-      if (!workerId) return false;
+      if (!workerId) return null;
       const entry = workers.get(workerId);
-      if (!entry || entry.status !== "review") return false;
+      if (!entry || entry.status !== "review") return null;
       entry.status = applied ? "done" : "cancelled";
       entry.summary = applied ? "검토 후 변경을 적용했습니다." : "검토 후 초안을 버렸습니다.";
       entry.endedAt = clock();
@@ -495,8 +514,17 @@ export function createAiLeadOrchestrator(
         entry.reportCard.stateBadge.textContent = STATUS_LABEL[entry.status];
         entry.reportCard.detail.textContent = entry.summary;
       }
+      const mapLabel = mapNameOf(entry.mapId) ?? "게임 전체";
+      const auditText = formatLeadWorkerSettlementSummary({
+        workerId: entry.workerId,
+        title: entry.title,
+        mapName: mapLabel,
+        status: entry.status,
+        summary: entry.summary,
+        error: entry.error,
+      });
       notify();
-      return true;
+      return { workerId: entry.workerId, auditText };
     },
 
     subscribe(listener): () => void {
