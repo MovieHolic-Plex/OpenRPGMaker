@@ -314,7 +314,7 @@ def check_gate_all():
     return opened, blocked
 
 
-def solid_cells(it):
+def solid_cells(it, prev_kits=None, prev_pass=None):
     w, h = it['w'], it['h']
     if 'block' in it:
         return {tuple(c) for c in it['block']}
@@ -324,6 +324,22 @@ def solid_cells(it):
         return {(x, y) for y in range(h - depth, h) for x in range(w) if x not in ps}
     if it.get('place') in ('roof', 'decal'):
         return set()
+    # Inherit exact cell passability from the replaced kit when dimensions match (prevents flat/door/tall flips).
+    rep = it.get('replaces')
+    if rep and prev_kits and prev_pass and rep in prev_kits:
+        rk = prev_kits[rep]
+        if int(rk.get('width', -1)) == w and int(rk.get('height', -1)) == h:
+            inherited = set()
+            for ry, row in enumerate(rk.get('rows', [])):
+                for rx in range(w):
+                    t = (row.get('upperTiles') or [None] * w)[rx]
+                    if t is None or t < 0:
+                        t = (row.get('tiles') or [None] * w)[rx]
+                    if t is not None and 0 <= t < len(prev_pass):
+                        p = prev_pass[t]
+                        if p and not (p.get('up') or p.get('down') or p.get('left') or p.get('right')):
+                            inherited.add((rx, ry))
+            return inherited
     return {(x, h - 1) for x in range(w)}
 
 
@@ -367,10 +383,13 @@ def bake_bundle(bundle, dry=False):
     def waiver_note(it):
         return f"3/4 관문 미통과 — 오너 면제 그림({it.get('waiver') or waiver_id})."
 
+    prev_kits = {k['id']: k for k in data.get('structureKits', [])}
+    prev_pass = data.get('passability', [])
+
     for it, im in pcs:
         w, h = int(it['w']), int(it['h'])
         decal = it.get('place') == 'decal'
-        solid = solid_cells(it)
+        solid = solid_cells(it, prev_kits, prev_pass)
         kid = it['id']
         rows = []
         for y in range(h):

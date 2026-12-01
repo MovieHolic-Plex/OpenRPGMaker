@@ -144,12 +144,16 @@ export function placeVerbs(c: VerbContext) {
         }
       }
       // 구성기 세계의 게임이면 장소는 그 세계의 종류로 짓는다 — 다른 칩셋(버들항 마을·동굴)이 섞이지 않게 make_place 도 세계 짓기로 보낸다.
+      // 모델이 style:"world:<이 게임 세계>:<종류>" 로 부른 호출도 손 도트 실내 설계로 튕기지 않고 해당 종류로 바로 짓는다.
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
-        if (isComposedWorld(worldOf(env.ctx.project)) && asked?.name && !parseWorldStyle(asked.style)) {
+        const world = worldOf(env.ctx.project);
+        const styled = parseWorldStyle(asked?.style);
+        if (isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
           if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]}.` });
-          const indoor = asked.type === "interior" || asked.type === "house";
-          return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, indoor, danger: asked.type === "dungeon" || asked.type === "cave" }]);
+          const indoor = styled ? !!styled.kind.indoor : asked.type === "interior" || asked.type === "house";
+          const danger = styled ? !!styled.kind.danger : asked.type === "dungeon" || asked.type === "cave";
+          return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, ...(styled ? { kind: styled.kind.id } : {}), indoor, danger }]);
         }
       }
       // 청사진 없이도: 손댄 맵이 구성기 세계의 칩셋이면(낱말 없는 마을이 칩셋 풀에서 그 세계로 지어졌다) 뒤이은 새 장소는 그 세계의 종류로 짓는다.

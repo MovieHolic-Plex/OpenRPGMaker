@@ -898,17 +898,17 @@ function buildDetectiveManorInterior(b: ManorBoard, _rng: () => number): GothicM
   b.placeProp("gm-w12-in-suit-of-armor-pair", bx0 + 1, 3, { ignoreRoadReserve: false });
   b.placeProp("gm-ogv2-harpsichord-candelabra", bx0 + 5, 3, { ignoreRoadReserve: false });
   b.placeProp("gm-ogv2-pipe-organ-altar", bx0 + 9, 3, { ignoreRoadReserve: false });
-  b.placeProp("gm-candelabra", bx0 + 13, 3, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-candelabra", bx0 + 13, 3, { ignoreRoadReserve: false });
   b.placeProp("gm-w12-in-long-banquet-table", bx0 + 5, 8, { ignoreRoadReserve: false });
   b.placeProp("gm-ogv2-blood-chalice-sideboard", bx0 + 11, 12, { ignoreRoadReserve: false });
-  b.placeProp("gm-candelabra", bx0 + 1, 11, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-candelabra", bx0 + 1, 11, { ignoreRoadReserve: false });
 
   // 7. Room 5a (SE-West): Master Bedroom — Crimson Canopy Four-Poster Bed & Cursed Mirror Vanity
   b.placeProp("gm-w12-in-canopy-fourposter", bx0, parlorTop, { ignoreRoadReserve: false });
-  b.placeProp("gm-wardrobe", bx0 + 6, parlorTop, { ignoreRoadReserve: false });
-  b.placeProp("gm-rug-persian", bx0 + 4, parlorTop + 5, { ignoreRoadReserve: true });
+  b.placeProp("gm-c-wardrobe", bx0 + 6, parlorTop, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-rug-persian", bx0 + 4, parlorTop + 5, { ignoreRoadReserve: true });
   b.placeProp("gm-w12-in-cursed-mirror-vanity", bx0 + 1, H - 6, { ignoreRoadReserve: false });
-  b.placeProp("gm-candelabra", bx0 + 5, H - 5, { ignoreRoadReserve: false });
+  b.placeProp("gm-c-candelabra", bx0 + 5, H - 5, { ignoreRoadReserve: false });
 
   // 8. Room 5b (SE-East): Secret Vampire Crypt & Alchemy Autopsy Lab
   const cx0 = cryptDivX + 1; // 36 on W=44

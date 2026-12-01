@@ -13,6 +13,7 @@ import { isMysteryBlueprint } from "@/ai/v2/story/mysteryCaseRead";
 import { parseAdvisorReply } from "@/ai/v2/judge/advisor";
 import { builderFor } from "@/ai/v2/place/builders";
 import { WORLDS, parseWorldStyle, pickWorld, pickWorldDoor, repairWorldPlaces, worldById, worldCard, worldKind, worldPlaceProblems, worldPlaceSpec } from "@/ai/v2/place/world";
+import { planPrograms } from "@/ai/v2/place/program";
 import { fitsAnyWorld } from "@/ai/v2/request/genre";
 import { worldForRequest } from "@/ai/v2/request/world";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
@@ -412,5 +413,22 @@ describe("함수가 지은 것을 검사가 다시 모델에게 돌려보내지 
     expect(worldKind(beodeul, "inn")?.indoor).toBe(true);
     const fixed = repairWorldPlaces({ places: [{ name: "강가 마을", kind: "village" }, { name: "촌장의 집", kind: "interior" }, { name: "여관", kind: "tavern-room" }], steps: steps(["강가 마을", "대장간 안"]) }, beodeul);
     for (const name of ["촌장의 집", "여관", "대장간 안"]) expect(worldKind(beodeul, fixed.places.find((p) => p.name === name)!.kind)?.indoor).toBe(true);
+  });
+
+  it("planPrograms 는 다른 실내(from)에 달리는 방을 바깥 랜드마크 건물로 가로채지 않는다", () => {
+    const project = createBlankProject();
+    project.gameBlueprint = normalizeGameBlueprint({
+      title: "시계탑", genre: "모험", playerGoal: "종을 울리자.", setting: "desert_east",
+      places: [
+        { name: "별빛 시계탑 기숙사", kind: "inn" },
+        { name: "별빛 회랑", kind: "palace" },
+        { name: "시계탑 기계실", kind: "tomb", from: "별빛 회랑" },
+        { name: "시계탑 종루", kind: "throne-hall", from: "시계탑 기계실" },
+      ],
+      steps: steps(["별빛 시계탑 기숙사", "별빛 회랑", "시계탑 기계실", "시계탑 종루"]),
+      ending: { name: "끝", how: "종이 울린다.", feeling: "여운" },
+    });
+    const plan = planPrograms(project, worldById("desert_east"));
+    expect(plan?.rooms.get("시계탑 종루")).toBeUndefined();
   });
 });

@@ -9,7 +9,7 @@ import type { Project } from "@/project/types";
 import { DEAD_END_PREFIX } from "../place/deadEndRoads";
 import { blueprintMapFor } from "../story/blueprintPathNames";
 import { populateWorldPlace } from "../place/worldPopulate";
-import { planPrograms, programGaps, roleDoors } from "../place/program";
+import { planPrograms, programGaps, roleDoors, roomBehind } from "../place/program";
 import { layProgramRooms } from "../place/programRooms";
 import { recordArtGaps } from "@/project/artGap";
 import { repairEventReach } from "../place/reachRepairs";
@@ -128,9 +128,15 @@ export function installSessionHooks(c: VerbContext) {
         : kind.door ? [...outdoors].reverse().find((o) => freeDoors(o).some((d) => kind.door!.test(d.kit ?? "")))
         : [...outdoors].reverse().find((o) => freeDoors(o).length > 0);
       // 목적표가 이 방의 건물을 정했으면 그 장소의 그 문(역할 건물)에 단다.
+      // 단, place.from 이 명시됐는데 그 대상과 다른 맵이거나(예: 실내→실내 연결), 그 역할 건물 문에 이미 다른 방이 달렸으면 가로채지 않는다.
       const planned = place && kind?.indoor ? programs?.rooms.get(place.name) : undefined;
       const hostMap = planned ? mapOf(planned.host, true) : undefined;
-      const roleDoor = hostMap ? roleDoors(env.ctx.project, hostMap).find((d) => d.need === planned!.needId) : undefined;
+      const candidateRoleDoor = hostMap ? roleDoors(env.ctx.project, hostMap).find((d) => d.need === planned!.needId) : undefined;
+      const roleDoor = candidateRoleDoor
+        && (!fromMap || hostMap!.id === fromMap.id)
+        && !roomBehind(hostMap!, candidateRoleDoor)
+        ? candidateRoleDoor
+        : undefined;
       const parent: Built = roleDoor ? recordOf(hostMap!.id) : fromMap ? recordOf(fromMap.id) : doorHost ?? (world && kind ? outdoors.at(-1) : undefined) ?? prev;
       // 큰 건물 종류는 그 쓰임·단의 건물 문에. 그 밖의 실내는 아직 주인을 못 만난 청한 건물의 문을 남겨 둔다(촌장 집이 여관 건물을 가져가지 않게).
       const free = world && kind?.indoor && !roleDoor ? freeDoors(parent) : [];
