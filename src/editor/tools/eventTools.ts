@@ -3474,11 +3474,11 @@ const createTransferPair: ToolDefinition = {
       const houseOnA = findHouseAtGate(mapA, finalGateA);
       const houseOnB = findHouseAtGate(mapB, finalGateB);
       if (houseOnA) {
-        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA, mapB.name);
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA);
       } else if (houseOnB) {
-        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB, mapA.name);
+        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB);
       } else {
-        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, undefined, `${mapA.name} ${mapB.name}`);
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId);
       }
     }
     const warnings = [

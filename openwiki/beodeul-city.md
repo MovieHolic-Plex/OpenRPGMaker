@@ -554,3 +554,17 @@ MD 사본 `tiledata/beodeul-city/references/bd-pick-doc-*.md`. 입구 메타데�
   - **제6~7장 순금 화석화 황금도시 & 여신의 비석 (11종):** 순금 화석화 귀족저택(`parts.entrance`, 12f), 순금 호위기사·영주상(12f), 순금 가로수(12f), 물줄기째 순금 정지한 분수대(12f), 황금봉인 결계첨탑, 백년기억 금팔찌 단상, 영주관 홍차 발코니석, 고대 여신의 시간회귀 거대석비(12f), 환영의 순백 예식제단(12f), 고대문자 탁본 조사천막, 천년숲 이끼 통나무다리(`BRIDGE`), 흑자색 광물가시.
   - **제8장 북부제국 수도 & 대륙 끝 영혼성소 피날레 (9종):** 북부제국 흑백대리석 무도회관(`parts.entrance`, 12f), 제도 마석아크 가로등(12f), 그림자 특무대 암호은닉처, 제도 마력탐지 보안아치(12f), 제도 광장 은화수반, 북부고원 빙설성벽, **영혼해후 백옥 원형정자(`4×4`, 12f)**, **영원한 창공·순백 꽃언덕(`3×3`, 12f)**, **별빛 백옥 은하다리(`BRIDGE`, 12f)**.
 - **배선·3/4 관문:** `beodeulCity.ts`(`BEODEUL_V6_KIT_PREFIX = "bd-v6-"`), `kitPlacementRules.ts`(`BRIDGE`). **3/4 관문 미통과 — 오너 면제**(`owner-ogv2-beodeul-v6-journey-2026-12-01`, 출구 `bundle, shared`).
+
+## 타일 모듈형 판타지 건물 조립기(60채) & 6대 판타지 서브장르 확장 (`beodeul-ogv2-v7` + `beodeul_fantasy`, 2026-12-01)
+
+**왜:** 단일 덩어리 고정 건물만으로는 소형 민가·상점(`4×5`)부터 ㄱ·ㅜ·ㄷ자 중정 아카데미·길드·대성당·요새(`16×10`)까지 자유 치수로 건물을 지을 수 없었고, **6대 판타지 서브장르**(천년 마법사 여정 · 다크 괴물사냥꾼 교단 · 변경 마녀와 용병 · 생태 미궁 조리 · 깃펜 마법공방 · 수직 대공동과 단죄 다크성채) 전반의 지형·실내·야외/던전 기물을 완결할 필요가 있었다.
+
+- **생성·조립·굽기 (`scripts/content/ogv2-beodeul-v7/` · `src/project/beodeulModularHouseKit.ts`):** `fable-city.json` 잠금 팔레트(`pv=0, av=0, #000000=0px`, Carbon Medium 7기 + Neon 조립 엔진 1기 + Codex 전투 배경 2기)로 제작하고 2장 시트 분할 구조로 구웠다:
+  1. **`beodeul-city-chipset.png` (`2048 × 8192`px = 정확히 WebGL `8,192px` 상한 `65,536`칸, 실사용 추가 `3,824`칸):**
+     - **지형 14종 & 8프레임 액체/수역 4종 (`2,852`칸, `BEODEUL_V7_TERRAIN_AUTOTILE_IDS`):** 별자리 백석 광장 · 마도서고 체커 대리석 · 발광 균사체 숲바닥 · 고대 미궁 이끼석판 · 식충 덩굴 수풀바닥 · 대공동 현무암 암반 · 심연 영원향 꽃융단 · 변경 전장 참호 진흙 · 단죄 성채 잿빛벽돌 · 안개 황야 보라억새 · 태고 기계유적 동판 · 황금향 금빛 포석길 · 북방 빙하 자갈설원 · 심연 흑요석 제단바닥 + 미궁 지하 수로물(8f) · 산성 소화 점액(8f) · 은빛 달빛 거울호수(8f) · 붉은 일식 심연수(8f, `tileMeta.tags: ["water"]`).
+     - **타일 모듈형 건물 파츠 64종 (`632`칸, `src/assets/beodeulModularHouseParts.json`) & 조립 건물 60종 (`bd-v7-mod-01..60`):** 벽체 10재질(`4×3`/`4×2`), 층간 띠·아케이드·성가퀴 6종, 지붕 10재질(`6×3`: 비탈 + `3×2` 정면 박공 + `3×1` 골이음·남북 용마루), 천문돔·첨탑·원뿔포탑·8f 종루 6종, 창문·쇼윈도·출입문·굴뚝·수차·풍차·간판 스탬프 32종을 `assembleBeodeulModularHouse` 로 조립해 추가 슬롯 소모 0칸으로 소형 20채 · 중형 20채 · 대형/랜드마크 20채(`L_left`/`L_right`/`T_center`/`U_court`/`dome_palace` 포함)를 출하했다.
+     - **실내 멀티프레임 가구·장치 24종 (`340`칸, `bd-v7-in-*`):** 마법공방 원형 제도탁자(8f) · 이동식 사다리 고서적 책장 · 벽난로 솥단지와 안락의자(8f) · 변이 연금 수술대(8f) · 대장간 양손 풀무 화덕(8f) · 지하 감옥 고문기구 · 미궁 만찬 긴 원목 식탁(8f) · 스테인드글라스 채광 제단 등 24종 + 실내 레이아웃 명세 12종(`modular_recipes_v7.json`).
+  2. **동반 번들 시트 `public/assets/beodeul-fantasy/chipset.png` (`tex_beodeul_fantasy`, `2048 × 368`px = `23`행 × `128`열 `2,944`칸 중 `2,733`칸 사용):**
+     - **6대 세계관 멀티프레임 기물 66종 (`bd-v7-kit-*`, `src/project/defaults/beodeulFantasy.ts`):** 깃펜 마법진 야외 제도대(12f) · 대형 황동 천구의(12f) · 마도 비행정 계류 첨탑(8f) · 변이 영약 실험대(12f) · 공성 발리스타/투석기(8f) · 미궁 무쇠가마솥 화덕(12f) · 특식만찬 상차림(8f) · 움직이는 갑옷 벽감(8f) · 보물벌레 금화상자(12f) · 절벽 승강 곤돌라(12f) · 심연 청록 발광거목(12f) · 대검의 추모언덕(12f) · 쇠사슬현수교/백골아치교(`BRIDGE`) 등 66종을 `ensureBeodeulFantasy(ts)` 로 `beodeul_city` 에 `128`열 행 정렬 이식한다.
+  3. **전투 배경 원판 24종 (`tiledata/beodeul-ogv2-v7/backdrops_{w09,w10}/`):** Codex 이미지 생성 + `pixelizeBackdrop`(`320×180` → `640×360`, ≤32색 기계 검증 24/24 통과)으로 보관했으며, `battleSceneryStills.json` 정식 등재는 Claude Opus 5.5 블라인드 디코이 검수(`battle-backdrop review`) 쿼터 복구 후 진행한다.
+- **배선·3/4 관문:** `beodeulFantasy.ts` · `beodeulCity.ts` · `defaultAssets.ts` · `bundled.ts` · `bundledChipsetGeometry.ts` · `tilePaletteCatalog.ts` · `kitPlacementRules.ts`. **3/4 관문 미통과 — 오너 면제**(`owner-ogv2-beodeul-v7-fantasy-2026-12-01`, 출구 `bundle, shared`).

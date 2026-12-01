@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Depict this original location: "깃펜 마법공방 천문서고" (indoor), seen from the side at eye level.
+
+Place words: "wooden observatory library", "tall bookshelves", "brass armillary rings", "starry domed skylight", "oak parquet".
+
+Time and light: NIGHT (deep blue-black sky or dark windows, artificial lights only), dim, moody lighting with strong local light sources.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Eye-level side view of a circular workshop library. Tall dark timber shelves flank a suspended brass armillary sphere well above the floor, beneath a starry domed skylight. Local amber light catches the ring edges and book spines above the rear floor line at 47% height. Leave the full bottom 45% empty and flat, using a few matte amber-brown oak parquet bands. Imply boards using a handful of faint seams near the rear only, with no detailed grain, herringbone or reflections.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

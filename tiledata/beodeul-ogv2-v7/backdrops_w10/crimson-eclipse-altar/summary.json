@@ -1,0 +1,172 @@
+{
+  "item": {
+    "key": "crimson-eclipse-altar",
+    "ko": "붉은 일식 심연 제단",
+    "en": "Crimson Eclipse Abyss Altar",
+    "indoor": false,
+    "timeOfDay": "night",
+    "light": "dark",
+    "placeWords": [
+      "crimson eclipse ring",
+      "night sky",
+      "far monolithic pillars",
+      "obsidian altar terrace"
+    ],
+    "paletteHex": [
+      "#14131e",
+      "#1d1928",
+      "#282134",
+      "#33283e",
+      "#403449",
+      "#524454",
+      "#665563",
+      "#806d75",
+      "#321b2a",
+      "#492033",
+      "#63253a",
+      "#843044",
+      "#ab3e4d",
+      "#cf585c",
+      "#ea7c70",
+      "#f5a087",
+      "#362b33",
+      "#4e3d43"
+    ],
+    "note": "Set a narrow, dark crimson eclipse ring high in a blue-black sky, over far weathered monolithic pillars and a low unmarked altar silhouette. Keep the most saturated red confined to the thin ring and faint ridge haze. The bottom 45% is a flat continuous matte obsidian floor with large near-neutral tones and minimal soft-value seams. Keep the altar, pillars, cracks, bright shadows, reflections, and markings beyond the stage. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_crimson_eclipse_altar",
+    "mapName": "붉은 일식 심연 제단",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "night",
+    "timeCertain": true,
+    "light": "dark",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "crimson eclipse ring",
+      "night sky",
+      "far monolithic pillars",
+      "obsidian altar terrace"
+    ],
+    "captureLuma": 0.24,
+    "palette": [
+      "#14131e",
+      "#1d1928",
+      "#282134",
+      "#33283e",
+      "#403449",
+      "#524454",
+      "#665563",
+      "#806d75",
+      "#321b2a",
+      "#492033",
+      "#63253a",
+      "#843044",
+      "#ab3e4d",
+      "#cf585c",
+      "#ea7c70",
+      "#f5a087",
+      "#362b33",
+      "#4e3d43"
+    ],
+    "note": "Set a narrow, dark crimson eclipse ring high in a blue-black sky, over far weathered monolithic pillars and a low unmarked altar silhouette. Keep the most saturated red confined to the thin ring and faint ridge haze. The bottom 45% is a flat continuous matte obsidian floor with large near-neutral tones and minimal soft-value seams. Keep the altar, pillars, cracks, bright shadows, reflections, and markings beyond the stage. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "9ae0916e6d73c1c09ce8a2398f9e5969853a46b6b02d5585da1dd8f95c0832ef",
+      "rawSha256": "f3c37a11f58ec34e3a5569d7fff28975a6dd7634a47bf77a5dd6a36122def4b8",
+      "nativePixelSha256": "c9971ddf34a254e9ba28e594cbca840940326f8a03f5ebeef706693686f88421",
+      "storedPixelSha256": "8dcbd19118faaf83666a21cb64c3fb50a648906cc0b5bc27cfa7ebcb05e71208",
+      "colors": 10,
+      "palette": [
+        "#14131e",
+        "#1d1928",
+        "#282134",
+        "#33283e",
+        "#321b2a",
+        "#492033",
+        "#63253a",
+        "#843044",
+        "#e23043",
+        "#ed364b"
+      ],
+      "extras": [
+        "#e23043",
+        "#ed364b"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "10",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.013 / 위 0.143",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.09 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "ad367b9873af62dbdde63541a638d21445612a67b169defee654f5acdbaa5ac8",
+      "rawSha256": "aee256ab4302e768d1f2429cd82dd7723c22f399727210ebded8b11913963b78",
+      "nativePixelSha256": "c9099d3f981540b55e44fc390cfef956e6c038464bbff784a76b0ff9cb2984fc",
+      "storedPixelSha256": "f48cf7508e48c976076903b084913e3aefe906b823a9fd227834e8f17e4e90a1",
+      "colors": 10,
+      "palette": [
+        "#14131e",
+        "#1d1928",
+        "#282134",
+        "#33283e",
+        "#403449",
+        "#524454",
+        "#321b2a",
+        "#492033",
+        "#63253a",
+        "#4e3d43"
+      ],
+      "extras": [],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "10",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.036 / 위 0.154",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.11 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

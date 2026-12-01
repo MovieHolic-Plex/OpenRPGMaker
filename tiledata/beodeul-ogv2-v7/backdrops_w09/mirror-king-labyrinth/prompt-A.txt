@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Depict this original location: "영락왕 수경 미궁 보스방" (indoor), seen from the side at eye level.
+
+Place words: "ancient subterranean hall", "mirror crystals", "violet and cyan light", "stone recesses", "dark slate".
+
+Time and light: NIGHT (deep blue-black sky or dark windows, artificial lights only), dark scene, only a few glowing light sources.
+
+Composition: Wide view showing the whole place from the middle of the floor. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Eye-level side view toward an ancient vault wall with recessed pointed arches. Set violet and pale cyan faceted mirror crystals into the back wall. Give them terse pixel highlights and keep most of the hall in deep night-dark violet shadows. The wall meets the floor near 45% of frame height. Reserve the entire lower 45% for empty, flat, matte charcoal slate in slightly different values, without crystal shards, strong seams or reflected light.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

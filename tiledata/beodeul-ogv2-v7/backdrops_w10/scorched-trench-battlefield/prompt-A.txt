@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "변경 불타는 참호 전장" (outdoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "empty frontier trench", "wooden palisade stakes", "torn blank war banners", "distant orange smoke", "ash earth". Scene palette: #1d1d26, #2b2530, #3b2f38, #514148, #6d5556, #8a6661, #aa786b, #b88d77, #d5a186, #64372e, #945039, #ba6340, #de8451, #f5b472, #342823, #483930, #59493e, #706052.
+
+Time and light: dusk, low warm sunlight, dim, moody lighting with strong local light sources. Use the specified time of day and lighting.
+
+Composition: Wide view showing the whole place from the middle of the floor. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Empty battlefield trench at dusk with irregular palisade stakes and two torn, unmarked banners fixed to the back bank. Layer distant orange battle smoke across the horizon with small ember glows far away. The bottom 45% is flat, muted matte ash earth across both sides of the stage, shaded with only broad, close-value tones. Confine trench lips, pits, weapons, flames, and debris beyond the standing area. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

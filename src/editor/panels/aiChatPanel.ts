@@ -3955,7 +3955,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const selTilesetId = selection ? selProject.maps[selection.mapId]?.tilesetId ?? null : null;
       const resolvedScope = turnOptions?.resolvedScope !== undefined
         ? turnOptions.resolvedScope
-        : selection ? resolveEffectiveRegionScope(selProject, selection.mapId, selection, text) : null;
+        : selection ? resolveEffectiveRegionScope(selProject, selection.mapId, selection) : null;
       const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId, resolvedScope) : null;
       const intentNote = [priorNote, regionNote].filter((note): note is string => !!note).join("\n") || null;
       return { command: plainPiCommand(text, "single", turnMapId), plan: { ...resolvePiRunPlan(turnOptions?.forceReadOnly ? resolveAutonomy("readonly") : currentAutonomy()), routingAudit: "assistant-v2" }, questionPromoted: false, intentNote, timing };
@@ -4154,7 +4154,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       : (thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null);
     const mapKey = runMapId ?? "__project__";
     const turnSelection = req.selection && (isLead || runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
-    const resolvedScope = !isLead && turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection, baseText) : null;
+    const resolvedScope = !isLead && turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection) : null;
     const effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
     thread.regionTurn = !isLead && turnSelection && effectiveTurnRegion
       ? {
@@ -4556,7 +4556,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(previewText) || firstMvpRoute(project, previewText).team;
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
     const resolvedSendScope = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
-      ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection, previewText)
+      ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection)
       : null;
     const runRegion: MapRunRegion | null = resolvedSendScope?.effective ?? null;
     // 이 스레드가 직접 열어 둔 확인 카드가 있으면 먼저 답하거나 닫는다(다른 스레드의 카드는 건드리지 않는다).
