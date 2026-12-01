@@ -16,7 +16,20 @@ import { normalizeLightingState } from '@/project/lightingRules';
 import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolExecResult, type JsonSchema } from './types';
 import { readFootstepsArg, resolveFootstepsSe } from './horrorSoundAssets';
 import { inMapBounds, requireMap } from './mapHelpers';
-import { graphicSpecArg, resolveGraphic } from './eventCompile';
+import { graphicSpecArg, resolveGraphic, usedCharsetGraphicKeysOnMap } from './eventCompile';
+import { isGenericMonsterGraphicQuery } from '@/assets/charsetQuery';
+import {
+  FIELD_BIOME_SPECS,
+  biomeEnemyCandidates,
+  biomeEnemyRank,
+  inferFieldBiome,
+  isBossLikeTroop,
+  isSlimeEnemy,
+  leadEnemyOfTroop,
+  rankFieldTroopsForBiome,
+  type FieldBiome,
+} from '@/project/fieldMonsterBiome';
+import { fitTroopCopy } from './bossThreatScaling';
 import { ensureNamedSwitch } from './flagHelpers';
 import { assertEventShape, ensureMapCheckpointEvent, placementAdjustedWarning, resolveEventPlacement, upsertEventIntoMap } from './eventTools';
 import { protectedCells } from './npcPatrolTools';
@@ -526,29 +539,138 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       const explicitGraphic = graphicSpecArg(args.graphic);
       let troopId = typeof args.troopId === 'string' ? args.troopId.trim() : '';
       let troopFromGraphic = false;
+      let biomeSelectionNote: string | undefined;
       if (!troopId) {
         if (!explicitGraphic) throw new ToolError('troopId 또는 graphic 이 필요합니다.', { code: 'invalid-args' });
-        const wanted = resolveGraphic(explicitGraphic, { overrides: draft.charsetLabels });
-        const wantedKey = graphicCellKey(wanted);
-        const [wantedTex, wantedIdxRaw] = wantedKey.split('#') as [string, string];
-        const wantedSlot = Number(wantedIdxRaw);
-        const giantSlugs = findGiantBossCharsetAsset(wantedTex) ? GIANT_BOSS_BATTLE_SLUGS[wantedSlot] : undefined;
-        const match = draft.database.troops.find((entry) => {
-          const leadEnemy = draft.database.enemies.find((enemy) => enemy.id === entry.enemyIds[0]);
-          if (giantSlugs && leadEnemy?.monsterResourceId) {
-            return giantSlugs.some((slug) => leadEnemy.monsterResourceId === `generated-enemy-${slug}`);
-          }
-          const cell = fieldGraphicForBattler(leadEnemy?.monsterResourceId);
-          return cell !== undefined && `${cell.textureKey}#${cell.characterIndex}` === wantedKey;
-        });
-        if (!match) {
-          const battlers = giantSlugs
-            ? giantSlugs.map((slug) => `generated-enemy-${slug}`)
-            : battlersForFieldGraphic(wantedTex, wantedSlot);
-          throw new ToolError(`graphic 「${wantedKey}」 과 같은 종류의 전투 적을 가진 적 그룹이 없습니다 — monsterResourceId 를 ${battlers.slice(0, 4).join(' | ') || '(이 그림에 대응하는 전투 시트 없음)'} 중 하나로 가진 적을 upsert_enemy·upsert_troop 한 뒤 다시 부르세요.`, { code: 'troop-not-found', mapId: map.id });
+        const usedTroopsOnMap = new Set<string>();
+        for (const ev of map.events ?? []) {
+          for (const matchId of JSON.stringify(ev.pages ?? []).matchAll(/"troopId":"([^"]+)"/gu)) usedTroopsOnMap.add(matchId[1]!);
         }
-        troopId = match.id;
-        troopFromGraphic = true;
+        const isGenericQuery = Object.keys(explicitGraphic).length === 1
+          && 'query' in explicitGraphic
+          && isGenericMonsterGraphicQuery(String((explicitGraphic as { query: string }).query));
+        if (isGenericQuery) {
+          // 범용 "몬스터"/"monster" 질의 — 맵의 필드 바이옴(들판·숲·동굴·묘지·사막·설원·화산 등)에 어울리는 잡몹을 고른다.
+          const biome = inferFieldBiome(draft, map);
+          const hasFieldArt = (enemyId: string | undefined): boolean => {
+            const e = enemyId ? draft.database.enemies.find((enemy) => enemy.id === enemyId) : undefined;
+            const art = e?.monsterResourceId;
+            return Boolean(art && (draft.assets.uploaded[art]?.kind === 'monster' || fieldGraphicForBattler(art) || isGeneratedMonsterSprite(art)));
+          };
+          const usedArtsOnMap = new Set<string>();
+          for (const tid of usedTroopsOnMap) {
+            const lead = leadEnemyOfTroop(draft, tid);
+            if (lead) usedArtsOnMap.add(lead.monsterResourceId || lead.id);
+          }
+
+          // 1) 기존 트룹 중 보스가 아니고, 필드 그림이 있으며, 이 맵 바이옴에 맞는 트룹
+          const existingMatching = rankFieldTroopsForBiome(
+            draft,
+            draft.database.troops
+              .filter((entry) => !isBossLikeTroop(draft, entry) && hasFieldArt(entry.enemyIds[0]))
+              .filter((entry) => biomeEnemyRank(leadEnemyOfTroop(draft, entry), biome) >= 0)
+              .map((entry) => entry.id),
+            biome,
+            { excludeBoss: true, uniqueArt: true },
+          );
+          const freshExisting = existingMatching.filter((tid) => {
+            if (usedTroopsOnMap.has(tid)) return false;
+            const lead = leadEnemyOfTroop(draft, tid);
+            const art = lead?.monsterResourceId || lead?.id || tid;
+            return !usedArtsOnMap.has(art);
+          });
+          const freshNonSlimeExisting = freshExisting.filter((tid) => !isSlimeEnemy(leadEnemyOfTroop(draft, tid)));
+
+          // 2) 바이옴 적합 기존 미사용 트룹이 없으면, 프로젝트 DB 적(106종) 중 이 바이옴에 어울리는 미사용 종으로 트룹을 자동 생성(시작 파티 세기 맞춤)
+          const backdropForBiome = (b: FieldBiome): string =>
+            b === 'forest' ? 'battle-scenery-forest'
+              : b === 'cave' || b === 'crypt' || b === 'volcano' ? 'battle-scenery-cave'
+                : b === 'snow' ? 'battle-scenery-snow'
+                  : b === 'desert' ? 'battle-scenery-desert'
+                    : 'battle-scenery-plains';
+
+          let pickedTroopId: string | undefined;
+          const seedStr = `${map.id}:${x},${y}:${map.events.length}`;
+          let hash = 2166136261;
+          for (let i = 0; i < seedStr.length; i += 1) {
+            hash ^= seedStr.charCodeAt(i);
+            hash = Math.imul(hash, 16777619);
+          }
+
+          if (freshNonSlimeExisting.length > 0) {
+            const rawId = freshNonSlimeExisting[(hash >>> 0) % freshNonSlimeExisting.length]!;
+            pickedTroopId = fitTroopCopy(draft, rawId, 'field') ?? rawId;
+          } else {
+            const dbCandidates = biomeEnemyCandidates(draft, biome).filter((enemy) => {
+              if (!hasFieldArt(enemy.id)) return false;
+              const art = enemy.monsterResourceId || enemy.id;
+              return !usedArtsOnMap.has(art);
+            });
+            const nonSlimeDb = dbCandidates.filter((enemy) => !isSlimeEnemy(enemy));
+            const enemyPool = nonSlimeDb.length > 0 ? nonSlimeDb : dbCandidates;
+            if (enemyPool.length > 0) {
+              const chosenEnemy = enemyPool[(hash >>> 0) % enemyPool.length]!;
+              const tail = chosenEnemy.id.replace(/^enemy_/u, '');
+              const baseTroopId = `troop_biome_${biome.replace(/-/gu, '_')}_${tail}`;
+              if (!draft.database.troops.some((entry) => entry.id === baseTroopId)) {
+                draft.database.troops.push({
+                  id: baseTroopId,
+                  name: chosenEnemy.name,
+                  enemyIds: [chosenEnemy.id],
+                  members: [{ enemyId: chosenEnemy.id, x: 88, y: 96, hidden: false }],
+                  autoAlign: true,
+                  uncapturable: false,
+                  previewBackgroundResourceId: backdropForBiome(biome),
+                  battleEventPages: [],
+                });
+              }
+              pickedTroopId = fitTroopCopy(draft, baseTroopId, 'field') ?? baseTroopId;
+            }
+          }
+
+          // 3) 그래도 없으면 기존 바이옴 트룹 재사용 → 마지막으로 프로젝트 내 모든 비보스 필드 트룹(보스 제외 유지 + 시작 파티 기준 보정)
+          if (!pickedTroopId) {
+            const allUsable = rankFieldTroopsForBiome(
+              draft,
+              draft.database.troops.filter((entry) => hasFieldArt(entry.enemyIds[0])).map((entry) => entry.id),
+              biome,
+              { excludeBoss: true, uniqueArt: true },
+            );
+            const fallbackPool = existingMatching.length > 0 ? existingMatching : allUsable;
+            if (fallbackPool.length === 0) {
+              throw new ToolError('필드에 배치할 수 있는 비보스 몬스터 적 그룹이 없습니다 — upsert_enemy·upsert_troop 으로 적 그룹을 먼저 만들거나 troopId 를 직접 지정하세요.', { code: 'troop-not-found', mapId: map.id });
+            }
+            const fallbackId = fallbackPool[(hash >>> 0) % fallbackPool.length]!;
+            pickedTroopId = fitTroopCopy(draft, fallbackId, 'field') ?? fallbackId;
+          }
+
+          troopId = pickedTroopId;
+          troopFromGraphic = true;
+          biomeSelectionNote = `${FIELD_BIOME_SPECS[biome].label} 환경에 맞춰 '${draft.database.troops.find((e) => e.id === troopId)?.name ?? troopId}'(${troopId}) 선택`;
+        } else {
+          const wanted = resolveGraphic(explicitGraphic, { overrides: draft.charsetLabels, avoidKeys: usedCharsetGraphicKeysOnMap(map), seed: `${map.id}:${x},${y}` });
+          const wantedKey = graphicCellKey(wanted);
+          const [wantedTex, wantedIdxRaw] = wantedKey.split('#') as [string, string];
+          const wantedSlot = Number(wantedIdxRaw);
+          const giantSlugs = findGiantBossCharsetAsset(wantedTex) ? GIANT_BOSS_BATTLE_SLUGS[wantedSlot] : undefined;
+          const matches = draft.database.troops.filter((entry) => {
+            const leadEnemy = draft.database.enemies.find((enemy) => enemy.id === entry.enemyIds[0]);
+            if (giantSlugs && leadEnemy?.monsterResourceId) {
+              return giantSlugs.some((slug) => leadEnemy.monsterResourceId === `generated-enemy-${slug}`);
+            }
+            const cell = fieldGraphicForBattler(leadEnemy?.monsterResourceId);
+            return cell !== undefined && `${cell.textureKey}#${cell.characterIndex}` === wantedKey;
+          });
+          const match = matches.find((entry) => !usedTroopsOnMap.has(entry.id)) ?? matches[0];
+          if (!match) {
+            const battlers = giantSlugs
+              ? giantSlugs.map((slug) => `generated-enemy-${slug}`)
+              : battlersForFieldGraphic(wantedTex, wantedSlot);
+            throw new ToolError(`graphic 「${wantedKey}」 과 같은 종류의 전투 적을 가진 적 그룹이 없습니다 — monsterResourceId 를 ${battlers.slice(0, 4).join(' | ') || '(이 그림에 대응하는 전투 시트 없음)'} 중 하나로 가진 적을 upsert_enemy·upsert_troop 한 뒤 다시 부르세요.`, { code: 'troop-not-found', mapId: map.id });
+          }
+          troopId = match.id;
+          troopFromGraphic = true;
+        }
       }
       const troop = draft.database.troops.find((entry) => entry.id === troopId);
       if (!troop) throw new ToolError(`존재하지 않는 troopId: ${troopId} — ${draft.database.troops.slice(0, 8).map((entry) => entry.id).join(', ') || '(적 그룹 없음 — upsert_troop 먼저)'}`, { code: 'troop-not-found', mapId: map.id });
@@ -663,7 +785,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         throw new ToolError(`A visible field enemy cannot be transparent: graphic resolved to {transparent:true}, so the player would be chased by something they cannot see. Omit graphic (the tool then uses the battle sprite of '${lead?.name ?? troop.enemyIds[0]}') or pass a selectionId from list_npc_graphics.`, { code: 'field-enemy-invisible', mapId: map.id });
       }
       if (queryOnly && autoAvailable && !queryGiant) graphicNote = `${graphicNote ?? ""} (graphic.query 「${(explicitGraphic as { query: string }).query}」 대신 전투 그림을 따름)`.trim();
-      if (troopFromGraphic) graphicNote = `troopId 생략 → graphic 과 같은 종류의 적 그룹 '${troopId}' 선택`;
+      if (troopFromGraphic) graphicNote = biomeSelectionNote ?? `troopId 생략 → graphic 과 같은 종류의 적 그룹 '${troopId}' 선택`;
       const clearSwitchId = typeof args.clearSwitchId === 'string' && args.clearSwitchId.trim() ? args.clearSwitchId.trim() : `sw_${id}_clear`;
       ensureNamedSwitch(draft, clearSwitchId, `필드 적 처치: ${id}`);
 

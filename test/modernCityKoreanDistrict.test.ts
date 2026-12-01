@@ -427,11 +427,33 @@ describe("한국 도시 지구 구성기", () => {
     expect(drv.props.some((p) => p.kit === "mc-prop-kr-edu-car-r" || p.kit === "mc-prop-kr-edu-car-nose")).toBe(true);
     const tparkTiles = new Set<number>(pal.kit("mc-prop-kr-course-tpark")!.rows.flatMap((row) => row.tiles.filter((t) => t >= 0)));
     expect(drv.lower.some((t) => tparkTiles.has(t)), "장내기능 직각주차 코스 바닥 타일").toBe(true);
-    // 영문 별칭 "drivingschool" 도 도구 shopType 에서 "school" 에 가로채이지 않고 운전학원으로 매핑되는지 검증
+    for (const cid of [
+      "mc-prop-kr-course-corner-nw",
+      "mc-prop-kr-course-corner-ne",
+      "mc-prop-kr-course-corner-sw",
+      "mc-prop-kr-course-corner-se",
+      "mc-prop-kr-course-start-v",
+      "mc-prop-kr-course-scurve",
+    ] as const) {
+      const kitTiles = new Set<number>(pal.kit(cid)!.rows.flatMap((row) => row.tiles.filter((t) => t >= 0)));
+      expect(drv.lower.some((t) => kitTiles.has(t)), `장내기능 순환 코스 바닥 ${cid}`).toBe(true);
+    }
+    const wireTiles = new Set<number>(pal.kit("mc-prop-kr-wire-span")!.rows.flatMap((row) => (row.upperTiles ?? []).filter((t) => t >= 0)));
+    const drvNote = drv.notes.find((n) => n.startsWith("driving academy compound "))!;
+    const mDrv = /\((\d+),(\d+)\)\.\.\((\d+),(\d+)\)/.exec(drvNote)!;
+    const [dx0, dy0, dx1, dy1] = [Number(mDrv[1]), Number(mDrv[2]), Number(mDrv[3]), Number(mDrv[4])];
+    for (let cy = dy0; cy <= dy1; cy++) {
+      for (let cx = dx0; cx <= dx1; cx++) {
+        expect(wireTiles.has(drv.upper[cy * W + cx]!), `운전학원 부지 위 전선 침범 금지 (${cx},${cy})`).toBe(false);
+        expect(wireTiles.has(drv.upper2[cy * W + cx]!), `운전학원 부지 위 전선 침범 금지 upper2 (${cx},${cy})`).toBe(false);
+      }
+    }
+    // 영문 별칭 "drivingschool" 및 shops 요청 시 좁은 잔여 칸에 단건 건물로 소진되지 않고 순환 코스 복합 부지로 조성되는지 검증
     const drvEn = street(fresh(), "drv-en", { seed: 2, district: "eupnae", shops: ["drivingschool"] });
     expect(drvEn.res.ok, drvEn.res.summary).toBe(true);
-    const drvEnBlds = (drvEn.res.data as { buildings: { kind: string }[] }).buildings;
-    expect(drvEnBlds.some((b) => b.kind === "kr-drivingschool"), "영문 drivingschool 별칭 매핑").toBe(true);
+    const drvEnData = drvEn.res.data as { buildings: { kind: string }[] };
+    expect(drvEnData.buildings.some((b) => b.kind === "kr-drivingschool"), "영문 drivingschool 별칭 매핑").toBe(true);
+    expect(drvEn.res.summary, "shops 요청도 장내기능 복합 부지로 조성").toContain("driving academy compound");
   });
 
   // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.
