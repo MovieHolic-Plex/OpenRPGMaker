@@ -175,7 +175,10 @@ export function normalizeCustomLayer(
 ): AnimaticLayer {
   const kind = (raw.kind ?? "shape") as AnimaticLayer["kind"];
   const fullStage = kind === "particles" || kind === "path" || (kind === "image" && raw.role === "background");
-  const defaultAnchor = fullStage ? 0 : 0.5;
+  // When AI explicitly gives center coordinates (e.g. x:640, y:360 on 1280×720) without anchorX/Y,
+  // respect the engine default anchor 0.5 instead of shifting the layer to the bottom-right quadrant.
+  const explicitNonZeroPos = (typeof raw.x === "number" && raw.x !== 0) || (typeof raw.y === "number" && raw.y !== 0);
+  const defaultAnchor = fullStage && !explicitNonZeroPos ? 0 : 0.5;
   const anchorX = raw.anchorX ?? defaultAnchor;
   const anchorY = raw.anchorY ?? defaultAnchor;
   const width = raw.width ?? (fullStage ? stageW : kind === "text" ? Math.round(stageW * 0.78) : Math.round(stageW * 0.35));
@@ -195,5 +198,6 @@ export function normalizeCustomLayer(
     anchorY,
   };
   if (kind === "image" && !layer.sampling) layer.sampling = "linear";
+  if (kind === "glow" && !layer.glow) layer.glow = { inner: 0.22 };
   return layer;
 }

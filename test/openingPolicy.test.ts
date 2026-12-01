@@ -257,7 +257,25 @@ describe("openingPolicy", () => {
     expect(newsTexts).toContain("CASE #48");
     expect(newsTexts).not.toContain("시계탑의 실종");
 
-    // 2) Explicit portrait & retro pixelGrid resolution override
+    // 2) Explicit portrait & retro pixelGrid resolution override + centered custom background anchor & default glow
+    compose.run(p, {
+      width: 1280,
+      height: 720,
+      shots: [{
+        template: "custom",
+        layers: [
+          { id: "bg_center", kind: "image", role: "background", resourceId: "cg-1", x: 640, y: 360, width: 1280, height: 720 },
+          { id: "auto_glow", kind: "glow", x: 640, y: 360, width: 240, height: 240, color: "#38bdf8" },
+        ],
+        durationMs: 3000,
+      }],
+    });
+    const centered = p.system.opening!.scenes[0]!;
+    expect(centered.composition!.layers[0]?.anchorX).toBe(0.5);
+    expect(centered.composition!.layers[0]?.anchorY).toBe(0.5);
+    expect(centered.composition!.layers[1]?.glow).toBeDefined();
+    expect(() => validateOpeningAnimatic(centered.composition!, centered.durationMs)).not.toThrow();
+
     compose.run(p, {
       width: 320,
       height: 240,
