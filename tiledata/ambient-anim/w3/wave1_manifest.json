@@ -30,9 +30,9 @@
         731,
         732
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/gothic_manor__gm-bld-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/gothic_manor__gm-bld-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/gothic_manor__gm-bld-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/gothic_manor__gm-bld-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/gothic_manor__gm-bld-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/gothic_manor__gm-bld-fountain.gif",
       "palette": [
         "#13202d",
         "#908d93",
@@ -83,9 +83,9 @@
         637,
         638
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/pirate_isles__pi-lighthouse.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/pirate_isles__pi-lighthouse.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/pirate_isles__pi-lighthouse.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/pirate_isles__pi-lighthouse.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/pirate_isles__pi-lighthouse.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/pirate_isles__pi-lighthouse.gif",
       "palette": [
         "#2a2622",
         "#3a0c0c",
@@ -136,9 +136,9 @@
         1791,
         1792
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/gothic_manor__gm-ogv2-gargoyle-fireplace.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/gothic_manor__gm-ogv2-gargoyle-fireplace.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/gothic_manor__gm-ogv2-gargoyle-fireplace.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/gothic_manor__gm-ogv2-gargoyle-fireplace.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/gothic_manor__gm-ogv2-gargoyle-fireplace.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/gothic_manor__gm-ogv2-gargoyle-fireplace.gif",
       "palette": [
         "#14121f",
         "#2f2e42",
@@ -189,9 +189,9 @@
         764,
         765
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/murim_wuxia__mu-alchemy-pill-furnace.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/murim_wuxia__mu-alchemy-pill-furnace.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-alchemy-pill-furnace.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/murim_wuxia__mu-alchemy-pill-furnace.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/murim_wuxia__mu-alchemy-pill-furnace.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-alchemy-pill-furnace.gif",
       "palette": [
         "#ecd060",
         "#3d1f30",
@@ -239,9 +239,9 @@
         987,
         988
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/murim_wuxia__mu-in-wok-hearth.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/murim_wuxia__mu-in-wok-hearth.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-in-wok-hearth.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/murim_wuxia__mu-in-wok-hearth.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/murim_wuxia__mu-in-wok-hearth.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-in-wok-hearth.gif",
       "palette": [
         "#c4b8ac",
         "#1a1226",
@@ -287,9 +287,9 @@
         1017,
         1018
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/pirate_isles__pi-fireplace.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/pirate_isles__pi-fireplace.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/pirate_isles__pi-fireplace.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/pirate_isles__pi-fireplace.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/pirate_isles__pi-fireplace.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/pirate_isles__pi-fireplace.gif",
       "palette": [
         "#2a2622",
         "#3e3832",
@@ -333,9 +333,9 @@
         878,
         879
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/pirate_isles__pi-tiki-torch.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/pirate_isles__pi-tiki-torch.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/pirate_isles__pi-tiki-torch.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/pirate_isles__pi-tiki-torch.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/pirate_isles__pi-tiki-torch.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/pirate_isles__pi-tiki-torch.gif",
       "palette": [
         "#3e2a10",
         "#2a2622",
@@ -373,9 +373,9 @@
         1145,
         1146
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/pirate_isles__pi-torch-stand.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/pirate_isles__pi-torch-stand.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/pirate_isles__pi-torch-stand.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/pirate_isles__pi-torch-stand.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/pirate_isles__pi-torch-stand.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/pirate_isles__pi-torch-stand.gif",
       "palette": [
         "#141820",
         "#2a323e",
@@ -412,9 +412,9 @@
         908,
         909
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-irori.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-irori.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-irori.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-irori.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-irori.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-irori.gif",
       "palette": [
         "#784f2d",
         "#a2a096",
@@ -458,9 +458,9 @@
         1537,
         1538
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-se-ogv2-katana-forge-bellows.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-se-ogv2-katana-forge-bellows.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-se-ogv2-katana-forge-bellows.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-se-ogv2-katana-forge-bellows.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-se-ogv2-katana-forge-bellows.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-se-ogv2-katana-forge-bellows.gif",
       "palette": [
         "#140c14",
         "#44282a",
@@ -508,9 +508,9 @@
         1590,
         1591
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-se-ogv2-sobaya-noodle-boiler.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-se-ogv2-sobaya-noodle-boiler.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-se-ogv2-sobaya-noodle-boiler.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-se-ogv2-sobaya-noodle-boiler.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-se-ogv2-sobaya-noodle-boiler.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-se-ogv2-sobaya-noodle-boiler.gif",
       "palette": [
         "#14121f",
         "#4a2e2c",
@@ -556,9 +556,9 @@
         1681,
         1682
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/sengoku_edo__se-ogv2-kagaribi-brazier.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/sengoku_edo__se-ogv2-kagaribi-brazier.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/sengoku_edo__se-ogv2-kagaribi-brazier.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/sengoku_edo__se-ogv2-kagaribi-brazier.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/sengoku_edo__se-ogv2-kagaribi-brazier.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/sengoku_edo__se-ogv2-kagaribi-brazier.gif",
       "palette": [
         "#14121f",
         "#f8eca0",
@@ -605,9 +605,9 @@
         1824,
         1825
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/gothic_manor__gm-ogv2-occult-orrery-desk.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/gothic_manor__gm-ogv2-occult-orrery-desk.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/gothic_manor__gm-ogv2-occult-orrery-desk.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/gothic_manor__gm-ogv2-occult-orrery-desk.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/gothic_manor__gm-ogv2-occult-orrery-desk.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/gothic_manor__gm-ogv2-occult-orrery-desk.gif",
       "palette": [
         "#22141c",
         "#140c14",
@@ -653,9 +653,9 @@
         980,
         981
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-kamado.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-kamado.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-kamado.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-kamado.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-kamado.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-kamado.gif",
       "palette": [
         "#c0b9a8",
         "#231d28",
@@ -698,9 +698,9 @@
         515,
         516
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/prehistoric__ph-stone-circle.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/prehistoric__ph-stone-circle.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/prehistoric__ph-stone-circle.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/prehistoric__ph-stone-circle.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/prehistoric__ph-stone-circle.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/prehistoric__ph-stone-circle.gif",
       "palette": [
         "#8a5f3a",
         "#1f1b1d",
@@ -737,9 +737,9 @@
         1009,
         1010
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/murim_wuxia__mu-in-dojo-censer.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/murim_wuxia__mu-in-dojo-censer.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-in-dojo-censer.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/murim_wuxia__mu-in-dojo-censer.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/murim_wuxia__mu-in-dojo-censer.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-in-dojo-censer.gif",
       "palette": [
         "#3d6a5a",
         "#12222c",
@@ -787,9 +787,9 @@
         745,
         746
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/murim_wuxia__mu-prop-bronze-ding.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/murim_wuxia__mu-prop-bronze-ding.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-prop-bronze-ding.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/murim_wuxia__mu-prop-bronze-ding.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/murim_wuxia__mu-prop-bronze-ding.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-prop-bronze-ding.gif",
       "palette": [
         "#0c2a34",
         "#928484",
@@ -840,9 +840,9 @@
         739,
         740
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/murim_wuxia__mu-prop-sect-banners.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/murim_wuxia__mu-prop-sect-banners.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-prop-sect-banners.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/murim_wuxia__mu-prop-sect-banners.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/murim_wuxia__mu-prop-sect-banners.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/murim_wuxia__mu-prop-sect-banners.gif",
       "palette": [
         "#22141c",
         "#ecd060",
@@ -886,9 +886,9 @@
         1045,
         1046
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/pirate_isles__pi-flagpole.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/pirate_isles__pi-flagpole.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/pirate_isles__pi-flagpole.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/pirate_isles__pi-flagpole.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/pirate_isles__pi-flagpole.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/pirate_isles__pi-flagpole.gif",
       "palette": [
         "#2a2622",
         "#2a2026",
@@ -928,9 +928,9 @@
         1012,
         1013
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-door-noren.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-door-noren.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-door-noren.gif",
+      "origPng": "tiledata/ambient-anim/w3/orig/sengoku_edo__se-in-door-noren.png",
+      "stripPng": "tiledata/ambient-anim/w3/strips/sengoku_edo__se-in-door-noren.png",
+      "gifPath": "tiledata/ambient-anim/w3/gifs/sengoku_edo__se-in-door-noren.gif",
       "palette": [
         "#362325",
         "#5d3a22",

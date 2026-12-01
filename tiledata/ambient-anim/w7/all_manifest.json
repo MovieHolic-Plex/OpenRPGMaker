@@ -26,9 +26,9 @@
         856,
         857
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-ogv2-floating-crystal-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-ogv2-floating-crystal-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-ogv2-floating-crystal-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-ogv2-floating-crystal-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-ogv2-floating-crystal-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-ogv2-floating-crystal-fountain.gif",
       "palette": [
         "#86b8c8",
         "#5490a8",
@@ -73,9 +73,9 @@
         487,
         488
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-fountain.gif",
       "palette": [
         "#414b59",
         "#716760",
@@ -121,9 +121,9 @@
         2477,
         2478
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-prop-gear-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-prop-gear-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-prop-gear-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-prop-gear-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-prop-gear-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-prop-gear-fountain.gif",
       "palette": [
         "#2b203f",
         "#5490a8",
@@ -177,9 +177,9 @@
         3436,
         3437
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-prop-courtyard-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-prop-courtyard-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-prop-courtyard-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-prop-courtyard-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-prop-courtyard-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-prop-courtyard-fountain.gif",
       "palette": [
         "#5a546c",
         "#403a56",
@@ -231,9 +231,9 @@
         373,
         374
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-wind-turbine.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-wind-turbine.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-wind-turbine.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-wind-turbine.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-wind-turbine.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-wind-turbine.gif",
       "palette": [
         "#fffaee",
         "#b6b4c2",
@@ -279,9 +279,9 @@
         4612,
         4613
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-steam-turbine-dynamo.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-steam-turbine-dynamo.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-steam-turbine-dynamo.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-steam-turbine-dynamo.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-steam-turbine-dynamo.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-steam-turbine-dynamo.gif",
       "palette": [
         "#434151",
         "#1c1a2c",
@@ -332,9 +332,9 @@
         4449,
         4450
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-boiler-furnace-core.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-boiler-furnace-core.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-boiler-furnace-core.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-boiler-furnace-core.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-boiler-furnace-core.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-boiler-furnace-core.gif",
       "palette": [
         "#1c1a2c",
         "#6b2c2b",
@@ -385,9 +385,9 @@
         4702,
         4703
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-ogv2-floating-candelabra-hearth.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-ogv2-floating-candelabra-hearth.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-ogv2-floating-candelabra-hearth.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-ogv2-floating-candelabra-hearth.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-ogv2-floating-candelabra-hearth.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-ogv2-floating-candelabra-hearth.gif",
       "palette": [
         "#1a1226",
         "#6d6363",
@@ -453,9 +453,9 @@
         281,
         282
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-lighthouse.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-lighthouse.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-lighthouse.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-lighthouse.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-lighthouse.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-lighthouse.gif",
       "palette": [
         "#9896a6",
         "#fffaee",
@@ -499,9 +499,9 @@
         1200,
         1201
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-alarm.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-alarm.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-alarm.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-alarm.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-alarm.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-alarm.gif",
       "palette": [
         "#111719",
         "#7f8a99",
@@ -539,9 +539,9 @@
         515,
         516
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-rail-signal.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-rail-signal.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-rail-signal.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-rail-signal.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-rail-signal.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-rail-signal.gif",
       "palette": [
         "#414b59",
         "#2a3440",
@@ -583,9 +583,9 @@
         4508,
         4509
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-departure-flap-board.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-departure-flap-board.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-departure-flap-board.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-departure-flap-board.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-departure-flap-board.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-departure-flap-board.gif",
       "palette": [
         "#1c1a2c",
         "#4a3020",
@@ -625,9 +625,9 @@
         7496,
         7497
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v4-rail-semaphore.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v4-rail-semaphore.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v4-rail-semaphore.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v4-rail-semaphore.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v4-rail-semaphore.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v4-rail-semaphore.gif",
       "palette": [
         "#181a21",
         "#2d3a4c",
@@ -668,9 +668,9 @@
         408,
         409
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-crystal-pylon.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-crystal-pylon.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-crystal-pylon.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-crystal-pylon.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-crystal-pylon.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-crystal-pylon.gif",
       "palette": [
         "#7d7b8c",
         "#c4f5f2",
@@ -710,9 +710,9 @@
         711,
         712
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-ogv2-aether-waystone.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-ogv2-aether-waystone.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-ogv2-aether-waystone.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-ogv2-aether-waystone.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-ogv2-aether-waystone.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-ogv2-aether-waystone.gif",
       "palette": [
         "#6e6a84",
         "#e4e0e2",
@@ -763,9 +763,9 @@
         849,
         850
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-ogv2-sunstone-astrolabe.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-ogv2-sunstone-astrolabe.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-ogv2-sunstone-astrolabe.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-ogv2-sunstone-astrolabe.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-ogv2-sunstone-astrolabe.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-ogv2-sunstone-astrolabe.gif",
       "palette": [
         "#a4acbe",
         "#ecd060",
@@ -811,9 +811,9 @@
         4424,
         4425
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-alchemical-glass-distiller.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-alchemical-glass-distiller.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-alchemical-glass-distiller.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-alchemical-glass-distiller.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-alchemical-glass-distiller.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-alchemical-glass-distiller.gif",
       "palette": [
         "#633f2e",
         "#4c4a5a",
@@ -851,9 +851,9 @@
         4642,
         4643
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-voltaic-coil-rack.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-voltaic-coil-rack.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-voltaic-coil-rack.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-voltaic-coil-rack.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-voltaic-coil-rack.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-voltaic-coil-rack.gif",
       "palette": [
         "#a85420",
         "#1c1a2c",
@@ -900,9 +900,9 @@
         4693,
         4694
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-ogv2-house-hourglass-pedestal.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-ogv2-house-hourglass-pedestal.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-ogv2-house-hourglass-pedestal.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-ogv2-house-hourglass-pedestal.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-ogv2-house-hourglass-pedestal.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-ogv2-house-hourglass-pedestal.gif",
       "palette": [
         "#1a1226",
         "#6d6363",
@@ -948,9 +948,9 @@
         1940,
         1941
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-pot-cauldron-bench-violet.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-pot-cauldron-bench-violet.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-pot-cauldron-bench-violet.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-pot-cauldron-bench-violet.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-pot-cauldron-bench-violet.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-pot-cauldron-bench-violet.gif",
       "palette": [
         "#171923",
         "#51372f",
@@ -993,9 +993,9 @@
         3678,
         3679
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-in-chalkboard-orrery.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-in-chalkboard-orrery.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-in-chalkboard-orrery.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-in-chalkboard-orrery.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-in-chalkboard-orrery.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-in-chalkboard-orrery.gif",
       "palette": [
         "#201e30",
         "#140c14",
@@ -1041,9 +1041,9 @@
         3722,
         3723
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-in-wizard-chess.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-in-wizard-chess.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-in-wizard-chess.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-in-wizard-chess.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-in-wizard-chess.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-in-wizard-chess.gif",
       "palette": [
         "#22141c",
         "#7e5536",
@@ -1091,9 +1091,9 @@
         4721,
         4722
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-v4-in-portrait-cluster.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-v4-in-portrait-cluster.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v4-in-portrait-cluster.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-v4-in-portrait-cluster.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-v4-in-portrait-cluster.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v4-in-portrait-cluster.gif",
       "palette": [
         "#140c14",
         "#1a1226",
@@ -1137,9 +1137,9 @@
         622,
         623
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-windsock.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-windsock.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-windsock.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-windsock.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-windsock.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-windsock.gif",
       "palette": [
         "#d6d4de",
         "#555866",
@@ -1182,9 +1182,9 @@
         4523,
         4524
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-gear-lathe-machine.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-gear-lathe-machine.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-gear-lathe-machine.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-in-gear-lathe-machine.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-in-gear-lathe-machine.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-in-gear-lathe-machine.gif",
       "palette": [
         "#1c1a2c",
         "#2a2838",
@@ -1242,9 +1242,9 @@
         652,
         653
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-clock-gear-l.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-clock-gear-l.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-clock-gear-l.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-clock-gear-l.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-clock-gear-l.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-clock-gear-l.gif",
       "palette": [
         "#75603b",
         "#af8a4d",
@@ -1274,9 +1274,9 @@
         3732,
         3733
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-in-mirror-erised.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-in-mirror-erised.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-in-mirror-erised.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-v2-in-mirror-erised.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-v2-in-mirror-erised.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v2-in-mirror-erised.gif",
       "palette": [
         "#ecd060",
         "#f8eca0",
@@ -1342,9 +1342,9 @@
         2165,
         2166
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-prop-gantry-steam-crane.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-prop-gantry-steam-crane.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-prop-gantry-steam-crane.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-prop-gantry-steam-crane.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-prop-gantry-steam-crane.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-prop-gantry-steam-crane.gif",
       "palette": [
         "#14121f",
         "#484a58",
@@ -1434,9 +1434,9 @@
         483,
         484
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/sky_island__si-airship.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/sky_island__si-airship.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/sky_island__si-airship.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/sky_island__si-airship.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/sky_island__si-airship.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/sky_island__si-airship.gif",
       "palette": [
         "#d6b98b",
         "#6b4131",
@@ -1518,9 +1518,9 @@
         -1,
         -1
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-airship-docked.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-airship-docked.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-airship-docked.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-airship-docked.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-airship-docked.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-airship-docked.gif",
       "palette": [
         "#8e847d",
         "#716760",
@@ -1606,9 +1606,9 @@
         210,
         1074
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-clock-tower.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-clock-tower.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-clock-tower.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-clock-tower.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-clock-tower.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-clock-tower.gif",
       "palette": [
         "#814534",
         "#19222e",
@@ -1654,9 +1654,9 @@
         1619,
         1620
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-steam-vent-manhole.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-steam-vent-manhole.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-steam-vent-manhole.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-steam-vent-manhole.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-steam-vent-manhole.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-steam-vent-manhole.gif",
       "palette": [
         "#aa9a94",
         "#d4ac38",
@@ -1702,9 +1702,9 @@
         2495,
         2496
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-prop-steam-vent-grate.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-prop-steam-vent-grate.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-prop-steam-vent-grate.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-v2-prop-steam-vent-grate.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-v2-prop-steam-vent-grate.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-v2-prop-steam-vent-grate.gif",
       "palette": [
         "#eef2f2",
         "#5c6480",
@@ -1743,9 +1743,9 @@
         657,
         658
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-furnace.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-furnace.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-furnace.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-furnace.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-furnace.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-furnace.gif",
       "palette": [
         "#662c1c",
         "#814534",
@@ -1788,9 +1788,9 @@
         1353,
         1354
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-great-heart.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-great-heart.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-great-heart.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-great-heart.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-great-heart.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-great-heart.gif",
       "palette": [
         "#874d0f",
         "#414b59",
@@ -1836,9 +1836,9 @@
         1384,
         1385
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-brass-boiler-engine.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-brass-boiler-engine.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-brass-boiler-engine.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-brass-boiler-engine.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-brass-boiler-engine.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-brass-boiler-engine.gif",
       "palette": [
         "#14121f",
         "#2f2e42",
@@ -1895,9 +1895,9 @@
         1594,
         1595
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-steam-carriage-r.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-steam-carriage-r.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-steam-carriage-r.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-steam-carriage-r.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-steam-carriage-r.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-steam-carriage-r.gif",
       "palette": [
         "#1c1a2c",
         "#ecd060",
@@ -1949,9 +1949,9 @@
         4885,
         4886
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-v3-foundry-lorry-copper-r.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-v3-foundry-lorry-copper-r.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-v3-foundry-lorry-copper-r.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/steampunk_city__sp-ogv2-v3-foundry-lorry-copper-r.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/steampunk_city__sp-ogv2-v3-foundry-lorry-copper-r.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/steampunk_city__sp-ogv2-v3-foundry-lorry-copper-r.gif",
       "palette": [
         "#111217",
         "#30498e",
@@ -2002,9 +2002,9 @@
         2167,
         2168
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-furn-fireplace.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-furn-fireplace.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-furn-fireplace.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-furn-fireplace.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-furn-fireplace.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-furn-fireplace.gif",
       "palette": [
         "#77716b",
         "#343338",
@@ -2039,9 +2039,9 @@
         4725,
         4726
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/orig/wizarding_world__wz-v4-in-wall-sconce-pair.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/strips/wizarding_world__wz-v4-in-wall-sconce-pair.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v4-in-wall-sconce-pair.gif",
+      "origPng": "tiledata/ambient-anim/w7/orig/wizarding_world__wz-v4-in-wall-sconce-pair.png",
+      "stripPng": "tiledata/ambient-anim/w7/strips/wizarding_world__wz-v4-in-wall-sconce-pair.png",
+      "gifPath": "tiledata/ambient-anim/w7/gifs/wizarding_world__wz-v4-in-wall-sconce-pair.gif",
       "palette": [
         "#14121f",
         "#331e22",

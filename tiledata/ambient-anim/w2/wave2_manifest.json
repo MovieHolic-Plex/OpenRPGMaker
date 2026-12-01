@@ -20,9 +20,9 @@
         1049,
         1050
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-brazier-stand-1.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-brazier-stand-1.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-brazier-stand-1.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-brazier-stand-1.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-brazier-stand-1.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-brazier-stand-1.gif",
       "palette": [
         "#a8761e",
         "#7a4e14",
@@ -56,9 +56,9 @@
         1047,
         1048
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-torch-stand-1.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-torch-stand-1.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-torch-stand-1.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-torch-stand-1.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-torch-stand-1.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-torch-stand-1.gif",
       "palette": [
         "#b77e4c",
         "#6e4430",
@@ -102,9 +102,9 @@
         15520,
         15521
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/joseon_baram__jb-cav_brazier.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/joseon_baram__jb-cav_brazier.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/joseon_baram__jb-cav_brazier.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/joseon_baram__jb-cav_brazier.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/joseon_baram__jb-cav_brazier.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/joseon_baram__jb-cav_brazier.gif",
       "palette": [
         "#c8741a",
         "#0c1110",
@@ -148,9 +148,9 @@
         509,
         510
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/snow_north__sn-lamp-post.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/snow_north__sn-lamp-post.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/snow_north__sn-lamp-post.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/snow_north__sn-lamp-post.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/snow_north__sn-lamp-post.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/snow_north__sn-lamp-post.gif",
       "palette": [
         "#170e08",
         "#071528",
@@ -198,9 +198,9 @@
         327,
         328
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/snow_north__sn-smithy.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/snow_north__sn-smithy.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/snow_north__sn-smithy.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/snow_north__sn-smithy.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/snow_north__sn-smithy.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/snow_north__sn-smithy.gif",
       "palette": [
         "#dce5f1",
         "#071528",
@@ -242,9 +242,9 @@
         930,
         931
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-seal-altar.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-seal-altar.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-seal-altar.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-seal-altar.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-seal-altar.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-seal-altar.gif",
       "palette": [
         "#e3b77e",
         "#6e4430",
@@ -283,9 +283,9 @@
         15526,
         15527
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/joseon_baram__jb-cav_crystal_b.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/joseon_baram__jb-cav_crystal_b.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/joseon_baram__jb-cav_crystal_b.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/joseon_baram__jb-cav_crystal_b.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/joseon_baram__jb-cav_crystal_b.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/joseon_baram__jb-cav_crystal_b.gif",
       "palette": [
         "#6a72b0",
         "#2d4061",
@@ -318,9 +318,9 @@
         15534,
         15535
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/joseon_baram__jb-cav_crystal_c.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/joseon_baram__jb-cav_crystal_c.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/joseon_baram__jb-cav_crystal_c.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/joseon_baram__jb-cav_crystal_c.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/joseon_baram__jb-cav_crystal_c.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/joseon_baram__jb-cav_crystal_c.gif",
       "palette": [
         "#a8b0e0",
         "#556061",
@@ -356,9 +356,9 @@
         3063,
         3064
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/joseon_baram__jb-geumjul_altar.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/joseon_baram__jb-geumjul_altar.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/joseon_baram__jb-geumjul_altar.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/joseon_baram__jb-geumjul_altar.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/joseon_baram__jb-geumjul_altar.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/joseon_baram__jb-geumjul_altar.gif",
       "palette": [
         "#c4c6c3",
         "#929491",
@@ -404,9 +404,9 @@
         3088,
         3089
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/joseon_baram__jb-stove_pot.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/joseon_baram__jb-stove_pot.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/joseon_baram__jb-stove_pot.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/joseon_baram__jb-stove_pot.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/joseon_baram__jb-stove_pot.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/joseon_baram__jb-stove_pot.gif",
       "palette": [
         "#c89a66",
         "#7a7e7e",
@@ -445,9 +445,9 @@
         661,
         662
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/snow_north__sn-ice-crystal.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/snow_north__sn-ice-crystal.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/snow_north__sn-ice-crystal.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/snow_north__sn-ice-crystal.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/snow_north__sn-ice-crystal.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/snow_north__sn-ice-crystal.gif",
       "palette": [
         "#071528",
         "#4486a2",
@@ -473,9 +473,9 @@
         447,
         448
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/snow_north__sn-rune-stone.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/snow_north__sn-rune-stone.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/snow_north__sn-rune-stone.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/snow_north__sn-rune-stone.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/snow_north__sn-rune-stone.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/snow_north__sn-rune-stone.gif",
       "palette": [
         "#5a6680",
         "#071528",
@@ -508,9 +508,9 @@
         978,
         979
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/snow_north__sn-seal-altar.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/snow_north__sn-seal-altar.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/snow_north__sn-seal-altar.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/snow_north__sn-seal-altar.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/snow_north__sn-seal-altar.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/snow_north__sn-seal-altar.gif",
       "palette": [
         "#414a60",
         "#7888a0",
@@ -543,9 +543,9 @@
       "tiles": [
         1045
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-brazier-1.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-brazier-1.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-brazier-1.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-brazier-1.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-brazier-1.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-brazier-1.gif",
       "palette": [
         "#8f5038",
         "#ad6a48",
@@ -583,9 +583,9 @@
       "tiles": [
         1046
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-brazier-2.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-brazier-2.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-brazier-2.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-brazier-2.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-brazier-2.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-brazier-2.gif",
       "palette": [
         "#8f5038",
         "#ad6a48",
@@ -621,9 +621,9 @@
       "tiles": [
         759
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-campfire.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-campfire.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-campfire.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-campfire.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-campfire.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-campfire.gif",
       "palette": [
         "#2a1a14",
         "#44372f",
@@ -658,9 +658,9 @@
         917,
         918
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-plunge-pool.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-plunge-pool.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-plunge-pool.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-plunge-pool.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-plunge-pool.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-plunge-pool.gif",
       "palette": [
         "#1a6478",
         "#c0bcc2",
@@ -703,9 +703,9 @@
         1146,
         1147
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-plunge-pool-1.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-plunge-pool-1.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-plunge-pool-1.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-plunge-pool-1.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-plunge-pool-1.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-plunge-pool-1.gif",
       "palette": [
         "#4cb0b0",
         "#b77e4c",
@@ -751,9 +751,9 @@
         941,
         942
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/orig/desert_east__de-spring.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/strips/desert_east__de-spring.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w2/gifs/desert_east__de-spring.gif",
+      "origPng": "tiledata/ambient-anim/w2/orig/desert_east__de-spring.png",
+      "stripPng": "tiledata/ambient-anim/w2/strips/desert_east__de-spring.png",
+      "gifPath": "tiledata/ambient-anim/w2/gifs/desert_east__de-spring.gif",
       "palette": [
         "#b77e4c",
         "#6e4430",

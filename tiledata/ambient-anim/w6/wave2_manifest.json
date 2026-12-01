@@ -24,9 +24,9 @@
         2634,
         2635
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/wasteland_ruins__wl-wash-line.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/wasteland_ruins__wl-wash-line.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/wasteland_ruins__wl-wash-line.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/wasteland_ruins__wl-wash-line.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/wasteland_ruins__wl-wash-line.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/wasteland_ruins__wl-wash-line.gif",
       "palette": [
         "#2f2418",
         "#0b1224",
@@ -72,9 +72,9 @@
         638,
         639
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-prop-delivery-drone-pad.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-prop-delivery-drone-pad.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-prop-delivery-drone-pad.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-prop-delivery-drone-pad.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-prop-delivery-drone-pad.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-prop-delivery-drone-pad.gif",
       "palette": [
         "#181d2a",
         "#191330",
@@ -123,9 +123,9 @@
         481,
         482
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-prop-spinner-police-r.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-prop-spinner-police-r.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-prop-spinner-police-r.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-prop-spinner-police-r.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-prop-spinner-police-r.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-prop-spinner-police-r.gif",
       "palette": [
         "#261e46",
         "#99add0",
@@ -174,9 +174,9 @@
         22,
         23
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-airlock.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-airlock.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-airlock.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-airlock.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-airlock.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-airlock.gif",
       "palette": [
         "#1c2230",
         "#667896",
@@ -222,9 +222,9 @@
         52,
         53
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-pod-car.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-pod-car.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-pod-car.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-pod-car.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-pod-car.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-pod-car.gif",
       "palette": [
         "#861a76",
         "#ff9eea",
@@ -278,9 +278,9 @@
         568,
         569
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-prop-maglev-car.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-prop-maglev-car.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-prop-maglev-car.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-prop-maglev-car.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-prop-maglev-car.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-prop-maglev-car.gif",
       "palette": [
         "#99add0",
         "#191330",
@@ -334,9 +334,9 @@
         3090,
         3091
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/wasteland_ruins__wl-ogv2-radio-beacon-mast.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/wasteland_ruins__wl-ogv2-radio-beacon-mast.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/wasteland_ruins__wl-ogv2-radio-beacon-mast.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/wasteland_ruins__wl-ogv2-radio-beacon-mast.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/wasteland_ruins__wl-ogv2-radio-beacon-mast.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/wasteland_ruins__wl-ogv2-radio-beacon-mast.gif",
       "palette": [
         "#30303f",
         "#484a58",
@@ -382,9 +382,9 @@
         4037,
         4038
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-noodle-broth-boiler.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-noodle-broth-boiler.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-noodle-broth-boiler.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-noodle-broth-boiler.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-noodle-broth-boiler.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-noodle-broth-boiler.gif",
       "palette": [
         "#0e0a1c",
         "#383658",
@@ -429,9 +429,9 @@
         423,
         424
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-bld-subway-neon-entrance.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-bld-subway-neon-entrance.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-bld-subway-neon-entrance.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-bld-subway-neon-entrance.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-bld-subway-neon-entrance.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-bld-subway-neon-entrance.gif",
       "palette": [
         "#0e0a1c",
         "#191330",
@@ -477,9 +477,9 @@
         733,
         734
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-decal-refl-cyan.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-decal-refl-cyan.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-decal-refl-cyan.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-decal-refl-cyan.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-decal-refl-cyan.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-decal-refl-cyan.gif",
       "palette": [
         "#38568a",
         "#4a6ca6",
@@ -508,9 +508,9 @@
         729,
         730
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-decal-refl-pink.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-decal-refl-pink.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-decal-refl-pink.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-decal-refl-pink.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-decal-refl-pink.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-decal-refl-pink.gif",
       "palette": [
         "#603a82",
         "#7a4b9e",
@@ -539,9 +539,9 @@
         1367,
         1368
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-door-club-neon.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-door-club-neon.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-door-club-neon.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-door-club-neon.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-door-club-neon.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-door-club-neon.gif",
       "palette": [
         "#191330",
         "#0e0a1c",
@@ -579,9 +579,9 @@
         3918,
         3919
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-arcade-cabinet-pair.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-arcade-cabinet-pair.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-arcade-cabinet-pair.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-arcade-cabinet-pair.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-arcade-cabinet-pair.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-arcade-cabinet-pair.gif",
       "palette": [
         "#0e0a1c",
         "#261e46",
@@ -617,9 +617,9 @@
         3835,
         3836
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-biomonitor-console.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-biomonitor-console.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-biomonitor-console.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-biomonitor-console.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-biomonitor-console.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-biomonitor-console.gif",
       "palette": [
         "#0c1430",
         "#0e0a1c",
@@ -659,9 +659,9 @@
         3955,
         3956
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-blade-server-rack.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-blade-server-rack.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-blade-server-rack.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/cyberpunk_city__cp-v1-in-blade-server-rack.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/cyberpunk_city__cp-v1-in-blade-server-rack.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/cyberpunk_city__cp-v1-in-blade-server-rack.gif",
       "palette": [
         "#0e0a1c",
         "#191330",
@@ -690,9 +690,9 @@
       "tiles": [
         600
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-beacon.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-beacon.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-beacon.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-beacon.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-beacon.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-beacon.gif",
       "palette": [
         "#1c2230",
         "#8396b2",
@@ -725,9 +725,9 @@
         1197,
         1198
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-c-street-bench-neon.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-c-street-bench-neon.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-c-street-bench-neon.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-c-street-bench-neon.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-c-street-bench-neon.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-c-street-bench-neon.gif",
       "palette": [
         "#14121f",
         "#848a92",
@@ -771,9 +771,9 @@
         1199,
         1200
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-c-street-neon-bars-wall.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-c-street-neon-bars-wall.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-c-street-neon-bars-wall.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-c-street-neon-bars-wall.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-c-street-neon-bars-wall.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-c-street-neon-bars-wall.gif",
       "palette": [
         "#14121f",
         "#484a58",
@@ -819,9 +819,9 @@
         1100,
         1101
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-holo-table.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-holo-table.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-holo-table.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-holo-table.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-holo-table.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-holo-table.gif",
       "palette": [
         "#3b475e",
         "#8396b2",
@@ -857,9 +857,9 @@
         1071,
         1072
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/orig/sf_station__sf-med-scanner.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/strips/sf_station__sf-med-scanner.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w6/gifs/sf_station__sf-med-scanner.gif",
+      "origPng": "tiledata/ambient-anim/w6/orig/sf_station__sf-med-scanner.png",
+      "stripPng": "tiledata/ambient-anim/w6/strips/sf_station__sf-med-scanner.png",
+      "gifPath": "tiledata/ambient-anim/w6/gifs/sf_station__sf-med-scanner.gif",
       "palette": [
         "#1c2230",
         "#7c8693",

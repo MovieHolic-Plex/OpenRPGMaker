@@ -1022,6 +1022,8 @@ def anim_headland_lighthouse(orig: Image.Image, f: int, n: int) -> Image.Image:
                 if a0 == 0 and eff_lim > BAYER4[y & 3][x & 3]:
                     if u < 0.24 and vert_w > 0.65:
                         px[x, y] = hex_rgba("#f7fdff")
+                    # Note: beam pixels falling inside empty (-1) footprint cells are intentionally clipped
+                    # to the retained tile footprint during bake_all.py so no new empty cells need baseTiles.
                     elif u < 0.62:
                         px[x, y] = hex_rgba("#fbc10d")
                     else:

@@ -96,13 +96,43 @@ export function translateTiles(source: TilesetDef, target: TilesetDef, tiles: It
   if (source !== target && source.animationStrips?.length) {
     const existingAnimatedBases = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
     for (const strip of source.animationStrips) {
-      const mappedBase = result.get(strip.baseTile);
-      if (mappedBase === undefined || mappedBase < 0 || strip.frames <= 1) continue;
+      if (strip.frames <= 1) continue;
+      const members = Array.from({ length: strip.frames }, (_, fi) =>
+        fi === 0 ? strip.baseTile : (strip.tailTile !== undefined ? strip.tailTile + fi - 1 : strip.baseTile + fi),
+      );
+      const matchedMember = members.find((tileId) => {
+        const mapped = result.get(tileId);
+        return mapped !== undefined && mapped >= 0;
+      });
+      if (matchedMember === undefined) continue;
+      let mappedBase = result.get(strip.baseTile);
+      if (mappedBase === undefined || mappedBase < 0) {
+        const basePic = pictureOf(source, sourceGrafts, strip.baseTile);
+        if (!basePic) continue;
+        const key = `${basePic.chip}:${basePic.tile}`;
+        const reused = byPicture.get(key);
+        if (reused !== undefined) mappedBase = reused;
+        else {
+          const slot = target.count;
+          target.count += 1;
+          target.passability[slot] = structuredClone(source.passability[strip.baseTile] ?? { up: true, down: true, left: true, right: true });
+          target.priority[slot] = source.priority[strip.baseTile] ?? "upper";
+          target.terrain[slot] = source.terrain[strip.baseTile] ?? 0;
+          (target.tileMeta ??= [])[slot] = structuredClone(source.tileMeta?.[strip.baseTile] ?? { label: "", description: "" });
+          const graft: TileGraft = { targetTile: slot, sourceChipset: basePic.chip, sourceTile: basePic.tile,
+            ...(basePic.tileSize ? { sourceTileSize: basePic.tileSize } : {}), ...(basePic.tilesPerRow ? { sourceTilesPerRow: basePic.tilesPerRow } : {}) };
+          addedGrafts.push(graft);
+          targetGrafts.set(slot, graft);
+          byPicture.set(key, slot);
+          mappedBase = slot;
+          slotsAdded += 1;
+        }
+      }
       if (existingAnimatedBases.has(mappedBase)) continue;
       const tailPics: NonNullable<Picture>[] = [];
       let valid = true;
       for (let fi = 1; fi < strip.frames; fi += 1) {
-        const srcFrameTile = strip.tailTile !== undefined ? strip.tailTile + fi - 1 : strip.baseTile + fi;
+        const srcFrameTile = members[fi]!;
         const pic = pictureOf(source, sourceGrafts, srcFrameTile);
         if (!pic) { valid = false; break; }
         tailPics.push(pic);
@@ -175,11 +205,14 @@ function needsGraftSlots(source: TilesetDef, target: TilesetDef, tiles: readonly
     const requested = new Set(tiles);
     const targetBases = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
     for (const strip of source.animationStrips) {
-      if (strip.frames > 1 && requested.has(strip.baseTile)) {
-        const picture = pictureOf(source, sourceGrafts, strip.baseTile);
-        const mapped = picture ? byPicture.get(`${picture.chip}:${picture.tile}`) : undefined;
-        if (mapped === undefined || !targetBases.has(mapped)) return true;
-      }
+      if (strip.frames <= 1) continue;
+      const hasMember = requested.has(strip.baseTile) || Array.from({ length: strip.frames - 1 }, (_, i) =>
+        strip.tailTile !== undefined ? strip.tailTile + i : strip.baseTile + i + 1,
+      ).some((tileId) => requested.has(tileId));
+      if (!hasMember) continue;
+      const picture = pictureOf(source, sourceGrafts, strip.baseTile);
+      const mapped = picture ? byPicture.get(`${picture.chip}:${picture.tile}`) : undefined;
+      if (mapped === undefined || !targetBases.has(mapped)) return true;
     }
   }
   return false;

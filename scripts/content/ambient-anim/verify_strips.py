@@ -13,102 +13,106 @@ import json, sys
 from pathlib import Path
 from PIL import Image
 
-def verify_manifest(manifest_path: str):
-    m = json.load(open(manifest_path, encoding="utf-8"))
-    items = m["items"]
-    passed = 0
-    failed = []
-    for it in items:
-        slug = it["slug"]
-        orig = Image.open(it["origPng"]).convert("RGBA")
-        W, H = orig.size
-        N = it["frames"]
-        fps = it["fps"]
-        sp = Path(it["stripPng"])
-        if not sp.exists():
-            failed.append((slug, "MISSING stripPng"))
-            continue
-        strip = Image.open(sp).convert("RGBA")
-        if strip.size != (W * N, H):
-            failed.append((slug, f"BAD SIZE {strip.size}, expected {(W * N, H)}"))
-            continue
+ROOT = Path(__file__).resolve().parents[3]
 
-        # Check frame 0 == orig
-        f0 = strip.crop((0, 0, W, H))
-        if f0.tobytes() != orig.tobytes():
-            failed.append((slug, "FRAME 0 MISMATCH (must equal origPng byte-for-byte)"))
-            continue
+def resolve_path(p: str, root: Path = ROOT) -> Path:
+    path = Path(p)
+    return path if path.is_absolute() else (root / path)
 
-        # Check binary alpha & no newly introduced #000000
-        orig_px = orig.load()
-        orig_has_black = set()
+def validate_strip_item(it: dict, root: Path = ROOT, write_gif: bool = False):
+    """Return (ok: bool, error_reason: str | None) for one manifest item."""
+    orig_p = resolve_path(it["origPng"], root)
+    sp = resolve_path(it["stripPng"], root)
+    if not orig_p.exists():
+        return False, f"MISSING origPng ({orig_p})"
+    if not sp.exists():
+        return False, f"MISSING stripPng ({sp})"
+    orig = Image.open(orig_p).convert("RGBA")
+    W, H = orig.size
+    N = it["frames"]
+    fps = it["fps"]
+    strip = Image.open(sp).convert("RGBA")
+    if strip.size != (W * N, H):
+        return False, f"BAD SIZE {strip.size}, expected {(W * N, H)}"
+
+    f0 = strip.crop((0, 0, W, H))
+    if f0.tobytes() != orig.tobytes():
+        return False, "FRAME 0 MISMATCH (must equal origPng byte-for-byte)"
+
+    orig_px = orig.load()
+    orig_has_black = set()
+    for y in range(H):
+        for x in range(W):
+            r, g, b, a = orig_px[x, y]
+            if a == 255 and r == 0 and g == 0 and b == 0:
+                orig_has_black.add((x, y))
+
+    spx = strip.load()
+    alpha_bad = 0
+    black_bad = 0
+    frames_imgs = [f0]
+    frame_bytes = [f0.tobytes()]
+    for fi in range(1, N):
+        fr = strip.crop((fi * W, 0, (fi + 1) * W, H))
+        frames_imgs.append(fr)
+        frame_bytes.append(fr.tobytes())
         for y in range(H):
             for x in range(W):
-                r, g, b, a = orig_px[x, y]
-                if a == 255 and r == 0 and g == 0 and b == 0:
-                    orig_has_black.add((x, y))
+                r, g, b, a = spx[fi * W + x, y]
+                if a not in (0, 255):
+                    alpha_bad += 1
+                elif a == 255 and r == 0 and g == 0 and b == 0 and (x, y) not in orig_has_black:
+                    black_bad += 1
 
-        spx = strip.load()
-        alpha_bad = 0
-        black_bad = 0
-        frames_imgs = [f0]
-        frame_bytes = [f0.tobytes()]
-        for fi in range(1, N):
-            fr = strip.crop((fi * W, 0, (fi + 1) * W, H))
-            frames_imgs.append(fr)
-            frame_bytes.append(fr.tobytes())
-            for y in range(H):
-                for x in range(W):
-                    r, g, b, a = spx[fi * W + x, y]
-                    if a not in (0, 255):
-                        alpha_bad += 1
-                    elif a == 255 and r == 0 and g == 0 and b == 0 and (x, y) not in orig_has_black:
-                        black_bad += 1
+    if alpha_bad > 0:
+        return False, f"NON-BINARY ALPHA: {alpha_bad}px"
+    if black_bad > 0:
+        return False, f"NEW PURE BLACK #000000: {black_bad}px"
 
-        if alpha_bad > 0:
-            failed.append((slug, f"NON-BINARY ALPHA: {alpha_bad}px"))
-            continue
-        if black_bad > 0:
-            failed.append((slug, f"NEW PURE BLACK #000000: {black_bad}px"))
-            continue
+    unique_frames = len(set(frame_bytes))
+    if unique_frames < max(4, N // 2):
+        return False, f"TOO STATIC: only {unique_frames}/{N} unique frames"
 
-        unique_frames = len(set(frame_bytes))
-        if unique_frames < max(4, N // 2):
-            failed.append((slug, f"TOO STATIC: only {unique_frames}/{N} unique frames"))
-            continue
+    f0_px = f0.load()
+    max_diff = 0
+    for fi in range(1, N):
+        fpx = frames_imgs[fi].load()
+        d = 0
+        for y in range(H):
+            for x in range(W):
+                if fpx[x, y] != f0_px[x, y]:
+                    d += 1
+        if d > max_diff:
+            max_diff = d
+    if max_diff < 4:
+        return False, f"BARELY MOVES: max_diff={max_diff}px"
 
-        # Check changed pixels vs frame 0 aren't 0% or >85% (flicker guard)
-        f0_px = f0.load()
-        total_px = W * H
-        max_diff = 0
-        min_nonzero_diff = 10**9
-        for fi in range(1, N):
-            fpx = frames_imgs[fi].load()
-            d = 0
-            for y in range(H):
-                for x in range(W):
-                    if fpx[x, y] != f0_px[x, y]:
-                        d += 1
-            if d > max_diff: max_diff = d
-            if d > 0 and d < min_nonzero_diff: min_nonzero_diff = d
-        if max_diff < 4:
-            failed.append((slug, f"BARELY MOVES: max_diff={max_diff}px"))
-            continue
-
-        # Save 3x/4x animated GIF for QA
+    if write_gif:
         scale = 4 if max(W, H) <= 48 else (3 if max(W, H) <= 80 else 2)
         gif_frames = []
         for fr in frames_imgs:
             bg = Image.new("RGBA", (W, H), (28, 30, 38, 255))
             bg.alpha_composite(fr)
             gif_frames.append(bg.resize((W * scale, H * scale), Image.NEAREST).convert("P", palette=Image.ADAPTIVE))
-        gif_path = Path(it["gifPath"])
+        gif_path = resolve_path(it["gifPath"], root)
         gif_path.parent.mkdir(parents=True, exist_ok=True)
         gif_frames[0].save(
             gif_path, save_all=True, append_images=gif_frames[1:],
             duration=max(60, int(1000 / max(1, fps))), loop=0,
         )
-        passed += 1
+    return True, None
+
+def verify_manifest(manifest_path: str):
+    m = json.load(open(resolve_path(manifest_path), encoding="utf-8"))
+    items = m["items"]
+    passed = 0
+    failed = []
+    for it in items:
+        ok, reason = validate_strip_item(it, ROOT, write_gif=True)
+        if ok:
+            passed += 1
+        else:
+            failed.append((it["slug"], reason))
 
     print(f"VERIFY {manifest_path}: PASS {passed}/{len(items)}, FAIL {len(failed)}")
     for slug, reason in failed:

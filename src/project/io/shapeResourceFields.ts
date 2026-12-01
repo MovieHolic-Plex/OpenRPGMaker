@@ -581,7 +581,7 @@ export function validateTileset(id: string, value: unknown): void {
       assert(frames >= 1, `tileset ${id}: animationStrips[${index}] frames must be >= 1`);
       if (record.tailTile !== undefined) {
         const tailTile = requireNumber(`tileset ${id}.animationStrips[${index}].tailTile`, record.tailTile);
-        assert(tailTile >= 0 && tailTile + Math.max(0, frames - 2) < count, `tileset ${id}: animationStrips[${index}] tailTile out of range`);
+        assert(Number.isInteger(tailTile) && tailTile >= 0 && tailTile + Math.max(0, frames - 2) < count, `tileset ${id}: animationStrips[${index}] tailTile must be an integer in range`);
       }
       const fps = requireNumber(`tileset ${id}.animationStrips[${index}].fps`, record.fps);
       assert(fps > 0, `tileset ${id}: animationStrips[${index}] fps must be > 0`);

@@ -20,9 +20,9 @@
         1652,
         1653
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_dungeon__mk-monster-dungeon-gh_censer.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_dungeon__mk-monster-dungeon-gh_censer.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_dungeon__mk-monster-dungeon-gh_censer.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_dungeon__mk-monster-dungeon-gh_censer.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_dungeon__mk-monster-dungeon-gh_censer.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_dungeon__mk-monster-dungeon-gh_censer.gif",
       "palette": [
         "#ece8f4",
         "#4a4a62",
@@ -51,9 +51,9 @@
         184,
         185
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_dungeon__mk-monster-dungeon-lv_vent.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_dungeon__mk-monster-dungeon-lv_vent.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_dungeon__mk-monster-dungeon-lv_vent.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_dungeon__mk-monster-dungeon-lv_vent.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_dungeon__mk-monster-dungeon-lv_vent.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_dungeon__mk-monster-dungeon-lv_vent.gif",
       "palette": [
         "#2a1612",
         "#faf8f6",
@@ -81,9 +81,9 @@
         1819,
         1820
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_overworld__mk-monster-overworld-c_escalator.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_overworld__mk-monster-overworld-c_escalator.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_overworld__mk-monster-overworld-c_escalator.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_overworld__mk-monster-overworld-c_escalator.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_overworld__mk-monster-overworld-c_escalator.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_overworld__mk-monster-overworld-c_escalator.gif",
       "palette": [
         "#4a4a62",
         "#000000",
@@ -114,9 +114,9 @@
         930,
         931
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-dp_escalator.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-dp_escalator.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-dp_escalator.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-dp_escalator.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-dp_escalator.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-dp_escalator.gif",
       "palette": [
         "#4a4a62",
         "#d0d8e0",
@@ -150,9 +150,9 @@
         2103,
         2104
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_coast__mk-monster-coast-sailboat.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_coast__mk-monster-coast-sailboat.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_coast__mk-monster-coast-sailboat.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_coast__mk-monster-coast-sailboat.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_coast__mk-monster-coast-sailboat.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_coast__mk-monster-coast-sailboat.gif",
       "palette": [
         "#e8e8f0",
         "#ffffff",
@@ -184,9 +184,9 @@
         936,
         937
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_gyms__mk-monster-gyms-gyp_lamp.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_gyms__mk-monster-gyms-gyp_lamp.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_gyms__mk-monster-gyms-gyp_lamp.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_gyms__mk-monster-gyms-gyp_lamp.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_gyms__mk-monster-gyms-gyp_lamp.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_gyms__mk-monster-gyms-gyp_lamp.gif",
       "palette": [
         "#4a4a62",
         "#7838c0",
@@ -213,9 +213,9 @@
       "tiles": [
         1892
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_overworld__mk-monster-overworld-h_clock.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_overworld__mk-monster-overworld-h_clock.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_overworld__mk-monster-overworld-h_clock.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_overworld__mk-monster-overworld-h_clock.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_overworld__mk-monster-overworld-h_clock.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_overworld__mk-monster-overworld-h_clock.gif",
       "palette": [
         "#ffffff",
         "#4a4a62",
@@ -240,9 +240,9 @@
         884,
         885
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-mu_tank.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-mu_tank.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-mu_tank.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-mu_tank.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-mu_tank.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-mu_tank.gif",
       "palette": [
         "#a8d0f0",
         "#000000",
@@ -281,9 +281,9 @@
       "tiles": [
         1922
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_coast__mk-monster-coast-buoy.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_coast__mk-monster-coast-buoy.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_coast__mk-monster-coast-buoy.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_coast__mk-monster-coast-buoy.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_coast__mk-monster-coast-buoy.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_coast__mk-monster-coast-buoy.gif",
       "palette": [
         "#e8e8f0",
         "#a02830",
@@ -310,9 +310,9 @@
       "tiles": [
         1921
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_coast__mk-monster-coast-sea_whirl.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_coast__mk-monster-coast-sea_whirl.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_coast__mk-monster-coast-sea_whirl.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_coast__mk-monster-coast-sea_whirl.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_coast__mk-monster-coast-sea_whirl.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_coast__mk-monster-coast-sea_whirl.gif",
       "palette": [
         "#0a4ea6",
         "#ffffff",
@@ -338,9 +338,9 @@
       "tiles": [
         1001
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-lg_lamp.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-lg_lamp.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-lg_lamp.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-lg_lamp.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-lg_lamp.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-lg_lamp.gif",
       "palette": [
         "#4a4a62",
         "#a8d0f0",
@@ -364,9 +364,9 @@
       "tiles": [
         1468
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_wild__mk-monster-wild-berry_bloom.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_wild__mk-monster-wild-berry_bloom.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_wild__mk-monster-wild-berry_bloom.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_wild__mk-monster-wild-berry_bloom.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_wild__mk-monster-wild-berry_bloom.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_wild__mk-monster-wild-berry_bloom.gif",
       "palette": [
         "#7acaa3",
         "#3b8a3c",
@@ -401,9 +401,9 @@
       "tiles": [
         1465
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_wild__mk-monster-wild-berry_blue.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_wild__mk-monster-wild-berry_blue.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_wild__mk-monster-wild-berry_blue.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_wild__mk-monster-wild-berry_blue.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_wild__mk-monster-wild-berry_blue.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_wild__mk-monster-wild-berry_blue.gif",
       "palette": [
         "#7acaa3",
         "#3b8a3c",
@@ -439,9 +439,9 @@
       "tiles": [
         1464
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_wild__mk-monster-wild-berry_red.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_wild__mk-monster-wild-berry_red.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_wild__mk-monster-wild-berry_red.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_wild__mk-monster-wild-berry_red.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_wild__mk-monster-wild-berry_red.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_wild__mk-monster-wild-berry_red.gif",
       "palette": [
         "#7acaa3",
         "#3b8a3c",
@@ -480,9 +480,9 @@
         1932,
         1933
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_dungeon__mk-c-dn-pw-gen.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_dungeon__mk-c-dn-pw-gen.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_dungeon__mk-c-dn-pw-gen.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_dungeon__mk-c-dn-pw-gen.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_dungeon__mk-c-dn-pw-gen.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_dungeon__mk-c-dn-pw-gen.gif",
       "palette": [
         "#14121f",
         "#848a92",
@@ -524,9 +524,9 @@
         1180,
         1181
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_rooms__mk-c-c-screen.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_rooms__mk-c-c-screen.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_rooms__mk-c-c-screen.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_rooms__mk-c-c-screen.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_rooms__mk-c-c-screen.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_rooms__mk-c-c-screen.gif",
       "palette": [
         "#0e1630",
         "#0e1030",
@@ -570,9 +570,9 @@
         1300,
         1301
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_rooms__mk-c-lab-server.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_rooms__mk-c-lab-server.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_rooms__mk-c-lab-server.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_rooms__mk-c-lab-server.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_rooms__mk-c-lab-server.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_rooms__mk-c-lab-server.gif",
       "palette": [
         "#14121f",
         "#484a58",
@@ -618,9 +618,9 @@
         109,
         110
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-c_screen.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-c_screen.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-c_screen.gif",
+      "origPng": "tiledata/ambient-anim/w8/orig/monster_rooms__mk-monster-rooms-c_screen.png",
+      "stripPng": "tiledata/ambient-anim/w8/strips/monster_rooms__mk-monster-rooms-c_screen.png",
+      "gifPath": "tiledata/ambient-anim/w8/gifs/monster_rooms__mk-monster-rooms-c_screen.gif",
       "palette": [
         "#5888c0",
         "#4a4a62",

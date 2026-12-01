@@ -27,9 +27,9 @@
         7881,
         7882
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-lot-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-lot-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-lot-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-lot-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-lot-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-lot-fountain.gif",
       "palette": [
         "#4a7387",
         "#cdc9de",
@@ -84,9 +84,9 @@
         1972,
         1973
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-chozuya.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-chozuya.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-chozuya.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-chozuya.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-chozuya.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-chozuya.gif",
       "palette": [
         "#28272e",
         "#cdc9de",
@@ -140,9 +140,9 @@
         2786,
         2787
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-akiba-neon-b.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-akiba-neon-b.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-akiba-neon-b.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-akiba-neon-b.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-akiba-neon-b.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-akiba-neon-b.gif",
       "palette": [
         "#627e9c",
         "#31486b",
@@ -189,9 +189,9 @@
         2774,
         2775
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-akiba-neon-r.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-akiba-neon-r.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-akiba-neon-r.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-akiba-neon-r.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-akiba-neon-r.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-akiba-neon-r.gif",
       "palette": [
         "#de8264",
         "#bf6446",
@@ -238,9 +238,9 @@
         -1,
         2403
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-signal.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-signal.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-signal.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-signal.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-signal.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-signal.gif",
       "palette": [
         "#28272e",
         "#646473",
@@ -292,9 +292,9 @@
         2805,
         2806
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-signal-overhead.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-signal-overhead.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-signal-overhead.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-signal-overhead.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-signal-overhead.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-signal-overhead.gif",
       "palette": [
         "#28272e",
         "#9f97a8",
@@ -334,9 +334,9 @@
         3658,
         3731
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-road-signal-car.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-road-signal-car.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-road-signal-car.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-road-signal-car.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-road-signal-car.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-road-signal-car.gif",
       "palette": [
         "#28272e",
         "#9f97a8",
@@ -370,9 +370,9 @@
         3732,
         -1
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-road-signal-ped.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-road-signal-ped.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-road-signal-ped.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-road-signal-ped.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-road-signal-ped.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-road-signal-ped.gif",
       "palette": [
         "#28272e",
         "#3a3942",
@@ -398,9 +398,9 @@
         28572,
         28573
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-st-barber--alley.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-st-barber--alley.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-st-barber--alley.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-st-barber--alley.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-st-barber--alley.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-st-barber--alley.gif",
       "palette": [
         "#4a3a52",
         "#f2eeea",
@@ -434,9 +434,9 @@
         28956,
         28957
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-st-gacha--alley.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-st-gacha--alley.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-st-gacha--alley.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-st-gacha--alley.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-st-gacha--alley.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-st-gacha--alley.gif",
       "palette": [
         "#dde2e8",
         "#5c6480",
@@ -481,9 +481,9 @@
         8544,
         8545
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-tram-ped-signal.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-tram-ped-signal.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-tram-ped-signal.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-tram-ped-signal.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-tram-ped-signal.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-tram-ped-signal.gif",
       "palette": [
         "#1a1226",
         "#254a32",
@@ -520,9 +520,9 @@
         684,
         685
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-door-noren.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-door-noren.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-door-noren.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-door-noren.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-door-noren.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-door-noren.gif",
       "palette": [
         "#1f295c",
         "#52351e",
@@ -555,9 +555,9 @@
         2427,
         2428
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-nobori-aka.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-nobori-aka.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-nobori-aka.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-nobori-aka.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-nobori-aka.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-nobori-aka.gif",
       "palette": [
         "#bf6446",
         "#28272e",
@@ -592,9 +592,9 @@
         2012,
         2013
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-string-lanterns4.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-string-lanterns4.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-string-lanterns4.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-string-lanterns4.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-string-lanterns4.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-string-lanterns4.gif",
       "palette": [
         "#646473",
         "#3a3942",
@@ -630,9 +630,9 @@
         28531,
         28532
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-st-ac-stack--alley.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-st-ac-stack--alley.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-st-ac-stack--alley.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-st-ac-stack--alley.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-st-ac-stack--alley.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-st-ac-stack--alley.gif",
       "palette": [
         "#848a92",
         "#c4cad6",
@@ -771,9 +771,9 @@
         -1,
         -1
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-prop-kaminarimon.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-prop-kaminarimon.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-kaminarimon.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-prop-kaminarimon.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-prop-kaminarimon.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-prop-kaminarimon.gif",
       "palette": [
         "#5a1d1a",
         "#28272e",
@@ -817,9 +817,9 @@
         29700,
         29701
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-st-tap--alley.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-st-tap--alley.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-st-tap--alley.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-st-tap--alley.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-st-tap--alley.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-st-tap--alley.gif",
       "palette": [
         "#4a3a52",
         "#3c9858",
@@ -857,9 +857,9 @@
         13751,
         13752
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-in-wh-fountain-dry.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-in-wh-fountain-dry.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-in-wh-fountain-dry.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-in-wh-fountain-dry.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-in-wh-fountain-dry.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-in-wh-fountain-dry.gif",
       "palette": [
         "#575666",
         "#b4b2c7",
@@ -897,9 +897,9 @@
         20461,
         20462
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/orig/jp_city__jp-spring-basin.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/strips/jp_city__jp-spring-basin.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w5/gifs/jp_city__jp-spring-basin.gif",
+      "origPng": "tiledata/ambient-anim/w5/orig/jp_city__jp-spring-basin.png",
+      "stripPng": "tiledata/ambient-anim/w5/strips/jp_city__jp-spring-basin.png",
+      "gifPath": "tiledata/ambient-anim/w5/gifs/jp_city__jp-spring-basin.gif",
       "palette": [
         "#b4b2c7",
         "#3c726f",

@@ -24,9 +24,9 @@
         6409,
         6410
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_indoor_fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_indoor_fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_indoor_fountain.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_indoor_fountain.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_indoor_fountain.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_indoor_fountain.gif",
       "palette": [
         "#4a90c0",
         "#828a95",
@@ -65,9 +65,9 @@
         56651,
         56652
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-dgn-sunken-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-dgn-sunken-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-dgn-sunken-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-dgn-sunken-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-dgn-sunken-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-dgn-sunken-fountain.gif",
       "palette": [
         "#4a929a",
         "#7fa59d",
@@ -112,9 +112,9 @@
         35366,
         35367
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-ruin-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-ruin-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-ruin-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-ruin-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-ruin-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-ruin-fountain.gif",
       "palette": [
         "#595b58",
         "#797a84",
@@ -160,9 +160,9 @@
         35943,
         35944
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-tiered-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-tiered-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-tiered-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-tiered-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-tiered-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-tiered-fountain.gif",
       "palette": [
         "#3e84b8",
         "#595b58",
@@ -201,9 +201,9 @@
         35619,
         35620
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-signal-beacon.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-signal-beacon.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-signal-beacon.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-signal-beacon.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-signal-beacon.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-signal-beacon.gif",
       "palette": [
         "#885a26",
         "#595b58",
@@ -257,9 +257,9 @@
         61457,
         61458
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-pick-riverside-mill-waterwheel.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-pick-riverside-mill-waterwheel.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-pick-riverside-mill-waterwheel.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-pick-riverside-mill-waterwheel.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-pick-riverside-mill-waterwheel.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-pick-riverside-mill-waterwheel.gif",
       "palette": [
         "#22141c",
         "#331e22",
@@ -307,9 +307,9 @@
         7498,
         7499
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_great_brazier_lit.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_great_brazier_lit.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_great_brazier_lit.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_great_brazier_lit.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_great_brazier_lit.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_great_brazier_lit.gif",
       "palette": [
         "#f4b370",
         "#e06a10",
@@ -352,9 +352,9 @@
       "tiles": [
         3673
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_holy_water_font.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_holy_water_font.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_holy_water_font.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_holy_water_font.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_holy_water_font.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_holy_water_font.gif",
       "palette": [
         "#a8a8b8",
         "#696978",
@@ -386,9 +386,9 @@
         6441,
         6442
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_lava_brazier.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_lava_brazier.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_lava_brazier.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_lava_brazier.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_lava_brazier.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_lava_brazier.gif",
       "palette": [
         "#e06a10",
         "#22282e",
@@ -421,9 +421,9 @@
         35184,
         35185
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-cauldron-hearth.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-cauldron-hearth.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-cauldron-hearth.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-cauldron-hearth.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-cauldron-hearth.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-cauldron-hearth.gif",
       "palette": [
         "#343742",
         "#1c1c26",
@@ -467,9 +467,9 @@
         36127,
         36128
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-torch-post.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-torch-post.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-torch-post.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-torch-post.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-torch-post.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-torch-post.gif",
       "palette": [
         "#f08a10",
         "#3d220c",
@@ -542,9 +542,9 @@
         24078,
         24079
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-pick-fishing-port-lighthouse.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-pick-fishing-port-lighthouse.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-pick-fishing-port-lighthouse.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-pick-fishing-port-lighthouse.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-pick-fishing-port-lighthouse.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-pick-fishing-port-lighthouse.gif",
       "palette": [
         "#595b58",
         "#dd2912",
@@ -852,9 +852,9 @@
         -1,
         -1
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-pick-headland-lighthouse-lighthouse.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-pick-headland-lighthouse-lighthouse.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-pick-headland-lighthouse-lighthouse.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-pick-headland-lighthouse-lighthouse.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-pick-headland-lighthouse-lighthouse.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-pick-headland-lighthouse-lighthouse.gif",
       "palette": [
         "#081422",
         "#a40100",
@@ -900,9 +900,9 @@
         6276,
         6277
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_alchemy_table.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_alchemy_table.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_alchemy_table.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_alchemy_table.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_alchemy_table.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_alchemy_table.gif",
       "palette": [
         "#ba9262",
         "#a07448",
@@ -946,9 +946,9 @@
         6403,
         6404
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_hourglass.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_hourglass.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_hourglass.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/atlas_biome_interior__hand-interior_hourglass.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/atlas_biome_interior__hand-interior_hourglass.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/atlas_biome_interior__hand-interior_hourglass.gif",
       "palette": [
         "#411e05",
         "#b77246",
@@ -1009,9 +1009,9 @@
         8917,
         8919
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-house-mill1.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-house-mill1.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-house-mill1.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-house-mill1.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-house-mill1.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-house-mill1.gif",
       "palette": [
         "#633712",
         "#452a17",
@@ -1055,9 +1055,9 @@
         35829,
         35830
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-weather-vane.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-weather-vane.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-weather-vane.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-obj-weather-vane.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-obj-weather-vane.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-obj-weather-vane.gif",
       "palette": [
         "#3fa2ae",
         "#21584e",
@@ -1093,9 +1093,9 @@
         33561,
         33562
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-capital-banner-pole.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-capital-banner-pole.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-capital-banner-pole.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-capital-banner-pole.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-capital-banner-pole.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-capital-banner-pole.gif",
       "palette": [
         "#1f2b5e",
         "#2f4a8f",
@@ -1149,9 +1149,9 @@
         33588,
         -1
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/orig/beodeul_city__bd-capital-canal-lock.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/strips/beodeul_city__bd-capital-canal-lock.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w1/gifs/beodeul_city__bd-capital-canal-lock.gif",
+      "origPng": "tiledata/ambient-anim/w1/orig/beodeul_city__bd-capital-canal-lock.png",
+      "stripPng": "tiledata/ambient-anim/w1/strips/beodeul_city__bd-capital-canal-lock.png",
+      "gifPath": "tiledata/ambient-anim/w1/gifs/beodeul_city__bd-capital-canal-lock.gif",
       "palette": [
         "#885a26",
         "#a7d4db",

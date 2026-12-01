@@ -12,12 +12,13 @@ import json, math, sys
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1")
+ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "tiledata/ambient-anim"
 
-# Import SHEETS mapping from prepare_workpacks
+# Import SHEETS & strip validator
 sys.path.insert(0, str(ROOT / "scripts/content/ambient-anim"))
 from prepare_workpacks import SHEETS
+from verify_strips import resolve_path, validate_strip_item
 
 EMERALD_MIRROR = {
     "monster_climate": "public/assets/emerald-monster/tiles/climate.png",
@@ -73,7 +74,7 @@ def main():
     baseline_path = BASE / "bake_baseline.json"
     baseline = json.load(open(baseline_path)) if baseline_path.exists() else {}
 
-    # Gather all verified strips grouped by sheet
+    # Gather ALL expected manifest items grouped by sheet so incomplete sheets are rejected cleanly.
     by_sheet = {}
     total_baked_props = 0
     for wdir in sorted(BASE.glob("w*")):
@@ -82,14 +83,26 @@ def main():
             continue
         items = json.load(open(am, encoding="utf-8"))["items"]
         for it in items:
-            sp = Path(it["stripPng"])
-            if not sp.exists():
-                continue
             by_sheet.setdefault(it["sheet"], []).append(it)
 
     baked_stats = {}
+    skipped_sheets = {}
 
     for sid, items in sorted(by_sheet.items()):
+        # Verify every required strip for this sheet is present and passes full verify_strips checks
+        # before modifying the sheet's PNG/JSON so partial regenerations never wipe sibling animations.
+        sheet_errors = []
+        for it in items:
+            ok, reason = validate_strip_item(it, ROOT, write_gif=False)
+            if not ok:
+                sheet_errors.append((it["slug"], reason))
+        if sheet_errors:
+            skipped_sheets[sid] = sheet_errors
+            print(f"SKIP SHEET {sid}: {len(sheet_errors)}/{len(items)} strips missing or failed verification (leaving sheet unchanged):")
+            for slug, reason in sheet_errors[:5]:
+                print(f"  - {slug}: {reason}")
+            continue
+
         jpath, spath, ppath = SHEETS[sid]
         full_j = ROOT / jpath
         full_p = ROOT / ppath
@@ -120,8 +133,8 @@ def main():
         baked_here = 0
 
         for it in items:
-            orig = Image.open(it["origPng"]).convert("RGBA")
-            strip = Image.open(it["stripPng"]).convert("RGBA")
+            orig = Image.open(resolve_path(it["origPng"], ROOT)).convert("RGBA")
+            strip = Image.open(resolve_path(it["stripPng"], ROOT)).convert("RGBA")
             W, H = orig.size
             N = it["frames"]
             fps = it["fps"]

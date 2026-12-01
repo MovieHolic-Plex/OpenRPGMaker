@@ -383,8 +383,8 @@ def anim_noodle_boiler(orig: Image.Image, N: int):
                 px[x, y] = (0, 0, 0, 0)
 
         shift = 8.0 * t  # 2 exact 4-row S-cycles across 12 frames; integer 4 at f=6, 0/8 at f=0!
-        # Left plume base anchors (y_orig in {0, 2, 4, 6, 8})
-        for y_base in (-2, 0, 2, 4, 6, 8, 10):
+        # Left plume base anchors extended beyond max upward shift (8px) so rows 0-6 stay covered through frame 11
+        for y_base in (-2, 0, 2, 4, 6, 8, 10, 12, 14):
             yf = y_base - shift
             yi = int(round(yf))
             if 0 <= yi <= 6:
@@ -400,8 +400,8 @@ def anim_noodle_boiler(orig: Image.Image, N: int):
                 px[lx, yi] = c_left
                 px[lx + 1, yi] = c_right
 
-        # Right plume base anchors (y_orig in {1, 3, 5, 7, 9})
-        for y_base in (-1, 1, 3, 5, 7, 9):
+        # Right plume base anchors extended beyond max upward shift (8px) so rows 0-6 stay covered through frame 11
+        for y_base in (-1, 1, 3, 5, 7, 9, 11, 13, 15):
             yf = y_base - shift
             yi = int(round(yf))
             if 0 <= yi <= 6:

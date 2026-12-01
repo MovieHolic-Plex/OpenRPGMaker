@@ -20,9 +20,9 @@
         712,
         713
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-water-fountain.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-water-fountain.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-water-fountain.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-water-fountain.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-water-fountain.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-water-fountain.gif",
       "palette": [
         "#646473",
         "#4e4d59",
@@ -57,9 +57,9 @@
         20043,
         20044
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_city__mc-prop-kr-lighthouse-red.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_city__mc-prop-kr-lighthouse-red.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_city__mc-prop-kr-lighthouse-red.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_city__mc-prop-kr-lighthouse-red.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_city__mc-prop-kr-lighthouse-red.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_city__mc-prop-kr-lighthouse-red.gif",
       "palette": [
         "#d86a44",
         "#2b1430",
@@ -103,9 +103,9 @@
         15025,
         15026
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_city__mc-in-ogv2-kr-bbq-hood.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_city__mc-in-ogv2-kr-bbq-hood.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_city__mc-in-ogv2-kr-bbq-hood.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_city__mc-in-ogv2-kr-bbq-hood.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_city__mc-in-ogv2-kr-bbq-hood.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_city__mc-in-ogv2-kr-bbq-hood.gif",
       "palette": [
         "#1c1c2c",
         "#7a3440",
@@ -151,9 +151,9 @@
         15031,
         15032
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_city__mc-in-ogv2-kr-bbq-meat-fridge.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_city__mc-in-ogv2-kr-bbq-meat-fridge.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_city__mc-in-ogv2-kr-bbq-meat-fridge.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_city__mc-in-ogv2-kr-bbq-meat-fridge.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_city__mc-in-ogv2-kr-bbq-meat-fridge.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_city__mc-in-ogv2-kr-bbq-meat-fridge.gif",
       "palette": [
         "#848a92",
         "#2f2e42",
@@ -199,9 +199,9 @@
         13242,
         13243
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_city__mc-in-r11-jp-tea-hearth.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_city__mc-in-r11-jp-tea-hearth.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_city__mc-in-r11-jp-tea-hearth.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_city__mc-in-r11-jp-tea-hearth.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_city__mc-in-r11-jp-tea-hearth.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_city__mc-in-r11-jp-tea-hearth.gif",
       "palette": [
         "#bec482",
         "#b0b870",
@@ -234,9 +234,9 @@
         1303,
         1304
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-fire-cabinet.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-fire-cabinet.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-fire-cabinet.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-fire-cabinet.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-fire-cabinet.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-fire-cabinet.gif",
       "palette": [
         "#b84434",
         "#4c1428",
@@ -278,9 +278,9 @@
         1343,
         1344
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-nurse-desk.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-nurse-desk.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-nurse-desk.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-nurse-desk.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-nurse-desk.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-nurse-desk.gif",
       "palette": [
         "#a4acbe",
         "#8088a0",
@@ -331,9 +331,9 @@
         1259,
         1260
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-scoreboard.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-scoreboard.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-scoreboard.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-scoreboard.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-scoreboard.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-scoreboard.gif",
       "palette": [
         "#14121f",
         "#2a4e48",
@@ -381,9 +381,9 @@
         1286,
         1287
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-screen-proj.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-screen-proj.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-screen-proj.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-screen-proj.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-screen-proj.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-screen-proj.gif",
       "palette": [
         "#fcfaf4",
         "#eef2f2",
@@ -422,9 +422,9 @@
         1351,
         1352
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-toilet-stall.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-toilet-stall.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-toilet-stall.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-toilet-stall.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-toilet-stall.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-toilet-stall.gif",
       "palette": [
         "#a8c49a",
         "#7ea67e",
@@ -470,9 +470,9 @@
         1321,
         1322
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-vending-low.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-vending-low.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-vending-low.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-c-campus-vending-low.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-c-campus-vending-low.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-c-campus-vending-low.gif",
       "palette": [
         "#fcfaf4",
         "#6c98cc",
@@ -518,9 +518,9 @@
         2189,
         2190
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-broadcast-onair-wall.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-broadcast-onair-wall.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-broadcast-onair-wall.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-broadcast-onair-wall.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-broadcast-onair-wall.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-broadcast-onair-wall.gif",
       "palette": [
         "#14121f",
         "#201e30",
@@ -570,9 +570,9 @@
         2361,
         2362
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-campus-goods-display.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-campus-goods-display.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-campus-goods-display.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-campus-goods-display.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-campus-goods-display.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-campus-goods-display.gif",
       "palette": [
         "#33202a",
         "#4a2e2c",
@@ -620,9 +620,9 @@
         2149,
         2150
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-campus-server-rack.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-campus-server-rack.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-campus-server-rack.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-campus-server-rack.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-campus-server-rack.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-campus-server-rack.gif",
       "palette": [
         "#201e30",
         "#2f2e42",
@@ -668,9 +668,9 @@
         2365,
         2366
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-cert-kiosk-duo.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-cert-kiosk-duo.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-cert-kiosk-duo.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-cert-kiosk-duo.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-cert-kiosk-duo.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-cert-kiosk-duo.gif",
       "palette": [
         "#fcfaf4",
         "#0e1030",
@@ -718,9 +718,9 @@
         2137,
         2138
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-coding-desk-row.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-coding-desk-row.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-coding-desk-row.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-coding-desk-row.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-coding-desk-row.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-coding-desk-row.gif",
       "palette": [
         "#2f2e42",
         "#201e30",
@@ -768,9 +768,9 @@
         2230,
         2231
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-student-kiosk-bar.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-student-kiosk-bar.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-student-kiosk-bar.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-ogv2-student-kiosk-bar.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-ogv2-student-kiosk-bar.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-ogv2-student-kiosk-bar.gif",
       "palette": [
         "#4a2e2c",
         "#d2ac78",
@@ -818,9 +818,9 @@
         673,
         674
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-screen-proj.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-screen-proj.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-screen-proj.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-screen-proj.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-screen-proj.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-screen-proj.gif",
       "palette": [
         "#e6e2f0",
         "#f6f1fc",
@@ -849,9 +849,9 @@
         807,
         808
       ],
-      "origPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-vending-low.png",
-      "stripPng": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-vending-low.png",
-      "gifPath": "/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1/tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-vending-low.gif",
+      "origPng": "tiledata/ambient-anim/w4/orig/modern_campus__mc-in-mc-vending-low.png",
+      "stripPng": "tiledata/ambient-anim/w4/strips/modern_campus__mc-in-mc-vending-low.png",
+      "gifPath": "tiledata/ambient-anim/w4/gifs/modern_campus__mc-in-mc-vending-low.gif",
       "palette": [
         "#1a1226",
         "#4a7387",

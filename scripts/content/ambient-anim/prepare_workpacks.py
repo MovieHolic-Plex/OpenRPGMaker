@@ -10,7 +10,7 @@ import json, os, re, shutil
 from pathlib import Path
 from PIL import Image
 
-ROOT = Path("/home/main/.t3/worktrees/OpenRPGMaker/t3-c59ed6c6-5f5fabaf21c661d1")
+ROOT = Path(__file__).resolve().parents[3]
 OUT_BASE = ROOT / "tiledata/ambient-anim"
 
 # Sheet registry: sheet_id -> (tileset_json, sheet_json_or_None, png_path)
@@ -268,9 +268,40 @@ def main():
         img_map[sid] = Image.open(full_p).convert("RGBA")
         anim_sets[sid] = animated_tile_set(ts_data_map[sid])
 
-    if OUT_BASE.exists():
-        shutil.rmtree(OUT_BASE)
     OUT_BASE.mkdir(parents=True, exist_ok=True)
+
+    # Default mode: if committed all_manifest.json files already exist (and --reselect is not passed),
+    # refresh orig/*.png in place without deleting tracked gen_wave*.py scripts or re-selecting targets.
+    import sys
+    reselect = "--reselect" in sys.argv[1:]
+    existing_manifests = sorted(OUT_BASE.glob("w*/all_manifest.json"))
+    if existing_manifests and not reselect:
+        refreshed = 0
+        for am in existing_manifests:
+            data = json.load(open(am, encoding="utf-8"))
+            for it in data["items"]:
+                sid = it["sheet"]
+                if sid not in ts_data_map:
+                    continue
+                ts = ts_data_map[sid]
+                img = img_map[sid]
+                tsize = it.get("tileSize", ts.get("tileSize", 16))
+                tpr = ts.get("tilesPerRow") or (img.width // tsize)
+                w, h = it["w"], it["h"]
+                canvas = Image.new("RGBA", (w * tsize, h * tsize), (0, 0, 0, 0))
+                for idx, tid in enumerate(it["tiles"]):
+                    if tid <= 0:
+                        continue
+                    cx, cy = (idx % w) * tsize, (idx // w) * tsize
+                    sx, sy = (tid % tpr) * tsize, (tid // tpr) * tsize
+                    if sx + tsize <= img.width and sy + tsize <= img.height:
+                        canvas.alpha_composite(img.crop((sx, sy, sx + tsize, sy + tsize)), (cx, cy))
+                op = ROOT / it["origPng"]
+                op.parent.mkdir(parents=True, exist_ok=True)
+                canvas.save(op)
+                refreshed += 1
+        print(f"REFRESHED {refreshed} orig PNGs from committed manifests (pass --reselect to rebuild target lists).")
+        return
 
     summary = {"total": 0, "workers": {}}
     global_used_tiles = {}  # sheet_id -> set of claimed tile IDs
@@ -453,9 +484,9 @@ def main():
                     "fps": c["fps"],
                     "layer": c["layer"],
                     "tiles": c["primary_tiles"],
-                    "origPng": str(orig_path),
-                    "stripPng": str(wdir / "strips" / f"{slug}.png"),
-                    "gifPath": str(wdir / "gifs" / f"{slug}.gif"),
+                    "origPng": str(orig_path.relative_to(ROOT)),
+                    "stripPng": str((wdir / "strips" / f"{slug}.png").relative_to(ROOT)),
+                    "gifPath": str((wdir / "gifs" / f"{slug}.gif").relative_to(ROOT)),
                     "palette": top_palette,
                 })
 
