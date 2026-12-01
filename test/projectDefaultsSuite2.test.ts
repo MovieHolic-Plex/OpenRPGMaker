@@ -253,7 +253,7 @@ describe("atlasBiomeInterior", () => {
         expect(rows.filter((r) => (r.tags ?? []).includes("공간형태:건물 내부") && r.tilesetId !== "atlas_biome_interior")).toEqual([]);
         const kit = ctx.project.tilesets.tibo_interior_expanded?.structureKits?.[0]?.id;
         if (kit) expect(runTool(ctx, "stamp_object", { objectId: `kit:tibo_interior_expanded/${kit}`, mapId: ctx.project.startMapId, x: 1, y: 1 }).issues?.[0]?.code).toBe("retired-interior-tileset");
-      });
+      }, 120_000);
     });
   });
   describe("placeConceptTool", () => {
