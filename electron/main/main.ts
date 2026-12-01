@@ -84,6 +84,13 @@ function agentNpmCli(): string | null {
     join(__dirname, "agent-npm", "bin", "npm-cli.js"),
   ].find((candidate) => existsSync(candidate)) ?? null;
 }
+function agentNpmArchive(): string | null {
+  return [
+    join(process.resourcesPath ?? "", "app.asar.unpacked", "dist-electron", "agent-npm.tgz"),
+    join(app.getAppPath(), "dist-electron", "agent-npm.tgz"),
+    join(__dirname, "agent-npm.tgz"),
+  ].find((candidate) => existsSync(candidate)) ?? null;
+}
 function requireAgentHost(): AgentHost {
   if (agentHost) return agentHost;
   const script = agentMcpScript();
@@ -95,6 +102,7 @@ function requireAgentHost(): AgentHost {
     installer: {
       agentsDir: agentsInstallDir(),
       npmCli: agentNpmCli(),
+      npmArchive: agentNpmArchive(),
       nodeCommand: process.execPath,
       nodeEnv: { ELECTRON_RUN_AS_NODE: "1" },
     },

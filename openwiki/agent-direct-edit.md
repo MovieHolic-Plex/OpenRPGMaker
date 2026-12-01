@@ -90,7 +90,7 @@ claude --mcp-config '{"mcpServers":{"oprn":{"command":"node","args":["scripts/op
 
 ### 앱 안 설치·로그인 (터미널 없음)
 
-- 설치기: `electron/main/agentInstaller.ts`. 에이전트 탭 「에이전트 설치·로그인」 카드에서 「설치」→ 앱이 **자기 실행 파일(Electron, `ELECTRON_RUN_AS_NODE=1`)로 앱에 실은 npm**(`dist-electron/agent-npm`, `scripts/build-electron.mjs` 가 npm 12.2.2 를 무결성 검증해 싣는다, asarUnpack)을 돌려 공식 npm 패키지를 받는다. 시스템 node·npm 이 필요 없다.
+- 설치기: `electron/main/agentInstaller.ts`. 에이전트 탭 「에이전트 설치·로그인」 카드에서 「설치」→ 앱이 **자기 실행 파일(Electron, `ELECTRON_RUN_AS_NODE=1`)로 앱에 실은 npm**(`dist-electron/agent-npm.tgz`, `scripts/build-electron.mjs` 가 npm 12.2.2 단일 아카이브를 무결성 검증해 asarUnpack 으로 싣고 첫 설치 시 `agents/.npm-runtime-<hash>` 에 1회 압축 해제)을 돌려 공식 npm 패키지를 받는다. 시스템 node·npm 이 필요 없다.
 - 위치: 윈도 `%LOCALAPPDATA%\OPRN Studio\agents\<에이전트>`, 그 밖은 `userData/agents`. `--ignore-scripts` 로 받고 실행 파일은 플랫폼 패키지에서 직접 찾는다(`resolveInstalled`).
   - Claude: `@agentclientprotocol/claude-agent-acp`(구 `@zed-industries/claude-agent-acp`) 하나. 공식 `claude` 실행 파일이 `@anthropic-ai/claude-agent-sdk-<플랫폼>` 에 함께 온다(`@anthropic-ai/claude-code` 의 바이너리와 동일, 2.1.318 실측) → 어댑터에 `CLAUDE_CODE_EXECUTABLE` 로 넘긴다.
   - Codex: `@agentclientprotocol/codex-acp@2.12.1`(구 `@zed-industries/codex-acp` 은 폐기) — 공식 `@openai/codex`(0.172+) 를 의존성으로 받아 ChatGPT 계정의 `gpt-6.2-*` 모델을 지원한다. PATH 감지도 `codex-acp` 단독 존재로 `ready` 판정한다(`adapterBundlesCli`).
