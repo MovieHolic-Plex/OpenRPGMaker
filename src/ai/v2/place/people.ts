@@ -6,7 +6,8 @@
 //  - 놓은 칸을 막힌 칸으로 두고 길찾기를 다시 돌려 «전에 닿던 칸에 아직 다 닿는지» 확인한다.
 // 놓기는 v1 place_npc, 그림은 graphic.query, 대사는 페이지(첫 만남 / 두 번째부터).
 import type { Dir, GameEvent, GameMap, Project } from "@/project/types";
-import { HOSTILE_PERSON_TOKEN as HOSTILE, findNpcGraphicMatches, isHostilePersonRequest as isHostileRequest, npcGraphicIntent, npcGraphicIsPlain, npcGraphicLabelNamedBy, npcGraphicNamedBy, npcGraphicPersonQuery, npcGraphicWantedLook, npcGraphicWithoutPersonTerms, queryNpcGraphics } from "@/assets/charsetQuery";
+import { findNpcGraphicMatches, npcGraphicIntent, npcGraphicIsPlain, npcGraphicLabelNamedBy, npcGraphicNamedBy, npcGraphicPersonQuery, npcGraphicWantedLook, npcGraphicWithoutPersonTerms, queryNpcGraphics } from "@/assets/charsetQuery";
+import { HOSTILE_PERSON_TOKEN as HOSTILE, isHostilePersonRequest as isHostileRequest } from "@/assets/giantBossCharsets";
 import { charsetFamilyOf } from "@/project/charsetFamily";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { artGapLine, parseArtGap } from "@/project/artGap";

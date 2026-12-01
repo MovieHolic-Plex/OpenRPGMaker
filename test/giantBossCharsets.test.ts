@@ -3,12 +3,13 @@ import { resolve } from "node:path";
 import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
 import { projectCharsetAssets } from "@/assets/charsetCatalog";
-import { isHostilePersonRequest, pickNpcGraphic, queryNpcGraphics } from "@/assets/charsetQuery";
+import { pickNpcGraphic, queryNpcGraphics } from "@/assets/charsetQuery";
 import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import {
   GIANT_BOSS_CHARSET_ASSETS,
   GIANT_BOSS_CHARSET_SEMANTICS,
   giantBossFrameSource,
+  isHostilePersonRequest,
   matchGiantBossCharset,
 } from "@/assets/giantBossCharsets";
 import { enlargeBoss } from "@/ai/v2/place/builders/dungeon";

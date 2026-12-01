@@ -788,17 +788,3 @@ export function jrpgHeroesCharsetHint(overrides?: readonly CharsetLabelOverride[
     + `textureKey ${heroes[0]!.textureKey}, characterIndex ${list}. query:"heroes" 또는 query:"fantasypeople" 로 전체를 본다. `
     + `Heroes1·FantasyPeople 모두 1:1 짝 얼굴·흉상·전신 초상이 연결되어 있어 faceResourceId 를 생략하거나 list_npc_graphics 의 face/portraitOptions 를 바로 쓸 수 있다. 현대·연애·몬스터 수집 게임에는 해당 없다.`;
 }
-
-const HOSTILE_UNAMBIGUOUS =
-  /몬스터|언데드|해골|스켈레톤|좀비|감염자|구울|강시|망령|밴시|드라우그|유령|악마|뱀파이어|오크|고블린|슬라임|마물|골렘|(?:고위 ?|아크 ?|대)?리치(?=(?:을|를|이|가|은|는|에|에서|에게|의|으로|로|과|와|도|만|이나|나|이랑|랑|까지|부터|처럼|보다|들|이라|이면|이고|인){0,2}(?:$|[\s·,/()（）]|대군주|군주|마왕|보스|왕|술사))|사령(?![관부실대원])|네크로맨서|데스 ?나이트|죽음의 ?기사|기마왕|골룡|(?:해골|뼈|본|스켈레톤|언데드) ?(?:드래곤|용|와이엄)|시체 ?(?:누더기 ?)?(?:괴수|거인)|누더기 ?(?:시체 ?)?괴수|어보미네이션|봉합 ?(?:시체 ?)?(?:괴수|거인)|살덩이 ?(?:괴수|거인)|monster|undead|skeleton|zombie|infected|ghoul|mummy|jiangshi|wraith|banshee|draugr|ghost|demon|vampire|orc|goblin|slime|golem|\b(?:arch ?-? ?)?lich\b|\bnecromancer\b|\bdeath ?-? ?knight\b|\bdeath ?-? ?lord\b|\bdracolich\b|\b(?:bone|skeleton|undead) ?-? ?dragon\b|\babomination\b|\bcorpse ?-? ?giant\b/iu;
-const MUMMY_QUALIFIER = /고대|사막|붕대|유적|무덤|묘실|피라미드|저주|파라오/u;
-const MIRA_HUMAN_ROLE =
-  /여관|찻집|주막|바텐더|술집|주점|상인|장사|점원|가게|행상|주민|마을|촌장|이장|장로|할머니|노파|할아버지|노인|소녀|소년|청년|아이|어린이|꼬마|아줌마|아주머니|부인|여성|남성|아저씨|농부|어부|선원|대장장이|목수|요리사|의사|약초|꽃집|선생|교사|교수|사서|학생|수녀|사제|신부|성직자|마법사|마녀|기사|경비|문지기|병사|왕비|여왕|공주|시녀|하녀|메이드|주모|안주인|여주인|손님|단골|행인|직장인|회사원|innkeeper|merchant|villager|woman|girl|lady|maid|nun|priest|nurse|student|teacher/iu;
-
-/** 인물 역할·외형 설명에서 몬스터·언데드 외형을 요청했는지 판별하는 정본(`place/people.ts`). */
-export const HOSTILE_PERSON_TOKEN = new RegExp(`${HOSTILE_UNAMBIGUOUS.source}|미라`, "iu");
-
-export function isHostilePersonRequest(asked: string): boolean {
-  if (HOSTILE_UNAMBIGUOUS.test(asked)) return true;
-  return /미라/u.test(asked) && (MUMMY_QUALIFIER.test(asked) || !MIRA_HUMAN_ROLE.test(asked));
-}
