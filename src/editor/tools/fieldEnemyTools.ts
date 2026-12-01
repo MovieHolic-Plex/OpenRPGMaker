@@ -8,7 +8,7 @@ import { FIELD_APPROACH_STYLES, defaultFieldApproachStyle, isFieldApproachStyle,
 import type { Command, Condition, Dir, EventFootsteps, EventPage, EventPageGraphic, EventPageMovement, GameEvent, GameMap, Project } from '@/project/types';
 import { npcMoveDurationMs, npcPageMoveIntervalMs } from '@/project/characterMotion';
 import { CHASE_ALERT_HOLD_MS, CHASE_STEP_MAX_MS, CHASE_STEP_MIN_MS } from '@/project/chaseTempo';
-import { canMove, isPassable } from '@/project/collision';
+import { canMove, canMoveFootprint, isPassable } from '@/project/collision';
 import { genId } from '@/util/id';
 import { buildMapPlacementContext } from '@/ai/mapPlacementContext';
 import { readOnlyProjectView } from './changeset';
@@ -611,7 +611,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       const queryOnly = !!explicitGraphic && Object.keys(explicitGraphic).length === 1 && "query" in explicitGraphic;
       const queryGiant = queryOnly ? matchGiantBossCharset((explicitGraphic as { query: string }).query) : undefined;
       const explicitEventName = typeof args.name === 'string' ? args.name.trim() : '';
-      const namedGiant = !explicitGraphic
+      const namedGiant = !explicitGraphic && !ownArt
         ? (explicitEventName
             ? matchGiantBossCharset(explicitEventName)
             : (matchGiantBossCharset(troop.name) ?? matchGiantBossCharset(lead?.name)))
@@ -728,6 +728,21 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
         finalPos = { x: fit.x, y: fit.y };
         bossFootprint = fit.footprint;
         bossPassRows = fit.passRows;
+        if (behavior === 'patrol' && patrol && (bossFootprint.width > 1 || bossFootprint.height > 1)) {
+          const effRows = bossPassRows ?? bossFootprint.height;
+          const forward = patrol.cells;
+          const fullCycle = [...forward, ...forward.slice(0, -1).reverse()];
+          for (let i = 0; i + 1 < fullCycle.length; i++) {
+            const fromCell = fullCycle[i]!;
+            const toCell = fullCycle[i + 1]!;
+            if (!canMoveFootprint(draft, map, fromCell.x, fromCell.y, bossFootprint, toCell.x, toCell.y, effRows)) {
+              throw new ToolError(
+                `3×3 거대 보스 몸(${bossFootprint.width}×${bossFootprint.height})이 순찰 경로 칸 (${toCell.x}, ${toCell.y}) 에서 벽·지형에 막혀 멈춥니다 — 더 넓은 바닥의 순찰 경로를 주거나 behavior:"stationary" 또는 "chase" 를 쓰세요.`,
+                { code: 'field-enemy-patrol-blocked', mapId: map.id, x: toCell.x, y: toCell.y },
+              );
+            }
+          }
+        }
       }
       const event: GameEvent = {
         id, ...(eventName ? { name: eventName } : {}), x: finalPos.x, y: finalPos.y, trigger: { kind: 'eventTouch' }, commands: [],

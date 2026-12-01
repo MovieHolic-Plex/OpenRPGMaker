@@ -113,7 +113,7 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
   // 적·보스는 features 에서만 읽는다. 이름의 「마왕성」이나 설계의 boss 역할은 적 종을 지정하지 않는다.
   let rest = [...feats].join(" ");
   let boss: [string, string] | undefined;
-  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, "g"), " "); }
+  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, re.unicode ? "giu" : "gi"), " "); }
   const foes: string[] = [];
   for (const [re, id] of FOE_WORDS) if (re.test(rest)) { if (!foes.includes(id)) foes.push(id); rest = rest.replace(new RegExp(re.source, "g"), " "); }
   // 조수가 설계한 층(2026-10-29): 방·길·입구 쪽은 설계 그대로 도구에 넘긴다 — 함수는 조화(겹침·길·도달)만 하고 「고침:」으로 알린다.

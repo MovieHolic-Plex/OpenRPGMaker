@@ -1618,6 +1618,69 @@ function findNearbySimilarNpc(
   return best;
 }
 
+function fitGiantNpcPages(
+  draft: Project,
+  map: GameMap,
+  eventId: string,
+  pos: { readonly x: number; readonly y: number },
+  pages: EventPage[],
+  opts: { readonly allowMove: boolean; readonly schedule?: NpcScheduleEntry[] },
+): { x: number; y: number } {
+  const giantPageAsset = pages
+    .map((pg) => (!pg.graphic.transparent ? findGiantBossCharsetAsset(pg.graphic.sprite?.id) : undefined))
+    .find(Boolean);
+  if (!giantPageAsset) return { x: pos.x, y: pos.y };
+  const lock = activeToolLockRegion(draft);
+  const boundsForMap = (targetMapId: string) =>
+    lock && lock.mapId === targetMapId
+      ? { left: lock.x, top: lock.y, right: lock.x + lock.width - 1, bottom: lock.y + lock.height - 1 }
+      : undefined;
+  const fit = fitGiantBossPlacement(draft, map, pos, {
+    footprint: giantPageAsset.footprint,
+    passRows: giantPageAsset.passRows,
+    ignoreEventId: eventId,
+    allowMove: opts.allowMove,
+    maxMoveDist: 4,
+    allowedBounds: boundsForMap(map.id),
+  });
+  let effFp = fit.footprint;
+  let effRows = fit.passRows;
+  if (opts.schedule?.length && (effFp.width > 1 || effFp.height > 1)) {
+    const nextSchedule: NpcScheduleEntry[] = [];
+    for (const entry of opts.schedule) {
+      const destMap = draft.maps[entry.at.mapId];
+      const sFit = destMap
+        ? fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+            footprint: effFp,
+            passRows: effRows,
+            ignoreEventId: eventId,
+            allowMove: true,
+            maxMoveDist: 3,
+            allowedBounds: boundsForMap(entry.at.mapId),
+          })
+        : undefined;
+      if (!sFit || (sFit.footprint.width === 1 && sFit.footprint.height === 1)) {
+        effFp = { width: 1, height: 1 };
+        effRows = 1;
+        break;
+      }
+      nextSchedule.push({ ...entry, at: { ...entry.at, x: sFit.x, y: sFit.y } });
+      effRows = Math.min(effRows, sFit.passRows);
+    }
+    if (nextSchedule.length === opts.schedule.length) {
+      opts.schedule.splice(0, opts.schedule.length, ...nextSchedule);
+    }
+  }
+  for (const pg of pages) {
+    if (!pg.graphic.transparent && findGiantBossCharsetAsset(pg.graphic.sprite?.id)) {
+      pg.graphic = { ...pg.graphic, scale: pg.graphic.scale ?? 1, scaleMode: pg.graphic.scaleMode ?? "auto" };
+      pg.footprint = effFp;
+      pg.passRows = effRows;
+    }
+  }
+  return { x: fit.x, y: fit.y };
+}
+
 const placeNpc: ToolDefinition = {
   name: "place_npc",
   description:
@@ -1765,23 +1828,9 @@ const placeNpc: ToolDefinition = {
     let event: GameEvent;
     let finalX = x;
     let finalY = y;
-    const giantPageAsset = pages.map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean);
     if (reused && similar) {
       event = structuredClone(similar);
-      if (giantPageAsset) {
-        const fit = fitGiantBossPlacement(draft, map, { x, y }, {
-          footprint: giantPageAsset.footprint,
-          passRows: giantPageAsset.passRows,
-          ignoreEventId: id,
-          allowMove: false,
-        });
-        for (const pg of pages) {
-          if (findGiantBossCharsetAsset(pg.graphic?.sprite?.id)) {
-            pg.footprint = fit.footprint;
-            pg.passRows = fit.passRows;
-          }
-        }
-      }
+      fitGiantNpcPages(draft, map, id, { x, y }, pages, { allowMove: false, schedule: event.schedule });
       event.pages = pages;
       event.x = x;
       event.y = y;
@@ -1789,28 +1838,9 @@ const placeNpc: ToolDefinition = {
       finalY = y;
       normalizationWarnings.push(`병합 → 기존 위치 (${finalX}, ${finalY}) 유지, schedule ${similar.schedule?.length ?? 0}개 보존`);
     } else {
-      if (giantPageAsset) {
-        const lock = activeToolLockRegion(draft);
-        const allowedBounds = lock && lock.mapId === map.id
-          ? { left: lock.x, top: lock.y, right: lock.x + lock.width - 1, bottom: lock.y + lock.height - 1 }
-          : undefined;
-        const fit = fitGiantBossPlacement(draft, map, { x, y }, {
-          footprint: giantPageAsset.footprint,
-          passRows: giantPageAsset.passRows,
-          ignoreEventId: id,
-          allowMove: true,
-          maxMoveDist: 4,
-          allowedBounds,
-        });
-        finalX = fit.x;
-        finalY = fit.y;
-        for (const pg of pages) {
-          if (findGiantBossCharsetAsset(pg.graphic?.sprite?.id)) {
-            pg.footprint = fit.footprint;
-            pg.passRows = fit.passRows;
-          }
-        }
-      }
+      const fittedPos = fitGiantNpcPages(draft, map, id, { x, y }, pages, { allowMove: true });
+      finalX = fittedPos.x;
+      finalY = fittedPos.y;
       event = { id, x: finalX, y: finalY, trigger: { kind: "action" }, commands: [], pages };
     }
     event.name = name;
@@ -1906,6 +1936,12 @@ const setNpcSchedule: ToolDefinition = {
     if (!event) throw new ToolError(`스케줄을 설정할 이벤트를 찾을 수 없습니다: ${args.eventId}`, { code: "event-not-found", mapId: map.id });
     const schedule = parseNpcSchedule(draft, args.schedule, "schedule");
     event.schedule = schedule.length > 0 ? schedule : undefined;
+    if (event.pages?.length) {
+      fitGiantNpcPages(draft, map, event.id, { x: event.x, y: event.y }, event.pages, {
+        allowMove: false,
+        schedule: event.schedule,
+      });
+    }
     return {
       summary: `${map.name} 이벤트 '${event.id}' 스케줄 ${schedule.length}개 설정`,
       warnings: timeSystemOffWarnings(draft, schedule.length),
@@ -2162,10 +2198,19 @@ const makeVillager: ToolDefinition = {
         for (const page of event.pages ?? []) page.movement = structuredClone(villagerMovement);
         warnings.push(`이동 갱신 → ${args.movement === "random" ? "random(배회)" : "fixed(제자리)"}`);
       }
+      if (event.pages?.length) {
+        fitGiantNpcPages(draft, map, id, { x: reusedEvent.x, y: reusedEvent.y }, event.pages, {
+          allowMove: false,
+          schedule: event.schedule,
+        });
+      }
       warnings.push(replacesDialoguePages
         ? `병합 → 기존 위치 (${reusedEvent.x}, ${reusedEvent.y}) 유지, 대사 페이지 갱신`
         : `병합 → 기존 위치 (${reusedEvent.x}, ${reusedEvent.y}) 및 생략한 대사 페이지 유지`);
     } else {
+      const fittedHome = fitGiantNpcPages(draft, map, id, home, pages, { allowMove: true, schedule });
+      home.x = fittedHome.x;
+      home.y = fittedHome.y;
       event = {
         id,
         // 이름이 없으면 HUD 호감 목록·ESC 관계 탭이 사람 이름 대신 characterId 를 보인다(place_npc 는 처음부터 이름을 단다).

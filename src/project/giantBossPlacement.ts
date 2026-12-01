@@ -280,8 +280,9 @@ export function fitGiantBossPlacement(
           const ny = cur.y + dy;
           const key = `${nx},${ny}`;
           if (visited.has(key) || nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+          if (!canMove(project, map, cur.x, cur.y, nx, ny)) continue;
           visited.add(key);
-          if (canMove(project, map, cur.x, cur.y, nx, ny)) next.push({ x: nx, y: ny });
+          next.push({ x: nx, y: ny });
         }
       }
       const hit = [...next].sort((a, b) => a.y - b.y || a.x - b.x).find((c) => fitsAt(c.x, c.y, blockRows));

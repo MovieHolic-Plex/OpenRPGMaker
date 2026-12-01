@@ -9,8 +9,10 @@ import {
   GIANT_BOSS_CHARSET_ASSETS,
   GIANT_BOSS_CHARSET_SEMANTICS,
   giantBossFrameSource,
+  matchGiantBossCharset,
 } from "@/assets/giantBossCharsets";
 import { enlargeBoss } from "@/ai/v2/place/builders/dungeon";
+import { enemyArtFor } from "@/ai/v2/place/builders/dungeonFoes";
 import { buildPeople } from "@/ai/v2/place/people";
 import { createBuildRun } from "@/ai/v2/shared/buildRun";
 import { buildBossEncounter } from "@/ai/v2/story/sceneVerbs";
@@ -250,7 +252,9 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const ts = project.tilesets[map.tilesetId]!;
     const walkTile = ts.passability.findIndex((p) => (p && typeof p === "object" ? p.up && p.down && p.left && p.right : p === 15));
     const wallTile = ts.passability.findIndex((p) => (p && typeof p === "object" ? !p.up && !p.down && !p.left && !p.right : p === 0));
-    map.lowerTiles = new Array(35).fill(walkTile >= 0 ? walkTile : 0);
+    expect(walkTile).toBeGreaterThanOrEqual(0);
+    expect(wallTile).toBeGreaterThanOrEqual(0);
+    map.lowerTiles = new Array(35).fill(walkTile);
     map.upperTiles = new Array(35).fill(-1);
     map.name = "지하 회랑";
     project.startPos = { x: 2, y: 6 };
@@ -275,48 +279,46 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     expect(fitBlocked.footprint).toEqual({ width: 1, height: 1 });
 
     // 1x1 corridor fallback in enlargeBoss still upgrades the boss graphic to UndeadBoss1
-    if (wallTile >= 0) {
-      map.lowerTiles = new Array(35).fill(wallTile);
-      for (let y = 1; y <= 5; y++) map.lowerTiles[y * 5 + 2] = walkTile;
-      project.startPos = { x: 2, y: 5 };
-      const troopId = project.database.troops[0]!.id;
-      map.events = [{
-        id: `${mapId}_boss`,
-        name: "심연 사령 기마왕",
-        x: 2,
-        y: 3,
+    map.lowerTiles = new Array(35).fill(wallTile);
+    for (let y = 1; y <= 5; y++) map.lowerTiles[y * 5 + 2] = walkTile;
+    project.startPos = { x: 2, y: 5 };
+    const troopId = project.database.troops[0]!.id;
+    map.events = [{
+      id: `${mapId}_boss`,
+      name: "심연 사령 기마왕",
+      x: 2,
+      y: 3,
+      trigger: { kind: "eventTouch" },
+      commands: [],
+      pages: [{
+        id: "p_boss",
+        name: "보스",
+        conditions: [],
+        graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" }, direction: "down", pattern: 1 },
         trigger: { kind: "eventTouch" },
-        commands: [],
-        pages: [{
-          id: "p_boss",
-          name: "보스",
-          conditions: [],
-          graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" }, direction: "down", pattern: 1 },
-          trigger: { kind: "eventTouch" },
-          priority: "same",
-          movement: { type: "fixed", speed: 3, frequency: 3 },
-          commands: [{ kind: "battleProcessing", troopId, canEscape: false, canLose: false }],
-        }],
-      }];
-      const run = createBuildRun({ project, currentMapId: mapId });
-      const warnings: string[] = [];
-      expect(enlargeBoss(run, mapId, undefined, /_boss$/, 2.5, warnings, true, "심연 사령 기마왕")).toBeUndefined();
-      const corridorBoss = run.ctx.project.maps[mapId]!.events[0]!;
-      expect(corridorBoss.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
-      expect(decodeCharsetFrameIndex(corridorBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(3);
-      expect(corridorBoss.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
-    }
+        priority: "same",
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [{ kind: "battleProcessing", troopId, canEscape: false, canLose: false }],
+      }],
+    }];
+    const run = createBuildRun({ project, currentMapId: mapId });
+    const warnings: string[] = [];
+    expect(enlargeBoss(run, mapId, undefined, /_boss$/, 2.5, warnings, true, "심연 사령 기마왕")).toBeUndefined();
+    const corridorBoss = run.ctx.project.maps[mapId]!.events[0]!;
+    expect(corridorBoss.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+    expect(decodeCharsetFrameIndex(corridorBoss.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(3);
+    expect(corridorBoss.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
 
     // Drag-region lock bounds prevent moving outside the locked region
     const lockedProject = createBlankProject();
     const lMap = lockedProject.maps[lockedProject.startMapId]!;
     lMap.width = 20;
     lMap.height = 16;
-    lMap.lowerTiles = new Array(320).fill(walkTile >= 0 ? walkTile : 0);
+    lMap.lowerTiles = new Array(320).fill(walkTile);
     lMap.upperTiles = new Array(320).fill(-1);
     lMap.name = "봉인 구역";
     lockedProject.startPos = { x: 2, y: 14 };
-    if (wallTile >= 0) lMap.lowerTiles[6 * 20 + 9] = wallTile;
+    lMap.lowerTiles[6 * 20 + 9] = wallTile;
     const lockRun = createBuildRun({
       project: lockedProject,
       currentMapId: lMap.id,
@@ -335,5 +337,103 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const lockEv = lockRun.ctx.project.maps[lMap.id]!.events.find((e) => e.id === (lockRes.data as { eventId: string }).eventId)!;
     expect([lockEv.x, lockEv.y]).toEqual([10, 6]);
     expect(lockEv.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
+  });
+
+  it("enforces word boundaries, hostile name disambiguation, explicit troop precedence, villager/schedule fitting, and patrol footprint checks", () => {
+    expect(matchGiantBossCharset("Bone Dragonfly")).toBeUndefined();
+    expect(matchGiantBossCharset("Undead-Dragon")?.characterIndex).toBe(1);
+
+    const project = createBlankProject();
+    expect(enemyArtFor(project, "undead-dragon")).toBe("enemy_dragon_bone");
+
+    const mapId = project.startMapId;
+    const map = project.maps[mapId]!;
+    const ts = project.tilesets[map.tilesetId]!;
+    const walkTile = ts.passability.findIndex((p) => (p && typeof p === "object" ? p.up && p.down && p.left && p.right : p === 15));
+    const wallTile = ts.passability.findIndex((p) => (p && typeof p === "object" ? !p.up && !p.down && !p.left && !p.right : p === 0));
+    expect(walkTile).toBeGreaterThanOrEqual(0);
+    expect(wallTile).toBeGreaterThanOrEqual(0);
+    map.width = 20;
+    map.height = 16;
+    map.lowerTiles = new Array(320).fill(walkTile);
+    map.upperTiles = new Array(320).fill(-1);
+    map.name = "검증 광장";
+    project.startPos = { x: 10, y: 14 };
+
+    // "여관 주인 리치몬드" stays non-hostile human, while "Corpse Giant" picks UndeadBoss1 slot 2
+    const peopleRun = createBuildRun({ project: structuredClone(project), currentMapId: mapId });
+    const pRes = buildPeople(peopleRun, [
+      { mapId, name: "여관 주인 리치몬드", role: "여관 주인 리치몬드", at: { x: 4, y: 6 }, firstTalk: ["어서 오세요."] },
+      { mapId, name: "Corpse Giant", role: "Corpse Giant", at: { x: 14, y: 6 }, firstTalk: ["크오오..."] },
+    ]);
+    expect(pRes.ok).toBe(true);
+    const richmond = peopleRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "여관 주인 리치몬드")!;
+    const corpseGiant = peopleRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "Corpse Giant")!;
+    expect(richmond.pages?.[0]?.graphic.sprite?.id).not.toBe("tex_oprn_boss_charset_undead1");
+    expect(corpseGiant.pages?.[0]?.graphic.sprite?.id).toBe("tex_oprn_boss_charset_undead1");
+    expect(decodeCharsetFrameIndex(corpseGiant.pages?.[0]?.graphic.pattern ?? 0).characterIndex).toBe(2);
+
+    // Explicit non-undead boss.troopId is respected without forcing UndeadBoss1
+    const explicitRun = createBuildRun({ project: structuredClone(project), currentMapId: mapId });
+    const slimeTroop = explicitRun.ctx.project.database.troops[0]!;
+    const expRes = buildBossEncounter(explicitRun, {
+      mapId,
+      boss: { name: "Deathlord", troopId: slimeTroop.id, where: "북쪽" },
+      lines: ["나는 사실 슬라임이다!"],
+      afterWin: ["물러가마."],
+    });
+    expect(expRes.ok).toBe(true);
+    const expEv = explicitRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "Deathlord")!;
+    expect(expEv.pages?.[0]?.graphic.sprite?.id).not.toBe("tex_oprn_boss_charset_undead1");
+
+    // make_villager shifts a giant sprite away from a wall, and set_npc_schedule downgrades to 1x1 when a destination is tight
+    const vilProject = structuredClone(project);
+    const vilMap = vilProject.maps[mapId]!;
+    for (let ry = 0; ry < 16; ry++) vilMap.lowerTiles[ry * 20 + 0] = wallTile;
+    for (let ry = 0; ry <= 5; ry++) {
+      for (let rx = 14; rx <= 19; rx++) {
+        if (rx === 18 && ry >= 2) continue;
+        vilMap.lowerTiles[ry * 20 + rx] = wallTile;
+      }
+    }
+    const vilRun = createBuildRun({ project: vilProject, currentMapId: mapId });
+    const vRes = vilRun.call("make_villager", {
+      mapId,
+      name: "봉인된 해골룡",
+      home: { x: 1, y: 3 },
+      graphic: { query: "고대 해골 드래곤" },
+      greeting: "오래된 봉인이다.",
+    });
+    expect(vRes.ok).toBe(true);
+    const vilId = (vRes.data as { eventId: string }).eventId;
+    const vilEv = vilRun.ctx.project.maps[mapId]!.events.find((e) => e.id === vilId)!;
+    expect(vilEv.x).toBeGreaterThanOrEqual(2);
+    expect(vilEv.pages?.[0]?.footprint).toEqual({ width: 3, height: 3 });
+
+    const schedRes = vilRun.call("set_npc_schedule", {
+      mapId,
+      eventId: vilId,
+      schedule: [{ when: { timePhase: "night" }, at: { mapId, x: 18, y: 2 } }],
+    });
+    expect(schedRes.ok).toBe(true);
+    const schedEv = vilRun.ctx.project.maps[mapId]!.events.find((e) => e.id === vilId)!;
+    expect(schedEv.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
+
+    // Patrol through a wall cell rejects a 3x3 giant field enemy
+    const patProject = structuredClone(project);
+    patProject.maps[mapId]!.lowerTiles[6 * 20 + 7] = wallTile;
+    const patRun = createBuildRun({ project: patProject, currentMapId: mapId });
+    const patRes = patRun.call("place_field_enemy", {
+      mapId,
+      x: 6,
+      y: 6,
+      troopId: patRun.ctx.project.database.troops[0]!.id,
+      graphic: { query: "리치 대군주" },
+      behavior: "patrol",
+      patrolAxis: "horizontal",
+      patrolRange: 2,
+      canEscape: false,
+    });
+    expect(patRes.ok).toBe(false);
   });
 });
