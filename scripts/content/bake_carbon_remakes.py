@@ -332,13 +332,15 @@ def solid_cells(it, prev_kits=None, prev_pass=None):
             inherited = set()
             for ry, row in enumerate(rk.get('rows', [])):
                 for rx in range(w):
-                    t = (row.get('upperTiles') or [None] * w)[rx]
-                    if t is None or t < 0:
-                        t = (row.get('tiles') or [None] * w)[rx]
-                    if t is not None and 0 <= t < len(prev_pass):
-                        p = prev_pass[t]
-                        if p and not (p.get('up') or p.get('down') or p.get('left') or p.get('right')):
-                            inherited.add((rx, ry))
+                    blocked = False
+                    for layer in (row.get('tiles') or [None] * w, row.get('upperTiles') or [None] * w):
+                        t = layer[rx]
+                        if t is not None and 0 <= t < len(prev_pass):
+                            p = prev_pass[t]
+                            if p and not (p.get('up') or p.get('down') or p.get('left') or p.get('right')):
+                                blocked = True
+                    if blocked:
+                        inherited.add((rx, ry))
             return inherited
     return {(x, h - 1) for x in range(w)}
 

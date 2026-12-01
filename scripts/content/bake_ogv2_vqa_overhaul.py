@@ -376,9 +376,9 @@ def bake(dry: bool = False) -> None:
             ts_path.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
             if sh_path.exists():
                 sh_path.write_text(json.dumps({"count": ts["count"], "tilesPerRow": cols}, ensure_ascii=False, separators=(",", ": ")) + "\n", encoding="utf-8")
+            OWN_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if not dry:
-        OWN_PATH.write_text(json.dumps(own, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         REPORT_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 

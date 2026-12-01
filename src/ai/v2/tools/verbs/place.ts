@@ -59,17 +59,32 @@ export function placeVerbs(c: VerbContext) {
     if (!bp0 || !world) return text({ ok: false, summary: "No blueprint with a world yet — call write_blueprint first (places:[{name, kind}] from the [World of this game] card)." });
     const places: GameBlueprintPlace[] = [...(bp0.places ?? [])];
     const adjusted: string[] = [];
+    let bpChanged = false;
     for (const raw of add) {
       const name = typeof raw.name === "string" ? raw.name.trim().slice(0, 60) : "";
-      if (!name || places.some((pl) => pl.name === name)) continue;
+      if (!name) continue;
+      const existingIdx = places.findIndex((pl) => pl.name === name);
+      if (existingIdx >= 0) {
+        const asked = typeof raw.kind === "string" ? worldKind(world, raw.kind) : undefined;
+        const existing = places[existingIdx]!;
+        if (asked && asked.id !== existing.kind) {
+          if (blueprintMapFor(env.ctx.project, name)) {
+            return text({ ok: false, summary: `«${name}» already stands as kind «${existing.kind}» and cannot be rebuilt as «${asked.id}». Call make_place or build_places with a new place name for kind «${asked.id}».` });
+          }
+          places[existingIdx] = { ...existing, kind: asked.id };
+          bpChanged = true;
+        }
+        continue;
+      }
       const asked = typeof raw.kind === "string" ? worldKind(world, raw.kind) : undefined;
       const used = places.map((pl) => pl.kind);
       const kind = asked ?? spareKind(world, used, { ...(raw.indoor !== undefined ? { indoor: raw.indoor } : {}), ...(raw.danger ? { danger: true } : {}) });
       if (!asked) adjusted.push(`«${name}» → ${kind.id}${typeof raw.kind === "string" && raw.kind.trim() ? ` (unknown kind «${raw.kind}»)` : ""}`);
       const from = typeof raw.from === "string" && places.some((pl) => pl.name === raw.from) ? raw.from : undefined;
       places.push({ name, kind: kind.id, ...(from ? { from } : {}) });
+      bpChanged = true;
     }
-    if (places.length !== (bp0.places?.length ?? 0)) env.ctx.project = { ...env.ctx.project, gameBlueprint: { ...bp0, places } };
+    if (bpChanged) env.ctx.project = { ...env.ctx.project, gameBlueprint: { ...bp0, places } };
     const before = new Set(Object.keys(env.ctx.project.maps));
     const notes = await session.buildPlaces!();
     const project = env.ctx.project;

@@ -123,12 +123,14 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
   const seed = Number.isInteger(input.seed) ? (input.seed as number) : 1;
 
   // Wave 12 Carbon 전용 구성기(src/project/gothicManorComposer.ts) 연결 — manor-grounds / graveyard 기본·대형 맵을 구형 칩셋 대신 Carbon 지형·건물·소품으로 짓는다.
+  const dens = input.density ?? "normal";
   const w12Style: GothicManorStyle | null =
     input.place === "manor-grounds" ? "manor_estate" : input.place === "graveyard" ? "crimson_chapel_graveyard" : null;
-  if (w12Style) {
+  if (w12Style && dens === "normal") {
     const minW12 = GOTHIC_MANOR_MIN_SIZE[w12Style];
     const pal = gothicManorPaletteFromTileset(tileset);
-    if (W >= minW12.w && H >= minW12.h && pal.terrain4x4("dead-lawn", 0, 0) >= 0) {
+    const requiredKit = w12Style === "manor_estate" ? "gm-w12-manor-main-wing" : "gm-w12-crimson-chapel";
+    if (W >= minW12.w && H >= minW12.h && pal.terrain4x4("dead-lawn", 0, 0) >= 0 && pal.kit(requiredKit)) {
       const r = composeGothicManor(pal, { width: W, height: H, style: w12Style, seed });
       const n = W * H;
       const emptyLayer = new Array<number>(n).fill(-1);
@@ -191,7 +193,6 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
   for (const id of ["gm-path-dirt", "gm-cobble", "gm-flagstone", "gm-fence-iron", "gm-wall-stone"]) if (!autos.has(id)) { err("TILESET_OUTDATED", `오토타일 ${id} 이 타일셋에 없다`); return empty(); }
 
   const rnd = mulberry32(seed * 2654435761 ^ (W * 73856093) ^ (H * 19349663) ^ input.place.length * 83492791);
-  const dens = input.density ?? "normal";
   const densF = dens === "sparse" ? 0.55 : dens === "full" ? 1.45 : 1;
   const fog = input.fog !== false;
   const b = new Board(W, H);
