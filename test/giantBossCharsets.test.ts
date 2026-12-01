@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { PNG } from "pngjs";
 import { describe, expect, it } from "vitest";
 import { projectCharsetAssets } from "@/assets/charsetCatalog";
-import { pickNpcGraphic, queryNpcGraphics } from "@/assets/charsetQuery";
+import { isHostilePersonRequest, pickNpcGraphic, queryNpcGraphics } from "@/assets/charsetQuery";
 import { charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import {
   GIANT_BOSS_CHARSET_ASSETS,
@@ -455,5 +455,112 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     });
     expect(patRes.ok).toBe(false);
     expect(JSON.stringify(patRes)).toContain("field-enemy-patrol-blocked");
+
+    // R4 edge cases: English word boundary, Korean particles on 리치, switch-controlled doors, blocking gates, and 1x1 schedule alcoves
+    expect(matchGiantBossCharset("Wishbone Dragon")).toBeUndefined();
+    expect(matchGiantBossCharset("Bone Dragon")?.characterIndex).toBe(1);
+    expect(matchGiantBossCharset("Undead-Dragon")?.characterIndex).toBe(1);
+    expect(isHostilePersonRequest("리치인 수문장")).toBe(true);
+    expect(isHostilePersonRequest("여관 주인 리치몬드")).toBe(false);
+
+    // Switch-controlled door at (5,4) between two chambers: boss at (3,4) must not cover (4,4) (the only approach when the door opens)
+    const doorProject = structuredClone(project);
+    const doorMap = doorProject.maps[mapId]!;
+    doorMap.name = "지하 성소";
+    for (let ry = 0; ry < 16; ry++) {
+      doorMap.lowerTiles[ry * 20 + 5] = wallTile;
+    }
+    doorMap.lowerTiles[4 * 20 + 5] = 0;
+    doorMap.lowerTiles[3 * 20 + 4] = wallTile;
+    doorMap.lowerTiles[5 * 20 + 4] = wallTile;
+    doorProject.startMapId = mapId;
+    doorProject.startPos = { x: 1, y: 4 };
+    doorMap.events = [
+      {
+        id: "ev_switch_door",
+        name: "봉인문",
+        x: 5,
+        y: 4,
+        pages: [
+          {
+            id: "door_closed",
+            name: "닫힘",
+            conditions: [],
+            graphic: { transparent: false, sprite: { type: "bundled", id: "tex_easyrpg_charset_object1" }, direction: "down", pattern: 1 },
+            trigger: { kind: "action" },
+            priority: "same",
+            overlapForbidden: true,
+            movement: { type: "fixed", speed: 3, frequency: 3 },
+            commands: [],
+          },
+          {
+            id: "door_open",
+            name: "열림",
+            conditions: [{ kind: "switch", switchId: "sw_open", value: true }],
+            graphic: { transparent: true },
+            trigger: { kind: "action" },
+            priority: "below",
+            overlapForbidden: false,
+            movement: { type: "fixed", speed: 3, frequency: 3 },
+            commands: [],
+          },
+        ],
+      } as never,
+    ];
+    const doorFit = fitGiantBossPlacement(doorProject, doorMap, { x: 3, y: 4 }, { allowMove: true, maxMoveDist: 4 });
+    const blockedSet = new Set<string>();
+    const dRect = passageBounds(doorFit.x, doorFit.y, doorFit.footprint, doorFit.passRows);
+    for (let ry = dRect.top; ry <= dRect.bottom; ry++) {
+      for (let rx = dRect.left; rx <= dRect.right; rx++) blockedSet.add(`${rx},${ry}`);
+    }
+    expect(blockedSet.has("4,4")).toBe(false);
+
+    // Blocking gate boss in a 1-cell corridor stays solid (overlapForbidden !== false) until defeated
+    const gateProject = structuredClone(project);
+    const gateMap = gateProject.maps[mapId]!;
+    gateMap.name = "외길 회랑";
+    for (let ry = 0; ry < 16; ry++) {
+      if (ry === 4) continue;
+      for (let rx = 0; rx < 20; rx++) gateMap.lowerTiles[ry * 20 + rx] = wallTile;
+    }
+    gateProject.startMapId = mapId;
+    gateProject.startPos = { x: 1, y: 4 };
+    const gateRun = createBuildRun({ project: gateProject, currentMapId: mapId });
+    const gateRes = buildBossEncounter(gateRun, {
+      mapId,
+      boss: { name: "리치 대군주", enemy: "리치 대군주", at: { x: 8, y: 4 }, blocks: true },
+      lines: ["이 길은 지나갈 수 없다!"],
+      afterWin: ["길이 열렸다..."],
+    });
+    expect(gateRes.ok).toBe(true);
+    expect(gateRes.summary).toContain("It bars the way");
+    const gateEv = gateRun.ctx.project.maps[mapId]!.events.find((e) => e.id === gateRes.eventIds?.[0]?.eventId)!;
+    expect(gateEv.pages?.[0]?.overlapForbidden).not.toBe(false);
+
+    // Scheduled giant NPC with a 1-cell corridor + adjacent alcove retains the fitted 1x1 alcove coordinate
+    const alcProject = structuredClone(project);
+    const alcMap = alcProject.maps[mapId]!;
+    for (let ry = 0; ry <= 3; ry++) {
+      if (ry === 2) continue;
+      for (let rx = 12; rx < 20; rx++) alcMap.lowerTiles[ry * 20 + rx] = wallTile;
+    }
+    alcMap.lowerTiles[1 * 20 + 15] = 0; // 1x1 alcove off the corridor (15,2)
+    alcProject.startMapId = mapId;
+    alcProject.startPos = { x: 2, y: 8 };
+    const alcRun = createBuildRun({ project: alcProject, currentMapId: mapId });
+    const alcNpc = alcRun.call("make_villager", {
+      mapId,
+      name: "순찰 해골룡",
+      home: { x: 5, y: 8 },
+      graphic: { query: "고대 해골 드래곤" },
+      greeting: "잠시 비켜 서마.",
+      schedule: [{ when: { timePhase: "night" }, at: { mapId, x: 15, y: 2 } }],
+    });
+    expect(alcNpc.ok).toBe(true);
+    const alcId = (alcNpc.data as { eventId: string }).eventId;
+    const alcEv = alcRun.ctx.project.maps[mapId]!.events.find((e) => e.id === alcId)!;
+    expect(alcEv.pages?.[0]?.footprint).toEqual({ width: 1, height: 1 });
+    expect(alcEv.schedule?.[0]?.at).toMatchObject({ x: 15, y: 1 });
+    expect(alcEv.pages?.[0]?.overlapForbidden).not.toBe(false);
   });
 });

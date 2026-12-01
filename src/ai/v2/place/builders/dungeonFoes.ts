@@ -171,8 +171,8 @@ export function planTroops(run: BuildRun, plan: DungeonPlan, toolArgs: Record<st
   const kin = plan.boss ? undefined : plan.foes.map((id) => KIN_BOSS[id]).find((v) => !!v);
   const want: [string, string] = plan.boss ? [plan.boss[0], plan.boss[1]] : kin ?? [theme.boss, theme.bossName ?? ""];
   const resolvedBoss = drawn(want[0], !!plan.boss);
-  const keepsNamedArt = plan.boss && resolvedBoss?.enemyId === want[0];
-  let boss: [string, string] = [resolvedBoss?.enemyId ?? want[0], want[1]];
+  const keepsNamedArt = Boolean(plan.boss && resolvedBoss?.enemyId === want[0]);
+  let boss: [string, string] = [resolvedBoss?.enemyId ?? want[0], !plan.boss || keepsNamedArt ? want[1] : ""];
   if (!keepsNamedArt && (taken.has(lookGroup(boss[0])) || blob(boss[0]))) {
     const type = String(toolArgs.type) as DungeonType;
     const alt = [BOSS_FALLBACK[type], ["enemy_demon_lord", "깊은 곳의 마왕"] as [string, string], ["enemy_behemoth_horn", "베히모스"] as [string, string], ["enemy_dragon_blue", ""] as [string, string], ["enemy_wolf_dire", ""] as [string, string]]

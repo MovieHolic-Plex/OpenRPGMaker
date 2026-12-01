@@ -3,7 +3,7 @@
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
 import { blankCurrentMap } from "../placeTarget";
-import { findGiantBossCharsetAsset, giantBossPageGraphic, matchGiantBossCharset } from "@/assets/giantBossCharsets";
+import { findGiantBossCharsetAsset, giantBossMatchesEnemy, giantBossPageGraphic, matchGiantBossCharset } from "@/assets/giantBossCharsets";
 import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
@@ -178,27 +178,29 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
   if (!map || !ev || !(ev.pages ?? []).some((pg) => pg.graphic?.sprite)) return undefined;
   const front = (d?.entryStair as { front?: Pt } | null | undefined)?.front ?? (d?.entrance as Pt | undefined);
   const bossTroopId = JSON.stringify(ev).match(/troop_[a-z0-9_]+/)?.[0];
-  const bossTroopName = project.database.troops.find((t) => t.id === bossTroopId)?.name ?? "";
+  const bossTroop = project.database.troops.find((t) => t.id === bossTroopId);
+  const bossLeadId = bossTroop?.members?.[0]?.enemyId ?? bossTroop?.enemyIds?.[0];
+  const bossLead = project.database.enemies.find((e) => e.id === bossLeadId);
+  const bossTroopName = bossTroop?.name ?? "";
   const genericEventName = /^(?:보스|던전\s*보스|수문장|중간\s*보스|필드\s*적|적|boss|guardian|enemy)$/iu;
   const primaryBossLabel = (bossHint ?? "").trim()
     || (ev.name && !genericEventName.test(ev.name.trim()) ? ev.name.trim() : "")
     || bossTroopName.trim();
-  const matchedGiant = matchGiantBossCharset(primaryBossLabel, { bossContext: Boolean(bossHint) });
+  const rawMatchedGiant = matchGiantBossCharset(primaryBossLabel, { bossContext: Boolean(bossHint) });
+  const matchedGiant = rawMatchedGiant && (Boolean(bossHint) || !bossLead || giantBossMatchesEnemy(rawMatchedGiant.characterIndex, bossLead))
+    ? rawMatchedGiant
+    : undefined;
   const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean) ?? matchedGiant?.asset;
   const targetFp = giantMeta ? giantMeta.footprint : { width: 3, height: 2 };
   const targetRows = giantMeta ? giantMeta.passRows : 1;
   const room = roomsOf(d).find((r) => inRoom(r, ev));
-  const halfLeft = Math.floor((targetFp.width - 1) / 2);
   const baseOpts = {
     footprint: targetFp,
     passRows: targetRows,
     ignoreEventId: ev.id,
     seedHint: front,
-    allowedCell: room
-      ? (x: number, y: number) =>
-          inRoom(room, { x, y })
-          && inRoom(room, { x: x - halfLeft, y: y - (targetFp.height - 1) })
-          && inRoom(room, { x: x - halfLeft + targetFp.width - 1, y })
+    allowedBounds: room
+      ? { left: room.x, right: room.x + room.w - 1, top: room.y, bottom: room.y + room.h - 1 }
       : undefined,
   };
   let fit = fitGiantBossPlacement(project, map, { x: ev.x, y: ev.y }, {
@@ -537,8 +539,15 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const bTroopId = bEv ? JSON.stringify(bEv).match(/troop_[a-z0-9_]+/)?.[0] : undefined;
     const bTroop = run.ctx.project.database.troops.find((t) => t.id === bTroopId);
     const bLead = bTroop?.members?.[0]?.enemyId ?? bTroop?.enemyIds?.[0];
+    const bEnemy = run.ctx.project.database.enemies.find((e) => e.id === bLead);
     const reqShort = plan.boss?.[0]?.replace(/^enemy_/, "");
-    const hint = plan.boss && bLead && (bLead === plan.boss[0] || bLead === `enemy_v2_boss_${reqShort}`) ? plan.boss[1] : bTroop?.name;
+    const rawHint = plan.boss && bLead && (bLead === plan.boss[0] || bLead === `enemy_v2_boss_${reqShort}`)
+      ? plan.boss[1]
+      : (bEnemy?.name ?? bTroop?.name);
+    const hintGiant = matchGiantBossCharset(rawHint, { bossContext: true });
+    const hint = hintGiant && bEnemy && !giantBossMatchesEnemy(hintGiant.characterIndex, bEnemy)
+      ? undefined
+      : rawHint;
     const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, hint);
     if (big) warnings.push(`보스를 크게: ${big}`);
   }

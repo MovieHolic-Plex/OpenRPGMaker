@@ -1643,36 +1643,66 @@ function fitGiantNpcPages(
     maxMoveDist: 4,
     allowedBounds: boundsForMap(map.id),
   });
+  let finalPos = { x: fit.x, y: fit.y };
   let effFp = fit.footprint;
   let effRows = fit.passRows;
   let cutsPassage = Boolean(fit.cutsPassage);
   if (opts.schedule?.length) {
-    const nextSchedule: NpcScheduleEntry[] = [];
+    const multiSchedule: NpcScheduleEntry[] = [];
     let allMultiTile = effFp.width > 1 || effFp.height > 1;
-    for (const entry of opts.schedule) {
-      const destMap = draft.maps[entry.at.mapId];
-      const sFit = destMap
-        ? fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
-            footprint: allMultiTile ? effFp : { width: 1, height: 1 },
-            passRows: allMultiTile ? effRows : 1,
-            ignoreEventId: eventId,
-            allowMove: true,
-            maxMoveDist: 3,
-            allowedBounds: boundsForMap(entry.at.mapId),
-          })
-        : undefined;
-      if (sFit?.cutsPassage) cutsPassage = true;
-      if (!sFit || (sFit.footprint.width === 1 && sFit.footprint.height === 1)) {
-        allMultiTile = false;
-        effFp = { width: 1, height: 1 };
-        effRows = 1;
-        continue;
+    let minMultiRows = effRows;
+    if (allMultiTile) {
+      for (const entry of opts.schedule) {
+        const destMap = draft.maps[entry.at.mapId];
+        const sFit = destMap
+          ? fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+              footprint: effFp,
+              passRows: minMultiRows,
+              ignoreEventId: eventId,
+              allowMove: true,
+              maxMoveDist: 3,
+              allowedBounds: boundsForMap(entry.at.mapId),
+            })
+          : undefined;
+        if (!sFit || (sFit.footprint.width === 1 && sFit.footprint.height === 1)) {
+          allMultiTile = false;
+          break;
+        }
+        multiSchedule.push({ ...entry, at: { ...entry.at, x: sFit.x, y: sFit.y } });
+        minMultiRows = Math.min(minMultiRows, sFit.passRows);
       }
-      nextSchedule.push({ ...entry, at: { ...entry.at, x: sFit.x, y: sFit.y } });
-      effRows = Math.min(effRows, sFit.passRows);
     }
-    if (allMultiTile && nextSchedule.length === opts.schedule.length) {
-      opts.schedule.splice(0, opts.schedule.length, ...nextSchedule);
+    if (allMultiTile && multiSchedule.length === opts.schedule.length) {
+      effRows = minMultiRows;
+      opts.schedule.splice(0, opts.schedule.length, ...multiSchedule);
+    } else {
+      effFp = { width: 1, height: 1 };
+      effRows = 1;
+      const unitPosFit = fitGiantBossPlacement(draft, map, pos, {
+        footprint: effFp,
+        passRows: 1,
+        ignoreEventId: eventId,
+        allowMove: opts.allowMove,
+        maxMoveDist: 4,
+        allowedBounds: boundsForMap(map.id),
+      });
+      finalPos = { x: unitPosFit.x, y: unitPosFit.y };
+      cutsPassage = Boolean(unitPosFit.cutsPassage);
+      const unitSchedule: NpcScheduleEntry[] = opts.schedule.map((entry) => {
+        const destMap = draft.maps[entry.at.mapId];
+        if (!destMap) return entry;
+        const uFit = fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+          footprint: effFp,
+          passRows: 1,
+          ignoreEventId: eventId,
+          allowMove: true,
+          maxMoveDist: 3,
+          allowedBounds: boundsForMap(entry.at.mapId),
+        });
+        if (uFit.cutsPassage) cutsPassage = true;
+        return { ...entry, at: { ...entry.at, x: uFit.x, y: uFit.y } };
+      });
+      opts.schedule.splice(0, opts.schedule.length, ...unitSchedule);
     }
   }
   for (const pg of pages) {
@@ -1687,7 +1717,7 @@ function fitGiantNpcPages(
       if (cutsPassage) pg.overlapForbidden = false;
     }
   }
-  return { x: fit.x, y: fit.y };
+  return finalPos;
 }
 
 const placeNpc: ToolDefinition = {

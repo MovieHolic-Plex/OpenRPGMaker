@@ -2,7 +2,7 @@ import { GIANT_BOSS_FOOTPRINT, GIANT_BOSS_PASS_ROWS } from "@/assets/giantBossCh
 import { canMove, isPassable } from "./collision";
 import { footprintBounds, passageBounds } from "./footprint";
 import { objectClusterAt } from "./objectFootprint";
-import type { CharacterFootprint, GameEvent, GameMap, Project } from "./types";
+import type { CharacterFootprint, Condition, EventPage, GameEvent, GameMap, Project } from "./types";
 
 export interface GiantBossBounds {
   readonly left: number;
@@ -72,32 +72,122 @@ function occupiedCellsOnMap(map: GameMap, ignoreEventId?: string): Set<string> {
   return out;
 }
 
-function existingBlockingIndices(map: GameMap, ignoreEventId?: string): Set<number> {
+function evalPageConditions(conds: readonly Condition[] | undefined, trueSwitches: ReadonlySet<string>): boolean {
+  if (!conds?.length) return true;
+  for (const c of conds) {
+    if (c.kind === "switch") {
+      if (trueSwitches.has(c.switchId) !== c.value) return false;
+    } else if (c.kind === "selfSwitch") {
+      if (c.value) return false;
+    } else if (c.kind === "all") {
+      if (!evalPageConditions(c.conditions, trueSwitches)) return false;
+    } else if (c.kind === "any") {
+      if (!c.conditions.some((sub) => evalPageConditions([sub], trueSwitches))) return false;
+    } else if (c.kind === "not") {
+      if (evalPageConditions([c.condition], trueSwitches)) return false;
+    } else {
+      return false;
+    }
+  }
+  return true;
+}
+
+function collectConditionSwitches(conds: readonly Condition[] | undefined, out: Set<string>): void {
+  for (const c of conds ?? []) {
+    if (c.kind === "switch" && c.switchId) out.add(c.switchId);
+    else if (c.kind === "all" || c.kind === "any") collectConditionSwitches(c.conditions, out);
+    else if (c.kind === "not") collectConditionSwitches([c.condition], out);
+  }
+}
+
+function pageBlockedCells(ev: GameEvent, pg: EventPage | undefined, w: number, h: number): number[] {
+  if (!pg || (pg.priority ?? "same") !== "same" || pg.overlapForbidden === false) return [];
+  const out: number[] = [];
+  const add = (x: number, y: number): void => {
+    if (x >= 0 && y >= 0 && x < w && y < h) out.push(y * w + x);
+  };
+  if (pg.footprint && (pg.footprint.width > 1 || pg.footprint.height > 1)) {
+    const rect = passageBounds(ev.x, ev.y, pg.footprint, pg.passRows ?? pg.footprint.height);
+    for (let ry = rect.top; ry <= rect.bottom; ry++) {
+      for (let rx = rect.left; rx <= rect.right; rx++) add(rx, ry);
+    }
+  } else {
+    add(ev.x, ev.y);
+  }
+  return out;
+}
+
+function buildBlockingBaselines(map: GameMap, ignoreEventId?: string): Set<number>[] {
   const w = map.width;
   const h = map.height;
-  const out = new Set<number>();
-  const addCell = (x: number, y: number): void => {
-    if (x >= 0 && y >= 0 && x < w && y < h) out.add(y * w + x);
-  };
+  const switches = new Set<string>();
+  interface EventProfile {
+    readonly ev: GameEvent;
+    readonly defaultCells: number[];
+    readonly alwaysCells: number[];
+    readonly anyCells: number[];
+    readonly distinctSets: number[][];
+  }
+  const profiles: EventProfile[] = [];
   for (const ev of map.events ?? []) {
     if (ev.id === ignoreEventId || isTransferEvent(ev)) continue;
     if (!ev.pages?.length) {
-      addCell(ev.x, ev.y);
+      const idx = ev.x >= 0 && ev.y >= 0 && ev.x < w && ev.y < h ? [ev.y * w + ev.x] : [];
+      profiles.push({ ev, defaultCells: idx, alwaysCells: idx, anyCells: idx, distinctSets: [idx] });
       continue;
     }
-    for (const pg of ev.pages) {
-      if ((pg.priority ?? "same") !== "same" || pg.overlapForbidden === false) continue;
-      if (pg.footprint && (pg.footprint.width > 1 || pg.footprint.height > 1)) {
-        const rect = passageBounds(ev.x, ev.y, pg.footprint, pg.passRows ?? pg.footprint.height);
-        for (let ry = rect.top; ry <= rect.bottom; ry++) {
-          for (let rx = rect.left; rx <= rect.right; rx++) addCell(rx, ry);
-        }
-      } else {
-        addCell(ev.x, ev.y);
+    for (const pg of ev.pages) collectConditionSwitches(pg.conditions, switches);
+    const activeDefault = [...ev.pages].reverse().find((pg) => evalPageConditions(pg.conditions, new Set()));
+    const defaultCells = pageBlockedCells(ev, activeDefault, w, h);
+    const hasUnconditional = ev.pages.some((pg) => !pg.conditions?.length);
+    const rawSets: number[][] = ev.pages.map((pg) => pageBlockedCells(ev, pg, w, h));
+    if (!hasUnconditional) rawSets.push([]);
+    const byKey = new Map<string, number[]>();
+    for (const cells of rawSets) {
+      const sorted = [...new Set(cells)].sort((a, b) => a - b);
+      byKey.set(sorted.join(","), sorted);
+    }
+    const distinctSets = [...byKey.values()];
+    const anySet = new Set<number>();
+    for (const s of distinctSets) for (const idx of s) anySet.add(idx);
+    const first = distinctSets[0] ?? [];
+    const alwaysCells = first.filter((idx) => distinctSets.every((s) => s.includes(idx)));
+    profiles.push({ ev, defaultCells, alwaysCells, anyCells: [...anySet], distinctSets });
+  }
+
+  const seenStates = new Map<string, Set<number>>();
+  const pushState = (cellsIter: Iterable<number>): void => {
+    const set = new Set<number>(cellsIter);
+    const key = [...set].sort((a, b) => a - b).join(",");
+    if (!seenStates.has(key)) seenStates.set(key, set);
+  };
+  const evalUnderSwitches = (swSet: ReadonlySet<string>): number[] => {
+    const acc: number[] = [];
+    for (const p of profiles) {
+      if (!p.ev.pages?.length) {
+        acc.push(...p.defaultCells);
+        continue;
       }
+      const pg = [...p.ev.pages].reverse().find((cand) => evalPageConditions(cand.conditions, swSet));
+      acc.push(...pageBlockedCells(p.ev, pg, w, h));
+    }
+    return acc;
+  };
+
+  pushState(profiles.flatMap((p) => p.defaultCells));
+  pushState(profiles.flatMap((p) => p.alwaysCells));
+  pushState(profiles.flatMap((p) => p.anyCells));
+  if (switches.size > 0) pushState(evalUnderSwitches(switches));
+  for (const sw of [...switches].slice(0, 16)) {
+    pushState(evalUnderSwitches(new Set([sw])));
+  }
+  for (const p of profiles.filter((pr) => pr.distinctSets.length > 1).slice(0, 16)) {
+    const othersDefault = profiles.filter((o) => o !== p).flatMap((o) => o.defaultCells);
+    for (const alt of p.distinctSets) {
+      pushState([...othersDefault, ...alt]);
     }
   }
-  return out;
+  return [...seenStates.values()];
 }
 
 function directedReach(
@@ -199,8 +289,9 @@ export function fitGiantBossPlacement(
   const w = map.width;
   const h = map.height;
 
-  const baseBlocked = existingBlockingIndices(map, opts?.ignoreEventId);
-  const { seed, reach } = findReachSeed(project, map, at, baseBlocked, opts?.seedHint);
+  const activeStates = buildBlockingBaselines(map, opts?.ignoreEventId)
+    .map((blocked) => ({ blocked, ...findReachSeed(project, map, at, blocked, opts?.seedHint) }))
+    .filter((s): s is { blocked: Set<number>; seed: { x: number; y: number }; reach: Uint8Array } => Boolean(s.seed && s.reach));
   const occupied = occupiedCellsOnMap(map, opts?.ignoreEventId);
   const protectedSet = opts?.protectedCells;
   const startOnMap = project.startMapId === map.id && project.startPos ? project.startPos : undefined;
@@ -223,7 +314,7 @@ export function fitGiantBossPlacement(
     && (map.upperTiles?.[y * w + x] ?? -1) < 0;
 
   const keepsConnected = (bx: number, by: number, fp: CharacterFootprint, blockRows: number): boolean => {
-    if (!reach || !seed) return true;
+    if (activeStates.length === 0) return true;
     const halfLeft = Math.floor((fp.width - 1) / 2);
     const dxList = Array.from({ length: fp.width }, (_, i) => i - halfLeft);
     const bossBlocked = new Set<number>();
@@ -237,25 +328,28 @@ export function fitGiantBossPlacement(
         bossBlocked.add(ry * w + rx);
       }
     }
-    const seedIdx = seed.y * w + seed.x;
-    if (bossBlocked.has(seedIdx)) return false;
-    const combinedBlocked = new Set(baseBlocked);
-    combinedBlocked.delete(seedIdx);
-    for (const idx of bossBlocked) combinedBlocked.add(idx);
-    const seen = directedReach(project, map, seed, combinedBlocked);
-    for (let k = 0; k < reach.length; k++) {
-      if (reach[k] && !bossBlocked.has(k) && !seen[k]) return false;
-    }
     const leftEdge = bx - halfLeft - 1;
     const rightEdge = bx - halfLeft + fp.width;
-    const canStandFront = by + 1 < h && dxList.some((dx) => {
-      const rx = bx + dx;
-      return rx >= 0 && rx < w && seen[(by + 1) * w + rx] === 1;
-    });
-    const canStandSide = Array.from({ length: blockRows }, (_, r) => by - r).some(
-      (ry) => ry >= 0 && ((leftEdge >= 0 && seen[ry * w + leftEdge] === 1) || (rightEdge < w && seen[ry * w + rightEdge] === 1)),
-    );
-    return canStandFront || canStandSide;
+    for (const state of activeStates) {
+      const seedIdx = state.seed.y * w + state.seed.x;
+      if (bossBlocked.has(seedIdx)) return false;
+      const combinedBlocked = new Set(state.blocked);
+      combinedBlocked.delete(seedIdx);
+      for (const idx of bossBlocked) combinedBlocked.add(idx);
+      const seen = directedReach(project, map, state.seed, combinedBlocked);
+      for (let k = 0; k < state.reach.length; k++) {
+        if (state.reach[k] && !bossBlocked.has(k) && !seen[k]) return false;
+      }
+      const canStandFront = by + 1 < h && dxList.some((dx) => {
+        const rx = bx + dx;
+        return rx >= 0 && rx < w && seen[(by + 1) * w + rx] === 1;
+      });
+      const canStandSide = Array.from({ length: blockRows }, (_, r) => by - r).some(
+        (ry) => ry >= 0 && ((leftEdge >= 0 && seen[ry * w + leftEdge] === 1) || (rightEdge < w && seen[ry * w + rightEdge] === 1)),
+      );
+      if (!canStandFront && !canStandSide) return false;
+    }
+    return true;
   };
 
   const fitsAt = (x: number, y: number, fp: CharacterFootprint, blockRows: number): boolean => {

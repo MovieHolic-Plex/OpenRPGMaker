@@ -28,6 +28,7 @@ import { decodeCharsetFrameIndex } from '@/assets/easyrpgRtp';
 import {
   GIANT_BOSS_BATTLE_SLUGS,
   findGiantBossCharsetAsset,
+  giantBossMatchesEnemy,
   giantBossPageGraphic,
   matchGiantBossCharset,
 } from '@/assets/giantBossCharsets';
@@ -611,10 +612,13 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
       const queryOnly = !!explicitGraphic && Object.keys(explicitGraphic).length === 1 && "query" in explicitGraphic;
       const queryGiant = queryOnly ? matchGiantBossCharset((explicitGraphic as { query: string }).query) : undefined;
       const explicitEventName = typeof args.name === 'string' ? args.name.trim() : '';
-      const namedGiant = !explicitGraphic && !ownArt
+      const rawNamedGiant = !explicitGraphic && !ownArt
         ? (explicitEventName
             ? matchGiantBossCharset(explicitEventName)
             : (matchGiantBossCharset(troop.name) ?? matchGiantBossCharset(lead?.name)))
+        : undefined;
+      const namedGiant = rawNamedGiant && giantBossMatchesEnemy(rawNamedGiant.characterIndex, lead)
+        ? rawNamedGiant
         : undefined;
       const autoAvailable = !!expected || (!!lead?.monsterResourceId && isGeneratedMonsterSprite(lead.monsterResourceId));
       if (queryGiant) {

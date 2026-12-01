@@ -148,15 +148,15 @@ export interface GiantBossMatch {
 }
 
 const BONE_DRAGON_RE =
-  /고대\s*해골\s*(?:드래곤|용)|(?:해골|뼈|본|스켈레톤|언데드|사령)\s*(?:드래곤|용|와이엄)|골룡|드라코리치|(?:bone|skeleton|undead)\s*-?\s*dragon\b|\bdracolich\b/iu;
+  /고대\s*해골\s*(?:드래곤|용)|(?:해골|뼈|본|스켈레톤|언데드|사령)\s*(?:드래곤|용|와이엄)|골룡|드라코리치|\b(?:bone|skeleton|undead)\s*-?\s*dragon\b|\bdracolich\b/iu;
 const ABOMINATION_RE =
-  /시체\s*(?:누더기\s*)?(?:괴수|거인)|누더기\s*(?:시체\s*)?괴수|어보미네이션|봉합\s*(?:시체\s*)?(?:괴수|거인)|살덩이\s*(?:괴수|거인)|좀비\s*(?:보스|군주|거인)|flesh\s*-?\s*abomination\b|\babomination\b|corpse\s*-?\s*giant\b|stitched\s*(?:giant|behemoth|horror)\b/iu;
+  /시체\s*(?:누더기\s*)?(?:괴수|거인)|누더기\s*(?:시체\s*)?괴수|어보미네이션|봉합\s*(?:시체\s*)?(?:괴수|거인)|살덩이\s*(?:괴수|거인)|좀비\s*(?:보스|군주|거인)|\bflesh\s*-?\s*abomination\b|\babomination\b|\bcorpse\s*-?\s*giant\b|\bstitched\s*(?:giant|behemoth|horror)\b/iu;
 const DEATHLORD_RE =
-  /(?:심연\s*)?(?:사령|망자|해골|언데드|죽음의)\s*기마(?:왕|병|군주)|기마왕|데스\s*나이트|죽음의\s*(?:기사|기마\s*군주|군주)|해골\s*기병\s*(?:왕|보스|군주)|death\s*-?\s*knight\b|death\s*-?\s*lord\b|dread\s*(?:death)?lord\b/iu;
+  /(?:심연\s*)?(?:사령|망자|해골|언데드|죽음의)\s*기마(?:왕|병|군주)|기마왕|데스\s*나이트|죽음의\s*(?:기사|기마\s*군주|군주)|해골\s*기병\s*(?:왕|보스|군주)|\bdeath\s*-?\s*knight\b|\bdeath\s*-?\s*lord\b|\bdread\s*(?:death)?lord\b/iu;
 const ARCHLICH_EXPLICIT_RE =
   /리치\s*(?:대군주|군주|마왕|보스|왕)|고위\s*리치|아크\s*리치|대리치|사령\s*대마도사|\barch\s*-?\s*lich\b|\blich\s*(?:over)?lord\b|\blich\s*king\b/iu;
 const ARCHLICH_BOSS_CONTEXT_RE =
-  /리치(?=$|[\s·,/()（）]|대군주|군주|마왕|보스|왕|술사)|\blich\b|네크로맨서\s*(?:군주|마왕|보스)|사령술사\s*(?:군주|마왕|보스)|necromancer\s*(?:lord|boss)\b/iu;
+  /리치(?=(?:을|를|이|가|은|는|에|에서|에게|의|으로|로|과|와|도|만|이나|나|이랑|랑|까지|부터|처럼|보다|들|이라|이면|이고|인){0,2}(?:$|[\s·,/()（）]|대군주|군주|마왕|보스|왕|술사))|\blich\b|네크로맨서\s*(?:군주|마왕|보스)|사령술사\s*(?:군주|마왕|보스)|\bnecromancer\s*(?:lord|boss)\b/iu;
 
 /** 던전 보스 매핑(`BOSS_WORDS`)과 1:1 공유하는 [정규식, 적 ID, 대표 보스명] 정본 (`matchGiantBossCharset` 우선순위와 동일). */
 export const GIANT_BOSS_FOE_PATTERNS: readonly [RegExp, string, string][] = [
