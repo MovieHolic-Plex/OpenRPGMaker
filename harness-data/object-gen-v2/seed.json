@@ -210,6 +210,27 @@
       "piecesDir": "tiledata/modern-city/ogv2-kr-regional-w1/pieces",
       "packDir": "tiledata/modern-city/ogv2-kr-regional-w1/dist-pack",
       "count": 72
+    },
+    {
+      "id": "beodeul-ogv2-v4",
+      "spec": "tiledata/beodeul-ogv2-v4/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v4/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v4/dist-pack",
+      "count": 80
+    },
+    {
+      "id": "beodeul-ogv2-v5",
+      "spec": "tiledata/beodeul-ogv2-v5/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v5/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v5/dist-pack",
+      "count": 50
+    },
+    {
+      "id": "beodeul-ogv2-v6",
+      "spec": "tiledata/beodeul-ogv2-v6/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v6/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v6/dist-pack",
+      "count": 60
     }
   ]
 }

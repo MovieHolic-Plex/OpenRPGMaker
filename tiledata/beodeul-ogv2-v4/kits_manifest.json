@@ -1,0 +1,3816 @@
+{
+  "count": 80,
+  "kits": [
+    {
+      "kit_id": "bd-v4-torch-iron-wall",
+      "ko_name": "버들항 생동 불빛 · 철제 벽횃불 1×2",
+      "short_label": "철제 벽횃불",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "wall",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "벽걸이",
+        "횃불",
+        "불빛",
+        "조명",
+        "torch",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "castle",
+        "dungeon",
+        "마을",
+        "성",
+        "던전"
+      ],
+      "description": "무쇠 벽걸이 받침대 위에서 8프레임 불꽃과 불티가 일렁이는 벽횃불.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-torch-wisp-wall",
+      "ko_name": "버들항 생동 불빛 · 청옥 도깨비불 벽횃불 1×2",
+      "short_label": "청옥 벽횃불",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "wall",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "벽걸이",
+        "푸른횃불",
+        "도깨비불",
+        "마법불",
+        "torch",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "castle",
+        "dungeon",
+        "ruin",
+        "성",
+        "던전",
+        "유적"
+      ],
+      "description": "고대 유적과 성소에 걸리는 푸른 마력 도깨비불 벽횃불(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-torch-standing",
+      "ko_name": "버들항 생동 불빛 · 야외 횃불 기둥 1×2",
+      "short_label": "야외 횃불기둥",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "횃불기둥",
+        "횃불",
+        "야영불",
+        "조명",
+        "cresset",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "camp",
+        "마을",
+        "필드",
+        "야영"
+      ],
+      "description": "돌 받침과 철제 불바구니 위에서 타오르는 야외 횃불 기둥(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-brazier-bronze",
+      "ko_name": "버들항 생동 불빛 · 청동 삼각 화로 1×2",
+      "short_label": "청동 화로",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "화로",
+        "청동화로",
+        "불빛",
+        "brazier",
+        "성소",
+        "신전"
+      ],
+      "themes": [
+        "village",
+        "castle",
+        "ruin",
+        "마을",
+        "성",
+        "유적"
+      ],
+      "description": "세 발 청동 수반 위 붉은 숯과 불꽃이 타오르는 삼각 화로(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-brazier-elven",
+      "ko_name": "버들항 생동 불빛 · 엘프 백은 성화대 1×2",
+      "short_label": "엘프 성화대",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "성화대",
+        "화로",
+        "엘프",
+        "성소",
+        "영혼성소",
+        "천년여정",
+        "elven_journey"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "유적",
+        "성"
+      ],
+      "description": "백대리석 기둥 위에서 황금·청록 마력 불꽃이 타오르는 엘프 성화대(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-campfire-kettle",
+      "ko_name": "버들항 생동 불빛 · 야영 모닥불과 무쇠솥 2×2",
+      "short_label": "모닥불과 무쇠솥",
+      "pack": "B",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "모닥불",
+        "야영",
+        "캠프파이어",
+        "무쇠솥",
+        "요리",
+        "천년여정",
+        "괴물사냥꾼",
+        "campfire"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "camp",
+        "필드",
+        "숲",
+        "야영"
+      ],
+      "description": "돌 둘레 모닥불 삼각대 위 무쇠솥에서 스튜가 끓고 김과 불꽃이 피어오르는 야영 화톳불(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-bonfire-great",
+      "ko_name": "버들항 생동 불빛 · 대형 화톳불·장작더미 2×2",
+      "short_label": "대형 화톳불",
+      "pack": "B",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "화톳불",
+        "큰모닥불",
+        "봉화",
+        "전장불",
+        "bonfire",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "camp",
+        "마을",
+        "필드",
+        "야영"
+      ],
+      "description": "우물 정(井)자로 쌓은 장작더미에서 거센 불길과 불티가 솟구치는 대형 화톳불(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-forge-furnace",
+      "ko_name": "버들항 생동 불빛 · 대장간 불타는 화덕 2×2",
+      "short_label": "대장간 화덕",
+      "pack": "B",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "대장간",
+        "화덕",
+        "용광로",
+        "무기제작",
+        "forge",
+        "괴물사냥꾼",
+        "드워프 전사"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "읍"
+      ],
+      "description": "돌 굴뚝과 석탄 아궁이에서 붉은 열기와 연기가 피어오르는 대장간 화덕(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-lantern-sway",
+      "ko_name": "버들항 생동 불빛 · 바람에 흔들리는 거리 등롱 1×2",
+      "short_label": "흔들리는 거리등",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "가로등",
+        "등롱",
+        "랜턴",
+        "거리등",
+        "lantern",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "읍"
+      ],
+      "description": "밤바람에 초롱이 부드럽게 흔들리며 따뜻한 불빛을 비추는 거리 등롱(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-candles-altar",
+      "ko_name": "버들항 생동 불빛 · 제단 밀랍 촛대 무리 1×1",
+      "short_label": "제단 촛불무리",
+      "pack": "B",
+      "width": 1,
+      "height": 1,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "촛불",
+        "양초",
+        "촛대",
+        "제단촛불",
+        "candles",
+        "괴물사냥꾼",
+        "성소"
+      ],
+      "themes": [
+        "village",
+        "ruin",
+        "dungeon",
+        "마을",
+        "유적",
+        "던전"
+      ],
+      "description": "녹아내린 밀랍 양초 다섯 자루가 제각기 깜빡이는 제단·성소 촛불 무리(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-cauldron-witch",
+      "ko_name": "버들항 생동 불빛 · 연금술 끓는 가마솥 2×2",
+      "short_label": "연금술 가마솥",
+      "pack": "B",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "가마솥",
+        "연금술",
+        "포션",
+        "약초솥",
+        "마녀솥",
+        "괴물사냥꾼",
+        "천년여정",
+        "cauldron"
+      ],
+      "themes": [
+        "village",
+        "camp",
+        "swamp",
+        "마을",
+        "야영",
+        "늪"
+      ],
+      "description": "장작불 위 무쇠 가마솥에서 연두빛 영약 기포와 증기가 보글거리는 연금술 가마솥(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-smoke-plume",
+      "ko_name": "버들항 생동 불빛 · 피어오르는 연기 기둥 1×2",
+      "short_label": "연기 기둥",
+      "pack": "B",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "연기",
+        "굴뚝연기",
+        "전장연기",
+        "smoke",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "마을",
+        "필드"
+      ],
+      "description": "굴뚝이나 폐허·전장 위에 겹쳐 찍으면 회백색 연기가 12프레임으로 피어오르는 상층 스탬프.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-crystal-amethyst",
+      "ko_name": "버들항 보석·수정 · 자수정 결정 군락 2×2",
+      "short_label": "자수정 군락",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "수정",
+        "자수정",
+        "보석",
+        "마석",
+        "crystal",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "field",
+        "던전",
+        "유적",
+        "필드"
+      ],
+      "description": "은은한 보랏빛 맥동과 십자 광택이 흐르는 자수정 결정 군락(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-crystal-azure",
+      "ko_name": "버들항 보석·수정 · 창수정 마력 결정 2×2",
+      "short_label": "창수정 마력결정",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "수정",
+        "창수정",
+        "마력수정",
+        "마석",
+        "미궁",
+        "천년여정",
+        "elven_journey"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "field",
+        "던전",
+        "유적",
+        "필드"
+      ],
+      "description": "천년여정 미궁·유적풍 푸른 마력광이 숨 쉬듯 반짝이는 창수정 군락(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-crystal-crimson",
+      "ko_name": "버들항 보석·수정 · 홍수정 혈석 군락 1×2",
+      "short_label": "홍수정 군락",
+      "pack": "C",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "수정",
+        "홍수정",
+        "루비",
+        "보석",
+        "혈석",
+        "crystal"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "진홍빛 광채와 스파클이 번뜩이는 홍수정 결정(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-crystal-emerald",
+      "ko_name": "버들항 보석·수정 · 취수정 에메랄드 결정 1×2",
+      "short_label": "에메랄드 결정",
+      "pack": "C",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "수정",
+        "에메랄드",
+        "취수정",
+        "보석",
+        "emerald"
+      ],
+      "themes": [
+        "dungeon",
+        "forest",
+        "던전",
+        "숲"
+      ],
+      "description": "깊은 숲과 비취 광산에서 빛나는 에메랄드 수정 결정(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-obelisk-float",
+      "ko_name": "버들항 보석·수정 · 부유하는 고대 마석 오벨리스크 2×3",
+      "short_label": "부유 마석기둥",
+      "pack": "C",
+      "width": 2,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "오벨리스크",
+        "부유석",
+        "마석",
+        "고대마법",
+        "천년여정",
+        "괴물사냥꾼",
+        "obelisk"
+      ],
+      "themes": [
+        "ruin",
+        "field",
+        "dungeon",
+        "유적",
+        "필드",
+        "던전"
+      ],
+      "description": "석조 제단 위 허공에서 위아래로 부유하며 푸른 마력 룬이 맥동하는 고대 오벨리스크(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-vein-gold",
+      "ko_name": "버들항 보석·수정 · 반짝이는 금광석 바위 2×2",
+      "short_label": "금광석 바위",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "광맥",
+        "금광석",
+        "금광",
+        "채광",
+        "보석바위",
+        "gold_ore"
+      ],
+      "themes": [
+        "field",
+        "mine",
+        "dungeon",
+        "필드",
+        "광산",
+        "던전"
+      ],
+      "description": "황금 원석이 박혀 주기적으로 번쩍이는 금광석 바위(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-vein-sapphire",
+      "ko_name": "버들항 보석·수정 · 사파이어·미스릴 광맥 2×2",
+      "short_label": "사파이어 광맥",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "광맥",
+        "사파이어",
+        "미스릴",
+        "항마은광",
+        "은광석",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "field",
+        "mine",
+        "dungeon",
+        "필드",
+        "광산",
+        "던전"
+      ],
+      "description": "푸른 사파이어와 은빛 미스릴·항마은광 원석이 반짝이는 광맥 바위(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-vein-ruby",
+      "ko_name": "버들항 보석·수정 · 루비·에메랄드 보석 광맥 2×2",
+      "short_label": "보석 광맥바위",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "광맥",
+        "루비",
+        "에메랄드",
+        "보석광맥",
+        "보석",
+        "gem_vein"
+      ],
+      "themes": [
+        "mine",
+        "dungeon",
+        "광산",
+        "던전"
+      ],
+      "description": "루비와 에메랄드 원석이 알알이 박혀 반짝이는 희귀 보석 광맥(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-gem-hoard",
+      "ko_name": "버들항 보석·수정 · 금화·보석 보물더미 2×2",
+      "short_label": "보물·보석더미",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "보물",
+        "금화",
+        "보석더미",
+        "왕관",
+        "던전보상",
+        "treasure",
+        "천년여정"
+      ],
+      "themes": [
+        "dungeon",
+        "castle",
+        "ruin",
+        "던전",
+        "성",
+        "유적"
+      ],
+      "description": "산처럼 쌓인 금화와 왕관·성배·루비·사파이어가 찬란하게 반짝이는 보물더미(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-mimic-chest",
+      "ko_name": "버들항 보석·수정 · 꿈틀대는 미믹 보물상자 1×2",
+      "short_label": "미믹 보물상자",
+      "pack": "C",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "미믹",
+        "보물상자",
+        "함정상자",
+        "던전상자",
+        "천년여정",
+        "mimic",
+        "elven_journey"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "마도서 99% 판정에 속기 쉬운 미믹 상자! 뚜껑이 들썩이며 날카로운 이빨과 붉은 혀가 번뜩인다(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-orb-pedestal",
+      "ko_name": "버들항 보석·수정 · 마력 보주 제단석 1×2",
+      "short_label": "마력보주 단상",
+      "pack": "C",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "보주",
+        "마력구",
+        "오브",
+        "제단",
+        "마법",
+        "천년여정",
+        "괴물사냥꾼",
+        "orb"
+      ],
+      "themes": [
+        "castle",
+        "ruin",
+        "dungeon",
+        "성",
+        "유적",
+        "던전"
+      ],
+      "description": "조각된 석조 단상 위에서 빛나는 마력 보주가 둥실 떠오르며 회전하는 제단(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-rune-seal",
+      "ko_name": "버들항 보석·수정 · 발광 봉인 룬석 2×2",
+      "short_label": "봉인 룬석",
+      "pack": "C",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "봉인석",
+        "룬석",
+        "고대봉인",
+        "마족봉인",
+        "쿠발",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "forest",
+        "ruin",
+        "field",
+        "숲",
+        "유적",
+        "필드"
+      ],
+      "description": "숲속에 봉인된 고대 마족·저주 봉인 바위. 금빛·청록 룬 문양이 순차적으로 맥동한다(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-moonflower-clump",
+      "ko_name": "버들항 바람 자연 · 흔들리는 푸른 달맞이꽃 군락 2×2",
+      "short_label": "푸른 달맞이꽃 군락",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "푸른 달맞이꽃",
+        "푸른꽃",
+        "꽃",
+        "들꽃",
+        "천년여정",
+        "옛 용사",
+        "moonflower",
+        "elven_journey"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "ruin",
+        "필드",
+        "숲",
+        "유적"
+      ],
+      "description": "산들바람에 하늘빛 꽃잎과 별빛 꽃가루가 살랑이는 용사의 고향 꽃 '푸른 달맞이꽃' 군락(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-whiteflower-clump",
+      "ko_name": "버들항 바람 자연 · 흔들리는 하얀 꽃밭 수풀 2×2",
+      "short_label": "하얀 들꽃수풀",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "하얀꽃",
+        "꽃밭마법",
+        "고대 대마법사",
+        "들꽃",
+        "천년여정",
+        "elven_journey"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "필드",
+        "숲"
+      ],
+      "description": "고대 대마법사와 제자가 가장 사랑한 '꽃밭을 내는 마법'의 순백색 들꽃 수풀(12프레임 바람 흔들림).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-wildflower-sway",
+      "ko_name": "버들항 바람 자연 · 산들바람 삼색 들꽃 2×1",
+      "short_label": "산들바람 들꽃",
+      "pack": "D",
+      "width": 2,
+      "height": 1,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "들꽃",
+        "꽃",
+        "바람꽃",
+        "초원꽃",
+        "wildflower"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "forest",
+        "마을",
+        "필드",
+        "숲"
+      ],
+      "description": "바람결에 분홍·노랑·크림색 꽃송이가 위상차로 살랑이는 삼색 들꽃(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-herb-celadine",
+      "ko_name": "버들항 바람 자연 · 연금술 약초(황금약초) 1×1",
+      "short_label": "연금술 약초",
+      "pack": "D",
+      "width": 1,
+      "height": 1,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "약초",
+        "황금약초",
+        "채집",
+        "연금술재료",
+        "괴물사냥꾼",
+        "천년여정",
+        "herb"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "swamp",
+        "필드",
+        "숲",
+        "늪"
+      ],
+      "description": "괴물사냥꾼 감각·채집용 황금빛 꽃과 은은한 채집 광택이 감도는 약초 수풀(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-reeds-sway",
+      "ko_name": "버들항 바람 자연 · 물가 흔들리는 부들·갈대 2×2",
+      "short_label": "흔들리는 갈대",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "갈대",
+        "부들",
+        "물가풀",
+        "습지풀",
+        "reeds",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "field",
+        "swamp",
+        "coast",
+        "필드",
+        "늪",
+        "해안"
+      ],
+      "description": "강가와 늪지 물가에서 바람에 부드럽게 휘어지는 부들과 갈대 수풀(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-lotus-ripple",
+      "ko_name": "버들항 바람 자연 · 물결 위 수련꽃과 파문 2×2",
+      "short_label": "수련꽃과 파문",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "water",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "수련",
+        "연꽃",
+        "물가",
+        "물 위",
+        "lotus",
+        "lily"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "swamp",
+        "마을",
+        "필드",
+        "늪"
+      ],
+      "description": "물 위에 떠서 잔물결 파문을 일으키는 둥근 수련 잎과 분홍 수련꽃(8프레임, 물 칸 전용).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-spore-mushroom",
+      "ko_name": "버들항 바람 자연 · 발광 포자 요정버섯 군락 2×2",
+      "short_label": "발광 포자버섯",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "버섯",
+        "발광버섯",
+        "포자",
+        "요정버섯",
+        "연금술",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "forest",
+        "swamp",
+        "dungeon",
+        "숲",
+        "늪",
+        "던전"
+      ],
+      "description": "푸른 형광 갓에서 빛나는 마력 포자가 둥실 피어오르는 신비한 요정버섯 군락(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-butterflies-blue",
+      "ko_name": "버들항 바람 자연 · 푸른 마력 나비 무리 2×2",
+      "short_label": "푸른 마력나비",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "나비",
+        "푸른나비",
+        "마력나비",
+        "꽃밭",
+        "천년여정",
+        "butterfly",
+        "elven_journey"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "forest",
+        "마을",
+        "필드",
+        "숲"
+      ],
+      "description": "꽃밭이나 성소 위에 겹쳐 놓으면 푸른 빛 나비 두 마리가 8자 궤적으로 날아다니는 환경 스탬프(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-fireflies-swarm",
+      "ko_name": "버들항 바람 자연 · 밤숲 반딧불이 군락 2×2",
+      "short_label": "반딧불이 군락",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "반딧불",
+        "반딧불이",
+        "야경",
+        "숲빛",
+        "fireflies",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "forest",
+        "swamp",
+        "field",
+        "숲",
+        "늪",
+        "필드"
+      ],
+      "description": "풀숲과 물가 위에서 연두·황금빛 반딧불이들이 숨 쉬듯 깜빡이며 유영하는 스탬프(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-petals-fall",
+      "ko_name": "버들항 바람 자연 · 흩날리는 꽃잎·마력 입자 2×2",
+      "short_label": "흩날리는 꽃잎",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "꽃잎",
+        "낙화",
+        "마력입자",
+        "분위기",
+        "천년여정",
+        "petals"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "forest",
+        "마을",
+        "필드",
+        "숲"
+      ],
+      "description": "바람을 타고 대각선으로 사뿐히 내려앉는 벚꽃·하얀 꽃잎과 금빛 입자 스탬프(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-fish-shadow",
+      "ko_name": "버들항 바람 자연 · 물속 헤엄치는 물고기 떼 2×2",
+      "short_label": "물고기 그림자",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "water",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "물고기",
+        "어군",
+        "낚시터",
+        "물 위",
+        "fish"
+      ],
+      "themes": [
+        "village",
+        "coast",
+        "field",
+        "마을",
+        "해안",
+        "필드"
+      ],
+      "description": "맑은 강·바다 수면 아래를 빙글 돌며 헤엄치는 물고기 그림자와 물비늘(8프레임, 물 칸 전용).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-demon-ash-motes",
+      "ko_name": "버들항 바람 자연 · 흩어지는 마족 검은 안개·금빛 재 2×2",
+      "short_label": "마족 소멸입자",
+      "pack": "D",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "마족",
+        "마력재",
+        "망령안개",
+        "저주안개",
+        "천년여정",
+        "괴물사냥꾼",
+        "miasma"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "dungeon",
+        "필드",
+        "유적",
+        "던전"
+      ],
+      "description": "마족이 소멸할 때나 악령 출몰지에 피어오르는 검보랏빛 연기와 금빛 마력 불티(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-fountain-grand",
+      "ko_name": "버들항 동력·장치 · 원형 2단 대분수 3×3",
+      "short_label": "원형 대분수",
+      "pack": "E",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "분수",
+        "대분수",
+        "광장분수",
+        "fountain",
+        "천년여정",
+        "왕도"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "castle",
+        "마을",
+        "읍",
+        "성"
+      ],
+      "description": "두 층 석조 수반 위로 시원한 물줄기와 물보라가 12프레임으로 솟구치는 광장 원형 대분수.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-wall-spout",
+      "ko_name": "버들항 동력·장치 · 사자머리 벽천 분수 1×2",
+      "short_label": "벽천 분수",
+      "pack": "E",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "wall",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "벽걸이",
+        "벽천",
+        "벽분수",
+        "수로",
+        "spout"
+      ],
+      "themes": [
+        "village",
+        "castle",
+        "dungeon",
+        "마을",
+        "성",
+        "던전"
+      ],
+      "description": "돌벽 사자 조각 입에서 물줄기가 반원형 수반으로 쏟아지는 벽천 분수(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-flagpole-crimson",
+      "ko_name": "버들항 동력·장치 · 펄럭이는 붉은 왕국 깃대 1×3",
+      "short_label": "붉은 왕국깃발",
+      "pack": "E",
+      "width": 1,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "깃발",
+        "깃대",
+        "왕국깃발",
+        "군기",
+        "레다니아",
+        "괴물사냥꾼",
+        "천년여정",
+        "flag"
+      ],
+      "themes": [
+        "village",
+        "castle",
+        "camp",
+        "마을",
+        "성",
+        "야영"
+      ],
+      "description": "금빛 문장이 새겨진 진홍색 제비꼬리 군기가 12프레임 바람 파동으로 펄럭이는 깃대.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-flagpole-azure",
+      "ko_name": "버들항 동력·장치 · 펄럭이는 푸른 백합 군기 1×3",
+      "short_label": "푸른 백합깃발",
+      "pack": "E",
+      "width": 1,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "깃발",
+        "깃대",
+        "푸른깃발",
+        "백합기",
+        "테메리아",
+        "괴물사냥꾼",
+        "천년여정",
+        "flag"
+      ],
+      "themes": [
+        "village",
+        "castle",
+        "camp",
+        "마을",
+        "성",
+        "야영"
+      ],
+      "description": "은백색 백합 문장이 수놓인 푸른 군기가 바람에 펄럭이는 성채·왕도 깃대(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-waterwheel-mill",
+      "ko_name": "버들항 동력·장치 · 돌아가는 나무 물레방아 3×3",
+      "short_label": "나무 물레방아",
+      "pack": "E",
+      "width": 3,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "shore",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "물레방아",
+        "방앗간",
+        "수차",
+        "waterwheel",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "마을",
+        "필드"
+      ],
+      "description": "강물과 뭍 경계에 걸려 8프레임으로 힘차게 돌아가며 물보라를 튀기는 나무 물레방아.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-boat-bobbing",
+      "ko_name": "버들항 동력·장치 · 물결에 까딱이는 나룻배 3×2",
+      "short_label": "까딱이는 나룻배",
+      "pack": "E",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "water",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "나룻배",
+        "조각배",
+        "배",
+        "포구",
+        "물 위",
+        "boat",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "coast",
+        "swamp",
+        "마을",
+        "해안",
+        "늪"
+      ],
+      "description": "잔물결 파문 위에서 부드럽게 까딱이는 나무 나룻배(8프레임, 물 칸 전용).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-sign-tavern-sway",
+      "ko_name": "버들항 동력·장치 · 흔들리는 여관·주점 간판 1×2",
+      "short_label": "흔들리는 주점간판",
+      "pack": "E",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "간판",
+        "여관간판",
+        "주점간판",
+        "술집",
+        "tavern",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "읍"
+      ],
+      "description": "맥주잔 그림이 새겨진 나무 현판이 바람에 흔들리는 여관·주점 입간판(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-portal-rift",
+      "ko_name": "버들항 마법·기믹 · 소용돌이 차원 포털 3×3",
+      "short_label": "차원 포털",
+      "pack": "F",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          1,
+          2
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "포털",
+        "차원문",
+        "워프",
+        "텔레포트",
+        "예니퍼",
+        "괴물사냥꾼",
+        "천년여정",
+        "portal"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "dungeon",
+        "유적",
+        "성",
+        "던전"
+      ],
+      "description": "고대 룬 석주 사이에서 푸른·남색 공간 왜곡 소용돌이가 12프레임으로 회전하는 차원 포털.",
+      "entrances": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "kit_id": "bd-v4-magic-circle-gold",
+      "ko_name": "버들항 마법·기믹 · 회전 고대 금빛 마법진 3×3",
+      "short_label": "금빛 마법진",
+      "pack": "F",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "마법진",
+        "고대마법",
+        "졸트라크",
+        "성소마법진",
+        "천년여정",
+        "magic_circle",
+        "elven_journey"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "dungeon",
+        "field",
+        "유적",
+        "성",
+        "던전",
+        "필드"
+      ],
+      "description": "기하학적 황금 룬 고리가 12프레임으로 회전하며 빛나는 고대 여정풍 고대 술식 마법진(통행 가능 바닥).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-barrier-hex",
+      "ko_name": "버들항 마법·기믹 · 육각 방어 마법 결계 3×3",
+      "short_label": "육각 방어결계",
+      "pack": "F",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "방어마법",
+        "육각결계",
+        "결계",
+        "배리어",
+        "천년여정",
+        "수제자 마법사",
+        "barrier",
+        "elven_journey"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "dungeon",
+        "필드",
+        "유적",
+        "던전"
+      ],
+      "description": "정통 마법사의 기본 방어 마법처럼 육각형 마력 격자가 물결치듯 반짝이는 방어 결계(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-wraith-rune-trap",
+      "ko_name": "버들항 마법·기믹 · 자색 표식 결계진(망령봉인) 2×2",
+      "short_label": "망령표식 결계진",
+      "pack": "F",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "망령표식",
+        "표식",
+        "마법함정",
+        "망령결계",
+        "괴물사냥꾼",
+        "wraith_glyph",
+        "monster_hunter"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "dungeon",
+        "swamp",
+        "필드",
+        "유적",
+        "던전",
+        "늪"
+      ],
+      "description": "바닥에 새겨진 여섯 보랏빛 표식 룬이 번갈아 번쩍이는 괴물사냥꾼 '망령표식'풍 망령 결계진(12프레임, 통행 가능).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-trap-spikes",
+      "ko_name": "버들항 마법·기믹 · 주기 작동 바닥 가시함정 2×2",
+      "short_label": "바닥 가시함정",
+      "pack": "F",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "가시함정",
+        "함정",
+        "던전기믹",
+        "트랩",
+        "spikes",
+        "trap"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "철제 구멍판에서 경고 광택 후 날카로운 강철 가시가 솟구쳤다 들어가는 던전 가시 함정(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-trap-flamethrower",
+      "ko_name": "버들항 마법·기믹 · 화염 분사구 석조 기믹 1×2",
+      "short_label": "화염 분사기믹",
+      "pack": "F",
+      "width": 1,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "화염함정",
+        "불함정",
+        "던전기믹",
+        "용머리석상",
+        "flamethrower"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "용머리 돌기둥 입에서 주기적으로 거센 화염 줄기를 뿜어내는 던전 기믹(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-lightning-pillar",
+      "ko_name": "버들항 마법·기믹 · 방전 번개 마력 기둥 1×3",
+      "short_label": "번개 마력기둥",
+      "pack": "F",
+      "width": 1,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "번개기둥",
+        "뇌전",
+        "전격",
+        "마법기믹",
+        "유적기믹",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "첨탑 보주에서 푸른 백색 전격 스파크가 백전용병재그로 방전되는 고대 번개 마력 기둥(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-statue-hero-sword",
+      "ko_name": "버들항 천년여정 성소 · 용사의 검 청동 동상 2×3",
+      "short_label": "용사의 청동동상",
+      "pack": "G",
+      "width": 2,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "동상",
+        "석상",
+        "용사동상",
+        "옛 용사",
+        "푸른 달맞이꽃",
+        "천년여정",
+        "statue",
+        "elven_journey"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "forest",
+        "ruin",
+        "마을",
+        "읍",
+        "숲",
+        "유적"
+      ],
+      "description": "세월의 청록 녹청이 내려앉은 용사의 검 동상과 기단 아래 피어난 푸른 달맞이꽃. 12프레임으로 검신에 햇살이 반짝인다.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-statue-party-trio",
+      "ko_name": "버들항 천년여정 성소 · 용사 일행 기념 군상 제단 4×3",
+      "short_label": "용사일행 기념상",
+      "pack": "G",
+      "width": 4,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "동상",
+        "기념비",
+        "용사일행",
+        "옛 용사",
+        "드워프 전사",
+        "성전 사제",
+        "천년여정",
+        "elven_journey"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "castle",
+        "마을",
+        "읍",
+        "성"
+      ],
+      "description": "중앙 용사 동상 양옆으로 드워프 전사의 도끼상과 마법사 지팡이상·헌화가 놓인 광장 기념 군상(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-sword-in-stone",
+      "ko_name": "버들항 천년여정 성소 · 바위에 꽂힌 용사의 성검 2×2",
+      "short_label": "바위 속 성검",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "성검",
+        "용사의검",
+        "검제단",
+        "성소",
+        "천년여정",
+        "괴물사냥꾼",
+        "sword_in_stone"
+      ],
+      "themes": [
+        "forest",
+        "ruin",
+        "dungeon",
+        "숲",
+        "유적",
+        "던전"
+      ],
+      "description": "이끼 낀 성소 바위에 깊숙이 꽂힌 고대 성검. 빛줄기와 검신 스파클이 감돈다(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-sanctuary-arch",
+      "ko_name": "버들항 천년여정 성소 · 영혼의 땅(북단 영혼성소) 백대리석 관문 4×4",
+      "short_label": "영혼성소 성소관문",
+      "pack": "G",
+      "width": 4,
+      "height": 4,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "영혼성소",
+        "관문",
+        "성소문",
+        "백대리석",
+        "엘프유적",
+        "천년여정",
+        "arch",
+        "elven_journey"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "field",
+        "유적",
+        "성",
+        "필드"
+      ],
+      "description": "북부 끝 영혼이 잠드는 땅 '영혼성소'풍 백대리석·황금 룬 관문. 가운데 통로로 걸어 지나갈 수 있다(12프레임).",
+      "entrances": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "kit_id": "bd-v4-elven-pillar-pair",
+      "ko_name": "버들항 천년여정 성소 · 고대 엘프 유적 덩굴 원주 2×3",
+      "short_label": "엘프 유적기둥",
+      "pack": "G",
+      "width": 2,
+      "height": 3,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "기둥",
+        "원주",
+        "엘프유적",
+        "신화시대",
+        "폐허기둥",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "ruin",
+        "forest",
+        "field",
+        "유적",
+        "숲",
+        "필드"
+      ],
+      "description": "덩굴과 푸른 푸른 달맞이꽃가 감아 올라간 온전한 백대리석 원주와 부러진 유적 기둥 쌍.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-grimoire-lectern",
+      "ko_name": "버들항 천년여정 성소 · 부유 마도서 독서대와 서가 2×2",
+      "short_label": "마도서 독서대",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "마도서",
+        "그리모어",
+        "독서대",
+        "마법책",
+        "민간마법",
+        "천년여정",
+        "괴물사냥꾼",
+        "grimoire"
+      ],
+      "themes": [
+        "castle",
+        "ruin",
+        "village",
+        "dungeon",
+        "성",
+        "유적",
+        "마을",
+        "던전"
+      ],
+      "description": "나무 독서대 위에서 펼쳐진 고대 마도서가 부유하며 금빛 페이지 마력이 일렁인다(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-mage-staff-rack",
+      "ko_name": "버들항 천년여정 성소 · 마법 지팡이·마도구 가방 2×2",
+      "short_label": "마법지팡이 거치대",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "지팡이",
+        "마법지팡이",
+        "여행가방",
+        "트렁크",
+        "마도구",
+        "천년여정",
+        "수제자 마법사",
+        "staff"
+      ],
+      "themes": [
+        "village",
+        "camp",
+        "castle",
+        "마을",
+        "야영",
+        "성"
+      ],
+      "description": "초승달 붉은 보석 지팡이와 고대 여정풍 가죽 여행 트렁크·마력 물약병이 놓인 마도구 거치대(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-journey-wagon",
+      "ko_name": "버들항 천년여정 성소 · 여정 덮개 달구지와 여행 짐 3×2",
+      "short_label": "여정 덮개마차",
+      "pack": "G",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "마차",
+        "달구지",
+        "덮개마차",
+        "여정",
+        "상인마차",
+        "천년여정",
+        "괴물사냥꾼",
+        "wagon"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "camp",
+        "마을",
+        "필드",
+        "야영"
+      ],
+      "description": "흰 천막 후드를 씌우고 나무통과 여행 보따리를 실은 대륙 횡단 여정 마차.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-northern-waystone",
+      "ko_name": "버들항 천년여정 성소 · 북부 대륙 고대 이정표 비석 1×2",
+      "short_label": "북부 이정표비석",
+      "pack": "G",
+      "width": 1,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "비석",
+        "이정표",
+        "북부고원",
+        "길표지",
+        "천년여정",
+        "괴물사냥꾼",
+        "waystone"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "snow",
+        "필드",
+        "숲",
+        "설원"
+      ],
+      "description": "북부 고원 가도에 세워진 별 문양과 이끼가 새겨진 낡은 석조 이정표 비석.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-flower-grave-stone",
+      "ko_name": "버들항 천년여정 성소 · 꽃밭 속 스승의 옛 묘비 2×2",
+      "short_label": "꽃밭 속 옛묘비",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "묘비",
+        "무덤",
+        "꽃무덤",
+        "고대 대마법사",
+        "성전 사제",
+        "천년여정",
+        "괴물사냥꾼",
+        "grave"
+      ],
+      "themes": [
+        "forest",
+        "field",
+        "ruin",
+        "숲",
+        "필드",
+        "유적"
+      ],
+      "description": "이끼 낀 돌 묘비 둘레에 하얀 들꽃과 푸른 달맞이꽃가 바람에 살랑이는 추모의 묘소(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-golem-remnant",
+      "ko_name": "버들항 천년여정 성소 · 이끼 낀 고대 골렘 잔해 2×2",
+      "short_label": "고대 골렘잔해",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "골렘",
+        "유적골렘",
+        "수호병",
+        "이끼바위",
+        "천년여정",
+        "괴물사냥꾼",
+        "golem"
+      ],
+      "themes": [
+        "forest",
+        "ruin",
+        "dungeon",
+        "숲",
+        "유적",
+        "던전"
+      ],
+      "description": "숲속에 주저앉아 이끼와 풀에 덮인 고대 석조 골렘 흉상. 가슴의 마력 핵이 희미하게 깜빡인다(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-dragon-horn-skull",
+      "ko_name": "버들항 천년여정 성소 · 고대 암룡의 뿔·용골 화석 3×2",
+      "short_label": "고대 용골·용뿔",
+      "pack": "G",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "용뼈",
+        "용해골",
+        "암룡의뿔",
+        "드래곤",
+        "화석",
+        "천년여정",
+        "괴물사냥꾼",
+        "dragon"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "dungeon",
+        "필드",
+        "유적",
+        "던전"
+      ],
+      "description": "땅에 반쯤 묻힌 거대한 백골 드래곤 두개골과 검은 암룡의 뿔.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-carriage-wreck",
+      "ko_name": "버들항 천년여정 성소 · 부서진 호송 마차 잔해 3×2",
+      "short_label": "부서진 마차잔해",
+      "pack": "G",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "부서진마차",
+        "마차잔해",
+        "습격",
+        "의뢰현장",
+        "천년여정",
+        "괴물사냥꾼",
+        "wreck"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "필드",
+        "숲"
+      ],
+      "description": "괴물·마족 습격 현장을 연출하는 부서진 마차 차체와 굴러떨어진 바퀴·화물 상자.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-sweet-tea-table",
+      "ko_name": "버들항 천년여정 성소 · 노천 찻집 디저트·홍차 원탁 2×2",
+      "short_label": "디저트·홍차 원탁",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "케이크",
+        "홍차",
+        "찻집",
+        "테이블",
+        "디저트",
+        "천년여정",
+        "수제자 마법사",
+        "tea_table"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "읍"
+      ],
+      "description": "흰 식탁보 원탁 위 베리 생크림 케이크와 김이 모락모락 피어오르는 홍차 다기 세트(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-exam-birdcage-pedestal",
+      "ko_name": "버들항 천년여정 성소 · 마법 시험 봉인 새장·운석 제단 2×2",
+      "short_label": "봉인새장·운석제단",
+      "pack": "G",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "새장",
+        "운철 영조",
+        "마법시험",
+        "일급마법사",
+        "천년여정",
+        "elven_journey"
+      ],
+      "themes": [
+        "forest",
+        "castle",
+        "ruin",
+        "숲",
+        "성",
+        "유적"
+      ],
+      "description": "1급 마법사 시험풍 놋쇠 결계 새장과 푸른 운철 마력석이 맥동하는 시험장 제단(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-place-of-power",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 힘의 원천(표식 각인 비석) 2×3",
+      "short_label": "힘의 원천 비석",
+      "pack": "H",
+      "width": 2,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "힘의원천",
+        "비석",
+        "선돌",
+        "표식",
+        "화염표식",
+        "보호표식",
+        "괴물사냥꾼",
+        "place_of_power",
+        "monster_hunter"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "ruin",
+        "swamp",
+        "필드",
+        "숲",
+        "유적",
+        "늪"
+      ],
+      "description": "가운데 구멍이 뚫린 고대 선돌에서 호박빛 표식(고대 표식) 마력이 12프레임으로 맥동하는 '힘의 원천'.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-notice-board-contracts",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 의뢰서 붙은 마을 공고판 2×2",
+      "short_label": "의뢰서 공고판",
+      "pack": "H",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "공고판",
+        "게시판",
+        "의뢰서",
+        "현상수배",
+        "괴물사냥",
+        "괴물사냥꾼",
+        "천년여정",
+        "notice_board",
+        "monster_hunter"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "읍"
+      ],
+      "description": "너와 지붕 아래 붉은 인장이 찍힌 괴물 퇴치 의뢰서 양피지들이 바람에 펄럭이는 마을 공고판(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-hunter-camp-alchemy",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 사냥꾼 야영·연금술 작업대 3×2",
+      "short_label": "괴물사냥꾼 연금야영지",
+      "pack": "H",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "연금술",
+        "야영",
+        "포션",
+        "은검",
+        "명상",
+        "괴물사냥꾼",
+        "alchemy",
+        "monster_hunter"
+      ],
+      "themes": [
+        "field",
+        "forest",
+        "camp",
+        "필드",
+        "숲",
+        "야영"
+      ],
+      "description": "침낭과 강철검·은검 두 자루, 증류기·포션 병이 빛나는 괴물 사냥꾼 야영 연금술 작업대(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-swords-rack-silver",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 강철검·은검 거치대 2×2",
+      "short_label": "강철검·은검 거치대",
+      "pack": "H",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "은검",
+        "강철검",
+        "무기거치대",
+        "검",
+        "북방고성",
+        "괴물사냥꾼",
+        "silver_sword",
+        "monster_hunter"
+      ],
+      "themes": [
+        "castle",
+        "village",
+        "camp",
+        "성",
+        "마을",
+        "야영"
+      ],
+      "description": "인간용 강철검과 괴물용 룬 은검 두 자루가 나란히 꽂혀 은빛 검광이 흐르는 무기 거치대(12프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-antler-spirit-totem",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 고대 숲 정령(고목 정령) 사슴해골 토템 2×3",
+      "short_label": "고목정령 사슴토템",
+      "pack": "H",
+      "width": 2,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "토템",
+        "고목정령",
+        "사슴해골",
+        "숲정령",
+        "저주토템",
+        "괴물사냥꾼",
+        "antler_spirit",
+        "monster_hunter"
+      ],
+      "themes": [
+        "forest",
+        "swamp",
+        "field",
+        "숲",
+        "늪",
+        "필드"
+      ],
+      "description": "뒤틀린 고목 뿌리와 돌무더기 위에 거대한 뿔 달린 사슴 두개골이 얹힌 고목정령 영역 토템(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-bog-hag-effigy",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 늪지 마녀 뼈·나뭇가지 주술 우상 2×2",
+      "short_label": "늪마녀 주술우상",
+      "pack": "H",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "주술",
+        "우상",
+        "토템",
+        "늪마녀",
+        "늪마녀",
+        "안개늪지",
+        "괴물사냥꾼",
+        "effigy",
+        "monster_hunter"
+      ],
+      "themes": [
+        "swamp",
+        "forest",
+        "늪",
+        "숲"
+      ],
+      "description": "마른 가지와 해골·부적을 엮어 세우고 기름 촛불을 켠 안개늪지 늪지 마녀풍 주술 우상(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-monster-nest",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 괴물 둥지(구울·네커 굴과 뼈) 3×2",
+      "short_label": "괴물 둥지굴",
+      "pack": "H",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "괴물둥지",
+        "몬스터둥지",
+        "구울",
+        "네커",
+        "폭탄파괴",
+        "괴물사냥꾼",
+        "천년여정",
+        "nest",
+        "monster_hunter"
+      ],
+      "themes": [
+        "field",
+        "swamp",
+        "forest",
+        "dungeon",
+        "필드",
+        "늪",
+        "숲",
+        "던전"
+      ],
+      "description": "진흙 구덩이에 백골과 괴물 알들이 얽혀 있고 검은 독기가 피어오르는 괴물 둥지(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-battlefield-swords",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 전장 꽂힌 검·방패·화살 무덤 2×2",
+      "short_label": "전장 검·방패무덤",
+      "pack": "H",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "전장",
+        "검무덤",
+        "부러진방패",
+        "전쟁터",
+        "안개늪지",
+        "괴물사냥꾼",
+        "천년여정",
+        "battlefield"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "필드",
+        "유적"
+      ],
+      "description": "진흙탕 전장에 비스듬히 꽂힌 대검과 쪼개진 둥근 방패, 찢어진 깃발 조각이 나부끼는 흔적(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-siege-barricade",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 전장 뾰족 말뚝 방책 3×2",
+      "short_label": "뾰족 말뚝방책",
+      "pack": "H",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "방책",
+        "바리케이드",
+        "말뚝",
+        "검문소",
+        "전장",
+        "괴물사냥꾼",
+        "barricade"
+      ],
+      "themes": [
+        "field",
+        "village",
+        "camp",
+        "필드",
+        "마을",
+        "야영"
+      ],
+      "description": "통나무를 X자로 엮어 뾰족하게 깎아 세운 전장·검문소 방책(슈보 드 프리즈).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-pyre-stakes",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 그을린 화형 장작 기둥 2×3",
+      "short_label": "화형 장작기둥",
+      "pack": "H",
+      "width": 2,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "화형대",
+        "장작기둥",
+        "영원한불",
+        "성화도시",
+        "다크판타지",
+        "괴물사냥꾼",
+        "pyre"
+      ],
+      "themes": [
+        "town",
+        "village",
+        "ruin",
+        "읍",
+        "마을",
+        "유적"
+      ],
+      "description": "대도시 광장풍 광신도 광장의 쇠사슬 감긴 기둥과 잔불·연기가 피어오르는 장작더미(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-wayside-shrine",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 길가 이끼 수호신 돌감실 1×2",
+      "short_label": "길가 돌감실",
+      "pack": "H",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "성소",
+        "길가성소",
+        "돌감실",
+        "사당",
+        "안개늪지",
+        "백색과수원",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "field",
+        "village",
+        "forest",
+        "필드",
+        "마을",
+        "숲"
+      ],
+      "description": "시골 갈림길에 서 있는 작은 박공 지붕 돌감실. 감실 안 등잔불이 바람에 깜빡인다(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-mire-skull-stake",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 물가 수중망령 경계 해골 말뚝 1×2",
+      "short_label": "물가 해골말뚝",
+      "pack": "H",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "해골말뚝",
+        "경고말뚝",
+        "수중망령",
+        "물가",
+        "늪",
+        "괴물사냥꾼",
+        "monster_hunter"
+      ],
+      "themes": [
+        "swamp",
+        "coast",
+        "field",
+        "늪",
+        "해안",
+        "필드"
+      ],
+      "description": "수중망령·수중 괴물 출몰 지역을 경고하는 해골과 흔들리는 등불이 매달린 물가 말뚝(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-herbalist-drying",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 약초꾼 약초 건조대와 절구 2×2",
+      "short_label": "약초 건조대",
+      "pack": "H",
+      "width": 2,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "약초건조대",
+        "약초꾼",
+        "연금술",
+        "백색과수원",
+        "괴물사냥꾼",
+        "천년여정",
+        "herbalist"
+      ],
+      "themes": [
+        "village",
+        "forest",
+        "camp",
+        "마을",
+        "숲",
+        "야영"
+      ],
+      "description": "라벤더·황금약초·마늘 다발이 거꾸로 매달린 나무 약초 건조대와 돌절구.",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-tavern-card-table",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 주점 카드판(전술카드)·맥주 탁자 2×2",
+      "short_label": "전술카드 카드탁자",
+      "pack": "H",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "전술카드",
+        "카드게임",
+        "주점탁자",
+        "맥주",
+        "여관",
+        "괴물사냥꾼",
+        "tavern_cards",
+        "monster_hunter"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "읍"
+      ],
+      "description": "참나무 탁자 위에 전열·후열 양피지 카드판과 금화·맥주잔·촛불이 놓인 주점 카드판(8프레임).",
+      "entrances": []
+    },
+    {
+      "kit_id": "bd-v4-norse-longship-prow",
+      "ko_name": "버들항 괴물사냥꾼 다크판타지 · 북해 용머리 방패 롱쉽 4×2",
+      "short_label": "북해 용머리배",
+      "pack": "H",
+      "width": 4,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "water",
+      "tags": [
+        "prop",
+        "버들항",
+        "기물",
+        "주제 소품",
+        "롱쉽",
+        "배",
+        "용머리배",
+        "북해군도",
+        "바이킹",
+        "물 위",
+        "괴물사냥꾼",
+        "longship",
+        "monster_hunter"
+      ],
+      "themes": [
+        "coast",
+        "village",
+        "해안",
+        "마을"
+      ],
+      "description": "측면에 원형 방패를 두르고 용머리를 조각한 북해 군도풍 북해 롱쉽이 파도에 일렁인다(8프레임, 물 칸 전용).",
+      "entrances": []
+    }
+  ]
+}

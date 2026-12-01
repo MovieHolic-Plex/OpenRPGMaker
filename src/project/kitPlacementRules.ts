@@ -56,6 +56,19 @@ export const KIT_PLACEMENT_RULES: Readonly<Record<string, KitPlacementRule>> = {
   "bd-obj-gangplank": { rules: [{ cells: "all", on: "water" }], why: "건널 널은 물 칸 위에만 놓는다(뭍과 배·뭍과 뭍 사이 물을 건너는 널이다)." },
   "bd-bridge-arch": BRIDGE, "bd-pick-riverside-mill-plank-footbridge": BRIDGE, "bd-pick-mountain-pass-stone-bridge": BRIDGE,
   "bd-river-bridge": BRIDGE,
+  "bd-v4-lotus-ripple": WATER_ALL, "bd-v4-fish-shadow": WATER_ALL, "bd-v4-boat-bobbing": WATER_ALL, "bd-v4-norse-longship-prow": WATER_ALL,
+  "bd-v4-waterwheel-mill": {
+    rules: [{ cells: "bottom", on: "water", atLeast: 1 }, { cells: "bottom", on: "land", atLeast: 1 }],
+    why: "물레방아는 물가에 걸친다 — 맨 아래 줄에 물 칸과 뭍 칸이 둘 다 있어야 한다.",
+  },
+  "bd-v5-bridge-stone-ew": BRIDGE,
+  "bd-v5-bridge-rope-ns": BRIDGE,
+  "bd-v6-forest-log-crossing-ew": BRIDGE,
+  "bd-v6-starry-reflection-bridge": BRIDGE,
+  "bd-v5-wooden-jetty-pier": {
+    rules: [{ cells: "bottom", on: "water" }],
+    why: "목조 잔교의 말뚝 줄(맨 아래 줄)은 물 위에 놓는다.",
+  },
 };
 
 /** 입구가 있는 건물은 물 위에 짓지 않는다(규칙 표에 따로 적힌 키트는 그 규칙만). 기둥 위 오두막처럼 물에 서는 집은 예외. */
