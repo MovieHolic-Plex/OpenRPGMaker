@@ -125,7 +125,11 @@ export function prepareAppearanceGeneration(project: Project, args: Record<strin
   if (rawStyle !== undefined && rawStyle !== "pixel-hd" && rawStyle !== "smooth") {
     throw new ToolError("portraitStyle 은 'pixel-hd'(144px 고밀도 도트·기본) 또는 'smooth'(256px 일러스트)만 허용됩니다.", { code: "invalid-args" });
   }
-  const portraitStyle: "pixel-hd" | "smooth" = rawStyle === "smooth" ? "smooth" : "pixel-hd";
+  const portraitStyle: "pixel-hd" | "smooth" = rawStyle === "smooth"
+    ? "smooth"
+    : rawStyle === "pixel-hd"
+      ? "pixel-hd"
+      : (project.system.portraitStyle === "smooth" ? "smooth" : "pixel-hd");
   const record = project.database.characterAppearances?.find((entry) => entry.id === args.appearanceId);
   if (!record) {
     throw new ToolError("외형을 찾을 수 없습니다. upsert_character_appearance 로 외형을 만들거나, name 을 함께 넣어 generate_character_appearance 를 부르세요.", { code: "not-found" });

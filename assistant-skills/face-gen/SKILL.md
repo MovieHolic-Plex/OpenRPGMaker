@@ -21,6 +21,7 @@ description: "Generate custom character bust/face portraits and expression sets 
 
 - **`portraitStyle: "pixel-hd"` (기본 · 추천)**: **높이 144px 고밀도 도트 (`pixelated`)**. 고해상도 2D JRPG 원화에서 눈·장식 원색을 보존하며 144px 이진 알파로 구워 도트 맵·걷기칩과 가장 자연스럽게 어우러진다.
 - **`portraitStyle: "smooth"` (선택)**: **높이 256px 매끈한 일러스트 (`smooth`)**. 사용자가 "부드러운 일러스트 / 256px smooth / 비주얼노벨·현대 애니풍"을 원하거나 현대 연애 프로젝트일 때 선택한다.
+- **프로젝트 전체 공용 초상 일괄 전환**: 사용자가 게임 전체 공용 초상(541종)을 256px Smooth 또는 144px 도트로 바꾸고 싶어하면 `set_project_settings({ dialogue: { portraitStyle: "smooth" | "pixel-hd" } })` 를 호출한다. `generate_character_appearance`에서 `portraitStyle`을 생략하면 프로젝트의 `system.portraitStyle` 기본값을 따른다.
 - **얼굴 (`slot: "face"`)**: 48px 대화창 얼굴칸·메뉴용 초상.
 - **표정 세트 (`expressions`)**: 대사 감정 변화가 있는 주요 인물은 `["neutral", "happy", "sad", "angry", "surprised"]` 를 한 번에 넘겨 일관된 표정 세트를 만든다.
 
