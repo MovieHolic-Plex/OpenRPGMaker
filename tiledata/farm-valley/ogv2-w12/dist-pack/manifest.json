@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "농장·목장 힐링 라이프 정식 번들 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 farm-valley Wave 1+2 expansion (52 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 farm-valley Wave 1+2 pack (52 sprites, farm-valley.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_farm-valley-ogv2-w12",
         "name": "farm-valley-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "76ad4740c2348823920eea16b67ddcbcbccebffc90854372fe4adf84bf343550",
+        "blob": "e9233aaaae5686a3107eb6c1c2523ebd42bdcf0ff50a2f16e85d767be345cb3b",
         "mime": "image/png",
         "meta": {
           "width": 256,
           "height": 736,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 725
+          "frameCount": 732
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 725,
+        "count": 732,
         "passability": [
           {
             "up": true,
@@ -930,6 +930,30 @@
             "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1264,6 +1288,12 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -1410,10 +1440,16 @@
             "right": true
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -3352,6 +3388,12 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -4546,6 +4588,10 @@
           "lower",
           "upper",
           "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4603,6 +4649,7 @@
           "lower",
           "lower",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4624,7 +4671,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
           "upper",
           "upper",
           "lower",
@@ -4665,6 +4711,8 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -4950,6 +4998,7 @@
           "upper",
           "upper",
           "upper",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -5126,6 +5175,13 @@
           "lower"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -8174,6 +8230,38 @@
             "confidence": "high"
           },
           {
+            "label": "클래식 붉은 외양간 (2,1)",
+            "description": "Part of kit fm-bld-red-gambrel-barn. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "barn",
+              "livestock",
+              "hayloft"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "클래식 붉은 외양간 (3,1)",
+            "description": "Part of kit fm-bld-red-gambrel-barn. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "barn",
+              "livestock",
+              "hayloft"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "클래식 붉은 외양간 (4,1)",
             "description": "Part of kit fm-bld-red-gambrel-barn. Stamp as a whole kit.",
             "role": "building",
@@ -8191,6 +8279,38 @@
           },
           {
             "label": "클래식 붉은 외양간 (5,1)",
+            "description": "Part of kit fm-bld-red-gambrel-barn. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "barn",
+              "livestock",
+              "hayloft"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "클래식 붉은 외양간 (6,1)",
+            "description": "Part of kit fm-bld-red-gambrel-barn. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "barn",
+              "livestock",
+              "hayloft"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "클래식 붉은 외양간 (7,1)",
             "description": "Part of kit fm-bld-red-gambrel-barn. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -9102,6 +9222,22 @@
             "confidence": "high"
           },
           {
+            "label": "원통형 석조 곡물 사일로 (1,1)",
+            "description": "Part of kit fm-bld-stone-grain-silo. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "silo",
+              "grain",
+              "stone"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "원통형 석조 곡물 사일로 (2,1)",
             "description": "Part of kit fm-bld-stone-grain-silo. Stamp as a whole kit.",
             "role": "building",
@@ -9470,22 +9606,6 @@
             "confidence": "high"
           },
           {
-            "label": "네 날개 풍차 방앗간 (3,1)",
-            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "farm-valley",
-              "building",
-              "windmill",
-              "mill",
-              "flour"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "네 날개 풍차 방앗간 (5,1)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
@@ -9566,22 +9686,6 @@
             "confidence": "high"
           },
           {
-            "label": "네 날개 풍차 방앗간 (6,2)",
-            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "farm-valley",
-              "building",
-              "windmill",
-              "mill",
-              "flour"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "네 날개 풍차 방앗간 (2,3)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
@@ -9646,22 +9750,6 @@
             "confidence": "high"
           },
           {
-            "label": "네 날개 풍차 방앗간 (1,4)",
-            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "farm-valley",
-              "building",
-              "windmill",
-              "mill",
-              "flour"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "네 날개 풍차 방앗간 (2,4)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
@@ -9711,22 +9799,6 @@
           },
           {
             "label": "네 날개 풍차 방앗간 (5,4)",
-            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "farm-valley",
-              "building",
-              "windmill",
-              "mill",
-              "flour"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "네 날개 풍차 방앗간 (1,5)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9902,6 +9974,22 @@
             "confidence": "high"
           },
           {
+            "label": "네 날개 풍차 방앗간 (1,7)",
+            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "windmill",
+              "mill",
+              "flour"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "네 날개 풍차 방앗간 (2,7)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
@@ -9966,6 +10054,38 @@
             "confidence": "high"
           },
           {
+            "label": "네 날개 풍차 방앗간 (6,7)",
+            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "windmill",
+              "mill",
+              "flour"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 날개 풍차 방앗간 (1,8)",
+            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "windmill",
+              "mill",
+              "flour"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "네 날개 풍차 방앗간 (2,8)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
@@ -10015,6 +10135,38 @@
           },
           {
             "label": "네 날개 풍차 방앗간 (5,8)",
+            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "windmill",
+              "mill",
+              "flour"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 날개 풍차 방앗간 (6,8)",
+            "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm-valley",
+              "building",
+              "windmill",
+              "mill",
+              "flour"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 날개 풍차 방앗간 (1,9)",
             "description": "Part of kit fm-bld-dutch-windmill. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -14702,6 +14854,22 @@
             "confidence": "high"
           },
           {
+            "label": "풍차 펌프와 가축 물구유 (3,2)",
+            "description": "Part of kit fm-prop-water-windmill-trough. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "farm",
+              "livestock",
+              "windmill",
+              "trough",
+              "water"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "풍차 펌프와 가축 물구유 (1,3)",
             "description": "Part of kit fm-prop-water-windmill-trough. Stamp as a whole kit.",
             "role": "prop",
@@ -18311,145 +18479,123 @@
                 ],
                 "upperTiles": [
                   -1,
-                  -1,
-                  -1,
                   145,
                   146,
-                  -1,
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   147,
                   148,
                   149,
                   150,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   151,
                   152,
                   153,
-                  154
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  154,
                   155,
                   156,
                   157,
-                  158,
+                  158
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   159,
                   160,
                   161,
-                  162
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  162,
                   163,
                   164,
                   165,
-                  166,
+                  166
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   167,
                   168,
                   169,
-                  170
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  170,
                   171,
                   172,
                   173,
-                  174,
+                  174
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   175,
                   176,
                   177,
-                  178
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  178,
                   179,
                   180,
                   181,
-                  182,
+                  182
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   183,
                   184,
                   185,
-                  186
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  186,
                   187,
                   188,
                   189,
-                  190,
-                  191,
-                  192,
-                  193,
-                  194
+                  190
                 ]
               },
               {
@@ -18464,14 +18610,36 @@
                   -1
                 ],
                 "upperTiles": [
+                  191,
+                  192,
+                  193,
+                  194,
                   195,
                   196,
                   197,
-                  198,
+                  198
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   199,
                   200,
                   201,
-                  202
+                  202,
+                  203,
+                  204,
+                  205,
+                  206
                 ]
               }
             ],
@@ -18515,33 +18683,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  203,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  204,
-                  205,
-                  206
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   207,
                   208,
-                  209
+                  -1
                 ]
               },
               {
@@ -18551,9 +18695,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  209,
                   210,
-                  211,
-                  212
+                  211
                 ]
               },
               {
@@ -18563,9 +18707,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  212,
                   213,
-                  214,
-                  215
+                  214
                 ]
               },
               {
@@ -18575,9 +18719,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  215,
                   216,
-                  217,
-                  218
+                  217
                 ]
               },
               {
@@ -18587,9 +18731,9 @@
                   -1
                 ],
                 "upperTiles": [
+                  218,
                   219,
-                  220,
-                  221
+                  220
                 ]
               },
               {
@@ -18599,9 +18743,33 @@
                   -1
                 ],
                 "upperTiles": [
+                  221,
                   222,
-                  223,
-                  224
+                  223
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  224,
+                  225,
+                  226
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  227,
+                  228,
+                  229
                 ]
               }
             ],
@@ -18649,29 +18817,11 @@
                 ],
                 "upperTiles": [
                   -1,
-                  225,
-                  226,
-                  -1,
-                  227,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  -1,
-                  228,
-                  229,
                   230,
+                  -1,
+                  -1,
                   231,
-                  232
+                  -1
                 ]
               },
               {
@@ -18685,10 +18835,10 @@
                 ],
                 "upperTiles": [
                   -1,
+                  232,
                   233,
                   234,
                   235,
-                  236,
                   -1
                 ]
               },
@@ -18702,11 +18852,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
+                  236,
                   237,
                   238,
                   239,
-                  240,
-                  241,
                   -1
                 ]
               },
@@ -18720,11 +18870,29 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
+                  240,
+                  241,
                   242,
                   243,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
                   244,
                   245,
                   246,
+                  247,
                   -1
                 ]
               },
@@ -18738,12 +18906,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  247,
                   248,
                   249,
                   250,
                   251,
-                  252
+                  252,
+                  253
                 ]
               },
               {
@@ -18756,30 +18924,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  253,
                   254,
                   255,
                   256,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  -1,
                   257,
                   258,
-                  259,
-                  260,
-                  -1
+                  259
                 ]
               },
               {
@@ -18792,12 +18942,30 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
+                  260,
                   261,
                   262,
                   263,
                   264,
                   265
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  266,
+                  267,
+                  268,
+                  269,
+                  270,
+                  271
                 ]
               }
             ],
@@ -18845,33 +19013,13 @@
                   -1
                 ],
                 "upperTiles": [
-                  266,
-                  267,
-                  268,
-                  269,
-                  270,
-                  271,
-                  272
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  272,
                   273,
                   274,
                   275,
                   276,
                   277,
-                  278,
-                  279
+                  278
                 ]
               },
               {
@@ -18885,13 +19033,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  279,
                   280,
                   281,
                   282,
                   283,
                   284,
-                  285,
-                  286
+                  285
                 ]
               },
               {
@@ -18905,13 +19053,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  286,
                   287,
                   288,
                   289,
                   290,
                   291,
-                  292,
-                  293
+                  292
                 ]
               },
               {
@@ -18925,13 +19073,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  293,
                   294,
                   295,
                   296,
                   297,
                   298,
-                  299,
-                  300
+                  299
                 ]
               },
               {
@@ -18945,13 +19093,33 @@
                   -1
                 ],
                 "upperTiles": [
+                  300,
                   301,
                   302,
                   303,
                   304,
                   305,
-                  306,
-                  307
+                  306
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  307,
+                  308,
+                  309,
+                  310,
+                  311,
+                  312,
+                  313
                 ]
               }
             ],
@@ -18999,33 +19167,13 @@
                   -1
                 ],
                 "upperTiles": [
-                  308,
-                  309,
-                  310,
-                  311,
-                  312,
-                  313,
-                  314
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  314,
                   315,
                   316,
                   317,
                   318,
                   319,
-                  320,
-                  321
+                  320
                 ]
               },
               {
@@ -19039,13 +19187,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  321,
                   322,
                   323,
                   324,
                   325,
                   326,
-                  327,
-                  328
+                  327
                 ]
               },
               {
@@ -19059,13 +19207,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  328,
                   329,
                   330,
                   331,
                   332,
                   333,
-                  334,
-                  335
+                  334
                 ]
               },
               {
@@ -19079,13 +19227,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  335,
                   336,
                   337,
                   338,
                   339,
                   340,
-                  341,
-                  342
+                  341
                 ]
               },
               {
@@ -19099,13 +19247,33 @@
                   -1
                 ],
                 "upperTiles": [
+                  342,
                   343,
                   344,
                   345,
                   346,
                   347,
-                  348,
-                  349
+                  348
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  349,
+                  350,
+                  351,
+                  352,
+                  353,
+                  354,
+                  355
                 ]
               }
             ],
@@ -19153,33 +19321,13 @@
                   -1
                 ],
                 "upperTiles": [
-                  350,
-                  351,
-                  352,
-                  353,
-                  354,
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  355,
                   356,
                   357,
                   358,
                   359,
                   360,
-                  361
+                  -1,
+                  -1
                 ]
               },
               {
@@ -19193,13 +19341,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  361,
                   362,
                   363,
                   364,
                   365,
                   366,
-                  367,
-                  368
+                  367
                 ]
               },
               {
@@ -19213,13 +19361,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  368,
                   369,
                   370,
                   371,
                   372,
                   373,
-                  374,
-                  375
+                  374
                 ]
               },
               {
@@ -19233,13 +19381,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  375,
                   376,
                   377,
                   378,
                   379,
                   380,
-                  381,
-                  382
+                  381
                 ]
               },
               {
@@ -19253,13 +19401,33 @@
                   -1
                 ],
                 "upperTiles": [
+                  382,
                   383,
                   384,
                   385,
                   386,
                   387,
-                  388,
-                  389
+                  388
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  389,
+                  390,
+                  391,
+                  392,
+                  393,
+                  394,
+                  395
                 ]
               }
             ],
@@ -19305,27 +19473,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  390,
-                  391,
-                  392,
-                  393,
-                  394
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  395,
                   396,
                   397,
                   398,
-                  399
+                  399,
+                  400
                 ]
               },
               {
@@ -19337,11 +19489,27 @@
                   -1
                 ],
                 "upperTiles": [
-                  400,
                   401,
                   402,
                   403,
-                  404
+                  404,
+                  405
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  406,
+                  407,
+                  408,
+                  409,
+                  410
                 ]
               }
             ],
@@ -19385,9 +19553,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  405,
-                  406,
-                  407
+                  411,
+                  412,
+                  413
                 ]
               },
               {
@@ -19397,9 +19565,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  408,
-                  409,
-                  410
+                  414,
+                  415,
+                  416
                 ]
               }
             ],
@@ -19443,9 +19611,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  411,
-                  412,
-                  413
+                  417,
+                  418,
+                  419
                 ]
               },
               {
@@ -19455,9 +19623,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  414,
-                  415,
-                  416
+                  420,
+                  421,
+                  422
                 ]
               }
             ],
@@ -19501,9 +19669,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  417,
-                  418,
-                  419
+                  423,
+                  424,
+                  425
                 ]
               },
               {
@@ -19513,9 +19681,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  420,
-                  421,
-                  422
+                  426,
+                  427,
+                  428
                 ]
               }
             ],
@@ -19559,33 +19727,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  423,
-                  424,
-                  425
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  426,
-                  427,
-                  428
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   429,
                   430,
                   431
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  432,
+                  433,
+                  434
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  435,
+                  436,
+                  437
                 ]
               }
             ],
@@ -19629,9 +19797,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  432,
-                  433,
-                  434
+                  438,
+                  439,
+                  440
                 ]
               },
               {
@@ -19641,9 +19809,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  435,
-                  436,
-                  437
+                  441,
+                  442,
+                  443
                 ]
               }
             ],
@@ -19687,33 +19855,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  438,
-                  439,
-                  440
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  441,
-                  442,
-                  443
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   444,
                   445,
                   446
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  447,
+                  448,
+                  449
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  450,
+                  451,
+                  452
                 ]
               }
             ],
@@ -19758,24 +19926,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  447,
-                  448,
-                  449,
-                  450
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  451,
-                  452,
                   453,
-                  454
+                  454,
+                  455,
+                  456
                 ]
               },
               {
@@ -19786,10 +19940,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  455,
-                  456,
                   457,
-                  458
+                  458,
+                  459,
+                  460
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  461,
+                  462,
+                  463,
+                  464
                 ]
               }
             ],
@@ -19833,30 +20001,6 @@
                   -1
                 ],
                 "upperTiles": [
-                  459,
-                  460,
-                  461
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  462,
-                  463,
-                  464
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   465,
                   466,
                   467
@@ -19872,6 +20016,30 @@
                   468,
                   469,
                   470
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  471,
+                  472,
+                  473
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  474,
+                  475,
+                  476
                 ]
               }
             ],
@@ -19915,30 +20083,6 @@
                   -1
                 ],
                 "upperTiles": [
-                  471,
-                  472,
-                  473
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  474,
-                  475,
-                  476
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   477,
                   478,
                   479
@@ -19954,6 +20098,30 @@
                   480,
                   481,
                   482
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  483,
+                  484,
+                  485
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  486,
+                  487,
+                  488
                 ]
               }
             ],
@@ -19996,8 +20164,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  483,
-                  484
+                  489,
+                  490
                 ]
               },
               {
@@ -20006,8 +20174,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  485,
-                  486
+                  491,
+                  492
                 ]
               },
               {
@@ -20016,8 +20184,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  487,
-                  488
+                  493,
+                  494
                 ]
               }
             ],
@@ -20061,9 +20229,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  489,
-                  490,
-                  491
+                  495,
+                  496,
+                  497
                 ]
               },
               {
@@ -20073,9 +20241,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  492,
-                  493,
-                  494
+                  498,
+                  499,
+                  500
                 ]
               }
             ],
@@ -20118,8 +20286,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  495,
-                  496
+                  501,
+                  502
                 ]
               },
               {
@@ -20128,8 +20296,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  497,
-                  498
+                  503,
+                  504
                 ]
               }
             ],
@@ -20174,10 +20342,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  499,
-                  500,
-                  501,
-                  502
+                  505,
+                  506,
+                  507,
+                  508
                 ]
               },
               {
@@ -20188,10 +20356,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  503,
-                  504,
-                  505,
-                  506
+                  509,
+                  510,
+                  511,
+                  512
                 ]
               }
             ],
@@ -20236,10 +20404,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  507,
-                  508,
-                  509,
-                  510
+                  513,
+                  514,
+                  515,
+                  516
                 ]
               },
               {
@@ -20250,10 +20418,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  511,
-                  512,
-                  513,
-                  514
+                  517,
+                  518,
+                  519,
+                  520
                 ]
               }
             ],
@@ -20298,10 +20466,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  515,
-                  516,
-                  517,
-                  518
+                  521,
+                  522,
+                  523,
+                  524
                 ]
               },
               {
@@ -20312,10 +20480,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  519,
-                  520,
-                  521,
-                  522
+                  525,
+                  526,
+                  527,
+                  528
                 ]
               }
             ],
@@ -20361,11 +20529,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  523,
-                  524,
-                  525,
-                  526,
-                  527
+                  529,
+                  530,
+                  531,
+                  532,
+                  533
                 ]
               },
               {
@@ -20377,11 +20545,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  528,
-                  529,
-                  530,
-                  531,
-                  532
+                  534,
+                  535,
+                  536,
+                  537,
+                  538
                 ]
               }
             ],
@@ -20425,9 +20593,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  533,
-                  534,
-                  535
+                  539,
+                  540,
+                  541
                 ]
               },
               {
@@ -20437,9 +20605,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  536,
-                  537,
-                  538
+                  542,
+                  543,
+                  544
                 ]
               }
             ],
@@ -20483,33 +20651,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  539,
-                  540,
-                  541
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  542,
-                  543,
-                  544
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   545,
                   546,
                   547
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  548,
+                  549,
+                  550
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  551,
+                  552,
+                  553
                 ]
               }
             ],
@@ -20553,33 +20721,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  548,
-                  549,
-                  550
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  551,
-                  552,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  553,
                   554,
-                  555
+                  555,
+                  556
                 ]
               },
               {
@@ -20589,9 +20733,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  556,
                   557,
-                  558
+                  558,
+                  559
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  560,
+                  561,
+                  562
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  563,
+                  564,
+                  565
                 ]
               }
             ],
@@ -20636,38 +20804,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  559,
-                  560,
-                  561,
-                  562
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  563,
-                  564,
-                  565,
-                  566
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  566,
                   567,
                   568,
-                  569,
-                  570
+                  569
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  570,
+                  571,
+                  572,
+                  573
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  574,
+                  575,
+                  576,
+                  577
                 ]
               }
             ],
@@ -20711,9 +20879,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  571,
-                  572,
-                  573
+                  578,
+                  579,
+                  580
                 ]
               },
               {
@@ -20723,9 +20891,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  574,
-                  575,
-                  576
+                  581,
+                  582,
+                  583
                 ]
               }
             ],
@@ -20769,9 +20937,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  577,
-                  578,
-                  579
+                  584,
+                  585,
+                  586
                 ]
               },
               {
@@ -20781,9 +20949,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  580,
-                  581,
-                  582
+                  587,
+                  588,
+                  589
                 ]
               }
             ],
@@ -20827,9 +20995,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  583,
-                  584,
-                  585
+                  590,
+                  591,
+                  592
                 ]
               },
               {
@@ -20839,9 +21007,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  586,
-                  587,
-                  588
+                  593,
+                  594,
+                  595
                 ]
               }
             ],
@@ -20885,33 +21053,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  589,
-                  590,
-                  591
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  592,
-                  593,
-                  594
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  595,
                   596,
-                  597
+                  597,
+                  598
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  599,
+                  600,
+                  601
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  602,
+                  603,
+                  604
                 ]
               }
             ],
@@ -20954,8 +21122,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  598,
-                  599
+                  605,
+                  606
                 ]
               },
               {
@@ -20964,8 +21132,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  600,
-                  601
+                  607,
+                  608
                 ]
               }
             ],
@@ -21007,7 +21175,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  602
+                  609
                 ]
               },
               {
@@ -21015,7 +21183,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  603
+                  610
                 ]
               },
               {
@@ -21023,7 +21191,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  604
+                  611
                 ]
               },
               {
@@ -21031,7 +21199,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  605
+                  612
                 ]
               }
             ],
@@ -21076,38 +21244,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  606,
-                  607,
-                  608,
-                  609
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  610,
-                  611,
-                  612,
-                  613
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  613,
                   614,
                   615,
-                  616,
-                  617
+                  616
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  617,
+                  618,
+                  619,
+                  620
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  621,
+                  622,
+                  623,
+                  624
                 ]
               }
             ],
@@ -21153,38 +21321,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  618,
-                  619,
-                  620,
-                  621
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  622,
-                  623,
-                  624,
-                  625
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  625,
                   626,
                   627,
-                  628,
-                  629
+                  628
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  629,
+                  630,
+                  631,
+                  632
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  633,
+                  634,
+                  635,
+                  636
                 ]
               }
             ],
@@ -21231,27 +21399,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  630,
-                  631,
-                  632,
-                  633,
-                  634
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  635,
-                  636,
                   637,
                   638,
-                  639
+                  639,
+                  640,
+                  641
                 ]
               },
               {
@@ -21263,11 +21415,27 @@
                   -1
                 ],
                 "upperTiles": [
-                  640,
-                  641,
                   642,
                   643,
-                  644
+                  644,
+                  645,
+                  646
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  647,
+                  648,
+                  649,
+                  650,
+                  651
                 ]
               }
             ],
@@ -21313,38 +21481,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  645,
-                  646,
-                  647,
-                  648
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  649,
-                  650,
-                  651,
-                  652
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  652,
                   653,
                   654,
-                  655,
-                  656
+                  655
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  656,
+                  657,
+                  658,
+                  659
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  660,
+                  661,
+                  662,
+                  663
                 ]
               }
             ],
@@ -21389,33 +21557,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  657,
-                  658,
-                  659
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  660,
-                  661,
-                  662
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  663,
                   664,
-                  665
+                  665,
+                  666
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  667,
+                  668,
+                  669
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  670,
+                  671,
+                  672
                 ]
               }
             ],
@@ -21461,38 +21629,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  666,
-                  667,
-                  668,
-                  669
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  670,
-                  671,
-                  672,
-                  673
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  673,
                   674,
                   675,
-                  676,
-                  677
+                  676
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  677,
+                  678,
+                  679,
+                  680
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  681,
+                  682,
+                  683,
+                  684
                 ]
               }
             ],
@@ -21537,33 +21705,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  678,
-                  679,
-                  680
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  681,
-                  682,
-                  683
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  684,
                   685,
-                  686
+                  686,
+                  687
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  688,
+                  689,
+                  690
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  691,
+                  692,
+                  693
                 ]
               }
             ],
@@ -21608,9 +21776,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  687,
-                  688,
-                  689
+                  694,
+                  695,
+                  696
                 ]
               },
               {
@@ -21620,9 +21788,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  690,
-                  691,
-                  692
+                  697,
+                  698,
+                  699
                 ]
               }
             ],
@@ -21668,10 +21836,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  693,
-                  694,
-                  695,
-                  696
+                  700,
+                  701,
+                  702,
+                  703
                 ]
               },
               {
@@ -21682,10 +21850,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  697,
-                  698,
-                  699,
-                  700
+                  704,
+                  705,
+                  706,
+                  707
                 ]
               }
             ],
@@ -21731,10 +21899,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  701,
-                  702,
-                  703,
-                  704
+                  708,
+                  709,
+                  710,
+                  711
                 ]
               },
               {
@@ -21745,10 +21913,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  705,
-                  706,
-                  707,
-                  708
+                  712,
+                  713,
+                  714,
+                  715
                 ]
               }
             ],
@@ -21794,38 +21962,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  709,
-                  710,
-                  711,
-                  712
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  713,
-                  714,
-                  715,
-                  716
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  716,
                   717,
                   718,
-                  719,
-                  720
+                  719
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  720,
+                  721,
+                  722,
+                  723
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  724,
+                  725,
+                  726,
+                  727
                 ]
               }
             ],
@@ -21869,8 +22037,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  721,
-                  722
+                  728,
+                  729
                 ]
               },
               {
@@ -21879,8 +22047,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  723,
-                  724
+                  730,
+                  731
                 ]
               }
             ],
@@ -21915,18 +22083,18 @@
     }
   },
   "previews": [
-    "cf336f61051aef48019d6fc0ec7ab5685e4129a58c708b1844c7583434582f62"
+    "6f2f2361cd1200b9f48468ddd6ae5122b1dc0c898e9b34c4685e68e2502fe693"
   ],
   "blobs": [
     {
-      "sha256": "76ad4740c2348823920eea16b67ddcbcbccebffc90854372fe4adf84bf343550",
+      "sha256": "e9233aaaae5686a3107eb6c1c2523ebd42bdcf0ff50a2f16e85d767be345cb3b",
       "mime": "image/png",
-      "bytes": 80144
+      "bytes": 130236
     },
     {
-      "sha256": "cf336f61051aef48019d6fc0ec7ab5685e4129a58c708b1844c7583434582f62",
+      "sha256": "6f2f2361cd1200b9f48468ddd6ae5122b1dc0c898e9b34c4685e68e2502fe693",
       "mime": "image/png",
-      "bytes": 97659
+      "bytes": 152226
     }
   ]
 }

@@ -6,6 +6,27 @@ const ROOT = resolve(import.meta.dirname, "../../../..");
 const SUBREPO = join(ROOT, "harness/object-gen-v2");
 const DEFAULT_PALETTE = join(SUBREPO, "palettes/fable-city.json");
 
+function resolveGenrePalette(args: string[]): string {
+  const GENRES = [
+    "hunter-gate",
+    "gothic-manor",
+    "occult-zombie",
+    "murim-wuxia",
+    "farm-valley",
+    "wasteland-ruins",
+  ];
+  for (const a of args) {
+    if (a.startsWith("-")) continue;
+    for (const g of GENRES) {
+      if (a.includes(g) || a.includes(g.replace("-", "_"))) {
+        const candidate = join(SUBREPO, "palettes", `${g}.json`);
+        if (existsSync(candidate)) return candidate;
+      }
+    }
+  }
+  return DEFAULT_PALETTE;
+}
+
 function runPy(args: string[]): number {
   const res = spawnSync("python3", ["-m", "objectgen_v2.cli", ...args], {
     cwd: ROOT,
@@ -45,13 +66,13 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "init-batch") {
     const hasPal = hasPaletteArg(rest);
-    return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", DEFAULT_PALETTE])]);
+    return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", resolveGenrePalette(rest)])]);
   }
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
     const isTerrain = rest.includes("--terrain");
-    const defaultPal = isTerrain ? join(SUBREPO, "palettes/beodeul-ground.json") : DEFAULT_PALETTE;
+    const defaultPal = isTerrain ? join(SUBREPO, "palettes/beodeul-ground.json") : resolveGenrePalette(rest);
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",

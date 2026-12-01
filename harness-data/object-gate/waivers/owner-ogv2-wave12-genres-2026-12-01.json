@@ -11,1904 +11,1904 @@
   "note": "Wave 1+2 6개 장르 동시 구축(murim_wuxia · gothic_manor · wasteland_ruins 증설 + farm_valley · hunter_gate · occult_zombie 신규 번들, 총 262종 + 10종 오토타일, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
   "items": [
     {
-      "pixelSha256": "f1d354c19592959dc769db540d129d00ff7f951d8a29cc3d5355fa130c34f3ba",
+      "pixelSha256": "0607dc77f631bb801cfb6b459c6b6a88a4ca4a3ff25d035531a1b11b8e260899",
       "kind": "structure",
       "label": "murim_wuxia/mu-ogv2-bld-sect-main-hall",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "584ca9f0c205c2d07fc7f6e0c422c8a52bb41757f21a425ae0c3f4be145625c6",
+      "pixelSha256": "8e94817140a1272892d0e2d93a2dfba57616ddadc9d5ef919fa462996d02b48a",
       "kind": "structure",
       "label": "murim_wuxia/mu-ogv2-bld-inn-keshe",
       "width": 96,
       "height": 112
     },
     {
-      "pixelSha256": "75506eba029977f6c6fad9597e92f60f2ece4ba45a9f59c4f6ef8cc92e200b45",
+      "pixelSha256": "7a116dbbb8289e1fccfdeced7695cd62d4cc65ae5d4db5ffebc6adb58999726c",
       "kind": "structure",
       "label": "murim_wuxia/mu-ogv2-bld-pavilion-sword",
       "width": 64,
       "height": 80
     },
     {
-      "pixelSha256": "b7afb883a59257c959ad52a773d33d88c181ba0fb0c83f2079d99e310f69a44c",
+      "pixelSha256": "ca47b2ce6be20e44261ec3a32f8c4804acb5454d89a475ea3c9142b619429da6",
       "kind": "structure",
       "label": "murim_wuxia/mu-ogv2-bld-scripture-tower",
       "width": 80,
       "height": 128
     },
     {
-      "pixelSha256": "471514b953ab427980115331c068f9ec1c5fff6bcec489eacb4d33ae95a764c1",
+      "pixelSha256": "aeb4e4ab442c95295912e9cb22e5be1e7c55ed02c29c08d9618d1a9f7aedb0c9",
       "kind": "structure",
       "label": "murim_wuxia/mu-ogv2-bld-biaoju-gate",
       "width": 96,
       "height": 80
     },
     {
-      "pixelSha256": "437b9b4e31bddd3364615e5750d3490296dd94639b2eb545bd7f44967b4295b3",
+      "pixelSha256": "352ee44310feb82ae26a4caf3afdf8c60c28108b737589a736ae54f7aaa77acf",
       "kind": "structure",
       "label": "murim_wuxia/mu-ogv2-bld-elixir-hall",
       "width": 80,
       "height": 96
     },
     {
-      "pixelSha256": "f6a2656d5174efd24bbfac71177a53d8b66304e245b13725ce56f83112442900",
+      "pixelSha256": "1c7e777c9b0f90fb9c9770dbbdfef428dd880c935de3cd16fdd0ae06374fc208",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-ogv2-alchemy-pill-furnace",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "66adeb43da19edbd55d9f2ecddd3cfb58531a41f822bc2ecc61fa8155550924a",
+      "pixelSha256": "d60a9ae7a2bdaad1270531cd7c188194c9795e76ba9245ada7fa0ffe48ca723f",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-ogv2-ancient-sword-stele",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "751ea248a12c0319b38c49ef65d4120e95fb3c982804f4693020615233f95a43",
+      "pixelSha256": "545ca208e23edbb9d91bc9d81c87612c566f665513760f660badf25c2b0a85fc",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-ogv2-eighteen-weapons-rack",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "23fde4c8aec41a6e22bb8fb2596cb723158ef245a8315030453cb8f0c5f39352",
+      "pixelSha256": "850a785670995b5f34b0c4b9eb4ddb29c1e880dbcb470247b0c90435a04e0f76",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-ogv2-inn-wine-jars-counter",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "536cc1fc93774917b2545edbec6ebf3fcf8bb40d6a4cde7af749d24882066d4c",
+      "pixelSha256": "bcf4121cd63d69d35580f04909cb2a1654716574e92288c32b28011a25f49a80",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-ogv2-plum-blossom-poles",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "c12f5c64d5ff88ead4be955d260cc5520e3d92174b3dafc0579a34f9094a73b1",
+      "pixelSha256": "a4cf41d930c55ab819e3fd37380b09868dbc91290571374eac4aa5f9e9b010a3",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-ogv2-wooden-dummy-trio",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "57059d94caec7ea3eaac023e8af87cda251cd1e4c6926ad22e4a05cb124f51e0",
+      "pixelSha256": "818110d43d689a6abfb83ee6a12552a8a30ddd9bd14ae403942ceb9158a1397f",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-escort-bureau",
       "width": 128,
       "height": 112
     },
     {
-      "pixelSha256": "a4cfa04079ab5cdcdd8464090aa8a85a52120baabbca3d41962e7ffca988dd20",
+      "pixelSha256": "1dec25d4d7eede90dedf40e81fb2fbf2e37c7fb0130004f38572d7e6b7a194e6",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-grand-inn-2f",
       "width": 128,
       "height": 128
     },
     {
-      "pixelSha256": "6e2c12229f70aa4016b76a585e3a49a6fe4add4836eb38f09166dd0d4ba15d42",
+      "pixelSha256": "c62f29426458491ba594b85bd35760ebc1adcb8d261d9654891d947f539d7868",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-courtesan-pavilion",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "fdc34b0834b0cabfa6bdc4afc819dd3ac57d30403d0bec262933232d7659abe2",
+      "pixelSha256": "021220eeb5e3527843a30e331ac7295d237cd5915e22cfc626fb114e4e6e4a0c",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-black-market-den",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "2c5280b5606a227d39f1f2e84dfe1f7cfd65f2745792799f24333e34f508bd39",
+      "pixelSha256": "84015cafd5ed3df25ea86c7408370945c589d594be12888c5dd4e2697e24c9c8",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-herb-drying-pavilion",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "fe034048320776e12ed9a3d5211a0e06908a6b6da43741a27f39feaaba58ecf3",
+      "pixelSha256": "59bc747be491e86784bc6067d2fdcc3dbd333fd407204e33a45721f90f232037",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-river-ferry-dock",
       "width": 96,
       "height": 64
     },
     {
-      "pixelSha256": "8e93b353d37957d2c224a8bdae0552fc34109521e0c894c3a29b005dadb236c8",
+      "pixelSha256": "81adf6962a442becfe89ca17403c537abe1ab4f2c2c2a4187961269b3c51fe76",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-spectator-stand-n",
       "width": 96,
       "height": 64
     },
     {
-      "pixelSha256": "49832984aa23fbd5fde4f625743638886491f2c78faf2e88aa11217f6e93a414",
+      "pixelSha256": "25275883fb514ab5e748f21a2ce162eb40a7b1e5142a4595de04518c35cfdf87",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-tea-stall-canopy",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "34cfe4071a7665c47dd312b527c8d832a733595963bd90a0c99ff8b67b99b6d9",
+      "pixelSha256": "76456cd56603fb734875cf20c9d1bb7575f60ba8786099f363ac72642dfbe3b6",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-diviner-stall",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "4250db0608360d1d54f6dbf7278305f379602aa5be9ffc02a80cb7a37bb7a278",
+      "pixelSha256": "27d6d99302ea2480f5a844f3161951759a45119084418a0201f1e673d3c9cb7c",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-weapon-rack-outdoor",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "d322605e0da54d01f95a080775fcbc569cb9bdfb53c711f2faa74125f373d98e",
+      "pixelSha256": "d46b889910d1983e359d445d16803f833a78128e2595c893b62dd61799aee5db",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-wine-jar-pyramid",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "976e9fd32a1218aa690152696cf35a20b79f29b9b36dd933ce0a11e74febd7d2",
+      "pixelSha256": "63d875367db193ff3390db556b1b14e04806ecc0c9f7670faa63bf702cefaab7",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-horse-tethering-post",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "dc2f904583a10d531e2a977fde5a0c6fd7e1a08c15689e9adc788975dff1f0cf",
+      "pixelSha256": "2d0cdb725862d0504b3f7c2b7748ffff2f51c2fafd0dfea35b8b38a3de559e75",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-sutra-pagoda",
       "width": 96,
       "height": 144
     },
     {
-      "pixelSha256": "56f8f137943b494b6ca059b9a7c0c22d8d6feb152dff259f4f25890a28ae38b2",
+      "pixelSha256": "50bb25e89054bdd3f378d64d5bf5c3feace6c5db2938fe836add7ab79beff492",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-alchemy-furnace-hall",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "0e1ad6a786c8219f1c0a66109cc2c8ab93a8b2c16df044a94a56d706f9ab581f",
+      "pixelSha256": "d92ae275b8c305fdd25b40f7d951531b93076c413cd1f203907f72fb29cb7e7b",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-demon-blood-altar",
       "width": 96,
       "height": 80
     },
     {
-      "pixelSha256": "11d144a2c763a1d3e5b4f68c1df59b05d8e240c81790dcdf926e0fd3bd20293a",
+      "pixelSha256": "51694b98742d957027d6d0f226962e74ecf4bd2645cf3041e13c256abb85b0c9",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-poison-valley-cauldron",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "afd45917d0c9aa7213eb3a5725ff52410d63b5def4326d3b34162e8f0a91f76a",
+      "pixelSha256": "1e4542021759d4822924eb0f91e930d1179d310c9383cb675f08773408743393",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-sword-graveyard",
       "width": 80,
       "height": 64
     },
     {
-      "pixelSha256": "ae87b92c8666f2392c4051944f72ef193c8a82e80e93a08900880e0535941aa3",
+      "pixelSha256": "6e13c15e6bbc44bd0a912c70cbabdf43766189da1008df233f5d360b87fe4eea",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-plum-blossom-poles",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "75ef123f57faffba45971c674cbdef33f482bcb19aa654abe74cee1c46798c9b",
+      "pixelSha256": "37566cf07dfbeb2f93eae6ed0aa78f077179280a62ea5e3a74bcbe894488f2d0",
       "kind": "front_prop",
       "label": "murim_wuxia/mu-w12-wooden-dummy-pair",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "1d9dd6d29b37bd69ee6685f8dcb30d24d62eaeac87a37535cac0e91f8d201d91",
+      "pixelSha256": "5de3571afe180d317df454fd4ecafb608149e7035443adc7cbaff0888d7716b2",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-bamboo-bridge-v",
       "width": 48,
       "height": 80
     },
     {
-      "pixelSha256": "1d1cbe5a40d3bbe334abbde3d0041c919b51a4fd439e70042c0a45fe76745451",
+      "pixelSha256": "5d3de7341a7c58e9ac5f3fa7566fba4999e85aa79cf71fbe910a573482867b7a",
       "kind": "organic",
       "label": "murim_wuxia/mu-w12-weeping-willow",
       "width": 64,
       "height": 80
     },
     {
-      "pixelSha256": "d2f600e679eb17896f3e5fb1161611108db57ad0c89d6e7395e0696795b111ea",
+      "pixelSha256": "65c1ef30c6025258e8743ad65306c7fc18b3bc767c4c4ab70fefc61f2aa117f3",
       "kind": "organic",
       "label": "murim_wuxia/mu-w12-red-maple-tree",
       "width": 64,
       "height": 80
     },
     {
-      "pixelSha256": "f7bcab41cf6a85502ffab5340c4d005f61c86c3c1adda80b35c31171b33d2fb5",
+      "pixelSha256": "be957c1cbbcc20f92b81e5e01bba6093b1e3d40dae8dbbabb44b5c621c9c5799",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-stone-chess-pavilion",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "b89a1963248b96820a3626ac814f2759a89ed81635dd21a49a4f60f3ede69e5a",
+      "pixelSha256": "ece06939c7a5ac18fbb5b4ab1aef7abcdb066110d60746104596ee39055ca7d7",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-cliff-waterfall-pool",
       "width": 64,
       "height": 80
     },
     {
-      "pixelSha256": "3ac903361357176df69d075920b070e2e59b4f616a1473c91e138cb7869c0821",
+      "pixelSha256": "988000677e37ebe20fcd2d7b60f3a1d134704fa89a933185dac114b211d917f6",
       "kind": "low_furniture",
       "label": "murim_wuxia/mu-w12-in-banquet-roundtable",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "96c2066769701f72f6585b0a377da7e0b237ac31d70972717db0f5fca07cb08e",
+      "pixelSha256": "d0b2b6e09ebcc468275d0acefdc8c9744800967c2b0e6d84a0e393c592c9e168",
       "kind": "tall_furniture",
       "label": "murim_wuxia/mu-w12-in-pill-alchemy-stove",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "0f570178c0883c5ae22480ecaa7802a57e33ced141e5850240e4c9d7760c04b8",
+      "pixelSha256": "5db3a6bb8b6f4be90cfb2777580f4c2ed0c14764a400ee87a4b851be38f683ac",
       "kind": "low_furniture",
       "label": "murim_wuxia/mu-w12-in-escort-strongbox",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "40c4e35db262cbf81e452e2cba5af5eee4a8a119a6fcd1a305e31fee4773e603",
+      "pixelSha256": "ca5d9e0ab19a49eef468acd05fe6451fd9c198e44305872e5d14beae0a449562",
       "kind": "tall_furniture",
       "label": "murim_wuxia/mu-w12-in-hidden-weapon-cabinet",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "d862f0c8ffa0c3c378528ddde25fa47782109a04ec83392ba40ff9d77047c2dd",
+      "pixelSha256": "4bda8ed765a4796a89afc573a72929a0095b28da89550b3ee8f4fde5aad68ea4",
       "kind": "wall_mounted",
       "label": "murim_wuxia/mu-w12-in-calligraphy-wall",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "647034fc69f9dc9c70c5d23fb8367a07e425a08706e25ed5f08bd8d67ee61ce7",
+      "pixelSha256": "9ef0ab93703fd1031f96ba8ef072f654b5675af720cb3ccfa8856b850c1adfde",
       "kind": "low_furniture",
       "label": "murim_wuxia/mu-w12-in-bamboo-bath-tub",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "3bc600954caa5b945c9236ebc67617111539c02027a504eff0bfe7d0099f1aba",
+      "pixelSha256": "5cf98c460b78bdecfb7bf0da28b8dccd196ad56b02f8edf72185909b8d6d6f63",
       "kind": "tall_furniture",
       "label": "murim_wuxia/mu-w12-in-wine-cellar-rack",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "98e06fe44789761bbb6b8f93a51b5b245974f6749bfcf9f260725a537297688b",
+      "pixelSha256": "d45d175c6a6dfe94882982121ab09b86781692e6b720aa4ccef11a0a9368ebfb",
       "kind": "tall_furniture",
       "label": "murim_wuxia/mu-w12-in-demon-throne",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "1bfaf168bf57e29a289037fbdbcc80599b06c50297898a858e103c4076f68068",
+      "pixelSha256": "bd56cf622143d1e9418fae4cdf1c0dda13dfa0d22e206227082b0eced68e5a75",
       "kind": "low_furniture",
       "label": "murim_wuxia/mu-w12-in-tea-ceremony-mat",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "72854b9f673a74f001d59e6b6c1f485dc56f82cd0410ae70825e47acf370aaeb",
+      "pixelSha256": "4783ecbb85af56829dc2eb13a91b687ebc438354ec5728b684819363ef831e42",
       "kind": "structure",
       "label": "murim_wuxia/mu-w12-in-prison-bamboo-cage",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "ff491a1d13f48708be66df235dd1f1528185396d17e1508f07380a574bac6f70",
+      "pixelSha256": "38270048e58770c83bcf8f900deaa66fd5cc38b6e97a78b870e3969ff27704d2",
       "kind": "low_furniture",
       "label": "murim_wuxia/mu-w12-in-map-strategy-table",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "ca29373f5a0150755a2a08258c6b3007c2fb3d6d69c3cf97a3dbf4efb7e6de89",
+      "pixelSha256": "d7b6c3213ccf6691502ee2a96cf78d6ed5652b7f7fe694e6969ec478019f7e20",
       "kind": "tall_furniture",
       "label": "murim_wuxia/mu-w12-in-incense-brazier-tall",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "27e56e75b782bff9aab8743efa535347b813e7fd6cd71abbdf0e28b63dd3041a",
+      "pixelSha256": "1bdd5a3c905fcb5a4406ff1beb1cc79e1b661e2f1c8ee63fc60be301f726e1ae",
       "kind": "terrain",
       "label": "gothic_manor/gm-w12-ter-cobble-dark",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "9e3d4d48d08c102e531298ca1232348c699da6ca6d1643b2f6e3f163fc9022ce",
+      "pixelSha256": "231948121951244b1722f37978470cc35c1220cfc753493059c945b2d3141acd",
       "kind": "terrain",
       "label": "gothic_manor/gm-w12-ter-graveyard-soil",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "0103dcfbc6949e2ce010924309acb6620d1c22e77e29867ac1d01240c2a8673b",
+      "pixelSha256": "31f89826f68da0d3dd3614906016570a019a503ff9d0d7475afd30587419b83d",
       "kind": "terrain",
       "label": "gothic_manor/gm-w12-ter-dead-lawn",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "b54efd8ca01778a3bada98d3dc4310cc16ad56d9fac5e3e58417f227efb891ab",
+      "pixelSha256": "06e40eaf5f396c0c0c594600794dd79978dc9412a1cd985151fc36799f6176d1",
       "kind": "terrain",
       "label": "gothic_manor/gm-w12-ter-manor-parquet",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "739ab10feccf8503d0e628ade97850231562bbc5e876d9a5daae88770d255ea9",
+      "pixelSha256": "511f9d2ff2133aaa20ca4cfdc94c9d23d9e5ef7c1392264c310a5f3c980dc0e7",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-manor-main-wing",
       "width": 160,
       "height": 128
     },
     {
-      "pixelSha256": "d693c918199d53fbf67c6e023bf03bc332289d9163d4c95fcdbdf72b9fcb8f9c",
+      "pixelSha256": "d5e3f76b18d70fa59afbf5a4cc2b1948815da1320ca731c424d0f017d604c66f",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-crimson-chapel",
       "width": 128,
       "height": 144
     },
     {
-      "pixelSha256": "51b6adfa470d22f105bb57bbcee5f5c8b1d70504b834cc8ea8f0cba5c8e9ec20",
+      "pixelSha256": "667aee9d87fe90c4b2bcfca9648a53ce05aed309b4c4d35074c656adfd15220f",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-clock-belltower",
       "width": 80,
       "height": 144
     },
     {
-      "pixelSha256": "36d3891953499ab084a9a4da275363b5e1c3e5c807b7e9fa58244a253b757b63",
+      "pixelSha256": "413c9d4eca4740ae194920a61206528b4823206106b1502ec6431eb4771182ef",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-family-mausoleum",
       "width": 80,
       "height": 96
     },
     {
-      "pixelSha256": "3968f059111fa6e519af6666f2d6967ba1e4bf07a43dc38dbc562467c8ba620e",
+      "pixelSha256": "25921dafc8186414c48f3bc3d0a901e8efb9869e0c3c9a48c8b64889445b36e4",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-conservatory-glass",
       "width": 112,
       "height": 96
     },
     {
-      "pixelSha256": "4aab578b457768b1394fd92e9f0cf84a239d1393607545a89a652ae958369625",
+      "pixelSha256": "5b86a93478a58df231c9a91b09ea625bcc0ebadd107b8e2c81554195c8411d3e",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-caretaker-lodge",
       "width": 80,
       "height": 96
     },
     {
-      "pixelSha256": "a99a4bdf634d9a60ddb6d5de24811c63b0748a9456e76569751c196b7cc64512",
+      "pixelSha256": "c961d3c73dfd144fcf5ee854aa0701a72e68e50ae815ed8445f821cc22b14724",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-wrought-iron-gate",
       "width": 96,
       "height": 64
     },
     {
-      "pixelSha256": "f07ce3a9796ceabd7a5b708820a4d86d0b1a4cc5f42d551f18a2a73288fd0933",
+      "pixelSha256": "5914130f3ec9ca46f2decc90f1b88fbdd02e1a52f6aa7a870350374926cdb23c",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-stone-iron-fence-h",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "e23acd5541a7764c5f98f9251e51e14d4d810262dc2cea21bcfbc917b7a22ec7",
+      "pixelSha256": "6d8ada14a3176e06c6adf8cefb1ef84972ac2c4dc1d823fddadd86e9d5e3cd86",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-gargoyle-fountain",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "e9eb7bce0cc9bfc4ee17b078a020aa8e8bf2a0a196efd861efb89bc346ae566e",
+      "pixelSha256": "84b183a57dff162b683cfd6399d3a2fb80bf2615fa6eb5353b683f3e685bbff2",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-weeping-angel-tomb",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "2ee0dc4f1b260b25b80cb8d3720be23504bec7521e271fc58187cab430398faf",
+      "pixelSha256": "367d6ec5db35e97bf4ea7e4d82b0a4fe18841b1e7de410ac1fbe961753434784",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-open-grave-coffin",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "e64fc1789e74fe1e294e8e09bb2070e717e5c395327ecb1678ad9e1f0fc31913",
+      "pixelSha256": "85641fb05cdd7fca9cb0bbcfa7ccb590d11756c034969b2f1510e647a353b587",
       "kind": "front_prop",
       "label": "gothic_manor/gm-w12-tombstone-cluster",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "9006792d7c5f170357ae584918486b8c4051610c4af72ab22a41bcc3fbc73272",
+      "pixelSha256": "19bfd26f8839be367e15bf676c987774f085b409833f94efb7d97344d85de1f1",
       "kind": "organic",
       "label": "gothic_manor/gm-w12-dead-oak-ravens",
       "width": 64,
       "height": 80
     },
     {
-      "pixelSha256": "246fbef1ccaa7ebc799d75b5f98e9c448eae960d655b2ba38724250d72f663ed",
+      "pixelSha256": "a58b1fec5606098ed0bcfb0223269c7ef127aa4efe738748ef5f6a9976c0c904",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-hearse-carriage",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "9299057428220e1068cc25e4c09b08a5133fee7e114dcaf93d8880798c5e2ff2",
+      "pixelSha256": "1f25f51198433ecdcf254fc24ee560dd69470196feb4f04cceb22af65334c636",
       "kind": "front_prop",
       "label": "gothic_manor/gm-w12-gas-streetlamp",
       "width": 16,
       "height": 48
     },
     {
-      "pixelSha256": "200952d6439dbc47d83465e4ba916132a00b434665e97d445afd548d459f10f7",
+      "pixelSha256": "03998a9e3f492ea3eb91f09db5ef6ac3e0ad5dbb68df44aeffd1ee66227b517f",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-stone-iron-fence-v",
       "width": 16,
       "height": 64
     },
     {
-      "pixelSha256": "dfe6a50ad2fcd96c7a057248cf1715360b5b2a169d7680051919d1877f70c90e",
+      "pixelSha256": "6a5fffe988ebed79bb615702d874581b85c91db7d7c4569e5e4c9b7b5233bf62",
       "kind": "organic",
       "label": "gothic_manor/gm-w12-thorny-rose-hedge",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "629c299195b3732edaeaeee5a8b062d626ca36cb2ec82ca2f86217470cc9bcf2",
+      "pixelSha256": "c8188967c62e4625a02bdc9d35100817af1e78642d6b040d4613a8ae4e3efb3b",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-courtyard-well-cursed",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "230461fb2374f7273cc65388e66735a940bc8c681501a614a62ef529340b38bd",
+      "pixelSha256": "5769bffe4789fba58577e1c059234213f4a4d2e598f9e18b1446dadc28e03c24",
       "kind": "front_prop",
       "label": "gothic_manor/gm-w12-gargoyle-plinth",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "f3c7ceb2ea788355f3dfd394b51603994040d0a2294780fad9562c0c79fecc65",
+      "pixelSha256": "60577f46566f0caad8d76e003f5aa207457c414e0318f1addff74e8769bf8c03",
       "kind": "front_prop",
       "label": "gothic_manor/gm-w12-withered-bench-urn",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "223b128e724a0e94f65b22b8d5d6124facc26a7d60af3ba95a8f825da0c3a5d9",
+      "pixelSha256": "faf3057fb002d6103ce9b75bdbef336f75be0dacca12c1d2fd3777a5518a9c3c",
       "kind": "structure",
       "label": "gothic_manor/gm-w12-in-wall-wainscot",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "a3b92d832aa606a5a72b1659d5e72b5fcb3ff84afb0795a845533901b76c244b",
+      "pixelSha256": "dbf5cec6e10514d5d9427eb23c080aec0c176168999778e5a0a387f5e9b1fcc1",
       "kind": "low_furniture",
       "label": "gothic_manor/gm-w12-in-crime-scene-rug",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "8b2453ad6ce3ed375fe434302ae362312fcbaa4d3d73e03577f2158e5b16b98f",
+      "pixelSha256": "24bdd04b4daf2a91fb13a7a88581982398f0af7880305f60b346387d166065be",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-detective-clue-board",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "4682e1d779ed9d95bd23fea2440fd32fffc22f78d0af4a6194393c09a6c27d26",
+      "pixelSha256": "2c2631c0c4a23e001de6823159492daa7661a17b29379c09350aa2af6932a485",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-secret-bookcase",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "87c30a7b0adf92c235ee9d13961e287708510429108b6d58e7831d23d51f84ba",
+      "pixelSha256": "031714f0e3c8f52fc264c1781dbfce1b747ea536fbcaa24676fbc4ed78e34c2b",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-gothic-fireplace",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "6cd5b10952ae87a4a62e9c620d72245ff5496d0f49ea4cac79cb6446274e944e",
+      "pixelSha256": "12b22c0daba90137374b30775eb07ee3c80a98218d2dd85bbe591e558858d545",
       "kind": "low_furniture",
       "label": "gothic_manor/gm-w12-in-vampire-sarcophagus",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "3d31d47a95ff786688ae56567d4663d9c27f67409b237c6e60283fad45a65fc4",
+      "pixelSha256": "54c685ed313b6dc626ef25ae55e17d23fc75ab886107ac326d731001a8c0b4fd",
       "kind": "low_furniture",
       "label": "gothic_manor/gm-w12-in-alchemy-autopsy-table",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "956bbc22efc30b22b653c70410c2ce6c3156471e5cb30cdfa94b58977b21d3ba",
+      "pixelSha256": "dd36adb1407172ad72658bd7d4715321278366df0a973f443b32544315a56e43",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-cursed-mirror-vanity",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "a25cd56a1a234c27775acd84de74505f29905d8d57b8a1a7bed2d3abc3910196",
+      "pixelSha256": "8c94b2bafca5c3fa05374c69156ae819b0f57b0ce40ce06f67a7c13881faf234",
       "kind": "low_furniture",
       "label": "gothic_manor/gm-w12-in-long-banquet-table",
       "width": 96,
       "height": 48
     },
     {
-      "pixelSha256": "2ef3f00505833b9cd985d0296247df309ce3c35f9e73d0f0b34b24b58e915e70",
+      "pixelSha256": "cca60aefa903b9b5f530ae5fd0ef519ad9320879eead136fdc14cacb16c8486f",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-grandfather-clock",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "56165183a84dcdfb0cd8a5d7fff1461dcfcb40d367f02dc095f5ec6dbfe5c44e",
+      "pixelSha256": "e781926ce53e053cbb0e1bd2742aa1e4514deb443e52877895a0922cc899afc8",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-canopy-fourposter",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "423d756b68ca2ed030fc287ae6eec5c77d9450bd885ca4eec6a60dc58f5e439f",
+      "pixelSha256": "258a77c937c66635a26cc466a6e6f8e685e557e17cf2d7b3650b4caa88d20673",
       "kind": "tall_furniture",
       "label": "gothic_manor/gm-w12-in-suit-of-armor-pair",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "0e01521066c32ba501a9f0dc77cc96b76ffb009e157a10d279c4a6765c1bd110",
+      "pixelSha256": "8e762dcdbe4ff83eed2a7dc4284406a0e39a0cf45ce6bbc28c52b56b410cee71",
       "kind": "terrain",
       "label": "wasteland_ruins/wl-w12-ter-cracked-tarmac",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "41bffdd2e9f64029cd0bbb07d1acd5ee8be297f3ca7b864d87d0b8a8186227d7",
+      "pixelSha256": "d43262b0dff69737c1cb52c0f4d9d9c7792e640661ba9e36214e4e0ee2dbcbe7",
       "kind": "terrain",
       "label": "wasteland_ruins/wl-w12-ter-rust-dust",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "29258c0996f44a7ac7ad53327fae7dac243b7454ec48811280a41b1945aa7537",
+      "pixelSha256": "d182d79c51a6f027e59c2d14405304e19f3c2a09b98d6676c5b54e0da168535f",
       "kind": "terrain",
       "label": "wasteland_ruins/wl-w12-ter-bunker-slab",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "68f0d0fba260955a262e6324397b890f5b0b39fd759fa7a71bc78849c87d8a1e",
+      "pixelSha256": "3aa7eb663656a0ef3fc46cf548df9e10068b281b93aa935e49772b672fa7534b",
       "kind": "terrain",
       "label": "wasteland_ruins/wl-w12-ter-toxic-sludge",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "0e3670b3948c8d6c651eb85d1b49d39312895a9560dc85c494fc02e813279380",
+      "pixelSha256": "02d102552f3db9f877629c2000df8d8128b28d39979c61622ffd338a9adf919e",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-vault-blast-gate",
       "width": 128,
       "height": 112
     },
     {
-      "pixelSha256": "c2d2c12b884e0362dad98d2c61691fdf5ff3a893f7fa0a646a82e316233b7767",
+      "pixelSha256": "cf44f681f2c09f560c6d5f68525f633fcfeae571c861f6d47b9a0c9d5e3e0168",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-container-shanty-2f",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "89e3f235ad0867e173f1c93779e93b4be439552c569d0cd9f62174971b48c18c",
+      "pixelSha256": "348b4dda83d8d23bc0ff208ac264eed9c21fb5267607f5bf48ee839f9f422d69",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-scrap-saloon-bar",
       "width": 112,
       "height": 96
     },
     {
-      "pixelSha256": "7fd85bb0602b147be4147bd4d08db66d5f2fffc387b2953eaa5712e03fe73ea7",
+      "pixelSha256": "34d58976cb617ead6f99dc21ce33553c001137bb4aff285f739184917653763b",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-water-purifier-tower",
       "width": 96,
       "height": 112
     },
     {
-      "pixelSha256": "7c9dd6959ed451c58fb86259945845e92a31d9a61c58548676a9d83892b1eaca",
+      "pixelSha256": "dfecdf92d8c3e54795bb3f3665d0754d3df0665f43f36ccb86f2330a3ced0529",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-wind-solar-station",
       "width": 80,
       "height": 96
     },
     {
-      "pixelSha256": "f7e17defce9bd1cf67b157cb9faad8dae4298be57da8ae99c54dfb3ec2fb0c60",
+      "pixelSha256": "b4658ca522d850e2de8d5d03cdcb2914787f0db1933a2af560565a89676e9f07",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-scrap-gatehouse",
       "width": 96,
       "height": 64
     },
     {
-      "pixelSha256": "16825aa332e646cd0ab2cede0d33323aff92bfb16acd8a82b9ab0a1b30cfbcbc",
+      "pixelSha256": "7d1a64f6336787cc99eb41497a8c5a854cf6f49305570b148d46b835324d276e",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-corrugated-wall-h",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "accf5807489eda1e8fb8c649bd6b4f8ca1f7c156fefb5b08c33b724db666ff99",
+      "pixelSha256": "a10c9b20dee8431128282a24afc0c582e7e126edc4c83e141c2179dbaaacf35c",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-corrugated-wall-v",
       "width": 16,
       "height": 64
     },
     {
-      "pixelSha256": "7baf5634f237878835989c5d721cc100b04188dc6ba65e9bd0e01e6d5b7cedb0",
+      "pixelSha256": "6d38e8d3167e86474fa3135b66b7b8fc2eccaeb8f3eff8e4dc7e4aa5a89e680d",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-armored-rig-truck",
       "width": 80,
       "height": 32
     },
     {
-      "pixelSha256": "8809980f656337e9b84337477c68aaaf89ddb32ac90e995c01510b7776bc51e8",
+      "pixelSha256": "d8f4cf1853c562a83b97817d6fb374669fd17e33370f2792af00dc13a419cb48",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-rusted-bus-shelter",
       "width": 96,
       "height": 32
     },
     {
-      "pixelSha256": "5d32115b6c62f6791c229834edd56a9f75a1ada1404f08939b57e4009f76e1bd",
+      "pixelSha256": "40f625670a41238008eec259185770159664ccc60cca629e7ec4db27086e5494",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-wrecked-sedan",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "75415f40842ecaeaf3157191b5e6a1318ba824562c23c066469c3110ed06e4bc",
+      "pixelSha256": "421c9bf2ce9b2025c45df931b4cf1d36ba3b6ae6b698c3ed20bd04cea364356d",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-sniper-watchtower",
       "width": 48,
       "height": 80
     },
     {
-      "pixelSha256": "7082cba315961aeb90303d99fc7b61679678d982591a39209294cd0876f8341a",
+      "pixelSha256": "cd83f5dae9c33e6109b56535651691e5936f249ed28ce718c6b6dabb2a8c438e",
       "kind": "front_prop",
       "label": "wasteland_ruins/wl-w12-rad-hazard-drums",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "84bc578eb57a72b8c3fb280aa1cda2aba63bb7ae57666c4113a0f2714c7a25d0",
+      "pixelSha256": "c555d56d26683b8a541fc5ad6aaaf78cf63782f5b0ae91736918c3db4462b0f0",
       "kind": "front_prop",
       "label": "wasteland_ruins/wl-w12-burn-barrel-camp",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "55efe3f6949915ae15258b379b29156ada35ab031f4edda72c709b57d122a71c",
+      "pixelSha256": "b28baec8b024d6e84cff1b30456014282300fdd44ab9c12025612f76a704d692",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-sandbag-mg-nest",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "7f8a80ef0f6b3e865e8edb6be3634fdc6ebef576de0903074533be5778ca8023",
+      "pixelSha256": "57f4f5b536ffd3c43b1ca7a89ef6010ac7601b5870012543b013e39ab2883c3a",
       "kind": "front_prop",
       "label": "wasteland_ruins/wl-w12-salvage-market-stall",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "8a59b8603ca373ac9896813ba9a38bb2b6083c1f312a5731f9d691f744c72d0c",
+      "pixelSha256": "4c536c546b57a8353efb9a80186eb9b7b6dc2fdaf378823da7b33f8ab93c511c",
       "kind": "organic",
       "label": "wasteland_ruins/wl-w12-mutant-egg-cluster",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "dd85ecfa160243d13a4ced09041f52feab485a8124a3d766da05b8f68b9279cf",
+      "pixelSha256": "b329ad2415cd315ef43f3e3f2ccd5cded19a0440cefcb9a74b346bde851e0e61",
       "kind": "front_prop",
       "label": "wasteland_ruins/wl-w12-siren-radio-mast",
       "width": 32,
       "height": 80
     },
     {
-      "pixelSha256": "17661b407e9e6ed0c26e62f8e0dcada587ef8f9d1f234130672c161843eab26d",
+      "pixelSha256": "953e34f658c00f50e2fb40fa1e42b9fd61e65b698b75761ab7a4f1ea205824fe",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-fuel-tank-skid",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "6936199c0fa5d0ff26591aec39194bc609c300deb7ac6474b35bebecdea93f0e",
+      "pixelSha256": "3af51590a9bf0b8284923a0ef28c78c18f933e2a0cf4b38908e23663f8fbd3cc",
       "kind": "organic",
       "label": "wasteland_ruins/wl-w12-dead-joshua-cactus",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "fe6583a66543d6dfba680ba22c4261c787e09280d2e015bfa78d11703622eb3e",
+      "pixelSha256": "a048a241dc8bebd42def831a569946c50abdf3c51a982702ed9161d9ba60029d",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-in-bunker-wall",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "0a6bf3c5644c266b0979ce3266a0f2fed8d17e0cf8b1b898c08dd8105f36da94",
+      "pixelSha256": "bd691f9eb3249d7caa5cb6bddf6315bb73f6fa0e1722681c355fcf88a9936536",
       "kind": "structure",
       "label": "wasteland_ruins/wl-w12-in-shanty-wall",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "27d1636d3ffb9ef04223c63270cc57e5cc0e1614cc8cdd5a272c0f47781ecc26",
+      "pixelSha256": "448c3157db3766b6fc5ef61ab204d9cdb5b771ac12b233f50515df2bd5f6d7a1",
       "kind": "tall_furniture",
       "label": "wasteland_ruins/wl-w12-in-hydroponics-rack",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "fe24251f46bd7db8b59ac6c0b064fbf3538d563f0f22d3f461cea9add25c293d",
+      "pixelSha256": "2436dca9c948eac21ae9ad6c55981363959e78b56a5a20106dc91aba525fe35a",
       "kind": "low_furniture",
       "label": "wasteland_ruins/wl-w12-in-weapon-mod-bench",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "60c321cbf0e38cb0e51f7331c78f598d4476d95d96aec2792cd6df4e27abb738",
+      "pixelSha256": "26c958324bbb556d6978ed04b2b9212cef3b78879b6e83f9afe7f4ab8de78bb8",
       "kind": "tall_furniture",
       "label": "wasteland_ruins/wl-w12-in-decon-shower",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "2795dc84e773dd9b142c0a85c44f2ea670983e470c3846dbd10bebd79c249f86",
+      "pixelSha256": "01d54874a013f41cee8701334ed419c407931a077e65a3fe7c8b31fb13015cac",
       "kind": "low_furniture",
       "label": "wasteland_ruins/wl-w12-in-ham-radio-desk",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "b080518253fb6cb41a8b70ef09a9b0210c29abb3e88fa6223e103a9ca0e72e57",
+      "pixelSha256": "e0730eae233b815980af5fce16d017f24431c76cd4b90e4ce878b0435d50546c",
       "kind": "tall_furniture",
       "label": "wasteland_ruins/wl-w12-in-bunk-bed-iron",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "3fee30e144eaf0e7a7c2c818aa739fcc87cc311c6d9e01d7bac8b536a55c5f61",
+      "pixelSha256": "29123f7425c96528b13e07b05264e9518a3630fae7e84f4ba1d5af1a84897840",
       "kind": "tall_furniture",
       "label": "wasteland_ruins/wl-w12-in-ration-shelf",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "3731ff4bbbc2e2ea26a51b07dd3e662033c87a10d8d212c76c663ed3f18ee3f6",
+      "pixelSha256": "8cb682f74a4d6b9edc70e6739109d5c6b7c84e72df197957b6b6138da7d166c0",
       "kind": "tall_furniture",
       "label": "wasteland_ruins/wl-w12-in-water-filter-rig",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "7afe5ffa8bf835d9309ba86d4979c7d62916c6099af9e5d7628ee375d66f1029",
+      "pixelSha256": "1b3f01d252243ff224f9e75ebdb708348963d0f015e213428fc8049e52e648fe",
       "kind": "low_furniture",
       "label": "wasteland_ruins/wl-w12-in-medbay-cot",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "839901efaf30ae588b96a594c1aa862aa197cfb5454fa204e11ac313739982d1",
+      "pixelSha256": "cee9893c83ace24580f150b4d6f01939b14b32b466a518a0e7c3c0cb012fa881",
       "kind": "container",
       "label": "wasteland_ruins/wl-w12-in-ammo-crate-stack",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "1c25e880df92d3385cf12e45b53f5cc03b2e3f7951e45ff7ad24b90164b47f67",
+      "pixelSha256": "7ca6355ffd453b9815763998ced7d7345985fcfdeded991134f14f366eead5a5",
       "kind": "low_furniture",
       "label": "wasteland_ruins/wl-w12-in-vault-overseer-desk",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "7b867ed5aab148cd2da2b9797d759e1aaf53c17d99a4ad8f40e22457cbdc6ed4",
+      "pixelSha256": "23d9b441b5387a928a1a8598f1eb9d934af4635efb0bfbc60622e86665690423",
       "kind": "terrain",
       "label": "farm_valley/fm-ter-meadow-grass",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "8d2c3f655941c65768d01fa9f3fb60be6e4e69837ced48c36eccd9584ad53b86",
+      "pixelSha256": "b7c2f88d0d8fad13d0285ededdb6c2e8fcae14f510d5dae04cf1825d3854d520",
       "kind": "terrain",
       "label": "farm_valley/fm-ter-dirt-lane",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "8911dce44108f5397d243e50d6e45bff08680a3f45a0f2d402f763f4838ab122",
+      "pixelSha256": "f86ee90b2f012428ecb7ec1deb476ffd34281dfc7c35866b5a2b3a76c90870b8",
       "kind": "terrain",
       "label": "farm_valley/fm-ter-tilled-soil",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "f8d5b65967ca9b1afc7d24a2aa19bfe61337e5d0292cf1940c40cbc7468f89ae",
+      "pixelSha256": "55cfed580d0bdfbf967024eb4306420cf9d777727a6ed732664ef1619b82e62b",
       "kind": "terrain",
       "label": "farm_valley/fm-ter-cobble-yard",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "22402da33fb1ffad07077051aefb05a05900a44979feb371642946f8cadceb6c",
+      "pixelSha256": "2ef819c79b62b8ea14d47b45020a54b9c8414342c4cf024f5640f7ebd8e31f8b",
       "kind": "terrain",
       "label": "farm_valley/fm-ter-stream-water",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "d69c91631a753b04a3e4d88c3b64329b74d294479208507f13d7175890c84c44",
+      "pixelSha256": "cd9b1bead5011d1ca379e6984844215c3497bd9b904d8048c964858ec51d2f3b",
       "kind": "terrain",
       "label": "farm_valley/fm-ter-pine-floor",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "d8b8700812a963f740d6b4057ec6790daaa9b3730daa82e927635178477b2b5c",
+      "pixelSha256": "46b56e0ac6f6de52603d4b761f49ae2eb89fb04b2c762a6ee670c48acccf883b",
       "kind": "structure",
       "label": "farm_valley/fm-bld-farmhouse-cottage",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "d4b86ee1e95876227bdf3332b9d0bdd46847a4d2d1111e0384dc10602b55de92",
+      "pixelSha256": "bfbddd7ea483a85fdfba717cd559e1f69dccd1d5cf7620250247530f8afae5a7",
       "kind": "structure",
       "label": "farm_valley/fm-bld-red-gambrel-barn",
       "width": 128,
       "height": 128
     },
     {
-      "pixelSha256": "0a96522202debe3ac0d1147cc1ab12eea87b39f9056fca759e3457624ea76662",
+      "pixelSha256": "c70c3248ab8d3594cb77d3e641843f5626a6cf4766583b695016d9a89a22d792",
       "kind": "structure",
       "label": "farm_valley/fm-bld-stone-grain-silo",
       "width": 48,
       "height": 128
     },
     {
-      "pixelSha256": "51dbc281f46edbaafc5d3078a6801d61a6ad8235c782f52030a25c49009c1562",
+      "pixelSha256": "249f8385db67c6095694c18fcd08acc4cf4f61012f92fb2db30c4edcda3a6c5d",
       "kind": "structure",
       "label": "farm_valley/fm-bld-dutch-windmill",
       "width": 96,
       "height": 144
     },
     {
-      "pixelSha256": "e93b2039c2c1c6e12898c48e09fa9c898c35354f05c42587ce705b0cec12bfe4",
+      "pixelSha256": "961f9dea498bc3eeee5adc46232987243a1e6439468e4405aa59e941ef5e0577",
       "kind": "structure",
       "label": "farm_valley/fm-bld-glass-greenhouse",
       "width": 112,
       "height": 96
     },
     {
-      "pixelSha256": "7fbd569cd5505e4386dbb77626a317e73b585778d176b5e3bb12d2d2871d14b3",
+      "pixelSha256": "93dc6a0755754dd49da69266a3a7af23ecc0f6a221e0a95415456915b4169aaa",
       "kind": "structure",
       "label": "farm_valley/fm-bld-farmers-market-hall",
       "width": 112,
       "height": 96
     },
     {
-      "pixelSha256": "c57955148ec4a83f37b95818b79f19e82548002707593cbbe729948c97508bdd",
+      "pixelSha256": "2e766d0945bda407dc2562959b3f3a8585bb56cebd44a1286915e99eee760285",
       "kind": "structure",
       "label": "farm_valley/fm-bld-winery-brewery",
       "width": 112,
       "height": 96
     },
     {
-      "pixelSha256": "747a9d349de25c0a66088a61d7b8befe63924468ed8556dd653ff99271787fdf",
+      "pixelSha256": "91e9693427e1cf705631ab42d24435dceda232e40fee2770d2ff9f6f1ecf5b57",
       "kind": "structure",
       "label": "farm_valley/fm-str-creek-wood-bridge",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "95d4b46336179e5466d84dc5b94ad54640c94ec4d58ed3d0f88789974d221f67",
+      "pixelSha256": "39db22fce4ed61679565d68ca238d64667648e305843093a258a71a3762b1cdc",
       "kind": "organic",
       "label": "farm_valley/fm-crop-golden-wheat",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "6cd45ffb32f9375497b555ec9ce9ab73d07891eb20a5a4e0f3b60084266fad29",
+      "pixelSha256": "bf0e2814ff8588479c3c5de264c2685153903ef5a8fe0c05658433b8dcefc6e6",
       "kind": "organic",
       "label": "farm_valley/fm-crop-pumpkin-patch",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "cbf4739118e43daee99cb5b0d2d0e9775c9bb62ab2fc3b92ee2fa5b3e6284d4f",
+      "pixelSha256": "c5b3413b1dbf32af66aeddee5fe3fdfae475b118c9019cc2b761209acab1ba0e",
       "kind": "organic",
       "label": "farm_valley/fm-crop-tomato-trellis",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "3a684b91c0b35a4116da5baee34ec3b61885ef1466e7081be0aa995be7fa179a",
+      "pixelSha256": "e0db0abfeee1321bc0f97280dea4295367003d4d968eee6c8472f2cc65fccbd2",
       "kind": "organic",
       "label": "farm_valley/fm-crop-corn-stalks",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "08e21ec4b616344e96f499ba3f16bd5f861f7b5d2d7e4c1a6d4a4f7f90104ca4",
+      "pixelSha256": "e54c3b94ca698ead6b3bb2ffc8a419a363b14241c6c562c90b53585059aa7a9a",
       "kind": "organic",
       "label": "farm_valley/fm-crop-strawberry-rows",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "3a254ef3010adc1ccc5abd92d69487384c7036ff6591eb3302d4b46961e98fbc",
+      "pixelSha256": "dfd178bb5f043bc86261cc95e4047bb02dfcd7e5ec54e4f5713cdb6ab6cc1660",
       "kind": "organic",
       "label": "farm_valley/fm-crop-sunflower-bed",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "fa545bc6495df6fe945dbf753c81093cfe8cfd882336944de1325b728552d7be",
+      "pixelSha256": "8ba8ed297b9bffbcebdbc151bac7162443e0c1abdb9361bec3f4c1d9efff7dea",
       "kind": "structure",
       "label": "farm_valley/fm-crop-grape-trellis",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "beba0d1d8df15abcfcc6abb7bce8cd920488f4d769a2534edd51c1ec28f3f617",
+      "pixelSha256": "c27503cb7592e14a145fa5a363a71acb99aa95f720fdac7e18954501c56f5877",
       "kind": "organic",
       "label": "farm_valley/fm-tree-apple-orchard",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "dc260f3da42e9b0933ff4c5dd3605b240216f4f89ed6d5b4873235db007806f8",
+      "pixelSha256": "c4cb91d97097a13c70f6c6981b6a90add539ee49b78b48e3c8e502ebbf253f97",
       "kind": "organic",
       "label": "farm_valley/fm-tree-peach-blossom",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "21d3da52840f3eb7b59ab9f3df323c20335ed9f981a1a4e29e5a0d0cc58a625b",
+      "pixelSha256": "a08e4d2dae00ca062789b96b6878b7049756dd2cf61bb1b2d5ccf7b48c8cc278",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-scarecrow",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "b5674314904933d2e79df0e345f3c42655081cb030225ca64ef77665e0e12fd8",
+      "pixelSha256": "751ae218e1baf6b25e8c60c7652278724def732d897dba775107e8c70ebaabe6",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-beehive-pair",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "a13858dc48863c13102ec572a9df080c9453426464d4792d2f619b1c1efe073f",
+      "pixelSha256": "94f28dd637fb894f683f8c7951a2f851ca06559823a7e50ab4909e3991fa0920",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-sprinkler-rig",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "f50cc17d8b7501c3cd705a5ef55caf7d67ef47ed82be913ae781cc82d655d247",
+      "pixelSha256": "c6935300d5f68d1bdc7299ea644abb3f113242f4b6980db044d933c1df2d8734",
       "kind": "structure",
       "label": "farm_valley/fm-fence-wood-h",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "c0366ea83d13bc7bbb0820f28f0cf8c96ad4a709a9938b2f84e8cd4fbf4fae6e",
+      "pixelSha256": "23a9caaf08a13b49dcd35432d2e096f384e6c5f86b23a8ab138f0fc30c485547",
       "kind": "structure",
       "label": "farm_valley/fm-fence-wood-gate",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "02bb4306c0ca239bd890c2aa47324650d33ffcc366a6598f7d6fc74c816e475d",
+      "pixelSha256": "7466aaece65e4d255324e3aed42cbc68762ac82ba8cbd19a1a5e9e5cfc046017",
       "kind": "structure",
       "label": "farm_valley/fm-veh-farm-tractor",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "03212b508bb5e431b418401bfb49ea81a94e8cc43786c4e031eb37907a93d689",
+      "pixelSha256": "555347ff95526daf79421246c679fd3c255f5d6fefa8c27a6807a0dfd2c9e43f",
       "kind": "structure",
       "label": "farm_valley/fm-veh-harvest-pickup",
       "width": 80,
       "height": 32
     },
     {
-      "pixelSha256": "67b64093cfad4082a3c83c0aabeef9f131e0fe92b7def16d1407fb59ca4f6555",
+      "pixelSha256": "58dc171b8dd0823789591a0066da197c2afdf34f0660a3ea5fa62fb7ab69e69b",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-hay-bale-stack",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "3cc7a8370327dacc33c5f53fd69a6ab5f3887a2888c21c4c143a0a59129c3163",
+      "pixelSha256": "466a191560e5231add431b8b62e47ef93f863a5f23205b76c00aff640ba25b7f",
       "kind": "structure",
       "label": "farm_valley/fm-prop-stone-roof-well",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "e03ee871488a8f98bc54c1c92d46ddcb790cec4e343eedf5466f2d437ef7d9e8",
+      "pixelSha256": "108128a47e84074dd52f834923d67260e01d25cadb4d6c8d50c869fa57149e39",
       "kind": "structure",
       "label": "farm_valley/fm-prop-water-windmill-trough",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "b7942c120182ed85c2b754353ff6bf13df9c707a74312f78851249d6f50300e4",
+      "pixelSha256": "f64d9e7250b6dc0a3281bb13fdf4bb4c88cfc0e09f71238f2df685d1189aab53",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-produce-stand",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "80db123e2363fd3be8715df4d89ba9d50b67b5c882c997cc4546537dafe40569",
+      "pixelSha256": "b1f71fc312a29ae3190dca5a4129f05e1419bb5594fa5c9020aa0c9218ffa35a",
       "kind": "structure",
       "label": "farm_valley/fm-prop-firewood-shed",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "ff64c51f9cf685e9f8701485a6f8eaae1723e78da1bc4f12c478c10e20d749f8",
+      "pixelSha256": "b764239606a020023ba154465ffacf98de8434714bb50c18b10f9c353e4d4cdb",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-milk-churn-cart",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "c298921e617cc1bf962f25b9503f89f5f7e1bf8c640b5dc37f6ee7063fff3940",
+      "pixelSha256": "9025a040b9b07736a5e7d1c2a4f9067796114022e7f4a415c39798891705b00b",
       "kind": "low_furniture",
       "label": "farm_valley/fm-prop-sheep-wool-loom",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "3f319b741b9f47033ce29cffbfc2d5507fd58491e5fa604d3eafc158c00971f3",
+      "pixelSha256": "75fb2b95e38c388c1b25dc0b1cab11a9771e0ac6f388b9f6df689c2e6778fa71",
       "kind": "tall_furniture",
       "label": "farm_valley/fm-prop-preserve-jars-rack",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "88e5dc905eea033cf210b8e5211747f62f33e03fbf176420e5e2c6f1d83a5401",
+      "pixelSha256": "c8da1f4788a247f2dca8ed455f8ed94954e27360c701c0a0643eae7a60b0331d",
       "kind": "front_prop",
       "label": "farm_valley/fm-prop-doghouse-bowl",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "514ace11f44262506b8a069fd94498617b378bce4bfae84fda757c59dfc9fe4a",
+      "pixelSha256": "0dd36bad6b8ee207e019adbf3cbec0434edd30ec7fa4821d2e7b7d66e0e707d4",
       "kind": "structure",
       "label": "farm_valley/fm-fence-wood-v",
       "width": 16,
       "height": 64
     },
     {
-      "pixelSha256": "2c481321660ca47a3245fb102a6e810aba951664b28ee8daeb1a27114f62b4b5",
+      "pixelSha256": "c8db7c1497e0ab47ef0771d0b0ba88a4e35bb6cba86a42523b0e59e2d782aebf",
       "kind": "structure",
       "label": "farm_valley/fm-in-wall-cottage",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "7fb9a9db1cb500a01393cd6171a336b75bf7dc9a194d4602b64d9330062315c7",
+      "pixelSha256": "c93e15ff5525877f8d5575374eb2f041df7ab51c5cfa6588387415a499ab3bb0",
       "kind": "structure",
       "label": "farm_valley/fm-in-wall-barn",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "a9f5afa5d79e11fd72be3ca8c5dada4894d089edf1a1974f04ebc80aa2d08b31",
+      "pixelSha256": "0e108166f22d19d483280f9bd481d55b9962bee35b13ceae3532b7f5257fb3e6",
       "kind": "tall_furniture",
       "label": "farm_valley/fm-in-hearth-kitchen",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "d85e72469ba90cf8bf957d94f025fb5e3075fdd6a8296065a8b822cb8be38a5f",
+      "pixelSha256": "ff8e41bfca298e6de6967845ba78908c9884e0a7b95417bbbb5d79589391a44a",
       "kind": "low_furniture",
       "label": "farm_valley/fm-in-harvest-dining-table",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "e6804453781ee22ced6044aa8d31245062588ea677cc8e6064e4003e94df0f2c",
+      "pixelSha256": "26138831cdf8c60c50abd3f80ee8d46099440559857823e712397bd1f7e9b777",
       "kind": "tall_furniture",
       "label": "farm_valley/fm-in-quilt-bed",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "a070516bf376026fc8d9a830417d05dda570c2f0547087a3f8bcc88f4b2172cd",
+      "pixelSha256": "211202ef6944d2c419336ba39319b374cfc781eb097fde780affb5c2ae12e7fa",
       "kind": "tall_furniture",
       "label": "farm_valley/fm-in-brick-fireplace",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "4fbfd5a2f71b47a8841aafe4a5bca862252b3059297488e2f81fe7ed28aceec8",
+      "pixelSha256": "6a4a77a7e60ecf5388ec45a34144b88d105d53fe68939d96366b51e0a2bfc886",
       "kind": "tall_furniture",
       "label": "farm_valley/fm-in-seed-apron-cupboard",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "179f79126440269753650c3897b1837b0245344bb30379a08d15c4ebc71b2ac5",
+      "pixelSha256": "2d5016a52ef47ea7900ee7a5ffc6e31e8b22f4581d8b793403bc8eb8e8debf4f",
       "kind": "low_furniture",
       "label": "farm_valley/fm-in-farm-ledger-desk",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "00bd4b2c6459048a4a3b17ef750212d9978136a157871f5cdcd83a5005aaaffd",
+      "pixelSha256": "f273b9d62331a9066b6fcdbbcde9114c16f20e85ffa5908f9884f3c33a56a848",
       "kind": "wall_mounted",
       "label": "farm_valley/fm-in-herb-drying-beam",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "5f7e838b06d809e52b576d8dc04037b282c6af6c13f82f38c911090c6b786649",
+      "pixelSha256": "86a7c5076bc608302d02da46b4424f3fcb3df78c1d1b8276517458da4527865d",
       "kind": "low_furniture",
       "label": "farm_valley/fm-in-braided-hearth-rug",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "8acd8f1e589d42d0f8d1d0d0b590941600bea0c7d5acc7c8dcd369ec7f935b8b",
+      "pixelSha256": "69ff5e83e9721a35335cbd3ccf396c76231a86d560640529e42f0fcc650450d2",
       "kind": "structure",
       "label": "farm_valley/fm-in-barn-stall-partition",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "11f692bac1a9a6b5963eb7e445eb65559dfd4d7cec155899bcfeecfcb0994942",
+      "pixelSha256": "f357676c6ebdd0b76ae81f48d17ea76c137e1b77fc8248e1106547c2c3826230",
       "kind": "low_furniture",
       "label": "farm_valley/fm-in-rocking-chair-yarn",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "866610a256b6b0c8f5412ad1d626069981220ee98744c02052194ba8388e5fa6",
+      "pixelSha256": "8e7f5301da64db0061f093ecebe32b9629af0433cd12f081ec93cf4349da7d50",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-shipping-bin",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "c4a1439bc3e30e1332a599f36349818dab5411e7fde21a2d668d063e3b015e3a",
+      "pixelSha256": "369eba453ef2abeee91762fd2caac2b3c87cd83c3e37f83d2002d7089e60f731",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-artisan-kegs",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "4fe79afc6737a36007295a53d2abfef127a5cf551fe24fdafd831a506352626a",
+      "pixelSha256": "699694bdb3a09ee0eafc9be1b0652084774541f6fb2c61438231ce367031940e",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-cheese-butter-churn",
       "width": 32,
       "height": 32
     },
     {
-      "pixelSha256": "538de3e3b557579df21108a58ab021a2e42c6871841599c1e4966642cc0eb6ee",
+      "pixelSha256": "3f787cdc679257307cdf3100d54c88e29a68bfe9f75c8cdd6845388db2787ada",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-seed-potting-bench",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "78c86275d011b847723e5e91f36d96e8ba9496af19418dd17d74e1625812e513",
+      "pixelSha256": "a845ba23021f1c32fc876770c76f31758a8e1b1c9a4f876ab4bb711586f928ad",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-chicken-coop",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "f8139411d270763c5db72f41ab7225bc05a723e5447fba2765045886aa1ff1de",
+      "pixelSha256": "1daabf20ac9a2089e3187c74220e46200ee52ca5b65164fef8a2aa78a4094eb1",
       "kind": "front_prop",
       "label": "farm_valley/fm-ogv2-hay-trough",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "974d7487b9267340c6a804b8a6b8b25e72fdf75c8adfc37cdef0b38d75093e15",
+      "pixelSha256": "befc545a53fd922fed184ac98adc47bc3dbf00cf6d1c24254440b5c0761b9dcf",
       "kind": "terrain",
       "label": "hunter_gate/hg-ter-plaza-granite",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "ebd0980f5928124cb59c7f6a4804b33d06c782482875ca2589f9f83f7a61de37",
+      "pixelSha256": "06b894bc4c9c3f7b8b0616f77640f1ff98954c23ebbab3c21d2215edaf169352",
       "kind": "terrain",
       "label": "hunter_gate/hg-ter-city-asphalt",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "434a2e8f2f4c07c0e82a1fbc28e8b4af2406f1f54f46b810a9325c57a6f280d1",
+      "pixelSha256": "3375dea3d53ea11a2f5126d0aea2d0cdcc896186cc25bf8eda739cd49464041c",
       "kind": "terrain",
       "label": "hunter_gate/hg-ter-abyss-slate",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "cf4a39dba0e2a3a8044dc6dc080491a8f1100d13058873ba9e9aac23c52b9ace",
+      "pixelSha256": "3f193576d63f328ef379f3aac5e2ba00092d109bcee7e8a4dc654f934d882da0",
       "kind": "terrain",
       "label": "hunter_gate/hg-ter-mana-cavern",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "b4bcb99fa63a412cd3271d0b73643937569e05d406656b4767e6d49a4e9f60e6",
+      "pixelSha256": "9ba9b7b329b3cd9da06dfeb728b04c1a86bbbf8ce52d0534e35233e0e5e10e4b",
       "kind": "terrain",
       "label": "hunter_gate/hg-ter-void-fissure",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "7e5f27c4e522d7c10c71021a1c53ccfb17f3e6d764ec0c638156e0efc53c6c92",
+      "pixelSha256": "337994091529a0873b2bdd2b86e0131e08f09e62d6f01b670d912aa827dc6503",
       "kind": "terrain",
       "label": "hunter_gate/hg-ter-guild-marble",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "484f3392a70a9df1153efe3f2f557af07950ea7b7613f98f0e709a78529e8af4",
+      "pixelSha256": "9d76f97f716f2c6fe70527d4a0b188537cc093d0c1ed832b4d4d36ce6ca0c601",
       "kind": "structure",
       "label": "hunter_gate/hg-str-red-gate-srank",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "80009a42858ce32d8d03088e74f5787a1984ffefab40036f2e26837e081b274f",
+      "pixelSha256": "657d0a3ef335124e1bd4ddf9c7dc848fb4173fd51724ac7c4649ae972b719dba",
       "kind": "structure",
       "label": "hunter_gate/hg-str-blue-gate-arank",
       "width": 80,
       "height": 80
     },
     {
-      "pixelSha256": "d89bc9568a8a8c281d9f94af9240a1aecd9b7aaf34b0eab1800876ddcec7ee5a",
+      "pixelSha256": "9080e53269a98249be0e2b3f05324a3a96bccf67c00a52c7de25bd288c3c7f0f",
       "kind": "structure",
       "label": "hunter_gate/hg-str-mana-suppression-pylon",
       "width": 32,
       "height": 64
     },
     {
-      "pixelSha256": "2b86eee83ae1a9c42680c5beb18b205a32b53683f9fd508d5366b7cac7862c66",
+      "pixelSha256": "b78a2b389c1474465ee02f65bf343e1e424efa8429721aea5421bcdfb0df774a",
       "kind": "structure",
       "label": "hunter_gate/hg-veh-gate-scanner-truck",
       "width": 80,
       "height": 32
     },
     {
-      "pixelSha256": "f321c7d7f57fc3cf2ab25d6a2ca3a97a36ea4309fcdf2d610ed19970168c73cf",
+      "pixelSha256": "b14c73c55b77c9764e13e24dacb4b60b8882290bd3a68872329e7806bd28df8c",
       "kind": "structure",
       "label": "hunter_gate/hg-prop-control-barricade",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "8d4d0f6400954541c3090674a9d041fcfdc8e6ce2fded8fd504781e1fde0c87b",
+      "pixelSha256": "99b482bd2ed5728a5302dab89a47c0954a4902571b74d291960a5d889fac2781",
       "kind": "front_prop",
       "label": "hunter_gate/hg-prop-portable-floodlight",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "514562e15876d2e4bee9eb1c2fa22387616fd61d75380b8b7bd10e9917049d44",
+      "pixelSha256": "065bd04035c80aaaae39d67b4089299d7dfcd4595959e2c47f836aa595545018",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-hunter-assoc-hq",
       "width": 144,
       "height": 144
     },
     {
-      "pixelSha256": "e4e81256def16c711be6cf6e631a97d625adf6b721a2442d66288c3bf190b4f6",
+      "pixelSha256": "ac4e55444b599eeb1106db7ace2cd89d90943d6ae7e4eeda215c13fdd7bb7565",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-top-guild-tower",
       "width": 128,
       "height": 144
     },
     {
-      "pixelSha256": "1b3405eb61e3b23d75dda9cf218077a9e6d31072c7520c4661b2e8ccb4844b6b",
+      "pixelSha256": "c87412e0330d2d552ecae70bc686c61325b2929dc00df4667629cdc4fdc9edb4",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-mana-crystal-exchange",
       "width": 112,
       "height": 112
     },
     {
-      "pixelSha256": "7e9c24ec48adb2c740428da75bc47903aad4b3f4ecfc4290176e744fd9c7c341",
+      "pixelSha256": "8c31c108e6570cc3cdd3a0a0d544a2bbdcb6689ed84a8350d4d7b9130d58e954",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-artifact-armory-shop",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "326ecc76c595da6ca1193e80d95a37228f7c2ea5aef0e485bf3dff0ab2f147a6",
+      "pixelSha256": "7e442b2acd87e1826c2ee13bfbd1d11adbc2d011bb7673f4c0c250b13d76ab74",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-awakening-clinic",
       "width": 96,
       "height": 112
     },
     {
-      "pixelSha256": "23ef6cde8136129f81c6ee7151688c93184481d79c9f621de93915b7f84c6c41",
+      "pixelSha256": "d90b0e1c6a2a311b2b18c39e29b9c85d978af44fb2dc2ce5fbae8cdcf7427000",
       "kind": "structure",
       "label": "hunter_gate/hg-bld-raid-outpost-bunker",
       "width": 96,
       "height": 80
     },
     {
-      "pixelSha256": "fe2af75da28fef038d465d9bd614e15f6917e32990bc4b6077e7dc72a1ef9cd4",
+      "pixelSha256": "bc07cde8d55cd8d4b684924f613c526c0ba29096aac48ee7658a244115728777",
       "kind": "structure",
       "label": "hunter_gate/hg-veh-guild-suv-black",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "1b7d15dd8e74a81e08e57ecb22e83848c28f832eca47a932b4682787550649f4",
+      "pixelSha256": "c63fe5bfbfd2ed389539f016a88c558d2c60435cd805531049633a332f40d8ee",
       "kind": "organic",
       "label": "hunter_gate/hg-tree-plaza-ginkgo",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "4c21776b12476486d644aa13c7feee1759b5191ee8cbed0ec939aa7ae95eb88d",
+      "pixelSha256": "de24a6066c173f35a7fc4cf670a22caff7610d24063663c5c3a71db10ae8bad3",
       "kind": "front_prop",
       "label": "hunter_gate/hg-prop-rank-board-kiosk",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "008323ed7b6e7e59766f2c9b9e3175f76eb0065d4d2cfe52bbc7d1a545f8896c",
+      "pixelSha256": "31f2827e6a5da7bd558c0d42e3f2677b41d74484ce7fc508e3e9921a8a9a175d",
       "kind": "container",
       "label": "hunter_gate/hg-prop-supply-crate-pallet",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "c9d27a5acb21f5fe98854967c42785145925bc47cbf9a0dfcc9079af924ae157",
+      "pixelSha256": "adf31d643bfbbad98224b791766fff5f58f52e33395e91388e272eefae863cb1",
       "kind": "structure",
       "label": "hunter_gate/hg-dng-boss-throne-altar",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "b52ced55d308e8c4974b92f7b600690828664515636c32d905979ea5a31656a1",
+      "pixelSha256": "7b5b40266fb9bbbe42cdc4ac1390ac6ca78d948365783a12e3a9dfef427caf9b",
       "kind": "structure",
       "label": "hunter_gate/hg-dng-ancient-statue-knight",
       "width": 64,
       "height": 80
     },
     {
-      "pixelSha256": "4c7becb8a6611cfe9ef7a9878fa3dc6fcc0e1da319956d65f3d36b81379a48f1",
+      "pixelSha256": "5c0200480baef16e136441231683e0a4da8176f081a49acb0264e9e2c9c39736",
       "kind": "front_prop",
       "label": "hunter_gate/hg-dng-mana-vein-blue",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "899f71b491d9828f1d0bf2beb40e027d814570822c0cdbb5da314c8effadabf1",
+      "pixelSha256": "793877fdc5f782804b02a3c879afe1d6d0a98cb4fe92c2e7a329f7167f87c9d1",
       "kind": "front_prop",
       "label": "hunter_gate/hg-dng-mana-vein-crimson",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "18c91cbf8d7bb16775e6d2bad0cdde328cd28bde72b4a0026eaff57b27a4d202",
+      "pixelSha256": "c9d4eea3860600c0aa5bc422937d00a4bb99d805bcfbf2c798a16a0f5e53cc36",
       "kind": "front_prop",
       "label": "hunter_gate/hg-dng-mining-ore-cart",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "e1bcdebe4246dfc416cf87b95beab9fe0738fe75dc44e57bfcea286d6c888e4f",
+      "pixelSha256": "b1b62c9baa06dfc9c1ea48addea6c08105c4fda2b57814897bdf11aed560bb8e",
       "kind": "structure",
       "label": "hunter_gate/hg-dng-rune-pillar-pair",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "65f35f05e3e3600312c6a352fb70775aa1944a5bed173f225bf2f036bf8b50aa",
+      "pixelSha256": "8c334bcc6d85d0593b5579bee760e532a41dbc7f79076d98b54b05b042c0cd15",
       "kind": "container",
       "label": "hunter_gate/hg-dng-boss-chest-mythic",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "0fed33957362a0ec7c2f9cd811c05ff3fbdc8a3fab8b0c7d92feae61161efa11",
+      "pixelSha256": "2a1a4bdf9d777d0ea94c4e9f6ab6a06426d188981eaeaf29c7d22d35209865ef",
       "kind": "structure",
       "label": "hunter_gate/hg-dng-return-waystone",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "a6ae0698fe7ac8acfc234e3c629efadfc38c41b6f9f1a5e5476c6ad8eafd0449",
+      "pixelSha256": "b59c32deef6c2d8bec0023ea06f682eca073f7804621bc822f7c936b7fee4257",
       "kind": "structure",
       "label": "hunter_gate/hg-dng-iron-portcullis",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "6e9e15e2c76babef5090e9591185f48b303deb53713213a0e75c068dcc79f379",
+      "pixelSha256": "b38acd2436d0f0c86c5c827e946948361405bd590793f89c40840a9a32da5c05",
       "kind": "front_prop",
       "label": "hunter_gate/hg-dng-blue-flame-brazier",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "ee34ada4c0ee3ee0e0647a1c25ad9ffb9f398c23d79588f5f43d53340683f71a",
+      "pixelSha256": "a0f3b511ad23d8db0af281021eaf102002494a6f54eada1716a501e489db6432",
       "kind": "front_prop",
       "label": "hunter_gate/hg-dng-fallen-hunter-gear",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "fd4c0dc16627adffeb1407583f89d93b722cd4578f5dc2ae3eeb0fb06d68ab16",
+      "pixelSha256": "cc61f8228c08892027640c6b07b172619cbdbbc9d90cd8855576a2c0cb9eee9c",
       "kind": "structure",
       "label": "hunter_gate/hg-dng-abyss-bridge-h",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "f99b2c02f9f9829b85fc10cb53d3d6bd07efa1868e515f3f855b8f4bc7231e23",
+      "pixelSha256": "0983db25464d6a3415901aa6bb30207a58402a58f754c03fa3ee1b2dd34f8f26",
       "kind": "structure",
       "label": "hunter_gate/hg-in-wall-guild",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "7df16454db6f2eed98de741eea2930a258bf69c39c28dc4fa1ba8f8cea4208a8",
+      "pixelSha256": "df9398e4990385f1c83823c44d7aabf46da35c79496aeb9433a62701b5b2f447",
       "kind": "structure",
       "label": "hunter_gate/hg-in-wall-dungeon",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "a71c79c831751c124cf606d42dd9078e4367845b46e1b74741497b7a3582310d",
+      "pixelSha256": "e8f8a321f152370c6b86ca3005562c3ea920321ed87b85e7bf012a010075c559",
       "kind": "structure",
       "label": "hunter_gate/hg-in-mana-orb-chamber",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "f3f2a0cdc38849c6509407cad6b51588a35f48b039c69dd84c64045fd6a7d626",
+      "pixelSha256": "74e586b171f33271e17ce2e2c1406bfb369a754a45a5a6fe7a33de8b05efc124",
       "kind": "tall_furniture",
       "label": "hunter_gate/hg-in-reception-counter",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "d600cf616d8c6652e7607b3f64588e0b38c4246a5fbe5f303ba7af24ecf1117c",
+      "pixelSha256": "932e696086e65fcbb79898a149322455f135238f5fa7345479cbab2fae97d1ff",
       "kind": "low_furniture",
       "label": "hunter_gate/hg-in-raid-holo-table",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "036c3dc3c28c15ae8ccecd40345711b0c164dcc3f5567692d5e7e26184e8d212",
+      "pixelSha256": "2b402f352d6a4f69b8c25954b5ce7d1b8ce382c4b44b58978abe66b52df8d0ca",
       "kind": "tall_furniture",
       "label": "hunter_gate/hg-in-artifact-glass-case",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "821727ba94696a55f696ea30530def41b433d47b0f74fbbab903565f44c5a15e",
+      "pixelSha256": "7c5bedfce68f58b284633c07335b553cf8e3dd00f2d6c41f6bacd35ba4fc2d38",
       "kind": "tall_furniture",
       "label": "hunter_gate/hg-in-healing-pod",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "7943804055a3e00657e70ac22c8216b9d55c5dbd60448a420750a5330779f785",
+      "pixelSha256": "e47a593093d19457efddd5a1298f107e288a718134aa4cb76b5b94354db2238a",
       "kind": "tall_furniture",
       "label": "hunter_gate/hg-in-quest-board",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "6ee64e4fe18aa9b17e30788c78bf9f808eaa24b1925fe110d9012fac1f1bb540",
+      "pixelSha256": "02d0fa42f43f339fb039029dd79b69fee7583d20edd91ec1f7fe2e44792e6ed1",
       "kind": "low_furniture",
       "label": "hunter_gate/hg-in-guildmaster-desk",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "163ef76acd314362a3a314762e1ab9afb1d9f45319edf923fdc410eff1c65517",
+      "pixelSha256": "549f8515a4baa6e08c334264aeec4cefad28863533301537233cc06dcdbc2605",
       "kind": "tall_furniture",
       "label": "hunter_gate/hg-in-mana-refiner",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "eabf65cd2d6bcb69311d1c5dcf0b8faa58f16d0a5ae4a0aa5554b73fade5d3d5",
+      "pixelSha256": "041af3c5aa0ce7b0a79c6e0f6f9f90c26a7c4ca6da46e2e64014444a0626da6f",
       "kind": "front_prop",
       "label": "hunter_gate/hg-in-training-dps-dummy",
       "width": 32,
       "height": 48
     },
     {
-      "pixelSha256": "4129ed77e27ca1ff1d90f731ea920b69fd6f967a8d1a1df9c724cfff4d89576c",
+      "pixelSha256": "0408edee015a88428f704b3b64b3a500c2cd37cf92c40110293a2e4cc9bd2627",
       "kind": "low_furniture",
       "label": "hunter_gate/hg-in-lounge-sofa-set",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "54fc075ce6e4eebe999d779d32d3504ba5f2fbd29606337efe1376758f1aa586",
+      "pixelSha256": "943a4f117d4fd64a8d1c3a3de9eba216f241be767eca1d810eb8e6a47d1ffaff",
       "kind": "terrain",
       "label": "occult_zombie/oz-ter-alley-asphalt",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "e02175309c076543f2319df757eb22947b1485cced645528e7db3841085e2efa",
+      "pixelSha256": "aac62bad08e949d963137b6d8bd0b10b65d7c1818800f6730043e7b9a5f205ec",
       "kind": "terrain",
       "label": "occult_zombie/oz-ter-quarantine-pave",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "8c7af4acd267497ac58d5659b30e836444e60c133f17ca57f5c0a94c54f584ae",
+      "pixelSha256": "4c78c46bd5cd39b5a08dd0a6363ba96a2d8a94a50b47b7a7209f3af79c903423",
       "kind": "terrain",
       "label": "occult_zombie/oz-ter-shrine-earth",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "9cca00f3b0911d0b37c083ca5a97cb6c845a0ef4c1883489d583c8d3b594f198",
+      "pixelSha256": "ef3472b36bd0c2c7f74ef975fee931ff7a6401fd4be199ac8f357f8716d7cfcf",
       "kind": "terrain",
       "label": "occult_zombie/oz-ter-ward-tile",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "2cd27c3ff607dd0b90647b60cc2bfaee3887eb35a5f2f76beadb2172c5c9ada5",
+      "pixelSha256": "63b41b127848119f5c9bdd39798369cb8eaee1ad5284fa0f2e3ccd9fc55b35c8",
       "kind": "terrain",
       "label": "occult_zombie/oz-ter-shrine-wood",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "f073dab896ebc5974300ceaba5a8024aa5c5c71bdfc564f2c02b8c2c5316043d",
+      "pixelSha256": "6252e69b7ed9ee10b785ad663b71e5ad5ed959f8eb098d16d74567f90655ebd7",
       "kind": "terrain",
       "label": "occult_zombie/oz-ter-stagnant-canal",
       "width": 64,
       "height": 64
     },
     {
-      "pixelSha256": "797808416a5d50f2e771ec8c1b6263b22ec6a6960c7cf78870aefcbce192c888",
+      "pixelSha256": "2aedf52925d8ff347788c247a68e22403ba94b251c8ae31b1ea71acef1ca561f",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-abandoned-hospital",
       "width": 144,
       "height": 144
     },
     {
-      "pixelSha256": "3387aeade372816868fae4244a0732e25c260f738b323c817f187c2d1ff1c488",
+      "pixelSha256": "81b0511294133e115813319962f4c55de36c556e397783607ebcd78b33b6dd0b",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-shaman-shrine",
       "width": 96,
       "height": 96
     },
     {
-      "pixelSha256": "8069e56cf6f97d9cde9bd99a8f06f6e8a7eb8b3de7e6b5c3b1271757b1cde3fe",
+      "pixelSha256": "502feaafbb83f89481e8546f717b9996e1835dd505c545d27a150c6a717af601",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-looted-mart",
       "width": 112,
       "height": 96
     },
     {
-      "pixelSha256": "dde0d72ce5b60b3e4aede9f449eb065891589461e026b14f6592193ca62a7b9b",
+      "pixelSha256": "48e9fe78dfc9a79b6247b286768c3b6815e54daad2eeaaa9d2329d9117c4a595",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-old-redbrick-villa",
       "width": 96,
       "height": 112
     },
     {
-      "pixelSha256": "6a6f902de831a64d94d5044134abf1d1ffd8d1b1a2ad06465d335e2b9542d401",
+      "pixelSha256": "3bf73a294caf4826411afe03ac97e4c2f66be8b150bb81da05bf2aed91027d53",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-military-checkpoint",
       "width": 112,
       "height": 80
     },
     {
-      "pixelSha256": "67c9a4f6b9a7a1357fe9aad42da25e8e2bd416fd0c69f45387985203d18627fa",
+      "pixelSha256": "0d50ebc499d3ce115684d03e9f7c9be7ad148f61b39f2991cdb374877f8daa7e",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-subway-shelter-entrance",
       "width": 80,
       "height": 80
     },
     {
-      "pixelSha256": "1c0e7396f9d27a7c14170af0c191b2669f656ecbcee668a7c29ab239a5f91956",
+      "pixelSha256": "a3eb9bd84a70ed1f60482bdacec6349db656334bc54fcb982e7d3369480ed5f5",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-decon-medical-tent",
       "width": 96,
       "height": 80
     },
     {
-      "pixelSha256": "777cc0f2109441e9498ecaa5eea7740e4f902106d2b6706e60eaf8ba71b19032",
+      "pixelSha256": "9c7431952cca9584e19eeef71d3fac6d1d37677b6242254a1752ea18db25dea0",
       "kind": "structure",
       "label": "occult_zombie/oz-bld-sealed-ancestral-祠",
       "width": 80,
       "height": 80
     },
     {
-      "pixelSha256": "27f375d304a629d7155a589bba510b34ecef23c744e1911600452f99bec29c0a",
+      "pixelSha256": "a0e0e4ae29df65a67a423abfbbb75b6f4b96ed7a314b59425900e10461b4a513",
       "kind": "organic",
       "label": "occult_zombie/oz-tree-sacred-dangsan",
       "width": 48,
       "height": 64
     },
     {
-      "pixelSha256": "89854619ffd241007251f72a4872cb8bd207efd93b197284612bfebbc668dfb8",
+      "pixelSha256": "878726abc46d98ccd5e4beaa55aa65bc8a813619d99a5b2703a4e539d6a5330f",
       "kind": "structure",
       "label": "occult_zombie/oz-veh-quarantine-ambulance",
       "width": 80,
       "height": 32
     },
     {
-      "pixelSha256": "659effe3d5300ec152bcb19267324e04a859c17599258958738bcbe6bb94772f",
+      "pixelSha256": "24abcda13ad6fe9b657ece7acafd19d42a6c041b159e2de2fbc6daae41d7a6de",
       "kind": "structure",
       "label": "occult_zombie/oz-veh-police-barricade-car",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "5d9851bbd0491e8090240d6c924d27a5cfda77523df60691cf82b5eaaedd2c83",
+      "pixelSha256": "b6be546e5fc3f43e7f419148784db1bee2884f7df0aa03a37b03e7007fa18ff1",
       "kind": "front_prop",
       "label": "occult_zombie/oz-prop-jangseung-totem-pair",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "c5f063eb6d59d6aaad9a88fc4be24563f9c0cd6548bdfa2cde88ba4800502f3a",
+      "pixelSha256": "edce365584782461a712c4160b40480d272969fb519e2367f3c3d458b294a9ac",
       "kind": "low_furniture",
       "label": "occult_zombie/oz-prop-exorcism-ritual-table",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "49bb0c996f6121b9c283ff4e2c8341ee57d6d7163ee7517e64f04e6f158495be",
+      "pixelSha256": "3fe1249bd8f1a2a2bbbdc3b6d0b25b80dc008c1045c6e6f956f97e25e7f1c746",
       "kind": "structure",
       "label": "occult_zombie/oz-prop-talisman-sealed-well",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "181047e5c7a6b67da08a623452ab1235c880dc137297dc2a9de3718c021cea29",
+      "pixelSha256": "e7d118080b37061e0b0214c6ec5c43b8ad6dbffccd0bada872522e6825e33db3",
       "kind": "structure",
       "label": "occult_zombie/oz-str-jersey-wire-wall-h",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "554392b99dc5ba6af7d9bbfdc95106db7dd7e52cab340bf7e15288747ac06ad9",
+      "pixelSha256": "10b5051061ef8b1cb94e2dda25f8c27807e0ccef38dac3c05743621a442e4720",
       "kind": "structure",
       "label": "occult_zombie/oz-str-chainlink-fence-h",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "c5dc6b61162259dcb05f1f5a30690886e56d6fa8c10ece178922bc723cdd935a",
+      "pixelSha256": "75b12e9c8222fb81fac92e1eb8d777e4a4a4573be1baad5f22029b3d75721cb7",
       "kind": "structure",
       "label": "occult_zombie/oz-str-chainlink-fence-v",
       "width": 16,
       "height": 64
     },
     {
-      "pixelSha256": "e66e0ccd75b8dd71b8386229b07506f09f8a65f1b7d086bf705005917034567c",
+      "pixelSha256": "953c9d09593cc143fcbe254e014b5492685b5ef9b2fd2137068022684f79c3dd",
       "kind": "front_prop",
       "label": "occult_zombie/oz-prop-shaman-bamboo-flags",
       "width": 32,
       "height": 64
     },
     {
-      "pixelSha256": "0e9babbd5d5bbcaea0fd0719a311ff3779c7a843ca01fe7976a0218d502aba80",
+      "pixelSha256": "f040480cf458dbb1e9feb1108e977f835a279939e7081c7d020cef72ebcc0833",
       "kind": "front_prop",
       "label": "occult_zombie/oz-prop-looted-carts-trash",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "46a9842adda2e5d4dc99b0aee40775ff9abbee6fe013c69c66d92ce49ea971fd",
+      "pixelSha256": "9e0fd09361d2d13f14dfbb99e75a48cf24cbc5db7f48574c6497b1f14114add1",
       "kind": "front_prop",
       "label": "occult_zombie/oz-prop-emergency-water-station",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "78c8b4ab53a1198a2bdaf82f3969e5f50692d821e8939a8d3be95a1b90a0c57f",
+      "pixelSha256": "56c5d6c86b35e39455f2cd486e8451f7dbebc6b917b4dafc0691f05196114523",
       "kind": "structure",
       "label": "occult_zombie/oz-in-wall-hospital",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "7080ad4057392ad423ee8294fcb5491b63deb3274c2732b6cc66f85da5848e2c",
+      "pixelSha256": "0bbc146f9de0daf72ff12e0514e3e21be0f1d379e2dfc2ed36cb092d4d1ec9a0",
       "kind": "structure",
       "label": "occult_zombie/oz-in-wall-shrine",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "a174cc40262fb1e3a994e0fcc2fe4f60c0ccc7d08de6d0511ad7524d3188c4d7",
+      "pixelSha256": "3153548cb60ff982cc72387a5c1d332afdc3ca061484f283d670f19c648016be",
       "kind": "tall_furniture",
       "label": "occult_zombie/oz-in-shaman-main-altar",
       "width": 80,
       "height": 48
     },
     {
-      "pixelSha256": "77d0841e77ab28386d6bfcbb05c24947f2b5153394bf1b5fa2af56d99f1ceb1f",
+      "pixelSha256": "c95c41232326a01df343a018e352a194ac1032be07266fd0406647be3a3f60da",
       "kind": "low_furniture",
       "label": "occult_zombie/oz-in-talisman-desk",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "4037e4467024b446e25e652d414e8862025cd20d2f74c69b682644ceb45951da",
+      "pixelSha256": "e83bef49a262c790c7063437346250046c2d288b6d66a30abf291a3fc5778520",
       "kind": "tall_furniture",
       "label": "occult_zombie/oz-in-cursed-jar-cabinet",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "459951ec87c05c876c02c61d660f03d53dc2f2865af57f7866cdfd94ad1067d2",
+      "pixelSha256": "b670ce7d8bec3158d26c7ce0160e9b7b540d425c6a6001daa251eb06202b0030",
       "kind": "low_furniture",
       "label": "occult_zombie/oz-in-operating-table-light",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "0111c386e871ccd87613d4da82448e3796c5872d38db67dc837d8f3538604cd4",
+      "pixelSha256": "7b177b9b5ae4b35c760a749207a366afaf886a15294059e8cb4031822614853b",
       "kind": "tall_furniture",
       "label": "occult_zombie/oz-in-broken-med-cabinet",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "5787c20823d5f49982afd2c7a1fe6b0c767c120df1d5c88701f5a1010b86a5a4",
+      "pixelSha256": "d158060636a152611d99b1e8250e9f912b403b49c742f6daabdf0300d2b25cd1",
       "kind": "low_furniture",
       "label": "occult_zombie/oz-in-gurney-iv-stand",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "99725c32cf924bc058e3b5133a783bb1de928aa74c5424cebbf6033f30010f7a",
+      "pixelSha256": "3729903ed7b144dad53d0225296c44e9cc12945625f04a64ac3a79e7a1ff8185",
       "kind": "tall_furniture",
       "label": "occult_zombie/oz-in-morgue-coolers",
       "width": 64,
       "height": 48
     },
     {
-      "pixelSha256": "bf4d046dc116697a9d7e9c58e92f160d5c5fd3bbce29c7412296c587eaa0a612",
+      "pixelSha256": "1662b4718312e3ec234c090b91d4eb6545f8c4e4663b3515327972450405c570",
       "kind": "structure",
       "label": "occult_zombie/oz-in-shelter-pop-tent",
       "width": 48,
       "height": 48
     },
     {
-      "pixelSha256": "030f297de31c9018d5163ea68208f797652986c4af0a3d9bab476714085a869a",
+      "pixelSha256": "639e819cad7e182e59c06a7cfa7586d499d9c6245e88233abdb81373592780e0",
       "kind": "low_furniture",
       "label": "occult_zombie/oz-in-survivor-radio-map",
       "width": 64,
       "height": 32
     },
     {
-      "pixelSha256": "3496dd83170f8fd553902488984ac43117feccea820454a608f39cd9278f53f9",
+      "pixelSha256": "0bccf884fd98c6ed2e12fdd1929766c46e997ea97a2830950612b67ddd613758",
       "kind": "container",
       "label": "occult_zombie/oz-in-supply-water-stack",
       "width": 48,
       "height": 32
     },
     {
-      "pixelSha256": "7bd8a9a2fcdeb378f7185c53c9bad6add37ceebc83fe5d188c9f8660ab690a67",
+      "pixelSha256": "e97528c2e79440f7489ee981f60f5f5ad56de36c45a7f7386de0f4cdfe17d3a1",
       "kind": "terrain",
       "label": "farm-valley/fm-at-dirt-on-grass",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "9d9fdf67e1e957c97a3803bfcfcb35610a8035aa59fddb6bcc2f7fef611518a4",
+      "pixelSha256": "e471a96cc8af7225b7f3b00e7248896774dc497b9a342d2e0abc55e1efb05509",
       "kind": "terrain",
       "label": "farm-valley/fm-at-cobble-on-grass",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "4a9001dab8ae08a7d34606225b7c8a580aae29ac0a05ca18f61e2b0e84ba613f",
+      "pixelSha256": "80321379a45483d491cb6c51c154d8afea4b140c608e9461e38431b18196ff98",
       "kind": "terrain",
       "label": "farm-valley/fm-at-soil-on-grass",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "f50410ce97cccfca0069f6d50078282e454c3f13a37ab253f53ba9a2bcc3fcaf",
+      "pixelSha256": "e3e1b684fd6797d7c1720459537c89301f868867509bf687191a5062d95e3063",
       "kind": "terrain",
       "label": "farm-valley/fm-at-water-on-grass",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "eeeeed60a5d0e18fd053cdda2dce8e99dbb7a3d49391aaac1929a8451810a75a",
+      "pixelSha256": "34623c2b613ce9704c48ef24ead4a09ad7f154aa2e38fad528588ba3df6c2763",
       "kind": "terrain",
       "label": "hunter-gate/hg-at-plaza-on-asphalt",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "42bbb28fddfa4ddb2d21cb936ec4e44fbfe32e75551e0cd5b60b346c374fe55c",
+      "pixelSha256": "e30eda85e229384b6257b2f6cb59b01d04cc6cfc7c08a5ed47db863613d365b7",
       "kind": "terrain",
       "label": "hunter-gate/hg-at-slate-on-cavern",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "001445a3886cb3fe37691378bbdeb5d4e92872e353299a281760a300a64fd9a4",
+      "pixelSha256": "5ff5614d2b3cf2f893948d5c62dc58279165bf5e5068607f86772c3ee736019e",
       "kind": "terrain",
       "label": "hunter-gate/hg-at-void-on-slate",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "1214e11bf6d03a86ef6fbfcd7d1be39c0c6097189a45dc35859338945267996c",
+      "pixelSha256": "648b224fe91cbde9c75ae6694007b2a5e0e7fa017f7bd48af4e668000424850b",
       "kind": "terrain",
       "label": "occult-zombie/oz-at-pave-on-asphalt",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "434faa2c67959bdf27e8343613c69289167dc68bf62e6fc29fe45c5db46949cd",
+      "pixelSha256": "c45f841e2f2977efd62b197d94f83632acfed2212a06a3702f55c4ff58a8541a",
       "kind": "terrain",
       "label": "occult-zombie/oz-at-earth-on-asphalt",
       "width": 192,
       "height": 64
     },
     {
-      "pixelSha256": "929bc341c10605d3443b6004ecfad8317122bc16bedc24e5f55eced2a8a7802c",
+      "pixelSha256": "a5a3ff4c46fdd16a72d236cdfb081bd8a31976d0269b24765bd16d20802cd5b9",
       "kind": "terrain",
       "label": "occult-zombie/oz-at-canal-on-asphalt",
       "width": 192,

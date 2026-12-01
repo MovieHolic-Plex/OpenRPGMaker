@@ -1,10 +1,10 @@
 {
   "packId": "wasteland-ruins-ogv2-w12",
   "title": "포스트 아포칼립스 황무지 Wave12 스토어 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 wasteland-ruins Wave 1+2 expansion (36 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 wasteland-ruins Wave 1+2 pack (36 sprites, wasteland-ruins.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
-  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "palette": "../../../harness/object-gen-v2/palettes/wasteland-ruins.json",
   "piecesDir": "pieces",
   "items": [
     {

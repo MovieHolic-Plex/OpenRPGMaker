@@ -233,10 +233,10 @@ def compile_ogv2_pack(theme_slug: str, title: str, items: list[dict]) -> None:
     spec_doc = {
         "packId": f"{theme_slug}-ogv2-w12",
         "title": title,
-        "summary": f"Carbon Medium 1-Pass 3/4 {theme_slug} Wave 1+2 expansion ({len(spec_items)} sprites)",
+        "summary": f"Carbon Medium Gold-Standard 3/4 {theme_slug} Wave 1+2 pack ({len(spec_items)} sprites, {theme_slug}.json)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
-        "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+        "palette": f"../../../harness/object-gen-v2/palettes/{theme_slug}.json",
         "piecesDir": "pieces",
         "items": spec_items,
     }
@@ -258,9 +258,18 @@ def compile_ogv2_pack(theme_slug: str, title: str, items: list[dict]) -> None:
     )
 
 
-def load_extra_spec_items(spec_path: Path) -> list[dict]:
+def load_extra_spec_items(spec_path: Path, target_pal_name: str | None = None) -> list[dict]:
     if not spec_path.is_file():
         return []
+    remap: dict[tuple[int, int, int], tuple[int, int, int]] = {}
+    if target_pal_name:
+        src_p = json.loads((ROOT / "harness" / "object-gen-v2" / "palettes" / "fable-city.json").read_text(encoding="utf-8"))["ramps"]
+        dst_p = json.loads((ROOT / "harness" / "object-gen-v2" / "palettes" / target_pal_name).read_text(encoding="utf-8"))["ramps"]
+        for rname, shexes in src_p.items():
+            for sh, dh in zip(shexes, dst_p.get(rname, shexes)):
+                srgb = (int(sh[1:3], 16), int(sh[3:5], 16), int(sh[5:7], 16))
+                drgb = (int(dh[1:3], 16), int(dh[3:5], 16), int(dh[5:7], 16))
+                remap.setdefault(srgb, drgb)
     doc = json.loads(spec_path.read_text(encoding="utf-8"))
     pdir = spec_path.parent / doc.get("piecesDir", "pieces")
     out = []
@@ -271,8 +280,24 @@ def load_extra_spec_items(spec_path: Path) -> list[dict]:
             d.setdefault("type", d.get("kind", "prop"))
             d.setdefault("description", d.get("summary") or d.get("name", ""))
             d["_png"] = png
+            if remap:
+                im = Image.open(png).convert("RGBA")
+                px = im.load()
+                for yy in range(im.height):
+                    for xx in range(im.width):
+                        r, g, b, a = px[xx, yy]
+                        if a and (r, g, b) in remap:
+                            nr, ng, nb = remap[(r, g, b)]
+                            px[xx, yy] = (nr, ng, nb, a)
+                d["_im"] = im
             out.append(d)
     return out
+
+
+def open_item_rgba(it: dict) -> Image.Image:
+    if "_im" in it:
+        return it["_im"].copy()
+    return Image.open(it["_png"]).convert("RGBA")
 
 
 def is_lower_wall_like(pid: str, item_type: str) -> bool:
@@ -297,7 +322,7 @@ def build_kit_and_slots(
     is_ground = it.get("place") == "ground"
     is_blocked = it.get("passage") == "blocked"
     hang = bool(it.get("hang"))
-    im = Image.open(it["_png"]).convert("RGBA")
+    im = open_item_rgba(it)
     assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
 
     # Ground 4x4 terrain
@@ -479,14 +504,13 @@ def bake_append_bundle(
     assert cols == COLS
     count0 = int(ts["count"])
 
-    own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {"version": 1, "cells": {}}
-    # Only reuse pins >= original base count0 if already appended, or start cleanly at count0 on first append
+    prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
     existing_kit_ids = {k.get("id") for k in ts.get("structureKits", [])}
     w12_ids = {it["id"] for it in items}
-    if not (existing_kit_ids & w12_ids):
-        own = {"version": 1, "cells": {}, "baseCount": count0}
-    base_count = int(own.get("baseCount", count0))
-    count = max([base_count] + [v + 1 for v in own["cells"].values()])
+    base_count = int(prev_own["baseCount"]) if (existing_kit_ids & w12_ids) and "baseCount" in prev_own else count0
+    # Cleanly re-allocate all w12 cells starting from base_count so zero ghost cells from prior drafts remain!
+    own = {"version": 1, "cells": {}, "baseCount": base_count}
+    count = base_count
 
     mine: dict[int, tuple[Image.Image, dict, str, dict]] = {}
 
@@ -507,7 +531,7 @@ def bake_append_bundle(
     upper_tids: list[int] = []
 
     for it in items:
-        im_chk = Image.open(it["_png"]).convert("RGBA")
+        im_chk = open_item_rgba(it)
         ex_w = OG.read_owner_waiver(OG.pixel_sha256(im_chk))
         gk = ex_w["item"]["kind"] if ex_w else OG_KIND_MAP.get(it["type"], "structure")
         why = OG.refusal(im_chk, kind=gk, context="bundle")
@@ -562,15 +586,23 @@ def bake_append_bundle(
         })
 
     rows_n = math.ceil(count / cols)
-    out_sheet = Image.new("RGBA", (cols * T, max(sheet.height, rows_n * T)), (0, 0, 0, 0))
-    out_sheet.paste(sheet.crop((0, 0, cols * T, min(sheet.height, math.ceil(base_count / cols) * T))), (0, 0))
-    # Preserve exact base sheet up to base_count!
-    out_sheet = Image.new("RGBA", (cols * T, max(sheet.height, rows_n * T)), (0, 0, 0, 0))
-    out_sheet.paste(sheet, (0, 0))
+    base_rows = math.ceil(base_count / cols)
+    out_sheet = Image.new("RGBA", (cols * T, rows_n * T), (0, 0, 0, 0))
+    if base_rows > 0:
+        out_sheet.paste(sheet.crop((0, 0, cols * T, min(sheet.height, base_rows * T))), (0, 0))
+        # Clear any partial-row slots >= base_count before pasting Gold w12 cells
+        for clr_tid in range(base_count, base_rows * cols):
+            cx, cy = (clr_tid % cols) * T, (clr_tid // cols) * T
+            out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (cx, cy))
     for tid, (cell_im, *_r) in mine.items():
         px_x, px_y = (tid % cols) * T, (tid // cols) * T
         out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
         out_sheet.paste(cell_im, (px_x, px_y))
+
+    ts["passability"] = list(ts["passability"][:base_count])
+    ts["priority"] = list(ts["priority"][:base_count])
+    ts["terrain"] = list(ts["terrain"][:base_count])
+    ts["tileMeta"] = list(ts["tileMeta"][:base_count])
 
     while len(ts["passability"]) < count:
         ts["passability"].append(PASS)
@@ -665,7 +697,7 @@ def bake_standalone_bundle(
     others = [it for it in items if it.get("place") != "ground"]
 
     for it in grounds + others:
-        im_chk = Image.open(it["_png"]).convert("RGBA")
+        im_chk = open_item_rgba(it)
         ex_w = OG.read_owner_waiver(OG.pixel_sha256(im_chk))
         gk = ex_w["item"]["kind"] if ex_w else OG_KIND_MAP.get(it["type"], "structure")
         why = OG.refusal(im_chk, kind=gk, context="bundle")
@@ -853,9 +885,9 @@ def main() -> None:
     compile_ogv2_pack("hunter-gate", "헌터·현대 던전 게이트 정식 번들 팩", hg_w12)
     compile_ogv2_pack("occult-zombie", "K-오컬트 퇴마 & 도심 격리 서바이벌 정식 번들 팩", oz_w12)
 
-    # Also pull unbundled `murim-ogv2-p5` (12 items) + `farm-ogv2` (6 items)
-    mu_extra = load_extra_spec_items(ROOT / "tiledata" / "murim-ogv2-p5" / "spec.json")
-    fm_extra = load_extra_spec_items(ROOT / "tiledata" / "farm-ogv2" / "spec.json")
+    # Also pull unbundled `murim-ogv2-p5` (12 items) + `farm-ogv2` (6 items) remapped to genre palettes
+    mu_extra = load_extra_spec_items(ROOT / "tiledata" / "murim-ogv2-p5" / "spec.json", "murim-wuxia.json")
+    fm_extra = load_extra_spec_items(ROOT / "tiledata" / "farm-ogv2" / "spec.json", "farm-valley.json")
     mu_all = mu_extra + mu_w12
     fm_all = fm_w12 + fm_extra
 
@@ -864,26 +896,26 @@ def main() -> None:
         "farm-valley": (
             fm_all,
             [
-                ("fm-at-dirt-on-grass", "농장 다진 흙길 오토타일 (목초지 잔디 위)", "fm-ter-dirt-lane", "fm-ter-meadow-grass", (126, 92, 68)),
-                ("fm-at-cobble-on-grass", "농장 돌포석 마당 오토타일 (목초지 잔디 위)", "fm-ter-cobble-yard", "fm-ter-meadow-grass", (111, 106, 124)),
-                ("fm-at-soil-on-grass", "농장 경작 밭이랑 오토타일 (목초지 잔디 위)", "fm-ter-tilled-soil", "fm-ter-meadow-grass", (96, 64, 52)),
-                ("fm-at-water-on-grass", "시골 개울물 오토타일 (목초지 잔디 위)", "fm-ter-stream-water", "fm-ter-meadow-grass", (59, 123, 57)),
+                ("fm-at-dirt-on-grass", "농장 다진 흙길 오토타일 (목초지 잔디 위)", "fm-ter-dirt-lane", "fm-ter-meadow-grass", (118, 96, 82)),
+                ("fm-at-cobble-on-grass", "농장 돌포석 마당 오토타일 (목초지 잔디 위)", "fm-ter-cobble-yard", "fm-ter-meadow-grass", (98, 108, 126)),
+                ("fm-at-soil-on-grass", "농장 경작 밭이랑 오토타일 (목초지 잔디 위)", "fm-ter-tilled-soil", "fm-ter-meadow-grass", (88, 68, 60)),
+                ("fm-at-water-on-grass", "시골 개울물 오토타일 (목초지 잔디 위)", "fm-ter-stream-water", "fm-ter-meadow-grass", (46, 124, 78)),
             ],
         ),
         "hunter-gate": (
             hg_w12,
             [
-                ("hg-at-plaza-on-asphalt", "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)", "hg-ter-plaza-granite", "hg-ter-city-asphalt", (141, 136, 148)),
-                ("hg-at-slate-on-cavern", "심연 던전 현무암 길 오토타일 (마정석 암반 위)", "hg-ter-abyss-slate", "hg-ter-mana-cavern", (58, 56, 72)),
-                ("hg-at-void-on-slate", "심연 마기 해자 오토타일 (던전 현무암 위)", "hg-ter-void-fissure", "hg-ter-abyss-slate", (24, 28, 76)),
+                ("hg-at-plaza-on-asphalt", "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)", "hg-ter-plaza-granite", "hg-ter-city-asphalt", (126, 136, 152)),
+                ("hg-at-slate-on-cavern", "심연 던전 현무암 길 오토타일 (마정석 암반 위)", "hg-ter-abyss-slate", "hg-ter-mana-cavern", (50, 58, 76)),
+                ("hg-at-void-on-slate", "심연 마기 해자 오토타일 (던전 현무암 위)", "hg-ter-void-fissure", "hg-ter-abyss-slate", (24, 32, 82)),
             ],
         ),
         "occult-zombie": (
             oz_w12,
             [
-                ("oz-at-pave-on-asphalt", "격리 구역 보도블록 오토타일 (골목 아스팔트 위)", "oz-ter-quarantine-pave", "oz-ter-alley-asphalt", (124, 119, 134)),
-                ("oz-at-earth-on-asphalt", "신당 황토 마당 오토타일 (골목 아스팔트 위)", "oz-ter-shrine-earth", "oz-ter-alley-asphalt", (96, 64, 52)),
-                ("oz-at-canal-on-asphalt", "오염 배수로 오토타일 (골목 아스팔트 위)", "oz-ter-stagnant-canal", "oz-ter-alley-asphalt", (42, 40, 56)),
+                ("oz-at-pave-on-asphalt", "격리 구역 보도블록 오토타일 (골목 아스팔트 위)", "oz-ter-quarantine-pave", "oz-ter-alley-asphalt", (114, 122, 138)),
+                ("oz-at-earth-on-asphalt", "신당 황토 마당 오토타일 (골목 아스팔트 위)", "oz-ter-shrine-earth", "oz-ter-alley-asphalt", (88, 72, 66)),
+                ("oz-at-canal-on-asphalt", "오염 배수로 오토타일 (골목 아스팔트 위)", "oz-ter-stagnant-canal", "oz-ter-alley-asphalt", (36, 44, 60)),
             ],
         ),
     }
@@ -911,7 +943,7 @@ def main() -> None:
         + [("occult_zombie", it) for it in oz_w12]
     )
     for b_id, it in all_tagged:
-        im = Image.open(it["_png"]).convert("RGBA")
+        im = open_item_rgba(it)
         sha = OG.pixel_sha256(im)
         gk = OG_KIND_MAP.get(it["type"], "structure")
         if (sha, gk) not in seen_sha:

@@ -1,10 +1,10 @@
 {
   "packId": "farm-valley-ogv2-w12",
   "title": "농장·목장 힐링 라이프 정식 번들 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 farm-valley Wave 1+2 expansion (52 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 farm-valley Wave 1+2 pack (52 sprites, farm-valley.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
-  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "palette": "../../../harness/object-gen-v2/palettes/farm-valley.json",
   "piecesDir": "pieces",
   "items": [
     {

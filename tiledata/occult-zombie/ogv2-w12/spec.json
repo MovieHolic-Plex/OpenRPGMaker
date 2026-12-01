@@ -1,10 +1,10 @@
 {
   "packId": "occult-zombie-ogv2-w12",
   "title": "K-오컬트 퇴마 & 도심 격리 서바이벌 정식 번들 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 occult-zombie Wave 1+2 expansion (38 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 occult-zombie Wave 1+2 pack (38 sprites, occult-zombie.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
-  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "palette": "../../../harness/object-gen-v2/palettes/occult-zombie.json",
   "piecesDir": "pieces",
   "items": [
     {

@@ -1,10 +1,10 @@
 {
   "packId": "hunter-gate-ogv2-w12",
   "title": "헌터·현대 던전 게이트 정식 번들 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 hunter-gate Wave 1+2 expansion (46 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 hunter-gate Wave 1+2 pack (46 sprites, hunter-gate.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
-  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "palette": "../../../harness/object-gen-v2/palettes/hunter-gate.json",
   "piecesDir": "pieces",
   "items": [
     {
