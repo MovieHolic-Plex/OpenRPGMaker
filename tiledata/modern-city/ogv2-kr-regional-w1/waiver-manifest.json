@@ -1,5 +1,5 @@
 {
-  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1 + Adversarial VQA + Special Compounds: 67 cool-palette sprites).",
+  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses: 72 cool-palette sprites).",
   "items": [
     {
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-nonghyup.png",
@@ -275,6 +275,31 @@
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-carwash-tunnel.png",
       "kind": "structure",
       "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-carwash-tunnel"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-express-bus-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-express-bus-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-back-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-back-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-3d-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-intercity-bus-3d-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-3d-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-intercity-bus-3d-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-back-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-back-b"
     },
     {
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-pave-eupnae.png",

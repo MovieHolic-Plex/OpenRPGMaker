@@ -158,14 +158,14 @@ COMPOUND_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, 
      "한국 학교 화강석 구령대와 국기게양대", "3단 화강석 조회 단상과 연단, 우측 은색 국기게양대 태극기를 갖춘 3×2 학교 구령대."),
     ("mc-prop-kr-horizontal-bars", "structure", "prop", None, 3, 2, ["slot:school", "set:campus", "max:6"],
      "한국 학교 운동장 3단 높이별 철봉 체육기구", "청색 강관 지주 4개에 높낮이가 다른 3단 스테인리스 철봉을 건 3×2 운동장 체육시설."),
-    ("mc-prop-kr-express-bus-l", "structure", "solid_all", "bus-side", 6, 2, ["slot:terminalBus", "set:common", "max:4"],
-     "한국 우등 고속버스(왼쪽 향함)", "은백·남색 차체에 진홍 사선 도색, 루프 냉방기 2기와 화물칸을 갖춘 6×2 우등 고속버스."),
-    ("mc-prop-kr-city-bus-blue-r", "structure", "solid_all", "truck-side", 5, 2, ["slot:terminalBus", "set:common", "max:4"],
-     "한국 파란 간선 저상 시내버스(오른쪽 향함)", "코발트블루 저상 차체와 상부 배터리 페어링, 전·중 슬라이딩 도어를 갖춘 5×2 간선 시내버스."),
+    ("mc-prop-kr-express-bus-l", "structure", "veh_3h", None, 6, 3, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 우등 고속버스(서향 3/4)", "넓은 3/4 루프 냉방기 2기·해치와 은백·진홍·남색 사선 도색을 갖춘 6×3 서향 우등 고속버스."),
+    ("mc-prop-kr-city-bus-blue-r", "structure", "veh_3h", None, 5, 3, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 파란 간선 저상 시내버스(동향 3/4)", "3/4 루프 배터리 페어링과 코발트블루 저상 차체, 전·중 슬라이딩 도어를 갖춘 5×3 간선 시내버스."),
     ("mc-prop-kr-bus-nose-a", "structure", "solid_all", None, 3, 5, ["slot:terminalBusNose", "set:common", "max:6"],
-     "한국 터미널 승강장 대기 고속버스(정면)", "긴 3/4 천장 냉방기 2기와 비상탈출 해치, 대형 파노라마 전면유리와 더블암 미러를 갖춘 3×5 정면 정차 고속버스."),
+     "한국 터미널 승강장 대기 우등고속버스(남향 정면)", "측면 6×3 버스와 통일된 3/4 루프·냉방기 2기·측면 창 비침과 전면 전광판을 갖춘 3×5 남향 정면 고속버스."),
     ("mc-prop-kr-bus-nose-b", "structure", "solid_all", None, 3, 5, ["slot:terminalBusNose", "set:common", "max:6"],
-     "한국 터미널 승강장 대기 시외직행버스(정면)", "긴 3/4 청백 투톤 루프와 냉방기 2기, 행선 전광판과 프로젝션 전조등을 갖춘 3×5 정면 정차 시외직행버스."),
+     "한국 터미널 승강장 대기 시외직행버스(남향 정면)", "측면 6×3 버스와 통일된 3/4 청록·코발트 루프와 냉방기 2기·행선 전광판을 갖춘 3×5 남향 정면 시외버스."),
     ("mc-prop-kr-edu-car-r", "structure", "solid_all", "car-side", 4, 2, ["slot:drivingCourse", "set:common", "max:6"],
      "한국 운전전문학원 기능교육 교습차(오른쪽 향함)", "쿨화이트·코발트 투톤 학원 도색과 지붕 노란 교육 표지등을 장착한 4×2 측면 기능교육 승용차."),
     ("mc-prop-kr-edu-car-nose", "structure", "solid_all", "car-nose", 2, 3, ["slot:drivingCourse", "set:common", "max:6"],
@@ -180,6 +180,16 @@ COMPOUND_PROPS: list[tuple[str, str, str, str | None, int, int, list[str], str, 
      "한국 버스터미널 승강장 캐노피와 홈 안내판", "청회색 철골 유리 지붕 아래 승강장 홈 번호판과 대기 벤치가 놓인 4×2 승강장 캐노피."),
     ("mc-prop-kr-carwash-tunnel", "structure", "solid_all", None, 4, 3, ["slot:gasStation", "set:common", "max:2"],
      "한국 주유소 자동 세차기 터널 부스", "코발트·백색 외장 게이트 안쪽에 파란 회전 세차 브러시 롤러가 보이는 4×3 자동세차 부스."),
+    ("mc-prop-kr-express-bus-r", "structure", "veh_3h", None, 6, 3, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 우등 고속버스(동향 3/4)", "넓은 3/4 루프 냉방기 2기·해치와 은백·진홍·남색 사선 도색을 갖춘 6×3 동향 우등 고속버스."),
+    ("mc-prop-kr-bus-back-a", "structure", "solid_all", None, 3, 5, ["slot:terminalBusNose", "set:common", "max:6"],
+     "한국 터미널 승강장 대기 우등고속버스(북향 후면)", "통일된 3/4 루프와 후면 엔진 방열 루버·수직 제동등·복륜 타이어를 갖춘 3×5 북향 후면 고속버스."),
+    ("mc-prop-kr-intercity-bus-3d-r", "structure", "veh_3h", None, 6, 3, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 시외직행버스(동향 3/4)", "넓은 3/4 청록·코발트 루프 냉방기 2기와 투톤 도색을 갖춘 6×3 동향 시외직행버스."),
+    ("mc-prop-kr-intercity-bus-3d-l", "structure", "veh_3h", None, 6, 3, ["slot:terminalBus", "set:common", "max:4"],
+     "한국 시외직행버스(서향 3/4)", "넓은 3/4 청록·코발트 루프 냉방기 2기와 투톤 도색을 갖춘 6×3 서향 시외직행버스."),
+    ("mc-prop-kr-bus-back-b", "structure", "solid_all", None, 3, 5, ["slot:terminalBusNose", "set:common", "max:6"],
+     "한국 터미널 승강장 대기 시외직행버스(북향 후면)", "통일된 3/4 청록·코발트 루프와 후면 방열 루버·수직 테일램프를 갖춘 3×5 북향 후면 시외버스."),
 ]
 
 BASE_REGIONAL_PROPS = REGIONAL_PROPS
@@ -213,10 +223,10 @@ COMPOUND_GROUND_TILES: list[tuple[str, int, int, bool, bool, str, str]] = [
      "차선이 없는 어두운 슬레이트 구내 포장면으로 버스터미널 박차장과 운전학원 코스에 까는 저대비 2×2 바닥."),
     ("mc-prop-kr-schoolyard-sand", 2, 2, False, False, "한국 학교 다져진 마사토 운동장 바닥",
      "화강풍화토 마사토를 평탄하게 다진 저대비 2×2 한국 학교 운동장 흙바닥."),
-    ("mc-prop-kr-course-tpark", 4, 3, False, False, "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
-     "구내 포장면 위에 백색 경계선과 연석·검정 감지선이 시공된 4×3 장내기능 직각주차 코스 바닥."),
-    ("mc-prop-kr-course-scurve", 4, 3, False, False, "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
-     "구내 포장면 위에 곡선·굴절 유도 백색 라인과 연석 감지선이 시공된 4×3 장내기능 코스 바닥."),
+    ("mc-prop-kr-course-tpark", 6, 5, False, False, "한국 운전학원 장내기능 직각주차 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭을 보장한 백색 경계선과 연석·검정 감지선이 시공된 6×5 장내기능 직각주차 코스 바닥."),
+    ("mc-prop-kr-course-scurve", 6, 4, False, False, "한국 운전학원 장내기능 굴절·곡선 검정선 코스 바닥",
+     "차선당 2칸(32화소) 폭을 보장한 곡선 유도 백색 라인과 연석 감지선이 시공된 6×4 장내기능 코스 바닥."),
 ]
 
 REGIONAL_GROUND_TILES = [*BASE_REGIONAL_GROUND_TILES, *VQA_ROAD_TILES, *COMPOUND_GROUND_TILES]
@@ -245,6 +255,13 @@ def _prop_pack_entry(row: tuple[str, str, str, str | None, int, int, list[str], 
     im = Image.open(PIECES_DIR / f"{pid}.png").convert("RGBA")
     if mode == "overhead":
         block = []
+    elif mode == "veh_3h":
+        block = [
+            [x, y]
+            for y in range(1, h)
+            for x in range(w)
+            if im.crop((x * T, y * T, (x + 1) * T, (y + 1) * T)).getbbox()
+        ]
     elif mode == "solid_all":
         block = [
             [x, y]
@@ -326,15 +343,15 @@ def pack_batch() -> None:
     # 2) VQA 15 items (local tile indices 543..652)
     items.extend(_prop_pack_entry(row) for row in VQA_PROPS)
     items.extend(_ground_pack_entry(row) for row in VQA_ROAD_TILES)
-    # 3) Special Compound 22 items (appended at local tile indices >= 653 so 0..652 never shift)
+    # 3) Special Compound 27 items (appended at local tile indices >= 653 so 0..652 never shift)
     items.extend(_building_pack_entry(row) for row in COMPOUND_BUILDINGS)
     items.extend(_prop_pack_entry(row) for row in COMPOUND_PROPS)
     items.extend(_ground_pack_entry(row) for row in COMPOUND_GROUND_TILES)
-    assert len(items) == 67, len(items)
+    assert len(items) == 72, len(items)
     spec = {
         "packId": "ogv2-kr-regional-w1",
-        "title": "한국 지역 도시·특수 복합 부지 67종 (건물 15 · 버스·교습차·긴급차·학교·기물 40 · 다차선·코스·운동장 지형 12)",
-        "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, bus terminal fleet, school campus, driving academy course, emergency fleet, overhead wires & multi-lane roads (67 sprites)",
+        "title": "한국 지역 도시·특수 복합 부지·4방향 버스 72종 (건물 15 · 4방향 버스·교습차·긴급차·학교·기물 45 · 2칸폭 차선·코스·운동장 지형 12)",
+        "summary": "Carbon Medium 1-pass cool-palette Korean regional buildings, unified 4-direction 3/4 bus fleet, school campus, 2-tile-lane driving academy course & roads (72 sprites)",
         "model": "gemini-4-carbon (thought_level: medium)",
         "license": "CC0",
         "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
@@ -373,14 +390,14 @@ def all_manifest_entries() -> list[tuple[Path, str, str]]:
         assert im.size == (w * T, h * T), f"{gid}: {im.size}"
         assert_no_pure_black(im, gid)
         out.append((p, "terrain", f"modern_city/ogv2_kr_regional_w1_ground/{gid}"))
-    assert len(out) == 67, len(out)
+    assert len(out) == 72, len(out)
     return out
 
 
 def write_manifest() -> None:
     items = [{"png": str(p.relative_to(ROOT)), "kind": gk, "label": lbl} for p, gk, lbl in all_manifest_entries()]
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA + Special Compounds: 67 cool-palette sprites).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_BATCH_ID} (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses: 72 cool-palette sprites).",
         "items": items,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote manifest ({len(items)} items) -> {MANIFEST_PATH}")
@@ -556,6 +573,8 @@ def bake(dry: bool = False) -> None:
                     continue
                 if mode == "overhead":
                     p_obj, prio, layer_home = PASS, "upper", "upper"
+                elif mode == "veh_3h":
+                    p_obj, prio, layer_home = (PASS if ry == 0 else SOLID), "upper", "upper"
                 elif mode == "solid_all":
                     p_obj, prio, layer_home = SOLID, "upper", "upper"
                 else:
@@ -778,6 +797,7 @@ def run_generators() -> None:
         "wj_school_drivingschool.py",
         "wk_compound_vehicles.py",
         "wl_compound_grounds_props.py",
+        "wm_unified_buses_4dir.py",
     ):
         subprocess.run([sys.executable, str(HERE / script_name)], cwd=ROOT, check=True)
 

@@ -1536,10 +1536,6 @@ def gen_patrol_car_r() -> Canvas:
 
 def main() -> None:
     specs = [
-        ("mc-prop-kr-express-bus-l.png",   gen_express_bus_l,   "bus-side",   30, 0.0,  3.0),
-        ("mc-prop-kr-city-bus-blue-r.png", gen_city_bus_blue_r, "truck-side", 28, 0.0,  3.0),
-        ("mc-prop-kr-bus-nose-a.png",      gen_bus_nose_a,      None,         28, 0.0,  3.0),
-        ("mc-prop-kr-bus-nose-b.png",      gen_bus_nose_b,      None,         28, 0.0,  3.0),
         ("mc-prop-kr-edu-car-r.png",       gen_edu_car_r,       "car-side",   28, 0.0,  2.5),
         ("mc-prop-kr-edu-car-nose.png",    gen_edu_car_nose,    "car-nose",   26, 0.0,  2.5),
         ("mc-prop-kr-firetruck-r.png",     gen_firetruck_r,     "bus-side",   30, 42.0, 2.5),

@@ -522,183 +522,134 @@ def _curb_block_col(x: int, y: int, top_edge: bool = False, left_edge: bool = Fa
 
 
 def build_course_tpark() -> Image.Image:
-    """64x48 (4x3) Korean driving-test T-parking (직각주차) course surface.
+    """96x80 (6x5) Korean driving-test T-parking (직각주차) course guaranteeing >= 2 tiles (32px) per lane!
 
-    Outer 3px perimeter matches `compound-asphalt` seamlessly. Inside:
-      - Horizontal approach/exit corridor (y=8..20, x=3..60)
-      - Vertical reverse T-parking pocket (x=23..40, y=20..40)
-      - Concrete curb throat corners & border curbs, black rubber pressure-sensor strips,
-        crisp white T-border lines, and subtle amber/yellow sensor corner ticks (warmY <= 2.5%).
+    Geometry:
+      - Horizontal approach/exit lane: y=8..39 (32px = exact 2 full tiles clear asphalt!)
+      - Vertical T-parking pocket: x=32..63 (32px = exact 2 full tiles clear width!) x y=40..72
+      - Surrounded by crisp 2px white sensor lines, 1px black rubber sensor hoses, and concrete curbs.
     """
-    im = Image.new("RGBA", (64, 48))
+    im = Image.new("RGBA", (96, 80))
     px = im.load()
-    for y in range(48):
-        for x in range(64):
+    for y in range(80):
+        for x in range(96):
             px[x, y] = compound_asphalt_px(x, y)
 
-    # 1) Subtle dark tire steering/reverse wear arcs inside the T-maneuver zone
-    for x in range(12, 48):
-        for y in range(11, 38):
-            # Reverse right-turn arc from horizontal lane (x=38..46, y=13..16) into bay (x=27..36, y=22..35)
-            d1 = math.hypot(x - 42.0, y - 25.0)
-            if 9.2 <= d1 <= 11.4 and x <= 42 and y <= 26:
-                if h2(x, y, 811) < 60:
-                    px[x, y] = PB.c("asphalt", 0)
-            if x in (27, 28, 35, 36) and 23 <= y <= 36 and h2(x, y, 823) < 55:
+    # 1) Subtle steering/reverse tire-wear arcs inside the 2-tile T-maneuver zone
+    for x in range(20, 76):
+        for y in range(14, 70):
+            d1 = math.hypot(x - 66.0, y - 42.0)
+            if 18.0 <= d1 <= 22.0 and x <= 66 and y <= 44 and h2(x, y, 811) < 55:
+                px[x, y] = PB.c("asphalt", 0)
+            if x in (38, 39, 56, 57) and 42 <= y <= 68 and h2(x, y, 823) < 55:
                 px[x, y] = PB.c("asphalt", 0)
 
-    # 2) North continuous precast concrete curb wall (x=4..59, y=4..6)
-    for y in range(4, 7):
-        for x in range(4, 60):
-            if y == 6:
-                px[x, y] = PB.c("concrete", 1)
-            else:
-                px[x, y] = _curb_block_col(x, y, top_edge=(y == 4), left_edge=(x == 4))
-    # North black pressure-sensor hose (y=7) + crisp 2px white course line (y=8..9)
-    for x in range(3, 61):
-        px[x, 7] = PB.c("kuro", 0) if (x % 4 != 0) else PB.c("ink", 0)
-        if 4 <= x <= 59:
-            px[x, 8] = PB.c("white", 5) if (x % 6 != 0) else PB.c("coolwhite", 5)
-            px[x, 9] = PB.c("coolwhite", 3)
+    # 2) North precast concrete curb wall (x=4..91, y=2..4) + sensor hose (y=5) + white line (y=6..7)
+    for y in range(2, 5):
+        for x in range(4, 92):
+            px[x, y] = PB.c("concrete", 1) if y == 4 else _curb_block_col(x, y, top_edge=(y == 2), left_edge=(x == 4))
+    for x in range(4, 92):
+        px[x, 5] = PB.c("kuro", 0) if (x % 4 != 0) else PB.c("ink", 0)
+        px[x, 6] = PB.c("white", 5) if (x % 8 != 0) else PB.c("coolwhite", 5)
+        px[x, 7] = PB.c("coolwhite", 3)
 
     # 3) Left & Right T-throat concrete curb L-islands + pocket side/rear curbs
-    # Left curb L-arm: horizontal x=4..20, y=23..25 + vertical x=18..20, y=23..43
-    # Right curb L-arm: horizontal x=43..59, y=23..25 + vertical x=43..45, y=23..43
-    # Rear pocket curb: x=18..45, y=42..44
-    for y in range(23, 45):
-        for x in range(4, 60):
-            in_left_h = (4 <= x <= 20) and (23 <= y <= 25)
-            in_left_v = (18 <= x <= 20) and (23 <= y <= 44)
-            in_right_h = (43 <= x <= 59) and (23 <= y <= 25)
-            in_right_v = (43 <= x <= 45) and (23 <= y <= 44)
-            in_rear = (18 <= x <= 45) and (42 <= y <= 44)
+    # Clear pocket is x=32..63 (exact 2 middle tile columns dx=2,3!), clear lane is y=8..39 (exact 2 rows!)
+    for y in range(43, 78):
+        for x in range(4, 92):
+            in_left_h = (4 <= x <= 28) and (43 <= y <= 45)
+            in_left_v = (26 <= x <= 28) and (43 <= y <= 77)
+            in_right_h = (67 <= x <= 91) and (43 <= y <= 45)
+            in_right_v = (67 <= x <= 69) and (43 <= y <= 77)
+            in_rear = (26 <= x <= 69) and (75 <= y <= 77)
             if in_left_h or in_left_v or in_right_h or in_right_v or in_rear:
                 is_south_face = (
-                    (in_left_h and y == 25 and x < 18)
-                    or (in_right_h and y == 25 and x > 45)
-                    or (y == 44 and 18 <= x <= 45)
+                    (in_left_h and y == 45 and x < 26)
+                    or (in_right_h and y == 45 and x > 69)
+                    or (y == 77 and 26 <= x <= 69)
                 )
-                is_top = (y == 23 and (x <= 20 or x >= 43)) or (y == 42 and 21 <= x <= 42)
+                is_top = (y == 43 and (x <= 28 or x >= 67)) or (y == 75 and 29 <= x <= 66)
                 px[x, y] = PB.c("concrete", 1) if is_south_face else _curb_block_col(x, y, top_edge=is_top)
 
-    # 4) Black sensor hose + crisp 2px white T-parking confirmation lines along throat & pocket
-    # Left horizontal shoulder: white line y=20..21 (x=4..23), black sensor y=22 (x=4..21)
-    for x in range(4, 22):
-        px[x, 22] = PB.c("kuro", 0)
-    for x in range(4, 24):
-        px[x, 20] = PB.c("coolwhite", 3)
-        px[x, 21] = PB.c("white", 5)
+    # 4) Black sensor hoses + crisp 2px white T-parking confirmation lines framing exact 32px channels
+    for x in range(4, 30):
+        px[x, 42] = PB.c("kuro", 0)
+    for x in range(4, 32):
+        px[x, 40] = PB.c("coolwhite", 3)
+        px[x, 41] = PB.c("white", 5)
 
-    # Right horizontal shoulder: white line y=20..21 (x=40..59), black sensor y=22 (x=42..59)
-    for x in range(42, 60):
-        px[x, 22] = PB.c("kuro", 0)
-    for x in range(40, 60):
-        px[x, 20] = PB.c("coolwhite", 3)
-        px[x, 21] = PB.c("white", 5)
+    for x in range(66, 92):
+        px[x, 42] = PB.c("kuro", 0)
+    for x in range(64, 92):
+        px[x, 40] = PB.c("coolwhite", 3)
+        px[x, 41] = PB.c("white", 5)
 
-    # Left pocket vertical wall: black sensor x=21 (y=22..41), white line x=22..23 (y=20..39)
-    for y in range(22, 42):
-        px[21, y] = PB.c("kuro", 0)
-    for y in range(20, 40):
-        px[22, y] = PB.c("white", 5)
-        px[23, y] = PB.c("coolwhite", 3)
+    for y in range(42, 75):
+        px[29, y] = PB.c("kuro", 0)
+        px[66, y] = PB.c("kuro", 0)
+    for y in range(40, 73):
+        px[30, y] = PB.c("white", 5)
+        px[31, y] = PB.c("coolwhite", 3)
+        px[65, y] = PB.c("white", 5)
+        px[64, y] = PB.c("coolwhite", 3)
 
-    # Right pocket vertical wall: black sensor x=42 (y=22..41), white line x=40..41 (y=20..39)
-    for y in range(22, 42):
-        px[42, y] = PB.c("kuro", 0)
-    for y in range(20, 40):
-        px[41, y] = PB.c("white", 5)
-        px[40, y] = PB.c("coolwhite", 3)
+    for x in range(29, 67):
+        px[x, 74] = PB.c("kuro", 0)
+    for x in range(30, 66):
+        px[x, 73] = PB.c("white", 5)
+        px[x, 72] = PB.c("coolwhite", 3)
 
-    # Pocket rear wall: black sensor y=41 (x=21..42), white rear border y=39..40 (x=22..41)
-    for x in range(21, 43):
-        px[x, 41] = PB.c("kuro", 0)
-    for x in range(22, 42):
-        px[x, 40] = PB.c("white", 5)
-        px[x, 39] = PB.c("coolwhite", 3)
+    # Dashed rear confirmation line ("확인선") at y=66 (x=35..60)
+    for x in range(35, 61):
+        if (x - 35) % 5 != 4:
+            px[x, 66] = PB.c("coolwhite", 4)
 
-    # Dashed confirmation sensor line ("주차 확인선") inside rear of pocket at y=35 (x=25..38)
-    for x in range(25, 39):
-        if (x - 25) % 4 != 3:
-            px[x, 35] = PB.c("coolwhite", 4)
+    # Crisp white approach & exit arrows inside 32px horizontal lane (y=22..25)
+    for ax in (10, 76):
+        for x in range(ax, ax + 8):
+            px[x, 23] = PB.c("coolwhite", 4)
+            px[x, 24] = PB.c("steel", 5)
+        px[ax + 5, 21] = PB.c("coolwhite", 4)
+        px[ax + 6, 22] = PB.c("coolwhite", 4)
+        px[ax + 6, 25] = PB.c("coolwhite", 4)
+        px[ax + 5, 26] = PB.c("coolwhite", 4)
+        px[ax + 8, 23] = PB.c("white", 6)
 
-    # Crisp white approach arrow on left corridor (x=8..14, y=14..15)
-    for x in range(8, 14):
-        px[x, 14] = PB.c("coolwhite", 4)
-        px[x, 15] = PB.c("steel", 5)
-    px[12, 13] = PB.c("coolwhite", 4)
-    px[12, 16] = PB.c("coolwhite", 4)
-    px[14, 14] = PB.c("white", 6)
-
-    # 5) Subtle amber/yellow sensor corner ticks at the 2 critical T-throat corners & rear corners
-    # Kept compact (~26 pixels out of 3072 = 0.85% warmY <= 2.5%!)
+    # 5) Yellow corner sensor caps at throat & rear corners (warmY < 1.0%)
     throat_ticks = [
-        # Left T-throat corner sensor cap
-        (19, 23), (20, 23), (20, 24), (21, 22), (20, 22), (19, 22), (21, 23),
-        # Right T-throat corner sensor cap
-        (43, 23), (44, 23), (43, 24), (42, 22), (43, 22), (44, 22), (42, 23),
-        # Rear corner sensor ticks
-        (21, 40), (22, 41), (42, 40), (41, 41),
+        (27, 43), (28, 43), (28, 44), (29, 42), (28, 42),
+        (67, 43), (68, 43), (67, 44), (66, 42), (67, 42),
+        (29, 73), (30, 74), (66, 73), (65, 74),
     ]
     for idx, (tx, ty) in enumerate(throat_ticks):
         px[tx, ty] = PB.c("yellow", 4 if (idx % 2 == 0) else 3)
-    # Subtle muted ochre anti-alias edge beside corner ticks (wood[4] is non-WY!)
-    for tx, ty in ((18, 23), (20, 25), (45, 23), (43, 25)):
-        px[tx, ty] = PB.c("wood", 4)
 
     return im
 
 
-def _scurve_signed_dist(px_x: float, px_y: float) -> tuple[float, float]:
-    """Signed distance (d, s_progress) from the analytical reverse-arc S-curve centerline.
-
-    Geometry on 64x48:
-      - Straight entry segment: (4.0, 14.0) -> (16.5, 14.0)
-      - Arc 1 around C1=(16.5, 30.6), R=16.6 from angle -90 deg to tangent point (31.5, 23.5)
-      - Arc 2 around C2=(46.5, 16.4), R=16.6 from (31.5, 23.5) to angle +90 deg at (46.5, 33.0)
-      - Straight exit segment: (46.5, 33.0) -> (59.0, 33.0)
-    Returns (unsigned_dist_to_centerline, signed_side) where signed_side < 0 is north/right-of-C2,
-    signed_side > 0 is south/inside-C1.
-    """
-    # Sample dense polyline along exact analytical S-curve (fast & exact for 64x48)
-    return _SCURVE_LUT[int(px_y)][int(px_x)]
-
-
 def _build_scurve_lut() -> list[list[tuple[float, float]]]:
+    """Analytical S-curve LUT on 96x64 (6x4) with centerline shifting y=22 -> y=42 (full 32px = 2-tile lane!)."""
     pts: list[tuple[float, float, float, float]] = []
-    # 1) Left straight lead-in: x=3.5..16.5, y=14.0, normal=(0, 1)
-    for i in range(27):
-        x = 3.5 + 13.0 * (i / 26.0)
-        pts.append((x, 14.0, 0.0, 1.0))
-    # 2) Arc 1: center (16.5, 30.6), R=16.6, theta from -pi/2 to atan2(23.5-30.6, 31.5-16.5)
-    th_end = math.atan2(23.5 - 30.6, 31.5 - 16.5)  # -0.4421 rad (-25.3 deg)
-    for i in range(1, 36):
-        th = -0.5 * math.pi + (th_end + 0.5 * math.pi) * (i / 35.0)
-        cx, cy = 16.5 + 16.6 * math.cos(th), 30.6 + 16.6 * math.sin(th)
-        # Inward normal toward C1 (south/left): (-cos(th), -sin(th))
-        pts.append((cx, cy, -math.cos(th), -math.sin(th)))
-    # 3) Arc 2: center (46.5, 16.4), R=16.6, theta from pi + th_end to +pi/2
-    th2_start = math.pi + th_end  # 2.6995 rad (+154.7 deg)
-    for i in range(1, 36):
-        th = th2_start + (0.5 * math.pi - th2_start) * (i / 35.0)
-        cx, cy = 46.5 + 16.6 * math.cos(th), 16.4 + 16.6 * math.sin(th)
-        # Keep continuous normal pointing south-west / left of travel: (cos(th), sin(th))
-        pts.append((cx, cy, math.cos(th), math.sin(th)))
-    # 4) Right straight lead-out: x=46.5..59.5, y=33.0, normal=(0, 1)
-    for i in range(1, 27):
-        x = 46.5 + 13.0 * (i / 26.0)
-        pts.append((x, 33.0, 0.0, 1.0))
+    for i in range(96 * 2):
+        x = 3.0 + 89.0 * (i / (96 * 2 - 1))
+        # Smooth cosine S-curve from y=22.0 (left) to y=42.0 (right) across x=14..82
+        t = max(0.0, min(1.0, (x - 14.0) / 68.0))
+        y = 22.0 + 20.0 * (0.5 - 0.5 * math.cos(math.pi * t))
+        dy_dx = (20.0 * 0.5 * math.pi / 68.0) * math.sin(math.pi * t) if 0.0 < t < 1.0 else 0.0
+        inv_len = 1.0 / math.hypot(1.0, dy_dx)
+        # Unit normal pointing south-west (+y): (-dy_dx, 1.0) * inv_len
+        pts.append((x, y, -dy_dx * inv_len, 1.0 * inv_len))
 
     lut: list[list[tuple[float, float]]] = []
-    for y in range(48):
+    for y in range(64):
         row: list[tuple[float, float]] = []
         py = y + 0.5
-        for x in range(64):
-            px = x + 0.5
+        for x in range(96):
+            px_f = x + 0.5
             best_d2 = 1e9
             best_sign = 1.0
             for cx, cy, nx, ny in pts:
-                dx = px - cx
+                dx = px_f - cx
                 dy = py - cy
                 d2 = dx * dx + dy * dy
                 if d2 < best_d2:
@@ -712,105 +663,78 @@ def _build_scurve_lut() -> list[list[tuple[float, float]]]:
 _SCURVE_LUT = _build_scurve_lut()
 
 
-def build_course_scurve() -> Image.Image:
-    """64x48 (4x3) Korean driving-test S-curve (S자·굴절코스) surface.
+def _scurve_signed_dist(px_x: float, px_y: float) -> tuple[float, float]:
+    return _SCURVE_LUT[int(px_y)][int(px_x)]
 
-    Outer perimeter matches `compound-asphalt` seamlessly. Inside:
-      - Sweeping reverse-arc S-curve driving corridor (width ~12px)
-      - Inner & outer precast concrete curb islands framing the S-bends
-      - Continuous black sensor hoses + crisp white curved lane lines + subtle yellow sensor markers.
-    """
-    im = Image.new("RGBA", (64, 48))
+
+def build_course_scurve() -> Image.Image:
+    """96x64 (6x4) Korean driving-test S-curve course guaranteeing >= 2 tiles (32px, half-width 16px) clear lane!"""
+    im = Image.new("RGBA", (96, 64))
     px = im.load()
-    for y in range(48):
-        for x in range(64):
+    for y in range(64):
+        for x in range(96):
             px[x, y] = compound_asphalt_px(x, y)
 
-    # Render S-curve corridor, white lines, black sensor strips, and inner/outer concrete curb islands
-    # Keep 3px outer border (x<3, x>60, y<3, y>44) untouched compound_asphalt!
-    for y in range(3, 45):
-        for x in range(3, 61):
+    for y in range(2, 62):
+        for x in range(3, 93):
             dist, side = _scurve_signed_dist(x, y)
 
-            # Open entry mouth at top-left (x=3..5, y=8..19) & exit mouth at bottom-right (x=58..60, y=27..38)
-            in_entry_mouth = x <= 4 and 8 <= y <= 19
-            in_exit_mouth = x >= 59 and 27 <= y <= 38
+            in_entry_mouth = x <= 4 and 6 <= y <= 38
+            in_exit_mouth = x >= 91 and 26 <= y <= 58
             if in_entry_mouth or in_exit_mouth:
-                if 5.2 <= dist <= 6.5:
+                if 15.6 <= dist <= 17.2:
                     px[x, y] = PB.c("coolwhite", 4)
                 continue
 
-            if dist <= 5.1:
-                # Driving corridor asphalt + subtle twin S-shaped tire wear tracks at dist ~ 2.3
-                if 1.8 <= dist <= 2.9 and h2(x, y, 937) < 52:
+            if dist <= 15.5:
+                # Full 31..32px (2-tile!) clear asphalt corridor + twin tire tracks at dist ~ 7.5
+                if 6.8 <= dist <= 8.4 and h2(x, y, 937) < 50:
                     px[x, y] = PB.c("asphalt", 0)
-            elif dist <= 6.55:
-                # Crisp 1.5px white curved S-course confirmation line
-                px[x, y] = PB.c("white", 5) if dist <= 5.95 else PB.c("coolwhite", 3)
-            elif dist <= 7.65:
-                # Continuous black rubber pressure-sensor hose hugging curb base
+            elif dist <= 17.2:
+                # Crisp 2px white S-curve line
+                px[x, y] = PB.c("white", 5) if dist <= 16.4 else PB.c("coolwhite", 3)
+            elif dist <= 18.4:
+                # Continuous black rubber sensor hose
                 px[x, y] = PB.c("kuro", 0) if ((x + y) % 3 != 0) else PB.c("ink", 0)
-            elif dist <= 10.4:
-                # Raised 3/4 precast concrete curb wall
-                is_south_lip = dist > 9.5 and side > 0 and not (5 <= x <= 25 and 22 <= y <= 40)
-                is_top_bevel = 7.65 < dist <= 8.55 and side < 0
-                if is_south_lip:
-                    px[x, y] = PB.c("concrete", 1)
-                else:
-                    px[x, y] = _curb_block_col(x, y, top_edge=is_top_bevel)
+            elif dist <= 21.6:
+                is_south_lip = dist > 20.6 and side > 0 and not (5 <= x <= 38 and 40 <= y <= 60)
+                is_top_bevel = 18.4 < dist <= 19.4 and side < 0
+                px[x, y] = PB.c("concrete", 1) if is_south_lip else _curb_block_col(x, y, top_edge=is_top_bevel)
             else:
-                # Contiguous D-shaped inner concrete curb islands tucked directly behind both S-bends!
-                # Bottom-Left Island (side > 0, x=5..26, y=22..41) & Top-Right Island (side < 0, x=37..58, y=6..25)
-                in_bl_island = side > 0 and 5 <= x <= 26 and 22 <= y <= 41 and (x - 5 + 41 - y) >= 3
-                in_tr_island = side < 0 and 37 <= x <= 58 and 6 <= y <= 25 and (58 - x + y - 6) >= 3
+                in_bl_island = side > 0 and 5 <= x <= 38 and 40 <= y <= 60 and (x - 5 + 60 - y) >= 3
+                in_tr_island = side < 0 and 57 <= x <= 90 and 3 <= y <= 23 and (90 - x + y - 3) >= 3
                 if in_bl_island or in_tr_island:
                     on_outer_rim = (
-                        (in_bl_island and (x in (5, 6) or y in (40, 41) or (x - 5 + 41 - y) in (3, 4)))
-                        or (in_tr_island and (x in (57, 58) or y in (6, 7) or (58 - x + y - 6) in (3, 4)))
+                        (in_bl_island and (x in (5, 6) or y in (59, 60)))
+                        or (in_tr_island and (x in (89, 90) or y in (3, 4)))
                     )
-                    if in_bl_island and y == 41:
+                    if in_bl_island and y == 60:
                         px[x, y] = PB.c("concrete", 1)
                     elif on_outer_rim:
-                        px[x, y] = _curb_block_col(x, y, top_edge=(in_tr_island and y == 6))
+                        px[x, y] = _curb_block_col(x, y, top_edge=(in_tr_island and y == 3))
                     else:
                         n_isl = h2(x // 2, y // 2, 953)
-                        if (x + y) % 9 == 0:
-                            px[x, y] = PB.c("pavement", 2)
-                        else:
-                            px[x, y] = PB.c("concrete", 2 if n_isl < 45 else 3)
+                        px[x, y] = PB.c("pavement", 2) if (x + y) % 9 == 0 else PB.c("concrete", 2 if n_isl < 45 else 3)
 
-    # Crisp white entry & exit guide arrows inside the S-corridor
-    # Top-left entry arrow (-> at x=7..12, y=14)
-    for x in range(7, 12):
-        px[x, 14] = PB.c("coolwhite", 4)
-    px[10, 13] = PB.c("coolwhite", 4)
-    px[10, 15] = PB.c("coolwhite", 4)
-    px[12, 14] = PB.c("white", 6)
+    # Entry & exit guide arrows inside the 32px corridor
+    for x in range(8, 15):
+        px[x, 22] = PB.c("coolwhite", 4)
+    px[13, 20] = px[14, 21] = px[14, 23] = px[13, 24] = PB.c("coolwhite", 4)
+    px[15, 22] = PB.c("white", 6)
 
-    # Bottom-right exit arrow (-> at x=51..56, y=33)
-    for x in range(51, 56):
-        px[x, 33] = PB.c("coolwhite", 4)
-    px[54, 32] = PB.c("coolwhite", 4)
-    px[54, 34] = PB.c("coolwhite", 4)
-    px[56, 33] = PB.c("white", 6)
+    for x in range(80, 87):
+        px[x, 42] = PB.c("coolwhite", 4)
+    px[85, 40] = px[86, 41] = px[86, 43] = px[85, 44] = PB.c("coolwhite", 4)
+    px[87, 42] = PB.c("white", 6)
 
-    # Subtle yellow/amber sensor markers at entry, apexes, inflection, and exit (~24 px = 0.78% warmY <= 2.5%!)
     sensor_markers = [
-        # Entry curb sensor markers (top-left)
-        (6, 6), (7, 6), (6, 21), (7, 21),
-        # First bend inner/outer apex sensor markers
-        (24, 24), (25, 25), (27, 9), (28, 9),
-        # Center inflection sensor markers
-        (25, 28), (38, 19),
-        # Second bend inner/outer apex sensor markers
-        (38, 22), (39, 23), (35, 38), (36, 38),
-        # Exit curb sensor markers (bottom-right)
-        (56, 25), (57, 25), (56, 40), (57, 40),
+        (7, 4), (8, 4), (7, 39), (8, 39),
+        (36, 43), (37, 43), (58, 20), (59, 20),
+        (87, 24), (88, 24), (87, 59), (88, 59),
     ]
     for idx, (sx, sy) in enumerate(sensor_markers):
-        px[sx, sy] = PB.c("yellow", 4 if (idx % 2 == 0) else 3)
-        if sx + 1 < 60 and idx % 3 == 0:
-            px[sx + 1, sy] = PB.c("wood", 4)
+        if 0 <= sx < 96 and 0 <= sy < 64:
+            px[sx, sy] = PB.c("yellow", 4 if (idx % 2 == 0) else 3)
 
     return im
 

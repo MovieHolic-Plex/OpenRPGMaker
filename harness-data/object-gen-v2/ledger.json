@@ -3,7 +3,7 @@
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
   "totalBatches": 28,
-  "totalSprites": 1010,
+  "totalSprites": 1015,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -15341,7 +15341,7 @@
       "spec": "tiledata/modern-city/ogv2-kr-regional-w1/spec.json",
       "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
       "model": "gemini-4-carbon (thought_level: medium)",
-      "count": 67,
+      "count": 72,
       "items": [
         {
           "id": "mc-bld-kr-barber",
@@ -15355,7 +15355,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-barber"
           }
         },
@@ -15371,7 +15371,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-dabang"
           }
         },
@@ -15387,7 +15387,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-driedfish"
           }
         },
@@ -15403,7 +15403,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-drivingschool"
           }
         },
@@ -15419,7 +15419,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-ferryterm"
           }
         },
@@ -15435,7 +15435,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-fishmarket"
           }
         },
@@ -15451,7 +15451,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-gukbap"
           }
         },
@@ -15467,7 +15467,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-guncheong"
           }
         },
@@ -15483,7 +15483,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-hillhouse-A"
           }
         },
@@ -15499,7 +15499,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-hillhouse-B"
           }
         },
@@ -15515,7 +15515,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-hoehouse"
           }
         },
@@ -15531,7 +15531,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-nonghyup"
           }
         },
@@ -15547,7 +15547,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-oceancafe"
           }
         },
@@ -15563,7 +15563,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-seedshop"
           }
         },
@@ -15579,7 +15579,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-bld-kr-yeogwan"
           }
         },
@@ -15595,7 +15595,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-ambulance-119-l"
           }
         },
@@ -15611,8 +15611,40 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-assembly-podium"
+          }
+        },
+        {
+          "id": "mc-prop-kr-bus-back-a",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-back-a.png",
+          "width": 48,
+          "height": 80,
+          "pixelSha256": "bc39ae56d40b8ed970cbe133e445f551d255a7af3c4124f2b066e1cfca0cd34a",
+          "fileSha256": "5a8bf07c0d636f805f21f06f338ed50ea2165c4879802e4aaa769b0598fa9e43",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "통일된 3/4 루프와 후면 엔진 방열 루버·수직 제동등·복륜 타이어를 갖춘 3×5 북향 후면 고속버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
+            "kitId": "mc-prop-kr-bus-back-a"
+          }
+        },
+        {
+          "id": "mc-prop-kr-bus-back-b",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-back-b.png",
+          "width": 48,
+          "height": 80,
+          "pixelSha256": "9219c8cbbdb50bbae3528e3ca2f6d268acc887a371cf3e3a8612f0195989daa5",
+          "fileSha256": "da7fae07bd656e3aa9aa53cb63ce4d8a11b986ba49580f627b3587e16b893f5a",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "통일된 3/4 청록·코발트 루프와 후면 방열 루버·수직 테일램프를 갖춘 3×5 북향 후면 시외버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
+            "kitId": "mc-prop-kr-bus-back-b"
           }
         },
         {
@@ -15620,14 +15652,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-nose-a.png",
           "width": 48,
           "height": 80,
-          "pixelSha256": "6f821889a858b270edd5d81c9851ac8febc193f885695596811e0f4a3171aed0",
-          "fileSha256": "d91e50d8db59c96a039cd25ac2c188e455fec9e60ccb848ead55f7ad127dd4fb",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
-          "promptBrief": "긴 3/4 천장 냉방기 2기와 비상탈출 해치, 대형 파노라마 전면유리와 더블암 미러를 갖춘 3×5 정면 정차 고속버스.",
+          "pixelSha256": "0e4a7b2a52aba8b9b27253704434d11b8ca60fe203b63007bf7705d03d41fe17",
+          "fileSha256": "aa53292ab625031d227d07fee426c49551eff52f8f310e72a4a6474ae2f0def3",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "측면 6×3 버스와 통일된 3/4 루프·냉방기 2기·측면 창 비침과 전면 전광판을 갖춘 3×5 남향 정면 고속버스.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-bus-nose-a"
           }
         },
@@ -15636,14 +15668,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-nose-b.png",
           "width": 48,
           "height": 80,
-          "pixelSha256": "369a84d1563a44996ac53aec144ae94451b893316150edcc8f04b1bf3c12ae2d",
-          "fileSha256": "018d1ba4fe88ca93cccd414e75b3959012128bf87ae5475a50d19744d45a1e2a",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
-          "promptBrief": "긴 3/4 청백 투톤 루프와 냉방기 2기, 행선 전광판과 프로젝션 전조등을 갖춘 3×5 정면 정차 시외직행버스.",
+          "pixelSha256": "2b9f10e23fa7c7ead62222623afa32a078bd3f0ef671856ce9f75137e448d6b9",
+          "fileSha256": "0b30c66dc4197407c2004e89c81e00ac8b7d6d3fd17a5a40e8779cceafe53f94",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "측면 6×3 버스와 통일된 3/4 청록·코발트 루프와 냉방기 2기·행선 전광판을 갖춘 3×5 남향 정면 시외버스.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-bus-nose-b"
           }
         },
@@ -15659,7 +15691,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-bus-platform-canopy"
           }
         },
@@ -15675,7 +15707,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-carwash-tunnel"
           }
         },
@@ -15683,15 +15715,15 @@
           "id": "mc-prop-kr-city-bus-blue-r",
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-city-bus-blue-r.png",
           "width": 80,
-          "height": 32,
-          "pixelSha256": "14e9ab6613491845249998c9b87a6cdf136f81363dc2f850a675aae77d0cac38",
-          "fileSha256": "843b964f9d207248f6fe779dd7f7f3dcedf5bc2eaa4e8773039680caa030d679",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
-          "promptBrief": "코발트블루 저상 차체와 상부 배터리 페어링, 전·중 슬라이딩 도어를 갖춘 5×2 간선 시내버스.",
+          "height": 48,
+          "pixelSha256": "c73fd874fdab12d58ba53738e572319257a8c7d03fe6c4f832891ba274e71073",
+          "fileSha256": "b0ca8c42ea320a6cf80a122ae53a275b18476bc5f723d4e7901f912a876725bd",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "3/4 루프 배터리 페어링과 코발트블루 저상 차체, 전·중 슬라이딩 도어를 갖춘 5×3 간선 시내버스.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-city-bus-blue-r"
           }
         },
@@ -15707,39 +15739,39 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-compound-asphalt"
           }
         },
         {
           "id": "mc-prop-kr-course-scurve",
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-scurve.png",
-          "width": 64,
-          "height": 48,
-          "pixelSha256": "54645527c3fb28a0c04a3b94f78f3222556c9868b75754ef8476331ff372490f",
-          "fileSha256": "288e5b4e350c4f662f63f9c397d5a516f13c96dd081fefc27f304a639ec62fef",
+          "width": 96,
+          "height": 64,
+          "pixelSha256": "648c7fa556182ecb8bb4cfe2cd3b4c67c58ab217b079ed7ad3ebbcf8632c1229",
+          "fileSha256": "8ee5a2356c986eaae3a6961b1fb7900e5ae505d31f499a1e67b92a44ea8bf7b4",
           "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
-          "promptBrief": "구내 포장면 위에 곡선·굴절 유도 백색 라인과 연석 감지선이 시공된 4×3 장내기능 코스 바닥.",
+          "promptBrief": "차선당 2칸(32화소) 폭을 보장한 곡선 유도 백색 라인과 연석 감지선이 시공된 6×4 장내기능 코스 바닥.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-course-scurve"
           }
         },
         {
           "id": "mc-prop-kr-course-tpark",
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-tpark.png",
-          "width": 64,
-          "height": 48,
-          "pixelSha256": "7d293d7e1981ddbd3f81d167746c7e7b3468e7fbf8a3d95220227da756f98f21",
-          "fileSha256": "ad447c7e24e0a8cf64d1f9447e65174acfeb482e374fcf5131a92975019cbe83",
+          "width": 96,
+          "height": 80,
+          "pixelSha256": "29ecb0e19c5752ae7192d9d7a571cdd1071b497a410d42b1958548628c66fbaa",
+          "fileSha256": "4804f102a64acccbada56169a301953197e40927e92ef23996f23e852adb6b93",
           "generatorScript": "scripts/content/ogv2-kr-regional-w1/wl_compound_grounds_props.py",
-          "promptBrief": "구내 포장면 위에 백색 경계선과 연석·검정 감지선이 시공된 4×3 장내기능 직각주차 코스 바닥.",
+          "promptBrief": "차선당 2칸(32화소) 폭을 보장한 백색 경계선과 연석·검정 감지선이 시공된 6×5 장내기능 직각주차 코스 바닥.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-course-tpark"
           }
         },
@@ -15755,7 +15787,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-edu-car-nose"
           }
         },
@@ -15771,7 +15803,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-edu-car-r"
           }
         },
@@ -15787,7 +15819,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-ev-silver-nose"
           }
         },
@@ -15803,7 +15835,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-ev-silver-r"
           }
         },
@@ -15811,16 +15843,32 @@
           "id": "mc-prop-kr-express-bus-l",
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-express-bus-l.png",
           "width": 96,
-          "height": 32,
-          "pixelSha256": "77f516b47fc15ba12a38ff2052fe619c749ea8ad91ad5e868c221b8ca7fa4ded",
-          "fileSha256": "a9bd367f69c3485f790fe92aa746b84ca9f1651b243805098ef4bfe94f9923fc",
-          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wk_compound_vehicles.py",
-          "promptBrief": "은백·남색 차체에 진홍 사선 도색, 루프 냉방기 2기와 화물칸을 갖춘 6×2 우등 고속버스.",
+          "height": 48,
+          "pixelSha256": "057a578d10e67bb3084b29b06842429fe4264859ce2ac92d3dcc017f48940a6b",
+          "fileSha256": "ae5f044f5f7c1fa4db05a8ac59df41a7439a01e0cd5839ec3e0e75dd102120a3",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "넓은 3/4 루프 냉방기 2기·해치와 은백·진홍·남색 사선 도색을 갖춘 6×3 서향 우등 고속버스.",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-express-bus-l"
+          }
+        },
+        {
+          "id": "mc-prop-kr-express-bus-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-express-bus-r.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "fdd15619a51c59f9210e0348842f1b73bcf24ef06a1101bd12dab7ea7ede4cff",
+          "fileSha256": "d5c96924482eef88a8e6190e9f6cc0515d2c59b76cdd503a2c1c84f0aab7696e",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "넓은 3/4 루프 냉방기 2기·해치와 은백·진홍·남색 사선 도색을 갖춘 6×3 동향 우등 고속버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
+            "kitId": "mc-prop-kr-express-bus-r"
           }
         },
         {
@@ -15835,7 +15883,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-fertilizer-pallet"
           }
         },
@@ -15851,7 +15899,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-firetruck-r"
           }
         },
@@ -15867,7 +15915,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-fish-tank-blue"
           }
         },
@@ -15883,7 +15931,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-fishing-boat-r"
           }
         },
@@ -15899,7 +15947,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-hatch-cobalt-r"
           }
         },
@@ -15915,7 +15963,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-hatch-mint-nose"
           }
         },
@@ -15931,7 +15979,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-hill-railing"
           }
         },
@@ -15947,7 +15995,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-hill-wall"
           }
         },
@@ -15963,7 +16011,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-horizontal-bars"
           }
         },
@@ -15979,8 +16027,40 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-icebox-stack"
+          }
+        },
+        {
+          "id": "mc-prop-kr-intercity-bus-3d-l",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-3d-l.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "94553f288a1e0c1b0defb6c6c98d0ff6a3a1ce145b29b25198c63bd57a91bbcf",
+          "fileSha256": "b397a91777d2b983dd16b8daea819e945bbd8cde5c643199fff62e71da8ab9c9",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "넓은 3/4 청록·코발트 루프 냉방기 2기와 투톤 도색을 갖춘 6×3 서향 시외직행버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
+            "kitId": "mc-prop-kr-intercity-bus-3d-l"
+          }
+        },
+        {
+          "id": "mc-prop-kr-intercity-bus-3d-r",
+          "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-3d-r.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "e4cb1cc71cd5b10ffe561c2c3fc5f3b5c79e4f7ad45f7c30a41bae5a53b038df",
+          "fileSha256": "40fe8c375570f0e28c18809c3adc230f90118e867cb117113e0cf39b58126a0c",
+          "generatorScript": "scripts/content/ogv2-kr-regional-w1/wm_unified_buses_4dir.py",
+          "promptBrief": "넓은 3/4 청록·코발트 루프 냉방기 2기와 투톤 도색을 갖춘 6×3 동향 시외직행버스.",
+          "packRef": {
+            "tilesetId": "ts_ogv2-kr-regional-w1",
+            "assetId": "tex_ogv2-kr-regional-w1",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
+            "kitId": "mc-prop-kr-intercity-bus-3d-r"
           }
         },
         {
@@ -15995,7 +16075,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-intercity-bus-r"
           }
         },
@@ -16011,7 +16091,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-lighthouse-red"
           }
         },
@@ -16027,7 +16107,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-mooring-bitt"
           }
         },
@@ -16043,7 +16123,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-oiljang-tent-a"
           }
         },
@@ -16059,7 +16139,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-oiljang-tent-b"
           }
         },
@@ -16075,7 +16155,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-patrol-car-r"
           }
         },
@@ -16091,7 +16171,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-pave-eupnae"
           }
         },
@@ -16107,7 +16187,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-quay-stone"
           }
         },
@@ -16116,14 +16196,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-road-2lane-ew.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "87773db3414c373bb241ab2002b2c3fbdce7c1ceea576e56c9bb7e3827ea7e5f",
-          "fileSha256": "d23daaa900a83416419daf3ab43a9a6edcfab3c6023e956ebd320db6a8b3e734",
+          "pixelSha256": "0570883f66030c880de7ae5abdecb2a41a3e371dfc0d30c33a49975ab5fe7c7e",
+          "fileSha256": "794654cf6b197670d67bd2403e9c0340286423959ec1fa50cce0bd96188343b7",
           "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "백색 점선 중앙 차선이 도색된 동서향 왕복 2차선 아스팔트 이면 차도(2×2 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-road-2lane-ew"
           }
         },
@@ -16132,14 +16212,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-road-2lane-ns.png",
           "width": 32,
           "height": 32,
-          "pixelSha256": "14a859d811d92d72a2dd257af05b45ce67bac1dd6c98e1818fe01c86988e76e9",
-          "fileSha256": "c0e1502163372c17afbbce0aa11adff4c572f84bebe445e04738f3392fa8ab8e",
+          "pixelSha256": "505152a70ee67c1be9f3b049edc33d15e9e2b1a036d9a585fff14fbc1eb8347c",
+          "fileSha256": "28e38feb3151bf0be6aff55a814f9b0ddcd692eef356fe706285415e3f230ef7",
           "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "백색 점선 중앙 차선이 도색된 남북향 왕복 2차선 아스팔트 이면 차도(2×2 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-road-2lane-ns"
           }
         },
@@ -16148,14 +16228,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-road-4lane.png",
           "width": 32,
           "height": 64,
-          "pixelSha256": "b7950a31d89596ffe4c5a23fac5d66124f1d024d23d4a7d4e9a795095c897af2",
-          "fileSha256": "7912753f08877198a3193bbc7dee6180a56a296aad565fd7df9fe3e976b8cff0",
+          "pixelSha256": "7c9ebb3fd1d6b48358c0bfae2fe26bc68bcc1bbc577fe367bde9d75dc03995d9",
+          "fileSha256": "1d40b85359385575cd68752d70014adffd6b90db62e6e4147822c22b5db2921a",
           "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "백색 점선 차선 분리선과 황색 복선 중앙선이 도색된 왕복 4차선 아스팔트 간선 차도(2×4 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-road-4lane"
           }
         },
@@ -16164,14 +16244,14 @@
           "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-road-6lane.png",
           "width": 32,
           "height": 96,
-          "pixelSha256": "e65af7e318cb348dbbf76ee7a27350a260a071ba91eb01b0c97b22a06a5ccea3",
-          "fileSha256": "525fab1b5343694532029b1ee08141b3577fa0fc51f94ea4339924bcf22dd96d",
+          "pixelSha256": "492839616d5bab23c456d3e68e029df2944059a10b4ee2587072b56398af3b9b",
+          "fileSha256": "6a67fd081c1bbcce055bf3385e1cf7394b7b556bb7ac5a26f48d9bb9690536d8",
           "generatorScript": "scripts/content/ogv2-kr-regional-w1/refs_kr_roads.py",
           "promptBrief": "편도 3차로 백색 점선 차선과 황색 복선 중앙선이 도색된 왕복 6차선 아스팔트 대로 차도(2×6 반복).",
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-road-6lane"
           }
         },
@@ -16187,7 +16267,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-school-gate"
           }
         },
@@ -16203,7 +16283,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-school-wall"
           }
         },
@@ -16219,7 +16299,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-schoolyard-sand"
           }
         },
@@ -16235,7 +16315,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-sea-water"
           }
         },
@@ -16251,7 +16331,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-sedan-black-nose"
           }
         },
@@ -16267,7 +16347,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-sedan-silver-l"
           }
         },
@@ -16283,7 +16363,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-sedan-white-back"
           }
         },
@@ -16299,7 +16379,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-soccer-goal-l"
           }
         },
@@ -16315,7 +16395,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-soccer-goal-r"
           }
         },
@@ -16331,7 +16411,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-suv-navy-nose"
           }
         },
@@ -16347,7 +16427,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-suv-white-r"
           }
         },
@@ -16363,7 +16443,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-tetrapod-pair"
           }
         },
@@ -16379,7 +16459,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-trawler-l"
           }
         },
@@ -16395,7 +16475,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-van-silver-l"
           }
         },
@@ -16411,7 +16491,7 @@
           "packRef": {
             "tilesetId": "ts_ogv2-kr-regional-w1",
             "assetId": "tex_ogv2-kr-regional-w1",
-            "sheetBlob": "3c2624449768f90b5544dfe4206d0968216ecb199ee32475dd0f7bf5286a09bd",
+            "sheetBlob": "473cada1accc6299a174d54bf764aca0d60d148639280777747d8d6c6adabde0",
             "kitId": "mc-prop-kr-wire-span"
           }
         }

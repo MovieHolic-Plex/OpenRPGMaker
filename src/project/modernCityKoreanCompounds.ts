@@ -27,11 +27,11 @@ export interface CompoundSpec {
 export const COMPOUND_SPECS: readonly CompoundSpec[] = [
   {
     types: ["kr-terminal"],
-    minW: 15,
-    maxW: 17,
+    minW: 16,
+    maxW: 18,
     idealH: 12,
     minH: 8,
-    requiredAnyProp: ["mc-prop-kr-intercity-bus-r", "mc-prop-kr-express-bus-l", "mc-prop-kr-bus-nose-a", "mc-veh-bus-a"],
+    requiredAnyProp: ["mc-prop-kr-express-bus-r", "mc-prop-kr-intercity-bus-3d-r", "mc-prop-kr-bus-nose-a", "mc-veh-bus-a"],
   },
   {
     types: ["kr-elementary", "school"],
@@ -43,8 +43,8 @@ export const COMPOUND_SPECS: readonly CompoundSpec[] = [
   },
   {
     types: ["kr-drivingschool"],
-    minW: 14,
-    maxW: 16,
+    minW: 15,
+    maxW: 18,
     idealH: 11,
     minH: 8,
     requiredAnyProp: ["mc-prop-kr-edu-car-r", "mc-prop-kr-course-tpark", "mc-prop-kr-edu-car-nose"],
@@ -180,10 +180,13 @@ export function tryPlaceSpecialCompound(
   for (const type of wantTypes) {
     const spec = compoundSpecForType(type, b.pal);
     if (!spec || Hs < spec.minH || availW < spec.minW) continue;
+    const compW = Math.min(spec.maxW, availW);
+    const maxBldW = type === "kr-elementary" || type === "school" ? compW - 1 : compW - 4;
     const isBig = (c: KRCand) => c.tier === "xlarge" || c.tier === "landmark";
     const cands = cat.filter(
       (c) =>
         c.type === type &&
+        c.w <= maxBldW &&
         c.h <= Hs &&
         !(isBig(c) && st.big) &&
         !st.usedKits.has(c.id) &&
@@ -191,7 +194,6 @@ export function tryPlaceSpecialCompound(
     );
     if (!cands.length) continue;
     const cand = cands[Math.floor(r() * cands.length)]!;
-    const compW = Math.min(spec.maxW, availW);
     const x1 = x0 + compW - 1;
 
     // 영역 전체가 깨끗한지(기존 건물·지하철 출구·예약칸 침범 금지) 확인
@@ -236,7 +238,7 @@ export function tryPlaceSpecialCompound(
         }
       }
       if (b.pal.kit("mc-prop-kr-school-gate")) {
-        // 가운데 2칸 keep 을 잠시 풀어 기둥만 찍고 다시 통행로 보호
+        // 가운데 2칸 keep 을 잠시 풀어 기둥만 찍고 4칸 진입로 전체를 다시 통행로로 보호
         b.keep[b.k(gateCenterLeft, y1)] = false;
         b.keep[b.k(gateCenterLeft + 1, y1)] = false;
         b.keep[b.k(gateCenterLeft, y1 - 1)] = false;
@@ -244,6 +246,8 @@ export function tryPlaceSpecialCompound(
         b.propOver("mc-prop-kr-school-gate", gx, y1 - 1, ["park", "walk"]);
         b.keep[b.k(gateCenterLeft, y1)] = true;
         b.keep[b.k(gateCenterLeft + 1, y1)] = true;
+        b.keep[b.k(gateCenterLeft, y1 - 1)] = true;
+        b.keep[b.k(gateCenterLeft + 1, y1 - 1)] = true;
       }
       // 교문 바로 앞 보도(y1+1)에 전봇대·쓰레기통이 기둥과 겹치지 않게 보호
       for (let kx = gx; kx <= gx + 3; kx++) {
@@ -293,30 +297,42 @@ export function tryPlaceSpecialCompound(
         if (b.in(kx, y1 + 1)) b.keep[b.k(kx, y1 + 1)] = true;
       }
     };
+    const lockCompoundApron = () => {
+      for (let ly = y0; ly <= y1; ly++) {
+        for (let lx = x0; lx <= x1; lx++) {
+          if (b.in(lx, ly)) b.keep[b.k(lx, ly)] = true;
+        }
+      }
+    };
     protectDriveway(sx0 + 1, Math.min(x1 - 1, sx0 + 3));
     if (type === "kr-firestation" || type === "kr-gas") protectDriveway(bx, bx + cand.w - 1);
 
-    // 2. 고속·시외버스터미널 + 뒤편 승강장 홈(3×5 정면 대기버스) & 옆 박차장(측면·정면 대형 버스 다수)
+    // 2. 고속·시외버스터미널 + 뒤편 승강장 홈(남향 정면·북향 후면 3×5 대기버스) & 옆 박차장(동·서향 6×3 3/4 버스)
     if (type === "kr-terminal") {
-      const noseBuses = ["mc-prop-kr-bus-nose-a", "mc-prop-kr-bus-nose-b"].filter((id) => b.pal.kit(id));
+      const bayBuses = [
+        "mc-prop-kr-bus-nose-a",
+        "mc-prop-kr-bus-back-b",
+        "mc-prop-kr-bus-nose-b",
+        "mc-prop-kr-bus-back-a",
+      ].filter((id) => b.pal.kit(id));
       const sideBuses = [
-        "mc-prop-kr-intercity-bus-r",
+        "mc-prop-kr-express-bus-r",
+        "mc-prop-kr-intercity-bus-3d-l",
+        "mc-prop-kr-intercity-bus-3d-r",
         "mc-prop-kr-express-bus-l",
         "mc-prop-kr-city-bus-blue-r",
-        "mc-prop-kr-maeul-bus-r",
         "mc-veh-bus-a",
       ].filter((id) => b.pal.kit(id));
 
-      // (A) 터미널 바로 뒤편(북쪽 y0 .. by-1) 승강장 홈 + 대기 버스들!
+      // (A) 터미널 바로 뒤편(북쪽 y0 .. by-1) 승강장 홈 + 남향·북향 3×5 대기 버스들!
       if (rearH >= 5) {
         if (b.pal.kit("mc-prop-kr-bus-platform-canopy")) {
           putOn(b, "mc-prop-kr-bus-platform-canopy", x0, by - 1, ["yard"]);
         }
-        // 3×5 장대형 정면 승강장 대기 고속·시외버스 3대를 뒤편~측면 홈에 나란히 정차
         let nx = b.pal.kit("mc-prop-kr-bus-platform-canopy") ? x0 + 4 : x0;
         let idx = 0;
-        while (nx + 2 <= x1 && noseBuses.length > 0) {
-          const bid = noseBuses[idx % noseBuses.length]!;
+        while (nx + 2 <= x1 && bayBuses.length > 0) {
+          const bid = bayBuses[idx % bayBuses.length]!;
           if (putVeh(b, bid, nx, y0, ["yard"])) {
             nx += 4;
             idx++;
@@ -325,19 +341,15 @@ export function tryPlaceSpecialCompound(
           }
         }
       } else {
-        if (rearH >= 2) {
-          for (const bid of ["mc-prop-kr-express-bus-l", "mc-prop-kr-intercity-bus-r"]) {
+        if (rearH >= 3) {
+          for (const bid of sideBuses) {
             if (putVeh(b, bid, x0 + 1, y0, ["yard"])) break;
           }
-          if (rearH >= 4 && b.pal.kit("mc-prop-kr-bus-platform-canopy")) {
-            putOn(b, "mc-prop-kr-bus-platform-canopy", x0 + 1, by - 1, ["yard"]);
-          }
         }
-        // 뒤편 깊이가 5칸 미만일 때는 동쪽 승강장 홈(sx0 .. x1) 북단에 3×5 정면 대기버스 배치
         let nx = sx0 + 1;
         let idx = 0;
-        while (nx + 2 <= x1 && Hs >= 7 && noseBuses.length > 0) {
-          const bid = noseBuses[idx % noseBuses.length]!;
+        while (nx + 2 <= x1 && Hs >= 7 && bayBuses.length > 0) {
+          const bid = bayBuses[idx % bayBuses.length]!;
           if (putVeh(b, bid, nx, y0, ["yard"])) {
             nx += 4;
             idx++;
@@ -347,41 +359,54 @@ export function tryPlaceSpecialCompound(
         }
       }
 
-      // (B) 옆 박차장 회차·출발 구역(sx0 .. x1): 대형 시외·고속·시내버스 다수 정차
-      let byRow = y0 + 6;
+      // (B) 옆 박차장 회차·출발 구역(sx0 .. x1): 동·서향 6×3 3/4 대형 버스 정차(최소 2칸 차선 확보)
+      let byRow = rearH >= 5 ? y0 + 5 : y0 + 1;
       let sIdx = 0;
-      while (byRow + 1 <= y1 - 2 && sideBuses.length > 0) {
-        const bid = sideBuses[sIdx % sideBuses.length]!;
-        const kw = b.kit(bid).width;
-        const px = sx0 + Math.max(0, Math.floor((x1 - sx0 + 1 - kw) / 2));
-        if (putVeh(b, bid, px, byRow, ["yard"])) sIdx++;
-        byRow += 3;
+      while (sIdx < sideBuses.length) {
+        const bid = sideBuses[sIdx]!;
+        const kit = b.kit(bid);
+        if (byRow + kit.height - 1 > y1 - 1) break;
+        const px = sx0 + Math.max(0, Math.floor((x1 - sx0 + 1 - kit.width) / 2));
+        if (putVeh(b, bid, px, byRow, ["yard"])) {
+          byRow += kit.height;
+        }
+        sIdx++;
       }
       // 진출입 차단기·버스정차 노면표시·안전콘
       putDecal(b, "mc-prop-kr-bus-bay", sx0 + 1, y1, ["yard"]);
       putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
       putOn(b, "mc-prop-cone-a", x1, y1, ["yard"]);
+      lockCompoundApron();
       b.notes.push(`bus terminal compound (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };
     }
 
-    // 3. 자동차운전전문학원 + 장내기능(T자·굴절·S자) 시험 코스 & 기능교육 차량
+    // 3. 자동차운전전문학원 + 차선당 2칸(32px) 보장 장내기능(6×5 T자 직각주차 · 6×4 굴절/S자) 코스
     if (type === "kr-drivingschool") {
-      // 장내기능 코스 바닥 도색 키트 스탬프
-      if (rearH >= 3) {
-        putGroundKit(b, "mc-prop-kr-course-scurve", x0 + 1, y0, "yard");
-      }
-      if (x1 - sx0 + 1 >= 8 && Hs >= 8) {
-        putGroundKit(b, "mc-prop-kr-course-tpark", sx0 + 1, y0 + 1, "yard");
-        putGroundKit(b, "mc-prop-kr-course-scurve", sx0 + 3, Math.max(y0 + 4, y1 - 5), "yard");
-      } else if (x1 - sx0 + 1 >= 4) {
-        putGroundKit(b, "mc-prop-kr-course-tpark", sx0 + 1, y0 + 1, "yard");
-      }
-      // T자 코스에 진입 중인 정면 교습차 + 주행 중인 측면 교습차 2대
-      putVeh(b, "mc-prop-kr-edu-car-nose", sx0 + 2, y0 + 1, ["yard"]);
-      putVeh(b, "mc-prop-kr-edu-car-r", sx0 + 2, Math.max(y0 + 4, y1 - 3), ["yard"]);
-      if (rearH >= 2) {
-        putVeh(b, "mc-prop-kr-edu-car-r", x0 + 1, y0, ["yard"]);
+      const sideW = x1 - sx0 + 1;
+      if (sideW >= 12 && Hs >= 6) {
+        // 동쪽 넓은 코스장(12칸 이상): 6×5 직각주차 + 6×4 S자 코스를 나란히 이어 시공
+        putGroundKit(b, "mc-prop-kr-course-tpark", sx0, y0, "yard");
+        putVeh(b, "mc-prop-kr-edu-car-nose", sx0 + 2, y0 + 2, ["yard"]);
+        putGroundKit(b, "mc-prop-kr-course-scurve", sx0 + 6, y0 + 1, "yard");
+        putVeh(b, "mc-prop-kr-edu-car-r", sx0 + 7, y0 + 2, ["yard"]);
+        if (y1 - 2 >= y0 + 6) {
+          putVeh(b, "mc-prop-kr-edu-car-r", sx0 + 1, y1 - 2, ["yard"]);
+        }
+      } else if (sideW >= 6 && Hs >= 6) {
+        if (rearH >= 4) {
+          putGroundKit(b, "mc-prop-kr-course-scurve", x0, y0, "yard");
+          putVeh(b, "mc-prop-kr-edu-car-r", x0 + 1, y0 + 1, ["yard"]);
+        }
+        const tx = sx0 + Math.max(0, Math.floor((sideW - 6) / 2));
+        putGroundKit(b, "mc-prop-kr-course-tpark", tx, y0, "yard");
+        putVeh(b, "mc-prop-kr-edu-car-nose", tx + 2, y0 + 2, ["yard"]);
+        if (Hs >= 10) {
+          putGroundKit(b, "mc-prop-kr-course-scurve", tx, y0 + 5, "yard");
+          putVeh(b, "mc-prop-kr-edu-car-r", tx + 1, y0 + 6, ["yard"]);
+        } else if (y1 - 2 >= y0 + 6) {
+          putVeh(b, "mc-prop-kr-edu-car-r", tx + 1, y1 - 2, ["yard"]);
+        }
       }
       // 가로변 안전 펜스·진출입 차단기·라바콘 코스 유도
       putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
@@ -389,7 +414,8 @@ export function tryPlaceSpecialCompound(
         putOn(b, "mc-prop-fence-a", cx, y1, ["yard"]);
       }
       putOn(b, "mc-prop-cone-a", sx0 + 1, y1 - 1, ["yard"]);
-      putOn(b, "mc-prop-cone-b", x1, y0 + 2, ["yard"]);
+      putOn(b, "mc-prop-cone-b", x1, y0 + 3, ["yard"]);
+      lockCompoundApron();
       b.notes.push(`driving academy compound (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };
     }
@@ -403,6 +429,7 @@ export function tryPlaceSpecialCompound(
       if (rearH >= 2) putOn(b, "mc-prop-boxes-b", x0 + 1, y0 + 1, ["yard"]);
       putOn(b, "mc-prop-hydrant-a", sx0, y1, ["yard"]);
       putOn(b, "mc-prop-cone-a", x1, y1, ["yard"]);
+      lockCompoundApron();
       b.notes.push(`fire station apron (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };
     }
@@ -414,6 +441,7 @@ export function tryPlaceSpecialCompound(
       if (Hs >= 8) putVeh(b, pc, sx0 + 1, y1 - 1, ["yard"]);
       putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
       putOn(b, "mc-prop-cone-b", x1, y1, ["yard"]);
+      lockCompoundApron();
       b.notes.push(`police patrol yard (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };
     }
@@ -428,6 +456,7 @@ export function tryPlaceSpecialCompound(
       }
       putOn(b, "mc-prop-cone-a", sx0, y1, ["yard"]);
       putOn(b, "mc-prop-cone-b", x1, y1, ["yard"]);
+      lockCompoundApron();
       b.notes.push(`gas & carwash forecourt (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };
     }
@@ -442,6 +471,7 @@ export function tryPlaceSpecialCompound(
         putOn(b, "mc-prop-kr-fertilizer-pallet", x0 + 4, y0 + 1, ["yard"]);
       }
       putOn(b, "mc-prop-boxes-a", x1 - 1, y1, ["yard"]);
+      lockCompoundApron();
       b.notes.push(`nonghyup co-op yard (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };
     }
