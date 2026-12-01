@@ -1,0 +1,203 @@
+{
+  "item": {
+    "key": "norse-fjord-cliff",
+    "ko": "북해 해안 절벽 선착장",
+    "en": "Northern Fjord Cliff",
+    "indoor": false,
+    "timeOfDay": "day",
+    "light": "bright",
+    "placeWords": [
+      "northern sea cliffs",
+      "crashing surf",
+      "moored wooden longship prows",
+      "sheltered fjord",
+      "coastal bluff"
+    ],
+    "paletteHex": [
+      "#222d3c",
+      "#344557",
+      "#4a6070",
+      "#647987",
+      "#80939b",
+      "#9caaad",
+      "#bcc7c4",
+      "#dde1d6",
+      "#2f5867",
+      "#477c8b",
+      "#619c9f",
+      "#87b7b7",
+      "#d8eee6",
+      "#3d3934",
+      "#5c5142",
+      "#7d6a52",
+      "#657055",
+      "#899070"
+    ],
+    "note": "A daytime fjord overlooks dramatic layered sea cliffs and surf. Show two unoccupied wooden longship prows, each with a plain carved scroll, moored in the distant background bay. Position the standing stage on a broad level bluff. The bottom 45% is matte muted gravel and turf rendered as a few large, smooth low-contrast fields. Keep the shoreline, loose rocks, ropes, and wave foam fully above the floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_norse_fjord_cliff",
+    "mapName": "북해 해안 절벽 선착장",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "day",
+    "timeCertain": true,
+    "light": "bright",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "northern sea cliffs",
+      "crashing surf",
+      "moored wooden longship prows",
+      "sheltered fjord",
+      "coastal bluff"
+    ],
+    "captureLuma": 0.52,
+    "palette": [
+      "#222d3c",
+      "#344557",
+      "#4a6070",
+      "#647987",
+      "#80939b",
+      "#9caaad",
+      "#bcc7c4",
+      "#dde1d6",
+      "#2f5867",
+      "#477c8b",
+      "#619c9f",
+      "#87b7b7",
+      "#d8eee6",
+      "#3d3934",
+      "#5c5142",
+      "#7d6a52",
+      "#657055",
+      "#899070"
+    ],
+    "note": "A daytime fjord overlooks dramatic layered sea cliffs and surf. Show two unoccupied wooden longship prows, each with a plain carved scroll, moored in the distant background bay. Position the standing stage on a broad level bluff. The bottom 45% is matte muted gravel and turf rendered as a few large, smooth low-contrast fields. Keep the shoreline, loose rocks, ropes, and wave foam fully above the floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 1,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "b5a8e8951b4057e6fc6f11391c29f44124b271d59432f415b6ffac8e59ad763a",
+      "rawSha256": "a5050f10f773cc82f80769df29563464587f374b311eb18821f5b5d959c1f108",
+      "nativePixelSha256": "e1ed963a53f5135458f559d42685d7555e643be635e10ced070273a7ec81491e",
+      "storedPixelSha256": "a9bae22fa1967178753fcca1c670af9ec6783fcf06dfaacce476665be668a865",
+      "colors": 17,
+      "palette": [
+        "#344557",
+        "#4a6070",
+        "#647987",
+        "#80939b",
+        "#9caaad",
+        "#bcc7c4",
+        "#dde1d6",
+        "#2f5867",
+        "#477c8b",
+        "#619c9f",
+        "#87b7b7",
+        "#d8eee6",
+        "#3d3934",
+        "#5c5142",
+        "#657055",
+        "#899070",
+        "#5e8aae"
+      ],
+      "extras": [
+        "#5e8aae"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "17",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": false,
+          "value": "아래 0.245 / 위 0.324",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.51 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": false
+    },
+    {
+      "letter": "B",
+      "promptSha256": "14e4aff86c7ff3ee25bfa27155ecf6171ebac9ca14cbb703d391de7059827ec2",
+      "rawSha256": "b0b2cc1a296c638f21fe657270e93412d1e5d040c661c1b50e017a2b2fa7010c",
+      "nativePixelSha256": "5ce736d63b79f129862100710dc809b16449eb254e45c3518b1d2eaac3dd3f36",
+      "storedPixelSha256": "646bde4f68221e98e42da7d97299f648c9280bfd28876621fcd3987066df82ec",
+      "colors": 24,
+      "palette": [
+        "#222d3c",
+        "#344557",
+        "#4a6070",
+        "#647987",
+        "#80939b",
+        "#9caaad",
+        "#2f5867",
+        "#477c8b",
+        "#619c9f",
+        "#87b7b7",
+        "#d8eee6",
+        "#3d3934",
+        "#5c5142",
+        "#7d6a52",
+        "#657055",
+        "#899070",
+        "#5386af",
+        "#5287af",
+        "#5a8aae",
+        "#5291b9",
+        "#5eaac7",
+        "#5eabc8",
+        "#a2dce7",
+        "#a5dce7"
+      ],
+      "extras": [
+        "#5386af",
+        "#5287af",
+        "#5a8aae",
+        "#5291b9",
+        "#5eaac7",
+        "#5eabc8",
+        "#a2dce7",
+        "#a5dce7"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "24",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.180 / 위 0.353",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.49 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

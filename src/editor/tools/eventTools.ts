@@ -59,6 +59,8 @@ import {
   type CutsceneBeat,
 } from "@/editor/cutscene";
 import { sharedFaceForCharset, sharedFaceFromEventGraphic } from "@/project/sharedCharacterFaceResolver";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -1616,6 +1618,108 @@ function findNearbySimilarNpc(
   return best;
 }
 
+function fitGiantNpcPages(
+  draft: Project,
+  map: GameMap,
+  eventId: string,
+  pos: { readonly x: number; readonly y: number },
+  pages: EventPage[],
+  opts: { readonly allowMove: boolean; readonly schedule?: NpcScheduleEntry[] },
+): { x: number; y: number } {
+  const giantPageAsset = pages
+    .map((pg) => (!pg.graphic.transparent ? findGiantBossCharsetAsset(pg.graphic.sprite?.id) : undefined))
+    .find(Boolean);
+  if (!giantPageAsset) return { x: pos.x, y: pos.y };
+  const lock = activeToolLockRegion(draft);
+  const boundsForMap = (targetMapId: string) =>
+    lock && lock.mapId === targetMapId
+      ? { left: lock.x, top: lock.y, right: lock.x + lock.width - 1, bottom: lock.y + lock.height - 1 }
+      : undefined;
+  const fit = fitGiantBossPlacement(draft, map, pos, {
+    footprint: giantPageAsset.footprint,
+    passRows: giantPageAsset.passRows,
+    ignoreEventId: eventId,
+    allowMove: opts.allowMove,
+    maxMoveDist: 4,
+    allowedBounds: boundsForMap(map.id),
+  });
+  let finalPos = { x: fit.x, y: fit.y };
+  let effFp = fit.footprint;
+  let effRows = fit.passRows;
+  let cutsPassage = Boolean(fit.cutsPassage);
+  if (opts.schedule?.length) {
+    const multiSchedule: NpcScheduleEntry[] = [];
+    let allMultiTile = effFp.width > 1 || effFp.height > 1;
+    let minMultiRows = effRows;
+    if (allMultiTile) {
+      for (const entry of opts.schedule) {
+        const destMap = draft.maps[entry.at.mapId];
+        const sFit = destMap
+          ? fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+              footprint: effFp,
+              passRows: minMultiRows,
+              ignoreEventId: eventId,
+              allowMove: true,
+              maxMoveDist: 3,
+              allowedBounds: boundsForMap(entry.at.mapId),
+            })
+          : undefined;
+        if (!sFit || (sFit.footprint.width === 1 && sFit.footprint.height === 1)) {
+          allMultiTile = false;
+          break;
+        }
+        multiSchedule.push({ ...entry, at: { ...entry.at, x: sFit.x, y: sFit.y } });
+        minMultiRows = Math.min(minMultiRows, sFit.passRows);
+      }
+    }
+    if (allMultiTile && multiSchedule.length === opts.schedule.length) {
+      effRows = minMultiRows;
+      opts.schedule.splice(0, opts.schedule.length, ...multiSchedule);
+    } else {
+      effFp = { width: 1, height: 1 };
+      effRows = 1;
+      const unitPosFit = fitGiantBossPlacement(draft, map, pos, {
+        footprint: effFp,
+        passRows: 1,
+        ignoreEventId: eventId,
+        allowMove: opts.allowMove,
+        maxMoveDist: 4,
+        allowedBounds: boundsForMap(map.id),
+      });
+      finalPos = { x: unitPosFit.x, y: unitPosFit.y };
+      cutsPassage = Boolean(unitPosFit.cutsPassage);
+      const unitSchedule: NpcScheduleEntry[] = opts.schedule.map((entry) => {
+        const destMap = draft.maps[entry.at.mapId];
+        if (!destMap) return entry;
+        const uFit = fitGiantBossPlacement(draft, destMap, { x: entry.at.x, y: entry.at.y }, {
+          footprint: effFp,
+          passRows: 1,
+          ignoreEventId: eventId,
+          allowMove: true,
+          maxMoveDist: 3,
+          allowedBounds: boundsForMap(entry.at.mapId),
+        });
+        if (uFit.cutsPassage) cutsPassage = true;
+        return { ...entry, at: { ...entry.at, x: uFit.x, y: uFit.y } };
+      });
+      opts.schedule.splice(0, opts.schedule.length, ...unitSchedule);
+    }
+  }
+  for (const pg of pages) {
+    if (!pg.graphic.transparent && findGiantBossCharsetAsset(pg.graphic.sprite?.id)) {
+      pg.graphic = { ...pg.graphic, scale: pg.graphic.scale ?? 1, scaleMode: pg.graphic.scaleMode ?? "auto" };
+      const curW = pg.footprint?.width ?? effFp.width;
+      const curH = pg.footprint?.height ?? effFp.height;
+      const nextFp = { width: Math.min(curW, effFp.width), height: Math.min(curH, effFp.height) };
+      const curRows = pg.passRows ?? curH;
+      pg.footprint = nextFp;
+      pg.passRows = Math.min(curRows, effRows, nextFp.height);
+      if (cutsPassage) pg.overlapForbidden = false;
+    }
+  }
+  return finalPos;
+}
+
 const placeNpc: ToolDefinition = {
   name: "place_npc",
   description:
@@ -1765,6 +1869,7 @@ const placeNpc: ToolDefinition = {
     let finalY = y;
     if (reused && similar) {
       event = structuredClone(similar);
+      fitGiantNpcPages(draft, map, id, { x, y }, pages, { allowMove: false, schedule: event.schedule });
       event.pages = pages;
       event.x = x;
       event.y = y;
@@ -1772,7 +1877,10 @@ const placeNpc: ToolDefinition = {
       finalY = y;
       normalizationWarnings.push(`병합 → 기존 위치 (${finalX}, ${finalY}) 유지, schedule ${similar.schedule?.length ?? 0}개 보존`);
     } else {
-      event = { id, x, y, trigger: { kind: "action" }, commands: [], pages };
+      const fittedPos = fitGiantNpcPages(draft, map, id, { x, y }, pages, { allowMove: true });
+      finalX = fittedPos.x;
+      finalY = fittedPos.y;
+      event = { id, x: finalX, y: finalY, trigger: { kind: "action" }, commands: [], pages };
     }
     event.name = name;
     // 뒤 페이지가 「호감 >= 4」만으로 앞 페이지의 +2/+3을 덮으면, 엔딩 문턱 6에는 영영 못 닿는다.
@@ -1867,6 +1975,12 @@ const setNpcSchedule: ToolDefinition = {
     if (!event) throw new ToolError(`스케줄을 설정할 이벤트를 찾을 수 없습니다: ${args.eventId}`, { code: "event-not-found", mapId: map.id });
     const schedule = parseNpcSchedule(draft, args.schedule, "schedule");
     event.schedule = schedule.length > 0 ? schedule : undefined;
+    if (event.pages?.length) {
+      fitGiantNpcPages(draft, map, event.id, { x: event.x, y: event.y }, event.pages, {
+        allowMove: false,
+        schedule: event.schedule,
+      });
+    }
     return {
       summary: `${map.name} 이벤트 '${event.id}' 스케줄 ${schedule.length}개 설정`,
       warnings: timeSystemOffWarnings(draft, schedule.length),
@@ -2123,10 +2237,19 @@ const makeVillager: ToolDefinition = {
         for (const page of event.pages ?? []) page.movement = structuredClone(villagerMovement);
         warnings.push(`이동 갱신 → ${args.movement === "random" ? "random(배회)" : "fixed(제자리)"}`);
       }
+      if (event.pages?.length) {
+        fitGiantNpcPages(draft, map, id, { x: reusedEvent.x, y: reusedEvent.y }, event.pages, {
+          allowMove: false,
+          schedule: event.schedule,
+        });
+      }
       warnings.push(replacesDialoguePages
         ? `병합 → 기존 위치 (${reusedEvent.x}, ${reusedEvent.y}) 유지, 대사 페이지 갱신`
         : `병합 → 기존 위치 (${reusedEvent.x}, ${reusedEvent.y}) 및 생략한 대사 페이지 유지`);
     } else {
+      const fittedHome = fitGiantNpcPages(draft, map, id, home, pages, { allowMove: true, schedule });
+      home.x = fittedHome.x;
+      home.y = fittedHome.y;
       event = {
         id,
         // 이름이 없으면 HUD 호감 목록·ESC 관계 탭이 사람 이름 대신 characterId 를 보인다(place_npc 는 처음부터 이름을 단다).
@@ -3474,11 +3597,11 @@ const createTransferPair: ToolDefinition = {
       const houseOnA = findHouseAtGate(mapA, finalGateA);
       const houseOnB = findHouseAtGate(mapB, finalGateB);
       if (houseOnA) {
-        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA, mapB.name);
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, houseOnA);
       } else if (houseOnB) {
-        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB, mapA.name);
+        eraTransferNote = describeEraDriftWarning(draft, mapB.tilesetId, mapA.tilesetId, houseOnB);
       } else {
-        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId, undefined, `${mapA.name} ${mapB.name}`);
+        eraTransferNote = describeEraDriftWarning(draft, mapA.tilesetId, mapB.tilesetId);
       }
     }
     const warnings = [

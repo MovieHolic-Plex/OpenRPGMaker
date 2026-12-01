@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "미궁 지하 수로 회랑" (indoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "subterranean emerald canal", "stone and brick colonnade", "dark aqueduct arches", "dry stone walkway". Scene palette: #141c24, #1d292e, #26373b, #324548, #435353, #566763, #73817a, #9ba59a, #173733, #245248, #326d57, #4c9070, #72b093, #31282a, #4b3737, #684c48, #967063, #b5a384.
+
+Time and light: NIGHT (deep blue-black sky or dark windows, artificial lights only), dark scene, only a few glowing light sources. Use the specified time of day and lighting.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Ancient brick vaults and rough stone pillars form a colonnade along a dark emerald underground canal. Put the canal crosswise behind the dry near bank and use subtle reflected lines only over that distant water. The entire bottom 45% is a broad, flat, matte stone walkway with very few subdued seams. All water, columns, glints, bright highlights, and broken stone belong behind it. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

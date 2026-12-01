@@ -1,0 +1,198 @@
+{
+  "item": {
+    "key": "scorched-trench-battlefield",
+    "ko": "변경 불타는 참호 전장",
+    "en": "Scorched Battlefield Trench",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "light": "dim",
+    "placeWords": [
+      "empty frontier trench",
+      "wooden palisade stakes",
+      "torn blank war banners",
+      "distant orange smoke",
+      "ash earth"
+    ],
+    "paletteHex": [
+      "#1d1d26",
+      "#2b2530",
+      "#3b2f38",
+      "#514148",
+      "#6d5556",
+      "#8a6661",
+      "#aa786b",
+      "#b88d77",
+      "#d5a186",
+      "#64372e",
+      "#945039",
+      "#ba6340",
+      "#de8451",
+      "#f5b472",
+      "#342823",
+      "#483930",
+      "#59493e",
+      "#706052"
+    ],
+    "note": "Empty battlefield trench at dusk with irregular palisade stakes and two torn, unmarked banners fixed to the back bank. Layer distant orange battle smoke across the horizon with small ember glows far away. The bottom 45% is flat, muted matte ash earth across both sides of the stage, shaded with only broad, close-value tones. Confine trench lips, pits, weapons, flames, and debris beyond the standing area. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_scorched_trench_battlefield",
+    "mapName": "변경 불타는 참호 전장",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "empty frontier trench",
+      "wooden palisade stakes",
+      "torn blank war banners",
+      "distant orange smoke",
+      "ash earth"
+    ],
+    "captureLuma": 0.42,
+    "palette": [
+      "#1d1d26",
+      "#2b2530",
+      "#3b2f38",
+      "#514148",
+      "#6d5556",
+      "#8a6661",
+      "#aa786b",
+      "#b88d77",
+      "#d5a186",
+      "#64372e",
+      "#945039",
+      "#ba6340",
+      "#de8451",
+      "#f5b472",
+      "#342823",
+      "#483930",
+      "#59493e",
+      "#706052"
+    ],
+    "note": "Empty battlefield trench at dusk with irregular palisade stakes and two torn, unmarked banners fixed to the back bank. Layer distant orange battle smoke across the horizon with small ember glows far away. The bottom 45% is flat, muted matte ash earth across both sides of the stage, shaded with only broad, close-value tones. Confine trench lips, pits, weapons, flames, and debris beyond the standing area. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "2e30549930b5f3a2f469c8ee85c8a81dd37968876c75a01e8d327378e9af14b0",
+      "rawSha256": "41ca25586645dae35abd0d782379f0ab2f83d2b050eb7e3177af2e3abe757161",
+      "nativePixelSha256": "9ea3bc5f93f6e8a167bf5ef933d1854c324b1f399c94eabb23edbc4d25399767",
+      "storedPixelSha256": "62ba97f15b9c35c551e78a99e54764c6a3b480bde7f6371b8cb80dcde655d064",
+      "colors": 16,
+      "palette": [
+        "#1d1d26",
+        "#2b2530",
+        "#3b2f38",
+        "#514148",
+        "#64372e",
+        "#945039",
+        "#ba6340",
+        "#342823",
+        "#483930",
+        "#59493e",
+        "#833a37",
+        "#853b38",
+        "#863b37",
+        "#873b38",
+        "#da673b",
+        "#da683b"
+      ],
+      "extras": [
+        "#833a37",
+        "#853b38",
+        "#863b37",
+        "#873b38",
+        "#da673b",
+        "#da683b"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "16",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.006 / 위 0.407",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.27 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "9c2ea479157bda285ccea2d08070fcb02914ee9d35e8ae161946463e5f2c3d97",
+      "rawSha256": "87ed92ff448045137b9d7734fd114be257a4890c93e9c5b46f98e84a8fdf6de6",
+      "nativePixelSha256": "01228e2a7efa696f8ac4142a3753fd94bc9133f88af63c4935f3fe2dbe169855",
+      "storedPixelSha256": "d80133b32095b205c19b887a345208476f9bde36e9cadd55bffb3ae4b9e87a81",
+      "colors": 17,
+      "palette": [
+        "#1d1d26",
+        "#2b2530",
+        "#3b2f38",
+        "#514148",
+        "#64372e",
+        "#945039",
+        "#ba6340",
+        "#de8451",
+        "#342823",
+        "#483930",
+        "#59493e",
+        "#7d403d",
+        "#7e403d",
+        "#da663c",
+        "#da673d",
+        "#da683e",
+        "#dc683e"
+      ],
+      "extras": [
+        "#7d403d",
+        "#7e403d",
+        "#da663c",
+        "#da673d",
+        "#da683e",
+        "#dc683e"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "17",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.039 / 위 0.305",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.25 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

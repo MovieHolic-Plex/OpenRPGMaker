@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "눈보라 검의 추모 언덕" (outdoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "empty snowy memorial hill", "weathered planted greatswords", "twilight clouds", "distant blizzard". Scene palette: #242738, #34394d, #475066, #5b6580, #707c96, #8995af, #a1acc1, #bcc5d3, #d9dfe3, #e7e8e4, #554555, #76596a, #977283, #bc93a0, #39353c, #514a50, #6b6267, #8a8081.
+
+Time and light: dusk, low warm sunlight, dim, moody lighting with strong local light sources. Use the specified time of day and lighting.
+
+Composition: Wide view showing the whole place from the middle of the floor. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: A line of dozens of weathered, varied greatswords planted across a distant snowy ridge silhouettes against blue-violet twilight. Use broad cloud bands and restrained windblown snow above the ridge. Keep every sword and its shadow behind the battler area. The entire bottom 45% is a calm level matte snowfield, colored muted grey-periwinkle with barely perceptible large patches and no tracks, drifts, rocks, or snow specks. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

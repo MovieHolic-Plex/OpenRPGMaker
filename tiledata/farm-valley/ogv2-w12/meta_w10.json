@@ -1,0 +1,219 @@
+[
+  {
+    "id": "fm-ter-meadow-grass",
+    "name": "목초지 푸른 잔디 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "grass",
+      "meadow",
+      "pasture"
+    ],
+    "description": "목초지 푸른 잔디 바닥 (2-4px 클러스터 저대비 잔디 타일)"
+  },
+  {
+    "id": "fm-ter-dirt-lane",
+    "name": "다진 농장 황토 흙길",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "dirt",
+      "road",
+      "lane"
+    ],
+    "description": "다진 농장 황토 흙길 바닥 타일"
+  },
+  {
+    "id": "fm-ter-tilled-soil",
+    "name": "촉촉하게 갈아놓은 밭이랑 흙바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "soil",
+      "tilled",
+      "farmland"
+    ],
+    "description": "촉촉하게 갈아놓은 8px 수평 밭이랑 흙바닥"
+  },
+  {
+    "id": "fm-ter-cobble-yard",
+    "name": "농장 마당 둥근 돌포석",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "cobble",
+      "stone",
+      "yard"
+    ],
+    "description": "농장 마당 8px 단 높이 둥근 돌포석 바닥"
+  },
+  {
+    "id": "fm-ter-stream-water",
+    "name": "맑은 시골 개울물 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "water",
+      "stream",
+      "creek"
+    ],
+    "description": "잔물결이 흐르는 맑은 시골 개울물 바닥 (통행 불가)"
+  },
+  {
+    "id": "fm-ter-pine-floor",
+    "name": "농가 실내 따뜻한 소나무 널마루",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "indoor",
+      "wood",
+      "floor"
+    ],
+    "description": "농가 실내 따뜻한 소나무 널마루 바닥"
+  },
+  {
+    "id": "fm-bld-farmhouse-cottage",
+    "name": "박공 농가 본채",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "tags": [
+      "farm-valley",
+      "building",
+      "farmhouse",
+      "cottage",
+      "home"
+    ],
+    "description": "붉은 벽돌 굴뚝과 나무 포치·꽃창틀이 있는 아늑한 박공 농가 본채"
+  },
+  {
+    "id": "fm-bld-red-gambrel-barn",
+    "name": "클래식 붉은 외양간",
+    "type": "building",
+    "w": 8,
+    "h": 8,
+    "tags": [
+      "farm-valley",
+      "building",
+      "barn",
+      "livestock",
+      "hayloft"
+    ],
+    "description": "흰색 X자 대문과 건초 다락창이 있는 클래식 붉은 외양간(Gambrel Barn)"
+  },
+  {
+    "id": "fm-bld-stone-grain-silo",
+    "name": "원통형 석조 곡물 사일로",
+    "type": "building",
+    "w": 3,
+    "h": 8,
+    "tags": [
+      "farm-valley",
+      "building",
+      "silo",
+      "grain",
+      "stone"
+    ],
+    "description": "은빛 원뿔 지붕과 사다리가 달린 원통형 석조 곡물 사일로"
+  },
+  {
+    "id": "fm-bld-dutch-windmill",
+    "name": "네 날개 풍차 방앗간",
+    "type": "building",
+    "w": 6,
+    "h": 9,
+    "tags": [
+      "farm-valley",
+      "building",
+      "windmill",
+      "mill",
+      "flour"
+    ],
+    "description": "캔버스 네 날개 풍차와 석조 기단 제분소 방앗간"
+  },
+  {
+    "id": "fm-bld-glass-greenhouse",
+    "name": "백색 철골 유리 온실",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "farm-valley",
+      "building",
+      "greenhouse",
+      "glass",
+      "garden"
+    ],
+    "description": "내부에 푸른 작물과 꽃이 비치는 백색 철골 유리 온실"
+  },
+  {
+    "id": "fm-bld-farmers-market-hall",
+    "name": "농산물 직판장 상점",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "farm-valley",
+      "building",
+      "market",
+      "shop",
+      "produce"
+    ],
+    "description": "줄무늬 차양과 청과물 진열대가 펼쳐진 농산물 직판장 상점"
+  },
+  {
+    "id": "fm-bld-winery-brewery",
+    "name": "수제 양조장 공방",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "farm-valley",
+      "building",
+      "winery",
+      "brewery",
+      "barrel"
+    ],
+    "description": "오크통 장식과 포도 덩굴 지붕이 있는 수제 양조장 공방"
+  },
+  {
+    "id": "fm-str-creek-wood-bridge",
+    "name": "개울 위 통나무 난간 목조 다리",
+    "type": "structure",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "bridge",
+      "wood",
+      "creek"
+    ],
+    "description": "개울 위 통나무 난간 목조 다리"
+  }
+]

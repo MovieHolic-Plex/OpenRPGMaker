@@ -135,11 +135,13 @@ export function propRecommendationContext(map: GameMap): string {
 /** Filter the full compatible catalog before pagination, so unopened cards remain searchable. */
 export function filterProps(entries: readonly PropRecommendation[], category: PropCategoryId | undefined, query: string): readonly PropRecommendation[] {
   const needle = query.normalize("NFKC").toLowerCase().trim();
+  const packNeedle = BEODEUL_OBJECT_PACK_TAG.normalize("NFKC").toLowerCase();
   const tokens = needle.split(/\s+/u);
   return entries.filter(({ choice }) => {
     if (category && choice.category !== category) return false;
     if (!needle) return true;
     const object = choice.beodeul;
+    if (needle === packNeedle) return Boolean(object);
     if (object) {
       const label = beodeulObjectGroup(object.group)?.labelKo ?? "";
       return [object.id, choice.id, object.category, label, ...choice.terms]

@@ -263,8 +263,8 @@ export function classifyPaletteUse(input: {
   // 벽·지붕·벽돌은 풀 이름에 붙어도 구조다. 「절벽」은 땅 가장자리라 풀·흙에 남긴다.
   if (/벽돌|brick|기와|지붕|roof|성벽|천장|ceiling|울타리|fence|담장/i.test(hay)) return "structure";
   if (/(?<!절)벽/.test(hay) || /\bwall\b/i.test(hay)) return "structure";
-  if (/water|river|lake|sea|canal|lava|pond|shore|brook|stream|marsh|bog|surf|rapid|hotspring|onsen|mire|강|호수|바다|운하|연못|용암|호숫가|폭포|여울|습지|탁수|파도|급류|온천|마력샘|독늪|독물|(?<![건기])물/i.test(hay)) return "water";
   if (/돌밭|자갈밭|강변\s*자갈|river_gravel/i.test(hay)) return "earth";
+  if (/water|river|lake|sea|canal|lava|pond|shore|brook|stream|marsh|bog|surf|rapid|hotspring|onsen|mire|강|호수|바다|운하|연못|용암|호숫가|폭포|여울|습지|탁수|파도|급류|온천|마력샘|독늪|독물|(?<![건기])물/i.test(hay)) return "water";
   if (/포석|판석|광장|자갈|대리석|백대리석|marble|plaza|cobble|flagstone|gravel/i.test(hay)) return "path";
   if (role === "path" || role === "floor") return "path";
   if (/grass|ground|dirt|sand|soil|farm|yard|cliff|clover|moss|heath|ochre|mud|humus|limestone|moonflower|scorched|snow|miasma|풀|흙|잔디|모래|땅|경작|마당|들판|절벽|토끼풀|수풀|이끼|들풀|황토|적토|진흙|개펄|백사장|부엽토|낙엽|석회암|암반|푸른 달맞이꽃|꽃밭|전장|잿더미|만년설|눈밭|독기/i.test(hay)) return "earth";
@@ -469,6 +469,24 @@ const BRUSH_LABEL_BY_ID: Readonly<Record<string, string>> = {
   "auto:beodeul_yard_dirt": "다진 흙",
   "auto:beodeul_yard_flag_dirt": "흙 판석",
   "auto:beodeul_sand_autotile": "모래길",
+  "auto:beodeul_ter_starlight_plaza": "별자리광장",
+  "auto:beodeul_ter_archive_checker": "체커대리석",
+  "auto:beodeul_ter_glowing_mycelium": "발광균사숲",
+  "auto:beodeul_ter_labyrinth_moss_slab": "미궁이끼돌",
+  "auto:beodeul_ter_carnivore_vine_turf": "식충덩굴밭",
+  "auto:beodeul_ter_abyss_basalt_ledge": "대공동암반",
+  "auto:beodeul_ter_abyss_flower_carpet": "심연꽃융단",
+  "auto:beodeul_ter_trench_mud_track": "전장진흙길",
+  "auto:beodeul_ter_citadel_ash_brick": "잿빛돌벽돌",
+  "auto:beodeul_ter_misty_moor_heather": "보라억새밭",
+  "auto:beodeul_ter_ancient_bronze_plate": "유적청동판",
+  "auto:beodeul_ter_golden_cobble_road": "황금포석길",
+  "auto:beodeul_ter_frost_tundra_scree": "빙하자갈밭",
+  "auto:beodeul_ter_obsidian_altar_tile": "흑요석제단",
+  "auto:beodeul_liquid_dungeon_canal": "미궁수로물",
+  "auto:beodeul_liquid_acid_slime": "산성점액물",
+  "auto:beodeul_liquid_moonlit_mirror": "달빛거울물",
+  "auto:beodeul_liquid_crimson_eclipse": "붉은일식수",
 };
 
 const BRUSH_LABEL_MAX = 6;
@@ -608,7 +626,7 @@ function autotileScene(tileset: TilesetDef, card: BrushCard, group: AutotileGrou
     return shapedAutotile(group, ground, /물\s*준|watered/i.test(name) ? FIELD_WET : FIELD);
   }
   if (group.id.startsWith("beodeul_grass_")) return shapedAutotile(group, ground, TURF_PATCH);
-  if (group.id.startsWith("beodeul_ground_")) return shapedAutotile(group, ground, GROUND_PATCH);
+  if (group.id.startsWith("beodeul_ground_") || group.id.startsWith("beodeul_ter_")) return shapedAutotile(group, ground, GROUND_PATCH);
   if (/풀밭|잔디|grass/i.test(name) && !/호숫가|가장자리|물가/.test(name)) return grassScene(tileset, ground);
   if (/호숫가|물가|lakeshore|shore/i.test(name)) return shapedAutotile(group, ground, SHORE);
   if (card.use === "water" || /강|호수|운하|용암|늪|여울|바다|연못/.test(name)) return shapedAutotile(group, ground, RIVER);

@@ -70,6 +70,14 @@ export interface AiThread {
   homeMapId: string | null;
   /** 집 맵이 이미 정해졌는가. `startThreadFor(null)` 이나 기록에서 확정된 null 은 true 라 첫 사용자 말에서도 바뀌지 않는다. */
   homeDecided: boolean;
+  /** 스레드 역할 — "lead" 는 프로젝트 상주 오케스트레이터(맵/세션 비종속), "worker" 는 개별 실행 스레드. */
+  role: "lead" | "worker";
+  /** 리드가 위임해 만든 워커 스레드일 때 부여된 워커 식별자. */
+  leadWorkerId: string | null;
+  /** 리드가 위임한 워커 역할(되묻기 응답·재시도에서도 reviewer 읽기 전용 제약을 유지한다). */
+  leadWorkerRole?: "builder" | "reviewer";
+  /** 이 워커를 위임한 소유 리드 스레드 id. */
+  leadOwnerThreadId?: string;
   /** 사용자가 우클릭 「이름 바꾸기」로 직접 정한 제목(없으면 null). 자동 제목이 덮어쓰지 않는다. */
   customTitle: string | null;
   /** 맵별로 조수가 바꾼 확실한 영역(타일·이벤트 diff 또는 구조화된 도구 인자). 짐작값은 넣지 않는다. */
@@ -149,10 +157,18 @@ export interface AiThreadInit {
   readonly scope: string | null;
   readonly homeMapId: string | null;
   readonly homeDecided?: boolean;
+  readonly role?: "lead" | "worker";
+  readonly leadWorkerId?: string | null;
+  readonly leadWorkerRole?: "builder" | "reviewer";
+  readonly leadOwnerThreadId?: string;
   readonly customTitle?: string | null;
   readonly changedRegions?: Readonly<Record<string, ConversationChangedRegion>>;
   readonly databaseTarget?: ConversationDatabaseTarget | null;
   readonly entries?: readonly AuditEntry[];
+}
+
+export function isLeadThread(thread: Pick<AiThread, "role"> | null | undefined): boolean {
+  return thread?.role === "lead";
 }
 
 /** 창이 스레드 로그에 꽂는 배선. 스레드마다 자기 작업 카드로 가야 하므로 받는 쪽은 스레드를 받아 만든다. */
@@ -174,6 +190,10 @@ export function createAiThread(init: AiThreadInit, hooks: AiThreadHooks = {}): A
     scope: init.scope,
     homeMapId: init.homeMapId,
     homeDecided: init.homeDecided ?? init.homeMapId !== null,
+    role: init.role ?? "worker",
+    leadWorkerId: init.leadWorkerId ?? null,
+    ...(init.leadWorkerRole ? { leadWorkerRole: init.leadWorkerRole } : {}),
+    ...(init.leadOwnerThreadId ? { leadOwnerThreadId: init.leadOwnerThreadId } : {}),
     customTitle: init.customTitle?.trim() || null,
     changedRegions: init.changedRegions ? { ...init.changedRegions } : {},
     databaseTarget: init.databaseTarget ?? null,

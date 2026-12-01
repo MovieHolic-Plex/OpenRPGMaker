@@ -175,12 +175,15 @@ export interface PipelineHeaderHandle {
 
 export function createPipelineHeader(): PipelineHeaderHandle {
   const statusEl = el("span", { class: "ai-act-pipeline-status" });
+  const summaryHint = el("span", { class: "ai-act-pipeline-hint", text: "단계" });
+  const top = el("summary", {
+    class: "ai-act-pipeline-top",
+    dataset: { testid: "ai-activity-pipeline-toggle" },
+    children: [statusEl, summaryHint],
+  });
   const modelBadge = el("span", { class: "ai-act-badge is-model", dataset: { testid: "ai-activity-model-badge" } });
   const statsBadge = el("span", { class: "ai-act-badge is-stats", dataset: { testid: "ai-activity-stats-badge" } });
-  const top = el("div", {
-    class: "ai-act-pipeline-top",
-    children: [statusEl, el("div", { class: "ai-act-pipeline-badges", children: [modelBadge, statsBadge] })],
-  });
+  const badgesRow = el("div", { class: "ai-act-pipeline-badges", children: [modelBadge, statsBadge] });
 
   const stepEls = PIPELINE_STAGES.map((stage, idx) =>
     el("li", {
@@ -195,11 +198,12 @@ export function createPipelineHeader(): PipelineHeaderHandle {
   const stepsList = el("ol", { class: "ai-act-pipeline-steps", children: stepEls });
   const barFill = el("div", { class: "ai-act-pipeline-fill" });
   const bar = el("div", { class: "ai-act-pipeline-bar", attrs: { "aria-hidden": "true" }, children: [barFill] });
+  const body = el("div", { class: "ai-act-pipeline-body", children: [badgesRow, stepsList, bar] });
 
-  const root = el("div", {
+  const root = el("details", {
     class: "ai-act-pipeline",
     dataset: { testid: "ai-activity-pipeline" },
-    children: [top, stepsList, bar],
+    children: [top, body],
   });
 
   let lastSignature = "";
@@ -263,8 +267,9 @@ function resolveMapTarget(entry: ActivityEntry, args: Record<string, unknown>, p
     : typeof out?.mapId === "string" && out.mapId.trim()
       ? out.mapId.trim()
       : null;
-  const summaryMapMatch = /\b(map_[\w-]+)\b/u.exec(entry.summary);
-  const mapId = rawMapId ?? summaryMapMatch?.[1] ?? (MAP_PREVIEW_TOOLS.has(entry.name) ? project?.startMapId ?? null : null);
+  const summaryMapIds = [...entry.summary.matchAll(/\b(map_[\w-]+)\b/gu)].map((match) => match[1]!);
+  const summaryMapId = summaryMapIds.find((id) => id !== "map_blank_start") ?? summaryMapIds[0] ?? null;
+  const mapId = rawMapId ?? summaryMapId ?? (MAP_PREVIEW_TOOLS.has(entry.name) ? project?.startMapId ?? null : null);
   const map = mapId && project?.maps?.[mapId] ? project.maps[mapId]! : null;
 
   if (out?.rect && typeof out.rect.x === "number" && typeof out.rect.y === "number") {
@@ -720,40 +725,80 @@ export function buildRichToolExtras(
   if (entry.kind !== "tool") return null;
   const scope = extractTargetScope(entry, level);
   const breakdown = extractActionBreakdown(entry, level);
-  const minimap = createInlineMinimap(entry, scope, level);
-  const inspector = level === "trace" ? null : createInspectorDrawer(entry, openedSet);
+  const hasMinimap = MAP_PREVIEW_TOOLS.has(entry.name) && Boolean(scope?.mapId) && canRenderCanvas2d();
+  const args = unwrapArgs(entry);
+  const hasMeaningfulSummary = Boolean(entry.summary) && entry.summary !== "실행 중";
+  const hasInspector = level !== "trace" && (Object.keys(args).length > 0 || entry.output !== undefined || (level !== "brief" && hasMeaningfulSummary));
 
-  if (!scope && !breakdown && !minimap && !inspector) return null;
+  if (!scope && !breakdown && !hasMinimap && !hasInspector) return null;
 
-  const children: HTMLElement[] = [];
-  if (scope) {
-    const chip = el("button", {
-      class: "ai-act-scope-chip",
-      dataset: { testid: "ai-activity-scope-chip" },
-      attrs: { type: "button", title: scope.mapId ? "클릭하여 해당 맵·좌표로 화면 이동" : scope.label },
-      text: scope.label,
-      on: {
-        click: (ev) => {
-          ev.stopPropagation();
-          if (!scope.mapId) return;
-          const r = scope.rect ?? { x: 0, y: 0, width: 20, height: 15 };
-          focusEditorRegion({ mapId: scope.mapId, x: r.x, y: r.y, w: r.width, h: r.height }, { highlight: true });
+  const cardKey = `rich:${entry.id}`;
+  const strippedScope = scope
+    ? scope.label.replace(/\s*\(\d+\s*[×x,]\s*\d+\)(?:\s*\d+\s*[×x]\s*\d+)?/gu, "").replace(/\s*·\s*$/u, "").trim()
+    : "";
+  const rawCleanScope = /\b(?:map|ev)_[0-9a-z_-]{4,}\b/iu.test(strippedScope) ? "" : strippedScope;
+  const cleanScope = rawCleanScope.length > 28 ? `${rawCleanScope.slice(0, 28)}…` : rawCleanScope;
+  const summaryEl = el("summary", {
+    class: "ai-act-rich-summary",
+    dataset: { testid: "ai-activity-rich-toggle" },
+    text: cleanScope ? `세부 내용 · ${cleanScope}` : "세부 내용",
+  });
+  const body = el("div", { class: "ai-act-rich-body" });
+  let filled = false;
+  const fill = (): void => {
+    if (filled) return;
+    filled = true;
+    if (scope) {
+      const chip = el("button", {
+        class: "ai-act-scope-chip",
+        dataset: { testid: "ai-activity-scope-chip" },
+        attrs: { type: "button", title: scope.mapId ? "클릭하여 해당 맵·좌표로 화면 이동" : scope.label },
+        text: scope.label,
+        on: {
+          click: (ev) => {
+            ev.stopPropagation();
+            if (!scope.mapId) return;
+            const r = scope.rect ?? { x: 0, y: 0, width: 20, height: 15 };
+            focusEditorRegion({ mapId: scope.mapId, x: r.x, y: r.y, w: r.width, h: r.height }, { highlight: true });
+          },
         },
-      },
-    });
-    children.push(el("div", { class: "ai-act-chip-row", children: [chip] }));
-  }
-  if (breakdown) {
-    children.push(
-      el("div", {
-        class: "ai-act-action-detail",
-        dataset: { testid: "ai-activity-action-detail" },
-        text: breakdown,
-      }),
-    );
-  }
-  if (minimap) children.push(minimap);
-  if (inspector) children.push(inspector);
+      });
+      body.append(el("div", { class: "ai-act-chip-row", children: [chip] }));
+    }
+    if (breakdown) {
+      body.append(
+        el("div", {
+          class: "ai-act-action-detail",
+          dataset: { testid: "ai-activity-action-detail" },
+          text: breakdown,
+        }),
+      );
+    }
+    const minimap = createInlineMinimap(entry, scope, level);
+    if (minimap) body.append(minimap);
+    const inspector = level === "trace" ? null : createInspectorDrawer(entry, openedSet);
+    if (inspector) body.append(inspector);
+  };
 
-  return el("div", { class: "ai-act-rich-card", dataset: { testid: "ai-activity-rich-card" }, children });
+  const details = el("details", {
+    class: "ai-act-rich-card",
+    dataset: { testid: "ai-activity-rich-card" },
+    children: [summaryEl, body],
+  }) as HTMLDetailsElement;
+
+  if (openedSet.has(cardKey)) {
+    details.open = true;
+    fill();
+  }
+  details.addEventListener("toggle", () => {
+    if (!details.isConnected) return;
+    if (details.open) {
+      openedSet.add(cardKey);
+      fill();
+    } else {
+      openedSet.delete(cardKey);
+    }
+  });
+
+  return details;
 }

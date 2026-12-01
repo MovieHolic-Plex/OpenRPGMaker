@@ -11,7 +11,7 @@
       "props": 24,
       "strips": 173,
       "tailTiles": 1795,
-      "count": "61824->63619"
+      "count": "65536->67331"
     },
     "cyberpunk_city": {
       "props": 21,
@@ -29,7 +29,7 @@
       "props": 7,
       "strips": 30,
       "tailTiles": 282,
-      "count": "1853->2135"
+      "count": "2476->2758"
     },
     "joseon_baram": {
       "props": 9,
@@ -101,7 +101,7 @@
       "props": 7,
       "strips": 38,
       "tailTiles": 306,
-      "count": "1013->1319"
+      "count": "1931->2237"
     },
     "pirate_isles": {
       "props": 9,
@@ -149,7 +149,7 @@
       "props": 6,
       "strips": 37,
       "tailTiles": 339,
-      "count": "3098->3437"
+      "count": "3629->3968"
     },
     "wizarding_world": {
       "props": 11,

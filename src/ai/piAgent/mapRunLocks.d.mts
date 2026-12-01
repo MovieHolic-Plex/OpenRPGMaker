@@ -28,5 +28,14 @@ export function acquireWhenFree(
 ): Promise<Extract<MapRunClaim, { ok: true }> | null>;
 export function mapRunBundleIds(project: Pick<Project, "mapTree">, mapIds: readonly string[], independent?: readonly string[]): string[];
 export function independentMapRunRoots(project: Pick<Project, "mapTree">, mapIds: readonly string[]): string[];
-export function mapRunScope(request: { readonly mode?: string; readonly mapIds: readonly string[]; readonly project: Pick<Project, "mapTree">; readonly scopeStrict?: boolean; readonly mapBundleMerge?: boolean; readonly region?: MapRunLockRegion | null }): string[] | null;
+export function mapRunScope(request: {
+  readonly mode?: string;
+  readonly mapIds?: readonly string[];
+  readonly project: Pick<Project, "mapTree">;
+  readonly scopeStrict?: boolean;
+  readonly mapBundleMerge?: boolean;
+  readonly region?: MapRunLockRegion | null;
+  readonly leadOrchestrator?: boolean;
+  readonly independentMapIds?: readonly string[];
+}): string[] | null;
 export function settleMapRuns<T>(runs: readonly Promise<T>[]): Promise<T[]>;

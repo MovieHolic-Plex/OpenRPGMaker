@@ -1,0 +1,1636 @@
+{
+  "worker": "w07_labyrinth_abyss_kits.py",
+  "bucket": "kits",
+  "count": 22,
+  "kits": [
+    {
+      "kit_id": "bd-v7-kit-dungeon-wok-cauldron",
+      "id": "bd-v7-kit-dungeon-wok-cauldron",
+      "name": "미궁 무쇠가마솥 화덕",
+      "ko_name": "버들항 v7 · 미궁 대형 무쇠 가마솥 조리 화덕 3×2",
+      "short_label": "미궁 무쇠가마솥 화덕",
+      "axis": "axis4",
+      "width": 3,
+      "height": 2,
+      "w": 3,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁야영",
+        "가마솥",
+        "화덕",
+        "조리대",
+        "전골"
+      ],
+      "themes": [
+        "dungeon",
+        "cave",
+        "던전",
+        "동굴"
+      ],
+      "description": "장작불 화덕 위 거대 무쇠 가마솥에서 붉은 전골 국물과 더운 김이 보글거리는 미궁 야영 조리대.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-monster-feast-picnic",
+      "id": "bd-v7-kit-monster-feast-picnic",
+      "name": "미궁 특식만찬 상차림",
+      "ko_name": "버들항 v7 · 미궁 특식 만찬 돗자리 상차림 3×2",
+      "short_label": "미궁 특식만찬 상차림",
+      "axis": "axis4",
+      "width": 3,
+      "height": 2,
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁야영",
+        "만찬",
+        "돗자리",
+        "특식",
+        "수프"
+      ],
+      "themes": [
+        "dungeon",
+        "cave",
+        "던전",
+        "동굴"
+      ],
+      "description": "구운 거대 전갈 꼬리와 버섯 꼬치, 김이 모락모락 피어오르는 황금 수프 그릇이 차려진 야영 식탁.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-living-armor-alcove",
+      "id": "bd-v7-kit-living-armor-alcove",
+      "name": "움직이는 갑옷 벽감",
+      "ko_name": "버들항 v7 · 움직이는 갑옷 군락 벽감 3×2",
+      "short_label": "움직이는 갑옷 벽감",
+      "axis": "axis4",
+      "width": 3,
+      "height": 2,
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁생태",
+        "갑옷",
+        "벽감",
+        "연체생물"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "석조 벽감에 도열한 고대 중갑옷 3기의 투구 틈과 칼집 속에서 연체 생물 촉수가 미세하게 꿈틀대는 군락.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-treasure-bug-coffer",
+      "id": "bd-v7-kit-treasure-bug-coffer",
+      "name": "보물벌레 금화상자",
+      "ko_name": "버들항 v7 · 보물벌레 의태 금화 상자 2×2",
+      "short_label": "보물벌레 금화상자",
+      "axis": "axis4",
+      "width": 2,
+      "height": 2,
+      "w": 2,
+      "h": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁생태",
+        "보물상자",
+        "보물벌레",
+        "금화"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "열린 참나무 보물상자 속 금화와 보석으로 위장한 딱정벌레 다리가 반짝이며 움직이는 의태 상자.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-walking-mushroom-patch",
+      "id": "bd-v7-kit-walking-mushroom-patch",
+      "name": "걷는 거대버섯 군락",
+      "ko_name": "버들항 v7 · 걸어다니는 거대 버섯 군락 2×2",
+      "short_label": "걷는 거대버섯 군락",
+      "axis": "axis4",
+      "width": 2,
+      "height": 2,
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁생태",
+        "버섯",
+        "포자",
+        "군락"
+      ],
+      "themes": [
+        "dungeon",
+        "cave",
+        "forest",
+        "던전",
+        "동굴",
+        "숲"
+      ],
+      "description": "축축한 이끼 토양 위에서 통통한 붉은·황금 갓버섯들이 포자를 날리며 제자리에서 들썩이는 생태 지대.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-carnivore-pitcher-bloom",
+      "id": "bd-v7-kit-carnivore-pitcher-bloom",
+      "name": "거대 식충 벌레잡이꽃",
+      "ko_name": "버들항 v7 · 거대 식충 벌레잡이 꽃 3×3",
+      "short_label": "거대 식충 벌레잡이꽃",
+      "axis": "axis4",
+      "width": 3,
+      "height": 3,
+      "w": 3,
+      "h": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁생태",
+        "식충식물",
+        "벌레잡이꽃",
+        "덩굴"
+      ],
+      "themes": [
+        "dungeon",
+        "forest",
+        "던전",
+        "숲"
+      ],
+      "description": "달콤한 황금 꿀방울 김을 피워 올리며 포충낭 덮개 잎을 여닫는 대형 미궁 식충 식물.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-labyrinth-revival-shrine",
+      "id": "bd-v7-kit-labyrinth-revival-shrine",
+      "name": "미궁 영혼부활 제단",
+      "ko_name": "버들항 v7 · 미궁 영혼 귀환 부활 제단 3×3",
+      "short_label": "미궁 영혼부활 제단",
+      "axis": "axis4",
+      "width": 3,
+      "height": 3,
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁성소",
+        "부활제단",
+        "천사상",
+        "마법불꽃"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "날개 펼친 수호 천사 석상이 받든 화반에서 생명의 백청색 마법 불꽃이 타오르는 미궁 성소.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-golem-vegetable-garden",
+      "id": "bd-v7-kit-golem-vegetable-garden",
+      "name": "골렘 등껍질 텃밭",
+      "ko_name": "버들항 v7 · 골렘 등껍질 지하 텃밭 3×2",
+      "short_label": "골렘 등껍질 텃밭",
+      "axis": "axis4",
+      "width": 3,
+      "height": 2,
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁생태",
+        "골렘",
+        "지하텃밭",
+        "채소"
+      ],
+      "themes": [
+        "dungeon",
+        "cave",
+        "던전",
+        "동굴"
+      ],
+      "description": "잠든 바위 골렘의 평평한 등 위 기름진 흙 이랑에서 싱싱한 양배추와 당근이 자라는 지하 텃밭.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-slime-drying-rack",
+      "id": "bd-v7-kit-slime-drying-rack",
+      "name": "젤라틴 건조대",
+      "ko_name": "버들항 v7 · 반투명 젤라틴 건조대 2×2",
+      "short_label": "젤라틴 건조대",
+      "axis": "axis4",
+      "width": 2,
+      "height": 2,
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁야영",
+        "건조대",
+        "젤라틴",
+        "약재"
+      ],
+      "themes": [
+        "dungeon",
+        "cave",
+        "던전",
+        "동굴"
+      ],
+      "description": "야영 나무 틀에 널어 말리는 분홍·하늘빛 반투명 슬라임 면발과 약초 다발이 산들거리는 건조대.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-underground-ferry-dock",
+      "id": "bd-v7-kit-underground-ferry-dock",
+      "name": "지하호수 나룻배계류장",
+      "ko_name": "버들항 v7 · 지하 호수 나룻배 계류장 3×2",
+      "short_label": "지하호수 나룻배계류장",
+      "axis": "axis4",
+      "width": 3,
+      "height": 2,
+      "w": 3,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "지하호수",
+        "계류장",
+        "나룻배",
+        "선착장"
+      ],
+      "themes": [
+        "dungeon",
+        "cave",
+        "던전",
+        "동굴"
+      ],
+      "description": "이끼 낀 석조 계단 선착장 옆 어두운 지하 호수 물결 위에 등불 달린 작은 목선이 흔들리는 계류장.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-mandrake-pot-crate",
+      "id": "bd-v7-kit-mandrake-pot-crate",
+      "name": "뿌리약초 화분상자",
+      "ko_name": "버들항 v7 · 비명 뿌리약초 화분 상자 2×2",
+      "short_label": "뿌리약초 화분상자",
+      "axis": "axis4",
+      "width": 2,
+      "height": 2,
+      "w": 2,
+      "h": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "미궁약초",
+        "뿌리약초",
+        "귀마개",
+        "화분상자"
+      ],
+      "themes": [
+        "dungeon",
+        "forest",
+        "던전",
+        "숲"
+      ],
+      "description": "두꺼운 보호 귀마개가 걸린 나무 상자 속 토기 화분에서 묶인 뿌리약초 잎사귀가 파르르 떨리는 채집 상자.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-chasm-gondola-winch",
+      "id": "bd-v7-kit-chasm-gondola-winch",
+      "name": "절벽 승강 곤돌라",
+      "ko_name": "버들항 v7 · 수직 대공동 절벽 승강 곤돌라 3×4",
+      "short_label": "절벽 승강 곤돌라",
+      "axis": "axis6",
+      "width": 3,
+      "height": 4,
+      "w": 3,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "대공동",
+        "승강기",
+        "곤돌라",
+        "도르래"
+      ],
+      "themes": [
+        "cave",
+        "mountain",
+        "ruin",
+        "동굴",
+        "산",
+        "유적"
+      ],
+      "description": "거대 강철 톱니 도르래와 동력 증기통 아래 매달린 철제 케이지가 심연 수직 갱도에서 흔들리는 승강 설비.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-abyss-luminescent-tree",
+      "id": "bd-v7-kit-abyss-luminescent-tree",
+      "name": "심연 청록 발광거목",
+      "ko_name": "버들항 v7 · 심연 청록 발광 거목 3×4",
+      "short_label": "심연 청록 발광거목",
+      "axis": "axis6",
+      "width": 3,
+      "height": 4,
+      "w": 3,
+      "h": 4,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "대공동",
+        "발광거목",
+        "태고림",
+        "청록빛"
+      ],
+      "themes": [
+        "forest",
+        "cave",
+        "숲",
+        "동굴"
+      ],
+      "description": "거꾸로 자란 듯 휘어진 고목 가지 끝에서 청록빛 물방울이 떨어져 뿌리 웅덩이에 파문을 일으키는 태고림 거목.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-relic-excavation-crane",
+      "id": "bd-v7-kit-relic-excavation-crane",
+      "name": "유물 발굴 삼각크레인",
+      "ko_name": "버들항 v7 · 특급 유물 발굴 삼각 크레인 3×3",
+      "short_label": "유물 발굴 삼각크레인",
+      "axis": "axis6",
+      "width": 3,
+      "height": 3,
+      "w": 3,
+      "h": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "탐굴대",
+        "유물발굴",
+        "삼각크레인",
+        "고대유물"
+      ],
+      "themes": [
+        "mountain",
+        "ruin",
+        "cave",
+        "산",
+        "유적",
+        "동굴"
+      ],
+      "description": "깊은 탐굴 구덩이 속에서 청록 문양이 새겨진 황금 태엽 종 유물을 끌어올리는 통나무 삼각 크레인.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-curse-ward-capsule",
+      "id": "bd-v7-kit-curse-ward-capsule",
+      "name": "부하 관측 수정캡슐",
+      "ko_name": "버들항 v7 · 상승 부하 관측 수정 캡슐 2×3",
+      "short_label": "부하 관측 수정캡슐",
+      "axis": "axis6",
+      "width": 2,
+      "height": 3,
+      "w": 2,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "탐굴대",
+        "관측기둥",
+        "수정캡슐",
+        "계기판"
+      ],
+      "themes": [
+        "cave",
+        "ruin",
+        "dungeon",
+        "동굴",
+        "유적",
+        "던전"
+      ],
+      "description": "장갑 수정 원통 속 심연 안개 농도가 일렁이고 하단 황동 압력계의 바늘이 움직이는 대공동 관측 기둥.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-ancient-automaton-torso",
+      "id": "bd-v7-kit-ancient-automaton-torso",
+      "name": "태고 거신병 흉상",
+      "ko_name": "버들항 v7 · 반파된 태고 거신병 흉상 3×3",
+      "short_label": "태고 거신병 흉상",
+      "axis": "axis6",
+      "width": 3,
+      "height": 3,
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "태고유적",
+        "거신병",
+        "기계유적",
+        "외눈코어"
+      ],
+      "themes": [
+        "ruin",
+        "dungeon",
+        "mountain",
+        "유적",
+        "던전",
+        "산"
+      ],
+      "description": "이끼와 녹청이 낀 반파된 청동·석재 거신병의 외눈 코어와 흉부 동력로가 간헐적으로 붉게 점멸하는 유적.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-hill-of-swords-memorial",
+      "id": "bd-v7-kit-hill-of-swords-memorial",
+      "name": "대검의 추모언덕",
+      "ko_name": "버들항 v7 · 무수한 대검의 추모 언덕 4×3",
+      "short_label": "대검의 추모언덕",
+      "axis": "axis6",
+      "width": 4,
+      "height": 3,
+      "w": 4,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "추모언덕",
+        "대검",
+        "검의언덕",
+        "성채외곽"
+      ],
+      "themes": [
+        "field",
+        "mountain",
+        "ruin",
+        "필드",
+        "산",
+        "유적"
+      ],
+      "description": "눈바람과 꽃잎이 흩날리는 언덕 위에 거대 철판 대검과 주인 잃은 무수한 검들이 꽂혀 있는 비장한 추모비.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-iron-chain-bridge-ew",
+      "id": "bd-v7-kit-iron-chain-bridge-ew",
+      "name": "심연 쇠사슬현수교(가로)",
+      "ko_name": "버들항 v7 · 심연 쇠사슬 철판 현수교(동서) 4×2",
+      "short_label": "심연 쇠사슬현수교(가로)",
+      "axis": "axis6",
+      "width": 4,
+      "height": 2,
+      "w": 4,
+      "h": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "surface": "bridge",
+      "entrances": [],
+      "tags": [
+        "bridge",
+        "다리",
+        "현수교",
+        "쇠사슬다리",
+        "대공동"
+      ],
+      "themes": [
+        "cave",
+        "mountain",
+        "dungeon",
+        "동굴",
+        "산",
+        "던전"
+      ],
+      "description": "동서 방향 절벽과 수역을 잇는 심연 쇠사슬 철판 현수교. 윗줄은 사슬 난간(upper), 아랫줄은 100% 불투명 철판·널빤지 상판(lower 보행 가능).",
+      "worker": "w07_labyrinth_abyss_kits.py",
+      "bridge": "ew"
+    },
+    {
+      "kit_id": "bd-v7-kit-bone-arch-bridge-ns",
+      "id": "bd-v7-kit-bone-arch-bridge-ns",
+      "name": "백골 석조아치교(세로)",
+      "ko_name": "버들항 v7 · 고대 백골 석조 아치교(남북) 3×4",
+      "short_label": "백골 석조아치교(세로)",
+      "axis": "axis6",
+      "width": 3,
+      "height": 4,
+      "w": 3,
+      "h": 4,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "surface": "bridge",
+      "entrances": [],
+      "tags": [
+        "bridge",
+        "다리",
+        "석조아치교",
+        "백골다리",
+        "고딕성채"
+      ],
+      "themes": [
+        "ruin",
+        "dungeon",
+        "cave",
+        "유적",
+        "던전",
+        "동굴"
+      ],
+      "description": "남북 방향 수역과 협곡을 건너는 고대 백골 석조 아치교. 중앙 열(x=1)은 100% 불투명 판석 상판(lower 보행 가능), 좌우 열은 갈비뼈 석조 난간(upper).",
+      "worker": "w07_labyrinth_abyss_kits.py",
+      "bridge": "ns"
+    },
+    {
+      "kit_id": "bd-v7-kit-crimson-chalice-fountain",
+      "id": "bd-v7-kit-crimson-chalice-fountain",
+      "name": "대성당 붉은성배분수",
+      "ko_name": "버들항 v7 · 단죄 대성당 붉은 성배 분수 3×3",
+      "short_label": "대성당 붉은성배분수",
+      "axis": "axis6",
+      "width": 3,
+      "height": 3,
+      "w": 3,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "고딕성채",
+        "대성당",
+        "성배분수",
+        "분수"
+      ],
+      "themes": [
+        "ruin",
+        "dungeon",
+        "유적",
+        "던전"
+      ],
+      "description": "검은 대리석과 황금 세공 성배 수반에서 진홍빛 물줄기가 솟구쳐 흘러내리는 고딕 성채 중정 분수.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-inquisitor-brazier-pillar",
+      "id": "bd-v7-kit-inquisitor-brazier-pillar",
+      "name": "쇠창살 화톳불기둥",
+      "ko_name": "버들항 v7 · 단죄의 탑 쇠창살 화톳불 기둥 1×3",
+      "short_label": "쇠창살 화톳불기둥",
+      "axis": "axis6",
+      "width": 1,
+      "height": 3,
+      "w": 1,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "고딕성채",
+        "화톳불",
+        "화대기둥",
+        "조명"
+      ],
+      "themes": [
+        "ruin",
+        "dungeon",
+        "유적",
+        "던전"
+      ],
+      "description": "높은 고딕 석주 꼭대기 가시 쇠창살 바구니에서 맹렬한 주황 불길이 타오르는 성채 조명 기둥.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    },
+    {
+      "kit_id": "bd-v7-kit-abyss-seeker-balloon",
+      "id": "bd-v7-kit-abyss-seeker-balloon",
+      "name": "관측 열기구 우편통",
+      "ko_name": "버들항 v7 · 탐굴가 관측 열기구 우편통 2×3",
+      "short_label": "관측 열기구 우편통",
+      "axis": "axis6",
+      "width": 2,
+      "height": 3,
+      "w": 2,
+      "h": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "upper_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "탐굴대",
+        "열기구",
+        "관측우편통",
+        "발송대"
+      ],
+      "themes": [
+        "mountain",
+        "cave",
+        "field",
+        "산",
+        "동굴",
+        "필드"
+      ],
+      "description": "황동 기록 캡슐을 매단 소형 줄무늬 마력 열기구가 계류 밧줄에 묶여 둥실거리는 탐굴가 발송대.",
+      "worker": "w07_labyrinth_abyss_kits.py"
+    }
+  ]
+}

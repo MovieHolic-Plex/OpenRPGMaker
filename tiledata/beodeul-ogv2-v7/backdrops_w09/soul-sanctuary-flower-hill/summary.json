@@ -1,0 +1,215 @@
+{
+  "item": {
+    "key": "soul-sanctuary-flower-hill",
+    "ko": "영혼 성소 창공 꽃언덕",
+    "en": "Soul Sanctuary Flower Hill",
+    "indoor": false,
+    "timeOfDay": "day",
+    "light": "bright",
+    "placeWords": [
+      "hilltop sanctuary",
+      "white-jade rotunda",
+      "ruined marble arches",
+      "radiant blue sky",
+      "blue and white meadow"
+    ],
+    "paletteHex": [
+      "#2c4c90",
+      "#4470b0",
+      "#6c98cc",
+      "#a0c0e0",
+      "#c4e0e4",
+      "#c4cad6",
+      "#dde2e8",
+      "#eef2f2",
+      "#3d6a5a",
+      "#588868",
+      "#7ea67e",
+      "#a8c49a",
+      "#d0dcb8",
+      "#5c6480",
+      "#8088a0",
+      "#92a8b8",
+      "#b8c8d0",
+      "#e6e2d0",
+      "#fcfaf4"
+    ],
+    "candidates": 2,
+    "note": "Frame the scene at eye level from a broad hilltop shelf. Put a white-jade gazebo rotunda and broken marble arches on the distant ridge under clear radiant blue; make the carved forms legible through jade-blue shadows. Put small white flower clusters along the ridge near 46% height. The lower 45% is a calm flat meadow floor in muted sky-blue and off-white masses with very few low-contrast edges and no individual foreground flowers. Retain saturated sky-blue and blue-gray shadow masses rather than bleaching the whole frame."
+  },
+  "facts": {
+    "mapId": "map_soul_sanctuary_flower_hill",
+    "mapName": "영혼 성소 창공 꽃언덕",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "day",
+    "timeCertain": true,
+    "light": "bright",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "hilltop sanctuary",
+      "white-jade rotunda",
+      "ruined marble arches",
+      "radiant blue sky",
+      "blue and white meadow"
+    ],
+    "captureLuma": 0.52,
+    "palette": [
+      "#2c4c90",
+      "#4470b0",
+      "#6c98cc",
+      "#a0c0e0",
+      "#c4e0e4",
+      "#c4cad6",
+      "#dde2e8",
+      "#eef2f2",
+      "#3d6a5a",
+      "#588868",
+      "#7ea67e",
+      "#a8c49a",
+      "#d0dcb8",
+      "#5c6480",
+      "#8088a0",
+      "#92a8b8",
+      "#b8c8d0",
+      "#e6e2d0",
+      "#fcfaf4"
+    ],
+    "note": "Frame the scene at eye level from a broad hilltop shelf. Put a white-jade gazebo rotunda and broken marble arches on the distant ridge under clear radiant blue; make the carved forms legible through jade-blue shadows. Put small white flower clusters along the ridge near 46% height. The lower 45% is a calm flat meadow floor in muted sky-blue and off-white masses with very few low-contrast edges and no individual foreground flowers. Retain saturated sky-blue and blue-gray shadow masses rather than bleaching the whole frame."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "3a3798fef344fb741df07c64f9f16504c561dfd8d1749eb44a3c19036408fece",
+      "rawSha256": "3d8fdbd2db5e91b67522b6cd6c02f4632c95dcf8a23c87b72cd0c1dee5c720c5",
+      "nativePixelSha256": "0778a2ca0f6bdc066112e3067554a20b3d362b3a2628824e89364550faaff51b",
+      "storedPixelSha256": "4fbf2e7f8360595c9f259c8e6f66d39ebe3be5a8c11e62fb1dffe09c2583d79a",
+      "colors": 20,
+      "palette": [
+        "#2c4c90",
+        "#4470b0",
+        "#6c98cc",
+        "#a0c0e0",
+        "#c4e0e4",
+        "#c4cad6",
+        "#dde2e8",
+        "#eef2f2",
+        "#92a8b8",
+        "#b8c8d0",
+        "#e6e2d0",
+        "#fcfaf4",
+        "#006ffd",
+        "#006ffe",
+        "#0070fe",
+        "#0170fe",
+        "#0172fe",
+        "#157ffe",
+        "#2d8efe",
+        "#3d97fd"
+      ],
+      "extras": [
+        "#006ffd",
+        "#006ffe",
+        "#0070fe",
+        "#0170fe",
+        "#0172fe",
+        "#157ffe",
+        "#2d8efe",
+        "#3d97fd"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "20",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.065 / 위 0.420",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.67 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "f030e9611e5e15175956afe188b77bec1fbd9ae5885c6a297ad3f23ced1ad7ad",
+      "rawSha256": "250dfe73488f696a5a504e71116522198f6b048a97acde7b0321409c7f126d02",
+      "nativePixelSha256": "cef5965235fce9c6cd54405438fcc5e71f062673523afd799b9471c1884171d1",
+      "storedPixelSha256": "4f7271f4f1a44872efbebf00d0d3c9129970a1458ef2e091c4db3103824aad0d",
+      "colors": 25,
+      "palette": [
+        "#2c4c90",
+        "#4470b0",
+        "#6c98cc",
+        "#a0c0e0",
+        "#c4e0e4",
+        "#c4cad6",
+        "#dde2e8",
+        "#eef2f2",
+        "#3d6a5a",
+        "#588868",
+        "#7ea67e",
+        "#a8c49a",
+        "#d0dcb8",
+        "#5c6480",
+        "#8088a0",
+        "#92a8b8",
+        "#b8c8d0",
+        "#fcfaf4",
+        "#007ffd",
+        "#0080fd",
+        "#0080fe",
+        "#0180fe",
+        "#0181fe",
+        "#0182fe",
+        "#69b9fd"
+      ],
+      "extras": [
+        "#007ffd",
+        "#0080fd",
+        "#0080fe",
+        "#0180fe",
+        "#0181fe",
+        "#0182fe",
+        "#69b9fd"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "25",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.177 / 위 0.467",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.65 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

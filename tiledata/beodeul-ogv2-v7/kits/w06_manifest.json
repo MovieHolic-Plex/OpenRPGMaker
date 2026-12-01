@@ -1,0 +1,986 @@
+{
+  "worker": "w06_hunter_mercenary_kits.py",
+  "bucket": "kits",
+  "count": 22,
+  "kits": [
+    {
+      "id": "bd-v7-kit-mutagen-alchemy-table",
+      "kit_id": "bd-v7-kit-mutagen-alchemy-table",
+      "ko_name": "사냥꾼 교단 변이 영약 실험대 3×2",
+      "short_label": "변이 영약 실험대",
+      "axis": "axis2_hunter_order",
+      "width": 3,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "alchemy",
+        "hunter",
+        "연금술",
+        "변이영약",
+        "실험대",
+        "교단"
+      ],
+      "themes": [
+        "castle",
+        "dungeon",
+        "interior",
+        "성채",
+        "실내"
+      ],
+      "description": "해부 도감과 은제 나선 증류 코일, 초록·호박빛 변이 영약 플라스크가 끓어오르는 사냥꾼 교단 연금 실험대.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-pendulum-training-gauntlet",
+      "kit_id": "bd-v7-kit-pendulum-training-gauntlet",
+      "ko_name": "교단 검술 추 흔들림 수련틀 3×3",
+      "short_label": "검술 추 수련틀",
+      "axis": "axis2_hunter_order",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 10,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "training",
+        "pendulum",
+        "hunter",
+        "수련틀",
+        "검술",
+        "진자추"
+      ],
+      "themes": [
+        "mountain",
+        "castle",
+        "fortress",
+        "산성",
+        "훈련장"
+      ],
+      "description": "통나무 징검발판 위로 묵직한 강철 초승달 진자 추가 사슬에 매달려 좌우 왕복하는 사냥꾼 교단 야외 검술 수련틀.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-silver-sword-field-forge",
+      "kit_id": "bd-v7-kit-silver-sword-field-forge",
+      "ko_name": "은검 벼리는 야전 화덕과 모루 3×2",
+      "short_label": "은검 야전 대장간",
+      "axis": "axis2_hunter_order",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "forge",
+        "anvil",
+        "silver",
+        "야전화덕",
+        "모루",
+        "은검",
+        "대장간"
+      ],
+      "themes": [
+        "camp",
+        "fortress",
+        "mountain",
+        "야영지",
+        "성채"
+      ],
+      "description": "가죽 풀무 불꽃이 타오르는 이동식 석조 화덕과 모루 위 은검, 운석은 괴와 담금질 통을 갖춘 야전 대장간.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-siege-heavy-ballista",
+      "kit_id": "bd-v7-kit-siege-heavy-ballista",
+      "ko_name": "변경 공성 대형 발리스타 3×3",
+      "short_label": "공성 대형 발리스타",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "siege",
+        "ballista",
+        "weapon",
+        "mercenary",
+        "발리스타",
+        "공성병기",
+        "노포"
+      ],
+      "themes": [
+        "fortress",
+        "castle",
+        "battlefield",
+        "성채",
+        "전장"
+      ],
+      "description": "강철 판스프링 활시위와 푸른 마력 화살촉이 장전된 회전 원판식 변경 공성 대형 발리스타.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-siege-counterweight-trebuchet",
+      "kit_id": "bd-v7-kit-siege-counterweight-trebuchet",
+      "ko_name": "공성 평형추 투석기 3×4",
+      "short_label": "평형추 투석기",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 4,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "siege",
+        "trebuchet",
+        "catapult",
+        "fire",
+        "투석기",
+        "평형추",
+        "공성기"
+      ],
+      "themes": [
+        "fortress",
+        "battlefield",
+        "castle",
+        "전장",
+        "공성"
+      ],
+      "description": "묵직한 석재 평형추 상자와 불붙은 역청 화염탄 바구니가 쇠사슬에 매달려 일렁이는 대형 목조 투석기.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-bounty-gallows-notice",
+      "kit_id": "bd-v7-kit-bounty-gallows-notice",
+      "ko_name": "전장 갈림길 교수대와 수배판 3×3",
+      "short_label": "갈림길 수배 게시판",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 3,
+      "frames": 8,
+      "fps": 7,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "bounty",
+        "noticeboard",
+        "gallows",
+        "crow",
+        "수배판",
+        "갈림길",
+        "까마귀"
+      ],
+      "themes": [
+        "road",
+        "village",
+        "battlefield",
+        "가도",
+        "전장"
+      ],
+      "description": "까마귀가 내려앉은 낡은 갈림길 목재 구조물과 바람에 현상수배 전단이 펄럭이는 지붕 달린 게시판.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-griffin-bone-eyrie",
+      "kit_id": "bd-v7-kit-griffin-bone-eyrie",
+      "ko_name": "절벽 괴조 해골 둥지 3×3",
+      "short_label": "절벽 괴조 둥지",
+      "axis": "axis2_hunter_order",
+      "width": 3,
+      "height": 3,
+      "frames": 1,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "nest",
+        "monster",
+        "griffin",
+        "bones",
+        "괴조둥지",
+        "절벽",
+        "해골",
+        "알"
+      ],
+      "themes": [
+        "mountain",
+        "cliff",
+        "wilderness",
+        "절벽",
+        "산악"
+      ],
+      "description": "험준한 바위 절벽 위 엮은 마른 가지 속에 거대 반점 알 두 개와 부러진 기사 방패·짐승 뼈가 흩어진 괴조 둥지.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-swamp-willow-lantern-altar",
+      "kit_id": "bd-v7-kit-swamp-willow-lantern-altar",
+      "ko_name": "안개 늪지 도깨비불 고목 제단 3×3",
+      "short_label": "늪지 도깨비불 제단",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "shrine",
+        "altar",
+        "swamp",
+        "willow",
+        "wisp",
+        "늪지",
+        "도깨비불",
+        "고목제단"
+      ],
+      "themes": [
+        "swamp",
+        "forest",
+        "ruins",
+        "늪지",
+        "숲"
+      ],
+      "description": "이끼 늘어진 고목 구멍 제단과 녹슨 철등불 주변으로 창백한 청록 귀화가 떠다니는 안개 늪지 성소.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-witch-crystal-crucible",
+      "kit_id": "bd-v7-kit-witch-crystal-crucible",
+      "ko_name": "잿빛 마녀의 마석 용해 도가니 2×2",
+      "short_label": "마석 용해 도가니",
+      "axis": "axis3_witch_mercenary",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 10,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "witch",
+        "crucible",
+        "cauldron",
+        "crystal",
+        "마녀",
+        "도가니",
+        "마석"
+      ],
+      "themes": [
+        "swamp",
+        "camp",
+        "ruins",
+        "interior",
+        "마녀숲",
+        "실내"
+      ],
+      "description": "보랏빛·잿빛 마력 불꽃이 소용돌이치며 마석 결정이 녹아내리는 삼각대 주철 용해 화로.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-mercenary-spear-cheval",
+      "kit_id": "bd-v7-kit-mercenary-spear-cheval",
+      "ko_name": "참호 목책 바리케이드(거마창) 3×2",
+      "short_label": "참호 거마창 목책",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "barricade",
+        "defense",
+        "cheval",
+        "spear",
+        "mercenary",
+        "목책",
+        "바리케이드",
+        "거마창"
+      ],
+      "themes": [
+        "battlefield",
+        "fortress",
+        "camp",
+        "전장",
+        "참호"
+      ],
+      "description": "날카롭게 깎은 참나무 말뚝과 강철 창날을 쇠사슬·밧줄로 엮어 세운 용병단 참호 방어 거마창.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-armored-war-wagon",
+      "kit_id": "bd-v7-kit-armored-war-wagon",
+      "ko_name": "용병단 철갑 보급 마차 4×2",
+      "short_label": "철갑 보급 마차",
+      "axis": "axis3_witch_mercenary",
+      "width": 4,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "vehicle",
+        "wagon",
+        "armored",
+        "mercenary",
+        "철갑마차",
+        "보급마차",
+        "용병단"
+      ],
+      "themes": [
+        "road",
+        "battlefield",
+        "camp",
+        "가도",
+        "전장",
+        "야영지"
+      ],
+      "description": "징 박힌 철갑 지붕과 방패 장갑판, 총안구, 양옆 횃불 등불을 갖춘 중장갑 용병단 보급 마차.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-monster-bait-brazier",
+      "kit_id": "bd-v7-kit-monster-bait-brazier",
+      "ko_name": "마수 유인 향로 말뚝 2×2",
+      "short_label": "마수 유인 향로",
+      "axis": "axis2_hunter_order",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "brazier",
+        "bait",
+        "hunter",
+        "incense",
+        "향로",
+        "마수유인",
+        "사냥미끼"
+      ],
+      "themes": [
+        "forest",
+        "mountain",
+        "swamp",
+        "숲",
+        "사냥터"
+      ],
+      "description": "짐승 송곳니 부적이 매달린 말뚝 위 철망 화로에서 검붉은 유인 연기와 약초 불씨가 피어오르는 사냥 미끼 향로.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-silver-chain-coffin",
+      "kit_id": "bd-v7-kit-silver-chain-coffin",
+      "ko_name": "은사슬 봉인 석관 2×2",
+      "short_label": "은사슬 봉인 석관",
+      "axis": "axis2_hunter_order",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 9,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "coffin",
+        "sarcophagus",
+        "silver",
+        "curse",
+        "석관",
+        "은사슬",
+        "봉인"
+      ],
+      "themes": [
+        "crypt",
+        "dungeon",
+        "ruins",
+        "지하묘지",
+        "유적"
+      ],
+      "description": "어긋난 석관 뚜껑 틈새로 붉은 저주 안개가 새어나오며 축성된 은사슬과 자물쇠가 미세하게 떨리는 고대 봉인 석관.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-frontier-toll-boom",
+      "kit_id": "bd-v7-kit-frontier-toll-boom",
+      "ko_name": "변경 검문소 차단봉과 초소 3×2",
+      "short_label": "변경 검문 차단봉",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "checkpoint",
+        "toll",
+        "barrier",
+        "검문소",
+        "차단봉",
+        "초소",
+        "변경"
+      ],
+      "themes": [
+        "road",
+        "fortress",
+        "town",
+        "가도",
+        "국경"
+      ],
+      "description": "창 거치대가 딸린 소형 경비 초소와 붉은·흰 줄무늬 평형추 나무 차단봉이 놓인 변경 가도 검문소.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-battlefield-crow-banners",
+      "kit_id": "bd-v7-kit-battlefield-crow-banners",
+      "ko_name": "찢어진 군기와 부러진 창 무더기 3×3",
+      "short_label": "전장 군기와 투구무덤",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "banner",
+        "battlefield",
+        "grave",
+        "mercenary",
+        "군기",
+        "전장",
+        "투구무덤"
+      ],
+      "themes": [
+        "battlefield",
+        "ruins",
+        "mountain",
+        "전장",
+        "폐허"
+      ],
+      "description": "진흙 언덕에 꽂힌 부러진 창칼과 찌그러진 투구 무덤 위로 해진 용병단 군기가 바람에 펄럭이는 전장 표식.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-alchemical-herb-planter",
+      "kit_id": "bd-v7-kit-alchemical-herb-planter",
+      "ko_name": "독초·영초 석조 재배 화단 2×2",
+      "short_label": "영초 석조 화단",
+      "axis": "axis2_hunter_order",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 7,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "planter",
+        "herb",
+        "alchemy",
+        "garden",
+        "약초화단",
+        "독초",
+        "영초"
+      ],
+      "themes": [
+        "castle",
+        "garden",
+        "monastery",
+        "수도원",
+        "성채",
+        "정원"
+      ],
+      "description": "은빛 달풀·초롱 독초·청록 영초 세 종류가 심겨 밤마다 은은히 발광하는 수도원풍 석조 재배 화단.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-harbor-crane-winch",
+      "kit_id": "bd-v7-kit-harbor-crane-winch",
+      "ko_name": "북해 해안 도르래 화물 기중기 3×3",
+      "short_label": "해안 화물 기중기",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "harbor",
+        "crane",
+        "winch",
+        "cargo",
+        "기중기",
+        "크레인",
+        "항구",
+        "도르래"
+      ],
+      "themes": [
+        "harbor",
+        "port",
+        "town",
+        "항구",
+        "해안"
+      ],
+      "description": "톱니 윈치와 도르래 밧줄 끝에 술통·어획물 그물이 매달려 바닷바람에 흔들리는 북해 목조 화물 기중기.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-witch-familiar-owl-cage",
+      "kit_id": "bd-v7-kit-witch-familiar-owl-cage",
+      "ko_name": "마녀의 사역마 철제 새장 스탠드 1×2",
+      "short_label": "사역마 새장 스탠드",
+      "axis": "axis3_witch_mercenary",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 7,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "witch",
+        "owl",
+        "cage",
+        "familiar",
+        "사역마",
+        "새장",
+        "마녀",
+        "부엉이"
+      ],
+      "themes": [
+        "interior",
+        "camp",
+        "swamp",
+        "실내",
+        "마녀오두막"
+      ],
+      "description": "점술 수정구슬 받침대 위 철제 새장 속에서 검은 사역마 부엉이의 황금 눈빛이 깜빡이는 스탠드.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-mercenary-dice-campfire",
+      "kit_id": "bd-v7-kit-mercenary-dice-campfire",
+      "ko_name": "용병 야영 주사위 술통 모닥불 3×2",
+      "short_label": "주사위 술통 모닥불",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "campfire",
+        "barrel",
+        "dice",
+        "mercenary",
+        "모닥불",
+        "술통",
+        "주사위",
+        "야영"
+      ],
+      "themes": [
+        "camp",
+        "forest",
+        "battlefield",
+        "야영지",
+        "전장"
+      ],
+      "description": "주사위와 동전, 거품 넘치는 주석 술잔이 놓인 참나무 술통 옆으로 장작 모닥불이 타오르는 용병 야영터.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-drowned-ship-figurehead",
+      "kit_id": "bd-v7-kit-drowned-ship-figurehead",
+      "ko_name": "갯벌에 박힌 고대 전함 선수상 3×2",
+      "short_label": "난파선 바다뱀 선수상",
+      "axis": "axis3_witch_mercenary",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 7,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "shipwreck",
+        "figurehead",
+        "coast",
+        "난파선",
+        "선수상",
+        "갯벌",
+        "바다뱀"
+      ],
+      "themes": [
+        "coast",
+        "harbor",
+        "swamp",
+        "ruins",
+        "해안",
+        "갯벌"
+      ],
+      "description": "해초와 이끼가 엉긴 고대 전함의 바다뱀 목조 선수상이 갯벌에 비스듬히 박혀 잔물결에 젖어드는 해안 잔해.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-warding-salt-ring",
+      "kit_id": "bd-v7-kit-warding-salt-ring",
+      "ko_name": "퇴마 은소금·양초 결계진 3×3",
+      "short_label": "퇴마 은소금 결계진",
+      "axis": "axis2_hunter_order",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 9,
+      "passable": true,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "floor",
+        "ward",
+        "ritual",
+        "salt",
+        "candles",
+        "hunter",
+        "결계진",
+        "퇴마",
+        "은소금"
+      ],
+      "themes": [
+        "ruins",
+        "crypt",
+        "forest",
+        "interior",
+        "유적",
+        "지하묘지",
+        "실내"
+      ],
+      "description": "바닥에 은소금으로 그린 팔각 성진과 여덟 자루 봉인 양초가 흔들리며 캐릭터가 그 위로 걸어 들어갈 수 있는 퇴마 결계진.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    },
+    {
+      "id": "bd-v7-kit-stone-wolf-medallion-pillar",
+      "kit_id": "bd-v7-kit-stone-wolf-medallion-pillar",
+      "ko_name": "사냥꾼 교단 늑대·매 부조 비석 2×3",
+      "short_label": "늑대·매 부조 비석",
+      "axis": "axis2_hunter_order",
+      "width": 2,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable": false,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "monument",
+        "pillar",
+        "hunter",
+        "wolf",
+        "medallion",
+        "비석",
+        "부조",
+        "표지석",
+        "교단"
+      ],
+      "themes": [
+        "mountain",
+        "road",
+        "forest",
+        "ruins",
+        "산길",
+        "가도"
+      ],
+      "description": "산길 이끼 낀 화강암 비석 중앙에 새겨진 늑대·매 메달리온 부조의 호박석 눈동자가 맥동하는 교단 표지석.",
+      "worker": "w06_hunter_mercenary_kits.py"
+    }
+  ]
+}

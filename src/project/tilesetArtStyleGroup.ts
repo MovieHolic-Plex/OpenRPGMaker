@@ -56,6 +56,9 @@ const BEODEUL_FAMILIES_SET = new Set<string>([
   "oprn-sky",
   "oprn-steampunk",
   "oprn-cyberpunk",
+  "oprn-farm",
+  "oprn-hunter",
+  "oprn-occult",
   "oprn-campus",
   "oprn-scifi",
   "oprn-gothic",
@@ -119,9 +122,10 @@ export function sharedThemeGroupForTilesetId(tilesetId: string): SharedThemeGrou
   if (tilesetId === "beodeul-placeable-objects" || tilesetId.startsWith("beodeul_")) {
     return tilesetId === "beodeul_wave_places" ? null : "beodeul";
   }
-  if (tilesetId === "modern_city" || tilesetId === "oprn_atlas_vehicles" || tilesetId === "wasteland_ruins") {
+  if (tilesetId === "modern_city" || tilesetId === "oprn_atlas_vehicles" || tilesetId === "wasteland_ruins" || tilesetId === "hunter_gate" || tilesetId === "occult_zombie") {
     return "modern";
   }
+  if (tilesetId === "farm_valley") return "fantasy";
   if (tilesetId === "modern_campus") return "campus";
   if (tilesetId === "jp_city") return "jp";
   if (tilesetId === "joseon_baram") return "joseon";

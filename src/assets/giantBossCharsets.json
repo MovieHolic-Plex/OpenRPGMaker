@@ -44,6 +44,7 @@
         "거대보스",
         "3x3보스",
         "archlich",
+        "lich overlord",
         "lich"
       ],
       "sheet": 1,
@@ -70,7 +71,10 @@
         "언데드 보스",
         "거대보스",
         "3x3보스",
-        "bone dragon"
+        "bone dragon",
+        "skeleton dragon",
+        "undead dragon",
+        "dracolich"
       ],
       "sheet": 1,
       "index": 1
@@ -97,7 +101,10 @@
         "언데드 보스",
         "거대보스",
         "3x3보스",
-        "abomination"
+        "abomination",
+        "flesh abomination",
+        "corpse giant",
+        "stitched giant"
       ],
       "sheet": 1,
       "index": 2
@@ -124,6 +131,8 @@
         "거대보스",
         "3x3보스",
         "death knight",
+        "death lord",
+        "dread deathlord",
         "deathlord"
       ],
       "sheet": 1,
