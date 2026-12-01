@@ -55,15 +55,35 @@ describe("3x3 Giant Airship Charset & Vehicle System (GiantAirships1, 48x48 nati
     expect(sheet.occupiedSlots).toEqual([0, 1, 2, 3]);
     expect(GIANT_AIRSHIP_CHARSET_SEMANTICS).toHaveLength(4);
 
+    const paletteFile = resolve("harness/object-gen-v2/palettes/fable-city.json");
+    const allowedHex = new Set<string>();
+    if (existsSync(paletteFile)) {
+      const palette = JSON.parse(readFileSync(paletteFile, "utf8")) as { ramps: Record<string, string[]> };
+      for (const ramp of Object.values(palette.ramps)) {
+        for (const hex of ramp) allowedHex.add(hex.toLowerCase());
+      }
+    }
+
     let partialAlpha = 0;
     let pureBlack = 0;
+    let paletteViolations = 0;
     for (let i = 0; i < png.data.length; i += 4) {
       const a = png.data[i + 3]!;
       if (a > 0 && a < 255) partialAlpha += 1;
-      if (a === 255 && png.data[i] === 0 && png.data[i + 1] === 0 && png.data[i + 2] === 0) pureBlack += 1;
+      if (a === 255) {
+        const r = png.data[i]!;
+        const g = png.data[i + 1]!;
+        const b = png.data[i + 2]!;
+        if (r === 0 && g === 0 && b === 0) pureBlack += 1;
+        if (allowedHex.size > 0) {
+          const hex = `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}${b.toString(16).padStart(2, "0")}`;
+          if (!allowedHex.has(hex)) paletteViolations += 1;
+        }
+      }
     }
     expect(partialAlpha).toBe(0);
     expect(pureBlack).toBe(0);
+    expect(paletteViolations).toBe(0);
   });
 
   it("resolves all 4 giant airships by Korean & English semantic queries and classifies under object family", () => {
