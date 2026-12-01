@@ -1,20 +1,20 @@
 {
   "gate": {
-    "bundle_open": 45,
+    "bundle_open": 72,
     "owner_waiver": {
       "batch": "owner-ogv2-kr-regional-w1-2026-11-30",
       "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
-      "count": 45
+      "count": 72
     }
   },
-  "tiles_before": 20063,
-  "tiles_after": 20173,
-  "tiles_added_or_updated": 653,
+  "tiles_before": 20514,
+  "tiles_after": 20514,
+  "tiles_added_or_updated": 994,
   "sheet_size": [
     768,
-    6736
+    6848
   ],
-  "kr_regional_buildings_added": 14,
-  "kr_regional_props_added": 23,
-  "kr_regional_ground_tiles_added": 8
+  "kr_regional_buildings_added": 15,
+  "kr_regional_props_added": 45,
+  "kr_regional_ground_tiles_added": 12
 }
