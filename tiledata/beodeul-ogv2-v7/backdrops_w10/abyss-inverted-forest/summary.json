@@ -1,0 +1,207 @@
+{
+  "item": {
+    "key": "abyss-inverted-forest",
+    "ko": "수직 대공동 발광 태고림",
+    "en": "Great Chasm Luminescent Forest",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "light": "dim",
+    "placeWords": [
+      "colossal chasm walls",
+      "bioluminescent cyan canopy",
+      "distant gondola cables",
+      "mossed basalt ledge"
+    ],
+    "paletteHex": [
+      "#171e2e",
+      "#212b3c",
+      "#2c3c4b",
+      "#384d59",
+      "#4d6370",
+      "#667c83",
+      "#8f9ca0",
+      "#aeb6b3",
+      "#1e4248",
+      "#265a60",
+      "#387981",
+      "#4e9ca1",
+      "#7bc6be",
+      "#b0e0c6",
+      "#303e35",
+      "#3c5243",
+      "#536752",
+      "#72836b"
+    ],
+    "note": "Layer huge vertical cliff walls to show the scale of the chasm, with two fine gondola cables crossing high in the distance. The mid-distance canopy glows cyan through blue dusk haze. Keep that grove and the actual drop beyond the stage. The bottom 45% is an uninterrupted matte basalt ledge with muted broad moss tones and extremely sparse surface markings. Keep all plants, cables, cliffs, holes, and glow off the floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_abyss_inverted_forest",
+    "mapName": "수직 대공동 발광 태고림",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "colossal chasm walls",
+      "bioluminescent cyan canopy",
+      "distant gondola cables",
+      "mossed basalt ledge"
+    ],
+    "captureLuma": 0.42,
+    "palette": [
+      "#171e2e",
+      "#212b3c",
+      "#2c3c4b",
+      "#384d59",
+      "#4d6370",
+      "#667c83",
+      "#8f9ca0",
+      "#aeb6b3",
+      "#1e4248",
+      "#265a60",
+      "#387981",
+      "#4e9ca1",
+      "#7bc6be",
+      "#b0e0c6",
+      "#303e35",
+      "#3c5243",
+      "#536752",
+      "#72836b"
+    ],
+    "note": "Layer huge vertical cliff walls to show the scale of the chasm, with two fine gondola cables crossing high in the distance. The mid-distance canopy glows cyan through blue dusk haze. Keep that grove and the actual drop beyond the stage. The bottom 45% is an uninterrupted matte basalt ledge with muted broad moss tones and extremely sparse surface markings. Keep all plants, cables, cliffs, holes, and glow off the floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "2700620dac156f3a0f19761e2288d9fd141ac12faccc92f0e314ffabc08c1860",
+      "rawSha256": "167abf52b733edb2105cae29988df450c6b2eb80b9c2d8f4126f6ae3e6e76874",
+      "nativePixelSha256": "2a7de8144f6744cb66957cdd731d231e6bb75022d5d2fc39b903d350b60cedde",
+      "storedPixelSha256": "b06ca5956827219279f4f9692d4bb01da15c462ddc954b79441931ea62a651cd",
+      "colors": 21,
+      "palette": [
+        "#212b3c",
+        "#2c3c4b",
+        "#384d59",
+        "#4d6370",
+        "#667c83",
+        "#8f9ca0",
+        "#265a60",
+        "#387981",
+        "#4e9ca1",
+        "#7bc6be",
+        "#3c5243",
+        "#536752",
+        "#72836b",
+        "#546d94",
+        "#3486a7",
+        "#3a8ab6",
+        "#3a90bd",
+        "#7888a5",
+        "#60fad5",
+        "#34bdd4",
+        "#e9b792"
+      ],
+      "extras": [
+        "#546d94",
+        "#3486a7",
+        "#3a8ab6",
+        "#3a90bd",
+        "#7888a5",
+        "#60fad5",
+        "#34bdd4",
+        "#e9b792"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "21",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.088 / 위 0.317",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.32 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "5bd21dbb76a47c9154967b590dd4c1a66215f219e10edae0f41421fd2ebba0f2",
+      "rawSha256": "ef5a51630bb3fe21ca20eff4b27d1567d20ccd4c12849d7b9be555374d420f2d",
+      "nativePixelSha256": "dc7ffd67db3bc7f38dafab4b7aa0401ebb4129779ae9ee86cf2830c6d7963adf",
+      "storedPixelSha256": "0c908b2b5af218ef253ce4dc8fcdf3fee42462d546982f49fb2790d2e5417482",
+      "colors": 19,
+      "palette": [
+        "#212b3c",
+        "#2c3c4b",
+        "#384d59",
+        "#4d6370",
+        "#8f9ca0",
+        "#1e4248",
+        "#265a60",
+        "#387981",
+        "#4e9ca1",
+        "#7bc6be",
+        "#536752",
+        "#204a7b",
+        "#1f4c7f",
+        "#28528e",
+        "#3a6295",
+        "#0f8c9e",
+        "#108d9f",
+        "#2ce5d5",
+        "#2be3d4"
+      ],
+      "extras": [
+        "#204a7b",
+        "#1f4c7f",
+        "#28528e",
+        "#3a6295",
+        "#0f8c9e",
+        "#108d9f",
+        "#2ce5d5",
+        "#2be3d4"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "19",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.014 / 위 0.357",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.30 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

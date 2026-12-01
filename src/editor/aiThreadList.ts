@@ -76,6 +76,8 @@ export function groupThreads(
   for (const summary of rows) {
     if (seen.has(summary.id)) continue;
     seen.add(summary.id);
+    // 상주 리드 오케스트레이터는 우하단 리드 도크가 소유하므로 왼쪽 워커 스레드 목록/맵 꼬리표에 섞지 않는다.
+    if (summary.role === "lead") continue;
     const stored = summary.homeMapId ?? null;
     const homeMapId = stored !== null && mapExists(stored) ? stored : null;
     const state = states.get(summary.id);

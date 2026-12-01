@@ -6,6 +6,50 @@
 
 <!-- releases -->
 
+## 0.501.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai** — wire 3x3 giant undead bosses across v2 boss, dungeon, field enemy, and NPC tools (#5658) (`6d6a744`)
+
+### 기능
+
+- **ai** — wire 3x3 giant undead bosses across v2 boss, dungeon, field enemy, and NPC tools (#5658) (`6d6a744`)
+
+## 0.500.0 — 2026-12-01
+
+### 주요 변경
+
+- **beodeul-city** — add v7 modular building kit (60 recipes), 18 fantasy terrains/liquids & 90 kits (#5672) (`509b91c`)
+- **test** — tileLayerPolicyClusterRegression 합본 마을 시작 — 기준선에서 뺌 (#5185) (#5671) (`9e97b5c`)
+
+### 기능
+
+- **beodeul-city** — add v7 modular building kit (60 recipes), 18 fantasy terrains/liquids & 90 kits (#5672) (`509b91c`)
+
+### 수정
+
+- **test** — tileLayerPolicyClusterRegression 합본 마을 시작 — 기준선에서 뺌 (#5185) (#5671) (`9e97b5c`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai,project** — remove natural-language intent/era regexes in favor of pure geometry and metadata (#5673) (`23ae5d3`)
+
+</details>
+
+## 0.499.0 — 2026-12-01
+
+### 주요 변경
+
+- **steampunk** — full-spectrum object-gen-v2 v3 sprites & 3-tier city overhaul (#5635) (`7c5cfdf`)
+
+### 기능
+
+- **steampunk** — full-spectrum object-gen-v2 v3 sprites & 3-tier city overhaul (#5635) (`7c5cfdf`)
+
 ## 0.498.0 — 2026-12-01
 
 ### 주요 변경

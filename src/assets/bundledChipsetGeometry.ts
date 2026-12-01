@@ -1,6 +1,7 @@
 import { monsterKitSheet } from "./monsterKitAssets";
 import { RESOURCE_SLICING } from "./resourceSlicing";
 import beodeulCitySheet from "./beodeulCitySheet.json" with { type: "json" };
+import beodeulFantasySheet from "./beodeulFantasySheet.json" with { type: "json" };
 import joseonBaramSheet from "./joseonBaramSheet.json" with { type: "json" };
 import modernCitySheet from "./modernCitySheet.json" with { type: "json" };
 import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
@@ -84,6 +85,7 @@ export function bundledChipsetTilesPerRow(key: string): number {
   if (key === "tex_shared_forest_village_objects") return 6;
   if (key === "tex_slates_32") return 56;
   if (key === "tex_beodeul_city") return beodeulCitySheet.tilesPerRow;
+  if (key === "tex_beodeul_fantasy") return beodeulFantasySheet.tilesPerRow;
   if (key === "tex_joseon_baram") return joseonBaramSheet.tilesPerRow;
   if (key === "tex_modern_city") return modernCitySheet.tilesPerRow;
   if (key === "tex_jp_city") return jpCitySheet.tilesPerRow;

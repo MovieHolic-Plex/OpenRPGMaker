@@ -26,6 +26,7 @@ import beodeulArchitectureCatalog from './beodeulArchitectureCatalog.json' with 
 import beodeulFormsCatalog from './beodeulFormsCatalog.json' with { type: "json" };
 import beodeulOrganicCatalog from './beodeulOrganicCatalog.json' with { type: "json" };
 import beodeulSpiritCatalog from './beodeulSpiritCatalog.json' with { type: "json" };
+import beodeulFantasySheet from "./beodeulFantasySheet.json" with { type: "json" };
 import joseonBaramSheet from "./joseonBaramSheet.json" with { type: "json" };
 import modernCitySheet from "./modernCitySheet.json" with { type: "json" };
 import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
@@ -174,6 +175,9 @@ export const BUNDLED_REFERENCE_CHIPSET_ASSETS: readonly BundledImageAsset[] = [
   // 버들항 정령 숲 기물(2026-11-16) — 깎아지른 지형의 정령 숲 갈래가 beodeul_city 에 이식할 때 이식 원본으로 가리킨다
   // (project/defaults/beodeulSpirit.ts, 굽기 scripts/content/sheer-terrain/bake_spirit.py). 이식한 프로젝트만 싣는다.
   {textureKey:"tex_beodeul_spirit",path:"assets/beodeul-spirit/chipset.png",name:"버들항 · 정령 숲 기물(큰 활엽수·고목·정령 버섯·꽃)"},
+  // 버들항 판타지 대서사 기물(2026-12-01) — 6대 판타지 서브장르 멀티프레임 기물 66종(bd-v7-kit-*). beodeul_city 가 이식 원본으로 가리킨다
+  // (project/defaults/beodeulFantasy.ts, 굽기 scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py).
+  {textureKey:"tex_beodeul_fantasy",path:"assets/beodeul-fantasy/chipset.png",name:"버들항 · 판타지 대서사 세계관 기물 66종 (Carbon 도트)"},
 ];
 
 export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
@@ -287,6 +291,7 @@ export function bundledChipsetFrameCount(key: string): number {
   if (key === 'tex_beodeul_massing') return bundledSheetCounts.tex_beodeul_massing.count;
   if (key === 'tex_beodeul_organic') return beodeulOrganicCatalog.count;
   if (key === 'tex_beodeul_spirit') return beodeulSpiritCatalog.count;
+  if (key === "tex_beodeul_fantasy") return beodeulFantasySheet.count;
   if (key === "tex_oprn_atlas_vehicles") return bundledSheetCounts.tex_oprn_atlas_vehicles.count;
   if (key === "tex_beodeul_city") return beodeulCitySheet.count;
   if (key === "tex_joseon_baram") return joseonBaramSheet.count;

@@ -20,6 +20,8 @@ export interface ConversationMapIndex {
   readonly mapAttribution: "complete" | "partial" | "unknown";
   /** 대화의 집 맵(threadHomeMapId). null = 게임 전체. 처음 저장할 때 정하고 뒤 저장에서 바꾸지 않는다. 옛 기록엔 없다. */
   readonly homeMapId?: string | null;
+  /** 대화 역할 — "lead" 는 프로젝트 상주 리드 오케스트레이터, 생략/"worker" 는 개별 작업 스레드. */
+  readonly role?: "lead" | "worker";
   /** 사용자가 우클릭 「이름 바꾸기」로 직접 정한 제목. 있으면 자동 제목(deriveTitle)이 덮어쓰지 않는다. */
   readonly customTitle?: string;
   /** 맵별로 조수가 바꾼 확실한 영역(타일·이벤트 diff 또는 구조화된 도구 인자). 짐작값은 넣지 않는다. */
@@ -64,6 +66,12 @@ export function isConversationMapIndex(value: unknown): value is ConversationMap
 export function storedHomeMapId(index: ConversationMapIndex | undefined): string | null | undefined {
   const value: unknown = index?.homeMapId;
   return value === null || (typeof value === "string" && value.trim().length > 0) ? value : undefined;
+}
+
+/** 저장된 대화 역할. "lead" | "worker" 외의 값은 undefined. */
+export function storedThreadRole(index: ConversationMapIndex | undefined): "lead" | "worker" | undefined {
+  const value: unknown = index?.role;
+  return value === "lead" || value === "worker" ? value : undefined;
 }
 
 /** 저장된 사용자 지정 제목. 없거나 빈 문자열이면 undefined. */
@@ -112,7 +120,7 @@ export function storedResultAt(index: ConversationMapIndex | undefined): number 
   return typeof raw === "number" && Number.isFinite(raw) && raw >= 0 ? raw : undefined;
 }
 
-const READ_ONLY_TOOL_PREFIXES = ["inspect_", "get_", "list_", "read_", "find_", "query_", "search_", "tile_query", "check_", "verify_"] as const;
+const READ_ONLY_TOOL_PREFIXES = ["inspect_", "get_", "list_", "read_", "find_", "query_", "search_", "tile_query", "check_", "verify_", "delegate_worker", "cancel_worker"] as const;
 
 function isLikelyWriteTool(name: string): boolean {
   const normalized = name.trim().toLowerCase();
@@ -217,6 +225,7 @@ export function indexConversationMaps(entries: readonly AuditEntry[], previous?:
   const mergedRegions = priorRegions || entryRegions
     ? { ...(entryRegions ?? {}), ...(priorRegions ?? {}) }
     : undefined;
+  const role = storedThreadRole(previous);
   const customTitle = storedCustomTitle(previous);
   const databaseTarget = storedDatabaseTarget(previous);
   const resultAt = storedResultAt(previous);
@@ -224,6 +233,7 @@ export function indexConversationMaps(entries: readonly AuditEntry[], previous?:
     viewedMapIds: [...viewed].sort(),
     targetMapIds: [...targets].sort(),
     mapAttribution: viewed.size + targets.size === 0 ? "unknown" : partial ? "partial" : "complete",
+    ...(role ? { role } : {}),
     ...(customTitle ? { customTitle } : {}),
     ...(mergedRegions ? { changedRegions: mergedRegions } : {}),
     ...(databaseTarget ? { databaseTarget } : {}),

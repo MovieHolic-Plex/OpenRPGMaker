@@ -13,6 +13,7 @@ import { beodeulGroundReferences } from './beodeulGround';
 import {beodeulFacilityReferences,ensureBeodeulFacilityKits} from './beodeulFacilities';
 import {beodeulFormsHostReferences,ensureBeodeulForms} from './beodeulForms';
 import {ensureBeodeulOrganic} from './beodeulOrganic';
+import { ensureBeodeulFantasy } from "./beodeulFantasy";
 import { ensureBeodeulPlaceableObjects } from "./beodeulPlaceableObjects";
 import {stampBeodeulKitUse} from './beodeulKitUse';
 import {beodeulReviewedHostReferences,ensureBeodeulReviewed} from './beodeulReviewed';
@@ -172,6 +173,47 @@ export const BEODEUL_V3_TERRAIN_GROUP_IDS: readonly string[] = [
   "beodeul:ground_northern_snow",
   "beodeul:ground_corrupt_miasma",
 ];
+/** v7 6대 판타지 서브장르 지형 14종 · 8프레임 액체/수역 4종 오토타일(37,853~38,271 · 60,416~60,799 · 61,824~65,535, 2026-12-01). */
+export const BEODEUL_V7_TERRAIN_AUTOTILE_IDS: readonly string[] = [
+  "beodeul_ter_starlight_plaza",
+  "beodeul_ter_archive_checker",
+  "beodeul_ter_glowing_mycelium",
+  "beodeul_ter_labyrinth_moss_slab",
+  "beodeul_ter_carnivore_vine_turf",
+  "beodeul_ter_abyss_basalt_ledge",
+  "beodeul_ter_abyss_flower_carpet",
+  "beodeul_ter_trench_mud_track",
+  "beodeul_ter_citadel_ash_brick",
+  "beodeul_ter_misty_moor_heather",
+  "beodeul_ter_ancient_bronze_plate",
+  "beodeul_ter_golden_cobble_road",
+  "beodeul_ter_frost_tundra_scree",
+  "beodeul_ter_obsidian_altar_tile",
+  "beodeul_liquid_dungeon_canal",
+  "beodeul_liquid_acid_slime",
+  "beodeul_liquid_moonlit_mirror",
+  "beodeul_liquid_crimson_eclipse",
+];
+export const BEODEUL_V7_TERRAIN_GROUP_IDS: readonly string[] = [
+  "beodeul:ter_starlight_plaza",
+  "beodeul:ter_archive_checker",
+  "beodeul:ter_glowing_mycelium",
+  "beodeul:ter_labyrinth_moss_slab",
+  "beodeul:ter_carnivore_vine_turf",
+  "beodeul:ter_abyss_basalt_ledge",
+  "beodeul:ter_abyss_flower_carpet",
+  "beodeul:ter_trench_mud_track",
+  "beodeul:ter_citadel_ash_brick",
+  "beodeul:ter_misty_moor_heather",
+  "beodeul:ter_ancient_bronze_plate",
+  "beodeul:ter_golden_cobble_road",
+  "beodeul:ter_frost_tundra_scree",
+  "beodeul:ter_obsidian_altar_tile",
+  "beodeul:liquid_dungeon_canal",
+  "beodeul:liquid_acid_slime",
+  "beodeul:liquid_moonlit_mirror",
+  "beodeul:liquid_crimson_eclipse",
+];
 /** 고른 조각 키트 id 머리. 번들이 소유한다(기존 사본에서 같은 id 는 번들 것으로 바꾼다). */
 export const BEODEUL_PICK_KIT_PREFIX = "bd-pick-";
 /**
@@ -236,6 +278,7 @@ function createBeodeulCityBase(): TilesetDef {
   ensureBeodeulReviewed(tileset);
   ensureBeodeulMassing(tileset);
   ensureBeodeulOrganic(tileset);
+  ensureBeodeulFantasy(tileset);
   // 문 달린 건물 킷 전부에 크기 단(tier:)과 표에 있는 안의 방 종류(interior:)를 적는다 — beodeulKitUse.ts.
   stampBeodeulKitUse(tileset);
   return tileset;
@@ -394,13 +437,18 @@ export const BEODEUL_V4_KIT_PREFIX = "bd-v4-";
 export const BEODEUL_V5_KIT_PREFIX = "bd-v5-";
 /** v6 천년 여정 서사시 전 장(1~8장: 유성우·수련·북부성채·설산·1~3차 마법시험·황금도시·여신의비석·제도·영혼성소) 완결 에셋 60종(36,188~38,271 및 60,412~60,799, 2026-12-01). */
 export const BEODEUL_V6_KIT_PREFIX = "bd-v6-";
+/** v7 타일 모듈형 조립 건물 레시피 60종(`bd-v7-mod-*`, 4×5 소형 민가~16×10 대성당·아카데미·성채, 2026-12-01). */
+export const BEODEUL_V7_MOD_KIT_PREFIX = "bd-v7-mod-";
+/** v7 판타지 실내 가구·장치 멀티프레임 기물 24종(`bd-v7-in-*`, 2026-12-01). */
+export const BEODEUL_V7_IN_KIT_PREFIX = "bd-v7-in-";
 
 function mergeShippedKits(tileset: TilesetDef, withWall = true, withGap = true, withYard = true, withCapital = true, withTheme2 = true): boolean {
-  const shipped = (data().structureKits as unknown as StructureKitDef[]).filter(kit => (withWall || !kit.id.startsWith(BEODEUL_WALL_KIT_PREFIX))
+  const shipped = structuredClone(data().structureKits as unknown as StructureKitDef[]).filter(kit => (withWall || !kit.id.startsWith(BEODEUL_WALL_KIT_PREFIX))
     && (withGap || (!kit.id.startsWith(BEODEUL_DUNGEON_GAP_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_DUNGEON_THEME_KIT_PREFIX)))
     // 주제 2 꼬리를 못 받는 사본(그 자리에 이식 칸, 옮길 프로젝트 없이 부름)은 그 뒤 꼬리(동굴 기물·이야기 기물)의 칸도 없다 — 그 킷도 받지 않는다.
-    && (withTheme2 || (!kit.id.startsWith(BEODEUL_DUNGEON_THEME2_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_DUNGEON_CAVE_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_OBJECTS_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_REF_BUILDING_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_INTERIOR_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V4_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V5_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V6_KIT_PREFIX)))
+    && (withTheme2 || (!kit.id.startsWith(BEODEUL_DUNGEON_THEME2_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_DUNGEON_CAVE_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_OBJECTS_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_REF_BUILDING_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_INTERIOR_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V4_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V5_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V6_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V7_MOD_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V7_IN_KIT_PREFIX)))
     && (withYard || !kit.id.startsWith(BEODEUL_YARD_KIT_PREFIX)) && (withCapital || !kit.id.startsWith(BEODEUL_CAPITAL_KIT_PREFIX)));
+  stampBeodeulKitUse({ structureKits: shipped });
   const shippedById = new Map(shipped.map(kit => [kit.id, kit]));
   const current = tileset.structureKits ?? [];
   let changed = false;
@@ -408,7 +456,8 @@ function mergeShippedKits(tileset: TilesetDef, withWall = true, withGap = true, 
     if (!kit.id.startsWith(BEODEUL_PICK_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_FARM_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_WALL_KIT_PREFIX)
       && !kit.id.startsWith(BEODEUL_DUNGEON_GAP_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_YARD_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_CAPITAL_KIT_PREFIX)
       && !kit.id.startsWith(BEODEUL_OBJECTS_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_REF_BUILDING_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_INTERIOR_KIT_PREFIX)
-      && !kit.id.startsWith(BEODEUL_V4_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V5_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V6_KIT_PREFIX)) return true;
+      && !kit.id.startsWith(BEODEUL_V4_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V5_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V6_KIT_PREFIX)
+      && !kit.id.startsWith(BEODEUL_V7_MOD_KIT_PREFIX) && !kit.id.startsWith(BEODEUL_V7_IN_KIT_PREFIX)) return true;
     const ship = shippedById.get(kit.id);
     if (!ship) { changed = true; return false; }                       // a pick that was dropped from the bundle
     if (JSON.stringify(ship) !== JSON.stringify(kit)) { changed = true; return false; }
@@ -431,7 +480,7 @@ function mergeShippedFarm(tileset: TilesetDef, withDungeon = true, withWall = tr
   for (const shipped of data().autotileGroups as unknown as AutotileGroup[]) {
     if (!BEODEUL_FARM_AUTOTILE_IDS.includes(shipped.id) && !(withDungeon && BEODEUL_DUNGEON_AUTOTILE_IDS.includes(shipped.id))
       && !(withGap && isBeodeulDungeonGapAutotile(shipped.id)) && !(withYard && BEODEUL_YARD_AUTOTILE_IDS.includes(shipped.id))
-      && !(withTheme2 && (BEODEUL_THEME2_AUTOTILE_IDS.includes(shipped.id) || BEODEUL_V2_FLOOR_AUTOTILE_IDS.includes(shipped.id) || BEODEUL_V3_TERRAIN_AUTOTILE_IDS.includes(shipped.id)))) continue;
+      && !(withTheme2 && (BEODEUL_THEME2_AUTOTILE_IDS.includes(shipped.id) || BEODEUL_V2_FLOOR_AUTOTILE_IDS.includes(shipped.id) || BEODEUL_V3_TERRAIN_AUTOTILE_IDS.includes(shipped.id) || BEODEUL_V7_TERRAIN_AUTOTILE_IDS.includes(shipped.id)))) continue;
     const i = groups.findIndex(group => group.id === shipped.id);
     if (i < 0) { groups.push(structuredClone(shipped)); changed = true; }
     else if (JSON.stringify(groups[i]) !== JSON.stringify(shipped)) { groups[i] = structuredClone(shipped); changed = true; }
@@ -442,7 +491,7 @@ function mergeShippedFarm(tileset: TilesetDef, withDungeon = true, withWall = tr
   for (const shipped of data().tileGroups as unknown as TileGroupMetadata[]) {
     if (!shipped.id.startsWith("beodeul:farm") && !(withDungeon && shipped.id === "beodeul:dungeon_ceiling")
       && !(withWall && shipped.id.startsWith("beodeul:town_wall")) && !(withGap && (shipped.id.startsWith("beodeul:dungeon_gap") || shipped.id.startsWith("beodeul:dungeon_theme"))) && !(withYard && shipped.id.startsWith("beodeul:yard"))
-      && !(withCapital && shipped.id.startsWith("beodeul:capital")) && !(withTheme2 && (BEODEUL_V2_FLOOR_GROUP_IDS.includes(shipped.id) || BEODEUL_V3_TERRAIN_GROUP_IDS.includes(shipped.id)))) continue;
+      && !(withCapital && shipped.id.startsWith("beodeul:capital")) && !(withTheme2 && (BEODEUL_V2_FLOOR_GROUP_IDS.includes(shipped.id) || BEODEUL_V3_TERRAIN_GROUP_IDS.includes(shipped.id) || BEODEUL_V7_TERRAIN_GROUP_IDS.includes(shipped.id)))) continue;
     const i = tileGroups.findIndex(group => group.id === shipped.id);
     if (i < 0) { tileGroups.push(structuredClone(shipped)); groupsChanged = true; }
     else if (JSON.stringify(tileGroups[i]) !== JSON.stringify(shipped)) { tileGroups[i] = structuredClone(shipped); groupsChanged = true; }

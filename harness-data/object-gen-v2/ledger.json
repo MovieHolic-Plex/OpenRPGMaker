@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 37,
-  "totalSprites": 1449,
+  "totalBatches": 40,
+  "totalSprites": 1603,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -12016,7 +12016,7 @@
           "height": 64,
           "pixelSha256": "bc7a15eef630758fce03e9e72323ce60fdd59d00e0fdccddbfd7a3ff275ebbc7",
           "fileSha256": "ae1cd03f0d5a03ee1e747746cc0227835472488c8ffb65af9182efeaf1845f31",
-          "generatorScript": "scripts/content/ogv2-beodeul-v4/generate_liquids_v4.py",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w04_fantasy_terrains.py",
           "promptBrief": "4×4(64px) 주기로 심리스 연결되는 저대비 버들항 풀밭 바탕.",
           "packRef": {
             "tilesetId": "ts_beodeul-ogv2-v2",
@@ -19560,6 +19560,2497 @@
             "assetId": "tex_beodeul-ogv2-v6",
             "sheetBlob": "d2eb078ceeca93b377e03f70493134058e0118507bf34212d524f78ed4916798",
             "kitId": "bd-v6-triumphal-flower-arch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beodeul-ogv2-v7-modular",
+      "spec": "tiledata/beodeul-ogv2-v7/modular/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 64,
+      "items": [
+        {
+          "id": "bd-v7-arcade-stone",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-arcade-stone.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "8361d3f520b49eed1441f7de946d37a4317c4b7c3a048a21bbe86505e6a88fdf",
+          "fileSha256": "16d20e2202f5d54dab90b95a60f9e87de802a3d7f53972b9a5e6843cb0d45885",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "석조 아치 주랑",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-arcade-stone"
+          }
+        },
+        {
+          "id": "bd-v7-arcade-timber",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-arcade-timber.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "593370d0a650db66a4e964a177dc1873627a40e5b4a2a9d8384a9e65b63f344e",
+          "fileSha256": "82d3a74b3b77ed3e3c07268ba92cdce015e2815e8b64074bc1e605b1aba2e64a",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "목조 기둥 회랑",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-arcade-timber"
+          }
+        },
+        {
+          "id": "bd-v7-band-jetty-oak",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-band-jetty-oak.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "fb27da538a9a1f17bc52d353f7172cb12e92193a018b1dc2f71ce038b0c3ab5d",
+          "fileSha256": "d1ecb8cff97c20253bea0750dcfe78adc0ce85939d1442097909655058cbeb3c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "2층 참나무 돌출보",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-band-jetty-oak"
+          }
+        },
+        {
+          "id": "bd-v7-band-stone-cornice",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-band-stone-cornice.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "e92b7dc551338ec29b555fa141e3ea07a55623451d410cb1fe755272c05d71f9",
+          "fileSha256": "6b02afdf453bce524292c5bf2574f219538e8fb4fc78ed093a2fbb89f861e91c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "석조 층간 코니스",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-band-stone-cornice"
+          }
+        },
+        {
+          "id": "bd-v7-cap-belfry-arch",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-cap-belfry-arch.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "b844003ba6d65dba1f5f74bf4ebf7e8c90c621cdfd2e1ef5f678b0130a7d3cd5",
+          "fileSha256": "c3855293e2d57c0248e5582d7387758cb2bbddb82d8e6641d6ca224e1837f691",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "지붕 종루 흔들종",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-cap-belfry-arch"
+          }
+        },
+        {
+          "id": "bd-v7-cap-dome-lapis",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-cap-dome-lapis.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "e076d935769c7866f880430f2a78aa38f739ab4e9355834b81f7f0afe57c57e3",
+          "fileSha256": "76f751f5e87e731f9210ad7d8d4b6ddc2c0878c6c29677f8df8767d1c3678028",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "청금석 황금 대돔",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-cap-dome-lapis"
+          }
+        },
+        {
+          "id": "bd-v7-cap-dome-marble",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-cap-dome-marble.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "f78fdeca06036b68d43cc9732d57bbafd28439b693bf3efca29347581126c32f",
+          "fileSha256": "efbe8f7235699261d392a4b59a6eccf9f705c32fe4bafa16f54e7d450a4755e6",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "백옥 천문 관측돔",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-cap-dome-marble"
+          }
+        },
+        {
+          "id": "bd-v7-cap-spire-gothic",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-cap-spire-gothic.png",
+          "width": 32,
+          "height": 64,
+          "pixelSha256": "9957f71da8b09ca487487187da20dd9b698e194199012980b0fad92be45adb56",
+          "fileSha256": "308d267d22b4523b363b95925831952bf17f277fb7c68b507bb8f4a4bd0d81ac",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "고딕 세공 첨탑",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-cap-spire-gothic"
+          }
+        },
+        {
+          "id": "bd-v7-cap-turret-slate",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-cap-turret-slate.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "24f14de2f559a9d5f306c9a6139994daa6b91c6564ada8f994e81d081d63badd",
+          "fileSha256": "aa8dcb29c3ce583fd0c86f5cb8552598e9fafd5d0cdf08c0a28afb3ac6a50014",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "슬레이트 원뿔 포탑",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-cap-turret-slate"
+          }
+        },
+        {
+          "id": "bd-v7-cap-turret-terracotta",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-cap-turret-terracotta.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "a4d4f7be149efb6acdc50e55b83cae61c2c0c6cd169cc3c52720000c1145fe30",
+          "fileSha256": "6344e1e31d7dda2600d30c0614bf155c933a98c18f0b2cc401014aae847d7f5c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "테라코타 원뿔 포탑",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-cap-turret-terracotta"
+          }
+        },
+        {
+          "id": "bd-v7-parapet-balustrade-white",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-parapet-balustrade-white.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "12eb8ee1711f5d225d7c84d33c992d9878c22123e066f1ac1462e2cdc6929096",
+          "fileSha256": "d5635655b7695fa40456c37f40b97ca3ea6c7fab0e2eaa9c48d198a9fd2382c1",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "백석 난간 파라펫",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-parapet-balustrade-white"
+          }
+        },
+        {
+          "id": "bd-v7-parapet-crenel-dark",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-parapet-crenel-dark.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "dadd01f55041b553f8876d30856fa77afb8d3943e46b51c80f94a2c3d3e0c576",
+          "fileSha256": "e688765bacb4b2dec75c758383fc7b4eb8c54b6ceffcd29baf22eb08249f92fd",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "성채 총안 흉벽",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-parapet-crenel-dark"
+          }
+        },
+        {
+          "id": "bd-v7-roof-cobalt-academy",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-cobalt-academy.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "eac3f8d0f4b60f0baf36a89e9baa332b90112f8c4c076977a5daf86b0178507d",
+          "fileSha256": "e8649492d9876fe370683076ba8fdb640a791df16c2b2838ce1a51049b3cf975",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "코발트 마도 기와지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-cobalt-academy"
+          }
+        },
+        {
+          "id": "bd-v7-roof-glass-vault",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-glass-vault.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "5ac3590893f71fe6c738db67fd39c2de91d64d28c59966b36de017fc09940e97",
+          "fileSha256": "87696135fb5f79cf446ec92514e1530dbafa411e040e8b4cc04fd6377a9a868c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "청록 유리 아치지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-glass-vault"
+          }
+        },
+        {
+          "id": "bd-v7-roof-golden-gilded",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-golden-gilded.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "e53fd66774369d2b532ef1b52d5f22713a5d97f5682fd27d92db14248ee23950",
+          "fileSha256": "b8105fc8fa2d0d7aa5870b11f659bba766d27fe592fefe366f5ea6269fe1758b",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "순금 광택 지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-golden-gilded"
+          }
+        },
+        {
+          "id": "bd-v7-roof-gothic-obsidian",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-gothic-obsidian.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "90781abcb5348a1d8908941293989bac50481a96d1fd607da245ba490825b772",
+          "fileSha256": "ee7166a6b2976747888a971d07839889a3e4622f93a1238ca7f4a50c697bbfdc",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "고딕 암자색 급경사지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-gothic-obsidian"
+          }
+        },
+        {
+          "id": "bd-v7-roof-mossy-ruin-slab",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-mossy-ruin-slab.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "0ebd484841c146794d293a609593ae80364a486103426072e059ea8b585671bf",
+          "fileSha256": "278d8a187ab54f6f46617203ca12c108801bde46e40c0f081eb648cfc9b0fb16",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "이끼 고대 석판지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-mossy-ruin-slab"
+          }
+        },
+        {
+          "id": "bd-v7-roof-slate-bluegrey",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-slate-bluegrey.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "83fa1e0e8170658b10faa6c9ed79b1b2a0f2c3900aa61f435e5c6b079b865822",
+          "fileSha256": "ce91869dfa3bfbd23968967f792429d0a1020312b45b0b442d2a7e96df5165a4",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "청회색 슬레이트지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-slate-bluegrey"
+          }
+        },
+        {
+          "id": "bd-v7-roof-snow-heavy",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-snow-heavy.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "c548377554fee5b845b8b7873307e1702fed2fb7613c0e1163865ed587af6e72",
+          "fileSha256": "5807112d805052dad4bb9998a9a3918c075175da234f5574f8c959d64f2b455d",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "만년설 덮인 지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-snow-heavy"
+          }
+        },
+        {
+          "id": "bd-v7-roof-terracotta-tile",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-terracotta-tile.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "1f05c460518ab4df5f7e92be26b628f172885648962279a678bdb08d573d53c0",
+          "fileSha256": "88cc9977405b66ac9a79d08c1f899a2a1d0355e573826baae803a48da06614c5",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "테라코타 기와지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-terracotta-tile"
+          }
+        },
+        {
+          "id": "bd-v7-roof-thatch-straw",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-thatch-straw.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "58fad5837aa06639408937168eff5c84435e3469f19c1fb66bfe54aa8b92c385",
+          "fileSha256": "c6c4b5c8ac6f11ed597424d2d927c8162aacf257de189bc39fd3c1b8fedb405b",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "황금 초가지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-thatch-straw"
+          }
+        },
+        {
+          "id": "bd-v7-roof-verdigris-atelier",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-roof-verdigris-atelier.png",
+          "width": 96,
+          "height": 48,
+          "pixelSha256": "cca8ee9c89a9fa0901df047863756804028c139e00febf50283a5c5add86cc06",
+          "fileSha256": "7e04cdc63dc5be685121798584ac515a23ac906b70d8f896aaffe4ce55dda028",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w02_modular_roofs.py",
+          "promptBrief": "청동 녹청 공방지붕",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-roof-verdigris-atelier"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-addon-abyss-windmill",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-addon-abyss-windmill.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "d4b3c893d1bbf43307db173e02cdb8ab08f86d9cd1c019d0bf812508344c2fca",
+          "fileSha256": "7b131f99bdf65ccc7eeb6376a7a955b2a496b8927540375eccdf39a726ea4053",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "탐굴 마을 대형 풍차날개",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-addon-abyss-windmill"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-addon-gargoyle-eave",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-addon-gargoyle-eave.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "a9da99f589b2854a30f8323ac5b28013fd2891e735b9e8f407cbb55c753bf52e",
+          "fileSha256": "e3f4b8bdf9e01282db64d497e77b7a70b7eaf2ceb4d6e805207d193b2def27db",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "처마 석조 가고일",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-addon-gargoyle-eave"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-awning-stripe-green",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-awning-stripe-green.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "0f5e819d228e23294e82918ff4cfdb70fa457b014745c78bd9cd6779fd979b3d",
+          "fileSha256": "3a1ceb22608b8239a7d9456b2d171eb2cb341049213bd16115d331d24f1b9f28",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "초록 줄무늬 상점 차양",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-awning-stripe-green"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-awning-stripe-red",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-awning-stripe-red.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "2072f6e1c3cfc0aae0d4c6640d4e74927459a553b0a54bc06647fde993a2cb73",
+          "fileSha256": "5cf90cf965ac6b8fe8b0474516e9d2baa1243f9229e6a90e10db2af11d566e5e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "붉은 줄무늬 상점 차양",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-awning-stripe-red"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-bay-alchemy-herbs",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-bay-alchemy-herbs.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f8027ec19629cc897fdd04422d344cad206b62e877f2b45c045bbb125573cb51",
+          "fileSha256": "d0b5076016c1099491d89282f65cddfb60bffcc1a110e260f14f3cb05df3549d",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "연금 약초 쇼윈도",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-bay-alchemy-herbs"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-bay-armory-blades",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-bay-armory-blades.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "bae9a5684d4f60d076070011a3fd72ee7f40611fe2de69aa965e03f1def885b0",
+          "fileSha256": "10eca6bdd802ad38343eee9381b335ffc505261ce7f8631ed6f4f8b0bbfacaa7",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "무구점 검·방패 쇼윈도",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-bay-armory-blades"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-bay-bakery-bread",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-bay-bakery-bread.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "21d2a152f6995f3b50c75b601747db97772b45efac6c22a103b1cf523ee31fc3",
+          "fileSha256": "9406071573cbef7b0331728553a787c0314905c4a6228cf93b55af7beee2d461",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "빵집 오븐 쇼윈도",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-bay-bakery-bread"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-bay-grimoire-shop",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-bay-grimoire-shop.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c686f229cd57f44dcd3912c9918b4fa8a3fa10384a21cc99e151c3d98fcabaf9",
+          "fileSha256": "78321611a15e5e9940c0fa5559469a08357720cc5cfb783455f807344c9683c2",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "마도서 진열 쇼윈도",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-bay-grimoire-shop"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-chimney-brick-twin",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-chimney-brick-twin.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "3a234afde01e3239aecee54953b59e39bc65eab2fac58d2c1d446a437ef41b12",
+          "fileSha256": "22b911b4fdf10a4333f61f2b4fb10955d19614e59cd6a6cc73d83d6371a55bc4",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "연기 나는 벽돌 쌍굴뚝",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-chimney-brick-twin"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-chimney-stone-smoke",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-chimney-stone-smoke.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "465d8286f8cdbe054e6c8f29a88d61140ea07ed6ce48d42e9719bf1626a6eb9e",
+          "fileSha256": "d139a85de245eae79b61ebbe7b323e52936d7d0a4baa2b843fe36eaccb3a229d",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "연기 나는 돌굴뚝",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-chimney-stone-smoke"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-arcane-seal",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-arcane-seal.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b5f12e7dc496e7165adcd25b56aeb1c031dc5cc5454c73894a514be9593c5da9",
+          "fileSha256": "27cabdb9cf87a619e2a931cb50b3a7cf35cdbff6aa64d0ab897399c787760993",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "마법진 결계 대문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-arcane-seal"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-cathedral-gothic",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-cathedral-gothic.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "70fab3814be705ffd61d414f7834de2b9c13122401513c1822fffe1d7993c07f",
+          "fileSha256": "0b32c3f26dabcce072adc40806514fb7bc7fff21f1f5ce1e28ca7e700c33c21a",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "고딕 대성당 쌍문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-cathedral-gothic"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-cottage-oak",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-cottage-oak.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "5861ff3e09b0cfdbfe04193fba75ba563d66b03e07841cb2b67bfbed40fc40df",
+          "fileSha256": "557e7e0ef713420b26aa10531f30af810b87b1910058e9af7cd4ac9e3e471366",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "참나무 민가 문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-cottage-oak"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-fortress-iron",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-fortress-iron.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "019fdb693c13dc6a1b71bc7a18d02cc31b222a307f46a97d7ef2b015db409336",
+          "fileSha256": "66f5182fbc955bb51044ad7f7856590e527c1b621f60816ccbab8ba53de7ff68",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "요새 철징 쌍문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-fortress-iron"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-golden-ornate",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-golden-ornate.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "3dd4385bede51d346f1de15d713dfc60d266352a2dbb0a3b2fc6d85e9d673936",
+          "fileSha256": "182121a90c7629423915ddd05297b0ac5b6b8e8650b635a1d3ee4cc55bd45028",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "황금 세공 대문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-golden-ornate"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-inn-arched",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-inn-arched.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "8ff326b18ee8f3049849c5120246ae020179878aed4a3b7a18a6d8de3fdce294",
+          "fileSha256": "b9a4614ceb4ce5682d87bb2359a00fe93494cd1787419384fab07efd3a07b5e0",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "여관 아치 목문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-inn-arched"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-portcullis-gate",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-portcullis-gate.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "9e4c6f0796d3bcc36731fbfdb444c66708d3d99b33c38da1785787b610803014",
+          "fileSha256": "6ac00aaa06ca76565eee1d21a7cd66a2a4eea4973f4b97edb9f11232babb4066",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "성문 쇠창살 통로문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-portcullis-gate"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-door-shop-glazed",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-door-shop-glazed.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "7e1666952604551f58da3ff689d31fbc6cc5b84ab0b0bb8e10fe2a28beddd61b",
+          "fileSha256": "7781077399fc54ab2843ba7faf5e0048a13f9a3e6a0112c689f2c3b2684d353a",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "상점 격자 유리문",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-door-shop-glazed"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-roof-dormer-slate",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-roof-dormer-slate.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "3658eb5c9e50631624d4ae2f59fd9718b695080b965983ac7d0a88992b41dde6",
+          "fileSha256": "d8ca5afe6585eeab375ab7ce3763121a131f4cef50e48072bb195cd41da2b587",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "슬레이트 지붕창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-roof-dormer-slate"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-roof-dormer-terracotta",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-roof-dormer-terracotta.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "aa3643fc95ed88c3e5d43651f604458185c89f033cbfa6d4d506a59831b79f21",
+          "fileSha256": "ba1b5b48d07fca0ffa47389840d6a7379bd281ea73cb25ff4657c636f9493085",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "테라코타 지붕창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-roof-dormer-terracotta"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-sign-bistro-pot",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-sign-bistro-pot.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "0dd51f68bc60ca633fdc79723017d4fbd242e6747b5e127e0bc83c7b2fb0b8f4",
+          "fileSha256": "8737d608cc0700cae4824daef4e24acd2a866df3d169e8581b1b0477c5eb0f24",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "미궁식당 냄비 간판",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-sign-bistro-pot"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-sign-guild-swords",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-sign-guild-swords.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "ad7fddc3e9c33ac0544031c434ac3857597d6492cf534092fe63b31ea6b684a1",
+          "fileSha256": "43df3de24bb110f9a3a83b1bc3547e1f3500aca73883afdcdc36db80d75159d5",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "용병길드 쌍검 간판",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-sign-guild-swords"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-sign-inn-mug",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-sign-inn-mug.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "b21b16cb7acd67049f3b559de0e321cafefde66093bfbffa874b529a5be3cf18",
+          "fileSha256": "ab720451949b11082031dd1ef4cc74a11359fea46a0ac38866fd328a44c9dc94",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "여관 맥주잔 간판",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-sign-inn-mug"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-sign-magic-quill",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-sign-magic-quill.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "2c001c40cff6823d9e36e201eec16ecf03cc4dec0eb6b33fea0b7c4a19dd44e2",
+          "fileSha256": "79227f556e60da962317bac14f0a93a2fdc2dbff68f4f00fa172b4bb75737c9a",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "마법공방 깃펜 간판",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-sign-magic-quill"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-sign-potion-flask",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-sign-potion-flask.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "5ea30138eb34529f077027888b6a5dcd99bb1357041df6ee75692d4e9c4d1fec",
+          "fileSha256": "abf1415c52293610049599d600c020d70d1d43b9c8536fbd3bd4f94dd4a3a014",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "연금약방 플라스크 간판",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-sign-potion-flask"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-sign-smith-anvil",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-sign-smith-anvil.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "7020e06a8f590347796181757430a40d9ea2f8ef6c8cdf57f13685209bd45fab",
+          "fileSha256": "fa0dde55876b80b8c55f1090b2c56ba3182bcfcc0fcf163ddb05bb8d815d7d7b",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "대장간 모루 간판",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-sign-smith-anvil"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-win-atelier-round",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-win-atelier-round.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b29e1e8fd6497c5832e161ff1d16cabe0026e88f0b67ad74d45adb8d22fb033d",
+          "fileSha256": "4fd3f04fe1eeb0f43068aecb970b268fdc3262d56cc4c1330b32890cf4dc6b57",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "별자리 황동 원형창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-win-atelier-round"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-win-balcony-iron",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-win-balcony-iron.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6f0f7e24b26afd27be0261dae492880a73371891424cd9181d0d56f377457c37",
+          "fileSha256": "62d3d1014e0eb9653fd79554e225e74e09350f60f01cbdbaa7c918a77f9b28df",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "연철 난간 2층 발코니",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-win-balcony-iron"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-win-gothic-rose",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-win-gothic-rose.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "32532264d76299958b30fd5be00e859176741b13f5395950021597be36a0f0f3",
+          "fileSha256": "c6299753aa4c19009ea6d84d97672d29e12c2afb66238cb9115ebd2465b26afd",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "스테인드글라스 장미창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-win-gothic-rose"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-win-stone-lancet",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-win-stone-lancet.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "c26a017ec92aaae3cef8c7060e8165d58c0398eb5ba80284722abc7cd61bdf37",
+          "fileSha256": "784781383149607c386d4c916b341fe5bc85cc7b929d06585bba380e302a738f",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "석조 랜싯 아치창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-win-stone-lancet"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-win-warm-lantern",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-win-warm-lantern.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "ce6d10f5fea2de3886e5cfedc669bc0498187399666c1d3a6efed0ffc94018bd",
+          "fileSha256": "259ab11c49282b7744225ace89c91c8c8d798322cfe0f979beedece4b37a0a79",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "불빛 일렁이는 격자창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-win-warm-lantern"
+          }
+        },
+        {
+          "id": "bd-v7-stamp-win-wood-shutter",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-stamp-win-wood-shutter.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "2046109f2211cf412b7b3d5485a3bc2ad4df4a65b71545154295c799c83ada7c",
+          "fileSha256": "9b8f3a532a29885fe7b604c7dad65021a494e421c6a285ea27349158e81309cb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "덧창 달린 나무창",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-stamp-win-wood-shutter"
+          }
+        },
+        {
+          "id": "bd-v7-wall-cream-limestone",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-cream-limestone.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "7d23cd37d5b60968eea17c622657d31e695cb550f8190798930d0eeb14f7289f",
+          "fileSha256": "786badf5b5dbb06152a815634e19db4bee4fc7c137af7a85952aaeb244dbcc60",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "크림 석회암",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-cream-limestone"
+          }
+        },
+        {
+          "id": "bd-v7-wall-fortress-rubble",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-fortress-rubble.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "79d75ddf3f4ea44ac16f08daa21a3f57dd97a77c6b4ea53a17533cb41907afff",
+          "fileSha256": "fc325510c4142a30eb04b906ee211fe319fc51341aef49bd8d0eac4fdc2faa41",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "산성 거친 막돌",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-fortress-rubble"
+          }
+        },
+        {
+          "id": "bd-v7-wall-glass-atelier",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-glass-atelier.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "bd155f01a5033fdacda921d0bd5e1a307b7d9902407eeabb2e0bdfbcdffc8842",
+          "fileSha256": "ba0fb1a754cdbd86815c02725dffab2e2771590cee94806045ee92d0428dea02",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "청동 철골 유리온실벽",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-glass-atelier"
+          }
+        },
+        {
+          "id": "bd-v7-wall-golden-relief",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-golden-relief.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "3ed5ddcd42ad8738c6d9d8353004263772abb8e15b8e14db7384991d8bcbbce7",
+          "fileSha256": "dbfd3725bc262cf64e55760138308ab77220b0fc03de4a15ce5465c826183736",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "순금 부조 석벽",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-golden-relief"
+          }
+        },
+        {
+          "id": "bd-v7-wall-gothic-blackstone",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-gothic-blackstone.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "ab16e2a77b925049483c3f6eaa9e14fe490ddcb242c5a90531476a03a20fe7e3",
+          "fileSha256": "344d410ebdf9ea266d6e4724f7c3b6a9ea461958685fe05a334f9f8c04dfaa77",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "고딕 흑회색 성채돌",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-gothic-blackstone"
+          }
+        },
+        {
+          "id": "bd-v7-wall-halftimber-plaster",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-halftimber-plaster.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "63782fef0d5111303c1120914a74b78f3fe1c2752e4f8a2bff2b22ccfaa5f3ea",
+          "fileSha256": "a70ddf70311bf7a882a1ef4c52efe1cf57bf124eae62d80e42c706aa28f6a90e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "목골 회벽",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-halftimber-plaster"
+          }
+        },
+        {
+          "id": "bd-v7-wall-imperial-bicolor",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-imperial-bicolor.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "b02dbf106a3f36d4f2a6dd3ae99ec0fb94e623a4e92c634d4a492e13bc858dbc",
+          "fileSha256": "4d9401a9a4a20ab3afe2e6a30be8a83c85c0fea4d8edbf53a865ccca0cf663e8",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "제도 흑백 대리석",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-imperial-bicolor"
+          }
+        },
+        {
+          "id": "bd-v7-wall-log-cabin",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-log-cabin.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "2293f5158bb6810bd3ee3f113a1754081fde8f11be043a585839d5e122788a63",
+          "fileSha256": "5f28017fe46210e3318ff9cbf0b0b289ac7b04137740eeb54a00fa497a5bff9e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "통나무 산장벽",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-log-cabin"
+          }
+        },
+        {
+          "id": "bd-v7-wall-red-shop-brick",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-red-shop-brick.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "7eb39e891edbb80b9e64628efc051aed2798a8796de3c685590b9d2b50b2519d",
+          "fileSha256": "aa5f7a47bbb837481b4d54895b92ff76a546ae2a4262905bb7074cc604886293",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "붉은 상가 벽돌",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-red-shop-brick"
+          }
+        },
+        {
+          "id": "bd-v7-wall-sanctuary-marble",
+          "png": "tiledata/beodeul-ogv2-v7/modular/pieces/bd-v7-wall-sanctuary-marble.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "a457d1c58087b7020faf762c9d0d895e4138cdcf3dac41ac97a680318cb57b7d",
+          "fileSha256": "b344631d1aabff39ec2c89f94c02f12d6fcac7e9e1973e849e1b1fbcea2d2100",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w01_modular_walls.py",
+          "promptBrief": "성소 백대리석",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-modular",
+            "assetId": "tex_beodeul-ogv2-v7-modular",
+            "sheetBlob": "5e6e6197f5a2bb536ad0826dfcf9ce54994a4abda2392c1c067abf52c8da81b8",
+            "kitId": "bd-v7-wall-sanctuary-marble"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beodeul-ogv2-v7-kits",
+      "spec": "tiledata/beodeul-ogv2-v7/kits/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 66,
+      "items": [
+        {
+          "id": "bd-v7-kit-abyss-luminescent-tree",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-abyss-luminescent-tree.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "4a02c4019cd3e557945c90c4b542d4d9e7461e2c9b12fbd97339f23d8360cb58",
+          "fileSha256": "bcb702cb89027e97ac83056bfb6f609f6c8767a4083e08efa626a52f4038ef0e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "거꾸로 자란 듯 휘어진 고목 가지 끝에서 청록빛 물방울이 떨어져 뿌리 웅덩이에 파문을 일으키는 태고림 거목.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-abyss-luminescent-tree"
+          }
+        },
+        {
+          "id": "bd-v7-kit-abyss-seeker-balloon",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-abyss-seeker-balloon.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "eb38d961a401e5ba121e402103f3336d7e36632b9b662d0f450207d178dade87",
+          "fileSha256": "ae2a57521aa760962f607c1b7423ee6b8caf1608c695d32dc567e10dff6e7aeb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "황동 기록 캡슐을 매단 소형 줄무늬 마력 열기구가 계류 밧줄에 묶여 둥실거리는 탐굴가 발송대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-abyss-seeker-balloon"
+          }
+        },
+        {
+          "id": "bd-v7-kit-alchemical-herb-planter",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-alchemical-herb-planter.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "240a3d80310ebdb65ae4e2b6d4257c814bac03a7b39639bb61437bb8fe5828a7",
+          "fileSha256": "990695ebd22a1b0c4dc2dfa8c26bb3df1dd5f9a9632d1e95d45cbc948bb6f7b7",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "은빛 달풀·초롱 독초·청록 영초 세 종류가 심겨 밤마다 은은히 발광하는 수도원풍 석조 재배 화단.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-alchemical-herb-planter"
+          }
+        },
+        {
+          "id": "bd-v7-kit-ancient-automaton-torso",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-ancient-automaton-torso.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "aaec8d4da196a334f02795ecfffca09ee72d47471112b7f5fb4da81947d2aede",
+          "fileSha256": "e23fea1e5ce24e87eca728567fca9184efd1506210aa52c04b8d5e6828860166",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "이끼와 녹청이 낀 반파된 청동·석재 거신병의 외눈 코어와 흉부 동력로가 간헐적으로 붉게 점멸하는 유적.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-ancient-automaton-torso"
+          }
+        },
+        {
+          "id": "bd-v7-kit-ancient-teleport-plinth",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-ancient-teleport-plinth.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "aacc41c80a9f8a483d8a0aaa005ac036a747e53a7adb64cd0958653088a550a8",
+          "fileSha256": "e8b2d1481f2521d313a3a9c38441369403457f4de4aaba6e60d16321b716cd80",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "캐릭터가 자유롭게 밟고 설 수 있는 낮고 넓은 백대리석 원판 위에서 동심원 금빛 전이 마법진이 회전·맥동하는 유적 석단.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-ancient-teleport-plinth"
+          }
+        },
+        {
+          "id": "bd-v7-kit-apprentice-target-dummy",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-apprentice-target-dummy.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c9537596a8d32368531ed60645aa45b8e2e930c7e2852a3128940e9294423277",
+          "fileSha256": "cb8d8e1d3102c365527fcb5528ab42bfa834272bd90225b59055fe732999235e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "짚 수련 인형과 룬 석재 표적 기둥 앞에서 육각 소형 방어 결계가 번쩍이며 연습 마법탄을 튕겨 내는 수련장 기물.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-apprentice-target-dummy"
+          }
+        },
+        {
+          "id": "bd-v7-kit-armored-war-wagon",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-armored-war-wagon.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "9bb85c933d046d88cbc0b262e0e252ec94c6834ebc4f9e31b7ed45a328ccbe36",
+          "fileSha256": "7b4a4d34d928dc5d5201d6c827286e2ade2a3b66a429a39675a1377d384b1d63",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "징 박힌 철갑 지붕과 방패 장갑판, 총안구, 양옆 횃불 등불을 갖춘 중장갑 용병단 보급 마차.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-armored-war-wagon"
+          }
+        },
+        {
+          "id": "bd-v7-kit-battlefield-crow-banners",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-battlefield-crow-banners.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "a3de42836bb08b4e8551c17293000fb63b037c5a86503dcbcbbd3e8fc5dfe89d",
+          "fileSha256": "2cd5fadc4bb241243fe95f84038ab22ae52af5484287c80848fa5192c9e442b9",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "진흙 언덕에 꽂힌 부러진 창칼과 찌그러진 투구 무덤 위로 해진 용병단 군기가 바람에 펄럭이는 전장 표식.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-battlefield-crow-banners"
+          }
+        },
+        {
+          "id": "bd-v7-kit-bone-arch-bridge-ns",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-bone-arch-bridge-ns.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "b2fe15e481f82de8fd59dc2e56cda9e76f3fee4a8291c3c05042f56babe96783",
+          "fileSha256": "3508d79a8e035714abcb39fc5273698fb8f490e6bebc877baec96e3a64ef02ec",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "남북 방향 수역과 협곡을 건너는 고대 백골 석조 아치교. 중앙 열(x=1)은 100% 불투명 판석 상판(lower 보행 가능), 좌우 열은 갈비뼈 석조 난간(upper).",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-bone-arch-bridge-ns"
+          }
+        },
+        {
+          "id": "bd-v7-kit-bounty-gallows-notice",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-bounty-gallows-notice.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "4b5d112dcecf12eeb8b6c5ede8bb25f48893b765d09c57acad69b040b55d8722",
+          "fileSha256": "808e2c582cd2488fd67fad67b67d0d19273600f20eda38b3c15dc8dbd8bb09ec",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "까마귀가 내려앉은 낡은 갈림길 목재 구조물과 바람에 현상수배 전단이 펄럭이는 지붕 달린 게시판.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-bounty-gallows-notice"
+          }
+        },
+        {
+          "id": "bd-v7-kit-carnivore-pitcher-bloom",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-carnivore-pitcher-bloom.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "953d20af4866402e470419e739c8434b6c0767269fb335f160a4780be4f25a22",
+          "fileSha256": "ed9ee75d60a835b3458dba18e467e9233b083ae2490ffd8823e40e235abf5075",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "달콤한 황금 꿀방울 김을 피워 올리며 포충낭 덮개 잎을 여닫는 대형 미궁 식충 식물.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-carnivore-pitcher-bloom"
+          }
+        },
+        {
+          "id": "bd-v7-kit-celestial-armillary",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-celestial-armillary.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "8c810c5e402489b4b65126168b66f4449563f415f2cdaec579dfb51038e73f69",
+          "fileSha256": "230947e6a359f2196807b55334368f0b3ef4eed219ec4e2903240dff9bc89fc8",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "백석 팔각 좌대 위에서 세 겹의 황동 궤도 고리가 교차 회전하며 중심 푸른 별수정이 빛나는 천문 관측기.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-celestial-armillary"
+          }
+        },
+        {
+          "id": "bd-v7-kit-chasm-gondola-winch",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-chasm-gondola-winch.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "2ca6ad41ae337cc42d7932629f276a71627c7bd3f9f4510219fbc598fb0af144",
+          "fileSha256": "b951413cbef4c779356787a443836c767eef1d3ce9e315a30192dac3f96540df",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "거대 강철 톱니 도르래와 동력 증기통 아래 매달린 철제 케이지가 심연 수직 갱도에서 흔들리는 승강 설비.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-chasm-gondola-winch"
+          }
+        },
+        {
+          "id": "bd-v7-kit-crimson-chalice-fountain",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-crimson-chalice-fountain.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "390651276f6f0f82f9a4bf942259af62798f591cdc464a5d4b381826463ffe3b",
+          "fileSha256": "10cef2e8e13f0937262b185c1101c917e29c5c374b08dc057a9484771d149cf2",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "검은 대리석과 황금 세공 성배 수반에서 진홍빛 물줄기가 솟구쳐 흘러내리는 고딕 성채 중정 분수.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-crimson-chalice-fountain"
+          }
+        },
+        {
+          "id": "bd-v7-kit-crystal-telescope-platform",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-crystal-telescope-platform.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "9c36738b6193b21f6e7fa17819988678db8823f35147d14f2291f54253543d2e",
+          "fileSha256": "7062d328b359ddc44a9bc4923df0ceca4e84eee9eb64032553b4efef57aa7d21",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "원형 백대리석 연단 위 황동 적도의 가대에 거치되어 밤하늘 별자리를 추적하는 백옥·수정 대구경 천체망원경.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-crystal-telescope-platform"
+          }
+        },
+        {
+          "id": "bd-v7-kit-curse-ward-capsule",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-curse-ward-capsule.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "f6ac35838b5de42e1f6fb7a773e41f17b83cb8da4f1abe824847fc327e545bfa",
+          "fileSha256": "4a66a0accd2930271800103fdc87de1317f32080e397c4fb224cc463281bd264",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "장갑 수정 원통 속 심연 안개 농도가 일렁이고 하단 황동 압력계의 바늘이 움직이는 대공동 관측 기둥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-curse-ward-capsule"
+          }
+        },
+        {
+          "id": "bd-v7-kit-drowned-ship-figurehead",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-drowned-ship-figurehead.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "fa2a430991bb5c0c9980b9312b63fb83cb2c370618c19c76a18f4b4f5a0cab70",
+          "fileSha256": "520bcf14a26481f61c70fd3340b7454c85ef8d17bbdbc5f0d9db3835ef650860",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "해초와 이끼가 엉긴 고대 전함의 바다뱀 목조 선수상이 갯벌에 비스듬히 박혀 잔물결에 젖어드는 해안 잔해.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-drowned-ship-figurehead"
+          }
+        },
+        {
+          "id": "bd-v7-kit-dungeon-wok-cauldron",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-dungeon-wok-cauldron.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "2339c7388cd43a3a8baaf62eab7e695bb78a7492515063bf77dd3610a45b09c8",
+          "fileSha256": "efd700193767cf2ea128a7f39709b573aea33a617874d902234836f1dda0bb36",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "장작불 화덕 위 거대 무쇠 가마솥에서 붉은 전골 국물과 더운 김이 보글거리는 미궁 야영 조리대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-dungeon-wok-cauldron"
+          }
+        },
+        {
+          "id": "bd-v7-kit-floating-lantern-tree",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-floating-lantern-tree.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "6e0bb1ade469b19d2725c9facb004e4b9145ede04625a827e5870926ac238c80",
+          "fileSha256": "ac786bba865d6b442b16d8690dc6a50325723d2a6377003de62cfbe4d6d0f1fd",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "푸른 별빛과 따뜻한 호박빛 마법 등불이 열매처럼 가지마다 매달려 산들바람에 흔들리는 마법 학원 정원 거목.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-floating-lantern-tree"
+          }
+        },
+        {
+          "id": "bd-v7-kit-floating-stepping-stones",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-floating-stepping-stones.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "5c902a8f34f9a616b5f74c2b1e14d9fe2d454bf82dc14e615751fc94a069da96",
+          "fileSha256": "8ed79eca13bedf9b4539c8f0902c5a70473452f050a9ffb8d828efd0aa8360d6",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "수면 위로 은은히 떠 있는 룬 각인 백석 디딤돌 다리. 반중력 물결 파동 위로 동서 보행 도하가 가능하다.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-floating-stepping-stones"
+          }
+        },
+        {
+          "id": "bd-v7-kit-folk-spell-stall",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-folk-spell-stall.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "7f812afc1d9f7d934686d78593a4d9e41e9e74c98d745728fb88f739ed7b4210",
+          "fileSha256": "d151d82274ca22ea457b7ad6c3e881a1ca261144c8d6b1acbc8d425d5c00f890",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "스스로 꽃을 피우는 마법 화분과 김 나는 구리 주전자, 색색의 생활 주문 두루마리를 진열한 정겨운 거리 노점.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-folk-spell-stall"
+          }
+        },
+        {
+          "id": "bd-v7-kit-frontier-toll-boom",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-frontier-toll-boom.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "190716336f76844de95c8a6478ece313afed8c48b84281d7ffccc3c37e3158ec",
+          "fileSha256": "c81503f1bc22614faff310ecd841b8f65a96e4a762612eb14cd52da0a8220c02",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "창 거치대가 딸린 소형 경비 초소와 붉은·흰 줄무늬 평형추 나무 차단봉이 놓인 변경 가도 검문소.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-frontier-toll-boom"
+          }
+        },
+        {
+          "id": "bd-v7-kit-frozen-ancient-behemoth",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-frozen-ancient-behemoth.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "68a08aee0b97603c57f97bc8495e4867fcb18c3248eb1eb758b67c96b266b0c8",
+          "fileSha256": "3a5ca5ec6218a411cbf550b0bb330bdc6016e9f5048c0b410cb698d02ffc00cc",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "투명하게 굴절되는 거대 청빙 결정 기둥 속에 거대한 뿔 고대 마수가 봉인된 채 서리 냉기를 뿜어내는 유적 기둥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-frozen-ancient-behemoth"
+          }
+        },
+        {
+          "id": "bd-v7-kit-golem-vegetable-garden",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-golem-vegetable-garden.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "effe6ce3f7c7d123d114bcfca9d01f25db9abec6ff8cad7f9fa1297b2ad5d950",
+          "fileSha256": "acb3a53a068e83142cce3af229c3f5104fd02bb343c6b90c3c449085454edd55",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "잠든 바위 골렘의 평평한 등 위 기름진 흙 이랑에서 싱싱한 양배추와 당근이 자라는 지하 텃밭.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-golem-vegetable-garden"
+          }
+        },
+        {
+          "id": "bd-v7-kit-griffin-bone-eyrie",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-griffin-bone-eyrie.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "2df644fd9bff925781c297a5a7a8d3c7f8336b3b436a301efae53c1a73d57d66",
+          "fileSha256": "43e70298d6284d5f64423f235344b9621020905f6c30097c6583b4ab8079549c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "험준한 바위 절벽 위 엮은 마른 가지 속에 거대 반점 알 두 개와 부러진 기사 방패·짐승 뼈가 흩어진 괴조 둥지.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-griffin-bone-eyrie"
+          }
+        },
+        {
+          "id": "bd-v7-kit-harbor-crane-winch",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-harbor-crane-winch.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "d053c240668f57ba4db4328f71747d29ea025840f13f765337ccd717ab7904f9",
+          "fileSha256": "8210fb4099413622caf3b373612346cb5114d1b126637f505cdf570e3513aaa4",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "톱니 윈치와 도르래 밧줄 끝에 술통·어획물 그물이 매달려 바닷바람에 흔들리는 북해 목조 화물 기중기.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-harbor-crane-winch"
+          }
+        },
+        {
+          "id": "bd-v7-kit-herbarium-glass-cloche",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-herbarium-glass-cloche.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "eb8bca58ff245c2eaacab01068e8d4fb2f16c8df60ef2f9794cad3aa9fd098ae",
+          "fileSha256": "64db4cce5a65effdd085a2b3c6e53aa25917090bc5e6d20479149dd75537f4c0",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "황동 테두리 거대 유리 돔 안에서 신비한 달빛 영초가 빛꽃잎을 여닫으며 발광 포자를 띄우는 식물 표본관.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-herbarium-glass-cloche"
+          }
+        },
+        {
+          "id": "bd-v7-kit-hill-of-swords-memorial",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-hill-of-swords-memorial.png",
+          "width": 64,
+          "height": 48,
+          "pixelSha256": "0e1b2ce6695afb79080c674b696c7551a33602cc215ab20ea081a9c8cd0f38e5",
+          "fileSha256": "9a5b7fc7b5fc805d90de523a11e9edba88454d0d9d08d44670d9571dbc9ae704",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "눈바람과 꽃잎이 흩날리는 언덕 위에 거대 철판 대검과 주인 잃은 무수한 검들이 꽂혀 있는 비장한 추모비.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-hill-of-swords-memorial"
+          }
+        },
+        {
+          "id": "bd-v7-kit-inkwell-grinding-mill",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-inkwell-grinding-mill.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "813e71782939a58f8a3fc3400c161a09a6cc3a681cdb95d183150cbd5bfe29ea",
+          "fileSha256": "efb7eed40c8633f43fd86d00e910b7567dbaab0213934fd6cb4714e15bdbf89c",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "청금석 원석과 은모래를 수동 석조 맷돌로 곱게 갈아 푸른 발광 마법 잉크를 추출하는 깃펜 공방 작업대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-inkwell-grinding-mill"
+          }
+        },
+        {
+          "id": "bd-v7-kit-inquisitor-brazier-pillar",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-inquisitor-brazier-pillar.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "62d86567017e7ded53ec0af0765c759c947067d6348222c289412dd9deba31d8",
+          "fileSha256": "07e6f702fb5522bfc84a1b0f46d9136396d669de5173c10c75601991d08faf46",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "높은 고딕 석주 꼭대기 가시 쇠창살 바구니에서 맹렬한 주황 불길이 타오르는 성채 조명 기둥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-inquisitor-brazier-pillar"
+          }
+        },
+        {
+          "id": "bd-v7-kit-iron-chain-bridge-ew",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-iron-chain-bridge-ew.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "aeab7abd30353e3c9562eed0e2ae1cccf7a0bf7de8b83061c6edd5f03112aa73",
+          "fileSha256": "3a66dba1e59a8df140e249aa6878405a0c80065f0247e4de627a328fb2b08176",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "동서 방향 절벽과 수역을 잇는 심연 쇠사슬 철판 현수교. 윗줄은 사슬 난간(upper), 아랫줄은 100% 불투명 철판·널빤지 상판(lower 보행 가능).",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-iron-chain-bridge-ew"
+          }
+        },
+        {
+          "id": "bd-v7-kit-labyrinth-revival-shrine",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-labyrinth-revival-shrine.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "c09e7de47d5aedb239ff80f7ca2a57f10eb160a56f213855e6215fa38f95c647",
+          "fileSha256": "2e4838ed27b48267d766187db6af550157225a08f6ab4a736cb3846a6317a51b",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "날개 펼친 수호 천사 석상이 받든 화반에서 생명의 백청색 마법 불꽃이 타오르는 미궁 성소.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-labyrinth-revival-shrine"
+          }
+        },
+        {
+          "id": "bd-v7-kit-levitating-crate-cart",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-levitating-crate-cart.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "6e823046e1b2083dba2109f4a411fd895ba6af84a3f5c05dbb8a41bec8b6572e",
+          "fileSha256": "468d1dcfcd452f8db36c04c293f3adbe3e6f6314b24f21ce8f0018a6facb7cae",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "바퀴 대신 차체 아래 두 개의 푸른 반중력 마법진이 회전하며 나무 화물 상자와 주문서 통을 가볍게 띄워 나르는 수레.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-levitating-crate-cart"
+          }
+        },
+        {
+          "id": "bd-v7-kit-living-armor-alcove",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-living-armor-alcove.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "57747bf36b33d2c812ee1791f562a3268e3e969ded78e2ef6990aeea56b063c3",
+          "fileSha256": "633c0d1f1a31418d80f2308d784a9032971383da7099999afd86d33fff8e1816",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "석조 벽감에 도열한 고대 중갑옷 3기의 투구 틈과 칼집 속에서 연체 생물 촉수가 미세하게 꿈틀대는 군락.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-living-armor-alcove"
+          }
+        },
+        {
+          "id": "bd-v7-kit-mana-prism-beacon",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-mana-prism-beacon.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "b12a2f7aac913e038cf574e1a97018cd954580a630d543c63e10587a961089d2",
+          "fileSha256": "7c29c042a3ed8b3ed7786332143cde56c9bd16f327666dbd1fb09ea87f1e09fb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "팔각 수정 오벨리스크 내부에서 일곱 빛깔 분광 마력 줄기가 굴절·순환하며 별빛을 흩뿌리는 마력 등대 기둥.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-mana-prism-beacon"
+          }
+        },
+        {
+          "id": "bd-v7-kit-mandrake-pot-crate",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-mandrake-pot-crate.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c3cf1d3848b6ab7fb6f5cd70b721a7da96f769a55f4547e30287590f87873344",
+          "fileSha256": "e36706627bc39da50752fa75837d0a789be6ea849ffcc481f3bef94b33780a2f",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "두꺼운 보호 귀마개가 걸린 나무 상자 속 토기 화분에서 묶인 뿌리약초 잎사귀가 파르르 떨리는 채집 상자.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-mandrake-pot-crate"
+          }
+        },
+        {
+          "id": "bd-v7-kit-memory-statue-bench",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-memory-statue-bench.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "a379610c7a0a5e2347b178ab41b83265bdb743e04ec641e1768cfb654cd7111e",
+          "fileSha256": "c6cced9032f6b7475caaec15c234a58350176b390d1f49eec94fc62193fa42cd",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "청록빛 세월이 내려앉은 옛 용사 동상과 삼나무 벤치 위로 단풍잎과 하얀 들꽃 꽃잎이 흩날리는 마을 추모 쉼터.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-memory-statue-bench"
+          }
+        },
+        {
+          "id": "bd-v7-kit-mercenary-dice-campfire",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-mercenary-dice-campfire.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "3a5c9686739ccaf6f2790a5894e82d8666b5b82f98bd1d066cf6beee0c0e3d23",
+          "fileSha256": "5e5009162bce296e753c7df87ce5c492a9c27f3dd7cf367458e943aadc4008f4",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "주사위와 동전, 거품 넘치는 주석 술잔이 놓인 참나무 술통 옆으로 장작 모닥불이 타오르는 용병 야영터.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-mercenary-dice-campfire"
+          }
+        },
+        {
+          "id": "bd-v7-kit-mercenary-spear-cheval",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-mercenary-spear-cheval.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "4b9980261d1ae86553f226557fa9b3ef42a0fe3b6999ab2f5f5d0a92661c2adf",
+          "fileSha256": "54787dff17b204c8bc2d8d184870ddd263b6bde169f03e7a577c96de2ba5477e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "날카롭게 깎은 참나무 말뚝과 강철 창날을 쇠사슬·밧줄로 엮어 세운 용병단 참호 방어 거마창.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-mercenary-spear-cheval"
+          }
+        },
+        {
+          "id": "bd-v7-kit-monster-bait-brazier",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-monster-bait-brazier.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "594d2274695e7e84865f267d0ab1bcb29b94d0145d56022708effd538e712d0c",
+          "fileSha256": "c3647858c611edff87eb5e4c4db84602e46556fd663a9e8a53285ec1668b2702",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "짐승 송곳니 부적이 매달린 말뚝 위 철망 화로에서 검붉은 유인 연기와 약초 불씨가 피어오르는 사냥 미끼 향로.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-monster-bait-brazier"
+          }
+        },
+        {
+          "id": "bd-v7-kit-monster-feast-picnic",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-monster-feast-picnic.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "da9f8a4c77a9ac3400b9fb226381e06b12bb4eff4634994bc895ee85582d47aa",
+          "fileSha256": "56be9fae0eb3b16892a3b64bb64f81d1f4b251147aa891e8a6eb5ea300e690eb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "구운 거대 전갈 꼬리와 버섯 꼬치, 김이 모락모락 피어오르는 황금 수프 그릇이 차려진 야영 식탁.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-monster-feast-picnic"
+          }
+        },
+        {
+          "id": "bd-v7-kit-mutagen-alchemy-table",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-mutagen-alchemy-table.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "503d9dfde8d92159deb570d914c3684850fcf28c7b012c4950311b2084b320a7",
+          "fileSha256": "b3d497272645305b404385b75c216d2d12428d76c941100835eaae9f5fa80bda",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "해부 도감과 은제 나선 증류 코일, 초록·호박빛 변이 영약 플라스크가 끓어오르는 사냥꾼 교단 연금 실험대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-mutagen-alchemy-table"
+          }
+        },
+        {
+          "id": "bd-v7-kit-owl-post-pigeonry",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-owl-post-pigeonry.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "14413740e753c6976a1bc882d31804b2f28b2c0e5a19d9e47d81f1ea43c995cf",
+          "fileSha256": "fe883889b9d172c1042ef1c869bf584b5132eb80758aa02202e09f51cdf7750d",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "붉은 우편함이 매립된 석조 기둥 위 박공 둥지에서 봉인 편지를 문 흰 서신 올빼미가 힘차게 날갯짓하는 우편함 탑.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-owl-post-pigeonry"
+          }
+        },
+        {
+          "id": "bd-v7-kit-pendulum-training-gauntlet",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-pendulum-training-gauntlet.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "67a2eda3bf84c74228e8c68adac5cf00abdbfc7c123b0b67213be5986dd5832b",
+          "fileSha256": "7dd9bc7f99d801afc998cdb8aa9ae98700025ee2dc29c49934c096b6eb4d6e11",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "통나무 징검발판 위로 묵직한 강철 초승달 진자 추가 사슬에 매달려 좌우 왕복하는 사냥꾼 교단 야외 검술 수련틀.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-pendulum-training-gauntlet"
+          }
+        },
+        {
+          "id": "bd-v7-kit-quill-circle-easel",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-quill-circle-easel.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "210a8d85f3d11493a22bc44c0cc9777fdf08be039b464e196f5bb18f2b2363ab",
+          "fileSha256": "6121a2fda01cd8dc3976004fc5c64b2b041c80a87cea08874ad1a8c0f1a33bcb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "잉크병과 금빛 발광 원형 마법진이 스스로 그려지는 석재 야외 제도판과 삼각 나무 이젤.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-quill-circle-easel"
+          }
+        },
+        {
+          "id": "bd-v7-kit-relic-excavation-crane",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-relic-excavation-crane.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "827d809015dc01e2edbe30a83c24b653577d7061fdbb34168d357ca67868a53e",
+          "fileSha256": "0463c67f2c47cfcbfe3290989e1e3bd64491396bfbd64bfc3fafa067a3add5f3",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "깊은 탐굴 구덩이 속에서 청록 문양이 새겨진 황금 태엽 종 유물을 끌어올리는 통나무 삼각 크레인.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-relic-excavation-crane"
+          }
+        },
+        {
+          "id": "bd-v7-kit-rune-bell-carillon",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-rune-bell-carillon.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "89a1de2add9b83f7ca3ce074aec3a4d3ad7868c8210aea53d4defbd3f9f6c74e",
+          "fileSha256": "2c7cf6db6738a1b8a33e890d80df958c26e02ddb8611a7cdc19dd16da329b89f",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "별자리 부조 석조 아치 아래 매달린 크기 다른 청동 종 5개가 차례로 흔들리며 마력 음파 고리를 울리는 종탑 구조물.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-rune-bell-carillon"
+          }
+        },
+        {
+          "id": "bd-v7-kit-scroll-drying-frame",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-scroll-drying-frame.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b6670ef04597db76c2e8c5a27bfe697cd8d257ae6fef31e406ef2eb9b38f5987",
+          "fileSha256": "580fdb40cbd7dade3a3e3d8ea2d35505839f649b3e56b791572b2fdb7ae7de9b",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "삼나무 걸이대에 황동 집게로 매단 룬 문양 양피지 주문서 세 장이 바람에 나긋하게 말리며 살랑이는 공방 건조 틀.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-scroll-drying-frame"
+          }
+        },
+        {
+          "id": "bd-v7-kit-siege-counterweight-trebuchet",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-siege-counterweight-trebuchet.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "94c930fd29087717e89068de5aaa7055d888d55d10813a59c4a33618ffacba45",
+          "fileSha256": "2f06c5f308b3b640a8458d6aa16b98a9c9386df5def1a02c54ceee430ebee1a6",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "묵직한 석재 평형추 상자와 불붙은 역청 화염탄 바구니가 쇠사슬에 매달려 일렁이는 대형 목조 투석기.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-siege-counterweight-trebuchet"
+          }
+        },
+        {
+          "id": "bd-v7-kit-siege-heavy-ballista",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-siege-heavy-ballista.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "94a990206e167ea634923cd42e56e1a3c73ebf6932df9ebf710456aa49e91cfb",
+          "fileSha256": "1a17862beda3cf9ac98f9fd930f16af5e18fe6c895435041ff9cdb1e0d7f7c77",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "강철 판스프링 활시위와 푸른 마력 화살촉이 장전된 회전 원판식 변경 공성 대형 발리스타.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-siege-heavy-ballista"
+          }
+        },
+        {
+          "id": "bd-v7-kit-silver-chain-coffin",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-silver-chain-coffin.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b375abb558d32095bb9a69706a627116600af975dbae51a0a992a1be4e59ab89",
+          "fileSha256": "ca26a7a80d5898e6f4ac5573d61bc346b79251e42425a2e3ba9f4db62514a34e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "어긋난 석관 뚜껑 틈새로 붉은 저주 안개가 새어나오며 축성된 은사슬과 자물쇠가 미세하게 떨리는 고대 봉인 석관.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-silver-chain-coffin"
+          }
+        },
+        {
+          "id": "bd-v7-kit-silver-sword-field-forge",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-silver-sword-field-forge.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "31908959fc54274a1be66f029f81493852e169e17f6c5f8136b18409b5bfda46",
+          "fileSha256": "8c9adbab664657cfd198398c0992f78a8e9419d0827b1475e6e65ad101cc5a6f",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "가죽 풀무 불꽃이 타오르는 이동식 석조 화덕과 모루 위 은검, 운석은 괴와 담금질 통을 갖춘 야전 대장간.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-silver-sword-field-forge"
+          }
+        },
+        {
+          "id": "bd-v7-kit-silver-winged-griffon-perch",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-silver-winged-griffon-perch.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "28f3e19ed52f1f829bd92cf09f888785bdf5c52f3cae60bf6bc6531ff337bd6c",
+          "fileSha256": "26c84bd321512b7560e179498ddb369bf37dde61052cc6ea6e9606ae3dc8d686",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "우편 배낭이 걸린 석조 기둥 위에서 전령 은빛 날개 그리폰이 깃털을 고르고 날개를 웅장하게 접었다 펴는 횃대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-silver-winged-griffon-perch"
+          }
+        },
+        {
+          "id": "bd-v7-kit-skyship-mooring-mast",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-skyship-mooring-mast.png",
+          "width": 48,
+          "height": 64,
+          "pixelSha256": "f3c8ef6f87730b641623fa4302041bc498eadaad9a5b25e610ee366c00adb9bf",
+          "fileSha256": "157a6b43a367d7f88faf6cfc487dadb73188946009da9c00c0f1efcd4ac0bd58",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "부유 마력석 닻이 공중에 흔들리고 왕립 신호 깃발이 바람에 힘차게 나부끼는 석조·철골 비행정 계류 첨탑.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-skyship-mooring-mast"
+          }
+        },
+        {
+          "id": "bd-v7-kit-slime-drying-rack",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-slime-drying-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "1a4c40686d1d4e31d00e221ffdf40b9572b51340f803e2ef8abd686400eef509",
+          "fileSha256": "a7c316cc90890d399ae717581c5719a4e5c0932c2c2dc784dac5d62189cb9115",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "야영 나무 틀에 널어 말리는 분홍·하늘빛 반투명 슬라임 면발과 약초 다발이 산들거리는 건조대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-slime-drying-rack"
+          }
+        },
+        {
+          "id": "bd-v7-kit-starlight-book-fountain",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-starlight-book-fountain.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "44ab10a53aa9f29a1397ae8eff713747d31e7d8e42b517933747bdd5a02b3739",
+          "fileSha256": "5261fb3fc6ddffd966066fbfe7748ea820ffd8b1f136b2575d62361a19501a36",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "팔각 백석 수조 한가운데 펼쳐진 거대 석조 마도서 책갈피에서 은빛·청색 별빛 마력수가 솟구치는 대서고 광장 분수.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-starlight-book-fountain"
+          }
+        },
+        {
+          "id": "bd-v7-kit-stone-wolf-medallion-pillar",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-stone-wolf-medallion-pillar.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "dac3516d08da7563b2379cdb879ece0a943532ceb5bd402a0c23f768c4417310",
+          "fileSha256": "107841a7b5e250501b82c585c0c7b57209779d6faf34cce479bfc8c26525982b",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "산길 이끼 낀 화강암 비석 중앙에 새겨진 늑대·매 메달리온 부조의 호박석 눈동자가 맥동하는 교단 표지석.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-stone-wolf-medallion-pillar"
+          }
+        },
+        {
+          "id": "bd-v7-kit-swamp-willow-lantern-altar",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-swamp-willow-lantern-altar.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "abf374efd7ed50cc466bb4806f3e9b77e0026e8de37fff1028dcc076e04dad2a",
+          "fileSha256": "ff3639945cc0db9b5bac65410b7184e6193f14606437e6aa8a573d30ce14c8c2",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "이끼 늘어진 고목 구멍 제단과 녹슨 철등불 주변으로 창백한 청록 귀화가 떠다니는 안개 늪지 성소.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-swamp-willow-lantern-altar"
+          }
+        },
+        {
+          "id": "bd-v7-kit-tea-picnic-parasol",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-tea-picnic-parasol.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "a3e67c58797a02ced2dc26d716b121e4288158e310ac8f80f80da68ca4e1e5fe",
+          "fileSha256": "3bb4470bcd8d0223fbc6092753b98cf892ecd4c53ed28198a86184ec5868253d",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "살랑이는 크림·장미빛 레이스 정원 양산 아래 3단 케이크 트레이와 도자기 찻주전자가 차려진 야외 다과 원탁.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-tea-picnic-parasol"
+          }
+        },
+        {
+          "id": "bd-v7-kit-treasure-bug-coffer",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-treasure-bug-coffer.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6952d8fd1b3f360c421b7999f94b7ca93630df6d5d1f28058a80d0adbc55fd7d",
+          "fileSha256": "4e275b07fbaa37236280b51b1c216359dab7b2e72c5db06f69aa6e4e9e639189",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "열린 참나무 보물상자 속 금화와 보석으로 위장한 딱정벌레 다리가 반짝이며 움직이는 의태 상자.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-treasure-bug-coffer"
+          }
+        },
+        {
+          "id": "bd-v7-kit-underground-ferry-dock",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-underground-ferry-dock.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "5b4169f45eee2651fa91b8454f0bdc6fcf300e159224fdfe6b10d67ff8c4fdbe",
+          "fileSha256": "d3f1077c656cceceaa4d3777c652c10c7d866f7445fb5201ad704cd64b538e88",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "이끼 낀 석조 계단 선착장 옆 어두운 지하 호수 물결 위에 등불 달린 작은 목선이 흔들리는 계류장.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-underground-ferry-dock"
+          }
+        },
+        {
+          "id": "bd-v7-kit-walking-mushroom-patch",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-walking-mushroom-patch.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e0d72ee63c9e8f176d71e8733168dfa2ca78197a4e605f2a369f6074b169bc60",
+          "fileSha256": "fa7a4c4955a6d0ad7ab130b0ac40d413cf5f67b4900c5c1725483177c03c0159",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w07_labyrinth_abyss_kits.py",
+          "promptBrief": "축축한 이끼 토양 위에서 통통한 붉은·황금 갓버섯들이 포자를 날리며 제자리에서 들썩이는 생태 지대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-walking-mushroom-patch"
+          }
+        },
+        {
+          "id": "bd-v7-kit-warding-boundary-totem",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-warding-boundary-totem.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "04088f844f12f54cb9185a483432fe2ff121ccffbdbe74ea9f0e25350b93827e",
+          "fileSha256": "0624282e1c63d4c5808ca860d9063ba3a42df843845e366e38aafa01eba1bd83",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w05_journey_atelier_kits.py",
+          "promptBrief": "이끼 낀 화강암 각주 비석 전면에 새겨진 푸른 수호 룬이 맥동하며 수호 광구를 맴돌리는 변경 마을 경계 표지석.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-warding-boundary-totem"
+          }
+        },
+        {
+          "id": "bd-v7-kit-warding-salt-ring",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-warding-salt-ring.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "36a556843c389080def81b8400a9f5a9e462038f5404f2458175f39dad3040f8",
+          "fileSha256": "7e2211a2d2e3afff53f9f33a38b0e6bc30d38ceffa4bb1ff41ed81dcde079da9",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "바닥에 은소금으로 그린 팔각 성진과 여덟 자루 봉인 양초가 흔들리며 캐릭터가 그 위로 걸어 들어갈 수 있는 퇴마 결계진.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-warding-salt-ring"
+          }
+        },
+        {
+          "id": "bd-v7-kit-witch-crystal-crucible",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-witch-crystal-crucible.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d5341c845083849b58fa993aabb587a1106b97174593575115c6295f92008079",
+          "fileSha256": "2f810787ee740d7d1e166b65c0e1e9d5f3a65ca5099d46b654117eb7ea3454e7",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "보랏빛·잿빛 마력 불꽃이 소용돌이치며 마석 결정이 녹아내리는 삼각대 주철 용해 화로.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-witch-crystal-crucible"
+          }
+        },
+        {
+          "id": "bd-v7-kit-witch-familiar-owl-cage",
+          "png": "tiledata/beodeul-ogv2-v7/kits/pieces/bd-v7-kit-witch-familiar-owl-cage.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "e2ef969757bf34fa891e9d19da41444c3de5d5a5e52b019469fe91b8c301ff79",
+          "fileSha256": "b9173b304cc414a52d099a7aa473f2be466cbd31f1e3aea6d47ed3635e7d7afc",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w06_hunter_mercenary_kits.py",
+          "promptBrief": "점술 수정구슬 받침대 위 철제 새장 속에서 검은 사역마 부엉이의 황금 눈빛이 깜빡이는 스탠드.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-kits",
+            "assetId": "tex_beodeul-ogv2-v7-kits",
+            "sheetBlob": "aff865c4fa01fdd91835d88a74c15d4d952b007eda1435c0a377ed17adea18a8",
+            "kitId": "bd-v7-kit-witch-familiar-owl-cage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beodeul-ogv2-v7-interiors",
+      "spec": "tiledata/beodeul-ogv2-v7/interiors/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 24,
+      "items": [
+        {
+          "id": "bd-v7-in-alchemy-retort-rack",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-alchemy-retort-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f5dd10f59ef61962cda47ab3ff782669cd5138bc7f3fb69f42ff3e81e035d6ed",
+          "fileSha256": "800c5d3d091c51d6116ac23ad259683a8082424cf02960818b5a0ab77e5b9b7e",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "푸른 알코올 램프 위에서 녹색 시약이 끓어 유리 냉각관을 따라 방울져 모이는 점판암 상판 연금술 증류 실험대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-alchemy-retort-rack"
+          }
+        },
+        {
+          "id": "bd-v7-in-arcane-mirror-wardrobe",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-arcane-mirror-wardrobe.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "d8c8e0bccf6f6524822ae1bf5a970d943519dc05cfc20f156ab5a1d388ba6a30",
+          "fileSha256": "cde14f1abf6a2ff1b3de183286808f6e7db2f690c88636e55b498920bf2920ce",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "조각 호두나무 옷장 오른편 전신 거울 표면 위로 달빛 은색 수면 파문이 고요히 번져 나가는 마법 거울 옷장.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-arcane-mirror-wardrobe"
+          }
+        },
+        {
+          "id": "bd-v7-in-banquet-long-table",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-banquet-long-table.png",
+          "width": 64,
+          "height": 32,
+          "pixelSha256": "8fcca08372b826500f61ccbadeca610090cd6d12110d9416c91c3c847d77304d",
+          "fileSha256": "2d6d802141e4ec98d6e33f1302764ad7f8a5459c249061dd523070262c11e1e6",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "진홍 자수 테이블 러너 위로 은쟁반 통구이 요리·루비 와인 디캔터·황금 성배·과일 바구니가 차려진 4칸 만찬 식탁.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-banquet-long-table"
+          }
+        },
+        {
+          "id": "bd-v7-in-bounty-ledger-counter",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-bounty-ledger-counter.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "bf13082bf05635dd429a21e361ead632db3f2454b926617306dd70792b1bd7fd",
+          "fileSha256": "5e0d5d9ea82e411068ff87ba12cab9d06eb24ca39d30e83404ff9b81cc9100ff",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "펼쳐진 토벌 의뢰 장부·호출 종·금화 주머니·소형 수배 게시판이 올라간 문장 장식 용병 길드 접수 카운터.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-bounty-ledger-counter"
+          }
+        },
+        {
+          "id": "bd-v7-in-butcher-prep-block",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-butcher-prep-block.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "685310a5da0dad0120de932b93c92f3378672ac5a7c0b37e39b78bdd26344699",
+          "fileSha256": "153ca513b0a67e44cae25a4d66e3fc020cdfebfac4f38145f424b534b06d0740",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "두툼한 목재 도마 탁자 위에 손질 중인 고기와 식칼·채소가 놓이고 상단 선반에 향신료 유리병이 정렬된 조리 준비대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-butcher-prep-block"
+          }
+        },
+        {
+          "id": "bd-v7-in-crystal-orrery-globe",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-crystal-orrery-globe.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "35aa4e688e3c73088a93183e1a7477c1b55a7dedebc2fe6614128c58a0a12a19",
+          "fileSha256": "c59ec8be064507b1026818ff906647483eb18bac2d90fb5dec7c9c3d8f5ab0bb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "팔각 원목 좌대 위의 황동 자오선 고리 안에서 푸른 수정 천구와 황금 황도 고리·위성이 공전하는 천문 성좌본의.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-crystal-orrery-globe"
+          }
+        },
+        {
+          "id": "bd-v7-in-dungeon-camp-bedrolls",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-dungeon-camp-bedrolls.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "c4d728df8e881cf1068eaef785ca277395f822e19fa8157e7d427e3d4c9f30e9",
+          "fileSha256": "a8b6897413aaeda6a070877029f24bf08db8b591d916aa3b04873a93b6397420",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "방수 캔버스·두꺼운 짐승 모피·누빔 모포로 구성된 3인 파티용 야영 침낭과 배낭·야영 등불 세트.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-dungeon-camp-bedrolls"
+          }
+        },
+        {
+          "id": "bd-v7-in-explorer-gear-locker",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-explorer-gear-locker.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5a6d582a31ee40a341882b3ee9d18902e6e4ba767870a7fe3a4652f579e97413",
+          "fileSha256": "667da4d8ffa613452719d0e3ce7b201db9a0afd1301d1dc3ce69dde0a5aab820",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "철제 보강 원목 궤짝 안에 등반용 삼줄 로프·강철 곡괭이·황동 정화통 방독면이 수납된 심층 탐굴 장비 보관함.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-explorer-gear-locker"
+          }
+        },
+        {
+          "id": "bd-v7-in-floating-candelabra",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-floating-candelabra.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "6f5340890d8b8f2c3417672312b116ac292e64b0931dbdb63d2ec80ca579f499",
+          "fileSha256": "7836c03b93b6a61667609e6b3a675c8a9ba0f62d8b7bf5dbe89f18e7515af430",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "바닥의 청록 마법진 위에서 세 갈래 황금 촛대가 공중에 떠올라 흔들리며 따뜻한 촛불을 밝히는 마법사 아틀리에 조명 기물.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-floating-candelabra"
+          }
+        },
+        {
+          "id": "bd-v7-in-grand-chandelier-gold",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-grand-chandelier-gold.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "ceea3b3c267648df04e0edade919da31a3a932328f737e85a8fd65a22ae704d3",
+          "fileSha256": "ef2a9e74ddac4a005e59f6e93228bc0a905d6a9ac63cf6d4e9b0d4ff0e00ff0a",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "이중 황금 림과 커팅 수정 드롭 장식 위로 여덟 개의 밀랍 촛불이 일렁이며 반짝이는 대무도회장 샹들리에.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-grand-chandelier-gold"
+          }
+        },
+        {
+          "id": "bd-v7-in-herb-drying-beam",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-herb-drying-beam.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "98da0963a34de7c15321923c1d99b7d9235c926007d802f573fd7417a94af8b2",
+          "fileSha256": "d0dc92f64a09c2c1bcf54c2c2b233d57c9cd581144c1ab8745c03f0119eb9d8a",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "상단 목재 들보에 거꾸로 매단 약초 다발과 영약 유리병 아래 약절구·분류 바구니가 놓인 약방 건조 작업대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-herb-drying-beam"
+          }
+        },
+        {
+          "id": "bd-v7-in-iron-torture-cage",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-iron-torture-cage.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "800707c571cbec4bbd83552b3fdfadef0ddd8cd225dffeb3fe2c0285e9b873fe",
+          "fileSha256": "e0943850533b4e8dcbef6c189cbfffab14f4bc752a7e015344805c8bee863a22",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "굵은 천장 쇠사슬에 매달린 팔각 연철 창살 우리 안에 백골 흔적이 남아 있는 음산한 지하 감옥 철창.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-iron-torture-cage"
+          }
+        },
+        {
+          "id": "bd-v7-in-magic-circle-rug",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-magic-circle-rug.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "f0bd1d20108acf294881d5a524e037c0e7ccf63cd051c07db5792152222be3b4",
+          "fileSha256": "5b40db28da8340598cd6b800e5a0901c9f0f81717b323522581e86e17970c5d6",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "남색과 진홍 양모 직조 위로 황금 술 장식과 육망성·별자리 궤도 문양이 수놓아진 원형 서재 양탄자.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-magic-circle-rug"
+          }
+        },
+        {
+          "id": "bd-v7-in-mercenary-tactics-map",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-mercenary-tactics-map.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "3445e1e7899f8efa203ef58f461904d73eafbbf60bd6908f6962ea9847f1288a",
+          "fileSha256": "1974aa9844338005c409e8c85bb3e23722e229a1d1d02503a181f4aeb7e4a5c0",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "철제 모서리 보강 참나무 탁자 위에 강줄기·산맥·진격 화살표가 그려진 변경 작전 지도가 펼쳐지고 강철 단검이 꽂힌 전술 탁자.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-mercenary-tactics-map"
+          }
+        },
+        {
+          "id": "bd-v7-in-mutagen-specimen-jar",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-mutagen-specimen-jar.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "865b2bd37e6914ae9420602123f97734912ec9842cd1f28de15f6a1a75d47996",
+          "fileSha256": "a382c6541126e9806050455507bfc952956398220a690f91b8b5d2907141b185",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "황동 압력 뚜껑이 달린 두꺼운 유리 원통 속에서 청록 형광 보존액과 기포 사이로 변이 표본이 부유하는 연금 표본관.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-mutagen-specimen-jar"
+          }
+        },
+        {
+          "id": "bd-v7-in-pipe-organ-console",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-pipe-organ-console.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "7a2162574429b2cb9c6e3309e376334af6645ea6f6cdbc5ed9536255a0cd3f13",
+          "fileSha256": "500c1d1458e43441ac0aff6efd27f24eb38fe2ea1547eb177555d251deda32f3",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "하늘로 솟은 대칭형 황동·은빛 파이프 열과 2단 건반·스톱 노브·연주자 벤치를 갖춘 대성당 파이프 오르간.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-pipe-organ-console"
+          }
+        },
+        {
+          "id": "bd-v7-in-quill-drafting-desk",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-quill-drafting-desk.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "48b48b085fb065d15d0846681d92da05b307f5c94bb6c1689e6ad4e96f098f77",
+          "fileSha256": "497ba7a94ccf4e66707ef28529833fa44b86fb11a860c24720ea063012501610",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "펼쳐진 양피지 위에서 마력 깃펜이 스스로 움직이며 발광하는 기하학 마법진 도면을 그리는 학자용 원목 제도 책상.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-quill-drafting-desk"
+          }
+        },
+        {
+          "id": "bd-v7-in-relic-appraisal-glass",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-relic-appraisal-glass.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "d2c416482031af61eb82492068c6da420eb8ca3d914c5971c2116b3afc48fa95",
+          "fileSha256": "e1ca45af1b89096e9fc5e5d26b788097df78aaa4d03eda45cbee814069a2c0b8",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "초록 벨벳 감정 매트 위 관절형 황동 확대경 아래에서 고대 유물 핵이 맥동하며 빛을 뿜는 탐굴 길드 감정 책상.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-relic-appraisal-glass"
+          }
+        },
+        {
+          "id": "bd-v7-in-stained-altar-lectern",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-stained-altar-lectern.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "7f2ae0696c45e6f39063e2f8a1a640d5a62156c83a403878844843436ffbeed8",
+          "fileSha256": "3940e77bbb563553429defdc1564c9492a925becb9d95bf6adc25cb9d3f23bfa",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "백대리석 단상 중앙의 채식 성서 강단과 양옆에서 성스러운 촛불이 타오르는 황금 제단 촛대 세트.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-stained-altar-lectern"
+          }
+        },
+        {
+          "id": "bd-v7-in-tall-grimoire-shelf",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-tall-grimoire-shelf.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "31ede2fac4476ff3107b4e154056cb27bdb55701d45ed86e58c5d30196af4191",
+          "fileSha256": "6d5156a32d43eaf9ef973a04d2b3913c039df5d281298c2342e04a0c4e563a19",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "황동 이동식 사다리와 가죽 장정 마도서·두루마리 보관함이 4단으로 빽빽하게 들어찬 대형 목재 서가.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-tall-grimoire-shelf"
+          }
+        },
+        {
+          "id": "bd-v7-in-tavern-barrel-tap",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-tavern-barrel-tap.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "84b7f4dc23eeda229b7119d36173ee0e5c4e22ba42359aecfc8eb448dcd50d34",
+          "fileSha256": "70d1493ac381bfd234234f8d4c9598b39a4d36a6fbc8716e70cdd712d8a397fb",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "철제 테를 두른 대형 참나무 오크통 받침대와 황동 꼭지 아래 거품 가득한 맥주잔이 놓인 여관 생맥주 서버.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-tavern-barrel-tap"
+          }
+        },
+        {
+          "id": "bd-v7-in-velvet-canopy-bed",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-velvet-canopy-bed.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "47f79fad7274a168d7bb66fe07b0f88aca9b0c01d1e267deb87dd23f8e9f77d0",
+          "fileSha256": "ea7b44d8e410b54d023e23e6373642f045d31bc2fc55027fb3cea1c70a21edf9",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "금박 술 장식 천개와 네 기둥 벨벳 커튼·실크 베개·금사 누빔 침구가 어우러진 귀족 침실용 대형 캐노피 침대.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-velvet-canopy-bed"
+          }
+        },
+        {
+          "id": "bd-v7-in-weapon-rack-greatswords",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-weapon-rack-greatswords.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6af40ecfed465f0d842490bb37d239e26b1f6f40d2b245d4b7b0dc0c34a5d238",
+          "fileSha256": "f7004f63bb38560585ee0d4e50b947841f4d2b856dfb340c252048fe277ade03",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "단단한 원목 받침대 위에 광택 나는 강철 대검 두 자루와 중형 철제 석궁이 정갈하게 거치된 무기고 선반.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-weapon-rack-greatswords"
+          }
+        },
+        {
+          "id": "bd-v7-in-witch-hearth-fireplace",
+          "png": "tiledata/beodeul-ogv2-v7/interiors/pieces/bd-v7-in-witch-hearth-fireplace.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "ebcd8d8a3ce874ccaac72bc0a9a0e0cc8df1e747b4b8e77da988a108de5750ec",
+          "fileSha256": "f548ef309200cf6aecfa19701d6c44836519fbb53b99003fb5d275e31a717e11",
+          "generatorScript": "scripts/content/ogv2-beodeul-v7/workers/w03_modular_facades_interiors.py",
+          "promptBrief": "시약병이 놓인 목재 선반 아래 석조 화구 안에서 장작불이 타오르고 무쇠 가마솥의 초록 약탕이 보글거리는 벽난로.",
+          "packRef": {
+            "tilesetId": "ts_beodeul-ogv2-v7-interiors",
+            "assetId": "tex_beodeul-ogv2-v7-interiors",
+            "sheetBlob": "9c7c64508e6bdf0a5d1a55a9b3a1d15e84e1a426ba3f56fcb3f8f4ffa2d6f5ad",
+            "kitId": "bd-v7-in-witch-hearth-fireplace"
           }
         }
       ]

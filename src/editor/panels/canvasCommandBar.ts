@@ -82,7 +82,7 @@ export interface CanvasCommandBar {
 export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElement | null, live: HTMLElement): CanvasCommandBar {
   const input = el("textarea", {
     class: "canvas-command-input",
-    attrs: { rows: "1", spellcheck: "false", "aria-label": "조수에게 시킬 일", placeholder: `${currentMapLabel()}에 시키기…` },
+    attrs: { rows: "1", spellcheck: "false", "aria-label": "리드에게 시킬 일", placeholder: `리드에게 시키기 (현재: ${currentMapLabel()})…` },
     dataset: { testid: "canvas-command-input" },
   }) as HTMLTextAreaElement;
   const send = el("button", {
@@ -141,7 +141,7 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     event.stopPropagation();
   });
   const syncPlaceholder = (): void => {
-    const next = `${currentMapLabel()}에 시키기…`;
+    const next = `리드에게 시키기 (현재: ${currentMapLabel()})…`;
     if (input.placeholder !== next) input.placeholder = next;
   };
   // 영역 막대가 들어오고 나가면 바 모양(초점 고리 · 기본 입력 숨김)이 바뀐다.
