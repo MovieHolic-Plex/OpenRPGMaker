@@ -133,6 +133,7 @@ import { currentTeamActivity, setTeamStopHandler } from "@/ai/piAgent/teamActivi
 import { DEFAULT_PI_TEAM, resolvePiRunPlan, type PiRunPlan } from "@/ai/piAgent/executionRoute";
 import { isAssistantV2Enabled } from "@/ai/v2/shared/switch";
 import { formatV2RegionNote } from "@/ai/intentDeclaration";
+import { resolveEffectiveRegionScope } from "@/ai/regionScopePolicy";
 import { firstMvpRoute } from "@/ai/piAgent/firstMvpRoute";
 import { priorRequestsNote } from "@/ai/v2/prompt/priorRequests";
 import { classifyPlainPiTurn, clarifyFollowUpText, selectedEventFact } from "@/ai/piAgent/plainTurn";
@@ -3733,8 +3734,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       // 앞선 요청을 메모로 싣는다 — 실행마다 새 세션이라 「처음에 부탁한 대로」가 가리킬 곳이 없었다(J70).
       const priorNote = priorRequestsNote(turnOptions?.priorEntries ?? threadEntries(thread), text);
       // 영역에 시킨 턴이면 그 사각형을 알린다 — v2 는 의도 선언(범위 노트)을 건너뛰어 「여기 상점」의 「여기」가 모델에 닿지 않았다.
-      const selTilesetId = selection ? store.getCurrent().maps[selection.mapId]?.tilesetId ?? null : null;
-      const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId) : null;
+      const selProject = store.getCurrent();
+      const selTilesetId = selection ? selProject.maps[selection.mapId]?.tilesetId ?? null : null;
+      const resolvedScope = selection ? resolveEffectiveRegionScope(selProject, selection.mapId, selection, text) : null;
+      const regionNote = selection ? formatV2RegionNote({ mapId: selection.mapId, region: selection }, text, selTilesetId, resolvedScope) : null;
       const intentNote = [priorNote, regionNote].filter((note): note is string => !!note).join("\n") || null;
       return { command: plainPiCommand(text, "single", turnMapId), plan: { ...resolvePiRunPlan(currentAutonomy()), routingAudit: "assistant-v2" }, questionPromoted: false, intentNote, timing };
     }
@@ -3910,16 +3913,18 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const runMapId = thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null;
     const mapKey = runMapId ?? "__project__";
     const turnSelection = req.selection && (runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
-    thread.regionTurn = turnSelection
-      ? { mapId: turnSelection.mapId, region: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }, instruction: shown }
+    const resolvedScope = turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection, baseText) : null;
+    const effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
+    thread.regionTurn = turnSelection && effectiveTurnRegion
+      ? { mapId: turnSelection.mapId, region: effectiveTurnRegion, instruction: shown }
       : null;
     thread.regionWarnings = [];
     const explicit = parsePiCommand(runText, project, runMapId);
     const exclusive = req.handoff?.team === true || explicit?.mode === "team"
       || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team;
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
-      ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
+    const runRegion: MapRunRegion | null = !exclusive && turnSelection && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
+      ? effectiveTurnRegion
       : null;
     const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
       runRegion && runMapId && cmd.mode !== "team" && !cmd.mapIds.some((id) => id !== runMapId)
@@ -4174,9 +4179,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const exclusive = handoff?.team === true || explicit?.mode === "team"
       || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(previewText) || firstMvpRoute(project, previewText).team;
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
-      ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height }
+    const resolvedSendScope = !exclusive && turnSelection && turnSelection.mapId === runMapId && !namesOtherMap
+      ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection, previewText)
       : null;
+    const runRegion: MapRunRegion | null = resolvedSendScope?.effective ?? null;
     // 이 스레드가 직접 열어 둔 확인 카드가 있으면 먼저 답하거나 닫는다(다른 스레드의 카드는 건드리지 않는다).
     const blocking = blockingAssistantDecisions(mapKey, exclusive, thread.id, runRegion ?? undefined);
     let closedDecisionNote: string | undefined;

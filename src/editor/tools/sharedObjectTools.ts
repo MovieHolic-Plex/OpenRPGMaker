@@ -16,12 +16,15 @@ import { rejectSettlementPropOnRoute } from "./routePropPolicy";
 import { roadCutAt } from "./roadCutGuard";
 import { squareSpot } from "./beodeulSquareGuard";
 import { isRoadCell } from "@/ai/v2/place/surface";
-import { protectedHouseCells } from "./houseProtection";
+import { demolishHousesInRegion, protectedHouseCells, type PreservedDoorTransfer } from "./houseProtection";
 import { chooseBuildingSite, clearBuildingSite, isBuildingKit, paveBuildingWays, type BuildingSite } from "./buildingSite";
 import { activeKitLook, lookKit, withKitSite } from "@/project/kitLook";
 import { rejectOnSceneStage } from "./sceneStageGuard";
-import { ToolError, type ToolDefinition } from "./types";
+import { activeToolLockRegion, ToolError, type ToolDefinition } from "./types";
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { setLayerTileAt, setShadowAt } from "@/project/mapLayers";
+import { TILE } from "@/project/defaults/constants";
+import { describeObjectEraDriftWarning } from "@/project/mapSettingIntent";
 
 /** 손 도트 실내 깔개·카펫 그림 칸(flat 물건 + flat 줄). */
 const flatTileCache = new WeakMap<HandInteriorSpec, Set<number>>();
@@ -180,6 +183,38 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       // 놓기 규칙(물레방아는 물가에 걸쳐, 배는 물 위에, 건물은 뭍에 …) — 어기면 찍지 않는다(project/kitPlacementRules.ts).
       const kitDef = "kit" in resolved ? resolved.kit : undefined;
       const mapTileset = readTileset(project.tilesets, map.tilesetId);
+      // 드래그 선택 영역(lockRegion)에서 onOverlap:'replace' 로 새 건물·오브젝트를 찍으면 겹치는 기존 집을 먼저 바닥으로 정리하고 교체한다.
+      const lock = activeToolLockRegion(project);
+      let demolishedDoorTransfers: readonly PreservedDoorTransfer[] = [];
+      const replaceHouseNotes: string[] = [];
+      if (args.onOverlap === "replace" && lock && lock.mapId === map.id) {
+        const demolished = demolishHousesInRegion(
+          project,
+          map,
+          { x: Number(args.x), y: Number(args.y), w: pattern.width, h: pattern.height },
+          lock,
+        );
+        if (demolished.demolished.length > 0) {
+          const groundTile = inferReplacementGroundTile(map, mapTileset, demolished.cells);
+          for (const cell of demolished.cells) {
+            const idx = cell.y * map.width + cell.x;
+            if (groundTile >= 0) map.lowerTiles[idx] = groundTile;
+            setLayerTileAt(map, 2, idx, TILE.EMPTY);
+            setLayerTileAt(map, 3, idx, TILE.EMPTY);
+            setLayerTileAt(map, 4, idx, TILE.EMPTY);
+            setShadowAt(map, idx, 0);
+            if (map.lowerTileStacks) delete map.lowerTileStacks[idx];
+            if (map.upperTileStacks) delete map.upperTileStacks[idx];
+          }
+          replaceHouseNotes.push(`기존 집 ${demolished.demolished.length}채(${demolished.demolished.map((h) => h.label).join(", ")})를 철거하고 교체했다`);
+          if (demolished.preservedDoorTransfers.length > 0) {
+            demolishedDoorTransfers = demolished.preservedDoorTransfers;
+            replaceHouseNotes.push(
+              `기존 실내 연결 보존됨: ${demolished.preservedDoorTransfers.map((d) => `${d.eventName}[${d.eventId}]@(${d.x},${d.y})→${d.targetMapId}`).join(", ")} — 새 실내를 만들지 말고 새 입구 문에 재연결하세요`,
+            );
+          }
+        }
+      }
       // 건물 터 고치기(buildingSite.ts, 2026-11-16 r6): site:'fix' 면 어긋난 자리를 거절하지 않고 가장 가까운 맞는 자리로 옮기고, 발자국 아래와 문 앞 길을 치운다.
       const building = args.site === "fix" && isBuildingKit(kitDef) && layers !== "lower"
         ? { name: resolved.name, objectId, source: resolved.source, pattern, kit: kitDef } : undefined;
@@ -361,9 +396,12 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
           }
         }
       }
+      const objEraNote = describeObjectEraDriftWarning(project, map.tilesetId, resolved.source.id, resolved.name);
       const warnings = [
+        ...replaceHouseNotes,
         ...siteNotes,
         ...overlapNotes,
+        ...(objEraNote ? [objEraNote] : []),
         ...(startNote ? [startNote] : []),
         ...(result.clipped ? [`맵 밖으로 나간 칸은 뺐다 — 찍힌 범위 ${JSON.stringify(result.rect)}`] : []),
         // 2026-10-07 적대적 검토: 모델이 꽃 상자를 가로수 수관 위에 찍어 소품이 나무 잎에 얹혀 보였다. 덮인 칸을 되돌려 알린다.
@@ -394,6 +432,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       const { tileMap: _tileMap, ...publicResult } = result;
       return { summary: `「${resolved.name}」 → ${map.id} (${result.rect.x},${result.rect.y}) ${result.rect.width}×${result.rect.height} · ${result.cells}칸${entranceText}${partsText}`,
         data: { objectId, mapId: map.id, layers, ...publicResult, ...(entrances.length ? { entrances } : {}), ...(resolvedParts.length ? { parts: resolvedParts } : {}),
+          ...(demolishedDoorTransfers.length ? { preservedDoorTransfers: demolishedDoorTransfers } : {}),
           ...(site ? { site: { x: site.x, y: site.y, moved: !!site.movedWhy, cleared: siteCleared?.cleared ?? 0, opened: siteCleared?.opened.length ?? 0, paved: sitePaved?.paved ?? 0 } } : {}) }, ...(warnings.length ? { warnings } : {}) };
     },
   },
@@ -452,4 +491,45 @@ function boxedInNote(project: Project, map: GameMap, r: StampBounds, before: Map
 /** 이 맵의 방에서 쓰임에 안 맞는 가구 이름(위층) — 방 기록(hand-layout-room)의 쓰임과 가구 이름표로(src/ai/v2/place/roomPurpose.ts). */
 function offPurposeLabels(project: Project, map: GameMap): Set<string> {
   return new Set(offPurposeProps(project, map).flatMap((room) => room.props.map((prop) => prop.label)));
+}
+
+/** 철거한 집 자리의 하층 바닥으로 복원할 통행 가능 지면 타일을 주변 우선으로 추론한다. */
+function inferReplacementGroundTile(map: GameMap, tileset: TilesetDef | undefined, clearedCells: readonly { x: number; y: number }[]): number {
+  const clearedSet = new Set(clearedCells.map((c) => c.y * map.width + c.x));
+  const counts = new Map<number, number>();
+  const isWalkableGround = (tileId: number): boolean => {
+    if (tileId < 0 || tileId === TILE.EMPTY) return false;
+    const pf = tileset?.passability?.[tileId];
+    if (pf && !pf.up && !pf.down && !pf.left && !pf.right) return false;
+    const role = tileset?.tileMeta?.[tileId]?.role;
+    if (role === "wall" || role === "roof" || role === "prop" || role === "water") return false;
+    return true;
+  };
+  let minX = map.width, minY = map.height, maxX = -1, maxY = -1;
+  for (const c of clearedCells) {
+    if (c.x < minX) minX = c.x;
+    if (c.y < minY) minY = c.y;
+    if (c.x > maxX) maxX = c.x;
+    if (c.y > maxY) maxY = c.y;
+  }
+  for (let y = Math.max(0, minY - 2); y <= Math.min(map.height - 1, maxY + 2); y += 1) {
+    for (let x = Math.max(0, minX - 2); x <= Math.min(map.width - 1, maxX + 2); x += 1) {
+      const idx = y * map.width + x;
+      if (clearedSet.has(idx) || (map.upperTiles[idx] ?? -1) >= 0) continue;
+      const t = map.lowerTiles[idx] ?? -1;
+      if (isWalkableGround(t)) counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+  }
+  if (counts.size === 0) {
+    for (let i = 0; i < map.lowerTiles.length; i += 1) {
+      if (clearedSet.has(i) || (map.upperTiles[i] ?? -1) >= 0) continue;
+      const t = map.lowerTiles[i] ?? -1;
+      if (isWalkableGround(t)) counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+  }
+  let best = -1, bestCount = 0;
+  for (const [tileId, count] of counts) {
+    if (count > bestCount) { best = tileId; bestCount = count; }
+  }
+  return best;
 }

@@ -29,11 +29,24 @@ export function objectVerbs(c: VerbContext) {
       const first = plan ? plan.base : p.at && !p.where ? p.at : resolveWhere(env.ctx.project, map, p.where, { ...(p.at ? { at: p.at } : {}), lockRegion: env.ctx.lockRegion }).cell;
       const tried: string[] = [];
       let placed: { ok: boolean; summary: string } | undefined;
+      const lock = env.ctx.lockRegion?.mapId === p.mapId ? env.ctx.lockRegion : null;
+      const rawId = String(p.objectId ?? "").trim();
+      const mapTileset = env.ctx.project.tilesets[map.tilesetId];
+      const matchedKit = mapTileset?.structureKits?.find((k) => k.id === rawId || k.id === `hand-interior:${rawId}`)
+        ?? mapTileset?.tileGroups?.find((g) => g.id === rawId || g.id === `hand-interior:${rawId}`);
+      const normalizedKitId = rawId.startsWith("kit:")
+        ? rawId
+        : matchedKit
+          ? `kit:${map.tilesetId}/${matchedKit.id}`
+          : null;
       // 다섯 칸 둘레까지 — 세 칸(49자리)으로는 건물이 들어찬 광장·성 안에서 큰 물건이 한 자리도 못 찾았다.
       for (let r = 0; r <= 5 && !placed?.ok; r++) for (let dy = -r; dy <= r && !placed?.ok; dy++) for (let dx = -r; dx <= r && !placed?.ok; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
         const base = { x: first.x + dx, y: first.y + dy };
-        const res = run.call("stamp_tileset_object", { mapId: p.mapId, objectId: p.objectId, base });
+        if (lock && (base.x < lock.x || base.y < lock.y || base.x >= lock.x + lock.width || base.y >= lock.y + lock.height)) continue;
+        const res = normalizedKitId
+          ? run.call("stamp_object", { mapId: p.mapId, objectId: normalizedKitId, x: base.x, y: base.y, site: "exact", onOverlap: "reject" })
+          : run.call("stamp_tileset_object", { mapId: p.mapId, objectId: p.objectId, base });
         tried.push(`(${base.x},${base.y})`);
         if (res.ok) {
           const data = res.data as { entrances?: readonly { x: number; y: number; width?: number; front?: { x: number; y: number } }[]; parts?: readonly ResolvedKitPart[] } | undefined;
@@ -44,7 +57,15 @@ export function objectVerbs(c: VerbContext) {
           const partsNote = data?.parts?.length ? formatNonEntrancePartsNote(data.parts) : "";
           placed = { ok: true, summary: `${p.objectId} 를 (${base.x},${base.y})에 놓았다${plan && !r ? ` — draw_object 가 미리 정한 자리${plan.how ? `(${plan.how})` : ""}` : ""}${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}${doorNote}${partsNote}` };
         }
-        else placed = { ok: false, summary: String(res.summary).slice(0, 200) };
+        else {
+          placed = { ok: false, summary: String(res.summary).slice(0, 200) };
+          // 칩셋에 팩 물체 자체가 없거나 이름이 없는 구조적 오류면 121칸을 반복 시도(100초+ 낭비)하지 않고 즉시 탈출해
+          // 모델이 list_spatial_designs + stamp_object(kit:…)로 전환하게 한다.
+          if (/팩 물체가 없습니다|물체를 찾지 못했습니다/.test(placed.summary)) {
+            placed = { ok: false, summary: `${placed.summary} → list_spatial_designs({kind:"object", query:"...", mapId:"${p.mapId}"}) 로 실제 kit:id 를 찾아 stamp_object 로 배치하세요.` };
+            break;
+          }
+        }
       }
       return finishContent(id, "place_object", params, { ok: !!placed?.ok, mapIds: [p.mapId], summary: placed?.ok ? placed.summary : `Not placed: all ${tried.length} spots within 5 cells of (${first.x},${first.y}) are taken or off the map (last: ${placed?.summary ?? ""}). Next call: inspect({"mapId":"${p.mapId}"}) — pick a cell on open ground from its picture and call place_object again with that at.`, warnings: [], missingArt: placed?.ok ? [] : [`${p.objectId} — 놓을 자리가 없다`], calls: [] });
     },

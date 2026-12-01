@@ -1,9 +1,9 @@
-import type { GameMap, MapLayoutRegion, Project, Rect, StructurePlacement } from "@/project/types";
+import type { GameEvent, GameMap, MapLayoutRegion, Project, Rect, StructurePlacement } from "@/project/types";
 import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { copiedTerrainMap } from "@/editor/terrainDesignPlans";
 import { planQuickHouseDrag, quickHouseStyles } from "@/editor/quickHouse";
 import { restoreStructurePlacementTiles } from "@/project/structurePlacements";
-import { ToolError } from "./types";
+import { ToolError, type ToolLockRegion } from "./types";
 import { readTileset } from "@/project/lazyTilesetRead";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -252,7 +252,163 @@ function boundsTouch(a: HouseIndex, b: HouseIndex): boolean {
  * 여기였다(2026-09-15 CPU 프로파일, output/evidence/db-tab-perf/profile-regions-after.txt).
  * 판정은 그대로 두고, 소유자 색인과 셀 키 집합을 한 번만 만들도록 끌어올렸다.
  */
-export function assertHouseProtection(before: readonly HouseSnapshot[], project: Project, built: readonly HouseSnapshot[], mapIds?: ReadonlySet<string>): void {
+export interface HouseProtectionOptions {
+  /**
+   * 사용자가 드래그 선택으로 명시 지정한 영역. 이 영역과 겹치는 기존 집이 **소유권 메타데이터
+   * (`layoutPlan.regions` / `structurePlacements`)까지 깔끔하게 철거·제거**된 경우에만 예외로 허용한다.
+   * 메타데이터가 남아 있는데 타일만 훼손한 경우나, 영역 밖의 집은 여전히 `protected-house-write`로 차단한다.
+   */
+  readonly allowedDemolishRegion?: ToolLockRegion | null;
+}
+
+function houseIntersectsLockRegion(house: HouseSnapshot, region: ToolLockRegion): boolean {
+  if (house.mapId !== region.mapId) return false;
+  return house.cells.some(
+    (cell) => cell.x >= region.x && cell.y >= region.y
+      && cell.x < region.x + region.width && cell.y < region.y + region.height,
+  );
+}
+
+export interface PreservedDoorTransfer {
+  readonly eventId: string;
+  readonly eventName: string;
+  readonly x: number;
+  readonly y: number;
+  readonly targetMapId: string;
+  readonly targetMapName: string;
+}
+
+export interface DemolishedHouseEntry {
+  readonly source: "layout" | "placement";
+  readonly id: string;
+  readonly label: string;
+  readonly rect: Rect;
+}
+
+export interface DemolishHousesResult {
+  readonly demolished: readonly DemolishedHouseEntry[];
+  /** 철거된 집의 전체 셀(북쪽 용마루·지붕 데크 사다리 포함) — 호출자가 기본 바닥으로 복원할 좌표. */
+  readonly cells: readonly Cell[];
+  /** 철거된 집 또는 문 앞 1칸에 있던 기존 실내 이동 이벤트 — 새 건물 문으로 재연결하라고 안내한다. */
+  readonly preservedDoorTransfers: readonly PreservedDoorTransfer[];
+}
+
+function collectTransferTargetsFromCommands(commands: readonly unknown[] | undefined, out: string[]): void {
+  if (!commands) return;
+  for (const raw of commands) {
+    if (!raw || typeof raw !== "object") continue;
+    const cmd = raw as Record<string, unknown>;
+    if (cmd.kind === "transfer" && typeof cmd.mapId === "string") out.push(cmd.mapId);
+    if (Array.isArray(cmd.thenCommands)) collectTransferTargetsFromCommands(cmd.thenCommands, out);
+    if (Array.isArray(cmd.elseCommands)) collectTransferTargetsFromCommands(cmd.elseCommands, out);
+    if (Array.isArray(cmd.branches)) {
+      for (const branch of cmd.branches) {
+        if (branch && typeof branch === "object" && Array.isArray((branch as Record<string, unknown>).commands)) {
+          collectTransferTargetsFromCommands((branch as Record<string, unknown>).commands as readonly unknown[], out);
+        }
+      }
+    }
+  }
+}
+
+function eventTransferMapIds(event: GameEvent): string[] {
+  const out: string[] = [];
+  if (event.pages?.length) for (const page of event.pages) collectTransferTargetsFromCommands(page.commands, out);
+  collectTransferTargetsFromCommands(event.commands, out);
+  return out;
+}
+
+/**
+ * 드래그 선택 영역(`lockRegion`) 안에서 `rect`와 겹치는 기존 집(`layoutPlan.regions`·`structurePlacements`)의
+ * 소유권 메타데이터를 제거하고, 청소해야 할 전체 셀(용마루 포함)과 기존 실내 연결 이동 이벤트 목록을 돌려준다.
+ * 타일 복원은 호출자(`tile_erase`·`stamp_object`)가 수행한다.
+ */
+export function demolishHousesInRegion(
+  project: Project,
+  map: GameMap,
+  rect: Rect,
+  lockRegion: ToolLockRegion,
+): DemolishHousesResult {
+  if (lockRegion.mapId !== map.id) return { demolished: [], cells: [], preservedDoorTransfers: [] };
+  const inRect = (c: Cell) => c.x >= rect.x && c.y >= rect.y && c.x < rect.x + rect.w && c.y < rect.y + rect.h;
+  const inLock = (c: Cell) => c.x >= lockRegion.x && c.y >= lockRegion.y
+    && c.x < lockRegion.x + lockRegion.width && c.y < lockRegion.y + lockRegion.height;
+
+  const demolished: DemolishedHouseEntry[] = [];
+  const cellMap = new Map<string, Cell>();
+  const removedLayoutIds = new Set<string>();
+  const removedPlacementIds = new Set<string>();
+
+  for (const owner of ownerships(map)) {
+    const hitsRect = owner.cells.some(inRect);
+    const hitsLock = owner.cells.some(inLock);
+    if (!hitsRect || !hitsLock) continue;
+    // 집 전체 셀이 lockRegion 안에 들어와야 regionWriteGuard 위반 없이 안전하게 철거할 수 있다.
+    if (!owner.cells.every(inLock)) continue;
+    if (owner.source === "layout") {
+      removedLayoutIds.add(owner.id);
+      const region = map.layoutPlan?.regions.find((r) => r.id === owner.id);
+      demolished.push({ source: "layout", id: owner.id, label: region?.label || owner.id, rect: owner.rect });
+    } else {
+      removedPlacementIds.add(owner.id);
+      const placement = map.structurePlacements?.find((p) => p.id === owner.id);
+      demolished.push({ source: "placement", id: owner.id, label: placement?.kitId || owner.id, rect: owner.rect });
+    }
+    for (const c of owner.cells) cellMap.set(cellKey(c), c);
+  }
+
+  if (demolished.length === 0) return { demolished: [], cells: [], preservedDoorTransfers: [] };
+
+  if (removedLayoutIds.size > 0 && map.layoutPlan) {
+    map.layoutPlan = {
+      ...map.layoutPlan,
+      regions: map.layoutPlan.regions.filter((r) => !(r.role === "house" && removedLayoutIds.has(r.id))),
+    };
+  }
+  if (removedPlacementIds.size > 0 && map.structurePlacements) {
+    map.structurePlacements = map.structurePlacements.filter((p) => !removedPlacementIds.has(p.id));
+  }
+
+  // 철거된 집의 셀 또는 바로 아래 1칸(문 앞)에 있던 기존 실내 연결 이동 이벤트를 수집한다.
+  const doorZoneKeys = new Set<string>();
+  for (const c of cellMap.values()) {
+    doorZoneKeys.add(cellKey(c));
+    if (c.y + 1 < map.height) doorZoneKeys.add(cellKey({ x: c.x, y: c.y + 1 }));
+  }
+  const preservedDoorTransfers: PreservedDoorTransfer[] = [];
+  const seenLink = new Set<string>();
+  for (const ev of map.events ?? []) {
+    if (!doorZoneKeys.has(cellKey({ x: ev.x, y: ev.y }))) continue;
+    for (const targetMapId of eventTransferMapIds(ev)) {
+      if (targetMapId === map.id) continue;
+      const key = `${ev.id}->${targetMapId}`;
+      if (seenLink.has(key)) continue;
+      seenLink.add(key);
+      preservedDoorTransfers.push({
+        eventId: ev.id,
+        eventName: ev.name || ev.id,
+        x: ev.x,
+        y: ev.y,
+        targetMapId,
+        targetMapName: project.maps[targetMapId]?.name || targetMapId,
+      });
+    }
+  }
+
+  return {
+    demolished,
+    cells: [...cellMap.values()],
+    preservedDoorTransfers,
+  };
+}
+
+export function assertHouseProtection(
+  before: readonly HouseSnapshot[],
+  project: Project,
+  built: readonly HouseSnapshot[],
+  mapIds?: ReadonlySet<string>,
+  options?: HouseProtectionOptions,
+): void {
   if (mapIds && mapIds.size === 0 && before.length === 0 && built.length === 0) return;
   const after = captureHouseProtection(project, mapIds);
   const keys = new Map<HouseSnapshot, HouseIndex>();
@@ -264,6 +420,7 @@ export function assertHouseProtection(before: readonly HouseSnapshot[], project:
   }
   const beforeByOwner = new Map<string, HouseSnapshot>();
   for (const old of before) if (!beforeByOwner.has(ownerKey(old))) beforeByOwner.set(ownerKey(old), old);
+  const allowedDemolishRegion = options?.allowedDemolishRegion ?? null;
 
   for (const house of [...before, ...built]) {
     const map = project.maps[house.mapId];
@@ -285,6 +442,9 @@ export function assertHouseProtection(before: readonly HouseSnapshot[], project:
     }
     const owners = afterByOwner.get(ownerKey(house)) ?? [];
     const owner = owners[0];
+    // 드래그 선택 영역 안의 기존 집이 명시적 철거(소유권 메타데이터 제거)를 거쳤으면 허용한다.
+    // 메타데이터가 그대로 남아 있는데 타일만 훼손한 경우는 아래 셀 검사에서 여전히 차단한다.
+    if (owners.length === 0 && allowedDemolishRegion && houseIntersectsLockRegion(house, allowedDemolishRegion)) continue;
     if (owners.length === 1 && owner && isExactRoofResize(house, owner, project)) continue;
     if (owners.length !== 1 || !owner || !containsRect(owner.rect, house.rect)) rejectWrite(house);
     const covered = houseIndexOf(keys, owner).keys;

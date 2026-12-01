@@ -115,14 +115,24 @@ function isAllowedReturnDoorOnlyChange(prev: GameMap, next: GameMap, allowedTarg
   const { events: prevEvents, ...prevRest } = prev;
   const { events: nextEvents, ...nextRest } = next;
   if (!jsonEqual(prevRest, nextRest)) return false;
-  if (nextEvents.length < prevEvents.length) return false;
   const prevById = new Map(prevEvents.map((ev) => [ev.id, ev]));
+  const nextById = new Map(nextEvents.map((ev) => [ev.id, ev]));
+  let touchedReturnDoor = false;
   for (const [id, oldEv] of prevById) {
-    const curEv = nextEvents.find((ev) => ev.id === id);
-    if (!curEv || !jsonEqual(oldEv, curEv)) return false;
+    const curEv = nextById.get(id);
+    if (curEv && jsonEqual(oldEv, curEv)) continue;
+    // 기존 집 교체 시 기존 실내 맵의 복귀 문 이벤트(대상 맵으로 돌아오는 transfer)만 좌표 갱신·교체·정리를 허용한다.
+    const oldLeadsBack = leadsToTargets(oldEv.pages ?? oldEv.commands, allowedTargets);
+    if (!oldLeadsBack) return false;
+    if (curEv && !leadsToTargets(curEv.pages ?? curEv.commands, allowedTargets)) return false;
+    touchedReturnDoor = true;
   }
-  const added = nextEvents.filter((ev) => !prevById.has(ev.id));
-  return added.length > 0 && added.every((ev) => leadsToTargets(ev.pages ?? ev.commands, allowedTargets));
+  for (const ev of nextEvents) {
+    if (prevById.has(ev.id)) continue;
+    if (!leadsToTargets(ev.pages ?? ev.commands, allowedTargets)) return false;
+    touchedReturnDoor = true;
+  }
+  return touchedReturnDoor;
 }
 
 function sameTilesetImage(
