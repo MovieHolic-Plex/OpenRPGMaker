@@ -64,6 +64,8 @@ import { placePropsOnDraft } from "../placePropsDomain";
 import { type ScatterPacking } from "../placementTools";
 import { rejectOnSceneStage } from "../sceneStageGuard";
 import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolExecResult } from "../types";
+import { featherBeodeulGrassAround } from "../beodeulGrassGrain";
+import { graftBeodeulWaterPalette, matchBeodeulWaterPalette, relayBeodeulWaterSurface } from "../beodeulWater";
 import { coerceInt, coercePoint, coercePointArray, failWithExample } from "../toolArgCoerce";
 import { tilesetGrammarProfile } from "./grammarProfiles";
 import {
@@ -1022,24 +1024,42 @@ function splitReliefLevelCells(map: GameMap, cells: readonly Point[]): { cells: 
   return { cells: kept, skipped: cells.length - kept.length, level: lowest };
 }
 
-const PLAIN_WATER_MATERIAL = /^(물|맑은 물|호수|호수 물|연못|못|물웅덩이|강|강물|개울|운하|water|lake|pond|river)$/iu;
+const PLAIN_WATER_MATERIAL = /^(물|맑은 물|호수|호수 물|연못|못|물웅덩이|강|강물|개울|시내|여울|급류|계곡물|바다|해안|온천|늪|습지|운하|수로|water|lake|pond|river|stream|brook|rapid|sea|ocean|hot\s*spring|swamp|marsh|canal)$/iu;
 /** 던전 물·용암처럼 role 이 water 여도 「물」 한 마디가 가리키지 않는 수역. */
-const NOT_PLAIN_WATER = /던전|dungeon|용암|lava|독|poison|늪|swamp/iu;
+const NOT_PLAIN_WATER = /던전|dungeon|용암|lava|독|poison|늪|swamp|산성|acid|일식|crimson/iu;
 /**
- * 흔한 물 낱말 → 시트의 움직이는 물 오토타일 어휘(animated_terrain 수역). 그것이 없는 시트(버들항)는 그 시트의 보통 물(role water,
- * 던전·용암 아님). 둘 다 없으면 null(라벨 검색으로 간다). 실측(2026-11-25): 버들항에서 「물」·「호수」·「강」이 라벨 검색으로
- * 「버들항 경작지(물 준 흙)」을 골라 영역에 흙밭을 깔았다.
+ * 흔한 물 낱말 → 시트의 움직이는 물 오토타일 어휘(animated_terrain 수역). 그것이 없는 시트(버들항)는
+ * Carbon 12종 자연·분위기 물 팔레트(하늘빛·에메랄드·코발트·샘물·노을·달빛·온천·빙하·이끼늪·별빛·벚꽃·산호바다)와
+ * 256-마스크 둥근 자연 둑(`relayBeodeulWaterSurface`)으로 채우며, 도시 돌벽 운하(`beodeul:water`)는 「운하·수로·버들항 물」일 때만 유지한다.
  */
 function plainWaterMaterialGroup(tileset: TilesetDef, material: unknown): TileGroupMetadata | null {
-  if (typeof material !== "string" || !PLAIN_WATER_MATERIAL.test(material.trim())) return null;
+  if (typeof material !== "string") return null;
+  const trimmed = material.trim();
+  const isBeodeul = tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city";
+  const matchedPalette = isBeodeul ? matchBeodeulWaterPalette(trimmed) : undefined;
+  if (!PLAIN_WATER_MATERIAL.test(trimmed) && !matchedPalette) return null;
   const water = (tileset.tileGroups ?? []).filter((group) => group.role === "water");
   const fillable = (group: TileGroupMetadata): boolean => {
     const kind = group.patternGrammar?.kind;
     return !!autotileGroupForVocab(tileset, group) || kind === "autotile_3x3" || kind === "animated_terrain";
   };
-  return water.find((group) => group.patternGrammar?.kind === "animated_terrain")
-    ?? water.find((group) => fillable(group) && !NOT_PLAIN_WATER.test(`${group.id} ${group.name}`))
-    ?? null;
+  const animated = water.find((group) => group.patternGrammar?.kind === "animated_terrain");
+  if (animated) return animated;
+
+  const candidates = water.filter(fillable);
+  const byId = (ids: readonly string[]): TileGroupMetadata | undefined => {
+    for (const id of ids) {
+      const hit = candidates.find((g) => g.id === id);
+      if (hit) return hit;
+    }
+    return undefined;
+  };
+  if (isBeodeul) {
+    // 버들항 12종 자연·분위기 물(fill_region 이 8프레임 Carbon 팔레트 + 2층 256-마스크 자연 둑·깊이 띠로 마감)과 운하 모두 beodeul:water 로 라우팅한다.
+    const baseWater = byId(["beodeul:water"]);
+    if (baseWater) return baseWater;
+  }
+  return candidates.find((group) => !NOT_PLAIN_WATER.test(`${group.id} ${group.name}`)) ?? null;
 }
 
 const fillRegion: ToolDefinition = {
@@ -1216,6 +1236,24 @@ const fillRegion: ToolDefinition = {
       }
     }
     const mutatedCells = changedLayerCells(map, before);
+    let appliedWaterPalette: { readonly id: string; readonly ko: string } | undefined;
+    if (group.role === "water" && layerNo === 1 && mutatedCells > 0) {
+      const matTrim = typeof args.material === "string" ? args.material.trim() : "";
+      const isWalledCanal = /^(운하|수로|canal|버들항\s*물)$/iu.test(matTrim);
+      if (group.id === "beodeul:water" && !isWalledCanal && tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city") {
+        const palette = matchBeodeulWaterPalette(matTrim);
+        const paletteTile = palette ? graftBeodeulWaterPalette(tileset, palette.id) : undefined;
+        const bodyTile = paletteTile ?? tileset.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
+        if (bodyTile !== undefined) {
+          for (const cell of exit.cells) {
+            setLayerTileAt(map, 1, cell.y * map.width + cell.x, bodyTile);
+          }
+          if (palette && paletteTile !== undefined) appliedWaterPalette = { id: palette.id, ko: palette.ko };
+          relayBeodeulWaterSurface(map, tileset, (map.width * 131 + map.height * 17) | 0);
+        }
+      }
+      featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });
+    }
     compactMapLayers(map);
     const skippedAll = [...structure.skipped, ...events.skipped, ...filtered.skipped];
     const shapeNote = shape === "rect" ? "" : ` shape=${shape}`;
@@ -1233,8 +1271,9 @@ const fillRegion: ToolDefinition = {
         ? [`시작 위치 (${draft.startPos.x},${draft.startPos.y})가 사방으로 막혀 밖으로 나가는 통로 ${exit.corridor.length}칸((${exit.corridor[0].x},${exit.corridor[0].y})~(${exit.corridor[exit.corridor.length - 1].x},${exit.corridor[exit.corridor.length - 1].y}))을 비워 두었습니다`]
         : []),
     ];
+    const fillLabel = appliedWaterPalette ? appliedWaterPalette.ko : group.name;
     return withSoftConfirm({
-      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h}${shapeNote}을 '${group.name}'로 ${mutatedCells > 0 ? "채움" : "변경 없음"} — ${exit.cells.length}/${maskCells.length}칸${gapNote}, 실제 변경 ${mutatedCells}칸, 오토타일 재계산 ${reshaped + neighborsReshaped}칸${skipNote}${upperNote}${exitNote}.`,
+      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h}${shapeNote}을 '${fillLabel}'로 ${mutatedCells > 0 ? "채움" : "변경 없음"} — ${exit.cells.length}/${maskCells.length}칸${gapNote}, 실제 변경 ${mutatedCells}칸, 오토타일 재계산 ${reshaped + neighborsReshaped}칸${skipNote}${upperNote}${exitNote}.`,
       ...(warnings.length > 0 ? { warnings } : {}),
       data: {
         filled: exit.cells.length,
@@ -1246,6 +1285,7 @@ const fillRegion: ToolDefinition = {
         shape,
         reshaped: reshaped + neighborsReshaped,
         groupId: group.id,
+        ...(appliedWaterPalette ? { waterPalette: appliedWaterPalette.id } : {}),
         layer: requestedLayer,
         effectiveLayer: toolLayerLabel(layerNo),
         upperCleared,

@@ -7,10 +7,15 @@ import { footprintFromUpper, footprintRefusal, overlappedObjects } from "@/proje
 import { offPurposeProps } from "@/ai/v2/place/roomPurpose";
 import { isRetiredInteriorTileset, retiredInteriorMessage } from "@/project/retiredInteriorTilesets";
 import { regionReferenceScene, preloadRegionReferenceScene, type RegionReferenceScene } from "@/project/regionReferenceImport";
-import { installStampAssets, stampPattern, type StampPattern } from "@/project/objectStamp";
+import { installStampAssets, stampPattern, translateTiles, type StampPattern } from "@/project/objectStamp";
 import { readTileset } from "@/project/lazyTilesetRead";
 import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
+import { BEODEUL_NATURE, BEODEUL_NATURE_ID, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
+import beodeulGroundCatalog from "@/assets/beodeulGroundCatalog.json" with { type: "json" };
+import { createBeodeulGroundTileset, ensureBeodeulGroundReferences } from "@/project/defaults/beodeulGround";
+import { standGrainTile } from "@/assets/tilesetStands";
+import { featherBeodeulGrassAround } from "./beodeulGrassGrain";
 import { catalogEntry, resolveObjectAlias, sharedObjectDef, sharedObjects, sharedPlaces } from "./sharedDesignCatalog";
 import { rejectSettlementPropOnRoute } from "./routePropPolicy";
 import { roadCutAt } from "./roadCutGuard";
@@ -20,9 +25,9 @@ import { demolishHousesInRegion, protectedHouseCells, type PreservedDoorTransfer
 import { chooseBuildingSite, clearBuildingSite, isBuildingKit, paveBuildingWays, type BuildingSite } from "./buildingSite";
 import { activeKitLook, lookKit, withKitSite } from "@/project/kitLook";
 import { rejectOnSceneStage } from "./sceneStageGuard";
-import { activeToolLockRegion, ToolError, type ToolDefinition } from "./types";
+import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolLockRegion } from "./types";
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
-import { setLayerTileAt, setShadowAt } from "@/project/mapLayers";
+import { layerTileAt, setLayerTileAt, setShadowAt } from "@/project/mapLayers";
 import { TILE } from "@/project/defaults/constants";
 import { describeObjectEraDriftWarning } from "@/project/mapSettingIntent";
 
@@ -72,6 +77,114 @@ function isStandingPropKit(kit: StructureKitDef, pattern: StampPattern): boolean
   if (role && role !== "prop") return false;
   const label = `${kit.id} ${kit.name ?? ""} ${(kit.ai?.tags ?? []).join(" ")}`;
   return !/\bbridge\b|다리|wall|벽 걸이|벽걸이|벽면|torch|횃불|banner|현수막|sign-wall|창문|window|door|문짝|boat|나룻배|돛단배|어선|pier|부두|water|물 위|shadow|그림자|decal|wallmount|overhead/iu.test(label);
+}
+
+/**
+ * 버들항(beodeul_city) 16px 맵에 나무·덤불·소품·건물 킷을 찍을 때 2층 저작 그림자를 자동으로 얹는다.
+ * - 나무·덤불: BEODEUL_NATURE.shadows 는 원본 1종 실루엣을 오려낸 빈 껍질이라 겉모습(stand)이 수종을 바꾸면
+ *   줄기 밑이 비고 옆에 초승달 조각이 붕 뜬다(실측 2026-12-01). 대신 속이 꽉 찬 부드러운 2톤 그림자
+ *   (beodeulGroundCatalog 의 bdg-light-tree-03a8f7 / bdg-root-shadow)를 발밑에 정렬해 모든 수종에 자연스럽게 붙인다.
+ * - 집·표지판·고정 기물: 수종 교체가 없으므로 BEODEUL_NATURE.shadows[kitId] 정본을 사용한다.
+ * - 2층 그림자 칸은 priority:"upper" + 전방향 통행 true 로 이식해 1층 통행·물가 판정을 깨지 않는다.
+ */
+function stampBeodeulObjectShadow(
+  project: Project,
+  map: GameMap,
+  kitDef: StructureKitDef | undefined,
+  ox: number,
+  oy: number,
+  pattern: StampPattern,
+  lock: ToolLockRegion | undefined,
+): number {
+  if (!kitDef) return 0;
+  const targetTs = project.tilesets[map.tilesetId];
+  if (!targetTs || targetTs.image.type !== "bundled" || targetTs.image.id !== "tex_beodeul_city" || targetTs.tileSize !== 16) return 0;
+
+  const idAndTags = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
+  const isFloorDecal = /바닥 소품|decal|flat|carpet|rug/iu.test(idAndTags);
+  if (isFloorDecal) return 0;
+  const isTree =
+    (/(?:^|[-_])(?:tree|fir|pine|oak|birch|willow|cypress|cedar|maple)(?:[-_]|$)/iu.test(kitDef.id)
+      || (kitDef.ai?.tags ?? []).some((t) => t === "tree" || t === "나무"))
+    && !/(?:fence|bridge|roof|wall|house|cabin|door|sign|bench|crate|vine|stump|log)/iu.test(idAndTags);
+  const isBush = !isTree && /(?:^|[-_])(?:bush|shrub|hedge|bramble)(?:[-_]|$)|덤불|관목/iu.test(idAndTags);
+
+  let sourceTs: TilesetDef;
+  let rows: readonly (readonly number[])[];
+  let shDx = 0;
+  let shDy = 0;
+
+  if (isTree || isBush) {
+    const recipeId = isTree && pattern.width >= 3 ? "bdg-light-tree-03a8f7" : "bdg-root-shadow";
+    const recipe = beodeulGroundCatalog.recipes.find((r) => r.id === recipeId);
+    if (!recipe || !recipe.rows.length) return 0;
+    const groundTs = (project.tilesets.beodeul_ground ??= createBeodeulGroundTileset());
+    ensureBeodeulGroundReferences(groundTs);
+    sourceTs = groundTs;
+    rows = recipe.rows;
+    if (recipeId === "bdg-light-tree-03a8f7") {
+      shDx = Math.floor((pattern.width - 3) / 2);
+      shDy = pattern.height - 2;
+    } else {
+      shDx = pattern.width >= 2 ? Math.floor((pattern.width - 2) / 2) : -1;
+      shDy = pattern.height - 1;
+    }
+  } else {
+    const sh = BEODEUL_NATURE.shadows[kitDef.id] ?? (kitDef.ai?.variantOf ? BEODEUL_NATURE.shadows[kitDef.ai.variantOf] : undefined);
+    if (!sh || !sh.rows.length) return 0;
+    const existingNat = project.tilesets[BEODEUL_NATURE_ID];
+    sourceTs = existingNat && existingNat.count >= BEODEUL_NATURE.count
+      ? existingNat
+      : (project.tilesets[BEODEUL_NATURE_ID] = createBeodeulNatureTileset());
+    rows = sh.rows;
+    shDx = sh.dx;
+    shDy = sh.dy;
+  }
+
+  const waterTiles = new Set<number>();
+  for (const g of targetTs.tileGroups ?? []) if (g.role === "water") for (const t of g.tileIds) waterTiles.add(t);
+  for (const g of targetTs.autotileGroups ?? []) if (/^beodeul_(?:water|canal|lakeshore)_/u.test(g.id)) for (const t of g.memberTileIds) waterTiles.add(t);
+  for (const g of targetTs.tileGrafts ?? []) if (g.sourceChipset === "tex_beodeul_water_palettes") waterTiles.add(g.targetTile);
+  const meta = (targetTs.tileMeta ?? []) as unknown as ({ tags?: string[] } | undefined)[];
+  const isWaterTile = (tile: number): boolean => tile >= 0 && (waterTiles.has(tile) || (meta[tile]?.tags ?? []).includes("water"));
+  const isGrain = standGrainTile(targetTs);
+
+  const levels = map.relief?.levels;
+  const ramps = map.relief?.ramps;
+  const footX = Math.max(0, Math.min(map.width - 1, ox + Math.floor(pattern.width / 2)));
+  const footY = Math.max(0, Math.min(map.height - 1, oy + pattern.height - 1));
+  const footLv = levels ? (levels[footY * map.width + footX] ?? 0) : 0;
+
+  const want = new Map<number, number>();
+  rows.forEach((row, j) => row.forEach((t, i) => {
+    if (t < 0) return;
+    const sx = ox + shDx + i;
+    const sy = oy + shDy + j;
+    if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) return;
+    if (lock && lock.mapId === map.id && (sx < lock.x || sy < lock.y || sx >= lock.x + lock.width || sy >= lock.y + lock.height)) return;
+    const c = sy * map.width + sx;
+    if (ramps?.[c] || (levels && (levels[c] ?? 0) !== footLv)) return;
+    if (isWaterTile(layerTileAt(map, 1, c))) return;
+    const cur2 = layerTileAt(map, 2, c);
+    if (cur2 >= 0 && !isGrain(cur2)) return;
+    want.set(c, t);
+  }));
+  if (!want.size) return 0;
+
+  const tr = translateTiles(sourceTs, targetTs, new Set(want.values()));
+  for (const [, to] of tr.map) {
+    targetTs.priority[to] = "upper";
+    targetTs.passability[to] = { up: true, down: true, left: true, right: true };
+  }
+  let written = 0;
+  for (const [c, srcTile] of want) {
+    const to = tr.map.get(srcTile);
+    if (to !== undefined && to >= 0) {
+      setLayerTileAt(map, 2, c, to);
+      written += 1;
+    }
+  }
+  return written;
 }
 
 const fail = (message: string): never => { throw new ToolError(message, { code: "invalid-args" }); };
@@ -330,6 +443,10 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       let result;
       try { result = stampPattern(project, map, resolved.source, pattern, Number(args.x), Number(args.y)); }
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
+      if (layers !== "lower" && pattern.upper.some((t) => t >= 0)) {
+        stampBeodeulObjectShadow(project, map, kitDef, Number(args.x), Number(args.y), pattern, lock);
+        featherBeodeulGrassAround(project, map, stampBounds, { margin: 4, lock });
+      }
       // 타 타일셋의 건물 킷(입구 부위 있음)을 찍었으면 이식된 타일 번호로 대상 타일셋 structureKits 에도 등록한다 —
       // 그래야 buildingEntrances · isEntranceArt · create_transfer_pair 가 이식된 집의 문을 진짜 문으로 알아보고 부딪힘 트리거를 단다.
       // 부분 레이어("lower")로 먼저 찍고 나중에 "upper"/"both"로 다시 찍어도 기존 미매핑(-1) 칸이 최신 이식 타일로 보강되도록 병합한다.

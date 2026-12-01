@@ -7,11 +7,118 @@
 //   · 그 안쪽은 깊이 띠 셋(뭍에서 두 칸·네 칸·일곱 칸) — 좁은 강은 한 띠, 못·바다는 셋. 띠 끝은 낮은 주파수 잡음으로 흔든다.
 // 그림은 assets/tilesetWater.ts(scripts/content/beodeul-water/bake.py). 물빛은 겉모습의 water 갈래가 고른다 — 여기서는 칸만 고른다.
 import { tilesetWaterTableFor, waterOverlaySource } from "@/assets/tilesetWater";
+import beodeulWaterPalettesCatalog from "@/assets/beodeulWaterPalettes.json" with { type: "json" };
 import { BEODEUL_NATURE, BEODEUL_NATURE_TEXTURE } from "@/project/defaults/beodeulNature";
 import { lookHash } from "@/project/kitLook";
 import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { translateTiles } from "@/project/objectStamp";
 import type { GameMap, TilesetDef } from "@/project/types";
+
+export const BEODEUL_WATER_PALETTES_TEXTURE = "tex_beodeul_water_palettes";
+export type BeodeulWaterDepthMode = "full" | "gentle" | "rim_only";
+export interface BeodeulWaterPaletteDef {
+  readonly id: string;
+  readonly row: number;
+  readonly baseTile: number;
+  readonly frames: number;
+  readonly fps: number;
+  readonly depthMode: BeodeulWaterDepthMode;
+  readonly ko: string;
+  readonly en: string;
+  readonly tags: readonly string[];
+}
+export const BEODEUL_WATER_PALETTES: readonly BeodeulWaterPaletteDef[] =
+  beodeulWaterPalettesCatalog.palettes as unknown as readonly BeodeulWaterPaletteDef[];
+
+const PALETTE_BY_ID = new Map(BEODEUL_WATER_PALETTES.map((p) => [p.id, p] as const));
+const PALETTE_BY_SOURCE_TILE = new Map<number, BeodeulWaterPaletteDef>();
+for (const p of BEODEUL_WATER_PALETTES) {
+  for (let f = 0; f < p.frames; f += 1) PALETTE_BY_SOURCE_TILE.set(p.baseTile + f, p);
+}
+
+let cachedPaletteSource: TilesetDef | undefined;
+function beodeulWaterPaletteSource(): TilesetDef {
+  if (cachedPaletteSource) return cachedPaletteSource;
+  const n = beodeulWaterPalettesCatalog.count;
+  const meta: Array<{ label: string; description: string; tags: string[]; defaultLayer: "lower"; passage: "solid" }> =
+    Array.from({ length: n }, () => ({ label: "", description: "", tags: ["버들항", "water"], defaultLayer: "lower", passage: "solid" }));
+  for (const p of BEODEUL_WATER_PALETTES) {
+    for (let f = 0; f < p.frames; f += 1) {
+      meta[p.baseTile + f] = {
+        label: `버들항 · ${p.ko}`,
+        description: `${p.en} (${p.frames}프레임 심리스 물결)`,
+        tags: ["버들항", "water", ...p.tags],
+        defaultLayer: "lower",
+        passage: "solid",
+      };
+    }
+  }
+  cachedPaletteSource = {
+    id: "beodeul_water_palettes",
+    name: "버들항 · 12종 물 색깔 팔레트 (8프레임 물결)",
+    image: { type: "bundled", id: BEODEUL_WATER_PALETTES_TEXTURE },
+    kind: "custom",
+    family: "oprn-atlas",
+    tileSize: beodeulWaterPalettesCatalog.tileSize,
+    tilesPerRow: beodeulWaterPalettesCatalog.tilesPerRow,
+    count: n,
+    passability: Array.from({ length: n }, () => ({ up: false, down: false, left: false, right: false })),
+    priority: Array(n).fill("lower"),
+    terrain: Array(n).fill(0),
+    tileMeta: meta,
+  } as unknown as TilesetDef;
+  return cachedPaletteSource;
+}
+
+const PALETTE_RULES: readonly (readonly [RegExp, string])[] = [
+  [/벚꽃|꽃잎|정원\s*연못|sakura|cherry\s*blossom|blossom/iu, "sakura_petal"],
+  [/별빛|마력|마법|요정|보라빛|성수|starlight|arcane|magic|mana|violet|purple/iu, "starlight_violet"],
+  [/노을|석양|황혼|황금\s*호수|황금빛|금빛\s*물|sunset|amber|golden|dusk|twilight/iu, "sunset_amber"],
+  [/달빛|밤호수|밤바다|밤강|남색|야경|moonlit|moonlight|midnight|nocturne|indigo/iu, "moonlit_indigo"],
+  [/온천|노천탕|우윳빛|유황|onsen|hot\s*spring|thermal|milky/iu, "milky_onsen"],
+  [/빙하|얼음\s*호수|얼음물|설원\s*호수|서리|glacial|glacier|frost|arctic|frozen/iu, "glacial_ice"],
+  [/늪|습지|이끼\s*늪|늪지|marsh|swamp|bog|wetland|mire/iu, "forest_marsh"],
+  [/산호|열대|해변|남국|바다|해안|tropical|coral|reef|ocean|sea|beach/iu, "tropical_reef"],
+  [/샘물|여울|약수|얕은\s*물|민트|옹달샘|spring\s*mint|shallows|mint|shoal|aqua/iu, "spring_mint"],
+  [/코발트|깊은\s*호수|산정호수|푸른\s*호수|호수|cobalt|alpine\s*lake|deep\s*lake|lake/iu, "cobalt_lake"],
+  [/에메랄드|비취|석호|오아시스|연못|못|물웅덩이|emerald|jade|lagoon|oasis|pond/iu, "emerald_lagoon"],
+  [/하늘빛|계곡물|급류|강물|강|개울|시내|냇물|맑은\s*물|물|crystal|azure|brook|river|stream|creek|rapid|water/iu, "crystal_azure"],
+];
+
+/** 자연어 재료 이름(예: "에메랄드 연못", "온천", "노을 호수", "별빛 마력샘")을 12종 버들항 Carbon 물 팔레트로 푼다. 운하·수로·명시적 "버들항 물"은 제외. */
+export function matchBeodeulWaterPalette(material: unknown): BeodeulWaterPaletteDef | undefined {
+  if (typeof material !== "string") return undefined;
+  const trimmed = material.trim();
+  if (!trimmed || /^(운하|수로|canal|버들항\s*물)$/iu.test(trimmed)) return undefined;
+  if (/던전|dungeon|용암|lava|독|poison|산성|acid|일식|crimson|경작지|밭|흙|길|road|grass|잔디|풀밭/iu.test(trimmed)) return undefined;
+  const direct = PALETTE_BY_ID.get(trimmed.toLowerCase())
+    ?? BEODEUL_WATER_PALETTES.find((p) => p.ko === trimmed || p.en.toLowerCase() === trimmed.toLowerCase());
+  if (direct) return direct;
+  for (const [pattern, id] of PALETTE_RULES) {
+    if (pattern.test(trimmed)) return PALETTE_BY_ID.get(id);
+  }
+  return undefined;
+}
+
+/** 고른 Carbon 물 팔레트의 8프레임 심리스 물결 칸을 대상 타일셋에 이식하고 animationStrips 를 등록해 첫 프레임 칸 번호를 돌려준다. */
+export function graftBeodeulWaterPalette(tileset: TilesetDef, paletteId: string): number | undefined {
+  const palette = PALETTE_BY_ID.get(paletteId);
+  if (!palette) return undefined;
+  const source = beodeulWaterPaletteSource();
+  const srcFrames = Array.from({ length: palette.frames }, (_, f) => palette.baseTile + f);
+  const moved = translateTiles(source, tileset, srcFrames);
+  const mappedBase = moved.map.get(palette.baseTile);
+  if (mappedBase === undefined || mappedBase < 0) return undefined;
+  for (const [, to] of moved.map) {
+    tileset.priority[to] = "lower";
+    tileset.passability[to] = { up: false, down: false, left: false, right: false };
+  }
+  const contiguous = srcFrames.every((src, f) => moved.map.get(src) === mappedBase + f);
+  if (contiguous && !(tileset.animationStrips ?? []).some((s) => s.baseTile === mappedBase)) {
+    tileset.animationStrips = [...(tileset.animationStrips ?? []), { baseTile: mappedBase, frames: palette.frames, fps: palette.fps }];
+  }
+  return mappedBase;
+}
 
 const N8 = [[-1, -1], [0, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [0, 1], [1, 1]] as const;
 /** 깊이 띠 문턱(뭍에서의 모따기 거리 ×3 — 한 칸 = 3, 대각 = 4). */
@@ -25,6 +132,8 @@ export interface WaterSurfaceInput {
   seed: number;
   /** 물가 둑을 두지 않는 물(돌 둑 운하·항구 — 곧은 돌 가장자리 그대로). 깊이 띠는 둔다. */
   hardEdge?(cell: number): boolean;
+  /** 물빛별 깊이 띠 강도: full(3단, 기본) · gentle(얕은 1단) · rim_only(온천 등 밝은 물은 둑만). */
+  depthMode?(cell: number): BeodeulWaterDepthMode;
 }
 
 export interface WaterSurfaceResult { shore: number; deep: number; bands: number[] }
@@ -80,6 +189,7 @@ export function layBeodeulWaterSurface(map: GameMap, tileset: TilesetDef, input:
   for (let c = 0; c < W * H; c += 1) {
     if (!input.wet(c) || !input.open(c)) continue;
     const x = c % W, y = (c - x) / W;
+    const mode = input.depthMode?.(c) ?? "full";
     const k = level[c]!;
     if (k < 0) {
       if (input.hardEdge?.(c)) continue;
@@ -88,10 +198,12 @@ export function layBeodeulWaterSurface(map: GameMap, tileset: TilesetDef, input:
       if (t >= 0) { want.set(c, t); result.shore += 1; }
       continue;
     }
-    let mask = 0; N8.forEach(([dx, dy], b) => { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H || level[Y * W + X]! >= k) mask |= 1 << b; });
-    const full = table.deepFull[k]!;
-    const t = mask === 255 ? full[(Math.min(3, Math.floor(tone(x / 3.2, y / 3.2) * 4)) * 2 + (lookHash(`wv|${input.seed}|${x}|${y}`) & 1)) % full.length]! : table.deep[k]![mask] ?? -1;
-    if (t >= 0) { want.set(c, t); result.deep += 1; result.bands[k]! += 1; }
+    if (mode === "rim_only") continue;
+    const effK = mode === "gentle" ? 0 : k;
+    let mask = 0; N8.forEach(([dx, dy], b) => { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H || level[Y * W + X]! >= effK) mask |= 1 << b; });
+    const full = table.deepFull[effK]!;
+    const t = mask === 255 ? full[(Math.min(3, Math.floor(tone(x / 3.2, y / 3.2) * 4)) * 2 + (lookHash(`wv|${input.seed}|${x}|${y}`) & 1)) % full.length]! : table.deep[effK]![mask] ?? -1;
+    if (t >= 0) { want.set(c, t); result.deep += 1; result.bands[effK]! += 1; }
   }
   if (!want.size) return result;
   const moved = translateTiles(waterOverlaySource(table), tileset, new Set(want.values()));
@@ -117,16 +229,37 @@ export function relayBeodeulWaterSurface(map: GameMap | undefined, tileset: Tile
   const body = tileset?.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
   if (!map || !tileset || !table || body === undefined) return null;
   const bank = new Set(BEODEUL_NATURE.bankGrass.filter((t) => t >= 0));
+  const waterSurfaceSrc = new Set<number>([
+    ...table.shore.filter((t) => t >= 0),
+    ...table.deep.flat().filter((t) => t >= 0),
+    ...table.deepFull.flat().filter((t) => t >= 0),
+  ]);
   const old = new Set<number>();
-  for (const graft of tileset.tileGrafts ?? []) if (graft.sourceChipset === BEODEUL_NATURE_TEXTURE && bank.has(graft.sourceTile)) old.add(graft.targetTile);
+  const paletteModeByTile = new Map<number, BeodeulWaterDepthMode>();
+  for (const graft of tileset.tileGrafts ?? []) {
+    if (graft.sourceChipset === BEODEUL_NATURE_TEXTURE && bank.has(graft.sourceTile)) old.add(graft.targetTile);
+    else if (graft.sourceChipset === table.texture && waterSurfaceSrc.has(graft.sourceTile)) old.add(graft.targetTile);
+    else if (graft.sourceChipset === BEODEUL_WATER_PALETTES_TEXTURE) {
+      const p = PALETTE_BY_SOURCE_TILE.get(graft.sourceTile);
+      if (p) paletteModeByTile.set(graft.targetTile, p.depthMode);
+    }
+  }
   const water = new Set<number>();
-  for (let c = 0; c < map.lowerTiles.length; c += 1) if (map.lowerTiles[c] === body) water.add(c);
+  for (let c = 0; c < map.lowerTiles.length; c += 1) {
+    const t = map.lowerTiles[c]!;
+    if (t === body || paletteModeByTile.has(t)) water.add(c);
+  }
   if (!water.size) return null;
   for (const c of water) if (old.has(layerTileAt(map, 2, c))) setLayerTileAt(map, 2, c, -1);
   // 다리·널판처럼 물 위에 놓인 걷는 칸(1층이 물 몸통이 아닌 칸)은 물이 이어진 것으로 본다 — 둑이 그 밑에서 끊기지 않게: 양옆(또는 위아래)이 물인 칸
   const W = map.width, H = map.height;
   const span = (c: number) => { const x = c % W, y = (c - x) / W; return (x > 0 && x < W - 1 && water.has(c - 1) && water.has(c + 1)) || (y > 0 && y < H - 1 && water.has(c - W) && water.has(c + W)); };
-  return layBeodeulWaterSurface(map, tileset, { seed, wet: (c) => water.has(c) || span(c), open: (c) => water.has(c) && layerTileAt(map, 2, c) < 0 });
+  return layBeodeulWaterSurface(map, tileset, {
+    seed,
+    wet: (c) => water.has(c) || span(c),
+    open: (c) => water.has(c) && layerTileAt(map, 2, c) < 0,
+    depthMode: (c) => paletteModeByTile.get(map.lowerTiles[c]!) ?? "full",
+  });
 }
 
 /**

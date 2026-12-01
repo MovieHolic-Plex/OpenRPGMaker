@@ -2318,9 +2318,19 @@ const setMapProperties: ToolDefinition = {
     if (typeof args.tilesetId === "string") {
       const tileset = readTileset(draft.tilesets, args.tilesetId);
       if (!tileset) throw new ToolError(`존재하지 않는 타일셋 id: ${args.tilesetId}`, { code: "tileset-not-found", mapId: map.id });
+      const prevTilesetId = map.tilesetId;
+      const prevTileset = readTileset(draft.tilesets, prevTilesetId);
       map.tilesetId = tileset.id;
       map.tileSize = tileset.tileSize;
       changed.push(`타일셋=${tileset.id}`);
+      if (prevTilesetId !== tileset.id) {
+        const prevBlank = blankFillTileFor(prevTilesetId, prevTileset && isCombinedTownCompatibleTileset(prevTileset) ? TILE.GRASS : TILE.EMPTY);
+        const nextBlank = blankFillTileFor(tileset.id, isCombinedTownCompatibleTileset(tileset) ? TILE.GRASS : TILE.EMPTY);
+        if (nextBlank !== prevBlank && map.lowerTiles.every((t) => t === prevBlank || t === TILE.EMPTY)) {
+          map.lowerTiles.fill(nextBlank);
+          changed.push(`빈 바닥=${nextBlank}`);
+        }
+      }
     }
     if (typeof args.encounterRate === "number") {
       if (args.encounterRate < 0) throw new ToolError("encounterRate는 0 이상이어야 합니다.");
