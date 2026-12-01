@@ -315,7 +315,7 @@ const EXPLICIT_STYLE_OVERRIDE_PATTERNS: readonly [InteriorStyleBucket, RegExp, s
   ["wizarding", /마법\s*학교|호그와트|wizarding_world/iu, "마법 학교(wizarding_world)"],
 ];
 
-const NEGATION_AFTER_RE = /^(?:풍|식|적|스타일|양식|분위기|느낌|실내|내부|오브젝트|소품|가구|칩셋)?(?:이|가|은|는|을|를|으로|로|은|는)?\s*(?:아니|말고|제외|금지|빼고|쓰지|넣지|없이|대신|피해)/u;
+const NEGATION_AFTER_RE = /^(?:풍|식|적)?(?:\s*(?:스타일|양식|분위기|느낌|실내|내부|오브젝트|소품|가구|칩셋))?(?:이|가|은|는|을|를|으로|로)?\s*(?:아니|아닌|아님|않|말고|제외|금지|빼고|쓰지|넣지|없이|대신|피해)/u;
 const NEGATION_BEFORE_RE = /(?:no|not|without|avoid|instead\s+of)\s+$/iu;
 
 function hasPositiveStyleMention(instruction: string, re: RegExp): boolean {
