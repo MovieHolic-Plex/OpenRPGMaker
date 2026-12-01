@@ -1232,8 +1232,8 @@ def build_supply_crate_pallet(pal: LockedPalette) -> PixelCanvas:
     cv.hline(25, 41, 8, p.c("steel", 6))  # Front lid lip
     cv.rect(25, 9, 41, 13, p.c("steel", 2))
     cv.vline(42, 5, 13, p.c("steel", 1))
-    # Red/white emergency mana-elixir cross badge peek on upper case
-    cv.rect(35, 9, 39, 11, p.c("red", 3))
+    # Emerald/white emergency mana-elixir cross badge peek on upper case
+    cv.rect(35, 9, 39, 11, p.c("green", 3))
     cv.px(37, 9, p.c("coolwhite", 5))
     cv.hline(36, 38, 10, p.c("coolwhite", 5))
     cv.px(37, 11, p.c("coolwhite", 4))

@@ -507,12 +507,10 @@ def make_pine_floor() -> Image.Image:
 
 
 def main() -> int:
+    import tempfile
     sys.path.insert(0, str(ROOT / "harness" / "object-gen-v2"))
     from objectgen_v2.palette import load_palette, verify_sprite
 
-    if STAGE_DIR.exists():
-        shutil.rmtree(STAGE_DIR)
-    STAGE_DIR.mkdir(parents=True, exist_ok=True)
     PIECES_DIR.mkdir(parents=True, exist_ok=True)
 
     builders = [
@@ -525,53 +523,52 @@ def main() -> int:
     ]
 
     allowed = load_palette(PALETTE_PATH)
-    staged_paths: list[Path] = []
-    for fname, fn, cap_dl, cap_adj in builders:
-        im = fn()
-        assert im.size == (64, 64), f"{fname}: expected 64x64, got {im.size}"
-        out_p = STAGE_DIR / fname
-        im.save(out_p, format="PNG")
-        rep = verify_sprite(
-            out_p,
-            allowed,
-            forbid_pure_black=True,
-            max_oklab_dl=cap_dl,
-            max_adj_dl=cap_adj,
-        )
-        assert rep.opaque_pixels == 4096, f"{fname}: expected 4096 opaque px, got {rep.opaque_pixels}"
-        if not rep.ok:
-            raise RuntimeError(f"{fname} failed per-sprite cap: {rep.errors}")
-        staged_paths.append(out_p)
+    with tempfile.TemporaryDirectory(prefix="stage_g01_") as tmp_s:
+        stage_dir = Path(tmp_s)
+        staged_paths: list[Path] = []
+        for fname, fn, cap_dl, cap_adj in builders:
+            im = fn()
+            assert im.size == (64, 64), f"{fname}: expected 64x64, got {im.size}"
+            out_p = stage_dir / fname
+            im.save(out_p, format="PNG")
+            rep = verify_sprite(
+                out_p,
+                allowed,
+                forbid_pure_black=True,
+                max_oklab_dl=cap_dl,
+                max_adj_dl=cap_adj,
+            )
+            assert rep.opaque_pixels == 4096, f"{fname}: expected 4096 opaque px, got {rep.opaque_pixels}"
+            if not rep.ok:
+                raise RuntimeError(f"{fname} failed per-sprite cap: {rep.errors}")
+            staged_paths.append(out_p)
 
-    # Mandatory CLI verification gate on _stage_g01
-    env = dict(os.environ)
-    env["PYTHONPATH"] = str(ROOT / "harness" / "object-gen-v2")
-    cmd = [
-        sys.executable,
-        "-m",
-        "objectgen_v2.cli",
-        "verify",
-        "--palette",
-        str(PALETTE_PATH),
-        "--no-pure-black",
-        "--max-oklab-dl",
-        "20.0",
-        "--max-adj-dl",
-        "3.2",
-        str(STAGE_DIR),
-    ]
-    res = subprocess.run(cmd, cwd=str(ROOT), env=env, text=True, capture_output=True)
-    sys.stdout.write(res.stdout)
-    if res.stderr:
-        sys.stderr.write(res.stderr)
-    if res.returncode != 0 or "Summary: 6/6 PASS" not in res.stdout:
-        raise RuntimeError(f"CLI verify did not pass 6/6 (rc={res.returncode})")
+        env = dict(os.environ)
+        env["PYTHONPATH"] = str(ROOT / "harness" / "object-gen-v2")
+        cmd = [
+            sys.executable,
+            "-m",
+            "objectgen_v2.cli",
+            "verify",
+            "--palette",
+            str(PALETTE_PATH),
+            "--no-pure-black",
+            "--max-oklab-dl",
+            "20.0",
+            "--max-adj-dl",
+            "3.2",
+            str(stage_dir),
+        ]
+        res = subprocess.run(cmd, cwd=str(ROOT), env=env, text=True, capture_output=True)
+        sys.stdout.write(res.stdout)
+        if res.stderr:
+            sys.stderr.write(res.stderr)
+        if res.returncode != 0 or "Summary: 6/6 PASS" not in res.stdout:
+            raise RuntimeError(f"CLI verify did not pass 6/6 (rc={res.returncode})")
 
-    # Publish all 6 PNGs into pieces/ and remove _stage_g01
-    for src in staged_paths:
-        shutil.copy2(src, PIECES_DIR / src.name)
-    shutil.rmtree(STAGE_DIR)
-    print(f"Published 6/6 verified terrains -> {PIECES_DIR} (cleaned {STAGE_DIR.name})")
+        for src in staged_paths:
+            shutil.copy2(src, PIECES_DIR / src.name)
+    print(f"Published 6/6 verified terrains -> {PIECES_DIR}")
     return 0
 
 

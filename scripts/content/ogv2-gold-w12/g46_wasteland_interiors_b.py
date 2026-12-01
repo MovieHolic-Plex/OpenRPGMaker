@@ -1460,17 +1460,17 @@ def _draw_tier3_geiger_and_first_aid_and_front_posts(cv: PixelCanvas) -> None:
     cv.pset(29, 5, c("steel", 4))
     cv.pset(37, 5, c("steel", 4))
 
-    # White Metal Front Case Face + Bold 5x5 Red Medical Cross (x=27..39, y=6..12)
+    # White Metal Front Case Face + Bold 5x5 Emerald Medical Cross (x=27..39, y=6..12)
     cv.box(27, 6, 39, 12, c("coolwhite", 3), c("coolwhite", 0), c("coolwhite", 0), c("coolwhite", 0), c("white", 6))
     cv.vline(38, 7, 11, c("coolwhite", 3))
     cv.hline(28, 38, 11, c("coolwhite", 4))
-    # Crisp 5x5 Red Cross centered at (33, 9)
-    cv.hline(31, 35, 9, c("red", 4))
-    cv.vline(33, 7, 11, c("red", 4))
-    cv.pset(33, 8, c("red", 5))
-    cv.pset(32, 9, c("red", 5))
-    cv.pset(33, 11, c("red", 2))
-    cv.pset(35, 9, c("red", 2))
+    # Crisp 5x5 Emerald Medical Cross centered at (33, 9)
+    cv.hline(31, 35, 9, c("green", 3))
+    cv.vline(33, 7, 11, c("green", 3))
+    cv.pset(33, 8, c("green", 4))
+    cv.pset(32, 9, c("green", 4))
+    cv.pset(33, 11, c("green", 2))
+    cv.pset(35, 9, c("green", 2))
 
     # --- C. Front Slotted-Angle Steel Uprights (x=4..6 left, x=41..43 right, y=7..45) ---
     for y in range(7, 46):

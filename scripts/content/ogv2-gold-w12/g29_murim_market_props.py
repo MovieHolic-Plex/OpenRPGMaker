@@ -2586,25 +2586,37 @@ def generate_all(out_dir: Path, palette_path: Path = PALETTE_PATH) -> int:
     pal = PaletteBank(palette_path)
     allowed_rgb = load_palette(palette_path)
 
-    failed = 0
-    for filename, expected_size, builder in SPRITE_BUILDERS:
-        img = builder(pal)
-        if img.size != expected_size:
-            raise ValueError(f"{filename}: expected {expected_size}, got {img.size}")
-        out_path = out_dir / filename
-        img.save(out_path, format="PNG")
+    import shutil
+    import tempfile
 
-        rep = verify_sprite(out_path, allowed_rgb, forbid_pure_black=True)
-        status = "PASS" if rep.ok else "FAIL"
-        if not rep.ok:
-            failed += 1
-        err_s = f" | {'; '.join(rep.errors)}" if rep.errors else ""
-        print(
-            f"[{status}] {filename:36s} {rep.width:3d}x{rep.height:<3d} "
-            f"colors={rep.unique_colors:2d} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
-            f"pv={rep.palette_violations} av={rep.alpha_violations} "
-            f"sha={rep.pixel_sha256[:12]}{err_s}"
-        )
+    failed = 0
+    with tempfile.TemporaryDirectory(prefix="stage_g29_") as tmp_s:
+        stage_dir = Path(tmp_s)
+        staged: list[tuple[Path, Path]] = []
+        for filename, expected_size, builder in SPRITE_BUILDERS:
+            img = builder(pal)
+            if img.size != expected_size:
+                raise ValueError(f"{filename}: expected {expected_size}, got {img.size}")
+            stg_path = stage_dir / filename
+            img.save(stg_path, format="PNG")
+
+            rep = verify_sprite(stg_path, allowed_rgb, forbid_pure_black=True)
+            status = "PASS" if rep.ok else "FAIL"
+            if not rep.ok:
+                failed += 1
+            else:
+                staged.append((stg_path, out_dir / filename))
+            err_s = f" | {'; '.join(rep.errors)}" if rep.errors else ""
+            print(
+                f"[{status}] {filename:36s} {rep.width:3d}x{rep.height:<3d} "
+                f"colors={rep.unique_colors:2d} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
+                f"pv={rep.palette_violations} av={rep.alpha_violations} "
+                f"sha={rep.pixel_sha256[:12]}{err_s}"
+            )
+
+        if failed == 0:
+            for stg_path, dest_path in staged:
+                shutil.copy2(stg_path, dest_path)
 
     print(f"G29 Summary: {len(SPRITE_BUILDERS) - failed}/{len(SPRITE_BUILDERS)} PASS -> {out_dir}")
     return 1 if failed else 0

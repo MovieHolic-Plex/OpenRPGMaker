@@ -343,6 +343,154 @@ def build_all() -> None:
     wl["foliage"]   = scale_warmth_ramp(base["foliage"],   a_scale=1.08, b_scale=0.40, b_add=-0.016)
     wl["moss"]      = scale_warmth_ramp(base["moss"],      a_scale=0.95, b_scale=0.35, b_add=-0.014)
 
+    # -------------------------------------------------------------------------
+    # 7. SKY-ISLAND: Luminous Celeste Sky-Stone, Cloud-White Marble, Cyan Aether, Oxidized Wind-Bronze
+    # -------------------------------------------------------------------------
+    si = dict(base)
+    si["ink"]       = re_tint_ramp(base["ink"],       (-0.008, -0.036), (-0.008, -0.038))
+    si["kuro"]      = re_tint_ramp(base["kuro"],      (-0.008, -0.032), (-0.006, -0.024))
+    si["asphalt"]   = re_tint_ramp(base["asphalt"],   (-0.008, -0.030), (-0.006, -0.022))
+    si["concrete"]  = re_tint_ramp(base["concrete"],  (-0.008, -0.028), (-0.006, -0.018))
+    si["pavement"]  = re_tint_ramp(base["pavement"],  (-0.008, -0.028), (-0.006, -0.018))
+    si["stone"]     = re_tint_ramp(base["stone"],     (-0.007, -0.026), (-0.005, -0.016))
+    si["flagstone"] = re_tint_ramp(base["flagstone"], (-0.007, -0.024), (-0.005, -0.014))
+    si["white"]     = re_tint_ramp(base["white"],     (-0.007, -0.026), (-0.004, -0.012))
+    si["coolwhite"] = re_tint_ramp(base["coolwhite"], (-0.010, -0.032), (-0.006, -0.018))
+    si["cream"]     = re_tint_ramp(base["cream"],     (-0.006, -0.018), (-0.003, -0.008))
+    si["kinari"]    = re_tint_ramp(base["kinari"],    (-0.005, -0.016), (-0.003, -0.006))
+    si["kawara"]    = re_tint_ramp(base["kawara"],    (-0.012, -0.048), (-0.008, -0.030))
+    si["rooftile"]  = re_tint_ramp(base["rooftile"],  (-0.012, -0.044), (-0.008, -0.026))
+    si["steel"]     = re_tint_ramp(base["steel"],     (-0.010, -0.030), (-0.007, -0.020))
+    si["wood"]      = scale_warmth_ramp(base["wood"],      a_scale=0.68, b_scale=0.38, b_add=-0.008)
+    si["cedar"]     = scale_warmth_ramp(base["cedar"],     a_scale=0.62, b_scale=0.34, b_add=-0.008)
+    si["darkwood"]  = scale_warmth_ramp(base["darkwood"],  a_scale=0.68, b_scale=0.34, b_add=-0.006)
+    si["floorwood"] = scale_warmth_ramp(base["floorwood"], a_scale=0.62, b_scale=0.34, b_add=-0.008)
+    si["foliage"]   = scale_warmth_ramp(base["foliage"],   a_scale=1.10, b_scale=0.44, b_add=-0.016)
+    si["lawn"]      = scale_warmth_ramp(base["lawn"],      a_scale=1.10, b_scale=0.44, b_add=-0.016)
+    si["moss"]      = scale_warmth_ramp(base["moss"],      a_scale=1.02, b_scale=0.40, b_add=-0.016)
+    si["yellow"]    = scale_warmth_ramp(base["yellow"],    a_scale=0.58, b_scale=0.50, b_add=-0.004)
+    si["straw"]     = scale_warmth_ramp(base["straw"],     a_scale=0.52, b_scale=0.44, b_add=-0.006)
+
+    # -------------------------------------------------------------------------
+    # 8. PREHISTORIC: Bleached Mammoth Bone, Volcanic Basalt/Obsidian, Primeval Fern Emerald, Red Ochre
+    # -------------------------------------------------------------------------
+    pr = dict(base)
+    pr["ink"]       = re_tint_ramp(base["ink"],       (-0.004, -0.024), (-0.004, -0.024))
+    pr["kuro"]      = re_tint_ramp(base["kuro"],      (-0.005, -0.024), (-0.005, -0.020))
+    pr["asphalt"]   = re_tint_ramp(base["asphalt"],   (-0.006, -0.024), (-0.005, -0.018))
+    pr["concrete"]  = re_tint_ramp(base["concrete"],  (-0.005, -0.020), (-0.004, -0.012))
+    pr["pavement"]  = re_tint_ramp(base["pavement"],  (-0.005, -0.020), (-0.004, -0.012))
+    pr["stone"]     = re_tint_ramp(base["stone"],     (-0.005, -0.020), (-0.004, -0.012))
+    pr["flagstone"] = re_tint_ramp(base["flagstone"], (-0.004, -0.016), (-0.003, -0.010))
+    # Bleached mammoth ivory & skull bone (clean bone-ivory, not mustard!)
+    pr["white"]     = re_tint_ramp(base["white"],     (-0.003, -0.014), (-0.001, -0.004))
+    pr["coolwhite"] = re_tint_ramp(base["coolwhite"], (-0.006, -0.022), (-0.004, -0.012))
+    pr["cream"]     = scale_warmth_ramp(base["cream"],     a_scale=0.55, b_scale=0.45, b_add=-0.004)
+    pr["kinari"]    = scale_warmth_ramp(base["kinari"],    a_scale=0.58, b_scale=0.45, b_add=-0.004)
+    # Lush cycad / giant-fern emerald & deep jungle moss
+    pr["foliage"]   = scale_warmth_ramp(base["foliage"],   a_scale=1.14, b_scale=0.42, b_add=-0.016)
+    pr["lawn"]      = scale_warmth_ramp(base["lawn"],      a_scale=1.12, b_scale=0.42, b_add=-0.016)
+    pr["moss"]      = scale_warmth_ramp(base["moss"],      a_scale=1.05, b_scale=0.38, b_add=-0.014)
+    # Natural cured hide, driftwood & red-ochre earth
+    pr["wood"]      = scale_warmth_ramp(base["wood"],      a_scale=0.76, b_scale=0.44, b_add=-0.005)
+    pr["cedar"]     = scale_warmth_ramp(base["cedar"],     a_scale=0.72, b_scale=0.40, b_add=-0.005)
+    pr["darkwood"]  = scale_warmth_ramp(base["darkwood"],  a_scale=0.78, b_scale=0.40, b_add=-0.004)
+    pr["soil"]      = scale_warmth_ramp(base["soil"],      a_scale=0.88, b_scale=0.46, b_add=-0.004)
+    pr["earth"]     = scale_warmth_ramp(base["earth"],     a_scale=0.86, b_scale=0.44, b_add=-0.004)
+    pr["brick"]     = scale_warmth_ramp(base["brick"],     a_scale=1.08, b_scale=0.44, b_add=-0.006)
+    pr["straw"]     = scale_warmth_ramp(base["straw"],     a_scale=0.58, b_scale=0.46, b_add=-0.004)
+    pr["yellow"]    = scale_warmth_ramp(base["yellow"],    a_scale=0.65, b_scale=0.52, b_add=-0.004)
+
+    # -------------------------------------------------------------------------
+    # 9. SNOW-NORTH: Glacial Ice-Blue, Crisp Frost-Snow White, Dark Nordic Spruce, Fjord Granite
+    # -------------------------------------------------------------------------
+    sn = dict(base)
+    sn["ink"]       = re_tint_ramp(base["ink"],       (-0.008, -0.040), (-0.008, -0.042))
+    sn["kuro"]      = re_tint_ramp(base["kuro"],      (-0.008, -0.036), (-0.007, -0.028))
+    sn["asphalt"]   = re_tint_ramp(base["asphalt"],   (-0.008, -0.034), (-0.007, -0.026))
+    sn["concrete"]  = re_tint_ramp(base["concrete"],  (-0.009, -0.032), (-0.007, -0.022))
+    sn["pavement"]  = re_tint_ramp(base["pavement"],  (-0.009, -0.032), (-0.007, -0.022))
+    sn["stone"]     = re_tint_ramp(base["stone"],     (-0.008, -0.030), (-0.006, -0.020))
+    sn["flagstone"] = re_tint_ramp(base["flagstone"], (-0.008, -0.028), (-0.006, -0.018))
+    sn["ibushi"]    = re_tint_ramp(base["ibushi"],    (-0.008, -0.030), (-0.006, -0.020))
+    sn["steel"]     = re_tint_ramp(base["steel"],     (-0.010, -0.034), (-0.008, -0.024))
+    # Pure crisp snowdrift white & glacial frost-blue (ZERO yellow snow!)
+    sn["white"]     = re_tint_ramp(base["white"],     (-0.008, -0.030), (-0.005, -0.016))
+    sn["coolwhite"] = re_tint_ramp(base["coolwhite"], (-0.012, -0.038), (-0.008, -0.022))
+    sn["cream"]     = re_tint_ramp(base["cream"],     (-0.008, -0.024), (-0.005, -0.012))
+    sn["kinari"]    = re_tint_ramp(base["kinari"],    (-0.007, -0.022), (-0.004, -0.010))
+    # Cold weathered Nordic spruce & dark pine tar timber
+    sn["wood"]      = scale_warmth_ramp(base["wood"],      a_scale=0.62, b_scale=0.30, b_add=-0.010)
+    sn["cedar"]     = scale_warmth_ramp(base["cedar"],     a_scale=0.58, b_scale=0.28, b_add=-0.010)
+    sn["darkwood"]  = scale_warmth_ramp(base["darkwood"],  a_scale=0.64, b_scale=0.28, b_add=-0.008)
+    sn["floorwood"] = scale_warmth_ramp(base["floorwood"], a_scale=0.58, b_scale=0.30, b_add=-0.010)
+    sn["rooftile"]  = re_tint_ramp(base["rooftile"],  (-0.010, -0.036), (-0.007, -0.022))
+    sn["foliage"]   = scale_warmth_ramp(base["foliage"],   a_scale=1.08, b_scale=0.32, b_add=-0.022)
+    sn["lawn"]      = scale_warmth_ramp(base["lawn"],      a_scale=1.06, b_scale=0.32, b_add=-0.022)
+    sn["moss"]      = scale_warmth_ramp(base["moss"],      a_scale=0.96, b_scale=0.30, b_add=-0.020)
+    sn["straw"]     = scale_warmth_ramp(base["straw"],     a_scale=0.48, b_scale=0.34, b_add=-0.008)
+    sn["yellow"]    = scale_warmth_ramp(base["yellow"],    a_scale=0.58, b_scale=0.46, b_add=-0.006)
+
+    # -------------------------------------------------------------------------
+    # 10. SENGOKU-EDO: Crisp White Shikkui Castle Plaster, Ibushi Kawara, Ishigaki Granite, Indigo & Vermilion
+    # -------------------------------------------------------------------------
+    se = dict(base)
+    se["ink"]       = re_tint_ramp(base["ink"],       (-0.006, -0.030), (-0.006, -0.032))
+    se["kuro"]      = re_tint_ramp(base["kuro"],      (-0.006, -0.026), (-0.005, -0.020))
+    se["asphalt"]   = re_tint_ramp(base["asphalt"],   (-0.006, -0.024), (-0.005, -0.018))
+    se["concrete"]  = re_tint_ramp(base["concrete"],  (-0.006, -0.024), (-0.005, -0.016))
+    se["pavement"]  = re_tint_ramp(base["pavement"],  (-0.006, -0.024), (-0.005, -0.016))
+    se["stone"]     = re_tint_ramp(base["stone"],     (-0.006, -0.024), (-0.005, -0.014))
+    se["flagstone"] = re_tint_ramp(base["flagstone"], (-0.006, -0.020), (-0.004, -0.012))
+    se["ibushi"]    = re_tint_ramp(base["ibushi"],    (-0.007, -0.028), (-0.005, -0.018))
+    se["kawara"]    = re_tint_ramp(base["kawara"],    (-0.008, -0.034), (-0.006, -0.020))
+    # Pure Himeji Shikkui white lime plaster & clean Shoji washi paper!
+    se["white"]     = re_tint_ramp(base["white"],     (-0.006, -0.022), (-0.003, -0.010))
+    se["coolwhite"] = re_tint_ramp(base["coolwhite"], (-0.009, -0.028), (-0.006, -0.016))
+    se["cream"]     = re_tint_ramp(base["cream"],     (-0.005, -0.016), (-0.002, -0.006))
+    se["kinari"]    = re_tint_ramp(base["kinari"],    (-0.003, -0.012), (-0.001, -0.004))
+    # Aged Hinoki cypress & dark smoke-stained Keyaki beams
+    se["wood"]      = scale_warmth_ramp(base["wood"],      a_scale=0.72, b_scale=0.36, b_add=-0.008)
+    se["cedar"]     = scale_warmth_ramp(base["cedar"],     a_scale=0.68, b_scale=0.34, b_add=-0.008)
+    se["darkwood"]  = scale_warmth_ramp(base["darkwood"],  a_scale=0.74, b_scale=0.32, b_add=-0.006)
+    se["floorwood"] = scale_warmth_ramp(base["floorwood"], a_scale=0.68, b_scale=0.36, b_add=-0.006)
+    se["rooftile"]  = re_tint_ramp(base["rooftile"],  (-0.008, -0.032), (-0.006, -0.018))
+    # Igusa tatami rush green-straw & Japanese pine emerald
+    se["straw"]     = re_tint_ramp(base["straw"],     (-0.010, +0.002), (-0.008, +0.006))
+    se["yellow"]    = scale_warmth_ramp(base["yellow"],    a_scale=0.60, b_scale=0.50, b_add=-0.004)
+    se["red"]       = scale_warmth_ramp(base["red"],       a_scale=1.12, b_scale=0.42, b_add=-0.010)
+    se["foliage"]   = scale_warmth_ramp(base["foliage"],   a_scale=1.06, b_scale=0.44, b_add=-0.014)
+    se["moss"]      = scale_warmth_ramp(base["moss"],      a_scale=1.00, b_scale=0.42, b_add=-0.014)
+
+    # -------------------------------------------------------------------------
+    # 11. PIRATE-ISLES: Caribbean Turquoise Lagoon, Bleached Coral Limestone, Ship-Teak, Barnacle-Slate
+    # -------------------------------------------------------------------------
+    pi = dict(base)
+    pi["ink"]       = re_tint_ramp(base["ink"],       (-0.007, -0.032), (-0.007, -0.034))
+    pi["kuro"]      = re_tint_ramp(base["kuro"],      (-0.007, -0.028), (-0.006, -0.022))
+    pi["asphalt"]   = re_tint_ramp(base["asphalt"],   (-0.007, -0.026), (-0.006, -0.020))
+    pi["concrete"]  = re_tint_ramp(base["concrete"],  (-0.006, -0.022), (-0.004, -0.014))
+    pi["pavement"]  = re_tint_ramp(base["pavement"],  (-0.006, -0.022), (-0.004, -0.014))
+    pi["stone"]     = re_tint_ramp(base["stone"],     (-0.006, -0.022), (-0.004, -0.012))
+    pi["flagstone"] = re_tint_ramp(base["flagstone"], (-0.005, -0.018), (-0.004, -0.010))
+    pi["steel"]     = re_tint_ramp(base["steel"],     (-0.009, -0.028), (-0.007, -0.018))
+    # Sun-bleached Caribbean whitewash, canvas sailcloth & coral limestone (no muddy sepia!)
+    pi["white"]     = re_tint_ramp(base["white"],     (-0.005, -0.020), (-0.003, -0.008))
+    pi["coolwhite"] = re_tint_ramp(base["coolwhite"], (-0.009, -0.028), (-0.006, -0.016))
+    pi["cream"]     = scale_warmth_ramp(base["cream"],     a_scale=0.52, b_scale=0.42, b_add=-0.004)
+    pi["kinari"]    = scale_warmth_ramp(base["kinari"],    a_scale=0.55, b_scale=0.44, b_add=-0.004)
+    # Salt-weathered ship teak, tarred hull mahogany & palm thatch
+    pi["wood"]      = scale_warmth_ramp(base["wood"],      a_scale=0.74, b_scale=0.40, b_add=-0.006)
+    pi["cedar"]     = scale_warmth_ramp(base["cedar"],     a_scale=0.68, b_scale=0.36, b_add=-0.006)
+    pi["darkwood"]  = scale_warmth_ramp(base["darkwood"],  a_scale=0.76, b_scale=0.36, b_add=-0.005)
+    pi["floorwood"] = scale_warmth_ramp(base["floorwood"], a_scale=0.68, b_scale=0.38, b_add=-0.006)
+    pi["foliage"]   = scale_warmth_ramp(base["foliage"],   a_scale=1.12, b_scale=0.44, b_add=-0.016)
+    pi["lawn"]      = scale_warmth_ramp(base["lawn"],      a_scale=1.10, b_scale=0.44, b_add=-0.016)
+    pi["moss"]      = scale_warmth_ramp(base["moss"],      a_scale=1.02, b_scale=0.40, b_add=-0.016)
+    pi["straw"]     = scale_warmth_ramp(base["straw"],     a_scale=0.56, b_scale=0.46, b_add=-0.004)
+    pi["yellow"]    = scale_warmth_ramp(base["yellow"],    a_scale=0.66, b_scale=0.54, b_add=-0.003)
+    pi["red"]       = scale_warmth_ramp(base["red"],       a_scale=1.10, b_scale=0.44, b_add=-0.008)
+
     specs = [
         ("hunter-gate.json", "헌터·현대 게이트 전용 쿨톤 잠금 팔레트 — 쿨 화강석·브러시드 플래티넘·사파이어/시안 마나 (황변 제거)", hg),
         ("gothic-manor.json", "고딕 저택·추리 전용 월광 쿨톤 잠금 팔레트 — 프러시안 슬레이트·앤티크 실버·블러드 크림슨·흑호두목", gm),
@@ -350,6 +498,11 @@ def build_all() -> None:
         ("murim-wuxia.json", "무림 강호 전용 잠금 팔레트 — 청기와(靑瓦)·강남 백회벽·화선지·청회 화강석·주칠(朱漆) 진홍", mu),
         ("farm-valley.json", "농장·목장 힐링 라이프 전용 잠금 팔레트 — 맑은 봄날 순백 회벽·쿨 리버스톤·청록 목초지·내추럴 애쉬오크", fm),
         ("wasteland-ruins.json", "포스트 아포칼립스 황무지 전용 잠금 팔레트 — 벙커 애쉬 그레이·건메탈·탈색 군용 캔버스·산화 적청 대비", wl),
+        ("sky-island.json", "천공 부유섬 전용 잠금 팔레트 — 셀레스트 천공석·순백 운해 대리석·시안 에테르 수정·청동 풍차", si),
+        ("prehistoric.json", "선사 공룡·원시 부족 전용 잠금 팔레트 — 탈색 매머드 상아뼈·현무암/흑요석·양치 밀림 에메랄드·적토 안료", pr),
+        ("snow-north.json", "북방 설원·바이킹 전용 잠금 팔레트 — 빙하 아이스블루·순백 설원·다크 가문비나무·피오르 화강암", sn),
+        ("sengoku-edo.json", "전국·에도 시대 전용 잠금 팔레트 — 순백 백회벽(漆喰)·이부시 기와·이시가키 화강석·주칠/남색 노렌", se),
+        ("pirate-isles.json", "대항해 해적 군도 전용 잠금 팔레트 — 카리브 청록 라군·산호 석회암·해풍 티크 선체·진홍 범포·함포 주철", pi),
     ]
 
     for fname, doc, ramps in specs:

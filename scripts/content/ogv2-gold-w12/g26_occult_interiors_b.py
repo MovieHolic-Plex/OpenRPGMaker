@@ -347,15 +347,15 @@ class PixelCanvas:
             self.hline(x0 + 1, x1 - 1, lid_y, "coolwhite", 2)
             self.p(mx, lid_y, "steel", 1)
 
-        # Crisp red cross centered on lower front face
+        # Crisp emerald medical cross centered on lower front face
         cx = (x0 + x1) // 2
         cy = (y0 + y1 + 1) // 2 + (1 if (y1 - y0) >= 6 else 0)
-        self.p(cx, cy, "red", 3)
-        self.p(cx - 1, cy, "red", 3)
-        self.p(cx + 1, cy, "red", 2)
-        self.p(cx, cy - 1, "red", 4)
+        self.p(cx, cy, "green", 3)
+        self.p(cx - 1, cy, "green", 3)
+        self.p(cx + 1, cy, "green", 2)
+        self.p(cx, cy - 1, "green", 4)
         if cy + 1 < y1:
-            self.p(cx, cy + 1, "red", 2)
+            self.p(cx, cy + 1, "green", 2)
 
     def verify_locked_palette(self) -> tuple[int, int, int]:
         """Return (palette_violations, alpha_violations, pure_black_pixels)."""
@@ -522,12 +522,12 @@ def draw_broken_med_cabinet(pal: PaletteBank) -> PixelCanvas:
     c.fill_rect(8, 29, 14, 33, "white", 5)
     c.hline(8, 14, 29, "white", 6)
     c.vline(14, 29, 33, "coolwhite", 2)
-    # Red cross on inner first-aid box
-    c.p(11, 31, "red", 3)
-    c.p(10, 31, "red", 4)
-    c.p(12, 31, "red", 2)
-    c.p(11, 30, "red", 4)
-    c.p(11, 32, "red", 2)
+    # Emerald cross on inner first-aid box
+    c.p(11, 31, "green", 3)
+    c.p(10, 31, "green", 4)
+    c.p(12, 31, "green", 2)
+    c.p(11, 30, "green", 4)
+    c.p(11, 32, "green", 2)
     # Two rolled sterile white gauze bandage cylinders (x=16..21, y=30..33)
     for gx in (16, 19):
         c.fill_rect(gx, 30, gx + 2, 33, "coolwhite", 4)

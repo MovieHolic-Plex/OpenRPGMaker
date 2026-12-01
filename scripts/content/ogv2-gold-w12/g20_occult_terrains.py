@@ -741,32 +741,42 @@ def main() -> None:
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     args = ap.parse_args()
 
+    import shutil
+    import tempfile
+
     out_dir: Path = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     allowed = load_palette(PALETTE_PATH)
 
-    for fname, fn, cap_dl, cap_adj in SPECS:
-        im = fn()
-        out_path = out_dir / fname
-        im.save(out_path, format="PNG")
-        rep = verify_sprite(
-            out_path,
-            allowed,
-            forbid_pure_black=True,
-            max_oklab_dl=cap_dl,
-            max_adj_dl=cap_adj,
-        )
-        seam_dl = torus_seam_adj_dl(im)
-        status = "OK" if (rep.ok and rep.opaque_pixels == 4096 and seam_dl <= cap_adj * 1.35) else "FAIL"
-        print(
-            f"[{status}] {fname:28s} {rep.width}x{rep.height} "
-            f"op={rep.opaque_pixels} col={rep.unique_colors} "
-            f"pv={rep.palette_violations} av={rep.alpha_violations} blk={rep.pure_black_pixels} "
-            f"dL={rep.oklab_dl_span:.2f}/{cap_dl:.1f} adj={rep.adj_oklab_dl:.2f}/{cap_adj:.1f} "
-            f"seam={seam_dl:.2f}"
-        )
-        if status != "OK":
-            raise SystemExit(f"Verification failed for {fname}: {rep.errors}")
+    with tempfile.TemporaryDirectory(prefix="stage_g20_") as tmp_s:
+        stage_dir = Path(tmp_s)
+        staged: list[tuple[Path, Path]] = []
+        for fname, fn, cap_dl, cap_adj in SPECS:
+            im = fn()
+            stg_path = stage_dir / fname
+            im.save(stg_path, format="PNG")
+            rep = verify_sprite(
+                stg_path,
+                allowed,
+                forbid_pure_black=True,
+                max_oklab_dl=cap_dl,
+                max_adj_dl=cap_adj,
+            )
+            seam_dl = torus_seam_adj_dl(im)
+            status = "OK" if (rep.ok and rep.opaque_pixels == 4096 and seam_dl <= cap_adj * 1.35) else "FAIL"
+            print(
+                f"[{status}] {fname:28s} {rep.width}x{rep.height} "
+                f"op={rep.opaque_pixels} col={rep.unique_colors} "
+                f"pv={rep.palette_violations} av={rep.alpha_violations} blk={rep.pure_black_pixels} "
+                f"dL={rep.oklab_dl_span:.2f}/{cap_dl:.1f} adj={rep.adj_oklab_dl:.2f}/{cap_adj:.1f} "
+                f"seam={seam_dl:.2f}"
+            )
+            if status != "OK":
+                raise SystemExit(f"Verification failed for {fname}: {rep.errors}")
+            staged.append((stg_path, out_dir / fname))
+
+        for stg_path, dest_path in staged:
+            shutil.copy2(stg_path, dest_path)
 
 
 if __name__ == "__main__":

@@ -1475,10 +1475,10 @@ def build_healing_pod(ramps: dict[str, list[RGBA]]) -> PixelCanvas:
     cv.line(42, 18, 44, 24, c("steel", 1))
     cv.vline(43, 24, 40, c("navy", 0))
     cv.hline(37, 43, 40, c("navy", 0))
-    # Crisp Medical Cross Emblem on the Foot Cowl (`red[4]` on `white[6]` badge!)
+    # Crisp Emerald Medical Cross Emblem on the Foot Cowl (`green[3]` on `white[6]` badge!)
     cv.box(38, 25, 42, 29, c("coolwhite", 4), c("white", 6), c("coolwhite", 1), c("coolwhite", 1), c("white", 6))
-    cv.hline(39, 41, 27, c("red", 4))
-    cv.vline(40, 26, 28, c("red", 4))
+    cv.hline(39, 41, 27, c("green", 3))
+    cv.vline(40, 26, 28, c("green", 3))
 
     # 4) Seamless Lower Medical Bed Chassis Skirt, Control Bay & Shock Plinth (x=13..37, y=31..41)
     cv.hline(13, 37, 31, c("white", 6))        # continuous bright upper chassis lip!

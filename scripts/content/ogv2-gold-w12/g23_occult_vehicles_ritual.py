@@ -1000,14 +1000,12 @@ def build_oz_veh_quarantine_ambulance(pal: FablePalette) -> PixelCanvas:
     cv.put_rc(11, 14, "red", 3)
     cv.put(11, 15, pal.c("yellow", 5))
 
-    # Crisp Korean `119` Pixel Emblem + EMS Cross (x=16..23, y=13..17)
-    # Digits `1` (x=16), `1` (x=18), `9` (x=20..22) in bold crimson red!
-    cv.vline(16, 13, 17, pal.c("red", 3))
-    cv.vline(18, 13, 17, pal.c("red", 3))
-    cv.fill_rect(20, 13, 22, 15, pal.c("red", 3))
-    cv.put(21, 14, wh6)
-    cv.vline(22, 13, 17, pal.c("red", 3))
-    cv.hline(20, 22, 17, pal.c("red", 3))
+    # Universal Emerald Star-of-Life / EMS Cross Emblem (x=17..21, y=13..17)
+    cv.fill_rect(17, 14, 21, 16, pal.c("green", 3))
+    cv.fill_rect(18, 13, 20, 17, pal.c("green", 3))
+    cv.put(19, 13, pal.c("green", 4))
+    cv.put(17, 15, pal.c("green", 4))
+    cv.put(19, 15, wh6)
 
     # Full-Length Korean Quarantine Green / Yellow / Red Stripe Band (y=19..22)
     for x in range(5, 50):

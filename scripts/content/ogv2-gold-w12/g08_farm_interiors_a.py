@@ -2273,8 +2273,10 @@ def generate_all(
         written.append(dest)
 
         if x4_dir is not None:
+            x4_dir.mkdir(parents=True, exist_ok=True)
             img_x4 = img.resize((img.width * 4, img.height * 4), Image.Resampling.NEAREST)
-            img_x4.save(x4_dir / filename, format="PNG")
+            x4_name = f"{Path(filename).stem}-x4.png" if x4_dir.resolve() == out_dir.resolve() else filename
+            img_x4.save(x4_dir / x4_name, format="PNG")
 
         print(f"[G08 OK] {filename:34s} {img.width:2d}x{img.height:2d} -> {dest}")
 

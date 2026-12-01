@@ -234,6 +234,14 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
       "chapter.labels": "Value (integer string) → label, e.g. {\"1\":\"Chapter 1\"}.",
     },
   },
+  recommend_opening_engine: {
+    d: "Recommend the best OPRN opening engine from the 5 Core Engines (hd2d-diorama, 2d-animatic+depth-mesh-25d, ps1-retro-3d, pixelated-3d, voxel-baked-ao) for a game's genre, setting, mood, and style preference, returning bundled HD-2D sprite IDs and next authoring tool.",
+    p: { genre: "Game genre.", setting: "World/setting.", mood: "Atmosphere (dawn|dusk|noir|cozy|epic|horror).", stylePreference: "Explicit engine/style preference." },
+  },
+  compose_3d_opening: {
+    d: "Compose a declarative WebGL 3D/2.5D multi-shot opening in ONE call using hd2d-diorama, depth-mesh-25d, ps1-retro-3d, pixelated-3d, or voxel-baked-ao. Preserves author_opening_stage.",
+    p: { spec: "Declarative Opening3DEngineSpec with engine, title, subtitle, placements/modules, and 1..8 camera shots.", musicResourceId: "Looping BGM resourceId.", target: "opening (default) | title-intro." },
+  },
   compose_opening: {
     d: "Compose a full-bleed 480×270 cinematic opening in ONE call (full-color Ken Burns key-cg without 64-color posterization, live map-tour, beat-synced title-card, optional landscape parallax, captions, transitions, bundled SFX with BGM ducking). Preserves author_opening_stage.",
     p: { shots: "Ordered 2–6 shots with template (key-cg|map-tour|title-card|day-sky|sunset-sky|night-sky|cloud-sea|mountains|sea), mood (dark|noir|warm|dusk|bright for title-card), motion, fx[], sfx, transition, captions[], resourceId, mapId, focus, title, subtitle.", bpm: "Tempo for beat alignment (default 80).", musicResourceId: "Looping BGM for the opening.", letterbox: "Bar ratio 0..0.2 (default 0.12)." },
@@ -364,7 +372,7 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     hide: ["onSolve.beats"],
   },
   make_gallery_room: { d: "Assemble an Ib-style gallery/examine room: N examine spots + an item-gate or switch-sequence puzzle + optional ending switch." },
-  fill_region: { d: "Fill a rect with a material (tile label, e.g. '물' water / '잔디' grass). On beodeul_city use material:'버들항 물' (Beodeul water) with referencePurpose:'beodeul-city-water'. shape:'ellipse' optional." },
+  fill_region: { d: "Fill a rect or path with a material (tile label, e.g. '연못' emerald pond / '강' crystal azure / '호수' cobalt lake / '샘물' spring mint / '노을' sunset amber / '달빛' moonlit indigo / '온천' milky onsen / '빙하' glacial ice / '늪' forest marsh / '별빛' starlight spring / '벚꽃 못' sakura pond / '바다' tropical reef / '운하' stone canal / '잔디' grass). On beodeul_city, natural waters automatically graft 8-frame seamless ripples + curved ground-matched shoreline banks and depth bands. shape:'ellipse'|'circle' optional." },
   store_game_reviews: { d: "Read player reviews of this game on the store: summary labels, recent reviews, complaint topics." },
   store_review_reply: { d: "Show an edit card with a reply to one review; the user posts it (this tool posts nothing)." },
   store_game_changes: { d: "Read material for an update post: changes against the store version, script changes, next version number, picture paths." },

@@ -1,0 +1,103 @@
+{
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "cycle": 1,
+  "items": [
+    {
+      "id": "beodeul_water_clear_brook",
+      "verdict": "FAIL",
+      "score": 5.4,
+      "sha256": "b0d2ec349db0e2e043fa584a655bae111fd587dd82f55e80d4dda2203f1658b2",
+      "defects": [
+        "B00_LANDMARK_REPEAT: High-contrast white-cyan crest (x~4..7, y~4..5) and static grey-taupe 3x1 pebble dash (x~10..12, y~12) in b00 stamp in a rigid 16px 2x6 grid down the 2-wide vertical channel and around the 5x4 pool perimeter.",
+        "FRAME_SEAM: Static grey 3x1 dashes and sparse 1-crest spacing in the outer 1-tile ring (m != 255) visibly separate from the denser 3x2 m == 255 interior (and leave 4 frozen grey bars across row 0 of f0..f6).",
+        "UNNATURAL_RIM: Artificial ruler-straight light-grey mortared concrete/ashlar canal wall clashes with a natural clear forest/meadow brook on grass.",
+        "FLAT_34_BANK: Cookie-cutter straight brick-jointed N=0 wall with mechanical dotted white zipper waterline, 1px white comb-teeth sticking up from S=0, and vertical white lane-dashes on W=0/E=0.",
+        "ANIM_MOTION: The 3x1 grey stone dash at y~12 in b00 and periodic white edge teeth remain 100% static/frozen across f0, f2, f4, f6."
+      ],
+      "fix_prescription": "Strip all bright white crests and the static 3x1 grey pebble dash (y~12) from b00; fill b00 exclusively with low-contrast, tile-seamless woven cyan-teal ripple bands matching b01..b03 background density (gold_dungeon_water style) and reserve bright specular glints for m == 255 (b01..b03). Replace the straight grey concrete canal wall with an organic scalloped river-cobble/earth 3/4 bank (N=0 undulating 1-2px with dark undercut waterline shadow, natural stone/earth E/W/S lips, zero white comb-teeth)."
+    },
+    {
+      "id": "beodeul_water_deep_sea",
+      "verdict": "FAIL",
+      "score": 4.8,
+      "sha256": "871770532c7de74079cfaba1ffedd64c595e8a90f40941d724021c83b6094a31",
+      "defects": [
+        "B00_LANDMARK_REPEAT: Stark pure-white 4px bar (x~4..7, y~4..5) and mid-grey 3x1 block (x~10..12, y~12) against midnight-navy water repeat in two glaring highway-lane columns down the 2-wide channel and around the pool border.",
+        "FRAME_SEAM: Frozen mid-grey 3x1 blocks in b00 frame the 1-tile perimeter (and row 0 of f0..f6) while completely absent from the 3x2 m == 255 interior.",
+        "UNNATURAL_RIM: Light-grey mortared concrete swimming-pool coping clashes strongly with a deep sapphire ocean on grass and coastal terrain.",
+        "FLAT_34_BANK: Ruler-straight brick-jointed N=0 canal wall, mechanical white zipper dashes under N=0, vertical white dashes on W=0/E=0, and 1px white comb-teeth along S=0.",
+        "ANIM_MOTION: Static mid-grey 3x1 blocks at y~12 in b00 and stark white border teeth stay completely frozen across f0, f2, f4, f6."
+      ],
+      "fix_prescription": "Remove the stark white bar and static mid-grey 3x1 block from b00; paint b00 with continuous low-contrast deep-sapphire/navy diagonal swell bands (2-3 close dark-blue tones, zero pure-white pixels) matching b01..b03 swell density, keeping whitecaps cushioned by mid-cobalt transitions inside b01..b03 (m == 255) only. Replace the light-grey concrete pool curb with an irregular dark wet-basalt/sea-cliff 3/4 rock rim with deep abyssal waterline shadow and zero white comb-teeth on S/E/W."
+    },
+    {
+      "id": "beodeul_water_jade_pond",
+      "verdict": "FAIL",
+      "score": 6.1,
+      "sha256": "aeab3f4daace76d983b83314c0c8dae77eab77c9fe64f0ffd2f41d75e76a5434",
+      "defects": [
+        "B00_LANDMARK_REPEAT: Bright pale-jade/mint 4px crest (x~4..7, y~4..5) and static light-grey 3x1 block (x~10..12, y~12) in b00 repeat in a rigid 16px grid down both columns of the 2-wide channel and around the pool perimeter.",
+        "FRAME_SEAM: Static light-grey 3x1 blocks in b00 (4 frozen grey bars in row 0 of f0..f6) and single-crest layout create a visible 1-tile border seam around the 3x2 m == 255 interior.",
+        "FLAT_34_BANK: Shallow 1-course flat N=0 strip sits over a mechanical dotted mint zipper rather than a deep 2-course masonry drop (cf. gold_canal_water), with artificial 1px mint comb-teeth along S=0 and vertical dashes on W=0/E=0.",
+        "ANIM_MOTION: Frozen light-grey 3x1 blocks at y~12 in b00 sit motionlessly across f0, f2, f4, f6 while jade ripples move around them."
+      ],
+      "fix_prescription": "Delete the static light-grey 3x1 block at y~12 and the isolated bright mint crest from b00; fill b00 with seamless low-contrast deep-jade/emerald shimmer bands matching b01..b03 base density (gold_canal_water style), keeping bright pale-jade glints solely in b01..b03 (m == 255). Deepen N=0 into a true 2-course mossy dressed-stone sanctuary wall with a continuous dark submerged shadow line and clean stone E/W/S curbs without mint comb-teeth."
+    },
+    {
+      "id": "beodeul_water_marsh_bog",
+      "verdict": "FAIL",
+      "score": 5.2,
+      "sha256": "2f8a1985ce43c84a6b4cd3c7570acdbe21a5d335bfb88aa09bfa8ee5fddffb4f",
+      "defects": [
+        "B00_LANDMARK_REPEAT: Bright olive-green scum clump (x~4..7, y~4..5) and static brown 3x1 bar (x~10..12, y~12) in b00 repeat in a rigid 16px grid down the 2-wide channel and around the 5x4 pool border.",
+        "FRAME_SEAM: Static brown 3x1 bars appear only in the m != 255 outer ring (and row 0 of f0..f6) while bog-gas bubble rings appear only in m == 255, creating a sharp 1-tile perimeter seam.",
+        "UNNATURAL_RIM: Ruler-straight mortared brown brick/plank canal wall makes a wild peat marsh bog look like dirty water in a rectangular brick planter box on both grass and stone.",
+        "FLAT_34_BANK: Rigid straight N=0 brick strip with 90-degree mitered corners and regular green comb-teeth on S=0 instead of an organic undercut peat/mud bank (cf. gold_dungeon_water).",
+        "ANIM_MOTION: Frozen brown 3x1 bars at y~12 in b00 remain static across f0, f2, f4, f6."
+      ],
+      "fix_prescription": "Remove the static brown 3x1 bar and isolated bright green clump from b00; construct b00 from seamless low-contrast woven dark-olive/peat-mud ripples matching b01..b03 background density, keeping duckweed accents and animated bog-gas bubble rings inside b01..b03 (m == 255). Replace the straight brown brick trough wall with an irregular scalloped dark peat-mud and root-undercut 3/4 bank modeled on gold_dungeon_water (undulating N=0 overhang, dark mud shadow, zero comb-teeth)."
+    },
+    {
+      "id": "beodeul_water_surf_foam",
+      "verdict": "FAIL",
+      "score": 5.0,
+      "sha256": "a540c691653eeb8933f11a821ed8c2daadca7388d7f6e2caa0f844a022fbaa6c",
+      "defects": [
+        "B00_LANDMARK_REPEAT: Dominant white surf bar (x~4..7, y~4..5) and static tan 3x1 block (x~10..12, y~12) in b00 stamp in two rigid 16px columns down the 2-wide channel and around the pool border.",
+        "FRAME_SEAM: Frozen tan 3x1 blocks in b00 (row 0 of f0..f6 and 1-tile pool ring) and single-bar spacing visibly separate from the wider double-foam surf patches in m == 255.",
+        "UNNATURAL_RIM: Vertical mortared tan brick / lumber retaining wall with 90-degree corners looks like a rectangular wooden sandbox rather than a coastal surf/reef edge.",
+        "FLAT_34_BANK: Cookie-cutter straight canal wall on N=0, mechanical 1px white comb-teeth along S=0, and vertical white lane-dashes on W=0/E=0.",
+        "ANIM_MOTION: Static tan 3x1 blocks at y~12 in b00 and periodic white edge teeth remain frozen across f0, f2, f4, f6."
+      ],
+      "fix_prescription": "Remove the static tan 3x1 block and isolated bright white bar from b00; fill b00 with seamless low-to-mid contrast turquoise/aquamarine wavelet bands matching b01..b03 base density so narrow channels have zero 16px stamps, keeping bright white breaking-surf foam patches in b01..b03 (m == 255). Replace the mortared tan brick canal wall with a scalloped warm wet-sand / reef-limestone 3/4 coastal shelf with organic undulating waterline shading and contoured E/W/S lips without comb-teeth."
+    },
+    {
+      "id": "beodeul_water_mountain_rapid",
+      "verdict": "FAIL",
+      "score": 5.1,
+      "sha256": "6b24398268ba625e36d8988f63db78b1a0bb82405a506baf048f7f50592bbafa",
+      "defects": [
+        "B00_LANDMARK_REPEAT: Textbook 16px stamp repeat — dominant bright white foam clump (x~4..8, y~3..5) and static mid-grey 3x1 rock dash (x~10..12, y~12) in b00 repeat in rigid columns down the 2-wide channel and around the 5x4 pool perimeter.",
+        "FRAME_SEAM: Static grey 3x1 rock dashes exist only in b00 (m != 255, row 0 of f0..f6) and disappear in the 3x2 m == 255 interior.",
+        "UNNATURAL_RIM: Dressed, ruler-straight urban concrete/ashlar canal wall (identical geometry to clear_brook and deep_sea) clashes with a wild mountain granite rapid.",
+        "FLAT_34_BANK: Straight brick-jointed N=0 canal wall instead of craggy 3/4 granite boulders/ledges, plus mechanical white comb-teeth along S=0 and vertical dashes on W=0/E=0.",
+        "ANIM_MOTION: Static grey 3x1 rock dashes in b00 sit completely frozen with zero animated foam wake across f0, f2, f4, f6, alongside frozen shoreline zipper teeth."
+      ],
+      "fix_prescription": "Eliminate both the static grey 3x1 rock dash and the bright white foam clump from b00; build b00 from seamless mid-tone slate-blue/cyan fast-current streaks matching b01..b03 streak density, placing bright whitewater crests and animated V-wake foam exclusively inside b01..b03 (m == 255). Replace the straight urban concrete wall with jagged, multi-faceted cold-granite 3/4 rock ledges modeled on gold_dungeon_water (undulating N=0 rock overhang, deep dark waterline shadow, irregular granite E/W/S lips, zero comb-teeth)."
+    },
+    {
+      "id": "beodeul_water_hot_spring",
+      "verdict": "FAIL",
+      "score": 5.6,
+      "sha256": "1662b4582c6df486d77f5bc804951e1eb7ef78ead2ef81a59f9d3c5e781723c6",
+      "defects": [
+        "B00_LANDMARK_REPEAT: Bright white-aqua bar (x~4..7, y~4..5) and static brown 3x1 block (x~10..12, y~12) in b00 repeat in a rigid 16px grid down the 2-wide channel and around the pool border.",
+        "FRAME_SEAM: Strong visual seam between the 1-tile outer ring (m != 255, containing frozen brown 3x1 blocks and zero cream mineral bubbles) and the 3x2 m == 255 interior (containing warm cream/yellow rising bubble clusters).",
+        "UNNATURAL_RIM: Reuses the exact mortared tan/brown brick canal wall template from surf_foam/marsh_bog, reading as a rectangular brick ditch on wild grass.",
+        "FLAT_34_BANK: Cookie-cutter 1-course straight brick N=0 wall with dotted white zipper waterline, 1px white comb-teeth along S=0, and vertical white dashes on W=0/E=0.",
+        "ANIM_MOTION: The 4 brown 3x1 rectangular blocks in row 0 (b00, y~12) and white perimeter teeth remain 100% frozen across f0, f3, f6, f9."
+      ],
+      "fix_prescription": "Remove the static brown 3x1 block and isolated bright white-aqua bar from b00; paint b00 with soft, low-contrast milky-aquamarine seamless shimmer bands matching b01..b03 background water so the outer 1-tile ring blends invisibly into the 3x2 center, keeping rising cream/yellow mineral bubbles inside b01..b03 (m == 255). Replace the mortared brick ditch wall with rounded scalloped warm travertine/volcanic onsen boulders (N=0 3/4 rock shelf with warm dark waterline shadow and natural stone E/W/S rims without comb-teeth)."
+    }
+  ]
+}

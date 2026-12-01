@@ -137,11 +137,13 @@
     "phaser": "^4.2.1",
     "quickjs-emscripten-core": "0.32.0",
     "tar": "7.5.23",
+    "three": "^0.187.0",
     "typescript5": "npm:typescript@5.9.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@types/three": "^0.187.0",
     "electron": "^45.3.3",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",

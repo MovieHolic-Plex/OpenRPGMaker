@@ -938,13 +938,13 @@ def build_medbay_cot(pal: PaletteBank) -> PixelCanvas:
                 else:
                     cv.p(x, y, "tan", 1)
 
-    # Stitched white patch + crisp red medical cross on blanket top plane (cx=36, cy=16)
+    # Stitched white patch + crisp emerald medical cross on blanket top plane (cx=36, cy=16)
     cv.rect_fill(34, 14, 38, 18, "white", 5)
     cv.hline(34, 38, 14, "white", 6)
-    cv.p(36, 15, "red", 3)
-    cv.hline(35, 37, 16, "red", 4)
-    cv.p(36, 16, "red", 5)
-    cv.p(36, 17, "red", 3)
+    cv.p(36, 15, "green", 3)
+    cv.hline(35, 37, 16, "green", 3)
+    cv.p(36, 16, "green", 4)
+    cv.p(36, 17, "green", 2)
 
     # 4E. Front Cot Side-Rail & Three Folding Steel Scissor X-Legs (y=21..30)
     # Exposed front olive canvas skirt on left half (x=13..27, y=21..22)

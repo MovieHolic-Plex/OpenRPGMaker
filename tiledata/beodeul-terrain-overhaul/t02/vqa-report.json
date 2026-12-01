@@ -1,0 +1,150 @@
+{
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "cycle": 2,
+  "items": [
+    {
+      "id": "beodeul_liquid_molten_lava",
+      "verdict": "PASS",
+      "score": 8.9,
+      "sha256": "a2f50c2706b45e5b1b2ffc86c8791df0d757a2c7a73c2d987c88be38273cf708",
+      "defects": [],
+      "reason": "Cycle-1 orthogonal purple waffle grid and comb-tooth rims are completely resolved. Warm charred-maroon basaltic crust plates float organically over glowing red-orange-gold magma fissures across x=0..15 and y=0..15 (matching gold_dungeon_lava.png), blending b00 seamlessly into hotter white-gold interior cracks with a convincing ~5px 3/4 scalloped volcanic rock north bank, clean stone/basalt curbs on both grass and stone, and smooth crust/fissure drift across f0..f6.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_liquid_molten_lava-f0.png": "63cb489e391149ab3ae7f8c02865657801ba993eb4f8f6bd36fe76fbb3dc3821",
+        "masters/beodeul_liquid_molten_lava-f1.png": "f0beb830528e8ee47a5fde34505a7e77b5043010ef9e661e063e5bb5c4f48c5b",
+        "masters/beodeul_liquid_molten_lava-f2.png": "b8fba76e39de17bf12597ac20f40cb115225931cd615d4ff9614cbee1af81ee3",
+        "masters/beodeul_liquid_molten_lava-f3.png": "bdbd3f670f2dbec11241b6ca314d12b05421ae72b39bb42855e4f0fafad8f0a9",
+        "masters/beodeul_liquid_molten_lava-f4.png": "a066df36ab1416af48cbb0a7f08d250bad027dbdafdd17441f128c86d2016cb3",
+        "masters/beodeul_liquid_molten_lava-f5.png": "d5a5a1c3a21fc61238ecba76884df762f7a3107ba4701bfd6f58e51ce2087078",
+        "masters/beodeul_liquid_molten_lava-f6.png": "020d3ea1022870f05dc170e494976e4438668f5d26ba563dbaaca0e618a88d8a",
+        "masters/beodeul_liquid_molten_lava-f7.png": "5bcf09aabe086065880b50b38bfbb6089245e333f58b207058dc40eceadcd6bb"
+      },
+      "cellsSha256": "a221f9be081e80c804b3e6c36d3f9d111282072c227a68c431998c8aaf9d6db6"
+    },
+    {
+      "id": "beodeul_liquid_crimson_eclipse",
+      "verdict": "PASS",
+      "score": 8.9,
+      "sha256": "4adca180ea4ded60712f25132186dbbab0695481421341d9bb5b0493ffd4ee26",
+      "defects": [],
+      "reason": "All orange O-ring Cheerios landmarks in b00 and 5px black horizontal trenches are eliminated. Sleek abyssal-wine and deep-crimson ripples wrap seamlessly across all y=0..15 rows in both the 2-wide channel and 5x4 pool, pairing a landmark-free perimeter with sparse scarlet-gold interior specular glints, a ~6px 3/4 dark obsidian staggered-ashlar north wall, clean curbs on grass and stone, and smooth lateral shimmer across f0..f6.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_liquid_crimson_eclipse-f0.png": "aa57384975b180b1a77a53bbd027c037a8bf1475584c2280643da132f169db3b",
+        "masters/beodeul_liquid_crimson_eclipse-f1.png": "5c95695b848e04a3167789ef06507e0ac2be0348e04a6685955ed8d55e661541",
+        "masters/beodeul_liquid_crimson_eclipse-f2.png": "794df9c8991eaf14c65c1838df2d8da0a3ab58372f3f73f17cf53a5f17901fc9",
+        "masters/beodeul_liquid_crimson_eclipse-f3.png": "a6883b3438efc04dfa9e276cc9be7256260df01ff6d4e1691ea7d1c575684907",
+        "masters/beodeul_liquid_crimson_eclipse-f4.png": "3069a8cdf8efedfe337afcadee3c31c7105312b48f5002e471d76cb21471a790",
+        "masters/beodeul_liquid_crimson_eclipse-f5.png": "657d7179dedc87a6d386c2fbadbe20ff749876dbebe3a719b0f4bd2470e95b57",
+        "masters/beodeul_liquid_crimson_eclipse-f6.png": "4a027dff1420539aded0dad7c1a1f3c7f93006e61f9191633f6ba3e7fd5a2bd9",
+        "masters/beodeul_liquid_crimson_eclipse-f7.png": "f976c9d539b928e32de78bed205eb314a9e7f1b09543e3f3b23c458bd63f86f2"
+      },
+      "cellsSha256": "47afd7b2368f1b4fa9d576376714ebe0d724e8b8662bfdd2464dad96e8ee9884"
+    },
+    {
+      "id": "beodeul_liquid_moonlit_mirror",
+      "verdict": "PASS",
+      "score": 9.0,
+      "sha256": "bba162bdbd994c7d1a6debe53a9ef09940edbc5a50f9919952326fab137313f5",
+      "defects": [],
+      "reason": "Venetian-blind horizontal trenches and synchronized b00 white '+' stars are completely gone. Calm midnight-indigo and slate-blue ripples wrap seamlessly across y=0..15, blending smoothly into delicate horizontal silver moonlit glints restricted to the 3x2 m == 255 interior, framed by a ~6px 3/4 pale-coping staggered ashlar north retaining wall (gold_canal_water standard) with clean E/W/S stone curbs and serene frame-to-frame motion.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_liquid_moonlit_mirror-f0.png": "cfbaba5ec940acaa448cb7086bc8fec985a07f824f4b18f53c30b7d8323bf264",
+        "masters/beodeul_liquid_moonlit_mirror-f1.png": "0d8011bc51ac3355a3176de5f19cc2d5bd5da01ebb2ecacc31ec84d4a6da2750",
+        "masters/beodeul_liquid_moonlit_mirror-f2.png": "d0c355f02e5dc506a75a8ae437cf71ca1dd6c32a36173aeebe6a132306525de7",
+        "masters/beodeul_liquid_moonlit_mirror-f3.png": "eee42b2813288895e7df98c521513adf3e0b47910659f213de08fbae9273b6cb",
+        "masters/beodeul_liquid_moonlit_mirror-f4.png": "79040eeb78439b2e9b2a10b7f69dbbba5fa3afe3ae67ebe6f0ed30ab8378f030",
+        "masters/beodeul_liquid_moonlit_mirror-f5.png": "b95d83c2ed504165b82e3f3c018fdff123d1e6373ffbaa496a67a89cf7f64a3e",
+        "masters/beodeul_liquid_moonlit_mirror-f6.png": "729644a870ee822c4b587b4fc5439372e3de03b201de1f54ad6fdae86cbefc2d",
+        "masters/beodeul_liquid_moonlit_mirror-f7.png": "6ca92507def1716a21b3584fb038c644b3410ad9357b080ccb0dd3297e29c421"
+      },
+      "cellsSha256": "d01753f8e3932eb5089c695dcb7c2c20fb00dcdb72d62a6e94ae89e4a13b1247"
+    },
+    {
+      "id": "beodeul_water_starlight_mana",
+      "verdict": "PASS",
+      "score": 9.0,
+      "sha256": "0ff7e2979827dd8d387b06a2695a08f324f2e4a11e63410e87f07c318e2f0021",
+      "defects": [],
+      "reason": "All 3x3 white and gold '+' cross stars have been removed from b00 across all 12 frames, eliminating column repetition and synchronized perimeter blinking. Deep-cerulean and arcane-teal mana currents wrap seamlessly across y=0..15 while warm-gold and silver-cyan starlight motes twinkle asynchronously inside m == 255 only, set within a crisp ~6px 3/4 pale limestone ashlar basin with zero wrong-terrain halo.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_water_starlight_mana-f0.png": "b8164a01b684dd1dfd5cd8451e3a3c593a925018ba2c1da90d80a5d3027cf4db",
+        "masters/beodeul_water_starlight_mana-f1.png": "87310fc84ce20f0c7dd85d305827c22a526acfc133dadba398ca4194a6724611",
+        "masters/beodeul_water_starlight_mana-f2.png": "e122fa43f1fd3d574ac2e54b9a6ab7c1876a096ee6ed40b93b84980065daa75e",
+        "masters/beodeul_water_starlight_mana-f3.png": "217896a67b6c62478b97e0bee281951b092e908cc8eb5e147700442382828826",
+        "masters/beodeul_water_starlight_mana-f4.png": "a1dade20f3d782a933a0fbd80a20bdc7826e2b43d294ee6b06220d8cfe3e6dd1",
+        "masters/beodeul_water_starlight_mana-f5.png": "9afde2855d9bbae0539c4971ca4c7c3205d650bb6a063b1c926d7dfb53ad0355",
+        "masters/beodeul_water_starlight_mana-f6.png": "94b0dc8045abd1a159fe4039c1ffcd77750f1dc6085d577bb87858fcf1e1813f",
+        "masters/beodeul_water_starlight_mana-f7.png": "e534b2068a738d16f1866e2af837e1c77dee91b7fa93fcb0358e5302dc23f011",
+        "masters/beodeul_water_starlight_mana-f8.png": "f41ccc3dbfa138949fcd4cec660a52e797fe34c58161ca6f57b12032fc86d231",
+        "masters/beodeul_water_starlight_mana-f9.png": "9ebc1654ef0fdef74a0e992314045f4421324aeec0d282e8499ef18f58b9e94b",
+        "masters/beodeul_water_starlight_mana-f10.png": "67b51beeb339ea9d3e059ac77826491edb949cbfd607818f3509aec86de16c00",
+        "masters/beodeul_water_starlight_mana-f11.png": "154cb2859b43128abf2ac1b18767de7650509bae5d42ae74273c732e87124a61"
+      },
+      "cellsSha256": "c9460b72ee4ebe68b30894f96a5a1c5bcec2f772b3534a97dbee468b6806f55c"
+    },
+    {
+      "id": "beodeul_liquid_dungeon_canal",
+      "verdict": "PASS",
+      "score": 9.1,
+      "sha256": "137e775050bb356ca322f2b9ea9967c79bad211e2bca1169f10ce52f3f68f902",
+      "defects": [],
+      "reason": "Horizontal dark-navy shutter bands, repeating b00 cyan specks, and blocky interior rectangles are fully resolved. Cohesive dark slate-teal canal ripples wrap seamlessly across x=0..15 and y=0..15 with subtle pale-cyan interior crests, anchored by an authentic ~6px 3/4 cut-stone north canal wall with pale coping, two staggered dark ashlar courses, clean E/W/S stone curbs on both grass and stone, and smooth current drift across f0..f6.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_liquid_dungeon_canal-f0.png": "bf382d056122514859e8cff6d099f3272aef9e2ceaba87fe10cf4bc12a492df0",
+        "masters/beodeul_liquid_dungeon_canal-f1.png": "ecc6fe0e4be4f179f2ee2529f607b3a061cc55a31c651d178c36569925d45f65",
+        "masters/beodeul_liquid_dungeon_canal-f2.png": "5d960e6200cc80c9e83050ad57526f3f9f00264fc82664d6b0c79f7b19eee3c5",
+        "masters/beodeul_liquid_dungeon_canal-f3.png": "a7e85458e5f1de9f6236f52837ed2196530b9efc991676ffff489cbbed219349",
+        "masters/beodeul_liquid_dungeon_canal-f4.png": "d5ff0ce3df8c80740893e39a33420ed974d107ad45cad93a055ce74168ca83f2",
+        "masters/beodeul_liquid_dungeon_canal-f5.png": "8610580b9dd83cfc9c7a017c35b1ddc07337c1f92f767532d97e5fc78c212505",
+        "masters/beodeul_liquid_dungeon_canal-f6.png": "868eb8559df2315eec094d6f22db7458d05617884168538b6e14e6e4202a3dff",
+        "masters/beodeul_liquid_dungeon_canal-f7.png": "249a41d50a8c352b8c9e767fec5515506cbdb676b37c5530abf2ed8f08b0dc9f"
+      },
+      "cellsSha256": "d75286729bcbdefab113aa886040802eea5497e31bc24276caf842381a125da3"
+    },
+    {
+      "id": "beodeul_liquid_acid_slime",
+      "verdict": "PASS",
+      "score": 9.0,
+      "sha256": "6fcb35c81c229861a9e602c4069fbb9d56ecf1f2d0428fbc012562f98396006f",
+      "defects": [],
+      "reason": "Conspicuous b00 lime bubble domes, synchronized f2 perimeter pops, and 6px forest-black horizontal shelves are completely eliminated. Viscous deep-emerald and viridian slime currents wrap seamlessly across y=0..15 with b00 strictly bubble-free, while staggered rising/doming/popping yellow-lime bubbles animate asynchronously inside the 3x2 m == 255 interior beneath a ~6px 3/4 dark ashlar vat wall and softened scum meniscus.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_liquid_acid_slime-f0.png": "d12deb1917b6a3a36c3dd718d7ef50274e6abd3651d16562f54825104f3c41d3",
+        "masters/beodeul_liquid_acid_slime-f1.png": "257bc812215afa50be6d0a3b94190c9a24a5377b6469bab371aeb5e0487929b0",
+        "masters/beodeul_liquid_acid_slime-f2.png": "2bec01617787051591a979e541c47bf89cb40be063f6596b83c18567de372438",
+        "masters/beodeul_liquid_acid_slime-f3.png": "e30cf788e04a9071a1f4707c9513898a7a64ad5ed33563f53d4f412f53f6ea1a",
+        "masters/beodeul_liquid_acid_slime-f4.png": "45ad841aff2f11def3a0aa48dae4ece3a7d5ab074f4a411c70c701704c27933a",
+        "masters/beodeul_liquid_acid_slime-f5.png": "2694ec1535b744e5317e77f9b7db06beea7bcc656c919d83d8d20b33a9d785c6",
+        "masters/beodeul_liquid_acid_slime-f6.png": "4ed52a5cbfdd13cc11e2e3148a7021fc84c711fd9d67fe6dec46b4af08919116",
+        "masters/beodeul_liquid_acid_slime-f7.png": "02cc8844cc038b7b114a53e4055da3c10b203a8a4cc87b63398cb967b887b9a4"
+      },
+      "cellsSha256": "d64b54fb7ac140803154cc3712adb349aadc18874498bf926d458c8de1a6627f"
+    },
+    {
+      "id": "beodeul_liquid_poison_mire",
+      "verdict": "PASS",
+      "score": 8.8,
+      "sha256": "d997f31ce8d5c9b2cb033186b1fbfdab0df727d735b9bfe34d4c63ba67184b14",
+      "defects": [],
+      "reason": "Repeating b00 arched domes, lockstep perimeter pops, rectangular wooden-frame rims, and 6px dark-violet horizontal stripes are fully resolved. Murky nightshade-plum bog sludge and dark-olive miasma wisps wrap seamlessly across y=0..15 with asynchronous chartreuse swamp-gas bubbles restricted to m == 255, bordered by an organic ~5px 3/4 scalloped earthy-mud bog bank (gold_dungeon_water spirit) cleanly rendered on both grass and stone.",
+      "fix_prescription": "",
+      "masterSha256s": {
+        "masters/beodeul_liquid_poison_mire-f0.png": "19933df17aa234753ecb23caa283cbfacc64aaa1ab1a720fea2097f1c22d2076",
+        "masters/beodeul_liquid_poison_mire-f1.png": "a56a9897d3685bea54f6a7d50e96e6fc5d74ad373d3e47d3429f43d809aa68f9",
+        "masters/beodeul_liquid_poison_mire-f2.png": "ea713f900b34b20ca25fdde1d1a738bff92b8e9a686930c37a2cbb2134d23659",
+        "masters/beodeul_liquid_poison_mire-f3.png": "bf239b64339d7cf095366520afcccc6df75d9859865e0bcc0a83ec1e223b81a9",
+        "masters/beodeul_liquid_poison_mire-f4.png": "c86a8c6e036dad50ab3c005899fa87fbe722817720741b1ca9956b258dea443c",
+        "masters/beodeul_liquid_poison_mire-f5.png": "5691e334c52c6ad3f644a1c12512acb8fe5707515911afb86d54010a458500cc",
+        "masters/beodeul_liquid_poison_mire-f6.png": "34494f41d8eda84a366faca539b60f77bec5f64af11a8ecbbf55fb5c87fd84a2",
+        "masters/beodeul_liquid_poison_mire-f7.png": "1998b1b21e332d3f39a29b2161e23f3511abe8fb19054349b89020faac0e77d0"
+      },
+      "cellsSha256": "dbb558fe902cf3fc74d1ed00515bd54b39d093b53ca479efb7c7726a9ff33fe7"
+    }
+  ]
+}

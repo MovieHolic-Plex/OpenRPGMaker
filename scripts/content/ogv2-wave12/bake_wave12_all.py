@@ -200,7 +200,7 @@ def compile_ogv2_pack(theme_slug: str, title: str, items: list[dict]) -> None:
         w, h = int(it["w"]), int(it["h"])
         is_ground = it.get("place") == "ground"
         is_blocked = it.get("passage") == "blocked"
-        hang = bool(it.get("hang"))
+        hang = bool(it.get("hang")) or it["type"] == "sign_overlay"
         if is_ground and not is_blocked:
             place = "ground"
             block = []
@@ -216,7 +216,7 @@ def compile_ogv2_pack(theme_slug: str, title: str, items: list[dict]) -> None:
         d: dict = {
             "id": it["id"],
             "name": it["name"],
-            "type": it["type"],
+            "type": "prop" if it["type"] == "sign_overlay" else it["type"],
             "w": w,
             "h": h,
             "tags": it.get("tags", [theme_slug]),
@@ -321,7 +321,8 @@ def build_kit_and_slots(
     itype = it["type"]
     is_ground = it.get("place") == "ground"
     is_blocked = it.get("passage") == "blocked"
-    hang = bool(it.get("hang"))
+    is_sign_overlay = itype == "sign_overlay" or bool(it.get("signOverlay"))
+    hang = bool(it.get("hang")) or is_sign_overlay
     im = open_item_rgba(it)
     assert im.size == (w * T, h * T), f"{pid}: {im.size} != {(w*T, h*T)}"
 
@@ -449,6 +450,7 @@ def build_kit_and_slots(
 
     layer_home = "perCell" if (has_lo and has_up) else ("lower" if has_lo else "upper")
     role_kit = "building" if itype == "building" else "prop"
+    extra_tags = ["간판오버레이"] if is_sign_overlay else []
     kit_obj = {
         "id": pid,
         "kind": "section",
@@ -463,9 +465,13 @@ def build_kit_and_slots(
             "placementRules": (
                 "건물은 남향 출입구 바로 아래 접근칸을 길로 연결한다."
                 if itype == "building"
-                else ("벽면 위층에 찍는다." if hang else "바닥 위에 키트 단위로 배치한다.")
+                else (
+                    "건물·구조물의 parts(kind='sign') 슬롯 좌표(x+dx, y+dy) 위층(upperOverlayTiles 또는 upperTiles)에 덧씌우는 다국어 간판 플레이트다."
+                    if is_sign_overlay
+                    else ("벽면 위층에 찍는다." if hang else "바닥 위에 키트 단위로 배치한다.")
+                )
             ),
-            "tags": [prefix_tag, "object-gen-v2", *it.get("tags", [])],
+            "tags": [prefix_tag, "object-gen-v2", *extra_tags, *it.get("tags", [])],
             "role": role_kit,
             "repeatability": "fixed",
             "layerHome": layer_home,
@@ -476,11 +482,25 @@ def build_kit_and_slots(
             "anchor": {"dx": 0, "dy": 0 if hang else h - 1},
         },
     }
+    parts_list: list[dict] = []
     if itype == "building":
         dw = 2 if w >= 6 else 1
         ddx = (w - dw) // 2
-        kit_obj["parts"] = [{"id": "door", "kind": "entrance", "dx": ddx, "dy": h - 1, "w": dw, "h": 1, "note": "출입구"}]
+        parts_list.append({"id": "door", "kind": "entrance", "dx": ddx, "dy": h - 1, "w": dw, "h": 1, "note": "출입구"})
         kit_obj["ai"]["access"] = [{"dx": ddx + k, "dy": h} for k in range(dw)]
+    if "signSlot" in it and isinstance(it["signSlot"], dict):
+        ss = it["signSlot"]
+        parts_list.append({
+            "id": "sign",
+            "kind": "sign",
+            "dx": int(ss["dx"]),
+            "dy": int(ss["dy"]),
+            "w": int(ss["w"]),
+            "h": int(ss.get("h", 1)),
+            "note": str(ss.get("note", "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)")),
+        })
+    if parts_list:
+        kit_obj["parts"] = parts_list
 
     return kit_obj, used_tids, ("mixed" if (has_lo and has_up) else ("lower" if has_lo else "upper"))
 
@@ -508,9 +528,11 @@ def bake_append_bundle(
     existing_kit_ids = {k.get("id") for k in ts.get("structureKits", [])}
     w12_ids = {it["id"] for it in items}
     base_count = int(prev_own["baseCount"]) if (existing_kit_ids & w12_ids) and "baseCount" in prev_own else count0
-    # Cleanly re-allocate all w12 cells starting from base_count so zero ghost cells from prior drafts remain!
-    own = {"version": 1, "cells": {}, "baseCount": base_count}
-    count = base_count
+    own_cells = {str(k): int(v) for k, v in prev_own.get("cells", {}).items()} if "cells" in prev_own else {}
+    pinned_tids = set(own_cells.values())
+    # Preserve 100% of existing pin IDs AND preserve any post-w12 tiles (e.g. tailTile animationStrips)!
+    own = {"version": 1, "cells": dict(own_cells), "baseCount": base_count}
+    count = max([count0, base_count] + [tid + 1 for tid in pinned_tids])
 
     mine: dict[int, tuple[Image.Image, dict, str, dict]] = {}
 
@@ -586,23 +608,22 @@ def bake_append_bundle(
         })
 
     rows_n = math.ceil(count / cols)
-    base_rows = math.ceil(base_count / cols)
     out_sheet = Image.new("RGBA", (cols * T, rows_n * T), (0, 0, 0, 0))
-    if base_rows > 0:
-        out_sheet.paste(sheet.crop((0, 0, cols * T, min(sheet.height, base_rows * T))), (0, 0))
-        # Clear any partial-row slots >= base_count before pasting Gold w12 cells
-        for clr_tid in range(base_count, base_rows * cols):
-            cx, cy = (clr_tid % cols) * T, (clr_tid // cols) * T
-            out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (cx, cy))
+    if sheet.height > 0:
+        out_sheet.paste(sheet.crop((0, 0, cols * T, min(sheet.height, rows_n * T))), (0, 0))
+    # Clear ONLY previously pinned w12 slots (leaving base tiles AND post-w12 tailTile strips untouched!)
+    for clr_tid in pinned_tids:
+        cx, cy = (clr_tid % cols) * T, (clr_tid // cols) * T
+        out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (cx, cy))
     for tid, (cell_im, *_r) in mine.items():
         px_x, px_y = (tid % cols) * T, (tid // cols) * T
         out_sheet.paste(Image.new("RGBA", (T, T), (0, 0, 0, 0)), (px_x, px_y))
         out_sheet.paste(cell_im, (px_x, px_y))
 
-    ts["passability"] = list(ts["passability"][:base_count])
-    ts["priority"] = list(ts["priority"][:base_count])
-    ts["terrain"] = list(ts["terrain"][:base_count])
-    ts["tileMeta"] = list(ts["tileMeta"][:base_count])
+    ts["passability"] = list(ts["passability"][:count0])
+    ts["priority"] = list(ts["priority"][:count0])
+    ts["terrain"] = list(ts["terrain"][:count0])
+    ts["tileMeta"] = list(ts["tileMeta"][:count0])
 
     while len(ts["passability"]) < count:
         ts["passability"].append(PASS)
@@ -612,6 +633,13 @@ def bake_append_bundle(
         ts["terrain"].append(0)
     while len(ts["tileMeta"]) < count:
         ts["tileMeta"].append(None)
+
+    for clr_tid in pinned_tids:
+        if clr_tid < count:
+            ts["passability"][clr_tid] = PASS
+            ts["priority"][clr_tid] = "lower"
+            ts["terrain"][clr_tid] = 0
+            ts["tileMeta"][clr_tid] = None
 
     for tid, (_im, pobj, prio, mobj) in mine.items():
         ts["passability"][tid] = pobj
@@ -652,9 +680,11 @@ def bake_standalone_bundle(
     pins_path = ROOT / "tiledata" / slug / "ogv2-w12" / "pins-standalone.json"
     png_path.parent.mkdir(parents=True, exist_ok=True)
 
-    own = {"version": 1, "cells": {}}
-    # Tile 0 = transparent passable lower slot (standard across standalone bundles!)
-    count = 1
+    prev_own = json.loads(pins_path.read_text(encoding="utf-8")) if pins_path.is_file() else {}
+    own_cells = {str(k): int(v) for k, v in prev_own.get("cells", {}).items()} if "cells" in prev_own else {}
+    own = {"version": 1, "cells": dict(own_cells)}
+    # Tile 0 = transparent passable lower slot; preserve every existing pinned tile ID and allocate new keys beyond max+1!
+    count = max([1] + [tid + 1 for tid in own_cells.values()])
     mine: dict[int, tuple[Image.Image, dict, str, dict]] = {
         0: (
             Image.new("RGBA", (T, T), (0, 0, 0, 0)),

@@ -2289,21 +2289,34 @@ def main() -> int:
         f"{'PV':>4} {'AV':>4} {'Black':>5} {'Status'}"
     )
     print("-" * 86)
-    for filename, builder in targets:
-        out_path = out_dir / filename
-        cv = builder()
-        cv.save(out_path)
-        rep = verify_sprite(out_path, allowed_rgb, forbid_pure_black=True)
-        status = "PASS" if rep.ok else f"FAIL ({'; '.join(rep.errors)})"
-        if not rep.ok:
-            failed = True
-        print(
-            f"{filename:<36} {f'{rep.width}x{rep.height}':<9} "
-            f"{rep.opaque_pixels:>6} {rep.unique_colors:>6} "
-            f"{rep.palette_violations:>4} {rep.alpha_violations:>4} "
-            f"{rep.pure_black_pixels:>5} {status}"
-        )
-        print(f"  sha256: {rep.pixel_sha256}")
+    import shutil
+    import tempfile
+
+    with tempfile.TemporaryDirectory(prefix="stage_g13_") as tmp_s:
+        stage_dir = Path(tmp_s)
+        staged: list[tuple[Path, Path]] = []
+        for filename, builder in targets:
+            stg_path = stage_dir / filename
+            out_path = out_dir / filename
+            cv = builder()
+            cv.save(stg_path)
+            rep = verify_sprite(stg_path, allowed_rgb, forbid_pure_black=True)
+            status = "PASS" if rep.ok else f"FAIL ({'; '.join(rep.errors)})"
+            if not rep.ok:
+                failed = True
+            else:
+                staged.append((stg_path, out_path))
+            print(
+                f"{filename:<36} {f'{rep.width}x{rep.height}':<9} "
+                f"{rep.opaque_pixels:>6} {rep.unique_colors:>6} "
+                f"{rep.palette_violations:>4} {rep.alpha_violations:>4} "
+                f"{rep.pure_black_pixels:>5} {status}"
+            )
+            print(f"  sha256: {rep.pixel_sha256}")
+
+        if not failed:
+            for stg_path, out_path in staged:
+                shutil.copy2(stg_path, out_path)
 
     return 1 if failed else 0
 

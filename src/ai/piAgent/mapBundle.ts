@@ -14,7 +14,7 @@
 // 직렬화 왕복 실패: setSwitch: switchId가 존재하지 않습니다: sw_ev_battle_<uuid>_clear").
 // 옮기는 것은 «만든 것»뿐이다 — 기존 항목의 수정·삭제는 여전히 범위 밖 편집이라 버리고 보고한다.
 
-import type { MapTreeNode, Project } from "@/project/types";
+import type { GameMap, MapTreeNode, Project, TilesetDef } from "@/project/types";
 import type { WorldRelation } from "@/project/world/types";
 import { copyTilesetDictionaryPreservingLazy, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { jsonEqual } from "@/util/structuralJson";
@@ -349,7 +349,31 @@ function createdByKey<T>(
  * 범위 밖 편집이라 버리고 보고한다 — 저작 범위 규칙(`authorVillageScope.allowedTargetTilesetChange`)
  * 이 허용하는 것과 같은 모양이다.
  */
-function carryCreatedGrafts(merged: Project, started: Project, result: Project): void {
+function remapTileArray(tiles: number[] | undefined, remap: ReadonlyMap<number, number>): void {
+  if (!tiles) return;
+  for (let i = 0; i < tiles.length; i += 1) {
+    const next = remap.get(tiles[i]!);
+    if (next !== undefined) tiles[i] = next;
+  }
+}
+
+function remapTileStacks(stacks: Record<number, number[]> | undefined, remap: ReadonlyMap<number, number>): void {
+  if (!stacks) return;
+  for (const stack of Object.values(stacks)) remapTileArray(stack, remap);
+}
+
+function remapMapTileIds(map: GameMap, remap: ReadonlyMap<number, number>): void {
+  if (remap.size === 0) return;
+  remapTileArray(map.lowerTiles, remap);
+  remapTileArray(map.lowerOverlayTiles, remap);
+  remapTileArray(map.upperTiles, remap);
+  remapTileArray(map.upperOverlayTiles, remap);
+  remapTileStacks(map.lowerTileStacks, remap);
+  remapTileStacks(map.upperTileStacks, remap);
+}
+
+function carryCreatedGrafts(merged: Project, started: Project, result: Project): Map<string, Map<number, number>> {
+  const remaps = new Map<string, Map<number, number>>();
   for (const id of Object.keys(result.tilesets)) {
     if (pendingDefaultTilesetBuilder(result.tilesets, id) && pendingDefaultTilesetBuilder(started.tilesets, id)) continue;
     const resultTileset = result.tilesets[id]!;
@@ -362,31 +386,123 @@ function carryCreatedGrafts(merged: Project, started: Project, result: Project):
     // (2026-09-23 실측: 병합본에 이식 47칸·꼬리는 왔는데 그룹만 없었다). 새 id 만 옮긴다.
     const targetGroups = target.autotileGroups ?? [];
     const groups = createdById(startedTileset.autotileGroups ?? [], resultTileset.autotileGroups ?? [], targetGroups);
-    const known = new Set([...(startedTileset.tileGrafts ?? []), ...(target.tileGrafts ?? [])].map((graft) => graft.targetTile));
-    const added = (resultTileset.tileGrafts ?? []).filter((graft) => !known.has(graft.targetTile));
+    const startedTargets = new Set((startedTileset.tileGrafts ?? []).map((graft) => graft.targetTile));
+    const targetBySlot = new Map((target.tileGrafts ?? []).map((graft) => [graft.targetTile, graft] as const));
+    const targetBySource = new Map<string, number>((target.tileGrafts ?? []).map((graft) => [`${graft.sourceChipset}#${graft.sourceTile}`, graft.targetTile] as const));
+    const newlyCreated = (resultTileset.tileGrafts ?? []).filter((graft) => !startedTargets.has(graft.targetTile));
     // 게임 겉모습(tileset.look): 묶음이 그 칩셋의 첫 맵을 지으며 고른 값 — 시작 때도 병합본에도 없을 때만 옮긴다(project/tilesetLook.ts).
     const look = !startedTileset.look && !target.look ? resultTileset.look : undefined;
-    if (added.length === 0 && groups === targetGroups && !look) continue;
-    const next = added.length === 0 ? { ...target } : { ...target, tileGrafts: [...(target.tileGrafts ?? []), ...clone(added)] };
-    if (groups !== targetGroups) next.autotileGroups = [...groups];
+    const startedStrips = new Set((startedTileset.animationStrips ?? []).map((s) => s.baseTile));
+    const existingStrips = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
+    const newlyCreatedStrips = (resultTileset.animationStrips ?? []).filter((s) => !startedStrips.has(s.baseTile));
+    if (newlyCreated.length === 0 && groups === targetGroups && !look && newlyCreatedStrips.length === 0) continue;
+
+    // 병렬 워커 둘이 같은 출발 스냅샷에서 서로 다른 이식(예: 물가 둑 vs 나무 그림자)을 추가하면
+    // 동일한 targetTile 번호에서 충돌할 수 있다(실측 2026-12-01). 충돌 슬롯을 버리지 않고
+    // 같은 원본이면 기존 슬롯으로 합치고, 다른 원본이면 새 꼬리 슬롯을 배정해 맵 타일 참조까지 리매핑한다.
+    const remap = new Map<number, number>();
+    const added: Array<{ graft: NonNullable<TilesetDef["tileGrafts"]>[number]; oldTile: number }> = [];
+    let nextSlot = Math.max(target.count, ...[...targetBySlot.keys()].map((slot) => slot + 1));
+    for (const graft of newlyCreated) {
+      const srcKey = `${graft.sourceChipset}#${graft.sourceTile}`;
+      const existingSlot = targetBySource.get(srcKey);
+      if (existingSlot !== undefined) {
+        if (existingSlot !== graft.targetTile) remap.set(graft.targetTile, existingSlot);
+        continue;
+      }
+      if (!targetBySlot.has(graft.targetTile) && graft.targetTile >= target.count) {
+        added.push({ graft: clone(graft), oldTile: graft.targetTile });
+        targetBySlot.set(graft.targetTile, graft);
+        targetBySource.set(srcKey, graft.targetTile);
+        nextSlot = Math.max(nextSlot, graft.targetTile + 1);
+      } else if (!targetBySlot.has(graft.targetTile)) {
+        added.push({ graft: clone(graft), oldTile: graft.targetTile });
+        targetBySlot.set(graft.targetTile, graft);
+        targetBySource.set(srcKey, graft.targetTile);
+      } else {
+        const allocated = nextSlot++;
+        const relocated = { ...clone(graft), targetTile: allocated };
+        added.push({ graft: relocated, oldTile: graft.targetTile });
+        targetBySlot.set(allocated, relocated);
+        targetBySource.set(srcKey, allocated);
+        remap.set(graft.targetTile, allocated);
+      }
+    }
+    if (remap.size > 0) remaps.set(id, remap);
+    const addedStrips = newlyCreatedStrips
+      .map((s) => ({ ...clone(s), baseTile: remap.get(s.baseTile) ?? s.baseTile }))
+      .filter((s) => !existingStrips.has(s.baseTile));
+    if (added.length === 0 && groups === targetGroups && !look && addedStrips.length === 0) continue;
+
+    const next = added.length === 0
+      ? { ...target }
+      : { ...target, tileGrafts: [...(target.tileGrafts ?? []), ...added.map((entry) => entry.graft)] };
+    if (groups !== targetGroups) {
+      const remapTile = (tile: number) => remap.get(tile) ?? tile;
+      const remapRecord = (rec: Record<string, number>): Record<string, number> => {
+        const out: Record<string, number> = {};
+        for (const [k, v] of Object.entries(rec)) out[k] = remapTile(v);
+        return out;
+      };
+      const targetGroupIds = new Set(targetGroups.map((g) => g.id));
+      next.autotileGroups = groups.map((group) => {
+        if (remap.size === 0 || targetGroupIds.has(group.id)) return group;
+        const copy = clone(group);
+        copy.memberTileIds = copy.memberTileIds.map(remapTile);
+        if (copy.connectTileIds) copy.connectTileIds = copy.connectTileIds.map(remapTile);
+        if (copy.triggerTileIds) copy.triggerTileIds = copy.triggerTileIds.map(remapTile);
+        copy.variantMap = remapRecord(copy.variantMap);
+        if (copy.interiorVariants) copy.interiorVariants = copy.interiorVariants.map((row) => row.map(remapTile));
+        if (copy.phaseVariants) {
+          copy.phaseVariants = { ...copy.phaseVariants, maps: copy.phaseVariants.maps.map(remapRecord) };
+        }
+        if (copy.composer) {
+          copy.composer = {
+            ...copy.composer,
+            overhangOnTiles: copy.composer.overhangOnTiles.map(remapTile),
+            sprites: copy.composer.sprites.map((sp) => ({ ...sp, tiles: sp.tiles.map((t) => (t >= 0 ? remapTile(t) : t)) })),
+          };
+        }
+        return copy;
+      });
+    }
     if (look) next.look = clone(look);
+    if (addedStrips.length > 0) {
+      next.animationStrips = [...(target.animationStrips ?? []), ...addedStrips];
+    }
     // 끝을 넘는 슬롯에 이식하면 addTileGraft 가 count 와 타일별 배열을 먼저 늘린다. 이식만 옮기면
     // 병합본이 `targetTile out of range (count 확장 누락)` 로 게이트에서 거부된다(2026-09-23 실측).
-    // 늘린 꼬리(원래 count 뒤)만 옮긴다 — 기존 슬롯의 속성 변경은 여전히 범위 밖이다.
-    const needed = Math.max(-1, ...added.map((graft) => graft.targetTile + 1));
-    if (needed > target.count && resultTileset.count >= needed) {
-      const tail = <T>(rows: readonly T[] | undefined, own: readonly T[] | undefined): T[] | undefined =>
-        rows && own ? [...own, ...clone(rows.slice(own.length, resultTileset.count))] : own ? [...own] : undefined;
-      next.count = resultTileset.count;
-      next.passability = tail(resultTileset.passability, target.passability)!;
-      next.priority = tail(resultTileset.priority, target.priority)!;
-      next.terrain = tail(resultTileset.terrain, target.terrain)!;
+    // 재배치된 슬롯까지 포함해 타일별 배열(passability/priority/terrain/tileMeta)을 정확히 복사·확장한다.
+    const needed = Math.max(target.count, ...added.map((entry) => entry.graft.targetTile + 1));
+    if (needed > target.count) {
+      const targetLen = target.count;
+      const growCount = Math.max(needed, remap.size === 0 && resultTileset.count >= needed ? resultTileset.count : needed);
+      next.count = growCount;
+      const growArray = <T>(own: readonly T[] | undefined, src: readonly T[] | undefined, fallback: T): T[] => {
+        const arr = own ? [...own] : [];
+        while (arr.length < growCount) {
+          const i = arr.length;
+          arr.push(remap.size === 0 && src && i >= targetLen && i < src.length ? clone(src[i]!) : clone(fallback));
+        }
+        if (src) {
+          for (const { graft, oldTile } of added) {
+            if (oldTile >= 0 && oldTile < src.length && graft.targetTile >= targetLen && graft.targetTile < arr.length) {
+              arr[graft.targetTile] = clone(src[oldTile]!);
+            }
+          }
+        }
+        return arr;
+      };
+      next.passability = growArray(target.passability, resultTileset.passability, { up: true, down: true, left: true, right: true });
+      next.priority = growArray(target.priority, resultTileset.priority, "lower");
+      next.terrain = growArray(target.terrain, resultTileset.terrain, 0);
       if (target.tileMeta || resultTileset.tileMeta) {
-        next.tileMeta = tail(resultTileset.tileMeta, target.tileMeta ?? []);
+        next.tileMeta = growArray(target.tileMeta ?? [], resultTileset.tileMeta, undefined as unknown as NonNullable<TilesetDef["tileMeta"]>[number]);
       }
     }
     merged.tilesets[id] = next;
   }
+  return remaps;
 }
 
 /**
@@ -487,7 +603,7 @@ function carryCreatedEntries(
   result: Project,
   conflicts: Set<string>,
   allowRegionGlobals = false,
-): void {
+): Map<string, Map<number, number>> {
   merged.switches = mergeArrayByKey(started.switches, result.switches, merged.switches, allowRegionGlobals) as Project["switches"];
   merged.variables = mergeArrayByKey(started.variables, result.variables, merged.variables, allowRegionGlobals) as Project["variables"];
   merged.commonEvents = mergeArrayByKey(started.commonEvents, result.commonEvents, merged.commonEvents, allowRegionGlobals) as Project["commonEvents"];
@@ -502,7 +618,7 @@ function carryCreatedEntries(
     merged.storyFlags = mergeArrayByKey(started.storyFlags ?? [], result.storyFlags ?? [], merged.storyFlags ?? [], allowRegionGlobals) as Project["storyFlags"];
   }
   merged.tilesets = createdByKey(started.tilesets, result.tilesets, merged.tilesets);
-  carryCreatedGrafts(merged, started, result);
+  const graftRemaps = carryCreatedGrafts(merged, started, result);
   merged.assets = {
     sprites: createdByKey(started.assets.sprites, result.assets.sprites, merged.assets.sprites),
     uploaded: createdByKey(started.assets.uploaded, result.assets.uploaded, merged.assets.uploaded),
@@ -551,6 +667,7 @@ function carryCreatedEntries(
   carryEnabledSystemFeatures(merged, started, result, conflicts);
   carryCreatedWorld(merged, started, result);
   carryCreatedWorldGraph(merged, started, result);
+  return graftRemaps;
 }
 
 /**
@@ -630,7 +747,7 @@ export function mergeMapBundles(
     const started = result.base ?? base;
     const independent = result.independentMapIds ?? [];
     const rawKeys = mapBundleSpill(started, result.project, result.mapIds, independent);
-    carryCreatedEntries(merged, started, result.project, conflicts, allowRegionGlobals);
+    const graftRemaps = carryCreatedEntries(merged, started, result.project, conflicts, allowRegionGlobals);
     const bundle = new Set<string>();
     for (const id of result.mapIds) {
       for (const bid of mapBundleIds(result.project, id, independent)) bundle.add(bid);
@@ -643,8 +760,12 @@ export function mergeMapBundles(
       if (same(row, startedRow)) continue;
       if (claimed.has(id) || !same(merged.maps?.[id], startedRow)) conflicts.add(id);
       claimed.add(id);
-      if (row) merged.maps[id] = clone(row);
-      else delete merged.maps[id];
+      if (row) {
+        const cloned = clone(row);
+        const remap = graftRemaps.get(cloned.tilesetId);
+        if (remap) remapMapTileIds(cloned, remap);
+        merged.maps[id] = cloned;
+      } else delete merged.maps[id];
     }
     carryStartPosition(merged, started, result.project, bundle);
     carryBundleVehicles(merged, started, result.project, bundle);
