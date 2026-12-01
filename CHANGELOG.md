@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.501.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai** — wire 3x3 giant undead bosses across v2 boss, dungeon, field enemy, and NPC tools (#5658) (`6d6a744`)
+
+### 기능
+
+- **ai** — wire 3x3 giant undead bosses across v2 boss, dungeon, field enemy, and NPC tools (#5658) (`6d6a744`)
+
 ## 0.500.0 — 2026-12-01
 
 ### 주요 변경
