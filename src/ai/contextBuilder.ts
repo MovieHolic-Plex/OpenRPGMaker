@@ -374,7 +374,7 @@ function tileSemanticsSection(project: Project): string {
   for (const tileset of Object.values(project.tilesets)) {
     const userTiles = (tileset.tileMeta ?? [])
       .map((meta, tile) => ({ meta, tile }))
-      .filter(({ meta }) => meta.source === "user" && (meta.label.trim() || meta.description.trim()));
+      .filter(({ meta }) => meta?.source === "user" && (meta.label.trim() || meta.description.trim()));
     // 사용자가 만든(인터뷰로 확정한) 그룹만 — 번들 기본 그룹 규칙은 검색/조회 툴로 충분하다.
     const ruleGroups = (tileset.tileGroups ?? []).filter((group) => group.source === "user" && group.placementRules.trim().length > 0);
     if (userTiles.length === 0 && ruleGroups.length === 0) continue;

@@ -328,8 +328,8 @@ export const STEAMPUNK_BUILDER: PlaceBuilder = {
 
 export const STEAMPUNK_PLACE_PROMPT =
   "[Victorian Steampunk style:steampunk] Put style:\"steampunk\" for Victorian steam-age cities, clockwork workshops, boiler/turbine halls, canal docks, or airship cabins (the code does not read names for this). "
-  + "Custom multi-zone rooms: pass spec.layout with steampunk_city walls (sp-v2-iwall-brick-pipe, sp-v2-iwall-riveted-boiler, sp-v2-iwall-mahogany-pub, sp-v2-iwall-brass-wainscot, sp-v2-iwall-airship-cabin, sp-v2-iwall-clockwork-arch) and floors (sp-v2-flr-*). "
-  + `Preset rooms (no spec.layout; spec.preset = first room, zones[].kind = each further room): ${presetLine(STEAMPUNK_ROOM_PRESETS)} (default workshop). `
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)} (default street).`;
+  + `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(STEAMPUNK_ROOM_PRESETS)} (default workshop). `
+  + `Outdoor (type:village or street, spec.preset): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)} (default street). `
+  + "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"steampunk\", tags:[…]}) to get steampunk_city floors, walls and described object ids, then pass spec.layout.";
 
 export const STEAMPUNK_CARD = STEAMPUNK_PLACE_PROMPT;

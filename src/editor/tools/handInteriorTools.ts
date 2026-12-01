@@ -7,7 +7,7 @@ import { withHandInteriorEdit } from "@/editor/handInterior/edit";
 import { fitStairTransfers } from "@/project/stairs/fit";
 import { findPlacedStairs } from "@/project/stairs/detect";
 import { describeSpecStairEntrance } from "@/project/stairs/contract";
-import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_SPEC, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_SPEC, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_SPEC, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_SPEC, MURIM_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_SPEC, STEAMPUNK_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_SPEC, CYBERPUNK_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomIndex, roomParts, searchParts, fullRow, shortRow } from "@/editor/handInterior/parts";
 import { handInteriorShapeFromPlan, nearestOpening, PLAIN_BOX_MIN_CELLS, type HandInteriorShape } from "@/editor/handInterior/shape";
 import { createAtlasBiomeInteriorTileset, ensureAtlasBiomeInteriorCurrent } from "@/project/defaults/atlasBiomeInterior";
@@ -18,6 +18,8 @@ import { createCyberpunkCityTileset, ensureCyberpunkCityTileset } from "@/projec
 import { createJpCityTileset, ensureJpCityTileset } from "@/project/defaults/jpCity";
 import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/project/defaults/wizardingWorld";
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
+import { createModernCampusTileset, ensureModernCampusTileset } from "@/project/defaults/modernCampus";
+import { createGothicManorTileset, ensureGothicManorTileset } from "@/project/defaults/gothicManor";
 import { kitHandObjects } from "@/project/roomKit";
 import { passabilityOf } from "@/project/collision";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
@@ -53,7 +55,7 @@ import { handInteriorCompositionLint } from "@/editor/handInterior/compositionLi
 // 바닥·벽면·천장 id 를 enum 으로 연다 — 자유 문자열이면 모델이 wood·stone·brick 처럼 그럴듯한 이름을 지어
 // 「바닥 "wood" 이 없다」로 거부된 뒤 다시 부른다(2026-10-05 헤드리스 스트레스 13판 중 4판).
 // 두 칩셋 id 를 합친 enum 이다 — 고른 칩셋에 없는 id 는 조립기가 그 칩셋의 목록과 함께 거부한다.
-const uniq = (pick: (s: HandInteriorSpec) => object) => [...new Set([HAND_INTERIOR_SPEC, JP_INTERIOR_SPEC, WIZARDING_INTERIOR_SPEC, SENGOKU_INTERIOR_SPEC, MURIM_INTERIOR_SPEC, STEAMPUNK_INTERIOR_SPEC, CYBERPUNK_INTERIOR_SPEC, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC].flatMap((s) => Object.keys(pick(s))))];
+const uniq = (pick: (s: HandInteriorSpec) => object) => [...new Set(Object.values(HAND_INTERIOR_SPECS).flatMap((s) => Object.keys(pick(s))))];
 // 칩셋 사양(손 도트·jp_city·마법 학교·캠퍼스) id 를 합친 enum 이다 — 고른 칩셋에 없는 id 는 조립기가 그 칩셋의 목록과 함께 거부한다.
 // 타일셋 「방 짓기」 탭에서 사용자가 만든 역할표(src/project/roomKit.ts)는 바닥 floor · 벽면 wall · 천장 default 하나씩이다.
 const FLOOR_IDS = [...uniq((s) => s.floors), "floor"];
@@ -150,7 +152,7 @@ function pickTileset(project: Project, args: Record<string, unknown>): string {
   return t;
 }
 /** 칩셋 정의를 프로젝트에 두고(없으면 번들 사본) 최신으로 맞춘다. 번들 밖 칩셋(스토어 사본 등)은 그대로 쓴다. */
-function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefined {
+export function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefined {
   if (!HAND_INTERIOR_SPECS[id]) return draft.tilesets[id];
   if (id === JP_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createJpCityTileset();
@@ -173,6 +175,12 @@ function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefin
   } else if (id === MODERN_CITY_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createModernCityTileset();
     else ensureModernCityTileset(draft.tilesets[id]!);
+  } else if (id === CAMPUS_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createModernCampusTileset();
+    else ensureModernCampusTileset(draft.tilesets[id]!);
+  } else if (id === GOTHIC_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createGothicManorTileset();
+    else ensureGothicManorTileset(draft.tilesets[id]!);
   } else if (!draft.tilesets[id]) draft.tilesets[id] = createAtlasBiomeInteriorTileset();
   else ensureAtlasBiomeInteriorCurrent(draft, id);
   return draft.tilesets[id];

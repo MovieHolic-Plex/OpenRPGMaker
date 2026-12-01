@@ -24,13 +24,16 @@ export function objectVerbs(c: VerbContext) {
       const p = params as { mapId: string; objectId: string; where?: string; at?: { x: number; y: number } };
       const map = findMap(env.ctx.project, p.mapId);
       if (!map) return text({ ok: false, summary: `맵 ${p.mapId} 이 없다` });
+      const rawId = String(p.objectId ?? "").trim();
+      const sameKitPrefix = `kit:${map.tilesetId}/`;
+      const objectId = rawId.startsWith(sameKitPrefix) ? rawId.slice(sameKitPrefix.length) : rawId;
       // where·at 이 없으면 draw_object 가 크기에 맞춰 미리 정한 자리(있으면).
-      const plan = !p.where && !p.at ? takeObjectPlan(session, p.mapId, p.objectId) : undefined;
+      const plan = !p.where && !p.at ? takeObjectPlan(session, p.mapId, objectId) : undefined;
       const first = plan ? plan.base : p.at && !p.where ? p.at : resolveWhere(env.ctx.project, map, p.where, { ...(p.at ? { at: p.at } : {}), lockRegion: env.ctx.lockRegion }).cell;
       const tried: string[] = [];
       let placed: { ok: boolean; summary: string } | undefined;
+      let notFound = false;
       const lock = env.ctx.lockRegion?.mapId === p.mapId ? env.ctx.lockRegion : null;
-      const rawId = String(p.objectId ?? "").trim();
       const mapTileset = env.ctx.project.tilesets[map.tilesetId];
       const matchedKit = mapTileset?.structureKits?.find((k) => k.id === rawId || k.id === `hand-interior:${rawId}`);
       const matchedGroup = !matchedKit
@@ -44,13 +47,13 @@ export function objectVerbs(c: VerbContext) {
             ? `group:${map.tilesetId}/${matchedGroup.id}`
             : null;
       // 다섯 칸 둘레까지 — 세 칸(49자리)으로는 건물이 들어찬 광장·성 안에서 큰 물건이 한 자리도 못 찾았다.
-      search: for (let r = 0; r <= 5 && !placed?.ok; r++) for (let dy = -r; dy <= r && !placed?.ok; dy++) for (let dx = -r; dx <= r && !placed?.ok; dx++) {
+      search: for (let r = 0; r <= 5 && !placed?.ok && !notFound; r++) for (let dy = -r; dy <= r && !placed?.ok && !notFound; dy++) for (let dx = -r; dx <= r && !placed?.ok && !notFound; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
         const base = { x: first.x + dx, y: first.y + dy };
         if (lock && (base.x < lock.x || base.y < lock.y || base.x >= lock.x + lock.width || base.y >= lock.y + lock.height)) continue;
         const res = normalizedObjectId
           ? run.call("stamp_object", { mapId: p.mapId, objectId: normalizedObjectId, x: base.x, y: base.y, site: "exact", onOverlap: "refuse" })
-          : run.call("stamp_tileset_object", { mapId: p.mapId, objectId: p.objectId, base });
+          : run.call("stamp_tileset_object", { mapId: p.mapId, objectId, base });
         tried.push(`(${base.x},${base.y})`);
         if (res.ok) {
           const data = res.data as { entrances?: readonly { x: number; y: number; width?: number; front?: { x: number; y: number } }[]; parts?: readonly ResolvedKitPart[] } | undefined;
@@ -59,19 +62,24 @@ export function objectVerbs(c: VerbContext) {
             ? ` · 입구 문 ${entrances.map((e) => `(${e.x},${e.y})${(e.width ?? 1) > 1 ? ` 폭${e.width}` : ""}${e.front ? ` [문앞 (${e.front.x},${e.front.y})]` : ""}`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
             : "";
           const partsNote = data?.parts?.length ? formatNonEntrancePartsNote(data.parts) : "";
-          placed = { ok: true, summary: `${p.objectId} 를 (${base.x},${base.y})에 놓았다${plan && !r ? ` — draw_object 가 미리 정한 자리${plan.how ? `(${plan.how})` : ""}` : ""}${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}${doorNote}${partsNote}` };
+          placed = { ok: true, summary: `${objectId} 를 (${base.x},${base.y})에 놓았다${plan && !r ? ` — draw_object 가 미리 정한 자리${plan.how ? `(${plan.how})` : ""}` : ""}${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}${doorNote}${partsNote}` };
         }
         else {
-          placed = { ok: false, summary: String(res.summary).slice(0, 200) };
-          // 칩셋에 팩 물체 자체가 없거나 이름이 없는 구조적 오류면 121칸을 반복 시도(100초+ 낭비)하지 않고 즉시 탈출해
-          // 모델이 list_spatial_designs + stamp_object(kit:…)로 전환하게 한다.
-          if (/팩 물체가 없습니다|물체를 찾지 못했습니다/.test(placed.summary)) {
-            placed = { ok: false, summary: `${placed.summary} → list_spatial_designs({kind:"object", query:"...", mapId:"${p.mapId}"}) 로 실제 kit:id 를 찾아 stamp_object 로 배치하세요.` };
+          const msg = String(res.summary).slice(0, 200);
+          placed = { ok: false, summary: msg };
+          // 칩셋에 팩 물체 자체가 없거나 이름이 없는 구조적 오류면 121칸을 반복 시도(100초+ 낭비)하지 않고 즉시 탈출한다.
+          if (/팩 물체가 없습니다|물체를 찾지 못했습니다/.test(msg)) {
+            placed = { ok: false, summary: `${msg} → list_spatial_designs({kind:"object", query:"...", mapId:"${p.mapId}"}) 로 실제 kit:id 를 찾아 stamp_object 로 배치하세요.` };
+            notFound = true;
+            break search;
+          }
+          if (/찾지 못했|없습니다|not found|unknown object/iu.test(msg)) {
+            notFound = true;
             break search;
           }
         }
       }
-      return finishContent(id, "place_object", params, { ok: !!placed?.ok, mapIds: [p.mapId], summary: placed?.ok ? placed.summary : `Not placed: all ${tried.length} spots within 5 cells of (${first.x},${first.y}) are taken or off the map (last: ${placed?.summary ?? ""}). Next call: inspect({"mapId":"${p.mapId}"}) — pick a cell on open ground from its picture and call place_object again with that at.`, warnings: [], missingArt: placed?.ok ? [] : [`${p.objectId} — 놓을 자리가 없다`], calls: [] });
+      return finishContent(id, "place_object", params, { ok: !!placed?.ok, mapIds: [p.mapId], summary: placed?.ok ? placed.summary : notFound ? `Not placed: "${p.objectId}" does not exist on tileset ${map.tilesetId} (${placed?.summary ?? ""}). For spec.layout interiors, use edit_place({patch:{mapId:"${p.mapId}", layoutPatch:{add_objects/add_wall_items}}}) with exact ids from find_pieces instead of place_object.` : `Not placed: all ${tried.length} spots within 5 cells of (${first.x},${first.y}) are taken or off the map (last: ${placed?.summary ?? ""}). Next call: inspect({"mapId":"${p.mapId}"}) — pick a cell on open ground from its picture and call place_object again with that at.`, warnings: [], missingArt: placed?.ok ? [] : [`${p.objectId} — 놓을 자리가 없다`], calls: [] });
     },
   };
   // ───── move_object: 놓인 가구 하나 옮기기·돌리기·빼기(손 도트 실내). 다시 짓지 않으므로 고치기 바퀴를 쓰지 않는다 ─────
