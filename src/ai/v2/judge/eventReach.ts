@@ -14,6 +14,7 @@ import { playerAnchors, sameMapPassages } from "@/editor/tools/transferReachabil
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { tileLabel } from "../place/cells";
 import { eventBodyRect, eventPassageRect } from "@/project/eventFootprintQuery";
+import { findLocationById } from "@/project/mapNamedLocations";
 
 export type Cell = { x: number; y: number };
 export const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
@@ -137,8 +138,23 @@ export function blockersOf(map: GameMap, except?: string): Set<number> {
   return out;
 }
 
-/** 이벤트 몸 사각의 어느 칸이든 걸어 닿는 칸 곁(또는 위)인가. project 를 주면 카운터 너머로 말 걸 수 있는 보이는 NPC 도 도달로 본다. */
+/** 이벤트 몸 사각의 어느 칸이든 걸어 닿는 칸 곁(또는 위)인가. 구역 진입(locationTransition) 이벤트는 그 구역 안의 통행 가능 칸 하나에 닿으면 도달이다. project 를 주면 카운터 너머로 말 걸 수 있는 보이는 NPC 도 도달로 본다. */
 export function bodyReached(map: GameMap, reach: Uint8Array, ev: GameEvent, project?: Project): boolean {
+  const allTriggers = ev.pages?.length ? ev.pages.map((p) => p.trigger) : [ev.trigger];
+  const locTriggers = allTriggers
+    .filter((t): t is { kind: "locationTransition"; locationId: string; transition: "enter" | "leave" } => t?.kind === "locationTransition" && typeof t.locationId === "string");
+  if (locTriggers.length > 0) {
+    for (const t of locTriggers) {
+      const loc = findLocationById(map, t.locationId);
+      if (!loc) continue;
+      for (let y = Math.max(0, loc.y); y < Math.min(map.height, loc.y + loc.h); y++) {
+        for (let x = Math.max(0, loc.x); x < Math.min(map.width, loc.x + loc.w); x++) {
+          if (reach[y * map.width + x]) return true;
+        }
+      }
+    }
+    if (allTriggers.every((t) => t?.kind === "locationTransition")) return false;
+  }
   const rect = eventBodyRect(ev);
   for (let y = rect.top; y <= rect.bottom; y++) for (let x = rect.left; x <= rect.right; x++) {
     if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
