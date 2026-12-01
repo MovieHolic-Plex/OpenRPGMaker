@@ -234,10 +234,10 @@ export function findPieces(S: HandInteriorSpec, category = "", tags: readonly st
       : o.stairs === "down" ? `STAIRS DOWN, a ${o.w}x${Math.max(1, o.h)} hole -> objects; the row south of it stays free floor` : PLACE[o.kind] ?? "objects";
     const used = [...(rooms.get(id) ?? [])].slice(0, 4).join(", ");
     const pair = (o.pair ?? []).filter((p) => S.objects[p]).slice(0, 3).join(", ");
-    const ko = o.ko?.trim() ? ` (${o.ko.trim()})` : "";
+    const ko = o.ko?.trim() ? `${o.ko.trim()}` : "";
     const desc = o.desc?.trim() ? o.desc.trim().slice(0, 96) : "";
     const where = o.place?.trim() && o.place.trim() !== desc ? o.place.trim().slice(0, 56) : "";
-    return `${id}${ko} | ${o.w}x${Math.max(1, o.h)} | ${o.category} | ${place}${up > 0 ? ` | art +${up} up` : ""}${desc ? ` | ${desc}` : ""}${where ? ` | spot: ${where}` : ""}${used ? ` | used in: ${used}` : ""}${pair ? ` | goes with: ${pair}` : ""}`;
+    return `${id} | ${o.w}x${Math.max(1, o.h)} | ${o.category} | ${place}${ko ? ` | ${ko}` : ""}${up > 0 ? ` | art +${up} up` : ""}${desc ? ` | ${desc}` : ""}${where ? ` | spot: ${where}` : ""}${used ? ` | used in: ${used}` : ""}${pair ? ` | goes with: ${pair}` : ""}`;
   });
   return {
     categories: [...cats].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n})`),

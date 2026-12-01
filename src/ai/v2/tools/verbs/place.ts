@@ -301,7 +301,7 @@ export function placeVerbs(c: VerbContext) {
       // Also bounce layout-only themed interiors (sengoku, murim, campus, gothic, modern) so they receive their real chipset catalog and build via spec.layout.
       const zoneDraft = !spec.exterior?.asked && !!spec.zones?.length
         && !!gameInteriorTable(run.ctx.project, run.ctx.currentMapId) && builderFor(spec)?.id === "interior";
-      const layoutOnlyTheme = spec.type === "interior" && !hasLayout(spec) && builderFor(spec)?.id === "interior"
+      const layoutOnlyTheme = spec.type === "interior" && !hasLayout(spec) && !spec.exterior?.asked && !!spec.style && builderFor(spec)?.id === "interior"
         && !!HAND_INTERIOR_SPECS[layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId)];
       if (spec.type === "interior" && !hasLayout(spec) && (buildsHandInterior(run.ctx.project, spec) || zoneDraft || layoutOnlyTheme)
         && (session.designBounced.get(spec.name) ?? 0) < LAYOUT_BOUNCES) {
