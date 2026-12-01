@@ -1,0 +1,84 @@
+{
+  "terrains": [
+    {
+      "id": "beodeul_ground_red_ochre",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_red_ochre.png",
+      "masterSha256": "12654c1db332de457f4e1d8b48d087c2c1bcb67d8b53f30b4b6120e5937a3456",
+      "qaCardSha256": "b60e01c6675fb13a762c654433d8fafc51ccfb3b409bf7f63b721c7131572899"
+    },
+    {
+      "id": "beodeul_ground_wet_mud",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_wet_mud.png",
+      "masterSha256": "1521ae626c191f69c576026b2484d2477c8f3eb7c713b15b0364c54abab7309e",
+      "qaCardSha256": "b21f42111cbdb19fccebe018d53c347dcba0c940c08a88a27280000db2b2743e"
+    },
+    {
+      "id": "beodeul_ground_beach_sand",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_beach_sand.png",
+      "masterSha256": "929d95bba60010f90d2564f8320ab8aad5fe96becd6cc93209dbfdcff5e66f70",
+      "qaCardSha256": "d837283f67a206c709f85c18e930a4b5dceca6694ee3c1f5e3a0c15dcdd26d21"
+    },
+    {
+      "id": "beodeul_ground_river_gravel",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_river_gravel.png",
+      "masterSha256": "85b38da6d8d2f9a44f329c5a2213717dc9a988b26295d3f50a570eda402d97cf",
+      "qaCardSha256": "fde9070110ef0a2da47ecd59d2c5e83b4d994e3587d91648551f2a5b2103385c"
+    },
+    {
+      "id": "beodeul_ground_forest_humus",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_forest_humus.png",
+      "masterSha256": "c178d619658825819f54ec88e990b10a5d872f2c7a27b7fce2e73e737e4b044f",
+      "qaCardSha256": "5bf54be6b09e8afc6c2208bab1f6989b6aa15e3ffe7c5f3de8a357196c27e6f9"
+    },
+    {
+      "id": "beodeul_ground_limestone",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_limestone.png",
+      "masterSha256": "c2f01899f28de8e7f6c56b17b2c7175c5dc709fff71473334ff88c44ab1aed42",
+      "qaCardSha256": "90d4460d781721555c36d06a8de6c7d7a759b4f907c84e5de9aaaa8b04c75231"
+    },
+    {
+      "id": "beodeul_ground_northern_snow",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_northern_snow.png",
+      "masterSha256": "2a283ee68d811d5777e581c297f8cc0e279bc421f3b1dcc02cb30a6b2cf8cec9",
+      "qaCardSha256": "0dab1135e122b17b2d974a1a8fc7fda5028d62ff1ff11cc1a10eee237fb25a4c"
+    },
+    {
+      "id": "beodeul_ter_frost_tundra_scree",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_frost_tundra_scree.png",
+      "masterSha256": "ba2545576dc1a44fb260b407d8c10695e6c0ce17ca260e84ca6bca36ec00e312",
+      "qaCardSha256": "0a394ba90d6b4bc8b6560c93737dd6c03f2939ecb181707e84c595547fef5239"
+    },
+    {
+      "id": "beodeul_ter_trench_mud_track",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_trench_mud_track.png",
+      "masterSha256": "521303f750926ead724cffe0222e49f96f7fa280bc67405c62b35443585f075b",
+      "qaCardSha256": "0362e5e25e25791b9729a480c8b18736d61a33e763af7716aa1e47a0c92149b1"
+    },
+    {
+      "id": "beodeul_ground_scorched_battle",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_scorched_battle.png",
+      "masterSha256": "51929a9b0111b8ac2dad8f4c7eeeafc09a3764d9ca8062feb825bf06f146e446",
+      "qaCardSha256": "90ebb57c2c2d4dc6e11e8a6d4c44fde4621a298ea55d68a5a351c46011a921cc"
+    }
+  ]
+}

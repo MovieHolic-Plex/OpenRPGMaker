@@ -1,0 +1,60 @@
+{
+  "terrains": [
+    {
+      "id": "beodeul_liquid_molten_lava",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_liquid_molten_lava.png",
+      "qaCardSha256": "a2f50c2706b45e5b1b2ffc86c8791df0d757a2c7a73c2d987c88be38273cf708"
+    },
+    {
+      "id": "beodeul_liquid_crimson_eclipse",
+      "frames": 8,
+      "fps": 8,
+      "style": "ashlar",
+      "qaCard": "qa/beodeul_liquid_crimson_eclipse.png",
+      "qaCardSha256": "4adca180ea4ded60712f25132186dbbab0695481421341d9bb5b0493ffd4ee26"
+    },
+    {
+      "id": "beodeul_liquid_moonlit_mirror",
+      "frames": 8,
+      "fps": 8,
+      "style": "ashlar",
+      "qaCard": "qa/beodeul_liquid_moonlit_mirror.png",
+      "qaCardSha256": "bba162bdbd994c7d1a6debe53a9ef09940edbc5a50f9919952326fab137313f5"
+    },
+    {
+      "id": "beodeul_water_starlight_mana",
+      "frames": 12,
+      "fps": 8,
+      "style": "ashlar",
+      "qaCard": "qa/beodeul_water_starlight_mana.png",
+      "qaCardSha256": "0ff7e2979827dd8d387b06a2695a08f324f2e4a11e63410e87f07c318e2f0021"
+    },
+    {
+      "id": "beodeul_liquid_dungeon_canal",
+      "frames": 8,
+      "fps": 8,
+      "style": "ashlar",
+      "qaCard": "qa/beodeul_liquid_dungeon_canal.png",
+      "qaCardSha256": "137e775050bb356ca322f2b9ea9967c79bad211e2bca1169f10ce52f3f68f902"
+    },
+    {
+      "id": "beodeul_liquid_acid_slime",
+      "frames": 8,
+      "fps": 8,
+      "style": "ashlar",
+      "qaCard": "qa/beodeul_liquid_acid_slime.png",
+      "qaCardSha256": "6fcb35c81c229861a9e602c4069fbb9d56ecf1f2d0428fbc012562f98396006f"
+    },
+    {
+      "id": "beodeul_liquid_poison_mire",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_liquid_poison_mire.png",
+      "qaCardSha256": "d997f31ce8d5c9b2cb033186b1fbfdab0df727d735b9bfe34d4c63ba67184b14"
+    }
+  ]
+}

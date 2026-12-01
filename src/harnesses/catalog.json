@@ -1815,6 +1815,11 @@
           "summary": "1배율 PNG 들의 16px 배수 크기, 잠금 팔레트 위반(pv=0), 이진 알파(av=0), 순흑(#000000) 유무를 검사한다."
         },
         {
+          "id": "verify-terrain",
+          "title": "지형·액체 이음매 및 적대적 VQA 관문",
+          "summary": "64×64 공유 이음매(4× 축소 액자 단절 방지)·저대비 OKLab 수치 및 해시 결박된 Carbon 4 Medium 적대적 VQA 영수증을 검증한다."
+        },
+        {
           "id": "sheet",
           "title": "4배율 검수판",
           "summary": "4× 최근접 확대 라벨 검수 시트(qa-sheet-*.png)와 전/후 비교 HTML 갤러리를 생성한다."

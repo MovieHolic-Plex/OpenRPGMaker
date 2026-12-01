@@ -1,0 +1,67 @@
+{
+  "terrains": [
+    {
+      "id": "beodeul_water_clear_brook",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_water_clear_brook.png",
+      "qaCardSha256": "052f0e34e8aa8755a21805ff5b0dbbaf41082fbf68cbef8477f83571d1af5bef",
+      "sha256": "052f0e34e8aa8755a21805ff5b0dbbaf41082fbf68cbef8477f83571d1af5bef"
+    },
+    {
+      "id": "beodeul_water_deep_sea",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_water_deep_sea.png",
+      "qaCardSha256": "7cad162a85b0342465f259cfbe4b180be311506a9923ad4ee3e669b2b67dee42",
+      "sha256": "7cad162a85b0342465f259cfbe4b180be311506a9923ad4ee3e669b2b67dee42"
+    },
+    {
+      "id": "beodeul_water_jade_pond",
+      "frames": 8,
+      "fps": 8,
+      "style": "ashlar",
+      "qaCard": "qa/beodeul_water_jade_pond.png",
+      "qaCardSha256": "3ed7ac47af94b2b3f3ebc17e76fb6e02b6560879dc87c312db2318a1f9bd5650",
+      "sha256": "3ed7ac47af94b2b3f3ebc17e76fb6e02b6560879dc87c312db2318a1f9bd5650"
+    },
+    {
+      "id": "beodeul_water_marsh_bog",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_water_marsh_bog.png",
+      "qaCardSha256": "11be01428ab8b830565fbfe2359c4fb47cd4b1aebdbeaca9ca844e85c8d1fac6",
+      "sha256": "11be01428ab8b830565fbfe2359c4fb47cd4b1aebdbeaca9ca844e85c8d1fac6"
+    },
+    {
+      "id": "beodeul_water_surf_foam",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_water_surf_foam.png",
+      "qaCardSha256": "3336b5c2362f3e0ae9254d4a058eabe9cce1f5107a676a79ac8e122ba024b010",
+      "sha256": "3336b5c2362f3e0ae9254d4a058eabe9cce1f5107a676a79ac8e122ba024b010"
+    },
+    {
+      "id": "beodeul_water_mountain_rapid",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_water_mountain_rapid.png",
+      "qaCardSha256": "71f905edda2b282b8452eff14878b054dfd8f7f06df9121ffb36e2d731a83a0a",
+      "sha256": "71f905edda2b282b8452eff14878b054dfd8f7f06df9121ffb36e2d731a83a0a"
+    },
+    {
+      "id": "beodeul_water_hot_spring",
+      "frames": 12,
+      "fps": 8,
+      "style": "natural",
+      "qaCard": "qa/beodeul_water_hot_spring.png",
+      "qaCardSha256": "841a4aa483a4568a96357b0f4c7a793f004ed7e92895d80c98c404aab0672495",
+      "sha256": "841a4aa483a4568a96357b0f4c7a793f004ed7e92895d80c98c404aab0672495"
+    }
+  ]
+}

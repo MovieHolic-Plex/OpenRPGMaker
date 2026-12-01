@@ -68,10 +68,12 @@ When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or 
      - **Meadow grass & turf:** `lawn[2..4]` + `moss[3]` (`#3d7b39`, `#4b8c3c`, `#768644`, `#5c9c3d` — `10.3 ΔL` span, clustered in `2–4px` Beodeul `737`-style runs so `adj_oklab_dl ~ 1.4`; **never** use 1px hash pepper noise or giant smooth sine/camo splotches).
      - **Snowfields & marble:** adjacent `coolwhite`/`white` upper steps (`#c4cad6` `83.8` .. `#eef2f2` `95.8`, `<= 12.0 ΔL`).
      - **Oak planks & walnut parquet:** interleaved `darkwood` + `wood` neighbors (`#462a28` `31.9`, `#4a2e2c` `33.5`, `#5c3a30` `38.6`, `#633f2e` `40.5`, `#744e3c` `46.1`, `#7e5536` `48.7` — `16.8 ΔL`).
-3. **Preserve Crisp Beodeul Architectural Shapes (Zero Camo Blobs)**:
-   - Draw `64×64` (`4×4` toroidal-seamless) stone/plank courses at Beodeul human scale (`8px` course/board height = 2 courses per 16px tile), staggered vertical joints, partial top-edge highlight (`~6%` of pixels, never a 4-sided bright box), and 1px mortar only `1 step (3–4 ΔL)` darker than the slab body.
-   - For 47-blob autotiles on `lowerTiles`, fill outer pixels beyond the 3D stone curb / wavy snowbank / scalloped shoreline (`Depression`) with the **exact 16×16-periodic base ground weave** so edge tiles merge seamlessly with zero rectangular halo (`av=0`, `opaque=256`).
-   - In `spec.json`, set `"place": "ground"` on all terrains/floors (and `"passage": "blocked"` on water terrains like lakes/canals) so `pack` places them on `lower` while preserving water collision.
+3. **Preserve Crisp Beodeul Architectural Shapes, Shared-Seam 4×4 (`objectgen_v2.terrain`), Zero Wrong Halo & 1-Cycle Carbon 4 Medium Adversarial VQA (`2026-12-01`)**:
+   - Draw `64×64` (`4×4` `16×16` sub-cells `b00..b15`) stone/plank/ripple/magma-plate textures at Beodeul human scale (`8px` course/board height = 2 courses per 16px tile; crisp `2–5px` water glints; polygonal basalt magma crust plates — **NEVER** `sin/cos` contour amoeba splotches!).
+   - **Shared-Seam Law (`FRAME_SEAM == 0`):** Every sub-cell `b00..b15` MUST share 16px-periodic seam pixels on `x in {0,15}` and `y in {0,15}` while varying interior pixels (`2..13`). Border masks (`m != 255`) sample `b00` at 1:1 scale (never 4× downsampled!) so 1–2 tile rivers/roads and 20×20 lakes/plazas connect with zero frame seam (`verify-terrain` enforces `subcell_seam_ratio <= 1.35` and `b00_body_grad_ratio` in `[0.62, 1.48]`).
+   - **Zero Forced Meadow-Grass Halo:** Liquids (`synthesize_basin_47`, `inset=0` 3/4 north retaining wall `4–5px` + `1–2px` E/W/S stone/rock lip) and stone/paved/earth/sand/snow slabs (`synthesize_curb_47`, `inset=0` 3/4 bevel curb) MUST NOT bake green meadow grass around their edges so they sit cleanly on stone, dirt, snow, or dungeon floors. Use `synthesize_turf_47` ONLY for meadow grass/flower/clover/heather turf variants.
+   - **Mandatory 1-Cycle `gemini-4-carbon (medium)` Adversarial VQA (`--require-vqa`):** Render dual-context (grass + stone) composite QA cards via `render_dual_context_qa_card` (5×4 pool/plaza + 2-wide channel + L-bend + frame strip), run an independent `gemini-4-carbon` (`thought_level: "medium"`) adversarial VQA pass checking all 5 failure modes (`FRAME_SEAM`, `STUTTER_16PX`, `WRONG_HALO`, `AMOEBA_BLOB`, `FLAT_34_BANK`), redraw any item scoring `< 8.0` or `FAIL` in 1 cycle, and pass `object-gen-v2 verify-terrain <dir> --manifest <manifest.json> --require-vqa <vqa.json>`.
+   - In `spec.json`, set `"place": "ground"` on all terrains/floors (and `"passage": "blocked"` on water/liquid terrains) so `pack` places them on `lower` while preserving liquid collision.
 
 ## Verification & Packing Commands
 
@@ -79,8 +81,8 @@ When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or 
 # Validate every 1x object PNG against locked palette & binary alpha
 object-gen-v2 verify <pieces_dir> --palette palettes/fable-city.json --no-pure-black
 
-# Validate terrains & indoor floors (enforce low-contrast caps!)
-object-gen-v2 verify <terrain_pieces_dir> --palette palettes/fable-city.json --no-pure-black --max-oklab-dl 20.0 --max-adj-dl 3.2
+# Validate terrains & liquids: shared-seam 4x4 parity + SHA-bound Carbon 4 Medium adversarial VQA receipt
+object-gen-v2 verify-terrain <terrain_pieces_dir> --palette palettes/fable-city.json --manifest <manifest.json> --require-vqa <vqa.json>
 
 # Generate 4x contact sheets (20 sprites per sheet) + optional Before/After HTML
 object-gen-v2 sheet <pieces_dir> --out <qa_dir> [--html] [--before-dir <old_x1_dir>]

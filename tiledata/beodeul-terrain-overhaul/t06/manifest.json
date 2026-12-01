@@ -1,0 +1,44 @@
+{
+  "terrains": [
+    {
+      "id": "beodeul_ter_labyrinth_moss_slab",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_labyrinth_moss_slab.png",
+      "masterSha256": "55e731b6f5448da2e9ac8ca1eabef37e860e01d40acf63292956f8542f645eaf",
+      "qaCardSha256": "f52a1bb9b72c7774c4617792958a2d5bf4422b57334bf0b536a7f04fe749038f"
+    },
+    {
+      "id": "beodeul_ter_abyss_basalt_ledge",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_abyss_basalt_ledge.png",
+      "masterSha256": "c0f2213526fc770a1a314009d486f133bb4d62239abc78e64e13789b2706f62f",
+      "qaCardSha256": "011ab04daf1142094dbc1c2e12c276c7e34d8c4328444947a0ed91a34e51074d"
+    },
+    {
+      "id": "beodeul_ter_citadel_ash_brick",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_citadel_ash_brick.png",
+      "masterSha256": "929543d3cab481d2b0152f5bcb6d71babe964872769ef69ef1e48242aae2514d",
+      "qaCardSha256": "20803384d3bb03f78c57dcc79e03659cf94f8663aba4f0ea362c8ee87db18281"
+    },
+    {
+      "id": "beodeul_ter_obsidian_altar_tile",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_obsidian_altar_tile.png",
+      "masterSha256": "907ba1d0bc6e8a8d4dcc280193cabe82d350fd842bc6fc9225fb02d177768217",
+      "qaCardSha256": "9d75089846a9ad458670330f3df1dba3cd686e714a482241a2957e5e5e0551e2"
+    },
+    {
+      "id": "beodeul_ground_corrupt_miasma",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ground_corrupt_miasma.png",
+      "masterSha256": "8f4c32978483d9da41444a1e8e34491115900d08f52918c06a97ac2057729629",
+      "qaCardSha256": "39c5b272a628a68ec9501a56e637a8a08750fd7e83cce0ce96a6d89967a50d26"
+    }
+  ]
+}

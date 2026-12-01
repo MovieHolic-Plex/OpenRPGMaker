@@ -1,0 +1,92 @@
+{
+  "terrains": [
+    {
+      "id": "beodeul_grass_clover",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_clover.png",
+      "masterSha256": "43721beefd5cb287af7cdfa2b1299b7bc85f4f1fa833e4ac56ec2e47e560b56b",
+      "qaCardSha256": "6df165eb74ad6569e01722a1d2aca5d8bc602f5f849cdd237439f5efa82f125b"
+    },
+    {
+      "id": "beodeul_grass_tall",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_tall.png",
+      "masterSha256": "401dd7c0462270cc393359e5ab7b7b8251d664ab8f69dde8421f651213eea32e",
+      "qaCardSha256": "711dbb077832f8d7d805ecaafa6820717e1b8e56e632a48068d294a5af87e6c9"
+    },
+    {
+      "id": "beodeul_grass_moss",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_moss.png",
+      "masterSha256": "d4155dfbc1ba0989c46a16673cca61e24ee900dccdf0a5ac88646a13cc975771",
+      "qaCardSha256": "d4df73d12dba3adb57ad9e9504f60a2664905bb9a9fb27a108eb89234d1b4a2c"
+    },
+    {
+      "id": "beodeul_grass_dry",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_dry.png",
+      "masterSha256": "2166a54a7696f26d6e34f3ba4c5a3c9913ec022abc7a403ab3eb98515961e55f",
+      "qaCardSha256": "4df0a18ad5cec7f4c3529af23b33a5843865945e4450ddd339e4497f157fe606"
+    },
+    {
+      "id": "beodeul_grass_heath",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_heath.png",
+      "masterSha256": "547eaea3cdf1ec79b9f340b075fb4c299de7ad8c2187d7234c608f2d21762b5d",
+      "qaCardSha256": "5f541aa7f2058a5462053aa1eb85f2143bca810b3b1a8b1f47deafd908bdfe7e"
+    },
+    {
+      "id": "beodeul_grass_blue_moonflower",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_blue_moonflower.png",
+      "masterSha256": "b1b7c2064475a12147d3767195ca8b270b9b78e3d0623cecfe9b4fd3d54a0c83",
+      "qaCardSha256": "561d15c43dca704f1e7138353e1955f822d98849c2667d424e78595769f3570f"
+    },
+    {
+      "id": "beodeul_grass_white_flower",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_grass_white_flower.png",
+      "masterSha256": "4b8aae8222eeec2a53ab3ea8d89e7c94614009fe13cd0f09612a022a5aa38e58",
+      "qaCardSha256": "79d8ce92812f25705a2847cbfa44448f5f168901604807c18fb47cb5a8cbe068"
+    },
+    {
+      "id": "beodeul_ter_misty_moor_heather",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_misty_moor_heather.png",
+      "masterSha256": "fa550bf8cd1f76aaafe044d0950c8ee50edbdee2452f4ec17608d2aafa75c664",
+      "qaCardSha256": "842b0fa5ab7a7ddd5e08dd22f52480e54a03bb8c1406b0a39c5413b750c3fc3d"
+    },
+    {
+      "id": "beodeul_ter_glowing_mycelium",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_glowing_mycelium.png",
+      "masterSha256": "5565d31793375ce7a6aff6926a5627d31bbe8689de67cf6dcecbcc7a677cccf7",
+      "qaCardSha256": "9ef4c2377c0f35c6252e1486b4076399e03f69f9689f5e8c3e9520af0b278410"
+    },
+    {
+      "id": "beodeul_ter_carnivore_vine_turf",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_carnivore_vine_turf.png",
+      "masterSha256": "2cb76d4b115b665367b00726713fa62bb4e9dc8aa589ca8b9136865073e6c16b",
+      "qaCardSha256": "0f8e63627a161662d34ffa7341400b85e70c89f3b9a9bb70e782c551ba4f2c3f"
+    },
+    {
+      "id": "beodeul_ter_abyss_flower_carpet",
+      "frames": 1,
+      "fps": 0,
+      "qaCard": "qa/beodeul_ter_abyss_flower_carpet.png",
+      "masterSha256": "75a5b8214d53573ebeb44b43e9cf61bd5cb026fa81ac61b89437e0b9b799ca44",
+      "qaCardSha256": "a03e8d4a6320374cd6efd631e2ecbefa92feda0651afa7636100a9bc08424b3a"
+    }
+  ]
+}

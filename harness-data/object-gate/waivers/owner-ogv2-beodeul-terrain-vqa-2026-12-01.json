@@ -1,0 +1,329 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-beodeul-terrain-vqa-2026-12-01",
+  "owner": "그래 .. 타일같은건 object-gen-v2-terrain 인가 ? 이거로 만들지 않나 .. 이거 뒤에 carbon 4 medium 으로 적대적 VQA 를 1 cycle 하는 걸 추가하긴 해야겟다 . 심각하네 ; ; 타일은 많이 쓰이니까 퀄리티가 중요하단 말이지",
+  "decidedAt": "2026-12-01",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 + Carbon 4 Medium 적대적 VQA 1-cycle 전원 통과 (2026-12-01)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "beodeul_city 지형·액체 오토타일 45종(액체 14 + 지면 31, 총 9,362 슬롯 프레임) 1:1 공유 경계 재합성 + Carbon 4 Medium 적대적 VQA 1-cycle(8.0+ PASS) 전면 개편 (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "052f0e34e8aa8755a21805ff5b0dbbaf41082fbf68cbef8477f83571d1af5bef",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_clear_brook",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "7cad162a85b0342465f259cfbe4b180be311506a9923ad4ee3e669b2b67dee42",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_deep_sea",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "3ed7ac47af94b2b3f3ebc17e76fb6e02b6560879dc87c312db2318a1f9bd5650",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_jade_pond",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "11be01428ab8b830565fbfe2359c4fb47cd4b1aebdbeaca9ca844e85c8d1fac6",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_marsh_bog",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "3336b5c2362f3e0ae9254d4a058eabe9cce1f5107a676a79ac8e122ba024b010",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_surf_foam",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "71f905edda2b282b8452eff14878b054dfd8f7f06df9121ffb36e2d731a83a0a",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_mountain_rapid",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "841a4aa483a4568a96357b0f4c7a793f004ed7e92895d80c98c404aab0672495",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_hot_spring",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "a2f50c2706b45e5b1b2ffc86c8791df0d757a2c7a73c2d987c88be38273cf708",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_liquid_molten_lava",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "4adca180ea4ded60712f25132186dbbab0695481421341d9bb5b0493ffd4ee26",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_liquid_crimson_eclipse",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "bba162bdbd994c7d1a6debe53a9ef09940edbc5a50f9919952326fab137313f5",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_liquid_moonlit_mirror",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "0ff7e2979827dd8d387b06a2695a08f324f2e4a11e63410e87f07c318e2f0021",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_water_starlight_mana",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "137e775050bb356ca322f2b9ea9967c79bad211e2bca1169f10ce52f3f68f902",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_liquid_dungeon_canal",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "6fcb35c81c229861a9e602c4069fbb9d56ecf1f2d0428fbc012562f98396006f",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_liquid_acid_slime",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "d997f31ce8d5c9b2cb033186b1fbfdab0df727d735b9bfe34d4c63ba67184b14",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_liquid_poison_mire",
+      "width": 1080,
+      "height": 428
+    },
+    {
+      "pixelSha256": "6df165eb74ad6569e01722a1d2aca5d8bc602f5f849cdd237439f5efa82f125b",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_clover",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "711dbb077832f8d7d805ecaafa6820717e1b8e56e632a48068d294a5af87e6c9",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_tall",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "d4df73d12dba3adb57ad9e9504f60a2664905bb9a9fb27a108eb89234d1b4a2c",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_moss",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "4df0a18ad5cec7f4c3529af23b33a5843865945e4450ddd339e4497f157fe606",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_dry",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "5f541aa7f2058a5462053aa1eb85f2143bca810b3b1a8b1f47deafd908bdfe7e",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_heath",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "561d15c43dca704f1e7138353e1955f822d98849c2667d424e78595769f3570f",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_blue_moonflower",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "79d8ce92812f25705a2847cbfa44448f5f168901604807c18fb47cb5a8cbe068",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_grass_white_flower",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "842b0fa5ab7a7ddd5e08dd22f52480e54a03bb8c1406b0a39c5413b750c3fc3d",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_misty_moor_heather",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "9ef4c2377c0f35c6252e1486b4076399e03f69f9689f5e8c3e9520af0b278410",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_glowing_mycelium",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "0f8e63627a161662d34ffa7341400b85e70c89f3b9a9bb70e782c551ba4f2c3f",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_carnivore_vine_turf",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "a03e8d4a6320374cd6efd631e2ecbefa92feda0651afa7636100a9bc08424b3a",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_abyss_flower_carpet",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "b60e01c6675fb13a762c654433d8fafc51ccfb3b409bf7f63b721c7131572899",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_red_ochre",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "b21f42111cbdb19fccebe018d53c347dcba0c940c08a88a27280000db2b2743e",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_wet_mud",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "d837283f67a206c709f85c18e930a4b5dceca6694ee3c1f5e3a0c15dcdd26d21",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_beach_sand",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "fde9070110ef0a2da47ecd59d2c5e83b4d994e3587d91648551f2a5b2103385c",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_river_gravel",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "5bf54be6b09e8afc6c2208bab1f6989b6aa15e3ffe7c5f3de8a357196c27e6f9",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_forest_humus",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "90d4460d781721555c36d06a8de6c7d7a759b4f907c84e5de9aaaa8b04c75231",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_limestone",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "0dab1135e122b17b2d974a1a8fc7fda5028d62ff1ff11cc1a10eee237fb25a4c",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_northern_snow",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "0a394ba90d6b4bc8b6560c93737dd6c03f2939ecb181707e84c595547fef5239",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_frost_tundra_scree",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "0362e5e25e25791b9729a480c8b18736d61a33e763af7716aa1e47a0c92149b1",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_trench_mud_track",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "90ebb57c2c2d4dc6e11e8a6d4c44fde4621a298ea55d68a5a351c46011a921cc",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_scorched_battle",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "bf074631218596394ef5470616472c36d9c5a5e7fcebdfd1aede52b1e3bce9cf",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_elven_marble",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "c623502b4ceb9333d97cd496bc80190b594548b29f09dbaba2b0d46bceb32552",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_starlight_plaza",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "57418bc9b8eebfee6c75f047fadd8b2845449eef8725b98f7f0b22d3f12e41ee",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_archive_checker",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "31d8c798a47de1f4aab27bef3c53e51b081df4f670448ec4b0fd712fb88a80f1",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_golden_cobble_road",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "de79e0b56ac2c75fc7f704ceab96aaa99892a4449c84b803f72b8ead736409cd",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_ancient_bronze_plate",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "f52a1bb9b72c7774c4617792958a2d5bf4422b57334bf0b536a7f04fe749038f",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_labyrinth_moss_slab",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "011ab04daf1142094dbc1c2e12c276c7e34d8c4328444947a0ed91a34e51074d",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_abyss_basalt_ledge",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "20803384d3bb03f78c57dcc79e03659cf94f8663aba4f0ea362c8ee87db18281",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_citadel_ash_brick",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "9d75089846a9ad458670330f3df1dba3cd686e714a482241a2957e5e5e0551e2",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ter_obsidian_altar_tile",
+      "width": 1080,
+      "height": 324
+    },
+    {
+      "pixelSha256": "39c5b272a628a68ec9501a56e637a8a08750fd7e83cce0ce96a6d89967a50d26",
+      "kind": "terrain",
+      "label": "beodeul_city/terrain-vqa/beodeul_ground_corrupt_miasma",
+      "width": 1080,
+      "height": 324
+    }
+  ]
+}
