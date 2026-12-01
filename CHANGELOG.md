@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.498.0 — 2026-12-01
+
+### 주요 변경
+
+- **ai,editor** — improve drag-selection object editing and non-blocking era consistency (#5666) (`4cb6229`)
+
+### 기능
+
+- **ai,editor** — improve drag-selection object editing and non-blocking era consistency (#5666) (`4cb6229`)
+
 ## 0.497.0 — 2026-12-01
 
 ### 주요 변경
