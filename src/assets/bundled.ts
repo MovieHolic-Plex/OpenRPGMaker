@@ -1318,8 +1318,14 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
     if (!tileset) continue;
     referencedTilesets.push(tileset);
     for (const strip of tileset.animationStrips ?? []) {
-      if (!numbers.has(strip.baseTile)) continue;
-      for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
+      const members: number[] = [strip.baseTile];
+      if (strip.tailTile !== undefined) {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.tailTile + frame - 1);
+      } else {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.baseTile + frame);
+      }
+      if (!members.some((tileId) => numbers.has(tileId))) continue;
+      for (const tileId of members) numbers.add(tileId);
     }
   }
   const outside = new Set<string>();

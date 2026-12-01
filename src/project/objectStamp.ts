@@ -5,7 +5,7 @@
 // 이미 이식돼 있으면 그 칸을 다시 쓴다. 그래서 생성 건물(fft-*)·성채 항구 나룻배 같은 장소 안 킷도 숲마을 맵에 찍힌다.
 import { bundledChipsetFrameCount } from "@/assets/bundled";
 import { readTileset } from "./lazyTilesetRead";
-import type { GameMap, Project, TileGraft, TilesetDef } from "./types";
+import type { GameMap, Project, TileGraft, TilesetAnimationStrip, TilesetDef } from "./types";
 
 export interface StampPattern {
   readonly width: number;
@@ -91,6 +91,75 @@ export function translateTiles(source: TilesetDef, target: TilesetDef, tiles: It
     result.set(tile, slot);
     slotsAdded += 1;
   }
+  // 타 타일셋에서 애니메이션 타일을 이식할 때 해당 animationStrips(연속 또는 tailTile)도 함께 대상 타일셋 꼬리에 붙인다.
+  const addedStrips: TilesetAnimationStrip[] = [];
+  if (source !== target && source.animationStrips?.length) {
+    const existingAnimatedBases = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
+    for (const strip of source.animationStrips) {
+      if (strip.frames <= 1) continue;
+      const members = Array.from({ length: strip.frames }, (_, fi) =>
+        fi === 0 ? strip.baseTile : (strip.tailTile !== undefined ? strip.tailTile + fi - 1 : strip.baseTile + fi),
+      );
+      const matchedMember = members.find((tileId) => {
+        const mapped = result.get(tileId);
+        return mapped !== undefined && mapped >= 0;
+      });
+      if (matchedMember === undefined) continue;
+      let mappedBase = result.get(strip.baseTile);
+      if (mappedBase === undefined || mappedBase < 0) {
+        const basePic = pictureOf(source, sourceGrafts, strip.baseTile);
+        if (!basePic) continue;
+        const key = `${basePic.chip}:${basePic.tile}`;
+        const reused = byPicture.get(key);
+        if (reused !== undefined) mappedBase = reused;
+        else {
+          const slot = target.count;
+          target.count += 1;
+          target.passability[slot] = structuredClone(source.passability[strip.baseTile] ?? { up: true, down: true, left: true, right: true });
+          target.priority[slot] = source.priority[strip.baseTile] ?? "upper";
+          target.terrain[slot] = source.terrain[strip.baseTile] ?? 0;
+          (target.tileMeta ??= [])[slot] = structuredClone(source.tileMeta?.[strip.baseTile] ?? { label: "", description: "" });
+          const graft: TileGraft = { targetTile: slot, sourceChipset: basePic.chip, sourceTile: basePic.tile,
+            ...(basePic.tileSize ? { sourceTileSize: basePic.tileSize } : {}), ...(basePic.tilesPerRow ? { sourceTilesPerRow: basePic.tilesPerRow } : {}) };
+          addedGrafts.push(graft);
+          targetGrafts.set(slot, graft);
+          byPicture.set(key, slot);
+          mappedBase = slot;
+          slotsAdded += 1;
+        }
+      }
+      if (existingAnimatedBases.has(mappedBase)) continue;
+      const tailPics: NonNullable<Picture>[] = [];
+      let valid = true;
+      for (let fi = 1; fi < strip.frames; fi += 1) {
+        const srcFrameTile = members[fi]!;
+        const pic = pictureOf(source, sourceGrafts, srcFrameTile);
+        if (!pic) { valid = false; break; }
+        tailPics.push(pic);
+      }
+      if (!valid || tailPics.length !== strip.frames - 1) continue;
+      const tailStart = target.count;
+      for (let i = 0; i < tailPics.length; i += 1) {
+        const pic = tailPics[i]!;
+        const slot = target.count;
+        target.count += 1;
+        target.passability[slot] = { up: true, down: true, left: true, right: true };
+        target.priority[slot] = "upper";
+        target.terrain[slot] = 0;
+        (target.tileMeta ??= [])[slot] = { label: "", description: "" };
+        const graft: TileGraft = { targetTile: slot, sourceChipset: pic.chip, sourceTile: pic.tile,
+          ...(pic.tileSize ? { sourceTileSize: pic.tileSize } : {}), ...(pic.tilesPerRow ? { sourceTilesPerRow: pic.tilesPerRow } : {}) };
+        addedGrafts.push(graft);
+        targetGrafts.set(slot, graft);
+        slotsAdded += 1;
+      }
+      addedStrips.push({ baseTile: mappedBase, tailTile: tailStart, frames: strip.frames, fps: strip.fps });
+      existingAnimatedBases.add(mappedBase);
+    }
+  }
+  if (addedStrips.length > 0) {
+    target.animationStrips = [...(target.animationStrips ?? []), ...addedStrips];
+  }
   // Grafted rows are baked a row at a time; keep the tileset a whole number of rows.
   if (slotsAdded > 0) {
     // 한 번에 붙인다 — 칸마다 배열을 새로 펼치면 버들항 기물 수천 칸에서 제곱 시간이 들어 새 프로젝트 하나가 2~3초 걸렸다.
@@ -131,6 +200,20 @@ function needsGraftSlots(source: TilesetDef, target: TilesetDef, tiles: readonly
     if (target.image.id === picture.chip && picture.tile < frames(target) && !targetGrafts.has(picture.tile)) continue;
     if (byPicture.has(`${picture.chip}:${picture.tile}`)) continue;
     return true;
+  }
+  if (source.animationStrips?.length) {
+    const requested = new Set(tiles);
+    const targetBases = new Set((target.animationStrips ?? []).map((s) => s.baseTile));
+    for (const strip of source.animationStrips) {
+      if (strip.frames <= 1) continue;
+      const hasMember = requested.has(strip.baseTile) || Array.from({ length: strip.frames - 1 }, (_, i) =>
+        strip.tailTile !== undefined ? strip.tailTile + i : strip.baseTile + i + 1,
+      ).some((tileId) => requested.has(tileId));
+      if (!hasMember) continue;
+      const picture = pictureOf(source, sourceGrafts, strip.baseTile);
+      const mapped = picture ? byPicture.get(`${picture.chip}:${picture.tile}`) : undefined;
+      if (mapped === undefined || !targetBases.has(mapped)) return true;
+    }
   }
   return false;
 }

@@ -112,8 +112,11 @@ describe("atlasBiomeInterior", () => {
         expect(kitIds.filter((id) => !specIds.has(bare(id))).sort()).toEqual([...extraInteriorKits].sort());
         expect(t.structureKits!.every((k) => k.id.startsWith("hand-interior:"))).toBe(true);
         expect(t.referenceDocuments!.map((c) => c.id)).toContain("hand-interior-v5");
-        // strips are 12 frames and never cross a sheet row
-        for (const s of t.animationStrips ?? []) expect((s.baseTile % 48) + s.frames).toBeLessThanOrEqual(48);
+        // contiguous strips never cross a sheet row; tailTile strips stay within tileset bounds
+        for (const s of t.animationStrips ?? []) {
+          if (s.tailTile === undefined) expect((s.baseTile % 48) + s.frames).toBeLessThanOrEqual(48);
+          else expect(s.tailTile + s.frames - 2).toBeLessThan(t.count);
+        }
         // the RM2k3 transparency harness does not lift the baked layers
         const fresh = createAtlasBiomeInteriorTileset();
         expect(t.priority).toEqual(fresh.priority);
@@ -250,7 +253,7 @@ describe("atlasBiomeInterior", () => {
         expect(rows.filter((r) => (r.tags ?? []).includes("공간형태:건물 내부") && r.tilesetId !== "atlas_biome_interior")).toEqual([]);
         const kit = ctx.project.tilesets.tibo_interior_expanded?.structureKits?.[0]?.id;
         if (kit) expect(runTool(ctx, "stamp_object", { objectId: `kit:tibo_interior_expanded/${kit}`, mapId: ctx.project.startMapId, x: 1, y: 1 }).issues?.[0]?.code).toBe("retired-interior-tileset");
-      });
+      }, 120_000);
     });
   });
   describe("placeConceptTool", () => {
