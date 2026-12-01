@@ -16,7 +16,8 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
   - `npm run harness -- object-gen-v2 status`
   - `npm run harness -- object-gen-v2 init-batch <배치폴더>`
   - `npm run harness -- object-gen-v2 verify <pieces폴더>` (기본 `fable-city.json` + `--no-pure-black` 강제)
-  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: `palettes/beodeul-ground.json` 중명도 잠금 + `ΔL <= 42`, `grad <= 14`, `seam_ratio <= 1.08` 강제)
+  - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: `fable-city.json` 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
+  - `npm run harness -- object-gen-v2 verify-terrain <지면마스터폴더> --manifest <manifest.json> --require-vqa <vqa.json>` (64×64 공유 이음매 정밀 경계·래핑 경사도 + 지면 저대비 상한 + `--require-vqa` 해시 결박 `gemini-4-carbon (medium)` 적대적 VQA 1-Cycle 영수증 검증; 발광 용암·물 등 액체 마스터 단독 검증 시 `--liquid` 추가)
   - `npm run harness -- object-gen-v2 sheet <pieces폴더> --out <qa폴더> [--html] [--before-dir <구형폴더>]`
   - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더>`
   - `npm run harness -- object-gen-v2 sync status|export|import`
@@ -61,11 +62,12 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
      - **초지·잔디:** `lawn[2..4]` + `moss[3]` (`#3d7b39`, `#4b8c3c`, `#768644`, `#5c9c3d` — 총 `10.3 ΔL`, 버들항 잔디 `737`의 `2~4px` 클러스터 구조로 `adj_oklab_dl ≈ 1.4` 유지; 1px 모래알 노이즈나 거대 구름 얼룩 금지)
      - **설원·대리석:** `coolwhite`/`white` 상단 인접 톤 (`#c4cad6` `83.8` ~ `#eef2f2` `95.8`, `≤ 12.0 ΔL`)
      - **참나무 널·쪽마루:** `darkwood` + `wood` 인접 교차 단 (`#462a28`, `#4a2e2c`, `#5c3a30`, `#633f2e`, `#744e3c`, `#7e5536` — 총 `16.8 ΔL`)
-3. **버들항(`beodeul`) 형태 문법 + 무후광 오토타일:**
-   - 구름/얼룩(Camo Blob) 대신 **버들항 8px 단 높이(16px당 2단) 석재 마름질·널빤지·비정렬 둥근 포석** 형태를 그리되, 윗테 절반(`~6%`)에만 은은한 하이라이트를 두고 줄눈은 몸통보다 `1단(3~4 ΔL)`만 어둡게 잡는다.
-   - `lowerTiles`에 놓이는 47-블롭 오토타일은 3D 연석·눈둑·풀잎 물가(`Depression`) 바깥 화소를 기본 지형의 **16×16 주기 바탕 직조(`grass_weave_16`/`snow_weave_16`)와 바이트 일치**시켜 사각 테두리 후광(Halo)이 생기지 않게 한다.
+3. **버들항(`beodeul`) 형태 문법 + 공유 이음매(`objectgen_v2.terrain`) + 무후광 + 적대적 VQA 1-Cycle 필수 (`2026-12-01`):**
+   - 구름/얼룩(Camo Blob)이나 `sin/cos` 수식 등고선 그라데이션 대신 **버들항 8px 단 높이(16px당 2단) 석재 마름질·널빤지·비정렬 둥근 포석·수평 도트 윤슬·다각형 현무암 마그마 균열** 형태를 직접 도트로 조형한다.
+   - **4× 축소 액자 단절(`_make_calm_16`) 영구 금지:** `64×64` 원판의 `16`개 부속 칸(`b00..b15`)은 칸 경계(`x∈{0,15}`, `y∈{0,15}`) 화소를 16px 주기로 일치시키고 안쪽 디테일만 변주하며, 46개 변·모서리 칸(`m!=255`)은 `b00`을 1:1 원본 배율로 써서 폭 1~2칸 강/길과 넓은 광장/호수 사이에 단절선이 없어야 한다(`objectgen_v2.terrain.verify_shared_seam_64`).
+   - **초록 잔디 테두리 박제 금지:** 수역·용암·독액(`synthesize_basin_47`, 북쪽 3/4 수직 석축·암벽 단면 `4~5px` + `inset=0`) 및 석재·광장·벽돌·흙·모래·설원 바닥(`synthesize_curb_47`, `inset=0` 3/4 연석/베벨)에는 외곽 풀밭 화소를 절대 박지 않아 돌바닥·던전 위에서도 후광이 없어야 한다. 초지·들꽃·이끼 잔디 변종만 `synthesize_turf_47`(버들항 `737` 잔디 직조 일치)을 쓴다.
+   - **Carbon 4 Medium 적대적 VQA 1-Cycle 필수:** 모든 지형·액체 배치는 `render_dual_context_qa_card`로 **풀밭 배경 + 석재 배경 이중 합성 시트(넓은 못/광장 + 2칸 좁은 수로/길 + L자 꺾임 + 프레임 스트립)**를 뽑은 뒤, 생성 코드를 보지 않는 독립 `gemini-4-carbon` (`thought_level: "medium"`) 적대적 VQA 에이전트가 5대 결함(① 액자 단절 ② 16px 도장 반복 ③ 잔디 박제 후광 ④ 수식 아메바 얼룩 ⑤ 3/4 단면 입체감 부족)을 검수해 8.0 미만·결함 항목을 1-Cycle 재작화하고 `verify-terrain --require-vqa`를 통과해야만 번들에 굽는다.
    - `spec.json`에서 모든 지형·바닥에 `"place": "ground"`(물 지형은 추가로 `"passage": "blocked"`)를 지정해 하층(`lower`)에 배치한다.
-   - 검증 명령: `npm run harness -- object-gen-v2 verify <pieces폴더> --max-oklab-dl 20.0 --max-adj-dl 3.2`
 
 ## 3/4 관문(`object-gate`) 및 번들·스토어 규칙
 

@@ -621,6 +621,7 @@ GPT 6.1 sol high가 정지·걷기 12프레임을 전부 직접 저작하고 사
 - `status` — 현황: 서브레포(harness/object-gen-v2) 팔레트·앵커 레퍼런스·배치 목록·원격 동기화 상태를 출력한다.
 - `init-batch` — 배치 초기화: 새 배치 폴더(<dir>/pieces, spec.json)를 기본 잠금 팔레트(fable-city.json)와 함께 생성한다.
 - `verify` — 기계 관문: 1배율 PNG 들의 16px 배수 크기, 잠금 팔레트 위반(pv=0), 이진 알파(av=0), 순흑(#000000) 유무를 검사한다.
+- `verify-terrain` — 지형·액체 이음매 및 적대적 VQA 관문: 기본으로 64×64 공유 이음매(정확한 테두리 일치·래핑 경사도·b00 1:1 스케일)와 지면 저대비 OKLab 상한(--liquid 액체 모드에서는 두 저대비 상한 제외)을 검사하고, --require-vqa 지정 시 선택된 마스터·셀에 해시 결박된 Carbon 4 Medium 적대적 VQA 영수증을 검증한다.
 - `sheet` — 4배율 검수판: 4× 최근접 확대 라벨 검수 시트(qa-sheet-*.png)와 전/후 비교 HTML 갤러리를 생성한다.
 - `pack` — 스토어 팩 컴파일: 검증 통과한 조각과 spec.json 을 표준 oprn-store-pack/1 폴더(manifest.json + blobs/)로 컴파일한다.
 - `ledger` — 이력 원장 갱신: seed.json 에 등록된 모든 배치의 스프라이트 화소 해시·파일 해시·생성 스크립트·사양 설명(프롬프트)·팩 블롭 해시를 harness-data/object-gen-v2/ledger.json 에 기록한다.
