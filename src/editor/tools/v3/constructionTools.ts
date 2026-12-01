@@ -1237,9 +1237,9 @@ const fillRegion: ToolDefinition = {
     }
     const mutatedCells = changedLayerCells(map, before);
     let appliedWaterPalette: { readonly id: string; readonly ko: string } | undefined;
-    if (group.role === "water" && layerNo === 1 && exit.cells.length > 0) {
+    if (group.role === "water" && layerNo === 1 && exit.cells.length > 0 && args._exactCells !== true) {
       const matTrim = typeof args.material === "string" ? args.material.trim() : "";
-      const isWalledCanal = /^(운하|수로|canal|버들항\s*물)$/iu.test(matTrim);
+      const isWalledCanal = /^(?:운하|수로|canal|beodeul:water|버들항\s*(?:강·운하\s*)?물)$/iu.test(matTrim);
       if (group.id === "beodeul:water" && !isWalledCanal && tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city") {
         const palette = matchBeodeulWaterPalette(matTrim);
         const paletteTile = palette ? graftBeodeulWaterPalette(tileset, palette.id) : undefined;
@@ -1251,8 +1251,8 @@ const fillRegion: ToolDefinition = {
           if (palette && paletteTile !== undefined) appliedWaterPalette = { id: palette.id, ko: palette.ko };
           relayBeodeulWaterSurface(map, tileset, (map.width * 131 + map.height * 17) | 0, lock);
         }
+        featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });
       }
-      featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });
     }
     compactMapLayers(map);
     const skippedAll = [...structure.skipped, ...events.skipped, ...filtered.skipped];

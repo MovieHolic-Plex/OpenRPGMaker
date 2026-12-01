@@ -89,7 +89,7 @@ const PALETTE_RULES: readonly (readonly [RegExp, string])[] = [
 export function matchBeodeulWaterPalette(material: unknown): BeodeulWaterPaletteDef | undefined {
   if (typeof material !== "string") return undefined;
   const trimmed = material.trim();
-  if (!trimmed || /^(운하|수로|canal|버들항\s*물)$/iu.test(trimmed)) return undefined;
+  if (!trimmed || /^(?:운하|수로|canal|beodeul:water|버들항\s*(?:강·운하\s*)?물)$/iu.test(trimmed)) return undefined;
   if (/던전|dungeon|용암|lava|독|poison|산성|acid|일식|crimson|경작지|밭|흙|길|road|grass|잔디|풀밭/iu.test(trimmed)) return undefined;
   const direct = PALETTE_BY_ID.get(trimmed.toLowerCase())
     ?? BEODEUL_WATER_PALETTES.find((p) => p.ko === trimmed || p.en.toLowerCase() === trimmed.toLowerCase());
