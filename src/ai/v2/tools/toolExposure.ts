@@ -32,6 +32,7 @@ import { fastApplyTurn } from "../turn/fastApply";
 export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "get_event", "find_events", "get_database_records", "get_story_state", "find_switch_usage", "list_endings", "read_npc_layout",
   "list_npc_graphics", "list_resources", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area",
+  "audit_terrain", "repair_terrain", "polish_terrain", "read_relief", "sculpt_relief", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
   "create_transfer_pair", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
   "simulate_battle", "upsert_actor", "generate_character_appearance", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
@@ -230,6 +231,7 @@ const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "tile_erase", "show_map_region", "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
+  "audit_terrain", "repair_terrain", "polish_terrain", "sculpt_relief", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
   "list_spatial_designs", "stamp_object", "tile_erase", "show_map_region", "find_empty_ground", "furnish_outdoor_area",
   "lay_beodeul_grass", "place_props", "paint_road", "fill_region", "fill_region_wfc", "create_transfer_pair",
   "find_events", "upsert_event", "delete_event", "store_search", "store_install", "draw_object",

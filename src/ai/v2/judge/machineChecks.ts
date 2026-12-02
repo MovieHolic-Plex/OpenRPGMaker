@@ -6,6 +6,7 @@
 import { isPassable } from "@/project/collision";
 import { terrainReachability } from "@/project/terrainReachability";
 import { openStartCell } from "@/editor/tools/startOnBuiltMap";
+import { auditMapTerrain } from "@/editor/terrainAudit";
 import { INTERIOR_BARE_FLOOR_LIMIT, measureInteriorBareFloor } from "@/editor/handInterior/bareFloor";
 import { roomSpecOf } from "@/editor/handInterior/builder";
 import { roomBarePct } from "../place/builders/dressRoom";
@@ -114,6 +115,20 @@ export function runMachineChecks(project: Project, mapIds: readonly string[], en
       for (let i = 0; i < map.width * map.height; i++) if ((map.lowerTiles[i] ?? -1) < 0) empty++;
       const pct = Math.round((empty / (map.width * map.height)) * 100);
       checks.push({ id: "void", mapId, ok: pct <= 15, detail: `아무것도 안 깔린 칸 ${pct}%(기준 15%)` });
+      // 야외 지형 정합성 자동 감사: 깨진 절벽·투명벽 잔재·직각 오토타일·물 위 기물·고립 고원을 좌표와 함께 보고한다.
+      const terrainAudit = auditMapTerrain(project, map);
+      const terrainErrors = terrainAudit.defects.filter((d) => d.severity === "error" || d.kind === "autotile-seam" || d.kind === "jagged-water-spur" || d.kind === "orphan-bridge");
+      if (terrainErrors.length > 0) {
+        const first = terrainErrors[0]!;
+        const at = first.sampleCells[0] ?? { x: first.rect.x, y: first.rect.y };
+        checks.push({
+          id: "terrain-health",
+          mapId,
+          ok: false,
+          detail: `${terrainAudit.summary} — repair_terrain({mapId:"${mapId}"}) 또는 audit_terrain({mapId:"${mapId}"}) 로 복구`,
+          at,
+        });
+      }
     }
   }
   return checks;

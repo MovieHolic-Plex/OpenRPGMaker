@@ -70,6 +70,7 @@ const MAP_ONLY_WRITE_TOOLS = new Set([
   "paint_shadow",
   "sculpt_relief",
   "design_terrain", "lay_terrain_road", "place_terrain_ramp",
+  "repair_terrain", "polish_terrain",
   "paint_road",
   "build_house",
   "clear_region",
