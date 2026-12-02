@@ -3,6 +3,7 @@
 // (Studio/런타임 분리 B안, http://mdc-server:18301/studio-runtime-split.html).
 import { describe, expect, it, vi } from "vitest";
 import { createPromptHome, PROMPT_HOME_TESTIDS } from "@/start/firstRun/promptHome";
+import { BLADE_GENRE_POOLS, BLADE_PLACES } from "@/start/firstRun/firstRunBlades";
 import { BUILTIN_GAMES, type BuiltinGameId } from "@/start/home/builtinGames";
 
 const { getAiConnectionStatus, refreshAiConnectionStatus, resetAiConnectionStatusCache, runAutoProviderPick } = vi.hoisted(() => ({
@@ -62,5 +63,50 @@ describe("첫 화면 예제 행", () => {
     expect([...home.element.querySelectorAll("button")].some((button) => /플레이/.test(button.textContent ?? ""))).toBe(false);
     home.setGames([], 0);
     expect(section.hidden).toBe(true);
+  });
+
+  it("블레이드 2단계는 장르 맞춤 조합·실제 무대 배경·예제 보기 입구를 제공한다", () => {
+    let builtinOpened = 0;
+    const home = createPromptHome({
+      submit: async () => {},
+      openLocale: () => {},
+      builtin: () => { builtinOpened += 1; },
+      builtinEdit: () => {},
+      openFolder: () => {},
+      blank: () => {},
+    });
+    const topBuiltin = home.element.querySelector<HTMLButtonElement>(`[data-testid="${PROMPT_HOME_TESTIDS.topBuiltin}"]`)!;
+    expect(topBuiltin.hidden).toBe(false);
+    topBuiltin.click();
+    expect(builtinOpened).toBe(1);
+
+    const horrorBlade = home.element.querySelector<HTMLElement>(`[data-testid="${PROMPT_HOME_TESTIDS.blade}-horror"]`)!;
+    horrorBlade.querySelector<HTMLButtonElement>(".fr-pick-btn")!.click();
+
+    const placeInput = home.element.querySelector<HTMLInputElement>(`[data-testid="${PROMPT_HOME_TESTIDS.slotInput}-place"]`)!;
+    const heroInput = home.element.querySelector<HTMLInputElement>(`[data-testid="${PROMPT_HOME_TESTIDS.slotInput}-hero"]`)!;
+    const eventInput = home.element.querySelector<HTMLInputElement>(`[data-testid="${PROMPT_HOME_TESTIDS.slotInput}-event"]`)!;
+    const [places, heroes, events] = BLADE_GENRE_POOLS.horror;
+    expect(places).toContain(placeInput.value);
+    expect(heroes).toContain(heroInput.value);
+    expect(events).toContain(eventInput.value);
+
+    const backdrop = home.element.querySelector<HTMLElement>(`[data-testid="${PROMPT_HOME_TESTIDS.stageBackdrop}"]`)!;
+    expect(backdrop.classList.contains("is-visible")).toBe(true);
+    expect(backdrop.dataset.stage).toBeTruthy();
+
+    const preview = home.element.querySelector<HTMLElement>(`[data-testid="${PROMPT_HOME_TESTIDS.sheetPreview}"]`)!;
+    expect(preview.textContent).toContain(placeInput.value);
+    expect(preview.textContent).toContain("심야 추격 호러");
+
+    const genreCards = [...home.element.querySelectorAll<HTMLButtonElement>(`[data-testid="${PROMPT_HOME_TESTIDS.stageCard}"]`)];
+    expect(genreCards).toHaveLength(places.length);
+    home.element.querySelector<HTMLButtonElement>(`[data-testid="${PROMPT_HOME_TESTIDS.stageScopeAll}"]`)!.click();
+    const allCards = [...home.element.querySelectorAll<HTMLButtonElement>(`[data-testid="${PROMPT_HOME_TESTIDS.stageCard}"]`)];
+    expect(allCards).toHaveLength(BLADE_PLACES.length);
+    const targetCard = allCards.find((card) => card.dataset.stageLabel === "물레방아 도는 조선 마을")!;
+    targetCard.click();
+    expect(home.element.querySelector<HTMLInputElement>(`[data-testid="${PROMPT_HOME_TESTIDS.slotInput}-place"]`)!.value).toBe("물레방아 도는 조선 마을");
+    expect(backdrop.dataset.stage).toBe("/assets/start/stages/joseon-town.png");
   });
 });

@@ -9,18 +9,25 @@ import { startIcon } from "../icons";
 import { BRAND_MARK_SVG } from "../brandMark";
 import { FIRST_RUN_TEXT_LIMIT } from "./firstRunBrief";
 import {
-  BLADE_KEYWORD_POOLS,
+  BLADE_PLACES,
   BLADE_SLOT_ROLES,
   FIRST_RUN_BLADES,
   composeBladeSentence,
+  findPlaceStageImage,
   findPlaceTilesetHint,
+  getBladeSlotPool,
+  getGenrePlaces,
   pickRandomKeyword,
+  rollGenreKeywordSlots,
   rollKeywordSlots,
+  type BladeMixMode,
   type FirstRunBlade,
   type FirstRunBladeSelection,
 } from "./firstRunBlades";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
-import { buildBladeScene } from "./bladeScene";
+import { buildBladeScene, createBladeLiveController } from "./bladeScene";
+import { createStageDiorama } from "./stageInteract";
+import { synthesizeHeroPreviewSprite } from "./photoToHeroSprite";
 import type { AiStatusSummary } from "../settings/localAgents";
 import { MAX_USER_IMAGES } from "@/ai/piAgent/userImages";
 import { shrinkReferenceImage } from "./referenceImage";
@@ -52,10 +59,23 @@ export const PROMPT_HOME_TESTIDS = {
   slotRoll: "first-run-slot-roll",
   slotLock: "first-run-slot-lock",
   rerollAll: "first-run-reroll-all",
+  rerollWild: "first-run-reroll-wild",
   bladeBack: "first-run-blade-back",
   bladeSubmit: "first-run-blade-submit",
   directToggle: "first-run-direct-toggle",
   bladesToggle: "first-run-blades-toggle",
+  topBuiltin: "first-run-top-builtin",
+  sheetPreview: "first-run-sheet-preview",
+  stageBackdrop: "first-run-stage-backdrop",
+  stageStrip: "first-run-stage-strip",
+  stageCard: "first-run-stage-card",
+  stageScopeGenre: "first-run-stage-scope-genre",
+  stageScopeAll: "first-run-stage-scope-all",
+  heroPhotoInput: "first-run-hero-photo-input",
+  heroPhotoBtn: "first-run-hero-photo-btn",
+  heroPhotoRemove: "first-run-hero-photo-remove",
+  heroPhotoThumb: "first-run-hero-photo-thumb",
+  stagePill: "first-run-stage-pill",
 } as const;
 
 /** 홈의 「내 게임」 줄에 놓는 카드 수(마지막 칸은 「빈 프로젝트」). 더 있으면 「모두 보기」. */
@@ -126,6 +146,13 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   let bladesMode = true;
   let activeBladeIdx = 0;
   let sheetOpen = false;
+  let slotMixMode: BladeMixMode = "genre";
+  let stageStripScope: "genre" | "all" = "genre";
+  let hoveredStageImage: string | null = null;
+  let hoveredStageMeta: { readonly label: string; readonly worldTag: string } | null = null;
+  let heroPhoto: string | null = null;
+  let heroPreviewSprite: string | null = null;
+  let heroPreviewSeq = 0;
   let slotValues: [string, string, string] = ["", "", ""];
   let slotLocks: [boolean, boolean, boolean] = [false, false, false];
 
@@ -226,15 +253,21 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   });
   const rerollAllBtn = el("button", {
     class: "fr-ghost-pill",
-    attrs: { type: "button" },
+    attrs: { type: "button", title: "장르 안에서 조합 섞기" },
     dataset: { testid: PROMPT_HOME_TESTIDS.rerollAll },
-    text: "↻ 다시 섞기",
+    text: "↻ 조합 섞기",
+  });
+  const rerollWildBtn = el("button", {
+    class: "fr-ghost-pill",
+    attrs: { type: "button", title: "장르 경계를 넘어 뜻밖의 조합 뽑기" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.rerollWild },
+    text: "엉뚱하게 섞기",
   });
   const bladeBackBtn = el("button", {
-    class: "fr-ghost-pill",
-    attrs: { type: "button" },
+    class: "fr-ghost-pill is-back",
+    attrs: { type: "button", "aria-label": "다른 장르 고르기" },
     dataset: { testid: PROMPT_HOME_TESTIDS.bladeBack },
-    text: "← 다른 장르",
+    text: "← 장르",
   });
 
   const setBusy = (next: boolean): void => {
@@ -244,7 +277,11 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     bladeSubmitBtn.textContent = next ? BUSY_LABEL : BLADE_SUBMIT_LABEL;
     bladeSubmitBtn.disabled = next;
     rerollAllBtn.disabled = next;
+    rerollWildBtn.disabled = next;
     bladeBackBtn.disabled = next;
+    stageScopeGenreBtn.disabled = next;
+    stageScopeAllBtn.disabled = next;
+    for (const card of stageStrip.querySelectorAll<HTMLButtonElement>(".fr-stage-card")) card.disabled = next;
     for (const chip of chips) chip.disabled = next;
     for (const slotInput of slotsHost.querySelectorAll<HTMLInputElement>(".fr-slot-input")) slotInput.readOnly = next;
     root.classList.toggle("is-busy", next);
@@ -281,12 +318,13 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       blade,
       keywords: cleaned,
       ...(tilesetHint ? { tilesetHint } : {}),
+      ...(heroPhoto ? { heroPhoto } : {}),
     };
     setError("");
     setBusy(true);
     const work = actions.submitBlade
       ? actions.submitBlade(selection)
-      : actions.submit(composeBladeSentence(blade, cleaned), []);
+      : actions.submit(composeBladeSentence(blade, cleaned), heroPhoto ? [heroPhoto] : []);
     void work.finally(() => setBusy(false));
   };
   bladeSubmitBtn.addEventListener("click", submitCurrentBlade);
@@ -309,6 +347,13 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     dataset: { testid: PROMPT_HOME_TESTIDS.bladesToggle },
     text: "장르 고르기",
     on: { click: () => { if (!busy) { manualMode = "blades"; closeSheet(false); applyMode(); } } },
+  });
+  const topBuiltinBtn = el("button", {
+    class: "fr-top-action",
+    attrs: { type: "button" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.topBuiltin },
+    text: "예제 보기",
+    on: { click: () => { if (!busy) actions.builtin(); } },
   });
   const topBlankBtn = el("button", {
     class: "fr-top-action",
@@ -347,19 +392,146 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   }
   const moreWrap = el("div", { class: "fr-more-wrap", children: [moreButton, moreMenu] });
 
-  // ── 1단계 사선 블레이드 + 2단계 3키워드 조합 시트 ──────────────────────
+  // ── 1단계 사선 블레이드 + 2단계 장르 맞춤 3키워드 조합 시트 ──────────────
   const bladeTrack = el("div", { class: "fr-blades-track" });
-  const sheetTitle = el("h2", { class: "fr-sheet-title" });
-  const slotsHost = el("div", { class: "fr-slots" });
+  const stageBackdropImgA = el("div", { class: "fr-stage-backdrop-img is-front", attrs: { "aria-hidden": "true" } });
+  const stageBackdropImgB = el("div", { class: "fr-stage-backdrop-img", attrs: { "aria-hidden": "true" } });
+  const stageBackdropAura = el("div", { class: "fr-stage-backdrop-aura", attrs: { "aria-hidden": "true" } });
+  const stagePillTag = el("span", { class: "fr-stage-pill-tag" });
+  const stagePillName = el("span", { class: "fr-stage-pill-name" });
+  const stagePill = el("div", {
+    class: "fr-stage-pill",
+    attrs: { "aria-hidden": "true" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.stagePill },
+    children: [el("span", { class: "fr-stage-pill-dot" }), stagePillTag, stagePillName],
+  });
+  const stageBackdrop = el("div", {
+    class: "fr-stage-backdrop",
+    attrs: { "aria-hidden": "true" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.stageBackdrop },
+  });
+  const diorama = createStageDiorama(stageBackdrop, stageBackdropImgA, stageBackdropImgB);
+  stageBackdrop.append(
+    stageBackdropImgA,
+    stageBackdropImgB,
+    stageBackdropAura,
+    el("div", { class: "fr-stage-backdrop-scrim" }),
+    diorama.fxCanvas,
+    diorama.actorLayer,
+    stagePill,
+  );
+  let pendingReaction: "open" | "stage" | "shuffle" | "wild" | "photo" | undefined;
+  const heroPhotoInput = el("input", {
+    class: "fr-attach-input",
+    attrs: { type: "file", accept: "image/jpeg,image/png,image/webp", tabindex: "-1", "aria-hidden": "true" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.heroPhotoInput },
+  });
+  const refreshHeroPreviewSprite = (photo: string | null, bladeSprite: string): void => {
+    heroPreviewSeq += 1;
+    const seq = heroPreviewSeq;
+    if (!photo) {
+      heroPreviewSprite = null;
+      return;
+    }
+    void synthesizeHeroPreviewSprite(photo, bladeSprite).then((generated) => {
+      if (seq !== heroPreviewSeq || heroPhoto !== photo || !generated) return;
+      heroPreviewSprite = generated;
+      if (sheetOpen) renderSlots([], false);
+    });
+  };
+  const loadHeroPhotoFile = async (file: File | undefined): Promise<void> => {
+    if (!file || busy || !file.type.startsWith("image/")) return;
+    heroPreviewSeq += 1;
+    const seq = heroPreviewSeq;
+    try {
+      const nextPhoto = await shrinkReferenceImage(file);
+      if (seq !== heroPreviewSeq) return;
+      const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+      const nextSprite = await synthesizeHeroPreviewSprite(nextPhoto, blade.heroSprite);
+      if (seq !== heroPreviewSeq) return;
+      heroPhoto = nextPhoto;
+      heroPreviewSprite = nextSprite;
+      pendingReaction = "photo";
+      renderSlots([], false);
+    } catch (error) {
+      if (seq !== heroPreviewSeq) return;
+      console.warn("[start] 주인공 사진을 읽지 못했습니다:", error);
+      setError("사진을 읽지 못했어요. PNG·JPG·WebP 이미지로 다시 시도해 주세요.");
+    }
+  };
+  heroPhotoInput.addEventListener("change", () => {
+    const chosen = heroPhotoInput.files?.[0];
+    heroPhotoInput.value = "";
+    void loadHeroPhotoFile(chosen);
+  });
+  const sheetKicker = el("span", { class: "fr-dir-kicker" });
+  const sheetTitle = el("h2", { class: "fr-sheet-title fr-sr-only" });
+  const sheetPreviewText = el("span", { class: "fr-sheet-preview-text" });
+  const sheetPreviewPhoto = el("span", { class: "fr-sheet-preview-badge", text: "📷 사진 → 도트 주인공", attrs: { hidden: "" } });
+  const sheetPreview = el("div", {
+    class: "fr-sheet-preview fr-sr-only",
+    dataset: { testid: PROMPT_HOME_TESTIDS.sheetPreview },
+    children: [sheetPreviewText, sheetPreviewPhoto],
+  });
+  const stageScopeGenreBtn = el("button", {
+    class: "fr-stage-scope is-active",
+    attrs: { type: "button", "aria-pressed": "true" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.stageScopeGenre },
+    text: "추천",
+  });
+  const stageScopeAllBtn = el("button", {
+    class: "fr-stage-scope",
+    attrs: { type: "button", "aria-pressed": "false" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.stageScopeAll },
+    text: `전체 ${BLADE_PLACES.length}`,
+  });
+  const stageStrip = el("div", {
+    class: "fr-stage-strip is-genre",
+    attrs: { role: "group", "aria-label": "무대 선택" },
+    dataset: { testid: PROMPT_HOME_TESTIDS.stageStrip },
+  });
+  const stagePicker = el("div", {
+    class: "fr-stage-picker",
+    children: [
+      el("div", { class: "fr-stage-picker-head", children: [
+        el("div", { class: "fr-stage-scopes", children: [stageScopeGenreBtn, stageScopeAllBtn] }),
+      ] }),
+      stageStrip,
+    ],
+  });
+  const synopsisHost = el("div", { class: "fr-dir-synopsis" });
+  const heroPodHost = el("aside", { class: "fr-hero-pod", attrs: { "aria-label": "주인공 설정" } });
+  const slotsHost = el("div", {
+    class: "fr-dir-main",
+    children: [
+      el("div", {
+        class: "fr-dir-left",
+        children: [
+          el("div", { class: "fr-dir-nav", children: [bladeBackBtn, sheetKicker] }),
+          sheetTitle,
+          synopsisHost,
+          el("div", { class: "fr-sheet-actions", children: [rerollAllBtn, rerollWildBtn] }),
+          sheetPreview,
+          sheetErrorLine,
+        ],
+      }),
+      heroPodHost,
+    ],
+  });
   const sheet = el("section", {
     class: "fr-sheet",
     attrs: { "aria-label": "키워드 조합", "aria-hidden": "true", inert: "" },
     dataset: { testid: PROMPT_HOME_TESTIDS.sheet },
     children: [
-      el("div", { class: "fr-sheet-top", children: [sheetTitle, bladeBackBtn] }),
       slotsHost,
-      sheetErrorLine,
-      el("div", { class: "fr-sheet-foot", children: [rerollAllBtn, bladeSubmitBtn] }),
+      heroPhotoInput,
+      el("footer", {
+        class: "fr-dir-dock",
+        children: [
+          stagePicker,
+          el("div", { class: "fr-dir-dock-cta", children: [bladeSubmitBtn] }),
+        ],
+      }),
     ],
   });
   sheet.inert = true;
@@ -382,6 +554,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       children: [
         el("div", { class: "fr-blade-inner", children: [
           el("div", { class: `fr-blade-art is-${blade.id}`, attrs: { "aria-hidden": "true" } }),
+          el("div", { class: "fr-blade-aura", attrs: { "aria-hidden": "true" } }),
           buildBladeScene(blade.id),
           el("div", {
             class: "fr-blade-live-tag",
@@ -410,6 +583,16 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       if (busy || sheetOpen || activeBladeIdx === idx) return;
       activeBladeIdx = idx;
       syncBladeActive();
+    });
+    node.addEventListener("pointermove", (event) => {
+      if (busy || sheetOpen || activeBladeIdx !== idx) return;
+      const rect = node.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const nx = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      const ny = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      node.style.setProperty("--fr-mx", `${(nx * 100).toFixed(1)}%`);
+      node.style.setProperty("--fr-my", `${(ny * 100).toFixed(1)}%`);
+      bladeLive.setPointer(blade.id, nx, ny);
     });
     node.addEventListener("focus", () => {
       if (busy || sheetOpen || activeBladeIdx === idx) return;
@@ -445,19 +628,161 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     return node;
   });
   bladeTrack.append(...bladeNodes);
+  const bladeLive = createBladeLiveController(bladeTrack);
+
+  function syncBladeLive(): void {
+    const active = FIRST_RUN_BLADES[activeBladeIdx];
+    bladeLive.setActive(bladesMode && !sheetOpen && active ? active.id : null);
+  }
 
   function syncBladeActive(): void {
     bladeNodes.forEach((node, idx) => {
       node.classList.toggle("is-active", idx === activeBladeIdx);
     });
+    syncBladeLive();
   }
 
-  function renderSlots(rollingIndices: readonly number[] = []): void {
+  function syncStageBackdrop(): void {
+    const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+    const matched = BLADE_PLACES.find((p) => p.label === slotValues[0].trim());
+    const image = sheetOpen ? (hoveredStageImage ?? matched?.stageImage ?? findPlaceStageImage(slotValues[0])) : undefined;
+    const pillMeta = hoveredStageMeta ?? (matched ? { label: matched.label, worldTag: matched.worldTag } : null);
+    const reaction = pendingReaction;
+    pendingReaction = undefined;
+    stageBackdrop.style.setProperty("--fr-blade-tone", blade.tone);
+    if (image) {
+      stageBackdrop.dataset.blade = blade.id;
+      stageBackdrop.dataset.stage = image;
+      stageBackdrop.classList.add("is-visible");
+      bladeTrack.classList.add("has-stage-backdrop");
+      diorama.setActive(true);
+      diorama.setScene({
+        bladeId: blade.id,
+        tone: blade.tone,
+        heroSprite: heroPreviewSprite ?? blade.heroSprite,
+        heroPhoto,
+        stageImage: image,
+        placeLabel: pillMeta?.label ?? slotValues[0].trim(),
+        eventLabel: slotValues[2].trim(),
+        ...(reaction ? { reaction } : {}),
+      });
+      stagePill.classList.remove("is-visible");
+    } else {
+      delete stageBackdrop.dataset.stage;
+      stageBackdrop.classList.remove("is-visible");
+      stagePill.classList.remove("is-visible");
+      bladeTrack.classList.remove("has-stage-backdrop");
+      diorama.setActive(false);
+    }
+  }
+
+  function renderStageStrip(scrollToActive = false): void {
+    const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+    const genrePlaces = getGenrePlaces(blade.id);
+    const currentPlace = slotValues[0].trim();
+    if (stageStripScope === "genre" && currentPlace && !genrePlaces.some((p) => p.label === currentPlace) && BLADE_PLACES.some((p) => p.label === currentPlace)) {
+      stageStripScope = "all";
+    }
+    const places = stageStripScope === "all" ? BLADE_PLACES : genrePlaces;
+    stageScopeGenreBtn.textContent = `추천 ${genrePlaces.length}`;
+    stageScopeGenreBtn.classList.toggle("is-active", stageStripScope === "genre");
+    stageScopeGenreBtn.setAttribute("aria-pressed", String(stageStripScope === "genre"));
+    stageScopeAllBtn.classList.toggle("is-active", stageStripScope === "all");
+    stageScopeAllBtn.setAttribute("aria-pressed", String(stageStripScope === "all"));
+    stageStrip.classList.toggle("is-all", stageStripScope === "all");
+    stageStrip.classList.toggle("is-genre", stageStripScope === "genre");
+    stageStrip.style.setProperty("--fr-blade-tone", blade.tone);
+
+    let activeCard: HTMLButtonElement | null = null;
+    stageStrip.replaceChildren(...places.map((place) => {
+      const selected = place.label === currentPlace;
+      const card = el("button", {
+        class: `fr-stage-card${selected ? " is-selected" : ""}`,
+        attrs: { type: "button", "aria-pressed": String(selected), title: place.label },
+        dataset: { testid: PROMPT_HOME_TESTIDS.stageCard, stageLabel: place.label },
+        children: [
+          el("img", { class: "fr-stage-card-img", attrs: { src: place.stageImage, alt: "", draggable: "false", decoding: "async" } }),
+          el("span", { class: "fr-stage-card-scrim", attrs: { "aria-hidden": "true" } }),
+          el("span", { class: "fr-stage-card-tag", text: place.worldTag }),
+          el("span", { class: "fr-stage-card-name", text: place.label }),
+        ],
+        on: {
+          mouseenter: () => {
+            if (busy || !sheetOpen) return;
+            hoveredStageImage = place.stageImage;
+            hoveredStageMeta = { label: place.label, worldTag: place.worldTag };
+            syncStageBackdrop();
+          },
+          focus: () => {
+            if (busy || !sheetOpen) return;
+            hoveredStageImage = place.stageImage;
+            hoveredStageMeta = { label: place.label, worldTag: place.worldTag };
+            syncStageBackdrop();
+          },
+          click: () => {
+            if (busy) return;
+            hoveredStageImage = null;
+            hoveredStageMeta = null;
+            slotValues[0] = place.label;
+            slotLocks[0] = true;
+            pendingReaction = "stage";
+            renderSlots([0], false);
+          },
+        },
+      });
+      if (selected) activeCard = card;
+      return card;
+    }));
+    if (scrollToActive && activeCard) {
+      (activeCard as HTMLButtonElement).scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" });
+    }
+  }
+
+  stageStrip.addEventListener("mouseleave", () => {
+    if (hoveredStageImage === null && hoveredStageMeta === null) return;
+    hoveredStageImage = null;
+    hoveredStageMeta = null;
+    syncStageBackdrop();
+  });
+  stageStrip.addEventListener("focusout", (event) => {
+    if (hoveredStageImage === null && hoveredStageMeta === null) return;
+    if (!stageStrip.contains(event.relatedTarget as Node | null)) {
+      hoveredStageImage = null;
+      hoveredStageMeta = null;
+      syncStageBackdrop();
+    }
+  });
+  stageScopeGenreBtn.addEventListener("click", () => {
+    if (busy || stageStripScope === "genre") return;
+    stageStripScope = "genre";
+    renderStageStrip(false);
+  });
+  stageScopeAllBtn.addEventListener("click", () => {
+    if (busy || stageStripScope === "all") return;
+    stageStripScope = "all";
+    renderStageStrip(true);
+  });
+
+  function syncSheetPreview(scrollStage = false): void {
+    const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+    sheet.style.setProperty("--fr-blade-tone", blade.tone);
+    sheetKicker.textContent = blade.title;
+    sheetTitle.textContent = slotValues[2].trim() || blade.title;
+    sheetPreviewText.textContent = composeBladeSentence(blade, slotValues);
+    sheetPreviewPhoto.hidden = heroPhoto === null;
+    rerollAllBtn.classList.toggle("is-active", slotMixMode === "genre");
+    rerollWildBtn.classList.toggle("is-active", slotMixMode === "wild");
+    renderStageStrip(scrollStage);
+    syncStageBackdrop();
+  }
+
+  function renderSlots(rollingIndices: readonly number[] = [], scrollStage = rollingIndices.includes(0)): void {
     const active = document.activeElement;
     const focusedTestId = active instanceof HTMLElement && slotsHost.contains(active) ? (active.dataset.testid ?? null) : null;
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
-    sheetTitle.textContent = blade.title;
-    slotsHost.replaceChildren(...BLADE_SLOT_ROLES.map((role, idx) => {
+
+    const makeSlotControl = (idx: 0 | 1 | 2) => {
+      const role = BLADE_SLOT_ROLES[idx]!;
       const locked = slotLocks[idx] === true;
       const slotInput = el("input", {
         class: "fr-slot-input",
@@ -474,7 +799,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
         on: { click: () => {
           if (busy) return;
           slotLocks[idx] = !slotLocks[idx];
-          renderSlots();
+          renderSlots([], false);
         } },
       });
       const rollBtn = el("button", {
@@ -485,66 +810,196 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
         on: { click: () => {
           if (busy) return;
           slotLocks[idx] = false;
-          slotValues[idx] = pickRandomKeyword(BLADE_KEYWORD_POOLS[idx]!, slotValues[idx]);
-          renderSlots([idx]);
+          const pool = getBladeSlotPool(blade.id, idx, slotMixMode);
+          slotValues[idx] = pickRandomKeyword(pool, slotValues[idx]);
+          pendingReaction = idx === 0 ? "stage" : "shuffle";
+          renderSlots([idx], idx === 0);
         } },
       });
-      const box = el("div", {
-        class: `fr-slot${locked ? " is-locked" : ""}${rollingIndices.includes(idx) ? " is-rolling" : ""}`,
-        dataset: { testid: `${PROMPT_HOME_TESTIDS.slot}-${role.id}` },
+      const bindInput = (container: HTMLElement): void => {
+        slotInput.addEventListener("input", () => {
+          slotValues[idx] = slotInput.value;
+          if (!slotLocks[idx] && slotInput.value.trim() !== "") {
+            slotLocks[idx] = true;
+            container.classList.add("is-locked");
+            lockBtn.textContent = "🔒";
+            lockBtn.setAttribute("aria-pressed", "true");
+          }
+          syncSheetPreview(false);
+        });
+        slotInput.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" && !event.isComposing) {
+            event.preventDefault();
+            submitCurrentBlade();
+          }
+        });
+      };
+      return { role, locked, slotInput, lockBtn, rollBtn, bindInput };
+    };
+
+    // 좌측: 중복 텍스트 제거 — 사건 입력칸 자체가 대형 헤드라인, 아래 무대 1줄만 배치
+    const placeCtrl = makeSlotControl(0);
+    const eventCtrl = makeSlotControl(2);
+    const makeHeadlineSlot = (ctrl: ReturnType<typeof makeSlotControl>): HTMLElement => {
+      const wrap = el("div", {
+        class: `fr-headline-slot${ctrl.locked ? " is-locked" : ""}${rollingIndices.includes(2) ? " is-rolling" : ""}`,
+        dataset: { testid: `${PROMPT_HOME_TESTIDS.slot}-${ctrl.role.id}` },
         children: [
-          el("div", { class: "fr-slot-head", children: [
-            el("span", { class: "fr-slot-role", text: role.label }),
-            el("div", { class: "fr-slot-btns", children: [rollBtn, lockBtn] }),
-          ] }),
-          slotInput,
+          ctrl.slotInput,
+          el("div", { class: "fr-slot-btns", children: [ctrl.rollBtn, ctrl.lockBtn] }),
         ],
       });
-      box.style.setProperty("--fr-blade-tone", blade.tone);
-      slotInput.addEventListener("input", () => {
-        slotValues[idx] = slotInput.value;
-        // 직접 타이핑한 슬롯은 자동 고정되어 전체 셔플에서 덮어쓰이지 않는다.
-        if (!slotLocks[idx] && slotInput.value.trim() !== "") {
-          slotLocks[idx] = true;
-          box.classList.add("is-locked");
-          lockBtn.textContent = "🔒";
-          lockBtn.setAttribute("aria-pressed", "true");
-        }
+      wrap.style.setProperty("--fr-blade-tone", blade.tone);
+      ctrl.bindInput(wrap);
+      return wrap;
+    };
+    const makeToken = (ctrl: ReturnType<typeof makeSlotControl>, idx: 0): HTMLElement => {
+      const tok = el("div", {
+        class: `fr-token${ctrl.locked ? " is-locked" : ""}${rollingIndices.includes(idx) ? " is-rolling" : ""}`,
+        dataset: { testid: `${PROMPT_HOME_TESTIDS.slot}-${ctrl.role.id}` },
+        children: [
+          el("span", { class: "fr-token-role", text: ctrl.role.label }),
+          ctrl.slotInput,
+          el("div", { class: "fr-slot-btns", children: [ctrl.rollBtn, ctrl.lockBtn] }),
+        ],
       });
-      slotInput.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" && !event.isComposing) {
-          event.preventDefault();
-          submitCurrentBlade();
-        }
+      tok.style.setProperty("--fr-blade-tone", blade.tone);
+      ctrl.bindInput(tok);
+      return tok;
+    };
+    synopsisHost.replaceChildren(
+      makeHeadlineSlot(eventCtrl),
+      makeToken(placeCtrl, 0),
+    );
+
+    // 우측 상단: 프레임리스 주인공 스트립 (거대 글래스 카드·네온 링·레이저 스캔 제거)
+    const heroCtrl = makeSlotControl(1);
+    const photoActionBtn = el("button", {
+      class: "fr-hero-cam-pill",
+      attrs: { type: "button", title: "사진을 올리면 char-gen-v2로 24×32 도트 주인공을 자동 제작해요" },
+      dataset: { testid: PROMPT_HOME_TESTIDS.heroPhotoBtn },
+      text: heroPhoto ? "사진 변경" : "+ 내 사진",
+      on: { click: (event) => {
+        event.stopPropagation();
+        if (!busy) heroPhotoInput.click();
+      } },
+    });
+    const photoRemoveBtn = heroPhoto
+      ? el("button", {
+        class: "fr-hero-cam-del",
+        attrs: { type: "button", "aria-label": "주인공 사진 빼기" },
+        dataset: { testid: PROMPT_HOME_TESTIDS.heroPhotoRemove },
+        text: "×",
+        on: { click: (event) => {
+          event.stopPropagation();
+          if (!busy) { heroPhoto = null; heroPreviewSprite = null; heroPreviewSeq += 1; renderSlots([], false); }
+        } },
+      })
+      : null;
+
+    const stageVisual = heroPhoto
+      ? el("div", {
+        class: "fr-hero-stage is-photo",
+        attrs: { role: "button", tabindex: "0", title: "클릭하거나 사진을 끌어다 놓아 변경" },
+        on: { click: () => { if (!busy) heroPhotoInput.click(); } },
+        children: [
+          el("div", { class: "fr-hero-pair", children: [
+            el("img", { class: "fr-hero-stage-photo", attrs: { src: heroPhoto, alt: "", draggable: "false" }, dataset: { testid: PROMPT_HOME_TESTIDS.heroPhotoThumb } }),
+            el("span", { class: "fr-hero-pair-arrow", text: "→", attrs: { "aria-hidden": "true" } }),
+            el("img", { class: "fr-hero-stage-sprite is-transformed", attrs: { src: heroPreviewSprite ?? blade.heroSprite, alt: "", draggable: "false" } }),
+          ] }),
+        ],
+      })
+      : el("div", {
+        class: "fr-hero-stage",
+        attrs: { role: "button", tabindex: "0", title: "클릭하거나 사진을 끌어다 놓으면 도트 주인공으로 변신해요" },
+        on: { click: () => { if (!busy) heroPhotoInput.click(); } },
+        children: [
+          el("img", { class: "fr-hero-stage-sprite", attrs: { src: blade.heroSprite, alt: "", draggable: "false" } }),
+        ],
       });
-      return box;
-    }));
+
+    const heroField = el("div", {
+      class: `fr-slot is-hero${heroCtrl.locked ? " is-locked" : ""}${rollingIndices.includes(1) ? " is-rolling" : ""}`,
+      dataset: { testid: `${PROMPT_HOME_TESTIDS.slot}-hero` },
+      children: [
+        el("div", { class: "fr-slot-head", children: [
+          el("span", { class: "fr-slot-role", text: "주인공" }),
+          el("div", { class: "fr-slot-btns", children: [heroCtrl.rollBtn, heroCtrl.lockBtn] }),
+        ] }),
+        heroCtrl.slotInput,
+        el("div", { class: "fr-hero-cam-actions", children: [photoActionBtn, ...(photoRemoveBtn ? [photoRemoveBtn] : [])] }),
+      ],
+    });
+    heroField.style.setProperty("--fr-blade-tone", blade.tone);
+    heroCtrl.bindInput(heroField);
+
+    heroPodHost.replaceChildren(stageVisual, heroField);
+    heroPodHost.style.setProperty("--fr-blade-tone", blade.tone);
+
+    syncSheetPreview(scrollStage);
     if (focusedTestId) {
       slotsHost.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`)?.focus();
     }
   }
 
+  heroPodHost.addEventListener("dragover", (event) => {
+    if (busy) return;
+    event.preventDefault();
+    heroPodHost.classList.add("is-dragover");
+  });
+  heroPodHost.addEventListener("dragleave", () => { heroPodHost.classList.remove("is-dragover"); });
+  heroPodHost.addEventListener("drop", (event) => {
+    event.preventDefault();
+    heroPodHost.classList.remove("is-dragover");
+    const file = [...(event.dataTransfer?.files ?? [])].find((f) => f.type.startsWith("image/"));
+    void loadHeroPhotoFile(file);
+  });
+
   function openSheet(idx: number): void {
+    const blade = FIRST_RUN_BLADES[idx] ?? FIRST_RUN_BLADES[0]!;
     sheetOpener = document.activeElement instanceof HTMLElement ? document.activeElement : bladeNodes[idx] ?? null;
     activeBladeIdx = idx;
     sheetOpen = true;
+    slotMixMode = "genre";
+    stageStripScope = "genre";
+    hoveredStageImage = null;
+    hoveredStageMeta = null;
     slotLocks = [false, false, false];
-    slotValues = rollKeywordSlots(slotValues, slotLocks);
+    slotValues = rollGenreKeywordSlots(blade.id, slotValues, slotLocks);
     syncBladeActive();
+    bladesStage.scrollLeft = 0;
     bladeTrack.classList.add("is-locked");
     sheet.inert = false;
     sheet.removeAttribute("inert");
     sheet.classList.add("is-open");
     sheet.setAttribute("aria-hidden", "false");
     setError("");
+    if (heroPhoto) refreshHeroPreviewSprite(heroPhoto, blade.heroSprite);
+    pendingReaction = "open";
     renderSlots([0, 1, 2]);
-    slotsHost.querySelector<HTMLInputElement>(".fr-slot-input")?.focus();
   }
+
+  sheet.addEventListener("pointermove", (event) => {
+    if (!sheetOpen || busy) return;
+    diorama.handlePointerMove(event.clientX, event.clientY);
+  });
+  sheet.addEventListener("click", (event) => {
+    if (!sheetOpen || busy) return;
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    if (target.closest(".fr-dir-left, .fr-hero-pod, .fr-dir-dock, button, input, textarea, a")) return;
+    diorama.handleStageClick(event.clientX, event.clientY);
+  });
 
   function closeSheet(restoreFocus = true): void {
     const wasOpen = sheetOpen;
     sheetOpen = false;
+    hoveredStageImage = null;
+    hoveredStageMeta = null;
     bladeTrack.classList.remove("is-locked");
+    syncStageBackdrop();
+    syncBladeLive();
     sheet.classList.remove("is-open");
     sheet.setAttribute("aria-hidden", "true");
     sheet.inert = true;
@@ -557,13 +1012,20 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     sheetOpener = null;
   }
 
-  rerollAllBtn.addEventListener("click", () => {
+  const rerollAll = (mode: BladeMixMode): void => {
     if (busy) return;
+    slotMixMode = mode;
+    const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
     const rolled: number[] = [];
     for (let i = 0; i < 3; i += 1) if (!slotLocks[i]) rolled.push(i);
-    slotValues = rollKeywordSlots(slotValues, slotLocks);
+    slotValues = mode === "genre"
+      ? rollGenreKeywordSlots(blade.id, slotValues, slotLocks)
+      : rollKeywordSlots(slotValues, slotLocks);
+    pendingReaction = mode === "wild" ? "wild" : "shuffle";
     renderSlots(rolled);
-  });
+  };
+  rerollAllBtn.addEventListener("click", () => rerollAll("genre"));
+  rerollWildBtn.addEventListener("click", () => rerollAll("wild"));
   bladeBackBtn.addEventListener("click", () => {
     if (!busy) closeSheet();
   });
@@ -572,7 +1034,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     class: "fr-blades-stage",
     attrs: { "aria-label": "장르 선택" },
     dataset: { testid: PROMPT_HOME_TESTIDS.blades },
-    children: [bladeTrack, sheet],
+    children: [bladeTrack, stageBackdrop, sheet],
   });
 
   // ── 「내 게임」 줄 · 예제 줄 (기존 홈 뷰) ─────────────────────────────
@@ -634,8 +1096,10 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   const trailingSlot = el("span", { attrs: { style: "display:contents" } });
   const root = el("div", { class: "fr-root is-blades", dataset: { testid: PROMPT_HOME_TESTIDS.root }, children: [
     el("header", { class: "fr-top", children: [
-      el("span", { class: "fr-brand", attrs: { translate: "no" }, children: [el("span", { class: "fr-brand-mark", html: BRAND_MARK_SVG }), el("span", { text: "OPRN Studio" })] }),
-      el("div", { class: "fr-top-right", children: [directToggle, bladesToggle, topBlankBtn, aiStatus, moreWrap, trailingSlot] }),
+      el("div", { class: "fr-top-left", children: [
+        el("span", { class: "fr-brand", attrs: { translate: "no" }, children: [el("span", { class: "fr-brand-mark", html: BRAND_MARK_SVG }), el("span", { text: "OPRN Studio" })] }),
+      ] }),
+      el("div", { class: "fr-top-right", children: [directToggle, bladesToggle, topBuiltinBtn, topBlankBtn, aiStatus, moreWrap, trailingSlot] }),
     ] }),
     bladesStage,
     mainView,
@@ -651,9 +1115,11 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     bladesMode = manualMode !== null ? manualMode === "blades" : totalGames === 0;
     root.classList.toggle("is-blades", bladesMode);
     directToggle.hidden = !bladesMode;
+    topBuiltinBtn.hidden = !bladesMode;
     topBlankBtn.hidden = !bladesMode;
     bladesToggle.hidden = bladesMode;
     directToggle.textContent = totalGames > 0 ? "내 게임" : "직접 적기";
+    syncBladeLive();
   }
   applyMode();
 

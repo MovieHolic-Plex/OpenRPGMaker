@@ -6,7 +6,39 @@
  * 두 길: 브라우저 세션(assistantSession 분기 → startWalkChipFromAssistant) · Pi 워커(render_request → startWalkChipJob).
  */
 import type { ToolResult } from "@/editor/tools/types";
+import type { CharacterAppearanceRecord } from "@/project/types";
 import { store } from "@/project/store";
+import { genId } from "@/util/id";
+
+/** 첫 화면에서 올린 주인공 사진으로 배우 1 외형을 연결하고 공방 char-gen(mode: "photo") 작업을 시작한다. */
+export async function startHeroPhotoWalkChipJob(input: { readonly photo: string; readonly name?: string }): Promise<string> {
+  const label = input.name?.trim() || "주인공";
+  let appearanceId = store.getCurrent().database.actors[0]?.appearanceId;
+  if (!appearanceId || !store.getCurrent().database.characterAppearances?.some((r) => r.id === appearanceId)) {
+    const record: CharacterAppearanceRecord = { id: genId("appearance"), name: label, description: `${label} (사진 기반 도트 주인공)` };
+    appearanceId = record.id;
+    store.update((draft) => {
+      (draft.database.characterAppearances ??= []).push(record);
+      const hero = draft.database.actors[0];
+      if (hero) hero.appearanceId = record.id;
+    }, { scope: "project", label: "사진 기반 주인공 외형 등록", origin: "system" });
+  }
+  const { workshopQueue } = await import("@/editor/workshop/queue/workshopQueue");
+  const queue = workshopQueue();
+  const job = await queue.enqueueRemote({
+    kind: "char-gen",
+    mode: "photo",
+    photo: input.photo,
+    text: label,
+    appearanceId,
+    title: label,
+  });
+  if (job.error) {
+    await queue.remove(job.id).catch(() => undefined);
+    throw new Error(job.error);
+  }
+  return job.id;
+}
 
 /** 작업 줄에 세운다 -> 작업 id. 호스트에 보내지 못하면 실패한 좀비 작업을 정리하고 그 이유로 던진다. */
 export async function startWalkChipJob(input: { readonly appearanceId: string; readonly description: string; readonly name?: string }): Promise<string> {
