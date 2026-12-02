@@ -726,7 +726,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   const board = createTeamBoard(boardState, { externalReview: Boolean(surface.appendReviewPrompt) });
   const background = surface.background === true;
   if (!background) setTeamReviewActions(null);
-  surface.appendCard(board.root);
+  // 리드 오케스트레이터 턴은 읽기·위임 전용이므로 대화창에 팀 보드·활동 카드를 겹쳐 쌓지 않는다.
+  if (!options.leadOrchestrator) surface.appendCard(board.root);
   const sync = (): void => {
     if (boardState.trace) {
       const nextTrace = activityPhase(boardState.trace, boardState.phase, Date.now(), teamBoardFailureReason(boardState));
@@ -924,7 +925,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     if (turns > 0 || tokens > 0) surface.onSpend?.({ turns, tokens, ...(costUsd !== undefined ? { costUsd } : {}), ...(billing ? { billing } : {}) });
     // 로컬 CLI 엔진은 차례마다 쓴 양을 한 줄로 남긴다(D8) — 구독이면 청구가 아니라 한도 사용이다.
     const line = formatLocalCliCost({ ...(billing ? { billing } : {}), ...(costUsd !== undefined ? { costUsd } : {}), usage: { input: tokens, output: 0, cacheRead: 0, cacheWrite: 0 } });
-    if (line) surface.appendProcess?.(`이번 차례 · ${line}`);
+    if (line && !options.leadOrchestrator) surface.appendProcess?.(`이번 차례 · ${line}`);
   };
   const regionPart = lockRegion ? { region: lockRegion } : {};
   const userImagesPart = options.userImages?.length ? { userImages: options.userImages } : {};

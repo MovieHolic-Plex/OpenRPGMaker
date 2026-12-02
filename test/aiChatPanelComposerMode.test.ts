@@ -1474,10 +1474,14 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("리드에게 시키기 (현재: 숲길)…");
 
     // 2) 리드에게 지시하면 리드는 잠금 없이 두 워커를 비동기 위임하고, 화면은 리드에 머문다.
+    //    리드 턴은 하단 작업 스트림·인라인 작업 카드를 쌓지 않고 위임 워커 행과 말풍선만 깔끔하게 보여 준다.
     await send(panel, "광장에 분수, 숲길에 오두막을 동시에 지어 줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(3), SEND_WAIT);
     expect(panel.dataset.aiConversationId).toBe(leadId);
     expect(panel.querySelectorAll('[data-testid="ai-lead-worker-card"]').length).toBe(2);
+    expect(panel.querySelectorAll('[data-testid="ai-run-stream"]').length).toBe(0);
+    expect(panel.querySelectorAll('[data-testid="ai-work-card"]').length).toBe(0);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-thinking"]').length).toBe(0);
     expect(mapRunQueue().running().length).toBe(2);
 
     // 3) 워커 스레드 열람 시 「← 리드로 돌아가기」 띠가 나타나고, 클릭하면 리드로 복귀한다.

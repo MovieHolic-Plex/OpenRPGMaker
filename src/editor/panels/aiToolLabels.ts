@@ -636,6 +636,11 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   read_team_messages: inspect("팀 메시지 읽기", "link"),
   wait_team_messages: inspect("팀 메시지 기다리기", "clock"),
   acknowledge_team_message: system("팀 메시지 반영 확인", "check"),
+  // ── 리드 오케스트레이터 ──
+  delegate_worker: system("워커에게 맡기기", "list"),
+  list_workers: inspect("워커 현황 보기", "list"),
+  inspect_worker: inspect("워커 상세 확인", "eye"),
+  cancel_worker: system("워커 중단하기", "gear"),
   // ── 플러그인(Phase 1~4) ──
   list_plugins: inspect("플러그인 목록 보기", "list"),
   upsert_plugin: system("플러그인 설치·수정", "spark"),
