@@ -96,13 +96,14 @@ export class CameraScrollbars {
       const layoutChanged = entry.layoutKey !== layoutKey;
       const boxChanged = measuredBox !== null || entry.boxKey !== nextCanvasKey;
       let skip = false;
+      let nativePosition = 0;
       if (!layoutChanged && !boxChanged) {
-        const nativePosition = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
+        nativePosition = horizontal ? entry.node.scrollLeft : entry.node.scrollTop;
         // A native scroll notification may arrive after the next engine frame.
         // Never overwrite that input with the camera's previous position.
         if (nativePosition !== entry.position) skip = true;
       }
-      return { entry, horizontal, span, mapSpan, position, track, layoutKey, layoutChanged, boxChanged, skip };
+      return { entry, horizontal, span, mapSpan, position, track, layoutKey, layoutChanged, boxChanged, skip, nativePosition };
     });
     for (const item of plan) {
       if (item.skip) continue;
@@ -138,8 +139,22 @@ export class CameraScrollbars {
     }
     for (const item of plan) {
       if (item.skip) continue;
-      const { entry, horizontal, position } = item;
+      const { entry, horizontal, position, layoutChanged, boxChanged, nativePosition } = item;
       const nextScroll = position * entry.ratio;
+      if (!layoutChanged && !boxChanged) {
+        if (Math.abs(nativePosition - nextScroll) < 0.5) {
+          entry.position = nativePosition;
+          continue;
+        }
+        if (horizontal) {
+          entry.node.scrollLeft = nextScroll;
+          entry.position = entry.node.scrollLeft;
+        } else {
+          entry.node.scrollTop = nextScroll;
+          entry.position = entry.node.scrollTop;
+        }
+        continue;
+      }
       if (horizontal) {
         if (Math.abs(entry.node.scrollLeft - nextScroll) >= 0.5) entry.node.scrollLeft = nextScroll;
         entry.position = entry.node.scrollLeft;

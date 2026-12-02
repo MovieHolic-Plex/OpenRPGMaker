@@ -27,6 +27,9 @@
   border-radius: 50%;
   background: var(--accent);
   animation: ai-status-live-pulse 1.4s ease-in-out infinite;
+  will-change: opacity;
+  transform: translateZ(0);
+  contain: strict;
 }
 .ai-status-live.is-finished .ai-status-live-signal { animation: none; background: var(--text-3); }
 .ai-status-live-line {
@@ -90,7 +93,7 @@
 }
 .ai-status-live-step-thumb canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .ai-status-live-step-arrow { color: var(--text-3); }
-@keyframes ai-status-live-pulse { 50% { opacity: .35; } }
+@keyframes ai-status-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .ai-status-live-signal { animation: none; } }
 
 /* 작업 스트림 카드(목업 v4, qa1124). 조수 색은 막대·점·테두리에만 쓰고 글자는 늘 --text-1/2/3 이다. */

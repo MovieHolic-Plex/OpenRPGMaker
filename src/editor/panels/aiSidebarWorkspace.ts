@@ -271,6 +271,7 @@ export function createAiSidebarWorkspace(
     return (typeof getMapFilterQuery === "function" ? getMapFilterQuery() : search.value).trim();
   }
 
+  let lastGameWideRowsKey = "";
   function renderGameWide(): void {
     const query = currentFilterQuery();
     const allRows = aiThreadList().snapshot().gameWide;
@@ -280,54 +281,68 @@ export function createAiSidebarWorkspace(
     const hasWorking = allRows.some((row) => row.state === "working");
     const hasNeedsAnswer = allRows.some((row) => row.state === "needs-answer");
 
-    gameWideCount.textContent = allRows.length > 0 ? String(allRows.length) : "";
-    gameWideCount.hidden = allRows.length === 0;
-    gameWideCount.title = `게임 전체 대화 ${allRows.length}개 보기`;
-    gameWideCount.setAttribute("aria-label", `게임 전체 대화 ${allRows.length}개 보기`);
-    gameWideCount.setAttribute("aria-expanded", String(popoverOpen));
+    const nextCountText = allRows.length > 0 ? String(allRows.length) : "";
+    if (gameWideCount.textContent !== nextCountText) gameWideCount.textContent = nextCountText;
+    const nextCountHidden = allRows.length === 0;
+    if (gameWideCount.hidden !== nextCountHidden) gameWideCount.hidden = nextCountHidden;
+    const nextCountTitle = `게임 전체 대화 ${allRows.length}개 보기`;
+    if (gameWideCount.title !== nextCountTitle) gameWideCount.title = nextCountTitle;
+    if (gameWideCount.getAttribute("aria-label") !== nextCountTitle) gameWideCount.setAttribute("aria-label", nextCountTitle);
+    const expandedStr = String(popoverOpen);
+    if (gameWideCount.getAttribute("aria-expanded") !== expandedStr) gameWideCount.setAttribute("aria-expanded", expandedStr);
     gameWideCount.classList.toggle("is-open", popoverOpen);
     gameWideCount.classList.toggle("has-working", hasWorking);
     gameWideCount.classList.toggle("has-needs-answer", hasNeedsAnswer);
     if (popoverOpen) rebindThreadPopoverAnchor({ kind: "gamewide" }, gameWideCount);
 
-    gameWideToggle.setAttribute("aria-expanded", String(popoverOpen));
+    if (gameWideToggle.getAttribute("aria-expanded") !== expandedStr) gameWideToggle.setAttribute("aria-expanded", expandedStr);
     if (topBadge) {
-      gameWideBadge.hidden = false;
-      gameWideBadge.className = `ai-thread-map-badge is-${topBadge}`;
-      gameWideBadge.textContent = THREAD_STATE_BADGE_TEXT[topBadge];
-      gameWideBadge.dataset.state = topBadge;
+      if (gameWideBadge.hidden) gameWideBadge.hidden = false;
+      const nextBadgeClass = `ai-thread-map-badge is-${topBadge}`;
+      if (gameWideBadge.className !== nextBadgeClass) gameWideBadge.className = nextBadgeClass;
+      const nextBadgeText = THREAD_STATE_BADGE_TEXT[topBadge];
+      if (gameWideBadge.textContent !== nextBadgeText) gameWideBadge.textContent = nextBadgeText;
+      if (gameWideBadge.dataset.state !== topBadge) gameWideBadge.dataset.state = topBadge;
     } else {
-      gameWideBadge.hidden = true;
-      gameWideBadge.textContent = "";
-      delete gameWideBadge.dataset.state;
+      if (!gameWideBadge.hidden) gameWideBadge.hidden = true;
+      if (gameWideBadge.textContent !== "") gameWideBadge.textContent = "";
+      if (gameWideBadge.dataset.state !== undefined) delete gameWideBadge.dataset.state;
     }
 
     // 방향 B: 평소에는 트리를 순수하게 유지하고, 검색어가 있을 때만 일치한 스레드를 아래에 보여 준다.
     const showInlineSearch = Boolean(query) && filtered.length > 0;
-    gameWideList.hidden = !showInlineSearch;
+    if (gameWideList.hidden !== !showInlineSearch) gameWideList.hidden = !showInlineSearch;
     const viewedId = viewedAiThreadState().id;
-    const nodes: HTMLElement[] = showInlineSearch
-      ? filtered.map((row) =>
-        renderThreadRow(row, {
-          selected: viewedId === row.id,
-          onSelect: () => { selectedScope = "gamewide"; },
-        }),
-      )
-      : [];
-    const active = typeof document !== "undefined" ? document.activeElement : null;
-    const focusedTestId = active instanceof HTMLElement && gameWideList.contains(active)
-      ? active.dataset.testid ?? null
-      : null;
-    gameWideList.replaceChildren(...nodes);
-    if (focusedTestId) {
-      const replacement = gameWideList.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`);
-      try {
-        replacement?.focus({ preventScroll: true });
-      } catch {
-        // headless DOM may not support focus options
+    const rowsKey = showInlineSearch
+      ? `${viewedId ?? ""}|${filtered.map((row) => `${row.id}:${row.title}:${row.state}:${row.savedAt}:${row.freshness ?? ""}`).join("|")}`
+      : "";
+    if (rowsKey !== lastGameWideRowsKey) {
+      lastGameWideRowsKey = rowsKey;
+      const nodes: HTMLElement[] = showInlineSearch
+        ? filtered.map((row) =>
+          renderThreadRow(row, {
+            selected: viewedId === row.id,
+            onSelect: () => { selectedScope = "gamewide"; },
+          }),
+        )
+        : [];
+      const active = typeof document !== "undefined" ? document.activeElement : null;
+      const focusedTestId = active instanceof HTMLElement && gameWideList.contains(active)
+        ? active.dataset.testid ?? null
+        : null;
+      gameWideList.replaceChildren(...nodes);
+      if (focusedTestId) {
+        const replacement = gameWideList.querySelector<HTMLElement>(`[data-testid="${focusedTestId}"]`);
+        try {
+          replacement?.focus({ preventScroll: true });
+        } catch {
+          // headless DOM may not support focus options
+        }
       }
     }
-    gameWideHead.classList.toggle("is-active", selectedScope === "gamewide");
+    const gameWideActive = selectedScope === "gamewide";
+    gameWideHead.classList.toggle("is-active", gameWideActive);
+    gameWideRow.classList.toggle("is-active", gameWideActive);
   }
 
   const back = el("button", {
@@ -371,6 +386,7 @@ export function createAiSidebarWorkspace(
     content.style.setProperty("--left-palette-share", paletteShare === "auto" ? "auto" : `${paletteShare}%`);
     splitter.setAttribute("aria-valuenow", String(sharePercent()));
     splitter.dataset.share = paletteShare === "auto" ? "auto" : "fixed";
+    content.classList.toggle("has-fixed-split", paletteShare !== "auto");
   };
   const storePaletteShare = (): void => {
     try { localStorage.setItem(PALETTE_SHARE_KEY, paletteShare === "auto" ? "auto" : String(paletteShare)); } catch { /* restricted storage */ }
@@ -473,11 +489,12 @@ export function createAiSidebarWorkspace(
   function sync(): void {
     const collapsed = isEffectiveCollapsed();
     root.classList.toggle("is-collapsed", collapsed);
+    root.closest(".editor-layout")?.classList.toggle("has-open-left-sidebar", !collapsed);
     root.classList.toggle("has-drawer", drawer !== null);
-    head.hidden = collapsed || (!searchOpen && !search.value.trim());
-    content.hidden = collapsed;
-    nav.hidden = collapsed;
-    restore.hidden = !collapsed;
+    if (head.hidden !== (collapsed || (!searchOpen && !search.value.trim()))) head.hidden = collapsed || (!searchOpen && !search.value.trim());
+    if (content.hidden !== collapsed) content.hidden = collapsed;
+    if (nav.hidden !== collapsed) nav.hidden = collapsed;
+    if (restore.hidden !== !collapsed) restore.hidden = !collapsed;
     const hideMain = collapsed || drawer !== null;
     if (hideMain) {
       closeSidebarSurface();
@@ -485,14 +502,19 @@ export function createAiSidebarWorkspace(
       closeThreadPopover();
     }
     // 방향 C: 「＋ 새로 시키기」 는 DOM 에만 — 새 대화는 ⌘K 「조수: 이 맵에 새로 시키기」 · 조수 도크 · 아래 바가 맡는다.
-    newThreadButton.hidden = true;
-    gameWideSection.hidden = hideMain;
-    splitter.hidden = hideMain;
-    tools.hidden = hideMain;
-    maps.root.hidden = hideMain;
-    drawerShell.hidden = collapsed || drawer === null;
-    for (const [id, surface] of Object.entries(drawers)) surface.root.hidden = collapsed || drawer !== id;
-    root.dataset.pane = drawer ?? "main";
+    if (!newThreadButton.hidden) newThreadButton.hidden = true;
+    if (gameWideSection.hidden !== hideMain) gameWideSection.hidden = hideMain;
+    if (splitter.hidden !== hideMain) splitter.hidden = hideMain;
+    if (tools.hidden !== hideMain) tools.hidden = hideMain;
+    if (maps.root.hidden !== hideMain) maps.root.hidden = hideMain;
+    const hideDrawer = collapsed || drawer === null;
+    if (drawerShell.hidden !== hideDrawer) drawerShell.hidden = hideDrawer;
+    for (const [id, surface] of Object.entries(drawers)) {
+      const nextHidden = collapsed || drawer !== id;
+      if (surface.root.hidden !== nextHidden) surface.root.hidden = nextHidden;
+    }
+    const nextPane = drawer ?? "main";
+    if (root.dataset.pane !== nextPane) root.dataset.pane = nextPane;
     for (const [id, button] of Object.entries(links)) {
       const open = !collapsed && drawer === id;
       button.setAttribute("aria-pressed", String(open));

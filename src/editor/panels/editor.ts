@@ -169,6 +169,8 @@ let disposeCanvasStatus: (() => void) | null = null;
 // 부팅 뒤에 persistence 상태가 바뀌어도 배너가 붙고 떨어진다(emit(project) 가 repaint 를 탄다).
 let persistenceBannerHost: HTMLElement | null = null;
 let persistenceBannerObserver: ResizeObserver | null = null;
+let bodyOverlayObserver: MutationObserver | null = null;
+let bodyBackdropClassObserver: MutationObserver | null = null;
 let authoringJourneyOpen = false;
 let authoringJourneyReferenceIssues: readonly string[] | null = null;
 let unsubStore: (() => void) | null = null;
@@ -317,6 +319,34 @@ export function renderEditor(main: HTMLElement): void {
   persistenceBannerObserver?.observe(bannerHost);
   syncCanvasChromeOffsets();
   paintPersistenceBanner();
+  // body:has(> .database-modal-backdrop:not(.is-parked)) / body:has(> .right-panel) 는 DOM 변이마다
+  // body 전체 서브트리 :has() 무효화를 일으킨다. body 직계 자식만 관찰해 명시 클래스로 토글한다.
+  bodyOverlayObserver?.disconnect();
+  bodyBackdropClassObserver?.disconnect();
+  if (typeof MutationObserver === "function" && typeof document !== "undefined" && document.body) {
+    const observedBackdrops = new WeakSet<Element>();
+    const syncBodyOverlayClasses = (): void => {
+      if (!document.body) return;
+      let hasOpenDbModal = false;
+      let hasRightPanel = false;
+      for (const child of document.body.children) {
+        if (child.classList.contains("right-panel")) hasRightPanel = true;
+        if (child.classList.contains("database-modal-backdrop")) {
+          if (!observedBackdrops.has(child)) {
+            observedBackdrops.add(child);
+            bodyBackdropClassObserver?.observe(child, { attributes: true, attributeFilter: ["class"] });
+          }
+          if (!child.classList.contains("is-parked")) hasOpenDbModal = true;
+        }
+      }
+      document.body.classList.toggle("has-open-database-modal", hasOpenDbModal);
+      document.body.classList.toggle("has-right-panel", hasRightPanel);
+    };
+    bodyBackdropClassObserver = new MutationObserver(syncBodyOverlayClasses);
+    bodyOverlayObserver = new MutationObserver(syncBodyOverlayClasses);
+    bodyOverlayObserver.observe(document.body, { childList: true });
+    syncBodyOverlayClasses();
+  }
   // 오른쪽 아래 배율 알약 [지도 | − 200% +] (방향 C). 미니맵은 평소 숨고 이 지도 단추가 띄운다.
   const zoomPill = el("div", { class: "canvas-zoom-pill-host", dataset: { testid: "canvas-zoom-pill" } });
   canvasArea.append(canvasScrollShell, mapLockBanner, zoomPill, authoringJourney, canvasStatus, cursorDiagnostics);
@@ -354,6 +384,7 @@ export function renderEditor(main: HTMLElement): void {
   });
   aiDockRoot = aiDock;
   layout.append(aiSidebarWorkspace.root, leftResizer, canvasArea, aiDock);
+  layout.classList.toggle("has-open-left-sidebar", !aiSidebarWorkspace.isCollapsed());
   const aiPanel = renderAiChatPanel();
   disposeAiSelectionContextStrip?.();
   disposeAiSelectionContextStrip = mountAiSelectionContextStrip(aiPanel, canvasArea);
@@ -683,6 +714,13 @@ export function teardownEditor(): void {
   persistenceBannerHost = null;
   persistenceBannerObserver?.disconnect();
   persistenceBannerObserver = null;
+  bodyOverlayObserver?.disconnect();
+  bodyOverlayObserver = null;
+  bodyBackdropClassObserver?.disconnect();
+  bodyBackdropClassObserver = null;
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.remove("has-open-database-modal", "has-right-panel");
+  }
   authoringJourneyOpen = false;
   authoringJourneyReferenceIssues = null;
   authoringJourneyIssuesDocumentKey = null;
@@ -736,6 +774,7 @@ function paintPersistenceBanner(): void {
   clearChildren(persistenceBannerHost);
   const banner = renderPersistenceModeBanner();
   if (banner) persistenceBannerHost.append(banner);
+  persistenceBannerHost.closest(".canvas-area")?.classList.toggle("has-persistence-banner", Boolean(banner));
   lastBannerKey = key;
   lastBannerHost = persistenceBannerHost;
   lastBannerChild = persistenceBannerHost.firstElementChild;
@@ -806,7 +845,9 @@ function renderPersistenceModeBanner(): HTMLElement | null {
           on: {
             click: () => {
               persistenceBannerDismissed = true;
+              const area = banner.closest(".canvas-area");
               banner.remove();
+              area?.classList.remove("has-persistence-banner");
             },
           },
         }),

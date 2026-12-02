@@ -50,7 +50,7 @@ body.ai-chat-dock-float.ai-command-bar-active .editor-layout {
   display: none;
 }
 
-.ai-command-bar .ai-status-group:not(:has(.ai-abort-button:not([hidden]))):not(:has(.ai-assistant-status:not([data-status-tone="idle"]))) {
+.ai-command-bar .ai-status-group:not(.has-abort-visible):not(.has-active-status) {
   display: none;
 }
 

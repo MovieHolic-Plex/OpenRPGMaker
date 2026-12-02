@@ -151,6 +151,8 @@ function mountPaletteShell(container: HTMLElement, shell: HTMLElement): void {
   const firstAux = Array.from(container.childNodes).find((node) => isAuxiliaryPaletteChild(node)) ?? null;
   if (firstAux) container.insertBefore(shell, firstAux);
   else container.append(shell);
+  const pane = shell.firstElementChild;
+  container.closest(".left-column-body")?.classList.toggle("has-event-pane", Boolean(pane?.classList.contains("is-event")));
   ensureReliefSidePanel(container);
 }
 
@@ -320,6 +322,7 @@ export function renderTilePalette(container: HTMLElement): void {
     const [eventHeader, eventSettingsBody] = makeTileSection("이벤트", undefined, map, []);
     eventHeader?.append(makeEventPortalBadgesToggle());
     root.append(eventHeader!, eventSettingsBody!);
+    root.classList.add("has-tile-head");
     const renderEvents = (): void => {
       renderEventEditor(root);
       if (map) offerNewEventInEmptyList(root, map);
@@ -811,6 +814,7 @@ function makePaletteSurface(input: {
   if (assist.clusterRow && !hasWorldmapBrushes(tileset)) options.append(assist.clusterRow);
   const [sectionHead, settings] = makeTileSection("타일", tileset, map, [toolbar, options]);
   root.append(sectionHead!, settings!);
+  root.classList.add("has-tile-head");
   const settingsTail = (): void => {
     settings!.append(makeSelectedTileStatus(state.selectedTile, tileset, map));
     appendPaletteUtilities(settings!, tileset, state, assist.section);
@@ -845,7 +849,10 @@ function makePaletteSurface(input: {
     resetChipsetScroll = true;
     renderPalettePreservingViewport();
   };
-  if (smart && smartView === "tiles") root.append(makePaletteContextChrome(tileset, rerenderPalette));
+  if (smart && smartView === "tiles") {
+    root.append(makePaletteContextChrome(tileset, rerenderPalette));
+    root.classList.add("has-context-head");
+  }
   if (smart && smartView !== "tiles") {
     const catalogBody = makePaletteSmartBody(
       tileset,
@@ -854,6 +861,7 @@ function makePaletteSurface(input: {
       syncMountedSmartPaletteSelection,
     );
     root.append(catalogBody);
+    if (catalogBody.querySelector(".palette-context-head")) root.classList.add("has-context-head");
     settingsTail();
     const scrollBody = catalogBody.querySelector<HTMLElement>('[data-testid="palette-smart-body"]') ?? catalogBody;
     return { root, palette: scrollBody, sheetSlot: null };

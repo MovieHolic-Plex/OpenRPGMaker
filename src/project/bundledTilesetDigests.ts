@@ -49,12 +49,14 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
 export async function seedBundledTilesetDigestsSliced(
   tilesets: Readonly<Record<string, unknown>> | undefined,
   yieldNow: () => Promise<void>,
+  isStale: () => boolean = () => false,
 ): Promise<void> {
-  if (!tilesets) return;
+  if (!tilesets || isStale()) return;
   const hasPending = hasPendingDefaultTilesets(tilesets);
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   let sliceStart = now();
   for (const id of Object.keys(tilesets)) {
+    if (isStale()) return;
     if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
     if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
@@ -62,6 +64,7 @@ export async function seedBundledTilesetDigestsSliced(
     seedBundledTilesetDigests({ tilesets: { [id]: entry } as Project["tilesets"] });
     if (now() - sliceStart >= 12) {
       await yieldNow();
+      if (isStale()) return;
       sliceStart = now();
     }
   }

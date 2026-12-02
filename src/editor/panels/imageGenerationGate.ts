@@ -52,7 +52,11 @@ export function createImageGenerationNotice(options: { readonly onOpenSettings: 
     // 설치 직후 캡도 따라 다른 길 안내가 시끄럽게 뜨면 안 된다. 그림이 실제로 필요해 막히면 차단 모달이 그때 알린다
     // (reportImageGenerationUnavailable — 조용한 계속 금지 규칙은 그대로). 연결이 없을 때는 지금처럼 띠를 보인다.
     const quiet = unavailable && getAiConnectionStatus().kind === "ready";
-    if (!disposed) element.hidden = !unavailable || quiet;
+    if (!disposed) {
+      const hidden = !unavailable || quiet;
+      element.hidden = hidden;
+      element.closest(".canvas-area")?.classList.toggle("has-image-gen-notice", !hidden);
+    }
     return unavailable;
   };
 
@@ -70,6 +74,7 @@ export function createImageGenerationNotice(options: { readonly onOpenSettings: 
       win?.removeEventListener(AI_CONFIG_CHANGED_EVENT, remeasure);
       win?.removeEventListener(AI_CONNECTION_STATUS_CHANGED_EVENT, remeasure);
       win?.removeEventListener(AI_SETTINGS_CLOSED_EVENT, remeasure);
+      element.closest(".canvas-area")?.classList.remove("has-image-gen-notice");
       element.remove();
     },
   };

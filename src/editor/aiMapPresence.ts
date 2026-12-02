@@ -375,6 +375,8 @@ function render(): void {
   // 순서가 같으면 DOM 을 건드리지 않는다.
   const current = Array.from(root.children);
   if (current.length !== order.length || order.some((node, i) => node !== current[i])) root.replaceChildren(...order);
+  const hasCornered = order.some((node) => node.classList.contains("is-cornered"));
+  root.classList.toggle("has-cornered", hasCornered);
   watch();
 }
 

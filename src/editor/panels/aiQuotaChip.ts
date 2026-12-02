@@ -55,11 +55,12 @@ export function renderAiQuotaChip(openSettings: () => void): { readonly element:
   let usageFor = "";
   let fetchedAt = 0;
   let inflight = false;
+  let lastModelKey = "\u0000";
 
   const paint = (): void => {
     const status = getAiConnectionStatus();
     const kind = status.limited ? "limited" : status.kind;
-    button.dataset.kind = kind;
+    if (button.dataset.kind !== kind) button.dataset.kind = kind;
     const current = usage && usageFor === status.providerId ? usage : null;
     // 자동 선택이 한도 때문에 다른 길을 골랐거나(「Claude 한도 · 자동 전환」) 지금 길이 한도면(「한도 초과 · 15:02 풀림」) 그 말이 먼저다.
     const pick = lastAutoPick();
@@ -72,12 +73,19 @@ export function renderAiQuotaChip(openSettings: () => void): { readonly element:
     const effort = model ? EFFORT_LABELS[modelForRole(config, "deep").thinkingLevel ?? ""] : undefined;
     const modelLabel = model ? `${modelDisplayName(model)}${effort ? ` · ${effort}` : ""}` : "";
     // 화면 글자는 이름과 강도를 다른 노드에 둔다 — 번역 계층이 강도(「높음」)를 따로 옮길 수 있게.
-    name.textContent = status.providerLabel;
-    modelName.replaceChildren(...(model ? [el("span", { text: modelDisplayName(model) }), ...(effort ? [el("span", { text: " · " }), el("span", { text: effort })] : [])] : []));
-    value.textContent = tail;
+    if (name.textContent !== status.providerLabel) name.textContent = status.providerLabel;
+    name.classList.toggle("has-model-name", Boolean(model));
+    const modelKey = `${model}\u0000${effort ?? ""}`;
+    if (modelKey !== lastModelKey) {
+      lastModelKey = modelKey;
+      modelName.replaceChildren(...(model ? [el("span", { text: modelDisplayName(model) }), ...(effort ? [el("span", { text: " · " }), el("span", { text: effort })] : [])] : []));
+    }
+    if (value.textContent !== tail) value.textContent = tail;
     const detail = status.kind === "ready" || status.limited ? usageDetail(current) : status.title;
-    button.title = `${status.limited ? status.title : status.providerLabel}${modelLabel ? ` · ${modelLabel}` : ""} — ${detail} — 누르면 AI 설정에서 다른 연결을 고를 수 있어요.`;
-    button.setAttribute("aria-label", `${status.providerLabel}${modelLabel ? ` · ${modelLabel}` : ""} · ${tail} — AI 설정 열기`);
+    const nextTitle = `${status.limited ? status.title : status.providerLabel}${modelLabel ? ` · ${modelLabel}` : ""} — ${detail} — 누르면 AI 설정에서 다른 연결을 고를 수 있어요.`;
+    if (button.title !== nextTitle) button.title = nextTitle;
+    const nextAria = `${status.providerLabel}${modelLabel ? ` · ${modelLabel}` : ""} · ${tail} — AI 설정 열기`;
+    if (button.getAttribute("aria-label") !== nextAria) button.setAttribute("aria-label", nextAria);
   };
 
   const refreshUsage = (force: boolean): void => {

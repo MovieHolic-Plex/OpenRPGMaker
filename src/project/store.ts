@@ -45,6 +45,7 @@ import { applyMonsterMetadataDelta } from "./monsterMetadata";
 import { serialize, serializeForComparison } from "./io";
 import { projectWireView } from "./io/serialize";
 import { forgetBundledTilesetDiffViews, primeBundledTilesetDiffViews } from "./bundledTilesetDiff";
+import { seedBundledTilesetDigestsSliced } from "./bundledTilesetDigests";
 import {
   applyEventDraftVault,
   applySessionEvents,
@@ -60,6 +61,7 @@ import { projectRepository } from "./persistence/repository";
 import { isLocalTarget, isRemoteTarget, sameProjectTarget, type ProjectTarget } from "./persistence/target";
 import type { ProjectRepository } from "./persistence/types";
 import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle, recordManualProjectCommitAfterSave, resetManualProjectCommitBaseline } from "./projectCommitLog";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { repairMapTreeOrphans } from "@/project/mapTree";
 import { cloneExtraLayers } from "@/project/mapLayers";
 import type { ReliefCellChange } from "./relief/changes";
@@ -1344,30 +1346,46 @@ class ProjectStore {
     const lineage = this.contentLineage;
     const stale = (): boolean => this.contentLineage !== lineage || this.persistedBaseline !== baseline;
     const yieldForBaselineWarm = (): Promise<void> => yieldToIdleSlice();
-    const staleOrAiBusy = (): boolean => stale() || isAiBackgroundActivityActive();
+    const staleOrAiBusy = (): boolean => stale() || isAiBackgroundActivityActive() || isMapGestureActive();
+    let gestureRetryOff: (() => void) | null = null;
+    const deferIfBusy = (): boolean => {
+      if (isAiBackgroundActivityActive()) {
+        onAiBackgroundActivityIdle(() => {
+          if (!stale()) scheduleIdleWork(() => { void warm(); });
+        });
+        return true;
+      }
+      if (isMapGestureActive()) {
+        if (!gestureRetryOff) {
+          gestureRetryOff = subscribeMapGesture((on) => {
+            if (on) return;
+            gestureRetryOff?.();
+            gestureRetryOff = null;
+            if (!stale()) scheduleIdleWork(() => { void warm(); });
+          });
+        }
+        return true;
+      }
+      return false;
+    };
     const warm = async (): Promise<void> => {
       if (this.deferredBootNormalization) {
         await this.whenBootNormalized().catch(() => undefined);
       }
       await yieldForBaselineWarm();
-      if (stale()) return;
-      if (isAiBackgroundActivityActive()) {
-        onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); }));
-        return;
-      }
+      if (stale() || deferIfBusy()) return;
       // 요약 기억이 아직 없는 타일셋(부팅 정규화를 건너뛴 문서는 로드가 요약을 미룬다 — electronRepository)은 여기서 하나씩 양보하며 먼저 만든다.
       // 한 번에 문서 전체를 요약하면 첫 화면 뒤에 메인 스레드가 7.8s 멈췄다(2026-10-14 실측, 타일셋 379칸 98MB).
       // 번들 타일셋 차이(bundledTilesetDiff.ts)도 하나씩 양보하며 먼저 만든다 — 아래 동기 저장 보기가 한 번에 만들면 약 1s 멈춘다.
       await primeBundledTilesetDiffViews(this.current, yieldForBaselineWarm, staleOrAiBusy);
-      if (stale()) return;
-      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
+      if (stale() || deferIfBusy()) return;
       if (baseline !== this.current) await primeBundledTilesetDiffViews(baseline, yieldForBaselineWarm, staleOrAiBusy);
-      if (stale()) return;
-      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
+      if (stale() || deferIfBusy()) return;
+      await seedBundledTilesetDigestsSliced(this.current.tilesets as unknown as Readonly<Record<string, unknown>>, yieldForBaselineWarm, staleOrAiBusy);
+      if (stale() || deferIfBusy()) return;
       const wireCurrent = projectWireView(this.current);
       await primeSharedEntryDigests(wireCurrent, yieldForBaselineWarm, staleOrAiBusy);
-      if (stale()) return;
-      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
+      if (stale() || deferIfBusy()) return;
       const wireBaseline = baseline === this.current ? wireCurrent : projectWireView(baseline);
       // 로드 직후 정규화가 current 의 요약을 이미 만들었다. 복제본인 기준본은 기억이 비어 있어 같은 문서를 처음부터
       // 다시 해시했다(2026-09-28 실측, 팀 참여 창 부팅 4.4s). 기억을 먼저 넘기면 바뀐 가지만 다시 센다 — 기억은 값
@@ -1375,8 +1393,7 @@ class ProjectStore {
       if (wireBaseline !== wireCurrent) {
         shareContentDigests(wireCurrent, wireBaseline);
         await primeSharedEntryDigests(wireBaseline, yieldForBaselineWarm, staleOrAiBusy);
-        if (stale()) return;
-        if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
+        if (stale() || deferIfBusy()) return;
       }
       if (baseline !== this.current) shareContentDigests(this.current, baseline);
       // primeSharedEntryDigests 가 모든 공유 항목(타일셋·업로드 자산)을 양보하며 요약·신뢰한 직후이므로
