@@ -20,6 +20,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, existsSy
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { selectPublishedBaseline } from "./lib/releaseAssets.mjs";
 import { diffFailedFiles, layerBaselines, runCompleteness, summarizeShardReports } from "./lib/releaseGate.mjs";
 
 const BASELINE_LAYERS = 3;
@@ -36,13 +37,10 @@ export function repoSlug() {
   return process.env.GITHUB_REPOSITORY || execFileSync("gh", ["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"], { encoding: "utf8" }).trim();
 }
 
-/** 발행된(초안 아닌) 가장 새 vX.Y.Z 릴리스 태그. */
+/** 발행된(초안 아닌) 가장 높은 semver vX.Y.Z 릴리스 태그. */
 export function latestPublishedTag(repo) {
   const releases = ghJson(["api", `repos/${repo}/releases?per_page=30`]) ?? [];
-  const published = releases
-    .filter((release) => !release.draft && /^v\d+\.\d+\.\d+$/u.test(release.tag_name))
-    .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
-  return published[0]?.tag_name ?? null;
+  return selectPublishedBaseline(releases)?.sinceTag ?? null;
 }
 
 /**

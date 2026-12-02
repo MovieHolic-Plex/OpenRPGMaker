@@ -35,7 +35,7 @@ import {
   renderGateSummary,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
-import { highestReleaseTag } from "./lib/releaseAssets.mjs";
+import { highestReleaseTag, selectPublishedBaseline } from "./lib/releaseAssets.mjs";
 import { computeCiFullDiff, repoSlug } from "./ci-full-diff.mjs";
 import { evaluateFastChecks, fetchAllCheckRuns, pollIntervalMs } from "./merge-pr.mjs";
 
@@ -117,7 +117,8 @@ function gatherInputs(repo, now) {
   const published = versioned
     .filter((release) => !release.draft && release.published_at)
     .sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)));
-  const lastPublished = published[0] ?? null;
+  const baseline = selectPublishedBaseline(published);
+  const lastPublished = baseline ? { tag: baseline.sinceTag, publishedAt: baseline.lastPublishedAt } : null;
   // 릴리스의 created_at 은 커밋 시각이다. 하루 상한은 발행 시각(published_at)으로 센다. 초안은 no-draft 검사가 따로 막는다.
   const recentReleaseTags = published.filter((release) => new Date(release.published_at).getTime() > dayAgo).map((release) => release.tag_name);
   const draftReleases = versioned
@@ -125,7 +126,7 @@ function gatherInputs(repo, now) {
     .map((release) => ({ tag: release.tag_name, createdAt: release.created_at ?? null }));
   const draftTags = draftReleases.map((draft) => draft.tag);
 
-  const sinceTag = lastPublished?.tag_name ?? null;
+  const sinceTag = baseline?.sinceTag ?? null;
   git(["fetch", "origin", "main", "--tags", "--quiet"], { allowFailure: true });
   const range = sinceTag ? ["origin/main", `^${sinceTag}`] : ["origin/main"];
   const log = git(["log", "--no-merges", "--pretty=format:%H%x09%s", ...range], { allowFailure: true }) ?? "";
@@ -139,7 +140,7 @@ function gatherInputs(repo, now) {
   const currentMainSha = readRemoteMainSha(repo);
   const mainChecksEvaluation = currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null;
   return {
-    lastPublished: lastPublished ? { tag: lastPublished.tag_name, publishedAt: lastPublished.published_at } : null,
+    lastPublished,
     sinceTag,
     commits,
     userCommits: selectUserFacingCommits(commits),
