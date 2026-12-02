@@ -6,6 +6,26 @@
 
 <!-- releases -->
 
+## 0.513.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+### 기능
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+## 0.512.0 — 2026-12-02
+
+### 주요 변경
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+### 기능
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
 ## 0.511.1 — 2026-12-02
 
 ### 주요 변경

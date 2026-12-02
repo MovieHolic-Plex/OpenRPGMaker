@@ -1,6 +1,6 @@
 // 실내 빌더의 밑받침 — 상태 형, 칩셋 고르기, 방 종류 낱말(resolveKind), 기물 이름 찾기(findPart), 크기·채움 기준 수.
 import { gameInteriorTable } from "../interiorCatalog";
-import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomTemplates } from "@/editor/handInterior/templates";
 import { INTERIOR_BARE_FLOOR_LIMIT } from "@/editor/handInterior/bareFloor";
 import type { PlaceSpec, ZoneSpec } from "../../shared/types";
@@ -43,11 +43,7 @@ export function interiorTilesetOf(project: Project, spec: PlaceSpec, parentMapId
   const game = tilesetId === HAND_INTERIOR_TILESET_ID ? gameInteriorTable(project, parentMapId) : undefined;
   if (game) return { tilesetId: game };
   if (tilesetId === HAND_INTERIOR_TILESET_ID) return { tilesetId };
-  const own = roomSpecOf(project.tilesets[tilesetId]);
-  const base = roomSpecOf(project.tilesets[HAND_INTERIOR_TILESET_ID]);
-  const words = (spec.zones ?? []).flatMap((z) => z.anchors ?? []);
-  const hits = (rs: typeof own) => (rs ? words.filter((w) => findPart(rs, w)).length : -1);
-  if (base && words.length && hits(base) > hits(own)) return { tilesetId: HAND_INTERIOR_TILESET_ID, note: `주인공 물건(${words.join("·")})이 ${tilesetId} 에 ${Math.max(0, hits(own))}개, 기본 판타지 실내에 ${hits(base)}개 있어 기본 판타지 실내로 지었다` };
+  // 명시적으로 고른 테마 실내 칩셋(modern_city, wizarding_world 등)은 앵커 단어 수로 조용히 판타지 실내로 덮어쓰지 않고 존중한다.
   return { tilesetId };
 }
 

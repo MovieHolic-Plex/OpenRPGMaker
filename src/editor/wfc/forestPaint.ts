@@ -1,4 +1,4 @@
-import { planForestFringe, planForestRoles, type ForestRole } from "@/editor/wfc/forestPlan";
+import { planForestFringeDetailed, planForestRoles, type ForestRole } from "@/editor/wfc/forestPlan";
 import { beodeulGroundModel } from "@/editor/wfc/model";
 import type { WfcDensity } from "@/editor/wfc/props";
 import { setLayerTileAt } from "@/project/mapLayers";
@@ -7,6 +7,11 @@ import { createBeodeulOrganicTileset } from "@/project/defaults/beodeulOrganic";
 import { shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
 import { composeTreesInMask, isTreeComposerGroup } from "@/project/defaults/treeComposer";
 import { translateTiles } from "@/project/objectStamp";
+import { stampBeodeulGenericShadow } from "@/editor/tools/sharedObjectTools";
+import { layBeodeulGrassGrain } from "@/editor/tools/beodeulGrassGrain";
+import { tilesetLookGround } from "@/assets/tilesetLooks";
+import { activeTilesetLook } from "@/project/kitLook";
+import { activeToolLockRegion, type ToolLockRegion } from "@/editor/tools/types";
 import type { AutotileGroup, GameMap, Project, TilesetDef, TreeComposerDef } from "@/project/types";
 
 
@@ -22,14 +27,20 @@ export function paintForestRegion(project: Project, map: GameMap, tileset: Tiles
   readonly seed: number;
   readonly density: WfcDensity;
   readonly pond?: boolean;
+  readonly canReshape?: (x: number, y: number) => boolean;
 }): { readonly props: number; readonly canopy: number } {
   const composer = (tileset.autotileGroups ?? []).find(isTreeComposerGroup);
   if (composer?.composer) return paintComposerForest(map, composer, input);
   const roles = planForestRoles(input.width, input.height, input.seed, input.density, input.pond === true);
   const grass = symbolTile("grass");
   const sand = symbolTile("auto:beodeul_sand_autotile");
-  const canal = symbolTile("auto:beodeul_canal_lake_47");
-  const shore = symbolTile("auto:beodeul_lakeshore_grass");
+  // 숲 연못은 벽돌 운하(beodeul_canal_lake_47)나 석조 연못이 아니라 47타일 자연 잔디/모래 호숫가(beodeul_lakeshore_grass / sand)를 사용한다.
+  const preferredLakeId = tileset.look?.surface === "coast" ? "beodeul_lakeshore_sand" : "beodeul_lakeshore_grass";
+  const naturalPondGroup = (tileset.autotileGroups ?? []).find((g) => g.id === preferredLakeId)
+    ?? (tileset.autotileGroups ?? []).find((g) => g.id === "beodeul_lakeshore_grass" || g.id === "beodeul_water_jade_pond");
+  const pondBody = naturalPondGroup
+    ? (naturalPondGroup.variantMap["255"] ?? naturalPondGroup.variantMap["15"] ?? naturalPondGroup.memberTileIds[0] ?? symbolTile("auto:beodeul_canal_lake_47"))
+    : symbolTile("auto:beodeul_canal_lake_47");
   if (!map.upperTiles || map.upperTiles.length !== map.width * map.height) {
     map.upperTiles = new Array<number>(map.width * map.height).fill(-1);
   }
@@ -37,7 +48,7 @@ export function paintForestRegion(project: Project, map: GameMap, tileset: Tiles
     for (let x = 0; x < input.width; x += 1) {
       const index = (input.y + y) * map.width + (input.x + x);
       const role = roles[y * input.width + x] ?? "canopy";
-      map.lowerTiles[index] = role === "path" ? sand : role === "water" ? canal : role === "shore" ? shore : grass;
+      map.lowerTiles[index] = role === "path" ? sand : (role === "water" || role === "shore") ? pondBody : grass;
       setLayerTileAt(map, 2, index, -1);
       setLayerTileAt(map, 3, index, -1);
       setLayerTileAt(map, 4, index, -1);
@@ -46,13 +57,28 @@ export function paintForestRegion(project: Project, map: GameMap, tileset: Tiles
   const sandGroup = (tileset.autotileGroups ?? []).find((group) => group.memberTileIds.includes(sand));
   if (sandGroup) {
     shapeAutotileGroupAround(map, sandGroup, halo(input, map.width, map.height), (x, y) => {
+      if (input.canReshape && !input.canReshape(x, y)) return false;
       const lx = x - input.x;
       const ly = y - input.y;
       return lx >= 0 && ly >= 0 && lx < input.width && ly < input.height && roles[ly * input.width + lx] === "path";
     });
   }
+  const waterGroups = naturalPondGroup
+    ? [naturalPondGroup]
+    : (tileset.autotileGroups ?? []).filter((group) => group.memberTileIds.includes(pondBody));
+  for (const wg of waterGroups) {
+    shapeAutotileGroupAround(map, wg, halo(input, map.width, map.height), (x, y) => {
+      if (input.canReshape && !input.canReshape(x, y)) return false;
+      const lx = x - input.x;
+      const ly = y - input.y;
+      if (lx < 0 || ly < 0 || lx >= input.width || ly >= input.height) return false;
+      const role = roles[ly * input.width + lx];
+      return role === "water" || role === "shore";
+    });
+  }
   const canopy = writeCanopy(project, map, tileset, input, roles);
-  const fringe = planForestFringe(roles, input.width, input.height, input.seed, input.density);
+  const fringePlan = planForestFringeDetailed(roles, input.width, input.height, input.seed, input.density);
+  const fringe = fringePlan.cells;
   const keeps = scatterKeepsakes(roles, input.width, input.height, input.seed, organicTiles(project, tileset), fringe);
   const reserved = new Uint8Array(map.width * map.height);
   for (const cell of [...fringe, ...keeps]) {
@@ -60,6 +86,28 @@ export function paintForestRegion(project: Project, map: GameMap, tileset: Tiles
     if (reserved[index]) continue;
     reserved[index] = 1;
     setLayerTileAt(map, 4, index, cell.tile);
+  }
+  const activeLock = activeToolLockRegion(project);
+  const shadowLock: ToolLockRegion = activeLock && activeLock.mapId === map.id
+    ? activeLock
+    : { mapId: map.id, x: input.x, y: input.y, width: input.width, height: input.height };
+  // 숲 가장자리 개별 나무·덤불(정확한 개별 발자국)에 2층 솔리드 접지 그림자를 얹는다.
+  // 수관 2층 타일과 겹치거나 빈 풀에 둥둥 뜨지 않게, 밑동이 열린 땅(비-수관)에 서 있는 개별 나무·덤불만 찍는다.
+  for (const item of fringePlan.items) {
+    if (item.kind === "flower" || item.kind === "fence") continue;
+    const fx = Math.max(0, Math.min(input.width - 1, item.x + Math.floor(item.w / 2)));
+    const fy = Math.max(0, Math.min(input.height - 1, item.y + item.h - 1));
+    if (roles[fy * input.width + fx] === "canopy") continue;
+    const kind = item.kind === "tree" ? "tree" : item.kind === "bush" ? "bush" : "prop";
+    stampBeodeulGenericShadow(project, map, input.x + item.x, input.y + item.y, item.w, item.h, kind, shadowLock);
+  }
+  if (tileset.look?.grain) {
+    const ground = tilesetLookGround(tileset.id, activeTilesetLook(tileset));
+    layBeodeulGrassGrain(project, map, tileset.look.grain, {
+      seed: input.seed,
+      ...(ground ? { ground } : {}),
+      area: { x: input.x, y: input.y, w: input.width, h: input.height },
+    });
   }
   return { props: fringe.length + keeps.length, canopy };
 }
@@ -72,6 +120,7 @@ function paintComposerForest(map: GameMap, group: AutotileGroup, input: {
   readonly seed: number;
   readonly density: WfcDensity;
   readonly pond?: boolean;
+  readonly canReshape?: (x: number, y: number) => boolean;
 }): { readonly props: number; readonly canopy: number } {
   const roles = planForestRoles(input.width, input.height, input.seed, input.density, false);
   const grass = group.composer?.ground?.apronBases?.[0] ?? 0;
@@ -94,7 +143,7 @@ function paintComposerForest(map: GameMap, group: AutotileGroup, input: {
       setLayerTileAt(map, 4, index, -1);
     }
   }
-  shapeAutotileGroupAround(map, group, halo(input, map.width, map.height));
+  shapeAutotileGroupAround(map, group, halo(input, map.width, map.height), input.canReshape);
   const composer = group.composer;
   if (composer) {
     composeTreesInMask(

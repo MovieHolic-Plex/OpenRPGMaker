@@ -20,7 +20,7 @@ import { mulberry32 } from "@/util/rng";
 import { layerTileAt } from "@/project/mapLayers";
 import { planBeodeulCanopy, shapeBeodeulCanopyMask, writeBeodeulCanopy } from "./beodeulForest";
 import { ACROSS, ALONG, call, centerBlob, dims, exitCell, link, originEdge, toMap, type Side } from "./forestRouteTool";
-import { SHARED_OBJECT_TOOLS } from "./sharedObjectTools";
+import { SHARED_OBJECT_TOOLS, withoutAutoShadow } from "./sharedObjectTools";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
@@ -403,7 +403,7 @@ function paintSnowMap(project: Project, plan: SnowPlan, gapWidth: number, iceAmo
   const place = (kitId: string, x0: number, y0: number, w: number, h: number): boolean => {
     if (!kits.has(kitId)) return false;
     for (let j = 0; j < h; j += 1) for (let i = 0; i < w; i += 1) { if (!inMap(x0 + i, y0 + j) || !guard(idx(x0 + i, y0 + j))) return false; }
-    try { stamp.run(project, { objectId: `kit:${BEODEUL_TILESET_ID}/${kitId}`, mapId: map.id, x: x0, y: y0 }); }
+    try { withoutAutoShadow(() => stamp.run(project, { objectId: `kit:${BEODEUL_TILESET_ID}/${kitId}`, mapId: map.id, x: x0, y: y0 })); }
     catch { return false; }
     for (let j = -1; j <= h; j += 1) for (let i = -1; i <= w; i += 1) if (inMap(x0 + i, y0 + j)) busy.add(idx(x0 + i, y0 + j));
     return true;

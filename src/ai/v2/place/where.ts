@@ -178,6 +178,18 @@ function objectAliases(word: string): string[] {
 /** 이름표가 그 물건을 온전한 낱말로 부르는 칸들의 덩이(가장 그럴듯한 하나) — 글자 포함으로 찾으면 「나무 옆」이 「회칠 벽(나무 격자 창)」, 「문 옆」이 「성문」이었다. */
 function findObjectBox(project: Project, map: GameMap, word: string, room: RoomRect | undefined, near: Cell, declared?: Uint8Array): { x0: number; y0: number; x1: number; y1: number; label: string } | undefined {
   const aliases = objectAliases(word).map((a) => a.toLowerCase());
+  const ts = project.tilesets[map.tilesetId];
+  let best: { x0: number; y0: number; x1: number; y1: number; label: string; score: number } | undefined;
+  // 1) structurePlacements 에 기록된 다중 타일 킷(표지판·집·기물)이면 전체 발자국을 그대로 쓴다.
+  for (const p of map.structurePlacements ?? []) {
+    const kit = ts?.structureKits?.find((k) => k.id === p.kitId);
+    const label = kit?.name ?? p.kitId;
+    if (!aliases.some((a) => labelHasWord(label, a) || labelHasWord(p.kitId, a))) continue;
+    const x0 = p.x, y0 = p.y, x1 = p.x + p.w - 1, y1 = p.y + p.h - 1;
+    if (room && !inRoom(room, { x: Math.floor((x0 + x1) / 2), y: Math.floor((y0 + y1) / 2) }, 1)) continue;
+    const score = p.w * p.h * 2 + 4 - dist({ x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, near) * 0.3;
+    if (!best || score > best.score) best = { x0, y0, x1, y1, label, score };
+  }
   const { lower, lowerOverlay, upper, upperOverlay } = layers(map);
   const hit = new Uint8Array(map.width * map.height);
   const labels = new Map<number, string>();
@@ -189,15 +201,15 @@ function findObjectBox(project: Project, map: GameMap, word: string, room: RoomR
     if (ok === undefined) { ok = !!label && aliases.some((a) => labelHasWord(label, a)) && !/바닥|floor/i.test(label); labelCache.set(t, ok); }
     return ok ? label : undefined;
   };
+  const hasUpperArt = (idx: number): boolean => ((upperOverlay?.[idx] ?? -1) >= 0) || ((upper?.[idx] ?? -1) >= 0);
   for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) {
     if (room && !inRoom(room, { x, y }, 1)) continue;
     const i = y * map.width + x;
     const label = matches(upperOverlay?.[i]) ?? matches(upper?.[i]) ?? matches(lowerOverlay?.[i]) ?? matches(lower?.[i]) ?? (declared?.[i] ? word : undefined);
     if (label) { hit[i] = 1; labels.set(i, label); }
   }
-  // 8방향 덩이.
+  // 8방향 덩이 + 단일 칸만 이름표가 붙은 다중 타일 소품(2×2 표지판 등)은 인접 4방향 윗층 발자국으로 확장한다(최대 4×4).
   const seen = new Uint8Array(hit.length);
-  let best: { x0: number; y0: number; x1: number; y1: number; label: string; score: number } | undefined;
   for (let i = 0; i < hit.length; i++) {
     if (!hit[i] || seen[i]) continue;
     const q = [i];
@@ -213,6 +225,27 @@ function findObjectBox(project: Project, map: GameMap, word: string, room: RoomR
         const n = ny * map.width + nx;
         if (hit[n] && !seen[n]) { seen[n] = 1; q.push(n); }
       }
+    }
+    if (q.some((idx) => hasUpperArt(idx))) {
+      const expSeen = new Set<number>(q);
+      const eq = [...q];
+      let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
+      for (let k = 0; k < eq.length && expSeen.size <= 12; k++) {
+        const j = eq[k]!;
+        const x = j % map.width, y = (j - x) / map.width;
+        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+          const nx = x + dx, ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) continue;
+          const n = ny * map.width + nx;
+          if (expSeen.has(n) || !hasUpperArt(n)) continue;
+          const nx0 = Math.min(ex0, nx), nx1 = Math.max(ex1, nx), ny0 = Math.min(ey0, ny), ny1 = Math.max(ey1, ny);
+          if (nx1 - nx0 + 1 > 4 || ny1 - ny0 + 1 > 4) continue;
+          expSeen.add(n);
+          eq.push(n);
+          ex0 = nx0; ex1 = nx1; ey0 = ny0; ey1 = ny1;
+        }
+      }
+      x0 = ex0; y0 = ey0; x1 = ex1; y1 = ey1;
     }
     const score = q.length * 2 - dist({ x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, near) * 0.3;
     if (!best || score > best.score) best = { x0, y0, x1, y1, label: labels.get(i) ?? word, score };

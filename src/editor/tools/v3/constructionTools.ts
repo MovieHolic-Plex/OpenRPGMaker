@@ -768,9 +768,13 @@ const layPath: ToolDefinition = {
     const gapFailure = roadGapFailure(routed);
     if (gapFailure) throw new ToolError(gapFailure, { code: "path-blocked", mapId: map.id });
     const repair = withWidthCells(routed, filterRoadWidthCells(mask, result.widthCells));
+    const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
     const painted: Point[] = [];
     for (const cell of repair.cells) {
-      if (!inMapBounds(map, cell.x, cell.y)) continue;
+      if (!inMapBounds(map, cell.x, cell.y) || !inLockRegion(cell.x, cell.y)) continue;
       paintRoadGround(map, tileset, cell.x, cell.y, worldmapAuto ? worldmapAutoTile(map, tileset, body, cell.x, cell.y, repair.cells) : body);
       painted.push(cell);
     }
@@ -782,10 +786,10 @@ const layPath: ToolDefinition = {
           { code: "path-blocked", mapId: map.id }
         );
       }
-      failWithExample("경로가 전부 맵 밖입니다 — points 좌표를 맵 안으로 고치세요", PATH_EXAMPLE);
+      failWithExample("경로가 전부 맵 밖(또는 선택 영역 밖)입니다 — points 좌표를 안으로 고치세요", PATH_EXAMPLE);
     }
-    const reshaped = worldmapAuto ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), painted)
-      : resolveAutotile(autotile, painted, map, (x, y) => mask(x, y) !== "structure");
+    const reshaped = worldmapAuto ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), painted, inLockRegion)
+      : resolveAutotile(autotile, painted, map, (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
     const warnings = roadRepairWarnings(repair);
     return withSoftConfirm({
       summary: `${map.name}에 '${group.name}' 길 ${painted.length}칸 — 자연도 ${naturalnessLabel(naturalness)}, 오토타일 재계산 ${reshaped}칸(inner corner 포함).`
@@ -862,7 +866,16 @@ const placeProps: ToolDefinition = {
   },
   run(draft: Project, args: Record<string, unknown>): ToolExecResult {
     const { map, tileset } = requireMapContext(draft, args, PROPS_EXAMPLE);
-    const area = coerceRect(args.area, "area", PROPS_EXAMPLE);
+    let area = coerceRect(args.area, "area", PROPS_EXAMPLE);
+    const lock = activeToolLockRegion(draft);
+    if (lock && lock.mapId === map.id) {
+      const x0 = Math.max(area.x, lock.x), y0 = Math.max(area.y, lock.y);
+      const x1 = Math.min(area.x + area.w, lock.x + lock.width), y1 = Math.min(area.y + area.h, lock.y + lock.height);
+      if (x1 <= x0 || y1 <= y0) {
+        throw new ToolError(`place_props area 가 선택 잠금 영역 (${lock.x},${lock.y}) ${lock.width}×${lock.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+      }
+      area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     requireRectInMap(map, area, "area", PROPS_EXAMPLE);
     rejectOnSceneStage(map, area, "place_props");
     if (args.trunkVisible !== undefined || args.origins !== undefined) {
@@ -1147,10 +1160,11 @@ const fillRegion: ToolDefinition = {
     const lockActive = Boolean(lock && lock.mapId === map.id);
     const inLockRegion = (x: number, y: number): boolean =>
       !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
+    const lockedMaskCells = lockActive ? maskCells.filter((c) => inLockRegion(c.x, c.y)) : maskCells;
     const allCells = tileset.mvPack || tileset.autotileGroups?.some(g => g.id === 'worldmap-brush-grass-sea') || (args as { _exactCells?: unknown })._exactCells === true
-      ? maskCells
-      : expandCellsAgainstWalls(draft, map, maskCells).filter((c) => inLockRegion(c.x, c.y));
-    const gapCells = allCells.length - maskCells.length;
+      ? lockedMaskCells
+      : expandCellsAgainstWalls(draft, map, lockedMaskCells).filter((c) => inLockRegion(c.x, c.y));
+    const gapCells = allCells.length - lockedMaskCells.length;
     if (allCells.length === 0) {
       throw new ToolError(
         `shape=${shape} 마스크에 포함될 칸이 없습니다. rect를 키우거나 shape를 확인하세요`,
@@ -1338,8 +1352,8 @@ interface MarketErasePlan {
   readonly upperTo?: number;
 }
 
-// 셀별 계획: 시장 타일이 있는 레이어만 비운다(lower는 잔디 복원). 집 키트 레이어는 계획에서 제외.
-function planMarketErase(map: GameMap, cells: readonly Point[], layer: "both" | "lower" | "upper"): MarketErasePlan[] {
+// 셀별 계획: 시장 타일이 있는 레이어만 비운다(lower는 맵의 기본 바닥으로 복원). 집 키트 레이어는 계획에서 제외.
+function planMarketErase(map: GameMap, cells: readonly Point[], layer: "both" | "lower" | "upper", restoreLower: number = TILE.GRASS): MarketErasePlan[] {
   const plans: MarketErasePlan[] = [];
   for (const cell of cells) {
     const index = cell.y * map.width + cell.x;
@@ -1350,7 +1364,7 @@ function planMarketErase(map: GameMap, cells: readonly Point[], layer: "both" | 
     if (!clearLower && !clearUpper) continue;
     plans.push({
       cell,
-      ...(clearLower ? { lowerTo: TILE.GRASS } : {}),
+      ...(clearLower ? { lowerTo: restoreLower } : {}),
       ...(clearUpper ? { upperTo: TILE.EMPTY } : {}),
     });
   }
@@ -1502,19 +1516,29 @@ const tileErase: ToolDefinition = {
     const kind = coerceEraseKind(args.kind);
     const includeHouses = args.includeHouses === true;
     const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
     if (includeHouses && (!lock || lock.mapId !== map.id)) {
       throw new ToolError("includeHouses:true 는 드래그로 선택한 영역 안에서만 기존 집을 철거할 수 있습니다.", { code: "protected-house-write", mapId: map.id });
     }
     if (includeHouses && layer !== "both" && layer !== "all") {
       throw new ToolError("includeHouses:true 로 기존 집을 철거할 때는 layer:\"both\"(기본값)로 전체 층을 정리해야 합니다.", { code: "protected-house-write", mapId: map.id });
     }
-    const allCells = cellsInRect(map, rect);
+    const rawCells = cellsInRect(map, rect);
+    const allCells = lockActive ? rawCells.filter((c) => inLockRegion(c.x, c.y)) : rawCells;
+    if (lockActive && allCells.length === 0) {
+      throw new ToolError(`tile_erase rect 가 선택 잠금 영역 (${lock!.x},${lock!.y}) ${lock!.width}×${lock!.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+    }
     if (kind === "market") {
       const marketLayer = layer === "all" ? "both" : layer;
       if (marketLayer !== "both" && marketLayer !== "lower" && marketLayer !== "upper") {
         failWithExample("kind=market 은 layer both/lower/upper 만 받습니다", ERASE_MARKET_EXAMPLE);
       }
-      const plans = planMarketErase(map, allCells, marketLayer);
+      const marketRestore = (() => {
+        try { return baseGroundTile(map, rect, tileset); } catch { return TILE.GRASS; }
+      })();
+      const plans = planMarketErase(map, allCells, marketLayer, marketRestore);
       const planByKey = new Map(plans.map((plan) => [pointKey(plan.cell), plan] as const));
       const filtered = filterPassageProtectedCells(draft, map, plans.map((plan) => plan.cell), (cell) => {
         const plan = planByKey.get(pointKey(cell));
@@ -1564,7 +1588,7 @@ const tileErase: ToolDefinition = {
     }
     // MV 팩: 지운 자리 둘레의 울타리·차선·흙 가장자리를 다시 맞춘다(지운 끝이 끊긴 모양으로 남지 않게).
     const reshaped = tileset?.mvPack || tileset?.autotileGroups?.some(group => group.id.startsWith('worldmap-brush-'))
-      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), filtered.cells) : 0;
+      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), filtered.cells, inLockRegion) : 0;
     compactMapLayers(map);
     const houseNote = demolishedReport && demolishedReport.demolished.length > 0
       ? ` · 기존 집 ${demolishedReport.demolished.length}채 철거(${demolishedReport.demolished.map((h) => h.label).join(", ")})`
