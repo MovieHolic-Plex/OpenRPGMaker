@@ -6,7 +6,6 @@ import { askedPlaceTarget } from "../placeTarget";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
-import { hasLayout } from "./interiorLayoutBuild";
 import { stableHash } from "./joseon";
 import { placeStyleOf, presetLine, presetOf, unknownPreset, type PlacePreset } from "../placeStyles";
 
@@ -269,14 +268,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const WIZARDING_BUILDER: PlaceBuilder = {
   id: "wizarding",
+  // 자동 견본 복사 배제(2026-12-02): 실내(type:"interior"·"house")는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "wizarding"
-    && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
-    && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
+    && (spec.type === "village" || spec.type === "street"),
   build,
 };
 
 export const WIZARDING_CARD = "[Magic school style:wizarding] Put style:\"wizarding\" for magic school / dormitory / Hogsmeade / Hogwarts-like places (the code does not read names for this). " +
-  `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(WIZARDING_ROOM_PRESETS)} (default great-hall). ` +
-  `Outdoor (type:village, spec.preset): ${presetLine(WIZARDING_OUTDOOR_PRESETS)} (default courtyard). ` +
-  "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"wizarding\", tags:[…]}) to get wizarding_world floors, walls and described object ids, then pass spec.layout.";
+  "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"wizarding\", tags:[…]}) to inspect wizarding_world floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. " +
+  `Outdoor (type:village, spec.preset): ${presetLine(WIZARDING_OUTDOOR_PRESETS)} (default courtyard).`;

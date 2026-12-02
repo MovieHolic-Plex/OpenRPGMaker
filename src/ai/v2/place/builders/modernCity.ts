@@ -181,12 +181,12 @@ function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pla
 
 export const MODERN_KR_BUILDER: PlaceBuilder = {
   id: "kr-modern",
+  // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "kr-modern"
     && (
       spec.type === "street"
       || (spec.type === "house" && !hasLayout(spec))
-      || (spec.type === "interior" && !hasLayout(spec) && Boolean(askedProgram(spec).program))
     ),
   build: (run, spec, previous) => (spec.type === "street" ? buildStreet(run, spec, previous) : buildHouse(run, spec, previous)),
 };
