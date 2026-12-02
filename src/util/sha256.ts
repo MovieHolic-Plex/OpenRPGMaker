@@ -224,6 +224,7 @@ export function createSha256Hasher(): StreamingSha256 {
 export interface AsyncStreamingSha256 {
   updateText(text: string): void;
   digestHex(): Promise<string>;
+  abort?(): void;
 }
 
 const WORKER_SHA256_SOURCE = `"use strict";
@@ -368,14 +369,18 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
     return {
       updateText(text: string): void { sync.updateText(text); },
       async digestHex(): Promise<string> { return sync.digestHex(); },
+      abort(): void { /* in-thread hasher has no external stream state */ },
     };
   }
   let streamId = 0;
+  let finished = false;
+  let aborted = false;
   let buffered: string[] = [];
   let bufferedChars = 0;
   let carry = "";
   const flushToWorker = (): void => {
-    if (bufferedChars === 0) return;
+    if (bufferedChars === 0 || aborted || finished) return;
+    if (sha256Worker !== worker) return;
     if (streamId === 0) streamId = sha256WorkerNextId++;
     let text = carry ? carry + buffered.join("") : buffered.join("");
     buffered = [];
@@ -392,14 +397,26 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
   };
   return {
     updateText(value: string): void {
-      if (!value) return;
+      if (!value || aborted || finished) return;
       buffered.push(value);
       bufferedChars += value.length;
       if (streamId !== 0 ? bufferedChars >= WORKER_BATCH_CHARS : bufferedChars >= WORKER_ASYNC_THRESHOLD) {
         flushToWorker();
       }
     },
+    abort(): void {
+      if (aborted || finished) return;
+      aborted = true;
+      buffered = [];
+      bufferedChars = 0;
+      carry = "";
+      if (streamId !== 0 && sha256Worker === worker) {
+        worker.postMessage({ id: streamId, op: "abort" });
+      }
+    },
     async digestHex(): Promise<string> {
+      if (aborted) throw new Error("SHA-256 stream aborted");
+      finished = true;
       if (streamId === 0) {
         const sync = createSha256Hasher();
         if (carry) sync.updateText(carry);
@@ -409,6 +426,12 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
         carry = "";
         return sync.digestHex();
       }
+      if (sha256Worker !== worker) {
+        buffered = [];
+        bufferedChars = 0;
+        carry = "";
+        throw new Error("SHA-256 worker terminated");
+      }
       if (bufferedChars > 0) flushToWorker();
       if (carry) {
         worker.postMessage({ id: streamId, op: "chunk", text: carry });
@@ -416,6 +439,10 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
       }
       const id = streamId;
       return new Promise<string>((resolve, reject) => {
+        if (sha256Worker !== worker) {
+          reject(new Error("SHA-256 worker terminated"));
+          return;
+        }
         sha256WorkerPending.set(id, { resolve, reject });
         worker.postMessage({ id, op: "finish" });
       });
@@ -431,6 +458,7 @@ export async function sha256HexPiecesSliced(
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   const isHighSurrogate = (code: number) => code >= 0xd800 && code <= 0xdbff;
   const worker = getSha256Worker();
+  let fallbackIterator: Iterator<string> | null = null;
   if (worker) {
     const id = sha256WorkerNextId++;
     let sliceStart = now();
@@ -440,6 +468,7 @@ export async function sha256HexPiecesSliced(
     let batchChars = 0;
     const flushBatch = (): void => {
       if (batchChars === 0) return;
+      if (sha256Worker !== worker) throw new Error("SHA-256 worker terminated");
       let text = carry ? carry + batch.join("") : batch.join("");
       batch = [];
       batchChars = 0;
@@ -470,17 +499,25 @@ export async function sha256HexPiecesSliced(
       }
       flushBatch();
       if (carry) {
+        if (sha256Worker !== worker) throw new Error("SHA-256 worker terminated");
         worker.postMessage({ id, op: "chunk", text: carry });
         carry = "";
       }
       const hex = await new Promise<string>((resolve, reject) => {
+        if (sha256Worker !== worker) {
+          reject(new Error("SHA-256 worker terminated"));
+          return;
+        }
         sha256WorkerPending.set(id, { resolve, reject });
         worker.postMessage({ id, op: "finish" });
       });
       return { hex, length };
     } catch (err) {
-      worker.postMessage({ id, op: "abort" });
+      if (sha256Worker === worker) worker.postMessage({ id, op: "abort" });
       if (!sha256WorkerFailed) throw err;
+      const fresh = pieces[Symbol.iterator]();
+      if (length > 0 && fresh === iterator) throw err;
+      fallbackIterator = fresh;
     }
   }
   const hasher = new Sha256();
@@ -490,7 +527,7 @@ export async function sha256HexPiecesSliced(
   let sliceStart = now();
   let length = 0;
   let carry = "";
-  const iterator = pieces[Symbol.iterator]();
+  const iterator = fallbackIterator ?? pieces[Symbol.iterator]();
   for (;;) {
     if (now() - sliceStart >= budgetMs) {
       await yieldNow();

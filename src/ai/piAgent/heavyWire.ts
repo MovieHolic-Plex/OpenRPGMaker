@@ -190,8 +190,8 @@ function heavyJson(key: PiHeavyProjectKey, value: object): string {
 
 /** heavyJson 과 같은 글을 이어 붙이면 되는 조각 — 타일셋·자산은 항목 하나씩 만들어 해시가 사이사이 양보할 수 있다. */
 function heavyJsonPieces(key: PiHeavyProjectKey, value: object): Iterable<string> {
-  if (key === "tilesets") return sharedDictionaryJsonPieces(value);
-  if (key === "assets") return assetsJsonPieces(value);
+  if (key === "tilesets") return { [Symbol.iterator]: () => sharedDictionaryJsonPieces(value) };
+  if (key === "assets") return { [Symbol.iterator]: () => assetsJsonPieces(value) };
   return [JSON.stringify(value)];
 }
 

@@ -388,6 +388,7 @@ async function computeSharedEntryTokenSliced(
   const isArray = Array.isArray(node);
   let buf = isArray ? "[" : "{";
   let hasher: AsyncStreamingSha256 | null = null;
+  let hasherFinished = false;
   let batch = "";
   const flushBatch = (): void => {
     if (batch.length > 0 && hasher !== null) {
@@ -425,78 +426,84 @@ async function computeSharedEntryTokenSliced(
     }
     return feedHasherSliced(hasher, chunk, clock, isStale);
   };
-  if (isArray) {
-    const items = node as unknown as unknown[];
-    for (let index = 0; index < items.length; index++) {
-      const item = items[index];
-      let piece: string | undefined;
-      if (isObject(item) && !hasJsonOverride(item) && (depth < 1 || (Array.isArray(item) && item.length > 64))) {
-        const sub = await computeSharedEntryTokenSliced(item, clock, isStale, depth + 1);
-        if (sub === null) return null;
-        piece = sub;
-      } else {
-        piece = tokenOfEphemeral(item, isObject(item) ? String(index) : "");
+  try {
+    if (isArray) {
+      const items = node as unknown as unknown[];
+      for (let index = 0; index < items.length; index++) {
+        const item = items[index];
+        let piece: string | undefined;
+        if (isObject(item) && !hasJsonOverride(item) && (depth < 1 || (Array.isArray(item) && item.length > 64))) {
+          const sub = await computeSharedEntryTokenSliced(item, clock, isStale, depth + 1);
+          if (sub === null) return null;
+          piece = sub;
+        } else {
+          piece = tokenOfEphemeral(item, isObject(item) ? String(index) : "");
+        }
+        const valueText = piece ?? "null";
+        if (index > 0) appendSmall(",");
+        if (valueText.length <= PRIME_TEXT_CHUNK) {
+          appendSmall(valueText);
+        } else if (!(await appendMaybeLarge(valueText))) {
+          return null;
+        }
+        if ((index & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+          flushBatch();
+          if (!(await sliceBreak(clock, isStale))) return null;
+        }
       }
-      const valueText = piece ?? "null";
-      if (index > 0) appendSmall(",");
-      if (valueText.length <= PRIME_TEXT_CHUNK) {
-        appendSmall(valueText);
-      } else if (!(await appendMaybeLarge(valueText))) {
+      if (hasher !== null) {
+        appendSmall("]");
+        flushBatch();
+        hasherFinished = true;
+        return `#${await (hasher as AsyncStreamingSha256).digestHex()}`;
+      }
+      return `${buf}]`;
+    }
+    const keys = Object.keys(node);
+    const hasPendingDefaults = hasPendingDefaultTilesets(node);
+    const order = sortedKeyOrder(keys);
+    let emitted = false;
+    for (let at = 0; at < order.length; at++) {
+      const k = keys[order[at]!]!;
+      let piece: string | undefined;
+      if (hasPendingDefaults && pendingDefaultTilesetBuilder(node, k)) {
+        const baked = bakedDigestForPendingDefaultTileset(k);
+        if (baked !== undefined) piece = `#${baked}`;
+      }
+      if (piece === undefined) {
+        const child = node[k];
+        if (isObject(child) && !hasJsonOverride(child) && (depth < 1 || (Array.isArray(child) && child.length > 64))) {
+          const sub = await computeSharedEntryTokenSliced(child, clock, isStale, depth + 1);
+          if (sub === null) return null;
+          piece = sub;
+        } else {
+          piece = tokenOfEphemeral(child, k);
+        }
+      }
+      if (piece === undefined) continue;
+      const prefix = emitted ? `,${quotedKey(k)}:` : `${quotedKey(k)}:`;
+      emitted = true;
+      appendSmall(prefix);
+      if (piece.length <= PRIME_TEXT_CHUNK) {
+        appendSmall(piece);
+      } else if (!(await appendMaybeLarge(piece))) {
         return null;
       }
-      if ((index & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+      if ((at & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
         flushBatch();
         if (!(await sliceBreak(clock, isStale))) return null;
       }
     }
     if (hasher !== null) {
-      appendSmall("]");
+      appendSmall("}");
       flushBatch();
+      hasherFinished = true;
       return `#${await (hasher as AsyncStreamingSha256).digestHex()}`;
     }
-    return `${buf}]`;
+    return `${buf}}`;
+  } finally {
+    if (!hasherFinished) (hasher as AsyncStreamingSha256 | null)?.abort?.();
   }
-  const keys = Object.keys(node);
-  const hasPendingDefaults = hasPendingDefaultTilesets(node);
-  const order = sortedKeyOrder(keys);
-  let emitted = false;
-  for (let at = 0; at < order.length; at++) {
-    const k = keys[order[at]!]!;
-    let piece: string | undefined;
-    if (hasPendingDefaults && pendingDefaultTilesetBuilder(node, k)) {
-      const baked = bakedDigestForPendingDefaultTileset(k);
-      if (baked !== undefined) piece = `#${baked}`;
-    }
-    if (piece === undefined) {
-      const child = node[k];
-      if (isObject(child) && !hasJsonOverride(child) && (depth < 1 || (Array.isArray(child) && child.length > 64))) {
-        const sub = await computeSharedEntryTokenSliced(child, clock, isStale, depth + 1);
-        if (sub === null) return null;
-        piece = sub;
-      } else {
-        piece = tokenOfEphemeral(child, k);
-      }
-    }
-    if (piece === undefined) continue;
-    const prefix = emitted ? `,${quotedKey(k)}:` : `${quotedKey(k)}:`;
-    emitted = true;
-    appendSmall(prefix);
-    if (piece.length <= PRIME_TEXT_CHUNK) {
-      appendSmall(piece);
-    } else if (!(await appendMaybeLarge(piece))) {
-      return null;
-    }
-    if ((at & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
-      flushBatch();
-      if (!(await sliceBreak(clock, isStale))) return null;
-    }
-  }
-  if (hasher !== null) {
-    appendSmall("}");
-    flushBatch();
-    return `#${await (hasher as AsyncStreamingSha256).digestHex()}`;
-  }
-  return `${buf}}`;
 }
 
 const hasOwn = Object.prototype.hasOwnProperty;
