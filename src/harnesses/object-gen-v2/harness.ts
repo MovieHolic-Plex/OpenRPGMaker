@@ -20,7 +20,7 @@ export const OBJECT_GEN_V2_HARNESS = defineHarness({
     { id: "status", title: "현황", summary: "서브레포(harness/object-gen-v2) 팔레트·앵커 레퍼런스·배치 목록·원격 동기화 상태를 출력한다." },
     { id: "init-batch", title: "배치 초기화", summary: "새 배치 폴더(<dir>/pieces, spec.json)를 기본 잠금 팔레트(fable-city.json)와 함께 생성한다." },
     { id: "verify", title: "기계 관문", summary: "1배율 PNG 들의 16px 배수 크기, 잠금 팔레트 위반(pv=0), 이진 알파(av=0), 순흑(#000000) 유무를 검사한다." },
-    { id: "verify-terrain", title: "지형·액체 이음매 및 적대적 VQA 관문", summary: "기본으로 64×64 공유 이음매(정확한 테두리 일치·래핑 경사도·b00 1:1 스케일), 액체 프레임 시퀀스의 루프 닫힘·호안(b00) 대 중심(b01..b15) 광류 동기화(flowD<=1), 지면 저대비 OKLab 상한(--liquid 액체 모드에서는 두 저대비 상한 제외)을 검사하고, --require-vqa 지정 시 선택된 마스터·셀에 해시 결박된 Carbon 4 Medium 적대적 VQA 영수증을 검증한다." },
+    { id: "verify-terrain", title: "지형·액체 이음매 및 적대적 VQA 관문", summary: "기본으로 64×64 공유 이음매(정확한 테두리 일치·래핑 경사도·b00 1:1 스케일)와 지면 저대비 OKLab 상한을 검사하고, 인식된 멀티프레임 액체 시퀀스에 --liquid 또는 액체로 표시된 --manifest 항목(liquid: true 또는 frames > 1)이 함께 주어지면 완전한 프레임 목록 검증 뒤 루프 닫힘·호안(b00) 대 중심(b01..b15) 광류 동기화(flowD<=1) 시간축 관문을 실행하며(--liquid 시 두 지면 저대비 상한 제외), --require-vqa 지정 시 선택된 마스터·셀에 해시 결박된 Carbon 4 Medium 적대적 VQA 영수증을 검증한다." },
     { id: "sheet", title: "4배율 검수판", summary: "4× 최근접 확대 라벨 검수 시트(qa-sheet-*.png)와 전/후 비교 HTML 갤러리를 생성한다." },
     { id: "pack", title: "스토어 팩 컴파일", summary: "검증 통과한 조각과 spec.json 을 표준 oprn-store-pack/1 폴더(manifest.json + blobs/)로 컴파일한다." },
     { id: "ledger", title: "이력 원장 갱신", summary: "seed.json 에 등록된 모든 배치의 스프라이트 화소 해시·파일 해시·생성 스크립트·사양 설명(프롬프트)·팩 블롭 해시를 harness-data/object-gen-v2/ledger.json 에 기록한다." },

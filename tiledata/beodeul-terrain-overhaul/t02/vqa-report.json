@@ -1,12 +1,12 @@
 {
   "model": "gemini-4-carbon (thought_level: medium)",
-  "cycle": 9,
+  "cycle": 10,
   "items": [
     {
       "id": "beodeul_liquid_molten_lava",
       "verdict": "PASS",
       "score": 9.1,
-      "sha256": "4ce4fc30ff254283d984215cc0f00e8e52ef57249b532fa69f7ddf04964ef2f3",
+      "sha256": "15202192fdedea8891d3598e2c6742d09be418b52eaf39f961da045d6204c32a",
       "masterSha256s": {
         "masters/beodeul_liquid_molten_lava-f0.png": "a495052df26b53d93b60e06f17bdd6ed81a65fa70726d0a5871fd2a076f81cd4",
         "masters/beodeul_liquid_molten_lava-f1.png": "762e91bf6230243d89139170fc0e85c455af39a95b09600f8b82fceba48db8ac",
@@ -19,14 +19,14 @@
       },
       "cellsSha256": "2e22b10d27600304c8a3dc9790932df28ce65b09f8d44ec3fc0a80bda2a1f506",
       "defects": [],
-      "reason": "Sculpted 3/4 scorched-basalt natural caldera bank on [L: grass | R: stone] with curved tan inner crown arc, rounded muted-basalt outer corner bevels (opaque 256/256 alpha=255), smooth 2x2 inner-corner promontory, rounded 1x1 pit (m000), and deep overhang shadow collar (zero zipper notches, zero 90-deg brick joints). Broad foreshortened 3/4 golden-yellow upwelling domes over warm orange magma and dark maroon slag crescents echo gold_dungeon_lava.png. Center m=255 (16 subtiles) locks to b00 shore liquid in luma (106.02 vs 106.09) and cadence (step 3.47 vs 3.72, subR=1.00, wrapR=1.19, seam=0.17..0.29).",
+      "reason": "Self-contained 3/4 scorched-basalt volcanic caldera bank renders cleanly on both [L: grass] and [R: stone] with curved tan north crown highlight, dark recessed overhang shadow collar, rounded outer corner bevels (zero green halo on stone), smooth L-channel inner corner, and rounded 1x1 pit. Foreshortened 16-bit golden-yellow magma upwelling domes and dark maroon cooling-crust crescents echo gold_dungeon_lava.png with natural variation across the 5x4 pool and zero 16px rubber-stamp or Perlin contour artifacts. Center m=255 and shore b00 tiles unify seamlessly with zero cutout box, and all 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_liquid_crimson_eclipse",
       "verdict": "PASS",
       "score": 8.9,
-      "sha256": "c8a2806a5b8573e42258b5d2284e8996414cb82c51295d2c3789145f01e9b715",
+      "sha256": "705bef9c2893e2073793ec98a88467eb2d25c13adacceed2b77f7f4bd1851ccb",
       "masterSha256s": {
         "masters/beodeul_liquid_crimson_eclipse-f0.png": "9a7a129fb8966afb1cbb4c56e4ba488103ffb64331eecefc143a4907fafbcffc",
         "masters/beodeul_liquid_crimson_eclipse-f1.png": "403ea0495681d8fb0ea00dfcaa79cc8b8bc62883be2669817a1ef1675b65ca47",
@@ -39,14 +39,14 @@
       },
       "cellsSha256": "c86ba750d2075ec4ad2b08fdaad1783bd11108ff7579ece09b8ee2b9a6a6310b",
       "defects": [],
-      "reason": "Obsidian-plum ritual ashlar basin with crisp 3/4 stepped N masonry, clean inner-corner pier + 1x1 pit, and rock-steady dark wall-shadow collar along N/W/E/S (m110 y=6 row delta 0.06, zero square-wave strobing). Brooding dark claret-wine abyssal swells (luma 30.78, max 72.6, 0px pure black) use discrete 16-bit crimson-violet wavelet crescents with zero Perlin contour-map blobs or bright specular distractions. Center m=255 (16 subtiles) matches b00 shore luma (30.78 vs 30.73) and slow cadence (step 1.53 vs 1.59, subR=1.00, wrapR=1.25).",
+      "reason": "Crisp 3/4 obsidian-plum ritual ashlar curb with stepped north wall courses, clean inner-corner pier + 1x1 pit, and steady dark wall-shadow collar renders cleanly on both [L: grass] and [R: stone] with zero grass halo on stone and zero collar strobing. Dark claret-crimson and violet-wine 16-bit wavelet crescents vary naturally across the 5x4 pool with zero Perlin blobs, zero 16px grid stutter, and seamless unification between center m=255 and shore b00 tiles. All 8 panels (f0..f7) in the bottom 4x3 Basin Temporal Strip are completely visible and wrap smoothly.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_liquid_moonlit_mirror",
       "verdict": "PASS",
       "score": 8.8,
-      "sha256": "9313fb541b418e240d409c242ec2cfda611518357b4f2000f883e24cb307e1aa",
+      "sha256": "bc9a16cd20c223d3ff9a3c7ee388f21d161f2f5d978ad6a72f6a14cf8203c7cd",
       "masterSha256s": {
         "masters/beodeul_liquid_moonlit_mirror-f0.png": "a172f0b64362813cc0222129cd7fbef56872253aa7998826d4fee1cd2534a83a",
         "masters/beodeul_liquid_moonlit_mirror-f1.png": "d6dec0228c24aafb8310ae0754fd9e2a1b48d639ab917571d4cf6f4eb0d71dd6",
@@ -59,14 +59,14 @@
       },
       "cellsSha256": "a95e4ff59565e7b6d632e9472484896d5c52400279a2fa7e74d79a7d16765998",
       "defects": [],
-      "reason": "Pale moon-silver ashlar curb with deep indigo stepped N wall and dark recessed shadow collar along N/W/E/S (m110 y=6 row delta 0.83, zero strobing). Calm midnight-indigo sanctuary mirror swells with restrained slate-blue moonlight arcs (luma 39.43, max 102.8, 16 subtiles) keep center m=255 and b00 shore liquid unified in luma (39.43 vs 39.34) and temporal step (2.45 vs 2.49, subR=1.00, wrapR=1.13) with asynchronous wavelet phases and no unison O-ring grid.",
+      "reason": "Self-contained pale moon-silver 3/4 ashlar masonry curb with deep indigo stepped north wall and recessed dark shadow collar sits cleanly on both [L: grass] and [R: stone] with zero green halo on stone. Midnight-indigo sanctuary water displays staggered slate-blue 16-bit moonlight arcs with asynchronous wavelet motion, zero unison O-ring repetition, and zero cutout seam between center m=255 and shore b00 tiles. All 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and unclipped with smooth cyclic wrap.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_starlight_mana",
       "verdict": "PASS",
       "score": 9.1,
-      "sha256": "17d55d5894829a7d28e00c48f5773babeac7055c58d7fbb74a945b2300483491",
+      "sha256": "9f2b87bbf1e23db232571065ff6643c6bf8db83486a39b0a9e0252bfe0d4696c",
       "masterSha256s": {
         "masters/beodeul_water_starlight_mana-f0.png": "34d57844c0aeb2dd715f9cc8da1b0e3532802816e1861f8f8f3c13b321a94745",
         "masters/beodeul_water_starlight_mana-f1.png": "4c7fbcc6bfabd63ba852fc16c9a7d5248db974c448f2519a18cdb9cb4fce03b1",
@@ -83,34 +83,34 @@
       },
       "cellsSha256": "652472a2cd5f0fc16437eacb9f9919706f65007ce23c1f52a2e855ce9d7fab6c",
       "defects": [],
-      "reason": "Pale arcane silver-marble ashlar curb with crisp 3/4 stepped N wall and dark shadow collar (m110 y=6 row delta 0.99, zero strobing). Airy sapphire-cerulean wavelets across all 12 frames (f0..f11) pair with sparse, asynchronous 1px pale-cyan starlight twinkles (max luma 170.9, zero white bar stamps). Smooth 12-frame cyclic wrap (step 7.17, max/min 1.22, wrapR=0.96) and unified center m=255 vs b00 shore luma (56.39 vs 56.12) and cadence (7.17 vs 6.79, 16 subtiles, subR=1.00).",
+      "reason": "Bright arcane silver-marble 3/4 ashlar curb with stepped dark north masonry and steady dark wall-shadow collar sits cleanly on both [L: grass] and [R: stone] with zero green halo on stone. Sapphire-cerulean 16-bit wavelets and sparse asynchronous 1px ice-cyan starlight twinkles distribute organically across the 5x4 pool with zero Perlin blobs, zero 16px rubber-stamping, and zero center m=255 vs shore b00 seam. All 8 panels (f0..f11 including the 8th wrap panel f11 on the right) of the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_liquid_dungeon_canal",
       "verdict": "PASS",
-      "score": 9.0,
-      "sha256": "f2b4c6e672e226c116f3e90f6bcfdbed40bfe7cccab9ecbd7458ff1b013d79e9",
+      "score": 8.9,
+      "sha256": "18acf07c3ac97fc8a7f30cfb0652c8fd018f85981fdfc44c7a11039c49d1defb",
       "masterSha256s": {
-        "masters/beodeul_liquid_dungeon_canal-f0.png": "08ffeb2449ae72757d4bcfa949096f4e5d1768c51b1c5d99d3519e43c6e90ab7",
-        "masters/beodeul_liquid_dungeon_canal-f1.png": "f477d5cef61618e4d38a06e38391d6c9c30513c85f09ccac39432080c73ed201",
-        "masters/beodeul_liquid_dungeon_canal-f2.png": "efa3bfef5e4d959130ad3257e3daee425fcfe8bf5826024270b196b6aa94d95f",
-        "masters/beodeul_liquid_dungeon_canal-f3.png": "05d9005af7c406f930972aa4a5b85fccd3eceede69932656cb8a2b693c73e1f6",
-        "masters/beodeul_liquid_dungeon_canal-f4.png": "52adfdb96f513214441c29f2bb8107c218b30856cad6d7ff791916c09d59e88f",
-        "masters/beodeul_liquid_dungeon_canal-f5.png": "7786a616a65ac3a4c73b482454cd76caf85793651abea8829bdbd4388c3e2e10",
-        "masters/beodeul_liquid_dungeon_canal-f6.png": "14b74ff3dd7ca54d90501e37b0fbb32024095ea1473eea26917b47653d9df392",
-        "masters/beodeul_liquid_dungeon_canal-f7.png": "6f8d6b43e3b054792c93084c6b2bda5833f5afc30cc9d4fe96409c9d11de7b5a"
+        "masters/beodeul_liquid_dungeon_canal-f0.png": "940927431ca6c7efc3786f6a88c1d83eb368ceb43fc3d7664082ff5a30f8229a",
+        "masters/beodeul_liquid_dungeon_canal-f1.png": "feacbd372a823cbdff484ca656cb97e6d57b5ba658487d5c7be4a79e3147c9ec",
+        "masters/beodeul_liquid_dungeon_canal-f2.png": "6aa36cf1da31b4e8a14a0d54f0fdaf4c7b3bc0760e438c75b440e420500e1e12",
+        "masters/beodeul_liquid_dungeon_canal-f3.png": "6ed558fdc0accfbe64382480eb583a4d0216164f7cd15b2a2ee6fa7de047feba",
+        "masters/beodeul_liquid_dungeon_canal-f4.png": "ff6520971ca9bf00616f4071e2bd08f55411bcc0740975b708dbb89bf6395cf8",
+        "masters/beodeul_liquid_dungeon_canal-f5.png": "fd9020caa99cb674b2cd365c1aff305a4f2ed8062c6bd657093f611e81811d62",
+        "masters/beodeul_liquid_dungeon_canal-f6.png": "9e96cdaeffba486c2e2ed48224033e74a2f6df8b9b07d2ac8a72e9cd2b0700c0",
+        "masters/beodeul_liquid_dungeon_canal-f7.png": "0c1d86935e8cc9324f60ee4eaf9d0088105b1521d78a432f9b1336932e6c8ca3"
       },
-      "cellsSha256": "73e6db62aa1e7d0e0ccc0ea077e00600428de755916d7fc67e50321de8739ac5",
+      "cellsSha256": "947f953a1b7ac135cddbdc399b60dddaebc7b97da5f9c826b93b6b992cba456f",
       "defects": [],
-      "reason": "Warm mossy cut-stone dungeon ashlar curb on N with sunken dark wall-shadow collar along N/W/E/S (m110 y=6 row delta 0.76, zero square-wave strobing), matching gold_canal_water.png. Calm deep turquoise-teal water carries slender 1px-wide vertical laminar streaks advecting continuously N->S across all rows (step 4.16, frame step max/min 1.07, wrapR=1.04) with zero x=0..1 dark slot gridlines. Center m=255 (14 subtiles) matches b00 shore luma (60.31 vs 60.30) and flow cadence (4.16 vs 4.15, subR=1.00).",
+      "reason": "Warm mossy cut-stone 3/4 dungeon ashlar curb with two stepped north courses and a rock-steady recessed wall-shadow collar matches gold_canal_water.png on both [L: grass] and [R: stone] with zero green halo on stone and zero collar strobing. Staggered 1px-wide teal-cyan laminar flow streaks advect continuously 1px/frame N->S across f0..f7 with envelope-modulated current pockets, seamless f6->f7->f0 wrap, zero dark vertical grid rails, and unified center m=255 vs shore b00 tiles. All 8 panels (f0..f7) in the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_liquid_acid_slime",
       "verdict": "PASS",
       "score": 9.1,
-      "sha256": "96fafec755d93c624f9dad614392cfd27284187cbd49afd89aa46aa812a21072",
+      "sha256": "72e8139316f06bd78708477c87b6012d2695103ab7d7a2080540c8f6ce1fadeb",
       "masterSha256s": {
         "masters/beodeul_liquid_acid_slime-f0.png": "dfca3bdeb82244cfc62b5840fa0c1c76e75bf9564baa6705a01868fbe3532f5e",
         "masters/beodeul_liquid_acid_slime-f1.png": "dd5b3e968ee67f8922f592b6794a037d6488bbf56e9853ae7484b186298fa675",
@@ -123,14 +123,14 @@
       },
       "cellsSha256": "d8493853cd38219eee7f70003ed17129d876f1a547bb6a99474e312e98580425",
       "defects": [],
-      "reason": "Dark slate-iron alchemical ashlar vat with crisp 3/4 stepped N curb, clean 2x2 inner-corner pier + 1x1 pit, and dark recessed wall-shadow collar (m110 y=6 row delta 0.68, zero strobing). Viscous deep emerald vat body animates asynchronous rising chartreuse micro-beads and dark meniscus pockets (16 subtiles, zero unison O-ring popping, zero neon glare). Center m=255 and b00 shore tiles stay locked in luma (47.33 vs 47.28) and temporal step (4.07 vs 4.08, subR=1.00, wrapR=1.01).",
+      "reason": "Dark iron-slate alchemical 3/4 ashlar vat curb with stepped north wall courses, clean inner corner + 1x1 pit, and steady recessed wall-shadow collar sits cleanly on both [L: grass] and [R: stone] with zero grass halo on stone. Deep viscous emerald acid animates asynchronous chartreuse micro-bubbles and dark meniscus pockets with natural variation across the 5x4 pool, zero unison O-ring grid, zero Perlin blobs, and seamless center m=255 vs shore b00 unification. All 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and wrap cleanly.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_liquid_poison_mire",
       "verdict": "PASS",
       "score": 9.0,
-      "sha256": "c620b4492fc74e1c1a36f900dd902c08c5fe94c6c15606a2850855e072a69219",
+      "sha256": "1eb48d33f3bae9e75eb9586b2a61f2ac29a1e0a6194a47151f4a727bd0a9f8a3",
       "masterSha256s": {
         "masters/beodeul_liquid_poison_mire-f0.png": "40960f558179a01c9802bda11f6b613faabfbaf6a4fb76c5a468ca98109cca5f",
         "masters/beodeul_liquid_poison_mire-f1.png": "fc8a225b314f32efe11459f737c3842bd4a9b78a266edcb8689643c9cc3fa28d",
@@ -143,7 +143,7 @@
       },
       "cellsSha256": "f43ad3e6bc8c5234e8373201d88ac19610067f2787c1131a4518cb7286a6cf52",
       "defects": [],
-      "reason": "Continuous sculpted 3/4 mossy olive-peat natural bank with curved inner crown/shadow arcs, rounded earthy outer corner bevels (opaque 256/256 alpha=255), rounded 1x1 bog pit, and smooth inner corners (zero zipper notches, zero 90-deg brick joints). Murky olive-peat bog mats over dark purple-brown sludge crevices show restrained chartreuse marsh-gas glints (max luma 121.7, 0px pure black). Unified center m=255 vs b00 shore luma (41.04 vs 40.85) and cadence (4.34 vs 4.22, 16 subtiles, subR=1.00, wrapR=1.07).",
+      "reason": "Sculpted 3/4 earthy peat-brown natural bog bank renders cleanly on both [L: grass] and [R: stone] with curved north crown highlight, recessed overhang shadow collar, rounded outer corner bevels (zero green halo on stone), smooth L-channel inner corner, and rounded 1x1 bog pit. Murky olive-peat bog mats, dark purple-brown sludge crevices, and restrained chartreuse marsh-gas glints vary naturally across the 5x4 pool with zero Perlin blobs, zero 16px stutter, and seamless center m=255 vs shore b00 unification. All 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
       "fix_prescription": ""
     }
   ]

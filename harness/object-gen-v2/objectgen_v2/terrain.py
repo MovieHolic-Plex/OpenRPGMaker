@@ -282,6 +282,121 @@ def group_liquid_sequences(paths: list[Path] | tuple[Path, ...]) -> dict[str, li
     return out
 
 
+def collect_liquid_sequence_inputs(
+    paths: list[Path] | tuple[Path, ...],
+    *,
+    manifest_path: str | Path | None = None,
+    force_liquid: bool = False,
+    target_dir: Path | None = None,
+) -> tuple[dict[str, list[Path]], list[tuple[str, str]]]:
+    """Validate completeness of manifest-backed and numbered `-f<N>` liquid sequences before temporal gating.
+
+    - Manifest-backed liquids: validates the complete declared frame list (`frames` and all declared masters)
+      whenever any frame is selected or the manifest's masters directory is targeted.
+    - Numbered `<id>-f<N>.png` inputs without a manifest (under `force_liquid`): rejects singleton groups and
+      frame-index gaps/non-zero starts while leaving unnumbered static masters eligible for spatial-only checks.
+    """
+    resolved_paths = [Path(p).resolve() for p in paths]
+    selected_set = set(resolved_paths)
+    resolved_dir = target_dir.resolve() if target_dir is not None else None
+
+    sequences: dict[str, list[Path]] = {}
+    seq_errors: list[tuple[str, str]] = []
+    covered: set[Path] = set()
+
+    if manifest_path:
+        mp = Path(manifest_path)
+        if not mp.is_file():
+            seq_errors.append(("manifest", f"missing terrain manifest: {mp}"))
+        else:
+            doc = json.loads(mp.read_text(encoding="utf-8"))
+            entries = doc.get("terrains") or doc.get("items") or []
+            for item in entries:
+                if not isinstance(item, dict) or "id" not in item:
+                    continue
+                tid = str(item["id"])
+                declared_frames = max(1, int(item.get("frames", 1)))
+                declared_pairs = resolve_manifest_masters(mp, item)
+                declared_paths = [p.resolve() for _rel, p in declared_pairs]
+                is_liq = bool(item.get("liquid")) or declared_frames > 1
+                in_scope = any(dp in selected_set for dp in declared_paths) or (
+                    resolved_dir is not None
+                    and is_liq
+                    and bool(declared_paths)
+                    and any(dp.parent == resolved_dir for dp in declared_paths)
+                )
+                if not in_scope:
+                    continue
+                covered.update(declared_paths)
+                if not is_liq:
+                    continue
+                has_numbered_stem = any(_FRAME_STEM_RE.match(dp.stem) is not None for dp in declared_paths)
+                if declared_frames == 1 and len(declared_paths) == 1 and not has_numbered_stem:
+                    # Explicit single-frame unnumbered static liquid entry: spatial-only
+                    continue
+                expected_n = max(2, declared_frames, len(declared_paths))
+                if len(declared_paths) < expected_n:
+                    seq_errors.append(
+                        (
+                            tid,
+                            f"incomplete manifest liquid sequence: declares {expected_n} frames but lists {len(declared_paths)} master(s)",
+                        )
+                    )
+                    continue
+                if len(set(declared_paths)) != len(declared_paths):
+                    seq_errors.append((tid, "manifest liquid sequence contains duplicate master paths"))
+                    continue
+                missing = [
+                    rel
+                    for rel, dp in zip((r for r, _ in declared_pairs), declared_paths)
+                    if (dp not in selected_set) or (not dp.is_file())
+                ]
+                if missing:
+                    present_n = len(declared_paths) - len(missing)
+                    seq_errors.append(
+                        (
+                            tid,
+                            f"incomplete manifest liquid sequence ({present_n}/{len(declared_paths)} declared frames supplied; missing {', '.join(missing)})",
+                        )
+                    )
+                    continue
+                sequences[tid] = declared_paths
+
+    if force_liquid:
+        buckets: dict[str, list[tuple[int, Path]]] = {}
+        for p in resolved_paths:
+            if p in covered:
+                continue
+            m = _FRAME_STEM_RE.match(p.stem)
+            if m is None:
+                # Keep unnumbered static masters eligible for spatial-only verification
+                continue
+            buckets.setdefault(m.group("base"), []).append((int(m.group("idx")), p))
+        for base_id, indexed in sorted(buckets.items()):
+            indexed.sort(key=lambda pair: pair[0])
+            indices = [pair[0] for pair in indexed]
+            if len(indexed) < 2:
+                seq_errors.append(
+                    (
+                        base_id,
+                        f"incomplete numbered liquid sequence: singleton frame ({indexed[0][1].name}); expected >= 2 contiguous frames f0..fN-1",
+                    )
+                )
+                continue
+            expected_indices = list(range(len(indexed)))
+            if indices != expected_indices:
+                seq_errors.append(
+                    (
+                        base_id,
+                        f"incomplete numbered liquid sequence: frame indices {indices} must be contiguous {expected_indices}",
+                    )
+                )
+                continue
+            sequences[base_id] = [pair[1] for pair in indexed]
+
+    return sequences, seq_errors
+
+
 def verify_liquid_sequence_64(
     frame_paths: list[Path] | tuple[Path, ...],
     *,
@@ -412,34 +527,35 @@ def verify_liquid_sequence_64(
             "(hotspot subcell pops against calm shore water)"
         )
 
-    # 4. Horizontal optical-flow shift consistency between `b00` and `b01..b15`
+    # 4. Horizontal optical-flow shift consistency between `b00` and `b01..b15` over identical local pixels
+    def _estimate_subcell_dx(g0: list[list[float]], g1: list[list[float]], ox: int, oy: int) -> int:
+        best_dx = 0
+        best_err = 1e9
+        for dx in range(-3, 4):
+            err = (
+                sum(
+                    abs(g0[oy + ly][ox + ((lx - dx) % 16)] - g1[oy + ly][ox + lx])
+                    for ly in range(2, 14)
+                    for lx in range(16)
+                )
+                / 192.0
+            )
+            err += 0.02 * abs(dx)
+            if err < best_err:
+                best_err = err
+                best_dx = dx
+        return best_dx
+
     worst_delta = 0
     opposite_jerks = 0
     for f in range(nf):
         g0 = frames_l[f]
         g1 = frames_l[(f + 1) % nf]
-        best_b00_dx = 0
-        best_b00_err = 1e9
-        for dx in range(-3, 4):
-            err = sum(abs(g0[y][(x - dx) % 16] - g1[y][x]) for y in range(2, 14) for x in range(16)) / 192.0
-            err += 0.02 * abs(dx)
-            if err < best_b00_err:
-                best_b00_err = err
-                best_b00_dx = dx
+        best_b00_dx = _estimate_subcell_dx(g0, g1, 0, 0)
 
         for j in range(1, 16):
             ox, oy = (j % 4) * 16, (j // 4) * 16
-            best_j_dx = 0
-            best_j_err = 1e9
-            for dx in range(-3, 4):
-                err = (
-                    sum(abs(g0[oy + ly][ox + lx - dx] - g1[oy + ly][ox + lx]) for ly in range(3, 13) for lx in range(5, 11))
-                    / 60.0
-                )
-                err += 0.02 * abs(dx)
-                if err < best_j_err:
-                    best_j_err = err
-                    best_j_dx = dx
+            best_j_dx = _estimate_subcell_dx(g0, g1, ox, oy)
             delta = abs(best_j_dx - best_b00_dx)
             if delta > worst_delta:
                 worst_delta = delta
@@ -899,11 +1015,25 @@ def synthesize_basin_47(
                             if phase in (1, 2):
                                 col = rim.foam
                         else:
-                            # Closed harmonic waterline shimmer (zero net drift, zero f{N-1}->f0 snap)
+                            # Closed 1px-step half-pixel caterpillar lap (exact 1px transition at every frame & f{N-1}->f0 wrap)
                             nf_safe = max(2, n_frames)
-                            sway = round(math.sin(2.0 * math.pi * frame_idx / nf_safe))
-                            phase = (x - sway + seed) % 8
-                            if phase == 2 or (phase == 3 and (frame_idx % (nf_safe // 2)) < (nf_safe // 4)):
+                            if nf_safe == 2:
+                                h_seq = [4, 5]
+                            elif nf_safe == 3:
+                                h_seq = [4, 5, 4]
+                            else:
+                                half = nf_safe // 2
+                                a = half // 2
+                                b = half - a
+                                up = list(range(4, 4 + a)) + [4 + a] + list(range(4 + a - 1, 4, -1))
+                                dn = list(range(4, 4 - b, -1)) + [4 - b] + list(range(4 - b + 1, 4))
+                                h_seq = up + dn
+                                while len(h_seq) < nf_safe:
+                                    h_seq.append(4)
+                            h_pos = h_seq[frame_idx % nf_safe]
+                            foam_base = (h_pos // 2) % 8
+                            foam_slots = (foam_base,) if (h_pos % 2 == 0) else (foam_base, (foam_base + 1) % 8)
+                            if ((x + seed) % 8) in foam_slots:
                                 col = rim.foam
                     elif near_s_shade:
                         col = rim.waterline if (_h32(x, y, seed + 31) % 3 == 0) else col
@@ -1285,8 +1415,24 @@ def render_dual_context_qa_card(
 
     is_anim = len(frames_cells) > 1
     mini_scale = 2
+    strip_gap = 16
     strip_h = (3 * TILE_SIZE * mini_scale + 24) if is_anim else 0
-    card_w = up_w * 2 + 24
+    sample_indices: list[int] = []
+    if is_anim:
+        nf = len(frames_cells)
+        if nf <= 8:
+            sample_indices = list(range(nf))
+        else:
+            # Consecutive opening steps (0,1,2,3) + 3 strictly distinct interior frames (< nf-1) + final wrap frame (nf-1)
+            mids = [4 + ((nf - 4) * k - 1) // 4 for k in (1, 2, 3)]
+            sample_indices = [0, 1, 2, 3, *mids, nf - 1]
+    mini_w = 4 * TILE_SIZE * mini_scale
+    strip_req_w = (
+        16 + len(sample_indices) * mini_w + max(0, len(sample_indices) - 1) * strip_gap
+        if is_anim
+        else 0
+    )
+    card_w = max(up_w * 2 + 24, strip_req_w)
     card_h = 26 + up_h + strip_h + 10
 
     card = Image.new("RGBA", (card_w, card_h), (24, 28, 36, 255))
@@ -1296,12 +1442,6 @@ def render_dual_context_qa_card(
     card.paste(s_up, (16 + up_w, 26))
 
     if is_anim:
-        nf = len(frames_cells)
-        if nf <= 8:
-            sample_indices = list(range(nf))
-        else:
-            # Show consecutive opening steps (0,1,2,3) + mid/late + final wrap frame (nf-1)
-            sample_indices = [0, 1, 2, 3, 5, 7, 9, nf - 1]
         draw.text(
             (8, 28 + up_h),
             "4x3 Basin Temporal Strip (check 2 center m=255 tiles vs 10 shore tiles & wrap):",
@@ -1310,12 +1450,12 @@ def render_dual_context_qa_card(
         sx = 8
         sy = 44 + up_h
         for fi in sample_indices:
-            cf, bf = frames_cells[fi % nf]
+            cf, bf = frames_cells[fi]
             mini = _render_mini_basin_4x3(cf, bf, stone_16)
             m_up = mini.resize((mini.width * mini_scale, mini.height * mini_scale), Image.Resampling.NEAREST)
             card.paste(m_up, (sx, sy))
             draw.text((sx + 3, sy + 2), f"f{fi}", fill=(255, 245, 180, 255))
-            sx += m_up.width + 16
+            sx += m_up.width + strip_gap
 
     return card
 
@@ -1509,7 +1649,7 @@ def verify_vqa_receipts(
         rec_mshas = rec.get("masterSha256s") if isinstance(rec.get("masterSha256s"), dict) else {}
         item_mshas = item.get("masterSha256s") if isinstance(item.get("masterSha256s"), dict) else {}
         all_ms = entry_masters[tid]
-        masters_to_check = selected_by_tid[tid] if selected_masters is not None else all_ms
+        masters_to_check = all_ms if (selected_masters is None or len(all_ms) > 1) else selected_by_tid[tid]
         must_bind_master = (selected_masters is not None) or require_master_digests or bool(rec_mshas or item_mshas or rec.get("masterSha256") or item.get("masterSha256"))
         if must_bind_master:
             for rel_key, mpath in masters_to_check:

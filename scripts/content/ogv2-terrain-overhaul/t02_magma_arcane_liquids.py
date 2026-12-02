@@ -373,17 +373,28 @@ def build_laminar_canal_64(R: dict[str, list[Color]], *, seed: int = 571) -> lis
 
     n_frames = 8
 
-    # Family B: Double-wave 1px vertical conveyor advecting continuously N->S (+1px/frame x 8f = full 14-row sweep!)
-    # Sweeps ALL interior rows y=1..14 with zero dead bands, zero static pixels, and never touches y=0 or y=15!
-    pkt_8: tuple[tuple[tuple[int, Color], ...], ...] = (
-        ((1, c_dp), (2, c_st), (3, c_st), (8, c_dp), (9, c_st), (10, c_hi)),
-        ((2, c_dp), (3, c_st), (4, c_hi), (9, c_dp), (10, c_st), (11, c_st)),
-        ((3, c_dp), (4, c_st), (5, c_hi), (10, c_dp), (11, c_st), (12, c_st)),
-        ((4, c_dp), (5, c_st), (6, c_st), (11, c_dp), (12, c_st), (13, c_hi)),
-        ((5, c_dp), (6, c_st), (7, c_hi), (12, c_dp), (13, c_st), (14, c_st)),
-        ((6, c_dp), (7, c_st), (8, c_st), (13, c_dp), (14, c_st), (1, c_st)),
-        ((7, c_dp), (8, c_st), (9, c_hi), (14, c_dp), (1, c_st), (2, c_st)),
-        ((8, c_dp), (9, c_st), (1, c_dp), (2, c_st), (3, c_hi)),
+    # Family B: Exact 8-frame periodic interior conveyor inside y=1..14 (superposes t and t+8 of a 16-step
+    # +1px/frame lifecycle emerging at y=1 and tapering out at y=14 -> continuous across f6->f7->f0 wrap!)
+    lifecycle_16: tuple[tuple[tuple[int, Color], ...], ...] = (
+        ((1, c_st),),
+        ((1, c_dp), (2, c_st)),
+        ((1, c_dp), (2, c_st), (3, c_hi)),
+        ((1, c_dp), (2, c_st), (3, c_hi), (4, c_st)),
+        ((2, c_dp), (3, c_st), (4, c_hi), (5, c_st)),
+        ((3, c_dp), (4, c_st), (5, c_hi), (6, c_st)),
+        ((4, c_dp), (5, c_st), (6, c_hi), (7, c_st)),
+        ((5, c_dp), (6, c_st), (7, c_hi), (8, c_st)),
+        ((6, c_dp), (7, c_st), (8, c_hi), (9, c_st)),
+        ((7, c_dp), (8, c_st), (9, c_hi), (10, c_st)),
+        ((8, c_dp), (9, c_st), (10, c_hi), (11, c_st)),
+        ((9, c_dp), (10, c_st), (11, c_hi), (12, c_st)),
+        ((10, c_dp), (11, c_st), (12, c_hi), (13, c_st)),
+        ((11, c_dp), (12, c_hi), (13, c_st), (14, c_st)),
+        ((12, c_dp), (13, c_st), (14, c_st)),
+        ((13, c_dp), (14, c_st)),
+    )
+    pkt_8: tuple[tuple[tuple[int, Color], ...], ...] = tuple(
+        lifecycle_16[p] + lifecycle_16[p + 8] for p in range(n_frames)
     )
 
     # Family A: 2 shared full-wrap (+1px/frame paired 8px-apart = 16px full wrap) vertical laminar columns
@@ -394,7 +405,7 @@ def build_laminar_canal_64(R: dict[str, list[Color]], *, seed: int = 571) -> lis
     )
     full_wrap_pair: tuple[tuple[int, Color], ...] = (
         (0, c_dp), (1, c_st), (2, c_hi), (3, c_st),
-        (8, c_dp), (9, c_st), (10, c_st),
+        (8, c_dp), (9, c_st), (10, c_hi), (11, c_st),
     )
 
     # Family B: Staggered interior columns `(x_mid, x_right)` with `x_mid in {7,8,9}` and `x_right in {12,13,14}`

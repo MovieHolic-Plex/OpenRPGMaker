@@ -7,8 +7,8 @@
       "style": "natural",
       "flowMode": "calm",
       "qaCard": "qa/beodeul_liquid_molten_lava.png",
-      "qaCardSha256": "4ce4fc30ff254283d984215cc0f00e8e52ef57249b532fa69f7ddf04964ef2f3",
-      "sha256": "4ce4fc30ff254283d984215cc0f00e8e52ef57249b532fa69f7ddf04964ef2f3",
+      "qaCardSha256": "15202192fdedea8891d3598e2c6742d09be418b52eaf39f961da045d6204c32a",
+      "sha256": "15202192fdedea8891d3598e2c6742d09be418b52eaf39f961da045d6204c32a",
       "masters": [
         "masters/beodeul_liquid_molten_lava-f0.png",
         "masters/beodeul_liquid_molten_lava-f1.png",
@@ -38,8 +38,8 @@
       "style": "ashlar",
       "flowMode": "calm",
       "qaCard": "qa/beodeul_liquid_crimson_eclipse.png",
-      "qaCardSha256": "c8a2806a5b8573e42258b5d2284e8996414cb82c51295d2c3789145f01e9b715",
-      "sha256": "c8a2806a5b8573e42258b5d2284e8996414cb82c51295d2c3789145f01e9b715",
+      "qaCardSha256": "705bef9c2893e2073793ec98a88467eb2d25c13adacceed2b77f7f4bd1851ccb",
+      "sha256": "705bef9c2893e2073793ec98a88467eb2d25c13adacceed2b77f7f4bd1851ccb",
       "masters": [
         "masters/beodeul_liquid_crimson_eclipse-f0.png",
         "masters/beodeul_liquid_crimson_eclipse-f1.png",
@@ -69,8 +69,8 @@
       "style": "ashlar",
       "flowMode": "calm",
       "qaCard": "qa/beodeul_liquid_moonlit_mirror.png",
-      "qaCardSha256": "9313fb541b418e240d409c242ec2cfda611518357b4f2000f883e24cb307e1aa",
-      "sha256": "9313fb541b418e240d409c242ec2cfda611518357b4f2000f883e24cb307e1aa",
+      "qaCardSha256": "bc9a16cd20c223d3ff9a3c7ee388f21d161f2f5d978ad6a72f6a14cf8203c7cd",
+      "sha256": "bc9a16cd20c223d3ff9a3c7ee388f21d161f2f5d978ad6a72f6a14cf8203c7cd",
       "masters": [
         "masters/beodeul_liquid_moonlit_mirror-f0.png",
         "masters/beodeul_liquid_moonlit_mirror-f1.png",
@@ -100,8 +100,8 @@
       "style": "ashlar",
       "flowMode": "calm",
       "qaCard": "qa/beodeul_water_starlight_mana.png",
-      "qaCardSha256": "17d55d5894829a7d28e00c48f5773babeac7055c58d7fbb74a945b2300483491",
-      "sha256": "17d55d5894829a7d28e00c48f5773babeac7055c58d7fbb74a945b2300483491",
+      "qaCardSha256": "9f2b87bbf1e23db232571065ff6643c6bf8db83486a39b0a9e0252bfe0d4696c",
+      "sha256": "9f2b87bbf1e23db232571065ff6643c6bf8db83486a39b0a9e0252bfe0d4696c",
       "masters": [
         "masters/beodeul_water_starlight_mana-f0.png",
         "masters/beodeul_water_starlight_mana-f1.png",
@@ -139,8 +139,8 @@
       "style": "ashlar",
       "flowMode": "flow",
       "qaCard": "qa/beodeul_liquid_dungeon_canal.png",
-      "qaCardSha256": "f2b4c6e672e226c116f3e90f6bcfdbed40bfe7cccab9ecbd7458ff1b013d79e9",
-      "sha256": "f2b4c6e672e226c116f3e90f6bcfdbed40bfe7cccab9ecbd7458ff1b013d79e9",
+      "qaCardSha256": "18acf07c3ac97fc8a7f30cfb0652c8fd018f85981fdfc44c7a11039c49d1defb",
+      "sha256": "18acf07c3ac97fc8a7f30cfb0652c8fd018f85981fdfc44c7a11039c49d1defb",
       "masters": [
         "masters/beodeul_liquid_dungeon_canal-f0.png",
         "masters/beodeul_liquid_dungeon_canal-f1.png",
@@ -152,16 +152,16 @@
         "masters/beodeul_liquid_dungeon_canal-f7.png"
       ],
       "masterSha256s": {
-        "masters/beodeul_liquid_dungeon_canal-f0.png": "08ffeb2449ae72757d4bcfa949096f4e5d1768c51b1c5d99d3519e43c6e90ab7",
-        "masters/beodeul_liquid_dungeon_canal-f1.png": "f477d5cef61618e4d38a06e38391d6c9c30513c85f09ccac39432080c73ed201",
-        "masters/beodeul_liquid_dungeon_canal-f2.png": "efa3bfef5e4d959130ad3257e3daee425fcfe8bf5826024270b196b6aa94d95f",
-        "masters/beodeul_liquid_dungeon_canal-f3.png": "05d9005af7c406f930972aa4a5b85fccd3eceede69932656cb8a2b693c73e1f6",
-        "masters/beodeul_liquid_dungeon_canal-f4.png": "52adfdb96f513214441c29f2bb8107c218b30856cad6d7ff791916c09d59e88f",
-        "masters/beodeul_liquid_dungeon_canal-f5.png": "7786a616a65ac3a4c73b482454cd76caf85793651abea8829bdbd4388c3e2e10",
-        "masters/beodeul_liquid_dungeon_canal-f6.png": "14b74ff3dd7ca54d90501e37b0fbb32024095ea1473eea26917b47653d9df392",
-        "masters/beodeul_liquid_dungeon_canal-f7.png": "6f8d6b43e3b054792c93084c6b2bda5833f5afc30cc9d4fe96409c9d11de7b5a"
+        "masters/beodeul_liquid_dungeon_canal-f0.png": "940927431ca6c7efc3786f6a88c1d83eb368ceb43fc3d7664082ff5a30f8229a",
+        "masters/beodeul_liquid_dungeon_canal-f1.png": "feacbd372a823cbdff484ca656cb97e6d57b5ba658487d5c7be4a79e3147c9ec",
+        "masters/beodeul_liquid_dungeon_canal-f2.png": "6aa36cf1da31b4e8a14a0d54f0fdaf4c7b3bc0760e438c75b440e420500e1e12",
+        "masters/beodeul_liquid_dungeon_canal-f3.png": "6ed558fdc0accfbe64382480eb583a4d0216164f7cd15b2a2ee6fa7de047feba",
+        "masters/beodeul_liquid_dungeon_canal-f4.png": "ff6520971ca9bf00616f4071e2bd08f55411bcc0740975b708dbb89bf6395cf8",
+        "masters/beodeul_liquid_dungeon_canal-f5.png": "fd9020caa99cb674b2cd365c1aff305a4f2ed8062c6bd657093f611e81811d62",
+        "masters/beodeul_liquid_dungeon_canal-f6.png": "9e96cdaeffba486c2e2ed48224033e74a2f6df8b9b07d2ac8a72e9cd2b0700c0",
+        "masters/beodeul_liquid_dungeon_canal-f7.png": "0c1d86935e8cc9324f60ee4eaf9d0088105b1521d78a432f9b1336932e6c8ca3"
       },
-      "cellsSha256": "73e6db62aa1e7d0e0ccc0ea077e00600428de755916d7fc67e50321de8739ac5"
+      "cellsSha256": "947f953a1b7ac135cddbdc399b60dddaebc7b97da5f9c826b93b6b992cba456f"
     },
     {
       "id": "beodeul_liquid_acid_slime",
@@ -170,8 +170,8 @@
       "style": "ashlar",
       "flowMode": "calm",
       "qaCard": "qa/beodeul_liquid_acid_slime.png",
-      "qaCardSha256": "96fafec755d93c624f9dad614392cfd27284187cbd49afd89aa46aa812a21072",
-      "sha256": "96fafec755d93c624f9dad614392cfd27284187cbd49afd89aa46aa812a21072",
+      "qaCardSha256": "72e8139316f06bd78708477c87b6012d2695103ab7d7a2080540c8f6ce1fadeb",
+      "sha256": "72e8139316f06bd78708477c87b6012d2695103ab7d7a2080540c8f6ce1fadeb",
       "masters": [
         "masters/beodeul_liquid_acid_slime-f0.png",
         "masters/beodeul_liquid_acid_slime-f1.png",
@@ -201,8 +201,8 @@
       "style": "natural",
       "flowMode": "calm",
       "qaCard": "qa/beodeul_liquid_poison_mire.png",
-      "qaCardSha256": "c620b4492fc74e1c1a36f900dd902c08c5fe94c6c15606a2850855e072a69219",
-      "sha256": "c620b4492fc74e1c1a36f900dd902c08c5fe94c6c15606a2850855e072a69219",
+      "qaCardSha256": "1eb48d33f3bae9e75eb9586b2a61f2ac29a1e0a6194a47151f4a727bd0a9f8a3",
+      "sha256": "1eb48d33f3bae9e75eb9586b2a61f2ac29a1e0a6194a47151f4a727bd0a9f8a3",
       "masters": [
         "masters/beodeul_liquid_poison_mire-f0.png",
         "masters/beodeul_liquid_poison_mire-f1.png",

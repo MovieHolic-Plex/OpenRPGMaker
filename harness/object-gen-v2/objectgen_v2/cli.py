@@ -12,7 +12,7 @@ from .pack import build_store_pack
 from .palette import URBAN_SCALE_CLASSES, load_palette, verify_sprite
 from .sheet import build_contact_sheets, build_gallery_html
 from .terrain import (
-    group_liquid_sequences,
+    collect_liquid_sequence_inputs,
     manifest_liquid_map,
     verify_liquid_sequence_64,
     verify_shared_seam_64,
@@ -164,9 +164,17 @@ def cmd_verify_terrain(args: argparse.Namespace) -> int:
             f"gradR={rep.b00_body_grad_ratio:4.2f} sub={rep.distinct_subcells:2d}{err_s}"
         )
 
-    for sid, seq_paths in group_liquid_sequences(pngs).items():
-        if not (bool(args.liquid) or any(liquid_by_master.get(sp.resolve(), False) for sp in seq_paths)):
-            continue
+    target_p = Path(args.path)
+    seq_map, seq_input_errs = collect_liquid_sequence_inputs(
+        pngs,
+        manifest_path=args.manifest,
+        force_liquid=bool(args.liquid),
+        target_dir=target_p if target_p.is_dir() else None,
+    )
+    for sid, err_msg in seq_input_errs:
+        failed += 1
+        print(f"[SEQ-FAIL] {sid:38s} {err_msg}")
+    for sid, seq_paths in seq_map.items():
         srep = verify_liquid_sequence_64(seq_paths, series_id=sid)
         s_status = "SEQ-PASS" if srep.ok else "SEQ-FAIL"
         if not srep.ok:

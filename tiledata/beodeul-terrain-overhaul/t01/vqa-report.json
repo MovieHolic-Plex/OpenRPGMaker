@@ -1,12 +1,12 @@
 {
   "model": "gemini-4-carbon (thought_level: medium)",
-  "cycle": 4,
+  "cycle": 5,
   "items": [
     {
       "id": "beodeul_water_clear_brook",
       "verdict": "PASS",
-      "score": 9.0,
-      "sha256": "463c5a839712ef74a36e0f967bb4086e9f32f7a287aa9506e1a8c1aa6120d1d1",
+      "score": 9.1,
+      "sha256": "9dff95431116d39da2add609546c5d45fbbd03058b5472dd336dd39b1735f1df",
       "masterSha256s": {
         "masters/beodeul_water_clear_brook-f0.png": "6130d920e5b9797237117e04a9f2dea63e8eb95e03dfcc6d2dc8da8fd3525557",
         "masters/beodeul_water_clear_brook-f1.png": "3f1e3dc91fe16f4ecdbd4019df840a0314d8119679690c7a01cbcd574d3905be",
@@ -19,14 +19,14 @@
       },
       "cellsSha256": "4e61d0dd97b2835b7f1f06a684ca8e7d7590cd837adaa1ebeecadc77875b9b14",
       "defects": [],
-      "reason": "Crisp 3/4 cyan-teal brook on natural earthen bank across [L: grass] and [R: stone]. 16-variant 64x64 master (37.8% pairwise interior variation, 0/15 phase clones) locks center m=255 to b00 shore tiles with zero desync (c_MAD=8.56 vs s_MAD=8.34, luma 87.0\u00b10.00 vs 86.8\u00b10.39, wrap=0.98x, rightward flow vx=+0.31 px/frame), smooth collar (d0->1=0.99x, d1->2=0.75x), low FFT top-2 energy (4.2% on 64x64, 8.5% on 16x16), and 4 sparse 1-2px glints/tile with no bullseye.",
+      "reason": "Clean dual-context earthen 3/4 bank on both [L: grass] and [R: stone] with zero grass halo, distinct recessed north vertical earth face with dark overhang shadow, aperiodic multi-tile water variation across the 5x4 pool and L-channel with zero 16px clone grid, crisp 16-bit horizontal cyan-teal wavelet clusters, and seamless center m=255 vs 10 shore synchronization across all 8 visible temporal panels (f0..f7).",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_deep_sea",
       "verdict": "PASS",
-      "score": 8.9,
-      "sha256": "e2494d0a538ada1e79d012ef2320b1ad0cc4a702257b4f5030eb26f2b19a7660",
+      "score": 9.2,
+      "sha256": "fdb9edda2c91954d174a7a5cf2d2b134bf5b41140a9189db74256c66aeca80d2",
       "masterSha256s": {
         "masters/beodeul_water_deep_sea-f0.png": "d047a72c4fbe6cc5eda09c4a192857c1b864f5f8b9719c7bc98ffbf8e62c39fa",
         "masters/beodeul_water_deep_sea-f1.png": "1e8ec4f63e2808c3f0b67b34376d50fb0406730ce02a126963729015ced6685a",
@@ -37,16 +37,16 @@
         "masters/beodeul_water_deep_sea-f6.png": "1efc417c158d6d6b8a50d119a60bcb596e45db24388d1c9d0246c1c1f8f14cef",
         "masters/beodeul_water_deep_sea-f7.png": "7b3b0225634f5c625ead0d650db51800d99cba3e91c04cce5d376742765d0a22"
       },
-      "cellsSha256": "f319484396454a0a04d0a056762e00e6fc329ea8ed9088efd5ecf231f9f1b827",
+      "cellsSha256": "5768abe35fd7cdda5d06c3bf5fc1223eeaa7ea8e9571f8aa09d2f6a622dc7e31",
       "defects": [],
-      "reason": "Authentic sapphire-navy pelagic swell (#0e1030..#7088a0) framed by dark coastal slate rim on both grass and stone. Seamless 16-subtile center-to-shore sync (c_MAD=7.19 vs s_MAD=7.46, luma 41.9\u00b10.16 vs 42.2\u00b10.16, wrap=0.87x, c<->s seam=1.02x), smooth collar transition (d0->1=0.89x, d1->2=0.64x), organic multi-trough wave field (64x64 FFT top-2=5.7%, 16x16 top-2=12.7%), and zero shore blinking.",
+      "reason": "Self-contained dark basalt 3/4 shoreline sits cleanly on both grass and stone with zero wrong-ground halo, crisp 3/4 north cliff face and overhang depth, authentic 16-bit scalloped sapphire-navy swell clusters with zero Perlin amoeba rings or 16px rubber-stamp grid, and seamless unification between center m=255 and shore tiles across all 8 visible temporal strip panels (f0..f7).",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_jade_pond",
       "verdict": "PASS",
-      "score": 9.1,
-      "sha256": "106de53cb0adddde51006d58dd4bd9124245960222ff1412a640668ffbcf57d4",
+      "score": 9.4,
+      "sha256": "51094424dabf53e8f09320e2f7c70700ef0d899a0cf1cb6319b3904edb24dbf6",
       "masterSha256s": {
         "masters/beodeul_water_jade_pond-f0.png": "bd25baa06abc107fe4fd567fb3470cc2510ebfd249ba84a2f30d88a7cf7b7d03",
         "masters/beodeul_water_jade_pond-f1.png": "8b1b1f5d90cfd2d196ed16f4051ab2a46992d83e6475d5e16afe60d9565bc3e3",
@@ -57,16 +57,16 @@
         "masters/beodeul_water_jade_pond-f6.png": "ddb989e5a50060b44738bbcb944de1cb8fbc12da635315032c4564ebdc1ac495",
         "masters/beodeul_water_jade_pond-f7.png": "157128739229f78d4599a3a00ddd1f1673b418f30d1f056db7aa7b110b546238"
       },
-      "cellsSha256": "2e0c0d3ec0f0258900eff8b73a43d04d00b627921dd0742e1e14329f8180af24",
+      "cellsSha256": "b87c41b01cf0e9833d03537602706634d5864fab49bf0c631889664702d5637e",
       "defects": [],
-      "reason": "Closest architectural match to gold_canal_water: crisp 3/4 ashlar masonry curb (N=6px stepped courses + waterline shadow, W/E=2px, S=3px coping) around tranquil emerald-jade sanctuary water (#0e2a2c..#6cbca0). Exact temporal lock between 2x1/3x2 m=255 center and 10 shore tiles (c_MAD=6.52 vs s_MAD=6.80, luma 63.5\u00b10.11 vs 63.8\u00b10.22, wrap=0.97x), clean collar (d0->1=1.01x, d1->2=0.73x), and 4.9% 64x64 FFT top-2.",
+      "reason": "Matches the gold_canal_water 3/4 ashlar architectural bar: pale stone coping rim, two staggered courses of recessed mossy-ashlar masonry on north walls (including L-channel inner corner and 1x1 basin), zero grass halo on stone, serene pixel-art emerald-jade ripples with zero 16px stutter or frame seams, and all 8 panels (f0..f7) of the 4x3 temporal strip fully visible and synchronized.",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_marsh_bog",
       "verdict": "PASS",
-      "score": 8.7,
-      "sha256": "55d2a93d6792c83e5292e92a8505954cba3a454fd7194c5d35b260f2acd55de0",
+      "score": 9.0,
+      "sha256": "a36da206d0b63147e17066d0ae362771d167e47aef2f16575cc6269110e2e21d",
       "masterSha256s": {
         "masters/beodeul_water_marsh_bog-f0.png": "b6ee5a99fa136d9f72e357612cac52bb4dcdaeea5026fb17960147485e6220a8",
         "masters/beodeul_water_marsh_bog-f1.png": "7ef39028c5f1862cd90efd0998f608d865b4279bdb3d2efd6f5f2fd87628b5c3",
@@ -77,16 +77,16 @@
         "masters/beodeul_water_marsh_bog-f6.png": "4d7b6008e61664791ffbefaeca302b1aac53f38ad7f23fb19e8bd5808423bce0",
         "masters/beodeul_water_marsh_bog-f7.png": "982e4d758ba486f7387345bb6dd0f5d2b08c2f1aec96f2c446bc5afe04efb821"
       },
-      "cellsSha256": "0fe758f85d9173e0a48e710c1366584c272b355160ed91a33e76a5cbaef4102e",
+      "cellsSha256": "6f85d7ac92413bf2b1c51a02908968b497519fe76af38ed8f448bdfadcf7d955",
       "defects": [],
-      "reason": "Convincing murky olive-peat bog (#232a1c, #331e22, #3a4526) with scattered 1-2px mossy duckweed flecks (#3d7b39, #98a85e) and dark muddy peat embankment separating cleanly from [L: grass] and [R: stone]. Zero center/shore desync (c_MAD=7.44 vs s_MAD=7.73, luma 62.8\u00b10.20 vs 62.6\u00b10.15, c<->s seam=1.00x, wrap=1.11x), smooth collar (d0->1=0.93x, d1->2=0.62x), 6.9% 64x64 FFT top-2, and no amoeba blobs.",
+      "reason": "Clean dark peat-earth 3/4 bank on both grass and stone with zero grass bleed, clear recessed north peat wall face, convincing murky olive-moss pixel clusters and sparse bog-scum glints with zero Perlin contour blobs or 16px clone grid, and zero seam between center m=255 and shore tiles across all 8 visible temporal panels (f0..f7).",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_surf_foam",
       "verdict": "PASS",
-      "score": 8.6,
-      "sha256": "0436cea64d7010f34e6db37b052217bce10ecdb93ca9c6e0b1e4bef85bcd18ec",
+      "score": 8.9,
+      "sha256": "4ce9e4ef71d6e141a21c82c03cdf8eb2564e1b9473713f5d0601bf8c55064595",
       "masterSha256s": {
         "masters/beodeul_water_surf_foam-f0.png": "9154edf970bdd97d34dc1f794dba497c7ef08721c2499b476fa8034ea47a63a8",
         "masters/beodeul_water_surf_foam-f1.png": "09af643c14c76cd87a0a452374ce7c2bbebf863654d7cf9bf05575aeccca6880",
@@ -97,16 +97,16 @@
         "masters/beodeul_water_surf_foam-f6.png": "088e35191259ce13c8af2bdc82a846b2837fda4aec52eaa3e66224c45be3c1ae",
         "masters/beodeul_water_surf_foam-f7.png": "97ddbf8de8c8a544f019cb26a1dace77dc87c827ec62dc0b011d6bce0b8c86c2"
       },
-      "cellsSha256": "a600447ef2433d3147ca25f36d447861d2456839d3e1e890299ffc268d12d54f",
+      "cellsSha256": "f7afb6a92110764f5800a8aea808a6f9f5487a1b4d78b406159584ac1ac8dcc0",
       "defects": [],
-      "reason": "Vibrant coastal turquoise reef water (#144a50..#3c9888) with sandy limestone rim and staggered lacy seafoam crests (9 clusters/tile, max 4px) on both contexts. Center m=255 and b00 shore tiles animate in tight lockstep (c_MAD=13.84 vs s_MAD=13.22, luma 105.0\u00b10.28 vs 104.9\u00b10.30, wrap=0.86x), smooth collar (d0->1=0.89x, d1->2=0.88x), and 5.9% 64x64 FFT top-2; brisk foam density in 2-wide channel remains organic.",
+      "reason": "Clean warm sandstone coastal 3/4 bank on both grass and stone with zero grass halo, crisp north vertical face and coastal foam lap, lively scalloped seafoam-and-turquoise pixel wave crests with zero amoeba contour rings or 16px clone grid, and seamless center m=255 vs shore synchronization across all 8 visible temporal panels (f0..f7).",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_mountain_rapid",
       "verdict": "PASS",
-      "score": 8.6,
-      "sha256": "a737b874f05786077749556b780cf345386afc9a8f3fd784b2658174e1804c5c",
+      "score": 9.1,
+      "sha256": "68438afcb7e156abb9d6de2f637f8809d32680513089776993552f956389abfb",
       "masterSha256s": {
         "masters/beodeul_water_mountain_rapid-f0.png": "7236c470d5c757bc625bbf7319de6640b94f76d6531b870e191a8f7fc4595c2d",
         "masters/beodeul_water_mountain_rapid-f1.png": "1ff49f99e0e3383932f109d27c6773081499b5ae1b63fac68c207fe8ffa130cd",
@@ -119,14 +119,14 @@
       },
       "cellsSha256": "f33f10b4cefd3d4d5883e4389d5166246942fa3d5bd3ad8c9aa1c1685d4afd14",
       "defects": [],
-      "reason": "Rushing granite-rimmed mountain rapid with energetic rightward current (vx=+0.69 px/frame, c_MAD=20.19 vs s_MAD=19.18) and crisp whitewater V-flecks (#c4e0e4, #e4e0e2) over slate-blue eddies. Seamless center/shore sync (luma 87.9\u00b10.18 vs 87.4\u00b10.98, full-seq wrap=1.12x/1.10x, c<->s seam=1.13x), clean collar (d0->1=1.08x, d1->2=0.69x), and lowest 64x64 FFT top-2 (3.6%); only mild CANON_47 shore repeat on bright flecks.",
+      "reason": "Cool grey granite 3/4 ledge separates cleanly from both grass and beige ashlar stone with zero grass halo, crisp north granite wall depth, energetic pixel-art whitewater chevron caps and steel-blue current streaks dispersed organically with zero 16px stamp grid, and seamless flow synchronization between center m=255 and shore tiles across all 8 visible panels (f0..f7).",
       "fix_prescription": ""
     },
     {
       "id": "beodeul_water_hot_spring",
       "verdict": "PASS",
-      "score": 8.5,
-      "sha256": "4068565a710c773b0a98837c7af45f485dd93c30f8a0e00adfe1fe0cf82c96b3",
+      "score": 8.7,
+      "sha256": "d978545f4977c1f6bc418c7c3eed72bf619b6bc3ce9a79925a79ee2d96c84075",
       "masterSha256s": {
         "masters/beodeul_water_hot_spring-f0.png": "dd1d0d71f6b93c41670336ef906e117d1e90d4e7bb88f0502f120cd988767dc4",
         "masters/beodeul_water_hot_spring-f1.png": "a12305bc546d8e16c216e457ba7f2787b16b5627aab0ad953e70a61377136d65",
@@ -141,9 +141,9 @@
         "masters/beodeul_water_hot_spring-f10.png": "2319f6accd02ab2dee1ab5b21f4d4445f209c2adee57ee1dbd759a0c47e01bef",
         "masters/beodeul_water_hot_spring-f11.png": "d08f8995b3244e3e384c7d21f31a3c96003ea3bd6b926cd74e65030f8098989f"
       },
-      "cellsSha256": "39f4a7999e4f0d68888799e623eb730890a4788cd6de9a210279ff187db23079",
+      "cellsSha256": "4a70f0e9be68becb2373b171ef9185d52c2c420f2fbd066ae1abc9db57b9b79f",
       "defects": [],
-      "reason": "Distinct milky-aquamarine mineral bath (#5490a8..#c4e0e4) in pale travertine rim with delicate cream/sulfur mineral wisps (#e4d6a8, #f2e8c4) across a smooth 12-frame loop (wrap=0.91x center / 1.00x shore). Zero center/shore desync (c_MAD=15.16 vs s_MAD=14.80, luma 169.6\u00b10.09 vs 169.7\u00b10.14, c<->s seam=1.20x), smooth collar (d0->1=1.07x, d1->2=0.62x), and 6.3% 64x64 FFT top-2; slight 1x mineral stipple reads cleanly as steaming spring.",
+      "reason": "Pale travertine mineral 3/4 bank sits cleanly on both grass and stone with zero wrong-ground halo, crisp recessed north rock face, aperiodic milky-aquamarine subsurface clusters and warm mineral glints (slightly dense sparkle texture but authentic pixel clusters with zero Perlin blobs or 16px clone grid), zero m=255 frame seam, and all 8 sampled temporal panels through final wrap panel f11 completely visible and synchronized.",
       "fix_prescription": ""
     }
   ]
