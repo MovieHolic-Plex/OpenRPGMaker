@@ -121,6 +121,43 @@ export function noteVqaRound(book: VqaFinding[], store: TodoStore, round: VqaRou
 }
 
 /**
+ * 단일/영역 맵 화면 검수(mapsOnly)의 결함을 장부에만 기록한다 — 할 일 항목을 열지 않고 직행 보정 흐름을 유지하면서도,
+ * 보정 상한 뒤 남은 막음 결함이 vqaUnofferedBlockers 로 최종 보고(todoReport.complete=false)와 다음 턴 장부에 정확히 남게 한다.
+ */
+export function recordMapVqaLedger(book: VqaFinding[], store: TodoStore, round: VqaRound): void {
+  if (round.problem) return;
+  const seen = new Set<VqaFinding>();
+  for (const d of round.defects) {
+    let f = book.find((old) => vqaSameDefect(old.defect, d) || vqaSameDefect({ ...old.defect, what: old.lastWhat }, d));
+    if (!f) {
+      f = { key: findingKey(d), defect: d, work: vqaClassify(d).fixable, lastRound: round.round, lastWhat: d.what };
+      const kept = store.byKey(f.key);
+      if (kept) { f.itemId = kept.id; f.handed = true; }
+      book.push(f);
+    }
+    f.lastRound = round.round;
+    f.lastWhat = d.what;
+    f.gone = false;
+    f.seen = true;
+    seen.add(f);
+  }
+  for (const f of book) {
+    if (!seen.has(f) && photographed(round, f.defect)) {
+      f.gone = true;
+    }
+  }
+}
+
+/** 보정이 맵을 기준선 상태로 되돌려 바뀐 맵이 0개가 되었을 때, 이번 턴 mapVqa 가 기록한 맵 결함을 사라짐으로 정리한다. */
+export function clearMapVqaLedger(book: VqaFinding[]): void {
+  for (const f of book) {
+    if (f.seen && !f.gone && (!f.defect.target || f.defect.target.kind === "map")) {
+      f.gone = true;
+    }
+  }
+}
+
+/**
  * 앞 턴이 건네지 못한 막음(판이 남지 않았다)을 다시 찍지 않고 바로 건넨다 — 앞 턴의 마지막 검수 뒤로 프로젝트가 그대로라 그림도 그대로다.
  */
 export function handCarriedBlockers(book: readonly VqaFinding[], store: TodoStore, project: Project): { opened: TodoItem[]; offered: VqaDefect[] } {

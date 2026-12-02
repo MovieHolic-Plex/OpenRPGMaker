@@ -16,10 +16,13 @@ import { exteriorLook } from "./interiorExterior";
 import { TIER_MIN_ROOMS } from "../doorHouse";
 import { knownWordCount } from "../unknownWords";
 import { askedPlaceTarget } from "../placeTarget";
+import { placeStyleOf } from "../placeStyles";
+
+const LAYOUT_ONLY_HOUSE_STYLES = new Set(["wizarding", "steampunk", "cyberpunk"]);
 
 export const INTERIOR_CARD = `[Interior interior] make_place({type:"interior", name, style?, layout}) — inns, taverns, shops, libraries, studies, jails, chapels, forges, guild halls, modern/themed rooms.
 - ★ Mandatory direct cell layout (automatic room-template copying is disabled): ALWAYS call find_pieces({style:"<style>", tags:[…]}) first to inspect that chipset's real floors, walls, categories and Korean/English object descriptions, then pass spec.layout to make_place and refine with review_layout. (Do NOT call find_pieces without style for non-fantasy themes, or you will get fantasy v5 ids.)
-- ★ Custom cell layout: put one cell layout in spec.layout — map size, the landmark, the outer wall ring, partition walls (wall to wall), doors on those walls, the entrance, one label per room (floor, purpose), wall_items bound to a wall (windows, shelves, fireplace, beds, stairs up) and floor objects (catalog ids). Code lays it exactly as written — nothing is added, moved, or template-copied for you — and checks it: unknown id, overlap, out of bounds, open walls, unlabelled pockets, wall-face rules, a door that joins nothing, unreachable rooms, landmark placement. A failed check comes back as Rejected / You sent / Fixed call: fix exactly what it names. You get 2 repairs; after that, pieces that still fail are left out and the rest is laid.
+- ★ Custom cell layout: put one cell layout in spec.layout — map size, the landmark, the outer wall ring, partition walls (wall to wall), doors on those walls, the entrance, one label per room (floor, purpose), wall_items bound to a wall (windows, shelves, fireplace, beds, stairs up) and floor objects (catalog ids). Code lays it exactly as written — nothing is added, moved, or template-copied for you — and checks it: unknown id, overlap, out of bounds, open walls, unlabelled pockets, wall-face rules, a door that joins nothing, unreachable rooms, landmark placement. A failed check comes back as Rejected / You sent / Fixed call: fix exactly what it names. You get 2 repairs before remaining invalid pieces are left out; also, if omitting an overlapping piece clears all errors on an earlier call, the build succeeds with placement warnings — always check those warnings and restore any omitted piece with review_layout or edit_place.
 - layout format: ${LAYOUT_FORMAT}
 ${LAYOUT_GRID_RULES.map((r) => `- ${r}`).join("\n")}
 - Ids: the [Interior catalog] card (generated from the chipset's own room tables) lists pieces suggested for this request first, then every floor, wall, carpet, dais, sized table and object id grouped by category with counts, with its footprint and placement kind (h and w pieces go in wall_items). Use exact ids. find_pieces(category, tags) shows a whole category with placement, art rise and the example rooms each piece is used in — furnish every room with several different pieces that serve it, not the first few of the suggested slice. The older rectangle form (regions + openings: ${LAYOUT_FORMAT_REGIONS.replace(/\s+/gu, " ").slice(0, 120)}…) is still accepted.
@@ -48,7 +51,9 @@ export function layoutTableOf(project: Project, spec: PlaceSpec, currentMapId?: 
 
 export const interiorBuilder: PlaceBuilder = {
   id: "interior",
-  accepts: (spec) => spec.type === "interior" || (spec.type === "house" && hasLayout(spec)),
+  accepts: (spec) =>
+    spec.type === "interior"
+    || (spec.type === "house" && (hasLayout(spec) || LAYOUT_ONLY_HOUSE_STYLES.has(placeStyleOf(spec) ?? ""))),
   async prepare(spec) {
     const id = interiorTilesetOf({ maps: {}, tilesets: {} } as never, spec).tilesetId;
     if (HAND_INTERIOR_SPECS[id]) await preloadBundledTilesetDefinitions([id]);

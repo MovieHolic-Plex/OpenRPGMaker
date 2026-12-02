@@ -1129,10 +1129,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 
 ## 빌더가 하는 것 / 못 하는 것
 
-- 실내(`builders/interior.ts`, 손 도트 v5 — 주인공 물건이 고른 칩셋보다 v5 에 더 많이 있으면 v5 로): 방 종류 낱말 → layout, 주인공 물건(부품 사전 낱말, 「큰」은 가장 큰 것) 자리 찾기·견본 가구 밀어내기·도달 재검사,
-  빈 바닥 덩이를 방 쓰임 한 벌로 메우기(≤15%), 올라가는 계단 → 위층(남쪽 출구 없음)·양방향 이동, 계단은 맨 북쪽 바깥 벽 방에, `dressing` 아늑하게.
-  장소 견본(`builders/interiorVenues.ts`, 천문대 관측 홀·선술집 통나무 홀)은 **새로 짓는 방에 깔지 않는다**(2026-10-29) — 이미 그 견본으로 지은 방을 설계 없이 고칠 때만 다시 쓴다.
-  방은 모델 설계(`zones[].design`)로 선다 — 아래 「방은 모델이 설계한다」.
+- 실내(`builders/interior.ts`, 손 도트 v5 및 테마 칩셋 실내): **2026-12-02부터 자동 견본 복사·자동 가구 채우기(`buildTierAroundLayout`·`buildTier`·`buildVenue`·`pickTemplate`·`vignettes`·`fillBare`·`dressEmptyRooms`·`dress_room`)가 완전히 배제되었다.** 모든 실내는 LLM 이 `find_pieces` 로 실제 칩셋 부품 id 를 확인한 뒤 `spec.layout` 으로 직접 셀 단위 설계해 짓고 `review_layout` / `edit_place(layoutPatch)` 로 보완한다(`!hasLayout(spec)` 은 즉시 거절). (역사 기록: 2026-10-29~11월 구경로의 `zones[].design`·자동 빈 바닥 채우기·3회 바운스 폴백은 아래 2026-12-02 절에서 제거됨.)
   북쪽 출구(`exits:["north"]`·「북쪽 뒷문」): 맨 북쪽 방 북벽 발치에 `locked door`(쇠띠 나무문, 서 있는 문 그림)를 놓고 벽면에 `round arch` 문틀을 함께 걸어(문만 두면 벽장처럼 읽혔다) 작은 뒷방을 지어 양방향으로 잇는다. 동·서 출구는 못 함(보고됨).
   요청한 주인공 물건이 최종 맵에 없으면 `anchor-missing` 실패 검사로 센다(되돌리기·완료 관문에 걸린다).
 - 마을(`village.ts` → `author_beodeul_town`), 던전·동굴(`dungeon.ts` → `author_dungeon`), 일본 도시 거리·집(`jpCity.ts` → `compose_jp_city_street`·`compose_jp_region`·jp 실내).
@@ -1166,11 +1163,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   빈 시작 맵은 같은 id 로 다시 쓴다(시작 위치는 남쪽 가운데 걸을 수 있는 칸). 방 여러 개(주막 + 뒷방)는 둘째 구역부터 등록 방을 새 맵으로 가져와 첫 방의 북벽 밑 걸을 수 있는 칸(들어오는 칸에서 먼 순)과 그 방의 들어오는 칸을 `create_transfer_pair` 로 잇는다. 등록 방은 종류마다 한 장뿐이라 방 그림은 판마다 같다. 주인공 물건은 등록 방 가구 그대로다(경고). 조선 지식 카드는 조선 낱말이 있거나 지금 맵이 joseon_baram 일 때만 싣는다.
   같은 함수가 일본 현대 낱말(일본·도쿄·오사카·교토…, 센고쿠·에도 낱말이 없을 때)이 있는 village 를 `jp-modern` 으로 보내 일본 빌더가 짓게 한다. 무협(무림·강호·객잔·문파)은 전용 칩셋이 번들에 없어 마을·실내가 버들항·v5 로 지어지고 missingArt 로 알린다.
 - 한국 현대 실내(`make_place`의 `type:"house"`, `style:"kr-modern"`)는 `hints.program`이 없으면 시설 카탈로그에서 장소 이름과 테마를 찾는다. 오래된 아파트는 복도·계단이 있는 기존 `mc_old_apartment`, 만화 카페는 부스와 책장이 있는 `mc_manga_cafe`로 짓는다. 일반 카페·편의점은 기존 구성을 쓰고, 장소의 쓰임이 그대로인 편집은 저장된 프로그램과 씨앗을 이어받는다.
-- 마법 학교(`builders/wizarding.ts`, `style:'wizarding'`, 조선 다음·실내 빌더 앞, 2026-10-28): 요청·명세에 마법학교·기숙사·호그와트·마법 수업·퀴디치 낱말이 있으면 실내·마을 명세의 style 을 `wizarding` 으로(`localizeCultureSpec`, 명세 낱말이 요청 낱말보다 먼저).
-  구역(방)마다 `build_wizarding_space` 한 번 — 공간은 이름 낱말로: 휴게실·기숙사 침실·복도(shared 변형)·연회장/입학 홀·마법약 교실(교실·수업)·도서관(서재·연구실)·병동·온실·부엉이 탑·천문탑/시계탑(clocktower)·우체국·지팡이 가게·과자점 창고·퀴디치·호수·숲 마차, 일반 「홀」은 맨 뒤. 첫 방은 장소 이름이 먼저(「천문탑 관측실」).
-  첫 방에 남문(정문) + 다른 방 셋까지 북·동·서 문을 내고 다른 방의 남문과 `create_transfer_pair` 로 잇는다(넷째 방부터는 경고). 시드는 요청 해시, density 는 size.
-  주인공 물건은 세트 기물 이름으로 찾아 `furniture` 로 먼저 놓고, 없으면 가장 가까운 기물로 바꿔 경고한다(망원경 → 검사 열람대, 별자리표·지도 → 양피지 기록 탁자). 판타지 v5 로 도망가지 않는다 —
-  예전에는 「주인공 물건이 v5 에 더 많으면 v5」로 학교가 통나무 여관풍이 됐고, wizarding_world 로 방 종류 견본을 지으면 가구 없는 빈 돌방 다섯이 섰다.
+- 마법 학교(`builders/wizarding.ts`, `style:'wizarding'`): 야외(`type:"village"|"street"`)만 `WIZARDING_BUILDER` 프리셋(`courtyard`·`hogsmeade`·`quidditch`)으로 짓는다. **2026-12-02부터 실내(`type:"interior"|"house"`)는 `steampunk`·`cyberpunk` 와 동일하게 `interiorBuilder` 로 라우팅되어 `find_pieces({style:"wizarding"})` + `spec.layout` 직접 설계를 요구한다.** (역사 기록: 2026-10-28 구경로의 `build_wizarding_space` 프리셋 실내 자동 복사는 2026-12-02 배제됨.)
 - 두 선택 대화 장면(`scene.ts`, 동사 `add_scene`): 확정 연애 기획(romance-scene 계약)이 있으면 `author_romance_scene` → 상대 그림을 짝 얼굴 칩으로 바꾸고 상대 줄 앞에만 얼굴(`withSpeakerFaces`, 주인공 줄은 얼굴 지움) → `inspect_romance_scene`.
   현대 무대(일본 도시·학교 칩셋)인데 주인공이 판타지 기본 걷기 그림이면 `upsert_actor` 로 남학생 칩(짝 얼굴 포함)으로 갈아입힌다(외형 프리셋을 쓰는 배우는 그대로).
   계약이 없으면 `place_npc` 한 번(첫 대화 + 선택별 반응·자기 스위치 A/B + 선택별 재대화 쪽)을 세우고 `runSceneTest` 로 두 선택·재대화를 돌린다. 출하 플레이어 확인 `scripts/qa/runtime/v2-romance-scene.scenario.mjs`.
@@ -1389,7 +1382,7 @@ bun scripts/qa/assistant-v2/specBank.mts run --out B && bun scripts/qa/assistant
 
 **어떻게.** 모델은 청사진에 이름과 한 줄만 적고, 레코드는 결정적 함수가 짓는다.
 - 청사진 칸(`src/project/gameBlueprint.ts`): `cast{hero, companions[≤3], boss}`(name·role·looks·bio·skill) · `world{name, premise, rules[≤4], tones}` · `items[≤8]`. 다시 쓰기가 칸을 빼면 앞 청사진 것을 물려받는다(`tools/verbs/blueprint.ts`).
-- 빌더 `story/draftCast.ts` `applyDraftCast(project, request)`: 세계 허리가 비었으면 world(없으면 오프닝·목표·요청 글)로 채우고, 주인공 이름·이 게임 직업(주인공 직업이 프리셋일 때), 동료 2명 이상(배우·직업·대표 기술, 싸우는 게임만 시작 파티), 인물 소개 `project.characters[<배우 id>]`·보스는 `characters.boss`, 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건, 싸우는 게임에 이 게임 적이 0이면 보스 적. id 는 `*_cast_*` 고정이라 두 번 돌아도 같다. cast 가 비면 파티·청사진에서 채운다(대체 이름 리안·세라·카이·유나).
+- 빌더 `story/draftCast.ts` `applyDraftCast(project, request)`: 세계 허리가 비었으면 world(없으면 오프닝·목표·요청 글)로 채우고, 주인공 이름·이 게임 직업(주인공 직업이 프리셋일 때), 청사진에 명시된 동료(배우·직업·대표 기술, 싸우는 게임만 시작 파티), 인물 소개 `project.characters[<배우 id>]`·보스는 `characters.boss`, 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건, 싸우는 게임에 이 게임 적이 0이면 보스 적. id 는 `*_cast_*` 고정이라 두 번 돌아도 같다. **2026-12-02부터 고정 대체 동료(`리안·세라·카이·유나`) 자동 주입은 제거되어, 청사진 cast·기존 파티에 없는 동료는 임의로 끼워 넣지 않는다.**
 - 끝맺음 단계 `finish/stages/draft-cast.ts`(assembly 128 — 출하 기본값 130 앞, 주인공 이름을 먼저 정한다). 팀 실행 첫 MVP 는 맵 담당만 돌아 이 단계가 안 타므로 `scripts/lib/piTeamRuntime.ts` 의 finish 가 병합본에 같은 함수를 부른다(`firstMvpRoute(base, task).team`).
 - 팀장 지시문 `FIRST_MVP_DATA_RULE`(`piAgent/team.ts`): 맵 배정 뒤 assign_task_agent mode=project 로 자료 한 번.
 - 게임 하나 요청은 `set_world_canon` · `upsert_character_profile` 을 처음부터 싣는다(`tools/toolExposure.ts` `WHOLE_GAME_ALWAYS`).

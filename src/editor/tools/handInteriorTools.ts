@@ -1016,9 +1016,9 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     if (!tileset) throw new ToolError(`타일셋 ${tilesetId} 이 없다`, { code: "tileset-not-found" });
     const shape = handInteriorShapeFromPlan((args as unknown as HandInteriorInput).plan ?? []);
     // 틈=문 맞춤·문 앞 매트는 손 도트 실내(판타지) 문법이다. 일본 집·스토어 칩셋은 문을 기물(door·sidedoor)로 단다.
-    // noAutoDoormat === true(LLM spec.layout 직접 설계)면 자동 발깔개를 끼워 넣지 않는다.
-    const fitsGapDoors = tilesetId === HAND_INTERIOR_TILESET_ID && args.noAutoDoormat !== true;
-    let input = fitsGapDoors ? withDoormat(args as unknown as HandInteriorInput, shape) : args as unknown as HandInteriorInput;
+    // noAutoDoormat === true(LLM spec.layout 직접 설계)면 자동 발깔개 삽입(withDoormat)만 건너뛰고, 명시적 doormat 경고는 유지한다.
+    const fitsGapDoors = tilesetId === HAND_INTERIOR_TILESET_ID;
+    let input = fitsGapDoors && args.noAutoDoormat !== true ? withDoormat(args as unknown as HandInteriorInput, shape) : args as unknown as HandInteriorInput;
     let furnished: ReturnType<typeof furnishRooms>["perRoom"] | undefined;
     let vignetteRooms: ReturnType<typeof furnishWithVignettes>["perRoom"] | undefined;
     let designRooms: ReturnType<typeof furnishFromDesign>["perRoom"] | undefined;

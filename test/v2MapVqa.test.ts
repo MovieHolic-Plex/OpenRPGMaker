@@ -399,6 +399,9 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     for (const style of ["wizarding", "steampunk", "cyberpunk", "kr-modern"] as const) {
       expect(builderFor({ type: "interior", name: "테스트 방", style } as never)?.id, style).toBe("interior");
     }
+    for (const style of ["wizarding", "steampunk", "cyberpunk"] as const) {
+      expect(builderFor({ type: "house", name: "테스트 집", style, preset: "workshop" } as never)?.id, `${style}:house`).toBe("interior");
+    }
     const base = createBlankProject();
     const drafted = draftPeople(base, undefined);
     expect(drafted.companions).toEqual([]);

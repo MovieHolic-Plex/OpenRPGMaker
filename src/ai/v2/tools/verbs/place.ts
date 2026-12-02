@@ -304,7 +304,7 @@ export function placeVerbs(c: VerbContext) {
       // Also bounce layout-only themed interiors (sengoku, murim, campus, gothic, modern) so they receive their real chipset catalog and build via spec.layout.
       // 자동 견본 복사 배제(2026-12-02): interiorBuilder 로 가는 실내는 hints.door 여부·반복 횟수와 무관하게
       // 반드시 LLM 이 직접 작성한 spec.layout 을 요구한다(3회 바운스 뒤 자동 견본 폴백 및 designMissingRooms 경로 차단).
-      const requiresDirectInteriorLayout = spec.type === "interior" && !hasLayout(spec) && builderFor(spec)?.id === "interior"
+      const requiresDirectInteriorLayout = (spec.type === "interior" || spec.type === "house") && !hasLayout(spec) && builderFor(spec)?.id === "interior"
         && (buildsHandInterior(run.ctx.project, spec)
           || !!gameInteriorTable(run.ctx.project, run.ctx.currentMapId)
           || !!HAND_INTERIOR_SPECS[layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId)]);

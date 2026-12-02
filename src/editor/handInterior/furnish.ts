@@ -177,7 +177,8 @@ export function furnishRooms(base: HandInteriorInput, rooms: readonly LayoutRoom
     const tryPut = (it: InteriorTemplateItem): boolean => {
       if (isDoorMat(it)) {
         // beodeul_city 의 door mat(49619)은 짙은 테두리의 밝은 직사각 상자처럼 보여 남쪽 출구 앞을 막는 장애물로 읽힌다 — 출구 바닥을 비워 둔다.
-        if (tilesetId === "beodeul_city" || !roomOwnsExit) return false;
+        // 2칸 폭 매트를 1칸 출구에 맞추면 한 칸이 출구 옆 벽 앞에 빗겨 앉으므로 폭 2 미만 출구도 건너뛴다.
+        if (tilesetId === "beodeul_city" || !roomOwnsExit || composed.exit.width < 2) return false;
         const snapped: InteriorTemplateItem = { ...it, x: composed.exit.x, y: composed.exit.y - 1 };
         return tryPutIn(snapped, taken, inside);
       }

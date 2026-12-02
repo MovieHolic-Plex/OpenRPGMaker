@@ -18,7 +18,7 @@ import {
   type VqaScope,
   type VqaShotPlanOptions,
 } from "../judge/vqa";
-import { closeVqaUnchanged, handCarriedBlockers, noteVqaRound } from "./vqaItems";
+import { clearMapVqaLedger, closeVqaUnchanged, handCarriedBlockers, noteVqaRound, recordMapVqaLedger } from "./vqaItems";
 import { familyOfProviderId } from "../../assistantRoles";
 import { runBaseOf, type PiAssistantV2Env } from "../shared/env";
 import { projectFingerprint } from "../loop/continuation";
@@ -39,6 +39,7 @@ export interface MapVqaOutcome {
 /** vqaStep = ⑥ 전체 게임 화면 검수 · mapVqaStep = 단일/영역 맵 변경 뒤 사진 촬영 적대적 VQA. */
 export function turnVqa(turn: TurnContext) {
   const { io, store, state, vqaRounds, vqaBook } = turn;
+  let lastMapVqaFingerprint: string | undefined;
   const runVqaRound = async (
     env: PiAssistantV2Env,
     options?: { readonly scope?: VqaScope; readonly shotOptions?: VqaShotPlanOptions; readonly maxRounds?: number },
@@ -148,12 +149,17 @@ export function turnVqa(turn: TurnContext) {
     if (state.vqaDone) return empty;
     const changed = changedVisualMapIds(runBaseOf(env), env.ctx.project);
     if (!changed.size) {
+      // 보정으로 유일하게 바뀐 맵이 기준선 상태로 복원된 경우: 앞 판의 막음 결함이 최종 보고에 유령처럼 남지 않도록 깨끗한 판으로 대체한다.
+      if (vqaRounds.length > 0 && !vqaClean(vqaRounds.at(-1)!)) {
+        vqaRounds.push({ round: vqaRounds.length + 1, shots: [], defects: [], ms: 0, reviewer: "reverted-to-baseline" });
+        clearMapVqaLedger(vqaBook);
+      }
       state.vqaDone = true;
       return empty;
     }
     const fingerprint = projectFingerprint(env.ctx.project);
     const prevRound = vqaRounds.at(-1);
-    if (prevRound && !prevRound.problem && fingerprint && fingerprint === state.vqaReviewedFingerprint) {
+    if (prevRound && !prevRound.problem && fingerprint && (fingerprint === lastMapVqaFingerprint || fingerprint === state.vqaReviewedFingerprint)) {
       const outside = prevRound.defects.filter((d) => !vqaClassify(d).fixable);
       const fixable = prevRound.defects.filter((d) => vqaClassify(d).fixable);
       const blockers = fixable.filter((d) => d.severity === "blocker");
@@ -168,7 +174,7 @@ export function turnVqa(turn: TurnContext) {
       state.vqaDone = true;
       return { ran: true, skipped: true, blockers, polish, outside, round: prevRound };
     }
-    state.vqaReviewedFingerprint = fingerprint;
+    lastMapVqaFingerprint = fingerprint;
     const repairCap = options?.repairCap ?? 1;
     const maxRounds = repairCap + 1;
     const round = await runVqaRound(env, {
@@ -184,10 +190,17 @@ export function turnVqa(turn: TurnContext) {
       state.vqaDone = true;
       return { ran: true, blockers: [], polish: [], outside: [], problem: round.problem, round };
     }
+    recordMapVqaLedger(vqaBook, store, round);
     const outside = round.defects.filter((d) => !vqaClassify(d).fixable);
     const fixable = round.defects.filter((d) => vqaClassify(d).fixable);
     const blockers = fixable.filter((d) => d.severity === "blocker");
     const polish = fixable.filter((d) => d.severity === "polish");
+    // 고칠 수 있는 막음 결함이 남아 있으면 reviewedFingerprint 를 저장하지 않는다 — 다음 전체 검수 턴이 이 지문으로 촬영을 건너뛰며 막음을 숨기지 않게 한다.
+    if (blockers.length === 0) {
+      state.vqaReviewedFingerprint = fingerprint;
+    } else {
+      state.vqaReviewedFingerprint = undefined;
+    }
     for (const d of outside) {
       env.emit({ type: "execution_status", name: "v2.vqa.outside", ok: false, summary: vqaLedgerLine(d).slice(0, 600), data: { round: round.round, defect: d } });
     }

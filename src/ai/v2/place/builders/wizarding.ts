@@ -6,7 +6,6 @@ import { askedPlaceTarget } from "../placeTarget";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
-import { hasLayout } from "./interiorLayoutBuild";
 import { stableHash } from "./joseon";
 import { placeStyleOf, presetLine, presetOf, unknownPreset, type PlacePreset } from "../placeStyles";
 
@@ -269,10 +268,10 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const WIZARDING_BUILDER: PlaceBuilder = {
   id: "wizarding",
-  // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
+  // 자동 견본 복사 배제(2026-12-02): 실내(type:"interior"·"house")는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "wizarding"
-    && (spec.type === "village" || spec.type === "street" || (spec.type === "house" && !hasLayout(spec))),
+    && (spec.type === "village" || spec.type === "street"),
   build,
 };
 
