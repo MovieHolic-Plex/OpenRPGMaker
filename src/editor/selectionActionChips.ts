@@ -259,6 +259,8 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
 /**
  * 영역을 놓은 순간 입력창에 초점을 준다.
  * 도킹/플로팅 어느 쪽이든 프롬프트 입력이 먼저이므로 입력창이 열려 있으면 항상 초점을 준다.
+ * 브라우저가 직전 마우스 릴리스나 레이아웃 반영 타이밍으로 동기 focus 를 놓치면
+ * 다음 프레임에 한 번 더 보정한다(이미 다른 입력/모달로 옮겨 갔으면 뺏지 않는다).
  */
 export function focusSelectionActionPrompt(bar: HTMLElement): void {
   const composer = bar.querySelector?.(".selection-action-drawer-composer") as HTMLElement | null | undefined;
@@ -266,6 +268,23 @@ export function focusSelectionActionPrompt(bar: HTMLElement): void {
   const prompt = bar.querySelector?.(".selection-action-prompt") as HTMLTextAreaElement | null | undefined;
   if (!prompt || typeof prompt.focus !== "function") return;
   prompt.focus({ preventScroll: true });
+  if (
+    typeof document !== "undefined"
+    && document.activeElement !== prompt
+    && typeof requestAnimationFrame === "function"
+  ) {
+    requestAnimationFrame(() => {
+      if (!bar.isConnected || composer.hidden) return;
+      const active = document.activeElement;
+      const isCanvasOrBody =
+        !active
+        || active === document.body
+        || active === document.documentElement
+        || active.tagName === "CANVAS";
+      if (!isCanvasOrBody) return;
+      prompt.focus({ preventScroll: true });
+    });
+  }
 }
 
 function fallbackActions(): readonly SelectionQuickAction[] {

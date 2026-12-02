@@ -222,7 +222,8 @@ export class DragOperationHandler {
     if (operation.kind === "select") {
       this.updateSelectionDrag(operation, point);
       if (editorState.get().tool !== "wfc") {
-        requestAiSelectionContext(editorState.get().selection);
+        // 선택 영역 바의 프롬프트가 곧바로 초점을 받도록 우측 조수 입력으로 초점을 뺏지 않는다.
+        requestAiSelectionContext(editorState.get().selection, false);
         this.deps.onRegionSelectionCommitted?.();
       }
     } else if (operation.kind === "eventMove") {

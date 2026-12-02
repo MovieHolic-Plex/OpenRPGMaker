@@ -162,7 +162,7 @@ import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOve
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
 import { repositionCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
-import { commandBarSelectionSlot } from "@/editor/panels/canvasCommandBar";
+import { commandBarSelectionSlot, syncCommandBarSelection } from "@/editor/panels/canvasCommandBar";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
   focusSelectionActionPrompt,
@@ -1083,6 +1083,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.navigationResizeObserver = new ResizeObserver(() => {
       this.overlayGeometryReadAtMs = 0;
       this.hostGeometryCache = null;
+      this.scale.updateBounds?.();
       markEditRenderActive(this.game);
       this.syncNavigationGeometry();
     });
@@ -1129,6 +1130,7 @@ export class EditScene extends PhaserRuntime.Scene {
     ) {
       this.fittingNavigationCanvas = true;
       try {
+        this.scale.getParentBounds?.();
         this.scale.resize(cssWidth, cssHeight);
       } finally {
         this.fittingNavigationCanvas = false;
@@ -4115,6 +4117,7 @@ export class EditScene extends PhaserRuntime.Scene {
       if (dock) {
         popup.classList.add("is-docked");
         dock.append(popup);
+        syncCommandBarSelection();
       } else {
         popup.classList.add("build-palette-floating");
         popup.style.left = "0px";
@@ -4140,6 +4143,7 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     this.positionBuildPaletteOverlay(selection);
     if (wantPromptFocus && kind === "chips" && this.buildPalettePopup) {
+      if (this.buildPalettePopup.classList.contains("is-docked")) syncCommandBarSelection();
       focusSelectionActionPrompt(this.buildPalettePopup);
     }
     this.renderRegionTaskBadge();
@@ -4233,12 +4237,14 @@ export class EditScene extends PhaserRuntime.Scene {
   }
 
   private clearBuildPaletteOverlay(): void {
+    const wasDocked = this.buildPalettePopup?.classList.contains("is-docked") ?? false;
     this.buildPalettePopup?.remove();
     this.buildPalettePopup = null;
     this.buildPalettePopupKey = "";
     this.buildPalettePopupSize = null;
     this.buildPalettePopupObserver?.disconnect();
     this.buildPalettePopupObserver = null;
+    if (wasDocked) syncCommandBarSelection();
   }
 
   /**
