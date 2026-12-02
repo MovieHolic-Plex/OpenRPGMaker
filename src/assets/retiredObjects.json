@@ -37,6 +37,218 @@
       "hand-interior:healing machine": {
         "reason": "Hydrogen 전수 감사 P0 (그림판 스타일 평면 흰색 상자에 원색 빨강/초록 버튼) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-healing-machine 로 대체 (2026-12-01)",
         "replacedBy": "hand-interior:ai-ogv2-healing-machine"
+      },
+      "hand-interior:counter 1x1": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 카운터에 두꺼운 순흑(#000000) 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-counter-1x1 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-counter-1x1"
+      },
+      "hand-interior:counter 2x1": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 카운터에 두꺼운 순흑(#000000) 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-counter-2x1 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-counter-2x1"
+      },
+      "hand-interior:covered furniture": {
+        "reason": "Hydrogen 전수 감사 P0 (음영 거의 없는 거대한 흰색 단색 덩어리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-covered-furniture 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-covered-furniture"
+      },
+      "hand-interior:fish tank": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 직사각형 어항에 순흑(#000000) 테두리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-fish-tank 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-fish-tank"
+      },
+      "hand-interior:gilded wardrobe": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 흰색/금색 옷장) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-gilded-wardrobe 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-gilded-wardrobe"
+      },
+      "hand-interior:guild lockers": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 정면 사물함에 조악한 숫자 표기) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-guild-lockers 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-guild-lockers"
+      },
+      "hand-interior:chocobo": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣에 원색 노란색 단조로운 표현) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-chocobo 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-chocobo"
+      },
+      "hand-interior:elven harp": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣 하프에 순흑(#000000) 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-elven-harp 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-elven-harp"
+      },
+      "hand-interior:magitek armor": {
+        "reason": "Hydrogen 전수 감사 P0 (조악한 정면 로봇 형태에 순흑 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-magitek-armor 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-magitek-armor"
+      },
+      "hand-interior:rocking horse": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣 목마) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-rocking-horse 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-rocking-horse"
+      },
+      "hand-interior:stained glass": {
+        "reason": "Hydrogen 전수 감사 P0 (원색 격자 블록으로만 이루어진 조악한 스테인드글라스) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-stained-glass 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-stained-glass"
+      },
+      "hand-interior:tall stained window": {
+        "reason": "Hydrogen 전수 감사 P0 (원색 사각 블록으로만 이루어진 조악한 스테인드글라스) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-tall-stained-window 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-tall-stained-window"
+      },
+      "hand-interior:barrel:apple": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-apple 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-apple"
+      },
+      "hand-interior:barrel:crab": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-crab 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-crab"
+      },
+      "hand-interior:barrel:fish+ice": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-fish-ice 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-fish-ice"
+      },
+      "hand-interior:barrel:fish": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-fish 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-fish"
+      },
+      "hand-interior:barrel:fishg": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-fishg 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-fishg"
+      },
+      "hand-interior:barrel:fishr": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-fishr 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-fishr"
+      },
+      "hand-interior:barrel:grape": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-grape 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-grape"
+      },
+      "hand-interior:barrel:potato": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-potato 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-potato"
+      },
+      "hand-interior:barrel:shell": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-shell 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-shell"
+      },
+      "hand-interior:barrel:squid": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-barrel-squid 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-barrel-squid"
+      },
+      "hand-interior:great stone brazier lit": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 화로) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-great-stone-brazier-lit 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-great-stone-brazier-lit"
+      },
+      "hand-interior:great stone brazier": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선이 두드러진 화로) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-great-stone-brazier 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-great-stone-brazier"
+      },
+      "hand-interior:long hearth 3": {
+        "reason": "Hydrogen 전수 감사 P0 (가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-long-hearth-3 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-long-hearth-3"
+      },
+      "hand-interior:long hearth 4": {
+        "reason": "Hydrogen 전수 감사 P0 (가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-long-hearth-4 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-long-hearth-4"
+      },
+      "hand-interior:long hearth 5": {
+        "reason": "Hydrogen 전수 감사 P0 (가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-long-hearth-5 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-long-hearth-5"
+      },
+      "hand-interior:long hearth 6": {
+        "reason": "Hydrogen 전수 감사 P0 (가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-long-hearth-6 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-long-hearth-6"
+      },
+      "hand-interior:accessory case": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 캐비닛에 원색(빨강/시안)이 튀고 디테일이 거침) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-accessory-case 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-accessory-case"
+      },
+      "hand-interior:bread shelf pie": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 선반에 단색 파이가 엉성함) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-bread-shelf-pie 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-bread-shelf-pie"
+      },
+      "hand-interior:case scroll": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 외곽선과 지저분한 상단 진열 표현) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-case-scroll 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-case-scroll"
+      },
+      "hand-interior:chained bookcase": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 책장에 사슬 묘사가 지저분하고 가독성 저하) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-chained-bookcase 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-chained-bookcase"
+      },
+      "hand-interior:display apple": {
+        "reason": "Hydrogen 전수 감사 P0 (순흑(#000000) 외곽선과 거칠고 평면적인 진열물) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-display-apple 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-display-apple"
+      },
+      "hand-interior:display bread": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 진열대) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-display-bread 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-display-bread"
+      },
+      "hand-interior:meat hooks": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 틀에 순흑(#000000) 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-meat-hooks 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-meat-hooks"
+      },
+      "hand-interior:hammock": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 해먹) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-hammock 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-hammock"
+      },
+      "hand-interior:mimic": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-mimic 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-mimic"
+      },
+      "hand-interior:pew": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 장의자) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-pew 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-pew"
+      },
+      "hand-interior:roundtable": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 원탁) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-roundtable 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-roundtable"
+      },
+      "hand-interior:school desk": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 책상) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-school-desk 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-school-desk"
+      },
+      "hand-interior:ship bunk": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 선실 침대에 두꺼운 순흑(#000000) 외곽선) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-ship-bunk 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-ship-bunk"
+      },
+      "hand-interior:theater seat": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 극장 의자) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-theater-seat 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-theater-seat"
+      },
+      "hand-interior:treasure chest open": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 열린 보물 상자) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-treasure-chest-open 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-treasure-chest-open"
+      },
+      "hand-interior:treasure chest": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 보물 상자) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-treasure-chest 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-treasure-chest"
+      },
+      "hand-interior:archery target": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 과녁) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-archery-target 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-archery-target"
+      },
+      "hand-interior:arena fence 3": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선과 평면 정면 울타리) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-arena-fence-3 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-arena-fence-3"
+      },
+      "hand-interior:blackboard": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 칠판) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-blackboard 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-blackboard"
+      },
+      "hand-interior:cannon north": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 대포) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-cannon-north 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-cannon-north"
+      },
+      "hand-interior:cask rack": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 술통 거치대) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-cask-rack 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-cask-rack"
+      },
+      "hand-interior:gate winch": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑(#000000) 외곽선의 도르래) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-gate-winch 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-gate-winch"
+      },
+      "hand-interior:kitchen sink": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 회색 상자 싱크대에 조악한 수도꼭지) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-kitchen-sink 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-kitchen-sink"
+      },
+      "hand-interior:leaf lantern": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 초록/흰색 원형의 조악한 등불) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-leaf-lantern 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-leaf-lantern"
+      },
+      "hand-interior:steam vent": {
+        "reason": "Hydrogen 전수 감사 P0 (거의 비어 있는 어두운 칸에 흰 점 몇 개만 있는 증기구) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-steam-vent 로 대체 (2026-12-01)",
+        "replacedBy": "hand-interior:ai-ogv2-steam-vent"
       }
     },
     "atlas_cartography": {
@@ -193,6 +405,34 @@
       "bd-pick-wizard-tower-low-wall": {
         "gallery": 654,
         "reason": "명암·질감 없는 균일한 회색 벽돌 격자(fillRect 느낌)로 구성된 평면 담장"
+      },
+      "bd-pick-aqueduct-sewer-secret-door": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 외곽선 직사각형에 점 하나만 있는 조악한 비밀문) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-pick-aqueduct-sewer-secret-door 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-pick-aqueduct-sewer-secret-door"
+      },
+      "bd-out-ivy-corner": {
+        "reason": "Hydrogen 전수 감사 P0 (빈약한 2톤 도트 덩굴 조각으로 형태와 밀도가 부족함) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-out-ivy-corner 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-out-ivy-corner"
+      },
+      "bd-out-ivy": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 2톤 도트 담쟁이로 입체감과 형태가 조악함) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-out-ivy 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-out-ivy"
+      },
+      "bd-pick-sea-cave-vines-2": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 2톤 도트 덩굴로 명암과 디테일이 조악함) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-pick-sea-cave-vines-2 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-pick-sea-cave-vines-2"
+      },
+      "bd-pick-temple-ruins-vines-2": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 2톤 도트 덩굴로 명암과 디테일이 조악함) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-pick-temple-ruins-vines-2 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-pick-temple-ruins-vines-2"
+      },
+      "bd-pick-volcano-cave-hanging-chain": {
+        "reason": "Hydrogen 전수 감사 P0 (단순 회색 직선 사슬로 입체감과 질감이 전혀 없음) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-pick-volcano-cave-hanging-chain 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-pick-volcano-cave-hanging-chain"
+      },
+      "bd-pick-volcano-cave-lava-strip": {
+        "reason": "Hydrogen 전수 감사 P0 (MS-Paint풍 단색 용암 덩어리로 질감과 명암이 조악함) → Carbon Medium(object-gen-v2) 재작화 bd-ogv2-pick-volcano-cave-lava-strip 로 대체 (2026-12-01)",
+        "replacedBy": "bd-ogv2-pick-volcano-cave-lava-strip"
       }
     },
     "desert_east": {
@@ -713,6 +953,14 @@
       "jb-gn_sarip_stone": {
         "gallery": 4400,
         "reason": "broken split fragments, mismatched cells"
+      },
+      "jb-cav_moss": {
+        "reason": "Hydrogen 전수 감사 P0 (단순 3색 녹색 뭉치로 디테일과 형태가 조악한 이끼) → Carbon Medium(object-gen-v2) 재작화 jb-ogv2-cav_moss 로 대체 (2026-12-01)",
+        "replacedBy": "jb-ogv2-cav_moss"
+      },
+      "jb-in_dais_side_l": {
+        "reason": "Hydrogen 전수 감사 P0 (단순 3색 평면 나무 판자 사각형 조각) → Carbon Medium(object-gen-v2) 재작화 jb-ogv2-in_dais_side_l 로 대체 (2026-12-01)",
+        "replacedBy": "jb-ogv2-in_dais_side_l"
       }
     },
     "jp_city": {
@@ -2371,6 +2619,26 @@
       "mc-trash-bin": {
         "gallery": 9518,
         "reason": "굵은 검정 외곽선에 단색 회색·녹색 가로 띠만 칠한 쓰레기통"
+      },
+      "mc-in-pb-file-cabinet": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 회색 서류함) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-pb-file-cabinet 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-pb-file-cabinet"
+      },
+      "mc-in-pb-vending": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 전혀 없는 평면 정면 자판기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-pb-vending 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-pb-vending"
+      },
+      "mc-in-sc-cleaning-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 회색 청소함) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-sc-cleaning-locker 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-sc-cleaning-locker"
+      },
+      "mc-in-sc-copy-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 회색 복사기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-sc-copy-machine 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-sc-copy-machine"
+      },
+      "mc-in-sc-med-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 흰색 약품장) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-sc-med-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-sc-med-shelf"
       }
     },
     "modern_city": {
@@ -3245,6 +3513,190 @@
       "mc-street-ns-section": {
         "gallery": 5129,
         "reason": "명암 없는 가느다란 단색 회색 가로 띠 형태의 단순 도로 조각"
+      },
+      "mc-prop-kr-city-bus-blue-r": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 시내버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-city-bus-blue-r 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-city-bus-blue-r"
+      },
+      "mc-prop-kr-city-bus-r": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 시내버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-city-bus-r 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-city-bus-r"
+      },
+      "mc-prop-kr-express-bus-r": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 고속버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-express-bus-r 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-express-bus-r"
+      },
+      "mc-prop-kr-firetruck-r": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-firetruck-r 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-firetruck-r"
+      },
+      "mc-prop-kr-intercity-bus-r": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 시외버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-intercity-bus-r 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-intercity-bus-r"
+      },
+      "mc-prop-kr-maeul-bus-r": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 마을버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-maeul-bus-r 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-maeul-bus-r"
+      },
+      "mc-in-r13-jumbo-park-box-truck-e": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 트럭) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r13-jumbo-park-box-truck-e 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r13-jumbo-park-box-truck-e"
+      },
+      "mc-veh-bus-a": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-bus-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-bus-a"
+      },
+      "mc-veh-bus-c": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-bus-c 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-bus-c"
+      },
+      "mc-veh-firetruck-a": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-firetruck-a"
+      },
+      "mc-veh-firetruck-b": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-firetruck-b"
+      },
+      "mc-veh-firetruck-c": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-c 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-firetruck-c"
+      },
+      "mc-prop-blossom-a": {
+        "reason": "Hydrogen 전수 감사 P0 (단순한 막대사탕형 둥근 나무와 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-blossom-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-blossom-a"
+      },
+      "mc-prop-blossom-b": {
+        "reason": "Hydrogen 전수 감사 P0 (단순한 막대사탕형 둥근 나무와 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-blossom-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-blossom-b"
+      },
+      "mc-prop-ginkgo-a": {
+        "reason": "Hydrogen 전수 감사 P0 (막대사탕형 은행나무에 그림판식 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ginkgo-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-ginkgo-a"
+      },
+      "mc-prop-ginkgo-b": {
+        "reason": "Hydrogen 전수 감사 P0 (막대사탕형 은행나무에 그림판식 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ginkgo-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-ginkgo-b"
+      },
+      "mc-prop-hedge-a": {
+        "reason": "Hydrogen 전수 감사 P0 (질감 없는 단색 초록 블록과 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hedge-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-hedge-a"
+      },
+      "mc-prop-hedge-b": {
+        "reason": "Hydrogen 전수 감사 P0 (질감 없는 단색 초록 블록과 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hedge-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-hedge-b"
+      },
+      "mc-prop-hedge-v-a": {
+        "reason": "Hydrogen 전수 감사 P0 (질감 없는 단색 초록 블록과 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hedge-v-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-hedge-v-a"
+      },
+      "mc-prop-hedge-v-b": {
+        "reason": "Hydrogen 전수 감사 P0 (질감 없는 단색 초록 블록과 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hedge-v-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-hedge-v-b"
+      },
+      "mc-prop-street-tree-a": {
+        "reason": "Hydrogen 전수 감사 P0 (막대사탕형 둥근 가로수에 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-street-tree-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-street-tree-a"
+      },
+      "mc-prop-street-tree-b": {
+        "reason": "Hydrogen 전수 감사 P0 (막대사탕형 둥근 가로수에 평면 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-street-tree-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-street-tree-b"
+      },
+      "mc-in-opus-subway-vending-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 전혀 없는 평면 정면 자판기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-opus-subway-vending-machine 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-opus-subway-vending-machine"
+      },
+      "mc-prop-stall-b": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 노점상에 거칠고 단순한 음영) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-stall-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-stall-b"
+      },
+      "mc-prop-vending-a": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 자판기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-vending-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-vending-a"
+      },
+      "mc-prop-vending2-a": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 자판기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-vending2-a 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-vending2-a"
+      },
+      "mc-prop-vending2-b": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 자판기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-vending2-b 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-vending2-b"
+      },
+      "mc-prop-vending2-c": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 자판기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-vending2-c 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-vending2-c"
+      },
+      "mc-in-opus-music-drum-kit": {
+        "reason": "Hydrogen 전수 감사 P0 (거친 원색 원형과 순흑 외곽선의 드럼 세트) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-opus-music-drum-kit 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-opus-music-drum-kit"
+      },
+      "mc-in-opus-music-guitar-stand": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 정면 실루엣의 단순한 빨간 기타) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-opus-music-guitar-stand 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-opus-music-guitar-stand"
+      },
+      "mc-in-r10b-hosp-ct-scanner": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣 CT 스캐너에 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10b-hosp-ct-scanner 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10b-hosp-ct-scanner"
+      },
+      "mc-in-r10b-hosp-op-table": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣 수술대에 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10b-hosp-op-table 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10b-hosp-op-table"
+      },
+      "mc-in-r10b-mci-hosp-bed-e": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣 병원 침대에 두꺼운 순흑 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10b-mci-hosp-bed-e 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10b-mci-hosp-bed-e"
+      },
+      "mc-in-r11-ind-lathe": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 선반 기계) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r11-ind-lathe 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r11-ind-lathe"
+      },
+      "mc-in-r11-train-cab-seat-w": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 좌석) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r11-train-cab-seat-w 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r11-train-cab-seat-w"
+      },
+      "mc-in-r10-dept-eyewear-tower": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 회색 안경 거치대에 두꺼운 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-dept-eyewear-tower 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10-dept-eyewear-tower"
+      },
+      "mc-in-r10-dept-gift-wrap": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 빨간 상자에 두꺼운 순흑 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-dept-gift-wrap 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10-dept-gift-wrap"
+      },
+      "mc-in-r10-dept-nail-bar": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 분홍색 네일 진열장) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-dept-nail-bar 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10-dept-nail-bar"
+      },
+      "mc-in-r10-home-washing-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 회색 세탁기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-home-washing-machine 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10-home-washing-machine"
+      },
+      "mc-in-r10-school-cleaning-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 회색 청소함) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-school-cleaning-locker 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10-school-cleaning-locker"
+      },
+      "mc-in-r11-svc-dryer-stack": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이감 없는 평면 정면 흰색 건조기) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r11-svc-dryer-stack 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r11-svc-dryer-stack"
+      },
+      "mc-in-r10b-mci-hosp-bed-w": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 2D 측면 실루엣 병원 침대에 두꺼운 순흑 외곽선) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10b-mci-hosp-bed-w 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-in-r10b-mci-hosp-bed-w"
+      },
+      "mc-prop-kr-express-bus-l": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 고속버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kr-express-bus-l 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-prop-kr-express-bus-l"
+      },
+      "mc-veh-bus-a-l": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 버스) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-bus-a-l 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-bus-a-l"
+      },
+      "mc-veh-firetruck-a-l": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-a-l 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-firetruck-a-l"
+      },
+      "mc-veh-firetruck-b-l": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 완전 2D 측면 실루엣 소방차) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-veh-firetruck-b-l 로 대체 (2026-12-01)",
+        "replacedBy": "mc-ogv2-veh-firetruck-b-l"
       }
     },
     "monster_coast": {
@@ -3491,6 +3943,14 @@
       "ph-menhir-tall": {
         "reason": "Hydrogen 전수 감사 P0 (지나치게 가늘고 평면적인 회색 막대 선돌) → Carbon Medium(object-gen-v2) 재작화 ph-ogv2-menhir-tall 로 대체 (2026-12-01)",
         "replacedBy": "ph-ogv2-menhir-tall"
+      },
+      "ph-obsidian": {
+        "reason": "Hydrogen 전수 감사 P0 (작은 검은 점 3개만 찍힌 조악한 흑요석 조각) → Carbon Medium(object-gen-v2) 재작화 ph-ogv2-obsidian 로 대체 (2026-12-01)",
+        "replacedBy": "ph-ogv2-obsidian"
+      },
+      "ph-reeds": {
+        "reason": "Hydrogen 전수 감사 P0 (단순 2색 수직선 위주의 조악한 갈대) → Carbon Medium(object-gen-v2) 재작화 ph-ogv2-reeds 로 대체 (2026-12-01)",
+        "replacedBy": "ph-ogv2-reeds"
       }
     },
     "sengoku_edo": {
@@ -3659,6 +4119,18 @@
       "sf-street-vending-cyan": {
         "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 깊이감 없는 완전 평면 시안 자판기) → Carbon Medium(object-gen-v2) 재작화 sf-ogv2-street-vending-cyan 로 대체 (2026-12-01)",
         "replacedBy": "sf-ogv2-street-vending-cyan"
+      },
+      "sf-rock-regolith-m": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 회색 덩어리처럼 질감이 조잡한 중형 바위) → Carbon Medium(object-gen-v2) 재작화 sf-ogv2-rock-regolith-m 로 대체 (2026-12-01)",
+        "replacedBy": "sf-ogv2-rock-regolith-m"
+      },
+      "sf-rock-regolith-s": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 회색 덩어리처럼 질감이 조잡한 소형 바위) → Carbon Medium(object-gen-v2) 재작화 sf-ogv2-rock-regolith-s 로 대체 (2026-12-01)",
+        "replacedBy": "sf-ogv2-rock-regolith-s"
+      },
+      "sf-street-crate-pile": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없이 평면 사각형으로 그린 상자 더미) → Carbon Medium(object-gen-v2) 재작화 sf-ogv2-street-crate-pile 로 대체 (2026-12-01)",
+        "replacedBy": "sf-ogv2-street-crate-pile"
       }
     },
     "steampunk_city": {
@@ -3785,6 +4257,34 @@
       "sp-wagon-coal": {
         "reason": "Hydrogen 전수 감사 P0 (3/4 입체감 없는 순수 2D 측면 석탄 화물차) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-wagon-coal 로 대체 (2026-12-01)",
         "replacedBy": "sp-ogv2-wagon-coal"
+      },
+      "sp-gauge-wall": {
+        "reason": "Hydrogen 전수 감사 P0 (단순 사각형에 원 2개만 그린 조잡한 벽면 계기판) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-gauge-wall 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-gauge-wall"
+      },
+      "sp-minecart": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 회색 사각형에 조잡한 바퀴를 붙인 광산 수레) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-minecart 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-minecart"
+      },
+      "sp-rowboat": {
+        "reason": "Hydrogen 전수 감사 P0 (완전 평면 단색 갈색으로 그린 조잡한 나룻배) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-rowboat 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-rowboat"
+      },
+      "sp-sack": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 회색 사각형에 노란 덩어리를 얹은 조잡한 자루(sp-sack)) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-sack 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-sack"
+      },
+      "sp-stack-smoke": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 회색 덩어리로 그린 조잡한 굴뚝 연기(sp-stack-smoke)) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-stack-smoke 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-stack-smoke"
+      },
+      "sp-tool-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (단색 갈색 판자에 조잡한 회색 공구 실루엣만 그린 공구걸이) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-tool-rack 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-tool-rack"
+      },
+      "sp-valve-wheel": {
+        "reason": "Hydrogen 전수 감사 P0 (형태가 뭉개진 조잡한 단색 빨강/갈색 밸브 휠) → Carbon Medium(object-gen-v2) 재작화 sp-ogv2-valve-wheel 로 대체 (2026-12-01)",
+        "replacedBy": "sp-ogv2-valve-wheel"
       }
     },
     "wasteland_ruins": {
@@ -5925,6 +6425,28 @@
       "cp-v1-prop-portable-generator": {
         "reason": "Hydrogen 전수 감사 P0 (두꺼운 검은 테두리의 평면 발전기 상자 및 단색 버튼) → Carbon Medium(object-gen-v2) 재작화 cp-ogv2-prop-portable-generator 로 대체 (2026-12-01)",
         "replacedBy": "cp-ogv2-prop-portable-generator"
+      },
+      "cp-v1-in-holo-dancer-pedestal": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 검은 외곽선과 눈 아픈 단색 네온 마젠타 받침대) → Carbon Medium(object-gen-v2) 재작화 cp-ogv2-in-holo-dancer-pedestal 로 대체 (2026-12-01)",
+        "replacedBy": "cp-ogv2-in-holo-dancer-pedestal"
+      },
+      "cp-v1-in-neon-cocktail-table": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 검은 외곽선과 조잡한 단색 네온 테이블) → Carbon Medium(object-gen-v2) 재작화 cp-ogv2-in-neon-cocktail-table 로 대체 (2026-12-01)",
+        "replacedBy": "cp-ogv2-in-neon-cocktail-table"
+      },
+      "cp-v1-in-pizza-energy-crate-table": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 갈색 상자 테이블에 굵은 외곽선과 조잡한 소품) → Carbon Medium(object-gen-v2) 재작화 cp-ogv2-in-pizza-energy-crate-table 로 대체 (2026-12-01)",
+        "replacedBy": "cp-ogv2-in-pizza-energy-crate-table"
+      },
+      "cp-v1-prop-olive-wood-crates": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없이 평면 사각형으로 그린 나무 상자) → Carbon Medium(object-gen-v2) 재작화 cp-ogv2-prop-olive-wood-crates 로 대체 (2026-12-01)",
+        "replacedBy": "cp-ogv2-prop-olive-wood-crates"
+      }
+    },
+    "snow_north": {
+      "sn-smoke": {
+        "reason": "Hydrogen 전수 감사 P0 (단순 2색 회색 원형 뭉치를 쌓아 올린 조악한 연기) → Carbon Medium(object-gen-v2) 재작화 sn-ogv2-smoke 로 대체 (2026-12-01)",
+        "replacedBy": "sn-ogv2-smoke"
       }
     }
   }

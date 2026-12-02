@@ -8480,6 +8480,6394 @@
      "d03ce55c6a43a4a8"
     ]
    }
+  },
+  {
+   "pixelSha256": "b0288da9a7f8f68679a96ad77d5c31ecd42ddfc73ac376f3bb129a67a6fde180",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-counter-1x1",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3ee7433b52ad20db",
+     "4692713bcfb18a9b"
+    ],
+    "24": [
+     "07ea9efdf72e675c",
+     "24dfca65458b83ce",
+     "28ff5a45c37a8e5d",
+     "4a719226c2548399",
+     "7c7d254689258d94",
+     "8e749952d5dfc4f9",
+     "ad210896d4efa494",
+     "dc6966cdcff3a1c0",
+     "e52c01dc0f4105b0",
+     "e7e3069dd8dae826",
+     "edddfb1bb3afc458",
+     "fb520ffb6076439e"
+    ],
+    "32": [
+     "53d41f45eac23db0",
+     "9f1d247b1adc35fa",
+     "cf9e9a608dcd2d2e"
+    ],
+    "48": [
+     "4788a9d1e2a2477b",
+     "4e196a03f9ac53ef",
+     "6863b1f2114b063f",
+     "93798ecff703d1c0",
+     "b6ce5340a14dc762",
+     "b8c3ef418bf1b70f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fd4deb0239eab2ab12f3c6b37a94884c24e9796853110f92b08b58b001d17392",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-counter-2x1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "239cf34ebea15efb",
+     "31e3b28af8bb4397",
+     "3a7c52d760d1cd93",
+     "e13f502913d2f12e"
+    ],
+    "24": [
+     "0af9ae1f915b0e56",
+     "195f318b1335c2dc",
+     "1c25ad221eaf1729",
+     "20292238383e7e7a",
+     "22caaca0e709ca97",
+     "39e9f00bb5446d53",
+     "3e868a83e23f72ba",
+     "44ed699542d0037c",
+     "5418867d744b9743",
+     "6a472824814a94f7",
+     "76f79502618bbcc9",
+     "7e96511a2ce070ea",
+     "9215b4c1cf59ef92",
+     "95c769546d31e5b8",
+     "ab4c72340d6a333d",
+     "ac148175366b5f2c",
+     "b551ab2a8ee8b41f",
+     "be1e4562b141a3a9",
+     "ccc4ddf29ac30481",
+     "d37449e307b7ca5f",
+     "db6c07f0d63c6114",
+     "db7ec58f1bbe9d0e",
+     "f2fcea135052b459",
+     "f931c39330887f79"
+    ],
+    "32": [
+     "4bbf6e47aa39f9a6"
+    ],
+    "48": [
+     "32a763ed800bc2c4",
+     "63cab6e70598c1b1",
+     "6adea997eef241d9",
+     "74e3f716f78ec98f",
+     "b800416bf206f5fe",
+     "e6d9dd4377fd0bb6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "713976d73b98a82289b55bd37149c41deeff46e7a327b4c4e5bf2745096a3684",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-covered-furniture",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0cd69e9e7a21681d",
+     "347764af25a79db3",
+     "47561713a2330625",
+     "910f9ea2f7483ad4"
+    ],
+    "24": [
+     "1836ddb1f281f5ee",
+     "1866044acb23ab7c",
+     "19d5d91a6101f46e",
+     "277e5a3c57ab5d18",
+     "3475eb3920f12e3f",
+     "3876b2f14c9a5470",
+     "3fa5466d7da4c138",
+     "4beea8092b27a250",
+     "50137a423b650a03",
+     "573c2d63c37af133",
+     "58b563570f22a338",
+     "59865ca2282f9c39",
+     "5ec5ab70e2a434b1",
+     "73eadfdc03b44e17",
+     "86c9ac2a9dfb53b7",
+     "9848179e18243b41",
+     "aeda02f4bfb4460b",
+     "c96d9dc662ca5450",
+     "cd2da13d5fed3af0",
+     "d99b6b57f47ceaa9",
+     "e4d2b99ab29619ea",
+     "f0a4441bd2e07f1c",
+     "f95711c738c67354",
+     "fac01aadd61ccd21"
+    ],
+    "32": [
+     "0df80843d6c2c0d8"
+    ],
+    "48": [
+     "2733cbaebb466316",
+     "3024649ebe856d90",
+     "9d4a65f833f0208f",
+     "d87a255a10e3e258",
+     "dcdb7d5e4c4b5d5a",
+     "e1c72139f65bc526"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "464997f8b5ebc54eb40eedd6ababb8ab878d04e55ab81255fd7572bb7919b5dd",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-fish-tank",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f512a0719c7bca4",
+     "81b9222bc049648c",
+     "903e8c2cc6a94ed2",
+     "b235a199c3fc3e9d"
+    ],
+    "24": [
+     "09db27e93903ce50",
+     "0d19601e901802e0",
+     "295191e1b73716a0",
+     "2f906c737a896472",
+     "32e65a2c8ac083f8",
+     "55e3bb03a20cbfb6",
+     "6043e3c908c64888",
+     "695208c65a775daf",
+     "6b6b2c5610162f4b",
+     "75d4c4d46c7b3615",
+     "777fd33621970e77",
+     "7aba5a1eddabb807",
+     "8c2b1fe742419e2b",
+     "91cc4c2bd2d91886",
+     "9850867fdc51841e",
+     "9d1de2631576c8d6",
+     "9f7a590564e1e502",
+     "a575fef7e030365b",
+     "a7de886a1f37f5ec",
+     "cdda0d440840428f",
+     "d088b1558a69e1cd",
+     "d9e2b2d901eb6f78",
+     "dc9ac82e19320973",
+     "e890d708f1211dc7"
+    ],
+    "32": [
+     "94c479f21772f280"
+    ],
+    "48": [
+     "28ef59fe5d4f70ce",
+     "48c3c7a3e94ce2e1",
+     "7f54f2dbbe938393",
+     "a08a5cbfcd841575",
+     "de87c6f6515144f8",
+     "e69eaa6af420fd08"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "192755aab42a6da918ab5372a017b731fc6d4fb7a3b2b210da620fb181fe39a8",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-gilded-wardrobe",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "41a9f195d415f5a5",
+     "4bdc45a6ac36b8bf",
+     "66ec5ed3793ef316",
+     "9d1002277e396521"
+    ],
+    "24": [
+     "07f8c072d0286678",
+     "0abf1dad8c1b4891",
+     "0d9522cf90542f21",
+     "21ce3afe951916d1",
+     "290d6004486fb02c",
+     "2c1047108ff7c12c",
+     "3206f1361e76a2ea",
+     "63f8283d42af1050",
+     "6a1168c921f9a93d",
+     "6c32bccf3d916024",
+     "7a3150bc2f124167",
+     "8a965dc8ccb7e313",
+     "8d2614211bd5eb3e",
+     "967654c6946c5edc",
+     "971d1b83e8c79346",
+     "9bf94f6b7a715aeb",
+     "a8c7b9524ed2065d",
+     "a94aae769252ba21",
+     "adca6923b89e90c5",
+     "b8d9ed51e6509b9e",
+     "e4cda490244803a9",
+     "e78d341b5f2f0499",
+     "f9f497b028c3eb16",
+     "fdedc79cb76dda35"
+    ],
+    "32": [
+     "ebfeebd6f2d5ac68"
+    ],
+    "48": [
+     "1578534552f5c917",
+     "374d3a11d474d03e",
+     "9e1a9662e821bbd1",
+     "d073431d3015d362",
+     "d8008cbfa11c3e32",
+     "e4a5564521a37ed0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "60e555ae8efc750cbb34944844e0ee6333315f72f32d8d0e26f08937238de895",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-guild-lockers",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "284483c9abb27c4d",
+     "42e3dd46107bf087",
+     "49510ba002bd9e9e",
+     "cb34ff29e65083a3"
+    ],
+    "24": [
+     "050b2d793ee3210c",
+     "0b33b257d86f96a1",
+     "1c210147decf60ed",
+     "3ee28fbabb0e469b",
+     "43fa7ed20610b09d",
+     "60cb4b3ac6a1a101",
+     "6c2d0a7bfde78bd9",
+     "759dc246d4ffdfc1",
+     "84c495c58b7bff1e",
+     "8616675d912e7432",
+     "90ca3b262977da9c",
+     "91f0ce323f1d6cac",
+     "95f82fc2cef68252",
+     "9698c85201e77d15",
+     "a183d9baf0883d41",
+     "a1e2635e2cdfafd0",
+     "ab9585328be1fb9d",
+     "aee3b6e91522b8b4",
+     "c76288cbf365e4f9",
+     "dcf2347d1fb9557e",
+     "de6b6097cd6d6e6b",
+     "e5c041cd75791e16",
+     "e5c4a8c076fd12b0",
+     "fc0c4558b861df21"
+    ],
+    "32": [
+     "21d3da82e13ee8c8"
+    ],
+    "48": [
+     "1f5e585e46678b19",
+     "2732f62ad3bbbbc5",
+     "c3a861ab998f2127",
+     "c9a78c44124d1209",
+     "d766f47bcdf4fa7d",
+     "fc2ea316357c7af8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b020a84e551ca474adad4d156efccf5091d35761384e300a48d1ca4550c94744",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-chocobo",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1523d006cabb74e1",
+     "fdb03844cb5d95bf"
+    ],
+    "24": [
+     "28ce88f771c3006a",
+     "2f16f22f009d3ba1",
+     "3013d2c654a7e3d8",
+     "320e9e318465d683",
+     "5345264e43dac02e",
+     "595b237ef8192dfa",
+     "706507ac940363e2",
+     "7f79ceb07ef68dae",
+     "a54fed6a4b9c8d20",
+     "e088b980270513a3",
+     "e55ce9c622c9fa1a",
+     "edd1204464cbfe6e"
+    ],
+    "32": [
+     "1b53cf303091d5ef",
+     "b6d4a22998b3929f",
+     "d9c6de13017b84e6"
+    ],
+    "48": [
+     "255cdda13702d13c",
+     "3cc32dc2742c582a",
+     "47376cc407a5fddb",
+     "7aee41aec9c8533b",
+     "81ded43fafbe07fa",
+     "c700b94db702c3e5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a78c37929bb93ff7fb96acf6db61ad2fc1e9490e9f247f63678a84ebabde3c34",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-elven-harp",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "34779bc46cffac0b",
+     "4841be0fd946c941"
+    ],
+    "24": [
+     "1f0439e9cb8e78cf",
+     "403bdc69dda6127c",
+     "457d6e6de34d9b27",
+     "495e062e547682d6",
+     "6954c2f551f0cb98",
+     "6e041ee2d97794a1",
+     "79fc293237400d7a",
+     "88ff69720fec6ad9",
+     "8f88bcda5d6abd9f",
+     "a2c78573c66d04a9",
+     "bc4265be09cbffb1",
+     "e4ba1c7309c57f85"
+    ],
+    "32": [
+     "7751b08071f75d06",
+     "837fd1e59e5a44dc",
+     "f38b8120f6f4bab3"
+    ],
+    "48": [
+     "0180a48593759b1c",
+     "08b388e672eb0203",
+     "1987ab6aad2b6c57",
+     "3315bff15d7f4095",
+     "99399d021f0cb2bd",
+     "e77686445c15db68"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3e0bcdc8baea3214958c6a6a40fb39f932c7477f6ce27f10da51ea1a97b65078",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-magitek-armor",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1d45100570262695",
+     "30882f72f899713c",
+     "370b6f6349caae34",
+     "5e76711e15460770",
+     "a81eab69d06ce289",
+     "def45a010ae4be2b"
+    ],
+    "24": [
+     "067d1216ba25616a",
+     "156fc3d487ccfa27",
+     "55b3eff39364961d",
+     "74d04cc011c1243a",
+     "751a17f833631599",
+     "830fdf26353788e1",
+     "885778d87888c24e",
+     "a847adb9adf54a43",
+     "b31fa3ea373c508d",
+     "b4779fbc2919303a",
+     "dc155d898a27df21",
+     "f30d7edb52f1bd5f"
+    ],
+    "32": [
+     "35d95558fae005ee",
+     "794501290f249ab1",
+     "8d4c6f4dd6a3e756",
+     "fc0e6f089cd674bc"
+    ],
+    "48": [
+     "63430e7df3de6a11",
+     "7e43ff7ad0459812",
+     "d575943634ae6427"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fe3d1584dfd21327bf6108e7789bbbf9dc25609a3255f8ee070bdbc8fa84ae67",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-rocking-horse",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "63043c12c21eaf56",
+     "803a71b08dccec11"
+    ],
+    "24": [
+     "0f48cb6884a66558",
+     "143af3a7a18ed7c1",
+     "2ea353413c6959bf",
+     "2eb20b3848cba77c",
+     "2f66272de7017dbb",
+     "46ffb534937c3197",
+     "67dfbb0265849879",
+     "9c3fc77a412d2985",
+     "9f78fad604d15f66",
+     "a81a5b4f9ab9f9f8",
+     "b28fad9e09dca886",
+     "e583cf4d0ff28f65"
+    ],
+    "32": [
+     "0c1875e7cead7647",
+     "45b00e46b4df918e",
+     "5994844f04d74824"
+    ],
+    "48": [
+     "16a3f5f8936f5ad8",
+     "1b22f688bf65b1cc",
+     "c4f436925ddfa961",
+     "cf03964b8f22af7c",
+     "d6a9c13bc6a0fbd8",
+     "ecda9f0e750c4b2a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0b8b39f03903ded40370d36690c78d4f91c496449c44ef70ee5f0764e2059d40",
+   "kind": "wall_mounted",
+   "label": "atlas_biome_interior/ai-ogv2-stained-glass",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5154503eddf174bf",
+     "a60d7f3826b8a50b"
+    ],
+    "24": [
+     "29780a014528e7ec",
+     "44362d66fa9639c9",
+     "4a232469ef303020",
+     "69b13e7bd04fca39",
+     "73d6ae599ddded90",
+     "7ef61e87c688a3e9",
+     "7f4df8067b9f9293",
+     "9b3f8c07fbe352b9",
+     "aa087eaabf98e5ed",
+     "ac8015e49802159f",
+     "cdb0e4c74f61694d",
+     "cf1a92a6a61becf6"
+    ],
+    "32": [
+     "08cfce3f26ddcabc",
+     "dc14968aecb32e5b",
+     "f7b670dfb894a747"
+    ],
+    "48": [
+     "4c49c115527294b3",
+     "70cb4cb58a757e6c",
+     "7419d36b43e3984b",
+     "ab70f95830291f40",
+     "c688d80f5b54dd06",
+     "e504c9111906eb2f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8c32ea4828b75df82b9e23e950e47bd149fcb66ff197b01af8bad262dffa566f",
+   "kind": "wall_mounted",
+   "label": "atlas_biome_interior/ai-ogv2-tall-stained-window",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "095fa86cf45e261d",
+     "3e8ccca1e2324101",
+     "437441febe5ed87c",
+     "e3b915b639ea23d8"
+    ],
+    "24": [
+     "028d90668c528f7d",
+     "0942b55e2edd369f",
+     "09aa1d4887f34bb8",
+     "0f87690f9b9cfa0a",
+     "17b01b10cf36fa03",
+     "1a9d853769640e13",
+     "1e176227b5ef748a",
+     "2ded331234770461",
+     "55159bfed2476559",
+     "684097f56f954231",
+     "6fd08328915b4e01",
+     "8675f2ef888ab07a",
+     "8c7f0c28701afb3b",
+     "9d7d722ba767bee5",
+     "bcb97b93421945dc",
+     "befb00013001927a",
+     "c65e3a2e9c81f0fc",
+     "da2b479a8127d5d3",
+     "e035b8ba5545cb33",
+     "eb34917da7fc7ee5",
+     "ec38b0fb5895e130",
+     "ed8d2955cd32417d",
+     "f3557417cc4df4e0",
+     "f508cbc725ada7ac"
+    ],
+    "32": [
+     "f2fa6b01418e0290"
+    ],
+    "48": [
+     "3615bdfc1d40bb82",
+     "3ef6aa25ee175aca",
+     "79247dc3985f6609",
+     "b29010ef622a49b6",
+     "ca7ad0ab744cb50d",
+     "f19eb43c4f5d9500"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f3043083976999882e9e656e2f97fd6fd95675b3c43a749354c7f121cad33096",
+   "kind": "wall_mounted",
+   "label": "steampunk_city/sp-ogv2-gauge-wall",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "a759c196b1634005"
+    ],
+    "24": [
+     "2321fe80245cf9d8",
+     "585728771edd0374",
+     "89c4d80ef2eb3320",
+     "a8c8c1e38fdaca8e",
+     "e27645ea226e9dd8",
+     "fcc5a13b4b5e33d0"
+    ],
+    "32": [
+     "08a2a2d3fdaed74f",
+     "0a4e380ee3b06ffa",
+     "1407498d9d306cc2",
+     "17f36bc8bb1e039f",
+     "7fb7b1cd88aaddcc",
+     "b2783c5671bda502"
+    ],
+    "48": [
+     "2a8f6b67b078c0d4",
+     "6d2f4c88dba70743",
+     "74d687d8b7c50468",
+     "89a33b3355b62558",
+     "b08c0302928b56f6",
+     "e970121f32a8be55"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ba5abba08c01dadf226c5dbe2bf8a2f90c1e3a79367d3f618faf4406470c9185",
+   "kind": "other",
+   "label": "steampunk_city/sp-ogv2-minecart",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "309c6daa64c4408c"
+    ],
+    "24": [
+     "10ca50ce71d03e2f",
+     "29bb41c09ce8ce94",
+     "4f90f1779564d8c9",
+     "b204757b895ee330",
+     "bb0367cdbeac164a",
+     "db33058774794e70"
+    ],
+    "32": [
+     "137038cc9bb1ab87",
+     "4fdcc069f6c495ef",
+     "66c9caeac6cf9167",
+     "75f3a6d7b2000de9",
+     "7681951313eee3b7",
+     "a84a3f6f719304ea"
+    ],
+    "48": [
+     "26e41d55d1af5bb5",
+     "2ef28301b15f7a78",
+     "65360a9234aeaf47",
+     "8507c9b2e778e6f3",
+     "cd31d58d85ce2e18",
+     "fc925f153699049f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ca925308d5b10f1c8f13fb2b6e986c93ed1f70556b68dfbb35e5144a15d36408",
+   "kind": "other",
+   "label": "steampunk_city/sp-ogv2-rowboat",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "16f7d201eda34716",
+     "933d58ae622f01bd"
+    ],
+    "24": [
+     "07f24faec5188028",
+     "0a3b01d2398a72a6",
+     "0b00927752aba7b1",
+     "3e6d57a2ea19554f",
+     "56183d8ee0df630f",
+     "63574f22a93172c4",
+     "6c834559c1c0f471",
+     "70aadcc4763728c8",
+     "cd12abc6d38d4aec",
+     "e291607c5e915b04",
+     "f90b5e3c3ccf6bcf",
+     "f9215ecbad03382f"
+    ],
+    "32": [
+     "1a994b3d85bfe134",
+     "eb94c0027dbfa9c8"
+    ],
+    "48": [
+     "1a677d8f6009bf89",
+     "335ac089afd4ba74",
+     "35c4851f902498af",
+     "9219cfffb767ce21",
+     "a9bc5d22fa720c44",
+     "b0735c9c5d5d753c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "db6db6371377ec4b57b2de4182c82965d4583f579314db98249a689fda092136",
+   "kind": "other",
+   "label": "steampunk_city/sp-ogv2-sack",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1749080cba8187b4"
+    ],
+    "24": [
+     "0fce49e75163bcf3",
+     "27031402cc67e3f7",
+     "2c0042404dab86a6",
+     "52d93f55a4cd7437",
+     "7f4d23dccfe173e8",
+     "a3dd2cb8968b1325"
+    ],
+    "32": [
+     "1389d0452de01ce3",
+     "17599d9320e2e759",
+     "71ac7f28a5eac87c",
+     "98e782ff7ec6f035",
+     "a0707a257a0f362b",
+     "af030dc4be4c3fa8"
+    ],
+    "48": [
+     "3b9e7f3c258fec36",
+     "6c2bc5b34ca9a32d",
+     "781d9b719ea83547",
+     "9b3d4f8cb2c7ff68",
+     "e4dfd6c9aa0c6d39",
+     "fa074c8b856e5fb1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dce6432aad00ba6a9c5751fe4f7b6e3cdda0257f6c657a9bd5c7e939bf975ca5",
+   "kind": "other",
+   "label": "steampunk_city/sp-ogv2-stack-smoke",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "211125298214b0a0",
+     "3bcd9fc72eef1617",
+     "3f2fbe90d12c25df",
+     "617b412acd55af02",
+     "6182378fb80992ed",
+     "c2a2116ec587b03d"
+    ],
+    "24": [
+     "1f2915cd5ec3098b",
+     "211e6de4baaa4162",
+     "29ad29bbc9dca9c6",
+     "2f94a392ce580fc2",
+     "3c301cb19fd82261",
+     "441920c39df22d45",
+     "94987b8826cff0f3",
+     "a3a66a907dd45d39",
+     "c5fa888f4dabf930",
+     "e7faf4a1e15f8bd3",
+     "fe50319eeaf5ea6a"
+    ],
+    "32": [
+     "13028f4e683e369b",
+     "17a35728fe066776",
+     "3e37c7498aad372d",
+     "67baed2c34687d99"
+    ],
+    "48": [
+     "122f991243182c4b",
+     "1c95fa0e4aaa4498",
+     "9ede0159c2ba17d3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cc411d426d0f63df67923826b29f266102e0fb958f5b4e208af49e9618fab8be",
+   "kind": "wall_mounted",
+   "label": "steampunk_city/sp-ogv2-tool-rack",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "0a2fbc6474afcd27",
+     "f7fa8ff0ad9f4289"
+    ],
+    "24": [
+     "18658a82599c3db3",
+     "2149a6909a3a0915",
+     "54467d55dfac7a77",
+     "67b07e9e798a8747",
+     "706a9ff9f4115360",
+     "7abd7b6230f2b380",
+     "836dab6b159db91d",
+     "af55fbf6b22e92c2",
+     "cef247fd48c2a8c8",
+     "d07a766319b77e6e",
+     "e2876245a5f78fbd",
+     "fdfc37a0593e1c16"
+    ],
+    "32": [
+     "a72f96c395e15a18",
+     "bcb29a63730f48ab"
+    ],
+    "48": [
+     "006a22559508efd7",
+     "238c88f8bffe0b5e",
+     "72a58c1fc503f5c8",
+     "7907e16e72dd735e",
+     "c05fc98683cda5d8",
+     "fbfdfbaefa7d490d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "62e8683a66fd007c229fdf4ed59c6a0e45c0ea59dfb8a5213a31e7079545f5de",
+   "kind": "wall_mounted",
+   "label": "steampunk_city/sp-ogv2-valve-wheel",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "4820714918f43ba8"
+    ],
+    "24": [
+     "03cd5f97fd8e9f5d",
+     "138ca8e24d7acd2e",
+     "57370a17dd16962e",
+     "5af0c79559913efd",
+     "ae82f507866c4309",
+     "c030995c7a0a85e9"
+    ],
+    "32": [
+     "1da1bccc47e699b1",
+     "2bf8c5389247b0cb",
+     "3c143c621f3c9083",
+     "4514be08bf9d9a2b",
+     "4646711499ba74e8",
+     "e16cceebe5368b77"
+    ],
+    "48": [
+     "3f9ad139a7cdb4f1",
+     "659fdc86e4ec7d8a",
+     "b20898fd0d958aa9",
+     "ee06844b5ed811a1",
+     "efeca037267343ea",
+     "f45c6b0a4c21d9a7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f0bd1040425b79f86c01362421444eff74c3f2deef2737e2ae13ad2220accff7",
+   "kind": "other",
+   "label": "cyberpunk_city/cp-ogv2-in-holo-dancer-pedestal",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "559dd04353c64f03",
+     "89f314176a1632b1",
+     "c3f82ffbe3bf0c00",
+     "e059b66b4e277a5f"
+    ],
+    "24": [
+     "033b2b2a289f9c2c",
+     "08d4ee10de82d448",
+     "1158a4e6eafd9676",
+     "12cb267cf80a276c",
+     "2177d80dd77f6776",
+     "250ec26b02ab1c81",
+     "28453ddf6f653f66",
+     "32a41e7d6750dc90",
+     "4851f04fa31f906a",
+     "4f6d68b6354dba55",
+     "5524b3047b6dc7a6",
+     "69abb9fe136ec378",
+     "99b9e90b1ade1c8a",
+     "9e0a78d0c98c1b6d",
+     "a15d08374f717cd7",
+     "a45225da4e1fb254",
+     "a764a17a10a9ebc6",
+     "b50beafdf3ade9e3",
+     "d573957bc63e52a3",
+     "e9145e109a1ed136",
+     "ee8c0e30e8cf55c2",
+     "f15b0aa138f6f7d7"
+    ],
+    "32": [
+     "ae196dcbea29354d"
+    ],
+    "48": [
+     "3b7f33bb9c5b2d44",
+     "aee37c6c2f74622d",
+     "d34a4a745ed74f4c",
+     "da49729613180170",
+     "ddbccf23e13f38f3",
+     "ebae02c82aed71e6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1e4ffc617cb60363ea545db077a2fcf378f2a2021a25b2dfde80ab505ebc596f",
+   "kind": "other",
+   "label": "cyberpunk_city/cp-ogv2-in-neon-cocktail-table",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "892cec2e44ab14ea",
+     "89ca14377b9db97c",
+     "b4fe57641ed8138c",
+     "c7632441444780ca"
+    ],
+    "24": [
+     "0380d00ba12b9bf6",
+     "0462187341220048",
+     "0732de968746f655",
+     "0d900c5821953b59",
+     "1ad6e72575a98d44",
+     "2c97aa2b9a8b977d",
+     "3fdfed031119c70b",
+     "5a84297811fbf325",
+     "5db5f6e85af69aab",
+     "684bdc2a0f72a670",
+     "70d051cc946eae86",
+     "776a276589a5759f",
+     "79aae686b7b927f9",
+     "81b3a075d1a87ba8",
+     "a95c00d3de70c515",
+     "aa02a4c1809cb9c0",
+     "b7b739e24bca2df7",
+     "cb823102f77f8264",
+     "d4c46f5237217119",
+     "d6675c809432098e",
+     "f1a50b29c6bc84d1",
+     "f7f6def29f6f517e",
+     "fbc5ae42daa15f79"
+    ],
+    "32": [
+     "df7bd7d3f91ba208"
+    ],
+    "48": [
+     "3a7d84aa28d0f733",
+     "788a33e1836de886",
+     "7e81c34f69362f45",
+     "94246303940db88e",
+     "b7f7499d1d2df115",
+     "d821300d9f4ef855"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1c0a96d839e92aa77c0207f4f80c56b6f645f310ca0e98c685ab62326d4edff4",
+   "kind": "other",
+   "label": "cyberpunk_city/cp-ogv2-in-pizza-energy-crate-table",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e1d3162a15362a3",
+     "3311e737609ca795",
+     "62d07de70b91105f",
+     "8b1c901549979c27"
+    ],
+    "24": [
+     "01bb172e738cd8cb",
+     "0407f5d98ddbab34",
+     "0c49a9725c53595f",
+     "0f11911676412a87",
+     "10f957c919c758a5",
+     "24c88c15be1451da",
+     "25094d57997b5c05",
+     "272acf56a2309b72",
+     "43cca33e5602c075",
+     "5694263644db038e",
+     "7249b5baee303334",
+     "80ffbef22d1d1f7f",
+     "904fa24c9ae62aee",
+     "aa7ff6caad5790c9",
+     "b0b2771a3df5f018",
+     "bb0aac6c101c662f",
+     "c2b29b1ee683fb71",
+     "c4fe8738753913ee",
+     "d2ff9aef7fe93e16",
+     "dbe6e6178873ef19",
+     "dfd33736ec30c569",
+     "e27e5ac6618912d2",
+     "f94d40169ea5ad80",
+     "fcdd31b269776e8d"
+    ],
+    "32": [
+     "c65e8ac45c3903ad"
+    ],
+    "48": [
+     "3f9c89abaeca542e",
+     "4278834d313898cf",
+     "938f5490957cf356",
+     "98b4e94e2f65fb44",
+     "a00792c947bcba4f",
+     "a2fae973c80a9495"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "25accd905e674f85f2a24e16bf9fc1d69411133c334e794e18204b03cefd9679",
+   "kind": "other",
+   "label": "cyberpunk_city/cp-ogv2-prop-olive-wood-crates",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0cd9009644954ac6",
+     "72e66f6fa0a45fd6",
+     "7337b1031cfb594b",
+     "a4ef3b73bb030668"
+    ],
+    "24": [
+     "1ce5ae1d4bc5c186",
+     "1f8604a5003f417a",
+     "2123dfd4291eff49",
+     "246f933e2eb470c5",
+     "32a3c5f6963100d6",
+     "3cb7bfb9dc630b48",
+     "4301b941e26966cb",
+     "4ed65568965e6582",
+     "5368ee85f61fa657",
+     "5eaeae4e14cf883c",
+     "5f5be0fff1cd2dbd",
+     "6099dc5a224eadcf",
+     "66d8be5587f9eefb",
+     "789371b036e10e36",
+     "829fd2be988ba922",
+     "ca559129b0f64481",
+     "cbb0f9f809722442",
+     "db2e56f012917114",
+     "df4d0bca97b07e37",
+     "e83e5532b6a4e01e",
+     "e8fcca21b5ee38dd",
+     "f8106ccfd8edb20c",
+     "f90e373fb5c1c005"
+    ],
+    "32": [
+     "753c233812ec1213"
+    ],
+    "48": [
+     "13191b6680955503",
+     "216ea083a5ec441a",
+     "4a90a2cd664e416c",
+     "4e438f56ffccffca",
+     "5fb68f8e85ef4de1",
+     "b898e5a3666c099a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9b248022a4e551cb22cc1d38ba3084876bf2a6b6571e71a40b712cf4e154ccaf",
+   "kind": "organic",
+   "label": "sf_station/sf-ogv2-rock-regolith-m",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "26fe97a1baa4cdb2",
+     "750725b9ff59740b"
+    ],
+    "24": [
+     "12118b849c318565",
+     "1878ae800aa17c83",
+     "2a683e785851fc6b",
+     "33dfc0b00e4344cb",
+     "401d7ea54828fab5",
+     "4971701bbd109aec",
+     "4c0348de52e9a6fc",
+     "5287e33354be5a4c",
+     "8472ce18060b5d21",
+     "8c07340a18d0d583",
+     "99e03b187d85bf2b",
+     "fde00792cccf8565"
+    ],
+    "32": [
+     "8691b0a032652125",
+     "ef1c18fe467f2291"
+    ],
+    "48": [
+     "086c7ecf98f11cd6",
+     "31ed5189e8ce002b",
+     "9cffb9a9f89f19d5",
+     "ac61c72f15c071bd",
+     "c3cf0beb4c2e6b90",
+     "e2dd3b4166567a42"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8ca9b1d8e8e068e0bfc565ff669a6e5c3e4984448267fbadb63b70c4fa97efbf",
+   "kind": "organic",
+   "label": "sf_station/sf-ogv2-rock-regolith-s",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "43b10c931a56a59f"
+    ],
+    "24": [
+     "4d524af7167a6b7a",
+     "6068e019ca5a0531",
+     "6cc283836d960dd1",
+     "b446d1e876c9a9b5",
+     "c63993ab22616338",
+     "d64d39ddf8fdb4ac"
+    ],
+    "32": [
+     "0421201b3d12bb09",
+     "316755d7bda824a1",
+     "4e81eaaa843ec0f6",
+     "544b5350dbed78b3",
+     "b83cd06436d67bf7",
+     "ee143b9dea758833"
+    ],
+    "48": [
+     "0edb3fd4cff72ad8",
+     "4891daf848baf85c",
+     "5c10357b4d0b520a",
+     "72a4611b48f57c46",
+     "96ae5c53a988cb91",
+     "bc0289d7e7fbc1f7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "50e7d324c60ad97cd1798bc04d28cc3eead74bc85e505d1828dca2a27984bb83",
+   "kind": "organic",
+   "label": "sf_station/sf-ogv2-street-crate-pile",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1c1e41d8779b6339",
+     "63e509833e3eca49"
+    ],
+    "24": [
+     "03b9584bf78fd3ba",
+     "1e7e614f8ae8ee62",
+     "5e7a6638da574a51",
+     "657117643497ad50",
+     "68248592190681b8",
+     "a24735e129e35607",
+     "a872a33d402d3bbf",
+     "abf4e14ec7d4f797",
+     "b3bf09900cfd66a7",
+     "b77e4d81edf6b64e",
+     "bd050e2e944f8e9e",
+     "eb0f1cd96fd28d43"
+    ],
+    "32": [
+     "d5ce6023a9738826",
+     "d655b9f9258dfe5c"
+    ],
+    "48": [
+     "3d2b65f9a1ed9279",
+     "64481e07662d9dc6",
+     "928044ef25d041bb",
+     "9fd8b1819fd93ddb",
+     "a12fb889eaf44780",
+     "fc3be3252fe1072a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6c6446e8f55085e4222679e70e3782b27daf089f04163a14ca9e3b7e66affadf",
+   "kind": "wall_mounted",
+   "label": "beodeul_city/bd-ogv2-pick-aqueduct-sewer-secret-door",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0ea9648e46c4df47",
+     "8116eacbbaf11428"
+    ],
+    "24": [
+     "399bd95c98ff4c66",
+     "3e705f3add824c39",
+     "4614d0885018cff1",
+     "59d58301013db330",
+     "5d803ea9c3d27032",
+     "61138a8112e118da",
+     "98f939da402dc21d",
+     "a4710862ccead3b2",
+     "a5ed25cd8af418bf",
+     "ad9b27ed46dda285",
+     "b9bc0f0d9d61afd8",
+     "fad78d079eb120a5"
+    ],
+    "32": [
+     "92afaec02da553aa",
+     "99d3d44c4a74690c",
+     "bc3e97dcb31efc73"
+    ],
+    "48": [
+     "2b2e7b999c72dd6a",
+     "8a19b9d8bf67aab3",
+     "c25f7978bea88d61",
+     "f48444c87b1e4770",
+     "f60d33ca92a2d9d7",
+     "fe2ade6a8f8e5f4d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "66781b3c5e6ed8c6b18893b686df1f514d5f9620cf9425aef91a6d70c33f867b",
+   "kind": "organic",
+   "label": "joseon_baram/jb-ogv2-cav_moss",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "78551cc9da89edd6"
+    ],
+    "24": [
+     "0e3a604d1150c940",
+     "2d153c229e822b74",
+     "3aecd1b74f6d633c",
+     "5fa58eac76863b63",
+     "5fb91e29feacb2d4",
+     "a9be69a5d14aca77"
+    ],
+    "32": [
+     "21648b0372a4a324",
+     "33aeeeb1079c3676",
+     "5a78e913a4f1c5a8",
+     "d2b9d4589734984c",
+     "d4fc44413377393e",
+     "eef8fc69e2dee9d8"
+    ],
+    "48": [
+     "1d49cb6291220656",
+     "657aae8c3f1d1b32",
+     "aa609acd59e96582",
+     "bfbb201167b82a40",
+     "d3594357bf7b27fb",
+     "fbc215c5157a6691"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "79c33fdf9f68c027e0ebd5c5bf4ae731532df25f1a28c2b8c35e952bd62f33a2",
+   "kind": "other",
+   "label": "joseon_baram/jb-ogv2-in_dais_side_l",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "cfa33966c9d5d9d4"
+    ],
+    "24": [
+     "54f393ee1cd0d408",
+     "85a0b9699a6201c4",
+     "da335581e6357193",
+     "f2d77716cb92a08a",
+     "fa088c47b5290d69",
+     "fdb0f454e27d7e91"
+    ],
+    "32": [
+     "5964ac269072695e",
+     "5ba3d45382e2c9c8",
+     "834c0d96dd2b7379",
+     "8c229b30bcbda882",
+     "c99331892b795966",
+     "f434ca3cf10775d6"
+    ],
+    "48": [
+     "8c6fd5338eb90b8d",
+     "926ff03099b2bbce",
+     "a5bc2085f7c6e659",
+     "b2c93822b295b318",
+     "b7bc2a7503fbd331",
+     "b9778cd0266e72d4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9eb0352526202f86d536b111d9b5df23a09717ab1987a6403a94c8eca39907fb",
+   "kind": "organic",
+   "label": "prehistoric/ph-ogv2-obsidian",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "bed6c40f8daafe21"
+    ],
+    "24": [
+     "44f5756f85238002",
+     "82cc59d6a5cf4b47",
+     "94044f0b59d74c79",
+     "973a09480e67d450",
+     "ab47b82d47fd0f2a",
+     "c2d7144238b6bbfc"
+    ],
+    "32": [
+     "07d50663aaa82675",
+     "0ce1aabf918a8d34",
+     "4dd5c66b44daa734",
+     "de61a1918339cd30",
+     "e2d2a13676b64a6e",
+     "ef342c3b294b86f1"
+    ],
+    "48": [
+     "06effb976dfd3ab4",
+     "270140c3111c2aab",
+     "92352b64487ac2a5",
+     "9413862fbe7092d0",
+     "995d1831d4fbfe12",
+     "b476925ea8e77ca4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "44e1d05e2e5022474d0daf067956bfcd3e9845ad8a262ee992e235c59e338067",
+   "kind": "organic",
+   "label": "prehistoric/ph-ogv2-reeds",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "ef2fb509a5375d6e"
+    ],
+    "24": [
+     "0d12a026cb2b8c97",
+     "0dcfa2d3e2cfa152",
+     "41744f6e421baa5b",
+     "7f16581004280795",
+     "b83d63ffc7ac0c79",
+     "ebcd6bc936963d04"
+    ],
+    "32": [
+     "24280ec34a6c2776",
+     "41342cd9f68b6494",
+     "8715d49d76b94f55",
+     "d73492fb0b7f83c1",
+     "edf6b6596d0f678a",
+     "f56198071a2f8a81"
+    ],
+    "48": [
+     "07ee54cbcf56058c",
+     "2a2b80323d022105",
+     "5f919997b6ecc623",
+     "70eb49ed5eff3fe4",
+     "bc86692147fc7f74",
+     "c6f3b881cea77ce0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b81a53a558d861cb2048d41ff64127dcaa51f29788d2b0797cb0c34c33937745",
+   "kind": "other",
+   "label": "snow_north/sn-ogv2-smoke",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1d041d7fa81a4087",
+     "aaaa9b81bf599d60"
+    ],
+    "24": [
+     "17bfa76b17c80a49",
+     "42185ea29959bf0b",
+     "4adfc04af5545414",
+     "6358c39e9c5ae933",
+     "6cbeb80505fcad41",
+     "733db3c37dc8c098",
+     "90a70d36a3a342ef",
+     "930637b91bd22852",
+     "b7d4692a44d0f570",
+     "b9cb9ce022a268ef",
+     "c50e6abb5ddc983b",
+     "d2bbe7f05c093b9b"
+    ],
+    "32": [
+     "3628b6910395ac60",
+     "41a402111f64a187",
+     "61febdfe73912d8a"
+    ],
+    "48": [
+     "292f39be35771f37",
+     "7c93d9fb1b6aa251",
+     "98bcf4c22f070c62",
+     "b2bf1ba40eefdbb7",
+     "d56ca7b89781556a",
+     "ff461651ec7a911a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "94ea0bfc6e62902dd2867a0d1683c84261078ab026fc22f3874ad3f01d3c9ebe",
+   "kind": "organic",
+   "label": "beodeul_city/bd-ogv2-out-ivy-corner",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "de3b42720ff8a59b",
+     "f5e0aff8f64c0e80"
+    ],
+    "24": [
+     "2ca5068a62d85f28",
+     "41cacfeec54934ae",
+     "50f324b6c86a6160",
+     "56615c28408a1c57",
+     "5a9ea7af4d289d75",
+     "68e1f7e346c7f72e",
+     "ce4239a061fb7d1d",
+     "d061e9b22d5dbe5c",
+     "d0e3b27cfad88bff",
+     "de042c52612cd798",
+     "e9fd8d48c82a2712",
+     "f68b7c6901a83fdf"
+    ],
+    "32": [
+     "39e17ccea4014193",
+     "6bd6e36ade6d1841",
+     "924ca8483c0af321"
+    ],
+    "48": [
+     "27f9513e2cb400ef",
+     "5706514088af3a16",
+     "6a660fe2e1178950",
+     "8c7f25f7d0e32929",
+     "d8e53fc0886ad603",
+     "f8f22b1ba19af89a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "646bdc47d0fea2383e2207a2cc252d3639974e7bedf229db0077d27925388a6b",
+   "kind": "organic",
+   "label": "beodeul_city/bd-ogv2-out-ivy",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "ae837e1e3aff545d",
+     "eb17225e26ce85fc"
+    ],
+    "24": [
+     "0d998857555762d2",
+     "104acb4d267b1959",
+     "10f9001203665fce",
+     "28aaf77631d11e75",
+     "3e9fef881e33b628",
+     "4b2574ca00bb1e8f",
+     "86ce52c6cc1b3729",
+     "92e11be6f432067a",
+     "d54e0f9825fd4f1f",
+     "d6f3ca1e507b7613",
+     "f8e1c3b0873cf6b8",
+     "feda3f1bd937a2e4"
+    ],
+    "32": [
+     "22e00cbb5de17ce7",
+     "283f92faf8230c63",
+     "659e7b9ef7ccddd0"
+    ],
+    "48": [
+     "13aea52172b8e891",
+     "20610eb98c7f30e2",
+     "45f82859bd81eea5",
+     "6860bbd9d56df8ef",
+     "77853c2446ad2ef3",
+     "c6adfed5f84c76af"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "00174de9cc92b11031cac312e843a77f2dff297dd668dc76626e7320f7d26721",
+   "kind": "organic",
+   "label": "beodeul_city/bd-ogv2-pick-sea-cave-vines-2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e5b6ce6edd65d1c",
+     "6ac2bc46afb004d0"
+    ],
+    "24": [
+     "340d5383ac2c622f",
+     "3b319a9f4b9f42cc",
+     "665dc38636ef965e",
+     "6d429e2da7d5e1fe",
+     "761e6e955a48bdcd",
+     "7691eda4a0821b7b",
+     "7f7631b130babdc2",
+     "83116eda44b8e3e3",
+     "ccbe146945b19513",
+     "d22ef813e082c925",
+     "ee53fb7f0df8934f",
+     "fac9d35aa53f6186"
+    ],
+    "32": [
+     "0f7b2dd24bd575d4",
+     "1c03d93ae83b707c",
+     "e5cf060c833bd9bf"
+    ],
+    "48": [
+     "04f49ef6cb675c72",
+     "0d667412ec396302",
+     "609bdaf2b498d2af",
+     "6d167de3e23a2113",
+     "d55e90b216a55eeb",
+     "e1b37009c8f02634"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ed6c2549f5bb5668e761d8e1e81d488ee58b866f78cfb2f79d69051afc623956",
+   "kind": "organic",
+   "label": "beodeul_city/bd-ogv2-pick-temple-ruins-vines-2",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5617929c53baf666",
+     "9d1c9e463b1331bc"
+    ],
+    "24": [
+     "25414abf7bcb3eb1",
+     "2c6b0b1fc2d46761",
+     "451ed872c6e24fea",
+     "7bb2d30ee353efdd",
+     "842460ba153d3877",
+     "8583ea6c3b62b2d5",
+     "96a9ae0faec43341",
+     "a4a2f51f41456028",
+     "cb526436e74c660d",
+     "d183ada90cf45d3c",
+     "dacc011157bc2257",
+     "f72eb228e7381d78"
+    ],
+    "32": [
+     "536fcad9e7c05938",
+     "72a79251b2af8bd9",
+     "8356b0c5dcf7b9a9"
+    ],
+    "48": [
+     "325a57acd24d6cb2",
+     "53c38c34fdeb9ff1",
+     "6321b789fa9b4dd8",
+     "a5608aa20dd5d886",
+     "b5b77678ed446682",
+     "ff171795a713e7bd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cd29ad74b8a5393e5d31e3aa5a50cc00769530e46eb756c3efee8bde682977ed",
+   "kind": "other",
+   "label": "beodeul_city/bd-ogv2-pick-volcano-cave-hanging-chain",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "9233b82a8bb13552",
+     "d4e065372e6ab62b"
+    ],
+    "24": [
+     "3274471237d5de75",
+     "3bc6bb74b8e2e1c6",
+     "40f76f7b8b799807",
+     "4977ec6d1f8485f7",
+     "6a3e9972551fe25d",
+     "80fe4d9b7e04f955",
+     "8b975ad434668bf8",
+     "97a284602ae3aa29",
+     "afa73685d9d86f93",
+     "bec679a4666376de",
+     "dd2a5d41d91789ec",
+     "ee93d4fcd8db81b1"
+    ],
+    "32": [
+     "3326a72d99bc6e89",
+     "7a7113ee8fb3c6ab",
+     "90ceb5473085f83b"
+    ],
+    "48": [
+     "0d3a2f3fb0078d25",
+     "64758acec897df2c",
+     "9562eda16cc726e0",
+     "a7a45c5362eeb593",
+     "aad83c12f456fffa",
+     "b773d76c395ee6c1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d4e42751e007db660eb5afeff60f76c55e1896f2cb977034ff15d5da74495444",
+   "kind": "other",
+   "label": "beodeul_city/bd-ogv2-pick-volcano-cave-lava-strip",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "21bc88b62cc79946",
+     "2cfef979aa8852ba",
+     "3ae28c9566f4e7f2",
+     "bfc931a2f363289c"
+    ],
+    "24": [
+     "069996523171f82b",
+     "0e7f5f8edc99d412",
+     "154e7d61215545e6",
+     "1be9ad853c853eff",
+     "3ac2253869fec5be",
+     "4298e1d4475f36a9",
+     "5e0a0420079924ae",
+     "610efc3d126a0065",
+     "727c75bb3c89c6a4",
+     "7854e273aa1ee116",
+     "888ce927b51a7e77",
+     "a2557d72667cd12a",
+     "abca14474ce6b416",
+     "adb7fca4408e76f3",
+     "b6dae1e58fb080f9",
+     "bdfd029cefe7542b",
+     "c57f54c9ff96b70e",
+     "c7e31f170ed6643f",
+     "cbc30948525f3c80",
+     "cfaf5c9ad5c43fc9",
+     "d3cb1bec98c4de0c",
+     "e06d52119790dd78",
+     "e4ad65650460f66f",
+     "fb68c94831cbd3b6"
+    ],
+    "32": [
+     "9663a162147ddbc4"
+    ],
+    "48": [
+     "060e248738ea0e68",
+     "10a2f1ad8825c26e",
+     "3780bdb59ad42b30",
+     "5ee103c926353cc4",
+     "7467aad3c94b9bdb",
+     "ab22f3b65d388856"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a8ae116f421b8d04d620e8f3f3f0ab13d42495c8cd500f8276683d0c6f8e3a3",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-apple",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "ce1f184d44bc7511"
+    ],
+    "24": [
+     "32cd94e2756b0ffb",
+     "818c35e396bc09fd",
+     "a6fb5b5a58274f3c",
+     "b504f8bbce38a594",
+     "d2e8b849a93829c5",
+     "dba38743919e6687"
+    ],
+    "32": [
+     "2714e7639148177f",
+     "45c1813f2d9222d1",
+     "4acd038e74071595",
+     "8e24510d87b22bae",
+     "a53262764e4ae0c4",
+     "b83a09a01b0b1c69"
+    ],
+    "48": [
+     "0b2782d526d028cc",
+     "14ddcfe377946550",
+     "1ace63c5818b532f",
+     "35f8811a375baf77",
+     "8406a7feee184cf3",
+     "a9a1966b29c17524"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "112a62283dccd973fd3168d0c4ac3e9b8fb8d50cd15415553f25d10a94c9ab76",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-crab",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "a356abaa7a4e920f"
+    ],
+    "24": [
+     "3bb61e7ae869b39d",
+     "58f106442f758e1c",
+     "6537447be49ba848",
+     "76b26d4d85f113b3",
+     "979985c2fb6d6940",
+     "ee38a28e9d3f646d"
+    ],
+    "32": [
+     "1370e0e09b49b95e",
+     "91e231422853b86f",
+     "b7d8d711a65d86c9",
+     "d719469978d4936f",
+     "e72404e7d6558aca",
+     "f6cf1312a54269c2"
+    ],
+    "48": [
+     "05ba97a4593aa695",
+     "3bc7047fea4ef533",
+     "a9cfcd98ff2fd621",
+     "b322ce9ef54c06e4",
+     "c62217d996b6dc1c",
+     "ec0ea79b95906080"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0da8cd6f4725dd183c3fdfd2fd857bcf004c292a0ad9889d1921261f74797cbe",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-fish-ice",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "844da36b8e24f19d"
+    ],
+    "24": [
+     "41e6d2c914846c9c",
+     "76838d28c4a57294",
+     "89448a2bb465ba64",
+     "9006af3e207fa341",
+     "93533c3cf056a15d",
+     "ddb62ef75de85468"
+    ],
+    "32": [
+     "06fc682e0ea1c9c3",
+     "164e1bbb7160d54a",
+     "3d8572000801faa3",
+     "b5967c06532a916b",
+     "dfc9004c9ead00a7",
+     "e4f56dea456291ec"
+    ],
+    "48": [
+     "146520331685fe46",
+     "172f4df3d354c695",
+     "b552e0edc6e50d3f",
+     "c06fc5dcb6702124",
+     "effef4c18886da24",
+     "f4d672f328706d8e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87f508d28d685e756f737ad31ed0b0124c4bd750bb00b61d9a42dcdd7777ebb2",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-fish",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "5dd60db4aff03711"
+    ],
+    "24": [
+     "09785626b31a63e1",
+     "a2f1a174cb49fdaf",
+     "eb928a85989da28a",
+     "eca861e3a9bef6b5",
+     "f486281a8f38e6ca",
+     "f78cbbbacef3b082"
+    ],
+    "32": [
+     "0441c86289a17dc4",
+     "243d618543164386",
+     "510d9caf32dccf3f",
+     "680061d9ba7b9967",
+     "6aded0b732bce2e4",
+     "f865ed5fe7068a36"
+    ],
+    "48": [
+     "3af248b075c5f3e8",
+     "5b5b34d643592aa9",
+     "6addd107d809a32b",
+     "b30f6511b8e88320",
+     "b3573a427fb4a70c",
+     "ee06c3a7e36c305c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a691d93b1e2ef854feaa3cc9b31c25254162cffb79181e3085da63f99ca4ae18",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-fishg",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "fe29180cfc0c0f60"
+    ],
+    "24": [
+     "01c10f0908e66576",
+     "15f6f3acae81522b",
+     "1dc457893f10c5ab",
+     "6affbc490801065e",
+     "865749e64bb60c1e",
+     "957097f9326660cd"
+    ],
+    "32": [
+     "04be60d92ff7f7be",
+     "3c5f491706513b4b",
+     "43a43b8f5a21da86",
+     "532c91296cdc6ec6",
+     "6951cb150049dd40",
+     "7502c1aea29e8f2c"
+    ],
+    "48": [
+     "38e71830b3791d0d",
+     "49fc37cb3f42b4d0",
+     "4c7d0d68ea0714a0",
+     "b106d0f486c3f6ac",
+     "d49bc30b9e084df1",
+     "df93643c14c43ecf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "104e06389108f29ca71e5c62b8aa3b199663c5060de5e9faee8ee57072a2d4ea",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-fishr",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "9c3a46f2ce9355f5"
+    ],
+    "24": [
+     "3ddfb5e81b3028e2",
+     "5209fa5a9e433749",
+     "ab4e3957d1502309",
+     "dccf3211b52bc481",
+     "e75d4babae1de672",
+     "f4a5a7d4cb94a6aa"
+    ],
+    "32": [
+     "91f55debb03f1ed6",
+     "927ebb1b656acb8e",
+     "a15e00e19cc4e292",
+     "a5b8ed9d428f17f7",
+     "c7244875df240e58",
+     "c8863a3a6db2a714"
+    ],
+    "48": [
+     "0510d5be6720f815",
+     "4961d564d6bde416",
+     "4aee886b49ae5eb6",
+     "749198d7b6849707",
+     "efae96e01aae3537",
+     "f49ee32e44f4ebac"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5959aae4983de963b9e71ae643ff1720e090a12eda441cc5c4a5117fd85daa07",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-grape",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1d64609e0c6633e5"
+    ],
+    "24": [
+     "0f98d84a32774259",
+     "438478afe44a342d",
+     "4e7951bf05c0b11d",
+     "5364072227b2f146",
+     "9a69ef284f2db748",
+     "f3fd31f5569cca34"
+    ],
+    "32": [
+     "2f75f242cd8d2dfc",
+     "3a3c04d823e454eb",
+     "598fd1febdfa0b66",
+     "a07b5234bd2558f7",
+     "a56b026d9f5fcd91",
+     "aede2290bd769271"
+    ],
+    "48": [
+     "2966698fc87671de",
+     "7292a6353806e93e",
+     "72ab5b02becb6092",
+     "7fcfd24586d33b59",
+     "b301b7e228e8d954",
+     "d4752e9d79238fc4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8f628b497bd61797383cf0dfe322c667185ed88ee1253d729d4767e6aa5434eb",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-potato",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "bbfbe6dd0b029533"
+    ],
+    "24": [
+     "3c9ee8c4402474f1",
+     "447e8564253b6d0a",
+     "4d32275bd76b742b",
+     "506d0b38fa1c7b04",
+     "535b04ee73a34906",
+     "545c53b68e451844"
+    ],
+    "32": [
+     "0713423a1814041d",
+     "0a56d0a89850ac2e",
+     "0ee7930512fcb154",
+     "5d7918e7502b02cc",
+     "a293ad0ecf0639a2",
+     "ce99708a9d3ac71d"
+    ],
+    "48": [
+     "1d7e6792ef8c871a",
+     "31bba8a254b7bc4d",
+     "370f04e8b8d10c8f",
+     "67f034067a9c02e6",
+     "bbe47303e9dd5400",
+     "ecfc77572ef6cf10"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "de7f2b05ab11f3b353184b73bad365a88f007fcb7aa2e2509e2f4535e906b8ba",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-shell",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "ff66738c7ea1d245"
+    ],
+    "24": [
+     "620b1f79a704a579",
+     "799b82564b5639ad",
+     "9ea34d449e212c21",
+     "b5f5f9e924e8f021",
+     "d20d639b3522095d",
+     "f4764b6f59f978ad"
+    ],
+    "32": [
+     "3581ad0615951cd4",
+     "3646b3d78616f59c",
+     "888606c65e99a4df",
+     "a16aa34be5334c4a",
+     "af4c183998197bf5",
+     "c708eac50e7b6b28"
+    ],
+    "48": [
+     "2df844f30cda5745",
+     "67d3079ffe0680c3",
+     "b4411ea7e3e62ca1",
+     "d9e4406e13cea327",
+     "ee35669624462e5a",
+     "fc0687d887f93325"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "602afa5b04932c430c336cf5dcb9024ec70dea4e2d5014eb782292287ec9e885",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-barrel-squid",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "66e3632107ec8f1d"
+    ],
+    "24": [
+     "533754263994cb02",
+     "554ffbcc225514fc",
+     "a89b90ec9ac00278",
+     "d5a0aa4d454318bb",
+     "d7120a7bde62e365",
+     "e62f0a7f8bc242cd"
+    ],
+    "32": [
+     "0ac07e0061c687f1",
+     "1513c2475bdc150d",
+     "190f4ca2593c6383",
+     "20cf1e695dc1b252",
+     "36235f027be04685",
+     "bc72c713e1fdcb82"
+    ],
+    "48": [
+     "0ea28f782941d17d",
+     "7038c7969f42bc2d",
+     "7521527ab1d71d4f",
+     "8923bdbf3673e474",
+     "bf8c28ffbecc9e30",
+     "f5510a4ca1acb52e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "dfd1fa7379c5c0ca92cfd7cb6548838cea1178a21c01091918197c4bddd43394",
+   "kind": "organic",
+   "label": "atlas_biome_interior/ai-ogv2-great-stone-brazier-lit",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "024f72a60362766a",
+     "8e367b1adf432157",
+     "d755a23331fa6454",
+     "d95f066ab9b0a2b6",
+     "df9e0fc81abd5a83",
+     "fc2b23e415d6758a"
+    ],
+    "24": [
+     "0356f088ea02e6dd",
+     "26c268d34e608219",
+     "270040116182a963",
+     "4b7ae7ca3a06d008",
+     "6ba5a74c2e2d093a",
+     "9cf2c3e6c35cd692",
+     "ae842e015de8c03e",
+     "ba0d98c3c3ea13fd",
+     "bd646dbdb4c2abac",
+     "c7bc5983203b2d6f",
+     "ea9de63e7513a348",
+     "f3f315f69cfcce0d"
+    ],
+    "32": [
+     "3b90e01d12342217",
+     "7041e1063509835a",
+     "c9c27ab9558c93a9",
+     "f5b9e7fad32f0fc4"
+    ],
+    "48": [
+     "7acd455b27cbce31",
+     "a42d9e57ffc633e0",
+     "c564a64971c77965"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0b9f179604a17ece3035bb4cfc6896b8ed97202f7495848e935e5e62567aebfd",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-great-stone-brazier",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "53409ed7f0d84c6e",
+     "54af774c0b046b21",
+     "d605bfc04926ed7f",
+     "fa06e6602e0f44fc"
+    ],
+    "24": [
+     "04a401a1bda59bd0",
+     "05fd5fbff83d8e7c",
+     "18454a0fe070ea8d",
+     "3754c32c327ea449",
+     "3766497a2640731f",
+     "38784453ee9a8f13",
+     "3d4fc4946e1337fd",
+     "4d0b0f181452b44e",
+     "5dcd95b3e5c1ec1d",
+     "68469a5df92d11cf",
+     "6e21e200fd8e1afc",
+     "7463fe66d09a3b9e",
+     "76b7dc5545b56ae9",
+     "7737ed0e8f9c3547",
+     "77f08beaf01bd7e5",
+     "8f4d6127228f69fe",
+     "a06b28f1fe65d98f",
+     "c3d5f5d16d2273f0",
+     "c58dda1499f5ae2b",
+     "d7f3bec77396daf9",
+     "e4a69f886bde60ca",
+     "ede3d33e9cb1b4f9",
+     "fbe8d849b70a4b8f",
+     "ff2a70f2f0895c55"
+    ],
+    "32": [
+     "b82b841069edc73f"
+    ],
+    "48": [
+     "2e1fab8bcf70277d",
+     "826f6684dd483abb",
+     "8be97471c77512cf",
+     "8fe3b6f7e9c162dd",
+     "90f8164eb26d511e",
+     "bb8e4ed2eb13c9b5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "74a6df09cbb2d3e7f1576f05f55f58d0bc4505acaaa32e1dd5eaf2052a9741e3",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-long-hearth-3",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03be47639f291f00",
+     "28c5c384b20d8ada",
+     "7615c50d0cfeeec0"
+    ],
+    "24": [
+     "12b61974fd10ebdc",
+     "1f3d85a0bbaf5c98",
+     "323b8ce1a626a14d",
+     "6657a8976d90d845",
+     "8967a4e16dbeb188",
+     "98268c24a7d20b12"
+    ],
+    "32": [
+     "0958570490f98fa1",
+     "1806ec40be49fd83",
+     "1f88e1ca4dd1438c",
+     "3ee12dd48359b69b",
+     "436da0696959c9e6",
+     "6ff4f213941e7a86",
+     "717f2e990415324d",
+     "c829a80bf7de42e0",
+     "d3c328dba41eb5d8",
+     "eea21f813c162365",
+     "f06608b3a95b4f7f",
+     "f143d8a243661c7f"
+    ],
+    "48": [
+     "12cced22505b1573",
+     "1b84d5a720661fe7",
+     "b8732f7ca3790fd2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4875fd712dc68b8e381249d36366233e4a28eb1e10ba50972546005410f4b8f3",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-long-hearth-4",
+   "width": 16,
+   "height": 64,
+   "cells": {
+    "16": [
+     "466b60ae3c57d632",
+     "b75c52289185d06e",
+     "d804099892431535",
+     "f85eae9b15982e0c"
+    ],
+    "24": [
+     "0d71cc6c2c87d62d",
+     "1d7866a5104dcf23",
+     "2dfb8b8358c0a069",
+     "3910844237aecab3",
+     "54b841a0565b20ff",
+     "5cacdcfc8e12831e",
+     "711b95f11fd7a8cb",
+     "7410e6ef2af4c90c",
+     "7d0c817c1072c537",
+     "b0a1a4572e9e8a59",
+     "b2708cbaaf50dc9d",
+     "be8af39b69fe30e3",
+     "c791d252637f3f07",
+     "c9d4b439816bdbac",
+     "cc478df0f8817bbb",
+     "da77e72a7aa7f0f4",
+     "f3c299009fe59a16",
+     "fef37bd201c138de"
+    ],
+    "32": [
+     "0795c52b0ed45ba7",
+     "646c3be1ff9a5b07",
+     "65e5623716fe3ef3",
+     "6d83504d340256ce",
+     "7db0bb5c89dd7ccd",
+     "9c9c2ade57d801c9"
+    ],
+    "48": [
+     "096f08bfe1be2561",
+     "100ab14ec21ec9fa",
+     "110fbae2b6aee0c4",
+     "2786391d5f448460",
+     "2ac9a7e12b5468bf",
+     "474a190949308fa1",
+     "a0ec13cb02c60b88",
+     "acd5dddbd2b750f1",
+     "b17550866c8b2c36",
+     "c38669614448cda1",
+     "eae673d5be3e3c14",
+     "f67c7039b27759d3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e135e9b99c5d12fb9ca189de49e9c3b5104e4277d253c4bbdf5f9c7fca1461cd",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-long-hearth-5",
+   "width": 16,
+   "height": 80,
+   "cells": {
+    "16": [
+     "36f4ddf6585a7291",
+     "466b60ae3c57d632",
+     "48c3a4877938e635",
+     "a166b628f0b30037",
+     "db5286da1df449f2"
+    ],
+    "24": [
+     "0f3a7a9ce003e1bb",
+     "2087e44758f50759",
+     "2b6b9273b26eed4d",
+     "2fa11dbb0fa516f5",
+     "3a99978401d3b658",
+     "3b2dded2f80db30f",
+     "3d3a5c2d8b7d97c2",
+     "4514e4e4a5792250",
+     "47b4a87901e8f531",
+     "51a1398e704c18bb",
+     "6d636285c1e9765d",
+     "738b2a6aef4865d5",
+     "7753187401dd3711",
+     "a4be01d3d5aeeb9e",
+     "a91e4662367757ac",
+     "b809c6b46e538591",
+     "c0ea3f4944bcadfd",
+     "c189bb8080e2f184",
+     "cea57ad22a7d9a94",
+     "cf6eeace739f166d",
+     "d010da332fe2fdd7",
+     "d7953421d83c9133",
+     "d874368ced166d2d",
+     "f59201fef947afc5"
+    ],
+    "32": [
+     "0504fa28d0cb6fc7",
+     "100995c95c9e4c4a",
+     "15c4545b4f797b26",
+     "26513fa92bbb3f9f",
+     "39bf7821ae60d6f1",
+     "5c0ea6c1281e1749",
+     "629cc081cba4b8c7",
+     "6b47900723646d61",
+     "7d62cd88fc8601e8",
+     "8c8fa39504cd6e9b",
+     "9c297c1326304115",
+     "b1a0ea078e7ed9de",
+     "b337346d40768218",
+     "b3420ab7d5c5de57",
+     "c3d1660c49ec1b8f",
+     "cc464c1e1ca92b0c",
+     "e0b9efca62ec67e1",
+     "fa89f5ebe3161444"
+    ],
+    "48": [
+     "2c0915e94da7c7cb",
+     "5b1291e9dd85ab93",
+     "72c5078c3734e68a",
+     "74672de6c358e112",
+     "7bd7beca549f0c22",
+     "9529b601cc2e1d35",
+     "b27a02e8917ba31e",
+     "b69809c7a8e6f824",
+     "bf83e63362cdb3c4",
+     "f0f4db97d177adfa",
+     "f3edcdd50d8c4f0d",
+     "fe3ca08fa9284761"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0b42d456b5aab7b7afbdfeb5ea4de5360d34479c881f2c878639df5e6b377f0d",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-long-hearth-6",
+   "width": 16,
+   "height": 96,
+   "cells": {
+    "16": [
+     "035b3c8704733ab7",
+     "15406a2e9a80e92f",
+     "1d4b19ea0a831a86",
+     "43163e460a938f3c",
+     "4c70a80047b2478d",
+     "f7f833d0b481a8dc"
+    ],
+    "24": [
+     "053e1a9c1924d6c9",
+     "31c7dd0db80c38bd",
+     "3d4612cc2a79b277",
+     "5a3fb23668ec3b9d",
+     "7b006ae26933d72f",
+     "9b3d75e248b3f549",
+     "a56068fccc756928",
+     "c4aef3aa147630f0",
+     "e1806de6c470daa4",
+     "e27f79b16b9c55b7",
+     "e9570622ec05196b",
+     "ea135d9c16d06f9c"
+    ],
+    "32": [
+     "3dd40c518446a5e4",
+     "42e853cd7b9f765a",
+     "445564b78785a7e3",
+     "4bb7585b099d0b57",
+     "7e850bfbeb5f6d0c",
+     "b5b262d71b5bbf17",
+     "c6bd54c79b7a4203",
+     "cb476407bbb136bc",
+     "d1009396bc9b84c5"
+    ],
+    "48": [
+     "2532f31a5208af97",
+     "69bf579bd45cee76",
+     "88f40ef9c55ea86c",
+     "907830e1b98e4060",
+     "bc36a2f57f45ee0f",
+     "fbdee15569b5e117"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "020e1f7cba3976719a05e57d62076bf9689bc31686b33cf64ed1e53178db41e9",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-accessory-case",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3fb2be2e7d4af3b4",
+     "b368e82a1c1fb5e3"
+    ],
+    "24": [
+     "1f2a6882bf840530",
+     "52a6b413e6e03bd8",
+     "799f60ad714a2281",
+     "80508a31011ad36b",
+     "81b01531afac2533",
+     "8eeafe341f82fd59",
+     "a5594bad2ea3c2f2",
+     "add2b087be740c69",
+     "bd8aeef2dacfdcf5",
+     "d6ed96625abffbcd",
+     "d712905b43c9caa4",
+     "e09d090cc5c820f5"
+    ],
+    "32": [
+     "0fe49d53b91e0cc2",
+     "a52f3b3fbc407f43",
+     "eac0a8bf924a4873"
+    ],
+    "48": [
+     "0a4d36bab18696e1",
+     "115f663d84997bd9",
+     "5465208abc8eff17",
+     "674098df81bfe9be",
+     "a1cbb02e26f97eb1",
+     "ba5cef56be431e85"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5db2e6898fd1a52bcc1faf1580c63a71d51e49bfbc7b6c772a0da25ec9370f4a",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-bread-shelf-pie",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "85cc2f01431dd562",
+     "bf387711517f09f5"
+    ],
+    "24": [
+     "0082e8e232d77937",
+     "02177534dee3d63d",
+     "0532d909ae214f20",
+     "1f1be0e7fd0baf8a",
+     "2df411cdd10ff6f9",
+     "53e17edf1ebce192",
+     "5d923e664b81e940",
+     "6d215ab83a8c4caa",
+     "8e0c959f7d5b7baa",
+     "967d5ed2c4c7b156",
+     "f08f3599662dac6d",
+     "f598f5b187d3ab2f"
+    ],
+    "32": [
+     "172890d8557581f6",
+     "929a22bf33233114",
+     "9419288a3118cca8"
+    ],
+    "48": [
+     "506de1d50e3b2fe2",
+     "7abf41e42e3885f8",
+     "a17cbd64de9862fd",
+     "c59aa0de66364630",
+     "cd19a23c8cf31390",
+     "f9bdc888a59e8d72"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7ac0533a66bcf1fb190832b783a424f2f8b5eca68d085a6063f23bf63f4d6753",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-case-scroll",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28af1fd2e4fab142",
+     "844bec7b6837cfd2",
+     "9e63e361647fab7b",
+     "c5590bfab0d9ef7e"
+    ],
+    "24": [
+     "17eb427edd331363",
+     "1e92ab5e465e0561",
+     "2d872af6c97c5b11",
+     "32f7aad705a78d75",
+     "5728208e31725aa0",
+     "57566da1282c5679",
+     "5cff680dca01cbdd",
+     "5fb581ffac2f8d5d",
+     "68b7a96fa5663f2e",
+     "6b086a9c46af7062",
+     "7ae4d68882670bbd",
+     "87dca25670c73ee7",
+     "92fd1215dcac054c",
+     "a3b100a81bb81a0a",
+     "a69d57bf6bf50262",
+     "c0c56339ca1d7557",
+     "cff020e08b904193",
+     "d0243731c333b2e6",
+     "d0dd47bcd48cde68",
+     "d8bb5998b3889260",
+     "e3279b92d0c05c87",
+     "e3b55206429fce3d",
+     "f68d488fcd632c86",
+     "fa41f1588140367a"
+    ],
+    "32": [
+     "129838450d8b92ee"
+    ],
+    "48": [
+     "2acf382c2a586ed7",
+     "3b7b88f1d133f270",
+     "a4c50e7b45b8172b",
+     "d53d5c171019a564",
+     "e4b79c3259f6c61d",
+     "f1b3a10abc1db5de"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "38a5d33cb0b1ea2eb8b0f4b76650ea0b69cf59f4d8bd5237512727271007bba1",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-chained-bookcase",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "165f9a14f796b511",
+     "8dd28c6bd910511c"
+    ],
+    "24": [
+     "3363bdbaed7476ed",
+     "45432a9a939a9cbd",
+     "5824e5c458143dad",
+     "6da8096c11c4de5d",
+     "6eb22f3d11f2a914",
+     "96b1f48efa54e936",
+     "c63befcc5473e92e",
+     "cb06782bee0084cb",
+     "e890037d201973b6",
+     "e8db5d3744568d89",
+     "f406beab78bb7d67",
+     "fe8ac048607823b8"
+    ],
+    "32": [
+     "0161c3a1d78d713e",
+     "356f7f87d0268f22",
+     "359694f1e6250b6c"
+    ],
+    "48": [
+     "214ce4b86873ec21",
+     "4219c10fb6219b3b",
+     "4945383e2003c690",
+     "6c026f8df16205d1",
+     "a82b189f2f194d41",
+     "fb88f17acb1f53fd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "404861eba0f227ae79de4aaff7bef25927b341c0677c3bb8abf780fa8e2554e7",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-display-apple",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "e446f44f26e8c812"
+    ],
+    "24": [
+     "0573e90b89830a30",
+     "bd5530b18667e2a8",
+     "bee6909304eff1db",
+     "c1160888098c0bc4",
+     "ed356f06ca14640b",
+     "f44442790141d8d8"
+    ],
+    "32": [
+     "4dbf81eaafb83970",
+     "69bcf7564f9cffd8",
+     "78c9f544d960eacd",
+     "b3ee85d1577b03a5",
+     "bf175864db36a4e3",
+     "d19697de0e22face"
+    ],
+    "48": [
+     "2329611f3bdfc373",
+     "4c49dddb6e7d7b02",
+     "5408d52670d41415",
+     "54a0632a2e46957f",
+     "a1359c29457e0b95",
+     "b0605424785699e1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9c6ad89127c7ab49e6c55fa66b59012b451e82f15aa54c40d42a1cf57d89c684",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-display-bread",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "4033ddc4c69c8a1b"
+    ],
+    "24": [
+     "3543d0001b0d8eaa",
+     "55c09588a3866ed6",
+     "6cb7728de63e6958",
+     "6da3f0d2a68cccd2",
+     "98f1b8a05ad6ff98",
+     "9b7cafbf9e67034d"
+    ],
+    "32": [
+     "1fbe9e24cae2f024",
+     "240f27e136d518aa",
+     "7006c7dfe01c191d",
+     "702a5e3f4d50c83a",
+     "c3dec2511157a97b",
+     "c5f9dd46ae6cac9f"
+    ],
+    "48": [
+     "0a360f14b0edf42e",
+     "870b9f79e9a71ec1",
+     "c24247e3f8a22297",
+     "d0710b67394feb7d",
+     "e702eb5d4ae3a313",
+     "f8c76a98fca7ad11"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8ed28dfcb3dd87fd34b3dded0cfa25fd1b45549cca7488ddde995b3a1e3ed579",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-meat-hooks",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d65d54ee50902db",
+     "dd95cf4ddde0485b",
+     "eb3bcfd9cbc80367",
+     "eedda8e5528ed9f0"
+    ],
+    "24": [
+     "0cf5d9777eb7893d",
+     "1befcc4a6498a3cb",
+     "205e98e6ed2bc71a",
+     "29e7de418f02b881",
+     "32bd8185a51b2cb7",
+     "4c896e8644dc0974",
+     "4cc20e8b101dfddb",
+     "582544f6956bb7cd",
+     "68397da4704ec3d3",
+     "6d087cd9af6020c5",
+     "77cc5493dd02ef84",
+     "80da80747155d353",
+     "84d542d2035083ce",
+     "8e906d1ba4b08d7a",
+     "8fb516024bcc597a",
+     "9d361d3a1476ef0e",
+     "a9a66a46dcd727e7",
+     "bb76e75bfa5b3684",
+     "c064235f86fe1478",
+     "d13873e730911333",
+     "d9c02f3ff784f0f8",
+     "daf77aa5b0c897fe",
+     "dce2789077648b1c",
+     "f3057fcfca52960a"
+    ],
+    "32": [
+     "45aa26f4c8cbce3d"
+    ],
+    "48": [
+     "715b27c319af6baf",
+     "913f5f5fc7c13cd2",
+     "addf33cdaf560e37",
+     "e09c2b4163126253",
+     "ea3d655d41717a10",
+     "f74fd48b7e94af8a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e2127d79bd591cf4b361e55f7965f96140fad8d136364bc5e2d9eafed2e38b4a",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-hammock",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "20ac2f0e58d5f5de",
+     "23156514477fcec7",
+     "43adba20d4f2ab87",
+     "bc4ddfd93d397bb5"
+    ],
+    "24": [
+     "00e12ba76877cc5f",
+     "01e146c2d47f74c4",
+     "09286a246276aec0",
+     "13668f7c169c0248",
+     "352e3030924c15c3",
+     "35a8f6688c6fe12d",
+     "41fbeb1f0f38614e",
+     "432fded82c49748c",
+     "4934b8ffea8ca662",
+     "6ef635f4e22efa7a",
+     "7ccfefe35ef0f44a",
+     "979814ec70793876",
+     "9a2aa766645cd9d5",
+     "9bb413b976ca54d5",
+     "b383667ec9948ba7",
+     "c2988ab67fbd0594",
+     "d3b6a0d63ea2ef7b",
+     "d5e5c4c8d1dfddc7",
+     "dce1f95c8982efcb",
+     "e30186fc8b9a4300",
+     "e41718f746f9e84c",
+     "ef1c113390e652fb",
+     "fa25e99a1d3d2d2a",
+     "ff7ca48b8f7f2120"
+    ],
+    "32": [
+     "cc5b852064bd47ea"
+    ],
+    "48": [
+     "50b3cf93fb0c4da5",
+     "52e23ba2650ed28b",
+     "7b3b305252394b63",
+     "7fb22b9d8bea0104",
+     "98f3a2ab41e7c945",
+     "f74c18c64779cd7c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9d8f3f2d69c55b7ce31c65d0c23a2ba8233e1f764072e75a01f048dfd67995c0",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-mimic",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "0da4e0690b085a19"
+    ],
+    "24": [
+     "56f9e4f380aa40b0",
+     "5b8d3c703be1e85e",
+     "721893e2b3ac9f87",
+     "7d5caedb9dabc808",
+     "7f2144b24b1329ba",
+     "9d3a55a74cc455d3"
+    ],
+    "32": [
+     "14243c547805b9f9",
+     "1a6ffa0304fd07b0",
+     "50c05127c395cdeb",
+     "8e1730cfa3aeee25",
+     "9dca40c1f84a3622",
+     "ddfe31e8c7a26644"
+    ],
+    "48": [
+     "62d839cd5f65052d",
+     "74c61f498d04d617",
+     "99320d6c69bccc0f",
+     "b2238a789a8c89da",
+     "bf1a1dce631319b6",
+     "cb6b5d2e374c2f2a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "637f71b6053769eb4cfaa823a43e9730dc92713edbbdf87b296e0e0c3c8cadff",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-pew",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "40c817cadd23c3a4",
+     "523bed3b72adaeb7",
+     "970f2233123f47be",
+     "a3442944e3f0d231"
+    ],
+    "24": [
+     "1e8e769c59985c75",
+     "28c0f55dbe2bf601",
+     "45d54d3315c7e2e6",
+     "4e7518aac9a3c240",
+     "5886f3a8f5f7784e",
+     "65847c8eb79cfa76",
+     "6a8043a7d959f063",
+     "7f265cf19f5df4a5",
+     "8534f81965c61c28",
+     "870ef5de49eeb416",
+     "9723a5110eee300c",
+     "a05d8055bbb4fed0",
+     "a5a5fc2248796b9b",
+     "a83b5e7f4a6d02cf",
+     "b2a2a59277c8a9e5",
+     "b667e4572e336563",
+     "b7925c0e2ed49885",
+     "bc1e19453a7c5547",
+     "bfa4eb00c0f7b614",
+     "db431f0b48671fcd",
+     "de8aa9c26a7429e1",
+     "e1cf4f790d0de1fb",
+     "f26030b39fd02296",
+     "f56db46688a042ad"
+    ],
+    "32": [
+     "78e38de2f3b355e6"
+    ],
+    "48": [
+     "4ec9bf611a69d8fa",
+     "56e7196cb35db5d6",
+     "66515f98a9208f35",
+     "6dbd880061ce941f",
+     "8fd36bd2d87f1735",
+     "ea7311f5ff521085"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "961c0bcbe6b034bcf23d3aabd8d5e42b388a9820be0264eb1427c67805c610d7",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-roundtable",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "509df58478c5e222"
+    ],
+    "24": [
+     "1ec89ef1b8b9a297",
+     "a6b90eaa9d652c5b",
+     "bc65b701969b850d",
+     "c185b923a443aa49",
+     "f85d2fd14c801f27",
+     "f8e972d17afa6faf"
+    ],
+    "32": [
+     "087d16a63b2d1cee",
+     "27c478f6f5fd492c",
+     "a0ea0e464ba6865f",
+     "c4feffdd57c11412",
+     "e15aeee257b058b2",
+     "f131e1fa12068798"
+    ],
+    "48": [
+     "099f11620b237a62",
+     "25abb178959b48ed",
+     "422838a8c50b17c4",
+     "54c8673a3b548817",
+     "b9ee62b9837210bd",
+     "d639001e11c1e07d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eb9b40909d9325aa34a97e93b468fe694cd31d80aa341a48a61a521bec674321",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-school-desk",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "ea9f2c29361c95e7",
+     "f901e9419bd10eb9"
+    ],
+    "24": [
+     "141fbd037873bda7",
+     "35c80b7db81d9825",
+     "5aaa477bf200b9b7",
+     "651f3304a211c53a",
+     "91dbd6609385eac6",
+     "ab2a65555f1a430e",
+     "b578ca7206507899",
+     "bf216636b845e100",
+     "bf5b2e27f0e55b67",
+     "e0d73647027c0057",
+     "ed110d79ba84d023",
+     "ffb11ab95060cb2a"
+    ],
+    "32": [
+     "434bc3d958ee5c91",
+     "75188bdf0dd35cdd",
+     "b080c5ca3ef80dcc"
+    ],
+    "48": [
+     "7ee5a4fa39d85eb1",
+     "8ee399c016adfffc",
+     "957e4f85542399c2",
+     "991c52b3ee633c0a",
+     "b37eb983a2b17575",
+     "b4d982f4fecddf84"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ccbd45f5da2a75fe64bf9eaf17bc58e273f630d9176b0686bbb001e0f78418b9",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-ship-bunk",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "006992419eef60fe",
+     "3b44f2c6259207b1",
+     "9baa25ce30161f87"
+    ],
+    "24": [
+     "01f45047d4f27547",
+     "9a6ae2d73af7c171",
+     "aad00404e53ecb40",
+     "b2efc96ba257ff73",
+     "bdbcfbe3efeb1889",
+     "c7c3667d12bc2999"
+    ],
+    "32": [
+     "128e5e7834a0d117",
+     "262c4547fa3893d6",
+     "4125b197a4465346",
+     "6e6effe5608d5422",
+     "70d4dddd320f74de",
+     "801eaea77d430f2f",
+     "94c1613210512446",
+     "a207896af0b2ab70",
+     "afb5724611848dc3",
+     "bee3c81527644d9c",
+     "d54f651cfae7079b",
+     "e054c36c1d269c25"
+    ],
+    "48": [
+     "08d1c8b1c551a756",
+     "7d383e14e39e4320",
+     "86410f7fdf468bf4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2e5a61e26a442a5b8ec9940460879aae07babb8946d0447415ecf4b6d924477d",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-theater-seat",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "5e4c9e16ed81a86b"
+    ],
+    "24": [
+     "1db44d2c4e0bde87",
+     "5ce33e43f7c73a0d",
+     "8a3f161e052f4ace",
+     "8c30ac8155ad84ff",
+     "99d1319800506bb7",
+     "d46f2604f17e0a46"
+    ],
+    "32": [
+     "196ddd221ecd37b1",
+     "1e315a76de6db7fe",
+     "50c49b57c34592d1",
+     "70aa1b3ea9cb340b",
+     "bfc195dd3c8844b7",
+     "d32e5e02fc5fa587"
+    ],
+    "48": [
+     "7dfb8fdca5a2ee85",
+     "89c6be6faa131f35",
+     "ba497c081dd0f0d2",
+     "c51ff278b2c7f626",
+     "d42952e360e98a95",
+     "ebd09436d0bc9ce7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "86992a72d1e6c11508b9c6a98ba2446a3af549901c1cd9c498d7df22cd57fdf1",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-treasure-chest-open",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "736d358f3e4f1934"
+    ],
+    "24": [
+     "0a55cde57a018112",
+     "3b9fc3213c23b399",
+     "b9821c545893d6bd",
+     "beea2a1b0268f3d0",
+     "f1cf8509916dbee1",
+     "f56d438fac9e55c0"
+    ],
+    "32": [
+     "048f011348d3cd61",
+     "106d65a5ba6ad0ef",
+     "4c222cf14fe8860a",
+     "7148e3459dc21974",
+     "98a0abfa83c7975b",
+     "d36d3330539f3d5a"
+    ],
+    "48": [
+     "0a6efea2080b9966",
+     "14baa9bb653f54bc",
+     "7dfea0f2da52e779",
+     "ab98a6cbf0fc09d8",
+     "b7ea1f3d5039617d",
+     "dfac96fa9cf5482c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aba2f8a44b3707f253f5e78e0382274bc8cdf39ff201692e228725f6b31101a6",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-treasure-chest",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "184b87363008841c"
+    ],
+    "24": [
+     "111199fb5563ca9f",
+     "8f940f5a7762c380",
+     "b0ee72bc700c3b06",
+     "b9f380a0e2fbda75",
+     "db2dd8b7d710ca0d",
+     "f5d531cea77bee53"
+    ],
+    "32": [
+     "3a71a723ab68478d",
+     "47d78cd8e246a780",
+     "65431d654f0e0502",
+     "be1a1331fa72ef2e",
+     "e75d429d7fdf09d4",
+     "f333cf65d2da9d70"
+    ],
+    "48": [
+     "1b7d85ea56cdde39",
+     "42e83e5ded60fc9a",
+     "45b630023804de76",
+     "614b806914bf96ff",
+     "6b439ce3c5874001",
+     "82ed4d6baa0fc7e0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "409918e5d3425ff52d641e8c2cec521ec0642d7f41c860068b1021927380961d",
+   "kind": "wall_mounted",
+   "label": "atlas_biome_interior/ai-ogv2-archery-target",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "15e54a028cd398d0",
+     "54eaa9824dd2ed26"
+    ],
+    "24": [
+     "1308c6d5dd2e2dab",
+     "17d16a97f4872a0c",
+     "2c80a83102e6b173",
+     "415fae3fcb13be24",
+     "4b6be3745f92c496",
+     "4fe1c6afdd42352c",
+     "677cf233354e1807",
+     "793f33bb0c8b17a4",
+     "8c5e57c23b9c4569",
+     "9017021676024f2b",
+     "bd965aad69a8d212",
+     "d96008fc21ba9383"
+    ],
+    "32": [
+     "430f377503b87ce5",
+     "8d94ecead18a0e01",
+     "f8855e16a90c34cb"
+    ],
+    "48": [
+     "0aaeccadcfc74334",
+     "4d7cd80f48f114ed",
+     "e54b637be245f3cb",
+     "e7a31a55128b0946",
+     "fb5072da40161d88",
+     "ff46d0baa91c7feb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10b5e2d228c1e598e0662a34643cffb4ff58888e8a94823d4e9fcac0ac40817a",
+   "kind": "organic",
+   "label": "atlas_biome_interior/ai-ogv2-arena-fence-3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0075832ae57b48f1",
+     "0114d9b0e6a91b46",
+     "439d13999e954729",
+     "441fbf26ecc30c6f",
+     "6f95918479fecef1",
+     "a844c1324071f554"
+    ],
+    "24": [
+     "254c4d46d5cd0f9b",
+     "5a1153e5e9899bdc",
+     "75a28bd46e23f439",
+     "79456365c1ede0f1",
+     "d92fac806b92f490",
+     "dac4386a2c5b2883",
+     "e90091fceea76ddd",
+     "f2cf0fbddd4c48b3"
+    ],
+    "32": [
+     "12449d3429215e7a",
+     "518b438440d98e4e",
+     "bd22e1ac679d4509",
+     "cfcbdfc63a0d251f",
+     "fdf1d2950fd53d12",
+     "ff759c86aeb05717"
+    ],
+    "48": [
+     "b8f9f58559ed6443",
+     "beba3d985e9d1bea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "18d851f28c680cc12329e857c0073d2c410774da1c55748f6db915d6315425c6",
+   "kind": "wall_mounted",
+   "label": "atlas_biome_interior/ai-ogv2-blackboard",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0735ddd950de820c",
+     "86bb61cfa5547154",
+     "e684e4b5ed10b1b6",
+     "fa692f36b69252b7"
+    ],
+    "24": [
+     "0987ec3b3bff4d50",
+     "13b1d83ee456eb36",
+     "1b37e284758de693",
+     "1df6e678b8b437aa",
+     "20000f161884b367",
+     "31f85fd65a86b95d",
+     "45fc7725967723c1",
+     "4723572e3a5d1bf8",
+     "5b230804f503b5ad",
+     "612056e629040726",
+     "69a1396729da04d8",
+     "6b4de46c9723f3e5",
+     "6b9a6f00782636ad",
+     "6d1c8911097bd962",
+     "77a8c601ca745923",
+     "78794fd92c9c2150",
+     "944bd0a0c3d9a5f4",
+     "9bf624bbeb70b0df",
+     "a1e8cd133787c9a9",
+     "ae3acf8c60d2950a",
+     "b6e571179beaf91f",
+     "ca172f27d6f1ae32",
+     "f43939d88b0456d5",
+     "fc7173d2a1361017"
+    ],
+    "32": [
+     "8a3507348734467a"
+    ],
+    "48": [
+     "48184f14f850dddc",
+     "613d2c3698749be1",
+     "6b4f65176d5c8420",
+     "73a31109564f9823",
+     "c7f4081371c4df36",
+     "d18b3c28d54c86f2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b675d95df3a998f99f1c3242e5f011ba9df34581455a7b2a249510bc113ba252",
+   "kind": "wall_mounted",
+   "label": "atlas_biome_interior/ai-ogv2-cannon-north",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5a8dd11506bc4c50",
+     "f5b490082bdfdc05"
+    ],
+    "24": [
+     "0990326c3d58fd28",
+     "123654e54c5a2c7a",
+     "1a3365a28a37b797",
+     "1d35fa480443e039",
+     "2d3ecf6aced00510",
+     "4c10729aba6594b1",
+     "6bc9544a67acbfae",
+     "7c2b60e586b24f00",
+     "c1883e4312a35314",
+     "c47eca27c180ae00",
+     "d8695463775c5d89",
+     "e7d2d408aedaefc8"
+    ],
+    "32": [
+     "545aeac9bbb55888",
+     "7485f763a9105527",
+     "b6053aac7ecd904e"
+    ],
+    "48": [
+     "2682fdc1cfa8654e",
+     "3f903de3a1b62881",
+     "8886fb1f6960fea0",
+     "9458a14a10f770aa",
+     "9558fd9527b50b79",
+     "f67e11287270e282"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4accf8d43c08860311a51f4d9bfba3dc7b9cfc9de3ddfd8e00897f6df509b341",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-cask-rack",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2a56ce0c08efda42",
+     "34e24956d95138b9",
+     "79fcfcf86f05862c",
+     "7f9cd34451a05646"
+    ],
+    "24": [
+     "11e357ac7f8b95f5",
+     "140f3da5387cf9fb",
+     "2098f95fb3de088e",
+     "2a9510998ae3fc22",
+     "411ddec4d3654d3b",
+     "561e8a8049187ac6",
+     "5ab897b11a71a412",
+     "61fa79f5493cdae2",
+     "666b5c22bef082f6",
+     "6b7213fd97ec9c76",
+     "6ea310cc60890da8",
+     "705bbc0223943f2a",
+     "77803f314aaa97e0",
+     "7fd8fffe949fe16e",
+     "83d575780c7b0919",
+     "8741afd2e00072c7",
+     "93004eb2b661f56f",
+     "ba35fb24798ef4c5",
+     "bb796d177a594c86",
+     "d17656a902f41e9c",
+     "d925b4fc5d7bd168",
+     "f72ee3d458985023",
+     "fa19fb8310962e4d",
+     "fa32beb82354f461"
+    ],
+    "32": [
+     "da29ed2096994009"
+    ],
+    "48": [
+     "0e42b385634c946d",
+     "25c4abd9a02a1019",
+     "443b7786ade8325c",
+     "cc46e61118f064ed",
+     "cdebc06dd3323bfd",
+     "d50ae87bcbbb2ca8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "04a8eb9f01660a9b3a3f0fff5c489fcf78d8decb7f6a6cb73c6c281c31398a72",
+   "kind": "wall_mounted",
+   "label": "atlas_biome_interior/ai-ogv2-gate-winch",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7785b663b7d20daf",
+     "fe690dac1f880964"
+    ],
+    "24": [
+     "1ad969750894f5e1",
+     "5bd8f9ee79cb0039",
+     "603c7279cf9b5987",
+     "714b3b4a2a4b3765",
+     "7b9c7f6c897a1111",
+     "7d669b5120d43654",
+     "9662065bc660506d",
+     "b9fb08a9ed58e0c8",
+     "e59038de677258ed",
+     "ed5f1a06965d130d",
+     "f091b5d4adeec023",
+     "faf9f13e6a30f67c"
+    ],
+    "32": [
+     "bdaf31df354d56f5",
+     "caed0a50d36a6656",
+     "ec268fd9250f6b3a"
+    ],
+    "48": [
+     "02fcb0bc8142e5cc",
+     "0695143c49638332",
+     "073da15fe168807f",
+     "0a7136ec62596a74",
+     "2f2bb93b7fc63df4",
+     "2f2d1667e5bf38ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a7a9b8bb5b6a1f758df089c11fbeab41d712b9c6ab4bed99090c1db33d22065",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-kitchen-sink",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "12252b14c1bd8459",
+     "b43e89647149bf39"
+    ],
+    "24": [
+     "3cc37319cf8814a3",
+     "46659c20e834fe9c",
+     "55446f12ae071fc9",
+     "5854eff433ea1c45",
+     "9634a46ca1a5b161",
+     "9a5b173b3d0401db",
+     "ad854a3bca2f66e7",
+     "b0e8b124e44d6b1e",
+     "b8e4bcd70d6f20c9",
+     "d8639a08b04d6a4f",
+     "ec49d2f302e97dfe",
+     "ec84053efa174907"
+    ],
+    "32": [
+     "729d722e78e7b117",
+     "cada6c6c32fe9715",
+     "d64e9fb55b41a2c9"
+    ],
+    "48": [
+     "0f915f12344d44ff",
+     "134ed2ee43a4bddb",
+     "2c0ad6ea9fb84270",
+     "891a3408625b134e",
+     "9faf8b4312001a9d",
+     "cf36909a013b23b4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "08612e2f45c5fdc4ea0ab8172efe8ae0a176221b06c3269e928d1ef3bc703a3b",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-leaf-lantern",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "5445b2e01be1c27b"
+    ],
+    "24": [
+     "0ccc165a6b8251bb",
+     "38a7dd2067f58f09",
+     "3e295fe7c8399aaf",
+     "9e719d243f9ba57e",
+     "bc1e90a5ccdc8736",
+     "cfa3c6d96f03f523"
+    ],
+    "32": [
+     "152f3f3cb1cb7810",
+     "3a2d91a92c14deb4",
+     "4059c66b285ba638",
+     "84bf735d61d69220",
+     "88935ba2de151042",
+     "fe9d0a552f61b4a7"
+    ],
+    "48": [
+     "0a3f611584d9ac2c",
+     "44491f5dabceeb2d",
+     "6d4a45286c13fa30",
+     "81aca03f8e0b33dd",
+     "c6e9ce12583b2a4a",
+     "ec1be1820e41ed38"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eb21c5a27c70bce68b9aca3386d859adbd604b5821c5b7672c1274d468ded975",
+   "kind": "other",
+   "label": "atlas_biome_interior/ai-ogv2-steam-vent",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4c59bcd2b5fa2ddb",
+     "ef3979b1db0e7bd8"
+    ],
+    "24": [
+     "03d49c508416c83f",
+     "20224ac99b6fa887",
+     "33387060ae091a33",
+     "4c129dec4c20e9f6",
+     "85aad8afdf853405",
+     "943ef17c434b6144",
+     "a3f20622cbcf94d3",
+     "ae0fa30a36a4706d",
+     "bdc83dcb0cc47dc9",
+     "c2604a4e5687d96c",
+     "c8de35a44200e0cc",
+     "d6421928ef12875b"
+    ],
+    "32": [
+     "0656800549f71b1f",
+     "7f724d8572d084b9",
+     "acbbf8dd27fead25"
+    ],
+    "48": [
+     "2e458309db2ecf36",
+     "2fd3b1b1fbc68675",
+     "6011130efbee4a9c",
+     "7e064b6da017b009",
+     "d14ceae5db63c669",
+     "ea67b726c6d683ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "075c2e3cfe86b6f74cad3f1a5a3ddc2fb40a1da636de3595b66e9792c5c5a60d",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-city-bus-blue-r",
+   "width": 80,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0c8ce0cade79c574",
+     "12d2f99c160570e1",
+     "218dfab161fc5f9c",
+     "306c04aa2749a933",
+     "34f51c4819f4adf4",
+     "4c5f53ed3c918ea5",
+     "5836ee2515dcfc9b",
+     "6525b1c2380f55ba",
+     "78e3051e2357ad3e",
+     "7ecfd0b7a5495d90",
+     "9b86f8a28cdb7b31",
+     "a72fa0a6aeac1826",
+     "c717afb15f3144b0",
+     "cfe87338386007f3",
+     "d9205640f2b66772"
+    ],
+    "24": [
+     "00e30efb27df7a8b",
+     "0947d06d9f1a5b61",
+     "156a71c13a604534",
+     "160bb24726a25f4f",
+     "1c7c31e5e4d07c7c",
+     "2484c0fbe3bb4f25",
+     "5e8c2809e2d86fd0",
+     "620bee7265f18264",
+     "679e9a74b1864865",
+     "6a017f1dfc157c1c",
+     "6aba76ae4ee51dbd",
+     "77bbbd3c7b3bd93e",
+     "79da91933f1440f9",
+     "924616f505eea220",
+     "9561d582cd126dab",
+     "95ba6ebc81807784",
+     "9f7441410415ecc7",
+     "a1f39db32261569b",
+     "a854028d5ffddbf6",
+     "d6be43237cd99313",
+     "e68eecfca301c8d1",
+     "eb5c748195d1136d",
+     "f6b51b9dd319a181",
+     "f772edb1d7ce277c"
+    ],
+    "32": [
+     "08e507ace143566a",
+     "10514e90973a5966",
+     "16f77d29f9074c0c",
+     "1fcc88ad7bc85ae1",
+     "299eb65064328798",
+     "3be19455e0bc4a07",
+     "3fb390f01b0a1002",
+     "558ebed7dde451b6",
+     "5aa701ff00f76ef7",
+     "5f8f4595373409e9",
+     "752c5492e15983f3",
+     "76d6d2c82693c85c",
+     "79320d5db8326429",
+     "7ab951ea3806c6e7",
+     "83c90706c74b97bd",
+     "87016d8cbc2679b8",
+     "93bdc4ba3d16ef53",
+     "979cb2b04e904586",
+     "97a069eb6bc0da83",
+     "9bb72e7e809bb75c",
+     "9d664b999b68559c",
+     "a192bb1c16f21fa7",
+     "a5898ebb9eb8e533",
+     "b631469b9cd1d86d",
+     "bac83589935e6a92",
+     "bd8c0c0005e7463b",
+     "bdf70300f8a1d49c",
+     "c5b40f148e6819bd",
+     "c6bebed2a9acaf38",
+     "c794bf8e441cd771",
+     "ca96ae89b9c24fe5",
+     "cdbeb426e27d2a07",
+     "d55ef8a802039479",
+     "ec14e054fd4c4ce3",
+     "fec3afb12707f1d6",
+     "ff463b7d8b06ba09"
+    ],
+    "48": [
+     "0134c84adaddc3d2",
+     "0f42ce25a96893d9",
+     "212e8d6979e649a0",
+     "31bfbe2eac8d0d58",
+     "530289dcc537034b",
+     "e1058b3d5394c848"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0c9191fc81b2f1088f46f29de13fae6cf075839e87909389ddeed4790432e9a5",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-city-bus-r",
+   "width": 96,
+   "height": 32,
+   "cells": {
+    "16": [
+     "189aaf2df5e27c22",
+     "26e93f17bc9072e2",
+     "43adc72402ddb18f",
+     "5843a622d9fbed16",
+     "662e342f68b47b3d",
+     "66758ac2ba76e6f7",
+     "6e201b1b519fa412",
+     "8b56c46fb2711b6f",
+     "8beda6a7191291d8",
+     "a81ab2fff9fc0f6c",
+     "ad579783941958e8",
+     "d553908e8dfa1e94"
+    ],
+    "24": [
+     "09f78a60cba69e24",
+     "0a084e351f190059",
+     "10c82eeb7561f504",
+     "1ec2f999841a9504",
+     "28d54c96101478d7",
+     "382435c1acdea514",
+     "4574cbfad1fa2c5b",
+     "47489c33a82402ac",
+     "59cc7163d034916f",
+     "602f898c014fb81c",
+     "78fb6499245649fa",
+     "8144d29168e12d90",
+     "a0f48bd8751b1acc",
+     "add34a9c0165752b",
+     "b13c9a6e693f651e",
+     "daf59916f3681676"
+    ],
+    "32": [
+     "1ab386fa8d453d5b",
+     "9d24044fb0134a5e",
+     "a638ef61985b4434"
+    ],
+    "48": [
+     "23f5af87827f3d26",
+     "598b422c57cf4282",
+     "a82379c49f853545",
+     "e7fc002c762abe3b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "097692ddd96740cf663c98109882c374474e150c984e6967b2c6197a22ca5d12",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-express-bus-r",
+   "width": 96,
+   "height": 48,
+   "cells": {
+    "16": [
+     "021ec4a84fd22223",
+     "1f7f4d2863b89c9f",
+     "20e88e59e77f7c90",
+     "26f8dfb28f39f08e",
+     "3a4642f46cee99a6",
+     "3ec1f4a83b8d2579",
+     "4b651653e1bfd684",
+     "5e9a96dee947d4cf",
+     "5f2cd7796cde3d97",
+     "72ee46486a56ec2e",
+     "7ce1ed396f3339dc",
+     "a348c0dfc013ddc1",
+     "b90d1598a1397794",
+     "b96aad296b23485e",
+     "d55bc70379ec5b47",
+     "e3257ca21ce0a0df",
+     "e39cb5ea755d5e57",
+     "fc7db1a783bc6a1f"
+    ],
+    "24": [
+     "134a3283a90479b1",
+     "423987db758cf974",
+     "71b8d00d657e195c",
+     "ba7c8d16ad4225bc",
+     "c178dced3b3676f1",
+     "c632fb7ad2a03cd2",
+     "d0c6d3dd9f3b8a02",
+     "f99326a9a0453f5c"
+    ],
+    "32": [
+     "1303bb7aaad37445",
+     "17fb7963980385c4",
+     "51f9cad2517519eb",
+     "688c5dc500540e85",
+     "6af2520039945a81",
+     "8665f2a0838da22e",
+     "9615da732cab77fb",
+     "aaa6ba4c7d534776",
+     "ad4b8610af34f80b",
+     "ce72ff81c79cda98",
+     "d77fec338d98ad92",
+     "ddc92c02a8533b81"
+    ],
+    "48": [
+     "3fff27517e09fc30",
+     "dd51d6ad9f9e843f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "25e94875d4c535ebd78c2c10fa244f5ad8db603fc11cb912e95a2d93955ca392",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-firetruck-r",
+   "width": 96,
+   "height": 32,
+   "cells": {
+    "16": [
+     "106311132a10b3c0",
+     "4a47079681fc4086",
+     "6566ba9468f29ff1",
+     "78e858d23334ac6b",
+     "7e882703f78764cf",
+     "8e438567cac5396b",
+     "c60cac68f35128b9",
+     "cab81190da193588",
+     "e7efe8ae467d6d44",
+     "eac819ab6ba31f12",
+     "f0ef7bd35d950150",
+     "f14089bf9d94727c"
+    ],
+    "24": [
+     "126cf7435c5e4f0b",
+     "134b2d6ba50de3bb",
+     "17bf78fe3f320382",
+     "1d4ace8603cbf4d6",
+     "3b6034f582f45ee8",
+     "3e584204432b44da",
+     "4556e49f097a2910",
+     "50c95f426617c706",
+     "521f824580a38b3e",
+     "6accea9f1e9c5d85",
+     "8b9a299f70350a38",
+     "ac3e362acb90e9e0",
+     "add7ef0820923ec5",
+     "ca369185fe01a95b",
+     "d3af519dbe6bb115",
+     "ec81e1e3fa4d383d"
+    ],
+    "32": [
+     "7bd84c598b5c1aff",
+     "8a8288dfa0ad1453",
+     "dca696c136c79904"
+    ],
+    "48": [
+     "58eb4f084155429e",
+     "bbe8ac65aae976f2",
+     "cc86c85bfe7d230f",
+     "fd57725757f587ea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f78844b6d31713efb69738123190cd1cfaa1363e89e3677bb9777c0b694cbddc",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-intercity-bus-r",
+   "width": 96,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01065abe3b252b28",
+     "18993091ef37f496",
+     "227ca7672e79ff18",
+     "54de2c21e1aab54d",
+     "7e54851351f60a82",
+     "834d75dff8440c73",
+     "867b2e9d1b6c5bdf",
+     "912d432886446e3b",
+     "d1bf4d675ee34c01",
+     "da33acf0fcb767bb",
+     "deca44f28bf8d144",
+     "fcdbeaaf77694b29"
+    ],
+    "24": [
+     "08586ad91202588a",
+     "11a301245da7ed7a",
+     "28abf63e92dc9ab6",
+     "2b36e09049aca569",
+     "6b51884ad10cc7e8",
+     "7716b25241d6b3a4",
+     "92a39c08603f0bcf",
+     "92e273978951fb5a",
+     "9612630243b9a11d",
+     "96ee9eb880c26287",
+     "ac9bb2119dc5bac9",
+     "b2a06c442ebb1eee",
+     "b824d86864af27b7",
+     "c3703df5b8c10e51",
+     "d0c173e3b902e8ae",
+     "fce582d330201a86"
+    ],
+    "32": [
+     "275912ef98deaa59",
+     "39f898dc47e54390",
+     "983a8287775905cb"
+    ],
+    "48": [
+     "6c428377ef951c77",
+     "bef54079c1628cc7",
+     "c52f969d5e939050",
+     "e9c10b6c4672e72b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d81b2dd9c52dd93d124996ca5f6419e420bbbb0e9a688d560c753c6160db2fc3",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-maeul-bus-r",
+   "width": 80,
+   "height": 32,
+   "cells": {
+    "16": [
+     "01c774c70a6005ff",
+     "1374e66290bef62e",
+     "284f59e3a41f2b10",
+     "7336be2df3c06e48",
+     "901761eb86332cf8",
+     "b8aeb1f410b6989d",
+     "bc4413fa88d53d59",
+     "cd47a1ecfe802f51",
+     "e6d4309c58e64659",
+     "f7902b60131e39a9"
+    ],
+    "24": [
+     "00d1c71d7ddd35df",
+     "02b9bb06c1ebc566",
+     "07b73183169f8d7a",
+     "12969527f9c51d9d",
+     "13aeb43b6a17edaf",
+     "176445448bf4aaf0",
+     "1e6ca8242f644edc",
+     "20935336f20dffa4",
+     "27c1156177d626e2",
+     "2a859c91c5eec9e4",
+     "311b88a669cd6fc7",
+     "3e8ccdb910525752",
+     "41012d25b47b9c4d",
+     "41c9a0d9319ac932",
+     "4487049ad76dd076",
+     "449948c310882b8b",
+     "49d7f340b3cc339c",
+     "4d64943fc71fdcb5",
+     "5e60e4556888fa27",
+     "7382cb0d14050a26",
+     "7807f67e2fe29cbf",
+     "840d9c11495d858d",
+     "861ade68106c950d",
+     "8a43effa9f566e5e",
+     "8e2be0a14727ad5f",
+     "90b768f51a282318",
+     "95a9b63c3bdfd8f9",
+     "9e4602aa76593e5d",
+     "a7d2ae2a13c80934",
+     "adb21dc19ee2fc25",
+     "b0f0c0ccbd7f79cb",
+     "c14d93fc03c27893",
+     "c466f8f090352604",
+     "c5f2ffcfc904622e",
+     "c5f50d905c337d25",
+     "c6106d790ac0226d",
+     "cb9e6441a4045ecb",
+     "cdc640ac03576ecf",
+     "d5050a1dacce8c0b",
+     "e3fba17302e4928c",
+     "e5d280526fead8e4",
+     "ebc213c2697fefb0",
+     "ee61418906a50cff",
+     "f0443407d06cd58b",
+     "f2d2c5da54020f26",
+     "f856c0d8a5113448",
+     "f93bad5be63472b8"
+    ],
+    "32": [
+     "0a91d18082a4ef9d",
+     "1557f7c516004559",
+     "3d6a8a3d13cc6009",
+     "7e2984a233cf5880",
+     "9a6c26eb705130d7",
+     "b6d1c66a14cc10fd",
+     "f02d3af83ee5d1e5",
+     "f6b78a9303272af0",
+     "fc94c6caabdb3515"
+    ],
+    "48": [
+     "0abbc4ec3f8599b9",
+     "1fa0f61f9faa3d18",
+     "29567cefcdc067e3",
+     "3bc363a048616847",
+     "794e4b176f48a2c0",
+     "9f9588b36d2338e1",
+     "aef0c2c6b25d764d",
+     "b4eca78636c88c43",
+     "c3f6efbeb3813680",
+     "c4e2492d4178431d",
+     "cbde3e9aabf98447",
+     "def20734c6a8b8c1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f7c2836245bd44802d20de79092e92a6ac9c4aa8812ae19f697f829000a28e81",
+   "kind": "structure",
+   "label": "modern_city/mc-ogv2-in-r13-jumbo-park-box-truck-e",
+   "width": 80,
+   "height": 64,
+   "cells": {
+    "16": [
+     "01f313d44ca5b498",
+     "071f72e4a412a5db",
+     "0ce5d2594f95b665",
+     "0edf568215dfb1ea",
+     "123847cb9a9c794c",
+     "29dc93984d312ee5",
+     "4250082450951772",
+     "4d63da2f7a203925",
+     "531c49095e2d4829",
+     "5c20107cc420346f",
+     "64b42ff395f7630d",
+     "6e67f0ea35021c77",
+     "7828b4df06bac126",
+     "907256ceade0f7a1",
+     "94e481b7125421ca",
+     "971dfdd3cbf2e53e",
+     "df47df8480553ec7",
+     "ecd9917274d49fa3"
+    ],
+    "24": [
+     "016a27f409dbf44e",
+     "0286c3ff7b2d576f",
+     "07dcb16615304c30",
+     "08f5422e971a0d47",
+     "1a3cd8dac01f6b97",
+     "1c6db816e40d09c2",
+     "1cab4f7d4b405a5c",
+     "1e143a4421ef7637",
+     "2558dfb4d185737d",
+     "2c70ccc5711cba9c",
+     "329459bffd4fc241",
+     "32b34b54ce7f0941",
+     "33181b8dc387dd7e",
+     "347574230c0223a7",
+     "349d320f4585a5b1",
+     "34adb3ba0233329e",
+     "370b2e9c9f24d80a",
+     "398bf899bc609d91",
+     "3fe16f238c234f31",
+     "40572b1f3d6c501e",
+     "524bb3efa6ee1468",
+     "5a730df79c755838",
+     "5f15725e3799a14f",
+     "65a8617f22f0b2ec",
+     "69c8fbd98cc85920",
+     "69fe5815e2a1b3b2",
+     "6a910f8b048a52fd",
+     "72da533a1e696af9",
+     "7560c9ab40efd3b8",
+     "782f4e4416564f4c",
+     "79f607452eec3167",
+     "7a635c1e2c6dc98f",
+     "7fed1ad7d267dad9",
+     "8063281d913617c5",
+     "8354ce1833746f74",
+     "8b11f77f9bcdc252",
+     "8baf5002af704f6e",
+     "8eb1859173b3d10e",
+     "8fb1c3d00f74dc06",
+     "9107b0ef5c7ce62d",
+     "934d60c553744c0e",
+     "94105717eb3f2cf5",
+     "98a050ccb4737215",
+     "9bf9a37554d85b16",
+     "9dd33db16887e04e",
+     "9e3deccac16b9d46",
+     "a5a647b8a0126793",
+     "a5ead3d9ceb0b775",
+     "ac52b6311c3d528a",
+     "af214e4056951385",
+     "b5100c1702fa7e5e",
+     "b5f2e0aae6abaae3",
+     "ba9ec7ccdac218e3",
+     "bc38564cf81ba36b",
+     "c483b2c1ce48613b",
+     "c4f845be075cda81",
+     "c65a790eb13144b5",
+     "c7aa12792c1d8299",
+     "d32f8fc684917b6b",
+     "d3ec2f4740b5e8d0",
+     "d549b821b7dfb388",
+     "e236c9c2b4b173bf",
+     "eae75b97ef2a14cd",
+     "ef45b325db03a182",
+     "efe382b326b436e9",
+     "f025e06be85e2442",
+     "faa2b1a7449a8d97",
+     "fd253b5f8a01f48e"
+    ],
+    "32": [
+     "17e7c3709c9aae66",
+     "228e206f1d1267a7",
+     "2f74b545d3d6d67d",
+     "4760aef4a68ae9a1",
+     "4a7890e666abe6c1",
+     "58a421e6c6fe0e2f",
+     "724f822b3b38874b",
+     "86a9c5baabab7295",
+     "94d140fcc4524ff8",
+     "973a178f049a55e6",
+     "9f4cde3f58719aa7",
+     "a6a8db792f31df00",
+     "b7fdce14079c9fd4",
+     "b937d0d51239e7b7",
+     "d14c7d62e0dd0f0f",
+     "d9f9c8796791c90f",
+     "da5d839370ff83cd",
+     "e1cc19f49ae25d01"
+    ],
+    "48": [
+     "0e23e98cde4a48d0",
+     "16ceffe9ebb9e420",
+     "2123264b5c0a1b7e",
+     "3b54908e48a4b977",
+     "3ba607c2bd0f790e",
+     "50092bf3f0a4b978",
+     "56889112e64bc0d1",
+     "654e2ccbd7e7ab0e",
+     "7fef4cc255413e0f",
+     "8586d191ec57e0eb",
+     "8670189e1919922a",
+     "8d5ee09a34f710d4",
+     "8feae24958ef00b1",
+     "986ff10e31a86c73",
+     "af8b80d9f344f64e",
+     "c722190f977faa8d",
+     "d6c601a78ffea44c",
+     "d74ad1a3c84bf370",
+     "dae25c1cdff99fbf",
+     "dc015257d0c8da27",
+     "e26dc3b1e8a1568b",
+     "f6750adf9953b814",
+     "faa9dd8e8e4a2079",
+     "fd48b799b8fd673e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "57452061fea949ebcd7f3b15a8d6aa38e4b16fce8bf78eee35426569200c9ad3",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-bus-a",
+   "width": 128,
+   "height": 48,
+   "cells": {
+    "16": [
+     "08296094e7a725f7",
+     "0cb3bbd1a4db98fb",
+     "1af8429afee59c5b",
+     "1f83de84e82a7675",
+     "2076ebf546d3d908",
+     "4eba951f006eb4d4",
+     "514f17a9cb459542",
+     "744d55ef53169a18",
+     "7699d22cefa1a91f",
+     "7ff971a1d35c1fcc",
+     "85fb47446c0b7ed0",
+     "9160f85d9d6bbad3",
+     "93d74883938b0b79",
+     "9dcfcc4ad95c8a2a",
+     "af1f085be043bff5",
+     "aff776dace424f22",
+     "b4d322fbe33d145c",
+     "b528a56afde4be9e",
+     "c6ad85657a1a4a44",
+     "e273921634d4a51d",
+     "e7506df2964ed310",
+     "edf38e22c3551ef2",
+     "f44310db8714a430",
+     "fb34149e02e92a13"
+    ],
+    "24": [
+     "032bdf6116fb74f3",
+     "152d93113c452ae5",
+     "1a386a44d6086628",
+     "1cb5937666e7046c",
+     "261ddcd630ef5da7",
+     "29414ba55872659e",
+     "2e70b84afd83c0fc",
+     "368772b9d03762e3",
+     "4354581ed0be7b8d",
+     "48e3f45dc9fac2cf",
+     "5105d6e8038e31c7",
+     "5aed81a71a821ba2",
+     "5eeace46bd2c776b",
+     "6571cb98a3323f84",
+     "82ffcbd7e7e44886",
+     "8d1a529068d60b45",
+     "8fb05437beed0867",
+     "9b7a8a8c60fc69f1",
+     "a59655d7f6f80664",
+     "abb05c7c288fc988",
+     "b0456553e9b5bca9",
+     "b33bf3dbc6c2f5b2",
+     "b6ad1f3cb625683e",
+     "bab7715265a89b80",
+     "bd184c44541833f1",
+     "c4303e26fbc57615",
+     "c862714682b6007f",
+     "c91f4beea053933d",
+     "d07366f9690a60f6",
+     "d9af3ff9a2dd40ca",
+     "e0d94fba12746108",
+     "e2c732ba54f34b86",
+     "e954fd71b715a2bf",
+     "ea4c101a9c6745ff",
+     "ef349428deefba95",
+     "f1012bed8292a6e5"
+    ],
+    "32": [
+     "02acc3e6c9d05a56",
+     "0bc0a4d46e033e31",
+     "114dab4dc1b346d4",
+     "31ac1c01b5681f63",
+     "462120fcdc9809a1",
+     "4630b219c9b2be32",
+     "46d84773fbcf35b6",
+     "5463e41d35548e59",
+     "5478cda123ab0e47",
+     "61235317efcf5500",
+     "6bd78ff165875a05",
+     "85a56454d3967956",
+     "9df2a38546631a15",
+     "c42081c1a04bc643",
+     "d3eec7f20d747c72",
+     "d6ad712ad91b54a6"
+    ],
+    "48": [
+     "51dcd42c554e56e4",
+     "5e5b7113fb920538",
+     "6c5fb80afdbea786",
+     "7682072e5ae1ce22",
+     "9fec3cf713ae31a3",
+     "c9e6c562865e574b",
+     "cb8302da64fb5232",
+     "d692743ce7787a8c",
+     "e745b717293a6205"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a33d616595212f8e63d5ff2430f114e5743c3f569c7464582ec2497789c0d334",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-bus-c",
+   "width": 128,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0014545431bf9728",
+     "053d52ffd261307c",
+     "0ceb13299714bb9d",
+     "193b63781cbb08ed",
+     "1bd44cbcd6ce3471",
+     "2dcbd7584370de30",
+     "39292cfb6ff4e532",
+     "47f8b2d5bcea5220",
+     "4feb8341b1958bc4",
+     "5237d1d190bc7a07",
+     "59e7966a3bfb6a9d",
+     "5a6b90399c104b5b",
+     "62cb0aa9a04b6347",
+     "65a8c2594abb34c0",
+     "8325e8af2bb025dc",
+     "b5ceeec83742df4f",
+     "bdbc6692c3efaafd",
+     "c0cd8b2b4868c573",
+     "d3521fb964e11b32",
+     "d4fe683b83c274e4",
+     "dacada32e5b735dd",
+     "dbe1fc1c71845356",
+     "eb3950843c63a0b1",
+     "eb47b6cc28a134cf"
+    ],
+    "24": [
+     "008305d0f16ed763",
+     "01d93160b90bb1a1",
+     "0de89ea59a173084",
+     "0e14eb7dffadf38a",
+     "1a730cd948b43b58",
+     "26355dc2835b8696",
+     "33892603dc013da7",
+     "346f0cfc26758d18",
+     "34a8ff98f86a2534",
+     "3dde08280f918f32",
+     "3f202c19ba0cff9d",
+     "458401bbcf37cb7e",
+     "498cd5d13c41208b",
+     "4fbaa4e7924e87cf",
+     "5545fbedc813b814",
+     "691adc82a3873b7c",
+     "6d427c19398dc4ca",
+     "7abe6b3c9ead2192",
+     "810eb41ca2aac184",
+     "82dc278c76ed1ddd",
+     "83c372ebd672c784",
+     "848f7176c4e92d88",
+     "9c8c5cee1aed971b",
+     "af100d2cbddd957e",
+     "b0e2f603e758451e",
+     "b46734319ca9de04",
+     "c0aefeff0133d93c",
+     "c6514ec2d09a7710",
+     "ccffd19df15b7705",
+     "d1f5c70cb7d6b883",
+     "dd3944fdcaf68998",
+     "e093298c080d9e57",
+     "e3e75d1e3e81f162",
+     "e4b013a4c815dad3",
+     "e67fa507d39efb07",
+     "eb54999cac2018d8"
+    ],
+    "32": [
+     "06ba45e296f70cd1",
+     "34e466bbd1874ca9",
+     "4b98e3b40fd244a3",
+     "5cea486ed8b7ab77",
+     "5d023a3786a3bb35",
+     "6ef1f4a29d6a4192",
+     "736af74676d1d29f",
+     "7674d2bee7488ffb",
+     "775f6dc217f3ff65",
+     "81a5a81f69c872bc",
+     "8b45247335f2987b",
+     "94dcae6c633905de",
+     "b3ddf96a2a4e2b7a",
+     "d6c15c5f0b990638",
+     "e6814422c970d66a",
+     "f07ca768efb5e906"
+    ],
+    "48": [
+     "14e62a2d284ea58e",
+     "16b1487e5bfbc1f0",
+     "1c8df4cd40e39f23",
+     "2a6957b80dbda8fd",
+     "4732938e6b873393",
+     "8ddd9e549255cf35",
+     "a3b6fe0344d60123",
+     "abf075f7fa6cbc36",
+     "edad7a7e0c1276ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b87177b19b492b3ffdbe45b125184bc1c893539a7c27547c6c8e2883ef3bf8b7",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-firetruck-a",
+   "width": 112,
+   "height": 48,
+   "cells": {
+    "16": [
+     "048b85238ada474b",
+     "08f25327bf325a41",
+     "135ea31a0e9a71d7",
+     "33ec0e91dd478ea1",
+     "3c8513fbcf11df5b",
+     "48cbd52d82339d49",
+     "4f79d6ecd7302d1b",
+     "7c762f36d426512e",
+     "8fb875dae20b4b22",
+     "90937035bd8ba8b6",
+     "9be2179d768edf10",
+     "9f058899fa226771",
+     "a2335e4537a000a1",
+     "a43acccaa8eccf29",
+     "ace4fa97b70e0905",
+     "b360ad2801d0d069",
+     "c2f623c3762fe75f",
+     "c8e5b858e5a6047a",
+     "d10d624a4e3f9dae",
+     "e8833fe7cdd75472",
+     "ee182ba7d84bd68b"
+    ],
+    "24": [
+     "1132e06598f96e39",
+     "12f3fe9453be77d7",
+     "1945577fae651e13",
+     "24ecdadc08486bad",
+     "271ca9065d37ff15",
+     "2deb0a68a1062a88",
+     "345048a57b144714",
+     "3b44e40fcce2e696",
+     "4a7b9fd18842ab48",
+     "4b200c2a9338c038",
+     "4d0933362ce1d228",
+     "519a50b7d2be3a1c",
+     "6ee0463cbb164fd0",
+     "704f768aa2b32ea7",
+     "7219bb58d24fc335",
+     "777d08c09354d2b6",
+     "828c71c2b7ee5429",
+     "85c7e3a61835368a",
+     "8a0624dc2c0f0d49",
+     "8eb8f52f0e079b66",
+     "9c2fcd10e7a34c12",
+     "a87ad67c9b8ae63d",
+     "ab4aa5d15ead8dec",
+     "ad05945823d0ff30",
+     "b00d96649dd795b7",
+     "ba8cf5e3f80891c5",
+     "c0ca5a786cedf945",
+     "d4109f0990e20e28",
+     "daf172b6c18d27cd",
+     "df557e8cb1aa29ae"
+    ],
+    "32": [
+     "0189370e43d05632",
+     "053631ab1abfdadf",
+     "10054eb907d51e32",
+     "15eda26cb9f20db8",
+     "169440f44b7cabb1",
+     "1f05f7624f81038f",
+     "1fbe5d93027b4531",
+     "214b5481ffeaec8e",
+     "2477e49b44e47959",
+     "2713b71dc9797cfa",
+     "3a2c2bbe63eb8613",
+     "3e9aacb040e150d4",
+     "461428893649d456",
+     "5446eaedd04a7120",
+     "59e8bf097df9ca6b",
+     "5bc3181a56d0334c",
+     "5bdef1b33529bc5a",
+     "61996252674df02d",
+     "6cab77b16cc71ea6",
+     "7526ab95731b9866",
+     "77d7f7982be33662",
+     "782e66566d341950",
+     "79cd0399971a8f5b",
+     "7a81fa31b10ebb37",
+     "7e3854096bf5baae",
+     "875bb6a4cd5a0072",
+     "87bff4010925bc18",
+     "8a4ac38a21c0751f",
+     "8b22f4d785428bac",
+     "8f8ddc205a9ac82f",
+     "969ab90b66e0c058",
+     "96d5ad282919ff8a",
+     "988d9a86a1b48bf2",
+     "a869303d60978f6b",
+     "b15b837a016b1178",
+     "bc38530dabec3a06",
+     "c288c20374e5e8b8",
+     "c457047f496cc431",
+     "c5b67c6e083e6816",
+     "cf995125d3c94cda",
+     "dceffbec34801180",
+     "e147f9d2510002d9",
+     "e29a251ee11bffcb",
+     "e3b28255d0387c6f",
+     "e6f374d8a0b428c1",
+     "f968dac330a2a62f",
+     "fa2ee69f20313e3f",
+     "fca0ad7d8c9d7a9a"
+    ],
+    "48": [
+     "1e4b3db7f8c25f59",
+     "1ef58e207b9f56bc",
+     "32c8df795794f5f7",
+     "3ce73f6b7a3ea63c",
+     "45f88031a129c19d",
+     "7f322ffcfce21158",
+     "945158b5ba4b59ae",
+     "dc41c50aa3eeb82e",
+     "ec7d3dd9d40cba91"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "17af88ea2666246ff9e81041f75c027b47c6e9b36b4a76a640267f8d08a0631c",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-firetruck-b",
+   "width": 112,
+   "height": 48,
+   "cells": {
+    "16": [
+     "082281c0d10b0a9e",
+     "21c37484d7452e41",
+     "223b0dac80873e0b",
+     "27df0c57e0ef4b20",
+     "3522e0b62e4f659e",
+     "3c240bc5f2309664",
+     "414f30e7d105f7bc",
+     "51cc6204ed944811",
+     "598665609520ee3e",
+     "68f00d358759d2f1",
+     "6defed315bcdf768",
+     "7158ebdbe5abac39",
+     "8f78a3975edd8b28",
+     "97e3513eaba25a77",
+     "aa6cf0d8f7d8470d",
+     "b879e877a661ce09",
+     "d12455bd9355d983",
+     "d20d33a199a1d774",
+     "d8040d46287a1a97",
+     "dfc8f2a9e9a9de62",
+     "e5c390a5ca7cba39"
+    ],
+    "24": [
+     "04c291e047292d0e",
+     "06319b86ecae35d3",
+     "0d927a69c62ff361",
+     "0e89339fb505910b",
+     "127cf9e157623ef8",
+     "28973820f46c9cfa",
+     "2cc5f339fdc0edc3",
+     "3109caf116c65842",
+     "39d9fbc693729afe",
+     "3ee975c11a2e51c0",
+     "5294c38cbe45c8b7",
+     "61721dccbbd44742",
+     "7e39075e81501518",
+     "8c093eb87e581647",
+     "8cc5e3232f153028",
+     "8f18cfded92ba070",
+     "ab90adb670b57ef8",
+     "be2a77d60fd7dd83",
+     "d31d50473e452b58",
+     "d6fd06985808d4b7",
+     "da67d7ae4318a947",
+     "de89b274cb444951",
+     "e637abe81095ac2a",
+     "e7cf174a0d4e5d13",
+     "e84e4da4ede78777",
+     "ee06a704e13a467e",
+     "ee47f145f8bde925",
+     "f2c36613ab7610cb",
+     "f46437c024577d1a",
+     "f8ad68bdf1d75654"
+    ],
+    "32": [
+     "0310489a09c9b879",
+     "059d191a22d98830",
+     "06734d4736642b7f",
+     "089348a627c7bad1",
+     "0b62acb48064e601",
+     "0bcbef0fa76cadb2",
+     "0d4b2b18430aaf30",
+     "100aa2ed54f69cec",
+     "160dc8cbfbdd0ee4",
+     "2f0639be6a6d90c6",
+     "316d7681acc71a91",
+     "351709495de30382",
+     "45acda1ddcd8156c",
+     "4a28f01c31bca7ad",
+     "4c890dc34e380c39",
+     "4cf0c760cd6ec985",
+     "4efa26cce0782626",
+     "5572855f0fc0d9b4",
+     "5e107d4890f62ea4",
+     "69bfbdc7a6fad3dd",
+     "77639d9be09a1bae",
+     "77eeed072cbdb56e",
+     "7898868739f1b516",
+     "79f7db0d8b8f661a",
+     "7b6b99442fdae473",
+     "7e275c7531eca5fd",
+     "80e92bc0837a5582",
+     "8e3f53c723476750",
+     "8f17c8e7072f9616",
+     "9dfb1b2fbf4e1dd6",
+     "a5da639285f71dba",
+     "ad50a3f8b242cb90",
+     "b057f110fffda0bf",
+     "b10f83c3aede0181",
+     "b3ae580694586b9d",
+     "b51f133841823fa6",
+     "b8012e1f6cdabf42",
+     "ba561e71054afe70",
+     "c4780bad1b407c9a",
+     "d7da8bf96d33926d",
+     "dea9f56d380f2ce0",
+     "dfdbe78a3a17b624",
+     "e41f0c9cdb0fe2f5",
+     "e905789eecb5551e",
+     "ead32002261dcc7b",
+     "ef62699cc7204051",
+     "eff7f66cfac43047",
+     "f1158f900bfd3114"
+    ],
+    "48": [
+     "1223db682f692fe1",
+     "40cd0d0a86a10c5a",
+     "49512155a9b6559e",
+     "54f1176de8364af7",
+     "a7e098326ebecd9e",
+     "b4bb46e45fef694e",
+     "b8670c72ee3143a7",
+     "e82c077ddb108030",
+     "f513c3948cf8b6dd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "60fdf69de879824818ccf2f8811995dc1447d1ba0acdc6e80c2a28f1d2558835",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-firetruck-c",
+   "width": 112,
+   "height": 48,
+   "cells": {
+    "16": [
+     "280595067839992c",
+     "33315e0d55ee058a",
+     "52717ea277e7cb50",
+     "5b35305c2aa80c37",
+     "5cfe4ad00b936816",
+     "65a9b7d2dd87f9aa",
+     "65d55c0f36dfbb9b",
+     "6a765fb5c06baa4c",
+     "6b0254715ca2127e",
+     "74af0853cc993689",
+     "87c2df9cb5174cc3",
+     "8cd6225f0a32939b",
+     "8e3dec64415238e6",
+     "afd76fddf449e380",
+     "b053bd99bcb8aa23",
+     "bdf4dd7b7d5c377c",
+     "d07f8c97c18fbb27",
+     "de772339c9b5e1ef",
+     "e2b7cf3e1713a0cd",
+     "f70e872dc4b94180",
+     "fe4ed5ddbe6154b2"
+    ],
+    "24": [
+     "1477507b82ff0022",
+     "2a75d82b9f5b0da5",
+     "344ed07cdf3e4188",
+     "3b569b48f5587a9e",
+     "41e68c213b750a69",
+     "4457993336509ae5",
+     "44ea067223bfb78e",
+     "4e8970db23e42bba",
+     "53d66f9dadfc97f8",
+     "58fec911718f18ac",
+     "6085d624c41e2f79",
+     "6a35d2700d4f963a",
+     "6c7ea8d6d05e49a9",
+     "6d29d9fffd9b8d7d",
+     "7d872ab435179719",
+     "851b7e14fee93585",
+     "8b98eb77fb3595a5",
+     "913f85f219fbd58e",
+     "a6b6a2c3215a75b2",
+     "b09450bf3f928cb9",
+     "b6ae3a5bb0a26a2b",
+     "b8fc444b65529f8a",
+     "c3f32d0023397785",
+     "c5bb3dd375f98029",
+     "cb24273069256f62",
+     "d60b8ab51a3697ce",
+     "e3582ffc00c7a8e1",
+     "e36216101029988b",
+     "f039909fed3371d8",
+     "ffba386a09c28976"
+    ],
+    "32": [
+     "0370ac2eee0432e6",
+     "05478ed75b1ef252",
+     "0b35f18a530fff5e",
+     "0e5729c54bcf4e69",
+     "103053ebb3ca7e77",
+     "103a1febdc052fc3",
+     "13f959c5795bfce2",
+     "194cfc962ecce787",
+     "197d45568204250b",
+     "1dc3578439733f2e",
+     "21a9deb56930b608",
+     "24300251c85299af",
+     "29503495727d0433",
+     "2a397563eea8503e",
+     "2f2eeb8a314f4958",
+     "347f75ac6d0923de",
+     "3ebab9da08ebf89d",
+     "4d58c1fc17f4dc91",
+     "4db3b00e43792a8b",
+     "55d7f806cc204d84",
+     "5723d127f6ce7cf0",
+     "5ad91f63abb53c84",
+     "5fab4b5cc4330f06",
+     "61d7396365a80635",
+     "61fc2e4111f8260e",
+     "6c771ed08806f78c",
+     "768441e55a683bfb",
+     "7968e6d39679ff91",
+     "7de61aa7ac9694f2",
+     "824ad39af1eae237",
+     "8d7d2de6b4b051fc",
+     "9bcb63d2c9efa1b8",
+     "aa7cb246e53a8056",
+     "aba608052909abf5",
+     "af3f57f63634752c",
+     "af995c4cc8ea6ca9",
+     "bcf711f30016f63d",
+     "bd3a9a818107cea2",
+     "bff3bd0bcea3f2c9",
+     "c77b842bad214068",
+     "cbe496b5490283a0",
+     "d19486d4b4823254",
+     "d511d2f31fb26ef1",
+     "dae0f024f7188eb1",
+     "dee1811d5e8fcdae",
+     "e5551a9be1dc01e8",
+     "e8c8bd108d936a97",
+     "edbc4f7d13de2ef9"
+    ],
+    "48": [
+     "08f5b27074f6b242",
+     "7df0dcfae670bfc3",
+     "87a988492b96a803",
+     "a19da26e97bb14c1",
+     "c4d8d411384a3560",
+     "ca0f0390c89d3724",
+     "cb15f3de89218339",
+     "da5d57ed54dd4a5d",
+     "ef7b2dc6d99b9c2a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9c09ecace06ebcc190016634ec8c88a1da95b143733d99cd2f4cd435b149041b",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-blossom-a",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1632ab1a83999b5e",
+     "3126233c94a0fbec",
+     "49c8c04b2f73ba91",
+     "7ac17a0d3c872298",
+     "b92c11520d1b027d",
+     "f920c8eb42f77c4f"
+    ],
+    "24": [
+     "25e0597d6f7bb83c",
+     "4ead98d104f72bf4",
+     "551b6881dc72bd1d",
+     "7eef3431271b964c",
+     "800b5b8db5fc14f2",
+     "8bc3de1e52d1b9cd",
+     "97331fb0b3a41810",
+     "abfe9b8e571d3420",
+     "b4f17430166ddac3",
+     "cb180c9c4f4bfc79",
+     "ed8c6b8339440c5e",
+     "f03ec1994f13e880"
+    ],
+    "32": [
+     "45fbd685e950d9dd",
+     "4ad82bd9505e413c",
+     "4bf2aa98055e7c48",
+     "5a869c1389ef14c1"
+    ],
+    "48": [
+     "2f5d014de0af6519",
+     "4677d0e293a5c386",
+     "c029b8adc89000f3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "41fd72e577c4a07bba1772b7ac351e15c0e516cdcfb9020b6e36e01d1fc8490e",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-blossom-b",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "30429faecc1d7264",
+     "3acb995113e1ac64",
+     "3be0d240c12b0080",
+     "7b1f9af9dc25c307",
+     "c8815a3cb18860c9",
+     "e23b302d7a3a6b3b"
+    ],
+    "24": [
+     "0aacda4424b1d31d",
+     "0ddc51432ccf37c2",
+     "1852fe1986170274",
+     "298d3e4147a4c294",
+     "4af81786d41a6e46",
+     "663fd8028de5d110",
+     "729922b35440e0b5",
+     "8ea1cae614b0e9e4",
+     "924995807c4ceafb",
+     "d6f9a05e623fc9da",
+     "dee071ad5a925a38",
+     "ebe5486d2b42de06"
+    ],
+    "32": [
+     "2e413dc73fde5839",
+     "35d52c2f88a7c221",
+     "68a0d5afe63020aa",
+     "68b3903033ce3ea4"
+    ],
+    "48": [
+     "6203a4debe88cbcd",
+     "aa75dbb1a7922152",
+     "c61357a300cf412a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ef760ae8bd3f95e94d7821a0ee60760cd446989aa5e6a73349dc7dd216f1dde8",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-ginkgo-a",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2b86929186f15a09",
+     "714d76a1f5355d68",
+     "7878a518d5d786f2",
+     "8839d9f95a1e46cc",
+     "88d11bf63f5c48a2",
+     "bdb77fec131dfd34"
+    ],
+    "24": [
+     "20af172247ab5534",
+     "3c5d0dec7562b8ac",
+     "65bc23c15ceb57d6",
+     "8974c14ba43073c2",
+     "8a120f826d621852",
+     "8c4e35098ea5b3a6",
+     "9497e8148150a01c",
+     "a533d07d0962a3ab",
+     "cc52a62418a68e0c",
+     "d1e85bc7fcf4d09d",
+     "e04ea3d420a12795",
+     "f274e855ae34f77d"
+    ],
+    "32": [
+     "6e9540da0527da10",
+     "99dc3a9755c3add4",
+     "a44bc326f4573fbe",
+     "da395a51be6ef332"
+    ],
+    "48": [
+     "0902ce42cf4668f5",
+     "50dcaced6051ce72",
+     "5725fd7d7f3d4b82"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bfaa34e8ec437a569c3ec0bce0650902bb26daf2ef8eee5fc01b4783a65b1bd7",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-ginkgo-b",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1047a1df6dd06808",
+     "420ce4ec4c6798b1",
+     "4b21de1655663279",
+     "72afb7fd710ca147",
+     "9544a18837c5b46c",
+     "d83fbb251608cc4e"
+    ],
+    "24": [
+     "1392727324fdf1b2",
+     "18c44d78b0b2daab",
+     "2217f3b9f8880d95",
+     "58fa390298ff7434",
+     "6fbf5d91d955f7f9",
+     "7f6ad4bee6c65c45",
+     "92a80e138f4fa965",
+     "bf24eaab90bc8d77",
+     "c4b40347ffc2f54c",
+     "cb876eb88589c011",
+     "ec7e008b9b367ce9",
+     "f4a7f2683e7db2c4"
+    ],
+    "32": [
+     "282b29f8512fef99",
+     "8579c2ccbc6c0118",
+     "9f8c0aa0c4916df0",
+     "e234c84b92fbfb10"
+    ],
+    "48": [
+     "3d2f597562258653",
+     "4e9d6236f8e9e6b8",
+     "f0583996bc328227"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4fe8ba471b5a5ac738d2c02015d80cf58f9bdf96d34933e6f1a64fc168d5d26a",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-hedge-a",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "065ce2bdc5775e14",
+     "9dfe3980326cac23"
+    ],
+    "24": [
+     "0a0aa5ec6f3e3c75",
+     "35ba50f3cbfa42c8",
+     "39b50f6a7c38eea4",
+     "4bfb16c1858eabf9",
+     "5371327ff774ecb3",
+     "c3bc7ada13016479",
+     "c5b733f550a8c364",
+     "cdd51d5993c2ccc3",
+     "e3152ff3244b8f28",
+     "e98ad442d1a36ba4",
+     "f5864edbb46e15b8",
+     "fe442c98800e8a14"
+    ],
+    "32": [
+     "cb5487a56b0028ea",
+     "fc6e70d3121f6209"
+    ],
+    "48": [
+     "3ec837ae8bb47b08",
+     "5ec506e9d78a8bd3",
+     "64a438247d68de49",
+     "8605768d5a9cbe22",
+     "f218e23fb3727d8f",
+     "f742adf9ba430ca4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "43ef768705fac281988d723fef6e8b85dd2b4e4bcd9683cca4d145d2a53e70cc",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-hedge-b",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "55ac676b5ee78d01",
+     "6b4b1f1f72c390eb"
+    ],
+    "24": [
+     "19987434ce8d7cd7",
+     "4c3e1530076b6c24",
+     "90da80d6395e8612",
+     "aca922315c102d72",
+     "af43b00e34c88685",
+     "c448425441dc86be",
+     "d25a90dcce9fb935",
+     "dcdb521d8c993351",
+     "e010a74140c4709b",
+     "e0917b8fa2d7b16a",
+     "e20724f8e0e8e476",
+     "e98b29067c6986a0"
+    ],
+    "32": [
+     "7357fa0f38b310e1",
+     "80904729ea06bf40"
+    ],
+    "48": [
+     "5c799cb8b8bddb0a",
+     "74aee19370ec9a92",
+     "908658a7ae343dae",
+     "9a2f6f7fe98ee07d",
+     "e08f2e19cb537605",
+     "fc2189007ae5b666"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "56c8f6a589c4b809565e59106d1ccf7a9a210f2085cd0e16880e8cd061dfd895",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-hedge-v-a",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "cd87701e8523d941",
+     "f9ff5901a4092ef4"
+    ],
+    "24": [
+     "05fac6deb1570be8",
+     "079b7a8bd435bf03",
+     "27bfed29f7fde532",
+     "31255c7a10ed6ede",
+     "4b5af53d21f34e9e",
+     "7ef527e0cb2eaf31",
+     "9a431f39ed91833e",
+     "d118c256e28af531",
+     "d13bb45f694352df",
+     "e801908a32ec236d",
+     "f34ed17a2f492a63",
+     "f9ab18fcb92415f3"
+    ],
+    "32": [
+     "33fba196fb9d4588",
+     "55093af988e584e8",
+     "d2efeddf64200669"
+    ],
+    "48": [
+     "020443a22f086d01",
+     "4e1fb0ea72a3a75c",
+     "60da9e35e322975f",
+     "6cfe98e3721736a6",
+     "76239c521fd4c7c7",
+     "902a0393b4777139"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9388c0cccc747ba42b49549a0af5869f7a740387bc811c7bc21f80ab6db7a378",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-hedge-v-b",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4e467a3bece3b165",
+     "5ccce35e2584c1ce"
+    ],
+    "24": [
+     "0612803820930d43",
+     "265e1cf5a955f41e",
+     "31b834cbeaf6bcc6",
+     "3270cd1b187c5f57",
+     "6ab9e26addfa661d",
+     "82d3db6a68f2f84f",
+     "88b20b2a3766ea8a",
+     "934c20fd5826267e",
+     "9aa978ff68636202",
+     "a84ee02befc09c6e",
+     "b4cef7a18ebf3a09",
+     "cbecc6b834278704"
+    ],
+    "32": [
+     "29aac3dbc2bc8551",
+     "3c8d7f35cc5661c3",
+     "d8a35cf0b08513cf"
+    ],
+    "48": [
+     "4e7f18d988d67c83",
+     "7602be0316096368",
+     "7e2631218ea39441",
+     "8316254b2123a5b6",
+     "95a26d1a94c4d68c",
+     "e0d66394bdd5aa39"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "966c234ef93fa271cf54e28dc30036636061b41bff137e9d1c494bc8f52adb7b",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-street-tree-a",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0edee65a902d0981",
+     "4dbdfe4143b4389d",
+     "64b03539377e0606",
+     "6fd71020c5a0569f",
+     "b2e3e691830708dd",
+     "bd5bf1b55edebd96"
+    ],
+    "24": [
+     "1afb483be3660069",
+     "305910b25845334c",
+     "4c2782d6655324ce",
+     "6d176c1accc4bc18",
+     "6f51c1fed1cfaf71",
+     "7312b885112c8520",
+     "77f8f4028287e517",
+     "7da0b81972ba6a9b",
+     "7fa4f028e1122ddf",
+     "a5e414566dcbd68b",
+     "d89385f381ce79d1",
+     "e0b5d22907435b46"
+    ],
+    "32": [
+     "8f7e11c75aac389e",
+     "c092e7eb75526148",
+     "d9d498931a27271e",
+     "dbb10facc11ca8cf"
+    ],
+    "48": [
+     "17e5a0f225f6f777",
+     "3b58a53d66babee5",
+     "b83f17c33a77d857"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4cf6299bf19aa03d6b77dc85b7086e594fc1442178bc6ac8918269e9cb43604c",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-street-tree-b",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "34fd99d3593bdb4b",
+     "7b2a191abec5235a",
+     "8e80e89d04a7c85a",
+     "989ce90022a6906b",
+     "a37e87aed5e51845",
+     "b5158c9d65ea65cf"
+    ],
+    "24": [
+     "0d2feb0bfb44431d",
+     "12235f9ac30ba53e",
+     "36b877ea0ad9bb7a",
+     "398fde3144091e53",
+     "3f1c09b43a1b05ab",
+     "5dcdf0beae59199c",
+     "9bd6aa3123c54f3b",
+     "c06080e7e358cfc7",
+     "caadda898dd052dd",
+     "dbd95d55f53eeb79",
+     "e1db91108fd95aa5",
+     "f0f388d0f6cec939"
+    ],
+    "32": [
+     "2ef7375d0a75dced",
+     "477fce87093c3345",
+     "496b8b02f88fdb08",
+     "f60d6a3ade5ab246"
+    ],
+    "48": [
+     "44c826e7b499f18d",
+     "bd53acab9b508866",
+     "c0cb3fb02106d40a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4500052b3cc5ab8cae4f18887d161599e8c5aa806bd30310254b26046cfa3ace",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-opus-subway-vending-machine",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6ba7f19d4f8a305b",
+     "73d4f082a7d9978e",
+     "853647ad34c7a992",
+     "b99bb7f098770383"
+    ],
+    "24": [
+     "12ee352001035641",
+     "33471e15407cdaf0",
+     "401d11f768d6da40",
+     "4e09b6997632b675",
+     "51ee2b4e0d475766",
+     "5319d2123752dbbc",
+     "5cd89d519f79acea",
+     "5fa8595f74b7f2cf",
+     "5fafb53a254a4450",
+     "64fda64db4bd552b",
+     "8d72027bfc1c67b6",
+     "9eec7405d5f9e1ba",
+     "a854f2f90df23e07",
+     "ad2926b2444e2cb1",
+     "adc79bd8f4e05700",
+     "b5354635e2bb4ffb",
+     "bdc6f1ce26203297",
+     "cb92713d7d02044f",
+     "d28f85e4ffa7de9d",
+     "d3b7d0da11f7610c",
+     "d656cea38d185e72",
+     "dea989853e2d3afb",
+     "f34172a4682f6903",
+     "fb4df86a607f59d3"
+    ],
+    "32": [
+     "040cd844dcc13b6b"
+    ],
+    "48": [
+     "019f6430715e6d33",
+     "725c2a1f1b10fedc",
+     "990637522cffcf44",
+     "a86918065566b0c9",
+     "b727b40a569a6fe8",
+     "cc4fe9414d7b7ba5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f03515f561de1b801ef11849869fe843080bc9868113db4d30096df91106d37b",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-stall-b",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2e300711d0ccd6b2",
+     "7cc1f820dadf1f2f",
+     "c80f107c22b2bd36",
+     "d149432a9c143e6c"
+    ],
+    "24": [
+     "1317f609f70d97f2",
+     "1d3cf2485fc5afcb",
+     "2b64e67bce121377",
+     "492fc53e9d46bf31",
+     "55a6d908ca7493b0",
+     "576b3510a5af5fdb",
+     "740f9a2b7fe1cfc0",
+     "77c4e69e8db7af9d",
+     "8ce711da6bb3b82c",
+     "8d89cc4cc31305d3",
+     "906e2ed689268d79",
+     "962e09dc0bb135a2",
+     "a6c1d9ff2307e457",
+     "aee0bcc266312a9b",
+     "ba809534d9136090",
+     "c4df79d0d4d89e23",
+     "ce040301cee2c1c2",
+     "d5b158d61d6e1ae7",
+     "e4fd5ee7f619b2d5",
+     "e6df4aa0631191f8",
+     "f1c35b1b53c295fb",
+     "f583bf87f3a2b04c",
+     "fd9924fdbda59f2c",
+     "ffb93b100cbf45f3"
+    ],
+    "32": [
+     "9e90c8ab0dc8ee27"
+    ],
+    "48": [
+     "20cb77ef62d94911",
+     "53b5e42825d1ade1",
+     "8becafbfb3c8c8a8",
+     "b25e046e7f2dd406",
+     "e1bd75ac9923174d",
+     "ecf3a47a78482d84"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fe9462975fb15e2a509562c7f2f51b5fef26416c63f0e890efea125d5fcc70c3",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-vending-a",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "c42d6de21f6d3ebc",
+     "f9c8884670771df7"
+    ],
+    "24": [
+     "31d4e13bbcd76acc",
+     "323067d2c9dcced7",
+     "32852e757bb7c104",
+     "3c795e760ecb2ec8",
+     "3cf618987318d84e",
+     "51b1942e825cc398",
+     "62e16b2eefe73413",
+     "701b72e97c434289",
+     "ba405c205cb86b87",
+     "c3bf6defb40af621",
+     "dc7534e446b38588",
+     "e7159c39d8b8aa8d"
+    ],
+    "32": [
+     "4388e43cdfacc245",
+     "b6af27c68387fb61",
+     "f4d39fb12afdfae0"
+    ],
+    "48": [
+     "015d9c6e1879c5df",
+     "17077d23a19a4107",
+     "74dc519dce6038b3",
+     "e86920097d51b21c",
+     "e889235f9ad1c9df",
+     "eb93deef81e24856"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e6ca0c5cdd55bfe01454187195a34eb290176742f19ba20ec983d438dc4a7fdf",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-vending2-a",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1f00c36957e625b5",
+     "422fb83c23c48787"
+    ],
+    "24": [
+     "0d2b60411bdb213b",
+     "5e5dc15218dda7a5",
+     "7ca10c14e37d9361",
+     "8d9442a8e5f33459",
+     "8f49a8a9057378ca",
+     "945ee37f24c557fc",
+     "b84599bc5eebf01c",
+     "cbffc723ad4153ec",
+     "d1d4ced892a7f4da",
+     "d82b1178260e9562",
+     "f7e1199d5397e48a",
+     "fd619f379bb27a39"
+    ],
+    "32": [
+     "0605680f11f395d7",
+     "1e3940b74535fe4e",
+     "bfe5ceb621e94b8d"
+    ],
+    "48": [
+     "02a70b3877f29c05",
+     "8437f703ac7b5672",
+     "863a83ecfed2f9a0",
+     "a39a6de3eb06064b",
+     "bb2f365cb5e491c1",
+     "fa4b3f2fe903f168"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3bc7c34f815f3e34989c2308a30e98b0bb22dd25dbfa979a596b6e1db81f4d35",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-vending2-b",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0af187ee0e6daeb7",
+     "737d8ccc2a590575"
+    ],
+    "24": [
+     "35014a875d137513",
+     "3c316f8cfd91bf47",
+     "4eccad9620ff1261",
+     "5ec408ad6e2d4bc2",
+     "637c3eed05bed881",
+     "65cc09bcc49c1a7f",
+     "6a71fe431cc149ae",
+     "70bf0a95ab44d9b7",
+     "9f024796a715d3ce",
+     "abbbcbd555566fba",
+     "c60b3965d90ae1be",
+     "cf2473402f951a9c"
+    ],
+    "32": [
+     "47c980132d0311db",
+     "54f8dbe9794f8039",
+     "99fb954d400c8cfd"
+    ],
+    "48": [
+     "1efba636ecaabc6f",
+     "2e599e01879527b2",
+     "2f10066cfd2e5be2",
+     "52a4198c06056eb5",
+     "847d4268b1796396",
+     "c1af3b24392eeab9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aee27c2fb8eaeefde18aff85c12c81f939922b93c446ca9d211242702a60f8c1",
+   "kind": "organic",
+   "label": "modern_city/mc-ogv2-prop-vending2-c",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0cf6b1f58c7e09a6",
+     "0ead199f09be45a5"
+    ],
+    "24": [
+     "0041ce5061e08403",
+     "3326fed17cafdae0",
+     "3c211337e9caa5f4",
+     "42837281005b43e7",
+     "4c370e8084dded39",
+     "52270b25d9bd15e3",
+     "8bba1424d794bbbd",
+     "a0a85a62566afc6d",
+     "c4c4d6f00fa722e6",
+     "cc7d283fe1f36f33",
+     "d21d91853ca1f321",
+     "d4d7f2a32a2d014d"
+    ],
+    "32": [
+     "2f01b8a3bc344c32",
+     "3d22f1701b75852c",
+     "d1682f1c2ffa7a6e"
+    ],
+    "48": [
+     "3fb5f4cb93a61428",
+     "4c302b51e47d4263",
+     "6a2ef567afd358ea",
+     "a9746385a8aa79f2",
+     "e231968e7bdebccf",
+     "f0774643cea906f3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9546fee4c7e4895fb71d1f3174f23c115160a0c1d5f37b7eb65eeff077eb8fab",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-opus-music-drum-kit",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "34c136449deb0f34",
+     "5b912e9803b86647",
+     "99a4edd77ead0e21",
+     "bbcca4b0bd9002ae"
+    ],
+    "24": [
+     "0d43238ae147412a",
+     "0f81d79bf2cfe134",
+     "11177e7dafa7fd8d",
+     "1169cdcfb56839af",
+     "140ccf58effee806",
+     "1ea0e725d2ee40e3",
+     "24a0ca996be83f5e",
+     "287a724c95095f76",
+     "2a2f836ce684a321",
+     "348d42561e776bae",
+     "4b68cd0798283eaf",
+     "526848478201a974",
+     "5fc6b4ba6ac68605",
+     "67af0410c4bd6aac",
+     "77ce90fd3027af13",
+     "8b5deeab452c9129",
+     "9318b38f4e044302",
+     "a9324d9266dfa817",
+     "a9fa9d7b20b67380",
+     "c19f1f0b65a4caaf",
+     "c5270beb04cba607",
+     "de7d4c101cc739f5",
+     "e644389d78a91b68",
+     "ebf157c9efece0ff"
+    ],
+    "32": [
+     "4cbf418ddf6594e3"
+    ],
+    "48": [
+     "0fd50064d0c10fe2",
+     "4963339e688d5b3f",
+     "57bc225fd86597ac",
+     "6ae328db6a4f6f76",
+     "a6ce26c56b459cbc",
+     "dad17d49468ee016"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1ebb149ba0948a905cd56340f6f46f4f194725b2d97bdc8d67504e104a6d5a1f",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-opus-music-guitar-stand",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b2a6ee138424de9",
+     "d51f39ab76a09c95"
+    ],
+    "24": [
+     "06e5245a153e93d2",
+     "0c55929424f4fc4a",
+     "1f2e85ab16a2b2a8",
+     "3b36ecd9b00c3a11",
+     "671fb4c538554d88",
+     "6f527cfe01fded98",
+     "8c4baf5cf27a1050",
+     "9895a8687ec74eab",
+     "b5ffe119663c8df6",
+     "bae04627260864b8",
+     "e72661b91b284891",
+     "f83c56f3750f58a0"
+    ],
+    "32": [
+     "214cbe191d1d2bdd",
+     "47956dea15a937a2",
+     "91992201fbb77c8e"
+    ],
+    "48": [
+     "0acffdf9de626524",
+     "5a6cb1e9bb02382d",
+     "6d346dead827f667",
+     "8cb32b9e4449e386",
+     "dac0ca4eee2f101c",
+     "ef9e6d00597fdf42"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2232ba677c58a326dae298c80d6c4ed8a3732534892da7c3cb92ce68f8a306cc",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10b-hosp-ct-scanner",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5910a7ded1ca8772",
+     "6c56f3092ba58f16",
+     "760906da979c18e1",
+     "807e389d80323ab6",
+     "af0a918335128bbf",
+     "ccb7907bca428c49",
+     "ecb38c6574e36e8e",
+     "f7cd5e8d1f3098d8"
+    ],
+    "24": [
+     "3a0d37177c9e3948",
+     "5a65635a9fc6326d",
+     "5abfea575df1707e",
+     "b9a68be8493588b3"
+    ],
+    "32": [
+     "035607eeba906a16",
+     "06a82bbe3d61fbf8",
+     "1ce7577885f27c59",
+     "206268fdc710d142",
+     "2f6f6a817eab00ae",
+     "3d0370e10a024ccb",
+     "3d56d1c24d9267cb",
+     "5133149b303fd75e",
+     "5538f9b06db24db5",
+     "5b236a7da5363e9b",
+     "742eb90094290e09",
+     "77e62ff6985ce152",
+     "7fba6c98296f559d",
+     "92b0b24115b4b559",
+     "930164074db33fd3",
+     "9f3698ac867288d7",
+     "abf7a2d8f2030cbc",
+     "b679c62929f39190",
+     "bee1d943476c1776",
+     "cc2006bea64c2876",
+     "de0ebf89d7bd4b24",
+     "fa4a2c69ba53b3af",
+     "fe4d5481238eda89"
+    ],
+    "48": [
+     "e1e596dfc0bbc14f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2ceecf5f9f3186046e23fc78ea67f2d7d48d1b3d64839ec4a53580465af41e32",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10b-hosp-op-table",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2e13e38248070e2f",
+     "62a6a76788ed07e2",
+     "8d3ba037860f3586",
+     "a3e04b5b105bdfe0",
+     "d34c99b3d65e5e45",
+     "ef319962f7dcc613"
+    ],
+    "24": [
+     "25c4f902ccb09b1d",
+     "4e5fe8406416dffa",
+     "82ea2c57d49e3b92",
+     "86266e609430a6b1",
+     "8628f1e61241c267",
+     "cbe1ba34e9687a98",
+     "d1bb618389ec1d80",
+     "f0e80a65081f23a8"
+    ],
+    "32": [
+     "552f0c2126296007",
+     "89d57ac0af13bbd6",
+     "8f5e5444b5c6be05",
+     "cd5bbfea1194f4db",
+     "e676bf37ac3251b8",
+     "fe0ffbf7201f4082"
+    ],
+    "48": [
+     "8f33b25f4376ec67",
+     "feb86e27096aa1da"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "05238a9efacc3fd89dff0aa19a299de3a2baffe846ac94760d6f458c30140915",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10b-mci-hosp-bed-e",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "13d73a627a2ce3ad",
+     "5cfd2800a47b9a2a",
+     "738ddcb89a70ce62",
+     "c5861eb6539a1152"
+    ],
+    "24": [
+     "02d5568a91483957",
+     "05b79b9ae68069ef",
+     "06d1dce7bcceafdc",
+     "0a0b9edccca65f59",
+     "0f90217c85823e67",
+     "1c5be16c297339a6",
+     "1f1129741238afe5",
+     "27c8fdce20ce91ed",
+     "33dbc005e320ac2e",
+     "484a1032c99d797e",
+     "485c2767b63151b6",
+     "4e3896a8fdc6848e",
+     "56e7ca3eabca6b2f",
+     "707d35aa1ef98bdc",
+     "8111b3dd35422e71",
+     "85293c1117d6bb13",
+     "8650c2ffd25687dd",
+     "9205d15163937315",
+     "920fb81bf1853b27",
+     "9f123eb15f54712c",
+     "ac221d0eb3c30db6",
+     "b9b64ecdf2905b97",
+     "d7b0d8136cb38055",
+     "e1f957aa427682b1"
+    ],
+    "32": [
+     "586d4f57aa074bc4"
+    ],
+    "48": [
+     "04695824373830e5",
+     "594443f6d64a8415",
+     "5e284e8a4ec65c2b",
+     "86559aa8d942a328",
+     "90510c5a14f3771d",
+     "ada090920e01cb7c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8fc875e9386432eebb1294cd40fc6cac7fc0a3f644ab556e0891670c78f1cf3d",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r11-ind-lathe",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2e304592d393f235",
+     "54f42c421359de27",
+     "7945d1d815eb2e3b",
+     "b7674158e416752e"
+    ],
+    "24": [
+     "149c4b5d47b76099",
+     "1f7e3795b3a950b0",
+     "2c9b51e1f2e6f409",
+     "322bd9e2ab7e5f20",
+     "3f3bfe549543e90f",
+     "4669e0ca2a721a47",
+     "4994cd8525e51969",
+     "51dd75e73c567d4a",
+     "54ee502a2b3009c4",
+     "59b0a0830c6ef8c3",
+     "5c177571c496f86a",
+     "5d30c69e7ba8f331",
+     "63bffbc5c0c5767a",
+     "6536da5a89a22abc",
+     "695d73cc1c95238c",
+     "6a218d33db764cd0",
+     "6feb85853f244bf6",
+     "72d134dcad9394d1",
+     "a954fec50465aecb",
+     "b4c5cb75f6926f0f",
+     "b7baf27478cceae7",
+     "eb105a8f9c10e077",
+     "ef0bdee3ac59577a",
+     "fc250285386113c2"
+    ],
+    "32": [
+     "a19dc6b8ca36e40e"
+    ],
+    "48": [
+     "1c56601763562d11",
+     "71376f38f56da5a9",
+     "a27a433c36c7f094",
+     "c49fc1f93f7fdaaa",
+     "d3dd34bff6c2c30f",
+     "f319c2e8bc27db00"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "af4ba80aebb496ce2d11743f0d53d0c0c2a2b4bce8c9d73ea4cb7f25012216d6",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r11-train-cab-seat-w",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7c6d0349338aca84",
+     "ac0c5198a1edbda8"
+    ],
+    "24": [
+     "0be9b529814cd66a",
+     "0e3b3e4e5065f7ad",
+     "1421381bbf238c4e",
+     "1eb1fca0a5dd5149",
+     "29eee8ae87394b1e",
+     "4c87a274dcda093c",
+     "579f7fb48ca2008f",
+     "8904e58de5ec787e",
+     "9a45ea85830e8e27",
+     "a3c34ad17db0534b",
+     "a842b9222123fd8e",
+     "feeb2b46f17bf6a3"
+    ],
+    "32": [
+     "5d52b8b02eb7b245",
+     "b16aecd8670b8122",
+     "d0402a4ebe9e13bc"
+    ],
+    "48": [
+     "337352b51c819eda",
+     "621845f2fc3b3530",
+     "622211a05d943a59",
+     "87c972a1d734756f",
+     "b94080c4aab22960",
+     "dcbc2b8b9394a4ee"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10f4e1fbfac1d9f2dab6b04585b352c6160fcba3b63f439d7ab13e50427797a6",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10-dept-eyewear-tower",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4a4aa92c788bb0a5",
+     "6cafa5b99945b469"
+    ],
+    "24": [
+     "4e377a0d6f8d9573",
+     "5e8151b883daad6a",
+     "6eef694c78eef5f9",
+     "79baa6945b12b346",
+     "8af64578c8d5820d",
+     "9717513beefc9a2e",
+     "977376debbf29170",
+     "aca7eb4754bae58f",
+     "b200c8281b3fc1b6",
+     "b3e05ed8028985d4",
+     "d32f3f0e236ae011",
+     "ecc7bc83c3fedf13"
+    ],
+    "32": [
+     "5dd8e3edee550475",
+     "c1a4de01991caece",
+     "c3ec4bebf375ff08"
+    ],
+    "48": [
+     "14223210baeced1e",
+     "1b496d465aa20183",
+     "3a16a69cabea5cdd",
+     "557b1af9f2e60968",
+     "efe7c75c5f83a34d",
+     "f55ed6a7ac08bb83"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2ba95edf874ac9bd6b8c712feeec1d028ce60827a53628c052629430430d4e7e",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10-dept-gift-wrap",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "aaafc632764e4a48",
+     "be9b41ad70323785",
+     "eca999303ffc2d7f",
+     "facf8f52a40a6b6a"
+    ],
+    "24": [
+     "086e802acca989c7",
+     "0a7c0d39ad5b088a",
+     "14eed731a4980689",
+     "164fa3ccdfcbe03d",
+     "188b1d9f111d9a0a",
+     "1dcbe29f3240cdfc",
+     "1ef451f33a7675e5",
+     "21d3d74466392524",
+     "2c265a2e96f59250",
+     "55a66dc262af0647",
+     "620d7c50e43504af",
+     "632cd034ee42378f",
+     "6b56d5080b2e4727",
+     "6f8bb5bed3b488ab",
+     "7d3b4ba01914966d",
+     "8fbe5a3d94a44c93",
+     "9038613b09d8eee9",
+     "9f5265a31a3d9de7",
+     "a945604b127ab574",
+     "b67d7510eb33dce9",
+     "b76990f8faf4ca17",
+     "c77723724f05fa86",
+     "f76291f6053fe717",
+     "f928b954317e6d0b"
+    ],
+    "32": [
+     "3f928d329474b894"
+    ],
+    "48": [
+     "088550fccad5a07e",
+     "488fd62194efcb7b",
+     "b8c8dba5fd713f09",
+     "be49673c68493dc6",
+     "d2e6adc7b2bdff16",
+     "ff030f074d25b5b5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7459d185ddcd43e03113b8039e9d36fcdcecac47e2cd7fc8d55b83062bbf86d6",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10-dept-nail-bar",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1134b05a6565e1c9",
+     "65a9eb08a462278e",
+     "bb5e82a1415f45db",
+     "e03c9fa4bb1bf530"
+    ],
+    "24": [
+     "00b106def7bbe50f",
+     "039b64436b8eb6c8",
+     "10d15f7b55a108df",
+     "15a02a86d71d76b2",
+     "23397f58c4a23df0",
+     "33cc4c1e5f4da3fe",
+     "34478c31acb70439",
+     "363d1cd8484e6ce4",
+     "37d8a672b0139ea8",
+     "444c0b3f0cfa4913",
+     "4b776f70eacb3c42",
+     "5860481f318475f9",
+     "5e7bf2c50ca727a0",
+     "60ac5ee4df564eda",
+     "7de019a5cb0db8d2",
+     "939f3c20edc79326",
+     "99a5b8875725866b",
+     "a11671cdf5383086",
+     "aaa0d20741bc94cc",
+     "b506ef9f473b0b6b",
+     "c4fb347bcf40732c",
+     "d3f3f17a86806e4f",
+     "ed168ad0e8f2be68",
+     "f2255c104ac33cef"
+    ],
+    "32": [
+     "3d8d54446785028e"
+    ],
+    "48": [
+     "08890f048ac1de04",
+     "371504b6af690361",
+     "50b3381266d5d5d2",
+     "65efe80f7dfd3ddf",
+     "6b42885072668b45",
+     "6e6657e20d53069f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "404741da770246d7fb7926aa9f02e07a9ae6da851361cdede0a5748a5b302727",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10-home-washing-machine",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6111bc1c09176982",
+     "b55ae7ca5eafdb03"
+    ],
+    "24": [
+     "17bb597f6681b3eb",
+     "2e826b967d46695e",
+     "308301029bb40ee3",
+     "344c99323c1ca19b",
+     "3b3d172afe08d619",
+     "7434dec47ce5b123",
+     "76e886978f6b6a6e",
+     "aecdbbb6d3b36d2d",
+     "b5d44c5ef8cb287a",
+     "d1bbfe90240ee275",
+     "d990e0f578558502",
+     "fd188b9f462bd834"
+    ],
+    "32": [
+     "15b34009936f3ed4",
+     "89b8077ee6886319",
+     "ef31ba067cd76b07"
+    ],
+    "48": [
+     "029ed0b259f6e53d",
+     "15d80f07533cca57",
+     "4c264afaef42ebd9",
+     "9704833960545db8",
+     "cf97851ce87bc0cc",
+     "dc91a053c9cc8526"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3a185b10a0f975ffc67b1277c079191035e888e6df6bc488a8ea59e650abda88",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10-school-cleaning-locker",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "db9c583feb4c7b8a",
+     "ea115a28a070a53e"
+    ],
+    "24": [
+     "0231111751069d6e",
+     "159399511d8b0d10",
+     "341986b18b858e55",
+     "416f3af7d8ae1aa1",
+     "4223356ed070cc67",
+     "45ce2f815316fac0",
+     "6dd24b5069e127e9",
+     "962f6f1da2395777",
+     "cc910e09aa909299",
+     "ccef1b926d46e4d7",
+     "e304b447c4273054",
+     "f1eac66f3a1aba01"
+    ],
+    "32": [
+     "337d4fa7be1c9c0a",
+     "a4b8239221168426",
+     "c3c5aa34f95b99b7"
+    ],
+    "48": [
+     "27419a3675c18724",
+     "2f667ec0bd810865",
+     "452cb1912146d0b4",
+     "64947d7d06061265",
+     "8542db65d0e7f9ab",
+     "cba6644b7be903e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "15bc54d3a1fd79ed44d93083d613f927c6b80ebdb081ff7ba46fd7aee2d45c4d",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r11-svc-dryer-stack",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "442e0e3c69131db3",
+     "6cffa653d6898fa8",
+     "853cbeb557e9fc8d",
+     "9de5194a90c2adf6",
+     "b38cb737a5f712ed",
+     "dcaaed654d206d16"
+    ],
+    "24": [
+     "219bfec89a238b0b",
+     "2a789665d9c1bb55",
+     "2e1f4a7ca6d242df",
+     "391a25b8ee981615",
+     "40cfa80402267886",
+     "53938e341163a3c0",
+     "556c44547a44af3f",
+     "93fba813e97d79a5",
+     "96d15912854135f1",
+     "9f86eff568c622a2",
+     "b1ad17fdfaa1b4f4",
+     "f9c8adb8fa48dbdf"
+    ],
+    "32": [
+     "4a43c4ed3684ad59",
+     "6e9677bd6f78ac6f",
+     "b51a6feda124b63a",
+     "c8b5fb7069b17695"
+    ],
+    "48": [
+     "3ae686b5b33a52cf",
+     "bc55fd9c0c71cc43",
+     "dbb5adbb49a75385"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3c2aa6072db01a54477e740b62e66fec00027dc3f2a7bb8c9babb07c430681b3",
+   "kind": "other",
+   "label": "modern_campus/mc-ogv2-in-pb-file-cabinet",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "954e876576ee9f67",
+     "b1d66f0a4787c5e1"
+    ],
+    "24": [
+     "321561de39207734",
+     "3703fe6e8ce3e175",
+     "4761a41945bbfafd",
+     "4ab90a45521df674",
+     "7061c8384ddf2815",
+     "9a7afafc2f0c57ae",
+     "ac03507dc5b25289",
+     "c7b84f70260b78ed",
+     "c9484f3efa762e18",
+     "d5ad6cc614dc7209",
+     "ef409f09ff7626c4",
+     "ef8270311286a6d9"
+    ],
+    "32": [
+     "5b6c37e402e3c6ff",
+     "93c8a796148fe9bf",
+     "e123a3350b0c9583"
+    ],
+    "48": [
+     "1b832a870f52a828",
+     "42c7f55c6468e194",
+     "5f24d2932f82f00c",
+     "7705cd7fb6f9193f",
+     "d56ac70aa0982da1",
+     "e615fe18e6e3cffc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "133ecde9576d6dce6c26f74f43b98fb1083b3e98ba2b4d066ee8d4ee357cce5a",
+   "kind": "other",
+   "label": "modern_campus/mc-ogv2-in-pb-vending",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2fd9aa0ff1293528",
+     "bf1621cc38b7cdb8"
+    ],
+    "24": [
+     "08465db9e84abe35",
+     "0946034603813e07",
+     "1f0d78aaeb92e756",
+     "37ba3d74d6787b7b",
+     "51c4cec24a380d90",
+     "5e8ce1d6cb1be84b",
+     "639fee06ce74a2f3",
+     "869a88afc27bcd3e",
+     "a2ad54ad143d1a72",
+     "e28ad910b53c2f3d",
+     "f852849b60ab9f9e",
+     "f8e2f12c044c435e"
+    ],
+    "32": [
+     "7cf098b0922ef543",
+     "d88e93c7867233a0",
+     "fda981b2c883da31"
+    ],
+    "48": [
+     "504591238ee61832",
+     "71d4d650096432a8",
+     "748a1e75fe76b699",
+     "775638d436b6a62a",
+     "d59ffaaf9c2e294c",
+     "e76359875082adc8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9dd4fdf70e757b12179d16e3abc65cb7ffdd9300c7656758ad81a90dff258a1a",
+   "kind": "other",
+   "label": "modern_campus/mc-ogv2-in-sc-cleaning-locker",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a7a9fe24f23afbff",
+     "dbed0b9597424c91"
+    ],
+    "24": [
+     "0df2ddbd3ef8a60c",
+     "3708cdd46a43b02d",
+     "550fcca66ebd85bc",
+     "5fbfc375e1b25211",
+     "679e9ad74b26f7f8",
+     "8dbb064056fadc98",
+     "90cdfdd8eb50ad1a",
+     "a048cecad8bca700",
+     "c57f18c9a747ea03",
+     "d5f39e748933e071",
+     "e0197f6cfe79f943",
+     "f75bd212c4526e48"
+    ],
+    "32": [
+     "3e8c3f684d437c81",
+     "bc739f1a4c2fc689",
+     "c7a4462b1557cb8a"
+    ],
+    "48": [
+     "17ec655b86848e59",
+     "1a0d1d3c92a65658",
+     "4a5a36646fc148b4",
+     "7219389668c317c7",
+     "9aac95352304b35b",
+     "b606ad8375f0c7da"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ac7c2ac080ee517e929275dee22938c05f4f831c8e42112f04753a2b42491fcb",
+   "kind": "other",
+   "label": "modern_campus/mc-ogv2-in-sc-copy-machine",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "48708ce0c7d314e3",
+     "c9e3a72b62b79ff4"
+    ],
+    "24": [
+     "043eee54cf52357f",
+     "0e3d758e5b732ef5",
+     "1fe4b7766057c377",
+     "37c504494c302549",
+     "3a05f660b9f43c25",
+     "44f18ca054557202",
+     "45a824fc70153c90",
+     "8680bb0d6feb4d5a",
+     "aee56dbe8689ce4a",
+     "cb69c31cf688fbe2",
+     "e02c04e2b1f48dda",
+     "ff232aae9166f870"
+    ],
+    "32": [
+     "18fe19af748d4654",
+     "7ad7999748d505a8",
+     "81beb4407ff1bec2"
+    ],
+    "48": [
+     "05085bbab89e1303",
+     "1bd4f35bc973ff02",
+     "6114b3641e2edf3f",
+     "824f5f23b1dad91c",
+     "864868b6dc0040f8",
+     "8b8fda98ec7a90b6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f27f4063b973216ce797e394862988d083dd3d0c9e7ee7a7fbb65d1cce12020b",
+   "kind": "other",
+   "label": "modern_campus/mc-ogv2-in-sc-med-shelf",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "32dfaa2329e8b208",
+     "817eaaba902c7b88"
+    ],
+    "24": [
+     "3e25f303a031b790",
+     "47ae7f39cc828b86",
+     "7bcf4b91c01e740f",
+     "96ad36a706139b13",
+     "a1c9749e066b6324",
+     "bf3452418fc8665a",
+     "c667237c50c439a9",
+     "ddf64c8f321518cd",
+     "e5a71ca1ffa449a0",
+     "ead58dfa381817f4",
+     "f19454315860bb12",
+     "ff11fc053d03b802"
+    ],
+    "32": [
+     "4895566b59b6cebd",
+     "48b1c2fd838052f5",
+     "e409a0b0e5b0532b"
+    ],
+    "48": [
+     "10ab2bfcd4137697",
+     "3ccda854d6710a03",
+     "61dc66cbe05146ee",
+     "79f177f8ae179554",
+     "7c6c6fb374a76b54",
+     "991039fefe36d108"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8972e930dc1f1fd4c45d1de48c2d8dd5885f0016df55e2ffb76d7da118a209ee",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-in-r10b-mci-hosp-bed-w",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0fb44699d49e36b7",
+     "786fe3817d1abc24",
+     "ccac13b9ad317b14",
+     "fd3e933751da3008"
+    ],
+    "24": [
+     "027f23f2ed066b67",
+     "069b72cf6a4647d8",
+     "16415f343d7a6ede",
+     "1bd3d56ff015a6b7",
+     "203beb74594e2e8c",
+     "310eca6e0b3345c1",
+     "349751bce8456ab4",
+     "44f84cdaf1f8885d",
+     "503efe535300306f",
+     "5e96531a1febd673",
+     "6e3a1747d5ca3b42",
+     "7a02b617f00e0682",
+     "8c690eb5abfc2ca7",
+     "acc8dd92c4bd3db0",
+     "b7d20065d33890fa",
+     "b7f327ceca36a4ca",
+     "be0ad88707ea9bad",
+     "d17f7b688651b873",
+     "d5403c7bc609b10d",
+     "e35f6aaeafd7ee25",
+     "e971fcd084f9430a",
+     "eea75a1d5558d7ea",
+     "f5f9456708d7aef8",
+     "f6890744cb6a3a05"
+    ],
+    "32": [
+     "aa31f0c4bb465376"
+    ],
+    "48": [
+     "1419d0cd6a194f91",
+     "2ba0cdd54879fe93",
+     "3c51692c0f2f4733",
+     "654e0923689ee6a6",
+     "9b352ebe5b8aefb7",
+     "ec1de489e6869b56"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8f74ea2f552cf734bdc163f39bd2de01c64fe7f182b15a12bd8d9e7ae8b4f75f",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-prop-kr-express-bus-l",
+   "width": 96,
+   "height": 48,
+   "cells": {
+    "16": [
+     "300c577bacdfc521",
+     "41f0f6a5494d36b2",
+     "4808a50cf8e00da5",
+     "4c5eda1ae7a1e999",
+     "55591022bbb6ce00",
+     "5b413a05cdac1ac8",
+     "68cb8674c6c7a808",
+     "8b7886ada63a0fe5",
+     "91b153fcd8da08c7",
+     "a2bedea6c0bb67a0",
+     "a7ddc3a5ce099fce",
+     "aa8dd4106b7fd074",
+     "ad6b61566002ce61",
+     "baf1c268ba116b6a",
+     "d18ae0800cb93513",
+     "e82687db9c7ead0e",
+     "e87b0dcf5a22a746",
+     "f1adbb8163d0ed60"
+    ],
+    "24": [
+     "07d1e1a3420d2ba5",
+     "0953d255ab1eb1e6",
+     "4406a3fdfb2df31f",
+     "742a6cf636b7e1a0",
+     "9cc600189358d050",
+     "b062505150ab2813",
+     "d423d686ffbd64ec",
+     "ef2e90184a04c5ce"
+    ],
+    "32": [
+     "0a4e751f2d0dbea1",
+     "0ef973a3b65d3d38",
+     "15806234178f8e20",
+     "1abf2d588e76f20e",
+     "38d9e31b40b3f85a",
+     "41dfb028658201c2",
+     "5e8902275b400ccf",
+     "c049a9cc6e0d7298",
+     "dbd0fdc116f1bd59",
+     "e46834abf4337a72",
+     "ea7fc7adf1047242",
+     "f5eabc02792a87c8"
+    ],
+    "48": [
+     "3300f5bfc9c40bf3",
+     "ac00f92c8a392f4d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "93b063d6d2c58e4e189a57db96024cc70741b691e79cda598c731bcfb75f47ae",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-bus-a-l",
+   "width": 128,
+   "height": 48,
+   "cells": {
+    "16": [
+     "066c1ad5b8f0e4db",
+     "10f6cc5a44800b33",
+     "28f8ae0320b73249",
+     "2c470811b1d8a876",
+     "322db6f554e8f715",
+     "39844f00cb33106b",
+     "43e38e7fbcfec5c3",
+     "4be48021b0906b7b",
+     "4d1b2b8fca5cbfd3",
+     "67266e49f165e144",
+     "70cefe7d0cf95176",
+     "754d3528c5fb6e07",
+     "768714820888203d",
+     "829c40c3584210da",
+     "8d0a2a61c99ee02a",
+     "9a86029d289a2dce",
+     "a75a6108ac25a764",
+     "a76929264897aa31",
+     "b206ed6780d7075e",
+     "b3d089f7e9a4e432",
+     "be3f856ca881ad1e",
+     "d147b108119542f0",
+     "d48e444402e6c666",
+     "dc6adfd0b1818d2a"
+    ],
+    "24": [
+     "0ab85b6679a3a497",
+     "0cdd2a27f606199c",
+     "217db1852f2d0f81",
+     "23fda675dcee6d8f",
+     "2bffaf20f6c259fb",
+     "3a6b0cf97cef65a5",
+     "3e943a2e636973cf",
+     "45bd7a06e850ea6b",
+     "56d17391f2977989",
+     "5888d01ef96eef56",
+     "6290a72abfcd4168",
+     "7425194f74a28e2b",
+     "7eb3fb69d30f4294",
+     "7f90c23a082c2c5b",
+     "8187cd81a9344909",
+     "83e089a01efaadf6",
+     "8659261cb08ed299",
+     "8ec36391ecca2e43",
+     "998efc484f40bb33",
+     "9f4b6eda96f3d276",
+     "a176a3bbd74143e8",
+     "a2959e45270190cb",
+     "a39126fdfdb3542d",
+     "b0b91c2097c75f3e",
+     "b63615ca2f8112a8",
+     "c10d0f2620e863f0",
+     "c8183b39947f888e",
+     "ca4a05265f272cac",
+     "d65d5003797711b7",
+     "dda1c23cf1df3833",
+     "e220dc72434a5f93",
+     "eb08bec51bd4452c",
+     "f3bf4c6c0c16d334",
+     "f57a27964ef82614",
+     "f5ffedf8b0f6cefb",
+     "feebc74b1ce2b042"
+    ],
+    "32": [
+     "69ff47730407ae7f",
+     "6a73576152a098d1",
+     "7ba88e3b849d143e",
+     "7fdee6927841502c",
+     "8ead396b97e9a787",
+     "9bd688a10dc10a8c",
+     "9cc6d2e012c31369",
+     "9ed9accb5fc3d18a",
+     "a21b74bcf90854b8",
+     "bc48652970467959",
+     "d29f9617bf6f8223",
+     "dcc56f1cbeb67dab",
+     "e06a1f0dd8fe04f8",
+     "e26bf2567df99c82",
+     "f862d03416079b93",
+     "f9f08e380905384c"
+    ],
+    "48": [
+     "1483f37de64246eb",
+     "46cf112c1d92bc03",
+     "73cf6b2c258facf2",
+     "8046a7af55f8fea1",
+     "93d7450d4f62e710",
+     "b7fffae27357507c",
+     "d71c851a06c0ac71",
+     "df7e643239ab42da",
+     "e5c1685b58414fe6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4a4115cfa5e21ec9589aa9579e1c1e7bbccb40376f93234f1a5b75dcd52630ea",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-firetruck-a-l",
+   "width": 112,
+   "height": 48,
+   "cells": {
+    "16": [
+     "02c95a8d7c659fa4",
+     "250cbf506545c6f0",
+     "31d7f9c4fa32a485",
+     "468598b46d486479",
+     "48cde1c4d9f2dab6",
+     "5152bdbaaba54d3e",
+     "5b1afb378d481817",
+     "71fb95175c4e3da2",
+     "8dfe97fc1697dff7",
+     "8e25cd671ceb10da",
+     "8fe3d387b8205bbc",
+     "aae96f816f25d328",
+     "ba6b0ded6605633c",
+     "bd416cd7d2bf840f",
+     "bf662ae91c64b056",
+     "c4e24059b4f28300",
+     "dd5b49bd31094b09",
+     "e54005ba021e820a",
+     "f18506d61234e44d",
+     "fe8e14dcad353a2c",
+     "fe90b751dc9eee42"
+    ],
+    "24": [
+     "0591c74650613e61",
+     "06cd7713e4c3249f",
+     "0f541f4e97123d6b",
+     "2baa1f685a41e82b",
+     "2d5b1b53a2b0fe27",
+     "2f241927dc2559b2",
+     "39844e6ea792f54e",
+     "3bb659a79bc0188e",
+     "3bea487123a6e1b9",
+     "44ddf941fb361597",
+     "48f086c0e8e3ae81",
+     "4ffdfabcc53ad341",
+     "6fa8d9dc716f5c36",
+     "70eda4dc7e86ae0a",
+     "7bb0b764bbb51d2b",
+     "80ecc13be9567987",
+     "83bea13ff7164bde",
+     "85b685740459f00e",
+     "8a79090caadf8701",
+     "94fb61d29866b320",
+     "a1b0174bcab3ce3c",
+     "a20b4ad448c3f14d",
+     "a73f521eac882510",
+     "ae032c4f937a3adc",
+     "c0628b1b168ba778",
+     "c5a6bcb4fb3d0fd7",
+     "c6672f1a26555733",
+     "cd6b2f6402e590ce",
+     "d8b71647978738f1",
+     "fc3ae5757a8569ee"
+    ],
+    "32": [
+     "00d53580dd849ee1",
+     "01837dfcf9c16912",
+     "0282a584a61b9a74",
+     "02fcca50faf34b60",
+     "059052406b5ed866",
+     "073d34629a8f0a86",
+     "12795e5290089be3",
+     "1567eca631f2aba8",
+     "199335ffbc747e14",
+     "1adff9d67e204525",
+     "1f862ad648b883bd",
+     "2045c1b247bee638",
+     "290e0587973c3064",
+     "2ccfc055a43fe576",
+     "336be5cfd9b04cd8",
+     "36964cb6e723b487",
+     "3ad173f5aacd31ba",
+     "521cbdd206368593",
+     "5617027715eb87f1",
+     "59a6e1a6c6fe6a2f",
+     "5ef3fad4805bc360",
+     "678e54bb2954caa7",
+     "6c300bf7f9bbc3f8",
+     "70143b1323d3af3d",
+     "7a5532693d7e992e",
+     "8390e0696d912bee",
+     "8b246cc794d14e4a",
+     "8c8de89fdae76524",
+     "928d2ef38ec14144",
+     "9a680a950246b0ee",
+     "9fc00ed1eb040411",
+     "b2d0d1ab00b296eb",
+     "b33ed6bc3a310a30",
+     "b769d485f593bff1",
+     "caab5d315ca6f222",
+     "cba1d68e47188ff3",
+     "cffd16085f2941d4",
+     "d059889ae772aaa2",
+     "d421c070fb44eea6",
+     "d9591ff75d448155",
+     "daa59836e3672cf1",
+     "e01973aaeba6d064",
+     "e231d0e655228945",
+     "e2b33709fcdb2740",
+     "e487db64339f36fe",
+     "e8b4a6f007cd4d48",
+     "f54fe19dc75716cf",
+     "f9ddfc8102dc2f43"
+    ],
+    "48": [
+     "00d88b7ec3796a56",
+     "4a53b4200ea217f1",
+     "65a5b7e8832e8e58",
+     "94fedeca9bb29d23",
+     "954112c6a0e8ad51",
+     "9cbb9a5fe457bfcb",
+     "a763606fb61e3c49",
+     "d47a795f72a99744",
+     "ff70312c351fb0c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "72d9b061fd6bfb52682af8557a25f31622aa3188816afa2b80b1215f800050aa",
+   "kind": "other",
+   "label": "modern_city/mc-ogv2-veh-firetruck-b-l",
+   "width": 112,
+   "height": 48,
+   "cells": {
+    "16": [
+     "14692036f5782ce7",
+     "1bde4a85c4fae5a7",
+     "442d779cb03c9c3b",
+     "5382b86aa21ddcc5",
+     "708f55b439eaaf04",
+     "71a6f75efc30c9fb",
+     "75d3369b6e8a4e08",
+     "7a9901b2dfdc024f",
+     "7b6c0d9ac39be229",
+     "831ed77b446308e6",
+     "aed711b929d06f79",
+     "b0087d17209cfea3",
+     "b0af35d4ae7c7a2d",
+     "b766d97bcb553be2",
+     "b801b5ade24d1894",
+     "bb1ec377933f40aa",
+     "c193647f02ca7563",
+     "c5d71fbcaaabe1fe",
+     "d58a5e8140bffe3e",
+     "dc1d11592e444811",
+     "f0f782c85b013809"
+    ],
+    "24": [
+     "0f1059312c67a7f8",
+     "11007e30e359b57e",
+     "1354a3ec8382590c",
+     "153e045e140401ae",
+     "22cee08be567bde8",
+     "33fdd06fdce68ffc",
+     "361c61ff02c3b3a9",
+     "368fa2aeb86f127b",
+     "3a7b5109260833aa",
+     "493c0676454502ce",
+     "5e3f7f4d26c9b897",
+     "606e77fa2b70d29a",
+     "6333bae09f1804e4",
+     "74130e58dd123461",
+     "7a50fbc01654cfd4",
+     "7daaa9d3e61db3a7",
+     "8770852c7e2254bb",
+     "88d6fc9f42a48bb7",
+     "94ad17125b8524e4",
+     "983c4f0795a799f8",
+     "b510375854cca72b",
+     "b57da3e62fb162ce",
+     "b8ef287104fb8bb2",
+     "bcfb61cdb1043628",
+     "c8f8fae02a02d5e8",
+     "d2552c019baa25cc",
+     "e5dc014c6d852c84",
+     "f2038cea4d30c944",
+     "fa72c0885c055271",
+     "fe3e18890c2ae4bb"
+    ],
+    "32": [
+     "005b286fb872ee92",
+     "084e2d5a25d4ed16",
+     "0f46b6a5f8818a7c",
+     "1244278100eb0917",
+     "150e71a97287ebd1",
+     "1fbdb1772661b03f",
+     "2b96831516b6a1ed",
+     "36b9a99ab974f8a2",
+     "37006c34331a20e3",
+     "3e74a9ba99404395",
+     "4d2c2fc01ba22214",
+     "528cabe30e5964d3",
+     "52d70a086738667f",
+     "53c1881076d6e17e",
+     "5d612b48565cb45b",
+     "60b7cc9ff72b94d5",
+     "6488a677eae7bc52",
+     "66c9a33f5e65a69d",
+     "6a2e29d66d563c57",
+     "701cb4a97763a10f",
+     "7acd0d86fc86bbde",
+     "8473b94d6101a9ca",
+     "8606bcf382beb542",
+     "8645da4078f33686",
+     "8f89b0ae411e9c97",
+     "a423acae69e29fed",
+     "a998c4d7f2e41ade",
+     "afb5999c737ba67a",
+     "b0d95d69c02cb79d",
+     "b31929192871b7da",
+     "b4db3e64a1e7b8b8",
+     "bbdac0202950204c",
+     "bcbd70f387437831",
+     "c0cf4ff6570e83de",
+     "c14dcbecbc87847d",
+     "c46e89254acf540b",
+     "cab083b1776aa0cf",
+     "d444315ed3d90266",
+     "d6af949b00e26e2a",
+     "d75ac48403b4affe",
+     "db066994ef10373b",
+     "e3a109e904eebad8",
+     "e4602f96abdc2a01",
+     "e7f7c3f8d3cdac6a",
+     "e94e6eae8410753e",
+     "f02beb4543ed8be4",
+     "f81c7b72cdcc095b",
+     "fdb407767bfcd2ca"
+    ],
+    "48": [
+     "014e049f05e666e2",
+     "039807b8a5069e5c",
+     "08642e467c4fdd04",
+     "39e3cd262cc3fcc4",
+     "9aed0cfda5df22a4",
+     "be40cbe8647445ab",
+     "cdf707d85c77e3af",
+     "e704578694f1043a",
+     "eb234fff2cb554f4"
+    ]
+   }
   }
  ]
 }

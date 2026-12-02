@@ -331,7 +331,7 @@ def match_orig_ids(stem: str, by_id: dict) -> list[str]:
     return []
 
 
-def discover_items():
+def discover_items(max_batch: int | None = None):
     plan = json.load(open(PLAN_PATH, encoding='utf-8'))
     by_id = {it['id']: it for it in plan['redraw']}
     # Also allow mirror targets when mirror PNGs exist
@@ -343,7 +343,13 @@ def discover_items():
             base['name'] = base['name'] + ' (반전)'
             by_id[m_id] = base
 
-    pngs = sorted(glob.glob(os.path.join(BASE_DIR, 'c*', 'pieces', '*.png')))
+    pngs = []
+    for p in sorted(glob.glob(os.path.join(BASE_DIR, 'c*', 'pieces', '*.png'))):
+        bdir = os.path.basename(os.path.dirname(os.path.dirname(p)))
+        if max_batch is not None and bdir.startswith('c') and bdir[1:3].isdigit():
+            if int(bdir[1:3]) > max_batch:
+                continue
+        pngs.append(p)
     pngs += sorted(glob.glob(os.path.join(BASE_DIR, 'mirrors', 'pieces', '*.png')))
 
     by_ts: dict[str, list[dict]] = {}
@@ -385,8 +391,8 @@ def discover_items():
     return plan, by_ts, unique_pngs
 
 
-def write_waiver_manifest():
-    _plan, by_ts, unique_pngs = discover_items()
+def write_waiver_manifest(max_batch: int | None = None):
+    _plan, by_ts, unique_pngs = discover_items(max_batch=max_batch)
     doc = dict(items=unique_pngs)
     with open(WAIVER_MANIFEST_PATH, 'w', encoding='utf-8') as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
@@ -524,7 +530,7 @@ def bake_tileset(ts_name: str, items: list[dict], all_pins: dict, dry: bool = Fa
     rows_n = math.ceil(count / tpr)
     if cfg.get('pad_rows'):
         count = rows_n * tpr
-    assert rows_n * T <= 8192, (ts_name, rows_n * T)
+    assert rows_n * T <= max(8192, old.height), (ts_name, rows_n * T, old.height)
 
     sheet = Image.new('RGBA', (tpr * T, max(rows_n * T, old.height)), (0, 0, 0, 0))
     sheet.paste(old, (0, 0))
@@ -699,12 +705,17 @@ def update_retired_objects(plan: dict, by_ts: dict[str, list[dict]], dry: bool =
 
 
 def main():
+    max_batch = None
+    for i, arg in enumerate(sys.argv):
+        if arg == '--max-batch' and i + 1 < len(sys.argv):
+            max_batch = int(sys.argv[i + 1])
+
     if '--write-manifest' in sys.argv:
-        write_waiver_manifest()
+        write_waiver_manifest(max_batch=max_batch)
         return
 
     dry = '--dry' in sys.argv
-    plan, by_ts, _unique = discover_items()
+    plan, by_ts, _unique = discover_items(max_batch=max_batch)
     all_pins = json.load(open(PINS_PATH, encoding='utf-8')) if os.path.exists(PINS_PATH) else {}
 
     reports = []
