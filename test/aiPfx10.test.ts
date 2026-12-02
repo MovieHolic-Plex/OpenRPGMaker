@@ -445,7 +445,8 @@ describe("aiV2PromptBudget", () => {
       // 2026-11-30: +222 — 선언을 부르는 한 줄(DECLARE_TURN_LINE, §10 1번).
       // 2026-12-01: +276 — origin/main(#5683/#5688/#5692)에서 추가된 컷신·오프닝·물 팔레트 안내 줄 반영.
       // 2026-12-02: +22,507 — 전 에셋 직접 선택 카탈로그(NPC 칩·아이콘 1,057종·적 90종·전투 FX·전투/오프닝 배경·아군 전투시트) 주입 반영(61,029자).
-      expect(fantasy.chars).toBeLessThanOrEqual(61_500);
+      // 2026-12-02: +903 — 맵 VQA·자동 템플릿 제외(#5735) 및 병렬 워커 배타 스냅샷 지시(core.ts +108자) 반영(61,932자).
+      expect(fantasy.chars).toBeLessThanOrEqual(62_500);
       // 뺀 말은 write_blueprint · build_blueprint_path 의 칸 설명이 한다 — 두 도구가 처음부터 실려야 한다.
       expect(fantasy.upFront).toContain("build_blueprint_path");
       expect(fantasy.text).toContain("[Fallen-Star-style jobs");
