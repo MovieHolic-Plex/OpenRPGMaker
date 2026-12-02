@@ -426,7 +426,10 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
       reusedResourceProfiles = value;
       piece = "[]";
     } else if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
-      if (noRemovedBaselineMaps && value === (unchangedBaseline.database as unknown)) {
+      const curTypeChart = project.system?.typeChart?.types;
+      const baseTypeChart = unchangedBaseline.system?.typeChart?.types;
+      const sameTypeChart = curTypeChart === baseTypeChart || jsonEqual(curTypeChart, baseTypeChart);
+      if (noRemovedBaselineMaps && sameTypeChart && value === (unchangedBaseline.database as unknown)) {
         reusedDatabase = { ...value };
         piece = "{}";
       } else {
