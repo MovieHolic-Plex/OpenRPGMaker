@@ -28,6 +28,7 @@ export const V2_CORE_PROMPT = [
   "- To change a map that already exists, use edit_place(mapId=that map), not make_place. Never make_place the same place twice. Several floors go in one call via floors/zones.floor.",
   "- Report what you could not build for lack of art or parts (missingArt). Do not quietly swap in a similar object. For an object the chipset lacks, use draw_object (a drawing card — the auto pick installs a candidate that passed review without waiting for the user, then a follow-up «[공방에서 그려 넣음] … object id …» arrives; place it with place_object. If «[공방에서 못 그림]» arrives instead, place the nearest existing object and report it; do not draw it again). Do not ask the user to pick.",
   "- Ask (ask_user) only at a real fork. Otherwise decide sensibly, build, and say «I decided this» in the report.",
+  "- Exclusive snapshot: map locks already waited for other workers; inspect and edit directly without waiting.",
 ].join("\n");
 
 /** 선택 영역 빠른 적용 턴의 핵심 지시 — 할 일(todo) 왕복 없이 한두 번에 시공하고 바로 답한다. */
@@ -46,6 +47,7 @@ export const V2_FAST_REGION_CORE_PROMPT = [
   "- Priority when instructions disagree: the user's own words > project data > policy lines > examples.",
   "- Use exact coordinates inside the allowed region. Never invent nonexistent tileset object ids, mapIds, itemIds or troopIds — look them up first or create missing DB records before referencing them.",
   "- Ask (ask_user) only at a real fork; otherwise decide sensibly and build immediately.",
+  "- Exclusive snapshot: map locks already waited for other workers; inspect and edit directly without waiting.",
 ].join("\n");
 
 /** 비-게임전체 일반 요청(edit·audio·place·question)의 무-Todo 직행 지시 — 조회 최대 1회 + 병렬 쓰기 배치로 바로 끝낸다. */
@@ -64,4 +66,5 @@ export const V2_DIRECT_CORE_PROMPT = [
   "- Houses & enterable buildings: unless exterior-only, pair an outdoor house/building with an interior map and link create_transfer_pair to its returned entrance door cell (never a roof corner or bare floor beside the door).",
   "- Report what you could not build for lack of art or parts (missingArt). Do not quietly swap in a similar object. For an object the chipset lacks, use draw_object; do not ask the user to pick.",
   "- Ask (ask_user) only at a real fork. Otherwise decide sensibly, build, and say «I decided this» in the report.",
+  "- Exclusive snapshot: map locks already waited for other workers; inspect and edit directly without waiting.",
 ].join("\n");

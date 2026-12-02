@@ -515,6 +515,15 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     return false;
   }
   const base = store.getCurrent();
+  if (command.scopedByUser && command.mapIds.length > 0) {
+    const missingMapId = command.mapIds.find((id) => !base.maps[id]);
+    if (missingMapId) {
+      const reason = `대상 맵('${missingMapId}')을 찾을 수 없어 작업을 시작할 수 없습니다.`;
+      surface.setStatus("작업 실패");
+      surface.appendBubble("system", reason);
+      return false;
+    }
+  }
   const initialAuthority = readOnly ? undefined : captureApplyAuthority(base);
   const config = loadAiConfig();
   const applyMode = normalizePiApplyMode(config.piApply);
@@ -805,11 +814,17 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   });
   /** 성공한 도구 이름(쓰기 도구만 골라 끊긴 실행의 보고에 쓴다, G43). */
   const succeededTools: string[] = [];
+  /** v2 직행 쓰기 턴이 실질 도구 호출·프로젝트 변경 없이 종료됐다(완료로 오인하지 않는다). */
+  let directNoActionReason: string | null = null;
   let userImagesDroppedShown = false;
   const showConstructionEvent = (event: PiAgentEvent): void => {
     surface.onEvent?.(event);
     let nested = event;
     while (nested.type === "agent_event") nested = nested.event;
+    if (nested.type === "execution_status" && nested.name === "v2.todo.final" && nested.ok === false
+      && (nested.data as { directNoAction?: unknown } | undefined)?.directNoAction === true) {
+      directNoActionReason = "요청한 작업을 실행하지 않고 종료했습니다(실행된 도구·변경 없음).";
+    }
     if (nested.type === "execution_status" && nested.name === USER_IMAGES_DROPPED_STATUS && !userImagesDroppedShown) {
       userImagesDroppedShown = true;
       surface.appendBubble("system", nested.summary);
@@ -1003,7 +1018,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         ...(options.thinkingLevel ? { callerThinkingLevel: options.thinkingLevel } : {}),
         ...(options.polish ? { polish: options.polish } : {}),
         sessionKey,
-      }), ...userImagesPart, ...sessionPart, ...(options.leadOrchestrator ? { leadOrchestrator: true, ...(options.leadWorkers ? { leadWorkers: options.leadWorkers } : {}), ...(options.leadSelection ? { leadSelection: options.leadSelection } : {}) } : {}), ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}), ...(options.resume && groups.length === 1 ? { resume: options.resume } : {}), ...(config.dialoguePolishAfterBuild === false ? { dialoguePolish: false } : {}), ...(options.assistantVersion ? { assistantVersion: options.assistantVersion } : {}), ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) },
+      }), ...userImagesPart, ...sessionPart, ...(options.leadOrchestrator ? { leadOrchestrator: true, ...(options.leadWorkers ? { leadWorkers: options.leadWorkers } : {}), ...(options.leadSelection ? { leadSelection: options.leadSelection } : {}) } : {}), ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}), ...(!readOnly && options.resume && groups.length === 1 ? { resume: options.resume } : {}), ...(config.dialoguePolishAfterBuild === false ? { dialoguePolish: false } : {}), ...(options.assistantVersion ? { assistantVersion: options.assistantVersion } : {}), ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) },
       { signal: surface.signal, returnIncompleteResult: command.goalMode === true, onEvent: wrap(mapIds, index),
         onCheckpoint: readOnly || applyMode === "review" ? undefined : async checkpoint => stage("checkpoint", async () => {
           // 이 체크포인트를 낳은 도구의 실제 시공 단계 — 적용 직후 맵 위에서 그 순서대로 다시 튼다(agentConstructionReveal).
@@ -1193,9 +1208,10 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     }
   }
   let changed = summarizeChanges(base, merged.project);
-  let changedKeys = changedProjectKeys(base, merged.project);
+  // assistantTodo 는 조수 실행기 내부 장부다 — 이것만 바뀐 무-편집 턴을 실제 프로젝트 변경 적용으로 오인하지 않는다.
+  let changedKeys = changedProjectKeys(base, merged.project).filter((key) => key !== "assistantTodo");
   changedCount = changedKeys.length;
-  unpublishedChanges = changedProjectKeys(publication.project, merged.project).length > 0;
+  unpublishedChanges = changedProjectKeys(publication.project, merged.project).filter((key) => key !== "assistantTodo").length > 0;
   // 에이전트가 한 일이 **전부** 범위 밖이라 버려진 턴. 이건 「바뀐 것이 없다」가 아니라 실패다.
   //
   // 2026-09-17 실측: 「회복약 아이템 하나 만들어줘」에 대해 ① 계획이 "DB 변경은 병합 때 빠질 수
@@ -1217,11 +1233,19 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     const spillList = spilledKeys.map((key) => `\`${key}\``).join(", ");
     const spillReason = `요청한 변경이 이번 실행의 범위(${scopeText}) 밖이라 적용되지 않았습니다 — 버린 것: ${spillList}.`
       + " 에이전트의 답과 달리 프로젝트는 그대로입니다.";
+    const noActionFailed = Boolean(directNoActionReason) && !readOnly && !options.planOnly && !undoneSteps && !droppedEverything;
     // 「적용됨」은 커밋된 실행에만 쓴다 — 계획 턴과 답(질문) 턴은 바뀌지 않는 것이 정상이고,
     // "바뀐 것이 없다" 로 끝내면 성공한 질문이 실패로 읽힌다(2026-09-12 실측).
     ghost.dispose();
-    boardState = droppedEverything || streamErrors.length > 0
-      ? markTeamBoardFailed(boardState, droppedEverything ? spillReason : boardFailureReason(provider, streamErrors[0]!))
+    boardState = droppedEverything || streamErrors.length > 0 || noActionFailed
+      ? markTeamBoardFailed(
+        boardState,
+        droppedEverything
+          ? spillReason
+          : streamErrors.length > 0
+            ? boardFailureReason(provider, streamErrors[0]!)
+            : directNoActionReason!,
+      )
       : markTeamBoardDone(
         boardState,
         undoneSteps ? "직전 변경을 되돌렸습니다." : options.planOnly ? "계획만 세웠습니다." : answer ? "답변했습니다 — 프로젝트는 그대로입니다." : "바뀐 것이 없습니다.",
@@ -1229,7 +1253,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     const failed = boardState.phase === "실패";
     const failureReason = failed ? teamBoardFailureReason(boardState) || "작업을 끝내지 못했어요." : undefined;
     const caption = failed
-      ? droppedEverything ? spillReason : "작업을 끝내지 못했어요. 프로젝트는 바꾸지 않았어요."
+      ? droppedEverything
+        ? spillReason
+        : noActionFailed
+          ? "요청한 작업을 실행하지 못했어요. 프로젝트는 바꾸지 않았어요."
+          : "작업을 끝내지 못했어요. 프로젝트는 바꾸지 않았어요."
       : undoneSteps ? "직전 변경을 되돌렸어요."
       : options.planOnly
         ? "계획만 세웠습니다. 실행하려면 같은 지시를 다시 보내세요."

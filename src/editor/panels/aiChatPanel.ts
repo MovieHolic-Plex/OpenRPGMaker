@@ -3772,7 +3772,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         ...piRunOptionsFor(plan, opts),
         ...(opts.leadOrchestrator ? { leadOrchestrator: true, ...(opts.leadWorkers ? { leadWorkers: opts.leadWorkers } : {}), ...(opts.leadSelection ? { leadSelection: opts.leadSelection } : {}) } : {}),
         ...(opts.independentMapIds?.length ? { independentMapIds: opts.independentMapIds } : {}),
-        resume: { key: runResumeKey, ...(resumed ? { from: resumed.from, ...(resumed.doneMapIds.length ? { doneMapIds: resumed.doneMapIds } : {}) } : {}) },
+        ...(!isLeadTurn && !plan?.readOnly && !plan?.planOnly ? {
+          resume: { key: runResumeKey, ...(resumed ? { from: resumed.from, ...(resumed.doneMapIds.length ? { doneMapIds: resumed.doneMapIds } : {}) } : {}) },
+        } : {}),
         ...(opts?.images?.length ? { userImages: opts.images } : {}),
         ...(command.goalMode ? { maxTurns: GOAL_MAX_TURNS, timeoutMs: GOAL_TIMEOUT_MS } : {}),
         // 다듬기: 바퀴마다 모델 차례가 10~20번 든다 — 차례·시간 상한을 다듬기 한도에 맞춘다.
@@ -4181,6 +4183,20 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       ?? (thread.leadOwnerThreadId ? threads.get(thread.leadOwnerThreadId) : undefined);
     const isDelegated = Boolean(delegatedWorkerId);
     const isLead = isLeadThread(thread) && !isDelegated;
+    if (isDelegated && thread.homeMapId && !project.maps[thread.homeMapId]) {
+      const reason = `대상 맵('${thread.homeMapId}')이 삭제되어 위임 작업을 시작할 수 없습니다.`;
+      say("system", reason);
+      const targetLead = delegatedOwnerLead ?? leadThread;
+      if (delegatedWorkerId && !disposed && threads.get(targetLead.id) === targetLead) {
+        const reported = leadOrchestrator.reportWorkerSettled(thread.id, { status: "failed", error: reason }, targetLead.log);
+        if (reported) {
+          targetLead.controller.auditHistory.push({ kind: "status", text: reported.auditText, at: new Date(now()).toISOString() });
+          persistThread(targetLead);
+          syncGlassIdle();
+        }
+      }
+      return;
+    }
     const rawCurrentMapId = editorState.get().currentMapId;
     const currentMapId = rawCurrentMapId && project.maps[rawCurrentMapId] ? rawCurrentMapId : null;
     const runMapId = isLead
@@ -4188,8 +4204,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       : (thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null);
     const mapKey = runMapId ?? "__project__";
     const turnSelection = req.selection && (isLead || runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
-    const resolvedScope = !isLead && turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection) : null;
-    const effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
+    let resolvedScope = !isLead && turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection) : null;
+    let effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
     thread.regionTurn = !isLead && turnSelection && effectiveTurnRegion
       ? {
         mapId: turnSelection.mapId,
@@ -4202,14 +4218,16 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const explicit = isDelegated ? null : parsePiCommand(runText, project, runMapId);
     const isWelcomeHandoff = Boolean(req.handoff && req.handoff.full.trim() !== req.handoff.display.trim());
     const isLeadOrchestrationTurn = isLead && !explicit && req.handoff?.team !== true && !isWelcomeHandoff;
+    // 프로젝트 전체 위임(runMapId === null)은 reviewer 포함해 대기열에서도 exclusive 로 줄 세워
+    // 앞선 빌더 완료 뒤 최신 스냅샷에서 검수하게 한다(leadOrchestrator queuedBehind·mapRunLocks 와 일치).
     const exclusive = isLeadOrchestrationTurn
       ? false
       : isDelegated
-        ? (runMapId === null && delegatedRole !== "reviewer")
+        ? (runMapId === null)
         : (req.handoff?.team === true || explicit?.mode === "team"
           || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team);
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !isLeadOrchestrationTurn && !exclusive && turnSelection && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
+    let runRegion: MapRunRegion | null = !isLeadOrchestrationTurn && !exclusive && turnSelection && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
       ? effectiveTurnRegion
       : null;
     const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
@@ -4306,6 +4324,31 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             setStatusFor(thread, "대기");
           }
           return;
+        }
+        // 대기열에서 앞선 워커를 기다리는 사이 대상 맵이 삭제됐으면 깨진 ID로 실행하지 않고 즉시 실패 보고한다.
+        const freshProject = store.getCurrent();
+        if (runMapId && !freshProject.maps[runMapId]) {
+          const reason = `대상 맵('${runMapId}')이 대기 중 삭제되어 작업을 진행할 수 없습니다.`;
+          earlySettlement = { status: "failed", error: reason };
+          say("system", reason);
+          finishWorkCard({ ok: false, message: "실패" }, thread);
+          setStatusFor(thread, "대기");
+          return;
+        }
+        // 대기열에서 기다리는 동안 앞선 워커가 맵을 바꿨을 수 있으므로 영역 범위를 최신 프로젝트 기준으로 다시 계산한다.
+        if (!isLead && turnSelection && freshProject.maps[turnSelection.mapId]) {
+          resolvedScope = resolveEffectiveRegionScope(freshProject, turnSelection.mapId, turnSelection);
+          effectiveTurnRegion = resolvedScope?.effective ?? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height };
+          runRegion = !isLeadOrchestrationTurn && !exclusive && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
+            ? effectiveTurnRegion
+            : null;
+          thread.regionTurn = {
+            mapId: turnSelection.mapId,
+            region: effectiveTurnRegion,
+            selectedRegion: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height },
+            instruction: shown,
+          };
+          thread.foregroundRunRegion = isLeadOrchestrationTurn ? undefined : (runRegion ?? undefined);
         }
       }
       progress = startThreadCanvasProgress(thread, shown);

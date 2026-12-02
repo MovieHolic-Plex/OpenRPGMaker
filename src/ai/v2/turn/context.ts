@@ -52,6 +52,8 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
     directRepairs: 0,
     directVqaRepairs: 0,
     directClean: undefined as boolean | undefined,
+    /** 직행 쓰기 턴이 실질 도구 호출·프로젝트 변경 없이 끝났다 — finishTurn 이 «기계 관문 통과» 대신 미실행으로 보고한다. */
+    directNoAction: false,
     forcedSig: "",
     forcedCalls: 0,
     textStops: 0,
@@ -74,6 +76,8 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
     leadReviews: 0,
     /** 이어 하기 기록(src/ai/piAgent/runResume.ts) — 체크포인트마다 적용 호출 키를 더해 assistantTodo.memory.resume 에 싣는다. 요청에 resume 이 없으면 쓰지 않는다. */
     resume: undefined as PiRunResumeMemory | undefined,
+    /** 이 턴의 beforeCheckpoint 에서 실제로 새 적용 호출이 기록됐는가 — 무-쓰기 이어 하기 턴이 assistantTodo 를 더럽히지 않게 막는다. */
+    resumeDirty: false,
     /** 이어 하기 실행에서 건너뛸 앞 실행의 적용 호출 키(한 번씩만). */
     resumeSkip: new Set<string>(),
   };
