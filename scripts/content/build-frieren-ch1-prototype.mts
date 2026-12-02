@@ -45,30 +45,30 @@ interface ChipsetManifest {
   tilesPerRow: number;
   rows: number;
   count: number;
+  width: number;
+  height: number;
   tiles: {
     skyVoid: number;
-    grass: number[];
-    flowerOverlay: number[];
-    flowerMagicTile: number;
     cliffNorthLip: number;
     cliffSouthDrop: number;
-    cliffRock: number;
     parapet: number;
-    plazaStone: number;
-    plazaBright: number;
     altarGold: number;
-    bluemoonMeadow4x4: number[];
-    northernRoad4x4: number[];
-    pine2x3: number[];
-    birch2x3: number[];
-    lantern1x2: number[];
+    flowerMagicTile: number;
     signpost: number;
     campfire: number;
-    boulder2x2: number[];
+    pastoralGrass4x4: number[];
+    bluemoonMeadow4x4: number[];
+    northernRoad4x4: number[];
+    royalPlaza4x4: number[];
+    canyonCliff4x4: number[];
     himmelStatue2x3: number[];
     mimicChest2x2: number[];
     grimoireLectern2x2: number[];
+    pine2x3: number[];
+    birch2x3: number[];
+    lantern1x2: number[];
     pillar1x3: number[];
+    boulder2x2: number[];
   };
   solidTiles: number[];
   upperTiles: number[];
@@ -388,12 +388,7 @@ function fill4x4Pattern(
 }
 
 function fillGrass(arr: number[], w: number, h: number, startY = 0): void {
-  for (let y = startY; y < h; y++) {
-    for (let x = 0; x < w; x++) {
-      const v = (x * 7 + y * 13) & 3;
-      setCell(arr, w, x, y, T.grass[v]!);
-    }
-  }
+  fill4x4Pattern(arr, w, 0, startY, w, h - startY, T.pastoralGrass4x4);
 }
 
 function sayFrieren(expr: "base" | "happy" | "embarrassed" | "mimic", ...lines: string[]): Command[] {
@@ -508,13 +503,8 @@ function buildMap1HimmelPlaza(tilesetId: string): GameMap {
   // Rows 3..17: Pastoral Grass
   fillGrass(lower, w, h, 3);
 
-  // Central Stone Plaza around Himmel Statue (x=8..15, y=4..11)
-  for (let y = 4; y <= 11; y++) {
-    for (let x = 8; x <= 15; x++) {
-      const isEdge = x === 8 || x === 15 || y === 4 || y === 11;
-      setCell(lower, w, x, y, isEdge ? T.plazaStone : T.plazaBright);
-    }
-  }
+  // Central Stone Plaza around Himmel Statue (x=8..15, y=4..11) — 64x64 Carbon Royal Plaza Stone!
+  fill4x4Pattern(lower, w, 8, 4, 8, 8, T.royalPlaza4x4);
   // Northern Plateau Stone Road: south entrance (x=10..13, y=12..17) & east road to Canyon (x=16..23, y=8..10)
   fill4x4Pattern(lower, w, 10, 12, 4, 6, T.northernRoad4x4);
   fill4x4Pattern(lower, w, 16, 8, 8, 3, T.northernRoad4x4);
@@ -525,9 +515,9 @@ function buildMap1HimmelPlaza(tilesetId: string): GameMap {
   fill4x4Pattern(lower, w, 2, 13, 6, 4, T.bluemoonMeadow4x4);
   fill4x4Pattern(lower, w, 16, 12, 6, 4, T.bluemoonMeadow4x4);
 
-  // Extra Blue-Moon Weed blossom overlays near statue
+  // Extra Blue-Moon Weed blossom overlays near statue (Carbon bluemoon_flower_tuft!)
   for (const [fx, fy] of [[9, 7], [14, 7], [9, 9], [14, 9], [7, 6], [16, 6]]) {
-    setCell(lowerOv, w, fx!, fy!, T.flowerOverlay[(fx! + fy!) & 3]!);
+    setCell(lowerOv, w, fx!, fy!, T.flowerMagicTile);
   }
 
   // Unique Carbon Props on Upper Layer!
@@ -723,22 +713,18 @@ function buildMap2MeteorCanyon(tilesetId: string): GameMap {
   // Rows 7..17: Highland Meadow Grass
   fillGrass(lower, w, h, 7);
 
-  // Overlook Stone Terrace (x=8..17, y=7..10)
-  for (let y = 7; y <= 10; y++) {
-    for (let x = 8; x <= 17; x++) {
-      setCell(lower, w, x, y, y === 7 || x === 8 || x === 17 ? T.plazaStone : T.plazaBright);
-    }
-  }
+  // Overlook Stone Terrace (x=8..17, y=7..10) — 64x64 Carbon Royal Plaza Stone!
+  fill4x4Pattern(lower, w, 8, 7, 10, 4, T.royalPlaza4x4);
   // Winding Northern Plateau Road from West (0,11..13) -> Center -> East Exit (25,11..13)
   fill4x4Pattern(lower, w, 0, 11, 26, 3, T.northernRoad4x4);
   // Blue-Moon Weed patches along cliff rim
   fill4x4Pattern(lower, w, 2, 7, 5, 3, T.bluemoonMeadow4x4);
   fill4x4Pattern(lower, w, 19, 7, 5, 3, T.bluemoonMeadow4x4);
 
-  // Southern Cliff Rock Face drop-off (Row 16..17) for valley depth
+  // Southern Cliff Rock Face drop-off (Row 16..17) — Carbon cliff_south_drop + canyon_cliff_rock!
   for (let x = 0; x < w; x++) {
     setCell(lower, w, x, 16, T.cliffSouthDrop);
-    setCell(lower, w, x, 17, T.cliffRock);
+    setCell(lower, w, x, 17, T.canyonCliff4x4[(17 & 3) * 4 + (x & 3)]!);
   }
 
   // Campfire rest spot, Lanterns, Pines, Boulders
@@ -890,13 +876,8 @@ function buildMap3BluemoonHill(tilesetId: string): GameMap {
 
   // Stone approach path from West (x=0..10, y=12..14) up to Boss Altar (x=11..19, y=6..12)
   fill4x4Pattern(lower, w, 0, 12, 11, 3, T.northernRoad4x4);
-  for (let y = 6; y <= 12; y++) {
-    for (let x = 11; x <= 19; x++) {
-      const center = x === 15 && y === 9;
-      const edge = x === 11 || x === 19 || y === 6 || y === 12;
-      setCell(lower, w, x, y, center ? T.altarGold : edge ? T.plazaStone : T.plazaBright);
-    }
-  }
+  fill4x4Pattern(lower, w, 11, 6, 9, 7, T.royalPlaza4x4);
+  setCell(lower, w, 15, 9, T.altarGold);
 
   // Ancient Ruin Pillars framing the Altar
   stampRect(upper, w, 11, 5, 1, 3, T.pillar1x3);
@@ -909,7 +890,7 @@ function buildMap3BluemoonHill(tilesetId: string): GameMap {
 
   // Dense Blue-Moon Flower overlays around the hill
   for (const [fx, fy] of [[3, 10], [7, 9], [8, 15], [14, 15], [17, 14], [21, 13]]) {
-    setCell(lowerOv, w, fx!, fy!, T.flowerOverlay[(fx! + fy!) & 3]!);
+    setCell(lowerOv, w, fx!, fy!, T.flowerMagicTile);
   }
 
   const events: GameEvent[] = [
@@ -1060,13 +1041,13 @@ async function main() {
   // 1) Embed ALL Track 1 & Track 2 assets into project.assets.uploaded
   addUploadedAsset(project, {
     id: "asset_frieren_ch1_chipset",
-    name: "프리렌 1장 전용 칩셋",
+    name: "프리렌 1장 전용 칩셋 (100% Carbon)",
     kind: "chipset",
     filePath: join(PROTO_DIR, "frieren_ch1_chipset.png"),
     tileWidth: 16,
     tileHeight: 16,
-    imageWidth: 256,
-    imageHeight: 160,
+    imageWidth: manifest.width,
+    imageHeight: manifest.height,
     meta: { tileSize: 16 },
   });
   addUploadedAsset(project, {
