@@ -501,6 +501,8 @@
 .event-editor-modal-window .event-editor:is(.is-level-easy, .is-level-normal) .evt-page-segments > .btn.evt-page-segment {
   border-radius: 999px;
   display: inline-flex;
+  max-width: 168px;
+  min-width: 0;
   padding: 3px 12px;
 }
 
