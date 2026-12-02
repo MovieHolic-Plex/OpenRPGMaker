@@ -24,12 +24,13 @@ import autotile_engine as AT  # noqa: E402
 
 T = 16
 COLS = 72
-OGV2_BASE = 17136
+OGV2_BASE = 17100
 WATER_FRAMES = 4
 WATER_FPS = 5
 
 CHIPSET_PNG = ROOT / "public" / "assets" / "joseon-baram" / "joseon-baram-chipset.png"
 TILESET_JSON = ROOT / "src" / "assets" / "joseonBaramTileset.json"
+SHEET_JSON = ROOT / "src" / "assets" / "joseonBaramSheet.json"
 AT_ROOT = ROOT / "tiledata" / "joseon-ogv2" / "terrains-autotile" / "autotile"
 GRASS_64 = ROOT / "tiledata" / "joseon-ogv2" / "terrains-nature" / "pieces" / "js-trn-grass.png"
 
@@ -154,19 +155,21 @@ def main() -> None:
     # Buffer of new 16x16 tiles appended starting at tile ID `base_n`
     new_tiles: list[Image.Image] = []
 
-    def alloc_tile(im: Image.Image, label: str, desc: str, tags: list[str], *, solid: bool, prio: str = "lower", layer: str = "lower", terr: int = 0) -> int:
+    def alloc_tile(im: Image.Image, label: str, desc: str, tags: list[str], *, solid: bool, prio: str = "lower", layer: str = "lower", passage: str | None = None, terr: int = 0) -> int:
+        assert prio in ("lower", "upper"), f"Invalid priority: {prio}"
         tid = base_n + len(new_tiles)
         new_tiles.append(im)
         passability.append(dict(PASS_NONE if solid else PASS_ALL))
         priority.append(prio)
         terrain.append(terr)
+        eff_passage = passage if passage is not None else ("solid" if solid else ("star" if prio == "upper" else "passable"))
         tile_meta.append({
             "label": label,
             "description": desc,
             "tags": tags,
             "defaultLayer": layer,
-            "passage": "blocked" if solid else "passable",
-            "source": "ogv2-joseon-remaster",
+            "passage": eff_passage,
+            "source": "bundled-default",
         })
         return tid
 
@@ -324,8 +327,12 @@ def main() -> None:
                         up_row.append(-1)
                         row_chars.append(".")
                         continue
-                    is_walkable = is_bridge or is_stairs or (gy < overhead_rows)
-                    prio = "above" if (gy < overhead_rows and not is_bridge and not is_stairs) else ("lower" if is_bridge else "same")
+                    is_overhead = gy < overhead_rows and not is_bridge and not is_stairs
+                    is_walkable = is_bridge or is_stairs or is_overhead
+                    # Matches build-joseon-tileset.py: F (walkable floor/bridge/stairs) -> lower/passable,
+                    # C (overhead canopy ★) -> upper/star, X (solid object body) -> upper/solid.
+                    prio = "lower" if (is_bridge or is_stairs) else "upper"
+                    passage = "star" if is_overhead else ("passable" if is_walkable else "solid")
                     tid = alloc_tile(
                         cell,
                         f"{ko_name} ({gx},{gy})",
@@ -334,9 +341,10 @@ def main() -> None:
                         solid=not is_walkable,
                         prio=prio,
                         layer="upper",
+                        passage=passage,
                     )
                     up_row.append(tid)
-                    row_chars.append("C" if prio == "above" else ("F" if is_walkable else "X"))
+                    row_chars.append("C" if is_overhead else ("F" if is_walkable else "X"))
                 rows.append({"tiles": [-1] * gw, "upperTiles": up_row})
                 grid_chars.append("".join(row_chars))
 
@@ -401,6 +409,7 @@ def main() -> None:
     jb["autotileGroups"] = autotile_groups
 
     TILESET_JSON.write_text(json.dumps(jb, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    SHEET_JSON.write_text(json.dumps({"count": total_tiles, "tilesPerRow": COLS}, separators=(",", ":")) + "\n", encoding="utf-8")
 
     print(f"BAKED OK!")
     print(f"  Chipset PNG   : {out_sheet.size} ({total_rows} rows <= 512 WebGL max)")
