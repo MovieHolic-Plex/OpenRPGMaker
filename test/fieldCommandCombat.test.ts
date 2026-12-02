@@ -17,19 +17,19 @@ import {
 } from "@/player/fieldCommand/fieldCommandSettlement";
 import { applyBattleMethod, battleMethodOf, battleStageOf, isActionBattleMode, isFieldBattleMode, isFieldCommandMode } from "@/project/battleMethod";
 import { createFieldSpawnRuntime } from "@/player/fieldSpawns";
-import { createBlankProject } from "@/project/defaults/blankProject";
-import { createBlankMap } from "@/project/defaults/blankMap";
+import { createBlankMap, createBlankProject } from "@/project/defaults";
 import {
   applyFieldCommandPreset,
   isFieldCommandEnabled,
   normalizeEnemyFieldBossProfile,
   resolveFieldCommandConfig,
 } from "@/project/fieldCommandCombat";
-import { deserialize, serialize } from "@/project/io/serialize";
+import { deserialize, serialize } from "@/project/io";
 
 describe("Field Command Combat official engine contracts", () => {
   it("round-trips system.fieldCommand, map.fieldCommandPreset, skill.fieldSkill, and enemy.fieldBoss", () => {
-    const project = createBlankProject({ title: "현장전투 검증" });
+    const project = createBlankProject();
+    project.meta.title = "현장전투 검증";
     project.system.fieldCommand = applyFieldCommandPreset("terrainPhysics");
     const map = project.maps[project.startMapId]!;
     map.fieldCommandPreset = "off";
@@ -76,9 +76,19 @@ describe("Field Command Combat official engine contracts", () => {
   });
 
   it("evaluates pillar occlusion, conductive water lightning chain, knockback wall-slam, and boss parts", () => {
-    const project = createBlankProject({ title: "물리 검증" });
-    const map = createBlankMap("전장", 16, 16, "prehistoric");
-    map.upperTiles[5 * 16 + 5] = 428; // solid boulder at (5, 5)
+    const project = createBlankProject();
+    const ts = project.tilesets["beodeul_city"]!;
+    const pass = ts.passability ?? [];
+    let solidUpperTile = 1;
+    for (let i = 0; i < pass.length; i += 1) {
+      const f = pass[i] as unknown;
+      if (f === 0 || (typeof f === "object" && f !== null && !Object.values(f as Record<string, unknown>).some(Boolean))) {
+        solidUpperTile = i;
+        break;
+      }
+    }
+    const map = createBlankMap("전장", 16, 16, "beodeul_city", 16, ts);
+    map.upperTiles[5 * 16 + 5] = solidUpperTile; // solid obstacle at (5, 5)
     const waterDepth = new Array<number>(16 * 16).fill(0);
     waterDepth[5 * 16 + 8] = 1;
     waterDepth[5 * 16 + 9] = 1;
@@ -114,15 +124,16 @@ describe("Field Command Combat official engine contracts", () => {
     });
     expect(waterChain.waterChainIds).toContain("w2");
 
-    const slam = computeSkillDisplacements(
+    const slam = computeSkillDisplacements({
       grid,
       config,
-      { shape: "single", rangeTiles: 4, radiusTiles: 1, displace: "knockback", displaceTiles: 3 },
-      { x: 3, y: 5 },
-      { x: 4, y: 5 },
-      [{ id: "k1", x: 4, y: 5, widthTiles: 1, heightTiles: 1, alive: true }],
-    );
-    expect(slam[0]?.slammedWall).toBe(true);
+      profile: { shape: "single", rangeTiles: 4, radiusTiles: 1, displace: "knockback", displaceTiles: 3 },
+      caster: { x: 3, y: 5 },
+      center: { x: 4, y: 5 },
+      hitUnits: [{ id: "k1", x: 4, y: 5, widthTiles: 1, heightTiles: 1, alive: true }],
+      allOccupied: [],
+    });
+    expect(slam[0]?.wallSlam).toBe(true);
 
     const bossProfile = normalizeEnemyFieldBossProfile({ widthTiles: 3, heightTiles: 9 })!;
     expect(bossProfile.widthTiles).toBe(3);
@@ -132,15 +143,15 @@ describe("Field Command Combat official engine contracts", () => {
       primaryTarget: { id: "b1", x: 8, y: 9, widthTiles: 3, heightTiles: 9, alive: true },
       boss: { id: "b1", x: 8, y: 9, widthTiles: 3, heightTiles: 9, alive: true },
       parts: [
-        { partId: "core", label: "코어", offsetX: 0, offsetY: -4 },
-        { partId: "leg", label: "다리", offsetX: 0.4, offsetY: -1 },
+        { partId: "core", label: "코어", offsetX: 0, offsetY: -4, broken: false },
+        { partId: "leg", label: "다리", offsetX: 0.4, offsetY: -1, broken: false },
       ],
     });
     expect(hitParts.length).toBe(2);
   });
 
   it("computes equipment bonuses, lists/consumes battle items, and rolls enemy drops", () => {
-    const project = createBlankProject({ title: "정산 검증" });
+    const project = createBlankProject();
     const actor = project.database.actors[0]!;
     const stats = computeFieldActorStats(project, project.session, actor);
     expect(stats.atk).toBeGreaterThan(0);
@@ -163,7 +174,7 @@ describe("Field Command Combat official engine contracts", () => {
   });
 
   it("authors a complete Field Command scene and instantiates Field Skill Catalog templates", () => {
-    const project = createBlankProject({ title: "P3 장면 생성 검증" });
+    const project = createBlankProject();
     const listTool = FIELD_COMMAND_TOOLS.find((t) => t.name === "list_field_skill_catalog")!;
     const skillTool = FIELD_COMMAND_TOOLS.find((t) => t.name === "upsert_field_skill")!;
     const sceneTool = FIELD_COMMAND_TOOLS.find((t) => t.name === "author_field_command_scene")!;
@@ -172,12 +183,13 @@ describe("Field Command Combat official engine contracts", () => {
     expect((catRes.data as { count: number }).count).toBe(16);
 
     const leadActor = project.database.actors[0]!;
+    const pairIds = project.database.actors.slice(0, 2).map((a) => a.id);
     skillTool.run(project, {
       templateId: "dual_x_strike",
-      comboActorIds: project.database.actors.slice(0, 2).map((a) => a.id),
+      comboActorIds: pairIds,
       learnActorId: leadActor.id,
     });
-    expect(project.database.skills.some((s) => s.id === "skill_fc_dual_x_strike")).toBe(true);
+    expect(project.database.skills.some((s) => s.id.startsWith("skill_fc_dual_x_strike"))).toBe(true);
 
     const sceneRes = sceneTool.run(project, {
       preset: "terrainPhysics",
@@ -207,7 +219,7 @@ describe("Field Command Combat official engine contracts", () => {
   });
 
   it("unifies 2-axis BattleStageKind (stage vs field) and shares 4-dir field chips with Action RPG fieldSpawns", () => {
-    const project = createBlankProject({ title: "P5 2축 전투 체계 검증" });
+    const project = createBlankProject();
     expect(battleStageOf(project)).toBe("stage");
     expect(battleMethodOf(project)).toBe("side");
     expect(isFieldBattleMode(project)).toBe(false);

@@ -652,6 +652,15 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   remove_plugin: system("플러그인 제거", "gear"),
   dry_run_plugin: inspect("플러그인 검사·드라이런", "eye"),
   run_plugin_editor_action: system("플러그인 에디터 액션 실행", "spark"),
+  list_field_skill_catalog: inspect("현장 전술 카탈로그 보기"),
+  set_field_command_combat: system("현장 커맨드 전투 설정", "shield"),
+  upsert_field_skill: build("현장 전술 스킬 설정", "spark"),
+  configure_field_boss: people("거대 현장 보스 설정", "shield"),
+  author_field_command_scene: build("현장 커맨드 전투 장면 짓기", "shield"),
+  audit_terrain: inspect("지형 이음새 점검", "grid"),
+  repair_terrain: build("지형 이음새 수선", "grid"),
+  polish_terrain: build("지형 디테일 다듬기", "brush"),
+  lay_village_canvas: build("평면 마을 밑바탕 깔기", "map"),
 };
 
 const READ_PREFIXES = ["get_", "show_", "find_", "list_", "query_", "check_", "lint_", "evaluate_", "explain_", "analyze_", "look_"] as const;

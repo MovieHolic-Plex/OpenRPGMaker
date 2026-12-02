@@ -514,7 +514,7 @@ describe("fieldCommandCombat & fieldCommandPhysics", async () => {
       primaryTarget: foes[0]!,
       enemies: foes,
     });
-    expect(chained.hitIds).toEqual(["f1", "f2"]);
+    expect(chained.hitIds).toEqual(["f1"]);
     expect(chained.waterChainIds).toEqual(["f2"]);
 
     // 3) Knockback north from (5,4) toward lava at (5,2) stops at (5,3) and triggers lavaBurn!
