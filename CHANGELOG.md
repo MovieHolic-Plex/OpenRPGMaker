@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.514.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+### 기능
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify Lead Orchestration surface and remove redundant stream/work cards (#5732) (`bed9646`)
+
+</details>
+
 ## 0.513.0 — 2026-12-02
 
 ### 주요 변경
