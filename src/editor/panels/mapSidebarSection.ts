@@ -6,8 +6,8 @@ import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
-import { isTileCellChange, store } from "@/project/store";
-import { getMapFilterQuery, renderMapList, setMapListLead } from "./mapList";
+import { isEventOnlyMapChange, isTileCellChange, store } from "@/project/store";
+import { getMapFilterQuery, renderMapList, setMapListLead, syncMountedMapListActiveSelection, syncMountedMapRowMeta } from "./mapList";
 
 /** Painting emits per pointer sample; the tree only needs the settled stroke (thumbnails). */
 const TILE_PAINT_SETTLE_MS = 500;
@@ -147,7 +147,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     if (next !== mapId) {
       mapId = next;
       markCurrentMapSeen(next);
-      refresh();
+      if (!syncMountedMapListActiveSelection(list)) refresh();
     }
   });
   const unsubscribeStore = store.subscribe((_project, change) => {
@@ -165,6 +165,9 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
         else if (!deferUntilGestureIdle()) refresh();
       }, TILE_PAINT_SETTLE_MS);
       return;
+    }
+    if (isEventOnlyMapChange(change) && change.scope === "map") {
+      if (syncMountedMapRowMeta(change.mapId, list)) return;
     }
     if (deferUntilGestureIdle()) return;
     scheduleCoalescedRefresh();

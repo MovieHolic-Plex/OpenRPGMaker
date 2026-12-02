@@ -42,14 +42,21 @@ let kitPaintRaf: number | null = null;
 function flushKitPaintQueue(): void {
   kitPaintRaf = null;
   const start = typeof performance !== "undefined" ? performance.now() : Date.now();
-  while (kitPaintQueue.length > 0) {
-    const job = kitPaintQueue.shift()!;
-    job();
-    const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - start;
-    if (elapsed >= KIT_PAINT_BUDGET_MS) break;
-  }
-  if (kitPaintQueue.length > 0 && typeof requestAnimationFrame === "function") {
-    kitPaintRaf = requestAnimationFrame(flushKitPaintQueue);
+  try {
+    while (kitPaintQueue.length > 0) {
+      const job = kitPaintQueue.shift()!;
+      try {
+        job();
+      } catch {
+        // 개별 썸네일 실패가 나머지 큐 전체를 영구 정지시키지 않게 격리한다.
+      }
+      const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - start;
+      if (elapsed >= KIT_PAINT_BUDGET_MS) break;
+    }
+  } finally {
+    if (kitPaintQueue.length > 0 && typeof requestAnimationFrame === "function") {
+      kitPaintRaf = requestAnimationFrame(flushKitPaintQueue);
+    }
   }
 }
 
