@@ -9,13 +9,13 @@
 //   6. connectPlateaus    : 고립된 높은 땅(1~3단)에 돌계단 자동 연결
 
 import {
+  activeFlatCliffSpec,
   applyFlatHillGridToDraft,
   buildWaterTileSet,
   detectFlatTerrainMode,
   inferFlatHillLevels,
   MAX_FLAT_HILL_TIER,
   planFlatStairOnDraft,
-  resolveFlatCliffSpec,
   type FlatCliffSpec,
 } from "@/editor/flatGridTerrain";
 import {
@@ -692,7 +692,7 @@ export function repairMapTerrain(
 
   const fixSet = new Set<TerrainRepairFix>(options.fixes?.length ? options.fixes : ALL_TERRAIN_REPAIR_FIXES);
   const mode = detectFlatTerrainMode(map, tileset);
-  const spec = resolveFlatCliffSpec(tileset, mode);
+  const spec = activeFlatCliffSpec(map, tileset, mode);
   const waterSet = buildWaterTileSet(tileset);
   const structures = structureCellSet(map);
   const beforeSnapshot = copiedTerrainMap(map);

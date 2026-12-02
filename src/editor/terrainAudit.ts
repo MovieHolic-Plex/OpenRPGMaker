@@ -3,11 +3,11 @@
 // 순수 읽기 전용 모듈(브라우저·헤드리스·테스트 공용, store 의존 없음).
 
 import {
+  activeFlatCliffSpec,
   buildWaterTileSet,
   detectFlatTerrainMode,
   flatHillStats,
   inferFlatHillLevels,
-  resolveFlatCliffSpec,
   type FlatCliffSpec,
 } from "@/editor/flatGridTerrain";
 import { reliefAccess, type ReliefAccessReport } from "@/editor/tools/reliefAccess";
@@ -353,7 +353,7 @@ export function auditMapTerrain(
   const h = map.height;
   const legacy = hasRelief(map.relief);
   const mode = tileset ? detectFlatTerrainMode(map, tileset) : "outdoor";
-  const spec = tileset ? resolveFlatCliffSpec(tileset, mode) : null;
+  const spec = tileset ? activeFlatCliffSpec(map, tileset, mode) : null;
   const flat = !legacy && tileset ? flatHillStats(map, tileset, mode) : null;
   const flatLevels = spec && spec.hasDedicatedCliffSpec ? inferFlatHillLevels(map, spec) : null;
   const maxTier = legacy

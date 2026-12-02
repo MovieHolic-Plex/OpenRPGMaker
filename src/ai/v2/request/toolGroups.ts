@@ -168,7 +168,7 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
 
 // tile_erase: 끝맺음 검사(gameChecks.ts «다리·출입구·방 쓰임»)가 «tile_erase 로 걷는다» 고 이르는데 v2 도구 풀에 없어 부를 수 없었다 — 이름으로 부르면 실린다.
 // 2026-12-02: 기존 엉망 지형 수정 능력 강화 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도로·고지 집 도구 전부를 terrain 묶음과 풀에 편입한다.
-const V2_TERRAIN_TOOLS: readonly string[] = [
+export const V2_TERRAIN_TOOLS: readonly string[] = [
   "audit_terrain", "repair_terrain", "polish_terrain",
   "inspect_terrain", "read_relief", "sculpt_relief", "check_relief",
   "design_terrain", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",

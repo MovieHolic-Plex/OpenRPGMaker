@@ -1553,7 +1553,7 @@ export function flatHillStats(
   };
 
   let best = evalSpec(primarySpec);
-  if (!style?.cliffStyle && isBeodeulCitySheet(tileset)) {
+  if (mode === "outdoor" && !style?.cliffStyle && isBeodeulCitySheet(tileset)) {
     for (const altStyle of ["snowfield", "desert-oasis", "mining-valley"] as const) {
       const altSpec = resolveFlatCliffSpec(tileset, mode, { cliffStyle: altStyle });
       if (!altSpec) continue;
@@ -1566,7 +1566,7 @@ export function flatHillStats(
   return { spec: best.spec, levels: best.levels, maxTier: best.maxTier, highCells: best.highCells, stairCells: best.stairCells };
 }
 
-function activeFlatCliffSpec(map: GameMap, tileset: TilesetDef, mode: "outdoor" | "dungeon", style?: FlatHillStyleOptions): FlatCliffSpec | null {
+export function activeFlatCliffSpec(map: GameMap, tileset: TilesetDef, mode: "outdoor" | "dungeon", style?: FlatHillStyleOptions): FlatCliffSpec | null {
   if (style?.cliffStyle || style?.groundStyle) return resolveFlatCliffSpec(tileset, mode, style);
   return flatHillStats(map, tileset, mode)?.spec ?? resolveFlatCliffSpec(tileset, mode);
 }
