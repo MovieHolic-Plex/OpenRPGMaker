@@ -759,7 +759,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     const held = heldSurface!;
     const senderId = held.threadId!;
     expect(senderId).toBeTruthy();
-    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
     expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
 
@@ -767,16 +767,16 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     // Break: 예전에는 새 대화가 돌던 턴을 중단했다(retireConversationTurn) — 시킨 일이 말없이 멈췄다.
     expect(held.signal?.aborted).toBe(false);
     expect(panel.dataset.aiConversationId).not.toBe(senderId);
-    // 공용 겉모양(캔버스 진행 배너·중단 단추·상태 글)은 보이는 스레드의 것만 비춘다.
+    // 공용 겉모양(중단 단추·상태 글)은 보이는 스레드의 것만 비춘다. 캔버스 진행 배너는 띄우지 않는다.
     expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(true);
 
-    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추·캔버스 진행을 그대로 되살린다.
+    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추를 그대로 되살린다.
     await whenAiChatPanelSettled();
     await openConversation(panel, senderId);
     expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
-    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
 
     // 다시 새 대화로 옮긴 뒤 숨은 상태에서 끝낸다.
     findByTestId(panel, "ai-new-chat")!.click();
@@ -1488,9 +1488,14 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(panel.dataset.aiConversationId).toBe(leadId);
     expect((findByTestId(panel, "ai-back-to-lead-bar") as unknown as { hidden?: boolean })?.hidden).toBe(true);
 
-    // 4) 워커 완료 시 리드 로그에 자동 보고 카드가 붙는다.
+    // 4) 워커 완료 시 별도 중복 보고 카드를 쌓지 않고 기존 1줄 위임 카드가 제자리에서 완료 상태로 갱신된다.
     for (const release of workerReleases) release();
-    await vi.waitFor(() => expect(panel.querySelectorAll('[data-testid="ai-lead-worker-report"]').length).toBe(2), SEND_WAIT);
+    await vi.waitFor(() => {
+      const cards = [...panel.querySelectorAll('[data-testid="ai-lead-worker-card"]')] as unknown as FakeElement[];
+      expect(cards.length).toBe(2);
+      expect(cards.every((card) => card.dataset.state === "done")).toBe(true);
+    }, SEND_WAIT);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-worker-report"]').length).toBe(0);
     expect(openLead()?.id).toBe(leadId);
   });
 });
