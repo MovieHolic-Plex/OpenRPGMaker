@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Render real composited 2x screenshots of all 3 Frieren Chapter 1 Prototype maps.
+"""Render real composited screenshots of Map 1 & Map 2 (full map + real 20x15 in-game camera viewport!).
 
-Uses the exact serialized `frieren-ch1-prototype.project.json`, its embedded chipset,
-its real panorama backgrounds (`oprn-pano-sky-day`, `oprn-pano-night`, `oprn-pano-cloud-sea`),
-Frieren & Fern 24x32 sprites, Archdemon boss sprite, and simulated meteor/petals overlays.
+Renders all 4 OPRN layers (`lowerTiles -> lowerOverlayTiles -> upperTiles -> upperOverlayTiles`),
+panorama skies, Frieren & Fern 24x32 walking sprites, and meteor/petals overlays.
 """
 import base64
 import io
 import json
-import math
 from pathlib import Path
 from PIL import Image, ImageDraw
 
@@ -24,7 +22,6 @@ def decode_data_url(data_url: str) -> Image.Image:
 
 
 def crop_charset_frame(sheet: Image.Image, char_idx: int, direction_row: int = 2, pat: int = 1) -> Image.Image:
-    # RM2000 288x256 sheet: 4 chars across (72px each), 2 rows of chars (128px each)
     cx = (char_idx % 4) * 72
     cy = (char_idx // 4) * 128
     fx = cx + pat * 24
@@ -35,34 +32,42 @@ def crop_charset_frame(sheet: Image.Image, char_idx: int, direction_row: int = 2
 def draw_meteor_overlay(im: Image.Image) -> None:
     overlay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
-    # 12 glowing diagonal meteor streaks across the night canyon sky
     meteors = [
-        (48, 12, 34), (112, 6, 44), (186, 18, 38), (242, 8, 48),
-        (310, 14, 42), (370, 6, 36), (78, 36, 28), (156, 40, 32),
-        (276, 34, 40), (344, 44, 30), (24, 52, 26), (218, 50, 34),
+        (56, 10, 42), (128, 6, 48), (210, 14, 44), (280, 8, 52),
+        (356, 12, 46), (432, 8, 44), (92, 34, 34), (176, 38, 38),
+        (254, 32, 42), (324, 36, 40), (410, 40, 36), (34, 48, 28),
+        (232, 54, 32), (382, 56, 30),
     ]
     for mx, my, length in meteors:
         x0, y0 = mx, my
-        x1, y1 = mx - length, my + int(length * 0.52)
-        d.line([(x0, y0), (x1, y1)], fill=(140, 200, 255, 110), width=3)
-        d.line([(x0, y0), (x1, y1)], fill=(230, 245, 255, 220), width=1)
+        x1, y1 = mx - length, my + int(length * 0.50)
+        d.line([(x0, y0), (x1, y1)], fill=(120, 190, 255, 115), width=3)
+        d.line([(x0, y0), (x1, y1)], fill=(235, 248, 255, 225), width=1)
         d.ellipse([x1 - 2, y1 - 2, x1 + 2, y1 + 2], fill=(255, 255, 255, 255))
     im.alpha_composite(overlay)
 
 
-def draw_petals_overlay(im: Image.Image, count: int = 38) -> None:
+def draw_petals_overlay(im: Image.Image, count: int = 34) -> None:
     overlay = Image.new("RGBA", im.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(overlay)
     w, h = im.size
     for i in range(count):
-        px = (i * 53 + 17) % (w - 8) + 4
-        py = (i * 37 + 11) % (h - 8) + 4
-        col = (158, 204, 255, 210) if i % 2 == 0 else (218, 232, 255, 225)
-        d.polygon([(px, py - 2), (px + 3, py), (px, py + 2), (px - 2, py)], fill=col)
+        px = (i * 61 + 23) % (w - 12) + 6
+        py = (i * 43 + 13) % (h - 12) + 6
+        col = (158, 206, 255, 195) if i % 2 == 0 else (225, 238, 255, 215)
+        d.polygon([(px, py - 2), (px + 2, py), (px, py + 2), (px - 2, py)], fill=col)
     im.alpha_composite(overlay)
 
 
-def render_map(proj: dict, map_id: str, chipset: Image.Image, party_sheet: Image.Image, archdemon: Image.Image, actors: list[tuple[int, int, int, int]], weather: str | None = None, boss_pos: tuple[int, int] | None = None) -> Path:
+def render_map(
+    proj: dict,
+    map_id: str,
+    chipset: Image.Image,
+    party_sheet: Image.Image,
+    actors: list[tuple[int, int, int, int]],
+    weather: str | None = None,
+    cam_tile_rect: tuple[int, int, int, int] | None = None,
+) -> tuple[Path, Path]:
     m = proj["maps"][map_id]
     w, h, ts = m["width"], m["height"], m["tileSize"]
     cols = chipset.width // ts
@@ -74,20 +79,21 @@ def render_map(proj: dict, map_id: str, chipset: Image.Image, party_sheet: Image
         pano_path = PANO_DIR / f"{bg_id}.png"
         if pano_path.exists():
             pano = Image.open(pano_path).convert("RGBA")
-            # Cover scale
             scale = max(canvas.width / pano.width, canvas.height / pano.height)
             rw, rh = max(1, int(round(pano.width * scale))), max(1, int(round(pano.height * scale)))
-            pano_scaled = pano.resize((rw, rh), Image.Resampling.NEAREST)
-            canvas.alpha_composite(pano_scaled, (0, 0))
-            # For night canyon, also composite star layers!
-            if bg_id == "oprn-pano-night":
+            canvas.alpha_composite(pano.resize((rw, rh), Image.Resampling.NEAREST), (0, 0))
+            if bg_id == "oprn-pano-sky-day":
+                for cld in ["oprn-pano-sky-day-clouds-far.png", "oprn-pano-sky-day-clouds-near.png"]:
+                    cp = PANO_DIR / cld
+                    if cp.exists():
+                        canvas.alpha_composite(Image.open(cp).convert("RGBA").resize((rw, rh), Image.Resampling.NEAREST), (0, 0))
+            elif bg_id == "oprn-pano-night":
                 for star_name in ["oprn-pano-night-stars-far.png", "oprn-pano-night-stars-near.png"]:
                     sp = PANO_DIR / star_name
                     if sp.exists():
-                        st = Image.open(sp).convert("RGBA").resize((rw, rh), Image.Resampling.NEAREST)
-                        canvas.alpha_composite(st, (0, 0))
+                        canvas.alpha_composite(Image.open(sp).convert("RGBA").resize((rw, rh), Image.Resampling.NEAREST), (0, 0))
 
-    # 2) Tile layers: lowerTiles -> lowerOverlayTiles -> upperTiles
+    # 2) Lower + LowerOverlay + Upper layers
     for layer_key in ["lowerTiles", "lowerOverlayTiles", "upperTiles"]:
         layer = m.get(layer_key)
         if not layer:
@@ -98,23 +104,27 @@ def render_map(proj: dict, map_id: str, chipset: Image.Image, party_sheet: Image
                 if tid is None or tid < 0:
                     continue
                 if layer_key == "lowerTiles" and tid == 0:
-                    continue  # Transparent sky void reveals panorama!
+                    continue
                 sx, sy = (tid % cols) * ts, (tid // cols) * ts
-                tile_im = chipset.crop((sx, sy, sx + ts, sy + ts))
-                canvas.alpha_composite(tile_im, (x * ts, y * ts))
+                canvas.alpha_composite(chipset.crop((sx, sy, sx + ts, sy + ts)), (x * ts, y * ts))
 
-    # 3) Actors (Frieren + Fern)
+    # 3) Actors (Frieren + Fern) placed before upperOverlayTiles so arch/canopies frame them cleanly!
     for char_idx, dir_row, tx, ty in actors:
         spr = crop_charset_frame(party_sheet, char_idx, dir_row, 1)
         px = tx * ts + (ts - 24) // 2
         py = (ty + 1) * ts - 32
         canvas.alpha_composite(spr, (px, py))
 
-    # 4) Optional Boss Demon Sprite (first frame 128x128 scaled to 40x40 on altar)
-    if boss_pos is not None:
-        bx, by = boss_pos
-        boss_cell = archdemon.crop((0, 0, 128, 128)).resize((42, 42), Image.Resampling.NEAREST)
-        canvas.alpha_composite(boss_cell, (bx * ts - 13, by * ts - 28))
+    # 4) UpperOverlay layer (forest canopies & stone gazebo arch framing!)
+    up_ov = m.get("upperOverlayTiles")
+    if up_ov:
+        for y in range(h):
+            for x in range(w):
+                tid = up_ov[y * w + x]
+                if tid is None or tid < 0:
+                    continue
+                sx, sy = (tid % cols) * ts, (tid // cols) * ts
+                canvas.alpha_composite(chipset.crop((sx, sy, sx + ts, sy + ts)), (x * ts, y * ts))
 
     # 5) Weather overlay
     if weather == "meteor":
@@ -122,35 +132,37 @@ def render_map(proj: dict, map_id: str, chipset: Image.Image, party_sheet: Image
     elif weather == "petals":
         draw_petals_overlay(canvas)
 
-    # Save 2x nearest screenshot
-    out_path = PROTO_DIR / f"preview_{map_id}_x2.png"
-    canvas.resize((canvas.width * 2, canvas.height * 2), Image.Resampling.NEAREST).save(out_path, "PNG")
-    return out_path
+    # Save full map (2x)
+    full_path = PROTO_DIR / f"preview_{map_id}_x2.png"
+    canvas.resize((canvas.width * 2, canvas.height * 2), Image.Resampling.NEAREST).save(full_path, "PNG")
+
+    # Save real in-game 20x15 camera viewport (3x nearest -> 960x720, matches 1024x768 @ 3.2x!)
+    cx0, cy0, cw, ch = cam_tile_rect or (0, 0, min(20, w), min(15, h))
+    vp = canvas.crop((cx0 * ts, cy0 * ts, (cx0 + cw) * ts, (cy0 + ch) * ts))
+    vp_path = PROTO_DIR / f"viewport_{map_id}_x3.png"
+    vp.resize((vp.width * 3, vp.height * 3), Image.Resampling.NEAREST).save(vp_path, "PNG")
+    return full_path, vp_path
 
 
 def main():
     proj = json.loads(PROJECT_JSON.read_text(encoding="utf-8"))
     chipset = decode_data_url(proj["assets"]["uploaded"]["asset_frieren_ch1_chipset"]["dataUrl"])
     party_sheet = decode_data_url(proj["assets"]["uploaded"]["frieren_party_charset"]["dataUrl"])
-    archdemon = Image.open(ROOT / "public/assets/generated/pixel-enemies/archdemon.png").convert("RGBA")
 
-    p1 = render_map(
-        proj, "map_himmel_plaza", chipset, party_sheet, archdemon,
-        actors=[(0, 0, 11, 10), (1, 0, 12, 11)],  # Frieren & Fern looking up at Himmel Statue
+    f1, v1 = render_map(
+        proj, "map_himmel_plaza", chipset, party_sheet,
+        actors=[(0, 0, 15, 12), (1, 0, 16, 13)],  # Frieren & Fern facing Grand Himmel Statue
         weather="petals",
+        cam_tile_rect=(2, 2, 20, 15),  # In-game viewport: Chapel + Cottage + Well + Grand Statue Square!
     )
-    p2 = render_map(
-        proj, "map_meteor_canyon", chipset, party_sheet, archdemon,
-        actors=[(0, 0, 12, 8), (1, 0, 13, 8)],  # Both gazing north at Half-Century Meteor Shower
+    f2, v2 = render_map(
+        proj, "map_meteor_canyon", chipset, party_sheet,
+        actors=[(0, 0, 14, 7), (1, 0, 15, 7)],  # Standing under Gazebo Arch watching Meteor Shower!
         weather="meteor",
+        cam_tile_rect=(3, 1, 20, 15),  # In-game viewport: Night Meteor Sky + Arch + Camp Tent + Campfire!
     )
-    p3 = render_map(
-        proj, "map_bluemoon_hill", chipset, party_sheet, archdemon,
-        actors=[(0, 1, 10, 11), (1, 1, 9, 12)],  # Facing Demon Vanguard Licht on the Altar!
-        weather="petals",
-        boss_pos=(15, 9),
-    )
-    print("Rendered:", p1, p2, p3)
+    print("Rendered full:", f1, f2)
+    print("Rendered 20x15 viewports:", v1, v2)
 
 
 if __name__ == "__main__":
