@@ -180,7 +180,8 @@ function cleanStrayOverlaysPass(
       const l1 = layerTileAt(work, 1, i);
       const l2 = layerTileAt(work, 2, i);
       const lvl = levels[i]!;
-      const isThemedPerimeterRim = lvl >= 1 && l1 === spec.plateauTile && (
+      const reusesPlateauAsRim = spec.rimNW === spec.plateauTile || spec.rimW === spec.plateauTile || spec.rimE === spec.plateauTile;
+      const isThemedPerimeterRim = reusesPlateauAsRim && lvl >= 1 && l1 === spec.plateauTile && (
         lvlAt(x, y - 1) < lvl || lvlAt(x - 1, y) < lvl || lvlAt(x + 1, y) < lvl
       ) && lvlAt(x, y + 1) >= lvl;
       const isRim = spec.rimSet.has(l1) || isThemedPerimeterRim;
@@ -602,8 +603,18 @@ function connectPlateausPass(
       return !inArea(c.x, c.y, area) || terrainLocked(work.terrainDesign, idx) || structures.has(idx) || eventCells.has(idx);
     });
     if (blocked) return false;
-    // 시뮬레이션 실패 시 work 의 overlay 스택(tileStacks 등)이 훼손되지 않도록 깊은 복제본에서 시험한다.
-    const testWork = structuredClone(work);
+    // 시뮬레이션 실패 시 work 의 overlay 스택(lowerTileStacks/upperTileStacks)이 훼손되지 않도록 경량 깊은 복제본에서 시험한다.
+    const testWork = copiedTerrainMap(work);
+    if (work.lowerTileStacks) {
+      testWork.lowerTileStacks = Object.fromEntries(
+        Object.entries(work.lowerTileStacks).map(([k, v]) => [k, v.slice()]),
+      );
+    }
+    if (work.upperTileStacks) {
+      testWork.upperTileStacks = Object.fromEntries(
+        Object.entries(work.upperTileStacks).map(([k, v]) => [k, v.slice()]),
+      );
+    }
     plan.apply(testWork);
     const afterAccess = reliefAccess({ ...project, maps: { ...project.maps, [testWork.id]: testWork } }, testWork);
     if (afterAccess && afterAccess.unreachableHigh >= prevUnreachable) return false;

@@ -270,10 +270,13 @@ export function findBrokenCliffCells(
       const lvl = levels[i]!;
 
       // 1. 평지/비테두리 칸에 남아 있는 보이지 않는 충돌 오버레이(예: 버들항 557)
-      // 사막 오아시스 등 테마 절벽은 rimNW..rimE 가 plateauTile 과 같은 타일을 공유하므로 외곽 테두리 칸도 정상 림으로 인정한다.
+      // 사막 오아시스 등 테마 절벽이 rimNW/W/E 를 plateauTile 과 공유할 때만 외곽 테두리 칸을 정상 림으로 인정한다.
       if (spec.solidOverlayTile >= 0) {
-        const isThemedPerimeterRim = lvl >= 1 && l1 === spec.plateauTile && (
-          lvlAt(x, y - 1) < lvl || lvlAt(x - 1, y) < lvl || lvlAt(x + 1, y) < lvl
+        const reusesPlateauAsRim = spec.rimNW === spec.plateauTile || spec.rimW === spec.plateauTile || spec.rimE === spec.plateauTile;
+        const isThemedPerimeterRim = reusesPlateauAsRim && lvl >= 1 && l1 === spec.plateauTile && (
+          (lvlAt(x, y - 1) < lvl && !stepOpeningSet.has(l1At(x, y - 1))) ||
+          (lvlAt(x - 1, y) < lvl && !stepOpeningSet.has(l1At(x - 1, y))) ||
+          (lvlAt(x + 1, y) < lvl && !stepOpeningSet.has(l1At(x + 1, y)))
         ) && lvlAt(x, y + 1) >= lvl;
         const isRim = spec.rimSet.has(l1) || isThemedPerimeterRim;
         if (l2 === spec.solidOverlayTile && !isRim) {
@@ -289,8 +292,9 @@ export function findBrokenCliffCells(
       let broken = false;
 
       // 2. 고원/절벽/계단 타일이 0단(닫히지 않은 고리 바깥)에 고아로 남아 있음
+      const isPlateauTile = spec.plateauTile !== spec.groundTile && (l1 === spec.plateauTile || (spec.plateauTile === 7528 && l1 === 4618));
       if (lvl === 0) {
-        if (spec.borderAndStairSet.has(l1) || (spec.plateauTile !== spec.groundTile && l1 === spec.plateauTile)) {
+        if (spec.borderAndStairSet.has(l1) || isPlateauTile) {
           broken = true;
         }
       } else {
