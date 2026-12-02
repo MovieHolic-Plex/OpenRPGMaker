@@ -4,14 +4,18 @@ import { describe, expect, it } from "vitest";
 import { normalizeGameDesignBrief } from "@/project/gameDesignBrief";
 import {
   BLADE_EVENTS,
+  BLADE_GENRE_POOLS,
   BLADE_HEROES,
   BLADE_PLACES,
   FIRST_RUN_BLADES,
   composeBladeSentence,
+  findPlaceStageImage,
   findPlaceTilesetHint,
+  rollGenreKeywordSlots,
   rollKeywordSlots,
 } from "@/start/firstRun/firstRunBlades";
 import { FIRST_RUN_DEFAULT_PRESET, firstRunBladeBrief, firstRunBrief, firstRunTitle, pickFirstRunPreset } from "@/start/firstRun/firstRunBrief";
+import { buildStageReactionLine, inferStageFx } from "@/start/firstRun/stageInteract";
 
 describe("첫 사용자 프롬프트 — AI 없이 장르 고르기", () => {
   it("예시 칩 네 문장은 각자 맞는 장르 틀로 간다", () => {
@@ -75,6 +79,15 @@ describe("첫 사용자 프롬프트 — AI 없이 장르 고르기", () => {
     expect(sentence).toBe(composeBladeSentence(souls, [place, "심야 편의점 알바생", "첫 체육관 배지 도전"]));
     expect(brief.answers.detail.text).toContain("joseon_baram");
     expect(normalizeGameDesignBrief(brief)).toEqual(brief);
+
+    const withPhoto = firstRunBladeBrief({
+      blade: souls,
+      keywords: [place, "심야 편의점 알바생", "첫 체육관 배지 도전"],
+      tilesetHint: findPlaceTilesetHint(place),
+      heroPhoto: "data:image/png;base64,iVBORw0KGgo=",
+    });
+    expect(withPhoto.brief.answers.detail.text).toContain("char-gen-v2");
+    expect(normalizeGameDesignBrief(withPhoto.brief)).toEqual(withPhoto.brief);
   });
 
   it("양 끝 사선 블레이드(:first-child·:last-child)의 문구·단추는 음수 트랙/인너 오프셋 바깥으로 잘리지 않는다", () => {
@@ -101,5 +114,44 @@ describe("첫 사용자 프롬프트 — AI 없이 장르 고르기", () => {
     for (const file of pngRefs) {
       expect(existsSync(resolve(process.cwd(), "public/assets/start/blades", file))).toBe(true);
     }
+  });
+
+  it("장르 맞춤 3키워드 풀은 공용 풀의 부분집합이며, 모든 무대의 고유한 실제 맵 배경 파일이 존재한다", () => {
+    const placeLabels = new Set(BLADE_PLACES.map((p) => p.label));
+    const stageImages = new Set(BLADE_PLACES.map((p) => p.stageImage));
+    const heroSet = new Set(BLADE_HEROES);
+    const eventSet = new Set(BLADE_EVENTS);
+    expect(BLADE_PLACES.length).toBeGreaterThanOrEqual(20);
+    expect(stageImages.size).toBe(BLADE_PLACES.length);
+    for (const place of BLADE_PLACES) {
+      expect(place.worldTag.trim().length).toBeGreaterThan(0);
+      expect(findPlaceStageImage(place.label)).toBe(place.stageImage);
+      expect(existsSync(resolve(process.cwd(), "public", place.stageImage.replace(/^\//, "")))).toBe(true);
+    }
+    for (const blade of FIRST_RUN_BLADES) {
+      const [places, heroes, events] = BLADE_GENRE_POOLS[blade.id];
+      expect(places.length).toBeGreaterThanOrEqual(4);
+      expect(heroes.length).toBeGreaterThanOrEqual(4);
+      expect(events.length).toBeGreaterThanOrEqual(4);
+      for (const p of places) expect(placeLabels.has(p)).toBe(true);
+      for (const h of heroes) expect(heroSet.has(h)).toBe(true);
+      for (const e of events) expect(eventSet.has(e)).toBe(true);
+      const rolled = rollGenreKeywordSlots(blade.id, ["", "잠긴 주인공", ""], [false, true, false], () => 0.3);
+      expect(places).toContain(rolled[0]);
+      expect(rolled[1]).toBe("잠긴 주인공");
+      expect(events).toContain(rolled[2]);
+    }
+  });
+
+  it("무대별 실시간 분위기 이펙트와 주인공 반응 대사가 장면에 맞게 매핑된다", () => {
+    expect(inferStageFx("souls", "/assets/start/stages/volcano-temple.png")).toBe("embers");
+    expect(inferStageFx("souls", "/assets/start/stages/storm-lighthouse.png")).toBe("rain");
+    expect(inferStageFx("rpg", "/assets/start/stages/ice-valley.png")).toBe("snow");
+    expect(inferStageFx("souls", "/assets/start/stages/ghost-palace.png")).toBe("wisps");
+    expect(inferStageFx("horror", "/assets/start/stages/midnight-school.png")).toBe("flashlight");
+    expect(inferStageFx("rpg", "/assets/start/stages/harbor-village.png")).toBe("mist");
+    expect(inferStageFx("story", "/assets/start/stages/sunset-rooftop.png")).toBe("petals");
+    expect(buildStageReactionLine("souls", "용암이 흐르는 화산 신전", "한 방이 치명적인 수호자", "stage")).toContain("용암");
+    expect(buildStageReactionLine("story", "노을 지는 회사 옥상", "10년 늦게 도착한 편지", "photo")).toContain("도트 주인공");
   });
 });

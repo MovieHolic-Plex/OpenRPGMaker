@@ -87,6 +87,7 @@ export function firstRunBladeBrief(selection: FirstRunBladeSelection): {
   const detailText = [
     place ? `무대: ${place}` : "",
     hero ? `주인공: ${hero}` : "",
+    selection.heroPhoto ? "주인공 사진: 첨부됨 (char-gen-v2로 24×32 도트 주인공 자동 생성)" : "",
     event ? `핵심 사건: ${event}` : "",
     selection.tilesetHint ? `참고 칩셋: ${selection.tilesetHint}` : "",
   ].filter(Boolean).join(" / ") || SLOTS.detail.recommended;
