@@ -45,7 +45,7 @@ import { monsterBattleStatsForSpecies, monsterSkillIdsAtLevel, monsterSpeciesByI
 import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { fillDefaultItemIcon } from "./defaultItemIcon";
 import { clearPlaceholderIcon, markPlaceholderIcon, type IconCollection } from "./itemIconTools";
-import { expandIconShorthand, expandMonsterShorthand } from "@/ai/v2/prompt/assetCatalogs";
+import { expandIconShorthand, expandMonsterShorthand } from "@/assets/assetShorthand";
 import { findOpeningStillScene, parseOpeningStill } from "@/project/openingStill";
 import { countLimitedRuntimeSupportCommands } from "@/project/lint/projectLint";
 import { ensureMonsterGraphic } from "./monsterGraphicAssignment";

@@ -37,7 +37,7 @@ import { nameScore } from "../todo/names";
 import { findBarSpot } from "../place/barSpot";
 import { findMap } from "./blueprint";
 import { listMonsterResources } from "@/assets/monsterResourceCatalog";
-import { expandMonsterShorthand } from "../prompt/assetCatalogs";
+import { expandMonsterShorthand } from "@/assets/assetShorthand";
 
 type Obj = Record<string, unknown>;
 type Pt = { x: number; y: number };

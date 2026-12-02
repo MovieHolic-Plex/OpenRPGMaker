@@ -3,7 +3,7 @@ import type { ToolDefinition, JsonSchema } from './types';
 import { ToolError } from './types';
 import { resolveAssetResourceUrl } from '@/assets/generatedAssetResourceResolver';
 import { listAudioResources } from '@/assets/audioResourceCatalog';
-import { expandAudioShorthand } from '@/ai/v2/prompt/assetCatalogs';
+import { expandAudioShorthand } from '@/assets/assetShorthand';
 import { MUSIC_VOICES, MUSIC_SCORE_LIMITS, renderMusicScore, musicDataUrl, type MusicScore } from '@/project/musicScore';
 import type { Project } from '@/project/types';
 import { SE_CUE_IDS, seCueSpec } from '@/project/seCues';
