@@ -10,7 +10,8 @@ import { MODERN_KR_CARD, MODERN_KR_PRESETS_CARD } from "../place/builders/modern
 import { PEOPLE_CARD } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
-import { JOSEON_CARD } from "../place/builders/joseon";
+import { JOSEON_CARD, JOSEON_TILESET_ID } from "../place/builders/joseon";
+import { villageCanvasCatalog } from "@/editor/tools/villageCanvas";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
 import { STEAMPUNK_CARD } from "../place/builders/steampunk";
 import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
@@ -58,7 +59,10 @@ export function placeSpecCards(kind: PlaceSpecKind, project?: Project, currentMa
     case "street": return [PLACE_STYLE_CARD, JP_CITY_CARD, JP_CITY_PRESETS_CARD, MODERN_KR_CARD, MODERN_KR_PRESETS_CARD];
     case "kr-modern": return [MODERN_KR_PRESETS_CARD];
     case "jp-modern": return [JP_CITY_PRESETS_CARD];
-    case "joseon": return [JOSEON_CARD];
+    case "joseon": {
+      const ts = project?.tilesets[JOSEON_TILESET_ID];
+      return ts ? [JOSEON_CARD, villageCanvasCatalog(ts)] : [JOSEON_CARD];
+    }
     case "wizarding": return [WIZARDING_CARD];
     case "steampunk": return [STEAMPUNK_CARD];
     case "cyberpunk": return [CYBERPUNK_CARD];
