@@ -27,6 +27,19 @@ import { classifyRequest } from "../request/intent";
 import { userText } from "../request/text";
 import { directV2Turn, fastApplyTurn, isFatalFastRegionProblem, noteFastWarnings } from "./fastApply";
 import { emitV2Flow } from "./flowLog";
+import { changedProjectKeys } from "../../piAgent/protocol";
+
+/** 턴 준비용 메타 도구 — 이것만 호출하고 끝낸 직행 쓰기 턴은 실질 작업(조회·편집)이 0건이다. */
+const TURN_SETUP_META_TOOLS: ReadonlySet<string> = new Set(["declare_turn", "load_tools"]);
+
+/** `call_tool{name:"declare_turn"}` 래핑 호출도 실제 내부 도구 이름으로 풀어 본다. */
+function effectiveCallName(call: { readonly name: string; readonly args?: unknown }): string {
+  if (call.name === "call_tool" && call.args && typeof call.args === "object" && !Array.isArray(call.args)) {
+    const inner = (call.args as { name?: unknown }).name;
+    if (typeof inner === "string" && inner.trim()) return inner.trim();
+  }
+  return call.name;
+}
 
 
 /**
@@ -117,13 +130,34 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           advisorRuns: state.advisorRuns,
         },
       });
-      // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
+      // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 턴 준비 메타 도구(declare_turn·load_tools)만 호출하거나
+      // 조회만 하고 쓰기·변경 없이 멈췄을 때 1회 재촉한다(실패한 호출·call_tool 메타 래핑은 실질 실행으로 치지 않는다).
+      const hasProjectDataChange = (): boolean => {
+        try { return changedProjectKeys(runBaseOf(env), env.ctx.project).some((k) => k !== "assistantTodo"); }
+        catch { return false; }
+      };
+      const okSubstantiveCallCount = calls.filter((c) => c.ok && !TURN_SETUP_META_TOOLS.has(effectiveCallName(c))).length;
+      const hasWriteAction = session.loop.writeCalls > 0 || hasProjectDataChange();
+      const hasSubstantiveAction = okSubstantiveCallCount > 0 || hasWriteAction;
       if (direct && !store.initialized) {
-        if (writeRequest() && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
+        if (writeRequest() && !hasWriteAction && !session.questions.length && state.noTodoKicks < 1) {
           state.noTodoKicks += 1;
-          env.emit({ type: "execution_status", name: "v2.no_tool", ok: false, summary: "직행 턴에 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)" });
-          flowBranch("reinject_no_tool", "직행 턴 무도구 멈춤 → 1회 재요청", { why: "writeRequest=true, calls=0, direct=true", ok: false });
-          return "[No tool ran] Nothing was changed yet. Call the needed editing or building tool directly now (do not write tool calls as plain text), then summarize briefly.";
+          if (okSubstantiveCallCount === 0) env.requireToolNextTurn?.();
+          env.emit({
+            type: "execution_status",
+            name: "v2.no_tool",
+            ok: false,
+            summary: okSubstantiveCallCount === 0
+              ? "직행 턴에 실질 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)"
+              : "직행 턴에 조회만 하고 변경 없이 멈춤 — 직접 편집 확인 재요청(1/1)",
+          });
+          flowBranch("reinject_no_tool", okSubstantiveCallCount === 0 ? "직행 턴 무실행 멈춤 → 1회 재요청" : "직행 턴 조회만 수행·무변경 멈춤 → 1회 재요청", {
+            why: `writeRequest=true, okSubstantiveCalls=${okSubstantiveCallCount}, writeCalls=${session.loop.writeCalls}, totalCalls=${calls.length}, direct=true`,
+            ok: false,
+          });
+          return okSubstantiveCallCount === 0
+            ? "[No project tool ran] Only turn setup ran — nothing was inspected or changed yet. The editor already serialized any conflicting map runs and gave you exclusive access to the latest project snapshot, so do not wait for other workers. Inspect the target map if needed and call the needed editing or building tool directly now (do not write tool calls as plain text; call ask_user only if a genuine user decision is required)."
+            : "[No edit applied yet] You inspected the project but made no changes yet. The editor already serialized any conflicting map runs and gave you exclusive access to the latest project snapshot — do not wait for another worker. Apply the requested edit directly now, or if the project already satisfies the request or cannot be edited, reply concisely explaining why.";
         }
       } else if (writeRequest() && !store.initialized && state.noTodoKicks < 2) {
         // 쓰기 요청인데 할 일 목록이 끝내 안 생겼다 — 도구를 하나도 안 부르고 글로 끝낸 것이다. 2026-11-01 cheap r5 flash:
@@ -240,11 +274,24 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         }));
         for (const d of vqa.outside) autoNotes.push(vqaLedgerLine(d));
         if (vqa.problem) autoNotes.push(`화면 VQA 미완료: ${vqa.problem}`);
+        const noAction = writeRequest() && !hasSubstantiveAction;
+        if (noAction) {
+          state.directNoAction = true;
+          state.directClean = false;
+          flowBranch("fast_region_no_action_exit", "영역 직행 쓰기 요청이 실질 도구 호출·변경 없이 종료", {
+            why: `writeRequest=true, okSubstantiveCalls=0, totalCalls=${calls.length}, noTodoKicks=${state.noTodoKicks}`,
+            inputs: { totalProblems: problems.length, okSubstantiveCalls: okSubstantiveCallCount },
+            effect: { directClean: false, directNoAction: true },
+            ok: false,
+          });
+          return undefined;
+        }
+        state.directNoAction = false;
         state.directClean = fatal.length === 0 && vqa.blockers.length === 0;
         noteFastWarnings(env, [...current, ...vqaWarnings], autoNotes);
         flowBranch("fast_region_exit", `영역 직행 종료 · clean=${state.directClean} · warnings=${current.length + vqaWarnings.length} · vqaRan=${vqa.ran}`, {
-          inputs: { totalProblems: problems.length, current: current.map((p) => p.key), fatal: fatal.map((p) => p.key), directRepairs: state.directRepairs, directVqaRepairs: state.directVqaRepairs, vqaRounds: vqaRounds.length },
-          effect: { directClean: state.directClean, vqaBlockers: vqa.blockers.length, vqaPolish: vqa.polish.length, vqaProblem: vqa.problem ?? null },
+          inputs: { totalProblems: problems.length, current: current.map((p) => p.key), fatal: fatal.map((p) => p.key), directRepairs: state.directRepairs, directVqaRepairs: state.directVqaRepairs, vqaRounds: vqaRounds.length, okSubstantiveCalls: okSubstantiveCallCount },
+          effect: { directClean: state.directClean, directNoAction: false, vqaBlockers: vqa.blockers.length, vqaPolish: vqa.polish.length, vqaProblem: vqa.problem ?? null },
           ok: state.directClean,
         });
         return undefined;
@@ -311,6 +358,19 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         for (const d of vqa.outside) autoNotes.push(vqaLedgerLine(d));
         if (vqa.problem) autoNotes.push(`화면 VQA 미완료: ${vqa.problem}`);
         if (!prepared.fixable.length && !vqa.blockers.length) {
+          const noAction = writeRequest() && !hasSubstantiveAction;
+          if (noAction) {
+            state.directNoAction = true;
+            state.directClean = false;
+            flowBranch("direct_no_action_exit", "직행 쓰기 요청이 실질 도구 호출·변경 없이 종료", {
+              why: `writeRequest=true, okSubstantiveCalls=0, totalCalls=${calls.length}, noTodoKicks=${state.noTodoKicks}`,
+              inputs: { totalGate: gate.problems.length, editOnly: intent.editOnly, asksScene, okSubstantiveCalls: okSubstantiveCallCount },
+              effect: { directClean: false, directNoAction: true, leftovers: leftoverProblems.length },
+              ok: false,
+            });
+            return undefined;
+          }
+          state.directNoAction = false;
           state.directClean = leftoverProblems.length === 0;
           if (leftoverProblems.length || vqaWarnings.length) noteFastWarnings(env, [...leftoverProblems, ...vqaWarnings], autoNotes);
           flowBranch("direct_gate_clean_exit", `직행 관문${vqa.ran ? "·화면 VQA" : ""} 통과 종료 · clean=${state.directClean} · leftover=${leftoverProblems.length}`, {

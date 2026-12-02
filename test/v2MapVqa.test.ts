@@ -412,4 +412,88 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     expect(rom.database.actors[0]!.name).toBe("주인공");
     expect(rom.system.titleScreen?.logoSubtitle).toBeUndefined();
   });
+
+  it("direct write turn that only calls declare_turn/load_tools gets kicked once and never falsely passes as clean if still no-op", async () => {
+    const base = createBlankProject();
+    const live = cloneProject(base);
+    const mapId = live.startMapId;
+    const events: Array<{ type?: string; name?: string; ok?: boolean; summary?: string; data?: Record<string, unknown> }> = [];
+    let requiredToolCount = 0;
+
+    const request = {
+      task: "깊은 숲 길가에 성인 조난자 NPC 이벤트를 추가해 줘",
+      provider: "local-cli:codex",
+      model: "gpt-6.2-sol",
+      mapIds: [mapId],
+      project: base,
+      currentMapId: mapId,
+    } as never;
+
+    const turn = createV2Turn(request, { onEvent: (e) => events.push(e as never) }, {
+      captureVqaShots: async () => ({ shots: [], failed: [] }),
+    });
+
+    const env = {
+      ctx: { project: live, currentMapId: mapId, assistantRun: true },
+      request,
+      emit: (e: unknown) => events.push(e as never),
+      record: () => {},
+      checkpoint: async () => {},
+      requireToolNextTurn: () => { requiredToolCount += 1; },
+      sideChat: async () => JSON.stringify({ defects: [] }),
+    } as unknown as PiAssistantV2Env;
+
+    turn.hooks.tools(env);
+    // Simulate a turn where ONLY turn-setup meta tools (plus call_tool wrapper and a failed tool call) ran
+    turn.onEvent({ type: "tool_end", name: "declare_turn", ok: true, summary: "declared" } as never);
+    turn.onEvent({ type: "tool_end", name: "load_tools", ok: true, summary: "loaded" } as never);
+    turn.onEvent({ type: "tool_start", id: "ct-1", name: "call_tool", args: { name: "declare_turn" } } as never);
+    turn.onEvent({ type: "tool_end", id: "ct-1", name: "call_tool", ok: true, summary: "wrapped" } as never);
+    turn.onEvent({ type: "tool_end", name: "add_people", ok: false, summary: "failed" } as never);
+
+    // Round 1: must kick the model once instead of exiting cleanly
+    const kickPrompt = await turn.hooks.afterMain!(env, 1);
+    expect(typeof kickPrompt).toBe("string");
+    expect(kickPrompt).toContain("No project tool ran");
+    expect(requiredToolCount).toBe(1);
+    expect(events.some((e) => e.name === "v2.no_tool" && e.ok === false)).toBe(true);
+
+    // Round 2: if the model STILL refuses to call any substantive tool, exit honestly as incomplete (NOT direct_gate_clean_exit)
+    const round2 = await turn.hooks.afterMain!(env, 2);
+    expect(round2).toBeUndefined();
+    expect(events.some((e) => e.name === "v2.flow.after_main.branch" && (e.data as { decision?: string } | undefined)?.decision === "direct_no_action_exit")).toBe(true);
+    expect(events.some((e) => e.name === "v2.flow.after_main.branch" && (e.data as { decision?: string } | undefined)?.decision === "direct_gate_clean_exit")).toBe(false);
+
+    turn.finishTurn({ type: "done", project: env.ctx.project, changedKeys: [], stats: { ms: 10, turns: 2, toolCalls: 4, toolErrors: 1 } } as never);
+    const todoFinal = events.find((e) => e.name === "v2.todo.final");
+    expect(todoFinal?.ok).toBe(false);
+    expect((todoFinal?.data as { directNoAction?: boolean } | undefined)?.directNoAction).toBe(true);
+    expect(todoFinal?.summary).toContain("실행된 도구·변경 없음");
+
+    // Read-only inspect on a write request gets 1 non-forced confirmation kick, and exits cleanly if it still confirms no edit needed
+    const inspectEvents: Array<{ type?: string; name?: string; ok?: boolean; data?: Record<string, unknown> }> = [];
+    let inspectForced = 0;
+    const inspectTurn = createV2Turn(request, { onEvent: (e) => inspectEvents.push(e as never) }, {
+      captureVqaShots: async () => ({ shots: [], failed: [] }),
+    });
+    const inspectEnv = {
+      ctx: { project: cloneProject(base), currentMapId: mapId, assistantRun: true },
+      request,
+      emit: (e: unknown) => inspectEvents.push(e as never),
+      record: () => {},
+      checkpoint: async () => {},
+      requireToolNextTurn: () => { inspectForced += 1; },
+      sideChat: async () => JSON.stringify({ defects: [] }),
+    } as unknown as PiAssistantV2Env;
+    inspectTurn.hooks.tools(inspectEnv);
+    inspectTurn.onEvent({ type: "tool_end", name: "declare_turn", ok: true, summary: "declared" } as never);
+    inspectTurn.onEvent({ type: "tool_end", name: "find_events", ok: true, summary: "found 1" } as never);
+    const inspectKick = await inspectTurn.hooks.afterMain!(inspectEnv, 1);
+    expect(typeof inspectKick).toBe("string");
+    expect(inspectKick).toContain("No edit applied yet");
+    expect(inspectForced).toBe(0);
+    const inspectRound2 = await inspectTurn.hooks.afterMain!(inspectEnv, 2);
+    expect(inspectRound2).toBeUndefined();
+    expect(inspectEvents.some((e) => e.name === "v2.flow.after_main.branch" && (e.data as { decision?: string } | undefined)?.decision === "direct_gate_clean_exit")).toBe(true);
+  });
 });

@@ -56,12 +56,14 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
             at: Date.now(),
             summary: complete
               ? (vqaLeft?.clean ? "직접 실행 완료 — 기계 관문 · 화면 VQA 통과" : "직접 실행 완료 — 기계 관문 통과")
-              : leftovers.length
-                ? `직접 실행 — 남은 장소 문제 ${leftovers.length}건`
-                : vqaLeft && !vqaLeft.clean
-                  ? `직접 실행 — ${vqaLeft.text}`
-                  : "직접 실행 — 확인할 것 남음",
-            data: { complete, receipts: [], list: "", items: [], leftovers, reinjections: state.reinjections, loopStop: state.loopStop, ...(vqaLeft ? { vqa: vqaLeft } : {}) },
+              : state.directNoAction
+                ? "직접 실행 — 실행된 도구·변경 없음"
+                : leftovers.length
+                  ? `직접 실행 — 남은 장소 문제 ${leftovers.length}건`
+                  : vqaLeft && !vqaLeft.clean
+                    ? `직접 실행 — ${vqaLeft.text}`
+                    : "직접 실행 — 확인할 것 남음",
+            data: { complete, directNoAction: state.directNoAction, receipts: [], list: "", items: [], leftovers, reinjections: state.reinjections, loopStop: state.loopStop, ...(vqaLeft ? { vqa: vqaLeft } : {}) },
           });
         }
         const extraBlocks: string[] = [];
@@ -114,7 +116,7 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
           todoCounts: store.counts(),
           draftChars: state.draft.length,
         },
-        ok: (done as { ok?: boolean }).ok !== false && !state.loopStop,
+        ok: (done as { ok?: boolean }).ok !== false && !state.loopStop && !state.directNoAction,
       });
     } catch { /* 보고 조립 실패는 실행을 막지 않는다 */ }
     options.onEvent?.({ type: "execution_status", name: "v2.summary", ok: (done as { ok?: boolean }).ok, at: Date.now(), summary: `v2 요약: 할 일 ${store.view(0).split("\n")[0]}·재주입 ${state.reinjections}·갈고리 ${[...session.hooks.counts].map(([k, v]) => `${k}${v}`).join(" ") || "0"}${state.loopStop ? `(멈춤: ${state.loopStop})` : ""}·장소 ${new Set([...session.places.values()]).size}·사람/사건 ${session.content.length}·비평 ${session.criticCalls}회(${Math.round(session.criticMs / 1000)}초)·남은 문제 ${session.unresolved().length}·그림 없음 ${session.missingArt.size}${state.advice ? `·검토 ${state.advice.notes.filter((n) => n.level === "blocker").length}막음(${(state.advice.ms / 1000).toFixed(1)}초)` : ""}${vqaRounds.length ? `·${vqaSummary(vqaRounds).text}(${Math.round(state.vqaMs / 1000)}초)` : ""} · 전체 ${Math.round((Date.now() - started) / 1000)}초`,
