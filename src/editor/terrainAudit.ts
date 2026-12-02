@@ -69,14 +69,15 @@ export interface TerrainAuditReport {
 
 export function clampTerrainRect(map: Pick<GameMap, "width" | "height">, rect?: TerrainPolishRect): TerrainPolishRect {
   if (!rect) return { x: 0, y: 0, w: map.width, h: map.height };
-  const x = Math.max(0, Math.min(map.width - 1, Math.floor(rect.x)));
-  const y = Math.max(0, Math.min(map.height - 1, Math.floor(rect.y)));
-  return {
-    x,
-    y,
-    w: Math.max(0, Math.min(map.width - x, Math.floor(rect.w))),
-    h: Math.max(0, Math.min(map.height - y, Math.floor(rect.h))),
-  };
+  const rx0 = Math.floor(rect.x);
+  const ry0 = Math.floor(rect.y);
+  const rx1 = rx0 + Math.max(0, Math.floor(rect.w));
+  const ry1 = ry0 + Math.max(0, Math.floor(rect.h));
+  const x0 = Math.max(0, Math.min(map.width, rx0));
+  const y0 = Math.max(0, Math.min(map.height, ry0));
+  const x1 = Math.max(x0, Math.min(map.width, rx1));
+  const y1 = Math.max(y0, Math.min(map.height, ry1));
+  return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
 function boundingRect(cells: readonly { x: number; y: number }[]): TerrainPolishRect {
@@ -269,8 +270,12 @@ export function findBrokenCliffCells(
       const lvl = levels[i]!;
 
       // 1. 평지/비테두리 칸에 남아 있는 보이지 않는 충돌 오버레이(예: 버들항 557)
+      // 사막 오아시스 등 테마 절벽은 rimNW..rimE 가 plateauTile 과 같은 타일을 공유하므로 외곽 테두리 칸도 정상 림으로 인정한다.
       if (spec.solidOverlayTile >= 0) {
-        const isRim = spec.rimSet.has(l1);
+        const isThemedPerimeterRim = lvl >= 1 && l1 === spec.plateauTile && (
+          lvlAt(x, y - 1) < lvl || lvlAt(x - 1, y) < lvl || lvlAt(x + 1, y) < lvl
+        ) && lvlAt(x, y + 1) >= lvl;
+        const isRim = spec.rimSet.has(l1) || isThemedPerimeterRim;
         if (l2 === spec.solidOverlayTile && !isRim) {
           strayOverlays.push({ x, y });
         } else if (isRim && lvl >= 1 && l2 !== spec.solidOverlayTile) {
@@ -356,9 +361,14 @@ export function auditMapTerrain(
   const spec = tileset ? activeFlatCliffSpec(map, tileset, mode) : null;
   const flat = !legacy && tileset ? flatHillStats(map, tileset, mode) : null;
   const flatLevels = spec && spec.hasDedicatedCliffSpec ? inferFlatHillLevels(map, spec) : null;
-  const maxTier = legacy
-    ? Math.max(0, ...(map.relief?.levels ?? []))
-    : (flat?.maxTier ?? 0);
+  let legacyMaxTier = 0;
+  if (legacy && map.relief?.levels) {
+    for (let i = 0; i < map.relief.levels.length; i += 1) {
+      const lv = map.relief.levels[i] ?? 0;
+      if (lv > legacyMaxTier) legacyMaxTier = lv;
+    }
+  }
+  const maxTier = legacy ? legacyMaxTier : (flat?.maxTier ?? 0);
   const terrainMode: TerrainAuditReport["terrainMode"] = legacy
     ? "legacy-relief"
     : maxTier > 0
@@ -410,18 +420,25 @@ export function auditMapTerrain(
     }
   }
 
-  // 2. 저장 시점 오토타일 경계 불일치 검사 (비파괴 시뮬레이션)
+  // 2. 저장 시점 오토타일 경계 불일치 검사 (비파괴 시뮬레이션 — area 내부 쓰기만 집계)
   if (tileset && area.w > 0 && area.h > 0) {
     const probeMap: GameMap = {
       ...map,
       lowerTiles: map.lowerTiles.slice(),
     };
-    const polishRes = polishMapTerrain(probeMap, tileset, area);
+    const canProbeWrite = (px: number, py: number): boolean => (
+      px >= area.x && py >= area.y && px < area.x + area.w && py < area.y + area.h
+      && !structures.has(py * w + px)
+    );
+    const polishRes = polishMapTerrain(probeMap, tileset, area, canProbeWrite);
     if (polishRes.changed > 0) {
       const changedCells: { x: number; y: number }[] = [];
-      for (let i = 0; i < map.lowerTiles.length; i += 1) {
-        if (probeMap.lowerTiles[i] !== map.lowerTiles[i]) {
-          changedCells.push({ x: i % w, y: Math.floor(i / w) });
+      for (let y = area.y; y < area.y + area.h; y += 1) {
+        for (let x = area.x; x < area.x + area.w; x += 1) {
+          const i = y * w + x;
+          if (probeMap.lowerTiles[i] !== map.lowerTiles[i]) {
+            changedCells.push({ x, y });
+          }
         }
       }
       const r = boundingRect(changedCells);
@@ -466,21 +483,23 @@ export function auditMapTerrain(
         if (hasUpper && !bridgeOnUpper) {
           waterProps.push({ x, y });
         }
-        // 1칸 톱니 물가: 상하좌우 중 물 이웃이 1개 이하이고 맵 가장자리가 아님
-        let waterNbrs = 0;
-        let inBoundsNbrs = 0;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
-          inBoundsNbrs += 1;
-          const ni = ny * w + nx;
-          if (isWaterCellAt(map, waterSet, ni) || isBridgeDeckTile(spec, layerTileAt(map, 1, ni))) {
-            waterNbrs += 1;
+        // 1칸 톱니 물가: 던전 모드는 의도된 1칸 수로가 있으므로 야외 모드에서만 검사한다.
+        if (mode !== "dungeon") {
+          let waterNbrs = 0;
+          let inBoundsNbrs = 0;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+            const nx = x + dx;
+            const ny = y + dy;
+            if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+            inBoundsNbrs += 1;
+            const ni = ny * w + nx;
+            if (isWaterCellAt(map, waterSet, ni) || isBridgeDeckTile(spec, layerTileAt(map, 1, ni))) {
+              waterNbrs += 1;
+            }
           }
-        }
-        if (inBoundsNbrs === 4 && waterNbrs <= 1) {
-          jaggedWater.push({ x, y });
+          if (inBoundsNbrs === 4 && waterNbrs <= 1) {
+            jaggedWater.push({ x, y });
+          }
         }
       } else {
         // 절벽 테두리/벽면 위에 얹힌 상층 기물/나무

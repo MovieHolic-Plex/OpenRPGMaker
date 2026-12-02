@@ -99,7 +99,12 @@ function inArea(x: number, y: number, area: TerrainPolishRect): boolean {
   return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h;
 }
 
-function recomputeWaterDepth(map: GameMap, waterSet: ReadonlySet<number>): void {
+function recomputeWaterDepth(
+  map: GameMap,
+  waterSet: ReadonlySet<number>,
+  area: TerrainPolishRect,
+  structures: ReadonlySet<number>,
+): void {
   const w = map.width;
   const h = map.height;
   const total = w * h;
@@ -108,45 +113,52 @@ function recomputeWaterDepth(map: GameMap, waterSet: ReadonlySet<number>): void 
     const l1 = layerTileAt(map, 1, i);
     if (waterSet.has(l1) || isLakeAutotileTile(l1)) wet.add(i);
   }
-  if (!wet.size) {
-    if (map.terrainDesign?.waterDepth) {
-      const next = { ...map.terrainDesign };
-      delete next.waterDepth;
-      map.terrainDesign = next;
-    }
-    return;
-  }
   const prevDepth = map.terrainDesign?.waterDepth;
-  const depth = new Array<number>(total).fill(0);
-  const queue: number[] = [];
-  for (const i of wet) {
-    const x = i % w;
-    const y = Math.floor(i / w);
-    const shore = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
-      const nx = x + dx!;
-      const ny = y + dy!;
-      return nx < 0 || ny < 0 || nx >= w || ny >= h || !wet.has(ny * w + nx);
-    });
-    if (shore) {
-      depth[i] = 1;
-      queue.push(i);
+  const computed = new Array<number>(total).fill(0);
+  if (wet.size > 0) {
+    const queue: number[] = [];
+    for (const i of wet) {
+      const x = i % w;
+      const y = Math.floor(i / w);
+      const shore = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+        const nx = x + dx!;
+        const ny = y + dy!;
+        return nx < 0 || ny < 0 || nx >= w || ny >= h || !wet.has(ny * w + nx);
+      });
+      if (shore) {
+        computed[i] = 1;
+        queue.push(i);
+      }
+    }
+    for (let q = 0; q < queue.length; q += 1) {
+      const i = queue[q]!;
+      const x = i % w;
+      const y = Math.floor(i / w);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+        const nx = x + dx;
+        const ny = y + dy;
+        const j = ny * w + nx;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h || !wet.has(j) || computed[j]) continue;
+        computed[j] = Math.min(14, computed[i]! + 1);
+        queue.push(j);
+      }
     }
   }
-  for (let q = 0; q < queue.length; q += 1) {
-    const i = queue[q]!;
+  // area 내부의 편집 가능(비잠금·비구조물) 칸만 갱신하고 바깥·잠금·구조물 칸의 기존 깊이는 보존한다.
+  const nextDepth = computed.map((d, i) => {
     const x = i % w;
     const y = Math.floor(i / w);
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-      const nx = x + dx;
-      const ny = y + dy;
-      const j = ny * w + nx;
-      if (nx < 0 || ny < 0 || nx >= w || ny >= h || !wet.has(j) || depth[j]) continue;
-      depth[j] = Math.min(14, depth[i]! + 1);
-      queue.push(j);
-    }
+    const editable = inArea(x, y, area) && !terrainLocked(map.terrainDesign, i) && !structures.has(i);
+    return editable ? d : (prevDepth?.[i] ?? 0);
+  });
+  if (nextDepth.some((d) => d > 0)) {
+    map.terrainDesign = { ...map.terrainDesign, waterDepth: nextDepth };
+  } else if (map.terrainDesign?.waterDepth) {
+    const next = { ...map.terrainDesign };
+    delete next.waterDepth;
+    if (Object.keys(next).length === 0) delete map.terrainDesign;
+    else map.terrainDesign = next;
   }
-  const nextDepth = depth.map((d, i) => (terrainLocked(map.terrainDesign, i) ? (prevDepth?.[i] ?? 0) : d));
-  map.terrainDesign = { ...map.terrainDesign, waterDepth: nextDepth };
 }
 
 function cleanStrayOverlaysPass(
@@ -158,6 +170,8 @@ function cleanStrayOverlaysPass(
   if (spec.solidOverlayTile < 0) return 0;
   const levels = inferFlatHillLevels(work, spec);
   const w = work.width;
+  const h = work.height;
+  const lvlAt = (x: number, y: number): number => (x >= 0 && y >= 0 && x < w && y < h ? levels[y * w + x]! : 0);
   let fixed = 0;
   for (let y = area.y; y < area.y + area.h; y += 1) {
     for (let x = area.x; x < area.x + area.w; x += 1) {
@@ -165,11 +179,15 @@ function cleanStrayOverlaysPass(
       if (terrainLocked(work.terrainDesign, i) || structures.has(i)) continue;
       const l1 = layerTileAt(work, 1, i);
       const l2 = layerTileAt(work, 2, i);
-      const isRim = spec.rimSet.has(l1);
+      const lvl = levels[i]!;
+      const isThemedPerimeterRim = lvl >= 1 && l1 === spec.plateauTile && (
+        lvlAt(x, y - 1) < lvl || lvlAt(x - 1, y) < lvl || lvlAt(x + 1, y) < lvl
+      ) && lvlAt(x, y + 1) >= lvl;
+      const isRim = spec.rimSet.has(l1) || isThemedPerimeterRim;
       if (l2 === spec.solidOverlayTile && !isRim) {
         setLayerTileAt(work, 2, i, -1);
         fixed += 1;
-      } else if (isRim && levels[i]! >= 1 && l2 !== spec.solidOverlayTile) {
+      } else if (isRim && lvl >= 1 && l2 !== spec.solidOverlayTile) {
         setLayerTileAt(work, 2, i, spec.solidOverlayTile);
         fixed += 1;
       }
@@ -182,10 +200,14 @@ function smoothWaterPass(
   work: GameMap,
   tileset: TilesetDef,
   spec: FlatCliffSpec | null,
+  mode: "outdoor" | "dungeon",
   waterSet: ReadonlySet<number>,
   area: TerrainPolishRect,
   structures: ReadonlySet<number>,
 ): { smoothed: number; warning?: string } {
+  if (mode === "dungeon") {
+    return { smoothed: 0 };
+  }
   if (work.terrainDesign?.frameLock === true) {
     return { smoothed: 0, warning: "땅 모양 잠금(frameLock)이 켜져 있어 톱니 물가 정돈을 건너뛰었습니다" };
   }
@@ -232,7 +254,7 @@ function smoothWaterPass(
       smoothed += 1;
     }
   }
-  if (smoothed > 0) recomputeWaterDepth(work, waterSet);
+  if (smoothed > 0) recomputeWaterDepth(work, waterSet, area, structures);
   return { smoothed };
 }
 
@@ -500,10 +522,15 @@ function polishAutotilesSafe(
   work: GameMap,
   tileset: TilesetDef,
   area: TerrainPolishRect,
+  structures: ReadonlySet<number>,
   skipWater: boolean,
 ): number {
+  const canWrite = (x: number, y: number): boolean => {
+    const idx = y * work.width + x;
+    return inArea(x, y, area) && !terrainLocked(work.terrainDesign, idx) && !structures.has(idx);
+  };
   if (!skipWater) {
-    return polishMapTerrain(work, tileset, area).changed;
+    return polishMapTerrain(work, tileset, area, canWrite).changed;
   }
   let changed = 0;
   for (const group of autotileGroupsForTileset(tileset)) {
@@ -515,7 +542,7 @@ function polishAutotilesSafe(
         if (members.has(work.lowerTiles[y * work.width + x]!)) cells.push({ x, y });
       }
     }
-    if (cells.length > 0) changed += resolveAutotile(group, cells, work);
+    if (cells.length > 0) changed += resolveAutotile(group, cells, work, canWrite);
   }
   return changed;
 }
@@ -566,15 +593,17 @@ function connectPlateausPass(
   const eventCells = new Set<number>((work.events ?? []).map((e) => e.y * work.width + e.x));
   let stairsAdded = 0;
 
+  const clipRegion = { x: area.x, y: area.y, width: area.w, height: area.h };
   const tryPlaceAt = (cand: { x: number; y: number }, prevUnreachable: number): boolean => {
-    const plan = planFlatStairOnDraft(work, tileset, cand, 2);
+    const plan = planFlatStairOnDraft(work, tileset, cand, 2, undefined, clipRegion);
     if (!plan.ok || !plan.apply || !plan.cells.length) return false;
     const blocked = plan.cells.some((c) => {
       const idx = c.y * work.width + c.x;
-      return terrainLocked(work.terrainDesign, idx) || structures.has(idx) || eventCells.has(idx);
+      return !inArea(c.x, c.y, area) || terrainLocked(work.terrainDesign, idx) || structures.has(idx) || eventCells.has(idx);
     });
     if (blocked) return false;
-    const testWork = copiedTerrainMap(work);
+    // 시뮬레이션 실패 시 work 의 overlay 스택(tileStacks 등)이 훼손되지 않도록 깊은 복제본에서 시험한다.
+    const testWork = structuredClone(work);
     plan.apply(testWork);
     const afterAccess = reliefAccess({ ...project, maps: { ...project.maps, [testWork.id]: testWork } }, testWork);
     if (afterAccess && afterAccess.unreachableHigh >= prevUnreachable) return false;
@@ -690,7 +719,19 @@ export function repairMapTerrain(
     };
   }
 
-  const fixSet = new Set<TerrainRepairFix>(options.fixes?.length ? options.fixes : ALL_TERRAIN_REPAIR_FIXES);
+  if (area.w === 0 || area.h === 0) {
+    return {
+      ok: true,
+      changedCells: 0,
+      stats,
+      before,
+      after: before,
+      warnings: ["지정된 복구 영역이 맵 또는 선택 영역과 겹치지 않아 변경 0건으로 종료했습니다"],
+      summary: `${map.name}: 복구 대상 영역이 비어 있어 변경 없음`,
+    };
+  }
+
+  const fixSet = new Set<TerrainRepairFix>(options.fixes !== undefined ? options.fixes : ALL_TERRAIN_REPAIR_FIXES);
   const mode = detectFlatTerrainMode(map, tileset);
   const spec = activeFlatCliffSpec(map, tileset, mode);
   const waterSet = buildWaterTileSet(tileset);
@@ -700,7 +741,7 @@ export function repairMapTerrain(
 
   // 1. 1칸 톱니 물가 스무딩 (절벽 재봉합 전에 물 경계를 정리)
   if (fixSet.has("smoothWater")) {
-    const sw = smoothWaterPass(work, tileset, spec, waterSet, area, structures);
+    const sw = smoothWaterPass(work, tileset, spec, mode, waterSet, area, structures);
     stats.waterSmoothed = sw.smoothed;
     if (sw.warning) warnings.push(sw.warning);
   }
@@ -736,11 +777,11 @@ export function repairMapTerrain(
   // 5. 오토타일 경계 마스크 재계산 (+ 마른 땅 유령 waterDepth 정리 및 동기화)
   const frameLocked = work.terrainDesign?.frameLock === true;
   if (fixSet.has("polishAutotiles")) {
-    const polished = polishAutotilesSafe(work, tileset, area, frameLocked);
+    const polished = polishAutotilesSafe(work, tileset, area, structures, frameLocked);
     const staleCleared = clearStaleWaterDepthInArea(work, spec, waterSet, area, structures);
     stats.autotilesPolished = polished + staleCleared;
     if (!frameLocked && (stats.waterSmoothed > 0 || polished > 0)) {
-      recomputeWaterDepth(work, waterSet);
+      recomputeWaterDepth(work, waterSet, area, structures);
     }
   }
 
@@ -748,7 +789,7 @@ export function repairMapTerrain(
   if (fixSet.has("connectPlateaus")) {
     stats.stairsAdded = connectPlateausPass(project, work, tileset, area, structures);
     if (stats.stairsAdded > 0 && fixSet.has("polishAutotiles")) {
-      stats.autotilesPolished += polishAutotilesSafe(work, tileset, area, frameLocked);
+      stats.autotilesPolished += polishAutotilesSafe(work, tileset, area, structures, frameLocked);
     }
   }
 

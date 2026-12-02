@@ -234,7 +234,8 @@ export function vqaFixCall(d: VqaDefect, project?: Project): string | undefined 
   if (kind === "opening") return "restage the opening on the real map with author_opening_stage{mapId, x, y, beats} (people walk and talk there); do not turn the opening off";
   if (kind !== "map" || !ref) return undefined;
   // 빈 방 낱말이 먼저다 — «가구 없이 빈 바닥»은 빈 맵 낱말에도 걸리지만 채울 방이지 지울 맵이 아니다.
-  if (TERRAIN_DEFECT.test(`${d.where} ${d.what}`)) {
+  // 맵 이름(«고립 언덕 여관» 등) 오탐을 막기 위해 what(+좌표)만 지형 결함 패턴에 대조한다.
+  if (TERRAIN_DEFECT.test(spotText(d))) {
     return `audit_terrain({ mapId: "${ref}" }) → repair_terrain({ mapId: "${ref}" }) (heals broken cliffs, stray invisible walls, autotile seams, water/cliff prop conflicts, and connects unreachable plateaus) then verify with inspect`;
   }
   if (!SPARSE_ROOM.test(`${d.where} ${d.what}`)) return isEmptyMap(d) ? `build the place with make_place, or remove the unused map with remove_map{mapId:"${ref}"}` : undefined;

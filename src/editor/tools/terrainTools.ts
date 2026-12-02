@@ -1,7 +1,7 @@
 // Assistant adapters for the same planners used by the terrain icon dock.
 // 1:1 평지 격자 언덕(flatGridTerrain)을 기본 경로로 사용하여 구 map.relief 렌더링 들어올리기 버그를 방지한다.
 import { applyFlatHillGridToDraft, applyFlatRoadToDraft, applyFlatWaterToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, planFlatStairOnDraft, type FlatCliffStyle } from "@/editor/flatGridTerrain";
-import { auditMapTerrain } from "@/editor/terrainAudit";
+import { auditMapTerrain, clampTerrainRect, structureCellSet } from "@/editor/terrainAudit";
 import { ALL_TERRAIN_REPAIR_FIXES, repairMapTerrain, type TerrainRepairFix } from "@/editor/terrainRepair";
 import { describeTerrainPolish, polishMapTerrain, type TerrainPolishRect } from "@/editor/tools/v3/terrainPolish";
 import { lineCells, polygonCells, symmetryVariants, transformPoint, type TerrainPoint } from "@/editor/terrainDesignGeometry";
@@ -593,9 +593,25 @@ const repairTerrainTool: ToolDefinition = {
       }
       fixes = rawFixes as TerrainRepairFix[];
     }
+    const rawLock = activeToolLockRegion(project);
+    const lockRect: TerrainPolishRect | undefined = rawLock && rawLock.mapId === map.id
+      ? { x: rawLock.x, y: rawLock.y, w: rawLock.width, h: rawLock.height }
+      : undefined;
+    let effectiveRect = rect;
+    if (lockRect) {
+      if (!effectiveRect) {
+        effectiveRect = lockRect;
+      } else {
+        const x0 = Math.max(effectiveRect.x, lockRect.x);
+        const y0 = Math.max(effectiveRect.y, lockRect.y);
+        const x1 = Math.min(effectiveRect.x + effectiveRect.w, lockRect.x + lockRect.w);
+        const y1 = Math.min(effectiveRect.y + effectiveRect.h, lockRect.y + lockRect.h);
+        effectiveRect = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+      }
+    }
     const result = repairMapTerrain(project, map, {
-      ...(rect ? { rect } : {}),
-      ...(fixes ? { fixes } : {}),
+      ...(effectiveRect ? { rect: effectiveRect } : {}),
+      ...(fixes !== undefined ? { fixes } : {}),
       ...(args.migrateLegacyRelief === true ? { migrateLegacyRelief: true } : {}),
     });
     if (!result.ok) throw new ToolError(result.summary, { code: "terrain-repair-failed", mapId: map.id });
@@ -633,7 +649,31 @@ const polishTerrainTool: ToolDefinition = {
     const map = requireMap(project, args.mapId as string);
     const ts = tilesetFor(project, map);
     const rect = parseOptionalRect(args.rect, map.id);
-    const res = polishMapTerrain(map, ts, rect);
+    const rawLock = activeToolLockRegion(project);
+    const lockRect: TerrainPolishRect | undefined = rawLock && rawLock.mapId === map.id
+      ? { x: rawLock.x, y: rawLock.y, w: rawLock.width, h: rawLock.height }
+      : undefined;
+    let effectiveRect = rect;
+    if (lockRect) {
+      if (!effectiveRect) {
+        effectiveRect = lockRect;
+      } else {
+        const x0 = Math.max(effectiveRect.x, lockRect.x);
+        const y0 = Math.max(effectiveRect.y, lockRect.y);
+        const x1 = Math.min(effectiveRect.x + effectiveRect.w, lockRect.x + lockRect.w);
+        const y1 = Math.min(effectiveRect.y + effectiveRect.h, lockRect.y + lockRect.h);
+        effectiveRect = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+      }
+    }
+    const area = clampTerrainRect(map, effectiveRect);
+    const structures = structureCellSet(map);
+    const canWrite = (x: number, y: number): boolean => {
+      const idx = y * map.width + x;
+      return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h
+        && !terrainLocked(map.terrainDesign, idx)
+        && !structures.has(idx);
+    };
+    const res = polishMapTerrain(map, ts, area, canWrite);
     return {
       summary: describeTerrainPolish(map.name || map.id, res),
       data: { mapId: map.id, ...res },
