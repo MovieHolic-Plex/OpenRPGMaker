@@ -39,8 +39,10 @@ export function doorwayCells(composed: ComposedRooms): Set<string> {
   const keep = new Set<string>();
   for (const o of composed.openings) {
     if (o.open) continue;   // 칸막이를 통째로 걷은 쌍은 어디로든 지나간다 — 닿는지는 조립기 검사가 본다
-    if (o.kind === "h") for (const dy of [-2, -1, 1, 2, 3]) keep.add(`${o.x},${o.y + dy}`);
-    else for (const dx of [-2, -1, 1, 2]) keep.add(`${o.x + dx},${o.y}`);
+    if (o.kind === "h") {
+      const span = Math.max(1, o.span ?? 1);
+      for (let dx = 0; dx < span; dx++) for (const dy of [-2, -1, 1, 2, 3]) keep.add(`${o.x + dx},${o.y + dy}`);
+    } else for (const dx of [-2, -1, 1, 2]) keep.add(`${o.x + dx},${o.y}`);
   }
   for (let x = composed.exit.x; x < composed.exit.x + composed.exit.width; x++) for (const dy of [1, 2]) keep.add(`${x},${composed.exit.y - dy}`);
   return keep;

@@ -254,7 +254,7 @@ export function dressRoom(run: BuildRun, mapId: string, at: { x: number; y: numb
     const label = `${id} ${spec.objects[id]!.ko}`;
     // 교실의 책상은 줄지어 여럿, 교탁·칠판·피아노 같은 «하나뿐인 것»은 하나.
     const cap = /교실|강의실|classroom/iu.test(purpose) && /책상|desk/iu.test(label) && !/교탁|교사|teacher|lectern/iu.test(label) ? 8
-      : /교탁|lectern|칠판|blackboard|피아노|piano|금고|safe/iu.test(label) ? 1
+      : /교탁|lectern|칠판|blackboard|피아노|piano|금고|safe|dj|booth|부스|무대|stage|카운터|counter|접수|reception|제단|altar|왕좌|throne|벽난로|fireplace/iu.test(label) ? 1
       : /work \d|lab bench|alchemy table|작업대|실험대/iu.test(label) && area < 6 ? 3   // 공방·실험실의 작업대 줄은 그 방의 쓰임
       : area >= 6 ? 1 : area >= 2 ? 2 : PER_ITEM_CAP;
     // 이미 그 방에 놓인 것까지 센다 — 같은 방을 여러 번 채우면 바 의자·벤치가 열 넘게 쌓였다.

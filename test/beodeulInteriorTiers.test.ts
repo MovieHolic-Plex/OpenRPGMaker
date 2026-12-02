@@ -101,7 +101,8 @@ describe("크기 단 구성 표", () => {
 
 describe("방 사이 문과 크기 자동 깔것", () => {
   it("문 조각: 가로 칸막이 문은 틈 칸 + 아래 벽면 두 줄, 옆문은 벽면 두 줄 + 통로 칸 — 맨 아래 칸만 바닥 층", () => {
-    for (const id of ["door oak", "door arch"]) { const o = S.objects[id]!; expect(o.kind).toBe("door"); expect(o.cells.map((c) => [c[1], c[3]])).toEqual([[0, 3], [1, 3], [2, 2]]); }
+    for (const id of ["door oak", "door arch"]) { const o = S.objects[id]!; expect(o.kind).toBe("door"); expect(o.cells.map((c) => [c[1], c[3]])).toEqual([[0, 3], [0, 3], [1, 3], [1, 3], [2, 2], [2, 2]]); }
+    { const o = S.objects["door oak single"]!; expect(o.kind).toBe("door"); expect(o.cells.map((c) => [c[1], c[3]])).toEqual([[0, 3], [1, 3], [2, 2]]); }
     for (const id of ["sidedoor oak", "sidedoor iron", "sidedoor log"]) { const o = S.objects[id]!; expect(o.kind).toBe("sidedoor"); expect(o.cells.map((c) => [c[1], c[3]])).toEqual([[-2, 3], [-1, 3], [0, 2]]); }
     const ts = createBeodeulCityTileset();
     for (const id of ["door oak", "sidedoor iron"]) for (const c of S.objects[id]!.cells) expect(Object.values(ts.passability[c[2]!]!).every(Boolean), id).toBe(true);

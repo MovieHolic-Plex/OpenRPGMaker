@@ -1820,7 +1820,7 @@ const upsertEnemy: ToolDefinition = {
     "피해 행동이 없으면 그 레벨의 종족 습득 기술을 actions 에 넣는다. " +
     "사람 적·결투 상대는 walkChip:{characterResourceId, characterIndex} 로 걷기 칩 캐릭터가 전투에 서게 한다(몬스터 그림 대신).",
   mode: "write",
-  parameters: parametersForRecord("enemy", enemyRecordSchema, { id: "enemy_new_blob", name: "새 슬라임", stats: { maxHp: 40, attack: 12 }, rewards: { exp: 3, gold: 2 } }, {
+  parameters: parametersForRecord("enemy", enemyRecordSchema, { id: "enemy_forest_wolf", name: "숲 늑대", stats: { maxHp: 40, attack: 12 }, rewards: { exp: 3, gold: 2 } }, {
     role: { type: "string", enum: ["boss", "normal"], description: "boss 면 적 레코드에 보스 표지(role)를 남기고, stats 에 주지 않은 능력치에 시작 파티 기준 위협 하한(기본값)을 채운다(직접 준 값은 그대로). normal 이면 표지를 지운다. 생략 시 하한은 id·이름의 boss/보스로 판정." },
     clearFields: {
       type: "array",
@@ -1839,7 +1839,7 @@ const upsertEnemy: ToolDefinition = {
     validateEnemyReactions(draft, args.enemy);
     requirePositiveTp((args.enemy as { rewards?: { tp?: unknown } } | undefined)?.rewards?.tp, "enemy.rewards.tp");
     requirePositiveAp((args.enemy as { rewards?: { ap?: unknown } } | undefined)?.rewards?.ap, "enemy.rewards.ap");
-    const merged = mergeRecord(draft.database.enemies, args.enemy, "enemy", enemyRecordSchema, { id: "enemy_new_blob", name: "새 슬라임" });
+    const merged = mergeRecord(draft.database.enemies, args.enemy, "enemy", enemyRecordSchema, { id: "enemy_forest_wolf", name: "숲 늑대" });
     const cleared = clearEnemyFields(merged as Record<string, unknown>, args.enemy, args.clearFields);
     rejectUnknownEnemyReferences(draft, args.enemy);
     const record = normalizeEnemyRecord(merged as Partial<EnemyRecord> & Pick<EnemyRecord, "id" | "name">);

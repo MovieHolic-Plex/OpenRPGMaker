@@ -18,7 +18,7 @@ import { commandBarSelectionSlot, mountCanvasCommandBar, openCanvasQuickPrompt, 
 import { buildPaletteEntries } from "@/editor/panels/commandPalette";
 import { liveLineText, mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { dispatchRegionTaskStatus } from "@/editor/regionTask/regionTaskStatus";
-import { renderSelectionActionChips } from "@/editor/selectionActionChips";
+import { focusSelectionActionPrompt, renderSelectionActionChips } from "@/editor/selectionActionChips";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 import { editorState } from "@/editor/editorState";
@@ -159,56 +159,85 @@ describe("아래 한 줄 바", () => {
   });
 });
 
-describe("선택 막대의 「선택한 W×H」 조각과 안 D 직접 지시 전환", () => {
-  it("크기를 말하고, 누르면 빠른 동작 줄을 펼친다(기능은 그대로 막대 안에 있다)", () => {
-    // Break: 꽂힌 막대에서 복사·지우기·NPC 빠른 동작에 닿을 길이 사라진다.
-    const project = createBlankProject();
-    store.replaceProject(project);
-    const bar = renderSelectionActionChips({ mapId: project.startMapId, x: 2, y: 2, width: 4, height: 3 }, vi.fn());
-    document.body.append(bar);
-    const chip = q<HTMLButtonElement>(bar, "selection-chip-size")!;
-    expect(chip.textContent).toContain("선택한 4×3");
-    expect(chip.getAttribute("aria-expanded")).toBe("false");
-    chip.click();
-    expect(bar.classList.contains("is-actions-open")).toBe(true);
-    expect(chip.getAttribute("aria-expanded")).toBe("true");
-    expect(q(bar, "selection-context-row")).not.toBeNull();
-    chip.click();
-    expect(bar.classList.contains("is-actions-open")).toBe(false);
-  });
-
-  it("도킹된 선택 막대는 「직접 지시」 클릭으로 입력을 열고 「퀵 액션」 또는 Esc 로 돌아온다", () => {
+describe("도킹 선택 막대: 프롬프트 우선 입력 + 위 미니 글리프 독(타이핑 시 자동 숨김)", () => {
+  it("드래그 도킹 직후 프롬프트가 먼저 열리고 포커스되며, 글자 없는 글리프 독은 타이핑·오버레이 시 숨겨진다", () => {
+    // Break: 드래그 직후 입력창 대신 퀵 버튼 줄이 먼저 뜨거나, 타이핑 중 글리프 독이 방해한다.
     const project = createBlankProject();
     store.replaceProject(project);
     const bar = renderSelectionActionChips({ mapId: project.startMapId, x: 2, y: 2, width: 4, height: 3 }, vi.fn());
     bar.classList.add("is-docked");
     document.body.append(bar);
 
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
-    q<HTMLButtonElement>(bar, "selection-chip-direct-prompt")!.click();
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
+    const chip = q<HTMLElement>(bar, "selection-chip-size")!;
+    expect(chip.textContent).toContain("4×3");
+    const composer = q<HTMLElement>(bar, "selection-chip-composer")!;
     const prompt = q<HTMLTextAreaElement>(bar, "selection-chip-prompt")!;
+    expect(composer.hidden).toBe(false);
+    expect(q(bar, "selection-chip-direct-prompt")).toBeNull();
+    expect(q(bar, "selection-chip-back-quick")).toBeNull();
+
+    focusSelectionActionPrompt(bar);
     expect(document.activeElement).toBe(prompt);
 
-    prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+    // 바 위 글리프 독에는 글자 없는 퀵 심볼 3종 + 구역 태그 핀이 들어 있다.
+    const dock = q<HTMLElement>(bar, "selection-context-row")!;
+    expect(dock.classList.contains("selection-action-glyph-dock")).toBe(true);
+    const npcBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-quick-npc']")!;
+    const directBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-quick-direct']")!;
+    const encBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-quick-encounter']")!;
+    const zoneBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-zone-tag']")!;
+    expect(npcBtn.textContent?.trim()).toBe("");
+    expect(directBtn.textContent?.trim()).toBe("");
+    expect(encBtn.textContent?.trim()).toBe("");
+    expect(zoneBtn.textContent?.trim()).toBe("");
+    expect(npcBtn.getAttribute("aria-label")).toBe("NPC 추가");
 
-    q<HTMLButtonElement>(bar, "selection-chip-direct-prompt")!.click();
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
-    // 직접 지시 상태에서 구역 태그 서랍을 열면 퀵 액션 기반으로 복귀해 빈 바가 되지 않는다.
-    q<HTMLButtonElement>(bar, "selection-chip-zone-tag")!.click();
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+    // 한 글자라도 입력하면 is-typing 이 붙어 글리프 독이 자동 숨김 + inert 되고, 비우면 다시 보인다.
+    expect(bar.classList.contains("is-typing")).toBe(false);
+    expect(dock.inert).toBe(false);
+    prompt.value = "우물 놓아줘";
+    prompt.dispatchEvent(new Event("input"));
+    expect(bar.classList.contains("is-typing")).toBe(true);
+    expect(dock.inert).toBe(true);
+    expect(dock.getAttribute("aria-hidden")).toBe("true");
+    prompt.value = "";
+    prompt.dispatchEvent(new Event("input"));
+    expect(bar.classList.contains("is-typing")).toBe(false);
+    expect(dock.inert).toBe(false);
+    expect(dock.getAttribute("aria-hidden")).toBeNull();
+
+    // 글리프 독에서 퀵 액션을 1클릭하면 서랍이 열리고 has-overlay + inert 로 글리프 독이 숨는다.
+    npcBtn.click();
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
+    expect(bar.classList.contains("has-overlay")).toBe(true);
+    expect(dock.inert).toBe(true);
+    expect(document.activeElement).toBe(prompt);
+
+    // 구역 태그를 열어도 도킹 입력 줄은 접히지 않고 구역 태그 서랍만 열린다.
+    zoneBtn.click();
+    expect(composer.hidden).toBe(false);
     expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
 
-    // 아키타입 서랍이 열린 상태에서 직접 지시 이벤트를 부르면 서랍을 접고 순수 입력 모드로 전환한다.
-    q<HTMLButtonElement>(bar, "selection-chip-quick-npc")!.click();
-    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
+    // 직접 지시 이벤트(Ctrl+Shift+K)를 부르면 서랍을 접고 순수 입력으로 돌아온다.
+    npcBtn.click();
     bar.dispatchEvent(new CustomEvent("oprn:open-selection-direct-prompt"));
     expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(true);
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(true);
+    expect(bar.classList.contains("has-overlay")).toBe(false);
+    expect(dock.inert).toBe(false);
+    expect(document.activeElement).toBe(prompt);
 
-    q<HTMLButtonElement>(bar, "selection-chip-back-quick")!.click();
-    expect(bar.classList.contains("is-direct-prompt-open")).toBe(false);
+    // 오른쪽 「···」 팝오버를 열면 has-overlay + inert 가 붙고, Esc 로 닫힌다.
+    const moreBtn = q<HTMLButtonElement>(bar, "selection-chip-more")!;
+    const morePop = q<HTMLElement>(bar, "selection-more-popover")!;
+    moreBtn.click();
+    expect(morePop.hidden).toBe(false);
+    expect(bar.classList.contains("has-overlay")).toBe(true);
+    expect(dock.inert).toBe(true);
+    prompt.focus();
+    prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(morePop.hidden).toBe(true);
+    expect(bar.classList.contains("has-overlay")).toBe(false);
+    expect(dock.inert).toBe(false);
   });
 
   it("⌘K 팔레트에 자연어를 치면 조수에게 바로 시키기 항목이 첫 줄에 뜬다", () => {

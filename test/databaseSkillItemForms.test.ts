@@ -23,7 +23,8 @@ beforeEach(() => {
     {
       id: "anim_skill_test",
       name: "화염 스파크",
-      resourceId: "sample_title",
+      // 옛 sample_title 그림은 번들에서 빠졌다(resolveAssetResourceUrl → null, #5185) — 지금 번들 전투 효과 그림을 쓴다.
+      resourceId: "generated-battle-anim-tackle-impact",
       sheet: { frameWidth: 96, frameHeight: 96, columns: 5 },
     },
   ];

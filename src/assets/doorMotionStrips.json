@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "strips": {
+    "modern_city:mci-door-wood": {
+      "path": "/assets/door-strips/mci-door-wood.png",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4
+    },
+    "modern_city:mci-door-steel": {
+      "path": "/assets/door-strips/mci-door-steel.png",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4
+    },
+    "beodeul_city:door oak": {
+      "path": "/assets/door-strips/beodeul-door-oak.png",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4
+    },
+    "wizarding_world:wz-v2-in-door-gothic": {
+      "path": "/assets/door-strips/wz-v2-in-door-gothic.png",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4
+    },
+    "steampunk_city:sp-v2-in-door-brass-arch": {
+      "path": "/assets/door-strips/sp-v2-in-door-brass-arch.png",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4
+    },
+    "jp_city:ht-room-door": {
+      "path": "/assets/door-strips/jp-ht-room-door.png",
+      "frameW": 32,
+      "frameH": 32,
+      "frames": 4
+    },
+    "modern_city:mci-door-wood-single": {
+      "path": "/assets/door-strips/mci-door-wood-single.png",
+      "frameW": 16,
+      "frameH": 32,
+      "frames": 4
+    },
+    "modern_city:mci-door-toilet": {
+      "path": "/assets/door-strips/mci-door-toilet.png",
+      "frameW": 16,
+      "frameH": 32,
+      "frames": 4
+    },
+    "modern_city:mci-door-steel-single": {
+      "path": "/assets/door-strips/mci-door-steel-single.png",
+      "frameW": 16,
+      "frameH": 32,
+      "frames": 4
+    },
+    "beodeul_city:door oak single": {
+      "path": "/assets/door-strips/beodeul-door-oak-single.png",
+      "frameW": 16,
+      "frameH": 32,
+      "frames": 4
+    },
+    "wizarding_world:wz-v4-in-door-oak-single": {
+      "path": "/assets/door-strips/wz-v4-in-door-oak-single.png",
+      "frameW": 16,
+      "frameH": 32,
+      "frames": 4
+    },
+    "steampunk_city:sp-v2-in-door-single": {
+      "path": "/assets/door-strips/sp-v2-in-door-single.png",
+      "frameW": 16,
+      "frameH": 32,
+      "frames": 4
+    }
+  },
+  "frames": {
+    "modern_city:elev-car-door": {
+      "l": 5,
+      "r": 6,
+      "t": 1,
+      "b": 3
+    },
+    "modern_city:mci-door-glass": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "modern_city:mci-door-hospital": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "modern_campus:sc-classroom-door": {
+      "l": 4,
+      "r": 5,
+      "t": 4,
+      "b": 3
+    },
+    "cyberpunk_city:cp-v1-in-door-cyber": {
+      "l": 4,
+      "r": 6,
+      "t": 3,
+      "b": 3
+    },
+    "sengoku_edo:se-door-fusuma": {
+      "l": 5,
+      "r": 5,
+      "t": 3,
+      "b": 3
+    },
+    "murim_wuxia:mu-door-lattice": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "jp_city:fusuma-open": {
+      "l": 5,
+      "r": 5,
+      "t": 3,
+      "b": 3
+    },
+    "jp_city:sc-classroom-door": {
+      "l": 4,
+      "r": 5,
+      "t": 4,
+      "b": 3
+    },
+    "jp_city:mc-autodoor": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "jp_city:of-glass-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "jp_city:wh-shutter-gate": {
+      "l": 4,
+      "r": 4,
+      "t": 5,
+      "b": 3
+    },
+    "jp_city:cs-shutter": {
+      "l": 4,
+      "r": 4,
+      "t": 5,
+      "b": 3
+    },
+    "jp_city:wh-shutter-crawl": {
+      "l": 4,
+      "r": 4,
+      "t": 5,
+      "b": 3
+    },
+    "jp_city:ht-elevator": {
+      "l": 6,
+      "r": 6,
+      "t": 5,
+      "b": 3
+    },
+    "jp_city:of-elevator": {
+      "l": 6,
+      "r": 6,
+      "t": 5,
+      "b": 3
+    },
+    "jp_city:mc-elevator": {
+      "l": 6,
+      "r": 6,
+      "t": 5,
+      "b": 3
+    },
+    "atlas_biome_interior:x-bone-catacomb-door": {
+      "l": 4,
+      "r": 4,
+      "t": 4,
+      "b": 3
+    },
+    "atlas_biome_interior:x-secret-bookshelf-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "gothic_manor:x-secret-wine-rack-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "cyberpunk_city:x-starship-iris-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "cyberpunk_city:x-biolab-airlock-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "cyberpunk_city:x-cryo-vault-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "cyberpunk_city:x-mecha-hangar-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "cyberpunk_city:x-hologram-barrier-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "murim_wuxia:x-bamboo-moon-gate": {
+      "l": 5,
+      "r": 5,
+      "t": 3,
+      "b": 3
+    },
+    "steampunk_city:x-steam-piston-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "steampunk_city:x-clocktower-gear-door": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    },
+    "modern_city:x-penthouse-gold-elev": {
+      "l": 5,
+      "r": 5,
+      "t": 2,
+      "b": 3
+    },
+    "modern_city:x-arcade-neon-portal": {
+      "l": 4,
+      "r": 4,
+      "t": 3,
+      "b": 3
+    }
+  }
+}

@@ -17,12 +17,15 @@ export interface PlaceStyle {
 export const PLACE_STYLES = [
   { id: "fantasy", about: "default medieval fantasy (Beodeul chipset): village, dungeon, cave, interior" },
   { id: "joseon", about: "Joseon-dynasty / historical Korea (joseon_baram registered places): village, street, interior, cave, dungeon" },
-  { id: "kr-modern", about: "present-day Korea (Seoul etc., modern_city chipset): street, house" },
+  { id: "kr-modern", about: "present-day Korea (Seoul etc., modern_city chipset): street, house, interior" },
   { id: "jp-modern", about: "present-day Japan (jp_city chipset): street, house, village" },
   { id: "wizarding", about: "magic school, Hogwarts-like (wizarding_world): interior, house, village, street" },
   { id: "steampunk", about: "Victorian steampunk city (steampunk_city): interior, house, village, street" },
   { id: "cyberpunk", about: "neon cyberpunk megacity (cyberpunk_city): interior, house, village, street" },
-  { id: "sengoku", about: "Sengoku/Edo Japan interiors (interior with layout)" },
+  { id: "sengoku", about: "Sengoku/Edo Japan interiors (sengoku_edo, interior with layout)" },
+  { id: "murim", about: "Chinese martial arts / wuxia interiors (murim_wuxia, interior with layout)" },
+  { id: "campus", about: "modern school / campus interiors (modern_campus, interior with layout)" },
+  { id: "gothic", about: "gothic manor / dark mansion interiors (gothic_manor, interior with layout)" },
   { id: "modern", about: "generic modern interiors (interior with layout, modern_city room kit)" },
   { id: "monster", about: "monster-collecting (Pokémon-like) starter town: village, empty project only" },
 ] as const satisfies readonly PlaceStyle[];

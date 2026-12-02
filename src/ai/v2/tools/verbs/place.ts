@@ -7,8 +7,8 @@ import { interiorCatalogCard, placeSpecKindOf } from "../../prompt/placeSpecs";
 import { hasLayout, layoutDeclNote } from "../../place/builders/interiorLayoutBuild";
 import { LAYOUT_FORMAT, LAYOUT_TAG, applyLayoutPatch, layoutGiven, layoutPatchIsEmpty, patchedWholeLayout, type InteriorLayout, type LayoutPatch } from "../../place/interiorLayout";
 import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
-import { effectiveSpec, findPieces, gameInteriorTable, interiorTilesetFor } from "../../place/interiorCatalog";
-import { HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
+import { findPieces, gameInteriorTable, resolveInteriorSpec } from "../../place/interiorCatalog";
+import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
 import { builderFor } from "../../place/builders";
 import { PLACE_STYLE_IDS, unknownPlaceStyle } from "../../place/placeStyles";
 import { isComposedWorld, parseWorldStyle, pickWorld, spareKind, worldKind, worldOf, worldPlaceSpec } from "../../place/world";
@@ -215,7 +215,7 @@ export function placeVerbs(c: VerbContext) {
       }
       const specFirst = specGate("make_place", placeSpecKindOf((params as { spec?: PlaceSpec })?.spec?.type));
       if (specFirst) return specFirst;
-      const styleFirst = styleGate("make_place", (params as { spec?: PlaceSpec })?.spec?.style?.trim().toLowerCase());
+      const styleFirst = styleGate("make_place", (params as { spec?: PlaceSpec })?.spec?.style?.trim().toLowerCase(), (params as { spec?: PlaceSpec })?.spec);
       if (styleFirst) return styleFirst;
       // 같은 요청 → 같은 맵을 막는다(2026-10-23 다양성: 역전 상점가가 v1·v2·4차·5차 모두 화소까지 같았다). 고치기는 기록된 명세의 salt 를 물려받는다.
       // 씨앗은 모델이 정하지 않는다 — 요청·게임 열쇠(variety)로 빌더가 정한다(2026-10-29: terra 가 seed 0·1·2 를 채워 동굴 8장이 세 무리로 같았다).
@@ -298,9 +298,12 @@ export function placeVerbs(c: VerbContext) {
       // mapId 가 와도(엄격 스키마 모델은 지금 맵 id 를 채워 보낸다 — 4회차 terra 서재) 한 번은 돌려보낸다.
       // A named door can request the tier plan. An older zones draft still
       // needs the layout card when a village's own chipset supplies the room art.
+      // Also bounce layout-only themed interiors (sengoku, murim, campus, gothic, modern) so they receive their real chipset catalog and build via spec.layout.
       const zoneDraft = !spec.exterior?.asked && !!spec.zones?.length
         && !!gameInteriorTable(run.ctx.project, run.ctx.currentMapId) && builderFor(spec)?.id === "interior";
-      if (spec.type === "interior" && !hasLayout(spec) && (buildsHandInterior(run.ctx.project, spec) || zoneDraft)
+      const layoutOnlyTheme = spec.type === "interior" && !hasLayout(spec) && !spec.exterior?.asked && !!spec.style && builderFor(spec)?.id === "interior"
+        && !!HAND_INTERIOR_SPECS[layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId)];
+      if (spec.type === "interior" && !hasLayout(spec) && (buildsHandInterior(run.ctx.project, spec) || zoneDraft || layoutOnlyTheme)
         && (session.designBounced.get(spec.name) ?? 0) < LAYOUT_BOUNCES) {
         // 세 번까지 돌려보낸다 — 한 번만 돌려보내면 terra 가 같은 zones/design 을 다시 보내 옛 설계 길로 지어졌다(4회차 terra-high 12판 중 6판).
         const bounces = (session.designBounced.get(spec.name) ?? 0) + 1;
@@ -670,14 +673,17 @@ export function placeVerbs(c: VerbContext) {
       const floor = Math.max(1, record.result.mapIds.indexOf(patch.mapId) + 1);
       const onlyAnchors = floor === 1 && !!patch.addAnchors?.length && !patch.set && !patch.addZones?.length && !patch.removeZones?.length && !patch.addFeatures?.length && !patch.removeFeatures?.length && patch.variant === undefined && patch.seed === undefined && patch.dressing === undefined;
       let spec = applyPatch(record.spec, patch, floor);
+      const effectiveBuilder = spec.type === "interior" && hasLayout(spec) ? interiorBuilder : builder;
+      const prevForBuild = effectiveBuilder.id === record.builder ? record : undefined;
+      if (!prevForBuild) spec = { ...spec, mapId: patch.mapId };
       // 고치며 더한 구역·설계 없던 방도 모델이 설계한다(원래 방을 지키는 keep 구역은 빼고).
-      const redesigned = onlyAnchors || builder.id !== interiorBuilder.id || hasLayout(spec) ? undefined : await designMissingRooms(env, spec, "edit_place 설계 빈 방");
+      const redesigned = onlyAnchors || effectiveBuilder.id !== interiorBuilder.id || hasLayout(spec) ? undefined : await designMissingRooms(env, spec, "edit_place 설계 빈 방");
       if (redesigned) spec = redesigned.spec;
       const layoutTries = hasLayout(spec) ? session.layoutRejects.get(spec.name) ?? 0 : 0;
       if (hasLayout(spec)) spec = { ...spec, hints: { ...(spec.hints ?? {}), layoutRepairsLeft: 2 - layoutTries } };
       env.emit({ type: "execution_status", name: "v2.repair", ok: true, summary: `${spec.name} 고치는 중(${record.rounds + 1}바퀴)` });
       const before = { project: env.ctx.project, record, seen: new Map(record.result.mapIds.map((m) => [m, session.seen.get(m)!] as const).filter(([, v]) => !!v)) };
-      const built = onlyAnchors && builder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : builder.build(run, spec, record);
+      const built = onlyAnchors && prevForBuild && effectiveBuilder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : effectiveBuilder.build(run, spec, prevForBuild);
       if (hasLayout(spec)) { if (!built.ok && /^Rejected:/u.test(built.summary)) session.layoutRejects.set(spec.name, layoutTries + 1); else if (built.ok) session.layoutRejects.delete(spec.name); }
       const rejectedLayout = (built.state as { bbox?: "dungeon" | "village"; rejected?: string[] } | undefined);
       if (!built.ok && rejectedLayout?.bbox && rejectedLayout.rejected) {
@@ -686,7 +692,7 @@ export function placeVerbs(c: VerbContext) {
       }
       const notes = [...shellNote, ...(redesigned?.notes ?? []), ...(fromPast ? [PAST_DESIGN_NOTE] : [])];
       const result = notes.length ? { ...built, warnings: [...notes, ...built.warnings] } : built;
-      const fixed = await finishPlace(id, "edit_place", params, adoptGrownLayout(spec, result), builder.id, result, record.rounds + 1, before.seen.size ? before : undefined);
+      const fixed = await finishPlace(id, "edit_place", params, adoptGrownLayout(spec, result), effectiveBuilder.id, result, record.rounds + 1, before.seen.size ? before : undefined);
       // 다시 지으며 새 id 가 됐다가 옛 id 로 되돌려진 맵이면(place/keepMapId.ts) 끝난 뒤의 id 로 읽는다.
       const laid = keptPlaceResult(session, result);
       noteLayoutPlace(spec, laid);
@@ -742,24 +748,26 @@ export function placeVerbs(c: VerbContext) {
   // 실내 칸 배치 목록 조회(2026-10-31 bbox-walls-5·bbox-chipsets 2회차): 목록 카드는 범주별 id 만 싣고, 크기·놓는 자리·쓰인 방은 여기서 범주 하나씩 본다.
   const findPiecesVerb: PiToolShape = {
     name: "find_pieces", label: "실내 기물 찾기", concurrency: "shared",
-    description: "Look up interior catalog pieces for spec.layout: every piece of one category (or the pieces matching some words), each with footprint, where it goes (objects / wall_items row), art rise, the example rooms it is used in and what it goes with. Use it to furnish rooms with varied, purposeful pieces beyond the suggested slice.",
+    description: "Look up interior catalog pieces (plus valid floor/wall ids, categories, and Korean/English descriptions) for spec.layout. Always pass style (e.g. 'kr-modern', 'modern', 'jp-modern', 'cyberpunk', 'steampunk', 'wizarding', 'sengoku', 'murim', 'campus', 'gothic', 'fantasy') or tileset (e.g. 'modern_city', 'jp_city', 'cyberpunk_city', 'murim_wuxia', 'sengoku_edo', 'modern_campus', 'gothic_manor') when designing a non-fantasy theme on a blank project.",
     parameters: { type: "object", properties: {
-      category: { type: "string", description: "a category name from the [Interior catalog] card, e.g. home, kitchen, study, decor (empty = all categories)" },
-      tags: { type: "array", items: { type: "string" }, description: "optional English words to match in ids, e.g. [\"shelf\", \"barrel\"]" },
+      style: { type: "string", description: "optional place style id (kr-modern · modern · jp-modern · cyberpunk · steampunk · wizarding · sengoku · murim · campus · gothic · fantasy) — selects that theme's interior chipset instead of fantasy v5" },
+      tileset: { type: "string", description: "optional exact interior tileset id (modern_city · jp_city · cyberpunk_city · steampunk_city · wizarding_world · murim_wuxia · sengoku_edo · modern_campus · gothic_manor · atlas_biome_interior, or an installed store tileset)" },
+      category: { type: "string", description: "a category name from that chipset's table (empty = all categories)" },
+      tags: { type: "array", items: { type: "string" }, description: "optional Korean or English words to match against id, name (ko), description, tags, and placement rules, e.g. [\"철물\", \"선반\", \"counter\", \"rack\"]" },
     }, required: [] },
     async execute(_id, params) {
-      const p = params as { category?: string; tags?: string[] };
-      const t = interiorTilesetFor(env.ctx.project, env.ctx.currentMapId);
-      const S = effectiveSpec(t);
-      if (!t || !S) return text({ ok: false, summary: "This project has no interior chipset with a room table." });
-      const r = findPieces(S, String(p.category ?? ""), Array.isArray(p.tags) ? p.tags : []);
-      const format = "id | footprint WxH (x,y = top-left) | category | where it goes | art rise | used in example rooms | goes with";
+      const p = params as { style?: string; tileset?: string; category?: string; tags?: string[] };
+      const resolved = resolveInteriorSpec(env.ctx.project, { style: p.style, tileset: p.tileset, currentMapId: env.ctx.currentMapId });
+      if (!resolved) return text({ ok: false, summary: `No interior room table found for ${p.tileset ?? p.style ?? "this project"}.` });
+      const r = findPieces(resolved.spec, String(p.category ?? ""), Array.isArray(p.tags) ? p.tags : []);
+      const format = "id (ko) | footprint WxH (x,y = top-left) | category | where it goes | art rise | description | spot | used in | goes with";
+      const tip = "Use these exact ids directly in make_place spec.layout (walls + rooms + wall_items + objects); do NOT use list_spatial_designs or kit: ids for spec.layout rooms. Furnish densely like a real lived-in space (typically 20–35+ pieces for a medium shop/room: wall-mounted windows/signs/shelves + perimeter fixtures + center aisles/counters/tables + corner props; keep bare floor low).";
       // 표에 없는 갈래: 전부를 «맞았다» 고 돌려주지 않는다 — 갈래 목록 · 가까운 갈래 · 그 낱말이 든 기물만.
-      if (r.unknownCategory) return text({ ok: true, chipset: t.id, category: r.unknownCategory.asked, matched: r.total, shown: r.lines.length,
-        summary: `No category "${r.unknownCategory.asked}" in this chipset's table.${r.unknownCategory.near.length ? ` Nearest categories: ${r.unknownCategory.near.join(", ")}.` : ""} ${r.lines.length ? `Pieces whose words match "${r.unknownCategory.asked}" are listed` : `No piece matches "${r.unknownCategory.asked}" either`} — call find_pieces again with one of the categories.`,
-        categories: r.categories, ...(r.lines.length ? { format, pieces: r.lines } : {}) });
-      return text({ ok: true, chipset: t.id, category: p.category ?? "", matched: r.total, shown: r.lines.length, format,
-        pieces: r.lines, ...(r.lines.length ? {} : { categories: r.categories }) });
+      if (r.unknownCategory) return text({ ok: true, chipset: resolved.id, floors: r.floors, walls: r.walls, categories: r.categories, category: r.unknownCategory.asked, matched: r.total, shown: r.lines.length,
+        summary: `No category "${r.unknownCategory.asked}" in ${resolved.id}'s table.${r.unknownCategory.near.length ? ` Nearest categories: ${r.unknownCategory.near.join(", ")}.` : ""} ${r.lines.length ? `Pieces whose words match "${r.unknownCategory.asked}" are listed` : `No piece matches "${r.unknownCategory.asked}" either`} — call find_pieces again with one of the categories.`,
+        tip, ...(r.lines.length ? { format, pieces: r.lines } : {}) });
+      return text({ ok: true, chipset: resolved.id, floors: r.floors, walls: r.walls, categories: r.categories, category: p.category ?? "", matched: r.total, shown: r.lines.length, format, tip,
+        pieces: r.lines });
     },
   };
   return { buildWorld, makePlace, editPlace, reviewLayout, findPiecesVerb };

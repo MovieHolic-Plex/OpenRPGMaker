@@ -12,7 +12,9 @@ import {
   type MapContextMenuPoint,
 } from "@/editor/panels/mapContextMenu";
 import { eventAtPoint, eventBodyFitsMap, eventBodyRect } from "@/project/eventFootprintQuery";
+import { findStructureKit } from "@/editor/structurePlacementActions";
 import { rectsOverlap } from "@/project/footprint";
+import { structurePlacementAt } from "@/project/structurePlacements";
 import { store } from "@/project/store";
 import type { Command, EventPage, GameEvent, MapId } from "@/project/types";
 import { genId } from "@/util/id";
@@ -56,15 +58,14 @@ export function openEventLayerContextMenu(request: OpenEventLayerContextMenuRequ
   });
 }
 
-/** 처음 메뉴에 남는 항목. 나머지(잘라내기·장소 이동 틀·시작 위치·테스트)는 「더 보기...」 뒤로 간다(btn-trim-r2). */
 /** 그 칸에 새 이벤트를 놓는 항목 — 이미 이벤트가 있는 칸에서는 거절되므로 보이지 않는다(refuseOccupiedCell). */
 const CREATES_ON_CELL: ReadonlySet<string> = new Set(["create-event", "create-transfer-event", "vehicle-start"]);
 
-const PRIMARY_ITEM_IDS: ReadonlySet<string> = new Set(["event-ai-queue", "create-event", "open-event", "event-ai-author", "copy", "paste", "delete"]);
-
 /**
- * 메뉴에 실제로 그리는 항목. 지금 쓸 수 없는 항목(빈 칸의 잘라내기·복사·삭제, 클립보드가 빈 붙여넣기)은 숨긴다.
- * 이벤트가 있는 칸은 「이벤트 생성」(그 칸에서는 거절된다) 대신 「이벤트 편집」을 둔다.
+ * 메뉴에 실제로 그리는 항목.
+ * 2026-12-01 개편: 기존 「더 보기...」 뒤에 숨겨 두었던 장소 이동·잘라내기·시작 위치·테스트를
+ * 모두 첫 메뉴에 바로 노출한다(빈 칸에서 2개만 뜨던 답답함 해소). 쓸 수 없는 항목(빈 칸의 복사·삭제 등)만 숨긴다.
+ * 해당 칸에 배치된 기물이 있으면 맨 아래에 「기물 편집 — <이름>」도 함께 제공한다.
  */
 export function eventLayerContextMenuShownItems(target: EventLayerContextMenuTarget): {
   readonly primary: readonly MapContextMenuItem[];
@@ -83,11 +84,40 @@ export function eventLayerContextMenuShownItems(target: EventLayerContextMenuTar
     shortcut: "Enter",
     testId: "event-layer-open-event",
   }] : [];
-  const primary = [...openItem, ...shown.filter((item) => PRIMARY_ITEM_IDS.has(item.id))]
-    .map((item, index) => index === 0 || !item.separatorBefore ? item : { ...item, separatorBefore: false });
-  const more = shown.filter((item) => !PRIMARY_ITEM_IDS.has(item.id))
-    .map((item, index) => index === 0 ? { ...item, separatorBefore: false } : item);
-  return { primary, more };
+  const objectItem = placementObjectMenuItem(target);
+  const combined = [...openItem, ...shown, ...(objectItem ? [objectItem] : [])];
+  // 첫 항목 앞에는 구분선을 두지 않고, 나머지 항목의 그룹 구분선(separatorBefore)은 그대로 살린다.
+  const primary = combined.map((item, index) => (index === 0 && item.separatorBefore ? { ...item, separatorBefore: false } : item));
+  return { primary, more: [] };
+}
+
+function placementObjectMenuItem(target: EventLayerContextMenuTarget): MapContextMenuItem | null {
+  const project = store.getCurrent();
+  const map = project.maps[target.mapId];
+  if (!map) return null;
+  const placement = structurePlacementAt(map, target.x, target.y);
+  if (!placement) return null;
+  const kit = findStructureKit(project.tilesets[map.tilesetId], placement.kitId);
+  if (!kit) return null;
+  const kitLabel = kit.name ?? placement.kitId;
+  return {
+    action: () => {
+      void import("@/editor/panels/structureObjectEditorDialog").then(({ openStructureObjectEditor }) => {
+        openStructureObjectEditor({
+          tilesetId: map.tilesetId,
+          kitId: kit.id,
+          mapId: target.mapId,
+          placementId: placement.id,
+          clickedCell: { x: target.x, y: target.y },
+        });
+      });
+    },
+    icon: "database",
+    id: "edit-placed-object",
+    label: `기물 편집 — ${kitLabel}`,
+    separatorBefore: true,
+    testId: "event-layer-edit-object",
+  };
 }
 
 export function eventLayerContextMenuItems(target: EventLayerContextMenuTarget): readonly MapContextMenuItem[] {

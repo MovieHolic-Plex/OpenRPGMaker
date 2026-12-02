@@ -46,10 +46,14 @@ export function layoutCatalog(S: HandInteriorSpec, opts: { categories?: readonly
   const groups = [...by.entries()].sort((a, b) => b[1].length - a[1].length);
   const lines = groups.map(([c, ids]) => `${c} (${ids.length}): ${ids.slice(0, opts.limit ?? 999).join(", ")}`);
   const total = groups.reduce((n, [, ids]) => n + ids.length, 0);
+  const doorEntries = Object.entries(S.objects)
+    .filter(([, o]) => o.kind === "door")
+    .map(([id, o]) => `${id} (${Math.max(1, o.w)}w)`);
   const sizedKeys = Object.keys(S.tables), carpetKeys = Object.keys(S.lines).filter((k) => S.lines[k]!.kind === "flat"), daisKeys = Object.keys(S.daises ?? {});
   return [
     `floors: ${Object.keys(S.floors).join(", ")}`,
     `walls: ${Object.keys(S.walls).join(", ")}`,
+    ...(doorEntries.length ? [`doors (horizontal-wall doors[].piece — pick 1w single door for toilets/closets/small/utility rooms, 2w wide/double door for main rooms/halls/classrooms/lobbies): ${doorEntries.join(", ")}`] : []),
     // 표에 없는 갈래의 줄은 내지 않는다 — 빈 목록에 붙은 예(«dining 3x2»)를 모델이 그대로 써서 거절됐다(2026-11-15 r6 은행, 버들항 표: 크기 탁자·사각 깔개 없음).
     ...(sizedKeys.length ? [`sized tables (any WxH in the id, e.g. "dining 3x2"; counter/kcounter are 1 row; kind letter as for objects): ${Object.entries(S.tables).map(([k, t]) => `${k}${t.oneRow ? "(1 row)" : ""}${tableKind.has(k) ? ` ${tableKind.get(k)}` : ""}`).join(", ")}`] : []),
     ...(carpetKeys.length ? [`carpets (any rect, walkable): ${carpetKeys.join(", ")}`] : []),
@@ -80,7 +84,7 @@ export const LAYOUT_GRID_RULES = [
   "wall_items: wall-mounted pieces (h: windows, shelves, signs, pictures) hang on the UPPER face row y = wall row + 1; against-wall pieces (w: fireplace, bookshelves, beds, cupboards, stairs up, kitchen range) stand on y = wall row + 3. Each names its \"wall\". Windows only on the outer wall.",
   "outer_wall: a closed ring of corner points (straight segments, back to the first point) around the whole building; outside it is void. Its south side runs along the bottom row y=H-1 where the entrance is. Notches (L, T, U shapes) are fine.",
   "walls: partitions, each a path of corner points, thickness 1 (or 2), a material. A partition runs from wall to wall (both ends touch another wall or the ring) so every room is closed; \"stub\": true allows a freestanding piece.",
-  "doors: {wall, x, y} on a partition cell. Horizontal wall: a 1-cell gap (\"width\" 2–3 allowed) joining the rooms north and south. Vertical wall: 3 cells tall — (x,y) is the walkable bottom cell and (x,y-1),(x,y-2) must also be cells of that wall. Optional \"piece\": \"locked door\" | \"iron gate\" | \"iron gate open\" — only on a horizontal-wall door: a door leaf is drawn facing south, so a vertical-wall doorway stays open (no piece).",
+  "doors: {wall, x, y} on a partition cell. Horizontal wall: a 1-cell or 2-cell gap (\"width\" auto-matches \"piece\" width: 1 for 1w single doors, 2 for 2w wide/double doors; 2–3 allowed for open arches) joining the rooms north and south. Vertical wall: 3 cells tall — (x,y) is the walkable bottom cell and (x,y-1),(x,y-2) must also be cells of that wall. Optional \"piece\": any door id listed in the catalog's doors line (1w single for small/toilet/utility rooms, 2w wide for main rooms/halls) or \"locked door\" | \"iron gate\" | \"iron gate open\" — only on a horizontal-wall door: a door leaf is drawn facing south, so a vertical-wall doorway stays open (no piece).",
   "entrance: one cell of the outer wall on the bottom row with a room cell directly above; the only opening in the ring.",
   "rooms: every space closed by walls needs exactly one entry {id, at:[x,y] any cell inside, floor, purpose}; two labels in one space means a wall is not closed.",
   "objects: floor pieces, x,y = top-left of the footprint, optional repeat {count,dx,dy}. Footprints must not overlap and must be on floor cells (not face rows). Keep every doorway and the cells in front of it free so every room and the landmark are reachable from the entrance. Tall art draws upward; keep that space free of other tall pieces. Carpets and decals are walkable.",

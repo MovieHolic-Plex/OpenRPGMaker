@@ -934,8 +934,8 @@ describe("aiV2DeclaredSpots", () => {
       expect(spec.objects["stairs-up-wood"]!.stairs).toBe("up");
       put("door-open-western", 5, 2);
       put("stairs-up-wood", 9, 4);
-      // 세로로 이어진 그림은 맨 아래 칸(사람이 서서 여는·오르는 쪽) 하나.
-      expect(declaredDoorCells(ctx.project, map)).toEqual([{ x: 5, y: 4 }]);
+      // 세로로 이어진 그림은 맨 아래 칸(사람이 서서 여는·오르는 쪽) — 2칸 폭 문은 아래 두 칸.
+      expect(declaredDoorCells(ctx.project, map)).toEqual([{ x: 5, y: 4 }, { x: 6, y: 4 }]);
       expect(declaredStairCells(ctx.project, map)).toEqual([{ x: 9, y: 4 }]);
     });
   });

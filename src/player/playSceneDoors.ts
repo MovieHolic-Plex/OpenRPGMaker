@@ -27,9 +27,15 @@ import { ensureM2Runtime } from "@/player/interpreter/m2RuntimeState";
 import { layerTileAt } from "@/project/mapLayers";
 import { store } from "@/project/store";
 import { mapTileSize } from "@/project/tileGeometry";
-import { DOOR_KIND_SOUNDS, inferMapDoor, mapDoorAt } from "@/project/mapDoorKinds";
+import { DOOR_KIND_SOUNDS, classifyDoorLabel, inferMapDoor, mapDoorAt } from "@/project/mapDoorKinds";
+import { roomSpecOf } from "@/editor/handInterior/builder";
+import DOOR_MOTION_STRIPS from "@/assets/doorMotionStrips.json" with { type: "json" };
 import { tileWindowRevision } from "@/player/playSceneMapRuntime";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
+
+type StripMeta = { readonly path: string; readonly frameW: number; readonly frameH: number; readonly frames: number };
+const STRIPS_BY_KEY: Readonly<Record<string, StripMeta>> = DOOR_MOTION_STRIPS.strips;
+const FRAMES_BY_KEY: Readonly<Record<string, { readonly l: number; readonly r: number; readonly t: number; readonly b: number }>> = DOOR_MOTION_STRIPS.frames;
 
 type PanelPiece = {
   readonly image: Phaser.GameObjects.Image;
@@ -63,6 +69,12 @@ type DoorView = {
   /** 문짝/문틀 자체 객체 집합(매 프레임 Set 할당 방지). */
   readonly own: ReadonlySet<unknown>;
   readonly textureKey: string;
+  /** 하이브리드 4프레임 스트립 이미지(지정 시 절차 문짝 대신 프레임 재생). */
+  stripImage?: Phaser.GameObjects.Image;
+  stripKey?: string;
+  stripFrameW?: number;
+  stripFrameH?: number;
+  stripFrames?: number;
   /** hideOriginalArt 를 마지막으로 수행한 타일 창 리비전. */
   lastTileRev: number;
   /** applyPose 를 마지막으로 수행한 열림 비율 t. */
@@ -258,9 +270,31 @@ function createView(scene: PlaySceneContext, key: string, state: RuntimeDoorStat
       }
     }
   }
-  const own = new Set<unknown>([...pieces.map((p) => p.image), ...frames]);
+  const ownSet = new Set<unknown>([...pieces.map((p) => p.image), ...frames]);
+  let stripImage: Phaser.GameObjects.Image | undefined;
+  let stripKey: string | undefined;
+  let stripFrameW: number | undefined;
+  let stripFrameH: number | undefined;
+  const stripFrames = state.stripFrames ?? 4;
+  if (state.strip) {
+    stripKey = `door-strip:${state.strip}`;
+    stripFrameW = state.w * 16;
+    stripFrameH = state.h * 16;
+    const stripDepth = kind === "none" ? 1 + 0.0045 : base + 0.55;
+    if (scene.textures?.exists?.(stripKey)) {
+      stripImage = scene.add.image(left, top, stripKey).setOrigin(0, 0).setDepth(stripDepth).setDisplaySize(width * stripFrames, height);
+      stripImage.setCrop(0, 0, stripFrameW, stripFrameH);
+      ownSet.add(stripImage);
+    } else if (scene.load?.image) {
+      try {
+        scene.load.image(stripKey, state.strip);
+        scene.load.start();
+      } catch { /* fallback to procedural swing until loaded */ }
+    }
+  }
   return {
-    key, mapId: map.id, state, interior, interiorGlow, pieces, frames, hole, artFrames, own, textureKey,
+    key, mapId: map.id, state, interior, interiorGlow, pieces, frames, hole, artFrames, own: ownSet, textureKey,
+    stripImage, stripKey, stripFrameW, stripFrameH, stripFrames,
     lastTileRev: -1, lastAppliedT: Number.NaN,
     t: 0, target: state.open, from: 0, startedAt: scene.time?.now ?? 0,
     durationMs: Math.max(1, state.durationMs || DOOR_DEFAULT_MS), hidden: new Set(),
@@ -270,6 +304,7 @@ function createView(scene: PlaySceneContext, key: string, state: RuntimeDoorStat
 function destroyView(view: DoorView): void {
   view.interior.destroy();
   view.interiorGlow?.destroy();
+  view.stripImage?.destroy();
   for (const piece of view.pieces) piece.image.destroy();
   for (const frame of view.frames) frame.destroy();
   for (const obj of view.hidden) (obj as unknown as { setAlpha?(a: number): void }).setAlpha?.(1);
@@ -301,11 +336,32 @@ function hideOriginalArt(scene: PlaySceneContext, view: DoorView): void {
   }
 }
 
-function applyPose(_scene: PlaySceneContext, view: DoorView): void {
+function applyPose(scene: PlaySceneContext, view: DoorView): void {
   const p = ease(view.t);
   const { l, r } = view.hole;
   view.interior.setVisible(view.t > 0);
   view.interiorGlow?.setVisible(view.t > 0);
+  if (view.stripKey && !view.stripImage && scene.textures?.exists?.(view.stripKey) && scene.add?.image) {
+    const S = mapTileSize(scene.map);
+    const kind = doorInteriorOf(view.state);
+    const base = characterDepth("same", (view.state.y + view.state.h) * S);
+    const stripDepth = kind === "none" ? 1 + 0.0045 : base + 0.55;
+    const frames = view.stripFrames ?? 4;
+    view.stripImage = scene.add.image(view.state.x * S, view.state.y * S, view.stripKey).setOrigin(0, 0).setDepth(stripDepth)
+      .setDisplaySize(view.state.w * S * frames, view.state.h * S);
+    (view.own as Set<unknown>).add(view.stripImage);
+  }
+  if (view.stripImage && view.stripFrameW && view.stripFrameH) {
+    const S = mapTileSize(scene.map);
+    const frames = view.stripFrames ?? 4;
+    const idx = Math.min(frames - 1, Math.max(0, Math.round(p * (frames - 1))));
+    for (const piece of view.pieces) piece.image.setVisible(false);
+    for (const frame of view.frames) frame.setVisible(false);
+    view.stripImage.setVisible(true);
+    view.stripImage.setPosition(view.state.x * S - idx * view.state.w * S, view.state.y * S);
+    view.stripImage.setCrop(idx * view.stripFrameW, 0, view.stripFrameW, view.stripFrameH);
+    return;
+  }
   if (view.state.style === "slide") {
     // 두 문짝이 가운데에서 갈라져 구멍 양옆 문틀 속으로 들어간다(구멍 밖으로 나간 몫은 잘라 낸다).
     const d = p * ((r - l) / 2);
@@ -418,6 +474,55 @@ export function sceneMapDoors(scene: Pick<PlaySceneContext, "map">, project: Pro
     const inferred = inferMapDoor(project, map, cell);
     if (!inferred?.def || inferred.kind === "swing") continue;
     doors.push(inferred.def);
+  }
+  // 같은 맵 안 방↔방 파티션 문(kind === "door", transfer 이벤트 없음): 다가가면 자동으로 열리고 지나가면 닫힌다(interior: "none").
+  const tileset = project.tilesets[map.tilesetId];
+  const spec = roomSpecOf(tileset);
+  if (spec && tileset) {
+    type PartDoor = { readonly id: string; readonly w: number; readonly topTid: number; readonly topLayer: 1 | 2 | 3 | 4; readonly botLayer: 1 | 2 | 3 | 4; readonly style: MapDoorDef["style"]; readonly hinge: MapDoorDef["hinge"]; readonly openSe: string; readonly closeSe?: string; readonly strip?: StripMeta; readonly frame?: { readonly l: number; readonly r: number; readonly t: number; readonly b: number } };
+    const byBottomLeft = new Map<number, PartDoor>();
+    for (const [id, o] of Object.entries(spec.objects)) {
+      if (o.kind !== "door" || !o.cells?.length) continue;
+      const c1 = o.cells.find(([dx, dy]) => dx === 0 && dy === 1);
+      const c2 = o.cells.find(([dx, dy]) => dx === 0 && dy === 2);
+      if (!c1 || !c2) continue;
+      const metaRaw = (tileset as { tileMeta?: unknown }).tileMeta;
+      const m = (Array.isArray(metaRaw) ? metaRaw[c2[2]!] : (metaRaw as Record<string, { label?: string }> | undefined)?.[String(c2[2]!)]) as { label?: string } | undefined;
+      const cls = classifyDoorLabel(m?.label ?? o.ko ?? id);
+      if (!cls || cls === "none") continue;
+      const w = Math.max(1, o.w);
+      const style: MapDoorDef["style"] = cls === "auto" || cls === "slide" ? "slide" : cls === "shutter" ? "shutter" : "swing";
+      const hinge: MapDoorDef["hinge"] = style === "swing" ? (w >= 2 ? "both" : "left") : "left";
+      const openSe = cls === "auto" ? DOOR_KIND_SOUNDS.autoOpen : cls === "slide" ? DOOR_KIND_SOUNDS.slideOpen : cls === "shutter" ? DOOR_KIND_SOUNDS.shutterOpen : DOOR_KIND_SOUNDS.swingOpen;
+      const closeSe = cls === "auto" ? DOOR_KIND_SOUNDS.autoClose : style === "swing" ? DOOR_KIND_SOUNDS.swingClose : undefined;
+      const key2 = `${tileset.id}:${id}`;
+      const strip = STRIPS_BY_KEY[key2];
+      const frame = FRAMES_BY_KEY[key2];
+      const topLayer = (Math.min(4, Math.max(1, c1[3] ?? 3)) as 1 | 2 | 3 | 4);
+      const botLayer = (Math.min(4, Math.max(1, c2[3] ?? 2)) as 1 | 2 | 3 | 4);
+      byBottomLeft.set(c2[2]!, { id, w, topTid: c1[2]!, topLayer, botLayer, style, hinge, openSe, closeSe, strip, frame });
+    }
+    if (byBottomLeft.size > 0) {
+      for (let y = 1; y < map.height; y++) {
+        for (let x = 0; x < map.width; x++) {
+          const i = y * map.width + x;
+          const bot2 = layerTileAt(map, 2, i);
+          const bot3 = layerTileAt(map, 3, i);
+          const pd = byBottomLeft.get(bot2) ?? byBottomLeft.get(bot3);
+          if (!pd) continue;
+          if (layerTileAt(map, pd.topLayer, (y - 1) * map.width + x) !== pd.topTid) continue;
+          if (mapDoorAt(doors, { x, y })) continue;
+          doors.push({
+            x, y: y - 1, w: pd.w, h: 2,
+            style: pd.style, hinge: pd.hinge, interior: "none",
+            ...(pd.frame ? { frame: pd.frame } : { fit: "art" as const }),
+            auto: true,
+            openSe: pd.openSe, ...(pd.closeSe ? { closeSe: pd.closeSe } : {}),
+            ...(pd.strip ? { strip: pd.strip.path, stripFrames: pd.strip.frames } : {}),
+          });
+        }
+      }
+    }
   }
   inferredDoors.set(map, { key, doors });
   return doors;

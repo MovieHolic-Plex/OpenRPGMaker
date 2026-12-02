@@ -1,5 +1,5 @@
 {
-  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses: 72 cool-palette sprites).",
+  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses + Connected Driving Circuit: 79 cool-palette sprites).",
   "items": [
     {
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-nonghyup.png",
@@ -360,6 +360,41 @@
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-scurve.png",
       "kind": "terrain",
       "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-scurve"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-nw.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-nw"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-ne.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-ne"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-sw.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-sw"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-se.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-se"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-straight-h.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-straight-h"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-straight-v.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-straight-v"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-start-v.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-start-v"
     }
   ]
 }

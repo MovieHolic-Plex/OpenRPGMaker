@@ -156,20 +156,30 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     const i0 = idx(d.x, d.y);
     if (!inMap(d.x, d.y) || !w.cells.includes(i0)) { leftOutDoor(`door ${P(d.x, d.y)} is not on wall "${w.id}" — x,y must be a cell of that wall's path.`); continue; }
     const vertical = w.vert.has(i0) && !w.horiz.has(i0);
+    const badLeaf = d.piece !== undefined && d.piece !== null && d.piece !== "" && !isDoorPiece(d.piece);
+    const pieceDef = !badLeaf && d.piece ? S.objects[d.piece] : undefined;
+    const isCatalogDoor = !vertical && pieceDef?.kind === "door";
+    const pieceW = isCatalogDoor ? Math.max(1, pieceDef.w) : 1;
+    if (isCatalogDoor && d.width !== undefined && d.width !== pieceW) {
+      warnings.push(`adjusted — door ${P(d.x, d.y)} "${d.piece}" uses its exact ${pieceW}-cell piece width instead of width ${d.width}.`);
+    }
+    const hWidth = isCatalogDoor ? pieceW : Math.max(1, d.width ?? 1);
     const cells: number[] = [];
-    if (!vertical) { const width = d.width ?? 1; for (let s = 0; s < width; s++) for (let t = 0; t < w.thickness; t++) cells.push(idx(d.x + s, d.y + t)); }
+    if (!vertical) { for (let s = 0; s < hWidth; s++) for (let t = 0; t < w.thickness; t++) cells.push(idx(d.x + s, d.y + t)); }
     else for (let t = 0; t < w.thickness; t++) for (const dy of [0, -1, -2]) cells.push(idx(d.x + t, d.y + dy));
     const off = cells.filter((i) => !w.cells.includes(i));
     if (off.length) {
       leftOutDoor(vertical
         ? `door ${P(d.x, d.y)} in vertical wall "${w.id}": a vertical-wall doorway is 3 cells tall — (x,y) is the walkable bottom cell, and (x,y-1),(x,y-2) above it (they become wall face) must also be cells of "${w.id}"; ${off.map((i) => P(i % W, Math.floor(i / W))).join(" ")} are not. Move the door down or lengthen the wall.`
-        : `door ${P(d.x, d.y)} width ${d.width ?? 1} runs off wall "${w.id}" at ${off.map((i) => P(i % W, Math.floor(i / W))).join(" ")}.`);
+        : `door ${P(d.x, d.y)} width ${hWidth} runs off wall "${w.id}" at ${off.map((i) => P(i % W, Math.floor(i / W))).join(" ")}.`);
       continue;
     }
     const [a, b] = vertical ? [[d.x - 1, d.y], [d.x + w.thickness, d.y]] : [[d.x, d.y - 1], [d.x, d.y + w.thickness]];
     const open = (p: number[]) => inMap(p[0]!, p[1]!) && grid[p[1]!]![p[0]!] === ".";
-    if (!open(a!) || !open(b!)) { leftOutDoor(`door ${P(d.x, d.y)} on "${w.id}" does not join two rooms: ${P(a![0]!, a![1]!)} and ${P(b![0]!, b![1]!)} must both be room cells (not wall).`); continue; }
-    const badLeaf = d.piece !== undefined && d.piece !== null && d.piece !== "" && !isDoorPiece(d.piece);
+    const spanOpen = vertical
+      ? open(a!) && open(b!)
+      : Array.from({ length: hWidth }, (_, s) => open([d.x + s, d.y - 1]) && open([d.x + s, d.y + w.thickness])).every(Boolean);
+    if (!spanOpen) { leftOutDoor(`door ${P(d.x, d.y)} on "${w.id}" does not join two rooms: ${P(a![0]!, a![1]!)} and ${P(b![0]!, b![1]!)} (across width ${vertical ? 1 : hWidth}) must all be room cells (not wall).`); continue; }
     if (badLeaf) warnings.push(`fixed — door ${P(d.x, d.y)}: "${d.piece}" is not a door piece, laid as an open doorway.`);
     for (const i of cells) doorCell.add(i);
     // 문짝(잠긴 문·쇠창살 문)은 남쪽을 보고 그려져 가로 벽 틈에만 맞는다 — 세로 벽에선 엉뚱한 타일로 보이고 길을 막았다(bbox-walls-5).

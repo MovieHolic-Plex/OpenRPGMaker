@@ -41,6 +41,9 @@ export type DoorSpec = {
   readonly frame?: DoorFrame;
   /** "art" = frame 이 없을 때 런타임이 문 그림에서 문짝 사각형을 잰다(playSceneDoors.measureDoorLeaves). */
   readonly fit?: "art";
+  /** 하이브리드 4프레임 여닫이 스트립 경로(/assets/door-strips/*.png). 지정 시 절차 변형 대신 도트 프레임을 재생한다. */
+  readonly strip?: string;
+  readonly stripFrames?: number;
 };
 
 export type DoorFrame = { readonly l: number; readonly r: number; readonly t: number; readonly b: number };

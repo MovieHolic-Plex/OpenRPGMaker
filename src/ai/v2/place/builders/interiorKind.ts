@@ -1,6 +1,6 @@
 // 실내 빌더의 밑받침 — 상태 형, 칩셋 고르기, 방 종류 낱말(resolveKind), 기물 이름 찾기(findPart), 크기·채움 기준 수.
 import { gameInteriorTable } from "../interiorCatalog";
-import { CYBERPUNK_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomTemplates } from "@/editor/handInterior/templates";
 import { INTERIOR_BARE_FLOOR_LIMIT } from "@/editor/handInterior/bareFloor";
 import type { PlaceSpec, ZoneSpec } from "../../shared/types";
@@ -18,10 +18,11 @@ export interface Rebuild { rooms: Room[]; connect?: unknown[]; exit?: unknown; o
 
 export interface InteriorState { readonly tilesetId: string; readonly mapId: string; readonly args: Record<string, unknown>; readonly upperMapId?: string; readonly upperArgs?: Record<string, unknown>; readonly placed: readonly { zone: string; what: string; id: string }[]; readonly stamps?: readonly VenueStamp[]; readonly venue?: string; readonly backDoor?: { readonly mapId: string; readonly args: Record<string, unknown> }; readonly adopted?: { readonly tilesetId: string; readonly args: Record<string, unknown>; readonly rooms: readonly { id: string; kind: string }[] } }
 
-/** 화풍 id → 실내 칩셋(표 그대로 — 화풍 글자를 낱말로 읽지 않는다). 일본 현대 집은 jp 빌더(house)가 맡는다. */
+/** 화풍 id → 실내 칩셋(표 그대로 — 화풍 글자를 낱말로 읽지 않는다). 일본 현대 집은 jp 빌더(house)가 맡고, 실내 layout 은 jp_city 표를 쓴다. */
 const INTERIOR_TILESET_BY_STYLE: Partial<Record<PlaceStyleId, string>> = {
-  wizarding: WIZARDING_INTERIOR_TILESET_ID, steampunk: STEAMPUNK_INTERIOR_TILESET_ID, cyberpunk: CYBERPUNK_INTERIOR_TILESET_ID, sengoku: SENGOKU_INTERIOR_TILESET_ID,
-  modern: MODERN_CITY_INTERIOR_TILESET_ID, "kr-modern": MODERN_CITY_INTERIOR_TILESET_ID, "jp-modern": MODERN_CITY_INTERIOR_TILESET_ID,
+  wizarding: WIZARDING_INTERIOR_TILESET_ID, steampunk: STEAMPUNK_INTERIOR_TILESET_ID, cyberpunk: CYBERPUNK_INTERIOR_TILESET_ID,
+  sengoku: SENGOKU_INTERIOR_TILESET_ID, murim: MURIM_INTERIOR_TILESET_ID, campus: CAMPUS_INTERIOR_TILESET_ID, gothic: GOTHIC_INTERIOR_TILESET_ID,
+  modern: MODERN_CITY_INTERIOR_TILESET_ID, "kr-modern": MODERN_CITY_INTERIOR_TILESET_ID, "jp-modern": JP_INTERIOR_TILESET_ID,
 };
 function tilesetFor(spec: PlaceSpec): string {
   const style = placeStyleOf(spec);

@@ -623,11 +623,29 @@ def bake_tileset(ts_name: str, items: list[dict], all_pins: dict, dry: bool = Fa
         ))
 
     ids = {k['id'] for k in kit_defs}
-    data['structureKits'] = [k for k in data['structureKits'] if k['id'] not in ids] + kit_defs
+    # Sync replaced legacy kits' rows pointers to the newly appended Carbon Medium tiles
+    # (preserves all old sheet tile pixels for saved maps, while immediately upgrading all 23 tileset composers!).
+    rep_rows_by_id = {}
+    for it, kobj in zip(items, kit_defs):
+        rep_rows_by_id[it['replaces']] = (it['w'], it['h'], kobj['rows'])
+    synced_legacy = 0
+    kept_kits = []
+    for k in data['structureKits']:
+        if k['id'] in ids:
+            continue
+        if k['id'] in rep_rows_by_id:
+            rw, rh, new_rows = rep_rows_by_id[k['id']]
+            if int(k.get('width', -1)) == rw and int(k.get('height', -1)) == rh:
+                k = dict(k)
+                k['rows'] = new_rows
+                synced_legacy += 1
+        kept_kits.append(k)
+    data['structureKits'] = kept_kits + kit_defs
 
     report = dict(
         tileset=ts_name,
         kits_baked=len(kit_defs),
+        legacy_kits_pointer_synced=synced_legacy,
         cells_owned=len(mine),
         count_before=count0,
         count_after=data['count'],
@@ -664,6 +682,74 @@ def bake_tileset(ts_name: str, items: list[dict], all_pins: dict, dry: bool = Fa
             with open(mc_pins_path, 'w', encoding='utf-8') as f:
                 f.write(json.dumps(mc_pins, ensure_ascii=False, separators=(',', ':')) + '\n')
     return report
+
+
+ROOMSPEC_SYNC = [
+    ('atlas_biome_interior', 'src/assets/handInteriorSpec.json', ('hand-interior:',)),
+    ('cyberpunk_city', 'src/assets/cyberpunkRoomSpec.json', ('',)),
+    ('jp_city', 'src/assets/jpInteriorSpec.json', ('jp-in-',)),
+    ('modern_city', 'src/assets/modernCityRoomSpec.json', ('mc-in-', 'mc-in-opus-', 'mc-in-r10-', 'mc-in-r10b-', 'mc-in-r11-', 'mc-in-r13-')),
+    ('modern_campus', 'src/assets/modernCampusRoomSpec.json', ('mc-in-',)),
+]
+
+
+def sync_room_specs(by_ts: dict[str, list[dict]], all_pins: dict, dry: bool = False):
+    synced_counts = {}
+    for ts_name, sp_rel, prefixes in ROOMSPEC_SYNC:
+        items = by_ts.get(ts_name)
+        if not items:
+            continue
+        sp_path = os.path.join(ROOT, sp_rel)
+        if not os.path.exists(sp_path):
+            continue
+        sp = json.load(open(sp_path, encoding='utf-8'))
+        objs = sp.get('objects')
+        if not isinstance(objs, dict):
+            continue
+        cfg = TILESET_CFG[ts_name]
+        own = all_pins.get(ts_name, {})
+        by_rep = {it['replaces']: it for it in items}
+        updated = 0
+        for obj_key, obj in objs.items():
+            matched_it = None
+            for pref in prefixes:
+                cand = pref + obj_key
+                if cand in by_rep:
+                    matched_it = by_rep[cand]
+                    break
+            if not matched_it:
+                continue
+            w, h = matched_it['w'], matched_it['h']
+            old_cells = obj.get('cells') or []
+            old_layer_map = {(int(c[0]), int(c[1])): int(c[3]) for c in old_cells if len(c) >= 4}
+            row_layer_map = {}
+            for c in old_cells:
+                if len(c) >= 4:
+                    row_layer_map.setdefault(int(c[1]), int(c[3]))
+            obj_h = int(obj.get('h', 0))
+            kind = obj.get('kind', 'floor')
+            if kind == 'hang' or obj_h == 0:
+                dy_base = min(int(c[1]) for c in old_cells) if old_cells else 0
+            else:
+                dy_base = obj_h - h
+            new_cells = []
+            for ry in range(h):
+                dy = dy_base + ry
+                for rx in range(w):
+                    pkey = f"{cfg['pin_prefix']}:{matched_it['id']}:{rx},{ry}"
+                    if pkey not in own:
+                        continue
+                    tid = own[pkey]
+                    layer = old_layer_map.get((rx, dy), row_layer_map.get(dy, 3))
+                    new_cells.append([rx, dy, tid, layer])
+            if new_cells:
+                obj['cells'] = new_cells
+                updated += 1
+        if updated and not dry:
+            with open(sp_path, 'w', encoding='utf-8') as f:
+                f.write(json.dumps(sp, ensure_ascii=False, separators=(',', ':')) + '\n')
+        synced_counts[os.path.basename(sp_rel)] = updated
+    return synced_counts
 
 
 def update_retired_objects(plan: dict, by_ts: dict[str, list[dict]], dry: bool = False):
@@ -722,6 +808,7 @@ def main():
     for ts_name in sorted(by_ts.keys()):
         reports.append(bake_tileset(ts_name, by_ts[ts_name], all_pins, dry=dry))
 
+    roomspec_synced = sync_room_specs(by_ts, all_pins, dry=dry)
     added_remade, added_auto = update_retired_objects(plan, by_ts, dry=dry)
 
     if not dry:
@@ -734,6 +821,8 @@ def main():
         dry=dry,
         tilesets_baked=len(reports),
         total_kits_baked=sum(r['kits_baked'] for r in reports),
+        total_legacy_kits_pointer_synced=sum(r['legacy_kits_pointer_synced'] for r in reports),
+        roomspec_objects_synced=roomspec_synced,
         total_cells_owned=sum(r['cells_owned'] for r in reports),
         retired_added_remade=added_remade,
         retired_added_auto=added_auto,

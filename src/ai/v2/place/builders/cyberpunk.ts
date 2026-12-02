@@ -282,8 +282,8 @@ export const CYBERPUNK_BUILDER: PlaceBuilder = {
 
 export const CYBERPUNK_PLACE_PROMPT =
   "[Cyberpunk city style:cyberpunk] Put style:\"cyberpunk\" for cyberpunk megacity, ripperdoc clinic, netrunner bunker, megacorp HQ, neon nightclub, Kowloon slum or cyber ramen-bar places (the code does not read names for this). "
-  + "Custom multi-zone rooms: pass spec.layout with cyberpunk_city walls (cp-v1-iwall-clinic-sterile, cp-v1-iwall-neon-club, cp-v1-iwall-hacker-bunker, cp-v1-iwall-megacorp-sleek, cp-v1-iwall-kowloon-grime, cp-v1-iwall-server-vault) and floors (cp-v1-flr-*). "
-  + `Preset rooms (no spec.layout; spec.preset = first room, zones[].kind = each further room): ${presetLine(CYBERPUNK_ROOM_PRESETS)} (default neon-club). `
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue).`;
+  + `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(CYBERPUNK_ROOM_PRESETS)} (default neon-club). `
+  + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue). `
+  + "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"cyberpunk\", tags:[…]}) to get cyberpunk_city floors, walls and described object ids, then pass spec.layout.";
 
 export const CYBERPUNK_CARD = CYBERPUNK_PLACE_PROMPT;
