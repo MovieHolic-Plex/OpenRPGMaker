@@ -9,8 +9,16 @@ import { runMachineChecks } from "@/ai/v2/judge/machineChecks";
 import { vqaFixCall } from "@/ai/v2/judge/vqa";
 import { isolateTimers } from "./mergedTeardown";
 
+let cachedBlankProject: ReturnType<typeof createBlankProject> | null = null;
+
 function makeOutdoorProject(width = 30, height = 22) {
-  const project = createBlankProject();
+  const base = (cachedBlankProject ??= createBlankProject());
+  const project: ReturnType<typeof createBlankProject> = {
+    ...base,
+    maps: structuredClone(base.maps),
+    tilesets: { ...base.tilesets },
+    startPos: { x: 2, y: height - 3 },
+  };
   const mapId = project.startMapId;
   const map = project.maps[mapId]!;
   map.width = width;
@@ -19,7 +27,10 @@ function makeOutdoorProject(width = 30, height = 22) {
   map.upperTiles = new Array<number>(width * height).fill(-1);
   delete map.lowerOverlayTiles;
   delete map.upperOverlayTiles;
-  project.startPos = { x: 2, y: height - 3 };
+  delete map.relief;
+  delete map.structurePlacements;
+  delete map.terrainDesign;
+  map.events = [];
   return { project, mapId };
 }
 
@@ -207,7 +218,7 @@ describe("AI 기존 엉망 지형 감사·복구·오토타일 다듬기 (audit_
     expect(fixHint).toContain("repair_terrain");
   });
 
-  it("적대적 엣지 케이스: 4칸 물 촉수·유령 waterDepth·frameLock·rect 격리·공중 계단·NPC 회피 계단·해자 우회 계단을 모두 통과한다", () => {
+  it("적대적 엣지 케이스 A: 4칸 물 촉수·유령 waterDepth·frameLock·rect 격리·공중 계단을 통과한다", () => {
     // 1. 4칸 물 촉수 + 유령 waterDepth
     const p1 = makeOutdoorProject(26, 18);
     const ctx1 = { project: p1.project };
@@ -268,10 +279,13 @@ describe("AI 기존 엉망 지형 감사·복구·오토타일 다듬기 (audit_
     const r4 = runTool(ctx4, "repair_terrain", { mapId: p4.mapId }, { dryRun: false });
     expect(r4.ok && (r4.data as { healthy: boolean }).healthy).toBe(true);
     expect(layerTileAt(ctx4.project.maps[p4.mapId]!, 1, 5 * m4.width + 8)).toBe(737);
+  });
 
+  it("적대적 엣지 케이스 B: NPC 회피 계단·해자 우회 계단·던전 바닥 인식·집 문앞 구멍 복구를 통과한다", () => {
     // 5. 남쪽 절벽 중앙이 NPC 에 막혀도 우회 열에 돌계단 배치
     const p5 = makeOutdoorProject(28, 20);
     const ctx5 = { project: p5.project };
+    const rawWater = autotileGroupsForTileset(ctx5.project.tilesets[ctx5.project.maps[p5.mapId]!.tilesetId]!).find((g) => g.id === "beodeul_lakeshore_grass")?.variantMap["255"] ?? 34048;
     expect(runTool(ctx5, "sculpt_relief", { mapId: p5.mapId, ops: [{ op: "rect", rect: [6, 3, 20, 12], h: 1 }] }, { dryRun: false }).ok).toBe(true);
     ctx5.project.maps[p5.mapId]!.events = [
       { id: "ev_g1", name: "경비1", x: 13, y: 12, trigger: { kind: "action" }, graphic: { kind: "none" }, priority: "same", commands: [], pages: [{ id: "p0", conditions: [], graphic: { kind: "none" }, trigger: { kind: "action" }, priority: "same", movement: { type: "fixed", speed: 3, frequency: 3 }, commands: [] }] },
