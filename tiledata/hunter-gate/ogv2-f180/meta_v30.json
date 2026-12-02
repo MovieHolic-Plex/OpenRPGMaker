@@ -1,0 +1,277 @@
+[
+  {
+    "id": "hg-f18-in-mana-iv-ward-bed",
+    "name": "이능력 회복 마나 수액 병상",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "medical-ward",
+      "hospital-bed",
+      "mana-iv",
+      "vital-monitor",
+      "recovery"
+    ],
+    "description": "순백 베개와 민트·틸 항마 담요, 강철 안전 난간을 갖추고 시안·에메랄드 마나 수액 팩이 걸린 폴대와 바이탈 모니터가 곁들여진 헌터 회복 병상."
+  },
+  {
+    "id": "hg-f18-in-centrifuge-potion-bench",
+    "name": "엘릭서 원심분리 연금 실험대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "elixir-lab",
+      "centrifuge",
+      "potion-flasks",
+      "pipette",
+      "cleanroom"
+    ],
+    "description": "투명 돔 바이오 마나 원심분리기와 와이어 랙에 꽂힌 시안·골드·에메랄드 발광 포션 플라스크, 정밀 피펫 거치대를 갖춘 클린룸 연금 실험대."
+  },
+  {
+    "id": "hg-f18-in-elixir-storage-fridge",
+    "name": "고순도 포션 냉장 보관고",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "elixir-lab",
+      "medical-ward",
+      "chiller",
+      "fridge",
+      "potion-vials"
+    ],
+    "description": "이중 유리문 너머 냉기 안개 속에 청색·에메랄드 고순도 엘릭서 바이알이 단정히 진열된 의료용 마나 포션 냉장 보관고."
+  },
+  {
+    "id": "hg-f18-in-nurse-triage-desk",
+    "name": "헌터 병동 간호 스테이션",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "medical-ward",
+      "triage",
+      "reception-desk",
+      "emerald-cross",
+      "nurse-station"
+    ],
+    "description": "화이트·틸 곡면 카운터 정면에 선명한 에메랄드 그린 십자 엠블럼을 새기고 상판에 듀얼 차트 모니터와 구급함을 비치한 헌터 병동 간호 스테이션."
+  },
+  {
+    "id": "hg-f18-in-privacy-curtain-screen",
+    "name": "병동 접이식 항마 가림막",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "medical-ward",
+      "privacy-screen",
+      "curtain",
+      "partition",
+      "casters"
+    ],
+    "description": "브러시드 스틸 바퀴 프레임 사이에 시안 항마 직조 띠가 들어간 민트·틸 주름 커튼을 펼친 3단 접이식 병동 가림막."
+  },
+  {
+    "id": "hg-f18-in-bio-scan-gantry",
+    "name": "마력 침식 정밀 스캔 갠트리",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "medical-ward",
+      "scanner",
+      "mri-gantry",
+      "bio-mana",
+      "diagnostics"
+    ],
+    "description": "시안 진단 마나 링이 점등된 원통형 정밀 스캔 갠트리와 전동 레일 위로 슬라이딩되는 틸 쿠션 환자 베드를 결합한 마력 침식 스캐너."
+  },
+  {
+    "id": "hg-f18-in-sparring-ring-mat",
+    "name": "아카데미 대련장 충격흡수 매트",
+    "type": "ground_deco",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "sparring-gym",
+      "mat",
+      "ring",
+      "ground",
+      "training"
+    ],
+    "description": "네이비·슬레이트 고밀도 충격흡수 매트 위에 금장 팔각 테두리와 원형 대련 라인, 중앙 마름모 시작 표식을 상감한 보행 가능 대련장 매트."
+  },
+  {
+    "id": "hg-f18-in-gravity-chamber-pod",
+    "name": "고배율 중력 단련 캡슐",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "sparring-gym",
+      "gravity-pod",
+      "training-chamber",
+      "titanium",
+      "amber-glass"
+    ],
+    "description": "강화 해치와 측면 마나 가압 코일이 장착된 원통형 티타늄·호박빛 내압 유리 고배율 중력 단련 캡슐."
+  },
+  {
+    "id": "hg-f18-in-heavy-weight-rack",
+    "name": "초중량 마강석 덤벨 랙",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "sparring-gym",
+      "weight-rack",
+      "dumbbells",
+      "mana-iron",
+      "strength"
+    ],
+    "description": "각성 헌터용 초대형 시안 마강석 육각 덤벨 세트와 우측 올림픽 원판 거치봉을 결합한 강철 2단 중량 랙."
+  },
+  {
+    "id": "hg-f18-in-neon-pub-bar",
+    "name": "뱅가드 헌터 펍 바 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "mercenary-pub",
+      "bar-counter",
+      "neon",
+      "draft-tower",
+      "barstools"
+    ],
+    "description": "시안·앰버 언더카운터 네온 라인과 황동 몰딩이 빛나는 다크 오크 바 카운터 위로 생맥주 탭 타워·칵테일 셰이커가 놓이고 가죽 바스툴 3개가 배치된 헌터 펍 바."
+  },
+  {
+    "id": "hg-f18-in-smuggler-crate-table",
+    "name": "블랙마켓 밀수품 거래 탁자",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "mercenary-pub",
+      "black-market",
+      "crate-table",
+      "weapon-case",
+      "monster-core"
+    ],
+    "description": "철제 보강재가 박힌 밀수 나무 상자 탁자 위에 열린 벨벳 룬 단검 케이스와 금화 더미, 보랏빛 마수 코어 결정이 놓인 암거래 탁자."
+  },
+  {
+    "id": "hg-f18-in-bounty-poster-wall",
+    "name": "수배 마수·레이드 의뢰 게시판",
+    "type": "wall_mounted",
+    "hang": true,
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "mercenary-pub",
+      "wall-mounted",
+      "hanging",
+      "bounty-board",
+      "quest-board"
+    ],
+    "description": "강철 프레임 코르크 보드 위에 뿔 달린 보스 마수·와이번 실루엣 전단과 적·청 압정, 등급 리본이 꽂힌 벽걸이 레이드 의뢰 게시판."
+  },
+  {
+    "id": "hg-f18-in-leather-booth-set",
+    "name": "용병 라운지 가죽 부스석",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "mercenary-pub",
+      "booth-seating",
+      "leather-sofa",
+      "lounge",
+      "ale-mugs"
+    ],
+    "description": "다이아몬드 퀼팅 버건디 가죽 마주보기 부스 소파 사이에 성에 낀 생맥주 잔 두 개를 올린 호두나무 테이블을 배치한 용병 라운지 부스석."
+  },
+  {
+    "id": "hg-f18-in-hunter-bunk-pod",
+    "name": "공격대 대기실 2층 수면 벙크",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "dormitory",
+      "bunk-bed",
+      "sleeping-pod",
+      "raid-standby",
+      "ladder"
+    ],
+    "description": "장갑 강철 기둥과 다크우드 프레임 안에 독서등·프라이버시 커튼·우측 사다리를 완비한 공격대 대기실 2층 수면 벙크."
+  },
+  {
+    "id": "hg-f18-in-gun-relic-cabinet",
+    "name": "마공학 총기·단검 보관장",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "armory",
+      "gun-cabinet",
+      "mana-rifle",
+      "relic-dagger",
+      "wire-glass"
+    ],
+    "description": "철망 강화유리 양문 건메탈 캐비닛 내부에 시안 마공학 소총과 룬 권총, 전투 단검을 잠금 보관한 무기고 보관장."
+  },
+  {
+    "id": "hg-f18-in-slate-runner-rug",
+    "name": "길드 복도 네이비 금장 러너",
+    "type": "ground_deco",
+    "place": "ground",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "hallway",
+      "runner-rug",
+      "carpet",
+      "ground",
+      "navy-gold"
+    ],
+    "description": "차분한 다크 슬레이트·네이비 직조 바탕에 금장 테두리와 기하학 마름모 문장 메달리온 3개, 양끝 술을 짠 보행 가능 길드 복도 러너."
+  }
+]

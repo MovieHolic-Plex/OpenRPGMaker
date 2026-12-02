@@ -6,6 +6,10 @@ import type { IntentDeclaration } from "@/ai/intentDeclaration";
 import { matchVillageType, villageTypeById, type VillageType } from "./villageTypeCatalog";
 import { SF_STATION_EXPOSED_TOOLS } from "./sfStationPolicy";
 import { CYBERPUNK_EXPOSED_TOOLS } from "./cyberpunkCityPolicy";
+import { MURIM_EXPOSED_TOOLS } from "./murimWuxiaPolicy";
+import { FARM_VALLEY_EXPOSED_TOOLS } from "./farmValleyPolicy";
+import { HUNTER_GATE_EXPOSED_TOOLS } from "./hunterGatePolicy";
+import { OCCULT_ZOMBIE_EXPOSED_TOOLS } from "./occultZombiePolicy";
 import { PREHISTORIC_EXPOSED_TOOLS } from "./prehistoricPolicy";
 import { DESERT_EAST_EXPOSED_TOOLS } from "./desertEastPolicy";
 import { SNOW_NORTH_EXPOSED_TOOLS } from "./snowNorthPolicy";
@@ -25,6 +29,10 @@ const JOSEON_TOOLS = ["dress_joseon_market", "list_joseon_doors", "link_joseon_i
 const CHIPSET_TOOLS: Record<string, readonly string[]> = {
   sf_station: SF_STATION_EXPOSED_TOOLS,
   cyberpunk_city: CYBERPUNK_EXPOSED_TOOLS,
+  murim_wuxia: MURIM_EXPOSED_TOOLS,
+  farm_valley: FARM_VALLEY_EXPOSED_TOOLS,
+  hunter_gate: HUNTER_GATE_EXPOSED_TOOLS,
+  occult_zombie: OCCULT_ZOMBIE_EXPOSED_TOOLS,
   prehistoric: PREHISTORIC_EXPOSED_TOOLS,
   desert_east: DESERT_EAST_EXPOSED_TOOLS,
   snow_north: [...SNOW_NORTH_EXPOSED_TOOLS, "dress_village_quarter"],

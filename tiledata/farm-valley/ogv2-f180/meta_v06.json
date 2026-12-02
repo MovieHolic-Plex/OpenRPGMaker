@@ -1,0 +1,104 @@
+[
+  {
+    "id": "fm-f18-crop-cabbage-patch",
+    "name": "통배추·양배추 밭",
+    "type": "organic",
+    "place": "ground",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "cabbage",
+      "napa",
+      "vegetable"
+    ],
+    "description": "촉촉하게 일군 두 줄 밭이랑 위로 청록 양배추와 흰 줄기 통배추 6포기가 로제트 잎을 겹겹이 펼친 통배추·양배추 밭."
+  },
+  {
+    "id": "fm-f18-crop-carrot-radish",
+    "name": "당근·알타리무 이랑",
+    "type": "organic",
+    "place": "ground",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "carrot",
+      "radish",
+      "root-vegetable"
+    ],
+    "description": "보슬보슬한 흙이랑 위로 깃털 같은 당근 잎과 주황 당근 어깨, 홍백 알타리무 밑동이 탐스럽게 고개를 내민 당근·알타리무 이랑."
+  },
+  {
+    "id": "fm-f18-crop-potato-ridges",
+    "name": "감자 두둑 이랑",
+    "type": "organic",
+    "place": "ground",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "potato",
+      "tuber",
+      "harvest"
+    ],
+    "description": "높게 북주기를 한 황토 두둑 위로 하얀 감자꽃이 핀 짙은 감자 포기와 모퉁이에 갓 캐낸 황금빛 감자 더미가 놓인 감자 두둑 이랑."
+  },
+  {
+    "id": "fm-f18-crop-melon-patch",
+    "name": "수박·멜론 덩굴밭",
+    "type": "organic",
+    "place": "ground",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "watermelon",
+      "melon",
+      "vine"
+    ],
+    "description": "황금 짚단 멀칭 위로 덩굴손이 뻗어나가며 선명한 줄무늬 수박과 그물 무늬 허니듀 멜론이 탐스럽게 익어가는 수박·멜론 덩굴밭."
+  },
+  {
+    "id": "fm-f18-crop-rice-paddy-plot",
+    "name": "황금 벼 논배미",
+    "type": "organic",
+    "place": "ground",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "rice",
+      "paddy",
+      "grain"
+    ],
+    "description": "풀 돋은 흙 논두렁과 나무 물꼬 안쪽으로 하늘빛이 비치는 얕은 논물 위로 황금빛 벼 이삭이 고개 숙인 황금 벼 논배미."
+  },
+  {
+    "id": "fm-f18-crop-turnip-leek",
+    "name": "순무·대파 텃밭",
+    "type": "organic",
+    "place": "ground",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "turnip",
+      "leek",
+      "scallion"
+    ],
+    "description": "단정하게 가꾼 텃밭 두둑에 빳빳하게 솟은 청록·순백 대파 줄기와 보랏빛 어깨의 둥근 흰 순무가 나란히 자라는 순무·대파 텃밭."
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "hg-f18-in-mana-furnace-core",
+    "name": "청염 마력 단조 용광로",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "armory",
+      "rune-forge",
+      "mana-furnace",
+      "cyan-flame",
+      "crucible",
+      "tall-furniture"
+    ],
+    "description": "티타늄 배기 후드와 압력 게이지, 맹렬히 타오르는 청염 마력 화덕 및 백청색 용융 주괴 도가니를 갖춘 3/4 마력 단조 용광로"
+  },
+  {
+    "id": "hg-f18-in-rune-engraving-bench",
+    "name": "룬 각인 정밀 세공대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "armory",
+      "rune-forge",
+      "engraving-bench",
+      "mana-laser",
+      "workbench",
+      "low-furniture"
+    ],
+    "description": "정밀 마력 레이저 각인 암과 확대 루페, 바이스에 고정되어 푸른 룬이 새겨지는 단검 및 크리스탈 조각정이 놓인 3/4 장갑 강철 세공대"
+  },
+  {
+    "id": "hg-f18-in-legendary-sword-stand",
+    "name": "S급 성유물 도검 진열대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "armory",
+      "auction-hall",
+      "display-case",
+      "s-rank",
+      "rune-blade",
+      "low-furniture"
+    ],
+    "description": "다크골드 프레임 강화유리 진열장 안 진홍색 벨벳 쿠션 위에 S급 룬 대검과 마왕의 쌍단검 한 쌍이 조명 아래 진열된 성유물 도검 진열대"
+  },
+  {
+    "id": "hg-f18-in-armor-mannequin-trio",
+    "name": "헌터 배틀수트 마네킹 3구",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "armory",
+      "mannequin",
+      "battlesuit",
+      "paladin-plate",
+      "assassin-coat",
+      "tall-furniture"
+    ],
+    "description": "시안 업라이트가 점등된 강철 연단 위에 중갑 팔라딘 플레이트, 그림자 암살자 코트, 레인저 엑소 베스트 전투복 마네킹 3구가 거치된 진열대"
+  },
+  {
+    "id": "hg-f18-in-weapon-wall-display",
+    "name": "벽걸이 룬 병기 쇼케이스",
+    "type": "wall_mounted",
+    "w": 4,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "armory",
+      "wall-mounted",
+      "hanging",
+      "weapon-rack",
+      "spear",
+      "crossbow",
+      "gauntlet",
+      "buckler"
+    ],
+    "description": "시안 백라이트가 둘린 티타늄 벽걸이 쇼케이스에 룬 장창, 전술 석궁, 아케인 파워 건틀릿 한 쌍과 룬 버클러 방패가 정돈된 벽걸이 병기장"
+  },
+  {
+    "id": "hg-f18-in-appraisal-counter",
+    "name": "마정석·아티팩트 감정 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "relic-exchange",
+      "auction-hall",
+      "appraisal-counter",
+      "precision-scale",
+      "mana-loupe",
+      "low-furniture"
+    ],
+    "description": "연마된 다크네이비·황동 카운터 위에 진홍색 감정 매트와 마정석 원석, 보석용 마나 루페 조명, 황동 정밀 천칭 저울 및 보안 금고함이 놓인 감정 카운터"
+  },
+  {
+    "id": "hg-f18-in-auction-rostrum-stage",
+    "name": "성유물 경매장 중앙 연단",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "auction-hall",
+      "rostrum",
+      "stage",
+      "podium",
+      "gavel",
+      "relic-pedestal",
+      "tall-furniture"
+    ],
+    "description": "진홍색 카펫과 금장 테두리로 마감된 중앙 계단식 경매 연단 위에 마호가니 의사봉 연설대와 스포트라이트를 받는 강화유리 성유물 좌대가 놓인 중앙 연단"
+  },
+  {
+    "id": "hg-f18-in-velvet-bidding-seats",
+    "name": "VIP 경매 벨벳 좌석열",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "auction-hall",
+      "vip-seating",
+      "velvet-chair",
+      "bidding-paddle",
+      "low-furniture"
+    ],
+    "description": "다이아몬드 퀼팅 진홍색 벨벳 등받이와 조각된 마호가니·황동 팔걸이, 무문자 황금 입찰 패들이 놓인 보조 거치대를 갖춘 4연석 VIP 경매 좌석열"
+  },
+  {
+    "id": "hg-f18-in-crystal-ticker-board",
+    "name": "마정석 시세 전광 보드",
+    "type": "wall_mounted",
+    "w": 4,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "relic-exchange",
+      "auction-hall",
+      "wall-mounted",
+      "hanging",
+      "ticker-board",
+      "sparkline",
+      "mana-crystal"
+    ],
+    "description": "다크 글래스 전광 보드 4분할 화면에 청색·황금·자수정·에메랄드 마정석 결정 아이콘과 등락 스파크라인 차트만 순수 그래픽으로 표시된 무문자 시세 전광판"
+  },
+  {
+    "id": "hg-f18-in-bullion-safe-rack",
+    "name": "금괴·마정석 금고 보관장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "relic-exchange",
+      "vault",
+      "safe-rack",
+      "gold-bullion",
+      "mana-crystal",
+      "tall-furniture"
+    ],
+    "description": "리벳 중량 강철 금고 선반 3단에 반짝이는 순금 골드바 피라미드와 S급 청색·진홍 마정석 특수 봉인 케이스, 마나 코어 실린더가 적재된 금고 보관장"
+  },
+  {
+    "id": "hg-f18-in-sealed-relic-pedestal",
+    "name": "방탄유리 봉인 아티팩트 좌대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "auction-hall",
+      "relic-exchange",
+      "pedestal",
+      "bulletproof-glass",
+      "monarch-relic",
+      "tall-furniture"
+    ],
+    "description": "세로 홈이 조각된 백색 대리석과 황동 기둥 좌대 위 조명 방탄유리 큐브 안에 진홍빛 루비 군주의 성배와 부유하는 황금 반지가 봉인된 아티팩트 좌대"
+  },
+  {
+    "id": "hg-f18-in-teller-glass-booth",
+    "name": "마정석 환전소 방탄 창구",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "relic-exchange",
+      "teller-booth",
+      "security-glass",
+      "exchange-counter",
+      "tall-furniture"
+    ],
+    "description": "황동 인터컴과 패스스루 트레이가 달린 2연장 방탄 보안유리 상부 격벽과 현금 다발·금괴·마정석 트레이가 놓인 장갑 환전소 창구 카운터"
+  }
+]

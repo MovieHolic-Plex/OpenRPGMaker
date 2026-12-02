@@ -350,6 +350,27 @@
       "piecesDir": "tiledata/pirate-isles/ogv2-f180/pieces",
       "packDir": "tiledata/pirate-isles/ogv2-f180/dist-pack",
       "count": 24
+    },
+    {
+      "id": "farm-valley-ogv2-f180",
+      "spec": "tiledata/farm-valley/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/farm-valley/ogv2-f180/pieces",
+      "packDir": "tiledata/farm-valley/ogv2-f180/dist-pack",
+      "count": 121
+    },
+    {
+      "id": "hunter-gate-ogv2-f180",
+      "spec": "tiledata/hunter-gate/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/hunter-gate/ogv2-f180/pieces",
+      "packDir": "tiledata/hunter-gate/ogv2-f180/dist-pack",
+      "count": 132
+    },
+    {
+      "id": "occult-zombie-ogv2-f180",
+      "spec": "tiledata/occult-zombie/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/occult-zombie/ogv2-f180/pieces",
+      "packDir": "tiledata/occult-zombie/ogv2-f180/dist-pack",
+      "count": 140
     }
   ]
 }

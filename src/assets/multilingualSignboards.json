@@ -1,0 +1,2975 @@
+{
+  "version": 1,
+  "locales": [
+    "ko",
+    "en",
+    "ja",
+    "zh"
+  ],
+  "entries": [
+    {
+      "kitId": "fm-bld-farmers-market-hall",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 5,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "wheat",
+      "labels": {
+        "ko": "별빛직판장",
+        "en": "FARM MARKET",
+        "ja": "星光直売所",
+        "zh": "星光农贸"
+      },
+      "overlayKits": {
+        "ko": "fm-sign-ko-farmers-market"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-seed-general-store",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "herb",
+      "labels": {
+        "ko": "푸른종자상회",
+        "en": "SEED & FEED",
+        "ja": "青葉種苗店",
+        "zh": "青叶种苗店"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-dairy-creamery",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "mug",
+      "labels": {
+        "ko": "목장치즈공방",
+        "en": "CREAMERY",
+        "ja": "牧場チーズ工房",
+        "zh": "牧场奶酪坊"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-village-bakery",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "wheat",
+      "labels": {
+        "ko": "밀밭화덕빵집",
+        "en": "MILL BAKERY",
+        "ja": "麦畑ベーカリー",
+        "zh": "麦田烘焙坊"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-cider-tavern-inn",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "mug",
+      "labels": {
+        "ko": "황금사과여관",
+        "en": "CIDER INN",
+        "ja": "林檎亭宿屋",
+        "zh": "金苹果旅馆"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-country-smithy",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "무쇠농기구방",
+        "en": "FARM SMITHY",
+        "ja": "野鍛冶工房",
+        "zh": "乡村铁匠铺"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-animal-vet-clinic",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "초원동물병원",
+        "en": "VET CLINIC",
+        "ja": "草原動物病院",
+        "zh": "草原兽医站"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-town-grange-hall",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "bell",
+      "labels": {
+        "ko": "풍년마을회관",
+        "en": "GRANGE HALL",
+        "ja": "豊年村役場",
+        "zh": "丰年村公所"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-horse-riding-stable",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "shield",
+      "labels": {
+        "ko": "바람갈기마구간",
+        "en": "HORSE STABLE",
+        "ja": "風鬣厩舎",
+        "zh": "疾风马厩"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-riverside-millhouse",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "gear",
+      "labels": {
+        "ko": "물레방앗간",
+        "en": "WATER MILL",
+        "ja": "水車製粉所",
+        "zh": "水车磨坊"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-honey-apiary-shed",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "potion",
+      "labels": {
+        "ko": "햇살양봉원",
+        "en": "HONEY APIARY",
+        "ja": "陽だまり養蜂",
+        "zh": "暖阳蜂房"
+      }
+    },
+    {
+      "kitId": "fm-f18-bld-flower-conservatory",
+      "tilesetId": "farm_valley",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "farm_wood",
+      "emblem": "herb",
+      "labels": {
+        "ko": "유리꽃온실",
+        "en": "FLORA HOUSE",
+        "ja": "硝子花温室",
+        "zh": "琉璃花房"
+      }
+    },
+    {
+      "kitId": "hg-bld-hunter-assoc-hq",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 6,
+      "w": 5,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "shield",
+      "labels": {
+        "ko": "대한헌터협회",
+        "en": "HUNTER HQ",
+        "ja": "ハンター協会",
+        "zh": "猎人协会"
+      },
+      "overlayKits": {
+        "ko": "hg-sign-ko-assoc-hq"
+      }
+    },
+    {
+      "kitId": "hg-bld-top-guild-tower",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "sword",
+      "labels": {
+        "ko": "아크길드타워",
+        "en": "S-GUILD HQ",
+        "ja": "アークギルド",
+        "zh": "方舟公会塔"
+      },
+      "overlayKits": {
+        "ko": "hg-sign-ko-guild-tower"
+      }
+    },
+    {
+      "kitId": "hg-bld-mana-crystal-exchange",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 5,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "마정석거래소",
+        "en": "MANA EXCH",
+        "ja": "魔晶石取引所",
+        "zh": "魔晶交易所"
+      },
+      "overlayKits": {
+        "ko": "hg-sign-ko-mana-exchange"
+      }
+    },
+    {
+      "kitId": "hg-bld-artifact-armory-shop",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "sword",
+      "labels": {
+        "ko": "성유물무구점",
+        "en": "RELIC ARMS",
+        "ja": "聖遺物武具店",
+        "zh": "圣遗武装店"
+      },
+      "overlayKits": {
+        "ko": "hg-sign-ko-artifact-shop"
+      }
+    },
+    {
+      "kitId": "hg-bld-awakening-clinic",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "마력회복센터",
+        "en": "MANA CLINIC",
+        "ja": "魔力回復院",
+        "zh": "魔力康复院"
+      },
+      "overlayKits": {
+        "ko": "hg-sign-ko-awakening-clinic"
+      }
+    },
+    {
+      "kitId": "hg-bld-raid-outpost-bunker",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "shield",
+      "labels": {
+        "ko": "게이트통제소",
+        "en": "RAID BUNKER",
+        "ja": "ゲート指令所",
+        "zh": "裂隙指挥所"
+      },
+      "overlayKits": {
+        "ko": "hg-sign-ko-raid-outpost"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-hunter-academy",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "star",
+      "labels": {
+        "ko": "헌터아카데미",
+        "en": "ACADEMY",
+        "ja": "ハンター学園",
+        "zh": "猎人学院"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-relic-auction-house",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "coin",
+      "labels": {
+        "ko": "유물경매장",
+        "en": "AUCTION HALL",
+        "ja": "遺物競売場",
+        "zh": "遗物拍卖行"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-rune-forge-workshop",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "룬단조공방",
+        "en": "RUNE FORGE",
+        "ja": "ルーン鍛冶場",
+        "zh": "符文锻造坊"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-elixir-alchemy-lab",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "potion",
+      "labels": {
+        "ko": "엘릭서연구소",
+        "en": "ELIXIR LAB",
+        "ja": "霊薬研究所",
+        "zh": "灵药研究所"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-black-market-den",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "key",
+      "labels": {
+        "ko": "그림자거래소",
+        "en": "BLACK MARKET",
+        "ja": "闇ブローカー",
+        "zh": "暗影黑市"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-gate-monitoring-center",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "차원관측국",
+        "en": "GATE RADAR",
+        "ja": "次元観測局",
+        "zh": "次元监测局"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-hunter-med-center",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "이능응급의료원",
+        "en": "HUNTER MED",
+        "ja": "異能救急院",
+        "zh": "异能急救院"
+      }
+    },
+    {
+      "kitId": "hg-f18-bld-mercenary-pub-lounge",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "mug",
+      "labels": {
+        "ko": "뱅가드펍",
+        "en": "HUNTER PUB",
+        "ja": "傭兵酒場",
+        "zh": "先锋猎人吧"
+      }
+    },
+    {
+      "kitId": "hg-f18-str-gate-containment-arch",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 1,
+      "w": 3,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "shield",
+      "labels": {
+        "ko": "위험통제구역",
+        "en": "GATE ZONE",
+        "ja": "封鎖ゲート",
+        "zh": "裂隙封锁区"
+      }
+    },
+    {
+      "kitId": "hg-f18-str-raid-command-tent",
+      "tilesetId": "hunter_gate",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "hunter_steel",
+      "emblem": "star",
+      "labels": {
+        "ko": "레이드지휘소",
+        "en": "RAID HQ",
+        "ja": "討伐本部幕舎",
+        "zh": "讨伐指挥帐"
+      }
+    },
+    {
+      "kitId": "oz-bld-abandoned-hospital",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 6,
+      "w": 5,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "세광종합병원",
+        "en": "SEGWANG MED",
+        "ja": "世光総合病院",
+        "zh": "世光综合医院"
+      },
+      "overlayKits": {
+        "ko": "oz-sign-ko-hospital"
+      }
+    },
+    {
+      "kitId": "oz-bld-shaman-shrine",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "ward",
+      "labels": {
+        "ko": "천지신당",
+        "en": "SPIRIT SHRINE",
+        "ja": "天地神堂",
+        "zh": "天地神堂"
+      },
+      "overlayKits": {
+        "ko": "oz-sign-ko-shaman-shrine"
+      }
+    },
+    {
+      "kitId": "oz-bld-looted-mart",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 5,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "coin",
+      "labels": {
+        "ko": "우리할인마트",
+        "en": "WOORI MART",
+        "ja": "ウリマート",
+        "zh": "友利超市"
+      },
+      "overlayKits": {
+        "ko": "oz-sign-ko-looted-mart"
+      }
+    },
+    {
+      "kitId": "oz-bld-military-checkpoint",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 1,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "shield",
+      "labels": {
+        "ko": "방역통제초소",
+        "en": "QUARANTINE",
+        "ja": "防疫検問所",
+        "zh": "防疫检问所"
+      },
+      "overlayKits": {
+        "ko": "oz-sign-ko-checkpoint"
+      }
+    },
+    {
+      "kitId": "oz-bld-subway-shelter-entrance",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "lantern",
+      "labels": {
+        "ko": "지하대피소",
+        "en": "SHELTER",
+        "ja": "地下避難所",
+        "zh": "地铁避难所"
+      },
+      "overlayKits": {
+        "ko": "oz-sign-ko-subway-shelter"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-quarantined-highschool",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "book",
+      "labels": {
+        "ko": "세광고교",
+        "en": "HIGH SCHOOL",
+        "ja": "世光高校",
+        "zh": "世光高中"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-barricaded-police-box",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "shield",
+      "labels": {
+        "ko": "중앙파출소",
+        "en": "POLICE BOX",
+        "ja": "中央交番",
+        "zh": "中央派出所"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-sealed-pharmacy",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "푸른십자약국",
+        "en": "PHARMACY",
+        "ja": "緑十字薬局",
+        "zh": "绿十字药房"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-shuttered-convenience",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "mug",
+      "labels": {
+        "ko": "별빛편의점",
+        "en": "24H MART",
+        "ja": "24Hコンビニ",
+        "zh": "星光便利店"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-mountain-bell-pavilion",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "bell",
+      "labels": {
+        "ko": "봉인범종각",
+        "en": "BELL SHRINE",
+        "ja": "封印鐘楼閣",
+        "zh": "封印钟楼阁"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-occult-bookshop",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "book",
+      "labels": {
+        "ko": "기담고서점",
+        "en": "OCCULT BOOKS",
+        "ja": "怪談古書店",
+        "zh": "怪谈古书店"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-funeral-memorial-hall",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "lantern",
+      "labels": {
+        "ko": "평안장례식장",
+        "en": "MEMORIAL",
+        "ja": "平安斎場",
+        "zh": "平安殡仪馆"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-fire-rescue-station",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "shield",
+      "labels": {
+        "ko": "119안전센터",
+        "en": "FIRE RESCUE",
+        "ja": "消防救助署",
+        "zh": "消防救援站"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-rooftop-survivor-shack",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "star",
+      "labels": {
+        "ko": "옥상구조캠프",
+        "en": "SOS CAMP",
+        "ja": "屋上救難所",
+        "zh": "天台求救营"
+      }
+    },
+    {
+      "kitId": "oz-f18-bld-bamboo-hermit-hut",
+      "tilesetId": "occult_zombie",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 2,
+      "h": 1,
+      "style": "occult_grime",
+      "emblem": "ward",
+      "labels": {
+        "ko": "산신부적암",
+        "en": "TALISMAN HUT",
+        "ja": "護符山庵",
+        "zh": "护符山庵"
+      }
+    },
+    {
+      "kitId": "mu-w12-escort-bureau",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "shield",
+      "labels": {
+        "ko": "용문표국",
+        "en": "ESCORT HQ",
+        "ja": "龍門鏢局",
+        "zh": "龙门镖局"
+      },
+      "overlayKits": {
+        "ko": "mu-sign-ko-escort-hq"
+      }
+    },
+    {
+      "kitId": "mu-w12-grand-inn-2f",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 5,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "mug",
+      "labels": {
+        "ko": "태화객잔",
+        "en": "TAIHUA INN",
+        "ja": "太和客棧",
+        "zh": "太和客栈"
+      },
+      "overlayKits": {
+        "ko": "mu-sign-ko-grand-inn"
+      }
+    },
+    {
+      "kitId": "mu-w12-courtesan-pavilion",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "lantern",
+      "labels": {
+        "ko": "취홍루",
+        "en": "PEONY HALL",
+        "ja": "酔紅楼",
+        "zh": "醉红楼"
+      },
+      "overlayKits": {
+        "ko": "mu-sign-ko-courtesan-pavilion"
+      }
+    },
+    {
+      "kitId": "mu-w12-black-market-den",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "coin",
+      "labels": {
+        "ko": "귀시전당포",
+        "en": "GHOST PAWN",
+        "ja": "鬼市質屋",
+        "zh": "鬼市当铺"
+      },
+      "overlayKits": {
+        "ko": "mu-sign-ko-black-market"
+      }
+    },
+    {
+      "kitId": "mu-w12-herb-drying-pavilion",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "herb",
+      "labels": {
+        "ko": "약왕의관",
+        "en": "HERB HALL",
+        "ja": "薬王医館",
+        "zh": "药王医馆"
+      },
+      "overlayKits": {
+        "ko": "mu-sign-ko-herb-pavilion"
+      }
+    },
+    {
+      "kitId": "mu-w12-sutra-pagoda",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 6,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "scroll",
+      "labels": {
+        "ko": "장경각",
+        "en": "SUTRA TOWER",
+        "ja": "蔵経閣",
+        "zh": "藏经阁"
+      },
+      "overlayKits": {
+        "ko": "mu-sign-ko-sutra-pagoda"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-orthodox-master-hall",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "sword",
+      "labels": {
+        "ko": "정무대전",
+        "en": "SECT HALL",
+        "ja": "正武大殿",
+        "zh": "正武大殿"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-divine-sword-forge",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "신병주검각",
+        "en": "SWORD FORGE",
+        "ja": "神兵鋳剣閣",
+        "zh": "神兵铸剑阁"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-jianghu-money-house",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "coin",
+      "labels": {
+        "ko": "사해전장",
+        "en": "SILVER BANK",
+        "ja": "四海銭荘",
+        "zh": "四海钱庄"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-unorthodox-venom-hall",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "potion",
+      "labels": {
+        "ko": "만독기관각",
+        "en": "VENOM HALL",
+        "ja": "万毒機関閣",
+        "zh": "万毒机关阁"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-silk-brocade-atelier",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "scroll",
+      "labels": {
+        "ko": "운금비단방",
+        "en": "SILK HOUSE",
+        "ja": "雲錦綢緞坊",
+        "zh": "云锦绸缎坊"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-escort-horse-stables",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "shield",
+      "labels": {
+        "ko": "천리마구간",
+        "en": "WAR STABLE",
+        "ja": "千里馬廐",
+        "zh": "千里马厩"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-martial-duel-pavilion",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "sword",
+      "labels": {
+        "ko": "천하비무대",
+        "en": "DUEL STAGE",
+        "ja": "天下比武台",
+        "zh": "天下比武台"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-mechanism-trap-tower",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "gear",
+      "labels": {
+        "ko": "기관감시루",
+        "en": "TRAP TOWER",
+        "ja": "機関望楼",
+        "zh": "机关望楼"
+      }
+    },
+    {
+      "kitId": "mu-f18-bld-shadow-assassin-pavilion",
+      "tilesetId": "murim_wuxia",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "murim_lacquer",
+      "emblem": "key",
+      "labels": {
+        "ko": "영자암살루",
+        "en": "SHADOW DEN",
+        "ja": "影字暗殺楼",
+        "zh": "影字暗杀楼"
+      }
+    },
+    {
+      "kitId": "wl-w12-scrap-saloon-bar",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 0,
+      "w": 3,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "mug",
+      "labels": {
+        "ko": "녹슨고철주점",
+        "en": "RUST SALOON",
+        "ja": "錆鉄サルーン",
+        "zh": "锈铁废土酒馆"
+      },
+      "overlayKits": {
+        "ko": "wl-sign-ko-saloon"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-thunderdome-arena-gate",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "sword",
+      "labels": {
+        "ko": "썬더돔투기장",
+        "en": "THUNDERDOME",
+        "ja": "サンダードーム",
+        "zh": "雷霆角斗场"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-railcar-diner-shack",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 0,
+      "w": 4,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "bowl",
+      "labels": {
+        "ko": "폐객차식당",
+        "en": "RAIL DINER",
+        "ja": "廃車両ダイナー",
+        "zh": "废车厢餐吧"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-rad-medbay-clinic",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "방사능의무동",
+        "en": "RAD MEDBAY",
+        "ja": "除染救護所",
+        "zh": "辐射急救站"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-hydro-greenhouse-dome",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "herb",
+      "labels": {
+        "ko": "수경재배온실",
+        "en": "HYDRO DOME",
+        "ja": "水耕栽培ドーム",
+        "zh": "水培生态穹顶"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-rig-garage-workshop",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "gear",
+      "labels": {
+        "ko": "고철차량정비고",
+        "en": "RIG GARAGE",
+        "ja": "改造車整備庫",
+        "zh": "战车改装厂"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-gun-ammo-armory",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "shield",
+      "labels": {
+        "ko": "탄약무기고",
+        "en": "AMMO DEPOT",
+        "ja": "弾薬武器庫",
+        "zh": "弹药军火库"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-mutant-bio-research-pod",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "potion",
+      "labels": {
+        "ko": "변이격리연구돔",
+        "en": "BIO LAB POD",
+        "ja": "変異隔離ラボ",
+        "zh": "变异研究舱"
+      }
+    },
+    {
+      "kitId": "wl-f18-bld-water-purifier-pump-house",
+      "tilesetId": "wasteland_ruins",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "wasteland_rust",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "정수펌프실",
+        "en": "CLEAN WATER",
+        "ja": "浄水ポンプ所",
+        "zh": "净水泵站"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-aether-sanctum",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "에테르성소",
+        "en": "SKY SANCTUM",
+        "ja": "蒼穹聖堂",
+        "zh": "苍穹以太圣所"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-airship-guild-hall",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "anchor",
+      "labels": {
+        "ko": "비공정길드",
+        "en": "SKY GUILD",
+        "ja": "飛空艇ギルド",
+        "zh": "飞空艇公会"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-cloud-inn-tavern",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "mug",
+      "labels": {
+        "ko": "구름항구여관",
+        "en": "CLOUD INN",
+        "ja": "雲港の宿屋",
+        "zh": "云港旅馆"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-wind-smithy-forge",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "바람대장간",
+        "en": "WIND FORGE",
+        "ja": "風車鍛冶工房",
+        "zh": "风车铁匠铺"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-star-observatory",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "star",
+      "labels": {
+        "ko": "별자리천문대",
+        "en": "OBSERVATORY",
+        "ja": "星見天文台",
+        "zh": "观星天文台"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-crystal-apothecary",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "potion",
+      "labels": {
+        "ko": "수정연금약방",
+        "en": "CRYSTAL LAB",
+        "ja": "結晶錬金薬房",
+        "zh": "水晶炼金药房"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-sky-merchant-bazaar",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "coin",
+      "labels": {
+        "ko": "천공교역상회",
+        "en": "SKY BAZAAR",
+        "ja": "天空交易商会",
+        "zh": "天空贸易商会"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-airship-hangar-bay",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "gear",
+      "labels": {
+        "ko": "비공정격납고",
+        "en": "SKY HANGAR",
+        "ja": "飛空艇格納庫",
+        "zh": "飞空艇机库"
+      }
+    },
+    {
+      "kitId": "si-f18-bld-cartographer-hall",
+      "tilesetId": "sky_island",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 2,
+      "h": 1,
+      "style": "sky_aether",
+      "emblem": "scroll",
+      "labels": {
+        "ko": "천공해도관",
+        "en": "CHART HALL",
+        "ja": "天空海図館",
+        "zh": "天空星图馆"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-mammoth-chieftain-hall",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "star",
+      "labels": {
+        "ko": "엄니족장회관",
+        "en": "CHIEF HALL",
+        "ja": "巨牙族長館",
+        "zh": "巨牙酋长厅"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-obsidian-flint-smithy",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "흑요석공방",
+        "en": "FLINT FORGE",
+        "ja": "黒曜石工房",
+        "zh": "黑曜石工坊"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-shaman-spirit-cave",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "ward",
+      "labels": {
+        "ko": "정령주술동굴",
+        "en": "SPIRIT CAVE",
+        "ja": "精霊呪術窟",
+        "zh": "精灵巫术洞"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-hunter-longhouse",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "sword",
+      "labels": {
+        "ko": "사냥꾼장옥",
+        "en": "HUNTER LODGE",
+        "ja": "狩人の長屋",
+        "zh": "猎人长屋"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-dino-tamer-corral-lodge",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "shield",
+      "labels": {
+        "ko": "공룡조련산장",
+        "en": "DINO CORRAL",
+        "ja": "恐竜調教小屋",
+        "zh": "恐龙驯养屋"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-amber-shell-trader",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "coin",
+      "labels": {
+        "ko": "호박교역소",
+        "en": "AMBER TRADE",
+        "ja": "琥珀交易処",
+        "zh": "琥珀交易站"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-herbalist-medicine-hut",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "herb",
+      "labels": {
+        "ko": "원시약초막",
+        "en": "HERB HUT",
+        "ja": "薬草師の小屋",
+        "zh": "草药师木屋"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-meat-smokehouse",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 2,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "bowl",
+      "labels": {
+        "ko": "훈제건조장",
+        "en": "SMOKEHOUSE",
+        "ja": "燻製乾燥小屋",
+        "zh": "熏肉干燥屋"
+      }
+    },
+    {
+      "kitId": "pr-f18-bld-clay-pottery-kiln-hut",
+      "tilesetId": "prehistoric",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "style": "prehistoric_totem",
+      "emblem": "potion",
+      "labels": {
+        "ko": "적토토기가마",
+        "en": "CLAY KILN",
+        "ja": "赤土土器窯",
+        "zh": "红土陶器窑"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-jarl-mead-great-hall",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "mug",
+      "labels": {
+        "ko": "서리늑대회당",
+        "en": "MEAD HALL",
+        "ja": "霜狼の大広間",
+        "zh": "霜狼蜜酒大厅"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-frost-rune-cathedral",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 5,
+      "w": 3,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "star",
+      "labels": {
+        "ko": "빙하룬성당",
+        "en": "FROST ABBEY",
+        "ja": "氷河ルーン聖堂",
+        "zh": "冰川符文圣堂"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-dwarven-snow-forge",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "서리강철공방",
+        "en": "FROST FORGE",
+        "ja": "氷鉄ドワーフ炉",
+        "zh": "霜铁矮人锻坊"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-arctic-hunter-guild",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "sword",
+      "labels": {
+        "ko": "설원사냥길드",
+        "en": "HUNTER LODGE",
+        "ja": "雪原狩猟ギルド",
+        "zh": "雪原狩猎公会"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-icebreaker-wharf-house",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "anchor",
+      "labels": {
+        "ko": "피오르부두창고",
+        "en": "FJORD WHARF",
+        "ja": "氷海埠頭倉庫",
+        "zh": "峡湾破冰船坞"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-snow-onsen-bathhouse",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "potion",
+      "labels": {
+        "ko": "설산노천온천",
+        "en": "HOT SPRINGS",
+        "ja": "雪見露天温泉",
+        "zh": "雪山露天温泉"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-fur-apothecary-shop",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "herb",
+      "labels": {
+        "ko": "북방모피약방",
+        "en": "FUR & HERBS",
+        "ja": "北方毛皮薬房",
+        "zh": "北方毛皮药房"
+      }
+    },
+    {
+      "kitId": "sn-f18-bld-husky-sled-kennel",
+      "tilesetId": "snow_north",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "style": "nordic_timber",
+      "emblem": "shield",
+      "labels": {
+        "ko": "개썰매역참",
+        "en": "SLED STATION",
+        "ja": "犬橇宿場",
+        "zh": "雪橇犬驿站"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-tenshu-castle-keep",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 6,
+      "w": 2,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "shield",
+      "labels": {
+        "ko": "백로천수각",
+        "en": "CASTLE KEEP",
+        "ja": "白鷺天守閣",
+        "zh": "白鹭天守阁"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-samurai-bukeyashiki-gate",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 3,
+      "w": 2,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "sword",
+      "labels": {
+        "ko": "무가저택문",
+        "en": "SAMURAI GATE",
+        "ja": "武家屋敷門",
+        "zh": "武家宅邸门"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-katana-swordsmith-kajiya",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "명검카지야",
+        "en": "BLADE SMITH",
+        "ja": "名刀鍛冶屋",
+        "zh": "名刀锻冶屋"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-sake-brewery-sakagura",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "mug",
+      "labels": {
+        "ko": "청주양조장",
+        "en": "SAKE BREWERY",
+        "ja": "銘酒酒蔵",
+        "zh": "清酒酿造藏"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-kabuki-shibai-theater",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "lantern",
+      "labels": {
+        "ko": "에도가부키좌",
+        "en": "KABUKI STAGE",
+        "ja": "江戸歌舞伎座",
+        "zh": "江户歌舞伎座"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-tanegashima-gun-arsenal",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "gear",
+      "labels": {
+        "ko": "화약철포고",
+        "en": "GUN ARSENAL",
+        "ja": "鉄砲火薬庫",
+        "zh": "铁炮火药库"
+      }
+    },
+    {
+      "kitId": "se-f18-bld-shinobi-karakuri-yashiki",
+      "tilesetId": "sengoku_edo",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "sengoku_noren",
+      "emblem": "key",
+      "labels": {
+        "ko": "인법비밀저택",
+        "en": "SHINOBI DEN",
+        "ja": "忍法絡繰屋敷",
+        "zh": "忍法机关屋"
+      }
+    },
+    {
+      "kitId": "pi-f18-bld-shipwreck-rum-tavern",
+      "tilesetId": "pirate_isles",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "pirate_driftwood",
+      "emblem": "mug",
+      "labels": {
+        "ko": "검은닻주점",
+        "en": "BLACK ANCHOR",
+        "ja": "黒錨酒場",
+        "zh": "黑锚朗姆酒馆"
+      }
+    },
+    {
+      "kitId": "pi-f18-bld-governor-bastion-fort",
+      "tilesetId": "pirate_isles",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "pirate_driftwood",
+      "emblem": "shield",
+      "labels": {
+        "ko": "총독부요새",
+        "en": "FORT BASTION",
+        "ja": "総督府砦",
+        "zh": "总督府堡垒"
+      }
+    },
+    {
+      "kitId": "pi-f18-bld-smuggler-cove-warehouse",
+      "tilesetId": "pirate_isles",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "pirate_driftwood",
+      "emblem": "anchor",
+      "labels": {
+        "ko": "암초밀수창고",
+        "en": "COVE DEPOT",
+        "ja": "暗礁密輸庫",
+        "zh": "暗礁走私仓"
+      }
+    },
+    {
+      "kitId": "pi-f18-bld-cartographer-compass-shop",
+      "tilesetId": "pirate_isles",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "pirate_driftwood",
+      "emblem": "anchor",
+      "labels": {
+        "ko": "해도나침반점",
+        "en": "SEA CHARTS",
+        "ja": "海図羅針盤店",
+        "zh": "海图罗盘店"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-subway-neon-entrance",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 2,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "star",
+      "labels": {
+        "ko": "네온메트로",
+        "en": "METRO LINE",
+        "ja": "ネオン地下鉄",
+        "zh": "霓虹地铁站"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-01",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "bowl",
+      "labels": {
+        "ko": "전뇌심야라멘",
+        "en": "CYBER RAMEN",
+        "ja": "電脳深夜拉麺",
+        "zh": "赛博深夜拉面"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-02",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "크롬리퍼닥",
+        "en": "RIPPERDOC",
+        "ja": "クロム義体医",
+        "zh": "义体诊所"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-03",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "mug",
+      "labels": {
+        "ko": "네온24편의점",
+        "en": "NEON MART 24",
+        "ja": "ネオン24売店",
+        "zh": "霓虹24便利店"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-04",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "coin",
+      "labels": {
+        "ko": "구룡전당포",
+        "en": "CYBER PAWN",
+        "ja": "九龍電脳質屋",
+        "zh": "九龙电子当铺"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-05",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "넷러너카페",
+        "en": "NET CAFE",
+        "ja": "ネット潜入喫茶",
+        "zh": "黑客潜行咖啡"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-06",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "gear",
+      "labels": {
+        "ko": "드론임플란트",
+        "en": "DRONE TECH",
+        "ja": "ドローン義肢",
+        "zh": "无人机义肢坊"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-07",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "coin",
+      "labels": {
+        "ko": "크라운상회",
+        "en": "CROWN TRADE",
+        "ja": "クラウン商会",
+        "zh": "皇冠黑市商行"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-08",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 5,
+      "w": 4,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "lantern",
+      "labels": {
+        "ko": "구룡캡슐하숙",
+        "en": "CAPSULE HAB",
+        "ja": "九龍カプセル宿",
+        "zh": "九龙胶囊公寓"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-09",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "mug",
+      "labels": {
+        "ko": "신스웨이브바",
+        "en": "SYNTH CLUB",
+        "ja": "シンス夜想曲",
+        "zh": "合成波夜店"
+      }
+    },
+    {
+      "kitId": "cp-v1-bld-10",
+      "tilesetId": "cyberpunk_city",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "cyberpunk_neon",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "메가메디마트",
+        "en": "MEDIMART",
+        "ja": "メガ医薬マート",
+        "zh": "巨企医药超市"
+      }
+    },
+    {
+      "kitId": "sp-shop-gears",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 6,
+      "w": 2,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "gear",
+      "labels": {
+        "ko": "황동태엽상점",
+        "en": "GEARWORKS",
+        "ja": "真鍮歯車商会",
+        "zh": "黄铜齿轮店"
+      }
+    },
+    {
+      "kitId": "sp-inn",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 7,
+      "w": 4,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "key",
+      "labels": {
+        "ko": "증기역참여관",
+        "en": "GRAND INN",
+        "ja": "蒸気宿場ホテル",
+        "zh": "蒸汽驿站旅馆"
+      }
+    },
+    {
+      "kitId": "sp-tavern",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 5,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "mug",
+      "labels": {
+        "ko": "코그앤피스톤",
+        "en": "PISTON PUB",
+        "ja": "歯車と蒸気亭",
+        "zh": "齿轮活塞酒馆"
+      }
+    },
+    {
+      "kitId": "sp-station",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 5,
+      "w": 4,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "bell",
+      "labels": {
+        "ko": "중앙증기역",
+        "en": "STEAM STN",
+        "ja": "中央蒸気駅",
+        "zh": "中央蒸汽火车站"
+      }
+    },
+    {
+      "kitId": "sp-guild-hall",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 7,
+      "w": 4,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "shield",
+      "labels": {
+        "ko": "발명가조합관",
+        "en": "GUILD HALL",
+        "ja": "発明家組合館",
+        "zh": "发明家公会厅"
+      }
+    },
+    {
+      "kitId": "sp-workshop",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "anvil",
+      "labels": {
+        "ko": "보일러기공소",
+        "en": "IRON WORKS",
+        "ja": "蒸気機工工房",
+        "zh": "蒸汽机工坊"
+      }
+    },
+    {
+      "kitId": "sp-lab",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "potion",
+      "labels": {
+        "ko": "전류연금원",
+        "en": "TESLA LAB",
+        "ja": "電弧錬金研",
+        "zh": "电弧炼金院"
+      }
+    },
+    {
+      "kitId": "sp-v4-viaduct-station",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "bell",
+      "labels": {
+        "ko": "고가철도역",
+        "en": "VIADUCT STN",
+        "ja": "高架鉄道駅",
+        "zh": "高架铁路车站"
+      }
+    },
+    {
+      "kitId": "sp-v2-house-02",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "gear",
+      "labels": {
+        "ko": "왕립시계공방",
+        "en": "CLOCKMAKER",
+        "ja": "王立時計工房",
+        "zh": "皇家钟表坊"
+      }
+    },
+    {
+      "kitId": "sp-v2-house-03",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "gear",
+      "labels": {
+        "ko": "오토마톤공방",
+        "en": "AUTOMATA",
+        "ja": "自動人形工房",
+        "zh": "自动人偶工坊"
+      }
+    },
+    {
+      "kitId": "sp-v2-house-04",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "테슬라약방",
+        "en": "ETHER APOTH",
+        "ja": "エーテル薬局",
+        "zh": "以太炼金药房"
+      }
+    },
+    {
+      "kitId": "sp-v2-house-05",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "wheat",
+      "labels": {
+        "ko": "스팀베이커리",
+        "en": "STEAM CAFE",
+        "ja": "蒸気珈琲パン",
+        "zh": "蒸汽咖啡烘焙"
+      }
+    },
+    {
+      "kitId": "sp-v2-house-07",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "mug",
+      "labels": {
+        "ko": "브래스그리핀",
+        "en": "GRIFFIN PUB",
+        "ja": "真鍮グリフィン亭",
+        "zh": "黄铜狮鹫酒馆"
+      }
+    },
+    {
+      "kitId": "sp-v2-house-10",
+      "tilesetId": "steampunk_city",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 5,
+      "w": 3,
+      "h": 1,
+      "style": "steampunk_brass",
+      "emblem": "scroll",
+      "labels": {
+        "ko": "왕립양장백화",
+        "en": "ROYAL EMPOR",
+        "ja": "王立百貨商会",
+        "zh": "皇家百货商行"
+      }
+    },
+    {
+      "kitId": "wz-post-kit-office",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "scroll",
+      "labels": {
+        "ko": "부엉이우체국",
+        "en": "OWL POST",
+        "ja": "梟郵便局",
+        "zh": "猫头鹰邮局"
+      }
+    },
+    {
+      "kitId": "wz-ogv2-bld-wand-shop",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "star",
+      "labels": {
+        "ko": "지팡이장인점",
+        "en": "WANDMAKER",
+        "ja": "魔法杖工房",
+        "zh": "魔杖匠人店"
+      }
+    },
+    {
+      "kitId": "wz-ogv2-bld-apothecary-magic",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "potion",
+      "labels": {
+        "ko": "마법약재상",
+        "en": "APOTHECARY",
+        "ja": "魔法薬材店",
+        "zh": "魔药材料行"
+      }
+    },
+    {
+      "kitId": "wz-ogv2-bld-owl-post-tower",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 5,
+      "w": 2,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "bell",
+      "labels": {
+        "ko": "부엉이우편탑",
+        "en": "OWL TOWER",
+        "ja": "梟郵便塔",
+        "zh": "猫头鹰邮政塔"
+      }
+    },
+    {
+      "kitId": "wz-v2-bld-great-hall",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 5,
+      "w": 4,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "star",
+      "labels": {
+        "ko": "마법대연회장",
+        "en": "GREAT HALL",
+        "ja": "魔法大広間",
+        "zh": "魔法大礼堂"
+      }
+    },
+    {
+      "kitId": "wz-v2-bld-greenhouse",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "herb",
+      "labels": {
+        "ko": "약초학온실동",
+        "en": "HERBOLOGY",
+        "ja": "薬草学温室",
+        "zh": "草药学温室"
+      }
+    },
+    {
+      "kitId": "wz-v2-bld-honeydukes",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "mug",
+      "labels": {
+        "ko": "허니듀크과자",
+        "en": "HONEYDUKES",
+        "ja": "魔法菓子店",
+        "zh": "蜂蜜公爵糖果"
+      }
+    },
+    {
+      "kitId": "wz-v2-bld-three-broomsticks",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "mug",
+      "labels": {
+        "ko": "스리브룸주점",
+        "en": "3 BROOMS",
+        "ja": "三本の箒酒場",
+        "zh": "三把扫帚酒吧"
+      }
+    },
+    {
+      "kitId": "wz-v2-bld-tome-scroll-shop",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "book",
+      "labels": {
+        "ko": "마도서고서점",
+        "en": "TOME SHOP",
+        "ja": "魔導書古書店",
+        "zh": "魔导书古书店"
+      }
+    },
+    {
+      "kitId": "wz-v2-bld-joke-shop",
+      "tilesetId": "wizarding_world",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "wizarding_gilt",
+      "emblem": "star",
+      "labels": {
+        "ko": "마법장난감점",
+        "en": "JOKE SHOP",
+        "ja": "魔法悪戯玩具",
+        "zh": "魔法笑话玩具店"
+      }
+    },
+    {
+      "kitId": "mc-bld-school-8",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 8,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "book",
+      "labels": {
+        "ko": "청운고교본관",
+        "en": "MAIN SCHOOL",
+        "ja": "青雲高校本館",
+        "zh": "青云高中主楼"
+      }
+    },
+    {
+      "kitId": "mc-bld-hall-9",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 6,
+      "w": 3,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "book",
+      "labels": {
+        "ko": "인문대강의동",
+        "en": "LECTURE HALL",
+        "ja": "人文学講義棟",
+        "zh": "人文教学楼"
+      }
+    },
+    {
+      "kitId": "mc-bld-admin",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "shield",
+      "labels": {
+        "ko": "대학본부청사",
+        "en": "ADMIN HALL",
+        "ja": "大学本部棟",
+        "zh": "大学行政主楼"
+      }
+    },
+    {
+      "kitId": "mc-bld-library",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "book",
+      "labels": {
+        "ko": "중앙학술도서관",
+        "en": "LIBRARY",
+        "ja": "中央図書館",
+        "zh": "中央学术图书馆"
+      }
+    },
+    {
+      "kitId": "mc-bld-union",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "mug",
+      "labels": {
+        "ko": "학생복지회관",
+        "en": "STUDENT HUB",
+        "ja": "学生会館",
+        "zh": "学生中心"
+      }
+    },
+    {
+      "kitId": "mc-bld-gym",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "star",
+      "labels": {
+        "ko": "실내체육관",
+        "en": "GYMNASIUM",
+        "ja": "総合体育館",
+        "zh": "综合体育馆"
+      }
+    },
+    {
+      "kitId": "mc-bld-cafeteria",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "bowl",
+      "labels": {
+        "ko": "학생식당동",
+        "en": "CAFETERIA",
+        "ja": "学生食堂",
+        "zh": "学生餐厅"
+      }
+    },
+    {
+      "kitId": "mc-bld-lab",
+      "tilesetId": "modern_campus",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "style": "campus_modern",
+      "emblem": "potion",
+      "labels": {
+        "ko": "이공학연구동",
+        "en": "SCIENCE LAB",
+        "ja": "理工学研究棟",
+        "zh": "理工实验楼"
+      }
+    },
+    {
+      "kitId": "sf-lab-module",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "궤도바이오랩",
+        "en": "ORBITAL LAB",
+        "ja": "軌道研究棟",
+        "zh": "轨道研究舱"
+      }
+    },
+    {
+      "kitId": "sf-cargo-hangar",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 2,
+      "w": 3,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "gear",
+      "labels": {
+        "ko": "셔틀화물격납",
+        "en": "CARGO BAY",
+        "ja": "貨物格納庫",
+        "zh": "穿梭机货舱"
+      }
+    },
+    {
+      "kitId": "sf-street-noodle-shop",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 2,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "bowl",
+      "labels": {
+        "ko": "성간우주국수",
+        "en": "ASTRO NOODLE",
+        "ja": "星間ラーメン",
+        "zh": "星际拉面馆"
+      }
+    },
+    {
+      "kitId": "sf-street-arcade",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 3,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "star",
+      "labels": {
+        "ko": "홀로아케이드",
+        "en": "HOLO ARCADE",
+        "ja": "ホロゲーム館",
+        "zh": "全息电玩城"
+      }
+    },
+    {
+      "kitId": "sf-street-club",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 3,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "mug",
+      "labels": {
+        "ko": "제로지클럽",
+        "en": "ZERO-G CLUB",
+        "ja": "無重力クラブ",
+        "zh": "零重力夜店"
+      }
+    },
+    {
+      "kitId": "sf-street-clinic",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 2,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "메디베이의원",
+        "en": "MEDBAY",
+        "ja": "軌道診療所",
+        "zh": "医疗舱诊所"
+      }
+    },
+    {
+      "kitId": "sf-street-capsule-hotel",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "key",
+      "labels": {
+        "ko": "궤도캡슐호텔",
+        "en": "POD HOTEL",
+        "ja": "軌道カプセル",
+        "zh": "轨道太空舱旅馆"
+      }
+    },
+    {
+      "kitId": "sf-street-data-center",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "crystal",
+      "labels": {
+        "ko": "양자데이터국",
+        "en": "QUANTUM CORE",
+        "ja": "量子データ局",
+        "zh": "量子数据中心"
+      }
+    },
+    {
+      "kitId": "sf-street-drone-garage",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 3,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "gear",
+      "labels": {
+        "ko": "로버정비독",
+        "en": "DROID DOCK",
+        "ja": "ドロイド整備",
+        "zh": "无人机维修坞"
+      }
+    },
+    {
+      "kitId": "sf-street-transit-station",
+      "tilesetId": "sf_station",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 4,
+      "h": 1,
+      "style": "sf_holo",
+      "emblem": "anchor",
+      "labels": {
+        "ko": "궤도환승역",
+        "en": "TRANSIT HUB",
+        "ja": "軌道乗換駅",
+        "zh": "轨道换乘总站"
+      }
+    },
+    {
+      "kitId": "de-house-shop",
+      "tilesetId": "desert_east",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "style": "desert_sandstone",
+      "emblem": "coin",
+      "labels": {
+        "ko": "오아시스상점",
+        "en": "BAZAAR SHOP",
+        "ja": "砂漠の雑貨商",
+        "zh": "绿洲杂货铺"
+      }
+    },
+    {
+      "kitId": "de-domed-hall",
+      "tilesetId": "desert_east",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "style": "desert_sandstone",
+      "emblem": "lantern",
+      "labels": {
+        "ko": "황금돔다관",
+        "en": "DOMED HALL",
+        "ja": "黄金ドーム館",
+        "zh": "黄金穹顶茶馆"
+      }
+    },
+    {
+      "kitId": "de-palace",
+      "tilesetId": "desert_east",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 5,
+      "w": 4,
+      "h": 1,
+      "style": "desert_sandstone",
+      "emblem": "star",
+      "labels": {
+        "ko": "술탄대궁전",
+        "en": "SULTAN PALACE",
+        "ja": "スルタン宮殿",
+        "zh": "苏丹大王宫"
+      }
+    },
+    {
+      "kitId": "de-wall-gate",
+      "tilesetId": "desert_east",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 1,
+      "w": 2,
+      "h": 1,
+      "style": "desert_sandstone",
+      "emblem": "shield",
+      "labels": {
+        "ko": "사막성문루",
+        "en": "OASIS GATE",
+        "ja": "砂城の大門",
+        "zh": "绿洲城门楼"
+      }
+    },
+    {
+      "kitId": "de-ziggurat",
+      "tilesetId": "desert_east",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "desert_sandstone",
+      "emblem": "ward",
+      "labels": {
+        "ko": "태양지구라트",
+        "en": "SUN ZIGGURAT",
+        "ja": "太陽の聖塔",
+        "zh": "太阳阶梯神庙"
+      }
+    },
+    {
+      "kitId": "de-caravanserai-gate",
+      "tilesetId": "desert_east",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "style": "desert_sandstone",
+      "emblem": "key",
+      "labels": {
+        "ko": "대상숙소역참",
+        "en": "CARAVAN INN",
+        "ja": "隊商宿キャラバン",
+        "zh": "商队驿站旅馆"
+      }
+    },
+    {
+      "kitId": "gm-bld-gallery",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 7,
+      "w": 4,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "scroll",
+      "labels": {
+        "ko": "고딕미술관",
+        "en": "ART GALLERY",
+        "ja": "ゴシック美術館",
+        "zh": "哥特美术馆"
+      }
+    },
+    {
+      "kitId": "gm-bld-asylum",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 8,
+      "w": 4,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "emerald_cross",
+      "labels": {
+        "ko": "안개요양원",
+        "en": "SANITARIUM",
+        "ja": "霧の療養院",
+        "zh": "迷雾疗养院"
+      }
+    },
+    {
+      "kitId": "gm-bld-orphanage",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "bell",
+      "labels": {
+        "ko": "성수도고아원",
+        "en": "ORPHANAGE",
+        "ja": "聖修道孤児院",
+        "zh": "圣修道孤儿院"
+      }
+    },
+    {
+      "kitId": "gm-bld-chapel",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 1,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "star",
+      "labels": {
+        "ko": "장미창예배당",
+        "en": "ROSE CHAPEL",
+        "ja": "薔薇窓礼拝堂",
+        "zh": "玫瑰窗礼拜堂"
+      }
+    },
+    {
+      "kitId": "gm-bld-gatehouse",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "shield",
+      "labels": {
+        "ko": "저택정문루",
+        "en": "MANOR GATE",
+        "ja": "館の正門楼",
+        "zh": "庄园正门楼"
+      }
+    },
+    {
+      "kitId": "gm-w12-manor-main-wing",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 3,
+      "dy": 5,
+      "w": 4,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "key",
+      "labels": {
+        "ko": "블랙우드저택",
+        "en": "MANOR HALL",
+        "ja": "黒森の大邸宅",
+        "zh": "黑森大庄园"
+      }
+    },
+    {
+      "kitId": "gm-w12-crimson-chapel",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 6,
+      "w": 4,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "star",
+      "labels": {
+        "ko": "진홍예배당",
+        "en": "CRIMSON ABBEY",
+        "ja": "深紅の礼拝堂",
+        "zh": "绯红礼拜堂"
+      }
+    },
+    {
+      "kitId": "gm-w12-conservatory-glass",
+      "tilesetId": "gothic_manor",
+      "partId": "sign",
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "style": "gothic_wrought",
+      "emblem": "herb",
+      "labels": {
+        "ko": "야간유리온실",
+        "en": "CONSERVATORY",
+        "ja": "月影の硝子温室",
+        "zh": "月影玻璃温室"
+      }
+    }
+  ]
+}

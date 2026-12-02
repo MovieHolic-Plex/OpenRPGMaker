@@ -1,0 +1,171 @@
+[
+  {
+    "id": "oz-f18-in-gun-riot-gear-cage",
+    "name": "파출소 총기·진압방패 무기고",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "armory"
+    ],
+    "description": "진압방패·방탄조끼·산탄총이 철망 안에 잠긴 파출소 무기고"
+  },
+  {
+    "id": "oz-f18-in-quarantine-map-whiteboard",
+    "name": "감염 확산 구역 상황 화이트보드",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "whiteboard"
+    ],
+    "description": "격리 구역 지도와 붉은 실 동선이 핀으로 고정된 수사 상황 화이트보드"
+  },
+  {
+    "id": "oz-f18-in-cctv-monitor-rack",
+    "name": "방역 상황실 CCTV 모니터 랙",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "cctv"
+    ],
+    "description": "어두운 복도와 노이즈 화면이 비치는 6분할 보안 CCTV 모니터 랙"
+  },
+  {
+    "id": "oz-f18-in-police-dispatch-desk",
+    "name": "파출소 당직 무전 데스크",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "desk"
+    ],
+    "description": "기지국 무전기와 듀얼 모니터가 놓인 파출소 당직 상황 데스크"
+  },
+  {
+    "id": "oz-f18-in-evidence-steel-cabinet",
+    "name": "기괴 사건 증거물 철제 캐비닛",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "cabinet"
+    ],
+    "description": "노란 폴리스 테이프와 봉인된 붉은 함이 얹힌 4단 증거물 캐비닛"
+  },
+  {
+    "id": "oz-f18-in-holding-cell-bars",
+    "name": "파출소 유치장 쇠창살 격벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "cell"
+    ],
+    "description": "나무 벤치가 놓인 파출소 유치장 강철 쇠창살 격벽과 미닫이 창살문"
+  },
+  {
+    "id": "oz-f18-in-fire-turnout-gear-rack",
+    "name": "소방대 방화복·산소통 거치장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "fire",
+      "locker"
+    ],
+    "description": "형광 반사띠 방화복·헬멧·공기호흡기가 걸린 소방안전센터 장비장"
+  },
+  {
+    "id": "oz-f18-in-interrogation-table",
+    "name": "조사실 철제 책상·스탠드",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "police",
+      "table"
+    ],
+    "description": "밝은 관절 스탠드와 녹음기·수갑이 놓인 취조실 철제 테이블"
+  },
+  {
+    "id": "oz-f18-in-funeral-altar-chrysanthemum",
+    "name": "장례식장 백국화 분향 빈소 제단",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "funeral",
+      "altar"
+    ],
+    "description": "하얀 국화꽃 단과 촛불·향로가 차려진 장례식장 분향 빈소 제단"
+  },
+  {
+    "id": "oz-f18-in-closed-wooden-coffin",
+    "name": "삼베·금줄 감긴 오동나무 관",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "funeral",
+      "coffin"
+    ],
+    "description": "금줄과 노란 부적으로 단단히 봉인된 오동나무 목관"
+  },
+  {
+    "id": "oz-f18-in-occult-book-stacks",
+    "name": "고서점 민속학·기담 책장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "bookshop",
+      "bookshelf"
+    ],
+    "description": "고서와 민속학 문헌이 빽빽하게 꽂힌 기담 고서점 고목 책장"
+  },
+  {
+    "id": "oz-f18-in-emergency-generator-in",
+    "name": "실내 비상 배터리 인버터 뱅크",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "power",
+      "battery"
+    ],
+    "description": "정전 시 대피소 전력을 공급하는 납축전지와 인버터 뱅크"
+  }
+]

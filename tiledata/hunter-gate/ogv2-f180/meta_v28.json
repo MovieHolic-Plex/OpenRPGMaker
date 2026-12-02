@@ -1,0 +1,209 @@
+[
+  {
+    "id": "hg-f18-in-guild-emblem-carpet",
+    "name": "길드 마스터 황금 문장 카펫",
+    "type": "ground_deco",
+    "place": "ground",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "guild-hq",
+      "carpet",
+      "rug",
+      "crest",
+      "ground"
+    ],
+    "description": "로열 네이비와 크림슨 직조 바탕 중앙에 황금 방패·교차 검 길드 문장(무문자)과 금빛 술 장식 테두리를 수놓은 대형 길드 마스터 카펫."
+  },
+  {
+    "id": "hg-f18-in-trophy-monster-head",
+    "name": "S급 마수 박제 트로피 현판",
+    "type": "wall_mounted",
+    "hang": true,
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "guild-hq",
+      "trophy",
+      "wyvern",
+      "wall-mounted",
+      "hanging"
+    ],
+    "description": "교차한 의장용 창과 광택 다크우드 방패 현판 위에 호박빛 안광이 타오르는 뿔 달린 S급 와이번·드레이크 두개골 트로피를 장식한 벽걸이 현판."
+  },
+  {
+    "id": "hg-f18-in-vip-contract-table",
+    "name": "길드 스카우트 계약 테이블",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "guild-hq",
+      "desk",
+      "table",
+      "contract",
+      "vip"
+    ],
+    "description": "다크 마호가니와 브러시드 골드 마감 3/4 중역 테이블 위에 가죽 데스크 매트, 봉인된 스카우트 계약서·두루마리, 만년필 스탠드, 시안 마정석 문진을 갖춘 VIP 계약 테이블."
+  },
+  {
+    "id": "hg-f18-in-executive-bookshelf",
+    "name": "길드장 흑단 서가·성유물장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "guild-hq",
+      "bookshelf",
+      "cabinet",
+      "relic",
+      "monster-core"
+    ],
+    "description": "상단 레이드 고문서 양장본 서가와 중단 블루 글래스 조명 아래 S급 마정석 코어 3종을 진열한 흑단·황동 길드장 전용 성유물 서가장."
+  },
+  {
+    "id": "hg-f18-in-espresso-wet-bar",
+    "name": "길드 VIP 라운지 에스프레소 바",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "guild-hq",
+      "wet-bar",
+      "espresso",
+      "lounge",
+      "counter"
+    ],
+    "description": "다크 마블 상판 위에 크롬 듀얼그룹 에스프레소 머신과 크리스탈 디캔터 세트를 갖추고 하단 앰버 간접조명이 은은하게 비치는 VIP 라운지 웨트 바."
+  },
+  {
+    "id": "hg-f18-in-armored-vault-door",
+    "name": "길드 금고 티타늄 원형 방폭문",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "guild-hq",
+      "vault",
+      "door",
+      "titanium",
+      "security"
+    ],
+    "description": "중장갑 스틸 격벽 프레임 안에 다중 스포크 잠금 핸들과 대형 경첩, 시안 생체·마력 인증 씰 조명을 갖춘 원형 브러시드 티타늄 길드 금고 방폭문."
+  },
+  {
+    "id": "hg-f18-in-world-gate-wallmap",
+    "name": "전세계 게이트 변이 상황판",
+    "type": "wall_mounted",
+    "hang": true,
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "briefing-room",
+      "wallmap",
+      "screen",
+      "wall-mounted",
+      "hanging"
+    ],
+    "description": "레이더 격자선과 대륙 실루엣 위로 크림슨·골드·시안 게이트 발생 동심원 파장을 실시간 표시하는 무문자 파노라마 전술 상황판."
+  },
+  {
+    "id": "hg-f18-in-tactical-briefing-rows",
+    "name": "공격대 전술 브리핑 데스크열",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "briefing-room",
+      "desk",
+      "console",
+      "tactical",
+      "raid"
+    ],
+    "description": "완만한 곡선형 3/4 전술 브리핑 콘솔 데스크 위에 4기의 헌터 태블릿 단말기와 블루 상태 패드를 배치하고 등받이 전술 체어를 밀어 넣은 브리핑 좌석열."
+  },
+  {
+    "id": "hg-f18-in-squad-gear-lockers",
+    "name": "공격대 전술 장비 락커장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "briefing-room",
+      "locker",
+      "armor",
+      "weapons",
+      "raid"
+    ],
+    "description": "전술 방탄 아머 베스트와 마력 방패 버클러, 검집에 꽂힌 도검 및 전투화를 수납한 오픈·반개방 3열 스틸 공격대 전술 장비 락커장."
+  },
+  {
+    "id": "hg-f18-in-server-mainframe-rack",
+    "name": "게이트 파장 연산 서버랙",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "briefing-room",
+      "server",
+      "mainframe",
+      "rack",
+      "tech"
+    ],
+    "description": "상부 광케이블 트레이와 스모크 강화유리 도어 너머로 시안·에메랄드 연산 LED 열과 파장 오실로스코프가 점멸하는 3연장 고밀도 메인프레임 서버랙."
+  },
+  {
+    "id": "hg-f18-in-drone-feed-monitors",
+    "name": "정찰 드론 멀티 모니터 스탠드",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "briefing-room",
+      "monitor",
+      "drone",
+      "stand",
+      "heatmap"
+    ],
+    "description": "이동식 캐스터 스틸 스탠드 위에 던전 동굴 야간투시 실루엣과 마력 열화상 히트맵·와이어프레임을 비추는 2x2 멀티 모니터 스탠드."
+  },
+  {
+    "id": "hg-f18-in-command-podium",
+    "name": "공격대장 작전 지휘 연단",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "briefing-room",
+      "podium",
+      "lectern",
+      "hologram",
+      "command"
+    ],
+    "description": "다크 네이비·브러시드 골드 마감 전면 길드 문장 연단 위에 듀얼 구즈넥 마이크와 시안 미니 홀로그램 프로젝터 빔을 갖춘 공격대장 지휘 연단."
+  }
+]

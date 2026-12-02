@@ -40,6 +40,7 @@ export function createOccultZombieTileset(): TilesetDef {
     animationStrips: structuredClone(data().animationStrips),
     structureKits: structuredClone(data().structureKits) as unknown as StructureKitDef[],
     referenceDocuments: occultZombieBundledReferenceDocuments(),
+    roomKit: { builtin: OCCULT_ZOMBIE_ID },
   };
 }
 
@@ -104,6 +105,7 @@ export function ensureOccultZombieTileset(tileset: TilesetDef, project?: Relocat
   if (tileset.id !== OCCULT_ZOMBIE_ID || !isOccultZombieTileset(tileset)) return false;
   let changed = false;
   if (tileset.family !== OCCULT_ZOMBIE_FAMILY) { tileset.family = OCCULT_ZOMBIE_FAMILY; changed = true; }
+  if (!tileset.roomKit) { tileset.roomKit = { builtin: OCCULT_ZOMBIE_ID }; changed = true; }
   if (tileset.tilesPerRow === sheet.tilesPerRow) {
     const tail = settleThemeBundleTail(tileset, project, { count: sheet.count, fresh: createOccultZombieTileset, owned: isOwned, signature: shapeSignature, bundleSignature: bundleShape });
     if (tail !== undefined) return tail || changed;

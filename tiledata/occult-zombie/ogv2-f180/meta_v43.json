@@ -1,0 +1,206 @@
+[
+  {
+    "id": "oz-f18-in-dairy-beverage-cooler",
+    "name": "유리 금간 마트 음료 냉장 진열장",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "mart",
+      "supermarket",
+      "cooler",
+      "refrigerator",
+      "tall-furniture"
+    ],
+    "description": "창백한 청백색 LED 조명이 깜빡이고 문짝 하나가 금간 채 반쯤 열려 바닥에 유리 파편이 흩어진 4도어 마트 유제품·음료 냉장 진열장."
+  },
+  {
+    "id": "oz-f18-in-ransacked-gondola-shelf",
+    "name": "약탈당한 마트 매대 선반",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "mart",
+      "supermarket",
+      "gondola",
+      "shelf",
+      "ransacked"
+    ],
+    "description": "통조림과 라면 묶음이 반쯤 약탈되어 선반 하나가 내려앉고 바닥에 상자와 캔이 쏟아진 양면 백색 철제 마트 매대 선반."
+  },
+  {
+    "id": "oz-f18-in-toppled-shopping-carts",
+    "name": "뒤엉킨 마트 쇼핑카트·바구니",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "mart",
+      "supermarket",
+      "shopping-cart",
+      "basket",
+      "clutter"
+    ],
+    "description": "서 있는 철망 쇼핑카트와 옆으로 전도된 카트에 붉은 손바구니 2개와 굴러다니는 생수병이 뒤엉킨 약탈 마트 통로 장애물."
+  },
+  {
+    "id": "oz-f18-in-mart-checkout-lane",
+    "name": "방치된 마트 계산대 컨베이어",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "mart",
+      "supermarket",
+      "checkout",
+      "conveyor",
+      "pos"
+    ],
+    "description": "검은 고무 컨베이어 벨트와 매립형 바코드 스캐너, 듀얼 POS 모니터, 강제로 뜯겨 열린 현금 서랍을 갖춘 한국형 마트 계산대."
+  },
+  {
+    "id": "oz-f18-in-pharmacy-pill-counter",
+    "name": "약국 조제실 유리 카운터",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "pharmacy",
+      "medical",
+      "counter",
+      "dispensary",
+      "emerald-cross"
+    ],
+    "description": "선명한 에메랄드 그린 약국 십자 마크(적색 화소 0개)와 일반의약품 유리 쇼케이스, 아크릴 투약구, 유발·약제 계수 트레이가 놓인 약국 조제 카운터."
+  },
+  {
+    "id": "oz-f18-in-convenience-cup-noodle-bar",
+    "name": "편의점 컵라면 온수기·전자레인지 바",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "convenience-store",
+      "cup-noodle",
+      "microwave",
+      "water-dispenser",
+      "counter"
+    ],
+    "description": "전기 온수기와 상업용 전자레인지, 피라미드로 쌓인 컵라면 용기·나무젓가락 꽃이, 하단 분리수거함과 원형 스툴 2개를 갖춘 편의점 창가 취식 바."
+  },
+  {
+    "id": "oz-f18-in-cardboard-box-pallet",
+    "name": "창고 구호물자 박스 팔레트",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "warehouse",
+      "mart",
+      "pallet",
+      "cardboard-box",
+      "supplies"
+    ],
+    "description": "청색 플라스틱 물류 팔레트 위에 노란 밴드로 결박된 테이프 밀봉 구호물자 골판지 상자들과 수축필름 포장 생수 묶음."
+  },
+  {
+    "id": "oz-f18-in-pharmacy-herb-cabinet",
+    "name": "약국 전문의약품·한약장 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "pharmacy",
+      "medicine-shelf",
+      "herbal-cabinet",
+      "baekanjang",
+      "tall-furniture"
+    ],
+    "description": "좌측 백색 전문의약품·갈색 시약병 진열 선반과 우측 옹기 약탕기가 얹힌 전통 흑단 한약 서랍장(백안장)이 결합된 한국 약국 후면 벽장."
+  },
+  {
+    "id": "oz-f18-in-ice-cream-chest-freezer",
+    "name": "성애 낀 아이스크림 평대 냉동고",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "convenience-store",
+      "mart",
+      "freezer",
+      "ice-cream",
+      "padlocked"
+    ],
+    "description": "하얀 성애가 두껍게 낀 슬라이딩 유리 덮개 위로 생존자가 쇠사슬과 황동 자물쇠를 걸어 잠근 편의점·마트 아이스크림 평대 냉동고."
+  },
+  {
+    "id": "oz-f18-in-atm-kiosk-smashed",
+    "name": "방치된 편의점 ATM 단말기",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "convenience-store",
+      "mart",
+      "atm",
+      "kiosk",
+      "smashed"
+    ],
+    "description": "거미줄처럼 박살 난 청색 액정 화면과 지렛대로 뜯긴 현금 토출구·강철 금고 하단부를 지닌 무문자 편의점 코너 ATM 단말기."
+  },
+  {
+    "id": "oz-f18-in-mart-security-shutter-in",
+    "name": "마트 내부 철제 방화 셔터",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "mart",
+      "mall",
+      "security-shutter",
+      "fire-shutter",
+      "structure"
+    ],
+    "description": "상부 드럼 하우징과 우측 수동 체인 호이스트, 긁힌 자국이 남은 회색 골철 슬랫 커튼 및 하단 황흑 사선 안전바를 갖춘 마트 내부 철제 방화 셔터."
+  },
+  {
+    "id": "oz-f18-in-spilled-rice-sack-pile",
+    "name": "비축 쌀포대·생수통 더미",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "mart",
+      "shelter",
+      "rice-sack",
+      "bottled-water",
+      "stockpile"
+    ],
+    "description": "한쪽 귀퉁이가 찢어져 흰 쌀알이 쏟아진 20kg 마대 쌀포대 적층 더미와 청색 수축포장 2L 생수 묶음 비축물."
+  }
+]

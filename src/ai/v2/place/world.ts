@@ -20,6 +20,9 @@ import { describesPiratePlace } from "@/ai/pirateIslesPolicy";
 import { describesPrehistoric } from "@/ai/prehistoricPolicy";
 import { describesSengoku } from "@/ai/sengokuEdoPolicy";
 import { describesMurim, namesMurimTileset } from "@/ai/murimWuxiaPolicy";
+import { describesFarmValley, namesFarmValleyTileset } from "@/ai/farmValleyPolicy";
+import { describesHunterGate, namesHunterGateTileset } from "@/ai/hunterGatePolicy";
+import { describesOccultZombie, namesOccultZombieTileset } from "@/ai/occultZombiePolicy";
 import { describesSfPlace } from "@/ai/sfStationPolicy";
 import { describesCyberpunk, namesCyberpunkTileset } from "@/ai/cyberpunkCityPolicy";
 import { describesSkyIsland } from "@/ai/skyIslandPolicy";
@@ -374,6 +377,52 @@ export const WORLDS: readonly WorldSetting[] = [
       room("dojo", "무관 연무관 안", "indoor martial training hall with weapon racks, sword shrine and wooden dummies", [13, 15], /martial-dojo|biaoju-gate|연무관|표국/u, { value: "mu-dojo", tool: ROOM_PROGRAM_TOOL }),
       room("elixir-hall", "의관 단약방 안", "herbal apothecary and pill-refining clinic", [12, 14], /elixir-hall|medicine-hall|단약방|의관/u, { value: "mu-elixir-hall", tool: ROOM_PROGRAM_TOOL }),
       room("shop", "신병각 전장 안", "jianghu weapon shop and silver exchange counter", [12, 14], /weapon-shop|qianzhuang|silk-shop|sword-forge|병기점|전장|포목점|대장간/u, { value: "mu-shop", tool: ROOM_PROGRAM_TOOL }),
+    ],
+  },
+  {
+    id: "farm_valley", tilesetId: "farm_valley", name: "Cozy Farm & Orchard Valley", ko: "농장·목장 계곡", pool: "open", named: (t) => describesFarmValley(t) || namesFarmValleyTileset(t),
+    pitch: "Sunlit homestead pastures, red barns, apple orchards, a farmers' market and a riverside mill; seasonal harvests, livestock, artisan goods and village festivals.",
+    composer: { tool: "compose_farm_valley_map", param: "style" },
+    kinds: [
+      out("homestead", "목초지 본가 농장", "homestead farm with cottage, red barn, silo, crops and pasture", [50, 40], { value: "homestead_farm" }),
+      out("orchard-market", "과수원·양조장 장터", "orchard, winery brewery, windmill and farmers' market square", [48, 38], { value: "orchard_winery_market" }),
+      room("farmhouse", "농가 살림집 안", "cozy farmhouse kitchen, hearth parlor and patchwork bedroom", [13, 15], /farmhouse|cottage|본가|농가/u, { value: "fv-farmhouse", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("general-store", "종자·농자재 잡화점 안", "country seed and farm-supply general store", [12, 14], /market|seed|store|직판장|잡화점/u, { value: "fv-general-store", tool: ROOM_PROGRAM_TOOL }),
+      room("winery-cellar", "양조장 숙성고 안", "artisan oak-cask winery cellar and tasting bar", [13, 15], /winery|brewery|mill|양조장|방앗간/u, { value: "fv-winery-cellar", tool: ROOM_PROGRAM_TOOL }),
+      room("cider-tavern", "사과주 여관·빵집 안", "warm country cider tavern and hearth bakery", [13, 15], /tavern|bakery|inn|여관|주점|빵집/u, { value: "fv-cider-tavern", tool: ROOM_PROGRAM_TOOL }),
+      room("dairy-barn", "낙농·치즈 공방 안", "dairy creamery, cheese aging rack and tack barn", [12, 14], /barn|creamery|stable|외양간|치즈|마구간/u, { value: "fv-dairy-barn", tool: ROOM_PROGRAM_TOOL }),
+      room("smithy", "시골 대장간 공방 안", "village plowshare forge and carpentry workshop", [12, 14], /smithy|silo|windmill|대장간|사일로/u, { value: "fv-country-smithy", tool: ROOM_PROGRAM_TOOL }),
+    ],
+  },
+  {
+    id: "hunter_gate", tilesetId: "hunter_gate", name: "Modern Hunter & Dimensional Gate", ko: "헌터·던전 게이트", pool: "open", named: (t) => describesHunterGate(t) || namesHunterGateTileset(t),
+    pitch: "Cordoned S-Rank dimensional gates in modern city plazas, hunter guild towers, mana-crystal exchanges and abyssal boss raids; awakening evaluations, rune weapons and dungeon breaks.",
+    composer: { tool: "compose_hunter_gate_map", param: "style" },
+    kinds: [
+      out("red-gate", "도심 레드게이트 통제구역", "cordoned urban S-Rank Red Gate breach with scanner trucks and raid outpost", [52, 42], { value: "red_gate_outbreak", danger: true }),
+      out("guild-district", "헌터협회·길드 본부 지구", "Hunter Association HQ, top guild tower, mana exchange and awakening clinic plaza", [46, 36], { value: "guild_awakening_hq" }),
+      out("abyss-raid", "심연 군주 레이드 던전", "abyssal mana-crystal cavern and boss throne raid hall", [48, 40], { value: "abyss_boss_raid", danger: true }),
+      room("awakening-center", "마력 각성 심사센터 안", "mana orb evaluation chamber and hunter license desk", [13, 15], /assoc|awakening|academy|협회|각성|아카데미/u, { value: "hg-awakening-center", tool: ROOM_PROGRAM_TOOL }),
+      room("guild-lobby", "S급 길드 본부 로비 안", "executive hunter guild atrium, trophy hall and master office", [14, 16], /guild-tower|guild|길드/u, { value: "hg-guild-lobby", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("raid-briefing", "게이트 상황실·브리핑룸 안", "holographic gate radar command center and squad locker room", [13, 15], /outpost|monitoring|bunker|전초기지|관측|지휘/u, { value: "hg-raid-briefing", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("rune-armory", "룬 무구·성유물 상점 안", "mana forge workshop and awakened weapon showcase", [13, 14], /armory|forge|artifact|무구|단조/u, { value: "hg-rune-armory", tool: ROOM_PROGRAM_TOOL }),
+      room("relic-exchange", "마정석 경매·거래소 안", "mana crystal exchange teller hall and relic auction stage", [13, 15], /exchange|auction|거래소|경매/u, { value: "hg-relic-exchange", tool: ROOM_PROGRAM_TOOL }),
+      room("hunter-ward", "이능력 치료·엘릭서 병동 안", "mana recovery pods, trauma ward and elixir alchemy lab", [12, 14], /clinic|med|elixir|치료|회복|연구소/u, { value: "hg-hunter-ward", tool: ROOM_PROGRAM_TOOL }),
+    ],
+  },
+  {
+    id: "occult_zombie", tilesetId: "occult_zombie", name: "K-Occult Exorcism & Quarantine", ko: "K-오컬트·도심 격리", pool: "named", named: (t) => describesOccultZombie(t) || namesOccultZombieTileset(t),
+    pitch: "Barricaded Korean quarantine blocks, an abandoned hospital, looted marts, subway shelters and a mountain shaman village under talisman seals; curses, gut rituals and outbreak survivors.",
+    composer: { tool: "compose_occult_zombie_map", param: "style" },
+    kinds: [
+      out("quarantine-block", "도심 감염 격리구역", "barricaded Korean city block with abandoned hospital, looted mart, military checkpoint and subway shelter", [50, 40], { value: "quarantine_district", danger: true }),
+      out("shaman-village", "당산나무 무당 저주 마을", "mountain shaman shrine village with sacred dangsan tree, jangseung totems, gut ritual altar and sealed well", [48, 38], { value: "shaman_cursed_village", danger: true }),
+      room("hospital-ward", "폐쇄 종합병원 병동 안", "abandoned operating room, ICU beds and morgue coolers", [13, 15], /hospital|tent|pharmacy|병원|의무|약국/u, { value: "oz-hospital-ward", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("shaman-sanctum", "천지신당 내당 안", "candlelit Korean shaman spirit altar, talisman desk and cursed jar cabinet", [12, 14], /shrine|ancestral|hermit|bell|신당|사당|점집/u, { value: "oz-shaman-sanctum", tool: ROOM_PROGRAM_TOOL }),
+      room("subway-shelter", "지하철 생존자 대피소 안", "underground metro concourse camp with pop-up tents, ration table and emergency radio", [14, 15], /subway|shelter|villa|rooftop|지하철|대피소|빌라/u, { value: "oz-subway-shelter", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("cursed-classroom", "봉쇄 고등학교 교실 안", "barricaded Korean classroom and eerie science infirmary", [13, 15], /school|bookshop|학교|고교|서점/u, { value: "oz-cursed-classroom", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("looted-mart", "약탈 마트·약국 안", "ransacked supermarket aisles, dairy coolers and shuttered checkout", [13, 14], /mart|convenience|마트|편의점/u, { value: "oz-looted-mart-in", tool: ROOM_PROGRAM_TOOL }),
+      room("police-outpost", "파출소·방역 무기고 안", "barricaded police box dispatch room, gun locker and holding cell", [12, 14], /checkpoint|police|fire|검문소|파출소|안전센터/u, { value: "oz-police-outpost", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
 ];

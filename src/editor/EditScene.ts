@@ -738,6 +738,7 @@ export class EditScene extends PhaserRuntime.Scene {
     window.addEventListener(REGION_TASK_MODAL_EVENT, this.handleRegionTaskModalToggle);
     window.addEventListener(AI_REGION_HANDOFF_EVENT, this.handleSelectionChipsDismiss);
     window.addEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, this.handleSelectionChipsDismiss);
+    window.addEventListener("oprn:locale-changed", this.requestTextureRedraw);
     this.unsubInlineApproval = subscribeInlineProposalActions(() => this.refreshAgentGhostDomMarkers());
     if (typeof window !== "undefined") {
       // e2e/진단 스펙용 후킹 — 카메라 수학을 스펙에 복제하지 않도록 엔진의 실제 값을 노출한다.
@@ -881,6 +882,7 @@ export class EditScene extends PhaserRuntime.Scene {
     window.removeEventListener(REGION_TASK_MODAL_EVENT, this.handleRegionTaskModalToggle);
     window.removeEventListener(AI_REGION_HANDOFF_EVENT, this.handleSelectionChipsDismiss);
     window.removeEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, this.handleSelectionChipsDismiss);
+    window.removeEventListener("oprn:locale-changed", this.requestTextureRedraw);
     this.unsubInlineApproval?.();
     this.unsubInlineApproval = null;
     if (typeof window !== "undefined") {

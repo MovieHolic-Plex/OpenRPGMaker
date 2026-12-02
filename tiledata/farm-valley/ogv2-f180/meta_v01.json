@@ -1,0 +1,71 @@
+[
+  {
+    "id": "fm-f18-ter-clover-pasture",
+    "name": "클로버 들꽃 방목 초지",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "clover",
+      "pasture",
+      "meadow",
+      "blossom"
+    ],
+    "description": "버들 클러스터 결을 살린 초록 세잎클로버 군락 위로 잔잔한 크림빛 토끼풀 들꽃이 피어난 방목 초지 (64x64 심리스)"
+  },
+  {
+    "id": "fm-f18-ter-flagstone-patio",
+    "name": "농장 사암 판석 마당",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "flagstone",
+      "sandstone",
+      "patio",
+      "courtyard"
+    ],
+    "description": "8px 단 높이의 비정형 사암·강돌 판석을 16px 경계선 없이 엇갈려 깐 농장 마을 마당 포석 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "fm-f18-ter-oak-plank-floor",
+    "name": "참나무 시골 마루 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "indoor",
+      "oak",
+      "plank",
+      "wood-floor"
+    ],
+    "description": "은은한 나무못(페그) 이음매와 결이 살아 있는 따뜻한 참나무·삼나무 시골 실내 마루 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "fm-f18-ter-cellar-brick-floor",
+    "name": "양조장 적벽돌 헤링본 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "farm-valley",
+      "terrain",
+      "indoor",
+      "brick",
+      "herringbone",
+      "cellar",
+      "bakery"
+    ],
+    "description": "차분한 테라코타·적벽돌과 흙회반죽 줄눈이 직교 헤링본 무늬로 맞물린 양조장·화덕 빵집 바닥 (64x64 심리스)"
+  }
+]
