@@ -6,6 +6,40 @@
 
 <!-- releases -->
 
+## 0.511.1 — 2026-12-02
+
+### 주요 변경
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+### 수정
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+## 0.511.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+### 기능
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+
+### 성능
+
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — remove redundant canvas overlays, restore map numeric AI badge, and streamline foreground Lead inline rows (#5722) (`c9ee5ac`)
+
+</details>
+
 ## 0.510.1 — 2026-12-02
 
 ### 주요 변경

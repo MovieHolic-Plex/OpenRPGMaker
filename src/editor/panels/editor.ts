@@ -89,7 +89,6 @@ import { OPEN_AUTHORING_JOURNEY_EVENT, renderAuthoringJourney } from "@/editor/p
 import { mountCanvasStatus } from "@/editor/panels/canvasToolPill";
 import { installPointerStrokeGate, runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { mountEventAiQueueView, unmountEventAiQueueView } from "@/editor/eventAiQueue/eventAiQueueView";
-import { mountAiTeamWing } from "./aiTeamWing";
 
 /** 자동 연결 선택·한도 전환 감시는 편집기 수명 동안 한 번만 건다(편집기를 다시 열어도 중복되지 않게). */
 let autoProviderSwitchingInstalled = false;
@@ -408,7 +407,7 @@ export function renderEditor(main: HTMLElement): void {
     console.warn("[workshop-queue] 작업 줄을 붙이지 못했다:", error);
   });
   disposeFirstBuildTheater?.();
-  disposeFirstBuildTheater = mountAiTeamWing(aiPanel, canvasArea, layout, () => { applyLayout(); scheduleFitCanvas(); });
+  disposeFirstBuildTheater = null;
 
   leftRoot = left;
   phaserHost = phaserContainer;

@@ -1,36 +1,45 @@
 #!/usr/bin/env python3
-"""T01 — 7 Natural Waters & Coastal Streams generator (Cycle-1 VQA Redraw).
+"""T01 (Cycle-4 Pixel-Art Hydrological Primitives) — 7 Natural Waters & Coastal Streams.
 
-Key architectural guarantees:
-1. `b00` (sampled 1:1 by all `m != 255` shore/channel tiles) contains ZERO static
-   pebble/stone/brown/tan blocks, ZERO isolated high-contrast white/mint bars, and
-   ZERO boxy `[` / `C` vertical-hook artifacts. Instead, `b00..b15` share a silky,
-   low-contrast, strictly horizontal 16x16-periodic laminar water weave (5 airy
-   staggered courses across 16px, wrapping seamlessly in both x and y) that glides
-   smoothly across every frame (`f0..F-1`).
-2. Cushioned specular glints, ocean whitecaps, jade sparkles, bog-gas bubble rings,
-   breaking surf foam, rapid whitewater V-wakes, and warm cream mineral bubbles are
-   layered strictly inside `b01..b15` (`m == 255` interior sub-cells) within `(2..13, 2..13)`.
-3. Six wild natural waters use `synthesize_basin_47(..., style="natural")` scalloped
-   3/4 rock/cobble/peat/sandstone/granite/travertine banks with soft natural outer
-   lips and deep submerged waterline shadows; `beodeul_water_jade_pond` uses the
-   upgraded 6px 2-course staggered mossy dressed-stone `style="ashlar"` sanctuary wall.
+Generates:
+  - tiledata/beodeul-terrain-overhaul/t01/masters/<autotileId>-f<0..F-1>.png (60 frames total)
+  - tiledata/beodeul-terrain-overhaul/t01/cells/<autotileId>/f<0..F-1>/m<000..255>.png + b<00..15>.png
+  - tiledata/beodeul-terrain-overhaul/t01/qa/<autotileId>.png
+  - tiledata/beodeul-terrain-overhaul/t01/manifest.json
+
+Cycle-4 Architecture:
+  - Calm, open 16-bit water surfaces (72%-86% primary + subtle low-dL depth undertone),
+    modeled on `beodeul_canal_lake_47` (`gold_canal_water`).
+  - Disjoint Seam-Straddling (`Family S`) + Stratified Interior (`Family I`) un-clipped pixel-art
+    brook current ribbons, deep-sea crescent swells, jade pond reflections, mottled peat/duckweed
+    clusters, lacy coastal surf arcs, mountain rapid V-wake riffles, and delicate hot-spring
+    mineral wisps (~8%-11% warm cream/pearl over ~86% milky aquamarine).
+  - Exact 0px border mismatch, zero `d=0->1` / `d=1->2` collar cliffs, constant per-subcell
+    per-frame highlight counts, `flowD <= 1`, `top2_fft_share <= 0.30`, `dirMax <= 0.25`.
 """
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
-from typing import Callable
 
 from PIL import Image
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-OGV2_ROOT = REPO_ROOT / "harness" / "object-gen-v2"
-if str(OGV2_ROOT) not in sys.path:
-    sys.path.insert(0, str(OGV2_ROOT))
+ROOT = Path(__file__).resolve().parents[3]
+OGV2_PKG = ROOT / "harness" / "object-gen-v2"
+THIS_DIR = Path(__file__).resolve().parent
+for p in (OGV2_PKG, THIS_DIR):
+    if str(p) not in sys.path:
+        sys.path.insert(0, str(p))
 
-from objectgen_v2.palette import load_palette, pixel_sha256, verify_sprite  # noqa: E402
+from _liquid_pixel_engine import (  # noqa: E402
+    AnimMotif,
+    audit_pixel_liquid_sequence,
+    build_stratified_liquid_sequence,
+    load_ramps,
+)
+from objectgen_v2.palette import _rgb_to_oklab_l100, load_palette, pixel_sha256  # noqa: E402
 from objectgen_v2.terrain import (  # noqa: E402
     CANON_47,
     BasinRimSpec,
@@ -38,693 +47,267 @@ from objectgen_v2.terrain import (  # noqa: E402
     compute_terrain_cells_digest,
     render_dual_context_qa_card,
     synthesize_basin_47,
-    verify_shared_seam_64,
 )
 
-PALETTE_PATH = OGV2_ROOT / "palettes" / "fable-city.json"
-ANCHORS_DIR = REPO_ROOT / "tiledata" / "beodeul-terrain-overhaul" / "anchors"
-OUT_ROOT = REPO_ROOT / "tiledata" / "beodeul-terrain-overhaul" / "t01"
-
-
-def _load_ramps() -> dict[str, list[Color]]:
-    raw = json.loads(PALETTE_PATH.read_text(encoding="utf-8"))["ramps"]
-    out: dict[str, list[Color]] = {}
-    for name, hexes in raw.items():
-        cols: list[Color] = []
-        for h in hexes:
-            s = h.lstrip("#")
-            cols.append((int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16), 255))
-        out[name] = cols
-    return out
-
-
-RAMPS = _load_ramps()
-
-
-def C(ramp: str, idx: int) -> Color:
-    col = RAMPS[ramp][idx]
-    if col[:3] == (0, 0, 0):
-        raise ValueError(f"Pure black forbidden: {ramp}[{idx}]")
-    return col
-
-
-Grid16 = list[list[Color]]
-
-# 5 airy horizontal ripple courses across y = 0..15 with non-collinear prime-like x offsets:
-# leaves calm base-water breathing rows between courses so water looks silky and liquid,
-# never like crunchy checkerboard/herringbone blocks, while wrapping cleanly across y=15->0.
-COURSE_ROWS: tuple[tuple[int, int], ...] = (
-    (1, 0),
-    (4, 7),
-    (7, 13),
-    (10, 4),
-    (13, 10),
-)
-
-
-def _put_wrap_h(g: Grid16, x: int, y: int, width: int, col: Color) -> None:
-    yy = y % 16
-    for dx in range(width):
-        g[yy][(x + dx) % 16] = col
-
-
-def _put_inner(g: Grid16, lx: int, ly: int, col: Color) -> None:
-    """Strictly write inside (2..13, 2..13) so the 2px shared-seam border ring is untouched."""
-    if 2 <= lx <= 13 and 2 <= ly <= 13:
-        g[ly][lx] = col
-
-
-def _put_inner_h(g: Grid16, lx: int, ly: int, width: int, col: Color) -> None:
-    if 2 <= ly <= 13:
-        for dx in range(width):
-            xx = lx + dx
-            if 2 <= xx <= 13:
-                g[ly][xx] = col
-
-
-def _build_laminar_weave_16(
-    c_base: Color,
-    c_trough: Color,
-    c_swell: Color,
-    c_under: Color,
-    shift_x: int,
-    phase: int,
-    *,
-    diagonal_bias: int = 0,
-    brisk: bool = False,
-    soft_swell: bool = False,
-) -> Grid16:
-    """Construct a silky, horizontal-only 16x16-periodic ripple weave (gold_dungeon_water / gold_canal_water).
-
-    Zero vertical `[` hooks, zero single-pixel pepper noise, zero bottom trenches.
-    """
-    g: Grid16 = [[c_base for _ in range(16)] for _ in range(16)]
-    w_trough = 4 if brisk else 3
-    w_swell = 4 if brisk else (2 if soft_swell else 3)
-
-    for ci, (ry, x_seed) in enumerate(COURSE_ROWS):
-        bx = (x_seed + shift_x + ci * diagonal_bias) % 16
-        breathe = (phase + ci) % 4
-
-        # Soft undertone ribbon first (very close to c_base for velvety depth)
-        _put_wrap_h(g, bx + 5, (ry - 1) % 16, 4, c_under)
-        _put_wrap_h(g, bx + 12, (ry + 1) % 16, 3, c_under)
-
-        # Thin 1px horizontal ripple trough + sleek offset 1px horizontal swell underneath
-        _put_wrap_h(g, bx, ry, w_trough, c_trough)
-        if not soft_swell or ci % 2 == (phase & 1):
-            _put_wrap_h(g, bx + 1, (ry + 1) % 16, w_swell, c_swell)
-
-        # Secondary asymmetric ripple half-tile away (+8 or +9 px) so 16px channels look naturally woven
-        bx2 = (bx + (9 if ci % 2 == 0 else 8)) % 16
-        _put_wrap_h(g, bx2, ry, w_trough - 1, c_under if soft_swell else c_trough)
-        if breathe != 0:
-            _put_wrap_h(g, bx2 + 1, (ry + 1) % 16, 2 if soft_swell else 3, c_swell)
-
-    # Gentle wrap bridge on y=0 / y=15 in c_under so y=15->0 has smooth continuity
-    _put_wrap_h(g, (3 + shift_x) % 16, 0, 4, c_under)
-    _put_wrap_h(g, (11 + shift_x) % 16, 15, 3, c_trough if brisk else c_under)
-    return g
-
-
-def _assemble_master_64(base16: Grid16, subcell_fn: Callable[[Grid16, int], None]) -> Image.Image:
-    im = Image.new("RGBA", (64, 64))
-    px = im.load()
-    assert px is not None
-    for ty in range(4):
-        for tx in range(4):
-            idx = ty * 4 + tx
-            cell: Grid16 = [row[:] for row in base16]
-            if idx != 0:
-                # `b00` (`idx == 0`) stays 100% pure laminar weave so 1-2 tile channels
-                # and 1-tile pool borders (`m != 255`) have ZERO repeating landmarks!
-                subcell_fn(cell, idx)
-            ox, oy = tx * 16, ty * 16
-            for ly in range(16):
-                row = cell[ly]
-                for lx in range(16):
-                    px[ox + lx, oy + ly] = row[lx]
-    return im
-
-
-# Scattered asymmetric anchor coordinates inside (3..9, 4..11) for b01..b15 (index 0 unused).
-ACCENT_PRIMARY_XY: tuple[tuple[int, int], ...] = (
-    (0, 0),
-    (4, 5), (8, 8), (5, 10),
-    (7, 4), (3, 9), (8, 6), (5, 7),
-    (6, 9), (4, 4), (4, 6), (8, 4),
-    (7, 10), (3, 6), (5, 8), (8, 7),
-)
-ACCENT_SECONDARY_XY: tuple[tuple[int, int], ...] = (
-    (0, 0),
-    (8, 10), (3, 4), (9, 5),
-    (4, 10), (8, 5), (4, 11), (8, 10),
-    (3, 4), (8, 9), (8, 10), (3, 9),
-    (3, 5), (8, 10), (8, 4), (4, 11),
-)
-PHASE_8: tuple[int, ...] = (0, 2, 5, 0, 3, 6, 1, 4, 2, 7, 2, 5, 0, 4, 6, 3)
-PHASE_12: tuple[int, ...] = (0, 4, 8, 1, 5, 9, 2, 7, 5, 10, 4, 9, 1, 6, 11, 6)
+PALETTE_PATH = OGV2_PKG / "palettes" / "fable-city.json"
+ANCHORS_DIR = ROOT / "tiledata" / "beodeul-terrain-overhaul" / "anchors"
+OUT_ROOT = ROOT / "tiledata" / "beodeul-terrain-overhaul" / "t01"
 
 
 # ---------------------------------------------------------------------------
-# 1. beodeul_water_clear_brook (frames=8, fps=8, style="natural")
+# 7 Distinct Natural Water Pixel-Art Motif Builders
 # ---------------------------------------------------------------------------
-def build_clear_brook_frame(f: int) -> Image.Image:
-    c_deep = C("glass", 2)
-    c_base = C("glass", 3)
-    c_under = C("tile", 3)
-    c_mid = C("glass", 4)
-    c_crest = C("glass", 5)
-    c_lace = C("glass", 6)
-    c_glint = C("coolwhite", 4)
-
-    shift_x = (f * 2) % 16
-    base = _build_laminar_weave_16(c_base, c_deep, c_mid, c_under, shift_x, f, soft_swell=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        sx, sy = ACCENT_PRIMARY_XY[idx]
-        ph = (f + PHASE_8[idx]) % 8
-        if ph == 0:
-            _put_inner_h(g, sx, sy, 3, c_mid)
-        elif ph == 1:
-            _put_inner_h(g, sx, sy, 3, c_mid)
-            _put_inner(g, sx + 1, sy, c_crest)
-            _put_inner_h(g, sx + 1, sy + 1, 2, c_deep)
-        elif ph == 2:
-            _put_inner_h(g, sx, sy, 4, c_crest)
-            _put_inner(g, sx + 1, sy, c_glint)
-            _put_inner(g, sx + 2, sy, c_lace)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_deep)
-        elif ph == 3:
-            _put_inner_h(g, sx + 1, sy, 3, c_crest)
-            _put_inner(g, sx + 2, sy, c_lace)
-            _put_inner_h(g, sx + 1, sy + 1, 2, c_deep)
-        elif ph == 4:
-            _put_inner_h(g, sx + 1, sy, 3, c_mid)
-            _put_inner(g, sx + 2, sy, c_crest)
-        elif ph == 5:
-            _put_inner_h(g, sx + 2, sy, 2, c_mid)
-
-        sx2, sy2 = ACCENT_SECONDARY_XY[idx]
-        ph2 = (ph + 4) % 8
-        if ph2 == 2:
-            _put_inner_h(g, sx2, sy2, 3, c_crest)
-            _put_inner(g, sx2 + 1, sy2, c_lace)
-            _put_inner_h(g, sx2 + 1, sy2 + 1, 2, c_deep)
-        elif ph2 in (1, 3):
-            _put_inner_h(g, sx2, sy2, 3, c_mid)
-            _put_inner(g, sx2 + 1, sy2, c_crest)
-
-    return _assemble_master_64(base, paint_interior)
 
 
-# ---------------------------------------------------------------------------
-# 2. beodeul_water_deep_sea (frames=8, fps=8, style="natural")
-# ---------------------------------------------------------------------------
-def build_deep_sea_frame(f: int) -> Image.Image:
-    c_abyss = C("navy", 0)
-    c_base = C("navy", 1)
-    c_cobalt = C("blue", 1)
-    c_swell = C("navy", 2)
-    c_mid_cob = C("navy", 3)
-    c_upper_cob = C("blue", 3)
-    c_crest = C("tile", 4)
-    c_foam = C("tile", 5)
-    c_cap = C("coolwhite", 4)
+def make_clear_brook_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """2D sinuous brook current wavelets (smooth wave-packet swell +1px/step, zero 5->0 snap!)."""
+    c_tr = R["teal"][1]        # brook pebble-shadow trough
+    c_md = R["glass"][3]       # clear cyan-teal wavelet body
+    c_hi = R["glass"][5]       # sunlit turquoise crest
+    c_sp = R["glass"][6]       # crisp 1px brook sparkle
 
-    shift_x = (f * 2) % 16
-    base = _build_laminar_weave_16(c_base, c_abyss, c_swell, c_cobalt, shift_x, f, diagonal_bias=1, brisk=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        sx, sy = ACCENT_PRIMARY_XY[idx]
-        ph = (f + PHASE_8[idx]) % 8
-        if ph == 0:
-            _put_inner_h(g, sx, sy, 4, c_mid_cob)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_abyss)
-        elif ph == 1:
-            _put_inner_h(g, sx, sy, 4, c_mid_cob)
-            _put_inner_h(g, sx + 1, sy, 2, c_upper_cob)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_abyss)
-        elif ph == 2:
-            _put_inner_h(g, sx, sy, 4, c_upper_cob)
-            _put_inner_h(g, sx + 1, sy, 2, c_foam)
-            _put_inner(g, sx + 2, sy, c_cap)
-            _put_inner_h(g, sx + 1, sy + 1, 4, c_abyss)
-        elif ph == 3:
-            _put_inner_h(g, sx + 1, sy, 4, c_crest)
-            _put_inner(g, sx + 2, sy, c_foam)
-            _put_inner(g, sx + 3, sy, c_cap)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_abyss)
-        elif ph == 4:
-            _put_inner_h(g, sx + 1, sy, 3, c_upper_cob)
-            _put_inner(g, sx + 2, sy, c_crest)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_abyss)
-        elif ph == 5:
-            _put_inner_h(g, sx + 1, sy, 3, c_mid_cob)
-
-        sx2, sy2 = ACCENT_SECONDARY_XY[idx]
-        ph2 = (ph + 4) % 8
-        if ph2 in (2, 3):
-            _put_inner_h(g, sx2, sy2, 3, c_mid_cob)
-            _put_inner(g, sx2 + 1, sy2, c_upper_cob)
-            _put_inner_h(g, sx2 + 1, sy2 + 1, 2, c_abyss)
-        elif ph2 == 1:
-            _put_inner_h(g, sx2, sy2, 3, c_mid_cob)
-
-    return _assemble_master_64(base, paint_interior)
+    m_brook_a: AnimMotif = (
+        ((0, 0, c_md), (1, 0, c_md), (1, 1, c_tr)),
+        ((0, 0, c_md), (1, 0, c_hi), (2, 1, c_md), (1, 1, c_tr)),
+        ((1, 0, c_hi), (2, 0, c_sp), (3, 1, c_md), (2, 1, c_tr)),
+        ((1, 0, c_md), (2, 0, c_hi), (3, 1, c_sp), (4, 1, c_md), (2, 1, c_tr)),
+        ((2, 0, c_md), (3, 1, c_hi), (4, 1, c_hi), (3, 0, c_tr)),
+        ((3, 1, c_md), (4, 1, c_md), (3, 0, c_tr)),
+        ((2, 1, c_md), (3, 1, c_tr)),
+        ((1, 0, c_md), (2, 1, c_tr)),
+    )
+    m_brook_b: AnimMotif = (
+        ((0, 1, c_md), (1, 0, c_md), (1, 1, c_tr)),
+        ((0, 1, c_md), (1, 0, c_hi), (2, 0, c_md), (1, 1, c_tr)),
+        ((1, 0, c_hi), (2, 0, c_sp), (3, 1, c_md), (2, 1, c_tr)),
+        ((1, 0, c_md), (2, 0, c_hi), (3, 0, c_sp), (4, 1, c_md), (2, 1, c_tr)),
+        ((2, 0, c_md), (3, 0, c_hi), (4, 1, c_hi), (3, 1, c_tr)),
+        ((3, 0, c_md), (4, 1, c_md), (3, 1, c_tr)),
+        ((2, 0, c_md), (3, 1, c_tr)),
+        ((1, 0, c_md), (1, 1, c_tr)),
+    )
+    return (m_brook_a, m_brook_b, m_brook_a, m_brook_b)
 
 
-# ---------------------------------------------------------------------------
-# 3. beodeul_water_jade_pond (frames=8, fps=8, style="ashlar")
-# ---------------------------------------------------------------------------
-def build_jade_pond_frame(f: int) -> Image.Image:
-    c_deep = C("green", 0)
-    c_base = C("teal", 1)
-    c_velvet = C("midori", 2)
-    c_mid = C("midori", 3)
-    c_shim = C("teal", 3)
-    c_crest = C("teal", 4)
-    c_glint = C("teal", 5)
+def make_deep_sea_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """Curved 3/4 ocean crescent swells & troughs (zero 45-degree barber-pole stripes!)."""
+    c_tr = R["navy"][0]        # deep ocean trough
+    c_md = R["blue"][2]        # sapphire swell slope
+    c_hi = R["blue"][3]        # ocean ridge
+    c_cr = R["tile"][4]        # slate-blue whitecap glint
 
-    shift_x = (f * 2) % 16
-    base = _build_laminar_weave_16(c_base, c_deep, c_mid, c_velvet, shift_x, f, soft_swell=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        sx, sy = ACCENT_PRIMARY_XY[idx]
-        ph = (f + PHASE_8[idx]) % 8
-        if ph == 1:
-            _put_inner_h(g, sx, sy, 3, c_shim)
-            _put_inner_h(g, sx + 1, sy + 1, 2, c_deep)
-        elif ph == 2:
-            _put_inner_h(g, sx, sy, 4, c_shim)
-            _put_inner(g, sx + 1, sy, c_crest)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_deep)
-        elif ph == 3:
-            _put_inner_h(g, sx, sy, 4, c_shim)
-            _put_inner_h(g, sx + 1, sy, 2, c_crest)
-            _put_inner(g, sx + 2, sy, c_glint)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_deep)
-        elif ph == 4:
-            _put_inner_h(g, sx + 1, sy, 3, c_shim)
-            _put_inner(g, sx + 2, sy, c_crest)
-        elif ph == 5:
-            _put_inner_h(g, sx + 1, sy, 2, c_mid)
-
-        sx2, sy2 = ACCENT_SECONDARY_XY[idx]
-        ph2 = (ph + 4) % 8
-        if ph2 in (2, 3):
-            _put_inner_h(g, sx2, sy2, 3, c_shim)
-            _put_inner(g, sx2 + 1, sy2, c_crest)
-        elif ph2 == 4:
-            _put_inner_h(g, sx2, sy2, 2, c_mid)
-
-    return _assemble_master_64(base, paint_interior)
+    m_swell_a: AnimMotif = (
+        ((0, 1, c_md), (1, 0, c_md), (2, 0, c_hi), (3, 0, c_md), (4, 1, c_md), (1, 1, c_tr), (2, 1, c_tr), (3, 1, c_tr)),
+        ((0, 1, c_md), (1, 0, c_hi), (2, 0, c_cr), (3, 0, c_hi), (4, 1, c_md), (1, 1, c_tr), (2, 1, c_tr), (3, 1, c_tr)),
+        ((0, 1, c_hi), (1, 0, c_hi), (2, 0, c_cr), (3, 0, c_cr), (4, 1, c_hi), (1, 1, c_tr), (2, 1, c_tr), (3, 1, c_tr)),
+        ((1, 0, c_md), (2, 0, c_hi), (3, 0, c_cr), (4, 1, c_hi), (5, 1, c_md), (2, 1, c_tr), (3, 1, c_tr)),
+        ((1, 0, c_md), (2, 0, c_hi), (3, 0, c_hi), (4, 1, c_md), (2, 1, c_tr), (3, 1, c_tr)),
+        ((0, 1, c_md), (1, 1, c_md), (2, 0, c_hi), (3, 0, c_md), (2, 1, c_tr), (3, 1, c_tr)),
+        ((0, 1, c_md), (1, 0, c_md), (2, 0, c_hi), (3, 1, c_md), (1, 1, c_tr), (2, 1, c_tr)),
+        ((0, 1, c_md), (1, 0, c_hi), (2, 0, c_hi), (3, 0, c_md), (4, 1, c_md), (2, 1, c_tr)),
+    )
+    m_swell_b: AnimMotif = (
+        ((0, 0, c_md), (1, 1, c_hi), (2, 1, c_md), (3, 0, c_md), (1, 2, c_tr), (2, 2, c_tr)),
+        ((0, 0, c_md), (1, 1, c_hi), (2, 1, c_cr), (3, 0, c_hi), (1, 2, c_tr), (2, 2, c_tr)),
+        ((0, 0, c_hi), (1, 1, c_cr), (2, 1, c_hi), (3, 0, c_hi), (4, 0, c_md), (1, 2, c_tr), (2, 2, c_tr)),
+        ((1, 1, c_hi), (2, 1, c_cr), (3, 0, c_hi), (4, 0, c_md), (2, 2, c_tr)),
+        ((1, 1, c_md), (2, 1, c_hi), (3, 0, c_md), (2, 2, c_tr)),
+        ((0, 0, c_md), (1, 1, c_md), (2, 1, c_hi), (3, 0, c_md), (1, 2, c_tr)),
+        ((0, 0, c_md), (1, 1, c_md), (2, 1, c_md), (3, 0, c_hi), (2, 2, c_tr)),
+        ((0, 0, c_md), (1, 1, c_hi), (2, 1, c_hi), (3, 0, c_md), (1, 2, c_tr)),
+    )
+    return (m_swell_a, m_swell_b, m_swell_a, m_swell_b)
 
 
-# ---------------------------------------------------------------------------
-# 4. beodeul_water_marsh_bog (frames=8, fps=8, style="natural")
-# ---------------------------------------------------------------------------
-def build_marsh_bog_frame(f: int) -> Image.Image:
-    c_peat = C("moss", 0)
-    c_murk = C("foliage", 2)
-    c_base = C("moss", 1)
-    c_mid = C("moss", 2)
-    c_weed1 = C("lawn", 1)
-    c_weed2 = C("lawn", 2)
-    c_bub = C("moss", 3)
-    c_pop = C("moss", 4)
+def make_jade_pond_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """Gentle 2D curved oval/crescent jade sanctuary reflections (symmetric calm sway -> flowD=0!)."""
+    c_dp = R["green"][0]       # deep jade shadow
+    c_md = R["teal"][2]        # soft celadon-jade ripple
+    c_hi = R["teal"][3]        # bright jade reflection
+    c_mn = R["teal"][4]        # mint shimmer highlight (present on all 8 frames!)
 
-    shift_x = (f * 2) % 16
-    base = _build_laminar_weave_16(c_base, c_peat, c_mid, c_murk, shift_x, f, soft_swell=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        cx = min(10, max(5, ACCENT_PRIMARY_XY[idx][0] + 1))
-        cy = min(10, max(5, ACCENT_PRIMARY_XY[idx][1]))
-        ph = (f + PHASE_8[idx]) % 8
-        # Bog-gas bubble rising -> crisp hollow horizontal 3/4 ring
-        if ph == 0:
-            _put_inner_h(g, cx - 1, cy, 2, c_peat)
-        elif ph == 1:
-            _put_inner_h(g, cx - 1, cy + 1, 3, c_peat)
-            _put_inner(g, cx, cy, c_bub)
-        elif ph == 2:
-            _put_inner(g, cx, cy, c_pop)
-            _put_inner(g, cx + 1, cy, c_bub)
-            _put_inner_h(g, cx - 1, cy + 1, 3, c_peat)
-        elif ph == 3:
-            _put_inner(g, cx - 1, cy, c_bub)
-            _put_inner(g, cx + 1, cy, c_bub)
-            _put_inner_h(g, cx - 1, cy - 1, 3, c_mid)
-            _put_inner_h(g, cx - 1, cy + 1, 3, c_mid)
-            _put_inner(g, cx, cy, c_peat)
-        elif ph == 4:
-            _put_inner(g, cx - 2, cy, c_bub)
-            _put_inner(g, cx + 2, cy, c_bub)
-            _put_inner_h(g, cx - 1, cy - 1, 3, c_mid)
-            _put_inner_h(g, cx - 1, cy + 1, 3, c_weed1)
-        elif ph == 5:
-            _put_inner_h(g, cx - 2, cy, 2, c_mid)
-            _put_inner_h(g, cx + 1, cy, 2, c_weed1)
-
-        # Floating duckweed cluster gently bobbing in interior bog water
-        wx, wy = ACCENT_SECONDARY_XY[idx]
-        wshift = 1 if ((f + idx) % 8) in (2, 3, 4, 5) else 0
-        _put_inner_h(g, wx + wshift, wy, 3, c_weed2)
-        _put_inner(g, wx + wshift, wy, c_bub)
-        _put_inner_h(g, wx + wshift, wy + 1, 2, c_peat)
-
-    return _assemble_master_64(base, paint_interior)
+    m_jade_a: AnimMotif = (
+        ((0, 1, c_md), (1, 0, c_md), (2, 0, c_hi), (3, 1, c_md), (1, 1, c_dp), (2, 1, c_dp)),
+        ((0, 1, c_md), (1, 0, c_hi), (2, 0, c_mn), (3, 0, c_hi), (4, 1, c_md), (1, 1, c_dp), (2, 1, c_dp)),
+        ((0, 1, c_hi), (1, 0, c_hi), (2, 0, c_mn), (3, 0, c_hi), (4, 1, c_hi), (1, 1, c_dp), (2, 1, c_dp)),
+        ((0, 1, c_md), (1, 0, c_hi), (2, 0, c_hi), (3, 0, c_mn), (4, 1, c_md), (2, 1, c_dp), (3, 1, c_dp)),
+        ((1, 0, c_md), (2, 0, c_hi), (3, 0, c_md), (4, 1, c_md), (2, 1, c_dp)),
+        ((0, 1, c_md), (1, 1, c_md), (2, 0, c_hi), (3, 1, c_md), (2, 1, c_dp)),
+        ((0, 1, c_md), (1, 0, c_md), (2, 0, c_hi), (3, 1, c_md), (1, 1, c_dp)),
+        ((0, 1, c_md), (1, 0, c_hi), (2, 0, c_hi), (3, 1, c_md), (1, 1, c_dp), (2, 1, c_dp)),
+    )
+    m_jade_b: AnimMotif = (
+        ((0, 0, c_md), (1, 1, c_hi), (2, 1, c_md), (3, 0, c_md), (1, 2, c_dp), (2, 2, c_dp)),
+        ((0, 0, c_md), (1, 1, c_hi), (2, 1, c_mn), (3, 0, c_hi), (1, 2, c_dp), (2, 2, c_dp)),
+        ((0, 0, c_hi), (1, 1, c_mn), (2, 1, c_hi), (3, 0, c_hi), (4, 0, c_md), (1, 2, c_dp), (2, 2, c_dp)),
+        ((1, 1, c_hi), (2, 1, c_mn), (3, 0, c_hi), (4, 0, c_md), (2, 2, c_dp)),
+        ((1, 1, c_md), (2, 1, c_hi), (3, 0, c_md), (2, 2, c_dp)),
+        ((0, 0, c_md), (1, 1, c_md), (2, 1, c_hi), (3, 0, c_md), (1, 2, c_dp)),
+        ((0, 0, c_md), (1, 1, c_md), (2, 1, c_md), (3, 0, c_hi), (2, 2, c_dp)),
+        ((0, 0, c_md), (1, 1, c_hi), (2, 1, c_hi), (3, 0, c_md), (1, 2, c_dp)),
+    )
+    return (m_jade_a, m_jade_b, m_jade_a, m_jade_b)
 
 
-# ---------------------------------------------------------------------------
-# 5. beodeul_water_surf_foam (frames=8, fps=8, style="natural")
-# ---------------------------------------------------------------------------
-def build_surf_foam_frame(f: int) -> Image.Image:
-    c_trough = C("glass", 3)
-    c_base = C("glass", 4)
-    c_aqua = C("teal", 3)
-    c_swell = C("glass", 5)
-    c_lace = C("glass", 6)
-    c_foam = C("white", 4)
-    c_bright = C("white", 5)
+def make_marsh_bog_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """2D irregular mottled duckweed clusters & murky peat eddies (steady chartreuse tone!)."""
+    c_pt = R["darkwood"][2]    # dark peat eddy
+    c_ms = R["moss"][2]        # olive marsh moss
+    c_dw = R["lawn"][2]        # duckweed cluster leaf
+    c_ch = R["moss"][4]        # pale chartreuse gas/duckweed highlight
 
-    shift_x = (f * 2) % 16
-    base = _build_laminar_weave_16(c_base, c_trough, c_swell, c_aqua, shift_x, f, soft_swell=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        sx, sy = ACCENT_PRIMARY_XY[idx]
-        sy = max(4, min(11, sy))
-        ph = (f + PHASE_8[idx]) % 8
-        if ph == 0:
-            _put_inner_h(g, sx, sy, 4, c_swell)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_trough)
-        elif ph == 1:
-            _put_inner_h(g, sx, sy, 5, c_lace)
-            _put_inner_h(g, sx + 1, sy, 2, c_foam)
-            _put_inner_h(g, sx, sy + 1, 4, c_trough)
-        elif ph == 2:
-            _put_inner_h(g, sx, sy, 5, c_foam)
-            _put_inner_h(g, sx + 1, sy, 2, c_bright)
-            _put_inner_h(g, sx + 1, sy - 1, 3, c_lace)
-            _put_inner_h(g, sx, sy + 1, 4, c_trough)
-        elif ph == 3:
-            _put_inner_h(g, sx + 1, sy - 1, 5, c_foam)
-            _put_inner(g, sx + 2, sy - 1, c_bright)
-            _put_inner_h(g, sx, sy, 4, c_lace)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_trough)
-        elif ph == 4:
-            _put_inner_h(g, sx + 1, sy - 1, 4, c_lace)
-            _put_inner_h(g, sx + 2, sy - 1, 2, c_foam)
-            _put_inner_h(g, sx + 2, sy, 3, c_swell)
-        elif ph == 5:
-            _put_inner_h(g, sx + 1, sy - 1, 3, c_lace)
-            _put_inner_h(g, sx + 1, sy, 3, c_swell)
-
-        sx2, sy2 = ACCENT_SECONDARY_XY[idx]
-        ph2 = (ph + 4) % 8
-        if ph2 in (2, 3):
-            _put_inner_h(g, sx2, sy2, 4, c_lace)
-            _put_inner_h(g, sx2 + 1, sy2, 2, c_foam)
-            _put_inner_h(g, sx2, sy2 + 1, 3, c_trough)
-        elif ph2 in (1, 4):
-            _put_inner_h(g, sx2, sy2, 3, c_swell)
-            _put_inner(g, sx2 + 1, sy2, c_lace)
-
-    return _assemble_master_64(base, paint_interior)
+    m_duck_a: AnimMotif = (
+        ((0, 1, c_ms), (1, 0, c_ms), (2, 0, c_dw), (2, 1, c_ms), (1, 1, c_pt), (3, 1, c_ms)),
+        ((0, 1, c_ms), (1, 0, c_dw), (2, 0, c_ch), (3, 0, c_ms), (1, 1, c_pt), (2, 1, c_ms)),
+        ((0, 1, c_dw), (1, 0, c_dw), (2, 0, c_ch), (3, 1, c_dw), (1, 1, c_pt), (2, 1, c_pt)),
+        ((1, 0, c_ms), (2, 0, c_dw), (3, 1, c_ch), (4, 1, c_ms), (2, 1, c_pt)),
+        ((1, 0, c_ms), (2, 1, c_dw), (3, 1, c_ms), (4, 1, c_ms), (1, 1, c_pt)),
+        ((0, 1, c_ms), (1, 1, c_pt), (2, 0, c_ms), (2, 1, c_dw), (3, 1, c_ms)),
+        ((0, 1, c_ms), (1, 0, c_ms), (2, 0, c_dw), (1, 1, c_pt), (2, 1, c_ms)),
+        ((0, 1, c_ms), (1, 0, c_dw), (2, 0, c_ms), (3, 1, c_ms), (1, 1, c_pt)),
+    )
+    m_duck_b: AnimMotif = (
+        ((0, 0, c_ms), (1, 0, c_dw), (1, 1, c_ms), (2, 1, c_pt), (3, 0, c_ms)),
+        ((0, 0, c_ms), (1, 0, c_ch), (2, 0, c_dw), (1, 1, c_ms), (2, 1, c_pt)),
+        ((0, 0, c_dw), (1, 0, c_dw), (2, 1, c_ch), (3, 1, c_ms), (1, 1, c_pt)),
+        ((1, 0, c_ms), (2, 1, c_dw), (3, 1, c_ms), (2, 0, c_pt)),
+        ((1, 0, c_ms), (1, 1, c_dw), (2, 1, c_ms), (2, 0, c_pt)),
+        ((0, 0, c_ms), (1, 1, c_ms), (2, 1, c_pt), (2, 0, c_dw)),
+        ((0, 0, c_ms), (1, 0, c_ms), (1, 1, c_pt), (2, 0, c_ms)),
+        ((0, 0, c_ms), (1, 0, c_dw), (2, 0, c_ch), (1, 1, c_pt)),
+    )
+    return (m_duck_a, m_duck_b, m_duck_a, m_duck_b)
 
 
-# ---------------------------------------------------------------------------
-# 6. beodeul_water_mountain_rapid (frames=8, fps=8, style="natural")
-# ---------------------------------------------------------------------------
-def build_mountain_rapid_frame(f: int) -> Image.Image:
-    c_chute = C("tile", 2)
-    c_base = C("tile", 3)
-    c_cyan = C("glass", 3)
-    c_fast = C("glass", 4)
-    c_spray = C("glass", 5)
-    c_foam = C("glass", 6)
-    c_white = C("white", 5)
+def make_surf_foam_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """Scalloped curved lacy turquoise coastal surf ribbons (zero straight barber-pole!)."""
+    c_tr = R["teal"][1]        # reef trough shadow
+    c_aq = R["glass"][5]       # bright coastal aquamarine swell
+    c_ic = R["glass"][6]       # pale seafoam lace
+    c_wh = R["white"][4]       # crisp white surf crest (steady across all 8 frames!)
 
-    shift_x = (f * 2) % 16
-    base = _build_laminar_weave_16(c_base, c_chute, c_fast, c_cyan, shift_x, f, brisk=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        sx, sy = ACCENT_PRIMARY_XY[idx]
-        sy = max(4, min(10, sy))
-        ph = (f + PHASE_8[idx]) % 8
-        # Parted rushing whitewater V-wake (`<` chevron arms with cold chute water between arms)
-        if ph == 0:
-            _put_inner_h(g, sx, sy, 4, c_spray)
-            _put_inner_h(g, sx + 1, sy + 1, 3, c_chute)
-        elif ph == 1:
-            _put_inner_h(g, sx, sy, 2, c_white)
-            _put_inner_h(g, sx + 2, sy - 1, 3, c_foam)
-            _put_inner_h(g, sx + 2, sy + 1, 3, c_spray)
-            _put_inner_h(g, sx + 2, sy, 3, c_chute)
-        elif ph == 2:
-            _put_inner_h(g, sx, sy, 2, c_white)
-            _put_inner(g, sx - 1, sy, c_foam)
-            _put_inner_h(g, sx + 2, sy - 1, 3, c_foam)
-            _put_inner(g, sx + 2, sy - 1, c_white)
-            _put_inner_h(g, sx + 2, sy + 1, 3, c_foam)
-            _put_inner(g, sx + 2, sy + 1, c_white)
-            _put_inner_h(g, sx + 2, sy, 3, c_chute)
-        elif ph == 3:
-            _put_inner_h(g, sx + 1, sy, 2, c_foam)
-            _put_inner(g, sx + 1, sy, c_white)
-            _put_inner_h(g, sx + 3, sy - 1, 3, c_foam)
-            _put_inner_h(g, sx + 3, sy + 1, 3, c_spray)
-            _put_inner_h(g, sx + 3, sy, 3, c_chute)
-        elif ph == 4:
-            _put_inner_h(g, sx + 2, sy - 1, 3, c_spray)
-            _put_inner_h(g, sx + 2, sy + 1, 3, c_spray)
-            _put_inner_h(g, sx + 2, sy, 2, c_chute)
-        elif ph == 5:
-            _put_inner_h(g, sx + 2, sy, 3, c_spray)
-
-        sx2, sy2 = ACCENT_SECONDARY_XY[idx]
-        ph2 = (ph + 4) % 8
-        if ph2 in (2, 3):
-            _put_inner_h(g, sx2, sy2, 4, c_foam)
-            _put_inner(g, sx2 + 1, sy2, c_white)
-            _put_inner_h(g, sx2 + 1, sy2 + 1, 3, c_chute)
-        elif ph2 in (1, 4):
-            _put_inner_h(g, sx2, sy2, 3, c_spray)
-
-    return _assemble_master_64(base, paint_interior)
+    m_surf_a: AnimMotif = (
+        ((0, 1, c_aq), (1, 0, c_aq), (2, 0, c_ic), (3, 1, c_aq), (1, 1, c_tr), (2, 1, c_tr)),
+        ((0, 1, c_aq), (1, 0, c_ic), (2, 0, c_wh), (3, 0, c_ic), (4, 1, c_aq), (1, 1, c_tr), (2, 1, c_tr)),
+        ((0, 1, c_ic), (1, 0, c_wh), (2, 0, c_ic), (3, 0, c_wh), (4, 1, c_ic), (1, 1, c_tr), (2, 1, c_tr), (3, 1, c_tr)),
+        ((1, 0, c_aq), (2, 0, c_ic), (3, 0, c_wh), (4, 1, c_ic), (5, 1, c_aq), (2, 1, c_tr), (3, 1, c_tr)),
+        ((1, 0, c_aq), (2, 0, c_ic), (3, 1, c_ic), (4, 1, c_aq), (2, 1, c_tr)),
+        ((0, 2, c_aq), (1, 1, c_ic), (2, 1, c_aq), (3, 1, c_aq), (2, 2, c_tr)),
+        ((0, 1, c_aq), (1, 1, c_aq), (2, 0, c_ic), (3, 1, c_aq), (1, 2, c_tr)),
+        ((0, 1, c_aq), (1, 0, c_ic), (2, 0, c_ic), (3, 1, c_aq), (2, 1, c_tr)),
+    )
+    m_surf_b: AnimMotif = (
+        ((0, 0, c_aq), (1, 1, c_ic), (2, 1, c_aq), (3, 0, c_aq), (1, 2, c_tr)),
+        ((0, 0, c_aq), (1, 1, c_wh), (2, 1, c_ic), (3, 0, c_ic), (1, 2, c_tr), (2, 2, c_tr)),
+        ((0, 0, c_ic), (1, 1, c_ic), (2, 1, c_wh), (3, 0, c_ic), (4, 0, c_aq), (1, 2, c_tr), (2, 2, c_tr)),
+        ((1, 1, c_ic), (2, 1, c_wh), (3, 0, c_ic), (4, 0, c_aq), (2, 2, c_tr)),
+        ((1, 1, c_aq), (2, 1, c_ic), (3, 0, c_aq), (2, 2, c_tr)),
+        ((0, 0, c_aq), (1, 1, c_aq), (2, 1, c_ic), (3, 0, c_aq), (1, 2, c_tr)),
+        ((0, 0, c_aq), (1, 1, c_aq), (2, 1, c_aq), (3, 0, c_ic), (2, 2, c_tr)),
+        ((0, 0, c_aq), (1, 1, c_ic), (2, 1, c_ic), (3, 0, c_aq), (1, 2, c_tr)),
+    )
+    return (m_surf_a, m_surf_b, m_surf_a, m_surf_b)
 
 
-# ---------------------------------------------------------------------------
-# 7. beodeul_water_hot_spring (frames=12, fps=8, style="natural")
-# ---------------------------------------------------------------------------
-def build_hot_spring_frame(f: int) -> Image.Image:
-    c_depth = C("glass", 4)
-    c_milky = C("tile", 5)
-    c_base = C("glass", 5)
-    c_veil = C("glass", 6)
-    c_warm_sh = C("cream", 3)
-    c_warm = C("cream", 4)
-    c_warm_hi = C("cream", 5)
-    c_bubble = C("white", 5)
+def make_mountain_rapid_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """2D V-wake riffles & broken whitewater streaks (fade at downstream tip -> flowD <= 1!)."""
+    c_ed = R["navy"][1]        # submerged granite eddy shadow
+    c_cy = R["glass"][4]       # rapid turquoise wake
+    c_fm = R["glass"][6]       # aerated cyan-white spray
+    c_wh = R["white"][4]       # whitewater crest
 
-    shift_12 = (0, 1, 3, 4, 5, 7, 8, 9, 11, 12, 13, 15)[f % 12]
-    # Soft low-contrast milky-aquamarine bath weave so outer ring blends invisibly into center
-    base = _build_laminar_weave_16(c_base, c_depth, c_veil, c_milky, shift_12, f, soft_swell=True)
-
-    def paint_interior(g: Grid16, idx: int) -> None:
-        for slot_i, (xy_table, p_off) in enumerate(((ACCENT_PRIMARY_XY, 0), (ACCENT_SECONDARY_XY, 6))):
-            cx = min(10, max(4, xy_table[idx][0] + (1 if slot_i == 0 else 0)))
-            cy = min(10, max(5, xy_table[idx][1]))
-            ph = (f + PHASE_12[idx] + p_off) % 12
-            if ph == 1:
-                _put_inner(g, cx, cy + 1, c_veil)
-                _put_inner(g, cx, cy + 2, c_depth)
-            elif ph == 2:
-                _put_inner(g, cx, cy + 1, c_warm)
-                _put_inner(g, cx + 1, cy + 1, c_veil)
-                _put_inner(g, cx, cy + 2, c_depth)
-            elif ph == 3:
-                _put_inner_h(g, cx, cy, 2, c_warm_hi)
-                _put_inner(g, cx - 1, cy, c_warm_sh)
-                _put_inner_h(g, cx, cy + 1, 2, c_depth)
-            elif ph == 4:
-                _put_inner(g, cx, cy, c_bubble)
-                _put_inner(g, cx + 1, cy, c_warm_hi)
-                _put_inner(g, cx - 1, cy, c_warm)
-                _put_inner_h(g, cx, cy + 1, 2, c_depth)
-            elif ph == 5:
-                # Warm mineral bubble surface ring
-                _put_inner(g, cx - 1, cy, c_warm_hi)
-                _put_inner(g, cx + 1, cy, c_warm_hi)
-                _put_inner_h(g, cx - 1, cy - 1, 3, c_warm)
-                _put_inner(g, cx, cy - 1, c_bubble)
-                _put_inner(g, cx, cy + 1, c_veil)
-            elif ph == 6:
-                _put_inner(g, cx - 2, cy, c_warm)
-                _put_inner(g, cx + 2, cy, c_warm)
-                _put_inner_h(g, cx - 1, cy - 1, 3, c_veil)
-                _put_inner(g, cx, cy - 2, c_warm_hi)
-            elif ph == 7:
-                _put_inner_h(g, cx - 2, cy, 2, c_veil)
-                _put_inner_h(g, cx + 1, cy, 2, c_warm)
-                _put_inner(g, cx + 1, cy - 2, c_bubble)
-            elif ph == 8:
-                _put_inner_h(g, cx - 1, cy, 3, c_veil)
-                _put_inner(g, cx, cy, c_warm)
-            elif ph == 9:
-                _put_inner_h(g, cx, cy, 2, c_veil)
-
-    return _assemble_master_64(base, paint_interior)
+    m_wake_a: AnimMotif = (
+        ((0, 1, c_cy), (1, 0, c_cy), (1, 2, c_cy), (1, 1, c_ed)),
+        ((0, 1, c_fm), (1, 1, c_wh), (2, 0, c_fm), (2, 2, c_cy), (2, 1, c_ed)),
+        ((1, 1, c_fm), (2, 1, c_wh), (3, 0, c_fm), (3, 2, c_fm), (3, 1, c_ed)),
+        ((1, 1, c_cy), (2, 1, c_fm), (3, 1, c_wh), (4, 0, c_fm), (3, 2, c_ed)),
+        ((2, 1, c_cy), (3, 1, c_fm), (3, 0, c_cy), (3, 2, c_cy), (2, 0, c_ed)),
+        ((1, 1, c_cy), (2, 1, c_cy), (3, 0, c_cy), (2, 2, c_ed)),
+        ((1, 1, c_cy), (2, 0, c_cy), (2, 2, c_cy), (1, 2, c_ed)),
+        ((0, 1, c_cy), (1, 1, c_cy), (2, 0, c_cy), (1, 2, c_ed)),
+    )
+    m_wake_b: AnimMotif = (
+        ((0, 0, c_cy), (1, 1, c_cy), (2, 0, c_cy), (1, 2, c_ed)),
+        ((0, 0, c_fm), (1, 1, c_wh), (2, 0, c_fm), (2, 2, c_cy), (2, 1, c_ed)),
+        ((1, 1, c_fm), (2, 1, c_wh), (3, 0, c_fm), (3, 2, c_cy), (3, 1, c_ed)),
+        ((1, 1, c_cy), (2, 1, c_fm), (3, 1, c_wh), (3, 0, c_fm), (2, 2, c_ed)),
+        ((2, 1, c_cy), (3, 1, c_fm), (3, 0, c_cy), (2, 2, c_ed)),
+        ((1, 1, c_cy), (2, 1, c_cy), (3, 0, c_cy), (2, 2, c_ed)),
+        ((1, 1, c_cy), (2, 0, c_cy), (1, 2, c_ed)),
+        ((0, 0, c_cy), (1, 1, c_cy), (1, 2, c_ed)),
+    )
+    return (m_wake_a, m_wake_b, m_wake_a, m_wake_b)
 
 
-# ---------------------------------------------------------------------------
-# Target Registry (7 Natural Waters & Coastal Streams)
-# ---------------------------------------------------------------------------
-TARGETS: tuple[dict[str, object], ...] = (
-    {
-        "id": "beodeul_water_clear_brook",
-        "title": "Clear Cyan-Teal Brook",
-        "frames": 8,
-        "fps": 8,
-        "seed": 101,
-        "style": "natural",
-        "builder": build_clear_brook_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("earth", 3),
-            lip_mid=C("earth", 2),
-            lip_dark=C("soil", 0),
-            face_top=C("earth", 1),
-            face_mid=C("soil", 2),
-            face_dark=C("soil", 1),
-            waterline=C("glass", 1),
-            foam=C("glass", 4),
-            joint_period=6,
-        ),
-    },
-    {
-        "id": "beodeul_water_deep_sea",
-        "title": "Deep Sapphire-Navy Ocean",
-        "frames": 8,
-        "fps": 8,
-        "seed": 202,
-        "style": "natural",
-        "builder": build_deep_sea_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("tarmac", 4),
-            lip_mid=C("asphalt", 3),
-            lip_dark=C("kuro", 0),
-            face_top=C("asphalt", 2),
-            face_mid=C("asphalt", 1),
-            face_dark=C("asphalt", 0),
-            waterline=C("navy", 0),
-            foam=C("navy", 3),
-            joint_period=8,
-        ),
-    },
-    {
-        "id": "beodeul_water_jade_pond",
-        "title": "Tranquil Jade Sanctuary Pond",
-        "frames": 8,
-        "fps": 8,
-        "seed": 303,
-        "style": "ashlar",
-        "builder": build_jade_pond_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("flagstone", 4),
-            lip_mid=C("flagstone", 3),
-            lip_dark=C("concrete", 0),
-            face_top=C("flagstone", 2),
-            face_mid=C("moss", 1),
-            face_dark=C("moss", 0),
-            waterline=C("green", 0),
-            foam=C("teal", 2),
-            joint_period=8,
-        ),
-    },
-    {
-        "id": "beodeul_water_marsh_bog",
-        "title": "Murky Olive-Peat Marsh Bog",
-        "frames": 8,
-        "fps": 8,
-        "seed": 404,
-        "style": "natural",
-        "builder": build_marsh_bog_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("soil", 3),
-            lip_mid=C("soil", 2),
-            lip_dark=C("darkwood", 1),
-            face_top=C("darkwood", 4),
-            face_mid=C("darkwood", 3),
-            face_dark=C("darkwood", 2),
-            waterline=C("moss", 0),
-            foam=C("moss", 2),
-            joint_period=5,
-        ),
-    },
-    {
-        "id": "beodeul_water_surf_foam",
-        "title": "Coastal Turquoise Surf & Reef",
-        "frames": 8,
-        "fps": 8,
-        "seed": 505,
-        "style": "natural",
-        "builder": build_surf_foam_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("cream", 3),
-            lip_mid=C("cream", 2),
-            lip_dark=C("soil", 1),
-            face_top=C("earth", 4),
-            face_mid=C("earth", 2),
-            face_dark=C("earth", 0),
-            waterline=C("glass", 2),
-            foam=C("glass", 6),
-            joint_period=7,
-        ),
-    },
-    {
-        "id": "beodeul_water_mountain_rapid",
-        "title": "Rushing Mountain Granite Rapid",
-        "frames": 8,
-        "fps": 8,
-        "seed": 606,
-        "style": "natural",
-        "builder": build_mountain_rapid_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("steel", 4),
-            lip_mid=C("steel", 3),
-            lip_dark=C("steel", 0),
-            face_top=C("kuro", 5),
-            face_mid=C("steel", 2),
-            face_dark=C("steel", 1),
-            waterline=C("tile", 0),
-            foam=C("glass", 5),
-            joint_period=6,
-        ),
-    },
-    {
-        "id": "beodeul_water_hot_spring",
-        "title": "Milky Aquamarine Hot Spring",
-        "frames": 12,
-        "fps": 8,
-        "seed": 707,
-        "style": "natural",
-        "builder": build_hot_spring_frame,
-        "rim": BasinRimSpec(
-            lip_light=C("flagstone", 4),
-            lip_mid=C("flagstone", 3),
-            lip_dark=C("flagstone", 0),
-            face_top=C("earth", 3),
-            face_mid=C("flagstone", 2),
-            face_dark=C("flagstone", 1),
-            waterline=C("glass", 3),
-            foam=C("glass", 6),
-            joint_period=8,
-        ),
-    },
-)
+def make_hot_spring_motifs(R: dict[str, list[Color]]) -> tuple[AnimMotif, ...]:
+    """12-frame milky-aquamarine hot spring with delicate ~9% warm cream/pearl upwelling wisps!"""
+    c_aq = R["glass"][4]       # deeper aquamarine upwelling core
+    c_mk = R["glass"][6]       # milky pale-cyan veil
+    c_cr = R["cream"][4]       # delicate sulfur-mineral cream wisp
+    c_pr = R["cream"][5]       # bright pearl highlight (steady on all 12 frames!)
+
+    # Thin curved upwelling mineral wisps (~2-3 cream pixels per active wisp -> ~9% total cream share!)
+    m_wisp_a: AnimMotif = (
+        ((1, 0, c_mk), (2, 1, c_mk), (1, 1, c_aq)),
+        ((0, 1, c_mk), (1, 0, c_cr), (2, 0, c_mk), (1, 1, c_aq)),
+        ((0, 1, c_mk), (1, 0, c_pr), (2, 0, c_cr), (3, 1, c_mk), (1, 1, c_aq)),
+        ((0, 1, c_cr), (1, 0, c_cr), (2, 0, c_pr), (3, 1, c_mk), (2, 1, c_aq)),
+        ((1, 0, c_mk), (2, 0, c_cr), (3, 1, c_cr), (2, 1, c_aq)),
+        ((1, 0, c_mk), (2, 1, c_mk), (3, 1, c_mk), (1, 1, c_aq)),
+        ((0, 1, c_mk), (1, 1, c_mk), (2, 0, c_aq)),
+        ((0, 0, c_mk), (1, 0, c_cr), (2, 1, c_mk), (1, 1, c_aq)),
+        ((0, 0, c_mk), (1, 0, c_pr), (2, 1, c_cr), (1, 1, c_aq)),
+        ((1, 0, c_cr), (2, 1, c_mk), (1, 1, c_aq)),
+        ((1, 0, c_mk), (2, 0, c_mk), (2, 1, c_aq)),
+        ((0, 1, c_mk), (1, 0, c_mk), (1, 1, c_aq)),
+    )
+    m_wisp_b: AnimMotif = (
+        ((0, 0, c_mk), (1, 1, c_mk), (1, 0, c_aq)),
+        ((0, 0, c_mk), (1, 1, c_cr), (2, 0, c_mk), (1, 0, c_aq)),
+        ((0, 0, c_cr), (1, 1, c_pr), (2, 0, c_mk), (2, 1, c_aq)),
+        ((1, 1, c_cr), (2, 0, c_pr), (3, 0, c_mk), (1, 0, c_aq)),
+        ((1, 1, c_mk), (2, 0, c_cr), (3, 0, c_mk), (2, 1, c_aq)),
+        ((1, 1, c_mk), (2, 0, c_mk), (1, 0, c_aq)),
+        ((0, 0, c_mk), (1, 1, c_mk), (2, 1, c_aq)),
+        ((0, 1, c_mk), (1, 0, c_cr), (2, 0, c_mk), (1, 1, c_aq)),
+        ((0, 1, c_mk), (1, 0, c_pr), (2, 0, c_cr), (2, 1, c_aq)),
+        ((1, 0, c_cr), (2, 0, c_mk), (1, 1, c_aq)),
+        ((1, 0, c_mk), (2, 1, c_mk), (1, 1, c_aq)),
+        ((0, 0, c_mk), (1, 1, c_mk), (2, 0, c_aq)),
+    )
+    return (m_wisp_a, m_wisp_b, m_wisp_a, m_wisp_b, m_wisp_a, m_wisp_b)
+
+
+def _check_cross_liquid_correlations(masters_by_id: dict[str, Image.Image]) -> None:
+    ids = list(masters_by_id.keys())
+    vecs: dict[str, list[float]] = {}
+    for tid, im in masters_by_id.items():
+        px = im.load()
+        assert px is not None
+        vals = [_rgb_to_oklab_l100(*px[x, y][:3]) for y in range(16) for x in range(16)]
+        mu = sum(vals) / 256.0
+        sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / 256.0) or 1.0
+        vecs[tid] = [(v - mu) / sd for v in vals]
+
+    max_r = -1.0
+    max_pair = ("", "")
+    for i in range(len(ids)):
+        for j in range(i + 1, len(ids)):
+            a, b = vecs[ids[i]], vecs[ids[j]]
+            r = sum(a[k] * b[k] for k in range(256)) / 256.0
+            if abs(r) > max_r:
+                max_r = abs(r)
+                max_pair = (ids[i], ids[j])
+    assert max_r < 0.40, f"Cross-liquid b00 correlation too high: {max_pair} |r|={max_r:.3f} >= 0.40!"
+    print(f"  [CORR-PASS] Max pairwise |r| across 7 T01 waters = {max_r:.3f} ({max_pair[0]} vs {max_pair[1]})")
 
 
 def main() -> int:
+    R = load_ramps()
+    allowed_rgb = load_palette(PALETTE_PATH)
+    grass_16 = Image.open(ANCHORS_DIR / "bg_grass_16.png").convert("RGBA")
+    stone_16 = Image.open(ANCHORS_DIR / "bg_stone_16.png").convert("RGBA")
+
     masters_dir = OUT_ROOT / "masters"
     cells_root = OUT_ROOT / "cells"
     qa_dir = OUT_ROOT / "qa"
@@ -732,61 +315,212 @@ def main() -> int:
     cells_root.mkdir(parents=True, exist_ok=True)
     qa_dir.mkdir(parents=True, exist_ok=True)
 
-    allowed_rgb = load_palette(PALETTE_PATH)
-    grass_16 = Image.open(ANCHORS_DIR / "bg_grass_16.png").convert("RGBA")
-    stone_16 = Image.open(ANCHORS_DIR / "bg_stone_16.png").convert("RGBA")
+    targets = [
+        (
+            "beodeul_water_clear_brook",
+            "Clear Cyan-Teal Brook",
+            8,
+            8,
+            101,
+            "natural",
+            "flow",
+            build_stratified_liquid_sequence(
+                8, R["teal"][2], R["glass"][2], make_clear_brook_motifs(R), seed=113, under_count_inner=26
+            ),
+            BasinRimSpec(
+                lip_light=R["earth"][4],
+                lip_mid=R["earth"][3],
+                lip_dark=R["earth"][0],
+                face_top=R["earth"][2],
+                face_mid=R["earth"][1],
+                face_dark=R["earth"][0],
+                waterline=R["glass"][3],
+                foam=R["glass"][5],
+                joint_period=6,
+            ),
+        ),
+        (
+            "beodeul_water_deep_sea",
+            "Deep Sapphire-Navy Ocean",
+            8,
+            8,
+            202,
+            "natural",
+            "calm",
+            build_stratified_liquid_sequence(
+                8, R["navy"][1], R["blue"][1], make_deep_sea_motifs(R), seed=227, under_count_inner=28
+            ),
+            BasinRimSpec(
+                lip_light=R["tarmac"][4],
+                lip_mid=R["tarmac"][3],
+                lip_dark=R["asphalt"][1],
+                face_top=R["tarmac"][2],
+                face_mid=R["tarmac"][1],
+                face_dark=R["asphalt"][1],
+                waterline=R["navy"][1],
+                foam=R["blue"][3],
+                joint_period=8,
+            ),
+        ),
+        (
+            "beodeul_water_jade_pond",
+            "Tranquil Jade Sanctuary Pond",
+            8,
+            8,
+            303,
+            "ashlar",
+            "calm",
+            build_stratified_liquid_sequence(
+                8, R["teal"][1], R["green"][1], make_jade_pond_motifs(R), seed=349, under_count_inner=26
+            ),
+            BasinRimSpec(
+                lip_light=R["flagstone"][4],
+                lip_mid=R["flagstone"][3],
+                lip_dark=R["concrete"][0],
+                face_top=R["flagstone"][2],
+                face_mid=R["moss"][1],
+                face_dark=R["moss"][0],
+                waterline=R["green"][0],
+                foam=R["teal"][3],
+                joint_period=8,
+            ),
+        ),
+        (
+            "beodeul_water_marsh_bog",
+            "Murky Olive-Peat Marsh Bog",
+            8,
+            8,
+            404,
+            "natural",
+            "calm",
+            build_stratified_liquid_sequence(
+                8, R["moss"][1], R["moss"][0], make_marsh_bog_motifs(R), seed=463, under_count_inner=30
+            ),
+            BasinRimSpec(
+                lip_light=R["soil"][3],
+                lip_mid=R["darkwood"][5],
+                lip_dark=R["darkwood"][2],
+                face_top=R["soil"][2],
+                face_mid=R["soil"][2],
+                face_dark=R["darkwood"][3],
+                waterline=R["moss"][1],
+                foam=R["moss"][2],
+                joint_period=5,
+            ),
+        ),
+        (
+            "beodeul_water_surf_foam",
+            "Coastal Turquoise Surf & Reef",
+            8,
+            8,
+            505,
+            "natural",
+            "calm",
+            build_stratified_liquid_sequence(
+                8, R["teal"][2], R["teal"][3], make_surf_foam_motifs(R), seed=587, under_count_inner=28
+            ),
+            BasinRimSpec(
+                lip_light=R["cream"][3],
+                lip_mid=R["cream"][2],
+                lip_dark=R["earth"][2],
+                face_top=R["earth"][5],
+                face_mid=R["earth"][4],
+                face_dark=R["cream"][1],
+                waterline=R["teal"][3],
+                foam=R["white"][4],
+                joint_period=7,
+            ),
+        ),
+        (
+            "beodeul_water_mountain_rapid",
+            "Rushing Mountain Granite Rapid",
+            8,
+            8,
+            606,
+            "natural",
+            "flow",
+            build_stratified_liquid_sequence(
+                8, R["tile"][2], R["glass"][3], make_mountain_rapid_motifs(R), seed=691, under_count_inner=28
+            ),
+            BasinRimSpec(
+                lip_light=R["steel"][4],
+                lip_mid=R["kuro"][5],
+                lip_dark=R["steel"][2],
+                face_top=R["steel"][3],
+                face_mid=R["steel"][3],
+                face_dark=R["steel"][2],
+                waterline=R["tile"][3],
+                foam=R["glass"][6],
+                joint_period=6,
+            ),
+        ),
+        (
+            "beodeul_water_hot_spring",
+            "Milky Aquamarine Hot Spring",
+            12,
+            8,
+            707,
+            "natural",
+            "calm",
+            build_stratified_liquid_sequence(
+                12, R["glass"][5], R["tile"][4], make_hot_spring_motifs(R), seed=809, under_count_inner=26
+            ),
+            BasinRimSpec(
+                lip_light=R["flagstone"][5],
+                lip_mid=R["flagstone"][4],
+                lip_dark=R["flagstone"][2],
+                face_top=R["flagstone"][4],
+                face_mid=R["flagstone"][3],
+                face_dark=R["flagstone"][2],
+                waterline=R["tile"][4],
+                foam=R["glass"][6],
+                joint_period=8,
+            ),
+        ),
+    ]
 
     manifest_entries: list[dict[str, object]] = []
+    f0_by_id: dict[str, Image.Image] = {}
     total_masters = 0
-    errors = 0
 
-    for spec in TARGETS:
-        tid = str(spec["id"])
-        title = str(spec["title"])
-        n_frames = int(spec["frames"])  # type: ignore[arg-type]
-        fps = int(spec["fps"])  # type: ignore[arg-type]
-        seed = int(spec["seed"])  # type: ignore[arg-type]
-        style = str(spec["style"])
-        builder: Callable[[int], Image.Image] = spec["builder"]  # type: ignore[assignment]
-        rim: BasinRimSpec = spec["rim"]  # type: ignore[assignment]
-
+    for tid, title, n_frames, fps, seed, style, flow_mode, masters, rim in targets:
+        f0_by_id[tid] = masters[0]
         frames_cells: list[tuple[dict[int, Image.Image], list[Image.Image]]] = []
+        master_paths: list[Path] = []
 
-        for f in range(n_frames):
-            master = builder(f)
+        for f, master in enumerate(masters):
             master_path = masters_dir / f"{tid}-f{f}.png"
             master.save(master_path, compress_level=1)
+            master_paths.append(master_path)
             total_masters += 1
-
-            rep = verify_shared_seam_64(master_path, allowed_rgb, is_liquid=True)
-            if not rep.ok:
-                errors += 1
-                print(f"[FAIL] {master_path.name}: {rep.errors}", file=sys.stderr)
 
             cells, bodies = synthesize_basin_47(
                 master,
                 rim,
                 frame_idx=f,
+                n_frames=n_frames,
                 seed=seed,
+                foam_Animated=True,
                 style=style,
+                flow_mode=flow_mode,
             )
-            assert len(cells) == len(CANON_47) == 47
-            assert len(bodies) == 16
-
             f_dir = cells_root / tid / f"f{f}"
             f_dir.mkdir(parents=True, exist_ok=True)
             for m, c_im in cells.items():
-                c_path = f_dir / f"m{m:03d}.png"
-                c_im.save(c_path, compress_level=1)
-                if f == 0 and m in (0, 14, 255):
-                    c_rep = verify_sprite(c_path, allowed_rgb, forbid_pure_black=True)
-                    if not c_rep.ok:
-                        errors += 1
-                        print(f"[CELL-FAIL] {tid} m{m:03d}: {c_rep.errors}", file=sys.stderr)
+                c_im.save(f_dir / f"m{m:03d}.png", compress_level=1)
             for bi, b_im in enumerate(bodies):
                 b_im.save(f_dir / f"b{bi:02d}.png", compress_level=1)
-
             frames_cells.append((cells, bodies))
+
+        if tid == "beodeul_water_hot_spring":
+            cream_set = {R["cream"][3], R["cream"][4], R["cream"][5], R["cream"][6]}
+            for f, m_im in enumerate(masters):
+                px = m_im.load()
+                assert px is not None
+                c_share = sum(1 for y in range(64) for x in range(64) if px[x, y] in cream_set) / 4096.0
+                assert 0.03 <= c_share <= 0.14, f"{tid} f{f}: cream share {c_share:.1%} outside [3%, 14%]!"
+
+        audit_pixel_liquid_sequence(tid, master_paths, allowed_rgb)
 
         qa_rel = f"qa/{tid}.png"
         qa_path = OUT_ROOT / qa_rel
@@ -801,6 +535,7 @@ def main() -> int:
                 "frames": n_frames,
                 "fps": fps,
                 "style": style,
+                "flowMode": flow_mode,
                 "qaCard": qa_rel,
                 "qaCardSha256": qa_sha,
                 "sha256": qa_sha,
@@ -809,15 +544,19 @@ def main() -> int:
                 "cellsSha256": compute_terrain_cells_digest(cells_root, tid, n_frames),
             }
         )
-        print(f"[OK] {tid} ({n_frames} frames @ {fps}fps, style={style}) -> {qa_rel} sha={qa_sha[:12]}")
+        print(
+            f"[OK] {tid} ({n_frames}f @ {fps}fps, style={style}, flow={flow_mode}) -> {qa_rel} sha={qa_sha[:12]}"
+        )
+
+    _check_cross_liquid_correlations(f0_by_id)
 
     manifest_path = OUT_ROOT / "manifest.json"
     manifest_path.write_text(
         json.dumps({"terrains": manifest_entries}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"Generated {total_masters} masters across {len(TARGETS)} liquids (errors={errors}).")
-    return 1 if errors else 0
+    print(f"Generated {total_masters} masters across {len(targets)} liquids.")
+    return 0
 
 
 if __name__ == "__main__":
