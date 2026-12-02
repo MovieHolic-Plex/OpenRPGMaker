@@ -445,12 +445,10 @@ export function repairProjectReferences(
   repairSpatialReferences(project);
   repairFarmAnimalReferences(project);
   repairStructurePlacements(project);
-  if (!skipDatabaseRepair) {
-    repairP2References(project);
-    // 아이템이 켜는 스위치는 정의를 자동 선언한다 — 기본 카탈로그 기동석 아이템이
-    // 미선언 스위치를 가리키던 구형 저장본(dew-village fixture 포함)을 자동치유.
-    ensureItemSwitchDefs(project);
-  }
+  repairP2References(project);
+  // 아이템이 켜는 스위치는 정의를 자동 선언한다 — 기본 카탈로그 기동석 아이템이
+  // 미선언 스위치를 가리키던 구형 저장본(dew-village fixture 포함)을 자동치유.
+  ensureItemSwitchDefs(project);
   if (project.system.timeSystem?.onDayEnd && !commonEventIds.has(project.system.timeSystem.onDayEnd)) {
     noteLoadRepair("removed", "day-end-missing-common-event", "없는 공용 이벤트를 가리키던 하루 끝 훅", project.system.timeSystem.onDayEnd);
     const { onDayEnd: _removed, ...rest } = project.system.timeSystem;
