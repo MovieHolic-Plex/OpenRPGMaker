@@ -12,8 +12,10 @@ import {
   evaluateReleaseCiFastReuse,
   evaluateStaleAutoReleasePrRecovery,
   isManifestDiffOnlyRootVersion,
+  isRunnerDisconnectJob,
   isTransientGhError,
   layerBaselines,
+  parseDisconnectRecoveryAttempts,
   parseRecoveryAttemptedShas,
   runCompleteness,
   selectUserFacingCommits,
@@ -976,6 +978,196 @@ describe("releaseTooling", () => {
           desktopRuns: [scheduledFailAtFixed],
           attemptedSourceShas: attempted,
           now: "2026-11-29T14:35:00Z",
+        }).recover,
+      ).toBe(false);
+    });
+
+    it("isRunnerDisconnectJob 과 evaluateDraftRecovery 는 러너 통신 끊김일 때만 새 커밋 없이 1회 즉시 재시도한다", () => {
+      const tagSha = "6".repeat(40);
+      const fixedSha = "7".repeat(40);
+      const green = { missing: [], pending: [], failed: [] };
+      const noCiOnTagCommit = { missing: ["fast", "fast-static"], pending: [], failed: [] };
+      const draft = { tag: "v0.510.0", createdAt: "2026-12-02T08:17:40Z" };
+      const disconnectMsg = "The self-hosted runner lost communication with the server.";
+
+      // 1) isRunnerDisconnectJob 판별: 실패 스텝 0 + 러너 끊김 annotation 일 때만 true
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "failure", steps: [{ conclusion: "success" }, { conclusion: null }] },
+          [{ message: disconnectMsg }],
+        ),
+      ).toBe(true);
+      // 실제 스텝 실패가 있으면 인프라 끊김으로 오인하지 않는다
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "failure", steps: [{ conclusion: "success" }, { conclusion: "failure" }] },
+          [{ message: disconnectMsg }],
+        ),
+      ).toBe(false);
+      // 수동 취소(cancelled) 또는 일반 annotation 은 false
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "cancelled", steps: [{ conclusion: "success" }] },
+          [{ message: disconnectMsg }],
+        ),
+      ).toBe(false);
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "failure", steps: [{ conclusion: "success" }] },
+          [{ message: "Process completed with exit code 1." }],
+        ),
+      ).toBe(false);
+
+      // 2) 태그 커밋 직후 러너 끊김 (main === tagSha 라 ci-fast 가 아예 없는 실전 케이스) → 원래 태그(sourceRef=null) 1회 즉시 재시도
+      const disconnectRun = {
+        id: 46839982898,
+        status: "completed",
+        conclusion: "failure",
+        headSha: tagSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-12-02T08:17:50Z",
+        runnerDisconnect: true,
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:32:00Z",
+        }),
+      ).toMatchObject({
+        recover: true,
+        disconnectRetry: true,
+        failedRunId: 46839982898,
+        tag: "v0.510.0",
+        sourceRef: null,
+      });
+
+      // 3) 이미 새 초록 origin/main 커밋이 들어왔으면 기존 경로 A(source_ref=fixedSha)를 우선한다
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:42:00Z",
+        }),
+      ).toMatchObject({
+        recover: true,
+        tag: "v0.510.0",
+        sourceRef: fixedSha,
+      });
+
+      // 4) source_ref 복구 런 도중 러너가 끊긴 경우(attemptedSourceShas=[fixedSha]) → 깨진 태그가 아닌 fixedSha 로 1회 재시도
+      const disconnectAfterSourceRecovery = {
+        id: 46839990000,
+        status: "completed",
+        conclusion: "failure",
+        headSha: fixedSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-12-02T08:43:00Z",
+        runnerDisconnect: true,
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [disconnectAfterSourceRecovery],
+          attemptedSourceShas: [fixedSha],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:47:00Z",
+        }),
+      ).toMatchObject({
+        recover: true,
+        disconnectRetry: true,
+        failedRunId: 46839990000,
+        tag: "v0.510.0",
+        sourceRef: fixedSha,
+      });
+
+      // 5) 외부 위조 마커는 무시하고 자동화 계정(github-actions[bot]) 마커만 횟수로 인정한다
+      expect(
+        parseDisconnectRecoveryAttempts(
+          [{ author: "external-user", body: "<!-- draft-recovery-disconnect tag=v0.510.0 run_id=46839982898 -->" }],
+          "v0.510.0",
+        ).count,
+      ).toBe(0);
+      const trustedDisconnectAttempts = parseDisconnectRecoveryAttempts(
+        [{ author: "github-actions[bot]", body: "<!-- draft-recovery-disconnect tag=v0.510.0 run_id=46839982898 -->" }],
+        "v0.510.0",
+      );
+      expect(trustedDisconnectAttempts.count).toBe(1);
+
+      // 6) 이미 1회 재시도 마커가 있으면 무한 재시도 차단
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: trustedDisconnectAttempts.count,
+          now: "2026-12-02T08:37:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 7) 마커가 누락됐더라도 동일 초안에서 러너 끊김 실패가 2회 쌓였으면 물리적으로 차단
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [
+            { ...disconnectRun, id: 46839982999, createdAt: "2026-12-02T08:33:00Z" },
+            disconnectRun,
+          ],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:40:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 8) 직전 실패가 일반 코드 실패(runnerDisconnect=false)이거나 조회 실패(attemptedDisconnectRetries=null)면 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [{ ...disconnectRun, runnerDisconnect: false }],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:32:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: null,
+          now: "2026-12-02T08:32:00Z",
         }).recover,
       ).toBe(false);
     });

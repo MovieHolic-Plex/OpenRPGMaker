@@ -30,7 +30,9 @@ import {
   evaluateReleaseCiFastReuse,
   evaluateStaleAutoReleasePrRecovery,
   isManifestDiffOnlyRootVersion,
+  isRunnerDisconnectJob,
   isTransientGhError,
+  parseDisconnectRecoveryAttempts,
   parseRecoveryAttemptedShas,
   renderGateSummary,
   selectUserFacingCommits,
@@ -697,12 +699,59 @@ function readDesktopReleaseRuns(repo) {
   }
 }
 
-function readRecoveryAttemptedShas(repo, tag, sinceIso) {
-  if (!tag) return [];
+function inspectRunRunnerDisconnect(repo, runId) {
+  if (!runId) return false;
+  try {
+    const jobs = ghJson(["api", `repos/${repo}/actions/runs/${runId}/jobs?per_page=20`, "-q", ".jobs"]);
+    if (!Array.isArray(jobs) || jobs.length === 0) return false;
+    const failedJobs = jobs.filter((job) => job?.conclusion === "failure");
+    if (failedJobs.length === 0) return false;
+    for (const job of failedJobs) {
+      if (!Array.isArray(job.steps) || job.steps.some((step) => step?.conclusion === "failure")) {
+        return false;
+      }
+      const annotations = ghJson(["api", `repos/${repo}/check-runs/${job.id}/annotations`]);
+      if (!isRunnerDisconnectJob(job, annotations)) {
+        return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function annotateDesktopDisconnectRuns(repo, desktopRuns, draftCreatedMs, maxInspect = 2) {
+  if (!Array.isArray(desktopRuns) || desktopRuns.length === 0) return desktopRuns;
+  if (desktopRuns.some((run) => run?.status && run.status !== "completed")) return desktopRuns;
+  const candidateIds = new Set(
+    desktopRuns
+      .filter((run) => {
+        if (run?.status !== "completed" || run?.conclusion !== "failure") return false;
+        if (!Number.isFinite(draftCreatedMs) || !run?.createdAt) return true;
+        const createdMs = new Date(run.createdAt).getTime();
+        return Number.isFinite(createdMs) && createdMs >= draftCreatedMs - 60_000;
+      })
+      .sort((a, b) => {
+        const timeDiff = new Date(b?.createdAt ?? 0).getTime() - new Date(a?.createdAt ?? 0).getTime();
+        if (Number.isFinite(timeDiff) && timeDiff !== 0) return timeDiff;
+        return (Number(b?.id) || 0) - (Number(a?.id) || 0);
+      })
+      .slice(0, maxInspect)
+      .map((run) => run.id),
+  );
+  if (candidateIds.size === 0) return desktopRuns;
+  return desktopRuns.map((run) =>
+    candidateIds.has(run.id) ? { ...run, runnerDisconnect: inspectRunRunnerDisconnect(repo, run.id) } : run,
+  );
+}
+
+function readRecoveryHistory(repo, tag, sinceIso) {
+  if (!tag) return { attemptedSourceShas: [], attemptedDisconnectRetries: 0 };
   try {
     const issueNumber = findTrackingIssueNumber();
-    if (issueNumber === undefined) return null;
-    if (issueNumber === null) return [];
+    if (issueNumber === undefined) return { attemptedSourceShas: null, attemptedDisconnectRetries: null };
+    if (issueNumber === null) return { attemptedSourceShas: [], attemptedDisconnectRetries: 0 };
     const comments = [];
     const sinceParam = sinceIso ? `&since=${encodeURIComponent(sinceIso)}` : "";
     const maxPages = 50;
@@ -714,30 +763,33 @@ function readRecoveryAttemptedShas(repo, tag, sinceIso) {
         "-q",
         "[.[] | {author: .user.login, body: .body}]",
       ]);
-      if (!Array.isArray(batch)) return null;
+      if (!Array.isArray(batch)) return { attemptedSourceShas: null, attemptedDisconnectRetries: null };
       comments.push(...batch);
       if (batch.length < 100) break;
       if (page === maxPages) truncated = true;
     }
-    if (truncated) return null;
-    return [...parseRecoveryAttemptedShas(comments, tag)];
+    if (truncated) return { attemptedSourceShas: null, attemptedDisconnectRetries: null };
+    return {
+      attemptedSourceShas: [...parseRecoveryAttemptedShas(comments, tag)],
+      attemptedDisconnectRetries: parseDisconnectRecoveryAttempts(comments, tag).count,
+    };
   } catch {
-    return null;
+    return { attemptedSourceShas: null, attemptedDisconnectRetries: null };
   }
 }
 
 function tryRecoverDraft(repo, inputs, now, { dryRun }) {
   const currentMainSha = readRemoteMainSha(repo);
   const mainChecksEvaluation = currentMainSha ? readCommitFastChecks(repo, currentMainSha) : null;
-  const desktopRuns = readDesktopReleaseRuns(repo);
   const targetTag = highestReleaseTag(inputs.draftReleases.map((draft) => draft.tag));
   const targetDraft = inputs.draftReleases.find((draft) => draft.tag === targetTag) ?? null;
   const draftCreatedMs = targetDraft?.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
+  const desktopRuns = annotateDesktopDisconnectRuns(repo, readDesktopReleaseRuns(repo), draftCreatedMs);
   const sinceIso = Number.isFinite(draftCreatedMs)
     ? new Date(draftCreatedMs - 60_000).toISOString()
     : new Date(now.getTime() - 7 * 24 * 3_600_000).toISOString();
   const draftTagCommitSha = targetTag ? git(["rev-list", "-n", "1", targetTag], { allowFailure: true }) : null;
-  const attemptedSourceShas = readRecoveryAttemptedShas(repo, targetTag, sinceIso);
+  const { attemptedSourceShas, attemptedDisconnectRetries } = readRecoveryHistory(repo, targetTag, sinceIso);
   const plan = evaluateDraftRecovery({
     draftReleases: inputs.draftReleases,
     holdPrs: inputs.holdPrs,
@@ -746,12 +798,15 @@ function tryRecoverDraft(repo, inputs, now, { dryRun }) {
     mainChecksEvaluation,
     desktopRuns,
     attemptedSourceShas,
+    attemptedDisconnectRetries,
     now,
   });
   if (!plan.recover) return { ...plan, dispatched: false };
   if (dryRun) return { ...plan, dispatched: false, dryRun: true };
   assertNoHold("recover");
-  const dispatched = gh(["workflow", "run", "desktop-release.yml", "-f", `tag=${plan.tag}`, "-f", `source_ref=${plan.sourceRef}`], {
+  const dispatchArgs = ["workflow", "run", "desktop-release.yml", "-f", `tag=${plan.tag}`];
+  if (plan.sourceRef) dispatchArgs.push("-f", `source_ref=${plan.sourceRef}`);
+  const dispatched = gh(dispatchArgs, {
     allowFailure: true,
     retryTransient: false,
   });
@@ -760,9 +815,13 @@ function tryRecoverDraft(repo, inputs, now, { dryRun }) {
   }
   // 디스패치 성공 직후, 선택적 요약 파일 기록보다 먼저 복구 마커를 영속 기록한다.
   // 일시적 502/504 에도 마커가 누락되지 않도록 재시도하며(Set 기반 멱등), 실패한 디스패치는 기록하지 않는다.
+  const targetLabel = plan.sourceRef ? `source_ref=${plan.sourceRef.slice(0, 9)}` : `${plan.tag} 태그`;
+  const marker = plan.disconnectRetry
+    ? `<!-- draft-recovery-disconnect tag=${plan.tag} run_id=${plan.failedRunId ?? "unknown"} -->`
+    : `<!-- draft-recovery tag=${plan.tag} source_ref=${plan.sourceRef} -->`;
   const notifiedIssue = notify(
     repo,
-    `${plan.tag} 초안 자동 복구: ${plan.reason}. desktop-release 를 source_ref=${plan.sourceRef.slice(0, 9)} 로 다시 실행한다.\n<!-- draft-recovery tag=${plan.tag} source_ref=${plan.sourceRef} -->`,
+    `${plan.tag} 초안 자동 복구: ${plan.reason}. desktop-release 를 ${targetLabel} 로 다시 실행한다.\n${marker}`,
     { retryTransient: true },
   );
   return { ...plan, dispatched: true, notifiedIssue };
@@ -818,8 +877,9 @@ if (decision.release && !args.dryRun) {
     const recovery = tryRecoverDraft(repo, inputs, now, { dryRun: args.dryRun });
     record.draftRecovery = recovery;
     if (recovery.notifiedIssue) record.notifiedIssue = recovery.notifiedIssue;
+    const targetLabel = recovery.sourceRef ? `source_ref=${recovery.sourceRef.slice(0, 9)}` : `${recovery.tag} 태그`;
     const note = recovery.dispatched
-      ? `\n초안 자동 복구: ${recovery.tag} → desktop-release 디스패치 (source_ref=${recovery.sourceRef.slice(0, 9)}, ${recovery.reason})\n`
+      ? `\n초안 자동 복구: ${recovery.tag} → desktop-release 디스패치 (${targetLabel}, ${recovery.reason})\n`
       : `\n초안 복구 판정: ${recovery.recover ? "건조 실행(디스패치 생략)" : "대기/생략"} (${recovery.reason})\n`;
     console.log(note.trim());
     if (args.summary) appendFileSync(args.summary, note);
