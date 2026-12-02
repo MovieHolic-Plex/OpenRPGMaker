@@ -60,6 +60,9 @@ const SHEETS = {
   water: new URL("../../public/assets/generated/pixel-fx/water.png", import.meta.url).href,
   leaf: new URL("../../public/assets/generated/pixel-fx/leaf.png", import.meta.url).href,
   knife: new URL("../../public/assets/generated/pixel-fx/knife.png", import.meta.url).href,
+  frieren_zoltraak: new URL("../../public/assets/generated/pixel-fx/frieren_zoltraak.png", import.meta.url).href,
+  frieren_hex_barrier: new URL("../../public/assets/generated/pixel-fx/frieren_hex_barrier.png", import.meta.url).href,
+  frieren_flower_field: new URL("../../public/assets/generated/pixel-fx/frieren_flower_field.png", import.meta.url).href,
 } as const;
 type PixelFx = keyof typeof SHEETS;
 const casting: readonly PoseStep[] = [[0, "cast_charge"], [0.45, "cast_raise"], [0.9, "cast_release"]];
@@ -88,9 +91,15 @@ export const RETRO_SKILL_RECIPES: Readonly<Record<string, RetroSkillRecipe>> = {
   skill_water: spell("water", "ice", "wave1", 740, "shake"),
   skill_leaf: spell("leaf", "support", "wind8", 620, undefined, [[0, "cast_raise"], [0.35, "skill"], [0.82, "cast_release"]]),
   skill_throwing_knife: { ...spell("knife", "arcane", "shot1", 520, undefined, [[0, "attack_windup"], [0.55, "attack_strike"], [0.9, "attack"]]), release: "attack_follow" },
+  skill_frieren_zoltraak: spell("frieren_zoltraak", "arcane", "flash3", 680, "flash"),
+  skill_frieren_hex_barrier: { ...spell("frieren_hex_barrier", "support", "magic2", 620, undefined, [[0, "defend"], [0.35, "cast_raise"], [0.78, "skill"]]), release: "skill" },
+  skill_frieren_flower_field: spell("frieren_flower_field", "heal", "holy2", 780, undefined, [[0, "cast_charge"], [0.4, "cast_raise"], [0.82, "skill"]]),
 };
 const ELEMENTS: Readonly<Record<string, string>> = { fire: "fire", ice: "ice", thunder: "thunder", earth: "earth", wind: "wind", dark: "dark", holy: "holy", water: "water", grass: "leaf", leaf: "leaf", poison: "poison_sting" };
 const WORDS: readonly [RegExp, string][] = [
+  [/졸트라크|일반 공격 마법|zoltraak/i, "frieren_zoltraak"],
+  [/육각 방어결계|육각 결계|방어결계|방어 마법|hex.?barrier/i, "frieren_hex_barrier"],
+  [/꽃밭|창월초|flower.?field/i, "frieren_flower_field"],
   [/수면|안개|sleep|mist/i, "sleep_mist"], [/약화|저주|weaken|curse/i, "weaken"], [/집중|강화|focus|buff/i, "focus"],
   [/치유|회복|heal|cure/i, "heal"], [/독침|poison|sting/i, "poison_sting"], [/단검|투척|knife|throw/i, "throwing_knife"],
   [/검격|베기|slash|sword/i, "sword_slash"], [/마법탄|비전|arcane/i, "arcane_bolt"], [/화염|불꽃|fire|flame/i, "fire"],
