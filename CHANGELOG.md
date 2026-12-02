@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.513.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+### 기능
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
 ## 0.512.0 — 2026-12-02
 
 ### 주요 변경
