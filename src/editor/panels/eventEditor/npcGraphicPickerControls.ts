@@ -228,6 +228,10 @@ function humanizeCharsetFileName(name: string): string {
   if (bossNumbered) return `거대 언데드 보스 ${bossNumbered[1]} (3×3)`;
   const airshipNumbered = /^GiantAirships(\d+)$/u.exec(trimmed);
   if (airshipNumbered) return `대형 비행선 ${airshipNumbered[1]} (3×3)`;
+  const joseonPeople = /^JoseonBaram(\d+)$/u.exec(trimmed);
+  if (joseonPeople) return `조선 인물 ${joseonPeople[1]}`;
+  const baramMonsters = /^BaramMonsters(\d+)$/u.exec(trimmed);
+  if (baramMonsters) return `바람 몬스터 ${baramMonsters[1]}`;
   const numbered = /^(Actor|Monster|Object|People)(\d+)$/u.exec(trimmed);
   if (numbered) {
     const kind = {

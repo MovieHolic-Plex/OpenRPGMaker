@@ -8,6 +8,8 @@ import { LAYOUT_FORMAT, LAYOUT_TAG, applyLayoutPatch, layoutGiven, layoutPatchIs
 import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
 import { findPieces, gameInteriorTable, resolveInteriorSpec } from "../../place/interiorCatalog";
 import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
+import { JOSEON_TILESET_ID, wantsJoseonCanvas } from "../../place/builders/joseon";
+import { villageCanvasCatalog } from "@/editor/tools/villageCanvas";
 import { builderFor } from "../../place/builders";
 import { PLACE_STYLE_IDS, unknownPlaceStyle } from "../../place/placeStyles";
 import { isComposedWorld, parseWorldStyle, pickWorld, spareKind, worldKind, worldOf, worldPlaceSpec } from "../../place/world";
@@ -176,7 +178,9 @@ export function placeVerbs(c: VerbContext) {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
         // 그 세계의 실내 종류를 화풍으로 적어 온 호출(world:<세계>:<방>)도 여기서 짓는다 — 종전 길은 방을 짓기만 하고 집 문에 잇지 않았다.
         const styled = parseWorldStyle(asked?.style);
-        const lived = asked?.name && !env.ctx.project.gameBlueprint && !String(asked.style ?? "").startsWith("pool:") ? pickWorld(env.ctx.project, undefined, "") : undefined;
+        const joseonOutdoor = asked?.style?.trim().toLowerCase() === "joseon" && (asked.type === "village" || asked.type === "street");
+        const skipWorldHijack = !!asked?.villageCanvas || joseonOutdoor;
+        const lived = !skipWorldHijack && asked?.name && !env.ctx.project.gameBlueprint && !String(asked.style ?? "").startsWith("pool:") ? pickWorld(env.ctx.project, undefined, "") : undefined;
         const world = !styled || (styled.kind.indoor && styled.world === lived) ? lived : undefined;
         // 그 세계의 종류로 이미 선 장소에 손 도트 칸 배치나 다른 종류가 또 오면 다시 짓지 않는다(계열 거절 · 한 번에 짓는 맵) — 선 맵을 돌려주고 쓰지 않았다고 알린다.
         const stands = lived && asked?.name ? blueprintMapFor(env.ctx.project, asked.name) : undefined;
@@ -413,6 +417,19 @@ export function placeVerbs(c: VerbContext) {
           }
           if (kept) spec = { ...spec, hints: { ...(spec.hints ?? {}), terrainSeed: kept.terrainSeed, width: kept.width, height: kept.height } };
         }
+      }
+      // 조선 야외 마을·거리(2026-12-01 탈빌더 캔버스): 정적 스냅샷 복붙 대신 모델이 spec.villageCanvas 로 직접 짓는다.
+      // styleGate 가 아직 카탈로그를 주지 않았고(예: 이미 joseon_baram 맵 위), preset 도 명시하지 않았으면 한 번 카탈로그와 함께 돌려보낸다.
+      if (builder.id === "joseon" && wantsJoseonCanvas(spec) && env.contextEpoch && !(spec.mapId && session.places.has(spec.mapId)) && !layoutSession(session).cards.has(`joseon-canvas:${spec.name}`)) {
+        layoutSession(session).cards.add(`joseon-canvas:${spec.name}`);
+        const ts = run.ctx.project.tilesets[JOSEON_TILESET_ID];
+        const catalog = ts ? villageCanvasCatalog(ts) : "";
+        return text({
+          ok: false,
+          notFailure: true,
+          summary: `Not built yet (not a failure) — author "${spec.name}" yourself cell by cell in spec.villageCanvas instead of copying a static Joseon snapshot. Call make_place again with style:"joseon" and spec.villageCanvas (width, height, baseMaterial?, surfaces[{material, rects?, ellipses?, paths?}], wallRings?, bridges?, buildings[], stamps[]). Use preset:"gungnae" | "gungnae-full" | "village" | "field" ONLY if the user explicitly asked for a built-in reference map.`,
+          ...(catalog ? { catalog } : {}),
+        });
       }
       const designed = (hasLayout(spec) || spec.type === "interior") ? { spec, notes: [] as string[] } : await designMissingRooms(env, spec, "make_place 설계 빈 방");
       if (doorNote) keptNote = [keptNote, doorNote].filter(Boolean).join(" ");

@@ -6,6 +6,67 @@
 
 <!-- releases -->
 
+## 0.515.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+### 기능
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+## 0.514.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+### 기능
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify Lead Orchestration surface and remove redundant stream/work cards (#5732) (`bed9646`)
+
+</details>
+
+## 0.513.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+### 기능
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+## 0.512.0 — 2026-12-02
+
+### 주요 변경
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+### 기능
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+## 0.511.1 — 2026-12-02
+
+### 주요 변경
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+### 수정
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
 ## 0.511.0 — 2026-12-02
 
 ### 주요 변경

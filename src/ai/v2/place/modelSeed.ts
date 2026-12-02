@@ -7,8 +7,13 @@ import type { PlaceSpec } from "../shared/types";
 
 export function dropModelSeed<T extends PlaceSpec>(spec: T, fresh: boolean): T {
   const hints = spec.hints as Record<string, unknown> | undefined;
-  if (!hints || (!("seed" in hints) && !(fresh && hints.variant === 0))) return spec;
-  const { seed: _seed, ...rest } = hints;
-  if (fresh && rest.variant === 0) delete rest.variant;
+  if (!hints) return spec;
+  // 0 은 스키마 기본 채움일 수 있어 새로 지을 때만 걷어 내고, 모델이 명시적으로 넘긴 0 아닌 seed 는 존중한다.
+  const dropZeroSeed = fresh && hints.seed === 0;
+  const dropZeroVariant = fresh && hints.variant === 0;
+  if (!dropZeroSeed && !dropZeroVariant) return spec;
+  const rest = { ...hints };
+  if (dropZeroSeed) delete rest.seed;
+  if (dropZeroVariant) delete rest.variant;
   return { ...spec, hints: rest as T["hints"] };
 }

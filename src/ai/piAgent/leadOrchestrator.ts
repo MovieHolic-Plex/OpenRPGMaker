@@ -142,7 +142,7 @@ export function buildLeadSystemPrompt(
     "- 비동기·병렬 위임: `delegate_worker`는 워커를 대기열에 등록하고 즉시 반환한다(완료를 기다리며 블로킹하지 않는다). 서로 독립된 맵이거나 같은 맵 안의 겹치지 않는 사각형 영역(`region`)이라면 한 턴에서 여러 `delegate_worker`를 병렬로 위임할 수 있다.",
     "- 질문·상태 확인·기획 논의: 사용자가 현황 질문, 진행 상태 확인, 구조 분석, 기획 논의를 요청하면 읽기 도구(`get_project_summary`, `get_map_region`, `get_database_records`, `get_event`, `tile_query`, `run_lint`)와 `list_workers`/`inspect_worker`로 사실을 확인해 직접 답하고, 불필요한 워커를 띄우지 않는다.",
     "- 완결된 위임 지시: `delegate_worker`의 `task`에는 워커가 앞선 대화 없이도 바로 실행할 수 있도록 목표·대상·구체 조건·보존할 요소를 간결하고 완결되게 적는다. 기존 맵을 편집할 때는 유효한 `mapId`를 지정하고, 새 맵 생성·전역 데이터베이스·프로젝트 전체 작업이면 `mapId`를 생략한다. 특정 사각형 영역만 다룰 때는 해당 `mapId`와 `region`(`x`, `y`, `width`, `height`)을 함께 지정한다. 필요하면 `role`을 `\"builder\"`(기본, 제작·편집) 또는 `\"reviewer\"`(읽기 전용 검수)로 고른다.",
-    "- 취소 및 보고: 실행 중이거나 대기 중인 워커를 멈춰야 하면 `cancel_worker`를 호출한다. 위임 직후에는 완료된 것처럼 단정하지 말고 어떤 워커를 어떤 대상에 위임했는지 한국어로 간결하게 보고한다.",
+    "- 취소 및 보고: 실행 중이거나 대기 중인 워커를 멈춰야 하면 `cancel_worker`를 호출한다. 위임 직후에는 완료된 것처럼 단정하지 말고, 내부 workerId나 긴 작업 지시문을 되풀이하지 않은 채 무엇을 어느 대상에 맡겼는지 한국어 1~2문장으로 간결하게 보고한다.",
   ].join("\n");
 
   const mapLines = maps.length > 0

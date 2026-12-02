@@ -14,6 +14,7 @@ import { resolveGraphic } from "./eventCompile";
 import { DUNGEON_ENTRANCE_TAG, linkEntranceInDraft } from "./dungeonLinkTools";
 import { ToolError, type ToolDefinition } from "./types";
 import { layBboxVillageInDraft, type BboxVillageLayout } from "./bboxVillage";
+import { layVillageCanvasInDraft, VILLAGE_CANVAS_SCHEMA, type VillageCanvasLayout } from "./villageCanvas";
 
 const createMapTool = MAP_TOOLS.find((tool) => tool.name === "create_map")!;
 const resizeMapTool = MAP_TOOLS.find((tool) => tool.name === "resize_map")!;
@@ -185,5 +186,48 @@ export const LAY_VILLAGE_LAYOUT_TOOL: ToolDefinition = {
   },
 };
 
-export const BBOX_PLACE_TOOLS: readonly ToolDefinition[] = [LAY_DUNGEON_LAYOUT_TOOL, LAY_VILLAGE_LAYOUT_TOOL];
+export const LAY_VILLAGE_CANVAS_TOOL: ToolDefinition = {
+  name: "lay_village_canvas",
+  description: "Lays a model-authored flat village canvas directly on any flat chipset (e.g. joseon_baram) in one pass: paints surfaces (rects, ellipses, curved paths with autotiles), stamps wallRings/bridges/buildings/stamps, checks overlaps & door reachability. Zero procedural layout.",
+  mode: "write",
+  parameters: {
+    type: "object",
+    properties: {
+      canvas: VILLAGE_CANVAS_SCHEMA,
+      tilesetId: { type: "string", description: "chipset id (default joseon_baram)" },
+      name: { type: "string" },
+      mapId: { type: "string" },
+      id: { type: "string" },
+    },
+    required: ["canvas"],
+  },
+  run(draft, args) {
+    const canvas = args.canvas as VillageCanvasLayout | null | undefined;
+    if (!canvas || typeof canvas !== "object" || !Array.isArray(canvas.surfaces) || !Array.isArray(canvas.buildings)) {
+      throw new ToolError("canvas must be an object with width, height, surfaces[] and buildings[].", { code: "invalid-args" });
+    }
+    let old: GameEvent[] = [];
+    const tilesetId = typeof args.tilesetId === "string" && args.tilesetId.trim() ? args.tilesetId.trim() : canvas.tilesetId?.trim() || "joseon_baram";
+    const res = layVillageCanvasInDraft(draft, { ...canvas, ...(typeof args.name === "string" && args.name.trim() ? { name: args.name.trim() } : {}) }, {
+      tilesetId,
+      prepare: (W, H, tsId) => {
+        const p = prepareMap(draft, args, W, H, tsId, "village");
+        old = p.old;
+        return p;
+      },
+    });
+    const data = res.data as { mapId: string; tilesetId: string; entrance: Pt | null; doors: unknown[]; stats: unknown };
+    const map = draft.maps[data.mapId]!;
+    map.locations = (map.locations ?? []).filter((l) => !(l.tags ?? []).includes(BBOX_DECL_TAG));
+    writeLayoutDecl(map, "village", { canvas: true, tilesetId: data.tilesetId, doors: data.doors, entrance: data.entrance, stats: data.stats });
+    const notes = [...(res.warnings ?? [])];
+    if (old.length && data.entrance) carryEvents(draft, map, old, undefined, data.entrance, notes);
+    if (draft.startMapId === map.id && data.entrance && isPassable(draft, map, data.entrance.x, data.entrance.y)) {
+      draft.startPos = { ...draft.startPos, x: data.entrance.x, y: data.entrance.y };
+    }
+    return { ...res, warnings: notes };
+  },
+};
+
+export const BBOX_PLACE_TOOLS: readonly ToolDefinition[] = [LAY_DUNGEON_LAYOUT_TOOL, LAY_VILLAGE_LAYOUT_TOOL, LAY_VILLAGE_CANVAS_TOOL];
 export { carryEvents as carryRelaidEvents };

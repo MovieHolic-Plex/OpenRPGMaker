@@ -401,6 +401,10 @@ export function vqaFixCall(d: VqaDefect, project?: Project): string | undefined 
   if (kind === "opening") return "restage the opening on the real map with author_opening_stage{mapId, x, y, beats} (people walk and talk there); do not turn the opening off";
   if (kind !== "map" || !ref) return undefined;
   // 빈 방 낱말이 먼저다 — «가구 없이 빈 바닥»은 빈 맵 낱말에도 걸리지만 채울 방이지 지울 맵이 아니다.
+  // 맵 이름(«고립 언덕 여관» 등) 오탐을 막기 위해 what(+좌표)만 지형 결함 패턴에 대조한다.
+  if (TERRAIN_DEFECT.test(spotText(d))) {
+    return `audit_terrain({ mapId: "${ref}" }) → repair_terrain({ mapId: "${ref}" }) (heals broken cliffs, stray invisible walls, autotile seams, water/cliff prop conflicts, and connects unreachable plateaus) then verify with inspect`;
+  }
   if (!SPARSE_ROOM.test(`${d.where} ${d.what}`)) return isEmptyMap(d) ? `build the place with make_place, or remove the unused map with remove_map{mapId:"${ref}"}` : undefined;
   const map = project?.maps[ref];
   const handRoom = !map || !project || !!roomSpecOf(project.tilesets[map.tilesetId]);
@@ -420,6 +424,9 @@ export function vqaDefectLine(d: VqaDefect, index: number, project?: Project): s
 
 /** 「방이 비었다·빈 바닥이 많다」 결함 — 고치기 동사는 dress_room 이다(2026-10-26: 고치기 차례가 stamp_object 로 하나씩 찍다 겹침 거부에 막혀 결함이 1건에서 멈췄다). */
 const SPARSE_ROOM = /빈 바닥|맨바닥|빈 방|텅 빈|empty room|bare floor|(방|실|복도|바닥|공간|교실|room|office|classroom|floor|corridor|hall)[^.。\n]{0,24}(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)|(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)[^.。\n]{0,24}(방|실|복도|바닥|공간|room|floor|corridor|hall)/i;
+
+/** 깨진 지형(절벽·오토타일 이음매·물 위 나무/소품·끊긴 계단/다리) 결함 — audit_terrain → repair_terrain 으로 고친다. */
+const TERRAIN_DEFECT = /절벽[^.。\n]{0,20}(깨|잘|끊|열|어긋|고아|부자연)|오토타일|이음매|직각\s*(물가|경계|호숫가)|물\s*위[^.。\n]{0,16}(나무|소품|기물|떠)|고립\s*(고원|언덕)|계단[^.。\n]{0,16}(끊|없|공중)|다리\s*잔재|broken cliff|autotile seam|floating (tree|prop|stair)|unreachable plateau/iu;
 
 /**
  * 고치기 차례의 자기완결 머리글(J78): 고치기 차례는 앞 대화를 비우고 시작한다(로컬 Claude CLI 가 긴 실행 끝에 「Autocompact is thrashing」으로
