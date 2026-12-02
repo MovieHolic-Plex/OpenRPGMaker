@@ -35,9 +35,9 @@
 /* 영역을 모를 때(도구가 아직 칸을 만지지 않은 구간)는 지도 왼쪽 위에 이름표만 쌓는다. */
 .ai-map-region.is-cornered { position: static; display: inline-flex; border: 0; background: none; box-shadow: none; animation: none; margin: 0 6px 6px 0; }
 .ai-map-region.is-cornered .ai-map-region-tag { position: static; margin: 0; border-radius: 6px; max-width: 320px; }
-.ai-map-presence:has(.is-cornered) { display: flex; flex-wrap: wrap; align-content: flex-start; padding: 10px 12px 0 56px; }
-.ai-map-presence:has(.is-cornered) .ai-map-region:not(.is-cornered) { position: absolute; }
-@keyframes ai-presence-pulse { 50% { background: color-mix(in srgb, var(--tone) 18%, transparent); } }
+.ai-map-presence:has(> .is-cornered) { display: flex; flex-wrap: wrap; align-content: flex-start; padding: 10px 12px 0 56px; }
+.ai-map-presence:has(> .is-cornered) .ai-map-region:not(.is-cornered) { position: absolute; }
+@keyframes ai-presence-pulse { 50% { opacity: 0.72; } }
 
 /* ── 지도 아래 상태 줄 ── */
 .ai-status-bar { position: fixed; z-index: var(--z-popover, 60); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px 6px 10px; box-sizing: border-box; background: color-mix(in srgb, var(--bg-raised, #fff) 97%, transparent); border: 1px solid var(--border-default); border-radius: 12px; box-shadow: var(--shadow-pop, 0 6px 24px rgba(20, 30, 60, .22)); color: var(--text-1); font-size: 13px; }
@@ -290,16 +290,16 @@ html:not([data-ai-activity-level="detail"]):not([data-ai-activity-level="trace"]
 
 /* 방향 C(2026-11-30, 시안 mock-C-working): 지도 위 표시는 「◌ 집 짓는 중」 한 조각이다.
    번호·이름·펼침 화살표는 누르면 뜨는 작업 팝오버가 말한다(그 DOM 은 그대로 있다). 조각은 상자 위에 떠 있고 상자는 점선. */
-body:has(.canvas-command-bar) .ai-map-region:not(.is-cornered) { border-style: dashed; border-width: 1.5px; }
-body:has(.canvas-command-bar) .ai-map-region:not(.is-cornered) .ai-map-region-tag { top: -32px; height: 24px; padding: 0 10px 0 7px; border-radius: 12px; gap: 6px; box-shadow: 0 4px 12px color-mix(in srgb, var(--tone) 35%, transparent); }
-body:has(.canvas-command-bar) .ai-map-region-tag .ai-map-region-dot,
-body:has(.canvas-command-bar) .ai-map-region-tag b,
-body:has(.canvas-command-bar) .ai-map-region-tag .ai-map-region-sep,
-body:has(.canvas-command-bar) .ai-map-region-tag .ai-status-map-caret { display: none; }
-body:has(.canvas-command-bar) .ai-map-region-tag::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid color-mix(in srgb, #fff 35%, transparent); border-top-color: #fff; }
-body:has(.canvas-command-bar) .ai-map-region[data-state="working"] .ai-map-region-tag::before { animation: ai-presence-tag-spin 0.9s linear infinite; }
+body.has-canvas-command-bar .ai-map-region:not(.is-cornered) { border-style: dashed; border-width: 1.5px; }
+body.has-canvas-command-bar .ai-map-region:not(.is-cornered) .ai-map-region-tag { top: -32px; height: 24px; padding: 0 10px 0 7px; border-radius: 12px; gap: 6px; box-shadow: 0 4px 12px color-mix(in srgb, var(--tone) 35%, transparent); }
+body.has-canvas-command-bar .ai-map-region-tag .ai-map-region-dot,
+body.has-canvas-command-bar .ai-map-region-tag b,
+body.has-canvas-command-bar .ai-map-region-tag .ai-map-region-sep,
+body.has-canvas-command-bar .ai-map-region-tag .ai-status-map-caret { display: none; }
+body.has-canvas-command-bar .ai-map-region-tag::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid color-mix(in srgb, #fff 35%, transparent); border-top-color: #fff; }
+body.has-canvas-command-bar .ai-map-region[data-state="working"] .ai-map-region-tag::before { animation: ai-presence-tag-spin 0.9s linear infinite; }
 @keyframes ai-presence-tag-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { body:has(.canvas-command-bar) .ai-map-region-tag::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { body.has-canvas-command-bar .ai-map-region-tag::before { animation: none; } }
 
 /* ── 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크(aiMapPresence) ──
    한 맵에서 여러 AI 가 동시에 일할 때 작업별 색·상태 점/스피너 아이콘을 최대 4개(+N) 나란히 띄운다.

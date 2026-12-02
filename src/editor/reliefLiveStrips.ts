@@ -46,6 +46,7 @@ export interface ReliefLiveStripsHost {
 export interface ReliefLiveStripsStats {
   readonly mode: "clear" | "same" | "window" | "full";
   readonly strips: number;
+  readonly more?: boolean;
 }
 
 export class ReliefLiveStrips {
@@ -82,13 +83,13 @@ export class ReliefLiveStrips {
   }
 
   /** relief 를 그린다. 같은 맵 크기·절벽 양식이면 바뀐 창만 다시 굽는다(평지에 처음 칠할 때도). */
-  sync(relief: ReliefData | undefined, tileSize: number, forceFull = false, ground?: ReliefGroundSurface): ReliefLiveStripsStats {
-    const stats = this.syncInner(relief, tileSize, forceFull, ground);
+  sync(relief: ReliefData | undefined, tileSize: number, forceFull = false, ground?: ReliefGroundSurface, budgetMs?: number): ReliefLiveStripsStats {
+    const stats = this.syncInner(relief, tileSize, forceFull, ground, budgetMs);
     this.counts[stats.mode]++;
     return stats;
   }
 
-  private syncInner(relief: ReliefData | undefined, tileSize: number, forceFull: boolean, ground?: ReliefGroundSurface): ReliefLiveStripsStats {
+  private syncInner(relief: ReliefData | undefined, tileSize: number, forceFull: boolean, ground?: ReliefGroundSurface, budgetMs?: number): ReliefLiveStripsStats {
     if (!relief || reliefIsFlat(relief)) {
       this.clear();
       return { mode: "clear", strips: 0 };
@@ -113,14 +114,14 @@ export class ReliefLiveStrips {
     if (forceFull && (relief.width > 96 || relief.height > 96)) throw new RangeError("Full relief reference is limited to 96×96 QA fixtures");
     const reference = forceFull ? renderRelief(scene.grids.eff, scene.opts) : undefined;
     const view = this.viewport();
-    const patch = this.image.sync(scene, revision, view, reference, plan === "same" ? [] : plan?.windows);
-    this.viewKey = this.pageViewKey(view);
+    const patch = this.image.sync(scene, revision, view, reference, plan === "same" ? [] : plan?.windows, forceFull ? undefined : budgetMs);
+    this.viewKey = patch.more ? "" : this.pageViewKey(view);
     this.scene = scene; this.revision = revision; this.groundSignature = ground?.signature;
     if (ground !== this.groundSurface || groundChanged || !this.groundCells) this.groundCells = ground?.cells.slice();
     this.groundSurface = ground;
     if (patch.shift) for (const strip of this.strips.values()) { strip.y0 += patch.shift; strip.y1 += patch.shift; }
     const updated = forceFull ? this.rebuildAll() : this.redrawRects(patch.rows, patch.rects);
-    return { mode: !patch.rects.length ? "same" : forceFull || !plan ? "full" : "window", strips: updated };
+    return { mode: !patch.rects.length ? "same" : forceFull || !plan ? "full" : "window", strips: updated, ...(patch.more ? { more: true } : {}) };
   }
 
   /** Camera movement only prepares newly resident pages, using retained inputs. Returns true if more bands remain for next frame. */

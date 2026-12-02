@@ -462,7 +462,12 @@ export function renderEditor(main: HTMLElement): void {
   unsubMapBackgroundPreview = subscribeMapBackgroundPreview(() => {
     if (canvasToolbarRoot) renderCanvasToolbar(canvasToolbarRoot);
   });
-  unsubMapLocks = subscribeMapEditLocks(() => scheduleFullPanelRefresh());
+  unsubMapLocks = subscribeMapEditLocks(() => {
+    if (mapLockBannerRoot) renderMapEditLockBanner(mapLockBannerRoot);
+    if (leftDock && leftDockPanels().includes("maps")) {
+      renderDockPanels(leftDock, ["maps"]);
+    }
+  });
   // 패널 이동·열기/닫기(프리셋 전환 포함)는 도크를 다시 짓는다. syncLeftDock 은 멱등이다.
   unsubWorkspace = subscribeWorkspace(() => syncLeftDock());
   // 맵 섹션 접기/펴기 — 헤더 토글(mapList.ts)이 상태를 바꾸면 도크 행 높이를 따라 바꾼다.

@@ -131,6 +131,9 @@ body:has(> .database-modal-backdrop:not(.is-parked)) .ai-chat-panel {
   content-visibility: hidden;
 }
 /* 실시간으로 텍스트·목록이 자주 바뀌는 조수 상태 표면은 스타일 재계산 범위를 자기 자신 안으로 가둔다. */
+.ai-chat-log {
+  contain: layout style;
+}
 .ai-activity-view,
 .ai-canvas-activity,
 .ai-canvas-progress,

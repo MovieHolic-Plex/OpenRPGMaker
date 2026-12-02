@@ -1,4 +1,4 @@
-import { sha256HexTextSync } from "../../../util/sha256";
+import { createSha256Hasher, sha256HexTextSync, type StreamingSha256 } from "../../../util/sha256";
 import {
   bakedDigestForPendingDefaultTileset,
   hasPendingDefaultTilesets,
@@ -209,8 +209,17 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
       const gate = new Promise<void>((resolve) => { release = resolve; });
       primingInFlight.set(entry, gate);
       try {
-        if (!(await primeSharedBranches(entry, 0, clock, isStale))) return;
-        sharedEntryDigest(entry, id);
+        if (hasJsonOverride(entry)) {
+          sharedEntryDigest(entry, id);
+        } else {
+          const token = await computeSharedEntryTokenSliced(entry, clock, isStale);
+          if (token === null) return;
+          if (token.startsWith("#")) {
+            seedTrustedEntryDigest(entry, token.slice(1));
+          } else {
+            sharedEntryDigest(entry, id);
+          }
+        }
       } finally {
         if (primingInFlight.get(entry) === gate) primingInFlight.delete(entry);
         release();
@@ -221,8 +230,7 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
 }
 
 const PRIME_SLICE_MS = 5;
-/** 항목(0) → 필드(1) → 배열 원소(2) 까지 먼저 센다. 그 아래는 원소 하나 안에서 한 번에 센다(작다). */
-const PRIME_DEPTH = 2;
+const PRIME_TEXT_CHUNK = 16 * 1024;
 /** 공유 항목 아래에서 미리 센 가지. 항목과 같이 믿음 안에서만 대조 없이 쓰인다. */
 let primedShared = new WeakSet<object>();
 
@@ -238,28 +246,239 @@ async function sliceBreak(clock: SliceClock, isStale: () => boolean): Promise<bo
   return !isStale();
 }
 
-/** `node` 의 자식 가지를 깊이 PRIME_DEPTH 까지 먼저 요약한다(node 자신은 부르는 쪽이 센다). 끊겼으면 false. */
-async function primeSharedBranches(node: object, depth: number, clock: SliceClock, isStale: () => boolean): Promise<boolean> {
-  if (depth >= PRIME_DEPTH || hasJsonOverride(node)) return true;
-  const record = node as Record<string, unknown>;
-  const keys = Array.isArray(node) ? null : Object.keys(record);
-  const items = keys ? null : (node as unknown[]);
-  const length = keys ? keys.length : items!.length;
-  const descend = depth + 1 < PRIME_DEPTH;
-  for (let index = 0; index < length; index++) {
-    const key = keys ? keys[index]! : "";
-    const child = keys ? record[key] : items![index];
-    if (!isObject(child) || hasJsonOverride(child) || primedShared.has(child) || trustedShared.has(child)) continue;
-    if (descend && !(await primeSharedBranches(child, depth + 1, clock, isStale))) return false;
-    const wasTrusting = trustingShared;
-    trustingShared = true;
-    try { tokenOf(child, key); } finally { trustingShared = wasTrusting; }
-    if (memos.has(child)) primedShared.add(child);
-    if ((index & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+async function feedHasherSliced(
+  hasher: StreamingSha256,
+  text: string,
+  clock: SliceClock,
+  isStale: () => boolean,
+): Promise<boolean> {
+  if (text.length <= PRIME_TEXT_CHUNK) {
+    hasher.updateText(text);
+    return true;
+  }
+  let offset = 0;
+  while (offset < text.length) {
+    let end = Math.min(text.length, offset + PRIME_TEXT_CHUNK);
+    if (end < text.length) {
+      const code = text.charCodeAt(end - 1);
+      if (code >= 0xd800 && code <= 0xdbff) end += 1;
+    }
+    hasher.updateText(text.slice(offset, end));
+    offset = end;
+    if (offset < text.length && nowMs() - clock.start >= PRIME_SLICE_MS) {
       if (!(await sliceBreak(clock, isStale))) return false;
     }
   }
   return true;
+}
+
+/**
+ * Leaf `NodeMemo` 를 메모리에 남기지 않고 `tokenOf` 와 비트 단위로 같은 토큰을 계산한다.
+ * 불변 공유 항목(타일셋 등)을 프라이밍할 때 수만 개 타일 잎의 NodeMemo(~260MB) 할당과 장시간 GC 를 피한다.
+ */
+function tokenOfEphemeral(value: unknown, key: string): string | undefined {
+  if (value === null) return "null";
+  switch (typeof value) {
+    case "string": case "number": case "boolean": return JSON.stringify(value);
+    case "undefined": case "function": case "symbol": return undefined;
+    case "bigint": return JSON.stringify(value);
+    default: break;
+  }
+  const node = value as Record<string, unknown>;
+  if (hasJsonOverride(node)) {
+    const parsed = JSON.parse(JSON.stringify({ [key]: value })) as Record<string, unknown>;
+    return Object.prototype.hasOwnProperty.call(parsed, key) ? tokenOfEphemeral(parsed[key], key) : undefined;
+  }
+  const memo = memos.get(node);
+  if (memo && (trustedShared.has(node) || primedShared.has(node))) return memo.token;
+  const isArray = Array.isArray(node);
+  let buf = isArray ? "[" : "{";
+  let hasher: StreamingSha256 | null = null;
+  const append = (chunk: string): void => {
+    if (hasher !== null) {
+      hasher.updateText(chunk);
+    } else if (buf.length + chunk.length + 1 <= INLINE_TEXT) {
+      buf += chunk;
+    } else {
+      hasher = createSha256Hasher();
+      hasher.updateText(buf);
+      buf = "";
+      hasher.updateText(chunk);
+    }
+  };
+  if (isArray) {
+    const items = node as unknown as unknown[];
+    for (let index = 0; index < items.length; index++) {
+      const item = items[index];
+      const piece = tokenOfEphemeral(item, isObject(item) ? String(index) : "") ?? "null";
+      if (index > 0) append(",");
+      append(piece);
+    }
+    if (hasher !== null) {
+      (hasher as StreamingSha256).updateText("]");
+      return `#${(hasher as StreamingSha256).digestHex()}`;
+    }
+    return `${buf}]`;
+  }
+  const keys = Object.keys(node);
+  const hasPendingDefaults = hasPendingDefaultTilesets(node);
+  const order = sortedKeyOrder(keys);
+  let emitted = false;
+  for (let at = 0; at < order.length; at++) {
+    const k = keys[order[at]!]!;
+    let piece: string | undefined;
+    if (hasPendingDefaults && pendingDefaultTilesetBuilder(node, k)) {
+      const baked = bakedDigestForPendingDefaultTileset(k);
+      if (baked !== undefined) piece = `#${baked}`;
+    }
+    if (piece === undefined) {
+      piece = tokenOfEphemeral(node[k], k);
+    }
+    if (piece === undefined) continue;
+    if (emitted) append(",");
+    emitted = true;
+    append(quotedKey(k));
+    append(":");
+    append(piece);
+  }
+  if (hasher !== null) {
+    (hasher as StreamingSha256).updateText("}");
+    return `#${(hasher as StreamingSha256).digestHex()}`;
+  }
+  return `${buf}}`;
+}
+
+/**
+ * 공유 항목(불변 타일셋·업로드 자산) 하나의 토큰을 `PRIME_SLICE_MS` 단위로 양보하며 스트리밍 계산한다.
+ * 잎 `NodeMemo` 와 거대 연결 문자열을 만들지 않고 루트 토큰만 반환해 `seedTrustedEntryDigest` 로 심는다.
+ */
+const PRIME_HASH_BATCH = 8192;
+
+async function computeSharedEntryTokenSliced(
+  entry: object,
+  clock: SliceClock,
+  isStale: () => boolean,
+  depth = 0,
+): Promise<string | null> {
+  if (hasJsonOverride(entry)) {
+    const token = tokenOfEphemeral(entry, "");
+    return token ?? null;
+  }
+  const memo = memos.get(entry);
+  if (memo && (trustedShared.has(entry) || primedShared.has(entry))) return memo.token;
+  const node = entry as Record<string, unknown>;
+  const isArray = Array.isArray(node);
+  let buf = isArray ? "[" : "{";
+  let hasher: StreamingSha256 | null = null;
+  let batch = "";
+  const flushBatch = (): void => {
+    if (batch.length > 0 && hasher !== null) {
+      hasher.updateText(batch);
+      batch = "";
+    }
+  };
+  const appendSmall = (chunk: string): void => {
+    if (hasher !== null) {
+      batch += chunk;
+      if (batch.length >= PRIME_HASH_BATCH) flushBatch();
+      return;
+    }
+    if (buf.length + chunk.length + 1 <= INLINE_TEXT) {
+      buf += chunk;
+      return;
+    }
+    hasher = createSha256Hasher();
+    hasher.updateText(buf);
+    buf = "";
+    batch = chunk;
+    if (batch.length >= PRIME_HASH_BATCH) flushBatch();
+  };
+  const appendMaybeLarge = async (chunk: string): Promise<boolean> => {
+    if (chunk.length <= PRIME_TEXT_CHUNK) {
+      appendSmall(chunk);
+      return true;
+    }
+    if (hasher === null) {
+      hasher = createSha256Hasher();
+      hasher.updateText(buf);
+      buf = "";
+    } else {
+      flushBatch();
+    }
+    return feedHasherSliced(hasher, chunk, clock, isStale);
+  };
+  if (isArray) {
+    const items = node as unknown as unknown[];
+    for (let index = 0; index < items.length; index++) {
+      const item = items[index];
+      let piece: string | undefined;
+      if (isObject(item) && !hasJsonOverride(item) && (depth < 2 || (Array.isArray(item) && item.length > 64))) {
+        const sub = await computeSharedEntryTokenSliced(item, clock, isStale, depth + 1);
+        if (sub === null) return null;
+        piece = sub;
+      } else {
+        piece = tokenOfEphemeral(item, isObject(item) ? String(index) : "");
+      }
+      const valueText = piece ?? "null";
+      if (index > 0) appendSmall(",");
+      if (valueText.length <= PRIME_TEXT_CHUNK) {
+        appendSmall(valueText);
+      } else if (!(await appendMaybeLarge(valueText))) {
+        return null;
+      }
+      if ((index & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+        flushBatch();
+        if (!(await sliceBreak(clock, isStale))) return null;
+      }
+    }
+    if (hasher !== null) {
+      appendSmall("]");
+      flushBatch();
+      return `#${(hasher as StreamingSha256).digestHex()}`;
+    }
+    return `${buf}]`;
+  }
+  const keys = Object.keys(node);
+  const hasPendingDefaults = hasPendingDefaultTilesets(node);
+  const order = sortedKeyOrder(keys);
+  let emitted = false;
+  for (let at = 0; at < order.length; at++) {
+    const k = keys[order[at]!]!;
+    let piece: string | undefined;
+    if (hasPendingDefaults && pendingDefaultTilesetBuilder(node, k)) {
+      const baked = bakedDigestForPendingDefaultTileset(k);
+      if (baked !== undefined) piece = `#${baked}`;
+    }
+    if (piece === undefined) {
+      const child = node[k];
+      if (isObject(child) && !hasJsonOverride(child) && (depth < 2 || (Array.isArray(child) && child.length > 64))) {
+        const sub = await computeSharedEntryTokenSliced(child, clock, isStale, depth + 1);
+        if (sub === null) return null;
+        piece = sub;
+      } else {
+        piece = tokenOfEphemeral(child, k);
+      }
+    }
+    if (piece === undefined) continue;
+    const prefix = emitted ? `,${quotedKey(k)}:` : `${quotedKey(k)}:`;
+    emitted = true;
+    appendSmall(prefix);
+    if (piece.length <= PRIME_TEXT_CHUNK) {
+      appendSmall(piece);
+    } else if (!(await appendMaybeLarge(piece))) {
+      return null;
+    }
+    if ((at & 63) === 63 && nowMs() - clock.start >= PRIME_SLICE_MS) {
+      flushBatch();
+      if (!(await sliceBreak(clock, isStale))) return null;
+    }
+  }
+  if (hasher !== null) {
+    appendSmall("}");
+    flushBatch();
+    return `#${(hasher as StreamingSha256).digestHex()}`;
+  }
+  return `${buf}}`;
 }
 
 /** tokenOf 가 왕복으로 JSON 의미를 얻는 값(toJSON·상자 원시값) — 그 아래 가지의 기억은 쓰이지 않는다. */

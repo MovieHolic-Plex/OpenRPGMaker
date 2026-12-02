@@ -154,7 +154,7 @@ import { openEventEditorModal, openNewEventEditorModal } from "@/editor/panels/e
 import { getEditorMapViewport, setEditorMapViewport } from "@/editor/editorMapViewport";
 import { setClientPointTileResolver, setRegionClientRectResolver } from "@/editor/regionClientRect";
 import { isMapGestureActive, setMapGestureActive } from "@/editor/mapGestureState";
-import { isAiBackgroundActivityActive } from "@/project/projectCommitLog";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { setCanvasPointerBridge, type CanvasGestureClaim, type CanvasPointerPoint } from "@/editor/canvasPointerBridge";
 import { resolveCanvasGestureOwner } from "@/editor/canvasPointerOwnership";
 import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
@@ -2968,7 +2968,11 @@ export class EditScene extends PhaserRuntime.Scene {
     this.renderEventLayerClickFeedback();
     // 배경 미리보기는 타일 렌더와 별개다 — 토글·맵·그림이 바뀔 때만 스프라이트를 다시 만든다.
     this.renderMapBackgroundPreview();
-    this.renderReliefLayer();
+    if (!mapChanged && isAiBackgroundActivityActive()) {
+      this.scheduleReliefRender();
+    } else {
+      this.renderReliefLayer();
+    }
     this.rememberReliefTiles(renderedMap?.relief);
     this.renderAgentGhostPreview();
     // 청사진도 고스트와 같이 다시 그린다 — 청사진 스토어 구독만으로는 부족하다. 맵 전환은
@@ -3073,8 +3077,25 @@ export class EditScene extends PhaserRuntime.Scene {
    */
   private reliefRenderQueued = false;
   private reliefRenderDeferred = false;
+  private reliefViewContinuationQueued = false;
   private lastReliefRenderAt = 0;
   private lastReliefRenderCost = 0;
+  private scheduleReliefViewContinuation(): void {
+    if (this.reliefViewContinuationQueued) return;
+    this.reliefViewContinuationQueued = true;
+    const step = (): void => {
+      this.reliefViewContinuationQueued = false;
+      if (!this.reliefLayer || !this.reliefStrips) return;
+      if (this.shouldDeferReliefRender()) {
+        this.reliefRenderDeferred = true;
+        return;
+      }
+      const more = this.reliefStrips.syncView();
+      this.requestRenderFrame();
+      if (more) this.scheduleReliefViewContinuation();
+    };
+    requestAnimationFrame(step);
+  }
   private shouldDeferReliefRender(): boolean {
     const mapId = this.mapId();
     const map = mapId ? store.getCurrent().maps[mapId] : undefined;
@@ -3086,6 +3107,7 @@ export class EditScene extends PhaserRuntime.Scene {
       || (this.dragOperationHandler?.busy() ?? false);
     return gestureBusy && !!map && map.width * map.height >= 512;
   }
+  private reliefIdleHooked = false;
   private scheduleReliefRender(): void {
     if (this.reliefRenderQueued) return;
     if (this.shouldDeferReliefRender()) {
@@ -3094,13 +3116,29 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     this.reliefRenderDeferred = false;
     this.reliefRenderQueued = true;
-    const wait = this.isPainting
-      ? Math.max(0, this.lastReliefRenderAt + this.lastReliefRenderCost * 2 - performance.now())
-      : 0;
+    const aiBusy = isAiBackgroundActivityActive();
+    if (aiBusy && !this.reliefIdleHooked) {
+      this.reliefIdleHooked = true;
+      onAiBackgroundActivityIdle(() => {
+        this.reliefIdleHooked = false;
+        if (this.sys?.isActive()) this.scheduleReliefRender();
+      });
+    }
+    const minGap = aiBusy
+      ? Math.max(900, this.lastReliefRenderCost * 4)
+      : this.isPainting
+        ? this.lastReliefRenderCost * 2
+        : 0;
+    const wait = minGap > 0 ? Math.max(0, this.lastReliefRenderAt + minGap - performance.now()) : 0;
     const run = (): void => {
       this.reliefRenderQueued = false;
       if (this.shouldDeferReliefRender()) {
         this.reliefRenderDeferred = true;
+        return;
+      }
+      if (isAiBackgroundActivityActive() && isUserInteracting(220)) {
+        this.reliefRenderQueued = true;
+        setTimeout(() => requestAnimationFrame(run), 180);
         return;
       }
       this.reliefRenderDeferred = false;
@@ -3147,8 +3185,15 @@ export class EditScene extends PhaserRuntime.Scene {
     this.applyReliefGroundAppearance();
     const key = relief ? `${mapId}|${tileSize}|${map?.tilesetId}|${reliefSignature(relief)}|${ground?.signature ?? "none"}` : "";
     if (!forceFull && key === this.reliefRenderKey) return;
-    strips.sync(map && relief && !reliefIsFlat(relief) ? relief : undefined, tileSize, forceFull, ground);
+    const syncStats = strips.sync(
+      map && relief && !reliefIsFlat(relief) ? relief : undefined,
+      tileSize,
+      forceFull,
+      ground,
+      forceFull ? undefined : 14,
+    );
     this.reliefRenderKey = key;
+    if (syncStats.more) this.scheduleReliefViewContinuation();
     const decor = relief && !reliefIsFlat(relief) && textureKey && this.textures.exists(textureKey) ? relief.wallDecor ?? [] : [];
     // 장식 자리는 그 칸 들림을 따른다 — 장식 목록·들림이 그대로면(붓질 대부분) 다시 만들지 않는다
     const decorKey = decor.length

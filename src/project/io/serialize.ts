@@ -146,7 +146,12 @@ export function deserialize(raw: string): Project {
  */
 export function deserializeParsed(
   parsed: unknown,
-  options?: { readonly skipValidatedTilesetIds?: ReadonlySet<string> },
+  options?: {
+    readonly skipValidatedTilesetIds?: ReadonlySet<string>;
+    readonly skipValidatedDatabase?: boolean;
+    readonly skipValidatedAssets?: boolean;
+    readonly skipValidatedMapIds?: ReadonlySet<string>;
+  },
 ): Project {
   const data = requireRecord("project", parsed);
   const version = requireNumber("version", data.version);
@@ -163,7 +168,13 @@ export function deserializeParsed(
   if (version === SCHEMA_VERSION) {
     const project = validateProjectV4(
       decodeCinematicWire(data as unknown as Project) as unknown as typeof data,
-      { adoptParsed: true, ...(options?.skipValidatedTilesetIds ? { skipValidatedTilesetIds: options.skipValidatedTilesetIds } : {}) },
+      {
+        adoptParsed: true,
+        ...(options?.skipValidatedTilesetIds ? { skipValidatedTilesetIds: options.skipValidatedTilesetIds } : {}),
+        ...(options?.skipValidatedDatabase ? { skipValidatedDatabase: true } : {}),
+        ...(options?.skipValidatedAssets ? { skipValidatedAssets: true } : {}),
+        ...(options?.skipValidatedMapIds ? { skipValidatedMapIds: options.skipValidatedMapIds } : {}),
+      },
     );
     // 저장본에서 뺀 번들·공용 참고문서를 되돌린다 — 정규화 전에 되돌려야 「로드가 프로젝트를 바꿨다」로 세지 않는다.
     restoreOwnedReferenceDocuments(project);

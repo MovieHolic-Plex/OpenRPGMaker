@@ -103,22 +103,35 @@ export function validateProjectV2(data: JsonRecord): ProjectV2 {
   return project;
 }
 
+export interface ValidateProjectV4Options {
+  readonly adoptParsed?: boolean;
+  readonly skipValidatedTilesetIds?: ReadonlySet<string>;
+  readonly skipValidatedDatabase?: boolean;
+  readonly skipValidatedAssets?: boolean;
+  readonly skipValidatedMapIds?: ReadonlySet<string>;
+}
+
 /** 현재(v4) 프로젝트 셰이프 검증. v3 저장본은 migrateV3toV4 가 얼굴 짝을 바꾼 뒤 여기로 들어온다. */
 export function validateProjectV4(
   data: JsonRecord,
-  options?: { readonly adoptParsed?: boolean; readonly skipValidatedTilesetIds?: ReadonlySet<string> },
+  options?: ValidateProjectV4Options,
 ): Project {
   const spatialAuthoring = data.spatialAuthoring === undefined ? undefined : validateSpatialAuthoring(data.spatialAuthoring);
   validateAudioDescriptions(data.audioDescriptions);
   validateMonsterMetadata(data.monsterMetadata);
-  const project = normalizeProjectV4(data, options?.adoptParsed === true, options?.skipValidatedTilesetIds);
+  const project = normalizeProjectV4(data, options);
   // Spatial authoring is validated against the normalized project before reference
   // repair, so a canonical overview pair cannot be pruned as an unknown reference.
   if (spatialAuthoring !== undefined) {
     validateSpatialProject(spatialAuthoring, project);
     project.spatialAuthoring = spatialAuthoring;
   }
-  repairProjectReferences(project);
+  repairProjectReferences(
+    project,
+    options?.skipValidatedDatabase || options?.skipValidatedMapIds
+      ? { skipDatabaseRepair: options.skipValidatedDatabase, skipMapIds: options.skipValidatedMapIds }
+      : undefined,
+  );
   validateProjectReferences(project);
   return project;
 }
@@ -140,12 +153,16 @@ function ownedParsedProject(data: JsonRecord): Project {
 
 function normalizeProjectV4(
   data: JsonRecord,
-  adoptParsed = false,
-  skipValidatedTilesetIds?: ReadonlySet<string>,
+  options?: ValidateProjectV4Options,
 ): Project {
+  const adoptParsed = options?.adoptParsed === true;
+  const skipValidatedTilesetIds = options?.skipValidatedTilesetIds;
+  const skipValidatedDatabase = options?.skipValidatedDatabase === true;
+  const skipValidatedAssets = options?.skipValidatedAssets === true;
+  const skipValidatedMapIds = options?.skipValidatedMapIds;
   assertGrowthShape(data.growth);
   validateMeta(data.meta);
-  validateAssets(data.assets);
+  if (!skipValidatedAssets) validateAssets(data.assets);
   validateResourceProfiles(data.resourceProfiles);
   const tilesets = requireRecord("tilesets", data.tilesets);
   // 지연 번들 타일셋은 되돌릴 때까지 검사를 미룬다(validateProjectV2 와 같은 이유).
@@ -163,10 +180,10 @@ function normalizeProjectV4(
   validateSwitches(data.switches);
   validateVariables(data.variables);
   validateCommonEvents(data.commonEvents);
-  validateDatabase(data.database);
+  if (!skipValidatedDatabase) validateDatabase(data.database);
   validateSystem(data.system);
   validateSession(data.session);
-  const maps = validateMaps(data.maps);
+  const maps = validateMaps(data.maps, skipValidatedMapIds);
   for (const [mapId, rawMap] of Object.entries(maps)) {
     const map = requireRecord(`maps.${mapId}`, rawMap);
     if (map.villageDesignSource === undefined) continue;

@@ -340,6 +340,8 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
     ticker = setInterval(() => { if (timeline.snapshot().finishedAt === null) schedule(); }, 1000);
   };
 
+  let hasScrolled = false;
+  root.addEventListener("scroll", () => { hasScrolled = true; }, { passive: true });
   paint();
   return {
     root,
@@ -363,7 +365,10 @@ export function createAiRunStream(options: AiRunStreamOptions): AiRunStream {
       // 패널이 이미 내려갔으면(문서가 없음 — 시험 해체·창 닫힘 뒤 늦게 끝난 실행) 그릴 곳이 없다.
       if (typeof document === "undefined") return;
       paint();
-      root.scrollTop = 0;
+      if (hasScrolled) {
+        root.scrollTop = 0;
+        hasScrolled = false;
+      }
     },
     snapshot: () => timeline.snapshot(),
   };

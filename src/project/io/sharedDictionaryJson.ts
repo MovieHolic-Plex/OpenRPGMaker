@@ -5,6 +5,7 @@ import { isFreshBundledTileset, isPendingLazyTileset } from "../bundledTilesetLa
 import { pendingDefaultTilesetBuilder } from "../defaults/lazyDefaultTilesets";
 import { isStoreOwnedEntry } from "../projectClone";
 import { REFERENCE_OWNER_MARKER } from "../referenceOwnership";
+import { jsonEqual } from "../../util/structuralJson";
 
 /**
  * 타일셋·업로드 자산 사전의 JSON 을 항목별로 기억해 조립한다. 결과는 `JSON.stringify` 와 글자까지 같다.
@@ -261,6 +262,9 @@ export function markRoundtripPassed(project: Project, excludeTilesetIds?: Readon
     if (isPlainRecord(entry)) roundtripPassed.add(entry);
   }
   for (const entry of Object.values(project.assets?.uploaded ?? {})) if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  if (isPlainRecord(project.database)) roundtripPassed.add(project.database);
+  if (isPlainRecord(project.assets)) roundtripPassed.add(project.assets);
+  for (const map of Object.values(project.maps ?? {})) if (isPlainRecord(map)) roundtripPassed.add(map);
 }
 
 /** Passed immutable entries omit only independently validated reference documents.
@@ -394,7 +398,19 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   }
   const reusable = new Map<string, Record<string, unknown>>();
   const skipValidatedTilesetIds = new Set<string>();
+  const reusedMaps = new Map<string, Record<string, unknown>>();
+  const skipValidatedMapIds = new Set<string>();
   const baselineTilesets = unchangedBaseline?.tilesets as Record<string, unknown> | undefined;
+  const baselineMaps = unchangedBaseline?.maps as Record<string, unknown> | undefined;
+  const noRemovedBaselineMaps = Boolean(
+    unchangedBaseline
+    && baselineMaps
+    && Object.keys(baselineMaps).every((id) => Object.hasOwn(project.maps, id))
+    && (project.commonEvents === unchangedBaseline.commonEvents
+      || jsonEqual(project.commonEvents, unchangedBaseline.commonEvents)),
+  );
+  let reusedDatabase: Record<string, unknown> | null = null;
+  let reusedAssets: Record<string, unknown> | null = null;
   let reusedBattleAnimations: unknown[] | null = null;
   let reusedResourceProfiles: unknown[] | null = null;
   const parts: string[] = [];
@@ -406,16 +422,35 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
       reusedResourceProfiles = value;
       piece = "[]";
     } else if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
-      const animations = value.battleAnimations;
-      const baselineAnimations = (unchangedBaseline.database as unknown as Record<string, unknown> | undefined)?.battleAnimations;
-      if (Array.isArray(animations) && animations === baselineAnimations && animations.length > 0) {
-        // battleAnimations is read-only during deserialize/validateProjectReferences and accounts for
-        // ~90% of database JSON size. Keep all other database tables on the full roundtrip path.
-        reusedBattleAnimations = animations;
-        piece = JSON.stringify({ ...value, battleAnimations: [] });
+      if (noRemovedBaselineMaps && value === (unchangedBaseline.database as unknown)) {
+        reusedDatabase = { ...value };
+        piece = "{}";
       } else {
-        piece = JSON.stringify(value);
+        const animations = value.battleAnimations;
+        const baselineAnimations = (unchangedBaseline.database as unknown as Record<string, unknown> | undefined)?.battleAnimations;
+        if (Array.isArray(animations) && animations === baselineAnimations && animations.length > 0) {
+          // battleAnimations is read-only during deserialize/validateProjectReferences and accounts for
+          // ~90% of database JSON size. Keep all other database tables on the full roundtrip path.
+          reusedBattleAnimations = animations;
+          piece = JSON.stringify({ ...value, battleAnimations: [] });
+        } else {
+          piece = JSON.stringify(value);
+        }
       }
+    } else if (key === "maps" && isPlainRecord(value) && noRemovedBaselineMaps && baselineMaps) {
+      const mapParts: string[] = [];
+      for (const mapId of Object.keys(value)) {
+        const mapEntry = value[mapId];
+        if (isPlainRecord(mapEntry) && mapEntry === baselineMaps[mapId]) {
+          reusedMaps.set(mapId, { ...mapEntry });
+          skipValidatedMapIds.add(mapId);
+          mapParts.push(`${JSON.stringify(mapId)}:null`);
+          continue;
+        }
+        const text = JSON.stringify(mapEntry);
+        if (text !== undefined) mapParts.push(`${JSON.stringify(mapId)}:${text}`);
+      }
+      piece = `{${mapParts.join(",")}}`;
     } else if (key === "tilesets" && isPlainRecord(value)) {
       const referencedTilesetIds = new Set<string>();
       for (const map of Object.values(project.maps)) {
@@ -458,21 +493,26 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
       }
       piece = `{${tilesetParts.join(",")}}`;
     } else if (key === "assets" && isPlainRecord(value)) {
-      const inner: string[] = [];
-      for (const assetKey of Object.keys(value)) {
-        const uploaded = value[assetKey];
-        const assetPiece = assetKey === "uploaded" && isPlainRecord(uploaded)
-          ? `{${Object.keys(uploaded).flatMap((id) => {
-            const entry = uploaded[id] as Record<string, unknown>;
-            const text = isPlainRecord(entry) && roundtripPassed.has(entry)
-              ? JSON.stringify({ id: entry.id, kind: entry.kind, name: entry.name, meta: entry.meta, ref: entry.ref })
-              : pieceOf(entry);
-            return text === undefined ? [] : [`${JSON.stringify(id)}:${text}`];
-          }).join(",")}}`
-          : JSON.stringify(uploaded);
-        if (assetPiece !== undefined) inner.push(`${JSON.stringify(assetKey)}:${assetPiece}`);
+      if (unchangedBaseline && value === (unchangedBaseline.assets as unknown)) {
+        reusedAssets = { ...value };
+        piece = "{}";
+      } else {
+        const inner: string[] = [];
+        for (const assetKey of Object.keys(value)) {
+          const uploaded = value[assetKey];
+          const assetPiece = assetKey === "uploaded" && isPlainRecord(uploaded)
+            ? `{${Object.keys(uploaded).flatMap((id) => {
+              const entry = uploaded[id] as Record<string, unknown>;
+              const text = isPlainRecord(entry) && roundtripPassed.has(entry)
+                ? JSON.stringify({ id: entry.id, kind: entry.kind, name: entry.name, meta: entry.meta, ref: entry.ref })
+                : pieceOf(entry);
+              return text === undefined ? [] : [`${JSON.stringify(id)}:${text}`];
+            }).join(",")}}`
+            : JSON.stringify(uploaded);
+          if (assetPiece !== undefined) inner.push(`${JSON.stringify(assetKey)}:${assetPiece}`);
+        }
+        piece = `{${inner.join(",")}}`;
       }
-      piece = `{${inner.join(",")}}`;
     } else piece = JSON.stringify(value);
     if (piece !== undefined) parts.push(`${JSON.stringify(key)}:${piece}`);
   }
@@ -481,13 +521,27 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   if (reusedResourceProfiles) {
     parsed.resourceProfiles = reusedResourceProfiles;
   }
-  if (reusedBattleAnimations && isPlainRecord(parsed.database)) {
+  if (reusedDatabase) {
+    parsed.database = reusedDatabase;
+  } else if (reusedBattleAnimations && isPlainRecord(parsed.database)) {
     (parsed.database as Record<string, unknown>).battleAnimations = reusedBattleAnimations;
+  }
+  if (reusedAssets) {
+    parsed.assets = reusedAssets;
+  }
+  if (reusedMaps.size > 0 && isPlainRecord(parsed.maps)) {
+    const parsedMaps = parsed.maps as Record<string, unknown>;
+    for (const [mapId, shallow] of reusedMaps) parsedMaps[mapId] = shallow;
   }
   if (reusable.size > 0 && isPlainRecord(parsed.tilesets)) {
     const parsedTilesets = parsed.tilesets as Record<string, unknown>;
     for (const [id, shallow] of reusable) parsedTilesets[id] = shallow;
   }
-  deserializeParsed(parsed, { skipValidatedTilesetIds });
+  deserializeParsed(parsed, {
+    skipValidatedTilesetIds,
+    ...(reusedDatabase ? { skipValidatedDatabase: true } : {}),
+    ...(reusedAssets ? { skipValidatedAssets: true } : {}),
+    ...(skipValidatedMapIds.size > 0 ? { skipValidatedMapIds } : {}),
+  });
   return baselineSkipped;
 }

@@ -123,10 +123,15 @@ export function createPlanningReuseControl(options: {
     chip.setAttribute("title", `${label} — 누르면 재사용 선택을 다시 엽니다`);
   };
 
+  let lastRenderSig = "";
   const render = (): void => {
     const available = items();
+    const mapLabel = planningMapName(scopeMapId);
+    const sig = `${scopeMapId ?? ""}\0${mapLabel}\0${mode}\0${available.map((item) => `${item.id}:${item.text}`).join("\u0001")}\0${[...selected].sort().join(",")}`;
+    if (sig === lastRenderSig) return;
+    lastRenderSig = sig;
     head.querySelector<HTMLElement>("[data-testid=ai-planning-reuse-scope]")!.textContent =
-      `${planningMapName(scopeMapId)} · 사용 가능 ${available.length}개`;
+      `${mapLabel} · 사용 가능 ${available.length}개`;
     modeRow.replaceChildren(...MODES.map((entry) => {
       const on = entry.id === mode;
       const disabled = entry.id !== "none" && available.length === 0;

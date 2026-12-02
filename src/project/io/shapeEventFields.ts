@@ -33,9 +33,10 @@ export function validateCommonEvents(value: unknown): void {
   }
 }
 
-export function validateMaps(value: unknown): Record<string, unknown> {
+export function validateMaps(value: unknown, skipValidatedMapIds?: ReadonlySet<string>): Record<string, unknown> {
   const maps = requireRecord("maps", value);
   for (const [id, mapValue] of Object.entries(maps)) {
+    if (skipValidatedMapIds?.has(id)) continue;
     const map = requireRecord(`map ${id}`, mapValue);
     requireString(`map ${id}.id`, map.id);
     requireString(`map ${id}.name`, map.name);
