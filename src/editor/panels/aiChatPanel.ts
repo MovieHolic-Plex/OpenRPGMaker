@@ -2023,6 +2023,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     prev.liveStatus?.root.remove();
     prev.creationFeed?.root.remove();
     if (prev.log.parentElement) prev.log.replaceWith(thread.log);
+    thread.log.closest(".ai-chat-panel")?.classList.toggle(
+      "has-running-work",
+      Boolean(thread.log.querySelector('.ai-work-inline[data-state="running"]')),
+    );
     if (prev.scroll.notice.parentElement) prev.scroll.notice.replaceWith(thread.scroll.notice);
     viewed = thread;
     if (thread.scroll.following()) followConversationLog(thread.log);
@@ -3052,7 +3056,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const stale = !running && isStaleThreadComposer(viewed);
     const nextHidden = !viewed.turnBusy;
     if (abortButton.hidden !== nextHidden) abortButton.hidden = nextHidden;
-    abortButton.parentElement?.classList.toggle("has-abort-visible", !nextHidden);
+    abortButton.closest(".ai-composer-actions")?.classList.toggle("has-abort-visible", !nextHidden);
     const nextDisabled = !running && !stale;
     if (abortButton.disabled !== nextDisabled) abortButton.disabled = nextDisabled;
     const nextAriaDisabled = String(nextDisabled);

@@ -3820,6 +3820,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (this.rightRegionGesture) {
       this.finishRightRegionGesture(ptr);
       this.syncMapGestureFlag();
+      if (this.reliefRenderDeferred) this.scheduleReliefRender();
       return "right-region";
     }
     this.finishDragOperation(ptr);

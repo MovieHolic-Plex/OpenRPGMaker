@@ -83,7 +83,9 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       aiIdleHooked = true;
       onAiBackgroundActivityIdle(() => {
         aiIdleHooked = false;
-        if (root.isConnected && !root.hidden && !isRenamingInside()) refresh();
+        if (!root.isConnected || root.hidden || isRenamingInside()) return;
+        if (deferUntilGestureIdle()) return;
+        refresh();
       });
     }
     const now = typeof performance !== "undefined" ? performance.now() : Date.now();

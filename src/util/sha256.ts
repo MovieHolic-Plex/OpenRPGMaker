@@ -188,12 +188,13 @@ const sha256Pool: Sha256[] = [];
 
 /** Create a lightweight streaming SHA-256 hasher that encodes text chunks into a shared small buffer. */
 export function createSha256Hasher(): StreamingSha256 {
-  const hasher = sha256Pool.pop()?.reset() ?? new Sha256();
+  let hasher: Sha256 | null = sha256Pool.pop()?.reset() ?? new Sha256();
   const encoder = textEncoder ??= new TextEncoder();
   const buffer = textBuffer ??= new Uint8Array(TEXT_WINDOW * 3);
-  let finished = false;
+  let cachedHex: string | null = null;
   return {
     updateText(value: string): void {
+      if (!hasher) throw new Error("SHA-256 hasher already finalized");
       for (let start = 0; start < value.length;) {
         let end = Math.min(start + TEXT_WINDOW, value.length);
         if (end < value.length) {
@@ -206,11 +207,12 @@ export function createSha256Hasher(): StreamingSha256 {
       }
     },
     digestHex(): string {
-      const hex = hasher.digestHex();
-      if (!finished) {
-        finished = true;
-        if (sha256Pool.length < 8) sha256Pool.push(hasher);
-      }
+      if (cachedHex !== null) return cachedHex;
+      const active = hasher!;
+      const hex = active.digestHex();
+      hasher = null;
+      cachedHex = hex;
+      if (sha256Pool.length < 8) sha256Pool.push(active);
       return hex;
     },
   };
@@ -362,8 +364,12 @@ function getSha256Worker(): Worker | null {
 const WORKER_BATCH_CHARS = 256 * 1024;
 const WORKER_ASYNC_THRESHOLD = 128 * 1024;
 
-export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
-  const worker = getSha256Worker();
+export function isSha256WorkerUnavailable(): boolean {
+  return sha256WorkerFailed;
+}
+
+export function createAsyncSha256Hasher(forceLocal = false): AsyncStreamingSha256 {
+  const worker = forceLocal ? null : getSha256Worker();
   if (!worker) {
     const sync = createSha256Hasher();
     return {
@@ -375,6 +381,7 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
   let streamId = 0;
   let finished = false;
   let aborted = false;
+  let cachedPromise: Promise<string> | null = null;
   let buffered: string[] = [];
   let bufferedChars = 0;
   let carry = "";
@@ -415,18 +422,22 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
       }
     },
     async digestHex(): Promise<string> {
+      if (cachedPromise) return cachedPromise;
       if (aborted) throw new Error("SHA-256 stream aborted");
-      finished = true;
       if (streamId === 0) {
+        finished = true;
         const sync = createSha256Hasher();
         if (carry) sync.updateText(carry);
         for (let i = 0; i < buffered.length; i += 1) sync.updateText(buffered[i]!);
         buffered = [];
         bufferedChars = 0;
         carry = "";
-        return sync.digestHex();
+        const hex = sync.digestHex();
+        cachedPromise = Promise.resolve(hex);
+        return hex;
       }
       if (sha256Worker !== worker) {
+        finished = true;
         buffered = [];
         bufferedChars = 0;
         carry = "";
@@ -437,8 +448,9 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
         worker.postMessage({ id: streamId, op: "chunk", text: carry });
         carry = "";
       }
+      finished = true;
       const id = streamId;
-      return new Promise<string>((resolve, reject) => {
+      cachedPromise = new Promise<string>((resolve, reject) => {
         if (sha256Worker !== worker) {
           reject(new Error("SHA-256 worker terminated"));
           return;
@@ -446,6 +458,7 @@ export function createAsyncSha256Hasher(): AsyncStreamingSha256 {
         sha256WorkerPending.set(id, { resolve, reject });
         worker.postMessage({ id, op: "finish" });
       });
+      return cachedPromise;
     },
   };
 }

@@ -108,22 +108,32 @@ function* entryJsonPieces(entry: unknown): Generator<string, void, undefined> {
     if (val === undefined || typeof val === "function" || typeof val === "symbol") continue;
     const keyPrefix = `${JSON.stringify(key)}:`;
     if (Array.isArray(val) && val.length > LARGE_ARRAY_JSON_SLICE && !hasToJson(val)) {
-      const head = `${first ? "" : ","}${keyPrefix}[`;
-      yield head;
-      first = false;
-      const arrParts: string[] = [`${keyPrefix}[`];
-      for (let start = 0; start < val.length; start += LARGE_ARRAY_JSON_SLICE) {
-        const chunk = JSON.stringify(val.slice(start, start + LARGE_ARRAY_JSON_SLICE));
-        const inner = chunk.slice(1, -1);
-        const piece = start > 0 ? `,${inner}` : inner;
-        arrParts.push(piece);
-        yield piece;
+      let hasElementToJson = false;
+      for (let i = 0; i < val.length; i += 1) {
+        const item = val[i];
+        if (item !== null && typeof item === "object" && hasToJson(item)) {
+          hasElementToJson = true;
+          break;
+        }
       }
-      arrParts.push("]");
-      yield "]";
-      fields.push(arrParts.join(""));
-      keys.push(key);
-      continue;
+      if (!hasElementToJson) {
+        const head = `${first ? "" : ","}${keyPrefix}[`;
+        yield head;
+        first = false;
+        const arrParts: string[] = [`${keyPrefix}[`];
+        for (let start = 0; start < val.length; start += LARGE_ARRAY_JSON_SLICE) {
+          const chunk = JSON.stringify(val.slice(start, start + LARGE_ARRAY_JSON_SLICE));
+          const inner = chunk.slice(1, -1);
+          const piece = start > 0 ? `,${inner}` : inner;
+          arrParts.push(piece);
+          yield piece;
+        }
+        arrParts.push("]");
+        yield "]";
+        fields.push(arrParts.join(""));
+        keys.push(key);
+        continue;
+      }
     }
     const text = JSON.stringify(val) as string | undefined;
     if (text === undefined) continue;

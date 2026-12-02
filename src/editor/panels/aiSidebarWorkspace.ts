@@ -314,7 +314,7 @@ export function createAiSidebarWorkspace(
     if (gameWideList.hidden !== !showInlineSearch) gameWideList.hidden = !showInlineSearch;
     const viewedId = viewedAiThreadState().id;
     const rowsKey = showInlineSearch
-      ? `${viewedId ?? ""}|${filtered.map((row) => `${row.id}:${row.title}:${row.state}:${row.savedAt}`).join("|")}`
+      ? `${viewedId ?? ""}|${filtered.map((row) => `${row.id}:${row.title}:${row.state}:${row.savedAt}:${row.freshness ?? ""}`).join("|")}`
       : "";
     if (rowsKey !== lastGameWideRowsKey) {
       lastGameWideRowsKey = rowsKey;

@@ -1,4 +1,4 @@
-import { createAsyncSha256Hasher, createSha256Hasher, sha256HexTextSync, type AsyncStreamingSha256, type StreamingSha256 } from "../../../util/sha256";
+import { createAsyncSha256Hasher, createSha256Hasher, isSha256WorkerUnavailable, sha256HexTextSync, type AsyncStreamingSha256, type StreamingSha256 } from "../../../util/sha256";
 import {
   bakedDigestForPendingDefaultTileset,
   hasPendingDefaultTilesets,
@@ -230,7 +230,14 @@ export async function primeSharedEntryDigests(view: unknown, yieldNow: () => Pro
         if (hasJsonOverride(entry)) {
           sharedEntryDigest(entry, id);
         } else {
-          const token = await computeSharedEntryTokenSliced(entry, clock, isStale);
+          let token: string | null;
+          try {
+            token = await computeSharedEntryTokenSliced(entry, clock, isStale, 0, false);
+          } catch (err) {
+            if (!isSha256WorkerUnavailable()) throw err;
+            if (isStale()) return;
+            token = await computeSharedEntryTokenSliced(entry, clock, isStale, 0, true);
+          }
           if (token === null) return;
           if (token.startsWith("#")) {
             seedTrustedEntryDigest(entry, token.slice(1));
@@ -377,6 +384,7 @@ async function computeSharedEntryTokenSliced(
   clock: SliceClock,
   isStale: () => boolean,
   depth = 0,
+  forceLocal = false,
 ): Promise<string | null> {
   if (hasJsonOverride(entry)) {
     const token = tokenOfEphemeral(entry, "");
@@ -406,7 +414,7 @@ async function computeSharedEntryTokenSliced(
       buf += chunk;
       return;
     }
-    hasher = createAsyncSha256Hasher();
+    hasher = createAsyncSha256Hasher(forceLocal);
     hasher.updateText(buf);
     buf = "";
     batch = chunk;
@@ -418,7 +426,7 @@ async function computeSharedEntryTokenSliced(
       return true;
     }
     if (hasher === null) {
-      hasher = createAsyncSha256Hasher();
+      hasher = createAsyncSha256Hasher(forceLocal);
       hasher.updateText(buf);
       buf = "";
     } else {
@@ -433,7 +441,7 @@ async function computeSharedEntryTokenSliced(
         const item = items[index];
         let piece: string | undefined;
         if (isObject(item) && !hasJsonOverride(item) && (depth < 1 || (Array.isArray(item) && item.length > 64))) {
-          const sub = await computeSharedEntryTokenSliced(item, clock, isStale, depth + 1);
+          const sub = await computeSharedEntryTokenSliced(item, clock, isStale, depth + 1, forceLocal);
           if (sub === null) return null;
           piece = sub;
         } else {
@@ -473,7 +481,7 @@ async function computeSharedEntryTokenSliced(
       if (piece === undefined) {
         const child = node[k];
         if (isObject(child) && !hasJsonOverride(child) && (depth < 1 || (Array.isArray(child) && child.length > 64))) {
-          const sub = await computeSharedEntryTokenSliced(child, clock, isStale, depth + 1);
+          const sub = await computeSharedEntryTokenSliced(child, clock, isStale, depth + 1, forceLocal);
           if (sub === null) return null;
           piece = sub;
         } else {
