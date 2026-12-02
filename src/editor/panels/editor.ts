@@ -1536,27 +1536,32 @@ function bindMapTreeResizer(): void {
   });
 }
 
-/** 맵 캔버스를 scroll-shell / 가용 영역에 맞게 리사이즈. 레이아웃 직후 0 크기면 다음 프레임에 재시도. */
+/** 맵 캔버스를 호스트(.phaser-container) 가용 영역에 맞게 리사이즈. 레이아웃 직후 0 크기면 다음 프레임에 재시도. */
 function fitCanvas(): void {
   if (!phaserHost) return;
   const game = getGame();
   if (!game) return;
-  // 컨테이너가 캔버스 고유 크기에 묶이지 않도록 부모 셸(absolute fill) 기준으로 잰다.
+  // .phaser-container 는 아래 16px 가로 카메라 트랙을 뺀 실제 캔버스 영역이다.
+  // 부모 셸(shell)을 재면 높이가 16px 더 커서 canvas.style.height 와 max-height:100% 가 어긋나고,
+  // ScaleManager.RESIZE 가 parentSize 를 갱신하지 않은 채 resize() 하면 포인터 displayScale 이 틀어진다.
   const shell = phaserHost.closest(".editor-canvas-scroll-shell") as HTMLElement | null;
-  const measureEl = shell && shell.clientWidth > 0 ? shell : phaserHost;
+  const measureEl = phaserHost.clientWidth > 0 && phaserHost.clientHeight > 0
+    ? phaserHost
+    : shell && shell.clientWidth > 0 ? shell : phaserHost;
   const w = Math.max(200, Math.floor(measureEl.clientWidth || measureEl.getBoundingClientRect().width));
   const h = Math.max(200, Math.floor(measureEl.clientHeight || measureEl.getBoundingClientRect().height));
   if (w < 32 || h < 32) {
     scheduleFitCanvas();
     return;
   }
+  syncCanvasCssSize(game, w, h);
+  game.scale.getParentBounds?.();
   const prev = game.scale.gameSize;
   if (prev && Math.abs(prev.width - w) < 1 && Math.abs(prev.height - h) < 1) {
-    syncCanvasCssSize(game, w, h);
+    game.scale.updateBounds?.();
     return;
   }
   game.scale.resize(w, h);
-  syncCanvasCssSize(game, w, h);
 }
 
 function syncCanvasCssSize(game: { canvas?: HTMLCanvasElement | null }, w: number, h: number): void {

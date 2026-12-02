@@ -14,7 +14,7 @@ vi.mock("@/editor/aiBootIntent", () => ({
 }));
 vi.mock("@/editor/aiAssistantBridge", () => ({ openAiAssistantPanel: boot.openAiAssistantPanel }));
 
-import { commandBarSelectionSlot, mountCanvasCommandBar, openCanvasQuickPrompt, sendCommandBarText } from "@/editor/panels/canvasCommandBar";
+import { commandBarSelectionSlot, mountCanvasCommandBar, openCanvasQuickPrompt, sendCommandBarText, syncCommandBarSelection } from "@/editor/panels/canvasCommandBar";
 import { buildPaletteEntries } from "@/editor/panels/commandPalette";
 import { liveLineText, mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { dispatchRegionTaskStatus } from "@/editor/regionTask/regionTaskStatus";
@@ -156,6 +156,36 @@ describe("아래 한 줄 바", () => {
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
     expect(boot.sendAiBootIntent).toHaveBeenCalledWith("여기에 우물 놓아줘");
     expect(root.classList.contains("is-quick-open")).toBe(false);
+  });
+
+  it("슬림 바 도킹 직후 syncCommandBarSelection 이 동기 반영되어 MutationObserver 대기 없이 입력창에 바로 초점이 간다", () => {
+    // Break: MutationObserver 마이크로태스크를 기다리면 .is-slim 이 display:none 인 채로 .focus() 가 무시된다.
+    const project = createBlankProject();
+    store.replaceProject(project);
+    const live = document.createElement("div");
+    const bar = mountCanvasCommandBar(canvasArea, null, live);
+    dispose = bar.dispose;
+    const root = bar.root;
+    const slot = commandBarSelectionSlot()!;
+
+    expect(root.classList.contains("is-slim")).toBe(true);
+    expect(root.classList.contains("has-selection")).toBe(false);
+
+    const chips = renderSelectionActionChips({ mapId: project.startMapId, x: 1, y: 1, width: 3, height: 2 }, vi.fn());
+    chips.classList.add("is-docked");
+    slot.append(chips);
+    syncCommandBarSelection();
+
+    expect(root.classList.contains("has-selection")).toBe(true);
+    expect(q(root, "canvas-command-composer")!.hidden).toBe(true);
+    focusSelectionActionPrompt(chips);
+    const prompt = q<HTMLTextAreaElement>(chips, "selection-chip-prompt")!;
+    expect(document.activeElement).toBe(prompt);
+
+    chips.remove();
+    syncCommandBarSelection();
+    expect(root.classList.contains("has-selection")).toBe(false);
+    expect(q(root, "canvas-command-composer")!.hidden).toBe(false);
   });
 });
 
