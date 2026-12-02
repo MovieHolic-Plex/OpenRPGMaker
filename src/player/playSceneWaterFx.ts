@@ -55,11 +55,11 @@ type WaterFxState = {
 const states = new WeakMap<object, WaterFxState>();
 const tilesetLiquidCache = new WeakMap<TilesetDef, Map<number, LiquidKind>>();
 
-const LAVA_RE = /(용암|마그마|불바다|lava|magma)/iu;
-const CRIMSON_RE = /(일식|심연수|핏빛|crimson|eclipse)/iu;
-const TOXIC_RE = /(독늪|독성|독물|맹독|산성|점액|poison|acid|toxic|slime)/iu;
-const HOTSPRING_RE = /(온천|노천온천|hotspring|onsen)/iu;
-const RAPID_RE = /(급류|폭류|파도|포말|rapid|torrent|surf|waves)/iu;
+const LAVA_RE = /(?:용암|마그마|불바다|(?<![a-z])(?:lava|magma)(?![a-z]))/iu;
+const CRIMSON_RE = /(?:일식|심연수|핏빛|(?<![a-z])(?:crimson|eclipse)(?![a-z]))/iu;
+const TOXIC_RE = /(?:독늪|독성|독물|맹독|산성|점액|(?<![a-z])(?:poison|acid|toxic|slime)(?![a-z]))/iu;
+const HOTSPRING_RE = /(?:온천|노천온천|(?<![a-z])(?:hotspring|hot[\s_-]?spring|onsen)(?![a-z]))/iu;
+const RAPID_RE = /(?:급류|폭류|파도|포말|(?<![a-z])(?:rapid|rapids|torrent|surf|waves)(?![a-z]))/iu;
 
 export function classifyLiquidText(text: string): LiquidKind {
   if (!text) return LIQUID_NONE;
@@ -324,10 +324,23 @@ export function updateWaterFx(scene: PlaySceneContext): void {
   if (!project || !map) return;
 
   const resolved = resolvePostFx(map.postFx, project.system?.postFx);
-  const tilesetRef = project.tilesets[map.tilesetId];
-  const overrideSig = mapOverrideSignature(scene, map.id);
   let state = states.get(scene);
+  if (!resolved.waterReflections) {
+    if (state) {
+      state.shimmerGraphics?.setVisible(false);
+      state.reflectionSprite?.setVisible(false);
+    }
+    return;
+  }
+
+  const size = mapTileSize(map);
+  const now = scene.time?.now ?? 0;
+  // 8fps(125ms) 정수 틱 — 8프레임 액체 오토타일 박자와 일치시켜 도트가 흔들리지 않게 함
+  const tick = Math.floor(now / 125);
+  const tilesetRef = project.tilesets[map.tilesetId];
+
   if (!state) {
+    const overrideSig = mapOverrideSignature(scene, map.id);
     const built = buildWaterMask(project, map, scene.session);
     state = {
       mapId: map.id,
@@ -349,36 +362,36 @@ export function updateWaterFx(scene: PlaySceneContext): void {
     };
     scene.events?.once?.("shutdown", cleanup);
     scene.events?.once?.("destroy", cleanup);
-  } else if (
-    state.mapId !== map.id ||
-    state.width !== map.width ||
-    state.height !== map.height ||
-    state.tilesetRef !== tilesetRef ||
-    state.overrideSig !== overrideSig
-  ) {
-    const built = buildWaterMask(project, map, scene.session);
-    state.mapId = map.id;
-    state.tilesetRef = tilesetRef;
-    state.overrideSig = overrideSig;
-    state.liquidMask = built.liquidMask;
-    state.coveredMask = built.coveredMask;
-    state.width = map.width;
-    state.height = map.height;
-    state.hasAnyLiquid = built.hasAnyLiquid;
-    state.lastTick = -1;
+  } else {
+    const mapChanged =
+      state.mapId !== map.id ||
+      state.width !== map.width ||
+      state.height !== map.height ||
+      state.tilesetRef !== tilesetRef;
+    const nextOverrideSig = mapChanged || tick !== state.lastTick
+      ? mapOverrideSignature(scene, map.id)
+      : state.overrideSig;
+    if (mapChanged || state.overrideSig !== nextOverrideSig) {
+      const built = buildWaterMask(project, map, scene.session);
+      state.mapId = map.id;
+      state.tilesetRef = tilesetRef;
+      state.overrideSig = nextOverrideSig;
+      state.liquidMask = built.liquidMask;
+      state.coveredMask = built.coveredMask;
+      state.width = map.width;
+      state.height = map.height;
+      state.hasAnyLiquid = built.hasAnyLiquid;
+      state.lastTick = -1;
+    }
   }
 
-  if (!resolved.waterReflections || !state.hasAnyLiquid) {
+  if (!state.hasAnyLiquid) {
     if (state.shimmerGraphics) state.shimmerGraphics.setVisible(false);
     if (state.reflectionSprite) state.reflectionSprite.setVisible(false);
     return;
   }
 
-  const size = mapTileSize(map);
-  const now = scene.time?.now ?? 0;
   const tone = shimmerTintForPreset(resolved.preset);
-  // 8fps(125ms) 정수 틱 — 8프레임 액체 오토타일 박자와 일치시켜 도트가 흔들리지 않게 함
-  const tick = Math.floor(now / 125);
 
   if (!state.shimmerGraphics && typeof scene.add?.graphics === "function") {
     state.shimmerGraphics = scene.add.graphics().setDepth(MAP_LOWER_LAYER_DEPTH + 0.5);
