@@ -17,10 +17,12 @@ export function renderHarnessIndex(harnesses: readonly HarnessManifest[]): strin
   ];
   for (const harness of harnesses) {
     const scope = harness.scope.genre ? `장르 \`${harness.scope.genre}\` 전용` : "장르 무관";
-    lines.push(`| \`${harness.id}\` | ${harness.title} | ${scope} | \`${harness.seed}\` | \`${harness.doc}\` |`);
+    const aliasTag = harness.aliases?.length ? ` (별칭: ${harness.aliases.map((a) => `\`${a}\``).join(", ")})` : "";
+    lines.push(`| \`${harness.id}\`${aliasTag} | ${harness.title} | ${scope} | \`${harness.seed}\` | \`${harness.doc}\` |`);
   }
   for (const harness of harnesses) {
-    lines.push("", `## ${harness.id} — ${harness.title}`, "", harness.summary, "", "**이럴 때 쓴다:**");
+    const aliasLine = harness.aliases?.length ? ` · 별칭: ${harness.aliases.map((a) => `\`${a}\``).join(", ")}` : "";
+    lines.push("", `## ${harness.id} — ${harness.title}${aliasLine}`, "", harness.summary, "", "**이럴 때 쓴다:**");
     for (const trigger of harness.triggers) lines.push(`- ${trigger}`);
     lines.push("", "**단계** (`npm run harness -- " + harness.id + " <단계>`):");
     for (const stage of harness.stages) lines.push(`- \`${stage.id}\` — ${stage.title}: ${stage.summary}`);
