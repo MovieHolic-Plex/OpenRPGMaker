@@ -649,7 +649,7 @@ const paintTiles: ToolDefinition = {
 
     const paintResult = layerNo === 2 || layerNo === 4
       ? applyOverlayPaint(map, layerNo, tile, targetCells)
-      : applyClusterAwarePaint(map, tileset, layerNo === 1 ? "lower" : "upper", tile, targetCells);
+      : applyClusterAwarePaint(map, tileset, layerNo === 1 ? "lower" : "upper", tile, targetCells, inLockRegion);
     // 에디터 수동 페인트와 동일하게 지형 오토타일(흙길/모래 등)을 재성형한다 —
     // 편집 주변의 그룹 멤버 셀만 바뀌므로 비멤버 페인트에는 사실상 no-op.
     // 재성형은 칠한 층 배열에서 한다(2층 풀 장식은 2층 이웃 기준). 자동타일은 바닥 층(1·2층)의 것이다 —
@@ -727,7 +727,8 @@ function applyClusterAwarePaint(
   tileset: Project["tilesets"][string] | undefined,
   layer: "lower" | "upper",
   tile: number,
-  cells: readonly Point[]
+  cells: readonly Point[],
+  inLockRegion?: (x: number, y: number) => boolean,
 ): { readonly autoTiles: number; readonly lowerTouched: ReadonlySet<string>; readonly skipped: number; readonly touched: readonly Point[] } {
   const planned = new Map<string, HardClusterTileEdit>();
   let autoTiles = 0;
@@ -740,7 +741,7 @@ function applyClusterAwarePaint(
     const expansion = tileset
       ? expandHardClusterPlacement({ map, origin: cell, originLayer: layer, tile, tileset })
       : { autoTiles: 0, edits: [{ layer, tile, x: cell.x, y: cell.y }], ok: true as const };
-    if (!expansion.ok || hasPaintConflict(planned, expansion.edits)) {
+    if (!expansion.ok || hasPaintConflict(planned, expansion.edits) || (inLockRegion && expansion.edits.some((edit) => !inLockRegion(edit.x, edit.y)))) {
       skipped += 1;
       continue;
     }
@@ -822,19 +823,21 @@ const paintRoad: ToolDefinition = {
           : match(/dirt|흙길/iu) ?? match(/road|길/iu) ?? match(/sand|모래/iu);
       })()
       : undefined;
-    const defaultBodyTile = tilesetAutoGroup
-      ? (tilesetAutoGroup.variantMap["255"] ?? tilesetAutoGroup.variantMap["15"] ?? tilesetAutoGroup.memberTileIds[0]!)
-      : (tileset && isCombinedTownCompatibleTileset(tileset)
-        ? (style === "dirt" ? DIRT_ROAD_TILE.BODY : SAND_TILE.BODY)
-        : (() => {
-          const available = (tileset?.autotileGroups ?? []).filter((g) => (g.layer ?? "lower") === "lower").map((g) => g.id).slice(0, 12);
-          throw new ToolError(
-            `이 칩셋(${tileset?.id ?? map.tilesetId})에는 '${style}' 도로 오토타일이 없습니다`
-            + (available.length ? ` (사용 가능: ${available.join(", ")})` : "")
-            + " — presetId+paletteRole 또는 fill_region / lay_terrain_road 를 쓰세요.",
-            { code: "road-autotile-missing", mapId: map.id },
-          );
-        })());
+    const defaultBodyTile = picker
+      ? -1
+      : tilesetAutoGroup
+        ? (tilesetAutoGroup.variantMap["255"] ?? tilesetAutoGroup.variantMap["15"] ?? tilesetAutoGroup.memberTileIds[0]!)
+        : (tileset && isCombinedTownCompatibleTileset(tileset)
+          ? (style === "dirt" ? DIRT_ROAD_TILE.BODY : SAND_TILE.BODY)
+          : (() => {
+            const available = (tileset?.autotileGroups ?? []).filter((g) => (g.layer ?? "lower") === "lower").map((g) => g.id).slice(0, 12);
+            throw new ToolError(
+              `이 칩셋(${tileset?.id ?? map.tilesetId})에는 '${style}' 도로 오토타일이 없습니다`
+              + (available.length ? ` (사용 가능: ${available.join(", ")})` : "")
+              + " — presetId+paletteRole 또는 fill_region / lay_terrain_road 를 쓰세요.",
+              { code: "road-autotile-missing", mapId: map.id },
+            );
+          })());
     const painted: Point[] = [];
     const body = picker ? () => picker.pick() : () => defaultBodyTile;
     const mask = roadObstacleMaskFor(draft, map);

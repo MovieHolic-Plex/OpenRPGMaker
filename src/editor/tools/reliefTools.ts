@@ -403,7 +403,9 @@ const sculptRelief: ToolDefinition = {
       ...(groundStyle ? { groundStyle } : {}),
     });
     if (!applied.ok) throw new ToolError(applied.reason, { code: "terrain-flat-spec-missing", mapId: map.id });
-    if (applied.changed === 0 && (requestedChange || (clipRegion && rawH.some((row, y) => row.some((v, x) => Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(v))) !== (prevEffectiveGrid[y]?.[x] ?? 0)))))) {
+    const reliefChanged = Boolean(map.relief) !== Boolean(work.relief)
+      || (map.relief && work.relief && JSON.stringify(map.relief) !== JSON.stringify(work.relief));
+    if (applied.changed === 0 && !reliefChanged && (requestedChange || (clipRegion && rawH.some((row, y) => row.some((v, x) => Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(v))) !== (prevEffectiveGrid[y]?.[x] ?? 0)))))) {
       const boxHint = clipRegion
         ? `선택 영역 (${clipRegion.x},${clipRegion.y})~(${clipRegion.x + clipRegion.width - 1},${clipRegion.y + clipRegion.height - 1}) 안에서 `
         : "";

@@ -185,7 +185,7 @@ function fallbackShadowRowsForBox(
 
 function isFlatNoShadowKit(kitDef: Pick<StructureKitDef, "id" | "name" | "ai">): boolean {
   const text = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
-  return /바닥 소품|decal|flat|carpet|rug|floor|road|path|water|pond|puddle|bridge|ground-cliff|ground-snow|ground-plat|ground-road|flowerbed|꽃밭|archgate|archway|아치|성문/iu.test(text);
+  return /바닥 소품|decal|flat|carpet|rug|floor|road|path|water|pond|puddle|bridge|ground-cliff|ground-snow|ground-plat|ground-road|flowerbed|꽃밭|archgate|archway|아치|성문|mound|drift|눈더미|눈 둔덕/iu.test(text);
 }
 
 /**

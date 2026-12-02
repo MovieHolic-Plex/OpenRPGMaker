@@ -143,9 +143,17 @@ describe("AI assistant v2 tool exposure, pool & lockRegion invariants", () => {
     const mapId = base.startMapId;
     const lock = { mapId, x: 5, y: 5, width: 8, height: 8 };
 
+    // Shallow-clone project while deep-cloning maps/system (avoids 22x structuredClone of 25k-tile tileset)
+    const fastClone = (src: Project): Project => ({
+      ...src,
+      maps: structuredClone(src.maps),
+      tilesets: { ...src.tilesets },
+      system: structuredClone(src.system),
+    });
+
     const checkLockedTool = (name: string, args: Record<string, unknown>) => {
-      const before = structuredClone(base);
-      const ctx = { project: structuredClone(base), lockRegion: lock };
+      const before = fastClone(base);
+      const ctx = { project: fastClone(base), lockRegion: lock };
       const res = runTool(ctx, name, args, { dryRun: false });
       expect(res.ok, `${name} failed: ${res.ok ? "" : res.summary}`).toBe(true);
       const violation = findRegionWriteViolation(before, ctx.project, lock);
@@ -214,13 +222,18 @@ describe("AI assistant v2 tool exposure, pool & lockRegion invariants", () => {
   });
 
   it("stamps ground shadows across forest WFC, furnish_outdoor_area, and hilltop houses while respecting lockRegion", () => {
-    const base = createBlankProject() as Project;
+    const makeFresh = () => {
+      const proj = createBlankProject() as Project;
+      proj.startPos = { x: 1, y: 1 };
+      return proj;
+    };
+    const base = makeFresh();
     const mapId = base.startMapId;
-    const lock = { mapId, x: 2, y: 2, width: 14, height: 12 };
+    const lock = { mapId, x: 2, y: 1, width: 16, height: 14 };
 
-    const forestCtx = { project: structuredClone(base), lockRegion: lock };
-    const forestRes = runTool(forestCtx, "fill_region_wfc", { mapId, x: 2, y: 2, width: 14, height: 12, theme: "forest", density: "normal", pond: true, seed: 7 });
-    expect(forestRes.ok).toBe(true);
+    const forestCtx = { project: makeFresh(), lockRegion: lock };
+    const forestRes = runTool(forestCtx, "fill_region_wfc", { mapId, x: 2, y: 1, width: 16, height: 14, theme: "forest", density: "normal", pond: true, seed: 7 });
+    expect(forestRes.ok, forestRes.summary).toBe(true);
     expect(findRegionWriteViolation(base, forestCtx.project, lock)).toBeNull();
     const fm = forestCtx.project.maps[mapId]!;
     let forestL2 = 0;
@@ -233,9 +246,9 @@ describe("AI assistant v2 tool exposure, pool & lockRegion invariants", () => {
     );
     expect(fm.lowerTiles.some((t) => canalMembers.has(t))).toBe(false);
 
-    const furnCtx = { project: structuredClone(base), lockRegion: lock };
-    const furnRes = runTool(furnCtx, "furnish_outdoor_area", { mapId, area: { x: 2, y: 2, w: 14, h: 12 }, style: "grove" });
-    expect(furnRes.ok).toBe(true);
+    const furnCtx = { project: makeFresh(), lockRegion: lock };
+    const furnRes = runTool(furnCtx, "furnish_outdoor_area", { mapId, area: { x: 2, y: 1, w: 16, h: 14 }, style: "grove" });
+    expect(furnRes.ok, furnRes.summary).toBe(true);
     expect(findRegionWriteViolation(base, furnCtx.project, lock)).toBeNull();
     const um = furnCtx.project.maps[mapId]!;
     let furnL2 = 0;
@@ -245,6 +258,7 @@ describe("AI assistant v2 tool exposure, pool & lockRegion invariants", () => {
 
   it("supports tilesetLook overrides and styled 1:1 flat-grid hills (snowfield, moss, grain)", () => {
     const p = createBlankProject() as Project;
+    p.startPos = { x: 1, y: 1 };
     const mapId = p.startMapId;
     const ctx = { project: p };
     const lookRes = runTool(ctx, "set_map_properties", {
@@ -259,10 +273,10 @@ describe("AI assistant v2 tool exposure, pool & lockRegion invariants", () => {
       mapId,
       grain: "flowery",
       ops: [
-        { op: "plateau", rect: [3, 2, 18, 14], h: 1, rough: 0.2 },
-        { op: "plateau", rect: [6, 4, 15, 11], h: 2, rough: 0.15 },
+        { op: "plateau", rect: [2, 2, 18, 14], h: 1, rough: 0.2 },
+        { op: "plateau", rect: [6, 3, 14, 11], h: 2, rough: 0.15 },
       ],
-      seed: 7,
+      seed: 19,
     });
     expect(mossHill.ok, mossHill.summary).toBe(true);
     const insp = runTool(ctx, "inspect_terrain", { mapId, maxWidth: 6, maxHeight: 6 });

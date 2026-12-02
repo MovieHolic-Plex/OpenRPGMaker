@@ -162,7 +162,7 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
   "set_world_canon", "upsert_world_codex", "define_bestiary_entry", "list_bestiary", "upsert_schedule", "list_schedules", "upsert_character_profile", "delete_character_profile",
   "upsert_life_system", "upsert_life_skill", "upsert_item_upgrade", "upsert_tool_action", "delete_craft_recipe", "delete_fish_species", "upsert_farm_building_type",
   "upsert_home_decoration_type", "upsert_farm_animal_building", "configure_life_economy", "configure_museum", "configure_collections", "configure_seasonal_forage",
-  "get_game_over", "read_game_systems", "get_title_screen", "get_project_summary",
+  "get_game_over", "read_game_systems", "get_title_screen", "get_project_summary", "resize_terrain_house_roof",
   "upsert_skill", "upsert_class", "upsert_state", "upsert_item", "upsert_enemy", "upsert_equipment", "upsert_common_event", "set_project_settings",
 ]);
 
@@ -171,7 +171,7 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
 const V2_TERRAIN_TOOLS: readonly string[] = [
   "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain",
   "read_relief", "check_relief", "inspect_terrain", "check_terrain_access",
-  "place_terrain_house", "resize_terrain_house_roof",
+  "place_terrain_house",
   "list_spatial_designs", "stamp_object", "fill_region", "tile_erase", "lay_beodeul_grass", "harmonize_beodeul_daylight",
 ];
 
