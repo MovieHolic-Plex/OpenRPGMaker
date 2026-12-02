@@ -135,6 +135,25 @@ function projectForLeadOrchestrator(base: Project): Project {
   return skipped ? { ...base, tilesets: trimmed as unknown as Project["tilesets"] } : base;
 }
 
+/**
+ * 리드 요청에서 생략했던 미참조 타일셋만 원본 `base` 에서 되붙여 읽기 전용 변경 검사가
+ * 거짓 변경으로 실패하지 않게 한다. 실제로 전송한 타일셋에 변화가 있었다면 그대로 보존해 검사한다.
+ */
+function restoreLeadOmittedTilesets(base: Project, sent: Project, doneProject: Project): Project {
+  if (sent === base) return doneProject;
+  const sentTilesets = sent.tilesets as unknown as Record<string, unknown>;
+  const baseTilesets = base.tilesets as unknown as Record<string, unknown>;
+  const doneTilesets = doneProject.tilesets as unknown as Record<string, unknown>;
+  let restored: Record<string, unknown> | null = null;
+  for (const id of Object.keys(baseTilesets)) {
+    if (Object.prototype.hasOwnProperty.call(sentTilesets, id)) continue;
+    if (Object.prototype.hasOwnProperty.call(doneTilesets, id)) continue;
+    restored ??= { ...doneTilesets };
+    restored[id] = baseTilesets[id];
+  }
+  return restored ? { ...doneProject, tilesets: restored as unknown as Project["tilesets"] } : doneProject;
+}
+
 export const PI_COMMAND_PREFIX = "/pi";
 export const TEAM_COMMAND_PREFIX = "/team";
 
@@ -1019,6 +1038,12 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         }),
       },
     ))));
+    if (options.leadOrchestrator && execProject !== base) {
+      results = results.map((done) => ({
+        ...done,
+        project: restoreLeadOmittedTilesets(base, execProject, done.project),
+      }));
+    }
     spendStats.push(...results.map((done) => done.stats));
     reportSpend();
   } catch (error) {

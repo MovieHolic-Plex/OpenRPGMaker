@@ -237,11 +237,12 @@ async function computeHeavyHash(
   const refHit = recallHashByRefs(key, refSnap);
   if (refHit !== undefined) return refHit;
 
-  // Only run contentDigest lookup when recentByKey actually has cached entries to match against;
-  // on first send (empty LRU), priming 600k+ NodeMemos in primeSharedEntryDigests was pure wasted work + GC churn.
+  // Only run contentDigest lookup when recentByKey actually has cached entries to match against,
+  // or for `database` (which has no O(keys) ref-cache and is small enough to seed on cold send).
+  // On cold tilesets/assets send, priming 600k+ NodeMemos in primeSharedEntryDigests was pure wasted work + GC churn.
   let digest: string | undefined;
-  const hasRecentDigests = (recentByKey.get(key)?.size ?? 0) > 0;
-  if (hasRecentDigests) {
+  const shouldComputeDigest = key === "database" || (recentByKey.get(key)?.size ?? 0) > 0;
+  if (shouldComputeDigest) {
     if (key === "tilesets" && !options?.skipBundledSeed) await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
     if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldNow);
     if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldNow);

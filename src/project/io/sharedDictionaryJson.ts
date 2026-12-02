@@ -405,7 +405,11 @@ export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Proj
   const noRemovedBaselineMaps = Boolean(
     unchangedBaseline
     && baselineMaps
-    && Object.keys(baselineMaps).every((id) => Object.hasOwn(project.maps, id))
+    && Object.keys(baselineMaps).every((id) => {
+      const baseMap = baselineMaps[id] as { width?: unknown; height?: unknown } | undefined;
+      const curMap = project.maps[id];
+      return Boolean(curMap && (!baseMap || (curMap.width === baseMap.width && curMap.height === baseMap.height)));
+    })
     && (project.commonEvents === unchangedBaseline.commonEvents
       || jsonEqual(project.commonEvents, unchangedBaseline.commonEvents)),
   );

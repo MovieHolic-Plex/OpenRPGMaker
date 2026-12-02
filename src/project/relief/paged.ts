@@ -68,6 +68,7 @@ export class ReliefPagedImage {
   ): { shift: number; rows: Set<number>; rects: ReliefPixelRect[]; more: boolean } {
     const started = budgetMs !== undefined ? (typeof performance !== "undefined" ? performance.now() : Date.now()) : 0;
     const oldPad = this.pad;
+    const prevRevision = this.revision;
     sheerScene = reliefFaceRows(scene.opts.style) > 1;
     if (revision !== this.revision || reference) this.pad = reference?.pad ?? reliefPadPx(scene.grids.pruned, scene.opts.slopes, reliefFaceRows(scene.opts.style));
     this.revision = revision;
@@ -103,7 +104,7 @@ export class ReliefPagedImage {
         this.pages.set(key, page);
       }
       if (page.revision === revision && oldPad === this.pad && !reference) continue;
-      if (page.revision && dirtyRects && !reference) {
+      if (prevRevision !== "" && page.revision === prevRevision && dirtyRects && !reference) {
         const hits = dirtyRects.filter(r => r.x0 < x + RELIEF_PAGE && r.x1 > x && r.y0 < y + this.pad + RELIEF_PAGE && r.y1 > y + this.pad);
         // Same pad: page pixels outside the planned rectangles are already exact.
         // A pad change can leave old pixels above the raster top, so it repaints whole pages.
@@ -135,7 +136,7 @@ export class ReliefPagedImage {
     // During an incremental patch (dirtyRects + same pad), offscreen pages outside every dirtyRect remain exact.
     for (const [key, page] of this.pages) {
       if (wanted.has(key)) continue;
-      if (oldPad === this.pad && page.revision && dirtyRects && !reference) {
+      if (oldPad === this.pad && prevRevision !== "" && page.revision === prevRevision && dirtyRects && !reference) {
         const hit = dirtyRects.some(r => r.x0 < page.x + RELIEF_PAGE && r.x1 > page.x && r.y0 < page.y + this.pad + RELIEF_PAGE && r.y1 > page.y + this.pad);
         if (!hit && this.pages.size <= MAX_RETAINED_PAGES) {
           page.revision = revision;

@@ -154,9 +154,22 @@ function isToolbarInsideCollapsedBrushSettings(): boolean {
   return Boolean(body && body.hidden && body.querySelector('[data-testid="oprn-tile-toolbar"]'));
 }
 
+function waitForAiIdleFlush(): void {
+  if (toolbarAiIdleHooked) return;
+  toolbarAiIdleHooked = true;
+  onAiBackgroundActivityIdle(() => {
+    toolbarAiIdleHooked = false;
+    flushDeferredToolbar();
+  });
+}
+
 function flushDeferredToolbar(): void {
   if (!toolbarDeferredDirty) return;
-  if (isToolbarInsideCollapsedBrushSettings() || isAiBackgroundActivityActive()) return;
+  if (isToolbarInsideCollapsedBrushSettings()) return;
+  if (isAiBackgroundActivityActive()) {
+    waitForAiIdleFlush();
+    return;
+  }
   toolbarDeferredDirty = false;
   runWhenPointerReleased(rerenderLatestToolbar);
 }
@@ -197,13 +210,7 @@ function rerenderLatestToolbar(): void {
   }
   if (isAiBackgroundActivityActive()) {
     toolbarDeferredDirty = true;
-    if (!toolbarAiIdleHooked) {
-      toolbarAiIdleHooked = true;
-      onAiBackgroundActivityIdle(() => {
-        toolbarAiIdleHooked = false;
-        flushDeferredToolbar();
-      });
-    }
+    waitForAiIdleFlush();
     return;
   }
   toolbarDeferredDirty = false;

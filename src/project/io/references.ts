@@ -443,9 +443,9 @@ export function repairProjectReferences(
   const animationIds = new Set(project.database.battleAnimations.map((record) => record.id));
   const commonEventIds = new Set(project.commonEvents.map((record) => record.id));
   repairSpatialReferences(project);
+  repairFarmAnimalReferences(project);
+  repairStructurePlacements(project);
   if (!skipDatabaseRepair) {
-    repairFarmAnimalReferences(project);
-    repairStructurePlacements(project);
     repairP2References(project);
     // 아이템이 켜는 스위치는 정의를 자동 선언한다 — 기본 카탈로그 기동석 아이템이
     // 미선언 스위치를 가리키던 구형 저장본(dew-village fixture 포함)을 자동치유.
