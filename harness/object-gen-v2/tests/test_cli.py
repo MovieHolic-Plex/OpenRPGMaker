@@ -491,6 +491,38 @@ class ObjectGenV2CliTest(unittest.TestCase):
             Image.open(seq_dir / "canal-f2.png").save(gap_dir / "canal-f2.png")
             self.assertEqual(main(["verify-terrain", str(gap_dir), "--liquid", "--palette", str(PALETTE)]), 1)
 
+            # Separate non-liquid manifest entries for numbered frames must still undergo temporal check when --liquid is forced
+            static_pair_dir = t / "liq-static-manifest"
+            static_pair_dir.mkdir()
+            Image.open(seq_dir / "canal-f0.png").save(static_pair_dir / "canal-f0.png")
+            Image.open(seq_dir / "canal-f0.png").save(static_pair_dir / "canal-f1.png")  # identical frozen frames -> must fail!
+            static_pair_manifest = static_pair_dir / "manifest.json"
+            static_pair_manifest.write_text(
+                json.dumps(
+                    {
+                        "terrains": [
+                            {"id": "c0", "masters": ["canal-f0.png"]},
+                            {"id": "c1", "masters": ["canal-f1.png"]},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(static_pair_dir),
+                        "--liquid",
+                        "--manifest",
+                        str(static_pair_manifest),
+                        "--palette",
+                        str(PALETTE),
+                    ]
+                ),
+                1,
+            )
+
             # Calm shoreline foam must step continuously (<=1px per 8px repeat) across the f7->f0 wrap
             foam_frames = [
                 synthesize_basin_47(

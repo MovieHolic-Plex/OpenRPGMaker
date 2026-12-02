@@ -327,13 +327,13 @@ def collect_liquid_sequence_inputs(
                 )
                 if not in_scope:
                     continue
-                covered.update(declared_paths)
                 if not is_liq:
                     continue
                 has_numbered_stem = any(_FRAME_STEM_RE.match(dp.stem) is not None for dp in declared_paths)
                 if declared_frames == 1 and len(declared_paths) == 1 and not has_numbered_stem:
                     # Explicit single-frame unnumbered static liquid entry: spatial-only
                     continue
+                covered.update(declared_paths)
                 expected_n = max(2, declared_frames, len(declared_paths))
                 if len(declared_paths) < expected_n:
                     seq_errors.append(
