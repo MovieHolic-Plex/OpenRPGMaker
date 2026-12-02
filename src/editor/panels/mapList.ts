@@ -40,7 +40,6 @@ import { clearChildren, el } from "@/util/dom";
 import { isMapPanelCollapsed, setMapPanelCollapsed, toggleMapPanelCollapsed } from "@/editor/workspace/mapPanelSection";
 import {
   highestMapThreadBadge,
-  notifyThreadSearchChange,
   renderThreadRow,
   THREAD_STATE_BADGE_TEXT,
   threadTitleMatches,
@@ -262,15 +261,6 @@ export function syncMountedMapRowMeta(mapId: MapId, container: HTMLElement | nul
 /** 방향 C: 「맵」 머리의 검색 단추가 왼쪽 열 검색칸을 여닫는다(aiSidebarWorkspace 가 듣는다). */
 export const LEFT_MAP_SEARCH_TOGGLE_EVENT = "oprn:left-map-search-toggle";
 
-/** 트리 맨 위에 끼울 줄(왼쪽 열 「게임 전체」, 방향 C). 목록이 어디서 다시 그려지든 같은 노드를 옮겨 단다. */
-const mapListLeads = new WeakMap<HTMLElement, HTMLElement>();
-export function setMapListLead(container: HTMLElement, node: HTMLElement | null): void {
-  if (node) mapListLeads.set(container, node);
-  else mapListLeads.delete(container);
-  const tree = container.querySelector<HTMLElement>('[data-testid="map-tree-list"]');
-  if (node && tree) tree.prepend(node);
-}
-
 export function renderMapList(container: HTMLElement, options?: MapListOptions): void {
   currentMapListContainer = container;
   currentMapListVariant = options?.variant ?? "panel";
@@ -399,7 +389,6 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
             click: () => {
               mapFilterQuery = "";
               mapFilterFacet = "all";
-              notifyThreadSearchChange();
               rerenderMapList();
             },
           },
@@ -426,8 +415,6 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
   } else {
     section.append(header);
     section.append(makeFilterField(mapCount));
-    const lead = mapListLeads.get(container);
-    if (lead) tree.prepend(lead);
     section.append(tree);
   }
   container.append(section);
@@ -608,7 +595,6 @@ function commitMapFilterQuery(source: HTMLInputElement): void {
   }
   const caret = source.selectionStart ?? value.length;
   mapFilterQuery = value;
-  notifyThreadSearchChange();
   rerenderMapList();
   const input = currentMapListContainer?.querySelector<HTMLInputElement>("[data-testid='map-tree-filter']");
   input?.focus();
@@ -1461,7 +1447,6 @@ function rerenderMapList(): void {
 export function setMapFilterQuery(value: string): void {
   if (value === mapFilterQuery) return;
   mapFilterQuery = value;
-  notifyThreadSearchChange();
   rerenderMapList();
 }
 
@@ -1474,7 +1459,6 @@ export function revealMapInDock(mapId: MapId): void {
   setMapPanelCollapsed(false);
   mapFilterQuery = '';
   mapFilterFacet = 'all';
-  notifyThreadSearchChange();
   expandPathToMap(store.getCurrent().mapTree, mapId);
   if (typeof window !== 'undefined' && document.querySelector('[data-testid="map-sidebar-section"]')) {
     window.dispatchEvent(new Event('oprn:ai-sidebar-maps'));
@@ -1903,5 +1887,4 @@ export function resetMapListUiStateForTests(): void {
   threadPopoverWatch = false;
   lastClickedMapId = null;
   collapsedMapIds.clear();
-  notifyThreadSearchChange();
 }

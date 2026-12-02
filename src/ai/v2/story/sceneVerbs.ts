@@ -193,10 +193,10 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
     matchGiantBossCharset(spec.boss.enemy, { bossContext: true })
     ?? matchGiantBossCharset(name, { bossContext: true })
     ?? matchGiantBossCharset(spec.boss.looks, { bossContext: true });
-  const matchedGiant = rawMatchedGiant && giantBossMatchesEnemy(rawMatchedGiant.characterIndex, resolvedLead)
+  const matchedGiant = rawMatchedGiant && giantBossMatchesEnemy(rawMatchedGiant.characterIndex, resolvedLead, rawMatchedGiant.asset.textureKey)
     ? rawMatchedGiant
     : undefined;
-  const existingGiant = existingGiantRaw && giantBossMatchesEnemy(existingSlot, resolvedLead)
+  const existingGiant = existingGiantRaw && giantBossMatchesEnemy(existingSlot, resolvedLead, existingGiantRaw.textureKey)
     ? existingGiantRaw
     : undefined;
   const resetOverriddenGiantBody = Boolean(existingGiantRaw && !matchedGiant && !existingGiant);
@@ -206,8 +206,8 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
   if (matchedGiant || existingGiant) {
     const slot = matchedGiant ? matchedGiant.characterIndex : existingSlot;
     const dir = (existingPageGraphic?.direction as "down" | "left" | "right" | "up" | undefined) ?? "down";
-    giantLook = giantBossPageGraphic(slot, dir);
     const bossAsset = matchedGiant?.asset ?? existingGiant!;
+    giantLook = giantBossPageGraphic(slot, dir, bossAsset.textureKey);
     const rawLock = run.ctx.lockRegion ?? activeToolLockRegion(run.ctx.project);
     const allowedBounds = rawLock && rawLock.mapId === mapId
       ? { left: rawLock.x, top: rawLock.y, right: rawLock.x + rawLock.width - 1, bottom: rawLock.y + rawLock.height - 1 }
@@ -411,9 +411,9 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
     })();
     if (!pageDressedBoss && !existingPageGiant) return p;
     const pLead = run.ctx.project.database.enemies.find((e) => e.id === leadEnemyId(run.ctx.project, pageTroop));
-    const pageGiant = pageDressedBoss && requestedGiant && giantBossMatchesEnemy(requestedGiant.characterIndex, pLead)
+    const pageGiant = pageDressedBoss && requestedGiant && giantBossMatchesEnemy(requestedGiant.characterIndex, pLead, requestedGiant.asset.textureKey)
       ? requestedGiant
-      : (existingPageGiant && giantBossMatchesEnemy(existingPageGiant.characterIndex, pLead) ? existingPageGiant : undefined);
+      : (existingPageGiant && giantBossMatchesEnemy(existingPageGiant.characterIndex, pLead, existingPageGiant.asset.textureKey) ? existingPageGiant : undefined);
     const pageFit = pageGiant ? fitForAsset(pageGiant.asset) : undefined;
     const stripStaleGiant = Boolean(existingPageGiant && !pageGiant);
     const baseP = { ...p };
@@ -422,7 +422,7 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
       delete baseP.passRows;
     }
     const pLook = pageGiant
-      ? giantBossPageGraphic(pageGiant.characterIndex)
+      ? giantBossPageGraphic(pageGiant.characterIndex, "down", pageGiant.asset.textureKey)
       : ((pageDressedBoss && swapTo) || stripStaleGiant) ? foeGraphic(run.ctx.project, pageTroop) : undefined;
     return {
       ...baseP,

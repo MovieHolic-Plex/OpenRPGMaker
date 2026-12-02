@@ -353,6 +353,7 @@ export const PROJECT_INTERVIEW_QUESTIONS: Record<GamePresetId, readonly ProjectI
       "title": "무엇에 가장 많은 시간을 쓰고 싶나요?",
       "choices": [
         "전략적인 턴제 전투",
+        "맵 위 현장 커맨드·합체기 전투",
         "탐험과 발견",
         "동료들의 이야기",
         "퍼즐과 던전 공략"

@@ -36,6 +36,7 @@ import { ENEMY_STILL_MOTION_DEFAULT, normalizeEnemyStillMotion } from "@/project
 import { DEFAULT_MENU_SKIN_ID, isMenuSkinId } from "@/player/menuSkins/registry";
 import { normalizeBattleAnimationRecord } from "@/project/databaseAnimationRecordModel";
 import { normalizeActionCombatConfig, normalizeActionSkillProfile, normalizeActionWeaponProfile } from "@/project/actionCombat";
+import { normalizeFieldCommandConfig, normalizeFieldSkillProfile } from "@/project/fieldCommandCombat";
 import { normalizeEnemyRecord, normalizeTroopRecord } from "@/project/databaseEnemyTroopRecordModel";
 import { normalizeSystemFontConfig } from "@/project/fontRegistry";
 import { uiLookById } from "@/project/uiLook";
@@ -273,6 +274,7 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   const typeChart = normalizeTypeChart(system.typeChart);
   const timeSystem = normalizeTimeSystemConfig(system.timeSystem);
   const actionCombat = normalizeActionCombatConfig(system.actionCombat);
+  const fieldCommand = normalizeFieldCommandConfig(system.fieldCommand);
   const playerFootprint = normalizeCharacterFootprint(system.playerFootprint);
   const genreLock = normalizeGenreLock(system.genreLock);
   const peopleChipLock = normalizePeopleChipLock(system.peopleChipLock);
@@ -459,6 +461,7 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   if (system.fieldGuides === "off" || system.fieldGuides === "arrows" || system.fieldGuides === "on") records.fieldGuides = system.fieldGuides;
   if (emotionCycle) records.emotionCycle = emotionCycle;
   if (actionCombat) records.actionCombat = actionCombat;
+  if (fieldCommand) records.fieldCommand = fieldCommand;
   if (Array.isArray(system.toolActions)) records.toolActions = system.toolActions;
   if (Array.isArray(system.craftRecipes)) records.craftRecipes = system.craftRecipes;
   if (Array.isArray(system.itemUpgrades)) records.itemUpgrades = system.itemUpgrades;
@@ -894,7 +897,11 @@ export function normalizeSkillRecord(record: Partial<SkillRecord> & Pick<SkillRe
       : {}),
     ...(() => {
       const actionSkill = normalizeActionSkillProfile(record.actionSkill);
-      return actionSkill ? { actionSkill } : {};
+      const fieldSkill = normalizeFieldSkillProfile(record.fieldSkill);
+      return {
+        ...(actionSkill ? { actionSkill } : {}),
+        ...(fieldSkill ? { fieldSkill } : {}),
+      };
     })(),
     // 연계기·범위기는 값이 있을 때만 남긴다 — 없는 옆 프로젝트는 바이트 그대로.
     ...(() => {

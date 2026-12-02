@@ -482,6 +482,23 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
     p: { "spawn.area": "Open walkable rectangle {x,y,w,h} the enemies roam.", "spawn.maxAlive": "How many are alive at once.", "spawn.respawnSec": "Seconds until a defeated one returns (omit = default).", "spawn.troopId": "Omit — a one-enemy troop is created.", "actionProfile.attack": "{kind, windupMs (telegraph), recoverMs, damage, range (cells)}.", monsterResourceId: "Picture for a NEW enemy (list_resources).", appearanceTags: "For a new picture: identity tags of that resource." },
     hide: ["actionProfile.extraAttacks", "spawn.graphic"],
   },
+  author_field_command_scene: {
+    d: "Build a Chrono-style seamless Field Command battle encounter on a map in ONE call: {mapId?, preset?:'terrainPhysics'|'tacticalMove'|'classic', anchorX?, anchorY?, troopId?, enemyIds?, boss?:{enemyId?, name?, giant3x3?, widthTiles?, heightTiles?, chargeTitle?, chargeKind?, chargeLocks?, counterBreakerElement?}, waterTrench?, coverPillars?, equipPartyKit?}. Turns on system.fieldCommand + 3-hero party followers, stamps walkable conductive shallow water + rock/pillar cover obstacles (when preset is terrainPhysics), equips party actors with spatial/2–3 hero combo skills from the catalog, and places a canonical field-walking-chipset symbol encounter event verified on the spatial grid.",
+    p: { preset: "terrainPhysics (default: move + pillar cover + wall-slam + water chain lightning), tacticalMove (move + angle), or classic.", boss: "Optional multi-part lock-charging field boss setup ({giant3x3:true} uses UndeadBoss1 48×48 3×3 walker).", waterTrench: "Stamp conductive shallow water along the enemy front (default true on terrainPhysics).", coverPillars: "Stamp 1×1 cover/wall-slam pillars (default true on terrainPhysics).", equipPartyKit: "Auto-equip party with spatial solo + 2/3-hero combo skills (default true)." },
+  },
+  set_field_command_combat: {
+    d: "Turn Chrono-style seamless Field Command combat on or off ({enabled:true, preset:'terrainPhysics'|'tacticalMove'|'classic', mapId?, mapMode?}). Unlike real-time action combat (set_action_combat), Field Command fans the 3-hero party out on the live map for ATB command turns, spatial AoE/ray/cone aiming, 2–3 hero combo techs, and just-parry.",
+  },
+  upsert_field_skill: {
+    d: "Create or update a spatial Field Command skill or 2–3 hero combo tech. Pass templateId from list_field_skill_catalog (e.g. ray_slash, ray_lightning, aoe_sky_judgment, ctrl_cone_slam, ctrl_shadow_vortex, dual_x_strike, dual_falcon_line, triple_delta_triad) to instantiate a curated template in one parameter, or specify custom shape/moveUser/displace/lineOfSight/comboZone/element.",
+    p: { templateId: "Curated template id from list_field_skill_catalog (fills shape, power, MP, description).", comboActorIds: "2 or 3 actor ids for Dual/Triple Techs.", learnActorId: "Actor id that immediately learns this skill at level 1." },
+  },
+  configure_field_boss: {
+    d: "Configure a multi-part, elemental lock-charging Field Command boss on an existing enemy ({enemyId, widthTiles, heightTiles, chargeTitle?, chargeKind?:'cone'|'slam', chargeLocks?, counterBreakerElement?, magmaCrystals?, parts?}).",
+  },
+  list_field_skill_catalog: {
+    d: "List the 16 curated Field Command spatial & 2–3 hero combo skill templates (solo-ray, solo-aoe, solo-control, dual-combo, triple-combo) whose templateId can be passed to upsert_field_skill.",
+  },
   configure_monster_system: {
     d: "Turn monster collecting on: {enabled:true} adds the «capture» command to battles. battleParty:true = the player's monsters fight (monster-trainer style); capture:false = monster battles without capturing; presentation:'collector' = collector menu and HUD; rules:'gen1' = face-off battle rules and return-to-centre on defeat. Turning it on also limits new maps to the monster chipset family. enabled:false removes all of it.",
     p: { shinyRate: "1/N chance of an alternate-colour monster (0 = off).", boxNames: "Storage box names, first box first.", statRules: "{natures?, evs?} optional stat depth." },

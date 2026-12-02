@@ -144,7 +144,7 @@ const V2_POOL_ONLY: readonly string[] = [
 // 밭·작물·낚시 도구는 생활 시스템이 닫혀 있는 동안(LIFE_SIM_ENABLED=false) 빠진다(editor/tools/lifeSimClosure.ts).
 const V2_GENRE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
   "place_trap", "lock_door", "place_storage_chest", "create_farm_plot", "define_crop", "upsert_fish_species", "configure_fishing", "set_deadline_ending",
-  "set_dialogue_system", "set_action_combat", "make_action_enemy", "configure_monster_system", "give_starter_monsters", "place_trainer", "manage_flag_slot",
+  "set_dialogue_system", "set_action_combat", "make_action_enemy", "author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog", "configure_monster_system", "give_starter_monsters", "place_trainer", "manage_flag_slot",
   // 이벤트 명령을 손으로 조립하던 장치 넷(셋째 묶음 Terra 기준선: 선물 36호출 · 고백 32 · 내밀기 27) — src/editor/tools/genreDeviceTools.ts.
   "set_npc_affection", "set_present_reactions", "set_time_limit", "add_hud_gauge",
 ]);

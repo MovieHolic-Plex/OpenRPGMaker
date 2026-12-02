@@ -226,6 +226,8 @@ function humanizeCharsetFileName(name: string): string {
   const trimmed = name.replace(/^\*/u, "").trim();
   const bossNumbered = /^UndeadBoss(\d+)$/u.exec(trimmed);
   if (bossNumbered) return `거대 언데드 보스 ${bossNumbered[1]} (3×3)`;
+  const fantasyBossNumbered = /^FantasyBoss(\d+)$/u.exec(trimmed);
+  if (fantasyBossNumbered) return `거대 판타지 보스 ${fantasyBossNumbered[1]} (3×3)`;
   const airshipNumbered = /^GiantAirships(\d+)$/u.exec(trimmed);
   if (airshipNumbered) return `대형 비행선 ${airshipNumbered[1]} (3×3)`;
   const joseonPeople = /^JoseonBaram(\d+)$/u.exec(trimmed);

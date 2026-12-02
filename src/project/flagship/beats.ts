@@ -96,12 +96,34 @@ export const MAOU_KONBINI_STYLE_LOCK: FlagshipStyleLock = {
   bannedProperNouns: BANNED_IP_PROPER_NOUNS,
 } as const;
 
+export const STORM_BASTION_STYLE_LOCK: FlagshipStyleLock = {
+  demoId: "storm-bastion",
+  presetId: "adventure-jrpg",
+  resolution: { width: 480, height: 270 },
+  cameraZoom: 1,
+  dialogueStyle: "pixel-cinematic",
+  allowedTilesetIds: ["beodeul_city", "atlas_biome_interior"],
+  allowedCharsetPrefixes: [
+    "oprn-charset-heroes",
+    "tex_oprn_charset_heroes",
+    "oprn-charset-fantasy-people",
+    "tex_oprn_charset_fantasy_people",
+    "easyrpg-charset-",
+    "tex_easyrpg_charset_",
+    "oprn-boss-charset-",
+    "tex_oprn_boss_charset_",
+  ],
+  allowedPortraitPrefixes: ["shared-", "generated-faceset-", "easyrpg-faceset-"],
+  bannedProperNouns: BANNED_IP_PROPER_NOUNS,
+} as const;
+
 export const FLAGSHIP_STYLE_LOCKS: Readonly<Record<FlagshipDemoId, FlagshipStyleLock>> = {
   "chrono-bell": CHRONO_BELL_STYLE_LOCK,
   "emerald-crown": EMERALD_CROWN_STYLE_LOCK,
   "shitamachi-fourth-season": SHITAMACHI_STYLE_LOCK,
   "first-love": FIRST_LOVE_STYLE_LOCK,
   "maou-konbini": MAOU_KONBINI_STYLE_LOCK,
+  "storm-bastion": STORM_BASTION_STYLE_LOCK,
 } as const;
 
 export const CHRONO_BELL_BEATS: readonly FlagshipBeat[] = [
@@ -240,6 +262,13 @@ const MAOU_KONBINI_BEATS: readonly FlagshipBeat[] = [
   { id: "mk-06", atMinute: 18, act: "사흘째 밤", mapKey: "map_mk_konbini", sceneTitle: "마왕의 힘인가, 알바 매뉴얼인가", playerFeel: "기억을 되찾은 용사가 쳐들어온다. 고른 길로 싸우고 결말이 갈린다", mechanics: ["battleProcessing", "changeParty", "triggerEnding"], sharedAssets: ["shared-modern-uni-boy-grey-expressions-bust-base"] },
 ];
 
+const STORM_BASTION_BEATS: readonly FlagshipBeat[] = [
+  { id: "sb-00", atMinute: 0, act: "오프닝", mapKey: "opening_stage_480x270", sceneTitle: "폭풍 속 마력로 역류 → 전도성 수문 해자 → 3인 전술 진형 출격", playerFeel: "5컷 브리핑 오프닝으로 수면 감전·기둥 엄폐·삼각 합체기 규칙을 한눈에 체감", mechanics: ["opening.scenes"], sharedAssets: ["oprn-charset-heroes1"] },
+  { id: "sb-01", atMinute: 1, act: "전초기지", mapKey: "map_sb_outpost", sceneTitle: "수문 전초기지 작전 브리핑", playerFeel: "부관 레나의 브리핑과 전술 비석, 응급 보급함을 챙기고 3인 동행 대형으로 출격", mechanics: ["companions.fromParty", "changeItems"], sharedAssets: ["oprn-charset-fantasy-people1"] },
+  { id: "sb-02", atMinute: 2, act: "수문 해자", mapKey: "map_sb_sluice", sceneTitle: "전도성 수면 감전과 수문 레버 개방", playerFeel: "얕은 물 해자 위의 바위 대게·전기 뱀장어·동굴 박쥐를 번개창 연쇄 감전과 기둥 격돌로 제압하고 레버로 차단석을 개방", mechanics: ["author_field_command_scene", "changeTile", "waterChainLightning", "wallSlam"], sharedAssets: ["easyrpg-charset-monster7", "easyrpg-charset-monster8"] },
+  { id: "sb-03", atMinute: 4, act: "봉인 제단 결전", mapKey: "map_sb_sanctum", sceneTitle: "3×3 태고의 룬 거신병 다부위 파괴와 델타 트라이어드", playerFeel: "48×48 네이티브 3×3 거신병의 양팔·코어를 파괴하고 빙창으로 과부하 차징을 끊은 뒤 3인 삼각 합체기로 마무리", mechanics: ["configure_field_boss", "triple_delta_triad", "triggerEnding"], sharedAssets: ["oprn-boss-charset-fantasy1"] },
+];
+
 export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBeatManifest>> = {
   "chrono-bell": {
     id: "chrono-bell",
@@ -353,6 +382,27 @@ export const FLAGSHIP_BEAT_MANIFESTS: Readonly<Record<FlagshipDemoId, FlagshipBe
     ],
     beats: MAOU_KONBINI_BEATS,
     styleLock: MAOU_KONBINI_STYLE_LOCK,
+  },
+  "storm-bastion": {
+    id: "storm-bastion",
+    title: "폭풍의 수문 요새",
+    subtitle: "현장 커맨드 전술 쇼케이스 · 수면 감전 해자와 3×3 거신병 부위 파괴",
+    genreChoiceId: "adventure-jrpg",
+    targetMinutes: 5,
+    mapCount: 3,
+    endingCount: 2,
+    releaseOrder: 6,
+    priorityRank: 6,
+    summary: "폭풍우가 몰아치는 밤, 버들항 북쪽 수문 요새의 마력로가 역류한다. 선봉대장 카이·뇌광 사수 세라·빙결 현자 볼트 3인 파티가 화면 전환 없이 걷던 맵 위에서 기둥 엄폐·벽 격돌·전도성 수면 감전 연쇄·삼각 합체기 『델타 트라이어드』로 3×3 거대 보스 『태고의 룬 거신병』을 제압하는 5분 전술 쇼케이스.",
+    thumb: "/assets/start/builtin/storm-title.webp",
+    cast: [
+      { id: "actor_hero", name: "카이", role: "수문 기사단 선봉장", assetId: "oprn-charset-heroes1" },
+      { id: "actor_sb_sera", name: "세라", role: "뇌광 전술 사수", assetId: "oprn-charset-heroes1" },
+      { id: "actor_sb_volt", name: "볼트", role: "빙결 룬 현자", assetId: "oprn-charset-heroes1" },
+      { id: "ev_sb_rune_titan", name: "태고의 룬 거신병", role: "3×3 제단 수호 거신 보스", assetId: "oprn-boss-charset-fantasy1" },
+    ],
+    beats: STORM_BASTION_BEATS,
+    styleLock: STORM_BASTION_STYLE_LOCK,
   },
 } as const;
 

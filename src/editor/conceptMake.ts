@@ -2,6 +2,7 @@
 // 둘 다 확정 기획을 generationPending 으로 심는다. 그다음은 기존 prepareProjectInterviewStartup 이 뼈대·저장·팀 첫 생성을 넘긴다.
 import { conceptBrief } from "@/concepts/brief";
 import type { GameConcept } from "@/concepts/format";
+import { applyBattleMethod, briefRequestsFieldCommand } from "@/project/battleMethod";
 import type { GameDesignBrief, GamePresetId } from "@/project/gameDesignBrief";
 import { newProjectChoiceById } from "@/editor/newProjectChoices";
 import { store } from "@/project/store";
@@ -40,6 +41,7 @@ export function menuBriefHandler(deps: Omit<EditorMakeDeps, "made"> & { readonly
     const title = rawTitle.trim().slice(0, 80) || "새 게임";
     const { createProjectStartSeed } = await import("@/editor/projectStartSeed");
     const seed = await createProjectStartSeed(brief.presetId, title, "ai", "wide");
+    if (briefRequestsFieldCommand(brief)) applyBattleMethod(seed, "fieldCommand");
     seed.gameDesignBrief = { ...brief, generationPending: true };
     const { saveOrConfirmLeave, withFolderSwitchEditsHeld } = await import("@/editor/leaveProject");
     return withFolderSwitchEditsHeld(async () => {
@@ -72,6 +74,7 @@ export function welcomeBriefHandler(deps: Omit<EditorMakeDeps, "made"> & { reado
     const { createProjectStartSeed } = await import("@/editor/projectStartSeed");
     const seed = await createProjectStartSeed(brief.presetId, title, "ai", "wide");
     if (playResolution) seed.system.playResolution = playResolution;
+    if (briefRequestsFieldCommand(brief)) applyBattleMethod(seed, "fieldCommand");
     seed.gameDesignBrief = { ...brief, generationPending: true };
     const adopt = deps.adopt ?? (async (project: Project) => {
       const { adoptSeedIntoOpenProject } = await import("@/editor/welcomeGenreSystemPresetAction");

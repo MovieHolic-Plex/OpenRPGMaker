@@ -7,13 +7,13 @@ import { withoutClosedLifeToolNames } from "@/editor/tools/lifeSimClosure";
 
 /** 게임 카드 줄의 주제. */
 export const GAME_TOPICS = [
-  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
+  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "fieldCommand", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
 ] as const;
 export type GameTopic = typeof GAME_TOPICS[number];
 
 
 /** 장치 하나를 짓는 도구가 따로 있는 주제 — 이 주제의 요청은 장소 낱말이 «어디에» 로만 나오면 장소 짓기가 아니다(intent.ts). */
-export const DEVICE_TOPICS: ReadonlySet<GameTopic> = new Set(["trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "affection", "present", "timeLimit"]);
+export const DEVICE_TOPICS: ReadonlySet<GameTopic> = new Set(["trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "fieldCommand", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "affection", "present", "timeLimit"]);
 
 
 export interface JobFacets {
@@ -54,6 +54,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   time: ["configure_time_system", "set_npc_schedule"],
   readingAids: ["set_dialogue_system"],
   actionCombat: ["set_action_combat", "make_action_enemy"],
+  fieldCommand: ["author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog"],
   monsters: ["configure_monster_system"],
   starter: ["give_starter_monsters"],
   trainer: ["place_trainer"],
@@ -105,7 +106,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
 };
 const SMALL_TOPIC_ORDER = Object.keys(SMALL_BY_TOPIC) as GameTopic[];
 /** 기록을 고치는 주제 — 기록 읽기(get_database_records, 작다)를 주제 도구보다 먼저 싣는다. */
-const RECORD_WORK: ReadonlySet<GameTopic> = new Set(["items", "gates", "equipment", "enemy", "battle", "status", "hero", "farm", "fishing", "craft", "sellPrice", "actionCombat", "monsters", "starter", "trainer"]);
+const RECORD_WORK: ReadonlySet<GameTopic> = new Set(["items", "gates", "equipment", "enemy", "battle", "status", "hero", "farm", "fishing", "craft", "sellPrice", "actionCombat", "fieldCommand", "monsters", "starter", "trainer"]);
 /** 작은 일의 처음 싣는 도구는 이 수를 넘기지 않는다 — load_tools 와 todo 두 자리를 더해 20개다. */
 const SMALL_MAX = 18;
 

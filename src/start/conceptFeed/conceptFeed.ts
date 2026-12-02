@@ -14,6 +14,7 @@ import type { InterviewGenre } from "@/project/gameInterview";
 import { startIcon } from "../icons";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
 import { FIRST_RUN_EXAMPLES } from "../firstRun/promptHome";
+import { createStartCombatModePicker, START_COMBAT_FIELD_DIRECTIVE } from "../combatModePicker";
 import { conceptStageArt } from "./stageArt";
 
 /** 덮는 창의 장르 카드 — 누르면 빠른 인터뷰(장르 + 질문 셋). 그림은 그 장르가 짓는 틀의 대표 그림(CONCEPT_FALLBACK_THUMB). */
@@ -493,6 +494,7 @@ export function createConceptFeed(options: ConceptFeedOptions): ConceptFeed {
       attrs: { maxlength: String(CONCEPT_TWEAK_LIMIT), rows: "3", "aria-label": "살짝 바꾸기", placeholder: t("예: 주인공을 고양이로 / 배경을 겨울로 / 엔딩은 해피엔딩") },
       dataset: { testid: CONCEPT_FEED_TESTIDS.tweak },
     });
+    const combatPicker = concept.presetId === "adventure-jrpg" ? createStartCombatModePicker("side") : null;
     const make = el("button", { class: "cf-make", attrs: { type: "button" }, text: "이 게임 만들기", dataset: { testid: CONCEPT_FEED_TESTIDS.make } });
     make.addEventListener("click", () => {
       if (making) return;
@@ -500,7 +502,11 @@ export function createConceptFeed(options: ConceptFeedOptions): ConceptFeed {
       make.disabled = true;
       make.textContent = t("준비하는 중…");
       setError("");
-      void options.onMake(concept, tweak.value.slice(0, CONCEPT_TWEAK_LIMIT)).then((started) => {
+      const userTweak = tweak.value.slice(0, CONCEPT_TWEAK_LIMIT);
+      const effectiveTweak = combatPicker?.value() === "fieldCommand"
+        ? [userTweak.trim(), START_COMBAT_FIELD_DIRECTIVE].filter(Boolean).join("\n")
+        : userTweak;
+      void options.onMake(concept, effectiveTweak).then((started) => {
         if (started) return;
         making = false;
         make.disabled = false;
@@ -521,6 +527,7 @@ export function createConceptFeed(options: ConceptFeedOptions): ConceptFeed {
         el("div", { class: "cf-hero", children: [hero] }),
         el("h2", { class: "cf-detail-title", text: local.title, attrs: { translate: "no" } }),
         el("p", { class: "cf-detail-hook", text: local.hook, attrs: { translate: "no" } }),
+        ...(combatPicker ? [combatPicker.element] : []),
         el("div", { class: "cf-make-row", children: [
           make,
           el("span", { class: "cf-make-hint", text: "이름·폴더·화면 크기는 자동으로 정해요. 나중에 바꿀 수 있어요." }),
