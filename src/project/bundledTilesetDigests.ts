@@ -12,7 +12,7 @@ import BAKED from "@/assets/bundledTilesetDigests.json" with { type: "json" };
 import { bundledTilesetDefinitionReady } from "@/project/defaults/defaultAssets";
 import { cachedBundledTilesetComparisonBase } from "@/project/bundledTilesetDiff";
 import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
-import { hasPendingDefaultTilesets, isUntouchedLazyDefaultTileset, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { isTrustedSharedEntry, seedTrustedEntryDigest } from "@/project/persistence/core/contentDigest";
 import { jsonEqual } from "@/util/structuralJson";
 import type { Project } from "@/project/types";
@@ -35,7 +35,7 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
     if (isTrustedSharedEntry(entry)) continue;
     checked.add(entry);
     if ((entry as { count?: unknown }).count !== bake.count) continue;
-    if (isFreshBundledTileset(entry) || isUntouchedLazyDefaultTileset(entry, id)) {
+    if (isFreshBundledTileset(entry)) {
       seedTrustedEntryDigest(entry, bake.digest);
       continue;
     }
