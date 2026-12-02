@@ -622,4 +622,8 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 ## Beodeul Water Palettes — 12-color seamless 8-frame animated water sheet (2026-12-01)
 
 `beodeul-water-palettes/chipset.png` (128×192 RGBA, 8 cols × 12 rows = 96 tiles, 12 water styles × 8 seamless looping 16×16 animation frames: crystal azure, emerald lagoon, cobalt lake, spring mint, sunset amber, moonlit indigo, milky onsen, glacial ice, forest marsh, starlight violet, sakura petal, tropical reef) is original OPRN pixel artwork authored via `gemini-4-carbon` (`thought_level: medium`, `#000000=0`, baked by `scripts/content/beodeul-water/bake_palettes.py` and indexed in `src/assets/beodeulWaterPalettes.json`) with user approval. No EasyRPG RTP or third-party pixels are used.
+
+## Beodeul solid 2-tone tree & bush shadows (2026-12-02)
+
+`beodeul-tree-shadows/chipset.png` (128×64 RGBA, 8 cols × 4 rows = 32 tiles, 5 size presets: `bush_xs`, `tree_narrow`, `tree_small`, `tree_large`, `tree_giant`) is original OPRN programmatic pixel art baked by `scripts/content/beodeul-water/bake_tree_shadows.py` and indexed in `src/assets/beodeulTreeShadows.json`. No third-party assets are used.
 - License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).

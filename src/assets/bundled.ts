@@ -175,6 +175,9 @@ export const BUNDLED_REFERENCE_CHIPSET_ASSETS: readonly BundledImageAsset[] = [
   // 버들항 12종 물 색깔 팔레트(2026-12-01) — Carbon(gemini-4-carbon) 8프레임 심리스 물결 시트(12종×8프레임=96칸).
   // 굽기 scripts/content/beodeul-water/bake_palettes.py, 메타 src/assets/beodeulWaterPalettes.json. 쓰는 프로젝트만 싣는다.
   {textureKey:"tex_beodeul_water_palettes",path:"assets/beodeul-water-palettes/chipset.png",name:"버들항 · 12종 자연·분위기 물 색깔 팔레트 (8프레임 물결, Carbon 도트)"},
+  // 버들항 나무·덤불 2톤 솔리드 그림자(2026-12-02) — 집·모닥불과 동일한 슬레이트-네이비 톤(RGB 22,26,38 · 알파 142/74) 5종 크기 프리셋(32칸).
+  // 굽기 scripts/content/beodeul-water/bake_tree_shadows.py, 메타 src/assets/beodeulTreeShadows.json. 쓰는 프로젝트만 싣는다.
+  {textureKey:"tex_beodeul_tree_shadows",path:"assets/beodeul-tree-shadows/chipset.png",name:"버들항 · 나무·덤불 2톤 솔리드 그림자"},
   // 버들항 정령 숲 기물(2026-11-16) — 깎아지른 지형의 정령 숲 갈래가 beodeul_city 에 이식할 때 이식 원본으로 가리킨다
   // (project/defaults/beodeulSpirit.ts, 굽기 scripts/content/sheer-terrain/bake_spirit.py). 이식한 프로젝트만 싣는다.
   {textureKey:"tex_beodeul_spirit",path:"assets/beodeul-spirit/chipset.png",name:"버들항 · 정령 숲 기물(큰 활엽수·고목·정령 버섯·꽃)"},
@@ -289,6 +292,7 @@ export function bundledChipsetFrameCount(key: string): number {
   if (tilesetStandSheetCount(key) !== undefined) return tilesetStandSheetCount(key)!;
   if (tilesetWaterSheetCount(key) !== undefined) return tilesetWaterSheetCount(key)!;
   if (key === "tex_beodeul_water_palettes") return 96;
+  if (key === "tex_beodeul_tree_shadows") return 32;
   if (key === 'tex_beodeul_architecture') return beodeulArchitectureCatalog.count;
   if (key === 'tex_beodeul_forms') return beodeulFormsCatalog.count;
   if (key === 'tex_beodeul_reviewed') return bundledSheetCounts.tex_beodeul_reviewed.count;
