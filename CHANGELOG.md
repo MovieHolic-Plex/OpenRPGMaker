@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.516.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+### 기능
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
 ## 0.515.0 — 2026-12-02
 
 ### 주요 변경
