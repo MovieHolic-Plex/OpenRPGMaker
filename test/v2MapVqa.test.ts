@@ -4,8 +4,8 @@ import { changedVisualMapIds, reviewVqaRound, vqaOverlapGrid, vqaShotPlan, type 
 import { createV2Turn } from "@/ai/v2/turn/turn";
 import type { PiAssistantV2Env } from "@/ai/v2/shared/env";
 import type { Project } from "@/project/types";
-import { composePiTask, formatV2RegionNote } from "@/ai/intentDeclaration";
-import { ensureBundledTilesets } from "@/project/defaults/defaultAssets";
+import { composePiTask } from "@/ai/piAgent/executionRoute";
+import { formatV2RegionNote } from "@/ai/intentDeclaration";
 import { runTool } from "@/editor/tools";
 
 function cloneProject(project: Project): Project {
@@ -95,17 +95,16 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
 
   it("build_hand_interior_room leaves beodeul_city south exit clear of box-like door mats and uses open brick passages instead of sideways front-doors", () => {
     const inspectInterior = (exitAt?: number) => {
-      const p = createBlankProject();
-      ensureBundledTilesets(p);
-      const ctx = { project: p } as never;
+      const p = cloneProject(createBlankProject());
+      const ctx = { project: p };
       const r = runTool(ctx, "build_hand_interior_room", {
         mapId: p.startMapId,
         name: "여관 선술집",
         layout: { rooms: [{ kind: "tavern" }, { kind: "kitchen" }], ...(exitAt !== undefined ? { exitAt } : {}) },
       }) as { ok: boolean; data?: { mapId?: string; exits?: Array<{ x: number; y: number }> } };
       expect(r.ok).toBe(true);
-      const map = p.maps[r.data?.mapId ?? p.startMapId]!;
-      const ts = p.tilesets[map.tilesetId] as { tileMeta?: Array<{ label?: string }> };
+      const map = ctx.project.maps[r.data?.mapId ?? p.startMapId]!;
+      const ts = ctx.project.tilesets[map.tilesetId] as { tileMeta?: Array<{ label?: string }> };
       const mats: Array<{ x: number; y: number }> = [];
       const sideDoors: Array<{ x: number; y: number }> = [];
       for (let y = 0; y < map.height; y++) {
@@ -203,6 +202,7 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     } as unknown as PiAssistantV2Env;
 
     turn.hooks.tools(env);
+    turn.onEvent({ type: "tool_end", name: "paint_tiles", ok: true } as never);
     // Round 1 afterMain: takes photo → VQA finds blocker → returns repair prompt
     const repairPrompt = await turn.hooks.afterMain!(env, 1);
     expect(typeof repairPrompt).toBe("string");
@@ -263,6 +263,7 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     } as unknown as PiAssistantV2Env;
 
     turn.hooks.tools(env);
+    turn.onEvent({ type: "tool_end", name: "paint_tiles", ok: true } as never);
     const next = await turn.hooks.afterMain!(env, 1);
     expect(next).toBeUndefined();
     expect(capturedOpts).toHaveLength(1);
@@ -303,6 +304,7 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     } as unknown as PiAssistantV2Env;
 
     turn.hooks.tools(env);
+    turn.onEvent({ type: "tool_end", name: "paint_tiles", ok: true } as never);
     const next = await turn.hooks.afterMain!(env, 1);
     expect(next).toBeUndefined();
     expect(captured).toBe(0);
@@ -328,7 +330,7 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
       }),
     });
 
-    const initFlow = flowEvents.find((e) => e.name === "v2.flow" && e.data?.stage === "turn.init");
+    const initFlow = flowEvents.find((e) => e.name === "v2.flow.turn.init");
     expect(initFlow?.data?.inputs?.vqaEnabled).toBe(true);
 
     const env = {
@@ -345,7 +347,7 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     const declare = tools.find((t) => t.name === "declare_turn")!;
     await declare.execute("d1", { scope: "wholeGame" });
     await turn.hooks.afterMain!(env, 1);
-    const enterFlow = flowEvents.find((e) => e.name === "v2.flow" && e.data?.stage === "after_main.enter");
+    const enterFlow = flowEvents.find((e) => e.name === "v2.flow.after_main.enter");
     expect(enterFlow?.data?.inputs?.vqaDone).toBe(false);
   });
 
