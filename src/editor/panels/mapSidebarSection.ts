@@ -5,6 +5,7 @@ import { markMapSeen, subscribeThreadSeen } from "@/editor/aiThreadSeen";
 import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { isTileCellChange, store } from "@/project/store";
 import { getMapFilterQuery, renderMapList, setMapListLead } from "./mapList";
 
@@ -18,6 +19,10 @@ const TILE_PAINT_SETTLE_MS = 500;
 export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; setLead(node: HTMLElement | null): void; dispose(): void } {
   let mapId = editorState.get().currentMapId;
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
+  let coalesceTimer: ReturnType<typeof setTimeout> | null = null;
+  let coalesceFrame = 0;
+  let lastRefreshAt = 0;
+  let aiIdleHooked = false;
   let gestureUnsub: (() => void) | null = null;
   let pendingRefresh = false;
   const list = el("div", { class: "map-sidebar-list", dataset: { testid: "map-sidebar-list" } });
@@ -28,10 +33,16 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     const active = document.activeElement;
     return Boolean(active && active.tagName === "INPUT" && root.contains(active));
   };
+  const clearCoalesced = (): void => {
+    if (coalesceTimer !== null) { clearTimeout(coalesceTimer); coalesceTimer = null; }
+    if (coalesceFrame && typeof cancelAnimationFrame === "function") { cancelAnimationFrame(coalesceFrame); coalesceFrame = 0; }
+  };
   function refresh(): void {
     pendingRefresh = false;
+    clearCoalesced();
     if (settleTimer !== null) { clearTimeout(settleTimer); settleTimer = null; }
     if (root.hidden) return;
+    lastRefreshAt = typeof performance !== "undefined" ? performance.now() : Date.now();
     const active = typeof document !== "undefined" ? document.activeElement : null;
     const focusedTestId = active instanceof HTMLElement && list.contains(active)
       ? active.dataset.testid ?? null
@@ -55,6 +66,48 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !hasThreads && !search.value;
     }
   }
+  const scheduleCoalescedRefresh = (): void => {
+    if (root.hidden) return;
+    if (isRenamingInside()) {
+      pendingRefresh = true;
+      return;
+    }
+    if (deferUntilGestureIdle()) return;
+    if (!root.isConnected || typeof requestAnimationFrame !== "function") {
+      refresh();
+      return;
+    }
+    if (coalesceFrame || coalesceTimer !== null) return;
+    const aiBusy = isAiBackgroundActivityActive();
+    if (aiBusy && !aiIdleHooked) {
+      aiIdleHooked = true;
+      onAiBackgroundActivityIdle(() => {
+        aiIdleHooked = false;
+        if (root.isConnected && !root.hidden && !isRenamingInside()) refresh();
+      });
+    }
+    const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const minGap = aiBusy ? 300 : 0;
+    const wait = minGap > 0 && lastRefreshAt > 0 ? Math.max(0, minGap - (now - lastRefreshAt)) : 0;
+    const queueFrame = (): void => {
+      if (coalesceFrame) return;
+      coalesceFrame = requestAnimationFrame(() => {
+        coalesceFrame = 0;
+        if (root.hidden) return;
+        if (isRenamingInside()) { pendingRefresh = true; return; }
+        if (deferUntilGestureIdle()) return;
+        refresh();
+      });
+    };
+    if (wait > 16) {
+      coalesceTimer = setTimeout(() => {
+        coalesceTimer = null;
+        queueFrame();
+      }, wait);
+    } else {
+      queueFrame();
+    }
+  };
   const deferUntilGestureIdle = (): boolean => {
     if (!root.isConnected || !isMapGestureActive()) return false;
     pendingRefresh = true;
@@ -69,13 +122,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     return true;
   };
   const refreshUnlessRenaming = (): void => {
-    if (root.hidden) return;
-    if (isRenamingInside()) {
-      pendingRefresh = true;
-      return;
-    }
-    if (deferUntilGestureIdle()) return;
-    refresh();
+    scheduleCoalescedRefresh();
   };
   const onFocusOut = (): void => {
     if (!pendingRefresh) return;
@@ -118,7 +165,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       return;
     }
     if (deferUntilGestureIdle()) return;
-    refresh();
+    scheduleCoalescedRefresh();
   });
   return {
     root,
@@ -126,6 +173,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     // 트리 맨 위(머리 바로 아래)에 끼울 줄 — 왼쪽 열의 「게임 전체」(방향 C).
     setLead: (node) => setMapListLead(list, node),
     dispose: () => {
+      clearCoalesced();
       if (settleTimer !== null) clearTimeout(settleTimer);
       gestureUnsub?.();
       gestureUnsub = null;

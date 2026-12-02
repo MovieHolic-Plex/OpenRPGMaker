@@ -1068,7 +1068,14 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     // Relief paging also follows small/non-lazy maps. Its page-window key
     // avoids work while the camera remains inside the same resident page range.
-    if (this.reliefStrips?.syncView()) this.requestRenderFrame();
+    if (this.reliefStrips) {
+      if (this.shouldDeferReliefRender()) {
+        this.reliefRenderDeferred = true;
+      } else if (this.reliefStrips.syncView()) {
+        this.scheduleReliefViewContinuation();
+        this.requestRenderFrame();
+      }
+    }
     syncTileCulling(this, view, this.activeTileSize());
   }
 
@@ -1369,6 +1376,7 @@ export class EditScene extends PhaserRuntime.Scene {
 
   private redrawForStoreChange(change: ProjectChangeDescriptor): void {
     if (change.scope === "map" && change.eventDraftStarted) return;
+    if (change.scope === "system" && change.label === "대화창 실측 기록") return;
     // 자료 보관함에서 방금 가져온 캐릭셋은 preload 가 끝난 뒤에 생긴다 — 텍스처를 뒤늦게
     // 실어 주지 않으면 그 캐릭셋을 쓴 이벤트가 새로고침 전까지 빈 칸으로 보인다.
     // 타일 칠하기(scope: "map")마다 업로드 목록을 훑지 않도록 자산/프로젝트 변경에서만 돈다.
@@ -3118,7 +3126,8 @@ export class EditScene extends PhaserRuntime.Scene {
     // the final state on release instead of starting a bake mid-gesture.
     const gestureBusy = this.isPainting
       || (this.cameraPanController?.active() ?? false)
-      || (this.dragOperationHandler?.busy() ?? false);
+      || (this.dragOperationHandler?.busy() ?? false)
+      || isMapGestureActive();
     return gestureBusy && !!map && map.width * map.height >= 512;
   }
   private reliefIdleHooked = false;
@@ -3139,7 +3148,7 @@ export class EditScene extends PhaserRuntime.Scene {
       });
     }
     const minGap = aiBusy
-      ? Math.max(900, this.lastReliefRenderCost * 4)
+      ? Math.max(2400, this.lastReliefRenderCost * 10)
       : this.isPainting
         ? this.lastReliefRenderCost * 2
         : 0;
@@ -3150,9 +3159,9 @@ export class EditScene extends PhaserRuntime.Scene {
         this.reliefRenderDeferred = true;
         return;
       }
-      if (isAiBackgroundActivityActive() && isUserInteracting(220)) {
+      if (isAiBackgroundActivityActive() && isUserInteracting(400)) {
         this.reliefRenderQueued = true;
-        setTimeout(() => requestAnimationFrame(run), 180);
+        setTimeout(() => requestAnimationFrame(run), 240);
         return;
       }
       this.reliefRenderDeferred = false;
@@ -3198,13 +3207,19 @@ export class EditScene extends PhaserRuntime.Scene {
     this.reliefGroundShown = !!ground;
     this.applyReliefGroundAppearance();
     const key = relief ? `${mapId}|${tileSize}|${map?.tilesetId}|${reliefSignature(relief)}|${ground?.signature ?? "none"}` : "";
-    if (!forceFull && key === this.reliefRenderKey) return;
+    if (!forceFull && key === this.reliefRenderKey) {
+      if (strips.syncView()) {
+        this.scheduleReliefViewContinuation();
+        this.requestRenderFrame();
+      }
+      return;
+    }
     const syncStats = strips.sync(
       map && relief && !reliefIsFlat(relief) ? relief : undefined,
       tileSize,
       forceFull,
       ground,
-      forceFull ? undefined : 14,
+      forceFull ? undefined : 8,
     );
     this.reliefRenderKey = key;
     if (syncStats.more) this.scheduleReliefViewContinuation();

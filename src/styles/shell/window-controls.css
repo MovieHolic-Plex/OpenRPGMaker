@@ -104,8 +104,9 @@ body.has-window-chrome .start-boot,
 body.has-window-chrome #oprn-boot-loader { -webkit-app-region: drag; }
 body.has-window-chrome #oprn-boot-loader :is(a, button, summary, details) { -webkit-app-region: no-drag; }
 /* 모달이 열리면 끌기 영역을 끈다. 크로미움은 끌기 영역을 층 순서와 무관하게 모으므로, 톱바 밑을 지나는 모달 머리줄의
-   단추(데이터베이스 닫기 등)가 끌기에 먹혀 눌리지 않는다(실측 2026-10-14, 실제 X 클릭). */
-body.has-window-chrome:has([aria-modal="true"]:not([aria-hidden="true"] *), dialog[open]) :is(.oprn-menu-bar.studio-bar, .cf-top, .ln-top, .ln-brand) { -webkit-app-region: no-drag; }
+   단추(데이터베이스 닫기 등)가 끌기에 먹혀 눌리지 않는다(실측 2026-10-14, 실제 X 클릭).
+   body :has([aria-hidden="true"]) 는 DOM 변이마다 body 전체 서브트리를 무효화하므로 windowControls.ts 가 .has-open-modal 로 토글한다. */
+body.has-window-chrome.has-open-modal :is(.oprn-menu-bar.studio-bar, .cf-top, .ln-top, .ln-brand) { -webkit-app-region: no-drag; }
 /* (데이터베이스 모달은 미리 읽어 두려고 visibility:hidden·aria-hidden 부모 아래에 늘 떠 있다 — 그 「주차된」 것은 제외한다.) */
 
 /* 드래그 영역 안의 조작 요소는 끌기가 아니라 클릭을 받아야 한다. */

@@ -74,9 +74,73 @@ export function stringifySharedDictionary(dictionary: unknown): string | undefin
   return `{${parts.join(",")}}`;
 }
 
+const LARGE_ARRAY_JSON_SLICE = 4096;
+
+/** Yield `JSON.stringify(entry)` field-by-field (and slice large arrays) so streaming hashers can yield without 300ms stalls. */
+function* entryJsonPieces(entry: unknown): Generator<string, void, undefined> {
+  if (entry === null || typeof entry !== "object" || hasToJson(entry)) {
+    const text = JSON.stringify(entry) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  if (!isPlainRecord(entry)) {
+    const text = pieceOf(entry);
+    if (text !== undefined) yield text;
+    return;
+  }
+  const cached = fieldPieces.get(entry);
+  if (cached) {
+    yield "{";
+    for (let i = 0; i < cached.length; i += 1) {
+      if (i > 0) yield ",";
+      yield cached[i]!;
+    }
+    yield "}";
+    return;
+  }
+  materializeLazyBundledTileset(entry);
+  const fields: string[] = [];
+  const keys: string[] = [];
+  yield "{";
+  let first = true;
+  for (const key of Object.keys(entry)) {
+    const val = entry[key];
+    if (val === undefined || typeof val === "function" || typeof val === "symbol") continue;
+    const keyPrefix = `${JSON.stringify(key)}:`;
+    if (Array.isArray(val) && val.length > LARGE_ARRAY_JSON_SLICE && !hasToJson(val)) {
+      const head = `${first ? "" : ","}${keyPrefix}[`;
+      yield head;
+      first = false;
+      const arrParts: string[] = [`${keyPrefix}[`];
+      for (let start = 0; start < val.length; start += LARGE_ARRAY_JSON_SLICE) {
+        const chunk = JSON.stringify(val.slice(start, start + LARGE_ARRAY_JSON_SLICE));
+        const inner = chunk.slice(1, -1);
+        const piece = start > 0 ? `,${inner}` : inner;
+        arrParts.push(piece);
+        yield piece;
+      }
+      arrParts.push("]");
+      yield "]";
+      fields.push(arrParts.join(""));
+      keys.push(key);
+      continue;
+    }
+    const text = JSON.stringify(val) as string | undefined;
+    if (text === undefined) continue;
+    const field = `${keyPrefix}${text}`;
+    fields.push(field);
+    keys.push(key);
+    yield `${first ? "" : ","}${field}`;
+    first = false;
+  }
+  fieldPieces.set(entry, fields);
+  fieldKeys.set(entry, keys);
+  yield "}";
+}
+
 /**
- * `stringifySharedDictionary(dictionary)` 를 이어 붙이면 되는 조각을 항목 하나씩 낸다 — 글 하나로 잇지 않는다.
- * 항목 글은 그 항목을 꺼낼 때 만든다(위 기억을 함께 쓴다). 부르는 쪽이 조각 사이에서 양보할 수 있게 한다(heavyWire 해시).
+ * `stringifySharedDictionary(dictionary)` 를 이어 붙이면 되는 조각을 항목·필드 하나씩 낸다 — 글 하나로 잇지 않는다.
+ * 부르는 쪽이 조각 사이에서 양보할 수 있게 한다(heavyWire 해시).
  */
 export function* sharedDictionaryJsonPieces(dictionary: unknown): Generator<string, void, undefined> {
   if (!isPlainRecord(dictionary)) {
@@ -87,11 +151,17 @@ export function* sharedDictionaryJsonPieces(dictionary: unknown): Generator<stri
   let first = true;
   yield "{";
   for (const key of Object.keys(dictionary)) {
-    const piece = pieceOf(dictionary[key]);
-    if (piece === undefined) continue;
-    yield `${first ? "" : ","}${JSON.stringify(key)}:`;
-    yield piece;
-    first = false;
+    const val = dictionary[key];
+    if (val === undefined || typeof val === "function" || typeof val === "symbol") continue;
+    let yielded = false;
+    for (const part of entryJsonPieces(val)) {
+      if (!yielded) {
+        yield `${first ? "" : ","}${JSON.stringify(key)}:`;
+        yielded = true;
+        first = false;
+      }
+      yield part;
+    }
   }
   yield "}";
 }

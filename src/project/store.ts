@@ -45,6 +45,7 @@ import { applyMonsterMetadataDelta } from "./monsterMetadata";
 import { serialize, serializeForComparison } from "./io";
 import { projectWireView } from "./io/serialize";
 import { forgetBundledTilesetDiffViews, primeBundledTilesetDiffViews } from "./bundledTilesetDiff";
+import { seedBundledTilesetDigestsSliced } from "./bundledTilesetDigests";
 import {
   applyEventDraftVault,
   applySessionEvents,
@@ -60,6 +61,7 @@ import { projectRepository } from "./persistence/repository";
 import { isLocalTarget, isRemoteTarget, sameProjectTarget, type ProjectTarget } from "./persistence/target";
 import type { ProjectRepository } from "./persistence/types";
 import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle, recordManualProjectCommitAfterSave, resetManualProjectCommitBaseline } from "./projectCommitLog";
+import { isMapGestureActive } from "@/editor/mapGestureState";
 import { repairMapTreeOrphans } from "@/project/mapTree";
 import { cloneExtraLayers } from "@/project/mapLayers";
 import type { ReliefCellChange } from "./relief/changes";
@@ -1344,7 +1346,7 @@ class ProjectStore {
     const lineage = this.contentLineage;
     const stale = (): boolean => this.contentLineage !== lineage || this.persistedBaseline !== baseline;
     const yieldForBaselineWarm = (): Promise<void> => yieldToIdleSlice();
-    const staleOrAiBusy = (): boolean => stale() || isAiBackgroundActivityActive();
+    const staleOrAiBusy = (): boolean => stale() || isAiBackgroundActivityActive() || isMapGestureActive();
     const warm = async (): Promise<void> => {
       if (this.deferredBootNormalization) {
         await this.whenBootNormalized().catch(() => undefined);
@@ -1362,6 +1364,9 @@ class ProjectStore {
       if (stale()) return;
       if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
       if (baseline !== this.current) await primeBundledTilesetDiffViews(baseline, yieldForBaselineWarm, staleOrAiBusy);
+      if (stale()) return;
+      if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
+      await seedBundledTilesetDigestsSliced(this.current.tilesets as unknown as Readonly<Record<string, unknown>>, yieldForBaselineWarm);
       if (stale()) return;
       if (isAiBackgroundActivityActive()) { onAiBackgroundActivityIdle(() => scheduleIdleWork(() => { void warm(); })); return; }
       const wireCurrent = projectWireView(this.current);

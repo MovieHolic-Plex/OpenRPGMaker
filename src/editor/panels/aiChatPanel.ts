@@ -995,14 +995,27 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
   };
   let dialogueMeasurerWarmed = false;
+  let dialogueMeasurerTimer: ReturnType<typeof setTimeout> | null = null;
   const warmDialogueMeasurerOnce = (): void => {
     if (disposed || dialogueMeasurerWarmed) return;
     dialogueMeasurerWarmed = true;
-    void import("@/editor/panels/dialogueViewShared")
-      .then(({ warmDialogueMeasurerForTools }) => {
-        if (!disposed) warmDialogueMeasurerForTools(store.getCurrent());
-      })
-      .catch(() => undefined);
+    const run = (): void => {
+      dialogueMeasurerTimer = null;
+      if (disposed) return;
+      void import("@/editor/panels/dialogueViewShared")
+        .then(({ warmDialogueMeasurerForTools }) => {
+          if (!disposed) warmDialogueMeasurerForTools(store.getCurrent());
+        })
+        .catch(() => undefined);
+    };
+    // Defer dialogue DOM measurement & store.update out of the send critical path.
+    dialogueMeasurerTimer = setTimeout(() => {
+      dialogueMeasurerTimer = null;
+      if (disposed) return;
+      const ric = (globalThis as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+      if (typeof ric === "function") ric(run, { timeout: 2000 });
+      else run();
+    }, 2500);
   };
   // 프로젝트 전환 리셋은 저장 범위 키가 아니라 런타임 identity id로 판정한다. 같은 모양의 새
   // 로컬 프로젝트는 scope가 같아도 새 identity를 발급받으므로 반드시 대화를 갈아야 한다.
@@ -1103,8 +1116,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     if (thread.turnBusy) thread.workCard?.setStatusLine?.(text);
     if (record) thread.controller.statusTimeline.push({ at: new Date().toISOString(), status: text });
     if (thread !== viewed) return;
-    status.textContent = text;
-    status.dataset.statusTone = statusToneOf(text);
+    if (status.textContent !== text) status.textContent = text;
+    const tone = statusToneOf(text);
+    if (status.dataset.statusTone !== tone) status.dataset.statusTone = tone;
+    status.parentElement?.classList.toggle("has-active-status", tone !== "idle");
     setAiBridgeLastStatus(text);
     studioShell?.setStatus(text);
     syncDeckState();
@@ -1334,9 +1349,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const ownerless = !thread.turnBusy;
     const card = createInlineWorkCard({ title: thread.workCardTitle || "작업 중", onStop: () => abortThreadTurn(thread), ownerless, projectId: store.getProjectIdentity().id });
     thread.log.append(card.root);
-    // 주인 없는 카드는 슬롯을 차지하지 않는다 — 다음 턴이 이 카드를 물려받으면 「작업 결과」인 채로
-    // 진행을 그리게 되어 같은 거짓말이 반대 방향으로 난다.
-    if (!ownerless) thread.workCard = card;
+    if (!ownerless) {
+      thread.workCard = card;
+      thread.log.closest(".ai-chat-panel")?.classList.add("has-running-work");
+    }
     return card;
   };
   const knownThreadTitle = (threadId: string): string | null => {
@@ -3034,13 +3050,19 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const running = Boolean(viewed.abort && !viewed.abort.signal.aborted);
     // 중단됐는데 요청이 끝나지 않으면 버튼은 꺼지지 않는다 — 한 번 더 누르면 입력을 연다.
     const stale = !running && isStaleThreadComposer(viewed);
-    abortButton.hidden = !viewed.turnBusy;
-    abortButton.disabled = !running && !stale;
-    abortButton.setAttribute("aria-disabled", String(!running && !stale));
-    abortButton.title = stale ? "입력을 다시 엽니다" : "멈추기 (Esc) — 진행 중인 AI 응답을 중단합니다";
-    abortButton.setAttribute("aria-label", stale ? "입력 다시 열기" : "AI 응답 중단");
+    const nextHidden = !viewed.turnBusy;
+    if (abortButton.hidden !== nextHidden) abortButton.hidden = nextHidden;
+    abortButton.parentElement?.classList.toggle("has-abort-visible", !nextHidden);
+    const nextDisabled = !running && !stale;
+    if (abortButton.disabled !== nextDisabled) abortButton.disabled = nextDisabled;
+    const nextAriaDisabled = String(nextDisabled);
+    if (abortButton.getAttribute("aria-disabled") !== nextAriaDisabled) abortButton.setAttribute("aria-disabled", nextAriaDisabled);
+    const nextTitle = stale ? "입력을 다시 엽니다" : "멈추기 (Esc) — 진행 중인 AI 응답을 중단합니다";
+    if (abortButton.title !== nextTitle) abortButton.title = nextTitle;
+    const nextAriaLabel = stale ? "입력 다시 열기" : "AI 응답 중단";
+    if (abortButton.getAttribute("aria-label") !== nextAriaLabel) abortButton.setAttribute("aria-label", nextAriaLabel);
     // 전송은 항상 마운트 — 진행 중엔 비활성(disabled)으로 두고 중단은 형제로 노출한다.
-    sendButton.hidden = false;
+    if (sendButton.hidden) sendButton.hidden = false;
     refreshSendEnabled();
     // 도크 버튼을 턴 중에 잠그던 배선은 걷었다 — 바꿀 도크가 없으니 잠글 것도 없다.
   };
@@ -6652,6 +6674,10 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   activeAiChatPanelCleanup = () => {
     if (disposed) return;
     disposed = true;
+    if (dialogueMeasurerTimer !== null) {
+      clearTimeout(dialogueMeasurerTimer);
+      dialogueMeasurerTimer = null;
+    }
     clearWarmupTimers();
     flushWarmupWaiters();
     cancelInputHeightSync();

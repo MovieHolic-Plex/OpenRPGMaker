@@ -196,7 +196,7 @@ export function renderThreadRow(
     "ai-thread-row",
     echo ? "ai-thread-echo" : "",
     opts.selected ? "is-selected" : "",
-    badgeKind ? `is-${badgeKind}` : "",
+    badgeKind ? `is-${badgeKind} has-row-badge` : "",
   ].filter(Boolean).join(" ");
 
   const children: HTMLElement[] = [

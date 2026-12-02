@@ -10,7 +10,7 @@ import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringif
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
 import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
-import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
+import { isTrustedSharedEntry, jsonContentDigest, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
 import { seedBundledTilesetDigests } from "@/project/bundledTilesetDigests";
 import { sha256HexPiecesSliced } from "@/util/sha256";
 import { yieldToTask } from "@/util/yieldToTask";
@@ -69,7 +69,7 @@ const exactHashMemo = new WeakMap<object, string>();
  * 요약이 같다 ⇔ 키 순서만 다를 수 있는 같은 내용이다. 순서가 달라 글의 해시가 달라졌으면 보낼 때 알아채 새 해시로 보낸다(withHeavyBlobs).
  * 한 칸만 두면 내용이 두 판 사이를 오갈 때(되돌리기·체크포인트 거절) 매번 전체 글을 다시 만들었다 — 몇 판을 기억한다.
  */
-const RECENT_PER_KEY = 4;
+const RECENT_PER_KEY = 8;
 const recentByKey = new Map<PiHeavyProjectKey, Map<string, string>>();
 
 const PENDING_DEFAULT_REF = Symbol("pending-default-tileset");
@@ -135,10 +135,21 @@ function recallHashByRefs(key: PiHeavyProjectKey, snap: { readonly keys: readonl
   return undefined;
 }
 
+function sameSnap(
+  a: { readonly keys: readonly string[]; readonly refs: readonly unknown[] },
+  b: { readonly keys: readonly string[]; readonly refs: readonly unknown[] },
+): boolean {
+  if (a.keys.length !== b.keys.length) return false;
+  for (let i = 0; i < a.keys.length; i += 1) {
+    if (a.keys[i] !== b.keys[i] || a.refs[i] !== b.refs[i]) return false;
+  }
+  return true;
+}
+
 function rememberHashByRefs(key: PiHeavyProjectKey, snap: { readonly keys: readonly string[]; readonly refs: readonly unknown[] } | null, hash: string): void {
   if (!snap) return;
   const list = recentRefsByKey.get(key) ?? [];
-  const next = list.filter((item) => item.hash !== hash);
+  const next = list.filter((item) => !sameSnap(item, snap));
   next.push({ keys: snap.keys, refs: snap.refs, hash });
   while (next.length > RECENT_PER_KEY) next.shift();
   recentRefsByKey.set(key, next);
@@ -225,6 +236,23 @@ async function seedBundledTilesetsSliced(
   }
 }
 
+function allSharedEntriesTrusted(key: PiHeavyProjectKey, value: object): boolean {
+  const dict = key === "tilesets"
+    ? (value as Record<string, unknown>)
+    : key === "assets"
+      ? ((value as { uploaded?: unknown }).uploaded as Record<string, unknown> | undefined)
+      : undefined;
+  if (!dict || typeof dict !== "object") return true;
+  const hasPending = hasPendingDefaultTilesets(dict);
+  for (const id of Object.keys(dict)) {
+    if (hasPending && pendingDefaultTilesetBuilder(dict, id)) continue;
+    const entry = dict[id];
+    if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
+    if (!isTrustedSharedEntry(entry)) return false;
+  }
+  return true;
+}
+
 async function computeHeavyHash(
   key: PiHeavyProjectKey,
   value: object,
@@ -237,26 +265,24 @@ async function computeHeavyHash(
   const refHit = recallHashByRefs(key, refSnap);
   if (refHit !== undefined) return refHit;
 
-  // Only run contentDigest lookup when recentByKey actually has cached entries to match against,
-  // or for `database` (which has no O(keys) ref-cache and is small enough to seed on cold send).
-  // On cold tilesets/assets send, priming 600k+ NodeMemos in primeSharedEntryDigests was pure wasted work + GC churn.
+  // Only run contentDigest lookup when recentByKey has cached entries AND all shared entries are already trusted (O(1)).
+  // Hashing directly via the off-thread SHA-256 worker is far faster than priming untrusted multi-MB entries just to check a cache.
   let digest: string | undefined;
-  const shouldComputeDigest = key === "database" || (recentByKey.get(key)?.size ?? 0) > 0;
-  if (shouldComputeDigest) {
+  if ((recentByKey.get(key)?.size ?? 0) > 0) {
     if (key === "tilesets" && !options?.skipBundledSeed) await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
-    if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldNow);
-    if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldNow);
-    digest = withTrustedSharedEntries(() => {
-      const token = jsonContentDigest(value);
-      if (key === "tilesets") trustSharedProjectEntries({ tilesets: value });
-      if (key === "assets") trustSharedProjectEntries({ assets: value });
-      return token;
-    });
-    if (digest !== undefined) {
-      const known = recallHash(key, digest);
-      if (known !== undefined) {
-        rememberHashByRefs(key, refSnap, known);
-        return known;
+    if (allSharedEntriesTrusted(key, value)) {
+      digest = withTrustedSharedEntries(() => {
+        const token = jsonContentDigest(value);
+        if (key === "tilesets") trustSharedProjectEntries({ tilesets: value });
+        if (key === "assets") trustSharedProjectEntries({ assets: value });
+        return token;
+      });
+      if (digest !== undefined) {
+        const known = recallHash(key, digest);
+        if (known !== undefined) {
+          rememberHashByRefs(key, refSnap, known);
+          return known;
+        }
       }
     }
   }
@@ -264,8 +290,10 @@ async function computeHeavyHash(
   if (length < MIN_HEAVY_BYTES) return null;
   exactHashMemo.set(value, hash);
   if (digest !== undefined) rememberHash(key, digest, hash);
-  // Capture post-hash refs too (materialization during heavyJsonPieces settles pending getters).
-  rememberHashByRefs(key, captureEntryRefs(key, value) ?? refSnap, hash);
+  // Capture both pre-materialization and post-materialization refs so lazy-getter clones also hit O(keys).
+  if (refSnap) rememberHashByRefs(key, refSnap, hash);
+  const postSnap = captureEntryRefs(key, value);
+  if (postSnap) rememberHashByRefs(key, postSnap, hash);
   return hash;
 }
 

@@ -6,6 +6,7 @@
 
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { dismissLocationDrawModeForTool } from "@/editor/locationDrawMode";
 import {
   brushMatchesUse,
@@ -1414,9 +1415,23 @@ let sharedBrushResizeObserver: ResizeObserver | null = null;
 const brushCanvasByFrame = new WeakMap<Element, HTMLCanvasElement>();
 const pendingBrushFrames = new Set<HTMLElement>();
 let brushResizeRaf = 0;
+let brushResizeGestureUnsub: (() => void) | null = null;
 
 function flushBrushFrameResize(): void {
   brushResizeRaf = 0;
+  if (isMapGestureActive()) {
+    if (!brushResizeGestureUnsub) {
+      brushResizeGestureUnsub = subscribeMapGesture((active) => {
+        if (active) return;
+        brushResizeGestureUnsub?.();
+        brushResizeGestureUnsub = null;
+        if (pendingBrushFrames.size > 0 && !brushResizeRaf && typeof requestAnimationFrame === "function") {
+          brushResizeRaf = requestAnimationFrame(flushBrushFrameResize);
+        }
+      });
+    }
+    return;
+  }
   const pairs: Array<{ readonly canvas: HTMLCanvasElement; readonly box: number }> = [];
   for (const frame of pendingBrushFrames) {
     if (!frame.isConnected) {

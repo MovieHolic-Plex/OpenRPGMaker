@@ -19,6 +19,27 @@ const baked = BAKED_DIGESTS as unknown as Readonly<Record<string, BakedEntry>>;
 export type LazyDefaultTilesetBuilder<T = unknown> = () => T;
 
 const pendingByDict = new WeakMap<object, Map<string, LazyDefaultTilesetBuilder>>();
+const untouchedDefaultFingerprint = new WeakMap<object, { readonly id: string; readonly count: unknown; readonly name: unknown; readonly graftsLen: number; readonly kitsLen: number }>();
+
+function captureDefaultFingerprint(id: string, value: object): { readonly id: string; readonly count: unknown; readonly name: unknown; readonly graftsLen: number; readonly kitsLen: number } {
+  const rec = value as { count?: unknown; name?: unknown; tileGrafts?: unknown; structureKits?: unknown };
+  return {
+    id,
+    count: rec.count,
+    name: rec.name,
+    graftsLen: Array.isArray(rec.tileGrafts) ? rec.tileGrafts.length : -1,
+    kitsLen: Array.isArray(rec.structureKits) ? rec.structureKits.length : -1,
+  };
+}
+
+/** Return true if `value` was freshly materialized from a lazy default tileset builder for `id` with unchanged top-level metadata. */
+export function isUntouchedLazyDefaultTileset(value: unknown, id: string): boolean {
+  if (value === null || typeof value !== "object") return false;
+  const fp = untouchedDefaultFingerprint.get(value);
+  if (!fp || fp.id !== id) return false;
+  const cur = captureDefaultFingerprint(id, value);
+  return fp.count === cur.count && fp.name === cur.name && fp.graftsLen === cur.graftsLen && fp.kitsLen === cur.kitsLen;
+}
 
 /** 사전에 지연 번들 타일셋 자리를 등록한다. 처음 읽힐 때만 `build()` 를 불러 데이터 속성으로 정착시킨다. */
 type ReadThroughBuilder<T = unknown> = LazyDefaultTilesetBuilder<T> & { readonly fresh: LazyDefaultTilesetBuilder<T> };
@@ -45,6 +66,9 @@ export function registerLazyDefaultTileset<T>(
     get(): T {
       map!.delete(id);
       const value = build();
+      if (value !== null && typeof value === "object" && baked[id] && !("fresh" in build)) {
+        untouchedDefaultFingerprint.set(value as object, captureDefaultFingerprint(id, value as object));
+      }
       Object.defineProperty(dict, id, {
         value,
         writable: true,

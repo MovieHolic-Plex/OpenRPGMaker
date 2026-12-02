@@ -44,14 +44,110 @@ export class ReliefPagedImage {
    * page coordinates are always ground coordinates, independent of max height.
    */
   visit(rect: ReliefPixelRect, take: (x: number, y: number, owner: number, part: number, rgba: number) => void): void {
-    for (const p of this.pages.values()) {
-      const x0 = Math.max(rect.x0, p.x), x1 = Math.min(rect.x1, p.x + RELIEF_PAGE);
-      const y0 = Math.max(rect.y0 - this.pad, p.y), y1 = Math.min(rect.y1 - this.pad, p.y + RELIEF_PAGE);
-      for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
-        const i = (y - p.y) * RELIEF_PAGE + x - p.x;
-        if (p.part[i]) take(x, y + this.pad, p.owner[i]!, p.part[i]!, p.rgba[i]!);
+    if (rect.x1 <= rect.x0 || rect.y1 <= rect.y0 || this.pages.size === 0) return;
+    const pad = this.pad;
+    const gy0 = rect.y0 - pad, gy1 = rect.y1 - pad;
+    const px0 = Math.floor(rect.x0 / RELIEF_PAGE) * RELIEF_PAGE;
+    const py0 = Math.floor(gy0 / RELIEF_PAGE) * RELIEF_PAGE;
+    for (let py = py0; py < gy1; py += RELIEF_PAGE) {
+      for (let px = px0; px < rect.x1; px += RELIEF_PAGE) {
+        const p = this.pages.get(`${px},${py}`);
+        if (!p) continue;
+        const x0 = Math.max(rect.x0, px), x1 = Math.min(rect.x1, px + RELIEF_PAGE);
+        const y0 = Math.max(gy0, py), y1 = Math.min(gy1, py + RELIEF_PAGE);
+        const partArr = p.part, ownerArr = p.owner, rgbaArr = p.rgba;
+        for (let y = y0; y < y1; y++) {
+          const rowBase = (y - py) * RELIEF_PAGE - px;
+          const sy = y + pad;
+          for (let x = x0; x < x1; x++) {
+            const i = rowBase + x;
+            const part = partArr[i]!;
+            if (part) take(x, sy, ownerArr[i]!, part, rgbaArr[i]!);
+          }
+        }
       }
     }
+  }
+
+  /** Zero-closure fast path for ReliefLiveStrips bounding-box collection. */
+  collectStripBoxes(
+    rect: ReliefPixelRect,
+    columnWidth: number,
+    cols: number,
+    boxes: Map<number, [number, number, number, number]>,
+  ): void {
+    if (rect.x1 <= rect.x0 || rect.y1 <= rect.y0 || this.pages.size === 0) return;
+    const pad = this.pad;
+    const gy0 = rect.y0 - pad, gy1 = rect.y1 - pad;
+    const px0 = Math.floor(rect.x0 / RELIEF_PAGE) * RELIEF_PAGE;
+    const py0 = Math.floor(gy0 / RELIEF_PAGE) * RELIEF_PAGE;
+    for (let py = py0; py < gy1; py += RELIEF_PAGE) {
+      for (let px = px0; px < rect.x1; px += RELIEF_PAGE) {
+        const p = this.pages.get(`${px},${py}`);
+        if (!p) continue;
+        const x0 = Math.max(rect.x0, px), x1 = Math.min(rect.x1, px + RELIEF_PAGE);
+        const y0 = Math.max(gy0, py), y1 = Math.min(gy1, py + RELIEF_PAGE);
+        const partArr = p.part, ownerArr = p.owner;
+        for (let y = y0; y < y1; y++) {
+          const rowBase = (y - py) * RELIEF_PAGE - px;
+          const sy = y + pad;
+          const sy1 = sy + 1;
+          for (let x = x0; x < x1; x++) {
+            const i = rowBase + x;
+            const part = partArr[i]!;
+            if (!part) continue;
+            const k = (ownerArr[i]! * 2 + (part - 1)) * cols + ((x / columnWidth) | 0);
+            const box = boxes.get(k);
+            if (!box) {
+              boxes.set(k, [x, sy, x + 1, sy1]);
+            } else {
+              if (x < box[0]) box[0] = x;
+              if (sy < box[1]) box[1] = sy;
+              if (x + 1 > box[2]) box[2] = x + 1;
+              if (sy1 > box[3]) box[3] = sy1;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /** Zero-closure fast path for ReliefLiveStrips strip pixel copy. Returns true if any pixel matched. */
+  copyStripPixels(
+    rect: ReliefPixelRect,
+    targetRow: number,
+    targetPart: number,
+    dst: Uint32Array,
+    tw: number,
+  ): boolean {
+    if (rect.x1 <= rect.x0 || rect.y1 <= rect.y0 || this.pages.size === 0) return false;
+    const pad = this.pad;
+    const rx0 = rect.x0, ry0 = rect.y0;
+    const gy0 = ry0 - pad, gy1 = rect.y1 - pad;
+    const px0 = Math.floor(rx0 / RELIEF_PAGE) * RELIEF_PAGE;
+    const py0 = Math.floor(gy0 / RELIEF_PAGE) * RELIEF_PAGE;
+    let any = false;
+    for (let py = py0; py < gy1; py += RELIEF_PAGE) {
+      for (let px = px0; px < rect.x1; px += RELIEF_PAGE) {
+        const p = this.pages.get(`${px},${py}`);
+        if (!p) continue;
+        const x0 = Math.max(rx0, px), x1 = Math.min(rect.x1, px + RELIEF_PAGE);
+        const y0 = Math.max(gy0, py), y1 = Math.min(gy1, py + RELIEF_PAGE);
+        const partArr = p.part, ownerArr = p.owner, rgbaArr = p.rgba;
+        for (let y = y0; y < y1; y++) {
+          const srcRowBase = (y - py) * RELIEF_PAGE - px;
+          const dstRowBase = (y + pad - ry0) * tw - rx0;
+          for (let x = x0; x < x1; x++) {
+            const i = srcRowBase + x;
+            if (partArr[i] === targetPart && ownerArr[i] === targetRow) {
+              dst[dstRowBase + x] = rgbaArr[i]!;
+              any = true;
+            }
+          }
+        }
+      }
+    }
+    return any;
   }
 
   /** Keep the view plus a one-page pan margin. Offscreen geometry remains in

@@ -130,9 +130,16 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     input.style.height = `${Math.min(96, Math.max(22, input.scrollHeight))}px`;
   };
   const isSlim = !tools;
+  const syncLiveHostClasses = (): void => {
+    const hasSelection = root.classList.contains("has-selection");
+    const isQuickOpen = root.classList.contains("is-quick-open");
+    live.classList.toggle("is-command-bar-slim-idle", isSlim && !hasSelection && !isQuickOpen);
+    live.classList.toggle("is-command-bar-slim-selection", isSlim && hasSelection);
+  };
   const setQuickOpen = (open: boolean): void => {
     if (!isSlim) return;
     root.classList.toggle("is-quick-open", open);
+    syncLiveHostClasses();
     if (open) {
       input.focus({ preventScroll: true });
     } else if (document.activeElement === input) {
@@ -188,6 +195,7 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     if (docked && root.classList.contains("is-quick-open")) {
       root.classList.remove("is-quick-open");
     }
+    syncLiveHostClasses();
   };
   const onOpenQuickPrompt = (): void => {
     const dockedChips = slot.firstElementChild as HTMLElement | null;
