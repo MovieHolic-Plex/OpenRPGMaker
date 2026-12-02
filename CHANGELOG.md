@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.511.1 — 2026-12-02
+
+### 주요 변경
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+### 수정
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
 ## 0.511.0 — 2026-12-02
 
 ### 주요 변경
