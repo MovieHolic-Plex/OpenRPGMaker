@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.516.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+### 성능
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
 ## 0.516.0 — 2026-12-02
 
 ### 주요 변경
