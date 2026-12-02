@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.507.0 — 2026-12-02
+
+### 주요 변경
+
+- **start** — playable 16-bit tile-grounded first-run blades & combat impact overhaul (#5710) (`758a0f0`)
+- **test** — databaseSkillItemForms 가 지금 번들 전투 효과 그림을 쓴다 — 기준선에서 뺌 (#5185) (#5711) (`5b954bd`)
+
+### 기능
+
+- **start** — playable 16-bit tile-grounded first-run blades & combat impact overhaul (#5710) (`758a0f0`)
+
+### 수정
+
+- **test** — databaseSkillItemForms 가 지금 번들 전투 효과 그림을 쓴다 — 기준선에서 뺌 (#5185) (#5711) (`5b954bd`)
+
 ## 0.506.0 — 2026-12-02
 
 ### 주요 변경
