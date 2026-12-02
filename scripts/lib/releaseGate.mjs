@@ -523,8 +523,67 @@ export function evaluateStaleAutoReleasePrRecovery({
 /** 사용자가 체감하지 않는 범위. `fix(test): …`·`feat(ci): …` 는 앱을 바꾸지 않는다. */
 const NON_USER_SCOPES = new Set(["test", "tests", "ci", "ci-fast", "ci-full", "gates", "release", "deps-dev", "openwiki", "docs"]);
 
+/** 사용자 체감 커밋 타입. releaseNotes.mjs 의 USER_SECTION_TITLES(feat·fix·perf·revert·breaking)와 일치시킨다. */
+const USER_FACING_COMMIT_TYPES = new Set(["feat", "fix", "perf", "revert"]);
+
+/** 실제 데스크톱 앱 패키지에 들어가는 경로(말머리가 refactor/style/chore 라도 앱이 바뀌었으면 릴리스). */
+export const SHIPPED_APP_PATH_PATTERNS = Object.freeze([
+  /^src\//u,
+  /^electron\//u,
+  /^public\//u,
+  /^index\.html$/u,
+  /^player\.html$/u,
+  /^build\//u,
+  /^scripts\/oh-my-pi-worker\.ts$/u,
+  /^scripts\/build-electron\.mjs$/u,
+  /^scripts\/electron-builder\.config\.mjs$/u,
+  /^scripts\/nsis-wine-shim\//u,
+  /^tiledata\/(?:gen-kits|worldmap-kit)\.lock\.json$/u,
+]);
+
+const SHIPPED_APP_EXCLUDE_PATTERNS = Object.freeze([
+  /^src\/harnesses\//u,
+  /(?:^|\/)__tests__\//u,
+  /\.(?:test|spec)\.[cm]?[jt]sx?$/u,
+  /\.md$/iu,
+]);
+
+/** 파일 경로가 실제 배포 데스크톱 앱 산출물에 포함되는 경로인지 순수 판정한다. */
+export function isShippedAppPath(filePath) {
+  const file = String(filePath ?? "").trim().replace(/^\/+/u, "");
+  if (!file) return false;
+  if (SHIPPED_APP_EXCLUDE_PATTERNS.some((pattern) => pattern.test(file))) return false;
+  return SHIPPED_APP_PATH_PATTERNS.some((pattern) => pattern.test(file));
+}
+
 /**
- * 지난 태그 이후 커밋 중 사용자가 체감할 변경(feat·fix, 깨지는 변경 포함)을 고른다.
+ * 지난 태그 이후 변경된 파일 중 실제 데스크톱 앱에 실리는 파일만 추린다.
+ * package.json·package-lock.json 은 루트 version 만 바뀐 릴리스 범프를 제외한다.
+ */
+export function selectShippedAppFiles(
+  changedFiles = [],
+  { packageManifestDiffOnlyVersion = true, lockfileDiffOnlyVersion = true } = {},
+) {
+  if (!Array.isArray(changedFiles)) return [];
+  const matched = [];
+  for (const rawFile of changedFiles) {
+    const file = String(rawFile ?? "").trim();
+    if (!file) continue;
+    if (file === "package.json") {
+      if (!packageManifestDiffOnlyVersion) matched.push(file);
+      continue;
+    }
+    if (file === "package-lock.json") {
+      if (!lockfileDiffOnlyVersion) matched.push(file);
+      continue;
+    }
+    if (isShippedAppPath(file)) matched.push(file);
+  }
+  return matched;
+}
+
+/**
+ * 지난 태그 이후 커밋 중 사용자가 체감할 변경(feat·fix·perf·revert·깨지는 변경)을 고른다.
  * @param {{ sha: string, subject: string }[]} commits
  */
 export function selectUserFacingCommits(commits = []) {
@@ -532,12 +591,12 @@ export function selectUserFacingCommits(commits = []) {
   for (const commit of commits) {
     const parsed = parseCommitSubject(commit.subject ?? "");
     if (!parsed) continue;
-    if (parsed.type !== "feat" && parsed.type !== "fix") continue;
+    if (!parsed.breaking && !USER_FACING_COMMIT_TYPES.has(parsed.type)) continue;
     const scopes = String(parsed.scope ?? "")
       .split(/[,/]/u)
       .map((part) => part.trim().toLowerCase())
       .filter(Boolean);
-    if (scopes.length > 0 && scopes.every((scope) => NON_USER_SCOPES.has(scope))) continue;
+    if (!parsed.breaking && scopes.length > 0 && scopes.every((scope) => NON_USER_SCOPES.has(scope))) continue;
     picked.push({ sha: commit.sha, subject: commit.subject });
   }
   return picked;
@@ -639,7 +698,20 @@ export function decideAutoRelease(input) {
   const add = (id, label, ok, value, need) => checks.push({ id, label, ok: Boolean(ok), value, need });
 
   const userCount = (input.userCommits ?? []).length;
-  add("user-commits", `${input.sinceTag ?? "태그"} 이후 사용자 체감 변경(feat/fix)`, userCount >= rules.minUserCommits, `${userCount}개`, `${rules.minUserCommits}개 이상`);
+  const shippedAppFiles = Array.isArray(input.shippedAppFiles) ? input.shippedAppFiles : [];
+  const hasUserChange = userCount >= rules.minUserCommits || shippedAppFiles.length > 0;
+  const userChangeValue = userCount > 0
+    ? `${userCount}개${shippedAppFiles.length > 0 ? ` · 앱 경로 ${shippedAppFiles.length}파일` : ""}`
+    : shippedAppFiles.length > 0
+      ? `0개 (앱 경로 ${shippedAppFiles.length}파일 변경: ${shippedAppFiles.slice(0, 3).join(", ")})`
+      : "0개";
+  add(
+    "user-commits",
+    `${input.sinceTag ?? "태그"} 이후 사용자 체감 변경(feat/fix/perf/revert·앱 경로)`,
+    hasUserChange,
+    userChangeValue,
+    `${rules.minUserCommits}개 이상 또는 앱 경로 변경`,
+  );
 
   const requireCiFull = input.requireCiFull ?? rules.requireCiFull;
   if (requireCiFull) {

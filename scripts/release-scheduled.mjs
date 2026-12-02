@@ -33,6 +33,7 @@ import {
   isTransientGhError,
   parseRecoveryAttemptedShas,
   renderGateSummary,
+  selectShippedAppFiles,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
 import { highestReleaseTag } from "./lib/releaseAssets.mjs";
@@ -134,6 +135,27 @@ function gatherInputs(repo, now) {
     return { sha, subject: rest.join("\t") };
   });
 
+  let shippedAppFiles = [];
+  if (sinceTag) {
+    const rawDiff = git(["diff", "--name-only", `${sinceTag}..origin/main`], { allowFailure: true });
+    if (rawDiff !== null) {
+      const changedFiles = rawDiff.split("\n").map((line) => line.trim()).filter(Boolean);
+      let packageManifestDiffOnlyVersion = true;
+      let lockfileDiffOnlyVersion = true;
+      if (changedFiles.includes("package.json")) {
+        const beforePkg = git(["show", `${sinceTag}:package.json`], { allowFailure: true });
+        const afterPkg = git(["show", "origin/main:package.json"], { allowFailure: true });
+        packageManifestDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforePkg, afterPkg);
+      }
+      if (changedFiles.includes("package-lock.json")) {
+        const beforeLock = git(["show", `${sinceTag}:package-lock.json`], { allowFailure: true });
+        const afterLock = git(["show", "origin/main:package-lock.json"], { allowFailure: true });
+        lockfileDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforeLock, afterLock);
+      }
+      shippedAppFiles = selectShippedAppFiles(changedFiles, { packageManifestDiffOnlyVersion, lockfileDiffOnlyVersion });
+    }
+  }
+
   const holdPrs = ghJson(["pr", "list", "--state", "open", "--label", AUTO_RELEASE_RULES.holdLabel, "--json", "number,title,url"]) ?? [];
   const openRelease = (ghJson(["pr", "list", "--state", "open", "--head", "release/next", "--json", "number,url,labels,headRefOid,baseRefOid,createdAt"]) ?? [])[0] ?? null;
   const currentMainSha = readRemoteMainSha(repo);
@@ -143,6 +165,7 @@ function gatherInputs(repo, now) {
     sinceTag,
     commits,
     userCommits: selectUserFacingCommits(commits),
+    shippedAppFiles,
     recentReleaseTags,
     draftReleases,
     draftTags,
@@ -598,6 +621,7 @@ function buildMainCiFastInput(inputs) {
 function evaluateDecision(inputs, ciDiff, now) {
   return decideAutoRelease({
     userCommits: inputs.userCommits,
+    shippedAppFiles: inputs.shippedAppFiles,
     sinceTag: inputs.sinceTag,
     ciDiff,
     mainCiFast: buildMainCiFastInput(inputs),

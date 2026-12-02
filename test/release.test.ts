@@ -12,10 +12,12 @@ import {
   evaluateReleaseCiFastReuse,
   evaluateStaleAutoReleasePrRecovery,
   isManifestDiffOnlyRootVersion,
+  isShippedAppPath,
   isTransientGhError,
   layerBaselines,
   parseRecoveryAttemptedShas,
   runCompleteness,
+  selectShippedAppFiles,
   selectUserFacingCommits,
   summarizeShardReports,
 } from "../scripts/lib/releaseGate.mjs";
@@ -519,7 +521,7 @@ describe("releaseTooling", () => {
     });
   });
   describe("조건 기반 자동 릴리스 판정 (releaseGate)", () => {
-    it("사용자 체감 변경은 feat·fix 만, 시험·CI 범위는 빼고 센다", () => {
+    it("사용자 체감 변경은 feat·fix·perf·revert·breaking 을 포함하고 시험·CI 범위는 빼고 센다", () => {
       const picked = selectUserFacingCommits([
         { sha: "a", subject: "feat(database): 자료집 머리줄" },
         { sha: "b", subject: "fix: 저장 오류" },
@@ -528,8 +530,60 @@ describe("releaseTooling", () => {
         { sha: "e", subject: "perf(test): 픽스처" },
         { sha: "f", subject: "chore(release): v0.419.0" },
         { sha: "g", subject: "feat(editor)!: 깨지는 변경" },
+        { sha: "h", subject: "perf(ai,editor): 렉 개선" },
+        { sha: "i", subject: "revert(editor): 회귀 되돌림" },
+        { sha: "j", subject: "refactor(ai-ui): UI 정리" },
+        { sha: "k", subject: "refactor(editor)!: 깨지는 정리" },
       ]);
-      expect(picked.map((commit) => commit.sha)).toEqual(["a", "b", "g"]);
+      expect(picked.map((commit) => commit.sha)).toEqual(["a", "b", "g", "h", "i", "k"]);
+    });
+
+    it("실제 앱 번들 경로(src/electron/public 등)만 추리고 테스트·문서·하네스·버전 전용 manifest 는 제외한다", () => {
+      expect(isShippedAppPath("src/components/AiPanel.tsx")).toBe(true);
+      expect(isShippedAppPath("electron/main/appUpdate.ts")).toBe(true);
+      expect(isShippedAppPath("public/assets/tiles.png")).toBe(true);
+      expect(isShippedAppPath("src/harnesses/building-gen/index.ts")).toBe(false);
+      expect(isShippedAppPath("src/components/AiPanel.test.tsx")).toBe(false);
+      expect(isShippedAppPath("openwiki/release-and-version.md")).toBe(false);
+
+      expect(
+        selectShippedAppFiles(
+          [
+            "openwiki/release-and-version.md",
+            "test/release.test.ts",
+            "src/harnesses/foo/bar.ts",
+            "package.json",
+            "package-lock.json",
+            "src/components/AiPanel.tsx",
+          ],
+          { packageManifestDiffOnlyVersion: true, lockfileDiffOnlyVersion: true },
+        ),
+      ).toEqual(["src/components/AiPanel.tsx"]);
+
+      expect(
+        selectShippedAppFiles(["package.json", "openwiki/a.md"], {
+          packageManifestDiffOnlyVersion: false,
+          lockfileDiffOnlyVersion: true,
+        }),
+      ).toEqual(["package.json"]);
+    });
+
+    it("커밋 말머리가 refactor·style 이더라도 실제 앱 경로가 바뀌면 자동 릴리스를 통과시키고 patch 를 낸다", () => {
+      const decision = decideAutoRelease({
+        userCommits: [],
+        shippedAppFiles: ["src/components/AiPanel.tsx"],
+        sinceTag: "v0.510.1",
+        ciDiff: null,
+        lastPublishedAt: "2026-12-02T09:00:00Z",
+        recentReleaseTags: ["v0.510.1"],
+        holdPrs: [],
+        draftTags: [],
+        openReleasePr: null,
+        now: "2026-12-02T09:20:00Z",
+      });
+      expect(decision.release).toBe(true);
+      expect(decideReleaseKind([{ sha: "1", subject: "style(editor): 간격 조정" }], { hasShippedAppChanges: true })).toBe("patch");
+      expect(decideReleaseKind([{ sha: "2", subject: "revert(editor): 되돌림" }])).toBe("patch");
     });
 
     it("플레이크(단독 재실행 통과)는 실패에서 빠지고, 기준 판에서 통과한 파일의 실패만 새 실패다", () => {
