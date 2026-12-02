@@ -609,6 +609,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   let handleLeadActionHook: (action: LeadActionEvent, ownerThread: AiThread, ownerIdentity: string) => void = () => {};
   let setRailRoleNameHook: (name: string) => void = () => {};
   let syncThreadChromeHook: () => void = () => {};
+  let refreshInboxHook: () => void = () => {};
   const leadOrchestrator = createAiLeadOrchestrator({
     openWorkerThread: (threadId) => openWorkerThreadHook(threadId),
     abortWorkerThread: (threadId) => abortWorkerThreadHook(threadId),
@@ -625,7 +626,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     onFollowLog: (log) => followConversationLog(log),
   }, now);
   const offLeadOrchestrator = leadOrchestrator.subscribe(() => {
-    if (!disposed && isLeadThread(viewed)) syncThreadChromeHook();
+    if (disposed) return;
+    if (isLeadThread(viewed)) syncThreadChromeHook();
+    refreshInboxHook();
   });
   const backToLeadText = el("span", { class: "ai-status-back-to-lead-text", text: "워커 스레드 열람 중" });
   const backToLeadButton = el("button", {
@@ -2012,6 +2015,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     syncConversationState();
     refreshComposerPlaceholderHook();
     refreshContextMeter();
+    refreshInboxHook();
   };
 
   /** 저장된 대화 한 건을 스레드 로그에 그린다 — 기록에서 새로 만든 스레드에만 부른다. */
@@ -3547,37 +3551,59 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const progress = thread.canvasProgress ?? startThreadCanvasProgress(thread, displayText || command.task);
     thread.canvasProgress = progress;
     thread.liveStatus?.root.remove();
+    const isLeadTurn = opts.leadOrchestrator === true;
     // 작업 스트림 카드(목업 v4): 조수별 도구 호출·실제 인자·결과·걸린 시간·모델 글·할 일·일꾼 미리보기. 옛 한 줄 상태는 머리줄로 품는다.
+    // 리드 오케스트레이터 턴은 읽기·위임 전용이므로 하단 스트림 카드·생성 카드·인라인 작업 카드를 띄우지 않고
+    // 대화 흐름과 위임 워커 행만 깔끔하게 유지한다.
     const turnBase = store.getCurrent();
-    const turnFirstMvp = !opts.leadOrchestrator && firstMvpRoute(turnBase, command.task).firstMvp;
-    const turnLiveStatus = createAiRunStream({
-      live: createAiLiveStatus({ baseProject: turnBase }),
-      team: command.mode === "team",
-      firstMvp: turnFirstMvp,
-      onDraftView: openDraftView,
-      mapName: (mapId) => store.getCurrent().maps[mapId]?.name?.trim() || undefined,
-      onPreview: (mapId) => { selectEditorMap(mapId); },
-    });
+    const turnFirstMvp = !isLeadTurn && firstMvpRoute(turnBase, command.task).firstMvp;
+    const turnLiveStatus = isLeadTurn
+      ? null
+      : createAiRunStream({
+          live: createAiLiveStatus({ baseProject: turnBase }),
+          team: command.mode === "team",
+          firstMvp: turnFirstMvp,
+          onDraftView: openDraftView,
+          mapName: (mapId) => store.getCurrent().maps[mapId]?.name?.trim() || undefined,
+          onPreview: (mapId) => { selectEditorMap(mapId); },
+        });
     thread.liveStatus = turnLiveStatus;
     const turnReference = createAiReferenceView({ images: opts?.images ?? [], baseProject: store.getCurrent() });
     // 만든 것 카드 — 실행 중 체크포인트가 스토어에 들어올 때마다 새 항목을 카드로(aiCreationCards.ts). 한 줄 상태 바로 위에 쌓인다.
     thread.creationFeed?.root.remove();
-    const turnCreations: CreationFeed = createCreationFeed(store.getCurrent(), {
-      ...changeUndoDepsFor(thread),
-      open: (item) => openChangeItem(item, { eventEditor: true }),
-      announcePlacement: (project, item) => announceAiPlacement(project, item),
-      reducedMotion: prefersReducedMotion,
-      appearanceChipState: (appearanceId) => appearanceChipState(appearanceId),
-    });
-    thread.creationFeed = turnCreations;
     thread.creationFeedRelease?.();
-    thread.creationFeedRelease = watchCharacterMaking(turnCreations);
+    thread.creationFeedRelease = null;
+    const turnCreations: CreationFeed | null = isLeadTurn
+      ? null
+      : createCreationFeed(store.getCurrent(), {
+          ...changeUndoDepsFor(thread),
+          open: (item) => openChangeItem(item, { eventEditor: true }),
+          announcePlacement: (project, item) => announceAiPlacement(project, item),
+          reducedMotion: prefersReducedMotion,
+          appearanceChipState: (appearanceId) => appearanceChipState(appearanceId),
+        });
+    thread.creationFeed = turnCreations;
+    if (turnCreations) thread.creationFeedRelease = watchCharacterMaking(turnCreations);
     // 작업 스트림·만든 것 카드는 컴포저 위 공용 자리에 선다 — 보이는 스레드의 것만.
-    // 리드 오케스트레이터 턴은 읽기 전용이므로 백그라운드 워커의 스토어 반영을 리드 생성 카드로 귀속시키지 않는다.
     mountTurnChrome(thread);
-    const unsubscribeCreations = opts.leadOrchestrator
-      ? () => {}
-      : store.subscribe((project) => turnCreations.observe(project));
+    const leadThinkingEl = isLeadTurn
+      ? el("p", {
+          class: "ai-status-lead-thinking",
+          dataset: { testid: "ai-lead-thinking" },
+          attrs: { role: "status", "aria-live": "polite" },
+          children: [
+            el("span", { class: "ai-status-lead-thinking-dot", attrs: { "aria-hidden": "true" } }),
+            el("span", { text: "리드가 확인하고 있어요…" }),
+          ],
+        })
+      : null;
+    if (leadThinkingEl) {
+      log.append(leadThinkingEl);
+      followConversationLog(log);
+    }
+    const unsubscribeCreations = turnCreations
+      ? store.subscribe((project) => turnCreations.observe(project))
+      : () => {};
     // 호출자(dispatch·부팅)가 이미 잠갔으면 그 번호를 쓴다. 아니면 이 턴이 잠근다.
     // 어느 쪽이든 finally 가 그 번호일 때만 연다 — 늦게 끝난 턴이 다음 턴을 풀지 않는다.
     if (!thread.composerOwner) claimThreadComposer(thread, new AbortController(), (value) => setThreadBusy(thread, value));
@@ -3594,6 +3620,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       paintedOk = !disposed && thread.canvasProgress === progress && projectIdentityId === identityAtPaint;
     } finally {
       if (!paintedOk) {
+        leadThinkingEl?.remove();
         unsubscribeCreations();
         thread.creationFeedRelease?.();
         thread.creationFeedRelease = null;
@@ -3655,7 +3682,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           if (noteTeamProgress(teamProgress, event)) persistInFlight();
           progress.event(event);
           featureChecklist.event(event);
-          turnLiveStatus.event(event);
+          turnLiveStatus?.event(event);
           turnReference.event(event);
           reportPiImageUnavailable(event);
           thread.regionWarnings = regionWarningsFromEvent(event) ?? thread.regionWarnings;
@@ -3667,10 +3694,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         getApprovedTilesetFamilies: () => thread.approvedTilesetFamilies,
         onTilesetChangeQuestion: (question) => { tilesetQuestion = question; },
         onStoreCard: (request) => { storeCards.push(request); },
-        appendBubble: (role, line) => say(role, line),
+        appendBubble: (role, line) => {
+          leadThinkingEl?.remove();
+          return say(role, line);
+        },
         openAiSettings: () => openAiSettings("first"),
-        appendProcess: (text) => (reviewCard ?? ensureWorkCard(thread)).attachElement(el("p", { class: "ai-work-process-note", text })),
-        appendCard: (element) => { thread.logHost.appendChangeCard(element); },
+        appendProcess: isLeadTurn
+          ? () => {}
+          : (text) => (reviewCard ?? ensureWorkCard(thread)).attachElement(el("p", { class: "ai-work-process-note", text })),
+        appendCard: isLeadTurn
+          ? () => {}
+          : (element) => { thread.logHost.appendChangeCard(element); },
         appendReviewPrompt: (element) => {
           reviewCard = ensureWorkCard(thread);
           thread.pendingReviewPrompt?.remove();
@@ -3748,16 +3782,17 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       runThrew = true;
       throw error;
     } finally {
+      leadThinkingEl?.remove();
       endAiBackgroundActivity();
       unsubscribeCreations();
-      if (!opts.leadOrchestrator) turnCreations.observe(store.getCurrent());
+      turnCreations?.observe(store.getCurrent());
       progress.finish();
       const phase = isolateSurface ? turnPhase : (turnPhase ?? currentTeamActivity()?.phase);
       if (isBackgroundTicket && opts.slotTicket && phase !== "검토 대기") {
         reportBackgroundBoard(opts.slotTicket.id, null);
       }
       const turnOk = phase !== "실패" && phase !== "중단" && !piRun.signal.aborted;
-      turnLiveStatus.finish(turnOk);
+      turnLiveStatus?.finish(turnOk);
       // 첫 MVP 가 끝나면 초안을 한 장으로 한 번 띄운다(보이는 스레드일 때만). 다시 볼 때는 끝 카드 링크·⌘K.
       if (turnFirstMvp && turnOk && !disposed && thread === viewed) openDraftView();
       turnReference.finish();
@@ -4227,7 +4262,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         ],
       }));
     }
-    ensureWorkCard(thread);
+    if (!isLeadOrchestrationTurn) ensureWorkCard(thread);
     syncGlassIdle();
     const turnContext = turnMapContext(runMapId);
     const turnUserEntry: AuditEntry = { kind: "user", text: shown || baseText, at: new Date().toISOString(), context: turnContext };
@@ -5711,7 +5746,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   panel.append(teamSidebar.root);
   const workspace = createAiWorkspace({ panel, deck, body, commandBar, outcome: outcomeSlot, team: teamSidebar, input,
     showTeamUi: true,
+    suppressInboxPresence: (presence) => isLeadThread(viewed) && presence.ticketId !== undefined && leadOrchestrator.ownsTicket(presence.ticketId),
     requestOpen: () => restoreCollapsed(), requestFold: () => { wideAssistant.close(); if (!collapsed) toggleCollapsed(); } });
+  refreshInboxHook = () => workspace.refreshInbox();
   // AI 존재감 세 표면 중 지도 쪽 둘 — 지도 위 이름표와 지도 아래 상태 줄. 같은 원천(aiPresence)만 본다.
   const unmountStatusBar = mountAiStatusBar();
   const unmountMapPresence = mountAiMapPresence();
