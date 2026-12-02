@@ -67,6 +67,11 @@ async function buildSingleDemo(id: FlagshipDemoId): Promise<FlagshipDemoBuildRes
       result = createMaouKonbiniFlagshipDemo();
       break;
     }
+    case "storm-bastion": {
+      const { createStormBastionFlagshipDemo } = await import("@/project/flagship/stormBastion");
+      result = createStormBastionFlagshipDemo();
+      break;
+    }
     default: {
       const { createFlagshipDemoProject } = await import("@/project/flagship");
       return createFlagshipDemoProject(id);

@@ -402,11 +402,11 @@ describe("eventEditor", () => {
           expect(currentPage().passRows).toBe(2);
         });
 
-        it("축 입력은 1..8 로 잘린다", () => {
+        it("축 입력은 1..12 로 잘린다", () => {
           setupProject();
           render();
           change("event-page-body-width", "99");
-          expect(currentPage().footprint).toEqual({ width: 8, height: 1 });
+          expect(currentPage().footprint).toEqual({ width: 12, height: 1 });
           change("event-page-body-width", "0");
           expect(currentPage().footprint?.width).toBe(1);
         });

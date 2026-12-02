@@ -24,6 +24,7 @@ import {
   recoverFailedBundledChipsets,
   registerBundledFrames,
 } from "@/assets/bundled";
+import { isFieldCommandEnabled } from "@/project/fieldCommandCombat";
 import type { BattleResult } from "@/battle/runtime";
 import { store } from "@/project/store";
 import { resolvePlayerBody } from "@/project/playerFootprint";
@@ -732,10 +733,21 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.events.once("destroy", abort);
     const session = this.session;
     const startedAt = performance.now();
-    return import("@/player/playSceneBattle").then(({ playBattle }) => {
-      if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
-      return playBattle(this, step, startedAt, isCurrent);
-    }).then((result) => {
+    const currentProject = store.getCurrent();
+    const useFieldCommand =
+      isFieldCommandEnabled(currentProject, this.map)
+      && currentProject.system.battleParty !== "monsters"
+      && currentProject.system.monsterBattleParty !== true;
+    const runner = useFieldCommand
+      ? import("@/player/playSceneFieldCommand").then(({ playFieldCommandBattle }) => {
+          if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
+          return playFieldCommandBattle(this, step, isCurrent);
+        })
+      : import("@/player/playSceneBattle").then(({ playBattle }) => {
+          if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
+          return playBattle(this, step, startedAt, isCurrent);
+        });
+    return runner.then((result) => {
       // 도망쳤다 — 곁에 있던 다른 추격자가 곧바로 새 전투를 열지 못하게 도주 유예를 건다(@/player/chaseSpawnGrace).
       // 접촉 전투·풀숲 조우·필드 스폰 전투가 모두 이 길로 끝난다.
       if (result === "escape" && this.session === session) startEscapeGrace(session, { mapId: this.map.id, x: this.tileX, y: this.tileY });

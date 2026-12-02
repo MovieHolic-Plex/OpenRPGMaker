@@ -230,7 +230,7 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
     const nextGraphic = findGiantBossCharsetAsset(page.graphic.sprite.id)
       ? { ...page.graphic, scale: 1, scaleMode: "auto" }
       : matchedGiant
-        ? giantBossPageGraphic(matchedGiant.characterIndex, page.graphic.direction ?? "down")
+        ? giantBossPageGraphic(matchedGiant.characterIndex, page.graphic.direction ?? "down", matchedGiant.asset.textureKey)
         : { ...page.graphic, scale, scaleMode: "auto" };
     const patchSet: Record<string, unknown> = { graphic: nextGraphic, footprint: fit.footprint, passRows: fit.passRows };
     if (fit.cutsPassage) patchSet.overlapForbidden = false;

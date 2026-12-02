@@ -13,7 +13,7 @@ import type { GameMap, Project } from "@/project/types";
 import { subscribeEditorCameraFocus, type CameraFocusTarget } from "@/editor/editorCameraFocus";
 import { createAssistantViewNavigation } from "@/editor/assistantViewNavigation";
 import { navigateToEditorReference } from "@/editor/editorReferenceNavigation";
-import { computeOnFieldAnchors, hideOnFieldSprites, instantBattleTransition, onFieldEnemyPoint, onFieldPartyPoint, onFieldPointToAuthored } from "@/player/battleOnField";
+import { computeOnFieldAnchors, hideOnFieldSprites, instantBattleTransition, isLiveOnFieldCanvas, onFieldEnemyPoint, onFieldPartyPoint, onFieldPointToAuthored } from "@/player/battleOnField";
 import { runTool } from "@/editor/tools/toolRunner";
 import { deserialize, serialize } from "@/project/io";
 import { isolateTimers } from "./mergedTeardown";
@@ -389,6 +389,35 @@ describe("battleOnField", () => {
       await expect(Promise.all([transition.cover(), transition.reveal(), transition.exit()])).resolves.toBeDefined();
     });
 
+    it("detects live canvas containment, preserves colossal boss tile heights, and fans party around blocked walls", () => {
+      const host = document.createElement("div");
+      const canvas = document.createElement("canvas");
+      expect(isLiveOnFieldCanvas(host, canvas)).toBe(false);
+      host.append(canvas);
+      expect(isLiveOnFieldCanvas(host, canvas)).toBe(true);
+
+      const player = sprite(260, 170);
+      const overlapFollower = sprite(260, 170); // 주인공 칸에 겹쳐 멈춘 동료
+      const dragon10x10 = Object.assign(sprite(260, 90), { displayHeight: 160 });
+      const blocked = new Set(["10,11", "11,11", "9,11"]); // 등 뒤 줄이 벽으로 막힌 지형
+      const anchors = computeOnFieldAnchors(
+        { player, followerSprites: new Map([["f1", overlapFollower]]), eventSprites: new Map([["ev_dragon", dragon10x10]]), cameras: camera, facing: "up" },
+        canvas,
+        "ev_dragon",
+        16,
+        {
+          originTile: { x: 10, y: 10 },
+          canStandTile: (tx, ty) => !blocked.has(`${tx},${ty}`),
+          enemyFootprintHeight: 10,
+        },
+      )!;
+      expect(anchors.enemySpriteTiles).toBe(10);
+      // 등 뒤(y=11)가 전부 막혔으므로 우측 열린 칸(11, 10)으로 산개한다.
+      const second = onFieldPartyPoint(anchors, 1);
+      expect(second.fx).toBeCloseTo(0.5 + 16 / 320);
+      expect(second.fy).toBeCloseTo(0.5);
+    });
+
     it("set_project_settings battle.presentation toggles system.battlePresentation and survives serialize", () => {
       const ctx = { project: createBlankProject() };
       expect(runTool(ctx, "set_project_settings", { battle: { presentation: "onField" } }).ok).toBe(true);
@@ -396,5 +425,148 @@ describe("battleOnField", () => {
       expect(runTool(ctx, "set_project_settings", { battle: { presentation: "default" } }).ok).toBe(true);
       expect(ctx.project.system.battlePresentation).toBeUndefined();
     });
+  });
+});
+
+describe("fieldCommandCombat & fieldCommandPhysics", async () => {
+  const { applyFieldCommandPreset, resolveFieldCommandConfig } = await import("@/project/fieldCommandCombat");
+  const {
+    computeSkillDisplacements,
+    evaluateFieldSkillTargets,
+    evaluateHitColossalParts,
+    evaluatePositionalAdvantage,
+  } = await import("@/battle/fieldCommandPhysics");
+
+  it("persists cumulative presets (classic ⊂ tacticalMove ⊂ terrainPhysics) and skill.fieldSkill across serialize", () => {
+    const project = createBlankProject();
+    project.system.fieldCommand = applyFieldCommandPreset("terrainPhysics");
+    project.database.skills[0]!.fieldSkill = {
+      shape: "ray",
+      rangeTiles: 7,
+      radiusTiles: 1.4,
+      displace: "knockback",
+      displaceTiles: 3,
+      element: "lightning",
+      breaksCharge: true,
+    };
+    const roundTripped = deserialize(serialize(project));
+    const resolved = resolveFieldCommandConfig(roundTripped, undefined, { fc_preset: 1 });
+    expect(roundTripped.system.fieldCommand?.preset).toBe("terrainPhysics");
+    expect(roundTripped.database.skills[0]!.fieldSkill?.shape).toBe("ray");
+    expect(roundTripped.database.skills[0]!.fieldSkill?.breaksCharge).toBe(true);
+    // Live session variable fc_preset=1 switches cleanly to classic (0-tile move, no terrain occlusion)
+    expect(resolved.preset).toBe("classic");
+    expect(resolved.moveRadiusTiles).toBe(0);
+    expect(resolved.terrainPhysics).toBe(false);
+  });
+
+  it("evaluates wall occlusion, water chain lightning BFS, and knockback wall-slam / lava hazard", () => {
+    const walls = new Set(["5,7"]);
+    const water = new Set(["5,4", "6,4", "7,4"]);
+    const lava = new Set(["5,2"]);
+    const cells = Array.from({ length: 16 * 16 }, (_, idx) => {
+      const x = idx % 16, y = Math.floor(idx / 16);
+      if (walls.has(`${x},${y}`)) return "wall" as const;
+      if (water.has(`${x},${y}`)) return "water" as const;
+      if (lava.has(`${x},${y}`)) return "lava" as const;
+      return "floor" as const;
+    });
+    const grid = {
+      width: 16,
+      height: 16,
+      cells,
+      at: (x: number, y: number) => (x >= 0 && y >= 0 && x < 16 && y < 16 ? cells[y * 16 + x]! : "wall" as const),
+      canStand: (x: number, y: number) => x >= 0 && y >= 0 && x < 16 && y < 16 && !walls.has(`${x},${y}`) && !lava.has(`${x},${y}`),
+    };
+    const config = {
+      enabled: true,
+      preset: "terrainPhysics" as const,
+      moveRadiusTiles: 3,
+      terrainPhysics: true,
+      wallSlamBonusPercent: 50,
+      waterChainLightning: true,
+      lavaHazardPercent: 20,
+      enemyRoamRadius: 1.5,
+    };
+    const foes = [
+      { id: "f1", x: 5, y: 4, widthTiles: 1, heightTiles: 1, alive: true },
+      { id: "f2", x: 7, y: 4, widthTiles: 1, heightTiles: 1, alive: true },
+    ];
+
+    // 1) Pillar at (5,7) blocks ray from (5,10) -> (5,4)
+    const blocked = evaluateFieldSkillTargets({
+      grid,
+      config,
+      profile: { shape: "ray", rangeTiles: 8, radiusTiles: 1.2, lineOfSight: "wallBlocks" },
+      caster: { x: 5, y: 10 },
+      primaryTarget: foes[0]!,
+      enemies: foes,
+    });
+    expect(blocked.blockedAtTile).toEqual({ x: 5, y: 7 });
+    expect(blocked.hitIds).toEqual([]);
+
+    // 2) Stepping flank to (4,8) clears pillar & lightning chains across water (5,4)->(6,4)->(7,4) to f2!
+    const chained = evaluateFieldSkillTargets({
+      grid,
+      config,
+      profile: { shape: "targetCircle", rangeTiles: 8, radiusTiles: 1.0, lineOfSight: "wallBlocks", element: "lightning" },
+      caster: { x: 4, y: 8 },
+      primaryTarget: foes[0]!,
+      enemies: foes,
+    });
+    expect(chained.hitIds).toEqual(["f1", "f2"]);
+    expect(chained.waterChainIds).toEqual(["f2"]);
+
+    // 3) Knockback north from (5,4) toward lava at (5,2) stops at (5,3) and triggers lavaBurn!
+    const pushed = computeSkillDisplacements({
+      grid,
+      config,
+      profile: { shape: "single", rangeTiles: 5, radiusTiles: 1, displace: "knockback", displaceTiles: 3 },
+      caster: { x: 5, y: 8 },
+      center: { x: 5, y: 4 },
+      hitUnits: [foes[0]!],
+      allOccupied: [],
+    });
+    expect(pushed[0]).toMatchObject({ unitId: "f1", to: { x: 5, y: 3 }, lavaBurn: true });
+
+    // 4) Monster Bowling: knocking f1 east from (5,4) into f2 at (7,4) collides with f2!
+    const bowled = computeSkillDisplacements({
+      grid,
+      config,
+      profile: { shape: "single", rangeTiles: 5, radiusTiles: 1, displace: "knockback", displaceTiles: 3 },
+      caster: { x: 3, y: 4 },
+      center: { x: 5, y: 4 },
+      hitUnits: [foes[0]!],
+      allOccupied: [{ x: 5, y: 4 }, { x: 7, y: 4 }],
+      allEnemies: foes,
+    });
+    expect(bowled[0]).toMatchObject({ unitId: "f1", to: { x: 6, y: 4 }, collidedWithUnitId: "f2" });
+
+    // 5) Colossal 10x10 multi-part horizontal/diagonal ray slices all 3 parts, plus Backstab 1.5x + Link!
+    const dragon = { id: "dragon", x: 10, y: 8, widthTiles: 10, heightTiles: 10, alive: true };
+    const parts = [
+      { partId: "left_wing", label: "좌익", offsetX: -3, offsetY: -2.5, broken: false },
+      { partId: "core", label: "용염핵", offsetX: 0, offsetY: -2.5, broken: false },
+      { partId: "right_wing", label: "우익", offsetX: 3, offsetY: -2.5, broken: false },
+    ];
+    const hitParts = evaluateHitColossalParts({
+      profile: { shape: "ray", rangeTiles: 12, radiusTiles: 1.5 },
+      caster: { x: 4, y: 5.5 },
+      primaryTarget: dragon,
+      boss: dragon,
+      parts,
+    });
+    expect(hitParts).toEqual(["left_wing", "core", "right_wing"]);
+
+    const posAdv = evaluatePositionalAdvantage({
+      casterId: "kael",
+      caster: { x: 5, y: 2 }, // behind enemy at (5,4) facing down!
+      target: { x: 5, y: 4 },
+      targetFacing: "down",
+      allies: [{ id: "luca", x: 6, y: 2, alive: true }],
+    });
+    expect(posAdv.isBackstab).toBe(true);
+    expect(posAdv.damageMultiplier).toBe(1.5);
+    expect(posAdv.linkedAllyIds).toEqual(["luca"]);
   });
 });

@@ -7,6 +7,7 @@ import { GAME_BRIEF_SLOTS, type GameBriefSlot } from "@/project/gameDesignIds";
 import { NEW_PROJECT_CHOICES } from "@/editor/newProjectChoices";
 import { LIFE_SIM_ENABLED } from "../../../electron/shared/lifeSim";
 import { composeBladeSentence, type FirstRunBladeSelection } from "./firstRunBlades";
+import { START_COMBAT_FIELD_DIRECTIVE } from "../combatModePicker";
 
 /** 입력창 글자 수 상한 — 컨셉 초안도 400자까지만 읽는다(src/concepts/draft.ts draftPrompt). */
 export const FIRST_RUN_TEXT_LIMIT = 400;
@@ -93,9 +94,13 @@ export function firstRunBladeBrief(selection: FirstRunBladeSelection): {
   ].filter(Boolean).join(" / ") || SLOTS.detail.recommended;
 
   const experienceText = blade.toneDirective ? `${sentence}. ${blade.toneDirective}` : sentence;
+  const isFieldCmd = blade.presetId === "adventure-jrpg" && selection.battleMethod === "fieldCommand";
+  const activityText = isFieldCmd
+    ? `${blade.title} (${START_COMBAT_FIELD_DIRECTIVE})`
+    : `${blade.title} (${blade.kicker})`;
   const answers: Record<GameBriefSlot, GameDesignAnswer> = {
     experience: { label: SLOTS.experience.label, question: SLOTS.experience.question, text: experienceText, source: "user" },
-    activity: { label: SLOTS.activity.label, question: SLOTS.activity.question, text: `${blade.title} (${blade.kicker})`, source: "user" },
+    activity: { label: SLOTS.activity.label, question: SLOTS.activity.question, text: activityText, source: "user" },
     progression: { label: SLOTS.progression.label, question: SLOTS.progression.question, text: event ? `${event}을(를) 중심으로 첫 구간을 완료한다.` : SLOTS.progression.recommended, source: event ? "user" : "recommended" },
     detail: { label: SLOTS.detail.label, question: SLOTS.detail.question, text: detailText, source: "user" },
     scope: { label: SLOTS.scope.label, question: SLOTS.scope.question, text: SLOTS.scope.recommended, source: "recommended" },
@@ -103,6 +108,7 @@ export function firstRunBladeBrief(selection: FirstRunBladeSelection): {
   const summary = [
     `사용자 문장: ${sentence}`,
     `시작 장르: ${blade.title}`,
+    ...(isFieldCmd ? [START_COMBAT_FIELD_DIRECTIVE] : []),
     ...(blade.toneDirective ? [`장르 방향: ${blade.toneDirective}`] : []),
     `인물과 무대: ${detailText}`,
     `${SLOTS.scope.label}: ${SLOTS.scope.recommended}`,

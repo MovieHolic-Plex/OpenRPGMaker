@@ -6,7 +6,7 @@
 // 2026-10-21 다시 찍음: 폴른 스타 새 타이틀 키아트(감독 선택)·아스트라 오프닝 재연출 판(데모를 다듬는 브랜치의 스냅숏에서 찍었다).
 // 소개 글은 하는 사람 기준 한 줄이다 — 「96px 보스전」「30×24 맵」 같은 만든 사람 수치는 쓰지 않는다.
 
-export type BuiltinGameId = "chrono-bell" | "emerald-crown" | "first-love";
+export type BuiltinGameId = "chrono-bell" | "emerald-crown" | "first-love" | "storm-bastion";
 
 export type BuiltinGame = {
   readonly id: BuiltinGameId;
@@ -48,6 +48,14 @@ export const BUILTIN_GAMES: readonly BuiltinGame[] = [
     description: "첫 출근 날, 사수로 배정된 사람은 10년 전 그 선배였다. 그런데 그는 「처음 뵙겠습니다」라고 했다.",
     cover: ART + "firstlove-title.webp",
     frames: [ART + "firstlove-title.webp", ART + "firstlove-op1.webp", ART + "firstlove-konbini.webp", ART + "firstlove-flashback.webp"],
+  },
+  {
+    id: "storm-bastion",
+    title: "폭풍의 수문 요새",
+    genre: "현장 커맨드 전술 RPG · 약 5분 · 엔딩 2개",
+    description: "화면 전환 없이 걷던 해자 위에서 수면 연쇄 감전과 삼각 합체기로 거대 수호 거신에 맞선다.",
+    cover: ART + "storm-title.webp",
+    frames: [ART + "storm-title.webp", ART + "storm-moat.webp", ART + "storm-boss.webp"],
   },
 ];
 
