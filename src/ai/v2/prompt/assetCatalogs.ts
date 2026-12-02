@@ -4,6 +4,7 @@
 import type { Project } from "@/project/types";
 import type { RequestIntent } from "../request/intent";
 import type { GameTopic } from "../request/topics";
+import { FALLEN_TIERS } from "../request/toolGroups";
 import { CC0_ICON_ASSETS } from "@/assets/cc0IconAssets";
 import { listMonsterResources } from "@/assets/monsterResourceCatalog";
 import { GENERATED_EFFECT_SHEETS, generatedEffectDatabaseAnimationId } from "@/assets/generatedEffectSheets";
@@ -375,6 +376,7 @@ const BATTLE_BACKDROP_TOPICS: ReadonlySet<GameTopic> = new Set(["battle", "boss"
 const OPENING_BACKDROP_TOPICS: ReadonlySet<GameTopic> = new Set(["opening", "ending", "gameOver"]);
 const PROP_TOPICS: ReadonlySet<GameTopic> = new Set(["search", "examine", "chest", "storage", "door", "lockDoor"]);
 const HERO_TOPICS: ReadonlySet<GameTopic> = new Set(["hero"]);
+const WINDOWSKIN_TOPICS: ReadonlySet<GameTopic> = new Set(["opening", "readingAids", "gauge"]);
 
 /**
  * 이번 턴의 선언/의도(wholeGame · topics · audio)에 해당하는 에셋 카탈로그 카드만 돌려준다.
@@ -383,6 +385,11 @@ const HERO_TOPICS: ReadonlySet<GameTopic> = new Set(["hero"]);
 export function assetCatalogCardsFor(project: Project, intent: RequestIntent, currentMapId?: string): string[] {
   const out: string[] = [];
   const hasTopic = (set: ReadonlySet<GameTopic>) => intent.topics.some((t) => set.has(t));
+  const hasKit = (kit: string) => intent.tools.fallen.some((i) => FALLEN_TIERS[i]?.kit === kit);
+  const wantsWindowskin = intent.wholeGame
+    || hasTopic(WINDOWSKIN_TOPICS)
+    || hasKit("hud_menu")
+    || hasKit("speech_bubbles");
 
   if (!intent.audio.only) {
     if (intent.wholeGame || hasTopic(ICON_TOPICS)) out.push(iconCatalogCard(project));
@@ -396,7 +403,7 @@ export function assetCatalogCardsFor(project: Project, intent: RequestIntent, cu
       if (!intent.wholeGame && !intent.job.people) out.push(peopleCharsetCatalog(project, currentMapId));
     }
     if (hasTopic(PROP_TOPICS)) out.push(interactivePropCatalogCard(project, currentMapId));
-    out.push(windowskinCatalogCard(project));
+    if (wantsWindowskin) out.push(windowskinCatalogCard(project));
   }
   if (intent.audio.music) out.push(bgmCatalogCard(project));
   if (intent.audio.sound) out.push(seCatalogCard(project));

@@ -9,7 +9,7 @@ import { JOSEON_CARD } from "../place/builders/joseon";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
 import { STEAMPUNK_CARD } from "../place/builders/steampunk";
 import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
-import { peopleCardFor } from "../place/people";
+import { PEOPLE_CARD, peopleCardFor } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
@@ -101,8 +101,8 @@ function smallJobCards(intent: RequestIntent, project: Project, currentMapId?: s
   return [...(intent.job.people ? [peopleCardFor(project, currentMapId)] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
 }
 
-function worldCards(project: Project, currentMapId?: string): readonly string[] {
-  return [peopleCardFor(project, currentMapId), EVENT_CARD, DRAW_OBJECT_CARD];
+function worldCards(project: Project, currentMapId?: string, includePeopleCatalog = false): readonly string[] {
+  return [includePeopleCatalog ? peopleCardFor(project, currentMapId) : PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
 }
 
 /**
@@ -112,10 +112,11 @@ function worldCards(project: Project, currentMapId?: string): readonly string[] 
 export function knowledgeCards(project: Project, currentMapId?: string, task?: string, projectKey?: string, options?: V2PromptOptions): string[] {
   const intent = classifyRequest(task, project);
   const lean = leanPromptFor(project, task);
+  const includePeopleCatalog = intent.wholeGame || intent.job.people || intent.topics.includes("hero");
   // 이 게임의 세계(게임마다 다른 칩셋 한 벌) — 청사진 카드 바로 뒤에 싣는다. 구성기 세계면 장소 설계 카드는 싣지 않는다.
   const world = worldForRequest(project, projectKey, task);
   const composed = isComposedWorld(world);
-  const cards = lean ? smallJobCards(intent, project, currentMapId) : composed ? worldCards(project, currentMapId) : v2Cards(projectKey, task, project, currentMapId);
+  const cards = lean ? smallJobCards(intent, project, currentMapId) : composed ? worldCards(project, currentMapId, includePeopleCatalog) : v2Cards(projectKey, task, project, currentMapId, includePeopleCatalog);
   // 청사진은 핵심 지시 바로 뒤에 박아 매 모델 차례가 대조하게 한다. 청사진 쓰는 법(카드)은 게임 하나를 짓는 턴과 장소를 짓는 턴에만 싣는다.
   const blueprintCard = intent.wholeGame || (!!project.gameBlueprint && !lean);
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.

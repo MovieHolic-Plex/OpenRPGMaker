@@ -90,9 +90,10 @@ function bossTroop(run: BuildRun, spec: BossEncounterSpec["boss"], warnings: str
     if (exactRes) {
       const existingByArt = project.database.enemies.find((e) => e.monsterResourceId === exactRes.resourceId);
       if (existingByArt) return ensureFoeTroop(run, existingByArt.id, "boss", pickTroops(project, undefined).boss, spec.name);
-      const slug = exactRes.resourceId.replace(/[^a-z0-9]+/giu, "_").replace(/^_|_$/gu, "").slice(0, 32) || "custom";
-      const enemyId = `enemy_v2_boss_${slug}`;
-      const troopId = `troop_v2_boss_${slug}`;
+      const slug = exactRes.resourceId.replace(/[^a-z0-9]+/giu, "_").replace(/^_|_$/gu, "").slice(0, 24) || "custom";
+      const hash = [...exactRes.resourceId].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(36).slice(0, 6);
+      const enemyId = `enemy_v2_boss_${slug}_${hash}`;
+      const troopId = `troop_v2_boss_${slug}_${hash}`;
       const made = run.call("upsert_enemy", { enemy: { id: enemyId, name: spec.name, monsterResourceId: exactRes.resourceId, stats: { maxHp: 120, attack: 20, defense: 10, mind: 12, agility: 12 } }, role: "boss" });
       if (made.ok) {
         const tr = run.call("upsert_troop", { troop: { id: troopId, name: spec.name, enemyIds: [enemyId] } });

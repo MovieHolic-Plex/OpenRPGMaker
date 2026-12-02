@@ -247,7 +247,7 @@ export const MUSIC_AUTHORING_TOOLS:readonly ToolDefinition[]=[
     // bgs 는 resourceId 를 비우면 그 맵 환경음을 끈다 — 다른 역할은 리소스가 필요하다.
     const kind=SOUND_ROLES.has(role)?'sound':'music';
     const rawId=(role==='bgs'||role==='map-battle')&&(args.resourceId===undefined||args.resourceId==='')?'':text(args.resourceId);
-    const id=rawId?expandAudioShorthand(rawId,kind):'';
+    const id=rawId?(listAudioResources(kind,p).some(r=>r.id===rawId)?rawId:expandAudioShorthand(rawId,kind)):'';
     if(id)playable(p,id,kind);
     if(role==='se'){
       const cue=normalizeStoreSoundCue(args.cue);

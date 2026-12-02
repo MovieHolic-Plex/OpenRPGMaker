@@ -1204,17 +1204,21 @@ function coerceMonsterFieldItem(record: ItemRecord, warnings: string[]): void {
 function resolveIconResourceId(project: Project, record: { iconResourceId?: string }, label: string, warnings: string[]): void {
   const raw = record.iconResourceId;
   if (!raw) return;
-  const requested = expandIconShorthand(raw);
-  record.iconResourceId = requested;
   const resourceIds = collectResourceIds(project);
-  if (resourceIds.has(requested)) return;
+  if (resourceIds.has(raw)) return;
   const sibling = [...project.database.items, ...project.database.equipment]
-    .find((entry) => entry.id === requested && entry.iconResourceId && resourceIds.has(entry.iconResourceId));
+    .find((entry) => entry.id === raw && entry.iconResourceId && resourceIds.has(entry.iconResourceId));
   if (sibling?.iconResourceId) {
     record.iconResourceId = sibling.iconResourceId;
-    warnings.push(`${label}.iconResourceId "${requested}" 는 그림 id 가 아니라 레코드 id 라 그 레코드의 그림 "${sibling.iconResourceId}" 로 바꿨습니다.`);
+    warnings.push(`${label}.iconResourceId "${raw}" 는 그림 id 가 아니라 레코드 id 라 그 레코드의 그림 "${sibling.iconResourceId}" 로 바꿨습니다.`);
     return;
   }
+  const expanded = expandIconShorthand(raw);
+  if (expanded !== raw && resourceIds.has(expanded)) {
+    record.iconResourceId = expanded;
+    return;
+  }
+  const requested = expanded;
   delete record.iconResourceId;
   const word = requested.replace(/^(item|equip|icon)_/u, "").split(/[_-]/u)[0] ?? "";
   const close = word ? [...resourceIds].filter((id) => id.includes(word)).slice(0, 6) : [];
