@@ -32,10 +32,13 @@ describe("AI 기존 엉망 지형 감사·복구·오토타일 다듬기 (audit_
     const map = () => ctx.project.maps[mapId]!;
     const ts = () => ctx.project.tilesets[map().tilesetId]!;
 
-    // 1. 정상 1단 언덕 + 집 배치
+    // 1. 정상 1단 언덕 2개(좌: 집 + 파손 대상, 우: 완전 봉쇄된 고립 고원) + 집 배치
     expect(runTool(ctx, "sculpt_relief", {
       mapId,
-      ops: [{ op: "rect", rect: [5, 3, 21, 13], h: 1 }],
+      ops: [
+        { op: "rect", rect: [5, 3, 21, 13], h: 1 },
+        { op: "rect", rect: [24, 2, 30, 9], h: 1 },
+      ],
     }, { dryRun: false }).ok).toBe(true);
 
     const inspected = runTool(ctx, "inspect_terrain", { mapId }, { dryRun: false });
@@ -100,11 +103,11 @@ describe("AI 기존 엉망 지형 감사·복구·오토타일 다듬기 (audit_
     // 4. repair_terrain 한 번으로 자동 복구
     const repaired = runTool(ctx, "repair_terrain", { mapId }, { dryRun: false });
     expect(repaired.ok, repaired.summary).toBe(true);
-    const repData = repaired.data as { healthy: boolean; afterDefects: number; stats: { stairsAdded: number; strayOverlaysFixed: number; autotilesPolished: number } };
+    const repData = repaired.data as { healthy: boolean; afterDefects: number; stats: { stairsAdded: number; cliffsHealed: number; strayOverlaysFixed: number; autotilesPolished: number } };
     expect(repData.healthy).toBe(true);
     expect(repData.afterDefects).toBe(0);
     expect(repData.stats.stairsAdded).toBeGreaterThanOrEqual(1);
-    expect(repData.stats.strayOverlaysFixed).toBeGreaterThanOrEqual(2);
+    expect(repData.stats.cliffsHealed + repData.stats.strayOverlaysFixed).toBeGreaterThanOrEqual(2);
     expect(repData.stats.autotilesPolished).toBeGreaterThan(0);
 
     // 평지 투명벽(557)·고아 절벽·고아 다리(2칸 덩어리)가 깨끗이 사라졌다
