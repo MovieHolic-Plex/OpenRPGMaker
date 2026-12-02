@@ -441,14 +441,20 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   };
   const loadHeroPhotoFile = async (file: File | undefined): Promise<void> => {
     if (!file || busy || !file.type.startsWith("image/")) return;
+    heroPreviewSeq += 1;
+    const seq = heroPreviewSeq;
     try {
       const nextPhoto = await shrinkReferenceImage(file);
+      if (seq !== heroPreviewSeq) return;
       const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+      const nextSprite = await synthesizeHeroPreviewSprite(nextPhoto, blade.heroSprite);
+      if (seq !== heroPreviewSeq) return;
       heroPhoto = nextPhoto;
-      heroPreviewSprite = await synthesizeHeroPreviewSprite(nextPhoto, blade.heroSprite);
+      heroPreviewSprite = nextSprite;
       pendingReaction = "photo";
       renderSlots([], false);
     } catch (error) {
+      if (seq !== heroPreviewSeq) return;
       console.warn("[start] 주인공 사진을 읽지 못했습니다:", error);
       setError("사진을 읽지 못했어요. PNG·JPG·WebP 이미지로 다시 시도해 주세요.");
     }
