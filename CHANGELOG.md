@@ -6,6 +6,21 @@
 
 <!-- releases -->
 
+## 0.510.0 — 2026-12-02
+
+### 주요 변경
+
+- **assets,object-gen-v2** — full-catalog P0 audit overhaul — 380 Carbon Medium remakes across 23 tilesets & 422 legacy P0s retired (#5715) (`79ea0e2`)
+- **ai,editor** — cut AI assistant send latency, stream/team input stalls, and pan P95 (#5714) (`70139cd`)
+
+### 기능
+
+- **assets,object-gen-v2** — full-catalog P0 audit overhaul — 380 Carbon Medium remakes across 23 tilesets & 422 legacy P0s retired (#5715) (`79ea0e2`)
+
+### 성능
+
+- **ai,editor** — cut AI assistant send latency, stream/team input stalls, and pan P95 (#5714) (`70139cd`)
+
 ## 0.509.0 — 2026-12-02
 
 ### 주요 변경
