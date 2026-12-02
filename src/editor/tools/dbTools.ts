@@ -45,6 +45,7 @@ import { monsterBattleStatsForSpecies, monsterSkillIdsAtLevel, monsterSpeciesByI
 import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { fillDefaultItemIcon } from "./defaultItemIcon";
 import { clearPlaceholderIcon, markPlaceholderIcon, type IconCollection } from "./itemIconTools";
+import { expandIconShorthand, expandMonsterShorthand } from "@/ai/v2/prompt/assetCatalogs";
 import { findOpeningStillScene, parseOpeningStill } from "@/project/openingStill";
 import { countLimitedRuntimeSupportCommands } from "@/project/lint/projectLint";
 import { ensureMonsterGraphic } from "./monsterGraphicAssignment";
@@ -1201,8 +1202,10 @@ function coerceMonsterFieldItem(record: ItemRecord, warnings: string[]): void {
 }
 
 function resolveIconResourceId(project: Project, record: { iconResourceId?: string }, label: string, warnings: string[]): void {
-  const requested = record.iconResourceId;
-  if (!requested) return;
+  const raw = record.iconResourceId;
+  if (!raw) return;
+  const requested = expandIconShorthand(raw);
+  record.iconResourceId = requested;
   const resourceIds = collectResourceIds(project);
   if (resourceIds.has(requested)) return;
   const sibling = [...project.database.items, ...project.database.equipment]
@@ -1832,8 +1835,10 @@ const upsertEnemy: ToolDefinition = {
     const repaired = repairRecordArgs("enemy", "enemy", rawArgs, enemyRecordSchema, upsertEnemy.parameters);
     const args = repaired.args;
     {
-      const chip = (args.enemy as { walkChip?: { characterResourceId?: unknown } } | undefined)?.walkChip;
+      const enemyObj = args.enemy as { walkChip?: { characterResourceId?: unknown }; monsterResourceId?: unknown } | undefined;
+      const chip = enemyObj?.walkChip;
       if (chip && typeof chip.characterResourceId === "string") chip.characterResourceId = heroCharacterResourceId(chip.characterResourceId.trim());
+      if (enemyObj && typeof enemyObj.monsterResourceId === "string") enemyObj.monsterResourceId = expandMonsterShorthand(enemyObj.monsterResourceId);
     }
     validateEnemyCombatPatch(args.enemy);
     validateEnemyReactions(draft, args.enemy);

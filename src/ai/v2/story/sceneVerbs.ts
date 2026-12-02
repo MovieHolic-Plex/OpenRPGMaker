@@ -36,6 +36,8 @@ import { findMapId } from "../loop/argGuard";
 import { nameScore } from "../todo/names";
 import { findBarSpot } from "../place/barSpot";
 import { findMap } from "./blueprint";
+import { listMonsterResources } from "@/assets/monsterResourceCatalog";
+import { expandMonsterShorthand } from "../prompt/assetCatalogs";
 
 type Obj = Record<string, unknown>;
 type Pt = { x: number; y: number };
@@ -81,6 +83,23 @@ function bossTroop(run: BuildRun, spec: BossEncounterSpec["boss"], warnings: str
   const project = run.ctx.project;
   if (spec.troopId && project.database.troops.some((t) => t.id === spec.troopId)) return spec.troopId;
   if (spec.troopId) warnings.push(`적 그룹 ${spec.troopId} 이 없다 — 이름으로 골랐다`);
+  // 모델이 [Available enemy/monster sprites] 의 monsterResourceId 를 boss.enemy 로 직접 넘긴 경우 그대로 쓴다.
+  if (spec.enemy) {
+    const exactMonsterId = expandMonsterShorthand(spec.enemy);
+    const exactRes = listMonsterResources(project).find((m) => m.resourceId === exactMonsterId);
+    if (exactRes) {
+      const existingByArt = project.database.enemies.find((e) => e.monsterResourceId === exactRes.resourceId);
+      if (existingByArt) return ensureFoeTroop(run, existingByArt.id, "boss", pickTroops(project, undefined).boss, spec.name);
+      const slug = exactRes.resourceId.replace(/[^a-z0-9]+/giu, "_").replace(/^_|_$/gu, "").slice(0, 32) || "custom";
+      const enemyId = `enemy_v2_boss_${slug}`;
+      const troopId = `troop_v2_boss_${slug}`;
+      const made = run.call("upsert_enemy", { enemy: { id: enemyId, name: spec.name, monsterResourceId: exactRes.resourceId, stats: { maxHp: 120, attack: 20, defense: 10, mind: 12, agility: 12 } }, role: "boss" });
+      if (made.ok) {
+        const tr = run.call("upsert_troop", { troop: { id: troopId, name: spec.name, enemyIds: [enemyId] } });
+        if (tr.ok) return troopId;
+      }
+    }
+  }
   const named = project.database.enemies.find((e) => nameScore(spec.name, String(e.name ?? "")) >= 3) ?? project.database.enemies.find((e) => nameScore(spec.enemy ?? spec.name, String(e.name ?? "")) > 0 && /^enemy_v2_boss_|^enemy_boss/.test(e.id));
   if (named) {
     const own = project.database.troops.find((t) => { const ids = [...(t.enemyIds ?? []), ...(t.members ?? []).map((m) => m.enemyId)]; return ids.length === 1 && ids[0] === named.id; });

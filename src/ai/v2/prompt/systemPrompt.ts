@@ -9,7 +9,7 @@ import { JOSEON_CARD } from "../place/builders/joseon";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
 import { STEAMPUNK_CARD } from "../place/builders/steampunk";
 import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
-import { PEOPLE_CARD } from "../place/people";
+import { peopleCardFor } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
@@ -31,6 +31,7 @@ import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORL
 import { isWorldPaceMap } from "@/project/worldMapPace";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
+import { assetCatalogCardsFor } from "./assetCatalogs";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
 import { storeAutoSearchActive } from "@/assetStore/storeAccess";
 
@@ -73,6 +74,7 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   return [
     ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []), ...(steampunk ? [STEAMPUNK_CARD] : []), ...(cyberpunk ? [CYBERPUNK_CARD] : []),
     ...(contract ? [SCENE_CARD] : []), ...byRequest,
+    ...assetCatalogCardsFor(project, intent, currentMapId),
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
     ...(storeAutoSearchActive() && !audio.only ? [STORE_AUTO_SEARCH_CARD] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),
@@ -93,13 +95,15 @@ export function smallJobCardKinds(project: Project, task: string): readonly Plac
   const intent = classifyRequest(task, project);
   return intent.scope !== "audio" && intent.job.people ? ["people"] : [];
 }
-function smallJobCards(intent: RequestIntent): string[] {
+function smallJobCards(intent: RequestIntent, project: Project, currentMapId?: string): string[] {
   if (intent.scope === "audio") return [];
   const events = intent.wholeGame || (!intent.job.moveOnly && (intent.scope !== "question" || intent.job.logic));
-  return [...(intent.job.people ? [PEOPLE_CARD] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
+  return [...(intent.job.people ? [peopleCardFor(project, currentMapId)] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
 }
 
-const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
+function worldCards(project: Project, currentMapId?: string): readonly string[] {
+  return [peopleCardFor(project, currentMapId), EVENT_CARD, DRAW_OBJECT_CARD];
+}
 
 /**
  * 지식 카드 — 청사진 쓰는 법·세계·변주·요청 종류별 카드·조건 카드. 지시문(buildV2SystemPrompt)과 선언 뒤 카드(turn/declare.ts)가 같은 함수를 쓴다:
@@ -111,7 +115,7 @@ export function knowledgeCards(project: Project, currentMapId?: string, task?: s
   // 이 게임의 세계(게임마다 다른 칩셋 한 벌) — 청사진 카드 바로 뒤에 싣는다. 구성기 세계면 장소 설계 카드는 싣지 않는다.
   const world = worldForRequest(project, projectKey, task);
   const composed = isComposedWorld(world);
-  const cards = lean ? smallJobCards(intent) : composed ? WORLD_CARDS : v2Cards(projectKey, task);
+  const cards = lean ? smallJobCards(intent, project, currentMapId) : composed ? worldCards(project, currentMapId) : v2Cards(projectKey, task, project, currentMapId);
   // 청사진은 핵심 지시 바로 뒤에 박아 매 모델 차례가 대조하게 한다. 청사진 쓰는 법(카드)은 게임 하나를 짓는 턴과 장소를 짓는 턴에만 싣는다.
   const blueprintCard = intent.wholeGame || (!!project.gameBlueprint && !lean);
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.

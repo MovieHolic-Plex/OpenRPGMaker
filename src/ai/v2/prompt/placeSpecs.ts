@@ -7,7 +7,7 @@ import { VILLAGE_CARD, villageCard } from "../place/builders/village";
 import { DUNGEON_CARD } from "../place/builders/dungeon";
 import { JP_CITY_CARD, JP_CITY_PRESETS_CARD } from "../place/builders/jpCity";
 import { MODERN_KR_CARD, MODERN_KR_PRESETS_CARD } from "../place/builders/modernCity";
-import { PEOPLE_CARD } from "../place/people";
+import { PEOPLE_CARD, peopleCardFor } from "../place/people";
 import { EVENT_CARD } from "../story/events";
 import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { JOSEON_CARD } from "../place/builders/joseon";
@@ -22,9 +22,13 @@ import { placeStyleCard } from "../place/placeStyles";
 /** 화풍 카드(모델이 style·preset 을 고른다) — 장소 카드 묶음 맨 앞. 조선·마법 학교·스팀펑크·사이버펑크·한국/일본 현대의 판 목록은 그 화풍을 처음 쓸 때 준다(STYLE_SPEC_KINDS). */
 export const PLACE_STYLE_CARD = placeStyleCard();
 export const V2_CARDS: readonly string[] = [PLACE_STYLE_CARD, INTERIOR_CARD, VILLAGE_CARD, DUNGEON_CARD, JP_CITY_CARD, MODERN_KR_CARD, PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
-/** 이 게임의 장소 카드 — 마을 카드의 종류 예 넷만 게임 열쇠·요청으로 다르다(villageCard). 열쇠도 요청도 없으면 V2_CARDS 그대로. */
-export function v2Cards(key = "", task = ""): readonly string[] {
-  return V2_CARDS.map((card) => (card === VILLAGE_CARD ? villageCard(key, task) : card));
+/** 이 게임의 장소 카드 — 마을 카드의 종류 예 넷과 사람 카드의 맵 화풍 캐릭세트 목록을 채운다. 열쇠·요청·프로젝트가 없으면 V2_CARDS 그대로. */
+export function v2Cards(key = "", task = "", project?: Project, currentMapId?: string): readonly string[] {
+  return V2_CARDS.map((card) => {
+    if (card === VILLAGE_CARD) return villageCard(key, task);
+    if (card === PEOPLE_CARD) return peopleCardFor(project, currentMapId);
+    return card;
+  });
 }
 
 /** 가벼운 지시문에서 처음부터 싣지 않는 장소 짓기 동사(toolExposure.ts 가 load_tools 로 돌린다). add_people·move_object 같은 작은 동사는 남긴다. */
@@ -62,7 +66,7 @@ export function placeSpecCards(kind: PlaceSpecKind, project?: Project, currentMa
     case "wizarding": return [WIZARDING_CARD];
     case "steampunk": return [STEAMPUNK_CARD];
     case "cyberpunk": return [CYBERPUNK_CARD];
-    case "people": return [PEOPLE_CARD];
+    case "people": return [peopleCardFor(project, currentMapId)];
     case "draw_object": return [DRAW_OBJECT_CARD];
     case "scene": return [SCENE_CARD];
     case "world_map": return [WORLD_MAP_CONCEPT];
