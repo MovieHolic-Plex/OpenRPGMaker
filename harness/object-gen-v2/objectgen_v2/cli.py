@@ -11,7 +11,13 @@ from pathlib import Path
 from .pack import build_store_pack
 from .palette import URBAN_SCALE_CLASSES, load_palette, verify_sprite
 from .sheet import build_contact_sheets, build_gallery_html
-from .terrain import manifest_liquid_map, verify_shared_seam_64, verify_vqa_receipts
+from .terrain import (
+    collect_liquid_sequence_inputs,
+    manifest_liquid_map,
+    verify_liquid_sequence_64,
+    verify_shared_seam_64,
+    verify_vqa_receipts,
+)
 
 
 def _collect_1x_pngs(target: Path) -> list[Path]:
@@ -156,6 +162,28 @@ def cmd_verify_terrain(args: argparse.Namespace) -> int:
             f"[{status}] {p.name:40s} dL={rep.oklab_dl_span:4.1f} adj={rep.adj_oklab_dl:4.2f} "
             f"seam={rep.subcell_seam_ratio:4.2f} b00_dL={rep.b00_body_l_diff:4.2f} "
             f"gradR={rep.b00_body_grad_ratio:4.2f} sub={rep.distinct_subcells:2d}{err_s}"
+        )
+
+    target_p = Path(args.path)
+    seq_map, seq_input_errs = collect_liquid_sequence_inputs(
+        pngs,
+        manifest_path=args.manifest,
+        force_liquid=bool(args.liquid),
+        target_dir=target_p if target_p.is_dir() else None,
+    )
+    for sid, err_msg in seq_input_errs:
+        failed += 1
+        print(f"[SEQ-FAIL] {sid:38s} {err_msg}")
+    for sid, seq_paths in seq_map.items():
+        srep = verify_liquid_sequence_64(seq_paths, series_id=sid)
+        s_status = "SEQ-PASS" if srep.ok else "SEQ-FAIL"
+        if not srep.ok:
+            failed += 1
+        s_err = f" | {'; '.join(srep.errors)}" if srep.errors else ""
+        print(
+            f"[{s_status}] {sid:38s} nf={srep.frames:2d} step={srep.mean_step_dl:4.2f} "
+            f"wrapR={srep.loop_wrap_ratio:4.2f} in/bd={srep.inner_border_motion_ratio:4.2f} "
+            f"subR={srep.subcell_motion_ratio:4.2f} flowD={srep.max_flow_delta}{s_err}"
         )
 
     if args.require_vqa:

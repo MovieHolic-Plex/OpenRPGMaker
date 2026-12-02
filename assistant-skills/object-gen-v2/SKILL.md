@@ -17,7 +17,7 @@ description: "Batch-produce authentic 16px-grid 3/4 top-down RPG objects, furnit
   - `npm run harness -- object-gen-v2 init-batch <배치폴더>`
   - `npm run harness -- object-gen-v2 verify <pieces폴더>` (기본 `fable-city.json` + `--no-pure-black` 강제)
   - `npm run harness -- object-gen-v2 verify <pieces폴더> --terrain` (바닥·지형 전용: `fable-city.json` 저대비 `ΔL <= 20.0`, `adj <= 3.2`, 순흑 금지 강제)
-  - `npm run harness -- object-gen-v2 verify-terrain <지면마스터폴더> --manifest <manifest.json> --require-vqa <vqa.json>` (64×64 공유 이음매 정밀 경계·래핑 경사도 + 지면 저대비 상한 + `--require-vqa` 해시 결박 `gemini-4-carbon (medium)` 적대적 VQA 1-Cycle 영수증 검증; 발광 용암·물 등 액체 마스터 단독 검증 시 `--liquid` 추가)
+  - `npm run harness -- object-gen-v2 verify-terrain <지면마스터폴더> --manifest <manifest.json> --require-vqa <vqa.json>` (64×64 공유 이음매 정밀 테두리·래핑 경사도 + 지면 저대비 상한 + 액체 시퀀스 루프 닫힘·호안/중심 광류 동기화(`SEQ-PASS`, `flowD <= 1`) + `--require-vqa` 해시 결박 `gemini-4-carbon (medium)` 적대적 VQA 1-Cycle 영수증 검증; 발광 용암·물 등 액체 마스터 단독 검증 시 `--liquid` 추가)
   - `npm run harness -- object-gen-v2 sheet <pieces폴더> --out <qa폴더> [--html] [--before-dir <구형폴더>]`
   - `npm run harness -- object-gen-v2 pack <spec.json> --out <pack폴더>`
   - `npm run harness -- object-gen-v2 sync status|export|import`
