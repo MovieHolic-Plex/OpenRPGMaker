@@ -181,7 +181,8 @@ function findObjectBox(project: Project, map: GameMap, word: string, room: RoomR
   const ts = project.tilesets[map.tilesetId];
   let best: { x0: number; y0: number; x1: number; y1: number; label: string; score: number } | undefined;
   // 1) structurePlacements 에 기록된 다중 타일 킷(표지판·집·기물)이면 전체 발자국을 그대로 쓴다.
-  for (const p of map.structurePlacements ?? []) {
+  //    단, declared(문·계단처럼 건물/벽 안의 정확한 칸 표시)가 주어졌을 때는 건물 전체 발자국으로 키우지 않는다.
+  if (!declared) for (const p of map.structurePlacements ?? []) {
     const kit = ts?.structureKits?.find((k) => k.id === p.kitId);
     const label = kit?.name ?? p.kitId;
     if (!aliases.some((a) => labelHasWord(label, a) || labelHasWord(p.kitId, a))) continue;
@@ -226,7 +227,7 @@ function findObjectBox(project: Project, map: GameMap, word: string, room: RoomR
         if (hit[n] && !seen[n]) { seen[n] = 1; q.push(n); }
       }
     }
-    if (q.some((idx) => hasUpperArt(idx))) {
+    if (!declared && q.some((idx) => hasUpperArt(idx))) {
       const expSeen = new Set<number>(q);
       const eq = [...q];
       let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
