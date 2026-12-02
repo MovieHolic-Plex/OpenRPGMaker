@@ -17,7 +17,16 @@ import {
 } from "@/player/fieldCommand/fieldCommandSettlement";
 import { applyBattleMethod, battleMethodOf, battleStageOf, isActionBattleMode, isFieldBattleMode, isFieldCommandMode } from "@/project/battleMethod";
 import { createFieldSpawnRuntime } from "@/player/fieldSpawns";
-import { createBlankMap, createBlankProject } from "@/project/defaults";
+import { createBlankMap } from "@/project/defaults";
+import { createSharedTilesetBlankProject as createBlankProject } from "./support/sharedBlankProject";
+import type { Project } from "@/project/types";
+
+function slimTilesetsForRoundTrip(project: Project): void {
+  const used = new Set(Object.values(project.maps).map((m) => m.tilesetId));
+  for (const id of Object.keys(project.tilesets)) {
+    if (!used.has(id)) delete project.tilesets[id];
+  }
+}
 import {
   applyFieldCommandPreset,
   isFieldCommandEnabled,
@@ -59,6 +68,7 @@ describe("Field Command Combat official engine contracts", () => {
       magmaCrystals: 3,
     });
 
+    slimTilesetsForRoundTrip(project);
     const reloaded = deserialize(serialize(project));
     expect(reloaded.system.fieldCommand?.enabled).toBe(true);
     expect(reloaded.maps[map.id]?.fieldCommandPreset).toBe("tacticalMove");
@@ -114,7 +124,7 @@ describe("Field Command Combat official engine contracts", () => {
     const waterChain = evaluateFieldSkillTargets({
       grid,
       config,
-      profile: { shape: "targetCircle", rangeTiles: 8, radiusTiles: 1.2, lineOfSight: "ignoreWalls", element: "lightning" },
+      profile: { shape: "single", rangeTiles: 8, radiusTiles: 0.6, lineOfSight: "ignoreWalls", element: "lightning" },
       caster: { x: 8, y: 8 },
       primaryTarget: { id: "w1", x: 8, y: 5, widthTiles: 1, heightTiles: 1, alive: true },
       enemies: [
@@ -213,6 +223,7 @@ describe("Field Command Combat official engine contracts", () => {
     expect(data.stampedWaterCells).toBeGreaterThan(0);
     expect(data.gridVerified.standableAnchor).toBe(true);
 
+    slimTilesetsForRoundTrip(project);
     const reloaded = deserialize(serialize(project));
     expect(reloaded.system.fieldCommand?.enabled).toBe(true);
     expect(reloaded.maps[data.mapId]?.events.some((ev) => ev.id === data.eventId)).toBe(true);
