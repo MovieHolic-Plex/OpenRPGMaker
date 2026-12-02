@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.515.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+### 기능
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
 ## 0.514.0 — 2026-12-02
 
 ### 주요 변경

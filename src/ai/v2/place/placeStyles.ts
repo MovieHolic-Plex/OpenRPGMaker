@@ -16,7 +16,7 @@ export interface PlaceStyle {
 /** 모델이 고르는 화풍 — 앞이 기본(fantasy). */
 export const PLACE_STYLES = [
   { id: "fantasy", about: "default medieval fantasy (Beodeul chipset): village, dungeon, cave, interior" },
-  { id: "joseon", about: "Joseon-dynasty / historical Korea (joseon_baram registered places): village, street, interior, cave, dungeon" },
+  { id: "joseon", about: "Joseon-dynasty / historical Korea (joseon_baram): author village/street in spec.villageCanvas (or built-in presets for interiors/caves/reference maps)" },
   { id: "kr-modern", about: "present-day Korea (Seoul etc., modern_city chipset): street, house, interior" },
   { id: "jp-modern", about: "present-day Japan (jp_city chipset): street, house, village" },
   { id: "wizarding", about: "magic school, Hogwarts-like (wizarding_world): interior, house, village, street" },

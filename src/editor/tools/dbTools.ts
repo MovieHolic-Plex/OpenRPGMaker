@@ -45,6 +45,7 @@ import { monsterBattleStatsForSpecies, monsterSkillIdsAtLevel, monsterSpeciesByI
 import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { fillDefaultItemIcon } from "./defaultItemIcon";
 import { clearPlaceholderIcon, markPlaceholderIcon, type IconCollection } from "./itemIconTools";
+import { expandIconShorthand, expandMonsterShorthand } from "@/assets/assetShorthand";
 import { findOpeningStillScene, parseOpeningStill } from "@/project/openingStill";
 import { countLimitedRuntimeSupportCommands } from "@/project/lint/projectLint";
 import { ensureMonsterGraphic } from "./monsterGraphicAssignment";
@@ -1201,17 +1202,23 @@ function coerceMonsterFieldItem(record: ItemRecord, warnings: string[]): void {
 }
 
 function resolveIconResourceId(project: Project, record: { iconResourceId?: string }, label: string, warnings: string[]): void {
-  const requested = record.iconResourceId;
-  if (!requested) return;
+  const raw = record.iconResourceId;
+  if (!raw) return;
   const resourceIds = collectResourceIds(project);
-  if (resourceIds.has(requested)) return;
+  if (resourceIds.has(raw)) return;
   const sibling = [...project.database.items, ...project.database.equipment]
-    .find((entry) => entry.id === requested && entry.iconResourceId && resourceIds.has(entry.iconResourceId));
+    .find((entry) => entry.id === raw && entry.iconResourceId && resourceIds.has(entry.iconResourceId));
   if (sibling?.iconResourceId) {
     record.iconResourceId = sibling.iconResourceId;
-    warnings.push(`${label}.iconResourceId "${requested}" 는 그림 id 가 아니라 레코드 id 라 그 레코드의 그림 "${sibling.iconResourceId}" 로 바꿨습니다.`);
+    warnings.push(`${label}.iconResourceId "${raw}" 는 그림 id 가 아니라 레코드 id 라 그 레코드의 그림 "${sibling.iconResourceId}" 로 바꿨습니다.`);
     return;
   }
+  const expanded = expandIconShorthand(raw);
+  if (expanded !== raw && resourceIds.has(expanded)) {
+    record.iconResourceId = expanded;
+    return;
+  }
+  const requested = expanded;
   delete record.iconResourceId;
   const word = requested.replace(/^(item|equip|icon)_/u, "").split(/[_-]/u)[0] ?? "";
   const close = word ? [...resourceIds].filter((id) => id.includes(word)).slice(0, 6) : [];
@@ -1832,8 +1839,10 @@ const upsertEnemy: ToolDefinition = {
     const repaired = repairRecordArgs("enemy", "enemy", rawArgs, enemyRecordSchema, upsertEnemy.parameters);
     const args = repaired.args;
     {
-      const chip = (args.enemy as { walkChip?: { characterResourceId?: unknown } } | undefined)?.walkChip;
+      const enemyObj = args.enemy as { walkChip?: { characterResourceId?: unknown }; monsterResourceId?: unknown } | undefined;
+      const chip = enemyObj?.walkChip;
       if (chip && typeof chip.characterResourceId === "string") chip.characterResourceId = heroCharacterResourceId(chip.characterResourceId.trim());
+      if (enemyObj && typeof enemyObj.monsterResourceId === "string") enemyObj.monsterResourceId = expandMonsterShorthand(enemyObj.monsterResourceId);
     }
     validateEnemyCombatPatch(args.enemy);
     validateEnemyReactions(draft, args.enemy);

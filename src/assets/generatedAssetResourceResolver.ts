@@ -29,6 +29,7 @@ import { resolveUndeadCharsetUrl } from "./undeadCharsets";
 import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
 import { resolveGiantAirshipCharsetUrl } from "./giantAirshipCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
+import { resolveJoseonCharsetUrl } from "./joseonCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
 import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
 import { resolveGeneratedEffectAssetUrl } from "./generatedEffectSheets";
@@ -298,6 +299,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveFarmingAssetUrl(resourceId) ??
     resolveOprnMonsterCharsetUrl(resourceId) ??
     resolveWizardingCharsetUrl(resourceId) ??
+    resolveJoseonCharsetUrl(resourceId) ??
     resolveHeroesCharsetUrl(resourceId) ??
     resolveFantasyPeopleCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??

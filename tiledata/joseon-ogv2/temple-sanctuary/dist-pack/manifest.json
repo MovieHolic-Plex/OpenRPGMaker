@@ -1,0 +1,3003 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Joseon Mountain Temple & Shamanic Sanctuary Objects (object-gen-v2 Carbon Medium",
+  "summary": "6 authentic 3/4 Joseon/Baram mountain temple, shamanic & celestial sanctuary objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "joseon",
+    "baram",
+    "temple",
+    "sanctuary",
+    "shamanic",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_joseon-ogv2-temple-sanctuary": {
+        "id": "tex_joseon-ogv2-temple-sanctuary",
+        "name": "joseon-ogv2-temple-sanctuary.png",
+        "kind": "tileset",
+        "blob": "15bd7702fd10527577397cb040626e926da09eec105a23794d4fb61eb5ed4135",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 95
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_joseon-ogv2-temple-sanctuary": {
+        "id": "ts_joseon-ogv2-temple-sanctuary",
+        "name": "Joseon Mountain Temple & Shamanic Sanctuary Objects (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_joseon-ogv2-temple-sanctuary"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 95,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "산사 단청 일주문 (1,1)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (2,1)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (3,1)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (4,1)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (5,1)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (1,2)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (2,2)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (3,2)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (4,2)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (5,2)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (1,3)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (2,3)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (3,3)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (4,3)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (5,3)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (1,4)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (2,4)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (4,4)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (5,4)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (1,5)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (2,5)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (4,5)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산사 단청 일주문 (5,5)",
+            "description": "Part of kit js-ogv2-tpl-iljumun. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "산사",
+              "일주문",
+              "단청",
+              "문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (1,1)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (2,1)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (3,1)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (4,1)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (1,2)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (2,2)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (3,2)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (4,2)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (1,3)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (2,3)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (3,3)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (4,3)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (1,4)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (2,4)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (3,4)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (4,4)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (1,5)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (2,5)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (3,5)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 범종각 & 대형 동종 (4,5)",
+            "description": "Part of kit js-ogv2-tpl-bell-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "범종각",
+              "범종",
+              "동종",
+              "전각"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (1,1)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (2,1)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (1,2)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (2,2)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (3,2)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (1,3)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (2,3)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (3,3)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (1,4)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (2,4)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (3,4)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (1,5)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (2,5)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화강암 5층 석탑 (3,5)",
+            "description": "Part of kit js-ogv2-tpl-pagoda5. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "석탑",
+              "5층석탑",
+              "화강암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (1,1)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (2,1)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (3,1)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (4,1)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (1,2)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (2,2)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (3,2)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (4,2)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (1,3)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (2,3)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (3,3)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (4,3)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (1,4)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (2,4)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (3,4)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (4,4)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (1,5)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (2,5)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (3,5)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "오색 천·금줄 감긴 거대 당산나무 (4,5)",
+            "description": "Part of kit js-ogv2-tpl-sacred-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "당산나무",
+              "서낭당",
+              "금줄",
+              "오색천",
+              "무속"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (1,1)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (2,1)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (3,1)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (1,2)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (2,2)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (3,2)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (1,3)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (2,3)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산중 석조 미륵불 & 향로 제단 (3,3)",
+            "description": "Part of kit js-ogv2-tpl-buddha-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "미륵불",
+              "불상",
+              "석불",
+              "제단",
+              "향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (1,1)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (2,1)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (3,1)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (1,2)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (2,2)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (3,2)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (1,3)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (2,3)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사찰 연등 아치 & 석등 (3,3)",
+            "description": "Part of kit js-ogv2-tpl-lotus-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "사찰",
+              "연등",
+              "석등",
+              "아치",
+              "조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "js-ogv2-tpl-iljumun",
+            "kind": "section",
+            "name": "산사 단청 일주문",
+            "width": 5,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  -1,
+                  17,
+                  18
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  19,
+                  20,
+                  -1,
+                  21,
+                  22
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산사 단청 일주문 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "사찰",
+                "산사",
+                "일주문",
+                "단청",
+                "문"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-tpl-bell-pavilion",
+            "kind": "section",
+            "name": "사찰 범종각 & 대형 동종",
+            "width": 4,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24,
+                  25,
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28,
+                  29,
+                  30
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32,
+                  33,
+                  34
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  35,
+                  36,
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40,
+                  41,
+                  42
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "사찰 범종각 & 대형 동종 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "사찰",
+                "범종각",
+                "범종",
+                "동종",
+                "전각"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-tpl-pagoda5",
+            "kind": "section",
+            "name": "화강암 5층 석탑",
+            "width": 3,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  45,
+                  46,
+                  47
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  48,
+                  49,
+                  50
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52,
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  54,
+                  55,
+                  56
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "화강암 5층 석탑 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "사찰",
+                "석탑",
+                "5층석탑",
+                "화강암"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-tpl-sacred-tree",
+            "kind": "section",
+            "name": "오색 천·금줄 감긴 거대 당산나무",
+            "width": 4,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58,
+                  59,
+                  60
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  61,
+                  62,
+                  63,
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  65,
+                  66,
+                  67,
+                  68
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  69,
+                  70,
+                  71,
+                  72
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74,
+                  75,
+                  76
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "오색 천·금줄 감긴 거대 당산나무 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "당산나무",
+                "서낭당",
+                "금줄",
+                "오색천",
+                "무속"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-tpl-buddha-shrine",
+            "kind": "section",
+            "name": "산중 석조 미륵불 & 향로 제단",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78,
+                  79
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81,
+                  82
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  83,
+                  84,
+                  85
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산중 석조 미륵불 & 향로 제단 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "사찰",
+                "미륵불",
+                "불상",
+                "석불",
+                "제단",
+                "향로"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-tpl-lotus-lantern",
+            "kind": "section",
+            "name": "사찰 연등 아치 & 석등",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  86,
+                  87,
+                  88
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93,
+                  94
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "사찰 연등 아치 & 석등 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "사찰",
+                "연등",
+                "석등",
+                "아치",
+                "조명"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "3d76847dca539daf2c3884b7272b93d6275501c58b4fe98c5648a0a15dfefc76"
+  ],
+  "blobs": [
+    {
+      "sha256": "15bd7702fd10527577397cb040626e926da09eec105a23794d4fb61eb5ed4135",
+      "mime": "image/png",
+      "bytes": 15872
+    },
+    {
+      "sha256": "3d76847dca539daf2c3884b7272b93d6275501c58b4fe98c5648a0a15dfefc76",
+      "mime": "image/png",
+      "bytes": 18938
+    }
+  ]
+}

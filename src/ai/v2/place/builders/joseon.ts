@@ -1,9 +1,7 @@
-// 조수 v2 조선(바람의나라풍) 장소 빌더 — 「조선·한양·사극·고려」 요청의 마을·실내·사냥터·동굴을 joseon_baram 번들 장소로 짓는다.
+// 조수 v2 조선(바람의나라풍) 장소 빌더 — 「조선·한양·사극·고려」 요청의 마을·실내·사냥터·동굴을 joseon_baram 으로 짓는다.
 //
-// 2026-10-28 스위트 조립 장부: 「조선 시대 한양에서 누명을 벗는 사극」 요청에 모델이 make_place({type:"village", style:"joseon"}) 를
-// 불렀는데 마을 빌더가 style 을 안 보고 버들항(유럽식 목조 집) 마을을 지었다. 주막·포도청도 판타지 실내 v5 였다.
-// 조선 칩셋으로 한 장을 짓는 결정론 경로는 등록 장소(import_region_reference — 마을 20호·실내 방 6·궁 내부 4·사냥터·동굴)뿐이라
-// 이 빌더는 모델이 고른 판(spec.preset — 2026-11-30 부터 낱말로 고르지 않는다)의 장소 하나를 가져온다. 모델은 칸·좌표를 쓰지 않는다. 고르지 못하는 것은 missingArt 로 알린다.
+// 2026-12-01 탈빌더 방향: 야외 마을·거리는 정적 스냅샷을 복붙하지 않고 모델이 spec.villageCanvas(곡선 길·강·연못·건물·담장·소품)로
+// 직접 설계하며, 실내 방·동굴·명시적 기준 장소(국내성 등)만 import_region_reference 로 가져온다.
 import { isBlankMap } from "@/editor/tools/mapEmptiness";
 import { askedPlaceTarget } from "../placeTarget";
 import { prepareTool } from "@/editor/tools/asyncToolRunner";
@@ -14,6 +12,17 @@ import { placeStyleOf, presetOf, presetLine, unknownPreset, type PlacePreset } f
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
 
 export const JOSEON_TILESET_ID = "joseon_baram";
+
+/** 모델이 직접 좌표·곡선 길·강·건물·소품을 쓴 평면 캔버스 배치가 왔는가(탈빌더 경로). */
+export function hasVillageCanvas(spec: PlaceSpec): boolean {
+  const c = spec.villageCanvas;
+  return !!c && typeof c === "object" && Array.isArray(c.surfaces) && Array.isArray(c.buildings) && (c.surfaces.length > 0 || c.buildings.length > 0);
+}
+
+/** 조선 야외 마을·거리 요청이 정적 스냅샷 판(preset)을 명시하지 않았고 아직 캔버스 배치도 안 줬는가 — make_place 가 카탈로그와 함께 한 번 되돌려 보내 직접 설계하게 한다. */
+export function wantsJoseonCanvas(spec: PlaceSpec): boolean {
+  return (spec.type === "village" || spec.type === "street") && placeStyleOf(spec) === "joseon" && !hasVillageCanvas(spec) && !presetOf(spec.preset, JOSEON_OUTDOOR_PRESETS);
+}
 
 type Pick = { readonly id: string; readonly label: string };
 const VILLAGE: Pick = { id: "joseon-v20-64x56", label: "조선 마을 20호" };
@@ -125,7 +134,98 @@ function target(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): { reuse
   return {};
 }
 
+const DOOR_ROOM_PREFER: Readonly<Record<string, RegExp>> = {
+  "joseon-in-inn-22x16": /jumak|inn/u,
+  "joseon-in-school-16x14": /seodang|seowon/u,
+  "joseon-in-office-17x15": /gwanah|giwa_house_6|giwa_house_5/u,
+  "joseon-in-smith-12x10": /smith/u,
+};
+
+/** 마을·도성 구역(zones)에 대응하는 실내 방을 가져와 어울리는 건물 문과 link_joseon_interior 로 잇는다. */
+function linkJoseonZoneDoors(
+  run: BuildRun,
+  spec: PlaceSpec,
+  mapId: string,
+  extraIds: string[],
+  warnings: string[],
+): string[] {
+  const linked: string[] = [];
+  const doors = [...joseonDoorsOfMap(run.ctx.project.maps[mapId]!)];
+  const used = new Set<string>();
+  for (const zone of spec.zones ?? []) {
+    const room = roomFor(zone.kind);
+    if (!room) continue;
+    const free = doors.filter((d) => !used.has(`${d.door[0]},${d.door[1]}`));
+    const door = free.find((d) => DOOR_ROOM_PREFER[room.id]?.test(d.piece)) ?? free[0];
+    if (!door) { warnings.push(`「${zone.purpose ?? zone.kind}」을 이을 건물 문이 남지 않았다`); continue; }
+    used.add(`${door.door[0]},${door.door[1]}`);
+    const link = run.call("link_joseon_interior", { mapId, door: { x: door.door[0], y: door.door[1] }, place: room.id, name: `${spec.name} · ${zone.purpose?.trim() || room.label}` });
+    const roomId = (link.data as { interiorMapId?: string } | undefined)?.interiorMapId;
+    if (!link.ok || !roomId) { warnings.push(`「${room.label}」 잇기 실패: ${String(link.summary ?? "").slice(0, 160)}`); continue; }
+    extraIds.push(roomId);
+    linked.push(`${door.name} 문 (${door.door[0]},${door.door[1]}) → ${room.label}`);
+  }
+  return linked;
+}
+
+function buildFromCanvas(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
+  const first = run.calls.length;
+  const warnings: string[] = [];
+  const canvas = spec.villageCanvas!;
+  const where = target(run, spec, previous);
+  if (where.refuse) return { ok: false, mapIds: previous?.result.mapIds ?? [], summary: where.refuse, warnings, missingArt: [], calls: [], state: previous?.result.state };
+  const reuse = where.reuse;
+  const existingMap = reuse ? run.ctx.project.maps[reuse] : undefined;
+  let reuseId: string | undefined;
+  let spare: string | undefined;
+  // 빈 시작 맵이 다른 칩셋이면 같은 id 로 다시 쓸 수 있게 비운다(같은 joseon_baram 이면 in-place 재사용).
+  if (reuse && existingMap && existingMap.tilesetId !== JOSEON_TILESET_ID) {
+    const tmp = run.call("create_map", { name: "임시", width: 3, height: 3, tilesetId: existingMap.tilesetId });
+    spare = tmp.ok ? (tmp.data as { mapId?: string } | undefined)?.mapId : undefined;
+    const removed = run.call("remove_map", { mapId: reuse });
+    if (removed.ok) reuseId = reuse;
+    else warnings.push(`빈 맵 ${reuse} 를 비우지 못해 새 맵에 지었다(${String(removed.summary ?? "").slice(0, 120)})`);
+  }
+  const sameTsReuse = reuse && existingMap && existingMap.tilesetId === JOSEON_TILESET_ID ? reuse : undefined;
+  const res = run.call("lay_village_canvas", {
+    canvas: { ...canvas, tilesetId: JOSEON_TILESET_ID },
+    tilesetId: JOSEON_TILESET_ID,
+    name: spec.name,
+    ...(sameTsReuse ? { mapId: sameTsReuse } : reuseId ?? where.newId ? { id: reuseId ?? where.newId } : {}),
+  });
+  if (spare && run.ctx.project.maps[spare]) run.call("remove_map", { mapId: spare });
+  const data = (res.data ?? {}) as { mapId?: string; entrance?: { x: number; y: number } | null; stats?: { buildingsCount?: number; doorsReachable?: number; doorsTotal?: number; bareGrassPct?: number } };
+  const mapId = data.mapId;
+  if (!res.ok || !mapId || !run.ctx.project.maps[mapId]) {
+    return { ok: false, mapIds: [], summary: `조선 마을 캔버스 시공 실패: ${String(res.summary ?? "").slice(0, 300)}`, warnings, missingArt: [], calls: run.calls.slice(first) };
+  }
+  warnings.push(...(res.warnings ?? []));
+  const project = run.ctx.project;
+  const map = project.maps[mapId]!;
+  const ent = data.entrance ?? entranceOf(project, map);
+  if ((reuseId ?? sameTsReuse) && (reuseId ?? sameTsReuse) === project.startMapId) {
+    run.call("set_start_position", { mapId, x: ent.x, y: ent.y });
+  }
+  const extraIds: string[] = [];
+  const linked = linkJoseonZoneDoors(run, spec, mapId, extraIds, warnings);
+  const entrance = project.startMapId === mapId && project.startPos ? { mapId, x: project.startPos.x, y: project.startPos.y } : { mapId, x: ent.x, y: ent.y };
+  const s = data.stats ?? {};
+  return {
+    ok: true,
+    mapIds: [mapId, ...extraIds],
+    entrance,
+    summary: `${spec.name}: 조선 칩셋(joseon_baram) 직접 설계 캔버스 (${map.width}×${map.height}, 건물 ${s.buildingsCount ?? 0}채, 문 도달 ${s.doorsReachable ?? 0}/${s.doorsTotal ?? 0}, 빈풀 ${s.bareGrassPct ?? 0}%)${linked.length ? ` + 들어갈 수 있는 집 ${linked.join(", ")}` : ""}`,
+    warnings,
+    missingArt: [],
+    calls: run.calls.slice(first),
+    state: { canvas: true, tilesetId: JOSEON_TILESET_ID },
+  };
+}
+
 function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBuildResult {
+  if ((spec.type === "village" || spec.type === "street") && hasVillageCanvas(spec)) {
+    return buildFromCanvas(run, spec, previous);
+  }
   const first = run.calls.length;
   const warnings: string[] = [];
   const pick = joseonPlaceFor(spec);
@@ -163,26 +263,9 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     if (!market.ok) warnings.push(`장터 좌판을 앉히지 못했다: ${String(market.summary ?? "").slice(0, 160)}`);
   }
   // 마을·도성의 구역이 방을 말하면(주막·관아·약방·서당…) 등록 방을 가져와 건물 문과 link_joseon_interior 로 잇는다.
-  // 문은 조각 이름이 방과 맞는 건물(주막 → 초가 jumak, 서당 → 기와 seodang, 관아 → 가장 큰 기와집) 먼저, 없으면 남은 문 차례로.
-  const linked: string[] = [];
-  if (spec.type === "village" || spec.type === "street") {
-    const doors = [...joseonDoorsOfMap(run.ctx.project.maps[mapId]!)];
-    const used = new Set<string>();
-    const prefer: Record<string, RegExp> = { "joseon-in-inn-22x16": /jumak|inn/u, "joseon-in-school-16x14": /seodang|seowon/u, "joseon-in-office-17x15": /gwanah|giwa_house_6|giwa_house_5/u, "joseon-in-smith-12x10": /smith/u };
-    for (const zone of spec.zones ?? []) {
-      const room = roomFor(zone.kind);
-      if (!room) continue;
-      const free = doors.filter((d) => !used.has(`${d.door[0]},${d.door[1]}`));
-      const door = free.find((d) => prefer[room.id]?.test(d.piece)) ?? free[0];
-      if (!door) { warnings.push(`「${zone.purpose ?? zone.kind}」을 이을 건물 문이 남지 않았다`); continue; }
-      used.add(`${door.door[0]},${door.door[1]}`);
-      const link = run.call("link_joseon_interior", { mapId, door: { x: door.door[0], y: door.door[1] }, place: room.id, name: `${spec.name} · ${zone.purpose?.trim() || room.label}` });
-      const roomId = (link.data as { interiorMapId?: string } | undefined)?.interiorMapId;
-      if (!link.ok || !roomId) { warnings.push(`「${room.label}」 잇기 실패: ${String(link.summary ?? "").slice(0, 160)}`); continue; }
-      extraIds.push(roomId);
-      linked.push(`${door.name} 문 (${door.door[0]},${door.door[1]}) → ${room.label}`);
-    }
-  }
+  const linked = (spec.type === "village" || spec.type === "street")
+    ? linkJoseonZoneDoors(run, spec, mapId, extraIds, warnings)
+    : [];
   // 방 여러 개(주막 + 뒷방): 둘째 구역부터 등록 방을 새 맵으로 가져와 첫 방 안쪽 자리와 create_transfer_pair 로 잇는다.
   const rooms: string[] = [pick.label];
   if (spec.type === "interior" && (spec.zones?.length ?? 0) > 1) {
@@ -226,12 +309,14 @@ export const JOSEON_BUILDER: PlaceBuilder = {
   prepare: async (spec) => {
     const rooms = spec.type === "interior" ? (spec.zones ?? []).slice(1).map((z) => (roomFor(z.kind) ?? HOUSE).id)
       : spec.type === "village" || spec.type === "street" ? (spec.zones ?? []).flatMap((z) => roomFor(z.kind)?.id ?? []) : [];
-    const ids = new Set([joseonPlaceFor(spec).id, ...rooms]);
+    const base = (spec.type === "village" || spec.type === "street") && (hasVillageCanvas(spec) || wantsJoseonCanvas(spec)) ? [] : [joseonPlaceFor(spec).id];
+    const ids = new Set([...base, ...rooms]);
     await Promise.all([...ids].map((id) => prepareTool("import_region_reference", { id })));
   },
   build,
 };
 
-export const JOSEON_CARD = "[Joseon style:joseon] Put style:\"joseon\" for any Joseon / Hanyang / historical-drama / Goryeo place — the code does not read names for this. Each place is one registered map; spec.preset picks it. " +
-  `village/street presets: ${presetLine(JOSEON_OUTDOOR_PRESETS)} (no preset = village or Gungnae by game key); features:["market"] adds market stalls; zones[].kind = a room preset id makes that building enterable (its room is imported and linked to a door). ` +
+export const JOSEON_CARD = "[Joseon style:joseon] Put style:\"joseon\" for any Joseon / Hanyang / historical-drama / Goryeo place — the code does not read names for this. " +
+  "For village/street: DO NOT pick a static preset by default — omit spec.preset and author a unique map yourself in spec.villageCanvas (your full 19-terrain + 359-kit catalog is included below / returned on first call; use curved paths, ellipses, L/U/courtyard hanok, multi-story inns, rocky cliffs, dark forests, docks, waterwheels, or fortress walls to match the theme). " +
+  `Built-in reference snapshots (use spec.preset ONLY when the user explicitly asks for that preset): ${presetLine(JOSEON_OUTDOOR_PRESETS)}; zones[].kind = a room preset id makes a building enterable (linked automatically to a door). ` +
   `interior presets (first room; extra rooms = zones[1..].kind): ${presetLine(JOSEON_ROOM_PRESETS)} (no preset = house). cave/dungeon presets: ${presetLine(JOSEON_WILD_PRESETS)}.`;

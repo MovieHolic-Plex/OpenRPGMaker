@@ -787,6 +787,60 @@
       "nativeSheet": "assets/generated/pixel-enemies/security-bot.png",
       "sha256": "58ebc224ca40d30cb01afd167c5fbc1ac39c8b1e78581b5703c32e0f1ae0821f",
       "grid": "5x4"
+    },
+    "generated-enemy-baram-squirrel": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-squirrel.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-squirrel.png",
+      "sha256": "2b592ec889f3150dd0652be24c98c15b37666ae2d899eb50fe5bf8c58ba4cfaf",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-fox": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-fox.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-fox.png",
+      "sha256": "619b82576d71fb164866fae81e748ed48672478ff70e3b3f00daa137fdb07eb4",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-deer": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-deer.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-deer.png",
+      "sha256": "e23c15d2326c447177d56ca36a55b76b55095913fa3457f39b3f1b589fdab81a",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-boar": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-boar.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-boar.png",
+      "sha256": "f1bcccd94e831b4c548b3f1786ea2bb9144f244d1af196b7f4fbdc55ca794d46",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-bear": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-bear.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-bear.png",
+      "sha256": "2bb2f3768fd3adcdb66ed5bae4fe3cf1b31b40647a2ef7494af5620fdec2749a",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-snake": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-snake.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-snake.png",
+      "sha256": "0c866c944204ec8dbab2181a122cbae7ad86d6c3aae9d1fc474d6bb146592805",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-dokkaebi": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-dokkaebi.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-dokkaebi.png",
+      "sha256": "0ddb443741ee8feb1b2416f9e3b8ff32510ad250275f53088011d6d4b1588e22",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-ghost": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-ghost.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-ghost.png",
+      "sha256": "7dfbfe25f73a6c9674d9473014b1ca415f9061ee4439fc0a7a2dc62202fb72b6",
+      "grid": "5x4"
+    },
+    "generated-enemy-baram-bandit": {
+      "url": "/assets/generated/pixel-enemy-portraits/baram-bandit.png",
+      "nativeSheet": "assets/generated/pixel-enemies/baram-bandit.png",
+      "sha256": "9bdda55221935a942e1049bbae5a399609d06e6956c32258d0af7096f8eb8988",
+      "grid": "5x4"
     }
   },
   "nativeArtCommits": [

@@ -1,0 +1,60 @@
+{
+  "packId": "joseon-ogv2-temple-sanctuary",
+  "title": "Joseon Mountain Temple & Shamanic Sanctuary Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 Joseon/Baram mountain temple, shamanic & celestial sanctuary objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["joseon", "baram", "temple", "sanctuary", "shamanic", "object-gen-v2", "3/4"],
+  "items": [
+    {
+      "id": "js-ogv2-tpl-iljumun",
+      "name": "산사 단청 일주문",
+      "w": 5,
+      "h": 5,
+      "block": [[0,4],[1,3],[1,4],[3,3],[3,4],[4,4]],
+      "tags": ["조선", "사찰", "산사", "일주문", "단청", "문"]
+    },
+    {
+      "id": "js-ogv2-tpl-bell-pavilion",
+      "name": "사찰 범종각 & 대형 동종",
+      "w": 4,
+      "h": 5,
+      "block": [[0,3],[1,3],[2,3],[3,3],[0,4],[1,4],[2,4],[3,4]],
+      "tags": ["조선", "사찰", "범종각", "범종", "동종", "전각"]
+    },
+    {
+      "id": "js-ogv2-tpl-pagoda5",
+      "name": "화강암 5층 석탑",
+      "w": 3,
+      "h": 5,
+      "block": [[0,3],[1,3],[2,3],[0,4],[1,4],[2,4]],
+      "tags": ["조선", "사찰", "석탑", "5층석탑", "화강암"]
+    },
+    {
+      "id": "js-ogv2-tpl-sacred-tree",
+      "name": "오색 천·금줄 감긴 거대 당산나무",
+      "w": 4,
+      "h": 5,
+      "block": [[1,3],[2,3],[0,4],[1,4],[2,4],[3,4]],
+      "tags": ["조선", "당산나무", "서낭당", "금줄", "오색천", "무속"]
+    },
+    {
+      "id": "js-ogv2-tpl-buddha-shrine",
+      "name": "산중 석조 미륵불 & 향로 제단",
+      "w": 3,
+      "h": 3,
+      "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],
+      "tags": ["조선", "사찰", "미륵불", "불상", "석불", "제단", "향로"]
+    },
+    {
+      "id": "js-ogv2-tpl-lotus-lantern",
+      "name": "사찰 연등 아치 & 석등",
+      "w": 3,
+      "h": 3,
+      "block": [[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]],
+      "tags": ["조선", "사찰", "연등", "석등", "아치", "조명"]
+    }
+  ]
+}
