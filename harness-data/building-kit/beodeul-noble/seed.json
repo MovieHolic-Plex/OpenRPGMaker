@@ -2337,11 +2337,11 @@
      "walls": [
       {
        "item": "wall.ivy",
-       "letters": "L W W W R"
+       "letters": "M W W W R"
       },
       {
        "item": "wall.ivy",
-       "letters": "L W D W R"
+       "letters": "M W D W R"
       }
      ],
      "band": "band.trim"
