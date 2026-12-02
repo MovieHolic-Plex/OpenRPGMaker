@@ -38,7 +38,8 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "simulate_battle", "upsert_actor", "generate_character_appearance", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
   "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
   "inspect_opening_timeline", "set_opening_caption", "author_forest_route",
-  // 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
+  // 지형 감사·복구·오토타일 다듬기 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
+  "audit_terrain", "repair_terrain", "polish_terrain",
   "sculpt_relief", "design_terrain", "place_terrain_ramp", "lay_terrain_road", "read_relief", "check_relief", "inspect_terrain", "check_terrain_access", "place_terrain_house",
   // TypeScript 이벤트 스크립트(2026-10-31, 새 도구라 기록 없음) — 로직 낱말(SCRIPT_TIER)이 맞는 요청에서만 처음부터 싣는다.
   // 쓰기 둘만 싣는다(2026-10-31 A/B: get_script_api·check_script·dry_run_script 를 처음부터 실으니 쓰기 앞뒤로 매번 불러 왕복이 늘었다).
@@ -240,6 +241,7 @@ const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "tile_erase", "show_map_region", "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
+  "audit_terrain", "repair_terrain", "polish_terrain", "sculpt_relief", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
   "list_spatial_designs", "stamp_object", "tile_erase", "show_map_region", "find_empty_ground", "furnish_outdoor_area",
   "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "inspect_terrain",
   "read_tileset_reference", "lay_beodeul_grass", "place_props", "paint_road", "paint_tiles", "set_tile_passability", "fill_region", "fill_region_wfc", "create_transfer_pair",

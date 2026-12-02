@@ -1263,7 +1263,7 @@ function roadFootprint(map: Pick<GameMap, "width" | "height">, points: readonly 
   return [...cells.values()];
 }
 
-function buildWaterTileSet(tileset: TilesetDef): Set<number> {
+export function buildWaterTileSet(tileset: TilesetDef): Set<number> {
   const set = new Set<number>();
   const baseWater = terrainMaterialTile(tileset, "water");
   if (baseWater !== undefined && baseWater >= 0) set.add(baseWater);
@@ -1481,8 +1481,11 @@ export function detectFlatTerrainMode(map: Pick<GameMap, "name" | "width" | "hei
   if (!tileset) return "outdoor";
   if (/dungeon|cave|동굴|던전/i.test(`${tileset.id} ${tileset.name}`) && !/beodeul_city/i.test(tileset.id)) return "dungeon";
   if (!map) return "outdoor";
+  const dSpec = resolveFlatCliffSpec(tileset, "dungeon");
+  const oSpec = resolveFlatCliffSpec(tileset, "outdoor");
   let dungeonCount = 0;
   let outdoorCount = 0;
+  let outdoorGrass = 0;
   const step = Math.max(1, Math.floor((map.width * map.height) / 180));
   for (let i = 0; i < map.lowerTiles.length; i += step) {
     const tile = map.lowerTiles[i] ?? -1;
@@ -1491,9 +1494,26 @@ export function detectFlatTerrainMode(map: Pick<GameMap, "name" | "width" | "hei
     const text = `${meta?.label ?? ""} ${(meta?.tags ?? []).join(" ")}`;
     if (/던전|동굴|용암|얼음굴|바위 채움|dungeon|cave/i.test(text)) dungeonCount += 1;
     else outdoorCount += 1;
+    if (oSpec && tile === oSpec.groundTile) outdoorGrass += 1;
+  }
+  let dungeonExclusiveHill = 0;
+  let outdoorExclusiveHill = 0;
+  if (dSpec && dSpec.hasDedicatedCliffSpec && oSpec && dSpec.groundTile !== oSpec.groundTile) {
+    for (let i = 0; i < map.lowerTiles.length; i += 1) {
+      const tile = map.lowerTiles[i] ?? -1;
+      if (tile < 0) continue;
+      const inD = dSpec.hillSignatureSet.has(tile);
+      const inO = oSpec.hillSignatureSet.has(tile);
+      if (inD && !inO) dungeonExclusiveHill += 1;
+      else if (inO && !inD) outdoorExclusiveHill += 1;
+    }
+    if (dungeonExclusiveHill > 0 && dungeonExclusiveHill > outdoorExclusiveHill) return "dungeon";
+    if (outdoorExclusiveHill > 0 && outdoorExclusiveHill >= dungeonExclusiveHill) return "outdoor";
   }
   if (dungeonCount >= 6 && dungeonCount > outdoorCount) return "dungeon";
-  if (map.lowerTiles.every((t) => t < 0) && /던전|동굴|지하|미궁|유적|dungeon|cave/i.test(map.name)) return "dungeon";
+  if (/던전|동굴|지하|미궁|유적|폐광|광산|dungeon|cave|mine/i.test(map.name)) {
+    if (map.lowerTiles.every((t) => t < 0) || (outdoorGrass === 0 && outdoorExclusiveHill === 0)) return "dungeon";
+  }
   return "outdoor";
 }
 
@@ -1533,7 +1553,7 @@ export function flatHillStats(
   };
 
   let best = evalSpec(primarySpec);
-  if (!style?.cliffStyle && isBeodeulCitySheet(tileset)) {
+  if (mode === "outdoor" && !style?.cliffStyle && isBeodeulCitySheet(tileset)) {
     for (const altStyle of ["snowfield", "desert-oasis", "mining-valley"] as const) {
       const altSpec = resolveFlatCliffSpec(tileset, mode, { cliffStyle: altStyle });
       if (!altSpec) continue;
@@ -1546,7 +1566,7 @@ export function flatHillStats(
   return { spec: best.spec, levels: best.levels, maxTier: best.maxTier, highCells: best.highCells, stairCells: best.stairCells };
 }
 
-function activeFlatCliffSpec(map: GameMap, tileset: TilesetDef, mode: "outdoor" | "dungeon", style?: FlatHillStyleOptions): FlatCliffSpec | null {
+export function activeFlatCliffSpec(map: GameMap, tileset: TilesetDef, mode: "outdoor" | "dungeon", style?: FlatHillStyleOptions): FlatCliffSpec | null {
   if (style?.cliffStyle || style?.groundStyle) return resolveFlatCliffSpec(tileset, mode, style);
   return flatHillStats(map, tileset, mode)?.spec ?? resolveFlatCliffSpec(tileset, mode);
 }
@@ -1563,6 +1583,8 @@ export function applyFlatHillGridToDraft(
     contextMode?: "outdoor" | "dungeon";
     reset?: boolean;
     clearLegacyCells?: Iterable<number>;
+    /** 정규화 결과가 0단인 칸 중 고아 절벽·테두리 잔재를 바닥 타일로 강제 복구할 셀 인덱스 목록. */
+    forceGroundCells?: Iterable<number>;
     clipRegion?: FlatClipRegion;
     cliffStyle?: FlatCliffStyle;
     groundStyle?: string;
@@ -1638,6 +1660,14 @@ export function applyFlatHillGridToDraft(
     for (let i = 0; i < total; i += 1) {
       if (!inClipRegion(i % w, Math.floor(i / w), clipRegion)) nextLevels[i] = prevLevels[i]!;
       if (nextLevels[i]! > maxTier) maxTier = nextLevels[i]!;
+    }
+  }
+
+  if (options?.forceGroundCells) {
+    for (const i of options.forceGroundCells) {
+      if (i >= 0 && i < total && !terrainLocked(draft.terrainDesign, i) && nextLevels[i] === 0) {
+        forceGround.add(i);
+      }
     }
   }
 

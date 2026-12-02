@@ -571,6 +571,27 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
   read_game_systems: { en: true, d: "Read battle rules, party, ESC menu rows, HUD, bestiary/map/badges and music links together, with mismatches marked." },
   get_title_screen: { en: true, d: "Read the title screen: title, background, logo, effects, intro order, transition." },
   get_project_summary: { en: true, d: "Read a project summary: title, maps (size, events), database counts, switches/variables, start, fonts, dialogue and battle window settings." },
+  // ── terrain audit, repair & 1:1 flat-grid sculpting (2026-12-02) ──────────
+  audit_terrain: {
+    en: true,
+    d: "Audit an existing map (or rect) for broken terrain: stray invisible collision overlays on flat ground, broken/unclosed cliff rims, sliced south cliffs, mismatched autotile seams, props/trees on water or cliff faces, orphan trees/bridges, 1-cell jagged water spurs, unreachable plateaus (with stair coords), uneven house foundations, and mixed legacy map.relief. Call first before repairing messy terrain.",
+    p: { mapId: "Map id.", rect: "Optional {x,y,w,h} region to audit (omit for whole map)." },
+  },
+  repair_terrain: {
+    en: true,
+    d: "Deterministically repair broken terrain on an existing map (or rect) while preserving houses, door fronts, events and locked cells. Default fixes run all passes: smoothWater → healCliffs (re-bakes clean 1:1 cliffs & clears orphan fragments) → cleanStrayOverlays (removes stray invisible walls & restores missing rim collisions) → cleanConflicts (clears props/trees on water/cliffs, orphan trees & dry-land bridges) → polishAutotiles (recomputes lakeshore/sand/dirt seams & waterDepth) → connectPlateaus (places stone stairs on unreachable hills). Returns before/after audit counts.",
+    p: {
+      mapId: "Map id.",
+      rect: "Optional {x,y,w,h} region to repair (omit for whole map).",
+      fixes: "Optional subset of ['cleanStrayOverlays','smoothWater','healCliffs','cleanConflicts','polishAutotiles','connectPlateaus']. Omit for all.",
+      migrateLegacyRelief: "Set true to convert legacy map.relief elevations into 1:1 flat-grid hills (locked cells stay intact).",
+    },
+  },
+  polish_terrain: {
+    en: true,
+    d: "Recompute stored lower-layer autotile masks (lakeshore, sand, dirt, grass borders) in the whole map or rect to smooth square/jagged seams. Leaves non-member ground, upper props and events untouched.",
+    p: { mapId: "Map id.", rect: "Optional {x,y,w,h} region (omit for whole map)." },
+  },
   // ── 1:1 flat-grid hill & terrain tools ────────────────────────────────────
   sculpt_relief: {
     en: true,

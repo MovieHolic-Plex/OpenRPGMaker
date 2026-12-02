@@ -167,11 +167,12 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
 ]);
 
 // tile_erase: 끝맺음 검사(gameChecks.ts «다리·출입구·방 쓰임»)가 «tile_erase 로 걷는다» 고 이르는데 v2 도구 풀에 없어 부를 수 없었다 — 이름으로 부르면 실린다.
-// 1:1 평지 격자 언덕·절벽·돌계단·지형 도로·고지 집 도구도 함께 노출해 v2 조수가 언덕 요청을 직접 시공할 수 있게 한다.
-const V2_TERRAIN_TOOLS: readonly string[] = [
-  "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain",
-  "read_relief", "check_relief", "inspect_terrain", "check_terrain_access",
-  "place_terrain_house",
+// 2026-12-02: 기존 엉망 지형 수정 능력 강화 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도로·고지 집 도구 전부를 terrain 묶음과 풀에 편입한다.
+export const V2_TERRAIN_TOOLS: readonly string[] = [
+  "audit_terrain", "repair_terrain", "polish_terrain",
+  "inspect_terrain", "read_relief", "sculpt_relief", "check_relief",
+  "design_terrain", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
+  "place_terrain_house", "resize_terrain_house_roof",
   "list_spatial_designs", "stamp_object", "fill_region", "tile_erase", "lay_beodeul_grass", "harmonize_beodeul_daylight",
 ];
 
@@ -233,7 +234,7 @@ export const TOOL_KITS = {
   mobile_controls: "mobile/touch controls", street_walkers: "passers-by walking the streets", jp_city: "Japanese city street and its interiors",
   modern_city: "modern office/downtown street", rooftop: "rooftop or observation deck", speech_bubbles: "speech-bubble dialogue",
   hud_menu: "field HUD and menu", horror: "horror kit (chase, darkness, hiding, game over)", store_assets: "search or install asset store packs (characters, faces, tilesets, objects, battlers, pictures)", face_gen: "generate custom character busts/faces (144px pixel-hd default or 256px smooth, face-gen skill)", store_reviews: "read store reviews of the published game",
-  store_replies: "reply to store reviews", store_news: "post store news / patch notes", terrain: "sculpt 1:1 flat-grid hills/cliffs/plateaus/stairs/ramps (sculpt_relief, design_terrain, place_terrain_ramp, lay_terrain_road), paint water, bridges or small details on a built map",
+  store_replies: "reply to store reviews", store_news: "post store news / patch notes", terrain: "audit/repair messy or broken terrain (audit_terrain, repair_terrain, polish_terrain), sculpt 1:1 flat-grid hills/cliffs/plateaus/stairs/ramps (sculpt_relief, design_terrain, place_terrain_ramp, lay_terrain_road), paint water, bridges or small details on a built map",
   dress: "fill an empty outdoor area with props",
 } as const;
 export type ToolKit = keyof typeof TOOL_KITS;

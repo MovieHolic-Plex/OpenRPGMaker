@@ -2,7 +2,7 @@
 // 게임 하나를 짓는 요청은 이 표를 쓰지 않는다(카드·도구를 통째로 싣는다). 못 맞춘 주제의 도구도 load_tools·이름 호출로 닿는다.
 import type { AudioAsk } from "./audio";
 import {  type CombatAsk } from "./combat";
-import { declaredKitTools, V2_DRESS_TOOLS, type ToolGroups } from "./toolGroups";
+import { declaredKitTools, V2_DRESS_TOOLS, V2_TERRAIN_TOOLS, type ToolGroups } from "./toolGroups";
 import { withoutClosedLifeToolNames } from "@/editor/tools/lifeSimClosure";
 
 /** 게임 카드 줄의 주제. */
@@ -124,11 +124,11 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const byTopic = [...(combat.encounters ? ["set_encounter_table"] : []), ...(facets.sells ? ["set_shop_stock"] : []), ...lists.flatMap((list) => list.slice(0, 1)), ...lists.flatMap((list) => list.slice(1))];
   const dress = groups.dress ? [...V2_DRESS_TOOLS, "move_object"] : [];
   const terrain = groups.terrain
-    ? ["sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "fill_region", "tile_erase", "stamp_object", "list_spatial_designs", "lay_beodeul_grass", "harmonize_beodeul_daylight"]
+    ? ["audit_terrain", "repair_terrain", "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "polish_terrain", "fill_region", "tile_erase", "stamp_object", "list_spatial_designs", "lay_beodeul_grass", "harmonize_beodeul_daylight"]
     : [];
   const sound = [...(audio.music ? ["recommend_bgm", "store_find_music", "store_install", "set_game_audio"] : []), ...(audio.sound ? ["store_find_sound", "store_install", "set_game_audio"] : [])];
   // declare_turn 으로 명시 선언한 FALLEN_TIERS 킷 도구(battle_guest·dialogue_polish·jp_city·modern_city·horror·store_assets 등)도 edit 범위에서 바로 실리게 한다.
-  const declaredKits = declaredKitTools(groups).filter((name) => !terrain.includes(name) && !dress.includes(name));
+  const declaredKits = declaredKitTools(groups).filter((name) => !terrain.includes(name) && !dress.includes(name) && !(groups.terrain && V2_TERRAIN_TOOLS.includes(name)));
   const store = groups.store ? groups.extra.filter((name) => name.startsWith("store_")) : [];
   const logic = facets.logic ? SMALL_LOGIC : [];
   // 소리를 말한 요청은 소리 도구가 주제 도구보다 먼저다 — 「엔딩 크레딧 음악 넣고 …」에서 곡 찾기·걸기가 글자 상한에 밀리지 않게.
