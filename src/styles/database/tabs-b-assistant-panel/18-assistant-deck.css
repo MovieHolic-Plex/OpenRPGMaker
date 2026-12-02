@@ -331,11 +331,13 @@ body.ai-studio-open .ai-team-sidebar { visibility: hidden; }
 @keyframes ai-deck-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 3px var(--accent-muted);
+    opacity: 1;
+    transform: scale(1);
   }
 
   50% {
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 6%, transparent);
+    opacity: 0.45;
+    transform: scale(1.18);
   }
 }
 

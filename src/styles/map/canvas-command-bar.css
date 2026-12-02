@@ -472,6 +472,6 @@
 }
 
 /* 칠하는 레이어에서는 포털 배지를 숨긴다(이벤트 레이어에서만 보인다) — canvasPortalBadges.ts 의 data-edit-layer. */
-body:has(.canvas-command-bar) .canvas-portal-overlay:not([data-edit-layer="event"]) {
+body.has-canvas-command-bar .canvas-portal-overlay:not([data-edit-layer="event"]) {
   display: none;
 }

@@ -233,6 +233,9 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
   syncSend();
   syncSelection();
   canvasArea.append(live, root);
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.add("has-canvas-command-bar");
+  }
   selectionSlot = slot;
   return {
     root,
@@ -250,6 +253,9 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
       if (selectionSlot === slot) selectionSlot = null;
       root.remove();
       live.remove();
+      if (typeof document !== "undefined" && document.body && !document.querySelector(".canvas-command-bar")) {
+        document.body.classList.remove("has-canvas-command-bar");
+      }
     },
   };
 }

@@ -3,7 +3,6 @@
  "file": "src/styles/map/ghost-phase-chip.css",
  "contested": {},
  "winners": {
-  "016e8cf8f957": "[map] ai-construction-chip-border 2.4s linear infinite",
   "079eb7c43be2": "[map] 999px",
   "0f3c086bd819": "[map] 2px",
   "141ee6c6afe3": "[map] 0 8px 24px var(--shadow-pop), inset 0 1px 0 var(--border-subtle)",

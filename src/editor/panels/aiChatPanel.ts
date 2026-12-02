@@ -1207,7 +1207,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const syncThreadChrome = (precomputedInfo?: ReturnType<typeof viewedThreadPresentation>): void => {
     const info = precomputedInfo ?? viewedThreadPresentation();
     setRailRoleNameHook(info.isLead ? "리드" : "워커");
-    backToLeadBar.hidden = info.isLead;
+    if (backToLeadBar.hidden !== info.isLead) backToLeadBar.hidden = info.isLead;
     if (!info.isLead) {
       const workerScope = info.homeLabel ? `${info.homeLabel} 워커 스레드` : "워커 스레드";
       if (backToLeadText.textContent !== workerScope) backToLeadText.textContent = workerScope;

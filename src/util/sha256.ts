@@ -163,6 +163,35 @@ export function sha256HexBytesSync(bytes: Uint8Array): string { return sha256Fal
  * 왜(2026-11-30 실측, 빈 새 프로젝트 + 마을 6개 · 91MB): 조수 첫 전송의 무거운 키 해시가 타일셋 글 7천만 자를 한 번에 잇고
  * (약 0.4s) UTF-8 로 바꾸고(약 0.5s) crypto.subtle 에 복사(약 0.3s)하느라 메인 스레드를 한 덩어리로 세웠다.
  */
+export interface StreamingSha256 {
+  updateText(text: string): void;
+  digestHex(): string;
+}
+
+/** Create a lightweight streaming SHA-256 hasher that encodes text chunks into a shared small buffer. */
+export function createSha256Hasher(): StreamingSha256 {
+  const hasher = new Sha256();
+  const encoder = textEncoder ??= new TextEncoder();
+  const buffer = textBuffer ??= new Uint8Array(TEXT_WINDOW * 3);
+  return {
+    updateText(value: string): void {
+      for (let start = 0; start < value.length;) {
+        let end = Math.min(start + TEXT_WINDOW, value.length);
+        if (end < value.length) {
+          const last = value.charCodeAt(end - 1);
+          if (last >= 0xd800 && last <= 0xdbff) end -= 1;
+        }
+        const { written } = encoder.encodeInto(start === 0 && end === value.length ? value : value.slice(start, end), buffer);
+        hasher.update(buffer, written);
+        start = end;
+      }
+    },
+    digestHex(): string {
+      return hasher.digestHex();
+    },
+  };
+}
+
 export async function sha256HexPiecesSliced(
   pieces: Iterable<string>,
   yieldNow: () => Promise<void>,
@@ -170,7 +199,8 @@ export async function sha256HexPiecesSliced(
 ): Promise<{ readonly hex: string; readonly length: number }> {
   const hasher = new Sha256();
   const encoder = new TextEncoder();
-  const buffer = new Uint8Array(TEXT_WINDOW * 3 + 3);
+  const SLICE_CHARS = 16 * 1024;
+  const buffer = new Uint8Array(SLICE_CHARS * 3 + 3);
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   let sliceStart = now();
   let length = 0;
@@ -193,7 +223,7 @@ export async function sha256HexPiecesSliced(
       text = text.slice(0, -1);
     }
     for (let start = 0; start < text.length;) {
-      let end = Math.min(start + TEXT_WINDOW, text.length);
+      let end = Math.min(start + SLICE_CHARS, text.length);
       if (end < text.length && isHighSurrogate(text.charCodeAt(end - 1))) end -= 1;
       const { written } = encoder.encodeInto(start === 0 && end === text.length ? text : text.slice(start, end), buffer);
       hasher.update(buffer, written);
