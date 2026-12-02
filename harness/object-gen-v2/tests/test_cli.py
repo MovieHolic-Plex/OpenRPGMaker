@@ -523,6 +523,43 @@ class ObjectGenV2CliTest(unittest.TestCase):
                 1,
             )
 
+            # Forced sequence sharing base_id with a manifest liquid entry must NOT overwrite the manifest sequence
+            collide_dir = t / "liq-collide-key"
+            collide_dir.mkdir()
+            for fi in range(4):
+                Image.open(seq_dir / f"canal-f{fi}.png").save(collide_dir / f"canal-f{fi}.png")  # valid 4f forced group
+            Image.open(seq_dir / "canal-f0.png").save(collide_dir / "pool-f0.png")
+            Image.open(seq_dir / "canal-f0.png").save(collide_dir / "pool-f1.png")  # frozen 2f manifest group named 'canal'
+            collide_manifest = collide_dir / "manifest.json"
+            collide_manifest.write_text(
+                json.dumps(
+                    {
+                        "terrains": [
+                            {"id": "canal", "frames": 2, "liquid": True, "masters": ["pool-f0.png", "pool-f1.png"]},
+                            {"id": "s0", "masters": ["canal-f0.png"]},
+                            {"id": "s1", "masters": ["canal-f1.png"]},
+                            {"id": "s2", "masters": ["canal-f2.png"]},
+                            {"id": "s3", "masters": ["canal-f3.png"]},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(collide_dir),
+                        "--liquid",
+                        "--manifest",
+                        str(collide_manifest),
+                        "--palette",
+                        str(PALETTE),
+                    ]
+                ),
+                1,
+            )
+
             # Calm shoreline foam must step continuously (<=1px per 8px repeat) across the f7->f0 wrap
             foam_frames = [
                 synthesize_basin_47(

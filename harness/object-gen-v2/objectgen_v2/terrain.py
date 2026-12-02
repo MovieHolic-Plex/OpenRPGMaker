@@ -311,10 +311,15 @@ def collect_liquid_sequence_inputs(
         else:
             doc = json.loads(mp.read_text(encoding="utf-8"))
             entries = doc.get("terrains") or doc.get("items") or []
+            seen_tids: set[str] = set()
             for item in entries:
                 if not isinstance(item, dict) or "id" not in item:
                     continue
                 tid = str(item["id"])
+                if tid in seen_tids:
+                    seq_errors.append((tid, "duplicate manifest terrain entry id"))
+                    continue
+                seen_tids.add(tid)
                 declared_frames = max(1, int(item.get("frames", 1)))
                 declared_pairs = resolve_manifest_masters(mp, item)
                 declared_paths = [p.resolve() for _rel, p in declared_pairs]
@@ -392,7 +397,13 @@ def collect_liquid_sequence_inputs(
                     )
                 )
                 continue
-            sequences[base_id] = [pair[1] for pair in indexed]
+            seq_key = base_id
+            if seq_key in sequences:
+                suffix = 1
+                while f"{base_id}#forced-{suffix}" in sequences:
+                    suffix += 1
+                seq_key = f"{base_id}#forced-{suffix}"
+            sequences[seq_key] = [pair[1] for pair in indexed]
 
     return sequences, seq_errors
 
