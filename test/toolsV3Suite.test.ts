@@ -346,24 +346,30 @@ describe("constructionToolsV3", () => {
       const ctx: ToolContext = { project: createBlankProject(), currentMapId: "", assistantRun: true };
       const made = runTool(ctx, "create_map", { name: "나무숲", width: 20, height: 14, tilesetId: "beodeul_city" });
       const mapId = (made.data as { mapId: string }).mapId;
-      for (const [kitId, x, y] of [
-        ["bd-tree-1a786c", 3, 2],
-        ["bd-obj-berry-bush", 10, 6],
+      let prevShadowCells = 0;
+      let prevShadowGrafts = 0;
+      for (const [kitId, x, y, expectedCells] of [
+        ["bd-tree-1a786c", 3, 2, 8],
+        ["bd-obj-berry-bush", 10, 6, 4],
       ] as const) {
         const res = runTool(ctx, "stamp_object", { objectId: `kit:beodeul_city/${kitId}`, mapId, x, y });
         expect(res.ok, `${kitId}: ${res.summary}`).toBe(true);
+        const ts = ctx.project.tilesets.beodeul_city!;
+        const map = ctx.project.maps[mapId]!;
+        const shadowGrafts = (ts.tileGrafts ?? []).filter((g) => g.sourceChipset === "tex_beodeul_tree_shadows");
+        expect(shadowGrafts.length - prevShadowGrafts, `${kitId} grafts`).toBe(expectedCells);
+        const shadowTileSet = new Set(shadowGrafts.map((g) => g.targetTile));
+        const laidNow = (map.lowerOverlayTiles ?? []).filter((t) => shadowTileSet.has(t)).length;
+        expect(laidNow - prevShadowCells, `${kitId} shadow cells`).toBe(expectedCells);
+        prevShadowCells = laidNow;
+        prevShadowGrafts = shadowGrafts.length;
       }
       const ts = ctx.project.tilesets.beodeul_city!;
-      const map = ctx.project.maps[mapId]!;
       const shadowGrafts = (ts.tileGrafts ?? []).filter((g) => g.sourceChipset === "tex_beodeul_tree_shadows");
-      expect(shadowGrafts.length).toBeGreaterThanOrEqual(8);
       for (const g of shadowGrafts) {
         expect(ts.priority[g.targetTile]).toBe("upper");
         expect(ts.passability[g.targetTile]).toEqual({ up: true, down: true, left: true, right: true });
       }
-      const shadowTileSet = new Set(shadowGrafts.map((g) => g.targetTile));
-      const laid = (map.lowerOverlayTiles ?? []).filter((t) => shadowTileSet.has(t)).length;
-      expect(laid).toBeGreaterThanOrEqual(8);
     }, 60_000);
 
     it("fill_region shape=circle: 9×9 박스 안 원만 채우고 모서리는 비운다(원형 호수)", () => {
