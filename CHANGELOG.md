@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.517.1 — 2026-12-02
+
+### 주요 변경
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+### 수정
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **editor** — remove redundant game-wide row from map tree (#5740) (`5c34a80`)
+
+</details>
+
 ## 0.517.0 — 2026-12-02
 
 ### 주요 변경
