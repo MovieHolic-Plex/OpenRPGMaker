@@ -379,7 +379,7 @@ export type CutsceneEmoteBeat = {
 /** 날씨 — 이벤트 명령 setWeather. 컷신이 끝나도 남는다. */
 export type CutsceneWeatherBeat = {
   readonly kind: "weather";
-  readonly weather: "none" | "rain" | "storm" | "snow" | "fog";
+  readonly weather: "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
   /** 0~1. 기본 0.5. */
   readonly intensity?: number;
   readonly durationMs?: number;
@@ -1767,7 +1767,7 @@ function referencedEventIds(beat: CutsceneBeat): readonly string[] {
   return [];
 }
 
-const WEATHER_BEAT_KINDS: ReadonlySet<string> = new Set(["none", "rain", "storm", "snow", "fog"]);
+const WEATHER_BEAT_KINDS: ReadonlySet<string> = new Set(["none", "rain", "storm", "snow", "fog", "meteor", "petals"]);
 
 /** 연출 비트의 고정 어휘 — 틀린 이름을 컴파일러가 조용히 기본값으로 바꾸면 조수는 실패를 모른다. */
 function validateStagingBeat(beat: CutsceneBeat, path: string, errors: string[]): void {

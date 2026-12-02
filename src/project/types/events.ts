@@ -423,7 +423,7 @@ export type LightingState = {
   readonly vignette?: number;
 };
 
-export type WeatherKind = "none" | "rain" | "storm" | "snow" | "fog";
+export type WeatherKind = "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
 
 export type EmoteTarget = "player" | { readonly eventId: string };
 

@@ -265,7 +265,7 @@ export type SceneExpectStep = {
   lightingAmbient?: number | { value: number; tolerance?: number };
   lightAt?: { x: number; y: number; expected?: boolean };
   lightCount?: number;
-  weatherKind?: "none" | "rain" | "storm" | "snow" | "fog";
+  weatherKind?: "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
   animationPlaying?: boolean;
   fieldSpawnCount?: number;
   spawnedCount?: number;
@@ -358,7 +358,7 @@ export interface SceneTestResult {
     readonly camera: { readonly cx: number; readonly cy: number; readonly session?: RuntimeCameraSessionState };
     readonly lightingAmbient: number;
     readonly lightCount: number;
-    readonly weatherKind: "none" | "rain" | "storm" | "snow" | "fog";
+    readonly weatherKind: "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
     readonly animationPlaying: boolean;
     readonly fieldSpawnCount: number;
     readonly spawnedCount: number;
@@ -513,7 +513,7 @@ const sceneExpectFields: Readonly<Record<keyof Omit<SceneExpectStep, "kind">, Sc
   lightingAmbient: value => sceneNumber(value) || sceneShape(value, { value: sceneNumber, tolerance: sceneNumber }, ["value"]),
   lightAt: value => sceneShape(value, { x: sceneCount, y: sceneCount, expected: sceneBoolean }, ["x", "y"]),
   lightCount: sceneCount,
-  weatherKind: value => value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog",
+  weatherKind: value => value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog" || value === "meteor" || value === "petals",
   animationPlaying: sceneBoolean, fieldSpawnCount: sceneCount, spawnedCount: sceneCount,
   pictureVisible: value => sceneText(value) || sceneShape(value, { id: sceneText, resourceId: sceneText }, ["id"]),
   bgmPlaying: sceneText, messageShown: sceneBoolean, gameOver: sceneBoolean,

@@ -99,6 +99,51 @@ interface PluginStateStore {
   replace(next: PluginJsonObject): void;
 }
 
+type PluginWeatherKind = "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
+
+type PluginBattleSide = "actor" | "enemy";
+
+interface PluginBattleBattlerSnapshot {
+  readonly id: string;
+  readonly recordId: string;
+  readonly side: PluginBattleSide;
+  readonly name: string;
+  readonly hp: number;
+  readonly maxHp: number;
+  readonly mp: number;
+  readonly maxMp: number;
+  readonly alive: boolean;
+  readonly states: readonly string[];
+}
+
+interface PluginBattleBridge {
+  /** Consumes MP from a battler (positive amount; clamped to [0, maxMp]). Requires "runtime:battle". */
+  consumeMp(side: PluginBattleSide, id: string, amount: number): void;
+  /** Changes battler MP by signed delta (clamped to [0, maxMp]). Requires "runtime:battle". */
+  changeMp(side: PluginBattleSide, id: string, delta: number): void;
+  /** Applies a database state ID to a battler. Requires "runtime:battle". */
+  applyState(side: PluginBattleSide, id: string, stateId: string): void;
+  /** Removes a database state ID from a battler. Requires "runtime:battle". */
+  removeState(side: PluginBattleSide, id: string, stateId: string): void;
+  /** Appends a single line to the battle log timeline. Requires "runtime:battle". */
+  log(message: string): void;
+  /** Requests a battle animation/FX on a target battler. Requires "runtime:battle". */
+  playFx(animationId: string, targetSide: PluginBattleSide, targetId: string): void;
+  /** Read-only snapshot of a battler in the active battle (matches instance id or recordId). Requires "runtime:battle". */
+  getBattler(side: PluginBattleSide, id: string): PluginBattleBattlerSnapshot | undefined;
+  /** Read-only snapshots of active battle participants. Requires "runtime:battle". */
+  listBattlers(side?: PluginBattleSide): readonly PluginBattleBattlerSnapshot[];
+}
+
+interface PluginFieldBridge {
+  /** Plays a map animation or field FX at tile coordinates (x, y). Requires "runtime:state". */
+  playFx(animationId: string, x: number, y: number): void;
+  /** Sets a session-only overlay tile on the current map (lowerOverlayTiles by default; -1 clears). Requires "runtime:state". */
+  setOverlayTile(x: number, y: number, tileId: number, layer?: "lower" | "upper"): void;
+  /** Requests a weather change on the field (intensity 0..1, optional transitionMs). Requires "runtime:state". */
+  setWeather(weather: PluginWeatherKind, intensity?: number, transitionMs?: number): void;
+}
+
 interface PluginRuntimeContext {
   readonly game: typeof game;
   readonly params: PluginParamValues;
@@ -107,6 +152,10 @@ interface PluginRuntimeContext {
   readonly globalMeta: PluginStateStore;
   /** Read-only view of Phase 4 authored project.pluginData[pluginId]. */
   readonly pluginData: Readonly<PluginJsonObject>;
+  /** Battle declarative command queue & battler snapshot bridge. Requires "runtime:battle". */
+  readonly battle: PluginBattleBridge;
+  /** Field presentation declarative command queue (FX, session overlay tiles, weather). Requires "runtime:state". */
+  readonly field: PluginFieldBridge;
   log(...values: unknown[]): void;
 }
 

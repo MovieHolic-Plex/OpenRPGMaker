@@ -37,7 +37,7 @@ export const EVENT_CARD =
   "walk{who,to} = walk (to = spot word or person's name; {x,y} only when needed) / " +
   "say{who,text} = line (empty who = narration) / appear{who,where?,looks?,talk?} = «pops» into spot (omitted where picks a road cell 4–8 away before walking to hero; talk = post-cutscene lines) / " +
   "face{who,toward} / wait{ms} / fade{dir:'in'|'out'} / " +
-  "tint{tone:'night'|'dusk'|'dawn'|'sepia'|'clear'} (persists until clear) / weather{weather:'rain'|'storm'|'snow'|'fog'|'none',intensity?:0~1} (real weather, not tint; persists) / shake{strength?,axis?,ms?} (vertical=quake/thud, horizontal=impact; not camera) / flash{color?,ms?} (not fade) / music{action:'bgm'|'se'|'bgs'|'stop'|'fade',query} (query = sound word; horror SFX synthesized) / emote{who,emote} (emotion icon over head, not a line) / camera{to} (spot/person/'x,y'/'back') / " +
+  "tint{tone:'night'|'dusk'|'dawn'|'sepia'|'clear'} (persists until clear) / weather{weather:'rain'|'storm'|'snow'|'fog'|'meteor'|'petals'|'none',intensity?:0~1} (real weather, not tint; persists) / shake{strength?,axis?,ms?} (vertical=quake/thud, horizontal=impact; not camera) / flash{color?,ms?} (not fade) / music{action:'bgm'|'se'|'bgs'|'stop'|'fade',query} (query = sound word; horror SFX synthesized) / emote{who,emote} (emotion icon over head, not a line) / camera{to} (spot/person/'x,y'/'back') / " +
   "look{who,as:'shadow'|'ghost'|'normal'} / vanish{who} = vanish like smoke (a «passing» shadow walks across and vanishes) / " +
   "clash{a,b,fighters?,rounds?,style?,pace?,mood?,finisher?} = 2-NPC or 3+ simultaneous melee on map (auto-approaches; duel/brawl/shove/cross; slow/normal/fast; comic/serious/heavy/desperate; kneel/fall/knockback; any NPC) / " +
   "particles{who?,preset,ms?} = burst particles / " +
@@ -567,7 +567,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         break;
       }
       case "weather": {
-        const kinds = ["rain", "storm", "snow", "fog", "none"];
+        const kinds = ["rain", "storm", "snow", "fog", "meteor", "petals", "none"];
         if (!kinds.includes(b.weather)) { warnings.push(`weather: 모르는 날씨 '${String(b.weather)}' — rain·storm·snow·fog·none.`); break; }
         const intensity = Math.min(1, Math.max(0.1, Number.isFinite(b.intensity) ? Number(b.intensity) : 0.6));
         out.push({ kind: "weather", weather: b.weather, intensity, durationMs: 1200 });

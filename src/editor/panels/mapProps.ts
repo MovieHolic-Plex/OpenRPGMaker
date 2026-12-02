@@ -2267,8 +2267,8 @@ function renderClimateTab(host: HTMLElement, map: import("@/project/types").Game
       }));
     if (climate?.mode !== "fixed") return;
     panel.append(climateSelectField("날씨", "map-climate-weather", climate.weather,
-      [{ id: "none", name: "맑음" }, { id: "rain", name: "비" }, { id: "snow", name: "눈" }, { id: "storm", name: "폭풍" }, { id: "fog", name: "안개" }], (value) => {
-        const weather = value as "none" | "rain" | "snow" | "storm" | "fog";
+      [{ id: "none", name: "맑음" }, { id: "rain", name: "비" }, { id: "snow", name: "눈" }, { id: "storm", name: "폭풍" }, { id: "fog", name: "안개" }, { id: "meteor", name: "유성우" }, { id: "petals", name: "꽃잎" }], (value) => {
+        const weather = value as import("@/project/types").WeatherKind;
         const current = store.getCurrent().maps[map.id]?.climate;
         setMapClimate(map.id, { ...(current?.mode === "fixed" ? current : climate), weather }); render();
       }), el("label", { class: "map-encounter-cond-cell", children: [

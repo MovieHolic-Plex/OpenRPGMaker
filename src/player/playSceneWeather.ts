@@ -15,6 +15,8 @@ import {
   isWeatherActive,
   normalizeWeatherParams,
   parseWeather,
+  sampleMeteorShower,
+  samplePetalParticles,
   stormFlashOpacity,
   weatherParticleCount,
   weatherToRuntimeString,
@@ -174,10 +176,81 @@ function renderWeather(scene: PlaySceneContext, params: WeatherParams): void {
     renderRainBuffer(graphics, params, width, height, scene.weatherClockMs ?? 0);
     return;
   }
+  if (plan.kind === "meteor") {
+    renderMeteor(graphics, params, width, height, scene.weatherClockMs ?? 0);
+    return;
+  }
+  if (plan.kind === "petals") {
+    renderPetals(graphics, params, width, height, scene.weatherClockMs ?? 0);
+    return;
+  }
   renderPrecipitation(graphics, params, width, height, scene.weatherClockMs ?? 0);
   if (plan.stormFlashOpacity > 0) {
     graphics.fillStyle(0xffffff, plan.stormFlashOpacity);
     graphics.fillRect(0, 0, width, height);
+  }
+}
+
+function renderMeteor(
+  graphics: Phaser.GameObjects.Graphics,
+  params: WeatherParams,
+  width: number,
+  height: number,
+  timeMs: number,
+): void {
+  const { streaks, twinkles } = sampleMeteorShower(params, width, height, timeMs, MAX_PARTICLES);
+  for (const star of twinkles) {
+    const arm = star.radius * 2.1;
+    graphics.lineStyle(0.7, star.color, star.alpha * 0.55);
+    graphics.lineBetween(star.x - arm, star.y, star.x + arm, star.y);
+    graphics.lineBetween(star.x, star.y - arm, star.x, star.y + arm);
+    graphics.fillStyle(star.color, star.alpha);
+    graphics.fillCircle(star.x, star.y, star.radius * 0.65);
+  }
+  for (const m of streaks) {
+    const midX = m.headX + (m.tailX - m.headX) * 0.45;
+    const midY = m.headY + (m.tailY - m.headY) * 0.45;
+    // Soft outer glowing tail
+    graphics.lineStyle(m.width * 1.9, m.glowColor, m.alpha * 0.28);
+    graphics.lineBetween(m.tailX, m.tailY, m.headX, m.headY);
+    // Bright leading core tail
+    graphics.lineStyle(m.width, m.color, m.alpha * 0.85);
+    graphics.lineBetween(midX, midY, m.headX, m.headY);
+    // Luminous meteor head + subtle halo
+    graphics.fillStyle(m.glowColor, m.alpha * 0.35);
+    graphics.fillCircle(m.headX, m.headY, m.width * 2.1);
+    graphics.fillStyle(0xffffff, m.alpha);
+    graphics.fillCircle(m.headX, m.headY, m.width * 0.95);
+  }
+}
+
+function renderPetals(
+  graphics: Phaser.GameObjects.Graphics,
+  params: WeatherParams,
+  width: number,
+  height: number,
+  timeMs: number,
+): void {
+  const petals = samplePetalParticles(params, width, height, timeMs, MAX_PARTICLES);
+  for (const p of petals) {
+    const cos = Math.cos(p.angle);
+    const sin = Math.sin(p.angle);
+    const dx = p.radiusX * cos;
+    const dy = p.radiusX * sin;
+    const px = -p.radiusY * sin;
+    const py = p.radiusY * cos;
+    if (p.depth > 0.62) {
+      graphics.fillStyle(p.color, p.alpha * 0.2);
+      graphics.fillCircle(p.x, p.y, p.radiusX * 1.45);
+    }
+    graphics.fillStyle(p.color, p.alpha);
+    graphics.beginPath();
+    graphics.moveTo(p.x + dx, p.y + dy);
+    graphics.lineTo(p.x + px, p.y + py);
+    graphics.lineTo(p.x - dx, p.y - dy);
+    graphics.lineTo(p.x - px, p.y - py);
+    graphics.closePath();
+    graphics.fillPath();
   }
 }
 

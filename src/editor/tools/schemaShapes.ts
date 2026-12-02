@@ -368,7 +368,7 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
     alpha: { type: "number", minimum: 0, maximum: 1, description: "look 비트: 불투명도 0~1(유령 0.5~0.7)" },
     reset: { type: "boolean", description: "look 비트: 먼저 원래 모습으로 되돌린 뒤 나머지 칸을 적용" },
     emote: { type: "string", enum: [...EMOTE_KINDS], description: "emote 비트: 머리 위 말풍선. 놀람=exclamation, 의문=question, 호감=heart, 화남=anger, 당황=sweat, 침묵=ellipsis, 잠=sleep, 깨달음=idea." },
-    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog"], description: "weather 비트: 날씨(컷신 뒤에도 남는다)" },
+    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog", "meteor", "petals"], description: "weather 비트: 날씨(컷신 뒤에도 남는다)" },
     // 진행 비트: switch{switchId|key,value} · transfer{mapId,x,y,facing,fade} · ending{endingId}
     switchId: { type: "string", description: "switch 비트: 켤 전역 스위치 id" },
     key: { type: "string", enum: ["A", "B", "C", "D"], description: "switch 비트: 이 이벤트의 셀프 스위치(switchId 대신)" },

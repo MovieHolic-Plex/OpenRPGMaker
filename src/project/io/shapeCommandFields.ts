@@ -905,7 +905,7 @@ function requireTransferFade(label: string, value: unknown): void {
 
 function requireWeatherKind(label: string, value: unknown): void {
   const kind = requireString(label, value);
-  if (kind === "none" || kind === "rain" || kind === "storm" || kind === "snow" || kind === "fog") return;
+  if (kind === "none" || kind === "rain" || kind === "storm" || kind === "snow" || kind === "fog" || kind === "meteor" || kind === "petals") return;
   throw new ProjectFormatError(`${label}가 잘못되었습니다.`);
 }
 

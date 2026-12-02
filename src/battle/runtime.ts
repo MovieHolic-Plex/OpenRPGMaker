@@ -122,6 +122,7 @@ import type {
   BattleEventPauseSnapshot,
   BattleEventPauseResponse,
   BattlePhase,
+  BattlePluginBridge,
   BattleRoundActionLogSnapshot,
   BattleRoundLogSnapshot,
   BattleResult,
@@ -135,6 +136,12 @@ import type {
   EquipmentUseTarget,
   TargetedActorCommand,
 } from "@/battle/types";
+import {
+  PLUGIN_LIMITS,
+  type PluginBattleAction,
+  type PluginBattleBattlerSnapshot,
+  type PluginBattleSide,
+} from "@/project/plugins/types";
 import { resolveBattleBackdrop } from "@/battle/battleBackdrop";
 import { hitFeelFromActionResult } from "@/battle/battlePose";
 import {
@@ -491,6 +498,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   const actionLog: BattleActionResultSnapshot[] = [];
   const timeline: BattleTimelineEntrySnapshot[] = [];
   const gimmicks = new BattleGimmickLedger();
+  const stateGrantedSkills = new Map<string, SkillId[]>();
   // 지금 실행 중인 명령의 번호. 명령이 시작될 때 올리고, 그동안 기록되는 엔트리에 찍는다(연출 묶음의 열쇠).
   let actionCounter = 0;
   let currentActionId: number | undefined;
@@ -642,6 +650,103 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   let turn = 0;
   let lastNotifiedGaugeTurn = battleFlow !== "strict" ? 1 : 0;
 
+  function findPluginBattler(side: PluginBattleSide, id: string): MutableBattler | undefined {
+    const pool = side === "actor" ? actors : enemies;
+    const exact = pool.find((entry) => entry.id === id);
+    if (exact) return exact;
+    const aliveRecord = pool.find((entry) => entry.recordId === id && entry.hp > 0);
+    if (aliveRecord) return aliveRecord;
+    return pool.find((entry) => entry.recordId === id);
+  }
+
+  function toPluginBattlerSnapshot(battler: MutableBattler, side: PluginBattleSide): PluginBattleBattlerSnapshot {
+    return {
+      id: battler.id,
+      recordId: battler.recordId,
+      side,
+      name: battler.name,
+      hp: battler.hp,
+      maxHp: battler.maxHp,
+      mp: battler.mp,
+      maxMp: battler.maxMp,
+      alive: battler.hp > 0,
+      states: [...battler.stateIds],
+    };
+  }
+
+  function executePluginBattleActions(actions: readonly PluginBattleAction[]): void {
+    if (result || cancelled) return;
+    const capped = actions.slice(0, PLUGIN_LIMITS.maxQueuedBattleActions);
+    const validStateIds = new Set(options.project.database.states.map((state) => state.id));
+    const validAnimIds = new Set(options.project.database.battleAnimations.map((anim) => anim.id));
+    for (const action of capped) {
+      switch (action.kind) {
+        case "changeMp": {
+          const battler = findPluginBattler(action.side, action.id);
+          if (!battler || !Number.isFinite(action.delta)) break;
+          const next = Math.max(0, Math.min(battler.maxMp, battler.mp + Math.trunc(action.delta)));
+          battler.mp = next;
+          break;
+        }
+        case "applyState": {
+          if (!validStateIds.has(action.stateId)) break;
+          const battler = findPluginBattler(action.side, action.id);
+          if (!battler || battler.hp <= 0) break;
+          applyStates(battler, battler, [{ stateId: action.stateId, chance: 100, operation: "add" }]);
+          break;
+        }
+        case "removeState": {
+          if (!validStateIds.has(action.stateId)) break;
+          const battler = findPluginBattler(action.side, action.id);
+          if (!battler) break;
+          applyStates(battler, battler, [{ stateId: action.stateId, chance: 100, operation: "remove" }]);
+          break;
+        }
+        case "log": {
+          const message = typeof action.message === "string" ? action.message.trim().slice(0, PLUGIN_LIMITS.maxBattleLogChars) : "";
+          if (!message) break;
+          recordTimeline({ kind: "special", side: "actor", message });
+          break;
+        }
+        case "playFx": {
+          const target = findPluginBattler(action.targetSide, action.targetId);
+          if (!target) break;
+          const animationId = typeof action.animationId === "string" ? action.animationId.trim() : "";
+          if (!animationId || (!validAnimIds.has(animationId) && !animationId.startsWith("fx:"))) break;
+          const anim = createBattleAnimationSnapshot(options.project.database.battleAnimations, animationId, target.id);
+          lastAnimation = anim;
+          recordTimeline({
+            kind: "special",
+            side: action.targetSide,
+            targetId: target.id,
+            animation: anim,
+          });
+          break;
+        }
+      }
+    }
+  }
+
+  const pluginBridge: BattlePluginBridge = {
+    getBattler(side, id) {
+      const battler = findPluginBattler(side, id);
+      return battler ? toPluginBattlerSnapshot(battler, side) : undefined;
+    },
+    listBattlers(side) {
+      const out: PluginBattleBattlerSnapshot[] = [];
+      if (!side || side === "actor") {
+        for (const actor of actors) out.push(toPluginBattlerSnapshot(actor, "actor"));
+      }
+      if (!side || side === "enemy") {
+        for (const enemy of enemies) {
+          if (!enemy.hidden) out.push(toPluginBattlerSnapshot(enemy, "enemy"));
+        }
+      }
+      return out;
+    },
+    executeActions: executePluginBattleActions,
+  };
+
   function applySkillLike(user: MutableBattler, target: MutableBattler, spec: SkillLikeEffect, skillId?: string) {
     const modify = options.pluginHooks?.onModifyDamage;
     if (!modify || spec.effect !== "damage") return rawApplySkillLike(user, target, spec);
@@ -657,7 +762,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
           damage,
           critical,
           magical: spec.statistic === "mind",
-        }),
+        }, pluginBridge),
     });
   }
   // 파티가 확정해 실행한 명령 수. 플레이어가 세는 「턴」의 정본이다 — gauge 의 turn 은 생존 배틀러
@@ -773,11 +878,11 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     const nextTurn = turn + 1;
     if (nextTurn > lastNotifiedGaugeTurn) {
       lastNotifiedGaugeTurn = nextTurn;
-      options.pluginHooks?.onTurnStart?.(nextTurn, options.troopId, battleEventState);
+      options.pluginHooks?.onTurnStart?.(nextTurn, options.troopId, battleEventState, pluginBridge);
     }
   }
-  options.pluginHooks?.onBattleStart?.(options.troopId, battleEventState);
-  if (battleFlow !== "strict") options.pluginHooks?.onTurnStart?.(1, options.troopId, battleEventState);
+  options.pluginHooks?.onBattleStart?.(options.troopId, battleEventState, pluginBridge);
+  if (battleFlow !== "strict") options.pluginHooks?.onTurnStart?.(1, options.troopId, battleEventState, pluginBridge);
   // 부위 손실(#8): 필드에서 이미 지니고 들어온 상태도 그 슬롯 보너스를 뺄다 — 전투 중 부여만 보면 영구 부상이 무기 보너스를 그대로 둔다.
   if (!usePartyMonsters) {
     for (const actor of actors) if (lostEquipSlots(actor).size > 0) refreshActorStats(actor);
@@ -2306,7 +2411,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       return;
     }
     strictRoundCount += 1;
-    options.pluginHooks?.onTurnStart?.(strictRoundCount, options.troopId, battleEventState);
+    options.pluginHooks?.onTurnStart?.(strictRoundCount, options.troopId, battleEventState, pluginBridge);
     phase = "roundResolve";
     activeActorId = undefined;
     targetSelection = undefined;
@@ -3203,7 +3308,6 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
 
   /** 상태가 바뀐 뒤 부위 손실 상태가 끼어 있으면 배우 능력치를 다시 계산한다. */
   /** 트랜스·변신 상태가 준 기술을 전투 기술 목록에 맞춘다. 이 함수가 더한 기술만 걷어 내므로 배운 기술은 건드리지 않는다. */
-  const stateGrantedSkills = new Map<string, SkillId[]>();
   function syncStateGrantedSkills(battler: MutableBattler): void {
     if (gen1) return;
     const granted = new Set(grantedSkillIdsForStates(options.project, battler).filter((id) => lookupSkill(id)));
@@ -5645,6 +5749,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     holdForCombo,
     chooseAutoCommand,
     executeEquipmentUse,
+    pluginBridge,
     snapshot,
   };
 }

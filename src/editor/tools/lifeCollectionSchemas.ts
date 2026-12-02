@@ -7,7 +7,7 @@ import { SEASONS, TIME_PHASES } from "@/project/gameTime";
 import { RECT_SCHEMA } from "./schemaShapes";
 import type { JsonSchema } from "./types";
 
-export const WEATHER_KINDS = ["none", "rain", "storm", "snow", "fog"] as const;
+export const WEATHER_KINDS = ["none", "rain", "storm", "snow", "fog", "meteor", "petals"] as const;
 
 /** `FishSpeciesRecord` (project/types/database.ts). */
 export const FISH_SPECIES_SCHEMA: JsonSchema = {

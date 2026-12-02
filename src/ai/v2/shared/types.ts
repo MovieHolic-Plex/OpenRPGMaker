@@ -247,7 +247,7 @@ export type EventBeat =
   /** 인물이 연기처럼 사라진다(그 뒤 맵에서 안 보임). */
   | { readonly do: "vanish"; readonly who: string }
   /** 실제 날씨(setWeather) — 비·폭풍·눈·안개, none 이면 갬. 컷신 뒤에도 남는다. tint 는 화면 색일 뿐 날씨가 아니다. */
-  | { readonly do: "weather"; readonly weather: "rain" | "storm" | "snow" | "fog" | "none"; readonly intensity?: number }
+  | { readonly do: "weather"; readonly weather: "rain" | "storm" | "snow" | "fog" | "meteor" | "petals" | "none"; readonly intensity?: number }
   /** 화면 흔들림(지진·쿵) — 카메라 이동으로 흉내 내지 않는다. */
   | { readonly do: "shake"; readonly strength?: "weak" | "medium" | "strong"; readonly axis?: "both" | "horizontal" | "vertical"; readonly ms?: number }
   /** 번쩍(번개·폭발·마법) — 페이드 아웃으로 흉내 내지 않는다. */
