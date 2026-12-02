@@ -10,7 +10,7 @@ import {
 import { OPEN_GROUND, openGroundProps } from "@/project/openGround";
 import type { Project } from "@/project/types";
 import { RECT_SCHEMA } from "./schemaShapes";
-import { ToolError, type ToolDefinition } from "./types";
+import { activeToolLockRegion, ToolError, type ToolDefinition } from "./types";
 
 export { findEmptyGround, furnishOutdoorArea };
 
@@ -102,8 +102,16 @@ export const KIT_AREA_TOOLS: readonly ToolDefinition[] = [{
     if (!map) throw new ToolError(`맵을 찾을 수 없습니다: ${String(args.mapId)}`, { code: "map-not-found" });
     const given = args.area as Rect | undefined;
     if (given !== undefined && ![given?.x, given?.y, given?.w, given?.h].every(Number.isInteger)) throw new ToolError("area 는 정수 {x,y,w,h} 입니다.", { code: "invalid-args", mapId: map.id });
+    const lock = activeToolLockRegion(project);
+    const lockRect: Rect | undefined = lock && lock.mapId === map.id ? { x: lock.x, y: lock.y, w: lock.width, h: lock.height } : undefined;
     const region = (REGIONS as readonly string[]).includes(String(args.region)) ? args.region as Region : "all";
-    const area = given ?? regionRect(map, region);
+    let area = given ?? lockRect ?? regionRect(map, region);
+    if (lockRect) {
+      const x0 = Math.max(area.x, lockRect.x), y0 = Math.max(area.y, lockRect.y);
+      const x1 = Math.min(area.x + area.w, lockRect.x + lockRect.w), y1 = Math.min(area.y + area.h, lockRect.y + lockRect.h);
+      if (x1 <= x0 || y1 <= y0) throw new ToolError(`area 가 선택 잠금 영역 (${lockRect.x},${lockRect.y}) ${lockRect.w}×${lockRect.h} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+      area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     const style = (STYLES as readonly string[]).includes(String(args.style)) ? args.style as Style : "auto";
     let result: ReturnType<typeof furnishOutdoorArea>;
     const props = Array.isArray(args.props) ? args.props.filter((name): name is string => typeof name === "string" && !!name.trim()) : [];

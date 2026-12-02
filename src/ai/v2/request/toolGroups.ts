@@ -124,6 +124,17 @@ const V2_POOL_ONLY: readonly string[] = [
   "set_session_start", "duplicate_event", "script_cutscene", "place_battle_blocker", "lay_beodeul_grass", "build_region_place", "author_world_map", "fill_region_wfc",
   "set_lighting_volume", "list_interactive_props", "place_interactive_props", "list_puzzle_presets", "author_map_puzzle",
   "make_hunting_ground", "paint_road", "lay_path", "list_tileset_references", "read_tileset_reference", "build_hand_interior_room",
+  // 프롬프트·노출·관문에서 직접 참조하거나 v2 동사 대체가 없는 핵심 맵/타일/오브젝트/오디오/연출 도구
+  "show_map_region", "place_props", "paint_tiles", "set_tile_passability", "set_tile_rules", "stamp_layer_block", "paint_shadow",
+  "build_house", "preview_house", "build_wall", "build_roof", "place_window", "ask_tileset_change",
+  "build_jp_city_building", "list_jp_city_building_parts",
+  "copy_map_region", "move_region", "mirror_region", "shift_map", "clear_map",
+  "list_tileset_objects", "stamp_tileset_object", "generate_missing_object",
+  "generate_walk_chip", "generate_battle_backdrop", "tune_enemy",
+  "script_cutscene_staged", "generate_cutscene_art", "generate_title_art",
+  "preview_opening_animatic", "show_opening_image", "generate_opening_image",
+  "generate_original_bgm", "generate_original_se",
+  "list_retro_choreographies", "list_assistant_skills", "read_region_reference", "make_timed_escape", "get_monster_resource", "find_layout_regions",
 ];
 
 /**
@@ -151,12 +162,12 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
   "set_world_canon", "upsert_world_codex", "define_bestiary_entry", "list_bestiary", "upsert_schedule", "list_schedules", "upsert_character_profile", "delete_character_profile",
   "upsert_life_system", "upsert_life_skill", "upsert_item_upgrade", "upsert_tool_action", "delete_craft_recipe", "delete_fish_species", "upsert_farm_building_type",
   "upsert_home_decoration_type", "upsert_farm_animal_building", "configure_life_economy", "configure_museum", "configure_collections", "configure_seasonal_forage",
-  "get_game_over", "read_game_systems", "get_title_screen", "get_project_summary",
+  "get_game_over", "read_game_systems", "get_title_screen", "get_project_summary", "resize_terrain_house_roof",
   "upsert_skill", "upsert_class", "upsert_state", "upsert_item", "upsert_enemy", "upsert_equipment", "upsert_common_event", "set_project_settings",
 ]);
 
 // tile_erase: 끝맺음 검사(gameChecks.ts «다리·출입구·방 쓰임»)가 «tile_erase 로 걷는다» 고 이르는데 v2 도구 풀에 없어 부를 수 없었다 — 이름으로 부르면 실린다.
-// 2026-12-02: 기존 엉망 지형 수정 능력 강화 — 지형 감사·자동 복구·오토타일 다듬기 및 1:1 평지 격자 언덕·길·돌계단·통행 도구 전부를 terrain 묶음과 풀에 편입한다.
+// 2026-12-02: 기존 엉망 지형 수정 능력 강화 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도로·고지 집 도구 전부를 terrain 묶음과 풀에 편입한다.
 const V2_TERRAIN_TOOLS: readonly string[] = [
   "audit_terrain", "repair_terrain", "polish_terrain",
   "inspect_terrain", "read_relief", "sculpt_relief", "check_relief",
@@ -223,7 +234,7 @@ export const TOOL_KITS = {
   mobile_controls: "mobile/touch controls", street_walkers: "passers-by walking the streets", jp_city: "Japanese city street and its interiors",
   modern_city: "modern office/downtown street", rooftop: "rooftop or observation deck", speech_bubbles: "speech-bubble dialogue",
   hud_menu: "field HUD and menu", horror: "horror kit (chase, darkness, hiding, game over)", store_assets: "search or install asset store packs (characters, faces, tilesets, objects, battlers, pictures)", face_gen: "generate custom character busts/faces (144px pixel-hd default or 256px smooth, face-gen skill)", store_reviews: "read store reviews of the published game",
-  store_replies: "reply to store reviews", store_news: "post store news / patch notes", terrain: "repair messy/broken terrain, hills, cliffs, autotile seams, water, roads, ramps or small details on a built map",
+  store_replies: "reply to store reviews", store_news: "post store news / patch notes", terrain: "audit/repair messy or broken terrain (audit_terrain, repair_terrain, polish_terrain), sculpt 1:1 flat-grid hills/cliffs/plateaus/stairs/ramps (sculpt_relief, design_terrain, place_terrain_ramp, lay_terrain_road), paint water, bridges or small details on a built map",
   dress: "fill an empty outdoor area with props",
 } as const;
 export type ToolKit = keyof typeof TOOL_KITS;
@@ -272,12 +283,33 @@ export function storeCard(groups: ToolGroups): string {
 }
 
 /**
+ * 모델이 declare_turn 의 kits/audio 로 명시 선언한 묶음의 도구들(whole:true 자동 묶음 제외).
+ * scope:"edit"(smallJobTools)와 scope:"place"/"wholeGame"(exposeV2Tools isLazy)가 같은 기준을 써서
+ * 선언한 킷 도구가 V2_UP_FRONT / smallJobTools 누락으로 가려지지 않게 한다.
+ */
+export function declaredKitTools(groups: ToolGroups, audio?: Pick<AudioAsk, "music" | "sound">): string[] {
+  const fromFallen = groups.fallen
+    .map((i) => FALLEN_TIERS[i]!)
+    .filter((tier) => !tier.whole && tier !== MUSIC_TIER)
+    .flatMap((tier) => tier.tools);
+  const fromStore = groups.storeTiers.flatMap((i) => STORE_TIERS[i]!.tools);
+  return [...new Set([
+    ...fromFallen,
+    ...fromStore,
+    ...(audio?.music ? MUSIC_TIER.tools : []),
+    ...(audio?.sound ? SOUND_TIER.tools : []),
+    ...(groups.terrain ? V2_TERRAIN_TOOLS : []),
+    ...(groups.dress ? V2_DRESS_TOOLS : []),
+  ])];
+}
+
+/**
  * v2 가 어느 요청에서든 내놓는 v1 도구 전부(낱말 묶음의 합). 게임 요청은 이 중 기록에서 자주 쓴 것만 처음부터 싣고 나머지는
  * load_tools 로(또는 이름으로 바로 불러) 싣는다(toolExposure.ts) — 묶음 낱말을 못 맞춘 요청도 필요한 도구에 닿는다.
  */
 export function v2ToolPool(): string[] {
   return [...new Set([
-    ...V2_GAME_TOOLS, ...GAME_TOOL_GROUPS.flatMap((g) => g.tools), ...FALLEN_TIERS.flatMap((t) => t.tools), ...MUSIC_TIER.tools,
+    ...V2_GAME_TOOLS, ...GAME_TOOL_GROUPS.flatMap((g) => g.tools), ...FALLEN_TIERS.flatMap((t) => t.tools), ...MUSIC_TIER.tools, ...SOUND_TIER.tools,
     ...V2_TERRAIN_TOOLS, ...V2_DRESS_TOOLS, ...STORE_TIERS.flatMap((t) => t.tools), "list_spatial_designs", "stamp_object", ...V2_POOL_ONLY, ...V2_GENRE_TOOLS, ...V2_DATABASE_TOOLS,
   ])].filter((name) => getTool(name));
 }
