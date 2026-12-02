@@ -2070,7 +2070,10 @@ class ProjectStore {
   }
 
   private async normalizeCurrentProject(options: { readonly persistIfChanged?: boolean } = {}): Promise<void> {
-    if (!canWriteTeamProject()) return;
+    if (!canWriteTeamProject()) {
+      trustStoreOwnedEntries(this.current);
+      return;
+    }
     const persistIfChanged = options.persistIfChanged !== false;
     // Helpers can report transient changes while reaching the same final structure.
     // 변경 판정은 내용 요약(`jsonContentDigest`)으로 한다 — 키 순서를 무시하고 모든 필드·배열 자리·값을 본다
@@ -2173,6 +2176,9 @@ class ProjectStore {
       this.markLocalMutation({ scope: "system", origin: "system", label: `업로드 자산 파일 분리 (${media.assetIds.length}건)` });
       this.emit();
     }
+    // 정규화가 끝난 스토어의 타일셋·업로드 자산은 이후 제자리 수정되지 않는다(cloneProjectForUpdate 계약).
+    // load() 경로에서도 소유 표지를 붙여 카탈로그 토큰·플레이 문자열·복제 캐시가 매 편집마다 무효화되지 않게 한다.
+    trustStoreOwnedEntries(this.current);
     // Boot load must not block the editor on a full remote rewrite (~2MB+).
     // Schedule deferred auto-save so the shell can paint first.
     if ((changed || stamped || facesRepaired || media) && this.remotePersistenceEnabled) {
@@ -2200,6 +2206,7 @@ class ProjectStore {
     const draft = cloneProjectSharingReferenceDocuments(this.current);
     if (!applySharedTileReferenceEntries(draft)) return false;
     this.current = draft;
+    trustStoreOwnedEntries(this.current);
     this.recordBootRepair({ scope: "system", origin: "system", label: "공용 타일 참고문서 갱신", fields: [{ path: "sharedTileReferences", after: true }] });
     this.emit({ scope: "project", origin: "system" });
     if (this.remotePersistenceEnabled) this.scheduleAutoSave();

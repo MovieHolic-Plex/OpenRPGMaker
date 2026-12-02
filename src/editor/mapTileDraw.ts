@@ -2,6 +2,7 @@
 // regionSnapshot(영역 크롭 썸네일)이 공유한다. scale은 픽셀 배율(연속값 허용).
 // 그리는 부분은 mapTileDrawCore.ts(순수, store 무관)이고 여기는 편집기 쪽 타일셋 그림 로드를 더한다.
 import { tilesetImageUrl } from "@/editor/tilesetImage";
+import { readySharedTilesetBitmap } from "@/editor/decodedTilesetBitmap";
 import { createTransparentColorKeyCanvas, isColorKeyedChipsetTextureKey } from "@/assets/chipsetTransparency";
 import { normalizeRgbHexColor } from "@/assets/transparentColorKey";
 import { MapTileDrawError, type TilesetCanvasImage } from "@/editor/mapTileDrawCore";
@@ -42,6 +43,22 @@ export function loadTilesetImage(tileset: TilesetDef): Promise<TilesetCanvasImag
   const knownKey = tileset.image.type === "bundled" && isColorKeyedChipsetTextureKey(tileset.image.id)
     ? tileset.image.id : null;
   const sourceKey = color ? { image: { ...tileset.image }, transparentColor: color } : knownKey;
+  // 색키 후처리가 없는 대형 아틀라스(버들항 2048×8432 등)는 브라우저에서 팔레트·기물 패널과
+  // 오프-메인스레드 ImageBitmap 을 공유해 썸네일 첫 drawImage 의 200ms+ 동기 디코드 스파이크를 없앤다.
+  if (!sourceKey && tileset.count > 4096 && typeof createImageBitmap === "function") {
+    const shared = readySharedTilesetBitmap(url);
+    if (shared && !(shared instanceof Promise)) {
+      if (shared instanceof HTMLImageElement || shared instanceof HTMLCanvasElement || (typeof ImageBitmap !== "undefined" && shared instanceof ImageBitmap)) {
+        return Promise.resolve(shared);
+      }
+    }
+    return Promise.resolve(shared).then((bitmap): Promise<TilesetCanvasImage> | TilesetCanvasImage => {
+      if (bitmap && (bitmap instanceof HTMLImageElement || bitmap instanceof HTMLCanvasElement || (typeof ImageBitmap !== "undefined" && bitmap instanceof ImageBitmap))) {
+        return bitmap;
+      }
+      return loadDecodedImage(url);
+    });
+  }
   const cacheKey = JSON.stringify([url, color ?? knownKey]);
   const existing = tilesetImagePromises.get(cacheKey);
   if (existing) return existing;

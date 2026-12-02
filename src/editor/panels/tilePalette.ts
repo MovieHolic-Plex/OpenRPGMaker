@@ -1284,12 +1284,18 @@ function filteredTileIndexes(tileset: TilesetDef): readonly number[] {
  * 커스텀 판은 필터 예외·최근 분류도 제자리에서 맞춘다. RM2K 필터는 칸 집합이
  * 달라지므로 다시 그린다. 열린 보조 창/없는 대상 칸도 전체 갱신으로 돌아간다.
  */
-function syncMountedSmartPaletteSelection(): boolean {
+export function syncMountedSmartPaletteSelection(): boolean {
   if (typeof document === "undefined") return false;
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
   if (!root || root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event" || isObjectEditMode(state)) return false;
+  if (!root.querySelector('[data-testid="palette-smart"]')) return false;
+  const rendered = renderedPaletteInputs.get(root);
+  const nextInputs = rendered && rendered.shell.parentElement === root ? paletteRenderInputs() : null;
+  if (rendered && nextInputs && nextInputs.length === rendered.inputs.length && nextInputs.every((v, i) => v === rendered.inputs[i])) {
+    return true;
+  }
   const tileset = currentTilesetForPalette();
   const map = store.getCurrent().maps[currentMapId()];
   if (!tileset || !map) return false;
@@ -1322,7 +1328,10 @@ function syncMountedSmartPaletteSelection(): boolean {
 export function syncMountedPaletteSelection(): boolean {
   if (typeof document === "undefined") return false;
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
-  if (!root?.querySelector("[data-testid='tile-palette']")) return false;
+  if (!root) return false;
+  if (!root.querySelector("[data-testid='tile-palette']")) {
+    return syncMountedSmartPaletteSelection();
+  }
   if (root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event") return false;

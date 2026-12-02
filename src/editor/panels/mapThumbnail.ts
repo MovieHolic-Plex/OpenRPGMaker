@@ -360,13 +360,14 @@ export function renderSharedMapStage(
     fullContext.fillRect(0, 0, stageWidth, stageHeight);
 
     const shouldSlice = typeof window !== "undefined" && map.width * map.height > 1024;
+    const rowChunk = tileset.count > 4096 ? 4 : STAGE_ROW_CHUNK;
     if (!shouldSlice) {
       drawMapTileLayers(fullContext, image, map, tileset, stageScale);
     } else {
       const now = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
       let sliceStart = now();
       for (const layer of ["lower", "upper"] as const) {
-        for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
+        for (let start = 0; start < map.height; start += rowChunk) {
           if (isMapGestureActive()) {
             await waitForMapGestureIdle(undefined, 900);
             sliceStart = now();
@@ -376,7 +377,7 @@ export function renderSharedMapStage(
             if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
             return null;
           }
-          const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
+          const end = Math.min(map.height, start + rowChunk);
           drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
           if ((end < map.height || layer === "lower") && now() - sliceStart >= STAGE_SLICE_BUDGET_MS) {
             if (isAiBackgroundActivityActive()) await yieldToIdleSlice();

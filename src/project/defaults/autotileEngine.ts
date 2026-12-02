@@ -223,19 +223,33 @@ export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: n
   return typeof value === "number" ? value : undefined;
 }
 
+const cachedTileIdSets = new WeakMap<readonly number[], { readonly length: number; readonly set: ReadonlySet<number> }>();
+
+function tileIdSet(ids: readonly number[]): ReadonlySet<number> {
+  const cached = cachedTileIdSets.get(ids);
+  if (cached && cached.length === ids.length) return cached.set;
+  const set = new Set<number>(ids);
+  cachedTileIdSets.set(ids, { length: ids.length, set });
+  return set;
+}
+
+function memberSet(group: AutotileGroup): ReadonlySet<number> {
+  return tileIdSet(group.memberTileIds);
+}
+
 function connectSet(group: AutotileGroup): ReadonlySet<number> {
-  return new Set<number>(group.connectTileIds ?? group.memberTileIds);
+  return tileIdSet(group.connectTileIds ?? group.memberTileIds);
 }
 
 function triggerSet(group: AutotileGroup): ReadonlySet<number> {
-  return new Set<number>(group.triggerTileIds ?? group.connectTileIds ?? group.memberTileIds);
+  return tileIdSet(group.triggerTileIds ?? group.connectTileIds ?? group.memberTileIds);
 }
 
 // (x,y) 가 그룹 멤버 타일일 때 이웃 기반으로 결정된 변형 타일. 아니면 undefined.
 export function autotileVariantForCell(map: AutotileMapView, group: AutotileGroup, x: number, y: number): number | undefined {
   const current = tileAt(map, x, y);
   if (typeof current !== "number") return undefined;
-  const members = new Set<number>(group.memberTileIds);
+  const members = memberSet(group);
   if (!members.has(current)) return undefined;
   const connect = connectSet(group);
   const mask = autotileNeighborMask(map, x, y, (tile) => connect.has(tile), group.neighborhood ?? 4, group.edgeConnects === true || group.outsideConnects === true);

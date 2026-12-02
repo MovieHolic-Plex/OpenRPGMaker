@@ -10,6 +10,7 @@ import {
   hasPendingDefaultTilesets,
   pendingDefaultTilesetBuilder,
   registerLazyDefaultTileset,
+  watchLazyDefaultTilesetMaterialization,
   type LazyDefaultTilesetBuilder,
 } from "@/project/defaults/lazyDefaultTilesets";
 
@@ -194,6 +195,11 @@ export function trustStoreOwnedEntries(project: Project, live: Project = project
   sharedDictionariesOf(project).forEach((dictionary, index) => {
     const owned = liveDictionaries[index];
     if (!dictionary || !owned) return;
+    if (dictionary === owned && hasPendingDefaultTilesets(dictionary)) {
+      watchLazyDefaultTilesetMaterialization(dictionary, (value) => {
+        if (isObjectLike(value)) storeOwnedEntries.add(value);
+      });
+    }
     // 값을 읽기만 한다 — 지연 번들 타일셋(bundledTilesetDiff.ts)은 사전 자리의 보통 값이라 되돌리지 않는다.
     for (const key of Object.keys(dictionary)) {
       if (pendingDefaultTilesetBuilder(dictionary, key)) continue;

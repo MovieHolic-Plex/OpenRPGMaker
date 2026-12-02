@@ -7,12 +7,267 @@ import {
   isTransparentColorKeySourceImage,
   rawChipsetTextureKey,
 } from "@/assets/chipsetTransparency";
-import { activeTileGrafts, createGraftedTilesetCanvas, hasActiveTileGrafts } from "@/assets/tileGrafts";
+import { activeTileGrafts, createGraftedTilesetCanvas, graftSourceGeometry, hasActiveTileGrafts } from "@/assets/tileGrafts";
 import { normalizeRgbHexColor } from "@/assets/transparentColorKey";
 import type { TilesetDef } from "@/project/types";
 import type Phaser from "phaser";
 
 type BakeSource = HTMLImageElement | HTMLCanvasElement;
+
+export type PatchableGraftBandRect = {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+};
+
+type PatchableGraftTextureEntry = {
+  readonly tileset: TilesetDef;
+  readonly bandRects: readonly PatchableGraftBandRect[] | null;
+  readonly bandW: number;
+  readonly bandH: number;
+  readonly bandCols: number;
+};
+
+const patchableGraftTextures = new WeakMap<Phaser.Scene, Map<string, PatchableGraftTextureEntry>>();
+
+/**
+ * 구워 둔 `__grafts_` 캔버스 텍스처를 씬별로 기억한다.
+ * 나중에 이식 소스 칩셋이 추가로 로드되었을 때 69MB 초대형 캔버스를 통째로 다시 굽지 않고
+ * 새로 도착한 소스가 닿는 띠 캔버스만 제자리에서 패치한다.
+ */
+export function registerPatchableGraftTexture(
+  scene: Phaser.Scene,
+  textureKey: string,
+  tileset: TilesetDef,
+  bandRects: readonly PatchableGraftBandRect[] | null,
+  bandCols = 1,
+): void {
+  let byKey = patchableGraftTextures.get(scene);
+  if (!byKey) {
+    byKey = new Map();
+    patchableGraftTextures.set(scene, byKey);
+  }
+  const first = bandRects?.[0];
+  byKey.set(textureKey, {
+    tileset,
+    bandRects: bandRects && bandRects.length > 0 ? bandRects : null,
+    bandW: first?.width ?? 0,
+    bandH: first?.height ?? 0,
+    bandCols: Math.max(1, bandCols),
+  });
+}
+
+type DirtyRect = { minX: number; minY: number; maxX: number; maxY: number };
+let subUploadCanvas: HTMLCanvasElement | null = null;
+let subUploadCtx: CanvasRenderingContext2D | null = null;
+
+type PhaserGlTextureLike = {
+  readonly webGLTexture?: WebGLTexture | null;
+  readonly width?: number;
+  readonly height?: number;
+  readonly flipY?: boolean;
+  readonly pma?: boolean;
+  readonly format?: number;
+  readonly mipLevel?: number;
+};
+
+type PhaserTextureSourceLike = {
+  readonly image?: unknown;
+  readonly update?: () => void;
+  readonly glTexture?: PhaserGlTextureLike | null;
+  readonly renderer?: {
+    readonly gl?: WebGLRenderingContext | WebGL2RenderingContext | null;
+    readonly glTextureUnits?: { readonly bind?: (tex: PhaserGlTextureLike, unit: number) => void };
+    readonly glWrapper?: {
+      readonly updateTexturing?: (state: { readonly texturing: { readonly flipY: boolean; readonly premultiplyAlpha: boolean } }) => void;
+    };
+  };
+};
+
+/**
+ * 띠 캔버스(2048×2048 = 16MB) 전체를 gl.texImage2D 로 다시 올리는 대신,
+ * 방금 패치된 타일들의 바운딩 사각(보통 32×48 = 6KB)만 gl.texSubImage2D 로 부분 업로드한다.
+ * WebGL 이 아니거나 크기가 맞지 않거나 면적이 절반을 넘으면 기존 source.update() 로 폴백한다.
+ */
+function uploadPatchedBandRect(source: PhaserTextureSourceLike, bandCanvas: HTMLCanvasElement, dirty: DirtyRect): void {
+  const dirtyW = dirty.maxX - dirty.minX;
+  const dirtyH = dirty.maxY - dirty.minY;
+  if (dirtyW <= 0 || dirtyH <= 0) return;
+
+  const glTex = source.glTexture;
+  const renderer = source.renderer;
+  const gl = renderer?.gl;
+  const canSubUpload = Boolean(
+    gl
+    && glTex?.webGLTexture
+    && glTex.width === bandCanvas.width
+    && glTex.height === bandCanvas.height
+    && typeof renderer?.glTextureUnits?.bind === "function"
+    && typeof renderer?.glWrapper?.updateTexturing === "function"
+    && dirtyW * dirtyH < bandCanvas.width * bandCanvas.height * 0.5
+    && typeof document !== "undefined",
+  );
+
+  if (!canSubUpload || !gl || !glTex) {
+    source.update?.();
+    return;
+  }
+
+  try {
+    if (!subUploadCanvas) {
+      subUploadCanvas = document.createElement("canvas");
+      subUploadCtx = subUploadCanvas.getContext("2d");
+    }
+    if (!subUploadCtx || !subUploadCanvas) {
+      source.update?.();
+      return;
+    }
+    if (subUploadCanvas.width !== dirtyW || subUploadCanvas.height !== dirtyH) {
+      subUploadCanvas.width = dirtyW;
+      subUploadCanvas.height = dirtyH;
+    } else {
+      subUploadCtx.clearRect(0, 0, dirtyW, dirtyH);
+    }
+    subUploadCtx.imageSmoothingEnabled = false;
+    subUploadCtx.drawImage(bandCanvas, dirty.minX, dirty.minY, dirtyW, dirtyH, 0, 0, dirtyW, dirtyH);
+
+    const flipY = glTex.flipY === true;
+    const pma = glTex.pma !== false;
+    renderer!.glTextureUnits!.bind!(glTex, 0);
+    renderer!.glWrapper!.updateTexturing!({
+      texturing: { flipY, premultiplyAlpha: pma },
+    });
+    const yOffset = flipY ? (glTex.height! - dirty.maxY) : dirty.minY;
+    gl.texSubImage2D(
+      gl.TEXTURE_2D,
+      glTex.mipLevel ?? 0,
+      dirty.minX,
+      yOffset,
+      glTex.format ?? gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      subUploadCanvas,
+    );
+  } catch {
+    source.update?.();
+  }
+}
+
+/**
+ * 새로 로드된 번들 칩셋(`loadedChipsetKeys`)에 해당하는 이식 칸만 기존 텍스처 띠 캔버스에
+ * 제자리로 덮어쓰고, 바뀐 영역만 WebGL `texSubImage2D`(폴백 시 `source.update()`) 로 올린다.
+ * - `"unaffected"`: 이 텍스처의 어떤 이식도 새 소스를 쓰지 않는다(아무 작업 불필요).
+ * - `"patched"`: 해당 이식만 제자리 갱신 완료(텍스처 삭제·전체 재렌더 불필요).
+ * - `"rebuild"`: 추적 정보 없거나 캔버스 소스가 아니므로 호출부가 삭제 후 재베이크해야 한다.
+ */
+export function patchGraftedTextureInPlace(
+  scene: Phaser.Scene,
+  textureKey: string,
+  loadedChipsetKeys: ReadonlySet<string>,
+): "patched" | "unaffected" | "rebuild" {
+  const byKey = patchableGraftTextures.get(scene);
+  const entry = byKey?.get(textureKey);
+  if (!entry) return "rebuild";
+  if (!scene.textures?.exists(textureKey)) {
+    byKey?.delete(textureKey);
+    return "unaffected";
+  }
+  const grafts = activeTileGrafts(entry.tileset);
+  const matching = grafts.filter((graft) => loadedChipsetKeys.has(graft.sourceChipset));
+  if (matching.length === 0) return "unaffected";
+
+  const texture = scene.textures.get(textureKey) as unknown as {
+    source?: PhaserTextureSourceLike[];
+  };
+  const sources = texture?.source;
+  if (!Array.isArray(sources) || sources.length === 0) {
+    byKey?.delete(textureKey);
+    return "rebuild";
+  }
+  const bandRects = entry.bandRects;
+  const expectedCount = bandRects ? bandRects.length : 1;
+  if (sources.length < expectedCount) {
+    byKey?.delete(textureKey);
+    return "rebuild";
+  }
+
+  const contexts = new Map<number, { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D }>();
+  const getBandContext = (bandIndex: number): { readonly canvas: HTMLCanvasElement; readonly ctx: CanvasRenderingContext2D } | null => {
+    const existing = contexts.get(bandIndex);
+    if (existing) return existing;
+    const src = sources[bandIndex];
+    if (!src || typeof HTMLCanvasElement === "undefined" || !(src.image instanceof HTMLCanvasElement) || typeof src.update !== "function") {
+      return null;
+    }
+    const ctx = src.image.getContext("2d");
+    if (!ctx) return null;
+    ctx.imageSmoothingEnabled = false;
+    const bundle = { canvas: src.image, ctx };
+    contexts.set(bandIndex, bundle);
+    return bundle;
+  };
+
+  const resolvedSources = new Map<string, BakeSource | null>();
+  const tileSize = entry.tileset.tileSize;
+  const tilesPerRow = Math.max(1, entry.tileset.tilesPerRow);
+  const dirtyByBand = new Map<number, DirtyRect>();
+
+  for (let i = 0; i < matching.length; i += 1) {
+    const graft = matching[i]!;
+    let sourceImg = resolvedSources.get(graft.sourceChipset);
+    if (sourceImg === undefined) {
+      sourceImg = resolveGraftSourceImage(scene, graft.sourceChipset);
+      resolvedSources.set(graft.sourceChipset, sourceImg);
+    }
+    if (!sourceImg) continue;
+    const dstX = (graft.targetTile % tilesPerRow) * tileSize;
+    const dstY = Math.floor(graft.targetTile / tilesPerRow) * tileSize;
+    let bandIndex = 0;
+    let localX = dstX;
+    let localY = dstY;
+    if (bandRects) {
+      const bx = entry.bandW > 0 ? Math.floor(dstX / entry.bandW) : 0;
+      const by = entry.bandH > 0 ? Math.floor(dstY / entry.bandH) : 0;
+      bandIndex = by * entry.bandCols + bx;
+      const rect = bandRects[bandIndex];
+      if (!rect) {
+        byKey?.delete(textureKey);
+        return "rebuild";
+      }
+      localX = dstX - rect.x;
+      localY = dstY - rect.y;
+    }
+    const band = getBandContext(bandIndex);
+    if (!band) {
+      byKey?.delete(textureKey);
+      return "rebuild";
+    }
+    const geometry = graftSourceGeometry(graft);
+    const srcCols = Math.max(1, geometry.tilesPerRow);
+    const srcX = (graft.sourceTile % srcCols) * geometry.tileSize;
+    const srcY = Math.floor(graft.sourceTile / srcCols) * geometry.tileSize;
+    band.ctx.clearRect(localX, localY, tileSize, tileSize);
+    band.ctx.drawImage(sourceImg, srcX, srcY, geometry.tileSize, geometry.tileSize, localX, localY, tileSize, tileSize);
+    const x2 = Math.min(band.canvas.width, localX + tileSize);
+    const y2 = Math.min(band.canvas.height, localY + tileSize);
+    const prev = dirtyByBand.get(bandIndex);
+    if (prev) {
+      if (localX < prev.minX) prev.minX = localX;
+      if (localY < prev.minY) prev.minY = localY;
+      if (x2 > prev.maxX) prev.maxX = x2;
+      if (y2 > prev.maxY) prev.maxY = y2;
+    } else {
+      dirtyByBand.set(bandIndex, { minX: Math.max(0, localX), minY: Math.max(0, localY), maxX: x2, maxY: y2 });
+    }
+  }
+
+  for (const [bandIndex, dirty] of dirtyByBand) {
+    const src = sources[bandIndex];
+    const band = contexts.get(bandIndex);
+    if (src && band) uploadPatchedBandRect(src, band.canvas, dirty);
+  }
+  return "patched";
+}
 
 // 베이크(캔버스 텍스처 생성)가 필요한가 — 투명색 지정 또는 타일 이식이 있을 때.
 export function tilesetTextureNeedsBake(tileset: TilesetDef): boolean {
