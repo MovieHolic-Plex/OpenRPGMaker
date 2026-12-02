@@ -158,7 +158,7 @@ describe("Field Command Combat official engine contracts", () => {
 
     const firstHealItem = project.database.items.find((it) => it.hpRecovery.flat > 0 || it.hpRecovery.percentMax > 0);
     if (firstHealItem) {
-      project.session.inventory[firstHealItem.id] = 2;
+      project.session.inventory = { ...(project.session.inventory ?? {}), [firstHealItem.id]: 2 };
       const list = listUsableFieldBattleItems(project, project.session, actor);
       expect(list.some((e) => e.item.id === firstHealItem.id)).toBe(true);
       consumeFieldBattleItem(project, project.session, firstHealItem);

@@ -53,11 +53,11 @@ export function computeFieldActorStats(
   session: PlaySession,
   actor: ActorRecord,
 ): FieldActorComputedStats {
-  const level = Math.max(1, session.actorLevels[actor.id] ?? actor.initialLevel ?? 1);
+  const level = Math.max(1, session.actorLevels?.[actor.id] ?? actor.initialLevel ?? 1);
   const classId = effectiveActorClassId(project, session, actor.id) ?? actor.classId;
   const cls = project.database.classes.find((c) => c.id === classId);
   const curves = actor.parameterCurves ?? cls?.parameterCurves;
-  const vitals = session.actorVitals[actor.id];
+  const vitals = session.actorVitals?.[actor.id];
 
   // 합산 장비 보너스 반영
   const equipped = effectiveActorEquipment(project, actor, session.actorEquipment?.[actor.id], classId);
@@ -108,7 +108,7 @@ export function listUsableFieldBattleItems(
   const classId = effectiveActorClassId(project, session, actor.id) ?? actor.classId;
   const out: UsableFieldItemEntry[] = [];
   for (const item of project.database.items) {
-    const count = session.inventory[item.id] ?? 0;
+    const count = session.inventory?.[item.id] ?? 0;
     if (count <= 0) continue;
     if (item.onlyUsableInMenu || item.occasion === "never" || item.occasion === "field") continue;
     if (item.occasionBattle === false && item.occasion !== "always" && item.occasion !== "battle") continue;
@@ -130,7 +130,7 @@ export function listUsableFieldBattleItems(
 export function consumeFieldBattleItem(project: Project, session: PlaySession, item: ItemRecord): void {
   if (!item.consumable) return;
   const next = transitionItemStates(
-    { inventory: session.inventory, itemUseCharges: session.itemUseCharges },
+    { inventory: session.inventory ?? {}, itemUseCharges: session.itemUseCharges ?? {} },
     project.database.items,
     [{ kind: "successfulUse", itemId: item.id }],
   );

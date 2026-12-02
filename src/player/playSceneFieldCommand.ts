@@ -474,7 +474,7 @@ export async function playFieldCommandBattle(
   if (!isCurrent()) return null;
 
   const canLose = battleStepCanLose(project, step);
-  const canEscape = step.canEscape !== false;
+  const canEscape = step.canEscape !== false && scene.session.m2Runtime?.access?.escape !== false;
   const savedAudio = startFieldBattleAudio(project, scene.session);
   getSessionPluginHost(scene.session)?.dispatchHook("onBattleStart", { troopId: step.troopId }, 100);
 

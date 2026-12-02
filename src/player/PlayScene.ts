@@ -738,14 +738,16 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       isFieldCommandEnabled(currentProject, this.map)
       && currentProject.system.battleParty !== "monsters"
       && currentProject.system.monsterBattleParty !== true;
+    const isBattleCurrent = (): boolean =>
+      !controller.signal.aborted && this.session === session && isCurrent?.() !== false;
     const runner = useFieldCommand
       ? import("@/player/playSceneFieldCommand").then(({ playFieldCommandBattle }) => {
-          if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
-          return playFieldCommandBattle(this, step, isCurrent);
+          if (!isBattleCurrent()) return null;
+          return playFieldCommandBattle(this, step, isBattleCurrent);
         })
       : import("@/player/playSceneBattle").then(({ playBattle }) => {
-          if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
-          return playBattle(this, step, startedAt, isCurrent);
+          if (!isBattleCurrent()) return null;
+          return playBattle(this, step, startedAt, isBattleCurrent);
         });
     return runner.then((result) => {
       // 도망쳤다 — 곁에 있던 다른 추격자가 곧바로 새 전투를 열지 못하게 도주 유예를 건다(@/player/chaseSpawnGrace).
