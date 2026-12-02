@@ -6,6 +6,18 @@
 
 <!-- releases -->
 
+## 0.509.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-kit** — expand 71 architectural kit parts & 64-building assembler (64/64 Opus VQA) (#5717) (`4f32a1b`)
+- **beodeul** — strengthen solid 2-tone tree & bush shadows to match house/campfire lighting (#5716) (`2763b10`)
+
+### 기능
+
+- **building-kit** — expand 71 architectural kit parts & 64-building assembler (64/64 Opus VQA) (#5717) (`4f32a1b`)
+- **beodeul** — strengthen solid 2-tone tree & bush shadows to match house/campfire lighting (#5716) (`2763b10`)
+
 ## 0.508.1 — 2026-12-02
 
 ### 주요 변경
