@@ -1,0 +1,838 @@
+{
+  "items": [
+    {
+      "png": "tiledata/ogv2-audit-remakes/c01_desert_camels/pieces/de-ogv2-camel-1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-camel-1"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c01_desert_camels/pieces/de-ogv2-camel-rest.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-camel-rest"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c01_desert_camels/pieces/de-ogv2-camel.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-camel"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c01_desert_camels/pieces/de-ogv2-cart-camel-1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-cart-camel-1"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c01_desert_camels/pieces/de-ogv2-handcart-1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-handcart-1"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c01_desert_camels/pieces/de-ogv2-lion-statue.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-lion-statue"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-aloe.png",
+      "kind": "organic",
+      "chipset": "desert_east",
+      "id": "de-ogv2-aloe"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-stall-fruit-1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-stall-fruit-1"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-stall-fruit.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-stall-fruit"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-stall-lantern.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-stall-lantern"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-stall-pottery-1.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-stall-pottery-1"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-stall-pottery.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-stall-pottery"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c02_desert_stalls/pieces/de-ogv2-stall-spice.png",
+      "kind": "other",
+      "chipset": "desert_east",
+      "id": "de-ogv2-stall-spice"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c03_sengoku_props/pieces/se-ogv2-firewood.png",
+      "kind": "organic",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-firewood"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c03_sengoku_props/pieces/se-ogv2-hedge.png",
+      "kind": "organic",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-hedge"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c03_sengoku_props/pieces/se-ogv2-in-dais.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-dais"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c03_sengoku_props/pieces/se-ogv2-in-futon.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-futon"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c03_sengoku_props/pieces/se-ogv2-in-kamado.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-kamado"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c03_sengoku_props/pieces/se-ogv2-stall-veg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-stall-veg"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c04_farm_gothic/pieces/fm-ogv2-prop-milk-churn-cart.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "id": "fm-ogv2-prop-milk-churn-cart"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c04_farm_gothic/pieces/fm-ogv2-veh-farm-tractor.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "id": "fm-ogv2-veh-farm-tractor"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c04_farm_gothic/pieces/fm-ogv2-veh-harvest-pickup.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "id": "fm-ogv2-veh-harvest-pickup"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c04_farm_gothic/pieces/gm-ogv2-hearse.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-hearse"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c04_farm_gothic/pieces/gm-ogv2-lantern-pillar.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-lantern-pillar"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c04_farm_gothic/pieces/gm-ogv2-stove.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-stove"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c05_pirate_prehist/pieces/ph-ogv2-chief-seat.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-chief-seat"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c05_pirate_prehist/pieces/ph-ogv2-lava-spire.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-lava-spire"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c05_pirate_prehist/pieces/ph-ogv2-menhir-tall.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-menhir-tall"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c05_pirate_prehist/pieces/pi-ogv2-seaweed.png",
+      "kind": "organic",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-seaweed"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c05_pirate_prehist/pieces/pi-ogv2-stall-fish.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-stall-fish"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c05_pirate_prehist/pieces/pi-ogv2-stall-fruit.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-stall-fruit"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c06_sky_gothic/pieces/gm-ogv2-wm-n-fireplace.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-wm-n-fireplace"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c06_sky_gothic/pieces/si-ogv2-airship.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "id": "si-ogv2-airship"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c06_sky_gothic/pieces/si-ogv2-cart.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "id": "si-ogv2-cart"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c06_sky_gothic/pieces/si-ogv2-crop-wheat.png",
+      "kind": "organic",
+      "chipset": "sky_island",
+      "id": "si-ogv2-crop-wheat"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c06_sky_gothic/pieces/si-ogv2-orrery.png",
+      "kind": "wall_mounted",
+      "chipset": "sky_island",
+      "id": "si-ogv2-orrery"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c06_sky_gothic/pieces/si-ogv2-stall.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "id": "si-ogv2-stall"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c07_modern_genre_vehs/pieces/hg-ogv2-veh-gate-scanner-truck.png",
+      "kind": "wall_mounted",
+      "chipset": "hunter_gate",
+      "id": "hg-ogv2-veh-gate-scanner-truck"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c07_modern_genre_vehs/pieces/hg-ogv2-veh-guild-suv-black.png",
+      "kind": "wall_mounted",
+      "chipset": "hunter_gate",
+      "id": "hg-ogv2-veh-guild-suv-black"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c07_modern_genre_vehs/pieces/oz-ogv2-veh-police-barricade-car.png",
+      "kind": "wall_mounted",
+      "chipset": "occult_zombie",
+      "id": "oz-ogv2-veh-police-barricade-car"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c07_modern_genre_vehs/pieces/oz-ogv2-veh-quarantine-ambulance.png",
+      "kind": "wall_mounted",
+      "chipset": "occult_zombie",
+      "id": "oz-ogv2-veh-quarantine-ambulance"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c07_modern_genre_vehs/pieces/wl-ogv2-car-rust-h.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "id": "wl-ogv2-car-rust-h"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c07_modern_genre_vehs/pieces/wl-ogv2-van-rust.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "id": "wl-ogv2-van-rust"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c08_steampunk_work/pieces/sp-ogv2-curio-cabinet.png",
+      "kind": "wall_mounted",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-curio-cabinet"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c08_steampunk_work/pieces/sp-ogv2-furnace.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-furnace"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c08_steampunk_work/pieces/sp-ogv2-inn-counter.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-inn-counter"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c08_steampunk_work/pieces/sp-ogv2-lathe.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-lathe"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c08_steampunk_work/pieces/sp-ogv2-terminal.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-terminal"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c08_steampunk_work/pieces/sp-ogv2-workbench.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-workbench"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c09_steampunk_stalls/pieces/sp-ogv2-barrels.png",
+      "kind": "organic",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-barrels"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c09_steampunk_stalls/pieces/sp-ogv2-drill-press.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-drill-press"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c09_steampunk_stalls/pieces/sp-ogv2-hydrant.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-hydrant"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c09_steampunk_stalls/pieces/sp-ogv2-stall-fish.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-stall-fish"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c09_steampunk_stalls/pieces/sp-ogv2-stall-fruit.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-stall-fruit"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c09_steampunk_stalls/pieces/sp-ogv2-steam-vent.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-steam-vent"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c10_steampunk_trains/pieces/sp-ogv2-canal-coal-barge.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-canal-coal-barge"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c10_steampunk_trains/pieces/sp-ogv2-coach.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-coach"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c10_steampunk_trains/pieces/sp-ogv2-handcart-tools.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-handcart-tools"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c10_steampunk_trains/pieces/sp-ogv2-locomotive.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-locomotive"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c10_steampunk_trains/pieces/sp-ogv2-steam-tram.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-steam-tram"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c10_steampunk_trains/pieces/sp-ogv2-tender.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-tender"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c11_cyberpunk_vehs/pieces/cp-ogv2-prop-corp-apc-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-corp-apc-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c11_cyberpunk_vehs/pieces/cp-ogv2-prop-cyber-bike-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-cyber-bike-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c11_cyberpunk_vehs/pieces/cp-ogv2-prop-cyber-taxi-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-cyber-taxi-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c11_cyberpunk_vehs/pieces/cp-ogv2-prop-neon-coupe-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-neon-coupe-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c11_cyberpunk_vehs/pieces/cp-ogv2-prop-spinner-police-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-spinner-police-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c11_cyberpunk_vehs/pieces/cp-ogv2-prop-trauma-van-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-trauma-van-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c12_sf_props/pieces/sf-ogv2-container-stack.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-container-stack"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c12_sf_props/pieces/sf-ogv2-street-kiosk.png",
+      "kind": "organic",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-kiosk"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c12_sf_props/pieces/sf-ogv2-street-market-stall-a.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-market-stall-a"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c12_sf_props/pieces/sf-ogv2-street-pod-taxi.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-pod-taxi"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c12_sf_props/pieces/sf-ogv2-street-pod-truck.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-pod-truck"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c12_sf_props/pieces/sf-ogv2-vending.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-vending"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c13_steampunk_tail/pieces/sp-ogv2-airship-docked.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-airship-docked"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c13_steampunk_tail/pieces/sp-ogv2-anvil.png",
+      "kind": "organic",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-anvil"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c13_steampunk_tail/pieces/sp-ogv2-barrel.png",
+      "kind": "organic",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-barrel"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c13_steampunk_tail/pieces/sp-ogv2-coal-heap.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-coal-heap"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c13_steampunk_tail/pieces/sp-ogv2-wagon-box.png",
+      "kind": "wall_mounted",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-wagon-box"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c13_steampunk_tail/pieces/sp-ogv2-wagon-coal.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "id": "sp-ogv2-wagon-coal"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c14_cyberpunk_stalls/pieces/cp-ogv2-bay-ramen-bar.png",
+      "kind": "wall_mounted",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-bay-ramen-bar"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c14_cyberpunk_stalls/pieces/cp-ogv2-prop-gachapon-bank.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-gachapon-bank"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c14_cyberpunk_stalls/pieces/cp-ogv2-prop-vending-duo-rb.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-vending-duo-rb"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c14_cyberpunk_stalls/pieces/cp-ogv2-prop-vending-trio.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-vending-trio"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c14_cyberpunk_stalls/pieces/cp-ogv2-prop-yatai-cyberware-stall.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-yatai-cyberware-stall"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c14_cyberpunk_stalls/pieces/cp-ogv2-prop-yatai-skewer-stall.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-yatai-skewer-stall"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c15_cyberpunk_vehs2/pieces/cp-ogv2-prop-cargo-trike-r.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-cargo-trike-r"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c15_cyberpunk_vehs2/pieces/cp-ogv2-prop-cyber-rickshaw.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-cyber-rickshaw"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c15_cyberpunk_vehs2/pieces/cp-ogv2-prop-maglev-car.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-maglev-car"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c15_cyberpunk_vehs2/pieces/cp-ogv2-prop-scooter-delivery-box.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-scooter-delivery-box"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c15_cyberpunk_vehs2/pieces/cp-ogv2-prop-scooter-row-3.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-scooter-row-3"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c15_cyberpunk_vehs2/pieces/cp-ogv2-prop-scrap-cyber-cart.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-scrap-cyber-cart"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c16_cyberpunk_in1/pieces/cp-ogv2-in-alley-ramen-counter.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-alley-ramen-counter"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c16_cyberpunk_in1/pieces/cp-ogv2-in-corp-reception-desk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-corp-reception-desk"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c16_cyberpunk_in1/pieces/cp-ogv2-in-cryo-med-pod.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-cryo-med-pod"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c16_cyberpunk_in1/pieces/cp-ogv2-in-dj-turntable-booth.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-dj-turntable-booth"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c16_cyberpunk_in1/pieces/cp-ogv2-in-netrunner-ice-bath.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-netrunner-ice-bath"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c16_cyberpunk_in1/pieces/cp-ogv2-in-vip-curved-booth.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-vip-curved-booth"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c17_sf_bldgs1/pieces/sf-ogv2-cargo-hangar.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-cargo-hangar"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c17_sf_bldgs1/pieces/sf-ogv2-control-tower.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-control-tower"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c17_sf_bldgs1/pieces/sf-ogv2-hab-block.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-hab-block"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c17_sf_bldgs1/pieces/sf-ogv2-street-clinic.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-clinic"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c17_sf_bldgs1/pieces/sf-ogv2-street-drone-garage.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-drone-garage"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c17_sf_bldgs1/pieces/sf-ogv2-street-transit-station.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-transit-station"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c18_sf_bldgs2/pieces/sf-ogv2-hab-module-3.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-hab-module-3"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c18_sf_bldgs2/pieces/sf-ogv2-hab-module.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-hab-module"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c18_sf_bldgs2/pieces/sf-ogv2-lab-module.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-lab-module"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c18_sf_bldgs2/pieces/sf-ogv2-radome-tower.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-radome-tower"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c18_sf_bldgs2/pieces/sf-ogv2-reactor-building.png",
+      "kind": "structure",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-reactor-building"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c18_sf_bldgs2/pieces/sf-ogv2-vending-int.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-vending-int"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c19_sf_rocks_crates/pieces/sf-ogv2-boulder-cluster.png",
+      "kind": "organic",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-boulder-cluster"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c19_sf_rocks_crates/pieces/sf-ogv2-cargo-container-int.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-cargo-container-int"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c19_sf_rocks_crates/pieces/sf-ogv2-cargo-pallet.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-cargo-pallet"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c19_sf_rocks_crates/pieces/sf-ogv2-crate-stack.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-crate-stack"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c19_sf_rocks_crates/pieces/sf-ogv2-rock-regolith-l.png",
+      "kind": "organic",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-rock-regolith-l"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c19_sf_rocks_crates/pieces/sf-ogv2-street-vending-cyan.png",
+      "kind": "organic",
+      "chipset": "sf_station",
+      "id": "sf-ogv2-street-vending-cyan"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c20_monster_all/pieces/mk-ogv2-coast-jar-b.png",
+      "kind": "other",
+      "chipset": "monster_coast",
+      "id": "mk-ogv2-coast-jar-b"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c20_monster_all/pieces/mk-ogv2-coast-office.png",
+      "kind": "structure",
+      "chipset": "monster_coast",
+      "id": "mk-ogv2-coast-office"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c20_monster_all/pieces/mk-ogv2-coast-sailboat.png",
+      "kind": "other",
+      "chipset": "monster_coast",
+      "id": "mk-ogv2-coast-sailboat"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c20_monster_all/pieces/mk-ogv2-coast-tent-blue.png",
+      "kind": "other",
+      "chipset": "monster_coast",
+      "id": "mk-ogv2-coast-tent-blue"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c20_monster_all/pieces/mk-ogv2-coast-tent-orange.png",
+      "kind": "other",
+      "chipset": "monster_coast",
+      "id": "mk-ogv2-coast-tent-orange"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c20_monster_all/pieces/mk-ogv2-h-fridge.png",
+      "kind": "other",
+      "chipset": "monster_rooms",
+      "id": "mk-ogv2-h-fridge"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c21_cyberpunk_in2/pieces/cp-ogv2-bay-cyber-tech.png",
+      "kind": "wall_mounted",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-bay-cyber-tech"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c21_cyberpunk_in2/pieces/cp-ogv2-bay-konbini.png",
+      "kind": "wall_mounted",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-bay-konbini"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c21_cyberpunk_in2/pieces/cp-ogv2-bay-ripperdoc.png",
+      "kind": "wall_mounted",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-bay-ripperdoc"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c21_cyberpunk_in2/pieces/cp-ogv2-in-emp-weapon-locker.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-emp-weapon-locker"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c21_cyberpunk_in2/pieces/cp-ogv2-in-med-supply-rack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-med-supply-rack"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c21_cyberpunk_in2/pieces/cp-ogv2-in-rusted-locker-pair.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-rusted-locker-pair"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c22_cyberpunk_in3/pieces/cp-ogv2-in-autodoc-sterilizer.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-autodoc-sterilizer"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c22_cyberpunk_in3/pieces/cp-ogv2-in-chrome-operating-cart.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-chrome-operating-cart"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c22_cyberpunk_in3/pieces/cp-ogv2-in-noodle-broth-boiler.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-noodle-broth-boiler"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c22_cyberpunk_in3/pieces/cp-ogv2-in-plastic-stool-table.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-plastic-stool-table"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c22_cyberpunk_in3/pieces/cp-ogv2-prop-ice-freezer-chest.png",
+      "kind": "wall_mounted",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-ice-freezer-chest"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c22_cyberpunk_in3/pieces/cp-ogv2-prop-portable-generator.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-prop-portable-generator"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c23_interior_beds_cages/pieces/ai-ogv2-beast-cage.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "ai-ogv2-beast-cage"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c23_interior_beds_cages/pieces/ai-ogv2-dark-altar.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "ai-ogv2-dark-altar"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c23_interior_beds_cages/pieces/ai-ogv2-double-bed-blue.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "ai-ogv2-double-bed-blue"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c23_interior_beds_cages/pieces/ai-ogv2-double-bed-green.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "ai-ogv2-double-bed-green"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c23_interior_beds_cages/pieces/ai-ogv2-elven-bed.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "ai-ogv2-elven-bed"
+    },
+    {
+      "png": "tiledata/ogv2-audit-remakes/c23_interior_beds_cages/pieces/ai-ogv2-healing-machine.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "ai-ogv2-healing-machine"
+    }
+  ]
+}
