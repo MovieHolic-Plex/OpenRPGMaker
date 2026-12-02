@@ -12,8 +12,7 @@ import { readTileset } from "@/project/lazyTilesetRead";
 import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
 import { BEODEUL_NATURE, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
-import beodeulGroundCatalog from "@/assets/beodeulGroundCatalog.json" with { type: "json" };
-import { createBeodeulGroundTileset } from "@/project/defaults/beodeulGround";
+import beodeulTreeShadowsCatalog from "@/assets/beodeulTreeShadows.json" with { type: "json" };
 import { standGrainTile } from "@/assets/tilesetStands";
 import { catalogEntry, resolveObjectAlias, sharedObjectDef, sharedObjects, sharedPlaces } from "./sharedDesignCatalog";
 import { rejectSettlementPropOnRoute } from "./routePropPolicy";
@@ -78,8 +77,65 @@ function isStandingPropKit(kit: StructureKitDef, pattern: StampPattern): boolean
   return !/\bbridge\b|다리|wall|벽 걸이|벽걸이|벽면|torch|횃불|banner|현수막|sign-wall|창문|window|door|문짝|boat|나룻배|돛단배|어선|pier|부두|water|물 위|shadow|그림자|decal|wallmount|overhead/iu.test(label);
 }
 
-let cachedBeodeulGroundTs: TilesetDef | undefined;
+let cachedBeodeulTreeShadowTs: TilesetDef | undefined;
 let cachedBeodeulNatureTs: TilesetDef | undefined;
+
+type BeodeulTreeShadowPresetId = keyof typeof beodeulTreeShadowsCatalog.presets;
+
+/** 버들항 나무·덤불 2톤 솔리드 그림자 원본 타일셋(이식 전용 템플릿). */
+export function beodeulTreeShadowSource(): TilesetDef {
+  if (cachedBeodeulTreeShadowTs) return cachedBeodeulTreeShadowTs;
+  const n = beodeulTreeShadowsCatalog.count;
+  cachedBeodeulTreeShadowTs = {
+    id: "beodeul_tree_shadows",
+    name: "버들항 · 나무·덤불 2톤 솔리드 그림자",
+    image: { type: "bundled", id: beodeulTreeShadowsCatalog.texture },
+    kind: "custom",
+    family: "oprn-atlas",
+    tileSize: beodeulTreeShadowsCatalog.tileSize,
+    tilesPerRow: beodeulTreeShadowsCatalog.tilesPerRow,
+    count: n,
+    passability: Array.from({ length: n }, () => ({ up: true, down: true, left: true, right: true })),
+    priority: Array(n).fill("upper"),
+    terrain: Array(n).fill(0),
+    tileMeta: Array.from({ length: n }, () => ({ label: "버들항 나무 그림자", role: "prop", tags: ["shadow"] })),
+  } as unknown as TilesetDef;
+  return cachedBeodeulTreeShadowTs;
+}
+
+/** 버들항 나무·덤불 킷이면 크기에 맞는 솔리드 2톤 그림자 프리셋과 오프셋을 돌려준다. */
+export function resolveBeodeulTreeShadow(
+  kitDef: Pick<StructureKitDef, "id" | "name" | "ai"> | undefined,
+  width: number,
+  height: number,
+): { readonly rows: readonly (readonly number[])[]; readonly dx: number; readonly dy: number } | undefined {
+  if (!kitDef) return undefined;
+  const idAndTags = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
+  if (/바닥 소품|decal|flat|carpet|rug/iu.test(idAndTags)) return undefined;
+  const isTree =
+    (/(?:^|[-_])(?:tree|fir|pine|oak|birch|willow|cypress|cedar|maple)(?:[-_]|$)/iu.test(kitDef.id)
+      || (kitDef.ai?.tags ?? []).some((t) => t === "tree" || t === "나무"))
+    && !/(?:fence|bridge|roof|wall|house|cabin|door|sign|bench|crate|vine|stump|log|planter)/iu.test(idAndTags);
+  const isBush = !isTree && /(?:^|[-_])(?:bush|shrub|hedge|bramble)(?:[-_]|$)|덤불|관목/iu.test(idAndTags)
+    && !/(?:fence|bridge|roof|wall|house|cabin|door|sign|bench|crate|tub|planter)/iu.test(idAndTags);
+  if (!isTree && !isBush) return undefined;
+  let presetId: BeodeulTreeShadowPresetId;
+  if (isBush) {
+    presetId = width <= 1 ? "bush_xs" : "tree_small";
+  } else if (width >= 4) {
+    presetId = "tree_giant";
+  } else if (width === 3) {
+    presetId = "tree_large";
+  } else if (width === 2) {
+    presetId = "tree_small";
+  } else {
+    presetId = "tree_narrow";
+  }
+  const preset = beodeulTreeShadowsCatalog.presets[presetId];
+  const dx = width >= 3 ? Math.floor((width - (preset.width - 1)) / 2) : 0;
+  const dy = height + preset.dyOffset;
+  return { rows: preset.rows, dx, dy };
+}
 
 let suppressAutoShadowDepth = 0;
 
@@ -92,8 +148,8 @@ export function withoutAutoShadow<T>(fn: () => T): T {
 /**
  * 버들항(beodeul_city) 16px 맵에 나무·덤불·소품·건물 킷을 찍을 때 2층 저작 그림자를 자동으로 얹는다.
  * - 나무·덤불: BEODEUL_NATURE.shadows 는 원본 1종 실루엣을 오려낸 빈 껍질이라 겉모습(stand)이 수종을 바꾸면
- *   줄기 밑이 비고 옆에 초승달 조각이 붕 뜬다(실측 2026-12-01). 대신 속이 꽉 찬 부드러운 2톤 그림자
- *   (beodeulGroundCatalog 의 bdg-light-tree-03a8f7 / bdg-root-shadow)를 발밑에 정렬해 모든 수종에 자연스럽게 붙인다.
+ *   줄기 밑이 비고 옆에 초승달 조각이 붕 뜬다. 대신 집·모닥불과 동일한 슬레이트-네이비 톤(RGB 22,26,38 · 알파 142/74)으로
+ *   구운 속이 꽉 찬 2톤 투영 그림자(tex_beodeul_tree_shadows)를 발밑에 정렬해 모든 수종에 또렷하고 자연스럽게 붙인다.
  * - 집·표지판·고정 기물: 수종 교체가 없으므로 BEODEUL_NATURE.shadows[kitId] 정본을 사용한다.
  * - 2층 그림자 칸은 priority:"upper" + 전방향 통행 true 로 이식해 1층 통행·물가 판정을 깨지 않는다.
  */
@@ -111,33 +167,17 @@ function stampBeodeulObjectShadow(
   if (!rawTs || rawTs.image.type !== "bundled" || rawTs.image.id !== "tex_beodeul_city" || rawTs.tileSize !== 16) return 0;
   let targetTs = rawTs;
 
-  const idAndTags = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
-  const isFloorDecal = /바닥 소품|decal|flat|carpet|rug/iu.test(idAndTags);
-  if (isFloorDecal) return 0;
-  const isTree =
-    (/(?:^|[-_])(?:tree|fir|pine|oak|birch|willow|cypress|cedar|maple)(?:[-_]|$)/iu.test(kitDef.id)
-      || (kitDef.ai?.tags ?? []).some((t) => t === "tree" || t === "나무"))
-    && !/(?:fence|bridge|roof|wall|house|cabin|door|sign|bench|crate|vine|stump|log)/iu.test(idAndTags);
-  const isBush = !isTree && /(?:^|[-_])(?:bush|shrub|hedge|bramble)(?:[-_]|$)|덤불|관목/iu.test(idAndTags);
-
+  const treeShadow = resolveBeodeulTreeShadow(kitDef, pattern.width, pattern.height);
   let sourceTs: TilesetDef;
   let rows: readonly (readonly number[])[];
   let shDx = 0;
   let shDy = 0;
 
-  if (isTree || isBush) {
-    const recipeId = isTree && pattern.width >= 3 ? "bdg-light-tree-03a8f7" : "bdg-root-shadow";
-    const recipe = beodeulGroundCatalog.recipes.find((r) => r.id === recipeId);
-    if (!recipe || !recipe.rows.length) return 0;
-    sourceTs = (cachedBeodeulGroundTs ??= createBeodeulGroundTileset());
-    rows = recipe.rows;
-    if (recipeId === "bdg-light-tree-03a8f7") {
-      shDx = Math.floor((pattern.width - 3) / 2);
-      shDy = pattern.height - 2;
-    } else {
-      shDx = pattern.width >= 2 ? Math.floor((pattern.width - 2) / 2) : -1;
-      shDy = pattern.height - 1;
-    }
+  if (treeShadow) {
+    sourceTs = beodeulTreeShadowSource();
+    rows = treeShadow.rows;
+    shDx = treeShadow.dx;
+    shDy = treeShadow.dy;
   } else {
     const sh = BEODEUL_NATURE.shadows[kitDef.id] ?? (kitDef.ai?.variantOf ? BEODEUL_NATURE.shadows[kitDef.ai.variantOf] : undefined);
     if (!sh || !sh.rows.length) return 0;
