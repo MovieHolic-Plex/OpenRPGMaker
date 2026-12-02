@@ -1,0 +1,7779 @@
+{
+  "auto_retire": [
+    {
+      "idx": 10,
+      "tileset": "jp_city",
+      "id": "jp-prop-tree-ginkgo",
+      "name": "가로수(줄기 칸만 막힘) · ginkgo",
+      "w": 4,
+      "h": 6,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단조로운 막대사탕형 저밀도 나무",
+      "bucket": "R4"
+    },
+    {
+      "idx": 11,
+      "tileset": "jp_city",
+      "id": "jp-prop-tree-sakura",
+      "name": "가로수(줄기 칸만 막힘) · sakura",
+      "w": 4,
+      "h": 6,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단조로운 막대사탕형 저밀도 벚나무",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-prop-tree-zelkova",
+      "name": "가로수(줄기 칸만 막힘) · zelkova",
+      "w": 4,
+      "h": 6,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단조로운 막대사탕형 저밀도 느티나무",
+      "bucket": "R4"
+    },
+    {
+      "idx": 30,
+      "tileset": "jp_city",
+      "id": "jp-prop-bike-aka",
+      "name": "자전거(마마차리) · 빨강",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 빨간 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-prop-bike-cluster",
+      "name": "자전거 무리",
+      "w": 3,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거 무리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 2,
+      "tileset": "jp_city",
+      "id": "jp-prop-bike-midori",
+      "name": "자전거(마마차리) · 초록",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 초록 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 4,
+      "tileset": "jp_city",
+      "id": "jp-prop-bike-sora",
+      "name": "자전거(마마차리) · 하늘색",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 파란 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 7,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-black",
+      "name": "자동차 · 검정",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 8,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-black-r",
+      "name": "자동차(반전) · 검정 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 9,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-blue",
+      "name": "자동차 · 파랑",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 10,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-blue-r",
+      "name": "자동차(반전) · 파랑 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 11,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-green",
+      "name": "자동차 · 초록",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-green-r",
+      "name": "자동차(반전) · 초록 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 13,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-navy",
+      "name": "자동차 · 남색",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 14,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-navy-r",
+      "name": "자동차(반전) · 남색 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 15,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-red",
+      "name": "자동차 · 빨강",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-red-r",
+      "name": "자동차(반전) · 빨강 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-silver",
+      "name": "자동차 · 은색",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-silver-r",
+      "name": "자동차(반전) · 은색 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 19,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-taxi",
+      "name": "자동차 · 택시",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 택시 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 20,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-taxi-r",
+      "name": "자동차(반전) · 택시 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 택시 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 21,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-white",
+      "name": "자동차 · 흰색",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 22,
+      "tileset": "jp_city",
+      "id": "jp-prop-car-white-r",
+      "name": "자동차(반전) · 흰색 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 승용차 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 15,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-blue--alley",
+      "name": "자전거(파랑) · 거리 · 골목 돌길 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-blue--earth",
+      "name": "자전거(파랑) · 거리 · 다진 흙 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-blue--forecourt",
+      "name": "자전거(파랑) · 거리 · 앞마당 판 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-blue--pave",
+      "name": "자전거(파랑) · 거리 · 보도 블록 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 19,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-fold--alley",
+      "name": "접이식 자전거 · 거리 · 골목 돌길 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 접이식 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 20,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-fold--earth",
+      "name": "접이식 자전거 · 거리 · 다진 흙 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 접이식 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 21,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-fold--forecourt",
+      "name": "접이식 자전거 · 거리 · 앞마당 판 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 접이식 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 22,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-fold--pave",
+      "name": "접이식 자전거 · 거리 · 보도 블록 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 접이식 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 23,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-green--alley",
+      "name": "자전거(초록) · 거리 · 골목 돌길 위",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 24,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-green--earth",
+      "name": "자전거(초록) · 거리 · 다진 흙 위",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 25,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-green--forecourt",
+      "name": "자전거(초록) · 거리 · 앞마당 판 위",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 26,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-green--pave",
+      "name": "자전거(초록) · 거리 · 보도 블록 위",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 27,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-red--alley",
+      "name": "자전거(빨강) · 거리 · 골목 돌길 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 28,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-red--earth",
+      "name": "자전거(빨강) · 거리 · 다진 흙 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-red--forecourt",
+      "name": "자전거(빨강) · 거리 · 앞마당 판 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 30,
+      "tileset": "jp_city",
+      "id": "jp-st-bike-red--pave",
+      "name": "자전거(빨강) · 거리 · 보도 블록 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 9,
+      "tileset": "jp_city",
+      "id": "jp-st-scooter--alley",
+      "name": "스쿠터 · 거리 · 골목 돌길 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 스쿠터",
+      "bucket": "R4"
+    },
+    {
+      "idx": 10,
+      "tileset": "jp_city",
+      "id": "jp-st-scooter--earth",
+      "name": "스쿠터 · 거리 · 다진 흙 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 스쿠터",
+      "bucket": "R4"
+    },
+    {
+      "idx": 11,
+      "tileset": "jp_city",
+      "id": "jp-st-scooter--forecourt",
+      "name": "스쿠터 · 거리 · 앞마당 판 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 스쿠터",
+      "bucket": "R4"
+    }
+  ],
+  "excluded": [
+    {
+      "idx": 10,
+      "tileset": "beodeul_city",
+      "id": "bd-in:window light",
+      "name": "버들항 실내 · 창으로 든 햇빛(창 아래 첫 바닥 줄부터) 1×2",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "평면 회색 사각형 빛줄기로 질감과 명암이 조악함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 7,
+      "tileset": "gothic_manor",
+      "id": "gm-wg-ne",
+      "name": "미술관 회녹색 회벽(금 그림 레일) 북동 모서리",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 직사각형 벽 상단 스트립",
+      "bucket": "R1"
+    },
+    {
+      "idx": 8,
+      "tileset": "gothic_manor",
+      "id": "gm-wg-nw",
+      "name": "미술관 회녹색 회벽(금 그림 레일) 북서 모서리",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 직사각형 벽 상단 스트립",
+      "bucket": "R1"
+    },
+    {
+      "idx": 9,
+      "tileset": "gothic_manor",
+      "id": "gm-wg-se",
+      "name": "미술관 회녹색 회벽(금 그림 레일) 남동 모서리",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 사각형 벽 코너 블록",
+      "bucket": "R1"
+    },
+    {
+      "idx": 10,
+      "tileset": "gothic_manor",
+      "id": "gm-wg-sw",
+      "name": "미술관 회녹색 회벽(금 그림 레일) 남서 모서리",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 사각형 벽 코너 블록",
+      "bucket": "R1"
+    },
+    {
+      "idx": 15,
+      "tileset": "gothic_manor",
+      "id": "gm-wm-ne",
+      "name": "저택 붉은 다마스크 벽지(오크 징두리 판벽) 북동 모서리",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 갈색 직사각형 벽 상단 스트립",
+      "bucket": "R1"
+    },
+    {
+      "idx": 16,
+      "tileset": "gothic_manor",
+      "id": "gm-wm-nw",
+      "name": "저택 붉은 다마스크 벽지(오크 징두리 판벽) 북서 모서리",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 갈색 직사각형 벽 상단 스트립",
+      "bucket": "R1"
+    },
+    {
+      "idx": 17,
+      "tileset": "gothic_manor",
+      "id": "gm-wm-se",
+      "name": "저택 붉은 다마스크 벽지(오크 징두리 판벽) 남동 모서리",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 갈색 사각형 벽 코너 블록",
+      "bucket": "R1"
+    },
+    {
+      "idx": 18,
+      "tileset": "gothic_manor",
+      "id": "gm-wm-sw",
+      "name": "저택 붉은 다마스크 벽지(오크 징두리 판벽) 남서 모서리",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 갈색 사각형 벽 코너 블록",
+      "bucket": "R1"
+    },
+    {
+      "idx": 21,
+      "tileset": "gothic_manor",
+      "id": "gm-ws-ne",
+      "name": "지하 축축한 마름돌 벽 북동 모서리",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 회색 직사각형 벽 상단 스트립",
+      "bucket": "R1"
+    },
+    {
+      "idx": 22,
+      "tileset": "gothic_manor",
+      "id": "gm-ws-nw",
+      "name": "지하 축축한 마름돌 벽 북서 모서리",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 회색 직사각형 벽 상단 스트립",
+      "bucket": "R1"
+    },
+    {
+      "idx": 23,
+      "tileset": "gothic_manor",
+      "id": "gm-ws-se",
+      "name": "지하 축축한 마름돌 벽 남동 모서리",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 회색 사각형 벽 코너 블록",
+      "bucket": "R1"
+    },
+    {
+      "idx": 24,
+      "tileset": "gothic_manor",
+      "id": "gm-ws-sw",
+      "name": "지하 축축한 마름돌 벽 남서 모서리",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 평면 회색 사각형 벽 코너 블록",
+      "bucket": "R1"
+    },
+    {
+      "idx": 22,
+      "tileset": "sengoku_edo",
+      "id": "se-in-door-fusuma",
+      "name": "방 사이 미닫이(열린 후스마 틈)",
+      "w": 1,
+      "h": 3,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G5"
+      ],
+      "reason": "지나치게 좁은 16x48 세로 틈새 비율의 후스마 문",
+      "bucket": "R1"
+    },
+    {
+      "idx": 23,
+      "tileset": "sengoku_edo",
+      "id": "se-in-door-noren",
+      "name": "노렌 드리운 문 틈(가게 안쪽·부엌)",
+      "w": 1,
+      "h": 3,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G5"
+      ],
+      "reason": "지나치게 좁은 16x48 세로 틈새 비율의 노렌 문",
+      "bucket": "R1"
+    },
+    {
+      "idx": 1,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:guard lantern light",
+      "name": "경비병 등불 빛(빛줄기)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G5"
+      ],
+      "reason": "얼룩진 반투명 사각 빛 패치",
+      "bucket": "R3"
+    },
+    {
+      "idx": 30,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:skylight light",
+      "name": "천창 빛(2×2)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G5"
+      ],
+      "reason": "얼룩진 반투명 사각 채광창 빛 패치",
+      "bucket": "R3"
+    }
+  ],
+  "mirrors": [
+    [
+      "modern_city",
+      "mc-in-r10b-mci-hosp-bed-w",
+      "mc-in-r10b-mci-hosp-bed-e"
+    ],
+    [
+      "modern_city",
+      "mc-prop-kr-express-bus-l",
+      "mc-prop-kr-express-bus-r"
+    ],
+    [
+      "modern_city",
+      "mc-veh-bus-a-l",
+      "mc-veh-bus-a"
+    ],
+    [
+      "modern_city",
+      "mc-veh-firetruck-a-l",
+      "mc-veh-firetruck-a"
+    ],
+    [
+      "modern_city",
+      "mc-veh-firetruck-b-l",
+      "mc-veh-firetruck-b"
+    ],
+    [
+      "jp_city",
+      "jp-in-of-desk-chair-w",
+      "jp-in-of-desk-chair-e"
+    ],
+    [
+      "jp_city",
+      "jp-in-sh-barber-chair-w",
+      "jp-in-sh-barber-chair-e"
+    ],
+    [
+      "jp_city",
+      "jp-prop-ad-truck-r",
+      "jp-prop-ad-truck"
+    ],
+    [
+      "jp_city",
+      "jp-prop-bus-r",
+      "jp-prop-bus"
+    ]
+  ],
+  "redraw": [
+    {
+      "idx": 4,
+      "tileset": "beodeul_city",
+      "id": "bd-pick-sea-cave-vines-2",
+      "name": "버들항 바다 동굴 · 늘어진 덩굴 1×2",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 2톤 도트 덩굴로 명암과 디테일이 조악함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 5,
+      "tileset": "beodeul_city",
+      "id": "bd-pick-temple-ruins-vines-2",
+      "name": "버들항 신전 폐허 · 앞면을 타고 내린 덩굴 1×2",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 2톤 도트 덩굴로 명암과 디테일이 조악함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 6,
+      "tileset": "beodeul_city",
+      "id": "bd-pick-volcano-cave-hanging-chain",
+      "name": "버들항 화산 동굴 · 벽에 걸린 사슬 1×2",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 회색 직선 사슬로 입체감과 질감이 전혀 없음",
+      "bucket": "R1"
+    },
+    {
+      "idx": 7,
+      "tileset": "beodeul_city",
+      "id": "bd-pick-volcano-cave-lava-strip",
+      "name": "버들항 화산 동굴 · 용암 강 2×2",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "MS-Paint풍 단색 용암 덩어리로 질감과 명암이 조악함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 8,
+      "tileset": "beodeul_city",
+      "id": "bd-out-ivy",
+      "name": "외곽 나무집 덩굴 벽칸",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 2톤 도트 담쟁이로 입체감과 형태가 조악함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 9,
+      "tileset": "beodeul_city",
+      "id": "bd-out-ivy-corner",
+      "name": "외곽 나무집 덩굴 모서리",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "reason": "빈약한 2톤 도트 덩굴 조각으로 형태와 밀도가 부족함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 11,
+      "tileset": "beodeul_city",
+      "id": "bd-pick-aqueduct-sewer-secret-door",
+      "name": "버들항 지하 수도교·하수도 · 비밀문 1×2",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 외곽선 직사각형에 점 하나만 있는 조악한 비밀문",
+      "bucket": "R1"
+    },
+    {
+      "idx": 9,
+      "tileset": "desert_east",
+      "id": "de-aloe",
+      "name": "알로에(가시 풀)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "reason": "작고 납작한 2톤 녹색 뭉치로 알로에 형태 식별이 어려움",
+      "bucket": "R1"
+    },
+    {
+      "idx": 29,
+      "tileset": "desert_east",
+      "id": "de-camel",
+      "name": "낙타(안장)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없이 완전한 2D 측면 실루엣 낙타",
+      "bucket": "R1"
+    },
+    {
+      "idx": 30,
+      "tileset": "desert_east",
+      "id": "de-camel-1",
+      "name": "낙타(안장) · 다른 그림 1",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G3"
+      ],
+      "reason": "완전한 2D 측면 실루엣 낙타이며 다리와 몸통 표현이 투박함",
+      "bucket": "R1"
+    },
+    {
+      "idx": 1,
+      "tileset": "desert_east",
+      "id": "de-camel-rest",
+      "name": "앉아 쉬는 낙타",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없이 완전한 2D 측면 실루엣으로 그린 낙타",
+      "bucket": "R1"
+    },
+    {
+      "idx": 11,
+      "tileset": "desert_east",
+      "id": "de-lion-statue",
+      "name": "사자 석상(받침)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G3"
+      ],
+      "reason": "완전한 2D 측면 실루엣 사자상과 평면 직사각형 받침대",
+      "bucket": "R1"
+    },
+    {
+      "idx": 21,
+      "tileset": "desert_east",
+      "id": "de-stall-lantern",
+      "name": "노점(등잔·놋그릇)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순 블록형 등불로 OGV2 기준 미달",
+      "bucket": "R1"
+    },
+    {
+      "idx": 30,
+      "tileset": "desert_east",
+      "id": "de-cart-camel-1",
+      "name": "대상 짐수레 · 다른 그림 1",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "낙타와 수레 모두 3/4 윗면 없이 완전한 2D 측면 실루엣",
+      "bucket": "R1"
+    },
+    {
+      "idx": 5,
+      "tileset": "desert_east",
+      "id": "de-handcart-1",
+      "name": "손수레(항아리) · 다른 그림 1",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없이 완전한 2D 측면으로 그린 손수레",
+      "bucket": "R1"
+    },
+    {
+      "idx": 9,
+      "tileset": "desert_east",
+      "id": "de-stall-fruit",
+      "name": "노점(대추·석류·남보라 차양)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순한 정면 노점 구조",
+      "bucket": "R1"
+    },
+    {
+      "idx": 10,
+      "tileset": "desert_east",
+      "id": "de-stall-fruit-1",
+      "name": "노점(대추·석류·남보라 차양) · 다른 그림 1",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순 블록형 과일 진열",
+      "bucket": "R1"
+    },
+    {
+      "idx": 11,
+      "tileset": "desert_east",
+      "id": "de-stall-pottery",
+      "name": "노점(도자기·붉은 차양)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순 도트 도자기 노점",
+      "bucket": "R1"
+    },
+    {
+      "idx": 12,
+      "tileset": "desert_east",
+      "id": "de-stall-pottery-1",
+      "name": "노점(도자기·붉은 차양) · 다른 그림 1",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 정면 평면 위주의 노점",
+      "bucket": "R1"
+    },
+    {
+      "idx": 13,
+      "tileset": "desert_east",
+      "id": "de-stall-spice",
+      "name": "노점(향신료·주황 차양)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "기준표의 평면 조악 노점과 동일한 평면 차양·단색 향신료",
+      "bucket": "R1"
+    },
+    {
+      "idx": 19,
+      "tileset": "farm_valley",
+      "id": "fm-veh-farm-tractor",
+      "name": "농장 트랙터",
+      "w": 4,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없이 완전한 2D 측면 실루엣으로 그린 트랙터",
+      "bucket": "R1"
+    },
+    {
+      "idx": 24,
+      "tileset": "farm_valley",
+      "id": "fm-prop-milk-churn-cart",
+      "name": "원유 깡통 손수레",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 깊이감 없이 완전한 2D 측면으로 그린 우유통 수레",
+      "bucket": "R1"
+    },
+    {
+      "idx": 27,
+      "tileset": "farm_valley",
+      "id": "fm-veh-harvest-pickup",
+      "name": "수확물 픽업트럭",
+      "w": 5,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없이 완전한 2D 측면 실루엣으로 그린 픽업트럭",
+      "bucket": "R1"
+    },
+    {
+      "idx": 30,
+      "tileset": "gothic_manor",
+      "id": "gm-wm-n-fireplace",
+      "name": "저택 붉은 다마스크 벽지(오크 징두리 판벽) 북벽 벽난로(불꽃 3프레임)",
+      "w": 3,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "입체감 없는 평면 3색 MS-Paint풍 벽난로",
+      "bucket": "R1"
+    },
+    {
+      "idx": 13,
+      "tileset": "gothic_manor",
+      "id": "gm-lantern-pillar",
+      "name": "등불 돌기둥(쇠 등롱)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 3색 회색 원통과 노란 사각형으로 조악한 랜턴 기둥",
+      "bucket": "R1"
+    },
+    {
+      "idx": 27,
+      "tileset": "gothic_manor",
+      "id": "gm-stove",
+      "name": "무쇠 화덕(냄비·주전자)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 3색 회색 상자에 단색 주황 사각형만 있는 조악한 난로",
+      "bucket": "R1"
+    },
+    {
+      "idx": 13,
+      "tileset": "gothic_manor",
+      "id": "gm-hearse",
+      "name": "검은 영구 마차(유리 관실·깃털 장식)",
+      "w": 4,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕 윗면 없이 완전한 2D 측면 실루엣 영구차",
+      "bucket": "R1"
+    },
+    {
+      "idx": 7,
+      "tileset": "joseon_baram",
+      "id": "jb-cav_moss",
+      "name": "조선 cav moss 1×1",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 3색 녹색 뭉치로 디테일과 형태가 조악한 이끼",
+      "bucket": "R1"
+    },
+    {
+      "idx": 8,
+      "tileset": "joseon_baram",
+      "id": "jb-in_dais_side_l",
+      "name": "조선 in dais side l 1×1",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 3색 평면 나무 판자 사각형 조각",
+      "bucket": "R1"
+    },
+    {
+      "idx": 13,
+      "tileset": "pirate_isles",
+      "id": "pi-seaweed",
+      "name": "washed-up seaweed pile on the sand",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "reason": "작고 납작한 2톤 녹색 얼룩 수준의 조악한 해초",
+      "bucket": "R1"
+    },
+    {
+      "idx": 17,
+      "tileset": "pirate_isles",
+      "id": "pi-stall-fish",
+      "name": "fish market stall with blue striped awning, fish on ice and baskets",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순 블록형 생선 진열대",
+      "bucket": "R1"
+    },
+    {
+      "idx": 18,
+      "tileset": "pirate_isles",
+      "id": "pi-stall-fruit",
+      "name": "market stall with striped red awning and fruit baskets on the counter",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순 블록형 과일 진열대",
+      "bucket": "R1"
+    },
+    {
+      "idx": 8,
+      "tileset": "prehistoric",
+      "id": "ph-chief-seat",
+      "name": "족장 자리(낮은 돌 단 + 털 + 엄니 등받이)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "입체감 없는 평면 회색 직사각형에 원형만 그린 조악한 족장 좌석",
+      "bucket": "R1"
+    },
+    {
+      "idx": 25,
+      "tileset": "prehistoric",
+      "id": "ph-lava-spire",
+      "name": "용암 바위 첨탑",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 회색 삼각형으로 입체감·질감이 없는 용암 첨탑",
+      "bucket": "R1"
+    },
+    {
+      "idx": 28,
+      "tileset": "prehistoric",
+      "id": "ph-menhir-tall",
+      "name": "큰 선돌(황토 무늬)",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "reason": "지나치게 가늘고 평면적인 회색 막대 선돌",
+      "bucket": "R1"
+    },
+    {
+      "idx": 30,
+      "tileset": "prehistoric",
+      "id": "ph-obsidian",
+      "name": "흑요석 조각",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G5"
+      ],
+      "reason": "작은 검은 점 3개만 찍힌 조악한 흑요석 조각",
+      "bucket": "R1"
+    },
+    {
+      "idx": 4,
+      "tileset": "prehistoric",
+      "id": "ph-reeds",
+      "name": "늪 갈대",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 수직선 위주의 조악한 갈대",
+      "bucket": "R1"
+    },
+    {
+      "idx": 16,
+      "tileset": "sengoku_edo",
+      "id": "se-in-dais",
+      "name": "상단(영주 자리, 한 단 높인 다다미 단)",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "단순 2색 평면 다다미 연단 사각형",
+      "bucket": "R1"
+    },
+    {
+      "idx": 17,
+      "tileset": "sengoku_edo",
+      "id": "se-in-futon",
+      "name": "깔아 둔 이불(후톤)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "명암과 입체감 없는 평면 2색 이불 사각형",
+      "bucket": "R1"
+    },
+    {
+      "idx": 22,
+      "tileset": "sengoku_edo",
+      "id": "se-in-kamado",
+      "name": "부뚜막(가마도, 솥 둘)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "MS-Paint풍 단색 회색 상자에 원과 사각형만 그린 조악한 부뚜막",
+      "bucket": "R1"
+    },
+    {
+      "idx": 16,
+      "tileset": "sengoku_edo",
+      "id": "se-firewood",
+      "name": "장작더미(쌓은 장작 + 짚 덮개)",
+      "w": 2,
+      "h": 1,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 사각형 블록을 엇갈려 놓은 조악한 장작",
+      "bucket": "R1"
+    },
+    {
+      "idx": 18,
+      "tileset": "sengoku_edo",
+      "id": "se-hedge",
+      "name": "산울타리(다듬은 생울, 1칸)",
+      "w": 1,
+      "h": 1,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "입체감 없는 평면 2색 녹색 사각형 울타리",
+      "bucket": "R1"
+    },
+    {
+      "idx": 20,
+      "tileset": "sengoku_edo",
+      "id": "se-stall-veg",
+      "name": "채소 노점(바구니 넷 + 천 차양)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "기준표와 동일한 평면 차양·단순 4색 채소 뭉치 노점",
+      "bucket": "R1"
+    },
+    {
+      "idx": 22,
+      "tileset": "sky_island",
+      "id": "si-crop-wheat",
+      "name": "밭 밀",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "조악한 수직 노란 막대 3개로 그린 밀 작물",
+      "bucket": "R1"
+    },
+    {
+      "idx": 30,
+      "tileset": "sky_island",
+      "id": "si-airship",
+      "name": "정박한 비공정",
+      "w": 8,
+      "h": 6,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 갑판·윗면 없이 완전한 2D 측면 실루엣 비행선",
+      "bucket": "R1"
+    },
+    {
+      "idx": 3,
+      "tileset": "sky_island",
+      "id": "si-cart",
+      "name": "짐수레",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없이 완전한 2D 측면 실루엣 마차",
+      "bucket": "R1"
+    },
+    {
+      "idx": 5,
+      "tileset": "sky_island",
+      "id": "si-stall",
+      "name": "장터 노점(차양)",
+      "w": 3,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 줄무늬 차양과 단순 점 형태 물품의 조악한 노점",
+      "bucket": "R1"
+    },
+    {
+      "idx": 14,
+      "tileset": "sky_island",
+      "id": "si-orrery",
+      "name": "천체 모형",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "OGV2 천체의 기준 대비 조악한 3색 막대기와 점 표현",
+      "bucket": "R1"
+    },
+    {
+      "idx": 11,
+      "tileset": "snow_north",
+      "id": "sn-smoke",
+      "name": "굴뚝 연기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 2색 회색 원형 뭉치를 쌓아 올린 조악한 연기",
+      "bucket": "R1"
+    },
+    {
+      "idx": 15,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-bay-cyber-tech",
+      "name": "사이버펑크 부속 · bay-cyber-tech",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 키오스크에 두꺼운 검은 외곽선과 단색 블록",
+      "bucket": "R2"
+    },
+    {
+      "idx": 16,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-bay-konbini",
+      "name": "사이버펑크 부속 · bay-konbini",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 편의점 창틀에 굵은 검은 테두리와 단색 채색",
+      "bucket": "R2"
+    },
+    {
+      "idx": 17,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-bay-ramen-bar",
+      "name": "사이버펑크 부속 · bay-ramen-bar",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "3/4 깊이감 없는 평면 라멘 가판대 및 단색 굵은 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 18,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-bay-ripperdoc",
+      "name": "사이버펑크 부속 · bay-ripperdoc",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 리퍼닥 부스에 두꺼운 검은 외곽선과 단색 블록",
+      "bucket": "R2"
+    },
+    {
+      "idx": 20,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-alley-ramen-counter",
+      "name": "뒷골목 라멘 카운터·홍등 매대",
+      "w": 4,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "조잡한 단색 격자 카운터로 3/4 입체감 부족",
+      "bucket": "R2"
+    },
+    {
+      "idx": 22,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-autodoc-sterilizer",
+      "name": "오토닥 UV 플라즈마 멸균기",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 테두리의 평면 흰색/회색 박스 형태",
+      "bucket": "R2"
+    },
+    {
+      "idx": 27,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-corp-reception-desk",
+      "name": "메가코프 흑요석·골드 리셉션 데스크",
+      "w": 4,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "굵은 검은 외곽선의 평면 단색 리셉션 데스크",
+      "bucket": "R2"
+    },
+    {
+      "idx": 28,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-cryo-med-pod",
+      "name": "크라이오 메드 스테이시스 포드",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 냉동 포드에 두꺼운 검은 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 30,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-dj-turntable-booth",
+      "name": "네온 스펙트럼 DJ 턴테이블 부스",
+      "w": 4,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 DJ 부스에 굵은 검은 외곽선과 단색 네온 막대",
+      "bucket": "R2"
+    },
+    {
+      "idx": 1,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-emp-weapon-locker",
+      "name": "전술 스마트건·EMP 무기 보관함",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "3/4 깊이감 없는 평면 회색 락커 및 어두운 굵은 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 4,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-holo-dancer-pedestal",
+      "name": "홀로그램 댄서 프로젝션 포디움",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 외곽선과 눈 아픈 단색 네온 마젠타 받침대",
+      "bucket": "R2"
+    },
+    {
+      "idx": 6,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-med-supply-rack",
+      "name": "리퍼닥 의료키트·바이알 선반",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 약품 선반에 굵은 검은 테두리와 조잡한 상자",
+      "bucket": "R2"
+    },
+    {
+      "idx": 7,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-neon-cocktail-table",
+      "name": "시안 림 네온 칵테일 테이블",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 외곽선과 조잡한 단색 네온 테이블",
+      "bucket": "R2"
+    },
+    {
+      "idx": 10,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-noodle-broth-boiler",
+      "name": "스테인리스 육수 면수 보일러",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 회색 사각형에 단색 노란 네모가 박힌 조잡한 보일러",
+      "bucket": "R2"
+    },
+    {
+      "idx": 11,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-pizza-energy-crate-table",
+      "name": "피자·에너지캔 폴리머 크레이트 테이블",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 갈색 상자 테이블에 굵은 외곽선과 조잡한 소품",
+      "bucket": "R2"
+    },
+    {
+      "idx": 12,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-plastic-stool-table",
+      "name": "접이식 철제 테이블·플라스틱 스툴",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 회색 사각형에 원색 빨강/파랑 의자와 검은 테두리",
+      "bucket": "R2"
+    },
+    {
+      "idx": 13,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-rusted-locker-pair",
+      "name": "녹슨 구룡 철제 트윈 사물함",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 평면 녹색 락커와 굵은 검은 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 16,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-vip-curved-booth",
+      "name": "마젠타 가죽 VIP 라운지 소파",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "원색 마젠타 단색 소파 부스로 명암과 질감이 조잡함",
+      "bucket": "R2"
+    },
+    {
+      "idx": 4,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-cyber-rickshaw",
+      "name": "네온 캐노피 3륜 사이버 툭툭 인력거",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없이 완전한 2D 측면 실루엣인 인력거",
+      "bucket": "R2"
+    },
+    {
+      "idx": 7,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-gachapon-bank",
+      "name": "2단 네온 가챠폰 캡슐토이 뱅크",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 외곽선의 평면 정면 가챠폰 머신 및 단색 블록",
+      "bucket": "R2"
+    },
+    {
+      "idx": 15,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-neon-coupe-r",
+      "name": "크림슨 네온 스트리트 쿠페 (측면)",
+      "w": 4,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 실루엣 빨간 쿠페",
+      "bucket": "R2"
+    },
+    {
+      "idx": 17,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-olive-wood-crates",
+      "name": "구룡 골목 국방·적갈 화물상자 더미",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 평면 사각형으로 그린 나무 상자",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-vending-duo-rb",
+      "name": "적청 트윈 네온 음료 자판기",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "3/4 깊이감 없는 평면 자판기 2대와 두꺼운 검은 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 26,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-vending-trio",
+      "name": "네온 스마트 자판기 3연속 뱅크",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 자판기 3대에 굵은 검은 외곽선과 단색 면 채우기",
+      "bucket": "R2"
+    },
+    {
+      "idx": 27,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-yatai-cyberware-stall",
+      "name": "암시장 사이버웨어 노점 부스",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "3/4 깊이감 없는 평면 야타이 노점 및 굵은 검은 테두리",
+      "bucket": "R2"
+    },
+    {
+      "idx": 29,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-yatai-skewer-stall",
+      "name": "네온 합성꼬치·버블티 야시장 노점",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "굵은 검은 외곽선과 단색 마젠타/시안 블록의 평면 꼬치 노점",
+      "bucket": "R2"
+    },
+    {
+      "idx": 15,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-chrome-operating-cart",
+      "name": "크롬 수술 기구 트롤리",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 테두리의 평면 수술용 카트",
+      "bucket": "R2"
+    },
+    {
+      "idx": 16,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-in-netrunner-ice-bath",
+      "name": "넷러너 냉각 아이스배스 욕조",
+      "w": 2,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 평면 아이스배스 사각형 및 굵은 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 20,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-cargo-trike-r",
+      "name": "화물 상자 적재 전동 3륜 카고바이크",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 화물 트라이크",
+      "bucket": "R2"
+    },
+    {
+      "idx": 22,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-corp-apc-r",
+      "name": "기업 전술 장갑 수송차 APC (측면)",
+      "w": 5,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 장갑차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-cyber-bike-r",
+      "name": "진홍 레이싱 사이버 바이크 (측면)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 사이버 바이크",
+      "bucket": "R2"
+    },
+    {
+      "idx": 26,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-cyber-taxi-r",
+      "name": "체커 네온 사이버 택시 (측면)",
+      "w": 4,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 노란 택시",
+      "bucket": "R2"
+    },
+    {
+      "idx": 28,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-maglev-car",
+      "name": "자기부상 모노레일 전동차",
+      "w": 7,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 자기부상열차 객차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 30,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-portable-generator",
+      "name": "야시장 휴대용 디젤·배터리 발전기",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 테두리의 평면 발전기 상자 및 단색 버튼",
+      "bucket": "R2"
+    },
+    {
+      "idx": 3,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-scooter-delivery-box",
+      "name": "보온 배달통 장착 심야 배달 스쿠터",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 배달 스쿠터",
+      "bucket": "R2"
+    },
+    {
+      "idx": 4,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-scooter-row-3",
+      "name": "공유 전동 스쿠터·모페드 3대 주차열",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 스쿠터 3대",
+      "bucket": "R2"
+    },
+    {
+      "idx": 5,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-scrap-cyber-cart",
+      "name": "고물 CRT·드로이드 부품 손수레",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없는 2D 측면 고철 카트",
+      "bucket": "R2"
+    },
+    {
+      "idx": 8,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-spinner-police-r",
+      "name": "치안국 스피너 순찰차 (측면)",
+      "w": 4,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 경찰 스피너",
+      "bucket": "R2"
+    },
+    {
+      "idx": 10,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-trauma-van-r",
+      "name": "트라우마 응급 장갑 구급밴 (측면)",
+      "w": 5,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 트라우마 밴",
+      "bucket": "R2"
+    },
+    {
+      "idx": 30,
+      "tileset": "cyberpunk_city",
+      "id": "cp-v1-prop-ice-freezer-chest",
+      "name": "편의점 야외 유리문 냉동 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "두꺼운 검은 외곽선과 평면 시안 단색 블록의 냉동고",
+      "bucket": "R2"
+    },
+    {
+      "idx": 23,
+      "tileset": "hunter_gate",
+      "id": "hg-veh-gate-scanner-truck",
+      "name": "협회 게이트 파장 관측 트럭",
+      "w": 5,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 스캐너 트럭",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "hunter_gate",
+      "id": "hg-veh-guild-suv-black",
+      "name": "길드 방탄 리무진 SUV",
+      "w": 4,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 검은색 SUV",
+      "bucket": "R2"
+    },
+    {
+      "idx": 30,
+      "tileset": "monster_coast",
+      "id": "mk-monster-coast-jar_b",
+      "name": "jar_b",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK",
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "조잡한 녹색 단색 덩어리 형태의 항아리",
+      "bucket": "R2"
+    },
+    {
+      "idx": 5,
+      "tileset": "monster_coast",
+      "id": "mk-monster-coast-office",
+      "name": "office",
+      "w": 6,
+      "h": 7,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 회색 박스 형태의 오피스 건물(3/4 지붕 깊이감 부족 및 조잡함)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 20,
+      "tileset": "monster_coast",
+      "id": "mk-monster-coast-tent_blue",
+      "name": "tent_blue",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "앵커 불합격 기준과 동일한 평면 조잡 가판대(단색 덩어리)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 21,
+      "tileset": "monster_coast",
+      "id": "mk-monster-coast-tent_orange",
+      "name": "tent_orange",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "앵커 불합격 기준과 동일한 평면 조잡 가판대(단색 덩어리)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 2,
+      "tileset": "monster_coast",
+      "id": "mk-monster-coast-sailboat",
+      "name": "sailboat",
+      "w": 3,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 입체감 없는 2D 측면 실루엣 돛단배",
+      "bucket": "R2"
+    },
+    {
+      "idx": 25,
+      "tileset": "monster_overworld",
+      "id": "mk-monster-overworld-h_fridge",
+      "name": "h_fridge",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 완전 평면 흰색 냉장고에 두꺼운 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 12,
+      "tileset": "monster_rooms",
+      "id": "mk-monster-rooms-h_fridge",
+      "name": "h_fridge",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 완전 평면 흰색 냉장고에 두꺼운 외곽선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 14,
+      "tileset": "occult_zombie",
+      "id": "oz-veh-police-barricade-car",
+      "name": "경찰 순찰차 바리케이드",
+      "w": 4,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 실루엣 경찰차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 15,
+      "tileset": "occult_zombie",
+      "id": "oz-veh-quarantine-ambulance",
+      "name": "방역 격리 구급차",
+      "w": 5,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 실루엣 구급차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 16,
+      "tileset": "sf_station",
+      "id": "sf-cargo-hangar",
+      "name": "화물 격납고(넓은 지붕 + 천창 줄 + 큰 롤 셔터 + 옆 창)",
+      "w": 7,
+      "h": 5,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 MS-Paint 박스형 격납고",
+      "bucket": "R2"
+    },
+    {
+      "idx": 17,
+      "tileset": "sf_station",
+      "id": "sf-control-tower",
+      "name": "관제탑(넓은 기단 + 굵은 몸통 + 유리 관제실 + 지붕 안테나)",
+      "w": 3,
+      "h": 5,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "입체감 없이 납작한 2D 정면 회색 관제탑",
+      "bucket": "R2"
+    },
+    {
+      "idx": 21,
+      "tileset": "sf_station",
+      "id": "sf-hab-block",
+      "name": "주거 블록(위층 모듈을 얹은 2층, 위험 띠 + 창 줄)",
+      "w": 6,
+      "h": 5,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 MS-Paint 박스형 거주 블록",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "sf_station",
+      "id": "sf-hab-module-3",
+      "name": "대형 주거 모듈(긴 지붕 + 해치·배관 + 두 줄 창 + 가운데 문)",
+      "w": 6,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 박스형 거주 모듈",
+      "bucket": "R2"
+    },
+    {
+      "idx": 25,
+      "tileset": "sf_station",
+      "id": "sf-lab-module",
+      "name": "연구 모듈(지붕 안테나·장비 + 넓은 시안 관측창 + 문)",
+      "w": 5,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 입체감 없는 평면 회색 박스형 연구소 모듈",
+      "bucket": "R2"
+    },
+    {
+      "idx": 26,
+      "tileset": "sf_station",
+      "id": "sf-radome-tower",
+      "name": "레이돔 탑(판 기단 + 굵은 기둥 + 육각 판 레이돔)",
+      "w": 3,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "투박한 2D 정면 회색 구체와 기둥 형태의 레이돔 타워",
+      "bucket": "R2"
+    },
+    {
+      "idx": 27,
+      "tileset": "sf_station",
+      "id": "sf-reactor-building",
+      "name": "반응로 건물(지붕에 솟은 빛나는 코어 원통 + 배관 + 경고 띠 + 문)",
+      "w": 5,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 박스형 원자로 건물",
+      "bucket": "R2"
+    },
+    {
+      "idx": 1,
+      "tileset": "sf_station",
+      "id": "sf-street-clinic",
+      "name": "네온 진료소(흰 옥상 + 큰 시안 십자 램프 + 맑은 창 + 입구 차양)",
+      "w": 4,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 MS-Paint 박스형 클리닉",
+      "bucket": "R2"
+    },
+    {
+      "idx": 4,
+      "tileset": "sf_station",
+      "id": "sf-street-drone-garage",
+      "name": "드론 차고(옥상 이륙 패드 + 큰 셔터 + 주황 등 + 옆 창)",
+      "w": 5,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 박스형 드론 차고",
+      "bucket": "R2"
+    },
+    {
+      "idx": 9,
+      "tileset": "sf_station",
+      "id": "sf-street-transit-station",
+      "name": "환승 정거장(넓은 유리 천창 지붕 + 시안 띠 + 출입 게이트 + 노선 화면)",
+      "w": 6,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 평면 회색 박스형 환승역",
+      "bucket": "R2"
+    },
+    {
+      "idx": 18,
+      "tileset": "sf_station",
+      "id": "sf-boulder-cluster",
+      "name": "바위 무더기(크고 작은 돌덩이 여럿)",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "명암과 질감 없이 단색 회색 덩어리로 그린 조잡한 바위",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "sf_station",
+      "id": "sf-container-stack",
+      "name": "컨테이너 더미(아래 남색 + 위 주황, 두 대)",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 완전 평면 사각형으로 그린 컨테이너 더미",
+      "bucket": "R2"
+    },
+    {
+      "idx": 25,
+      "tileset": "sf_station",
+      "id": "sf-crate-stack",
+      "name": "화물 상자 더미(큰 회색 상자 + 위 주황 상자 + 옆 작은 상자)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 평면 사각형으로 그린 화물 상자 더미",
+      "bucket": "R2"
+    },
+    {
+      "idx": 12,
+      "tileset": "sf_station",
+      "id": "sf-rock-regolith-l",
+      "name": "큰 달 바위(높게 솟은 회색 바위 덩이)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 회색 덩어리처럼 질감이 조잡한 대형 바위",
+      "bucket": "R2"
+    },
+    {
+      "idx": 13,
+      "tileset": "sf_station",
+      "id": "sf-rock-regolith-m",
+      "name": "중간 달 바위(가로로 긴 회색 돌덩이)",
+      "w": 2,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 회색 덩어리처럼 질감이 조잡한 중형 바위",
+      "bucket": "R2"
+    },
+    {
+      "idx": 14,
+      "tileset": "sf_station",
+      "id": "sf-rock-regolith-s",
+      "name": "작은 달 바위(회색 돌덩이)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 회색 덩어리처럼 질감이 조잡한 소형 바위",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "sf_station",
+      "id": "sf-vending",
+      "name": "자판기(깊은 윗면 + 빛나는 진열창 + 색 캔 + 버튼 줄 + 꺼내는 곳)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이감 없이 완전 평면 직사각형인 자판기",
+      "bucket": "R2"
+    },
+    {
+      "idx": 25,
+      "tileset": "sf_station",
+      "id": "sf-vending-int",
+      "name": "실내 자판기(윗면 + 음식 진열창 + 버튼 줄 + 투입구)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이감 없이 완전 평면 직사각형인 실내 자판기",
+      "bucket": "R2"
+    },
+    {
+      "idx": 29,
+      "tileset": "sf_station",
+      "id": "sf-street-crate-pile",
+      "name": "화물 상자 더미(크고 작은 상자 세 개 윗면·띠·표식)",
+      "w": 2,
+      "h": 1,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 평면 사각형으로 그린 상자 더미",
+      "bucket": "R2"
+    },
+    {
+      "idx": 2,
+      "tileset": "sf_station",
+      "id": "sf-street-kiosk",
+      "name": "정보 키오스크(넓은 윗면 + 위 홀로 지도판 + 앞 화면 둘 + 받침)",
+      "w": 2,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 평면 사각형으로 그린 키오스크",
+      "bucket": "R2"
+    },
+    {
+      "idx": 7,
+      "tileset": "sf_station",
+      "id": "sf-street-vending-cyan",
+      "name": "시안 자판기(깊은 윗면 + 빛나는 진열창 + 색 캔 + 버튼)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이감 없는 완전 평면 시안 자판기",
+      "bucket": "R2"
+    },
+    {
+      "idx": 9,
+      "tileset": "sf_station",
+      "id": "sf-cargo-container-int",
+      "name": "화물 컨테이너(주름 판 앞면 + 윗면 이음 + 잠금 손잡이)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 평면 갈색 사각형으로 그린 컨테이너",
+      "bucket": "R2"
+    },
+    {
+      "idx": 11,
+      "tileset": "sf_station",
+      "id": "sf-cargo-pallet",
+      "name": "화물 팔레트 적재(받침 판 + 상자 둘 + 묶음 띠)",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 윗면 없이 평면 사각형으로 그린 팔레트 화물",
+      "bucket": "R2"
+    },
+    {
+      "idx": 19,
+      "tileset": "sf_station",
+      "id": "sf-street-market-stall-a",
+      "name": "네온 노점(줄무늬 차양 지붕 윗면 + 매달린 전구 + 진열대 위 그릇 + 앞 판)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 깊이감 부족하고 단색 줄무늬의 조잡한 노점",
+      "bucket": "R2"
+    },
+    {
+      "idx": 21,
+      "tileset": "sf_station",
+      "id": "sf-street-pod-taxi",
+      "name": "호버 택시(노란 넓은 지붕 윗면 + 가운데 캐노피 + 지붕 표지 상자 + 옆 체크 띠)",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 실루엣 포드 택시",
+      "bucket": "R2"
+    },
+    {
+      "idx": 22,
+      "tileset": "sf_station",
+      "id": "sf-street-pod-truck",
+      "name": "화물 호버 트럭(높은 화물칸 윗면·옆 골판 + 앞 낮은 캐빈 + 창 + 밑 추진 빛)",
+      "w": 4,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 실루엣 포드 트럭",
+      "bucket": "R2"
+    },
+    {
+      "idx": 7,
+      "tileset": "sf_station",
+      "id": "sf-hab-module",
+      "name": "주거 모듈(사다리꼴 지붕 + 환기 상자 + 흰 판 앞면 + 창 넷 + 문)",
+      "w": 4,
+      "h": 3,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "평면 회색 MS-Paint 박스형 거주 모듈 건물",
+      "bucket": "R2"
+    },
+    {
+      "idx": 17,
+      "tileset": "steampunk_city",
+      "id": "sp-coal-heap",
+      "name": "석탄 더미",
+      "w": 2,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "질감 없이 흩뿌려진 검은 단색 덩어리 석탄 더미",
+      "bucket": "R2"
+    },
+    {
+      "idx": 19,
+      "tileset": "steampunk_city",
+      "id": "sp-drill-press",
+      "name": "드릴 프레스(세운 기둥 + 둥근 작업대)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G3"
+      ],
+      "reason": "3/4 입체감 없는 2D 측면 실루엣 및 조잡한 드릴 프레스",
+      "bucket": "R2"
+    },
+    {
+      "idx": 24,
+      "tileset": "steampunk_city",
+      "id": "sp-furnace",
+      "name": "벽돌 화덕(위가 트인 불 아가리)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "앵커 불합격 기준과 동일한 평면 벽돌 박스형 화로(sp-furnace)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 26,
+      "tileset": "steampunk_city",
+      "id": "sp-gauge-wall",
+      "name": "벽 압력계 묶음",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순 사각형에 원 2개만 그린 조잡한 벽면 계기판",
+      "bucket": "R2"
+    },
+    {
+      "idx": 28,
+      "tileset": "steampunk_city",
+      "id": "sp-hydrant",
+      "name": "소화전(빨강 무쇠, 둥근 머리)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "명암과 디테일 없이 단색 덩어리로 그린 조잡한 소화전(sp-hydrant)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 29,
+      "tileset": "steampunk_city",
+      "id": "sp-inn-counter",
+      "name": "여관 접수대(놋쇠 종 + 숙박부)",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 입체감 없이 MS-Paint 단색 블록으로 그린 여관 카운터",
+      "bucket": "R2"
+    },
+    {
+      "idx": 2,
+      "tileset": "steampunk_city",
+      "id": "sp-lathe",
+      "name": "선반 기계(무쇠 침대 + 주축대 + 심압대)",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G3"
+      ],
+      "reason": "앵커 불합격 기준과 동일한 순수 2D 측면 선반 기계(sp-lathe)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 9,
+      "tileset": "steampunk_city",
+      "id": "sp-sack",
+      "name": "곡식 자루(주둥이를 접어 연, 낟알이 보인다)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 회색 사각형에 노란 덩어리를 얹은 조잡한 자루(sp-sack)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 12,
+      "tileset": "steampunk_city",
+      "id": "sp-stack-smoke",
+      "name": "공장 굴뚝 꼭대기 + 검은 연기(굴뚝 위에 겹쳐 찍는다)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 회색 덩어리로 그린 조잡한 굴뚝 연기(sp-stack-smoke)",
+      "bucket": "R2"
+    },
+    {
+      "idx": 13,
+      "tileset": "steampunk_city",
+      "id": "sp-steam-vent",
+      "name": "증기 구멍(쇠 굴뚝 토막에서 김이 오른다)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 회색 상자와 단색 연기 덩어리의 조잡한 증기 배출구",
+      "bucket": "R2"
+    },
+    {
+      "idx": 16,
+      "tileset": "steampunk_city",
+      "id": "sp-terminal",
+      "name": "천공 카드 단말기(놋쇠 건반·레버·다이얼 조작대)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 입체감 없는 평면 회색 박스와 조잡한 노란 사각형 터미널",
+      "bucket": "R2"
+    },
+    {
+      "idx": 17,
+      "tileset": "steampunk_city",
+      "id": "sp-tool-rack",
+      "name": "벽 공구 판(렌치·망치·톱)",
+      "w": 2,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 갈색 판자에 조잡한 회색 공구 실루엣만 그린 공구걸이",
+      "bucket": "R2"
+    },
+    {
+      "idx": 29,
+      "tileset": "steampunk_city",
+      "id": "sp-v4-canal-coal-barge",
+      "name": "운하 증기 석탄·오크통 수송 바지선",
+      "w": 6,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 입체감 없는 순수 2D 측면 석탄 바지선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 26,
+      "tileset": "steampunk_city",
+      "id": "sp-valve-wheel",
+      "name": "벽 밸브 바퀴",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "형태가 뭉개진 조잡한 단색 빨강/갈색 밸브 휠",
+      "bucket": "R2"
+    },
+    {
+      "idx": 27,
+      "tileset": "steampunk_city",
+      "id": "sp-workbench",
+      "name": "공방 작업대(바이스·공구·톱니)",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 깊이감 없는 평면 갈색 박스와 조잡한 공구 실루엣 작업대",
+      "bucket": "R2"
+    },
+    {
+      "idx": 28,
+      "tileset": "steampunk_city",
+      "id": "sp-anvil",
+      "name": "나무 그루터기 위 모루(위에서 본 넓은 작업면)",
+      "w": 1,
+      "h": 1,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "질감과 명암이 조잡한 단색 회색 모루",
+      "bucket": "R2"
+    },
+    {
+      "idx": 29,
+      "tileset": "steampunk_city",
+      "id": "sp-barrel",
+      "name": "나무 통 하나",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "MS-Paint 단색 갈색 채우기로 그린 조잡한 나무통",
+      "bucket": "R2"
+    },
+    {
+      "idx": 30,
+      "tileset": "steampunk_city",
+      "id": "sp-barrels",
+      "name": "나무 통 두 개",
+      "w": 2,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "MS-Paint 단색 갈색 채우기로 그린 조잡한 나무통 2개",
+      "bucket": "R2"
+    },
+    {
+      "idx": 15,
+      "tileset": "steampunk_city",
+      "id": "sp-airship-docked",
+      "name": "계류 비행선(위에서 본 기낭 — 넓은 윗면·굽은 늑골, 수평 꼬리 날개 판, 지붕이 보이는 곤돌라)",
+      "w": 8,
+      "h": 5,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 실루엣 비행선",
+      "bucket": "R2"
+    },
+    {
+      "idx": 16,
+      "tileset": "steampunk_city",
+      "id": "sp-coach",
+      "name": "객차(초록 칠·불 켜진 창·채광 지붕)",
+      "w": 4,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕 깊이감 없는 순수 2D 측면 열차 객차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 18,
+      "tileset": "steampunk_city",
+      "id": "sp-locomotive",
+      "name": "상자형 증기 기관차(무쇠 판 덮개 기관차 — 지붕 위로 굴뚝·증기 돔, 동쪽이 앞)",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 실루엣 증기 기관차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 19,
+      "tileset": "steampunk_city",
+      "id": "sp-minecart",
+      "name": "광차(석탄 실은 무쇠 통, 작은 바퀴)",
+      "w": 1,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 회색 사각형에 조잡한 바퀴를 붙인 광산 수레",
+      "bucket": "R2"
+    },
+    {
+      "idx": 21,
+      "tileset": "steampunk_city",
+      "id": "sp-rowboat",
+      "name": "나룻배(작은 나무배)",
+      "w": 2,
+      "h": 1,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "완전 평면 단색 갈색으로 그린 조잡한 나룻배",
+      "bucket": "R2"
+    },
+    {
+      "idx": 22,
+      "tileset": "steampunk_city",
+      "id": "sp-stall-fish",
+      "name": "시장 노점(생선 얼음판, 남색 차양)",
+      "w": 3,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "3/4 깊이감 부족하고 조잡한 평면 생선 노점",
+      "bucket": "R2"
+    },
+    {
+      "idx": 23,
+      "tileset": "steampunk_city",
+      "id": "sp-stall-fruit",
+      "name": "시장 노점(과일·채소, 빨강 줄무늬 차양)",
+      "w": 3,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "앵커 불합격 기준과 유사한 평면 조잡 과일 노점",
+      "bucket": "R2"
+    },
+    {
+      "idx": 25,
+      "tileset": "steampunk_city",
+      "id": "sp-steam-tram",
+      "name": "노면 증기 전차(크림·빨강 칠, 지붕 위 작은 굴뚝)",
+      "w": 4,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 실루엣 증기 트램",
+      "bucket": "R2"
+    },
+    {
+      "idx": 26,
+      "tileset": "steampunk_city",
+      "id": "sp-tender",
+      "name": "탄수차(위가 트인 석탄 칸 + 물탱크 뚜껑)",
+      "w": 3,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 석탄차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 2,
+      "tileset": "steampunk_city",
+      "id": "sp-v4-handcart-tools",
+      "name": "동관 코일·공구 적재 목재 손수레",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 손수레",
+      "bucket": "R2"
+    },
+    {
+      "idx": 10,
+      "tileset": "steampunk_city",
+      "id": "sp-wagon-coal",
+      "name": "석탄 화물칸(위가 트여 석탄이 보인다)",
+      "w": 3,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 입체감 없는 순수 2D 측면 석탄 화물차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 13,
+      "tileset": "steampunk_city",
+      "id": "sp-curio-cabinet",
+      "name": "진열장(유리문 — 톱니·약병)",
+      "w": 2,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 갈색 사각형에 조잡한 덩어리 소품만 그린 진열장",
+      "bucket": "R2"
+    },
+    {
+      "idx": 4,
+      "tileset": "steampunk_city",
+      "id": "sp-wagon-box",
+      "name": "유개 화물칸(나무 판자, 미닫이 문, 둥근 지붕)",
+      "w": 3,
+      "h": 3,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/입체감 없는 순수 2D 측면 화물 열차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 15,
+      "tileset": "wasteland_ruins",
+      "id": "wl-car-rust-h",
+      "name": "녹슨 승용차 (가로)",
+      "w": 4,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/보닛 없는 순수 2D 측면 실루엣 녹슨 자동차",
+      "bucket": "R2"
+    },
+    {
+      "idx": 18,
+      "tileset": "wasteland_ruins",
+      "id": "wl-van-rust",
+      "name": "녹슨 승합차",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕/앞면 없는 순수 2D 측면 실루엣 녹슨 밴",
+      "bucket": "R2"
+    },
+    {
+      "idx": 1,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:accessory case",
+      "name": "장신구 진열장",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 정면 캐비닛에 원색(빨강/시안)이 튀고 디테일이 거침",
+      "bucket": "R3"
+    },
+    {
+      "idx": 13,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:apple",
+      "name": "사과 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 14,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:crab",
+      "name": "게 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 15,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:fish",
+      "name": "생선 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 16,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:fish+ice",
+      "name": "생선·얼음 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 17,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:fishg",
+      "name": "푸른 생선 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 18,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:fishr",
+      "name": "붉은 생선 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 19,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:grape",
+      "name": "포도 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 20,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:potato",
+      "name": "감자 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 21,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:shell",
+      "name": "조개 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 22,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:barrel:squid",
+      "name": "오징어 통",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 두꺼운 외곽선·입구 테두리와 평면적인 통 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 16,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:beast cage",
+      "name": "맹수 우리(2칸)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 우리에 두꺼운 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 5,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:bread shelf pie",
+      "name": "빵 선반(파이·케이크)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 없는 평면 선반에 단색 파이가 엉성함",
+      "bucket": "R3"
+    },
+    {
+      "idx": 26,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:case scroll",
+      "name": "두루마리 유리 진열장(2칸)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 외곽선과 지저분한 상단 진열 표현",
+      "bucket": "R3"
+    },
+    {
+      "idx": 1,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:chained bookcase",
+      "name": "금서 책장",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 정면 책장에 사슬 묘사가 지저분하고 가독성 저하",
+      "bucket": "R3"
+    },
+    {
+      "idx": 10,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:chocobo",
+      "name": "초코보(움직임)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G3"
+      ],
+      "reason": "완전 2D 측면 실루엣에 원색 노란색 단조로운 표현",
+      "bucket": "R3"
+    },
+    {
+      "idx": 23,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:counter 1x1",
+      "name": "카운터 1×1",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 카운터에 두꺼운 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 24,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:counter 2x1",
+      "name": "카운터 2×1",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 카운터에 두꺼운 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 27,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:covered furniture",
+      "name": "천 덮인 가구",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "음영 거의 없는 거대한 흰색 단색 덩어리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 27,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:dark altar",
+      "name": "검은 제단",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "평면 회색 상자에 튀는 원색 빨간 X자·거친 해골",
+      "bucket": "R3"
+    },
+    {
+      "idx": 25,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:display apple",
+      "name": "진열 사과",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G3"
+      ],
+      "reason": "순흑(#000000) 외곽선과 거칠고 평면적인 진열물",
+      "bucket": "R3"
+    },
+    {
+      "idx": 26,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:display bread",
+      "name": "진열 빵",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 진열대",
+      "bucket": "R3"
+    },
+    {
+      "idx": 28,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:double bed blue",
+      "name": "2인 침대 파랑",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선이 두드러진 침대",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:double bed green",
+      "name": "2인 침대 초록",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선이 두드러진 침대",
+      "bucket": "R3"
+    },
+    {
+      "idx": 4,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:elven bed",
+      "name": "엘프 침대",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선이 두드러진 침대",
+      "bucket": "R3"
+    },
+    {
+      "idx": 5,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:elven harp",
+      "name": "엘프 하프",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "완전 2D 측면 실루엣 하프에 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 19,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:fish tank",
+      "name": "수조",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 직사각형 어항에 순흑(#000000) 테두리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 25,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:gilded wardrobe",
+      "name": "금장 옷장",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 깊이감 없는 평면 흰색/금색 옷장",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:great stone brazier",
+      "name": "큰 돌 화로(꺼짐, 2칸, 버들항 돌)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선이 두드러진 화로",
+      "bucket": "R3"
+    },
+    {
+      "idx": 3,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:guild lockers",
+      "name": "개인 보관함",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 없는 평면 정면 사물함에 조악한 숫자 표기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 16,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:healing machine",
+      "name": "몬스터 회복 장치",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "reason": "그림판 스타일 평면 흰색 상자에 원색 빨강/초록 버튼",
+      "bucket": "R3"
+    },
+    {
+      "idx": 7,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:kitchen sink",
+      "name": "개수대",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 정면 회색 상자 싱크대에 조악한 수도꼭지",
+      "bucket": "R3"
+    },
+    {
+      "idx": 13,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:leaf lantern",
+      "name": "잎 등(움직임)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단색 초록/흰색 원형의 조악한 등불",
+      "bucket": "R3"
+    },
+    {
+      "idx": 18,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:long hearth 3",
+      "name": "긴 화덕 3칸(움직임)",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "reason": "가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 19,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:long hearth 4",
+      "name": "긴 화덕 4칸(움직임)",
+      "w": 1,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "reason": "가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 20,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:long hearth 5",
+      "name": "긴 화덕 5칸(움직임)",
+      "w": 1,
+      "h": 5,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "reason": "가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 21,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:long hearth 6",
+      "name": "긴 화덕 6칸(움직임)",
+      "w": 1,
+      "h": 6,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4",
+        "G5"
+      ],
+      "reason": "가는 세로 띠 형태에 노이즈가 심하고 순흑 테두리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 27,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:magitek armor",
+      "name": "마도 갑옷(2×2)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "조악한 정면 로봇 형태에 순흑 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 4,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:meat hooks",
+      "name": "고기 걸이대",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 틀에 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 6,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:mimic",
+      "name": "미믹",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 15,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:rocking horse",
+      "name": "흔들 목마",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "완전 2D 측면 실루엣 목마",
+      "bucket": "R3"
+    },
+    {
+      "idx": 19,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:roundtable",
+      "name": "원탁",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 원탁",
+      "bucket": "R3"
+    },
+    {
+      "idx": 30,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:school desk",
+      "name": "학생 책상",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 책상",
+      "bucket": "R3"
+    },
+    {
+      "idx": 20,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:steam vent",
+      "name": "증기 구멍(움직임)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G5"
+      ],
+      "reason": "거의 비어 있는 어두운 칸에 흰 점 몇 개만 있는 증기구",
+      "bucket": "R3"
+    },
+    {
+      "idx": 22,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:theater seat",
+      "name": "극장 좌석",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 극장 의자",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:treasure chest",
+      "name": "보물상자",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 보물 상자",
+      "bucket": "R3"
+    },
+    {
+      "idx": 2,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:treasure chest open",
+      "name": "열린 보물상자",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 열린 보물 상자",
+      "bucket": "R3"
+    },
+    {
+      "idx": 3,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:arena fence 3",
+      "name": "경기장 나무 울짱(3칸)",
+      "w": 3,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4",
+        "G2"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선과 평면 정면 울타리",
+      "bucket": "R3"
+    },
+    {
+      "idx": 13,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:great stone brazier lit",
+      "name": "큰 돌 화로(켜짐, 2칸, 버들항 돌, 불꽃)",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 화로",
+      "bucket": "R3"
+    },
+    {
+      "idx": 15,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:cask rack",
+      "name": "물통 거치대(2칸)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 술통 거치대",
+      "bucket": "R3"
+    },
+    {
+      "idx": 26,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:hammock",
+      "name": "해먹",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 해먹",
+      "bucket": "R3"
+    },
+    {
+      "idx": 4,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:pew",
+      "name": "교회 긴의자",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 장의자",
+      "bucket": "R3"
+    },
+    {
+      "idx": 24,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:ship bunk",
+      "name": "선원 3층 침상",
+      "w": 1,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 선실 침대에 두꺼운 순흑(#000000) 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:stained glass",
+      "name": "스테인드글라스",
+      "w": 1,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "원색 격자 블록으로만 이루어진 조악한 스테인드글라스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 2,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:archery target",
+      "name": "짚 과녁",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 과녁",
+      "bucket": "R3"
+    },
+    {
+      "idx": 8,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:blackboard",
+      "name": "칠판",
+      "w": 2,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 칠판",
+      "bucket": "R3"
+    },
+    {
+      "idx": 10,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:cannon north",
+      "name": "포문 보는 함포(북쪽 선체 벽)",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 대포",
+      "bucket": "R3"
+    },
+    {
+      "idx": 30,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:gate winch",
+      "name": "창살 문 고패",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [
+        "G0_ALPHA",
+        "G0_BLACK"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑(#000000) 외곽선의 도르래",
+      "bucket": "R3"
+    },
+    {
+      "idx": 10,
+      "tileset": "atlas_biome_interior",
+      "id": "hand-interior:tall stained window",
+      "name": "큰 색유리창(2칸)",
+      "w": 2,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "원색 사각 블록으로만 이루어진 조악한 스테인드글라스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 19,
+      "tileset": "modern_campus",
+      "id": "mc-in-pb-file-cabinet",
+      "name": "서류 캐비닛",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 회색 서류함",
+      "bucket": "R3"
+    },
+    {
+      "idx": 21,
+      "tileset": "modern_campus",
+      "id": "mc-in-pb-vending",
+      "name": "세제 자판기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 전혀 없는 평면 정면 자판기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 25,
+      "tileset": "modern_campus",
+      "id": "mc-in-sc-cleaning-locker",
+      "name": "청소 도구함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 회색 청소함",
+      "bucket": "R3"
+    },
+    {
+      "idx": 26,
+      "tileset": "modern_campus",
+      "id": "mc-in-sc-copy-machine",
+      "name": "복사기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 회색 복사기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 2,
+      "tileset": "modern_campus",
+      "id": "mc-in-sc-med-shelf",
+      "name": "약품장(보건실)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 흰색 약품장",
+      "bucket": "R3"
+    },
+    {
+      "idx": 3,
+      "tileset": "modern_city",
+      "id": "mc-in-r13-jumbo-park-box-truck-e",
+      "name": "택배 탑차(5×3·동향)",
+      "w": 5,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 트럭",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "modern_city",
+      "id": "mc-in-opus-music-drum-kit",
+      "name": "드럼 세트",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "거친 원색 원형과 순흑 외곽선의 드럼 세트",
+      "bucket": "R3"
+    },
+    {
+      "idx": 30,
+      "tileset": "modern_city",
+      "id": "mc-in-opus-music-guitar-stand",
+      "name": "일렉기타 거치대",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [
+        "G0_FLAT"
+      ],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G3"
+      ],
+      "reason": "완전 2D 정면 실루엣의 단순한 빨간 기타",
+      "bucket": "R3"
+    },
+    {
+      "idx": 21,
+      "tileset": "modern_city",
+      "id": "mc-in-opus-subway-vending-machine",
+      "name": "역사 음료 자판기",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 전혀 없는 평면 정면 자판기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 13,
+      "tileset": "modern_city",
+      "id": "mc-in-r10-dept-eyewear-tower",
+      "name": "선글라스 회전 진열대",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 회색 안경 거치대에 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 14,
+      "tileset": "modern_city",
+      "id": "mc-in-r10-dept-gift-wrap",
+      "name": "선물 포장 카운터",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 빨간 상자에 두꺼운 순흑 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 24,
+      "tileset": "modern_city",
+      "id": "mc-in-r10-dept-nail-bar",
+      "name": "네일 컬러 바",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 분홍색 네일 진열장",
+      "bucket": "R3"
+    },
+    {
+      "idx": 17,
+      "tileset": "modern_city",
+      "id": "mc-in-r10-home-washing-machine",
+      "name": "드럼 세탁기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 회색 세탁기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 17,
+      "tileset": "modern_city",
+      "id": "mc-in-r10-school-cleaning-locker",
+      "name": "청소 도구함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 회색 청소함",
+      "bucket": "R3"
+    },
+    {
+      "idx": 21,
+      "tileset": "modern_city",
+      "id": "mc-in-r10b-hosp-ct-scanner",
+      "name": "CT 촬영기(3×2)",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "완전 2D 측면 실루엣 CT 스캐너에 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 24,
+      "tileset": "modern_city",
+      "id": "mc-in-r10b-hosp-op-table",
+      "name": "수술대(가로·3칸)",
+      "w": 3,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "완전 2D 측면 실루엣 수술대에 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 28,
+      "tileset": "modern_city",
+      "id": "mc-in-r10b-mci-hosp-bed-e",
+      "name": "병원 침대(가로·머리 서쪽)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "완전 2D 측면 실루엣 병원 침대에 두꺼운 순흑 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 15,
+      "tileset": "modern_city",
+      "id": "mc-in-r11-ind-lathe",
+      "name": "CNC 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 선반 기계",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "modern_city",
+      "id": "mc-in-r11-svc-dryer-stack",
+      "name": "2단 건조기",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 흰색 건조기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 12,
+      "tileset": "modern_city",
+      "id": "mc-prop-blossom-a",
+      "name": "벚나무",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순한 막대사탕형 둥근 나무와 평면 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 13,
+      "tileset": "modern_city",
+      "id": "mc-prop-blossom-b",
+      "name": "벚나무",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단순한 막대사탕형 둥근 나무와 평면 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 25,
+      "tileset": "modern_city",
+      "id": "mc-prop-ginkgo-a",
+      "name": "은행나무",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "막대사탕형 은행나무에 그림판식 평면 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 26,
+      "tileset": "modern_city",
+      "id": "mc-prop-ginkgo-b",
+      "name": "은행나무",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "막대사탕형 은행나무에 그림판식 평면 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 28,
+      "tileset": "modern_city",
+      "id": "mc-prop-hedge-a",
+      "name": "생울타리(가로)",
+      "w": 2,
+      "h": 1,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "질감 없는 단색 초록 블록과 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 29,
+      "tileset": "modern_city",
+      "id": "mc-prop-hedge-b",
+      "name": "생울타리(가로)",
+      "w": 2,
+      "h": 1,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "질감 없는 단색 초록 블록과 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 30,
+      "tileset": "modern_city",
+      "id": "mc-prop-hedge-v-a",
+      "name": "생울타리(세로)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "질감 없는 단색 초록 블록과 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 1,
+      "tileset": "modern_city",
+      "id": "mc-prop-hedge-v-b",
+      "name": "생울타리(세로)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3",
+        "G4"
+      ],
+      "reason": "질감 없는 단색 초록 블록과 두꺼운 외곽선",
+      "bucket": "R3"
+    },
+    {
+      "idx": 20,
+      "tileset": "modern_city",
+      "id": "mc-prop-stall-b",
+      "name": "노점",
+      "w": 2,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G3"
+      ],
+      "reason": "평면 정면 노점상에 거칠고 단순한 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 22,
+      "tileset": "modern_city",
+      "id": "mc-prop-street-tree-a",
+      "name": "가로수",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "막대사탕형 둥근 가로수에 평면 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 23,
+      "tileset": "modern_city",
+      "id": "mc-prop-street-tree-b",
+      "name": "가로수",
+      "w": 2,
+      "h": 3,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "막대사탕형 둥근 가로수에 평면 음영",
+      "bucket": "R3"
+    },
+    {
+      "idx": 5,
+      "tileset": "modern_city",
+      "id": "mc-prop-vending-a",
+      "name": "자판기",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 자판기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 6,
+      "tileset": "modern_city",
+      "id": "mc-prop-vending2-a",
+      "name": "자판기(큰)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 자판기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 7,
+      "tileset": "modern_city",
+      "id": "mc-prop-vending2-b",
+      "name": "자판기(큰)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 자판기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 8,
+      "tileset": "modern_city",
+      "id": "mc-prop-vending2-c",
+      "name": "자판기(큰)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "윗면 깊이감 없는 평면 정면 자판기",
+      "bucket": "R3"
+    },
+    {
+      "idx": 1,
+      "tileset": "modern_city",
+      "id": "mc-in-r11-train-cab-seat-w",
+      "name": "기관사 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 좌석",
+      "bucket": "R3"
+    },
+    {
+      "idx": 23,
+      "tileset": "modern_city",
+      "id": "mc-prop-kr-city-bus-blue-r",
+      "name": "한국 파란 간선 저상 시내버스(동향 3/4)",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 시내버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 24,
+      "tileset": "modern_city",
+      "id": "mc-prop-kr-city-bus-r",
+      "name": "한국 파란 간선 시내버스(오른쪽 향함)",
+      "w": 6,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 시내버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 28,
+      "tileset": "modern_city",
+      "id": "mc-prop-kr-express-bus-r",
+      "name": "한국 우등 고속버스(동향 3/4)",
+      "w": 6,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 고속버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 30,
+      "tileset": "modern_city",
+      "id": "mc-prop-kr-firetruck-r",
+      "name": "한국 119 소방펌프차(오른쪽 향함)",
+      "w": 6,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 소방차",
+      "bucket": "R3"
+    },
+    {
+      "idx": 7,
+      "tileset": "modern_city",
+      "id": "mc-prop-kr-intercity-bus-r",
+      "name": "한국 은색·코발트 시외직행 우등버스(오른쪽 향함)",
+      "w": 6,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 시외버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 9,
+      "tileset": "modern_city",
+      "id": "mc-prop-kr-maeul-bus-r",
+      "name": "한국 초록 동네 마을버스(오른쪽 향함)",
+      "w": 5,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 마을버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 14,
+      "tileset": "modern_city",
+      "id": "mc-veh-bus-a",
+      "name": "버스 · 오른쪽 향함",
+      "w": 8,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 16,
+      "tileset": "modern_city",
+      "id": "mc-veh-bus-c",
+      "name": "버스 · 오른쪽 향함",
+      "w": 8,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 버스",
+      "bucket": "R3"
+    },
+    {
+      "idx": 9,
+      "tileset": "modern_city",
+      "id": "mc-veh-firetruck-a",
+      "name": "소방차 · 오른쪽 향함",
+      "w": 7,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 소방차",
+      "bucket": "R3"
+    },
+    {
+      "idx": 11,
+      "tileset": "modern_city",
+      "id": "mc-veh-firetruck-b",
+      "name": "소방차 · 오른쪽 향함",
+      "w": 7,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 소방차",
+      "bucket": "R3"
+    },
+    {
+      "idx": 13,
+      "tileset": "modern_city",
+      "id": "mc-veh-firetruck-c",
+      "name": "소방차 · 오른쪽 향함",
+      "w": 7,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "윗면 없는 완전 2D 측면 실루엣 소방차",
+      "bucket": "R3"
+    },
+    {
+      "idx": 3,
+      "tileset": "jp_city",
+      "id": "jp-inaka-red-tractor",
+      "name": "빨간 농기계 트랙터 - 3/4 탑뷰, 동쪽을 보는 옆모습: 차양 캐노피 지붕 윗면(7줄)·보닛 윗면(6줄)과 옆 환기 슬릿·좌석 쿠션 윗면·핸들·배기 연통 마개·흙받이 윗면·로터리 덮개 윗면, 큰 뒷바퀴와 작은 앞바퀴가 한 바닥선(4×4)",
+      "w": 4,
+      "h": 4,
+      "kind": "BLDG",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면이 전혀 없는 순수 2D 측면 트랙터",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-in-am-arcade-n",
+      "name": "대전 게임 기기(화면 쪽)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 깊이 없는 평면 아케이드 기기 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 4,
+      "tileset": "jp_city",
+      "id": "jp-in-am-crane",
+      "name": "UFO 캐처",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 크레인 뽑기 박스 및 검은 사각 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 5,
+      "tileset": "jp_city",
+      "id": "jp-in-am-crane-big",
+      "name": "대형 UFO 캐처",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 대형 크레인 박스 및 검은 사각 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 6,
+      "tileset": "jp_city",
+      "id": "jp-in-am-exchange",
+      "name": "메달·동전 교환기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 동전교환기 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 7,
+      "tileset": "jp_city",
+      "id": "jp-in-am-medal-pusher",
+      "name": "메달 푸셔",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "평면 정면 메달 푸셔 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 8,
+      "tileset": "jp_city",
+      "id": "jp-in-am-pachinko-n",
+      "name": "파친코 기기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 깊이 없는 평면 파칭코 기기 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 10,
+      "tileset": "jp_city",
+      "id": "jp-in-am-photo-booth",
+      "name": "스티커 사진 부스",
+      "w": 2,
+      "h": 4,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 스티커사진 부스 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 11,
+      "tileset": "jp_city",
+      "id": "jp-in-am-prize-shelf",
+      "name": "경품 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 경품 진열장 및 검은 사각 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-in-as-bookshelf-dusty",
+      "name": "먼지 쌓인 벽 서가",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이 없는 평면 책장",
+      "bucket": "R4"
+    },
+    {
+      "idx": 15,
+      "tileset": "jp_city",
+      "id": "jp-in-butsudan",
+      "name": "불단(仏壇)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 깊이 없는 평면 불단 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-in-chigaidana",
+      "name": "지가이다나(違い棚)",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 장식장 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-in-cs-generator",
+      "name": "이동식 발전기",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 발전기 박스 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 20,
+      "tileset": "jp_city",
+      "id": "jp-in-cs-item-helmet-shelf",
+      "name": "안전모 선반(단서)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 헬멧 선반 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 30,
+      "tileset": "jp_city",
+      "id": "jp-in-cv-atm",
+      "name": "ATM",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 ATM 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 14,
+      "tileset": "jp_city",
+      "id": "jp-in-fd-bean-shelf",
+      "name": "원두 병 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 원두 선반 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-in-fd-fridge",
+      "name": "업소용 냉장고",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면이 전혀 없는 평면 냉장고",
+      "bucket": "R4"
+    },
+    {
+      "idx": 23,
+      "tileset": "jp_city",
+      "id": "jp-in-fd-sake-shelf",
+      "name": "술병 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 사케 진열장 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 27,
+      "tileset": "jp_city",
+      "id": "jp-in-fd-ticket-machine",
+      "name": "식권 자판기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 식권 자판기 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 7,
+      "tileset": "jp_city",
+      "id": "jp-in-fridge",
+      "name": "냉장고",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면이 전혀 없는 평면 냉장고",
+      "bucket": "R4"
+    },
+    {
+      "idx": 4,
+      "tileset": "jp_city",
+      "id": "jp-in-h2-old-tansu",
+      "name": "층층 장롱(階段箪笥)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 정면 서랍장 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-in-hp-item-locker",
+      "name": "찌그러진 사물함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이 없는 평면 녹슨 락커",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-in-hp-stretcher",
+      "name": "이동 침대(스트레처)",
+      "w": 2,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 들것",
+      "bucket": "R4"
+    },
+    {
+      "idx": 2,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-aed",
+      "name": "AED 수납함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 AED 함 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 8,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-drug-drawers",
+      "name": "약품 서랍장(유리장 겸)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 약품 서랍장 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 13,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-overbed-table",
+      "name": "오버 테이블(침대용 탁자)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 침대 테이블",
+      "bucket": "R4"
+    },
+    {
+      "idx": 14,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-patient-locker",
+      "name": "환자용 로커",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 환자 락커 및 두꺼운 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-sharps-bin",
+      "name": "의료 폐기물 통(노랑)",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G4"
+      ],
+      "reason": "두꺼운 순흑색 직사각 테두리의 폐기물통",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-stretcher",
+      "name": "이송용 침대(스트레처)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 들것",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-in-hs-toy-shelf",
+      "name": "키즈 코너 낮은 장난감 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 깊이 부족한 평면 장난감 선반 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 23,
+      "tileset": "jp_city",
+      "id": "jp-in-ht-engawa-chairs",
+      "name": "広縁 의자 둘과 작은 탁자",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "순수 2D 측면 의자 실루엣 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 24,
+      "tileset": "jp_city",
+      "id": "jp-in-ht-front",
+      "name": "호텔 프런트 카운터",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이 없는 평면 프론트 카운터",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-in-ht-slipper-rack",
+      "name": "슬리퍼 선반",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 슬리퍼 선반 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 7,
+      "tileset": "jp_city",
+      "id": "jp-in-kr-manga-shelf",
+      "name": "만화책 서가(벽)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 만화책 선반 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 11,
+      "tileset": "jp_city",
+      "id": "jp-in-kr-rental-shelf",
+      "name": "대여품 선반(마이크·탬버린·코스튬)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 대여 진열장 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-in-kr-speaker",
+      "name": "노래방 스피커",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 스피커 박스 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 19,
+      "tileset": "jp_city",
+      "id": "jp-in-mc-meter-box",
+      "name": "계량기함(파이프 샤프트)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 계량기함",
+      "bucket": "R4"
+    },
+    {
+      "idx": 26,
+      "tileset": "jp_city",
+      "id": "jp-in-ml-concession",
+      "name": "매점 뒤 설비(팝콘·음료)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 매점 자판기 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 30,
+      "tileset": "jp_city",
+      "id": "jp-in-ml-fitting-room",
+      "name": "피팅룸",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 깊이 없는 평면 탈의실",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-in-ml-food-stall",
+      "name": "푸드코트 가게(라멘)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 2,
+      "tileset": "jp_city",
+      "id": "jp-in-ml-food-stall-b",
+      "name": "푸드코트 가게(덮밥)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 3,
+      "tileset": "jp_city",
+      "id": "jp-in-ml-food-stall-c",
+      "name": "푸드코트 가게(크레이프)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 4,
+      "tileset": "jp_city",
+      "id": "jp-in-ml-food-stall-d",
+      "name": "푸드코트 가게(버거)",
+      "w": 2,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 15,
+      "tileset": "jp_city",
+      "id": "jp-in-of-cabinet",
+      "name": "철제 서류장",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 캐비닛",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-in-of-desk-chair-e",
+      "name": "사무 의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "순수 2D 측면 의자 실루엣 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-in-of-server-rack",
+      "name": "서버 랙",
+      "w": 1,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 서버 랙 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-changer",
+      "name": "동전 교환기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 동전교환기 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 14,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-dryer",
+      "name": "건조기(2단)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 건조기 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-file-cabinet",
+      "name": "서류 캐비닛",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 파일 캐비닛",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-locker",
+      "name": "신발장·사물함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 녹색 락커 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 18,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-lost-found-shelf",
+      "name": "분실물 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 분실물 선반",
+      "bucket": "R4"
+    },
+    {
+      "idx": 19,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-magazine-rack",
+      "name": "잡지 진열대",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 잡지 진열대 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 21,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-milk-fridge",
+      "name": "우유 냉장 진열장",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 우유 냉장고 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 27,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-steel-locker",
+      "name": "철제 로커",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 철제 락커 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 28,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-vending",
+      "name": "세제 자판기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 자판기 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 30,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-washer",
+      "name": "세탁기(드럼)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 세탁기 및 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-in-po-atm",
+      "name": "ATM",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 ATM 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 5,
+      "tileset": "jp_city",
+      "id": "jp-in-po-po-box",
+      "name": "사서함 벽",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 사서함 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 6,
+      "tileset": "jp_city",
+      "id": "jp-in-po-sorting-shelf",
+      "name": "우편 구분 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 깊이 부족한 평면 분류 선반 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-bookshelf",
+      "name": "도서실 벽 서가",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 책장",
+      "bucket": "R4"
+    },
+    {
+      "idx": 13,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-cleaning-locker",
+      "name": "청소 도구함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 청소함 락커",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-instrument-shelf",
+      "name": "악기 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 악기 선반",
+      "bucket": "R4"
+    },
+    {
+      "idx": 20,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-med-shelf",
+      "name": "약품장(보건실)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 약품 선반",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-shoe-locker",
+      "name": "학교 신발장(下駄箱)",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 신발장 락커",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-specimen-case",
+      "name": "표본장",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 표본 진열장",
+      "bucket": "R4"
+    },
+    {
+      "idx": 10,
+      "tileset": "jp_city",
+      "id": "jp-in-sh-barber-chair-e",
+      "name": "이발 의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 이발소 의자",
+      "bucket": "R4"
+    },
+    {
+      "idx": 20,
+      "tileset": "jp_city",
+      "id": "jp-in-sh-bread-shelf",
+      "name": "빵 진열장",
+      "w": 2,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 빵 진열장",
+      "bucket": "R4"
+    },
+    {
+      "idx": 28,
+      "tileset": "jp_city",
+      "id": "jp-in-sh-oven",
+      "name": "오븐",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 오븐",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-in-sh-proof-rack",
+      "name": "발효 선반",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 발효 랙",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-in-sh-returns-shelf",
+      "name": "반품 서가",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 반납 선반",
+      "bucket": "R4"
+    },
+    {
+      "idx": 4,
+      "tileset": "jp_city",
+      "id": "jp-in-sh-stock-shelf",
+      "name": "재고 약장",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 재고 선반",
+      "bucket": "R4"
+    },
+    {
+      "idx": 16,
+      "tileset": "jp_city",
+      "id": "jp-in-st-ticket-machine",
+      "name": "자동 매표기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 승차권 발매기 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-in-st-vending",
+      "name": "음료 자판기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 자판기 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 15,
+      "tileset": "jp_city",
+      "id": "jp-in-ug-locker",
+      "name": "작업자 사물함",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 락커",
+      "bucket": "R4"
+    },
+    {
+      "idx": 23,
+      "tileset": "jp_city",
+      "id": "jp-in-washing-machine",
+      "name": "세탁기",
+      "w": 1,
+      "h": 1,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 세탁기 및 두꺼운 검은 사각 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 19,
+      "tileset": "jp_city",
+      "id": "jp-in-wh-pallet-rack",
+      "name": "팔레트 랙(3단)",
+      "w": 3,
+      "h": 3,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 파렛트 랙 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 24,
+      "tileset": "jp_city",
+      "id": "jp-in-wh-vending-dark",
+      "name": "불 꺼진 음료 자판기",
+      "w": 1,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 자판기 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 27,
+      "tileset": "jp_city",
+      "id": "jp-prop-gacha-wall",
+      "name": "가챠 자판기 벽",
+      "w": 4,
+      "h": 2,
+      "kind": "PROP",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 가챠 진열대 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 8,
+      "tileset": "jp_city",
+      "id": "jp-in-as-shoe-locker-rot",
+      "name": "썩은 나무 신발장",
+      "w": 2,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 낡은 신발장",
+      "bucket": "R4"
+    },
+    {
+      "idx": 27,
+      "tileset": "jp_city",
+      "id": "jp-in-tansu",
+      "name": "오동나무 장롱(簞笥)",
+      "w": 1,
+      "h": 2,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 서랍장 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 19,
+      "tileset": "jp_city",
+      "id": "jp-rg-maple",
+      "name": "단풍나무(紅葉) - 진홍 잎 덩이·가는 줄기·떨어진 잎(4×5)",
+      "w": 4,
+      "h": 5,
+      "kind": "TREE",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G3"
+      ],
+      "reason": "단조로운 막대사탕형 저밀도 단풍나무",
+      "bucket": "R4"
+    },
+    {
+      "idx": 24,
+      "tileset": "jp_city",
+      "id": "jp-in-hp-chart-rack",
+      "name": "차트 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 차트 선반",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-in-mc-delivery-box",
+      "name": "택배 보관함",
+      "w": 2,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 택배 보관함 및 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 3,
+      "tileset": "jp_city",
+      "id": "jp-in-pb-bicycle",
+      "name": "자전거(마마차리)",
+      "w": 1,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 5,
+      "tileset": "jp_city",
+      "id": "jp-in-sc-fume-hood",
+      "name": "드래프트(배기 실험대)",
+      "w": 1,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2"
+      ],
+      "reason": "3/4 윗면 없는 평면 흄 후드",
+      "bucket": "R4"
+    },
+    {
+      "idx": 14,
+      "tileset": "jp_city",
+      "id": "jp-in-ug-maint-cart",
+      "name": "보선 수레(토롯코)",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "순수 2D 측면 실루엣 정비 카트 및 검은 외곽선",
+      "bucket": "R4"
+    },
+    {
+      "idx": 28,
+      "tileset": "jp_city",
+      "id": "jp-prop-ad-truck",
+      "name": "광고 트럭",
+      "w": 6,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 광고 트럭",
+      "bucket": "R4"
+    },
+    {
+      "idx": 5,
+      "tileset": "jp_city",
+      "id": "jp-prop-bus",
+      "name": "버스",
+      "w": 9,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 버스",
+      "bucket": "R4"
+    },
+    {
+      "idx": 24,
+      "tileset": "jp_city",
+      "id": "jp-prop-ricksha-cart",
+      "name": "인력거 수레",
+      "w": 4,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 수레",
+      "bucket": "R4"
+    },
+    {
+      "idx": 25,
+      "tileset": "jp_city",
+      "id": "jp-prop-train10",
+      "name": "열차",
+      "w": 10,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 26,
+      "tileset": "jp_city",
+      "id": "jp-prop-train10-b",
+      "name": "열차 · 하늘색 줄",
+      "w": 10,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 27,
+      "tileset": "jp_city",
+      "id": "jp-prop-train10-y",
+      "name": "열차 · 황색 줄",
+      "w": 10,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 28,
+      "tileset": "jp_city",
+      "id": "jp-prop-train8",
+      "name": "열차",
+      "w": 8,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-prop-train8-b",
+      "name": "열차 8칸(경빈동북 하늘색 줄) · 하늘색 줄",
+      "w": 8,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 30,
+      "tileset": "jp_city",
+      "id": "jp-prop-train8-g",
+      "name": "열차 8칸(야마노테 녹색 줄) · 녹색 줄",
+      "w": 8,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 1,
+      "tileset": "jp_city",
+      "id": "jp-prop-train8-y",
+      "name": "열차 8칸(총무선 황색 줄) · 황색 줄",
+      "w": 8,
+      "h": 4,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 전철",
+      "bucket": "R4"
+    },
+    {
+      "idx": 2,
+      "tileset": "jp_city",
+      "id": "jp-prop-van-silver-r",
+      "name": "밴(반전) · 은색 반전",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 밴",
+      "bucket": "R4"
+    },
+    {
+      "idx": 3,
+      "tileset": "jp_city",
+      "id": "jp-prop-van-white",
+      "name": "밴 · 흰색",
+      "w": 5,
+      "h": 3,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1",
+        "G4"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 밴",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-st-car-kei",
+      "name": "경차",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 경차",
+      "bucket": "R4"
+    },
+    {
+      "idx": 13,
+      "tileset": "jp_city",
+      "id": "jp-st-car-keitruck",
+      "name": "경트럭",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 경트럭",
+      "bucket": "R4"
+    },
+    {
+      "idx": 14,
+      "tileset": "jp_city",
+      "id": "jp-st-car-sedan",
+      "name": "승용차",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 승용차",
+      "bucket": "R4"
+    },
+    {
+      "idx": 15,
+      "tileset": "jp_city",
+      "id": "jp-st-car-van",
+      "name": "택배 밴",
+      "w": 3,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 지붕면 없는 순수 2D 측면 밴",
+      "bucket": "R4"
+    },
+    {
+      "idx": 12,
+      "tileset": "jp_city",
+      "id": "jp-st-scooter--pave",
+      "name": "스쿠터 · 거리 · 보도 블록 위",
+      "w": 2,
+      "h": 2,
+      "kind": "VEH",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 스쿠터",
+      "bucket": "R4"
+    },
+    {
+      "idx": 17,
+      "tileset": "jp_city",
+      "id": "jp-in-ht-ice-machine",
+      "name": "제빙기",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G2",
+        "G4"
+      ],
+      "reason": "윗면 없는 평면 제빙기 및 두꺼운 검은 테두리",
+      "bucket": "R4"
+    },
+    {
+      "idx": 29,
+      "tileset": "jp_city",
+      "id": "jp-in-mc-bike-rack",
+      "name": "자전거 둔 자리",
+      "w": 1,
+      "h": 2,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "순수 2D 측면 실루엣 자전거",
+      "bucket": "R4"
+    },
+    {
+      "idx": 7,
+      "tileset": "jp_city",
+      "id": "jp-inaka-keitora-white",
+      "name": "흰 경트럭(軽トラ) - 3/4 탑뷰, 동쪽을 보는 옆모습(jp-truck-kei 와 같은 틀): 캡 지붕 윗면 9줄·기운 앞유리·문 창·짐칸 위에서 본 안쪽(먼 판 안쪽 → 골 바닥 위 채소 상자·파란 덮개 → 가까운 판 윗테)·남쪽 옆판·한 줄 바닥선 위 두 바퀴(4×3)",
+      "w": 4,
+      "h": 3,
+      "kind": "WALL",
+      "aliases": [],
+      "flags": [],
+      "sev": "P0",
+      "gates": [
+        "G1"
+      ],
+      "reason": "3/4 윗면 없는 순수 2D 측면 경트럭",
+      "bucket": "R4"
+    }
+  ]
+}

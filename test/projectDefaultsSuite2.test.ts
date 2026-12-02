@@ -99,7 +99,7 @@ describe("atlasBiomeInterior", () => {
         expect(t.family).toBe("oprn-atlas");
         expect(t.count).toBe(ATLAS_BIOME_INTERIOR_COUNT);
         expect(t.tilesPerRow).toBe(48);
-        // 사양 기물마다 킷이 있다. abi-c 조종대 3종과 ogv2 농가 6종은 사양 객체 없이 킷만 덧붙는다.
+        // 사양 기물마다 킷이 있다. abi-c 조종대 3종, ogv2 농가 6종, 그리고 Hydrogen 전수 감사 Carbon Medium 재작화 ai-ogv2-* 59종은 사양 객체 없이 킷만 덧붙는다.
         const extraInteriorKits = [
           "hand-interior:abi-c-altar", "hand-interior:abi-c-control-console", "hand-interior:abi-c-gauge-panel",
           "hand-interior:ogv2:shipping-bin", "hand-interior:ogv2:artisan-kegs", "hand-interior:ogv2:cheese-butter-churn",
@@ -109,7 +109,8 @@ describe("atlasBiomeInterior", () => {
         const bare = (id: string) => id.startsWith("hand-interior:") ? id.slice("hand-interior:".length) : id;
         const kitIds = t.structureKits!.map((kit) => kit.id);
         expect(kitIds.filter((id) => specIds.has(bare(id))).length).toBe(specIds.size);
-        expect(kitIds.filter((id) => !specIds.has(bare(id))).sort()).toEqual([...extraInteriorKits].sort());
+        expect(kitIds.filter((id) => id.startsWith("hand-interior:ai-ogv2-")).length).toBe(59);
+        expect(kitIds.filter((id) => !specIds.has(bare(id)) && !id.startsWith("hand-interior:ai-ogv2-")).sort()).toEqual([...extraInteriorKits].sort());
         expect(t.structureKits!.every((k) => k.id.startsWith("hand-interior:"))).toBe(true);
         expect(t.referenceDocuments!.map((c) => c.id)).toContain("hand-interior-v5");
         // contiguous strips never cross a sheet row; tailTile strips stay within tileset bounds
