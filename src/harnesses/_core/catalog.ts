@@ -11,6 +11,7 @@ export function renderHarnessCatalog(harnesses: readonly HarnessManifest[]): str
     executionPolicy: "Native entrypoints do not imply supervisor execution, approval, publication, or project installation support. Verify each adapter and preserve scope.genre.",
     harnesses: harnesses.map((harness) => ({
       id: harness.id,
+      ...(harness.aliases?.length ? { aliases: harness.aliases } : {}),
       title: harness.title,
       summary: harness.summary,
       scope: harness.scope,

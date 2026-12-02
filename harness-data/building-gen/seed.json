@@ -1,0 +1,55 @@
+{
+  "id": "building-gen",
+  "aliases": ["building-kit"],
+  "version": 1,
+  "family": "oprn-atlas",
+  "tileSize": 16,
+  "summary": "Unified 4-stage architectural pixel-art generator (Kit -> Archetype -> Blueprint -> Pack) unifying legacy building-kit part authoring with Archetype x Kit combinatorial building assembly.",
+  "concepts": {
+    "Kit": "Locked biome palette + reusable 16px modular parts (roof, wall, band, base, 2x2/3x2/3x3 grand openings, chimney/spire).",
+    "Archetype": "Structural massing template (ridge_side / gable_front / multi-wing citadel, cathedral, manor, guild hall, kasbah, stave hall, ruin).",
+    "Blueprint": "Concrete Archetype x Kit x Opening recipe JSON assembled via assemble.py with ramp-preserving cast shadows and structural gates A1-A16.",
+    "Pack": "Verified oprn-store-pack/1 folder (manifest.json + blobs + structureKits with walkGrid/door passability) ready for OPRN Editor Workshop import."
+  },
+  "themes": {
+    "fantasy-kingdom": {
+      "seed": "harness-data/building-kit/fantasy-kingdom/seed.json",
+      "palette": "harness-data/building-kit/fantasy-kingdom/palette.json",
+      "backdrop": "grass",
+      "groups": ["COLOSSAL", "CATHEDRAL_ARCANE", "BRICK_TUDOR", "GARRISON"]
+    },
+    "beodeul-noble": {
+      "seed": "harness-data/building-kit/beodeul-noble/seed.json",
+      "palette": "harness-data/building-kit/beodeul-noble/palette.json",
+      "backdrop": "grass",
+      "groups": ["NOBLE", "RUIN"]
+    },
+    "desert-oasis": {
+      "seed": "harness-data/building-kit/desert-oasis/seed.json",
+      "palette": "harness-data/building-kit/desert-oasis/palette.json",
+      "backdrop": "sand",
+      "groups": ["DESERT"]
+    },
+    "northern-snow": {
+      "seed": "harness-data/building-kit/northern-snow/seed.json",
+      "palette": "harness-data/building-kit/northern-snow/palette.json",
+      "backdrop": "snow",
+      "groups": ["SNOW"]
+    }
+  },
+  "invariants": {
+    "binaryAlpha": true,
+    "forbidPureBlack": true,
+    "paletteLocked": true,
+    "forbidEnclosedHoles": true,
+    "singleUnobstructedDoor": true,
+    "rampPreservingCastShadows": true
+  },
+  "baseline": {
+    "curatedSpecs": 64,
+    "groups": 8,
+    "defaultCombinatorTarget": 240
+  },
+  "skill": "assistant-skills/building-gen/SKILL.md",
+  "doc": "openwiki/harnesses/building-gen.md"
+}
