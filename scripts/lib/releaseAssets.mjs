@@ -110,3 +110,40 @@ function compareParts(a, b) {
   }
   return 0;
 }
+
+/**
+ * GitHub REST 목록 API(`/releases`)가 장애·색인 지연으로 방금 만든 초안 릴리스를 누락할 때
+ * (2026-12-02 v0.513.0·v0.514.0 실측), GraphQL `repository.releases.nodes` 결과를 REST 목록에
+ * 합쳐 초안·최신 판정을 유지한다. REST 에 이미 있는 항목(id 또는 tag_name 일치)은 덮지 않는다.
+ *
+ * @param {ReadonlyArray<Record<string, unknown>> | null | undefined} restReleases
+ * @param {ReadonlyArray<{ databaseId?: number | null, tagName?: string | null, isDraft?: boolean, createdAt?: string | null, publishedAt?: string | null }> | null | undefined} graphqlNodes
+ * @returns {Array<Record<string, unknown>>}
+ */
+export function mergeGraphqlDraftReleases(restReleases, graphqlNodes) {
+  const rest = Array.isArray(restReleases) ? [...restReleases] : [];
+  if (!Array.isArray(graphqlNodes) || graphqlNodes.length === 0) return rest;
+  const seenIds = new Set();
+  const seenTags = new Set();
+  for (const item of rest) {
+    if (item && typeof item.id === "number") seenIds.add(item.id);
+    if (item && typeof item.tag_name === "string" && item.tag_name) seenTags.add(item.tag_name);
+  }
+  const missing = [];
+  for (const node of graphqlNodes) {
+    const tag = typeof node?.tagName === "string" ? node.tagName.trim() : "";
+    if (!tag) continue;
+    const id = typeof node.databaseId === "number" ? node.databaseId : null;
+    if ((id !== null && seenIds.has(id)) || seenTags.has(tag)) continue;
+    if (id !== null) seenIds.add(id);
+    seenTags.add(tag);
+    missing.push({
+      id,
+      tag_name: tag,
+      draft: Boolean(node.isDraft),
+      created_at: node.createdAt ?? null,
+      published_at: node.publishedAt ?? null,
+    });
+  }
+  return [...missing, ...rest];
+}
