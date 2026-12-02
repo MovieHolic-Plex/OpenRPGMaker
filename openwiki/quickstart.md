@@ -164,6 +164,7 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 | 플레이 화면 부팅·모드 전환 | `src/app/mode.ts`, `src/player/player.ts`, `src/player/createPlayGame.ts`, `src/main.ts` |
 | 전투 상태이상 추가·해제·턴 경과 | `openwiki/state-system.md`, `src/battle/battleStates.ts`, `src/project/types/database.ts` |
 | 실시간 액션 전투·필드 스폰 | `openwiki/runtime-action-combat.md`, `src/player/playSceneActionCombat.ts`, `src/player/playSceneFieldSpawns.ts` |
+| 심리스 현장 커맨드 전투·합체기·거대보스 | `openwiki/runtime-field-command.md`, `src/player/playSceneFieldCommand.ts`, `src/battle/fieldCommandPhysics.ts`, `src/project/fieldCommandCombat.ts` |
 | 전투 규칙·턴·보상 | `src/battle/runtime.ts`, `src/battle/types.ts` |
 | 전투 화면 DOM·스킨 | `src/player/battleFieldDom.ts`, `src/styles/runtime/battle/`, `src/styles/runtime/battle-skins/` |
 | 대화창·문장 표시 | `src/player/dialogue.ts`, `src/player/dialoguePresentation.ts`, `src/player/dialoguePagination.ts` |

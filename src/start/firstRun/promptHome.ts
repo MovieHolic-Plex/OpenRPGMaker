@@ -25,6 +25,7 @@ import {
   type FirstRunBladeSelection,
 } from "./firstRunBlades";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
+import { createStartCombatModePicker, START_COMBAT_FIELD_DIRECTIVE } from "../combatModePicker";
 import { buildBladeScene, createBladeLiveController } from "./bladeScene";
 import { createStageDiorama } from "./stageInteract";
 import { synthesizeHeroPreviewSprite } from "./photoToHeroSprite";
@@ -314,17 +315,21 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       slotValues[2].trim(),
     ];
     const tilesetHint = findPlaceTilesetHint(cleaned[0]);
+    const battleMethod = blade.presetId === "adventure-jrpg" ? bladeCombatPicker.value() : undefined;
     const selection: FirstRunBladeSelection = {
       blade,
       keywords: cleaned,
       ...(tilesetHint ? { tilesetHint } : {}),
       ...(heroPhoto ? { heroPhoto } : {}),
+      ...(battleMethod ? { battleMethod } : {}),
     };
     setError("");
     setBusy(true);
+    const baseSentence = composeBladeSentence(blade, cleaned);
+    const sentenceWithCombat = battleMethod === "fieldCommand" ? `${baseSentence}. ${START_COMBAT_FIELD_DIRECTIVE}` : baseSentence;
     const work = actions.submitBlade
       ? actions.submitBlade(selection)
-      : actions.submit(composeBladeSentence(blade, cleaned), heroPhoto ? [heroPhoto] : []);
+      : actions.submit(sentenceWithCombat, heroPhoto ? [heroPhoto] : []);
     void work.finally(() => setBusy(false));
   };
   bladeSubmitBtn.addEventListener("click", submitCurrentBlade);
@@ -501,6 +506,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   });
   const synopsisHost = el("div", { class: "fr-dir-synopsis" });
   const heroPodHost = el("aside", { class: "fr-hero-pod", attrs: { "aria-label": "주인공 설정" } });
+  const bladeCombatPicker = createStartCombatModePicker("side");
+  const sheetCombatHost = el("div", { children: [bladeCombatPicker.element] });
   const slotsHost = el("div", {
     class: "fr-dir-main",
     children: [
@@ -511,6 +518,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
           sheetTitle,
           synopsisHost,
           el("div", { class: "fr-sheet-actions", children: [rerollAllBtn, rerollWildBtn] }),
+          sheetCombatHost,
           sheetPreview,
           sheetErrorLine,
         ],
@@ -780,6 +788,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     const active = document.activeElement;
     const focusedTestId = active instanceof HTMLElement && slotsHost.contains(active) ? (active.dataset.testid ?? null) : null;
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+    sheetCombatHost.hidden = blade.presetId !== "adventure-jrpg";
 
     const makeSlotControl = (idx: 0 | 1 | 2) => {
       const role = BLADE_SLOT_ROLES[idx]!;

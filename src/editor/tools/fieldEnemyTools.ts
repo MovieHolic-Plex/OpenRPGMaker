@@ -739,12 +739,12 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
             ? matchGiantBossCharset(explicitEventName)
             : (matchGiantBossCharset(troop.name) ?? matchGiantBossCharset(lead?.name)))
         : undefined;
-      const namedGiant = rawNamedGiant && giantBossMatchesEnemy(rawNamedGiant.characterIndex, lead)
+      const namedGiant = rawNamedGiant && giantBossMatchesEnemy(rawNamedGiant.characterIndex, lead, rawNamedGiant.asset.textureKey)
         ? rawNamedGiant
         : undefined;
       const autoAvailable = !!expected || (!!lead?.monsterResourceId && isGeneratedMonsterSprite(lead.monsterResourceId));
       if (queryGiant) {
-        graphic = giantBossPageGraphic(queryGiant.characterIndex);
+        graphic = giantBossPageGraphic(queryGiant.characterIndex, 'down', queryGiant.asset.textureKey);
         graphicNote = `3×3 거대 보스 칩 「${queryGiant.semantic.label}」(${queryGiant.asset.textureKey}:${queryGiant.characterIndex}) 선택`;
       } else if (explicitGraphic && !(queryOnly && autoAvailable)) {
         graphic = resolveGraphic(explicitGraphic, { overrides: draft.charsetLabels });
@@ -760,7 +760,7 @@ export const FIELD_ENEMY_TOOLS: readonly ToolDefinition[] = [
           graphicNote = `graphic 지정 — 이 적(${lead?.monsterResourceId ?? lead?.name ?? '?'})의 전투 그림과 같은 종류인지 검사할 수 없습니다(대응표에 없는 종).`;
         }
       } else if (namedGiant) {
-        graphic = giantBossPageGraphic(namedGiant.characterIndex);
+        graphic = giantBossPageGraphic(namedGiant.characterIndex, 'down', namedGiant.asset.textureKey);
         graphicNote = `보스 이름에 맞춰 3×3 거대 보스 칩 「${namedGiant.semantic.label}」(${namedGiant.asset.textureKey}:${namedGiant.characterIndex}) 자동 선택`;
       } else if (expected) {
         graphic = charsetGraphic(expected.textureKey, expected.characterIndex);

@@ -13,7 +13,7 @@ import type {
   BattleSnapshot,
   TargetedActorCommand,
 } from "@/battle/runtime";
-import { mountOnFieldBackdrop, type OnFieldAnchors } from "@/player/battleOnField";
+import { mountOnFieldBackdrop, isLiveOnFieldCanvas, type OnFieldAnchors } from "@/player/battleOnField";
 import { concreteTargetCommand } from "@/battle/runtime";
 import { BATTLE_START_FORMATION_BANNERS } from "@/battle/battleFormation";
 import { createInputSequenceTracker, inputKeyLabel, type SkillInputResult } from "@/battle/battleInputSequence";
@@ -412,15 +412,21 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   }
   // 필드가 루트에 붙은 뒤에만 배경 변수를 비출 수 있다(battleField 생성 시점에는 부모가 없다).
   syncSceneBackdropVar(field);
+  const liveOnField = Boolean(options.onField && isLiveOnFieldCanvas(options.host, options.onField.canvas));
+  const activeOnField = options.onField && (liveOnField || Boolean(options.fieldBackdropUrl)) ? options.onField : undefined;
   if (options.fieldBackdropUrl) {
     applyFieldBackdrop(field, options.fieldBackdropUrl, initialSnapshot.backdropResourceId);
     root.dataset.battleBackdropKind = "field";
   }
-  if (options.onField && options.fieldBackdropUrl) {
+  if (activeOnField) {
     root.dataset.battlePresentation = "onField";
-    // 스테이지 전체에 스냅샷을 캔버스 사각형 그대로 깐다 — 필드 배경(cover)은 전장 박스에 맞춰 잘리므로
-    // 필드 위 전투에서는 전장 배경을 비우고 스테이지 뒤판이 캔버스와 같은 자리에 그린다.
-    mountOnFieldBackdrop(stage, options.onField.canvas, options.fieldBackdropUrl);
+    if (liveOnField) {
+      stage.dataset.onfieldLive = "true";
+      root.dataset.onfieldLive = "true";
+    } else if (options.fieldBackdropUrl) {
+      // 라이브 캔버스가 바깥에 있을 때의 폴백: 스테이지 전체에 스냅샷을 캔버스 사각형 그대로 깐다.
+      mountOnFieldBackdrop(stage, activeOnField.canvas, options.fieldBackdropUrl);
+    }
   }
 
   // 개시 진형 배너: 첫 인트로 메시지에 한 줄만 덧붙인다(보통 개시는 그대로).
@@ -1542,7 +1548,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
         ? lastDamageFeedback.targetId
         : undefined,
       ...(impactGroupIds ? { hitTargetIds: impactGroupIds } : {}),
-      onField: options.fieldBackdropUrl ? options.onField : undefined,
+      onField: activeOnField,
       rollingHp,
       stateView: sequenceBusy ? pendingStateView(snapshot) : undefined,
       stageView: sequenceBusy ? pendingStageView(snapshot) : undefined,

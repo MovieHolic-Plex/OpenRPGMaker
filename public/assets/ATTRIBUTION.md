@@ -254,10 +254,12 @@ source expands mechanically to a complete grid, with no shape generation or twee
 - 16 walking zombie & undead sprites (`generated/charsets/Undead1.png`–`Undead2.png`, 288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `full12` mode, 2-stage mechanical + blind visual QA locked) on 16 official EasyRPG RTP 24×32 walking bases (`People1:0,1,3,4`, `People3:4,6,7`, `People4:4`, `People5:3`, `Actor1:2,6`, `Actor2:3`, `Actor3:0,2`, `Actor4:5,6`).
 - Upstream EasyRPG RTP (`https://github.com/EasyRPG/RTP`) is licensed under Creative Commons Attribution 4.0 International (`easyrpg/COPYING`, full author credits in `easyrpg/AUTHORS.md`). Changes were made: palettes, heads, garments, and undead anatomy were redrawn across all 12 frames per character (`src/assets/undeadCharsets.json`). The upstream authors do not endorse these derivatives.
 
-### UndeadBoss1 3×3 Giant Boss Walking Charset (2026-11-30)
+### UndeadBoss1 & FantasyBoss1 3×3 Giant Boss Walking Charsets + Monster7–8 Walking Charsets (2026-11-30 / 2026-12-02)
 
 - 4 original 3×3-tile (`48×48`px per frame, 1:1 native pixel density, 12-frame 4-direction walking) giant undead boss sprites packed in `generated/boss-charsets/UndeadBoss1.png` (`576×384` RGBA, slots `#0`–`#3`: Archlich Overlord, Ancient Bone Dragon, Colossal Flesh Abomination, Abyssal Dread Deathlord).
-- Original OPRN code-authored pixel art (`src/assets/giantBossCharsets.json`, `src/assets/giantBossCharsets.ts`); contains no third-party sprite pixels. Repository artwork terms apply.
+- 4 original 3×3-tile (`48×48`px per frame, 1:1 native pixel density, 12-frame 4-direction walking) giant fantasy boss sprites packed in `generated/boss-charsets/FantasyBoss1.png` (`576×384` RGBA, slots `#0`–`#3`: Ancient Red Dragon, Colossal Rune Titan, Abyssal Demon Archfiend, Three-Headed Hydra Behemoth; generator `scripts/asset-gen/oprn-charset/fantasy_boss1.py`).
+- 16 original RM2K3 `24×32`px 4-direction walking creature sprites packed in `generated/charsets/Monster7.png` (8 arthropods & insects: Cave Bat, Giant Hornet, Widow Spider, Sand Scorpion, Horn Beetle, Blade Mantis, Fire Centipede, Soldier Ant; generator `scripts/asset-gen/oprn-charset/monster7.py`) and `generated/charsets/Monster8.png` (8 aquatic, beast, construct & beholder foes: Giant Rat, Rock Crab, Land Shark, Deep Squid, Electric Eel, Flying Sword, Sand Worm, Floating Eye; generator `scripts/asset-gen/oprn-charset/monster8.py`).
+- Original OPRN code-authored pixel art (`src/assets/giantBossCharsets.json`, `src/assets/giantBossCharsets.ts`, `src/assets/oprnMonsterCharsets.ts`); contains no third-party sprite pixels. Repository artwork terms apply.
 
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)

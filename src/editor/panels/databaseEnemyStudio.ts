@@ -1,10 +1,12 @@
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { switchDatabaseActiveTab } from "@/editor/panels/database";
+import { renderEnemyFieldChipStage } from "@/editor/panels/databaseEnemyFieldChipPreview";
 import { currentEnemy, enemyGraphicVisual } from "@/editor/panels/databaseEnemyRecordSupport";
 import { renderEnemyPixelPreview, type EnemyPixelPreview } from "@/editor/panels/databaseEnemyPixelPreview";
 import { renderEnemyPixelStudio } from "@/editor/panels/databaseEnemyPixelStudio";
 import { pixelEnemySheet } from "@/assets/pixelEnemySheets";
 import { recordDetailSection, setRecordDetailSection, setSelectedRecordId } from "@/editor/panels/databaseRecordViewSession";
+import { isFieldBattleMode } from "@/project/battleMethod";
 import { store } from "@/project/store";
 import type { EnemyRecord } from "@/project/types";
 import { el } from "@/util/dom";
@@ -13,10 +15,12 @@ export type EnemyInspectorSection = { id: string; label: string; cards: HTMLElem
 
 /** Local UI state only. Every field keeps its existing databaseActions mutation path. */
 export function renderEnemyStudio(record: EnemyRecord, sections: EnemyInspectorSection[], actions: HTMLElement): HTMLElement {
-  const stage = enemyStage(record);
+  const fieldSpace = isFieldBattleMode(store.getCurrent());
+  const fieldChipStage = fieldSpace ? renderEnemyFieldChipStage(record) : null;
+  const stage = fieldSpace ? null : enemyStage(record);
   // 도트 시트가 404 로 걷히면 정지 그림 미리보기를 되살린다.
-  const pixel = enemyPixelSlot(record, () => stage.refresh(false));
-  stage.refresh(!pixel.element.hidden);
+  const pixel = fieldSpace ? null : enemyPixelSlot(record, () => stage?.refresh(false));
+  if (stage && pixel) stage.refresh(!pixel.element.hidden);
   const tabs = el("div", { class: "db-enemy-inspector-tabs db-ws-section-tabs", attrs: { role: "tablist", "aria-label": "몬스터 속성" } });
   const panels = el("div", { class: "db-enemy-inspector-body" });
   const buttons: HTMLButtonElement[] = [];
@@ -96,14 +100,21 @@ export function renderEnemyStudio(record: EnemyRecord, sections: EnemyInspectorS
   };
   refreshReferences();
   const refresh = (): void => {
-    pixel.refresh();
-    stage.refresh(!pixel.element.hidden);
+    if (fieldChipStage) {
+      fieldChipStage.refresh();
+    } else if (pixel && stage) {
+      pixel.refresh();
+      stage.refresh(!pixel.element.hidden);
+    }
     refreshReferences();
   };
+  const stageChildren = fieldChipStage
+    ? [fieldChipStage.element, actions, references]
+    : [pixel!.element, renderEnemyPixelStudio(record), stage!.element, actions, references];
   const root = el("div", {
     class: "db-enemy-studio",
     children: [
-      el("div", { class: "db-enemy-stage-column", children: [pixel.element, renderEnemyPixelStudio(record), stage.element, actions, references] }),
+      el("div", { class: "db-enemy-stage-column", children: stageChildren }),
       el("aside", {
         class: "db-enemy-inspector",
         attrs: { "aria-label": "몬스터 속성 편집" },
