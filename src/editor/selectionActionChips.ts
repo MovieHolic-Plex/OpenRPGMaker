@@ -466,10 +466,23 @@ export function renderSelectionActionChips(
     if ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e)) return true;
     return val.trim().length > 0;
   };
+  let glyphDockEl: HTMLElement | null = null;
+  const syncDockVisibility = (): void => {
+    const typing = hasNonWhitespace(prompt.value);
+    const overlay = drawerMode !== null || !morePopover.hidden;
+    bar.classList?.toggle?.("is-typing", typing);
+    bar.classList?.toggle?.("has-overlay", overlay);
+    if (!glyphDockEl) return;
+    const hidden = typing || overlay;
+    glyphDockEl.inert = hidden;
+    if (hidden) glyphDockEl.setAttribute("aria-hidden", "true");
+    else glyphDockEl.removeAttribute("aria-hidden");
+  };
+
   const syncSendState = (): void => {
     const activeArch = isArchetypeDrawer(drawerMode) ? activeArchetypeInfo(drawerMode) : null;
     const empty = !hasNonWhitespace(prompt.value);
-    bar.classList?.toggle?.("is-typing", !empty);
+    syncDockVisibility();
     const canSubmitWithoutText = activeArch !== null;
     const isEmptyVisual = empty && !canSubmitWithoutText;
     send.classList?.toggle?.("is-empty", isEmptyVisual);
@@ -485,10 +498,6 @@ export function renderSelectionActionChips(
     if (sourceAttributeOf(send, "title") !== nextTitle) send.setAttribute("title", nextTitle);
     const nextPlaceholder = defaultPlaceholder();
     if (sourceAttributeOf(prompt, "placeholder") !== nextPlaceholder) prompt.setAttribute("placeholder", nextPlaceholder);
-  };
-
-  const syncDockOverlay = (): void => {
-    bar.classList?.toggle?.("has-overlay", drawerMode !== null || !morePopover.hidden);
   };
 
   const dismiss = (): void => {
@@ -507,7 +516,7 @@ export function renderSelectionActionChips(
     morePopover.hidden = true;
     moreButton.setAttribute("aria-expanded", "false");
     moreButton.classList?.remove?.("is-active");
-    syncDockOverlay();
+    syncDockVisibility();
   };
 
   const makeMenuItem = (input: {
@@ -674,6 +683,7 @@ export function renderSelectionActionChips(
       zoneTagButton,
     ],
   });
+  glyphDockEl = glyphDock;
 
   morePopover.append(
     copyButton,
@@ -694,7 +704,7 @@ export function renderSelectionActionChips(
     morePopover.hidden = false;
     moreButton.setAttribute("aria-expanded", "true");
     moreButton.classList?.add?.("is-active");
-    syncDockOverlay();
+    syncDockVisibility();
     if (focusFirst) {
       moreMenuItems()[0]?.focus?.({ preventScroll: true });
     }
@@ -1129,7 +1139,7 @@ export function renderSelectionActionChips(
       btn.classList?.toggle?.("is-active", drawerMode === kind);
     }
     zoneTagButton.classList?.toggle?.("is-open", drawerMode === "tag");
-    syncDockOverlay();
+    syncDockVisibility();
 
     // 기본은 프롬프트 입력창이 항상 열린 채. 서랍은 「···」 메뉴에서 퀵 액션·구역 태그를 골랐을 때만 펼친다.
     if (!drawerMode) {
@@ -1265,7 +1275,6 @@ export function renderSelectionActionChips(
 
   bar.append(drawerComposer, glyphDock, drawer, morePopover, reason);
   syncSendState();
-  syncDockOverlay();
 
   installDelayedTooltips(bar);
 

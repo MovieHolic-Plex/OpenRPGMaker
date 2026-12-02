@@ -192,19 +192,25 @@ describe("도킹 선택 막대: 프롬프트 우선 입력 + 위 미니 글리�
     expect(zoneBtn.textContent?.trim()).toBe("");
     expect(npcBtn.getAttribute("aria-label")).toBe("NPC 추가");
 
-    // 한 글자라도 입력하면 is-typing 이 붙어 글리프 독이 자동 숨김되고, 비우면 다시 보인다.
+    // 한 글자라도 입력하면 is-typing 이 붙어 글리프 독이 자동 숨김 + inert 되고, 비우면 다시 보인다.
     expect(bar.classList.contains("is-typing")).toBe(false);
+    expect(dock.inert).toBe(false);
     prompt.value = "우물 놓아줘";
     prompt.dispatchEvent(new Event("input"));
     expect(bar.classList.contains("is-typing")).toBe(true);
+    expect(dock.inert).toBe(true);
+    expect(dock.getAttribute("aria-hidden")).toBe("true");
     prompt.value = "";
     prompt.dispatchEvent(new Event("input"));
     expect(bar.classList.contains("is-typing")).toBe(false);
+    expect(dock.inert).toBe(false);
+    expect(dock.getAttribute("aria-hidden")).toBeNull();
 
-    // 글리프 독에서 퀵 액션을 1클릭하면 서랍이 열리고 has-overlay 로 글리프 독이 겹치지 않게 숨는다.
+    // 글리프 독에서 퀵 액션을 1클릭하면 서랍이 열리고 has-overlay + inert 로 글리프 독이 숨는다.
     npcBtn.click();
     expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
     expect(bar.classList.contains("has-overlay")).toBe(true);
+    expect(dock.inert).toBe(true);
     expect(document.activeElement).toBe(prompt);
 
     // 구역 태그를 열어도 도킹 입력 줄은 접히지 않고 구역 태그 서랍만 열린다.
@@ -217,18 +223,21 @@ describe("도킹 선택 막대: 프롬프트 우선 입력 + 위 미니 글리�
     bar.dispatchEvent(new CustomEvent("oprn:open-selection-direct-prompt"));
     expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(true);
     expect(bar.classList.contains("has-overlay")).toBe(false);
+    expect(dock.inert).toBe(false);
     expect(document.activeElement).toBe(prompt);
 
-    // 오른쪽 「···」 팝오버를 열면 has-overlay 가 붙고, Esc 로 닫힌다.
+    // 오른쪽 「···」 팝오버를 열면 has-overlay + inert 가 붙고, Esc 로 닫힌다.
     const moreBtn = q<HTMLButtonElement>(bar, "selection-chip-more")!;
     const morePop = q<HTMLElement>(bar, "selection-more-popover")!;
     moreBtn.click();
     expect(morePop.hidden).toBe(false);
     expect(bar.classList.contains("has-overlay")).toBe(true);
+    expect(dock.inert).toBe(true);
     prompt.focus();
     prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     expect(morePop.hidden).toBe(true);
     expect(bar.classList.contains("has-overlay")).toBe(false);
+    expect(dock.inert).toBe(false);
   });
 
   it("⌘K 팔레트에 자연어를 치면 조수에게 바로 시키기 항목이 첫 줄에 뜬다", () => {
