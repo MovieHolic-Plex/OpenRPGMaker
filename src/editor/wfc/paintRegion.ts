@@ -1,11 +1,13 @@
 import { shapeAllAutotileGroupsAround } from "@/project/defaults/autotileEngine";
-import type { AutotileGroup, GameMap } from "@/project/types";
+import type { AutotileGroup, GameMap, Project } from "@/project/types";
 import { beodeulGroundModel } from "@/editor/wfc/model";
-import { placeThemeProps } from "@/editor/wfc/props";
+import { placeThemePropsDetailed } from "@/editor/wfc/props";
 import { buildSolveRequest } from "@/editor/wfc/problem";
 import { solveWfc } from "@/editor/wfc/solver";
 import type { WfcThemeId } from "@/editor/wfc/types";
 import type { WfcDensity } from "@/editor/wfc/props";
+import { stampBeodeulGenericShadow } from "@/editor/tools/sharedObjectTools";
+import type { ToolLockRegion } from "@/editor/tools/types";
 
 /** Synchronous region fill used by the assistant tool. The editor button path uses the worker. */
 export function paintWfcRegion(map: GameMap, groups: readonly AutotileGroup[], input: {
@@ -17,6 +19,9 @@ export function paintWfcRegion(map: GameMap, groups: readonly AutotileGroup[], i
   readonly seed: number;
   readonly pond?: boolean;
   readonly density?: WfcDensity;
+  readonly canReshape?: (x: number, y: number) => boolean;
+  readonly project?: Project;
+  readonly lock?: ToolLockRegion;
 }): { readonly props: number } | null {
   const model = beodeulGroundModel();
   const request = buildSolveRequest({
@@ -43,13 +48,13 @@ export function paintWfcRegion(map: GameMap, groups: readonly AutotileGroup[], i
       map.lowerTiles[(input.y + y) * map.width + (input.x + x)] = model.tiles[symbol] ?? model.tiles[0] ?? 0;
     }
   }
-  shapeAllAutotileGroupsAround(map, groups, halo(input, map.width, map.height));
+  shapeAllAutotileGroupsAround(map, groups, halo(input, map.width, map.height), input.canReshape);
   for (let y = 0; y < input.height; y += 1) {
     for (let x = 0; x < input.width; x += 1) upper[(input.y + y) * map.width + (input.x + x)] = -1;
   }
   const names = request.symbols ?? [];
   const ground = solved.grid.map((index) => names[index] ?? "grass");
-  const props = placeThemeProps({
+  const placed = placeThemePropsDetailed({
     theme: input.theme,
     width: input.width,
     height: input.height,
@@ -57,8 +62,16 @@ export function paintWfcRegion(map: GameMap, groups: readonly AutotileGroup[], i
     seed: input.seed,
     density: request.density,
   });
-  for (const cell of props) upper[(input.y + cell.y) * map.width + (input.x + cell.x)] = cell.tile;
-  return { props: props.length };
+  for (const cell of placed.cells) upper[(input.y + cell.y) * map.width + (input.x + cell.x)] = cell.tile;
+  if (input.project) {
+    const regionLock: ToolLockRegion = input.lock ?? { mapId: map.id, x: input.x, y: input.y, width: input.width, height: input.height };
+    for (const item of placed.items) {
+      if (item.kind === "flower" || item.kind === "fence") continue;
+      const kind = item.kind === "tree" ? "tree" : item.kind === "bush" ? "bush" : "prop";
+      stampBeodeulGenericShadow(input.project, map, input.x + item.x, input.y + item.y, item.w, item.h, kind, regionLock);
+    }
+  }
+  return { props: placed.cells.length };
 }
 
 function halo(input: { x: number; y: number; width: number; height: number }, mapWidth: number, mapHeight: number): { x: number; y: number }[] {

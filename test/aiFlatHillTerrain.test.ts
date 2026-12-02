@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import { runTool } from "@/editor/tools/toolRunner";
 import { flatHillStats } from "@/editor/flatGridTerrain";
+import { findRegionWriteViolation } from "@/ai/piAgent/regionWriteGuard";
+import { v2ToolPool } from "@/ai/v2/request/toolGroups";
+import { clearTurnDeclaration, declareTurn } from "@/ai/v2/request/declaration";
+import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
+import { createV2Tools } from "@/ai/v2/tools/verbs";
+import { V2Session } from "@/ai/v2/turn/session";
+import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
+import { V2_REGION_SELECTION_MARK } from "@/ai/intentDeclaration";
+import type { Project } from "@/project/types";
 import { isolateTimers } from "./mergedTeardown";
 
 function makeOutdoorProject(width = 30, height = 22) {
@@ -318,5 +327,85 @@ describe("AI 1:1 평지 격자 언덕 시공 (map.relief 렌더링 들어올림 
     }, { dryRun: false });
     expect(south.ok, south.summary).toBe(true);
     expect(curMap().relief).toBeUndefined();
+  });
+
+  it("조수 v2 도구 풀·선언(kits:['terrain'])·선택 영역 직행 모드에 1:1 언덕 도구가 노출된다", () => {
+    const pool = new Set(v2ToolPool());
+    for (const name of [
+      "sculpt_relief", "design_terrain", "place_terrain_ramp", "lay_terrain_road",
+      "read_relief", "check_relief", "inspect_terrain", "check_terrain_access",
+      "place_terrain_house", "resize_terrain_house_roof",
+    ]) {
+      expect(pool.has(name), `${name} must be in v2ToolPool`).toBe(true);
+    }
+
+    const { project, mapId } = makeOutdoorProject();
+    const task = "맵 북쪽에 언덕 하나 만들어 줘";
+    declareTurn(task, { scope: "edit", kits: ["terrain"] });
+    try {
+      const env = {
+        ctx: { project, currentMapId: mapId, assistantRun: true },
+        request: { task, provider: "local-cli:claude", mapIds: [mapId], project, projectKey: "hill-v2" },
+        emit() {}, record() {}, sideChat: async () => "{}", render: async () => "", checkpoint: async () => {},
+      } as never;
+      const exposure = exposeV2Tools(env, createV2Tools(env, new V2Session()));
+      const upFront = exposure.tools.map((t) => t.name);
+      expect(upFront).toEqual(expect.arrayContaining(["sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "read_relief", "check_relief"]));
+      expect(upFront.length).toBeLessThanOrEqual(19);
+      const toolChars = exposure.tools.reduce((n, t) => n + JSON.stringify({ n: t.name, d: t.description, p: t.parameters }).length, 0);
+      expect(toolChars).toBeLessThanOrEqual(40_000);
+      const prompt = buildV2SystemPrompt(project as Project, mapId, task, undefined, "hill-v2").join("\n");
+      expect(prompt).toContain("sculpt_relief");
+      expect(prompt).toContain("place_terrain_ramp");
+    } finally {
+      clearTurnDeclaration(task);
+    }
+
+    const regionTask = `${V2_REGION_SELECTION_MARK}맵 \`${mapId}\` 의 (6,4) 12×10 사각형을 고르고 이 요청을 보냈다\n언덕 만들어줘`;
+    const regionEnv = {
+      ctx: { project, currentMapId: mapId, assistantRun: true },
+      request: { task: regionTask, provider: "local-cli:claude", mapIds: [mapId], project, projectKey: "hill-region" },
+      emit() {}, record() {}, sideChat: async () => "{}", render: async () => "", checkpoint: async () => {},
+    } as never;
+    const regionExposure = exposeV2Tools(regionEnv, createV2Tools(regionEnv, new V2Session()));
+    expect(regionExposure.tools.map((t) => t.name)).toEqual(
+      expect.arrayContaining(["sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain"]),
+    );
+    const regionPrompt = buildV2SystemPrompt(project as Project, mapId, regionTask, undefined, "hill-region").join("\n");
+    expect(regionPrompt).toContain("sculpt_relief");
+  });
+
+  it("드래그 선택 영역(lockRegion) 안의 sculpt_relief·place_terrain_ramp 는 영역 밖 타일을 침범하지 않고 너무 좁은 언덕은 거부한다", () => {
+    const { project, mapId } = makeOutdoorProject(30, 22);
+    const lockRegion = { mapId, x: 6, y: 4, width: 12, height: 10 };
+    const before = structuredClone(project);
+    const ctx = { project, lockRegion };
+
+    // 2×3 은 3×4 최소 규격 미달 — 0칸 무음 성공 대신 거부
+    const tooTiny = runTool(ctx, "sculpt_relief", {
+      mapId,
+      ops: [{ op: "rect", rect: [8, 6, 9, 8], h: 1 }],
+    }, { dryRun: false });
+    expect(tooTiny.ok).toBe(false);
+    expect(tooTiny.issues?.[0]?.code).toBe("terrain-placement");
+
+    // 2단 봉우리(mountain)의 비탈이 선택 영역 밖으로 퍼져도 lockRegion 안으로 클리핑된다
+    const sculpted = runTool(ctx, "sculpt_relief", {
+      mapId,
+      ops: [
+        { op: "rect", rect: [6, 4, 17, 13], h: 1 },
+        { op: "mountain", at: [12, 8], peak: 2, slope: 3 },
+      ],
+    }, { dryRun: false });
+    expect(sculpted.ok, sculpted.summary).toBe(true);
+    expect(findRegionWriteViolation(before, ctx.project, lockRegion, "sculpt_relief")).toBeNull();
+    expect(ctx.project.maps[mapId]!.relief).toBeUndefined();
+
+    // 남쪽 끝(y=12..13) 절벽에 계단을 놓아도 바깥 착지 칸(y=14)은 읽기만 하고 쓰지 않는다
+    const stairAt = (sculpted.data as { access?: { regions?: { ramp?: { x: number; y: number } | null }[] } }).access?.regions?.[0]?.ramp ?? { x: 11, y: 13 };
+    const beforeRamp = structuredClone(ctx.project);
+    const ramped = runTool(ctx, "place_terrain_ramp", { mapId, at: stairAt, width: 2 }, { dryRun: false });
+    expect(ramped.ok, ramped.summary).toBe(true);
+    expect(findRegionWriteViolation(beforeRamp, ctx.project, lockRegion, "place_terrain_ramp")).toBeNull();
   });
 });

@@ -5,8 +5,11 @@
 // 대신 flatGridTerrain.ts 가 칩셋의 원본 풀 테두리·2단 절벽·돌계단 타일을 1:1 정위치 격자에 직접 굽는다(0~3단 적층).
 // ops DSL(@/project/relief/ops)로 산·능선·골짜기·계단식 단을 한 번에 빚고, 통행은 돌계단(place_terrain_ramp·lay_terrain_road)으로 잇는다.
 
-import { applyFlatHillGridToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, resolveFlatCliffSpec } from "@/editor/flatGridTerrain";
+import { applyFlatHillGridToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, resolveFlatCliffSpec, type FlatCliffStyle } from "@/editor/flatGridTerrain";
 import { copiedTerrainMap } from "@/editor/terrainDesignPlans";
+import { tilesetLookGround } from "@/assets/tilesetLooks";
+import { activeTilesetLook } from "@/project/kitLook";
+import { layBeodeulGrassGrain } from "./beodeulGrassGrain";
 import { cellPassability } from "@/project/collision";
 import { layerTileAt } from "@/project/mapLayers";
 import { checkRelief, reliefMatrixText } from "@/project/relief/check";
@@ -16,7 +19,7 @@ import { hasRelief } from "@/project/relief/walk";
 import type { GameMap, TilesetDef } from "@/project/types";
 import { requireMap } from "./mapHelpers";
 import { reliefAccess } from "./reliefAccess";
-import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
+import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 const SCULPT_EXAMPLE = {
   mapId: "map_1",
@@ -313,6 +316,9 @@ const sculptRelief: ToolDefinition = {
       },
       seed: { type: "integer", description: "rough·plateau 들쭉날쭉 난수 씨앗(기본 1)" },
       reset: { type: "boolean", description: "true 면 지금 언덕을 비우고 0단 평지에서 시작" },
+      cliffStyle: { type: "string", enum: ["earth", "snowfield", "desert-oasis", "mining-valley"], description: "절벽 재질 스타일(기본 earth — 설원 snowfield, 사막 desert-oasis, 암벽/광산 mining-valley)" },
+      groundStyle: { type: "string", description: "고원 윗면 재질(예: moss, clover, dry, heath, flowers, snow, sand, humus, limestone, ochre, mud, gravel, marble, scorched 또는 beodeul_grass_* / beodeul_ground_* ID)" },
+      grain: { type: "string", enum: ["auto", "tufted", "flowery", "drift", "stony", "none"], description: "시공 후 풀 결 변주(auto=타일셋 look 따름, none=끔, 그 외 지정 결 적용)" },
     },
     required: ["mapId", "ops"],
   },
@@ -341,15 +347,23 @@ const sculptRelief: ToolDefinition = {
     const base = args.reset === true
       ? emptyGrid(map.width, map.height)
       : prevEffectiveGrid.map((row) => row.slice());
-    const { h, log } = buildReliefOps({ seed, ops: ops as ReliefOpsSpec["ops"] }, base);
-    if (h.some((row) => row.some((v) => !Number.isFinite(v)))) {
+    const rawLock = activeToolLockRegion(draft);
+    const clipRegion = rawLock && rawLock.mapId === map.id ? rawLock : undefined;
+    const inClip = (x: number, y: number): boolean => !clipRegion
+      || (x >= clipRegion.x && x < clipRegion.x + clipRegion.width && y >= clipRegion.y && y < clipRegion.y + clipRegion.height);
+    const { h: rawH, log } = buildReliefOps({ seed, ops: ops as ReliefOpsSpec["ops"] }, base);
+    if (rawH.some((row) => row.some((v) => !Number.isFinite(v)))) {
       throw new ToolError("ops 계산 결과에 유한하지 않은 높이 값이 포함되었습니다. 인자를 확인하세요", { code: "invalid-args", mapId: map.id });
     }
+    const h: HeightGrid = clipRegion
+      ? rawH.map((row, y) => row.map((v, x) => (inClip(x, y) ? v : (prevEffectiveGrid[y]?.[x] ?? 0))))
+      : rawH;
     protectHeightEdits(map, tileset, prevEffectiveGrid, h);
 
     // 구 relief 맵에서 reset:false 부분 편집이면 ops 가 실제로 바꾼 칸만 1:1 격자로 변환하고,
     // 건드리지 않은 구 relief 언덕은 변환·삭제하지 않고 그대로 보존한다.
     const convertedLegacy: number[] = [];
+    let requestedChange = false;
     const targetGrid: HeightGrid = map.relief && args.reset !== true
       ? h.map((row, y) =>
         row.map((raw, x) => {
@@ -358,29 +372,68 @@ const sculptRelief: ToolDefinition = {
           const prevV = prevEffectiveGrid[y]?.[x] ?? 0;
           const prevFlatV = prevFlatLevels ? (prevFlatLevels[i] ?? 0) : 0;
           if (nextV !== prevV) {
+            if (inClip(x, y)) requestedChange = true;
             if ((map.relief?.levels[i] ?? 0) > 0) convertedLegacy.push(i);
             return nextV;
           }
           return prevFlatV;
         }),
       )
-      : h;
+      : h.map((row, y) =>
+        row.map((raw, x) => {
+          const nextV = Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(raw)));
+          const prevV = prevEffectiveGrid[y]?.[x] ?? 0;
+          if (inClip(x, y) && nextV !== prevV) requestedChange = true;
+          return nextV;
+        }),
+      );
 
+    const cliffStyle = args.cliffStyle === "earth" || args.cliffStyle === "snowfield" || args.cliffStyle === "desert-oasis" || args.cliffStyle === "mining-valley"
+      ? (args.cliffStyle as FlatCliffStyle)
+      : undefined;
+    const groundStyle = typeof args.groundStyle === "string" && args.groundStyle.trim() ? args.groundStyle.trim() : undefined;
     // 분리된 작업본에 먼저 굽고 집터·문 앞이 온전한지 확인한 뒤에만 커밋한다.
     const work = copiedTerrainMap(map);
     const applied = applyFlatHillGridToDraft(work, tileset, targetGrid, {
       contextMode,
       reset: args.reset === true,
       ...(convertedLegacy.length ? { clearLegacyCells: convertedLegacy } : {}),
+      ...(clipRegion ? { clipRegion } : {}),
+      ...(cliffStyle ? { cliffStyle } : {}),
+      ...(groundStyle ? { groundStyle } : {}),
     });
     if (!applied.ok) throw new ToolError(applied.reason, { code: "terrain-flat-spec-missing", mapId: map.id });
+    if (applied.changed === 0 && (requestedChange || (clipRegion && rawH.some((row, y) => row.some((v, x) => Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(v))) !== (prevEffectiveGrid[y]?.[x] ?? 0)))))) {
+      const boxHint = clipRegion
+        ? `선택 영역 (${clipRegion.x},${clipRegion.y})~(${clipRegion.x + clipRegion.width - 1},${clipRegion.y + clipRegion.height - 1}) 안에서 `
+        : "";
+      throw new ToolError(
+        `${boxHint}1:1 언덕(최소 폭 3×높이 4칸)이 형성되지 않았습니다. rect 를 3×4 이상으로 잡거나 작은 영역에서는 rough 대신 op:"rect" 를 쓰세요`,
+        { code: "terrain-placement", mapId: map.id },
+      );
+    }
     const structureIssue = validateBakedStructures(map, work, tileset, applied.levels, contextMode);
     if (structureIssue) {
       throw new ToolError(structureIssue, { code: "terrain-house-foundation", mapId: map.id });
     }
     commitWorkedMap(map, work);
+    const grainArg = typeof args.grain === "string" ? args.grain : "auto";
+    if (grainArg !== "none" && tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city" && tileset.tileSize === 16) {
+      const targetGrain = grainArg === "tufted" || grainArg === "flowery" || grainArg === "drift" || grainArg === "stony"
+        ? grainArg
+        : tileset.look?.grain;
+      if (targetGrain) {
+        const activeLook = activeTilesetLook(tileset);
+        const ground = tilesetLookGround(tileset.id, activeLook);
+        layBeodeulGrassGrain(draft, map, targetGrain, {
+          seed,
+          ...(ground ? { ground } : {}),
+          ...(clipRegion ? { area: { x: clipRegion.x, y: clipRegion.y, w: clipRegion.width, h: clipRegion.height } } : {}),
+        });
+      }
+    }
 
-    const access = reliefAccess(draft, map);
+    const access = reliefAccess(draft, map, clipRegion);
     const finalMode = hasRelief(map.relief) ? "legacy-relief" : "flat-grid";
     const checkSummary = `${applied.reason} · 돌계단 ${applied.stairCells}칸 (${finalMode === "flat-grid" ? "map.relief 들어올림 없음" : "잠긴 구 map.relief 칸 일부 보존"})`;
     const warnings = [...log, ...(access && access.unreachableHigh > 0 ? [access.text] : [])];

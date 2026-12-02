@@ -571,7 +571,7 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
     cands.sort((a, b) => a.d - b.d);
     let placed = false;
     for (const c of cands.slice(0, 12)) {
-      run.call("clear_region", { mapId, x: c.x - 1, y: c.y - 1, w: w + 2, h: h + 2, layer: "upper" });
+      run.call("tile_erase", { mapId, rect: { x: c.x - 1, y: c.y - 1, w: w + 2, h: h + 2 }, layer: "upper" });
       const r = run.call("stamp_object", { objectId: `kit:beodeul_city/${kit.id}`, mapId, x: c.x, y: c.y });
       if (r.ok) {
         placed = true;
@@ -608,7 +608,7 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
       for (const b of boxes) {
         const bw = b.x1 - b.x0 + 1, bh = b.y1 - b.y0 + 1;
         const x = b.x0 + Math.floor((bw - w) / 2), y = b.y1 - h + 1;
-        run.call("clear_region", { mapId, x: b.x0, y: b.y0, w: bw, h: bh, layer: "upper" });
+        run.call("tile_erase", { mapId, rect: { x: b.x0, y: b.y0, w: bw, h: bh }, layer: "upper" });
         const r = run.call("stamp_object", { objectId: `kit:beodeul_city/${kit.id}`, mapId, x, y });
         if (r.ok) { placed = true; done.push(`${kit.label}(${x},${y}, 울타리 밭 하나를 헛간 마당으로)`); break; }
       }
