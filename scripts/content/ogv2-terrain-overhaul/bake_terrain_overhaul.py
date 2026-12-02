@@ -27,7 +27,12 @@ sys.path.insert(0, str(ROOT / "src/harnesses/_core"))
 sys.path.insert(0, str(ROOT / "scripts/content/rtp-attribution"))
 
 from objectgen_v2.palette import load_palette, verify_sprite  # noqa: E402
-from objectgen_v2.terrain import CANON_47, verify_shared_seam_64, verify_vqa_receipts  # noqa: E402
+from objectgen_v2.terrain import (  # noqa: E402
+    CANON_47,
+    verify_liquid_sequence_64,
+    verify_shared_seam_64,
+    verify_vqa_receipts,
+)
 import object_gate as OG  # noqa: E402
 import rtp_check  # noqa: E402
 
@@ -81,11 +86,14 @@ def main() -> int:
             frames = int(entry.get("frames", 1))
             is_liq = frames > 1
             if is_liq:
-                for f in range(frames):
-                    fp = wdir / "masters" / f"{tid}-f{f}.png"
+                fpaths = [wdir / "masters" / f"{tid}-f{f}.png" for f in range(frames)]
+                for fp in fpaths:
                     rep = verify_shared_seam_64(fp, allowed_rgb, is_liquid=True)
                     if not rep.ok:
                         raise RuntimeError(f"[{wk}] {fp.name} failed shared-seam gate: {rep.errors}")
+                srep = verify_liquid_sequence_64(fpaths, series_id=tid)
+                if not srep.ok:
+                    raise RuntimeError(f"[{wk}] {tid} failed temporal sequence gate: {srep.errors}")
             else:
                 fp = wdir / "masters" / f"{tid}.png"
                 rep = verify_shared_seam_64(fp, allowed_rgb, is_liquid=False)

@@ -386,6 +386,40 @@ class ObjectGenV2CliTest(unittest.TestCase):
                 1,
             )
 
+            # Temporal sequence gate: phase-locked orbital 4-frame liquid passes, counter-drifting center fails
+            seq_dir = t / "liq-seq"
+            seq_dir.mkdir()
+            orbit = (0, 1, 2, 1)
+            for f, ox_shift in enumerate(orbit):
+                fim = Image.new("RGBA", (64, 64), (0x16, 0x2A, 0x4A, 255))
+                for ty in range(4):
+                    for tx in range(4):
+                        sx, sy = tx * 16, ty * 16
+                        for ly in range(0, 16, 2):
+                            for k in range(5):
+                                fim.putpixel((sx + ((ly * 3 + ox_shift + k) % 16), sy + ly), (0x22, 0x48, 0x68, 255))
+                        if (tx, ty) != (0, 0):
+                            fim.putpixel((sx + 5 + ox_shift + (tx % 2), sy + 6 + (ty % 3)), (0x2C, 0x38, 0x58, 255))
+                fim.save(seq_dir / f"canal-f{f}.png")
+            self.assertEqual(main(["verify-terrain", str(seq_dir), "--liquid", "--palette", str(PALETTE)]), 0)
+
+            # Break center subcells on f1/f2 so they jump -3px opposite to b00 -> must fail [SEQ-FAIL]
+            bad_f1 = Image.open(seq_dir / "canal-f1.png").convert("RGBA")
+            for ty in range(4):
+                for tx in range(4):
+                    if (tx, ty) != (0, 0):
+                        for lx in range(4, 12):
+                            bad_f1.putpixel((tx * 16 + lx, ty * 16 + 8), (0x86, 0xB8, 0xC8, 255))
+            bad_f1.save(seq_dir / "canal-f1.png")
+            bad_f2 = Image.open(seq_dir / "canal-f2.png").convert("RGBA")
+            for ty in range(4):
+                for tx in range(4):
+                    if (tx, ty) != (0, 0):
+                        for lx in range(2, 9):
+                            bad_f2.putpixel((tx * 16 + lx, ty * 16 + 8), (0x86, 0xB8, 0xC8, 255))
+            bad_f2.save(seq_dir / "canal-f2.png")
+            self.assertEqual(main(["verify-terrain", str(seq_dir), "--liquid", "--palette", str(PALETTE)]), 1)
+
             # Stale SHA must fail
             vqa_p.write_text(
                 json.dumps(

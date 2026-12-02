@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -248,6 +249,265 @@ def verify_shared_seam_64(
 
 
 @dataclass(frozen=True)
+class LiquidSequenceReport:
+    series_id: str
+    frames: int
+    ok: bool
+    mean_step_dl: float
+    loop_wrap_ratio: float
+    inner_border_motion_ratio: float
+    subcell_motion_ratio: float
+    max_subcell_motion_ratio: float
+    max_flow_delta: int
+    errors: tuple[str, ...]
+
+
+_FRAME_STEM_RE = re.compile(r"^(?P<base>.+)-f(?P<idx>\d+)$")
+
+
+def group_liquid_sequences(paths: list[Path] | tuple[Path, ...]) -> dict[str, list[Path]]:
+    """Group `<id>-f<N>.png` master paths into numerically ordered frame sequences (`len >= 2`)."""
+    buckets: dict[str, list[tuple[int, Path]]] = {}
+    for p in paths:
+        m = _FRAME_STEM_RE.match(p.stem)
+        if m is None:
+            continue
+        buckets.setdefault(m.group("base"), []).append((int(m.group("idx")), p))
+    out: dict[str, list[Path]] = {}
+    for base_id, indexed in sorted(buckets.items()):
+        if len(indexed) < 2:
+            continue
+        indexed.sort(key=lambda pair: pair[0])
+        out[base_id] = [pair[1] for pair in indexed]
+    return out
+
+
+def verify_liquid_sequence_64(
+    frame_paths: list[Path] | tuple[Path, ...],
+    *,
+    series_id: str | None = None,
+    max_step_dl: float = 9.5,
+    min_wrap_ratio: float = 0.65,
+    max_wrap_ratio: float = 1.32,
+    max_inner_border_ratio: float = 1.55,
+    min_subcell_ratio: float = 0.75,
+    max_subcell_ratio: float = 1.35,
+    max_single_subcell_ratio: float = 1.50,
+    max_flow_delta: int = 1,
+) -> LiquidSequenceReport:
+    """Verify temporal loop closure and shore-vs-center (`b00` vs `b01..b15`) motion/flow parity."""
+    fps_list = [Path(p) for p in frame_paths]
+    nf = len(fps_list)
+    sid = series_id or (fps_list[0].stem.rsplit("-f", 1)[0] if fps_list else "unknown")
+    errors: list[str] = []
+    if nf < 2:
+        return LiquidSequenceReport(
+            series_id=sid,
+            frames=nf,
+            ok=False,
+            mean_step_dl=0.0,
+            loop_wrap_ratio=0.0,
+            inner_border_motion_ratio=0.0,
+            subcell_motion_ratio=0.0,
+            max_subcell_motion_ratio=0.0,
+            max_flow_delta=99,
+            errors=("liquid sequence requires at least 2 frames",),
+        )
+
+    l_cache: dict[RGB, float] = {}
+    frames_l: list[list[list[float]]] = []
+    for fp in fps_list:
+        im = Image.open(fp).convert("RGBA")
+        if im.size != (64, 64):
+            errors.append(f"{fp.name}: expected 64x64 frame, got {im.width}x{im.height}")
+            return LiquidSequenceReport(sid, nf, False, 0.0, 0.0, 0.0, 0.0, 0.0, 99, tuple(errors))
+        px = im.load()
+        assert px is not None
+        grid: list[list[float]] = []
+        for y in range(64):
+            row: list[float] = []
+            for x in range(64):
+                rgb = px[x, y][:3]
+                lv = l_cache.get(rgb)
+                if lv is None:
+                    lv = _rgb_to_oklab_l100(*rgb)
+                    l_cache[rgb] = lv
+                row.append(lv)
+            grid.append(row)
+        frames_l.append(grid)
+
+    # 1. Per-transition global step & loop-closure continuity (f{N-1} -> f0)
+    step_dls: list[float] = []
+    sub_step_sums = [0.0] * 16
+    border_ring_sum = 0.0
+    border_ring_cnt = 0
+    inner_core_sum = 0.0
+    inner_core_cnt = 0
+
+    for f in range(nf):
+        g0 = frames_l[f]
+        g1 = frames_l[(f + 1) % nf]
+        tot = 0.0
+        for ty in range(4):
+            for tx in range(4):
+                s_idx = ty * 4 + tx
+                ox, oy = tx * 16, ty * 16
+                s_sum = 0.0
+                for ly in range(16):
+                    r0 = g0[oy + ly]
+                    r1 = g1[oy + ly]
+                    in_y_core = 3 <= ly <= 12
+                    in_y_ring = ly in (0, 1, 14, 15)
+                    for lx in range(16):
+                        d = abs(r1[ox + lx] - r0[ox + lx])
+                        s_sum += d
+                        if in_y_ring or lx in (0, 1, 14, 15):
+                            border_ring_sum += d
+                            border_ring_cnt += 1
+                        elif s_idx > 0 and in_y_core and (3 <= lx <= 12):
+                            inner_core_sum += d
+                            inner_core_cnt += 1
+                sub_step_sums[s_idx] += s_sum / 256.0
+                tot += s_sum
+        step_dls.append(tot / 4096.0)
+
+    mean_mid_step = sum(step_dls[:-1]) / max(1, nf - 1)
+    wrap_step = step_dls[-1]
+    if mean_mid_step < 0.15:
+        errors.append(f"mean_step_dl={mean_mid_step:.2f} < 0.15 (static/frozen animation frames)")
+    if mean_mid_step > max_step_dl:
+        errors.append(f"mean_step_dl={mean_mid_step:.2f} > {max_step_dl:.2f} (strobing high-flicker liquid)")
+    wrap_ratio = wrap_step / max(0.05, mean_mid_step)
+    if not (min_wrap_ratio <= wrap_ratio <= max_wrap_ratio):
+        errors.append(
+            f"loop_wrap_ratio={wrap_ratio:.2f} outside [{min_wrap_ratio:.2f}, {max_wrap_ratio:.2f}] "
+            f"(mid={mean_mid_step:.2f}, wrap_f{nf-1}->f0={wrap_step:.2f}: non-periodic drift/modulo snap)"
+        )
+
+    # 2. Subcell border-ring vs interior-core motion parity (prevents 12x12 center-tile cutout box)
+    border_motion = border_ring_sum / max(1, border_ring_cnt)
+    inner_motion = inner_core_sum / max(1, inner_core_cnt)
+    inner_border_ratio = inner_motion / max(0.15, border_motion)
+    if inner_border_ratio > max_inner_border_ratio:
+        errors.append(
+            f"inner_border_motion_ratio={inner_border_ratio:.2f} > {max_inner_border_ratio:.2f} "
+            f"(inner={inner_motion:.2f} vs seam_ring={border_motion:.2f}: center m=255 tiles detach as active boxes)"
+        )
+
+    # 3. Shore (`b00`) vs interior pool (`b01..b15`) temporal energy parity
+    b00_motion = sub_step_sums[0] / nf
+    b_rest = [sub_step_sums[j] / nf for j in range(1, 16)]
+    mean_rest = sum(b_rest) / 15.0
+    max_rest = max(b_rest)
+    sub_ratio = mean_rest / max(0.15, b00_motion)
+    max_sub_ratio = max_rest / max(0.15, b00_motion)
+    if not (min_subcell_ratio <= sub_ratio <= max_subcell_ratio):
+        errors.append(
+            f"subcell_motion_ratio={sub_ratio:.2f} outside [{min_subcell_ratio:.2f}, {max_subcell_ratio:.2f}] "
+            f"(b00={b00_motion:.2f}, b01..b15={mean_rest:.2f})"
+        )
+    if max_sub_ratio > max_single_subcell_ratio:
+        errors.append(
+            f"max_subcell_motion_ratio={max_sub_ratio:.2f} > {max_single_subcell_ratio:.2f} "
+            "(hotspot subcell pops against calm shore water)"
+        )
+
+    # 4. Horizontal optical-flow shift consistency between `b00` and `b01..b15`
+    worst_delta = 0
+    opposite_jerks = 0
+    for f in range(nf):
+        g0 = frames_l[f]
+        g1 = frames_l[(f + 1) % nf]
+        best_b00_dx = 0
+        best_b00_err = 1e9
+        for dx in range(-3, 4):
+            err = sum(abs(g0[y][(x - dx) % 16] - g1[y][x]) for y in range(2, 14) for x in range(16)) / 192.0
+            err += 0.02 * abs(dx)
+            if err < best_b00_err:
+                best_b00_err = err
+                best_b00_dx = dx
+
+        for j in range(1, 16):
+            ox, oy = (j % 4) * 16, (j // 4) * 16
+            best_j_dx = 0
+            best_j_err = 1e9
+            for dx in range(-3, 4):
+                err = (
+                    sum(abs(g0[oy + ly][ox + lx - dx] - g1[oy + ly][ox + lx]) for ly in range(3, 13) for lx in range(5, 11))
+                    / 60.0
+                )
+                err += 0.02 * abs(dx)
+                if err < best_j_err:
+                    best_j_err = err
+                    best_j_dx = dx
+            delta = abs(best_j_dx - best_b00_dx)
+            if delta > worst_delta:
+                worst_delta = delta
+            if best_b00_dx * best_j_dx < 0:
+                opposite_jerks += 1
+
+    if worst_delta > max_flow_delta or opposite_jerks > 0:
+        errors.append(
+            f"optical_flow_desync: max_flow_delta={worst_delta}px (limit {max_flow_delta}px), "
+            f"opposite_sign_subcells={opposite_jerks} (center m=255 drifts against shore b00)"
+        )
+
+    # 5. Inner collar cliff (`d=1->2`) & per-frame `b00` vs `b01..b15` peak-highlight parity
+    max_collar_cliff = 0.0
+    max_peak_l_gap = 0.0
+    for f in range(nf):
+        gf = frames_l[f]
+        b00_max_l = max(gf[ly][lx] for ly in range(16) for lx in range(16))
+        rest_max_l = max(gf[y][x] for y in range(64) for x in range(64) if not (x < 16 and y < 16))
+        if rest_max_l - b00_max_l > max_peak_l_gap:
+            max_peak_l_gap = rest_max_l - b00_max_l
+
+        in_s, in_c = 0.0, 0
+        cl_s, cl_c = 0.0, 0
+        for j in range(1, 16):
+            ox, oy = (j % 4) * 16, (j // 4) * 16
+            for y in range(2, 14):
+                for x in range(2, 13):
+                    in_s += abs(gf[oy + y][ox + x] - gf[oy + y][ox + x + 1])
+                    in_c += 1
+            for y in range(2, 13):
+                for x in range(2, 14):
+                    in_s += abs(gf[oy + y][ox + x] - gf[oy + y + 1][ox + x])
+                    in_c += 1
+            for k in range(2, 14):
+                cl_s += abs(gf[oy + k][ox + 1] - gf[oy + k][ox + 2]) + abs(gf[oy + k][ox + 14] - gf[oy + k][ox + 13])
+                cl_s += abs(gf[oy + 1][ox + k] - gf[oy + 2][ox + k]) + abs(gf[oy + 14][ox + k] - gf[oy + 13][ox + k])
+                cl_c += 4
+        cr = (cl_s / max(1, cl_c)) / max(0.35, in_s / max(1, in_c))
+        if cr > max_collar_cliff:
+            max_collar_cliff = cr
+
+    if max_collar_cliff > 1.65:
+        errors.append(
+            f"collar_cliff_ratio={max_collar_cliff:.2f} > 1.65 "
+            "(hard 2px b00 collar pasted onto unaligned 12x12 patch stamps visible inner boxes)"
+        )
+    if max_peak_l_gap > 14.0:
+        errors.append(
+            f"b00_peak_l_gap={max_peak_l_gap:.2f} > 14.0 "
+            "(b01..b15 highlights missing from b00 on one or more frames, causing center cutout blink)"
+        )
+
+    return LiquidSequenceReport(
+        series_id=sid,
+        frames=nf,
+        ok=not errors,
+        mean_step_dl=mean_mid_step,
+        loop_wrap_ratio=wrap_ratio,
+        inner_border_motion_ratio=inner_border_ratio,
+        subcell_motion_ratio=sub_ratio,
+        max_subcell_motion_ratio=max_sub_ratio,
+        max_flow_delta=worst_delta,
+        errors=tuple(errors),
+    )
+
+
+@dataclass(frozen=True)
 class BasinRimSpec:
     """3/4 recessed stone/rock/basalt/marble basin colors (inset=0, zero grass halo)."""
 
@@ -272,14 +532,38 @@ class CurbRimSpec:
     inner_shade: Color | None = None
 
 
+def _blend_to_palette(col: Color, target: Color, alpha: float, pal: tuple[Color, ...]) -> Color:
+    if alpha <= 0.0:
+        return col
+    c_l = _rgb_to_oklab_l100(col[0], col[1], col[2])
+    r = col[0] * (1.0 - alpha) + target[0] * alpha
+    g = col[1] * (1.0 - alpha) + target[1] * alpha
+    b = col[2] * (1.0 - alpha) + target[2] * alpha
+    best = col
+    best_d = 1e18
+    for pc in pal:
+        p_l = _rgb_to_oklab_l100(pc[0], pc[1], pc[2])
+        if p_l > c_l + 0.5:
+            continue
+        d = (pc[0] - r) ** 2 + (pc[1] - g) ** 2 + (pc[2] - b) ** 2
+        if d < best_d:
+            best_d = d
+            best = pc
+    return best
+
+
 def synthesize_basin_47(
     master_64: Image.Image,
     rim: BasinRimSpec,
     *,
     frame_idx: int = 0,
+    n_frames: int = 8,
     seed: int = 0,
     foam_Animated: bool = True,
     style: str = "ashlar",
+    flow_mode: str = "calm",
+    recessed_collar: bool = False,
+    organic_pit_rim: bool = False,
 ) -> tuple[dict[int, Image.Image], list[Image.Image]]:
     """Synthesize 47 canonical cells + 16 body sub-cells for a recessed 3/4 liquid basin.
 
@@ -296,10 +580,41 @@ def synthesize_basin_47(
     b00_px = b00.load()
     assert b00_px is not None
 
+    raw_rgba = im64.tobytes()
+    pal_set = {
+        (raw_rgba[i], raw_rgba[i + 1], raw_rgba[i + 2], raw_rgba[i + 3])
+        for i in range(0, len(raw_rgba), 4)
+    } | {
+        rim.waterline,
+        rim.face_dark,
+        rim.face_mid,
+        rim.lip_dark,
+    }
+    basin_pal: tuple[Color, ...] = tuple(sorted(pal_set))
+
     nat_n = (0, 0, 1, 1, 2, 1, 0, 0, 1, 2, 2, 1, 1, 0, 0, 0)
     nat_s = (0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0)
     nat_w = (0, 0, 1, 1, 0, 0, 1, 1, 2, 1, 0, 1, 1, 0, 0, 0)
     nat_e = (0, 0, 0, 1, 1, 1, 0, 0, 1, 2, 1, 0, 1, 0, 0, 0)
+
+    # Periodic (mod 16) organic shoreline offsets for `organic_pit_rim` so adjacent tiles join with 0px step
+    tau16 = 2.0 * math.pi / 16.0
+    org_yn = tuple(
+        5.15 + 0.65 * math.sin(tau16 * x + seed * 0.7) + 0.40 * math.cos(2.0 * tau16 * x + seed * 1.3)
+        for x in range(16)
+    )
+    org_ys = tuple(
+        12.75 - 0.50 * math.sin(tau16 * x + seed * 1.1 + 1.2) - 0.30 * math.cos(2.0 * tau16 * x + seed * 0.5)
+        for x in range(16)
+    )
+    org_xw = tuple(
+        2.75 + 0.55 * math.sin(tau16 * y + seed * 0.9 + 0.6) + 0.35 * math.cos(2.0 * tau16 * y + seed * 1.7)
+        for y in range(16)
+    )
+    org_xe = tuple(
+        12.25 - 0.55 * math.sin(tau16 * y + seed * 1.3 + 2.1) - 0.35 * math.cos(2.0 * tau16 * y + seed * 0.8)
+        for y in range(16)
+    )
 
     cells: dict[int, Image.Image] = {}
     jp = max(4, rim.joint_period)
@@ -318,10 +633,119 @@ def synthesize_basin_47(
         has_sw = bool(m & DIRS["SW"])
         has_nw = bool(m & DIRS["NW"])
 
+        if is_nat and organic_pit_rim:
+            buf_org: list[Color] = []
+            for y in range(16):
+                for x in range(16):
+                    col = b00_px[x, y]
+                    # Continuous un-notched outer boundary (`d >= 0` inside bank, `< 0` in liquid),
+                    # with organic wobble ONLY on the inner liquid shoreline (`gold_dungeon_lava.png` model).
+                    wob_n = 0.45 * math.sin(tau16 * x + seed * 0.7)
+                    wob_s = 0.35 * math.sin(tau16 * x + seed * 1.1 + 1.2)
+                    wob_w = 0.35 * math.sin(tau16 * y + seed * 0.9 + 0.6)
+                    wob_e = 0.35 * math.sin(tau16 * y + seed * 1.3 + 2.1)
+
+                    # Smooth outer-distance `u` (`u = 0` at outer tile edge, `u = 1` at inner liquid shoreline)
+                    u_list: list[float] = []
+                    is_n_bank = False
+                    if not has_n:
+                        un = y / (4.8 + wob_n * (1.0 if y >= 3 else 0.0))
+                        u_list.append(un)
+                        if un <= 1.05:
+                            is_n_bank = True
+                    if not has_s:
+                        u_list.append((15.0 - y) / (2.5 + wob_s * (1.0 if y <= 13 else 0.0)))
+                    if not has_w:
+                        u_list.append(x / (2.8 + wob_w * (1.0 if x >= 2 else 0.0)))
+                    if not has_e:
+                        u_list.append((15.0 - x) / (2.8 + wob_e * (1.0 if x <= 13 else 0.0)))
+
+                    # Smooth curved outer-corner rounding (`gold_dungeon_lava.png`: 3-4px bevel + curved crown)
+                    in_outer_corner_apron = False
+                    if (not has_n) and (not has_w) and x < 6 and y < 7:
+                        rc = math.hypot((5.8 - x) / 5.8, (6.2 - y) / 6.2)
+                        u_c = 1.0 - rc
+                        u_list = [u_c]
+                        is_n_bank = (y <= x + 1) and (u_c >= 0.16)
+                        if x + y <= 3:
+                            in_outer_corner_apron = True
+                    elif (not has_n) and (not has_e) and x > 9 and y < 7:
+                        rc = math.hypot((x - 9.2) / 5.8, (6.2 - y) / 6.2)
+                        u_c = 1.0 - rc
+                        u_list = [u_c]
+                        is_n_bank = (y <= (15 - x) + 1) and (u_c >= 0.16)
+                        if (15 - x) + y <= 3:
+                            in_outer_corner_apron = True
+                    elif (not has_s) and (not has_w) and x < 5 and y > 10:
+                        rc = math.hypot((4.8 - x) / 4.8, (y - 10.2) / 4.8)
+                        u_list = [1.0 - rc]
+                        is_n_bank = False
+                        if x + (15 - y) <= 2:
+                            in_outer_corner_apron = True
+                    elif (not has_s) and (not has_e) and x > 10 and y > 10:
+                        rc = math.hypot((x - 10.2) / 4.8, (y - 10.2) / 4.8)
+                        u_list = [1.0 - rc]
+                        is_n_bank = False
+                        if (15 - x) + (15 - y) <= 2:
+                            in_outer_corner_apron = True
+
+                    # Rounded inner corner piers (zero 90-degree square blocks!)
+                    if has_n and has_w and (not has_nw):
+                        u_p = math.hypot(x / 3.4, y / 5.0)
+                        if u_p < 1.35:
+                            u_list.append(u_p)
+                    if has_n and has_e and (not has_ne):
+                        u_p = math.hypot((15 - x) / 3.4, y / 5.0)
+                        if u_p < 1.35:
+                            u_list.append(u_p)
+                    if has_s and has_w and (not has_sw):
+                        u_p = math.hypot(x / 3.2, (15 - y) / 2.8)
+                        if u_p < 1.35:
+                            u_list.append(u_p)
+                    if has_s and has_e and (not has_se):
+                        u_p = math.hypot((15 - x) / 3.2, (15 - y) / 2.8)
+                        if u_p < 1.35:
+                            u_list.append(u_p)
+
+                    u_min = min(u_list) if u_list else 9.0
+                    mottle = _h32(x, y, seed + 19) % 7
+
+                    if u_min <= 1.0:
+                        if in_outer_corner_apron or u_min <= 0.16:
+                            # Continuous outer 1px earth/basalt bevel + rounded outer corners (zero zipper notches!)
+                            col = rim.face_mid if mottle == 0 else rim.lip_mid
+                        elif u_min <= 0.38:
+                            # Continuous inner rim crown on N (gold_dungeon_lava ly=1 aa947a) & dark rim shadow on W/E/S
+                            if is_n_bank:
+                                col = rim.lip_light
+                            else:
+                                col = rim.lip_dark
+                        elif is_n_bank:
+                            # Continuous 3/4 north cliff face (gold_dungeon_lava ly=2..3 face_top, ly=4 face_dark)
+                            if u_min <= 0.76:
+                                col = rim.face_mid if mottle == 0 else rim.face_top
+                            else:
+                                col = rim.face_dark
+                        else:
+                            col = rim.face_mid if u_min <= 0.68 else rim.face_dark
+                    else:
+                        # 1-2px submerged dark pit-wall collar inside the liquid
+                        if u_min <= 1.22:
+                            col = _blend_to_palette(col, rim.waterline, 0.72, basin_pal)
+                        elif u_min <= 1.42:
+                            col = _blend_to_palette(col, rim.waterline, 0.36, basin_pal)
+
+                    buf_org.append(col)
+
+            cell = Image.new("RGBA", (16, 16))
+            cell.putdata(buf_org)
+            cells[m] = cell
+            continue
+
         buf: list[Color] = []
         for y in range(16):
             for x in range(16):
-                col: Color = b00_px[x, y]
+                col = b00_px[x, y]
 
                 bn = nat_n[(x + seed) % 16] if (is_nat and 2 <= x <= 13) else 0
                 bs = nat_s[(x + seed * 3) % 16] if (is_nat and 2 <= x <= 13) else 0
@@ -442,14 +866,45 @@ def synthesize_basin_47(
                         col = rim.waterline
                 elif in_sw_pier or in_se_pier:
                     col = rim.lip_mid if y == 15 else rim.lip_light
+                elif recessed_collar and not is_nat:
+                    # Smooth 2-3px sunken 3/4 wall-shadow collar on N/W/E/S (zero isolated y=6 strobe!)
+                    dn = (y - n_lim) if not has_n else 99
+                    ds = (s_lim - y) if not has_s else 99
+                    dw = (x - w_lim) if not has_w else 99
+                    de = (e_lim - x) if not has_e else 99
+                    d_pier = 99
+                    if has_n and has_w and (not has_nw):
+                        d_pier = min(d_pier, max(x - 1, y - 5))
+                    if has_n and has_e and (not has_ne):
+                        d_pier = min(d_pier, max(14 - x, y - 5))
+                    if has_s and has_w and (not has_sw):
+                        d_pier = min(d_pier, max(x - 1, 14 - y))
+                    if has_s and has_e and (not has_se):
+                        d_pier = min(d_pier, max(14 - x, 14 - y))
+                    d_wall = min(dn, ds, dw, de, d_pier)
+                    if d_wall == 1:
+                        col = _blend_to_palette(col, rim.waterline, 0.78, basin_pal)
+                    elif d_wall == 2:
+                        col = _blend_to_palette(col, rim.waterline, 0.44, basin_pal)
+                    elif dn == 3:
+                        col = _blend_to_palette(col, rim.waterline, 0.22, basin_pal)
                 else:
                     # Subtle animated shoreline shimmer ONLY below North wall (zero S/E/W comb-teeth!)
                     near_n_foam = (not has_n) and y == n_lim + 1 and (not in_w_curb) and (not in_e_curb)
                     near_s_shade = (not is_nat) and (not has_s) and y == s_lim - 1 and (not in_w_curb) and (not in_e_curb)
                     if near_n_foam and foam_Animated:
-                        phase = (x + frame_idx * 2 + seed) % 8
-                        if phase in (1, 2, 3):
-                            col = rim.foam
+                        if flow_mode == "flow":
+                            # Co-move RIGHT (+2px/frame) in exact lockstep with laminar stream current
+                            phase = (x - frame_idx * 2 + seed) % 8
+                            if phase in (1, 2):
+                                col = rim.foam
+                        else:
+                            # Closed harmonic waterline shimmer (zero net drift, zero f{N-1}->f0 snap)
+                            nf_safe = max(2, n_frames)
+                            sway = round(math.sin(2.0 * math.pi * frame_idx / nf_safe))
+                            phase = (x - sway + seed) % 8
+                            if phase == 2 or (phase == 3 and (frame_idx % (nf_safe // 2)) < (nf_safe // 4)):
+                                col = rim.foam
                     elif near_s_shade:
                         col = rim.waterline if (_h32(x, y, seed + 31) % 3 == 0) else col
 
@@ -775,6 +1230,40 @@ def render_composite_test_patch(
     return im
 
 
+def _render_mini_basin_4x3(
+    cells: dict[int, Image.Image],
+    bodies_16: list[Image.Image],
+    bg_16: Image.Image,
+) -> Image.Image:
+    """Render a 4x3 liquid basin (10 shore cells surrounding 2 interior `m=255` cells `b10, b11`)."""
+    im = Image.new("RGBA", (4 * TILE_SIZE, 3 * TILE_SIZE))
+    for py in range(3):
+        for px_i in range(4):
+            im.paste(bg_16, (px_i * TILE_SIZE, py * TILE_SIZE))
+            m = 0
+            if py > 0:
+                m |= DIRS["N"]
+            if px_i < 3:
+                m |= DIRS["E"]
+            if py < 2:
+                m |= DIRS["S"]
+            if px_i > 0:
+                m |= DIRS["W"]
+            if py > 0 and px_i < 3:
+                m |= DIRS["NE"]
+            if py < 2 and px_i < 3:
+                m |= DIRS["SE"]
+            if py < 2 and px_i > 0:
+                m |= DIRS["SW"]
+            if py > 0 and px_i > 0:
+                m |= DIRS["NW"]
+            cm = canon_mask(m)
+            # Match map coordinates (x=1..4, y=1..3) so center cells are b10=(2,2) and b11=(3,2)
+            tile = bodies_16[((py + 1) % 4) * 4 + ((px_i + 1) % 4)] if cm == 255 else cells[cm]
+            im.alpha_composite(tile, (px_i * TILE_SIZE, py * TILE_SIZE))
+    return im
+
+
 def render_dual_context_qa_card(
     item_id: str,
     title: str,
@@ -784,7 +1273,7 @@ def render_dual_context_qa_card(
     *,
     scale: int = 3,
 ) -> Image.Image:
-    """Render a high-visibility QA card showing BOTH grass and stone contexts (+ f0/f2/f4/f6 strip if animated)."""
+    """Render a dual-context QA card + 8-panel consecutive 4x3 basin animation strip for VQA."""
     c0, b0 = frames_cells[0]
     on_grass = render_composite_test_patch(c0, b0, grass_16)
     on_stone = render_composite_test_patch(c0, b0, stone_16)
@@ -795,7 +1284,8 @@ def render_dual_context_qa_card(
     s_up = on_stone.resize((up_w, up_h), Image.Resampling.NEAREST)
 
     is_anim = len(frames_cells) > 1
-    strip_h = (2 * TILE_SIZE * scale + 8) if is_anim else 0
+    mini_scale = 2
+    strip_h = (3 * TILE_SIZE * mini_scale + 24) if is_anim else 0
     card_w = up_w * 2 + 24
     card_h = 26 + up_h + strip_h + 10
 
@@ -806,21 +1296,26 @@ def render_dual_context_qa_card(
     card.paste(s_up, (16 + up_w, 26))
 
     if is_anim:
-        sample_indices = [0, len(frames_cells) // 4, len(frames_cells) // 2, (3 * len(frames_cells)) // 4]
+        nf = len(frames_cells)
+        if nf <= 8:
+            sample_indices = list(range(nf))
+        else:
+            # Show consecutive opening steps (0,1,2,3) + mid/late + final wrap frame (nf-1)
+            sample_indices = [0, 1, 2, 3, 5, 7, 9, nf - 1]
+        draw.text(
+            (8, 28 + up_h),
+            "4x3 Basin Temporal Strip (check 2 center m=255 tiles vs 10 shore tiles & wrap):",
+            fill=(200, 215, 235, 255),
+        )
         sx = 8
-        sy = 30 + up_h
+        sy = 44 + up_h
         for fi in sample_indices:
-            cf, bf = frames_cells[fi % len(frames_cells)]
-            # Show straight top shore (E+S+W+SE+SW, N=0) above interior (bf[0..3]) so VQA sees animated shore + body!
-            top_shore_mask = canon_mask(DIRS["E"] | DIRS["S"] | DIRS["W"] | DIRS["SE"] | DIRS["SW"])
-            mini = Image.new("RGBA", (4 * TILE_SIZE, 2 * TILE_SIZE))
-            for mx in range(4):
-                mini.paste(cf[top_shore_mask], (mx * TILE_SIZE, 0))
-                mini.paste(bf[mx], (mx * TILE_SIZE, TILE_SIZE))
-            m_up = mini.resize((4 * TILE_SIZE * scale, 2 * TILE_SIZE * scale), Image.Resampling.NEAREST)
+            cf, bf = frames_cells[fi % nf]
+            mini = _render_mini_basin_4x3(cf, bf, stone_16)
+            m_up = mini.resize((mini.width * mini_scale, mini.height * mini_scale), Image.Resampling.NEAREST)
             card.paste(m_up, (sx, sy))
             draw.text((sx + 3, sy + 2), f"f{fi}", fill=(255, 245, 180, 255))
-            sx += m_up.width + 10
+            sx += m_up.width + 16
 
     return card
 
