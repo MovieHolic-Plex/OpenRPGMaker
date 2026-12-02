@@ -359,9 +359,8 @@ export function renderSharedMapStage(
     fullContext.fillStyle = "#1b2430";
     fullContext.fillRect(0, 0, stageWidth, stageHeight);
 
-    const isLargeAtlas = tileset.count > 4096;
-    const shouldSlice = typeof window !== "undefined" && (map.width * map.height > 1024 || isLargeAtlas);
-    const rowChunk = isLargeAtlas ? 4 : STAGE_ROW_CHUNK;
+    const shouldSlice = typeof window !== "undefined" && map.width * map.height > 1024;
+    const rowChunk = tileset.count > 4096 ? 4 : STAGE_ROW_CHUNK;
     if (!shouldSlice) {
       drawMapTileLayers(fullContext, image, map, tileset, stageScale);
     } else {

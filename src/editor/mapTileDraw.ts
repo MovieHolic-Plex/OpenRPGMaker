@@ -43,9 +43,9 @@ export function loadTilesetImage(tileset: TilesetDef): Promise<TilesetCanvasImag
   const knownKey = tileset.image.type === "bundled" && isColorKeyedChipsetTextureKey(tileset.image.id)
     ? tileset.image.id : null;
   const sourceKey = color ? { image: { ...tileset.image }, transparentColor: color } : knownKey;
-  // 색키 후처리가 없는 시트(버들항 2048×8432 등)는 팔레트·기물 패널과 오프-메인스레드
-  // ImageBitmap 을 공유해 썸네일 첫 drawImage 의 200ms+ 동기 디코드 스파이크를 없앤다.
-  if (!sourceKey) {
+  // 색키 후처리가 없는 대형 아틀라스(버들항 2048×8432 등)는 브라우저에서 팔레트·기물 패널과
+  // 오프-메인스레드 ImageBitmap 을 공유해 썸네일 첫 drawImage 의 200ms+ 동기 디코드 스파이크를 없앤다.
+  if (!sourceKey && tileset.count > 4096 && typeof createImageBitmap === "function") {
     const shared = readySharedTilesetBitmap(url);
     if (shared && !(shared instanceof Promise)) {
       if (shared instanceof HTMLImageElement || shared instanceof HTMLCanvasElement || (typeof ImageBitmap !== "undefined" && shared instanceof ImageBitmap)) {
