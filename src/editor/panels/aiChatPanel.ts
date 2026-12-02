@@ -16,7 +16,7 @@ import { decideResumeProvider } from "./aiResumeProvider";
 import { providerLimitedUntil } from "@/ai/providerLimits";
 import type { ActivityVisual } from "@/ai/activityVisual";
 import { followConversationLog } from "./aiConversationScroll";
-import { canvasProgressStageOfEvent, startAiCanvasProgress, type AiCanvasProgress } from "@/editor/aiCanvasProgress";
+import type { AiCanvasProgress } from "@/editor/aiCanvasProgress";
 import { defaultYieldToUi } from "@/ai/yieldToUi";
 import { createAiLiveStatus } from "@/editor/panels/aiLiveStatus";
 import { createAiRunStream } from "@/editor/panels/aiRunStream";
@@ -29,7 +29,6 @@ import { clearPromptInspection } from "@/ai/authoring/promptInspection";
 import { openAiAuthoringModal, closeAiAuthoringModal, type AiAuthoringTab } from "./aiAuthoring/modal";
 import { formatThrownDiagnostic } from "@/ai/errorDiagnostic";
 import { aiFailureTitle, describeAiFailure, mountAiFailureActions, mountAssistantErrorDetail } from "./assistantErrorDetail";
-import { createActivityToolbar } from "./aiActivityView";
 import { checkEventCommandScope } from "@/ai/eventCommandScope";
 import { createProjectSuggestions } from "./aiProjectSuggestions";
 import { createAiSuggestionPeek } from "./aiSuggestionPeek";
@@ -279,8 +278,6 @@ import { createProposalHost, setAssistantMessageBadge } from "./aiProposalCard";
 import { changeChipsWithAreas, type ChangePreviewInput } from "./aiChangePreview";
 import type { AiWorkCard } from "./aiWorkStrip";
 import { createStudioShell, type StudioShell } from "./aiStudioShell";
-import { createLaneSummaryBar } from "./aiLaneSummaryBar";
-import { laneSession } from "./aiLaneSession";
 import { disposeAiJobList } from "./aiJobListView";
 import { changedAreaLabels } from "@/project/changeAreas";
 import { buildChangeLedger } from "@/project/changeLedger";
@@ -664,61 +661,19 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       for (const release of releases) release();
     }
   };
-  /** 캔버스 진행 배너(`.phaser-container > [data-testid="ai-canvas-progress"]`)는 공용 겉모양이다 — 보이는 스레드 것만 실제로 건다. */
-  let mountedCanvasProgress: { owner: AiCanvasProgress; handle: AiCanvasProgress } | null = null;
-  const remountCanvasProgress = new WeakMap<AiCanvasProgress, () => void>();
-  const startThreadCanvasProgress = (thread: AiThread, instruction: string): AiCanvasProgress => {
+  /** 캔버스 진행 배너는 좌상단 동그라미 도크·왼쪽 맵 트리와 중복되어 띄우지 않는다 — 스레드 턴은 무해한 핸들만 유지한다. */
+  const startThreadCanvasProgress = (thread: AiThread, _instruction: string): AiCanvasProgress => {
     thread.canvasProgress?.finish();
-    let stageText = "요청을 읽고 있어요";
-    let finished = false;
-    let wrapper!: AiCanvasProgress;
-    const mountIfViewed = (): void => {
-      if (finished || disposed || thread !== viewed || thread.canvasProgress !== wrapper) return;
-      if (mountedCanvasProgress?.owner === wrapper) return;
-      mountedCanvasProgress?.handle.finish();
-      const handle = startAiCanvasProgress(instruction);
-      handle.status(stageText);
-      mountedCanvasProgress = { owner: wrapper, handle };
+    const noop: AiCanvasProgress = {
+      status() {},
+      event() {},
+      async paint() { await defaultYieldToUi(); },
+      finish() {},
     };
-    const unmountIfMounted = (): void => {
-      if (mountedCanvasProgress?.owner !== wrapper) return;
-      mountedCanvasProgress.handle.finish();
-      mountedCanvasProgress = null;
-    };
-    wrapper = {
-      status(text) {
-        if (finished) return;
-        stageText = text;
-        if (mountedCanvasProgress?.owner === wrapper) mountedCanvasProgress.handle.status(text);
-      },
-      event(raw) {
-        if (finished) return;
-        const next = canvasProgressStageOfEvent(raw);
-        if (next !== null) stageText = next;
-        if (mountedCanvasProgress?.owner === wrapper) mountedCanvasProgress.handle.event(raw);
-      },
-      async paint() {
-        if (mountedCanvasProgress?.owner === wrapper) await mountedCanvasProgress.handle.paint();
-        else await defaultYieldToUi();
-      },
-      finish() {
-        if (finished) return;
-        finished = true;
-        unmountIfMounted();
-      },
-    };
-    remountCanvasProgress.set(wrapper, mountIfViewed);
-    thread.canvasProgress = wrapper;
-    mountIfViewed();
-    return wrapper;
+    thread.canvasProgress = noop;
+    return noop;
   };
-  const syncViewedCanvasProgress = (): void => {
-    const active = viewed.canvasProgress;
-    if (mountedCanvasProgress?.owner === active) return;
-    mountedCanvasProgress?.handle.finish();
-    mountedCanvasProgress = null;
-    if (active) remountCanvasProgress.get(active)?.();
-  };
+  const syncViewedCanvasProgress = (): void => {};
   /** 옛 세션 경로(executeTurn) 턴을 낸 스레드 — 그 턴의 늦은 정산도 그 스레드에 붙는다. 없으면 보이는 스레드. */
   let legacyOwner: AiThread | null = null;
   const legacyThread = (): AiThread => legacyOwner ?? viewed;
@@ -5700,23 +5655,12 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     class: "ai-deck",
     attrs: { id: "ai-panel-deck" },
     dataset: { testid: "ai-deck" },
-    children: [rail.root, el("details", { class: "ai-workspace-view-options", dataset: { testid: "ai-workspace-view-options" }, children: [
-      el("summary", { text: "표시·실행 기록" }), createActivityToolbar(() => store.getProjectIdentity().id),
-    ] }), body, outcomeSlot, commandBar],
+    children: [rail.root, body, outcomeSlot, commandBar],
   });
   deckRoot = deck;
   commandBarAnchor = commandBar;
   syncThreadChrome();
-  // 스튜디오 밖 레인 요약 줄 — 스튜디오를 나가도 도는 레인을 보이고 「스튜디오에서 보기」로 그 레인 스레드에 다시 들어간다.
-  const laneSummary = createLaneSummaryBar({
-    manager: laneSession(),
-    onOpenStudio: (laneId) => {
-      if (!studioShell?.attached()) applyStudio(true);
-      if (laneId) studioShell?.selectLane(laneId);
-    },
-  });
-  rail.root.after(laneSummary.root);
-  laneSummary.root.after(backToLeadBar);
+  rail.root.after(backToLeadBar);
 
   /**
    * AI 미연결 잠금 막. 채팅창 위를 덮어 "지금은 쓸 수 없다" 를 몸으로 알게 한다.
@@ -6738,8 +6682,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     teamSidebar.dispose();
     suggestions.dispose();
     peek.dispose();
-    laneSummary.dispose();
-    laneSummary.root.remove();
     disposeAiJobList();
 
     unsubscribeContextEditor();
