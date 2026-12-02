@@ -3,7 +3,7 @@ import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import type { Project } from "../../../project/types";
 import type { PiAgentEvent, PiAgentRequest } from "../../piAgent/protocol";
 import { V2Session } from "./session";
-import { type VqaReviewerPick, type VqaRound, type VqaShot } from "../judge/vqa";
+import { type VqaReviewerPick, type VqaRound, type VqaShot, type VqaShotPlanOptions } from "../judge/vqa";
 import { loadVqaBook } from "./vqaItems";
 import { carryOver } from "./carryOver";
 import type { PiAssistantV2Env } from "../shared/env";
@@ -12,7 +12,7 @@ import { isWriteRequest } from "../request/readers";
 import { clearTurnDeclaration } from "../request/declaration";
 import { type V2ToolExposure } from "../tools/toolExposure";
 import { changedSince, indexProject } from "../loop/refs";
-import { vqaEnabled } from "./support";
+import { vqaGloballyEnabled } from "./support";
 import { loadPlaces } from "../tools/placeMemory";
 import { readResumeMemory, type PiRunResumeMemory } from "../../piAgent/runResume";
 import { directV2Turn, fastApplyTurn } from "./fastApply";
@@ -25,7 +25,7 @@ export interface TurnOptions {
 }
 /** Node 쪽 일(PNG 해독·조명 입히기)은 실행기에 남는다 — 턴 정책에는 이 구멍으로만 넘어온다. */
 export interface TurnIo {
-  readonly captureVqaShots: (env: PiAssistantV2Env) => Promise<{ shots: VqaShot[]; failed: string[] }>;
+  readonly captureVqaShots: (env: PiAssistantV2Env, options?: VqaShotPlanOptions) => Promise<{ shots: VqaShot[]; failed: string[] }>;
 }
 
 /** 턴마다 한 번 만든다. 돌려주는 객체가 이 턴의 유일한 상태 주인이다 — turn/*.ts 의 조각들은 이것을 받아 같은 state·store 를 읽고 쓴다. */
@@ -50,6 +50,7 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
     autoBuilt: false,
     noTodoKicks: 0,
     directRepairs: 0,
+    directVqaRepairs: 0,
     directClean: undefined as boolean | undefined,
     forcedSig: "",
     forcedCalls: 0,
@@ -58,7 +59,8 @@ export function createTurnContext(request: PiAgentRequest, options: TurnOptions,
     advisorRuns: 0,
     /** 첫 초안 턴에서 장면 글 손질을 보고로 넘겼다는 기록을 한 번만 남긴다(afterMain). */
     draftPolishNoted: false,
-    vqaDone: !vqaEnabled(request),
+    /** 전역 VQA 비활성(OPRN_V2_VQA=0 · readOnly)일 때만 처음부터 닫아 둔다 — wholeGame 선언 전 조기 닫힘 방지 + 단일/영역 맵 VQA 허용. */
+    vqaDone: !vqaGloballyEnabled(request),
     pendingBrief: undefined as string | undefined,
     freshNext: false,
     reinjections: 0,

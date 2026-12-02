@@ -319,17 +319,16 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const STEAMPUNK_BUILDER: PlaceBuilder = {
   id: "steampunk",
+  // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "steampunk"
-    && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
-    && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
+    && (spec.type === "village" || spec.type === "street" || (spec.type === "house" && !hasLayout(spec))),
   build,
 };
 
 export const STEAMPUNK_PLACE_PROMPT =
   "[Victorian Steampunk style:steampunk] Put style:\"steampunk\" for Victorian steam-age cities, clockwork workshops, boiler/turbine halls, canal docks, or airship cabins (the code does not read names for this). "
-  + `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(STEAMPUNK_ROOM_PRESETS)} (default workshop). `
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)} (default street). `
-  + "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"steampunk\", tags:[…]}) to get steampunk_city floors, walls and described object ids, then pass spec.layout.";
+  + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"steampunk\", tags:[…]}) to inspect steampunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
+  + `Outdoor (type:village or street, spec.preset): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)} (default street).`;
 
 export const STEAMPUNK_CARD = STEAMPUNK_PLACE_PROMPT;

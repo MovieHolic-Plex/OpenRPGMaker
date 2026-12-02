@@ -273,17 +273,16 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const CYBERPUNK_BUILDER: PlaceBuilder = {
   id: "cyberpunk",
+  // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "cyberpunk"
-    && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
-    && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
+    && (spec.type === "village" || spec.type === "street" || (spec.type === "house" && !hasLayout(spec))),
   build,
 };
 
 export const CYBERPUNK_PLACE_PROMPT =
   "[Cyberpunk city style:cyberpunk] Put style:\"cyberpunk\" for cyberpunk megacity, ripperdoc clinic, netrunner bunker, megacorp HQ, neon nightclub, Kowloon slum or cyber ramen-bar places (the code does not read names for this). "
-  + `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(CYBERPUNK_ROOM_PRESETS)} (default neon-club). `
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue). `
-  + "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"cyberpunk\", tags:[…]}) to get cyberpunk_city floors, walls and described object ids, then pass spec.layout.";
+  + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"cyberpunk\", tags:[…]}) to inspect cyberpunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
+  + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue).`;
 
 export const CYBERPUNK_CARD = CYBERPUNK_PLACE_PROMPT;

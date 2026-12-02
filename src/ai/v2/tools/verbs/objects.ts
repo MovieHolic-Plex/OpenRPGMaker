@@ -6,7 +6,6 @@ import type { PlaceSpec } from "../../shared/types";
 import { resolveWhere } from "../../place/where";
 import { findMap } from "../../place/cells";
 import { takeObjectPlan } from "../../place/drawObject";
-import { dressRoom } from "../../place/builders/dressRoom";
 import { tileMoveObjects } from "../../place/builders/tileMove";
 import { POINT } from "../placeSchema";
 import { text } from "../support";
@@ -82,30 +81,19 @@ export function objectVerbs(c: VerbContext) {
       return finishContent(id, "place_object", params, { ok: !!placed?.ok, mapIds: [p.mapId], summary: placed?.ok ? placed.summary : notFound ? `Not placed: "${p.objectId}" does not exist on tileset ${map.tilesetId} (${placed?.summary ?? ""}). For spec.layout interiors, use edit_place({patch:{mapId:"${p.mapId}", layoutPatch:{add_objects/add_wall_items}}}) with exact ids from find_pieces instead of place_object.` : `Not placed: all ${tried.length} spots within 5 cells of (${first.x},${first.y}) are taken or off the map (last: ${placed?.summary ?? ""}). Next call: inspect({"mapId":"${p.mapId}"}) — pick a cell on open ground from its picture and call place_object again with that at.`, warnings: [], missingArt: placed?.ok ? [] : [`${p.objectId} — 놓을 자리가 없다`], calls: [] });
     },
   };
-  // ───── move_object: 놓인 가구 하나 옮기기·돌리기·빼기(손 도트 실내). 다시 짓지 않으므로 고치기 바퀴를 쓰지 않는다 ─────
-  const dressBudget = new Map<string, number>();
-  const DRESS_ROOM_LIMIT = 4;
+  // ───── dress_room: 자동 방 채우기 비활성화(2026-12-02) ─────
   const dressRoomVerb: PiToolShape = {
     name: "dress_room", label: "방 채우기", concurrency: "exclusive",
-    description: "Fill one room of an already built interior map with furniture for its use (purpose, e.g. 교장실 principal's office · 교실 classroom · 음악실 music room · 복도 corridor · 보건실 infirmary). Fix «room is empty», «lots of bare floor», «feels bare» defects with this — do not stamp objects one by one. at is one floor cell of that room. It picks furniture for that use from the chipset, places it backed against the walls, and undoes spots that block paths or events. The rest of the room stays and no fix round is used (4 per map).",
+    description: "Disabled — automatic room furnishing/template stuffing is disabled. Design and refine rooms directly with spec.layout, review_layout, or edit_place({patch:{mapId, layoutPatch}}).",
     parameters: { type: "object", properties: {
-      mapId: { type: "string" }, at: POINT, purpose: { type: "string", description: "the room's use — e.g. 교장실, 교실, 음악실, 복도" },
+      mapId: { type: "string" }, at: POINT, purpose: { type: "string", description: "the room's use" },
     }, required: ["mapId", "at", "purpose"] },
-    async execute(id, params) {
-      const p = params as { mapId: string; at: { x: number; y: number }; purpose: string };
-      if (!env.ctx.project.maps[p.mapId]) return text({ ok: false, summary: `맵 ${p.mapId} 이 없다` });
-      // 조수가 design 으로 설계한 방은 함수가 가구를 골라 채우지 않는다(2026-10-29 사용자 결정 「방을 짓는 건 조수여야만 한다」 — 첫 실조수 시험에서
-      // Argon 이 설계한 서재를 dress_room 이 망원경 둘·책상 둘을 더해 채웠다).
-      if ((env.ctx.project.maps[p.mapId]!.locations ?? []).some((l) => (l.tags ?? []).includes("model-designed"))) {
-        return text({ ok: false, summary: "이 방은 네가 design 으로 설계한 방이라 함수가 가구를 골라 채우지 않는다. 빈 바닥이 넓으면 design 의 w·h 를 줄이거나 groups 에 묶음(무엇을·몇 개·어디)을 더해 edit_place({patch:{mapId, design: 고친 설계 전체}}) 로 다시 짓는다." });
-      }
-      const used = dressBudget.get(p.mapId) ?? 0;
-      if (used >= DRESS_ROOM_LIMIT) return text({ ok: false, summary: `${p.mapId} 의 방 채우기 상한(${DRESS_ROOM_LIMIT}번)에 닿았다 — 남은 문제를 사용자에게 보고한다.` });
-      if (!p.at || typeof p.at.x !== "number" || typeof p.at.y !== "number") return text({ ok: false, summary: "at 에 그 방 바닥 한 칸 {x,y} 을 준다" });
-      const from = run.calls.length;
-      const result = dressRoom(run, p.mapId, p.at, String(p.purpose ?? ""));
-      if (result.placed.length) dressBudget.set(p.mapId, used + 1);
-      return finishContent(id, "dress_room", params, { ok: result.ok, mapIds: [p.mapId], summary: result.summary, warnings: [], missingArt: [], calls: run.calls.slice(from) });
+    async execute(_id, params) {
+      const p = params as { mapId?: string };
+      return text({
+        ok: false,
+        summary: `자동 방 채우기(dress_room)는 비활성화되었습니다 — 자동 견본·가구 채우기 대신 review_layout 또는 edit_place({patch:{mapId:"${p.mapId ?? ""}", layoutPatch:{add_objects/add_wall_items}}})로 기물을 직접 배치하세요.`,
+      });
     },
   };
   const moveBudget = new Map<string, number>();

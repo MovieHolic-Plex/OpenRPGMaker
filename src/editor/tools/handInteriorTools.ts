@@ -843,6 +843,7 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       links: { type: "array", description: "이동 이벤트(계단·문): 이 맵의 x,y 에 닿으면 toMapId 의 toX,toY 로", items: { type: "object", properties: {
         x: { type: "integer" }, y: { type: "integer" }, toMapId: { type: "string" }, toX: { type: "integer" }, toY: { type: "integer" }, direction: { type: "string", enum: ["up", "down", "left", "right"] },
       }, required: ["x", "y", "toMapId", "toX", "toY"], additionalProperties: false } },
+      noAutoDoormat: { type: "boolean", description: "true 면 2칸 남쪽 출구에 자동 발깔개(doormat)를 삽입하지 않는다(spec.layout 직접 배치용)." },
     }),
     // floor·wall 은 layout 없이 plan·rooms 로 직접 지을 때만 필수다 — 도구가 run() 에서 확인한다(layout 이면 방 견본이 정한다).
     required: [],
@@ -1015,7 +1016,8 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     if (!tileset) throw new ToolError(`타일셋 ${tilesetId} 이 없다`, { code: "tileset-not-found" });
     const shape = handInteriorShapeFromPlan((args as unknown as HandInteriorInput).plan ?? []);
     // 틈=문 맞춤·문 앞 매트는 손 도트 실내(판타지) 문법이다. 일본 집·스토어 칩셋은 문을 기물(door·sidedoor)로 단다.
-    const fitsGapDoors = tilesetId === HAND_INTERIOR_TILESET_ID;
+    // noAutoDoormat === true(LLM spec.layout 직접 설계)면 자동 발깔개를 끼워 넣지 않는다.
+    const fitsGapDoors = tilesetId === HAND_INTERIOR_TILESET_ID && args.noAutoDoormat !== true;
     let input = fitsGapDoors ? withDoormat(args as unknown as HandInteriorInput, shape) : args as unknown as HandInteriorInput;
     let furnished: ReturnType<typeof furnishRooms>["perRoom"] | undefined;
     let vignetteRooms: ReturnType<typeof furnishWithVignettes>["perRoom"] | undefined;

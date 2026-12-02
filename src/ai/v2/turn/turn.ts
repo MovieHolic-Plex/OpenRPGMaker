@@ -20,13 +20,13 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
   const turn = createTurnContext(request, options, io);
   const { store, state } = turn;
   const { onEvent } = turnEvents(turn);
-  const { vqaStep } = turnVqa(turn);
+  const { vqaStep, mapVqaStep } = turnVqa(turn);
   const { refreshChecks, stamp } = turnRecheck(turn);
   const { reinject, newBatch } = turnReinject(turn);
   const { autoBuild, lateBuildPending } = turnAutoBuild(turn);
   const { lateTool } = turnLateTools(turn);
   const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn, lateTool);
-  const { afterMain } = turnAfterMain({ ...turn, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
+  const { afterMain } = turnAfterMain({ ...turn, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
   const { finishTurn } = turnFinish({ ...turn, refreshChecks, stamp });
   const hooks: PiAssistantV2Hooks = {
     tools,

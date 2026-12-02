@@ -1394,3 +1394,21 @@ bun scripts/qa/assistant-v2/specBank.mts run --out B && bun scripts/qa/assistant
 - 팀장 지시문 `FIRST_MVP_DATA_RULE`(`piAgent/team.ts`): 맵 배정 뒤 assign_task_agent mode=project 로 자료 한 번.
 - 게임 하나 요청은 `set_world_canon` · `upsert_character_profile` 을 처음부터 싣는다(`tools/toolExposure.ts` `WHOLE_GAME_ALWAYS`).
 - 재는 법: `npx vite-node --script scripts/qa/draft-cast-replay.mts -- <out.json> <이름=after.json.gz|blank:<청사진 json>|count:<after.json.gz>>`(모델 없음, 장르 하나씩 — 저장본 여럿을 한 프로세스에 실으면 힙이 넘친다). 실제 조수 판은 작은 일 다섯째 묶음 `start-maou` 를 더했다.
+
+## 맵 깔기·편집 뒤 사진 촬영 적대적 VQA (2026-12-02)
+
+- **배경:** 기존 `afterMain` 은 전체 게임(`buildsWholeGame`)에서만 ⑥ 화면 검수(`vqaStep`)를 돌렸고, `createTurnContext` 가 `declare_turn` 이전에 `vqaDone: !vqaEnabled(request)` 를 고정해 `declare_turn(wholeGame)` 턴에서도 VQA 가 조기 닫히는 버그가 있었다. 또한 단일 장소(`scope: "place"`)·맵 편집(`scope: "edit"`)·선택 영역 지시(`fastRegion`)는 `build_region_place`·`stamp_object`·`tile_paint` 등으로 맵을 깐 뒤 실제 렌더 사진을 찍어 적대적 VQA 를 하지 않고 종료했다.
+- **변경:**
+  - `src/ai/v2/judge/vqa.ts`: `changedVisualMapIds(before, after)` 로 타일·지형·조명·NPC/이벤트 자리·외형 등 실제 화면 변경 맵만 구조 비교로 판별(BGM·대사·DB 수정은 제외). `vqaShotPlan(..., { scope: "mapsOnly", focusRegion })` 는 바뀐 맵(+선택 영역 여유 3칸 클로즈업)과 **큰 맵(`>26`칸)의 4칸 오버랩 N등분**(`vqaOverlapGrid`, 512px 상한 내 ≥18px/칸 확보)을 촬영한다(≤26칸 소형·실내 맵은 1장 유지). `reviewVqaRound(..., { scope: "mapsOnly" })` 는 타이틀·오프닝 누락 오탐을 막고 깨진 지붕·반쪽 나무·지붕/벽 속 NPC·뜬 조각·끊긴 다리·문 길막을 무조건 `blocker` 로 분류하는 엄격 루브릭을 쓴다.
+  - **20판 블라인드 실측(`gpt-6.2-sol`, 24×11 실내 · 52×40 표준 마을 · 72×54 초대형 마을 + 정상 대조군):** 512px 전체 1장은 대형 맵 재현율 33%(2/6)였으나 26칸 기준 4칸 오버랩 분할(`≥17px/칸`)에서 100%(6/6 + 빌더 실제 버그 추가 적발), 정상 맵 `blocker` 오탐 0건. `medium` 강도가 `high` 와 정확도 동점이면서 소요 시간 ~40% 단축 → `mapsOnly` 검수자(Argon 제외)에 `medium` 강도 적용.
+  - `src/editor/handInterior/furnish.ts` · `layout.ts` · `rooms.ts`: 2실 이상 실내 조합 시 바깥 출구가 없는 보조 방(`kitchen` 등)의 `door mat` 를 제거하고, `beodeul_city` 에서는 상자 장애물처럼 보이는 `door mat`(49619) 생략 + 세로 칸막이(좌우 통로)에 정면 닫힌 문처럼 보이는 `sidedoor oak` 대신 `door:"none"` + `passages` 트인 벽돌 통로를 쓴다.
+  - `src/ai/v2/turn/context.ts` · `support.ts`: `vqaDone` 초기값을 `!vqaGloballyEnabled(request)`(`OPRN_V2_VQA !== "0" && !readOnly`)로 고쳐 `declare_turn(wholeGame)` 뒤에도 전체 VQA 가 정상 실행되게 했다.
+  - `src/ai/v2/turn/vqaRound.ts` · `afterMain.ts` · `finishTurn.ts`: `mapVqaStep` 을 추가해 `fastRegion` · `direct` · 비-전체게임 할 일 턴에서 맵 화면이 바뀌었을 때 1배 PNG 를 촬영해 적대적 VQA 를 실행하고, 고칠 수 있는 `blocker` 가 있으면 1회 직행 시각 보정 후 재촬영으로 검증한다. 남은 결함은 `v2.fast.warnings`·`v2.vqa`·최종 보고에 정직하게 싣는다.
+  - **자동 견본 복사·구시대 프리셋 크러치 배제 (Phase 1 + Phase 2, 2026-12-02):**
+    - `interior.ts` · `place.ts` · `sessionHooks.ts`: `interiorBuilder` 에서 `buildTierAroundLayout`·`buildTier`·`buildVenue`·`pickTemplate`·`vignettes`·`fillBare`·`dressEmptyRooms`·`personal` 을 제거하고 `!hasLayout(spec)` 을 즉시 거절한다. `make_place` 3회 바운스 탈출구(`LAYOUT_BOUNCES`)·`hints.door` 우회·`designMissingRooms`·턴 끝 블루프린트 자동 실내 짓기·bbox 3회 거절 시 자동 빌더 폴백을 모두 차단했다.
+    - `interiorLayoutBuild.ts` · `handInteriorTools.ts`: `spec.layout` 직접 배치에 `noAutoDoormat: true` 를 넘겨 `withDoormat` 자동 발깔개 삽입을 차단했다.
+    - `objects.ts` · `prompt/core.ts` · `prompt/mapEditCards.ts`: `dress_room` 자동 방 채우기를 비활성화하고 프롬프트에서 `dress_room`·견본 유도를 제거했다.
+    - `wizarding.ts` · `steampunk.ts` · `cyberpunk.ts` · `modernCity.ts`: `type: "interior"` 를 프리셋 복사 대신 `interiorBuilder`(`spec.layout`) 로 라우팅하고 카드를 직접 설계 기준으로 갱신했다.
+    - `request/toolGroups.ts`: `author_map_puzzle` · `list_puzzle_presets` · `make_gallery_room` · `make_horror_loop` 을 v2 도구 풀에서 제거했다.
+    - `finish/lanes/stages/index.ts` · `story/draftCast.ts` · `genreDefaults.ts` · `romancePreset.ts`: 고정 용의자 3명 자동 주입(`mysteryCase`), 고정 대체 동료(`리안·세라·카이·유나`), 연애 고정 주인공 이름(`한결`)·타이틀 부제 자동 주입(`skipCannedCopy: true`)을 배제했다.
+  - 계약 테스트: `test/v2MapVqa.test.ts` · `test/aiPfx1.test.ts` · `test/aiV2PlaceStyles.test.ts` · `test/beodeulInteriorTiers.test.ts` · `test/beodeulTierAroundLayout.test.ts`.

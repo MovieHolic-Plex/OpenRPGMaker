@@ -55,22 +55,28 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
             ok: complete,
             at: Date.now(),
             summary: complete
-              ? "직접 실행 완료 — 기계 관문 통과"
+              ? (vqaLeft?.clean ? "직접 실행 완료 — 기계 관문 · 화면 VQA 통과" : "직접 실행 완료 — 기계 관문 통과")
               : leftovers.length
                 ? `직접 실행 — 남은 장소 문제 ${leftovers.length}건`
-                : "직접 실행 — 확인할 것 남음",
-            data: { complete, receipts: [], list: "", items: [], leftovers, reinjections: state.reinjections, loopStop: state.loopStop },
+                : vqaLeft && !vqaLeft.clean
+                  ? `직접 실행 — ${vqaLeft.text}`
+                  : "직접 실행 — 확인할 것 남음",
+            data: { complete, receipts: [], list: "", items: [], leftovers, reinjections: state.reinjections, loopStop: state.loopStop, ...(vqaLeft ? { vqa: vqaLeft } : {}) },
           });
         }
         const extraBlocks: string[] = [];
         if (leftovers.length) {
           extraBlocks.push("남은 장소 문제(고치기 상한 도달 — 기계 확인):", ...leftovers.map((l) => `- ${l.slice(0, 400)}`));
         }
+        if (vqaLeft && !vqaLeft.clean) {
+          if (extraBlocks.length) extraBlocks.push("");
+          extraBlocks.push(`화면 VQA 확인(${vqaLeft.text}):`, ...vqaLeft.leftover.slice(0, 6).map((d) => `- [${d.severity === "blocker" ? "막음" : "다듬기"}] ${d.where} — ${d.what}`.slice(0, 400)));
+        }
         if (dataChanges.length) {
           if (extraBlocks.length) extraBlocks.push("");
           extraBlocks.push("자료집에서 바뀐 것(요청 시작과 비교 — 기계 확인):", ...dataChanges.map((l) => `- ${l.slice(0, 400)}`));
         }
-        if (extraBlocks.length && (state.draft.trim() || leftovers.length)) {
+        if (extraBlocks.length && (state.draft.trim() || leftovers.length || (vqaLeft && !vqaLeft.clean))) {
           options.onEvent?.({
             type: "assistant",
             text: [...(state.draft.trim() ? [state.draft.trim(), ""] : []), ...extraBlocks].join("\n"),

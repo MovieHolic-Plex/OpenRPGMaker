@@ -170,9 +170,16 @@ export function withComposedRooms(input: HandInteriorInput & { rooms?: readonly 
   if (input.plan?.length) fail("plan 과 rooms 를 함께 줄 수 없다 — 하나만 준다(rooms 가 평면을 만든다)", "rooms-and-plan");
   const composed = composeHandInteriorRooms(input.rooms, input.connect ?? [], input.exit, S);
   const { rooms: _r, connect: _c, exit: _e, ...rest } = input;
+  const sideDoorAt = new Set(composed.doors.map((d) => `${d.x},${d.y}`));
+  const openPassages = [
+    ...(input.passages ?? []),
+    ...composed.openings
+      .filter((o) => o.kind === "v" && !o.open && !sideDoorAt.has(`${o.x},${o.y}`))
+      .flatMap((o) => [{ x: o.x, y: o.y - 2 }, { x: o.x, y: o.y - 1 }]),
+  ];
   return {
     composed,
     input: { ...rest, plan: composed.plan, exitWidth: composed.exit.width, zones: [...composed.zones, ...(input.zones ?? [])],
-      objects: [...composed.doors, ...(input.objects ?? [])] },
+      objects: [...composed.doors, ...(input.objects ?? [])], ...(openPassages.length ? { passages: openPassages } : {}) },
   };
 }
