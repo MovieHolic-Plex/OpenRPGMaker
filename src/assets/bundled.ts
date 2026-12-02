@@ -18,6 +18,7 @@ import beodeulGroundCatalog from './beodeulGroundCatalog.json' with { type: "jso
 import beodeulForestTrunksCatalog from './beodeulForestTrunks.json' with { type: "json" };
 import { tilesetLookSheetCount } from './tilesetLooks';
 import { activeTileGrafts } from './tileGrafts';
+import { patchGraftedTextureInPlace } from "./tileGraftTexture";
 import { houseSetSheetCount } from './houseSets';
 import { tilesetStandSheetCount } from './tilesetStands';
 import { tilesetWaterSheetCount } from './tilesetWater';
@@ -877,9 +878,10 @@ function scheduleBundledTextureRetry(
 export function ensureBundledProjectTextures(
   scene: Phaser.Scene,
   project: Project,
-  onRegistered?: () => void
+  onRegistered?: () => void,
+  options?: { readonly onlyChipsetKeys?: readonly string[] }
 ): void {
-  const used = projectBundledTextureKeys(project);
+  const onlyKeys = options?.onlyChipsetKeys;
   const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
   bundledLoadsInFlight.set(scene, inFlight);
   const chipsets: BundledImageAsset[] = [];
@@ -888,6 +890,30 @@ export function ensureBundledProjectTextures(
   const objectAssets: { readonly id: string; readonly path: string }[] = [];
   const propEntries = new Map<string, InteractivePropEntry>();
   const alreadyInFlightKeys: string[] = [];
+
+  if (onlyKeys) {
+    for (let i = 0; i < onlyKeys.length; i += 1) {
+      const asset = BUNDLED_CHIPSET_BY_KEY.get(onlyKeys[i]!);
+      if (!asset || scene.textures.exists(asset.textureKey)) continue;
+      const loadKey = chipsetLoadTextureKey(asset.textureKey);
+      if (scene.textures.exists(loadKey)) {
+        if (isColorKeyedChipsetTextureKey(asset.textureKey)) {
+          registerTransparentChipsetTexture(scene, asset);
+          if (scene.textures.exists(asset.textureKey)) {
+            registerTilesetTextureFrames(scene, asset.textureKey, bundledChipsetFrameCount(asset.textureKey));
+            onRegistered?.();
+          }
+        }
+        continue;
+      }
+      if (inFlight.has(loadKey)) {
+        alreadyInFlightKeys.push(loadKey);
+        continue;
+      }
+      chipsets.push(asset);
+    }
+  } else {
+  const used = projectBundledTextureKeys(project);
 
   for (const asset of [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS]) {
     if (!used.has(asset.textureKey) || scene.textures.exists(asset.textureKey)) continue;
@@ -947,6 +973,7 @@ export function ensureBundledProjectTextures(
       continue;
     }
     propEntries.set(id, prop);
+  }
   }
   if (onRegistered && alreadyInFlightKeys.length > 0) {
     for (const key of alreadyInFlightKeys) registerBundledLoadCallback(scene, key, onRegistered);
@@ -1009,6 +1036,7 @@ export function ensureBundledProjectTextures(
   scene.load.once("complete", () => {
     const counts = bundledLoadRetryCounts.get(scene);
     let loadedChipsetCount = 0;
+    const loadedChipsetKeys = new Set<string>();
     const failedChipsets: { readonly asset: BundledImageAsset; readonly loadKey: string }[] = [];
     for (const asset of chipsets) {
       const loadKey = chipsetLoadTextureKey(asset.textureKey);
@@ -1019,6 +1047,7 @@ export function ensureBundledProjectTextures(
         continue;
       }
       loadedChipsetCount += 1;
+      loadedChipsetKeys.add(asset.textureKey);
       counts?.delete(loadKey);
       registerTilesetTextureFrames(scene, asset.textureKey, bundledChipsetFrameCount(asset.textureKey));
       flushBundledLoadCallbacks(scene, loadKey);
@@ -1027,11 +1056,16 @@ export function ensureBundledProjectTextures(
       unusedGraftSourceCache.delete(project);
       bundledTextureKeyCache.delete(project);
       registerUploadedTilesets(scene, project);   // 늦게 실린 번들 시트의 저작 스트립
-      // 새 이식 소스가 뒤늦게 실렸으면 기존 부분 베이크 텍스처를 지워 다음 프레임에 다시 굽게 한다.
+      // 새 이식 소스가 뒤늦게 실렸으면 기존 띠 캔버스에서 해당 소스 이식만 제자리 패치한다(69MB 전체 재베이크·5띠 texImage2D 회피).
+      // 제자리 패치가 안 되는 텍스처(__look_·미추적·비캔버스)만 지워 다음 프레임에 다시 굽는다.
       let removedBakedTexture = false;
       const textureKeys = typeof scene.textures.getTextureKeys === "function" ? scene.textures.getTextureKeys() : [];
       for (const key of textureKeys) {
-        if (key.includes("__grafts_") || key.includes("__look_")) {
+        if (key.includes("__grafts_") && !key.includes("__look_")) {
+          if (patchGraftedTextureInPlace(scene, key, loadedChipsetKeys) !== "rebuild") continue;
+          scene.textures.remove(key);
+          removedBakedTexture = true;
+        } else if (key.includes("__look_")) {
           scene.textures.remove(key);
           removedBakedTexture = true;
         }
@@ -1350,7 +1384,27 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
   return candidates;
 }
 
-const graftUseCache = new WeakMap<object, readonly { readonly targetTile: number; readonly sourceChipset: string }[]>();
+type GraftUseIndex = {
+  readonly sources: readonly string[];
+  readonly tileToSource: ReadonlyMap<number, string>;
+};
+const graftUseCache = new WeakMap<object, GraftUseIndex>();
+
+function graftUseIndexForTileset(tileset: TilesetDef): GraftUseIndex {
+  let entry = graftUseCache.get(tileset);
+  if (!entry) {
+    const tileToSource = new Map<number, string>();
+    const sourceSet = new Set<string>();
+    for (const graft of activeTileGrafts(tileset)) {
+      if (!BUNDLED_CHIPSET_TEXTURE_KEYS.has(graft.sourceChipset)) continue;
+      tileToSource.set(graft.targetTile, graft.sourceChipset);
+      sourceSet.add(graft.sourceChipset);
+    }
+    entry = { sources: [...sourceSet], tileToSource };
+    graftUseCache.set(tileset, entry);
+  }
+  return entry;
+}
 
 /**
  * 이 맵이 타일셋의 이식 칸을 쓰는데 그 이식의 번들 소스 칩셋이 아직 씬에 없는가 — 편집 중 이식 칸을 처음 칠했을 때
@@ -1362,27 +1416,44 @@ export function mapNeedsUnloadedGraftSources(map: GameMap, tileset: TilesetDef, 
 
 /** 맵이 쓰는 이식 칸 가운데 소스 칩셋이 아직 안 실린 것들의 소스 키(중복 없음). */
 export function unloadedGraftSourcesForMap(map: GameMap, tileset: TilesetDef, loaded: (textureKey: string) => boolean): string[] {
-  let grafts = graftUseCache.get(tileset);
-  if (!grafts) {
-    grafts = activeTileGrafts(tileset)
-      .filter((graft) => BUNDLED_CHIPSET_TEXTURE_KEYS.has(graft.sourceChipset))
-      .map((graft) => ({ targetTile: graft.targetTile, sourceChipset: graft.sourceChipset }));
-    graftUseCache.set(tileset, grafts);
-  }
-  if (grafts.length === 0) return [];
-  const numbers = new Set<number>();
-  collectProjectNumbers(map, numbers);
-  const missing = new Set<string>();
-  for (const graft of grafts) {
-    if (missing.has(graft.sourceChipset)) continue;
-    if (numbers.has(graft.targetTile) && !loaded(graft.sourceChipset) && !loaded(rawChipsetTextureKey(graft.sourceChipset))) {
-      missing.add(graft.sourceChipset);
+  const { sources, tileToSource } = graftUseIndexForTileset(tileset);
+  if (sources.length === 0) return [];
+  // 맵에 실제로 놓인 타일의 이식 소스만 먼저 추린 뒤 loaded() 를 호출한다 — 버들항처럼 소스 1,778개인
+  // 타일셋에서 매 칠하기마다 scene.textures.exists() 를 3,556번 호출하는 비용(25ms)을 0~10회로 줄인다.
+  const usedSources = new Set<string>();
+  const scanArray = (arr: readonly number[] | undefined): void => {
+    if (!arr) return;
+    for (let i = 0; i < arr.length; i += 1) {
+      const tile = arr[i]!;
+      if (tile < 0) continue;
+      const source = tileToSource.get(tile);
+      if (source !== undefined) usedSources.add(source);
     }
+  };
+  const scanStacks = (stacks: Record<string, readonly number[]> | undefined): void => {
+    if (!stacks) return;
+    for (const key in stacks) {
+      if (Object.prototype.hasOwnProperty.call(stacks, key)) scanArray(stacks[key]);
+    }
+  };
+  scanArray(map.lowerTiles);
+  scanArray(map.upperTiles);
+  scanArray(map.lowerOverlayTiles);
+  scanArray(map.upperOverlayTiles);
+  scanStacks(map.lowerTileStacks);
+  scanStacks(map.upperTileStacks);
+  if (usedSources.size === 0) return [];
+  const missing: string[] = [];
+  for (const source of usedSources) {
+    if (!loaded(source) && !loaded(rawChipsetTextureKey(source))) missing.push(source);
   }
-  return [...missing];
+  return missing;
 }
 
-const BUNDLED_CHIPSET_TEXTURE_KEYS: ReadonlySet<string> = new Set([...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => asset.textureKey));
+const BUNDLED_CHIPSET_BY_KEY: ReadonlyMap<string, BundledImageAsset> = new Map(
+  [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => [asset.textureKey, asset] as const),
+);
+const BUNDLED_CHIPSET_TEXTURE_KEYS: ReadonlySet<string> = new Set(BUNDLED_CHIPSET_BY_KEY.keys());
 
 function collectProjectNumbers(value: unknown, out: Set<number>): void {
   if (typeof value === "number") { out.add(value); return; }

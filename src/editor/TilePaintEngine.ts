@@ -18,7 +18,7 @@ import { revealPaletteTileFromMap } from "@/editor/panels/tilePalette";
 import { selectTileRegion } from "@/editor/mapClipboard";
 import { canEditMap, toastMapEditLockNotice } from "@/editor/mapEditLocks";
 import { appendCellCountToLatestMapEdit, getMapEditHistoryMarker, recordMapEditIfChanged } from "@/editor/mapEditHistory";
-import { beginKitStampCapture, checkKitStampConditions, commitKitStampCapture } from "@/editor/structurePlacementActions";
+import { beginKitStampCapture, checkKitStampConditions, commitKitStampCapture, findStructureKit } from "@/editor/structurePlacementActions";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
 import { paletteStampOrigin, type PaletteStamp } from "@/editor/tilePaletteStamp";
 import { beodeulPlaceableObjectForKit } from "@/assets/beodeulPlaceableObjects";
@@ -184,21 +184,28 @@ export class TilePaintEngine {
       if (!prop || !placeTool) return;
       let placedId: string | undefined;
       let warningText: string | undefined;
-      const change: { scope: "map"; mapId: MapId; label: string; eventId?: string } = {
+      const change: { scope: "map"; mapId: MapId; label: string; eventId?: string; cells: readonly [{ readonly x: number; readonly y: number; readonly layer: "event" }] } = {
         scope: "map",
         mapId: mid,
         label: "상호작용 오브젝트 배치",
+        cells: [{ x, y, layer: "event" }],
       };
-      store.update((draft) => {
-        const beforeCount = draft.maps[mid]?.events.length ?? 0;
-        const res = placeTool.run(draft, {
+      store.updateMap(mid, (draftMap) => {
+        const current = store.getCurrent();
+        const beforeCount = draftMap.events.length;
+        // 클릭 배치는 loot·switchId 없이 대상 맵의 events 배열만 갱신하므로
+        // store.update(프로젝트 전체 lazy clone + 정규화) 대신 단일 맵 경로로 실행한다.
+        const shallowProject = {
+          ...current,
+          maps: { ...current.maps, [mid]: draftMap },
+        };
+        const res = placeTool.run(shallowProject, {
           mapId: mid,
           props: [{ x, y, propId: prop.id, toggleable: prop.playback === "toggle" }],
         });
         warningText = res.warnings?.[0];
-        const mapAfter = draft.maps[mid];
-        if (mapAfter && mapAfter.events.length > beforeCount) {
-          placedId = mapAfter.events[mapAfter.events.length - 1]?.id;
+        if (draftMap.events.length > beforeCount) {
+          placedId = draftMap.events[draftMap.events.length - 1]?.id;
           if (placedId) change.eventId = placedId;
         }
       }, change);
@@ -240,7 +247,8 @@ export class TilePaintEngine {
               return;
             }
             if (comboTileset && stamp.kitId) {
-              const currentKit = comboTileset.structureKits?.find((k) => k.id === stamp.kitId);
+              const currentKit = findStructureKit(comboTileset, stamp.kitId)
+                ?? comboTileset.structureKits?.find((k) => k.id === stamp.kitId);
               if (!currentKit) {
                 editorState.set({ activePaletteStamp: null });
                 return;
@@ -288,7 +296,7 @@ export class TilePaintEngine {
             const kitId = stamp.kitId;
             if (comboMap && kitId && beodeulPlaceableObjectForKit(kitId)?.surface === "water") {
               const tileset = store.getCurrent().tilesets[comboMap.tilesetId];
-              const kit = tileset?.structureKits?.find(candidate => candidate.id === kitId);
+              const kit = findStructureKit(tileset, kitId) ?? tileset?.structureKits?.find(candidate => candidate.id === kitId);
               const placementProblem = kit && tileset ? checkKitPlacement(comboMap, tileset, kitId, kit, origin.x, origin.y) : null;
               if (placementProblem) {
                 if (!this.placementNoticeShown) {
@@ -320,7 +328,7 @@ export class TilePaintEngine {
             // 계단 키트: 들어서는 앞 칸이 막혔으면 알린다(찍기는 막지 않는다 — 앞 칸을 나중에 비울 수 있다). project/stairs/placement.ts
             if (firstStrokeTile && stamp.kitId && !this.placementNoticeShown && comboMap) {
               const ts = store.getCurrent().tilesets[comboMap.tilesetId];
-              const kit = ts?.structureKits?.find((k) => k.id === stamp.kitId);
+              const kit = findStructureKit(ts, stamp.kitId) ?? ts?.structureKits?.find((k) => k.id === stamp.kitId);
               const stairProblem = ts && kit ? stairApproachProblem(comboMap, ts, kit, origin.x, origin.y) : null;
               if (stairProblem) { this.placementNoticeShown = true; toast(stairProblem, "info"); }
             }

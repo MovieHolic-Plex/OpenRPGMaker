@@ -10,6 +10,7 @@ import {
   editorStateChangedOnlyEventSelection,
   editorStateChangedOnlySelectedTile,
   editorStateChangedOnlySelectedTileAndLayer,
+  editorStateChangedOnlySmartPalettePick,
   editorStateChangedOnlyToolPick,
   editorStateNeedsMapTreeRefresh,
   editorStateNeedsPaletteRefresh,
@@ -65,7 +66,7 @@ import {
 // 좌측 패널 본문(팔레트·맵 트리)은 이제 패널 레지스트리가 그린다 — 여기서 직접 import 하지 않는다.
 // 선택 타일만 바뀐 경우는 시트를 다시 그리지 않도록 팔레트가 활성 칸만 옮긴다.
 import { syncMountedEventSelection } from "@/editor/panels/eventEditor";
-import { syncMountedPaletteLayerSelection, syncMountedPaletteSelection, syncMountedPaletteToolPick } from "@/editor/panels/tilePalette";
+import { syncMountedPaletteLayerSelection, syncMountedPaletteSelection, syncMountedPaletteToolPick, syncMountedSmartPaletteSelection } from "@/editor/panels/tilePalette";
 import { dockSignature, mountDock, renderDockPanels, type DockMount } from "@/editor/workspace/dockHost";
 import { resolveLeftDockPanels } from "@/editor/workspace/leftDockPanels";
 import { isMapPanelCollapsed, subscribeMapPanel } from "@/editor/workspace/mapPanelSection";
@@ -474,6 +475,8 @@ export function renderEditor(main: HTMLElement): void {
       return;
     }
     if (editorStateNeedsPaletteRefresh(previous, state)) {
+      // 스마트 팔레트(브러시·오브젝트 카드 클릭, 바닥↔상위 전환)는 DOM 을 갈아엎지 않고 활성 상태·옵션만 제자리에서 맞춘다.
+      if (editorStateChangedOnlySmartPalettePick(previous, state) && syncMountedSmartPaletteSelection()) return;
       // 타일만 고른 클릭은 시트 전체를 다시 만들지 않는다. 2,000칸 커스텀 팔레트는
       // 그 재생성 때문에 지연 배치가 처음부터 다시 돌고, 맵 프레임까지 밀린다.
       if (editorStateChangedOnlySelectedTile(previous, state) && syncMountedPaletteSelection()) return;

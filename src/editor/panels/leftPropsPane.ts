@@ -257,7 +257,7 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
           children: shown.map(entry => card(entry, ungroupedPrefix)),
         })
       : null;
-    results?.replaceChildren(...groups.map((group, idx) => groupSection(group, searching, idx < 10)),
+    results?.replaceChildren(...groups.map((group, idx) => groupSection(group, searching, idx < 4)),
       ...(interactive ? [interactive] : []),
       ...(ungroupedGrid ? [ungroupedGrid] : []));
     if (noResults) noResults.hidden = filtered.length !== 0 || interactive !== null;

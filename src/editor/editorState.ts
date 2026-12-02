@@ -482,6 +482,43 @@ export function editorStateChangedOnlyPaintPick(previous: EditorState, next: Edi
   return true;
 }
 
+const SMART_PALETTE_PICK_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof EditorState>([
+  ...CANVAS_OVERLAY_EDITOR_KEYS,
+  "selectedTile",
+  "activePaletteStamp",
+  "activeInteractivePropId",
+  "autoConnectMode",
+  "paintShape",
+  "tool",
+  "layer",
+]);
+
+/**
+ * 스마트 팔레트(브러시·오브젝트 카드·바닥↔상위 전환)에서 시트 구조는 그대로 두고
+ * 선택/활성 표시·제목·붓 옵션만 제자리에서 바꿀 수 있는 상태 변화인가.
+ */
+export function editorStateChangedOnlySmartPalettePick(previous: EditorState, next: EditorState): boolean {
+  if (
+    previous === next
+    || previous.layer === "event"
+    || next.layer === "event"
+    || previous.upperEditUnit !== next.upperEditUnit
+    || (next.layer === "upper" && next.upperEditUnit === "object")
+    || previous.tool !== next.tool
+    || next.tool === "relief"
+    || next.tool === "wfc"
+  ) {
+    return false;
+  }
+  let changed = false;
+  for (const key of Object.keys(next) as (keyof EditorState)[]) {
+    if (previous[key] === next[key]) continue;
+    if (!SMART_PALETTE_PICK_KEYS.has(key)) return false;
+    changed = true;
+  }
+  return changed;
+}
+
 /**
  * 고른 타일 번호만 바뀌었는가.
  * 그 경우는 팔레트 칸을 다시 만들 이유가 없다 — 활성 칸과 선택 칩만 바꾸면 된다.
