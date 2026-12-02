@@ -17,6 +17,7 @@ import { tilesetLookTableFor } from "@/assets/tilesetLooks";
 import { standOverlaySource, tilesetStand, tilesetStandTableFor } from "@/assets/tilesetStands";
 import { activeTilesetLook } from "@/project/kitLook";
 import { kitTilesFlat, standKitPictures, standVariantKit } from "@/project/standKit";
+import { activeToolLockRegion } from "./types";
 
 export const BEODEUL_FOREST_TYPES = ["broadleaf", "conifer", "mixed"] as const;
 export type BeodeulForestType = (typeof BEODEUL_FOREST_TYPES)[number];
@@ -719,9 +720,16 @@ export function plantBeodeulCanopyArea(project: Project, map: GameMap, target: T
     if (ex * ex + ey * ey > lim) continue;
     forest.add(c);
   }
-  const inArea = (c: number) => { const x = c % W, y = (c - x) / W; return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h && groundOk(c); };
+  const lock = activeToolLockRegion(project);
+  const lockActive = Boolean(lock && lock.mapId === map.id);
+  const inLockCell = (c: number) => {
+    if (!lockActive || !lock) return true;
+    const x = c % W, y = (c - x) / W;
+    return x >= lock.x && y >= lock.y && x < lock.x + lock.width && y < lock.y + lock.height;
+  };
+  const inArea = (c: number) => { const x = c % W, y = (c - x) / W; return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h && inLockCell(c) && groundOk(c); };
   shapeBeodeulCanopyMask(W, H, forest, { canFill: inArea, minComponent: 9, minExtent: 3, fillCorners: false });
-  const plan = planBeodeulCanopy(W, H, style, forest, (s) => !forest.has(s) && groundOk(s));
+  const plan = planBeodeulCanopy(W, H, style, forest, (s) => !forest.has(s) && inLockCell(s) && groundOk(s));
   writeBeodeulCanopy(project, map, target, plan);
   if (style === "leaf") raiseBeodeulCrowns(map, target, new Set(plan.canopy.keys()), seed);
   return { forestCells: plan.canopy.size, shadeCells: plan.shade.size };
