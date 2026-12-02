@@ -2377,6 +2377,446 @@
       },
       "jp-st-scooter--forecourt": {
         "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 스쿠터) — 기존 Carbon(jp-c-*) 재작화 및 중복 노면 변형 존재로 은퇴 (2026-12-01)"
+      },
+      "jp-prop-train10-b": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train10-b 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train10-b"
+      },
+      "jp-prop-train10-y": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train10-y 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train10-y"
+      },
+      "jp-prop-train10": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train10 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train10"
+      },
+      "jp-prop-train8-b": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train8-b 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train8-b"
+      },
+      "jp-prop-train8-g": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train8-g 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train8-g"
+      },
+      "jp-prop-train8-y": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train8-y 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train8-y"
+      },
+      "jp-prop-train8": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 전철) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-train8 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-train8"
+      },
+      "jp-inaka-keitora-white": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 경트럭) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-inaka-keitora-white 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-inaka-keitora-white"
+      },
+      "jp-inaka-red-tractor": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면이 전혀 없는 순수 2D 측면 트랙터) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-inaka-red-tractor 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-inaka-red-tractor"
+      },
+      "jp-prop-ad-truck": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 광고 트럭) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-ad-truck 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-ad-truck"
+      },
+      "jp-prop-bus": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 버스) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-bus 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-bus"
+      },
+      "jp-prop-ricksha-cart": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 수레) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-ricksha-cart 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-ricksha-cart"
+      },
+      "jp-prop-van-silver-r": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 밴) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-van-silver-r 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-van-silver-r"
+      },
+      "jp-prop-van-white": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 밴) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-van-white 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-van-white"
+      },
+      "jp-in-mc-bike-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 자전거) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-mc-bike-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-mc-bike-rack"
+      },
+      "jp-in-pb-bicycle": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 자전거) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-bicycle 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-bicycle"
+      },
+      "jp-in-ug-maint-cart": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 정비 카트 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-maint-cart 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ug-maint-cart"
+      },
+      "jp-rg-maple": {
+        "reason": "Hydrogen 전수 감사 P0 (단조로운 막대사탕형 저밀도 단풍나무) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-maple 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-rg-maple"
+      },
+      "jp-st-car-kei": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 경차) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-car-kei 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-st-car-kei"
+      },
+      "jp-st-car-keitruck": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 경트럭) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-car-keitruck 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-st-car-keitruck"
+      },
+      "jp-st-car-sedan": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 승용차) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-car-sedan 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-st-car-sedan"
+      },
+      "jp-st-car-van": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 지붕면 없는 순수 2D 측면 밴) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-car-van 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-st-car-van"
+      },
+      "jp-st-scooter--pave": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 스쿠터) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-scooter--pave 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-st-scooter--pave"
+      },
+      "jp-in-am-arcade-n": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이 없는 평면 아케이드 기기 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-arcade-n 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-arcade-n"
+      },
+      "jp-in-am-crane-big": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 대형 크레인 박스 및 검은 사각 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-crane-big 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-crane-big"
+      },
+      "jp-in-am-crane": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 크레인 뽑기 박스 및 검은 사각 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-crane 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-crane"
+      },
+      "jp-in-am-exchange": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 동전교환기 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-exchange 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-exchange"
+      },
+      "jp-in-am-medal-pusher": {
+        "reason": "Hydrogen 전수 감사 P0 (평면 정면 메달 푸셔 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-medal-pusher 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-medal-pusher"
+      },
+      "jp-in-am-pachinko-n": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이 없는 평면 파칭코 기기 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-pachinko-n 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-pachinko-n"
+      },
+      "jp-in-am-photo-booth": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 스티커사진 부스 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-photo-booth 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-photo-booth"
+      },
+      "jp-in-am-prize-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 경품 진열장 및 검은 사각 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-prize-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-am-prize-shelf"
+      },
+      "jp-prop-gacha-wall": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 가챠 진열대 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-gacha-wall 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-gacha-wall"
+      },
+      "jp-in-fd-bean-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 원두 선반 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-bean-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-fd-bean-shelf"
+      },
+      "jp-in-fd-sake-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 사케 진열장 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-sake-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-fd-sake-shelf"
+      },
+      "jp-in-ml-concession": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 매점 자판기 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-concession 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ml-concession"
+      },
+      "jp-in-ml-fitting-room": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 깊이 없는 평면 탈의실) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-fitting-room 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ml-fitting-room"
+      },
+      "jp-in-ml-food-stall-b": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-food-stall-b 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ml-food-stall-b"
+      },
+      "jp-in-ml-food-stall-c": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-food-stall-c 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ml-food-stall-c"
+      },
+      "jp-in-ml-food-stall-d": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-food-stall-d 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ml-food-stall-d"
+      },
+      "jp-in-ml-food-stall": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 푸드 스톨 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-food-stall 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ml-food-stall"
+      },
+      "jp-in-hp-chart-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 차트 선반) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-chart-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hp-chart-rack"
+      },
+      "jp-in-hp-item-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 깊이 없는 평면 녹슨 락커) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-item-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hp-item-locker"
+      },
+      "jp-in-hp-stretcher": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 들것) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-stretcher 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hp-stretcher"
+      },
+      "jp-in-hs-aed": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 AED 함 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-aed 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-aed"
+      },
+      "jp-in-hs-drug-drawers": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 약품 서랍장 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-drug-drawers 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-drug-drawers"
+      },
+      "jp-in-hs-overbed-table": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 침대 테이블) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-overbed-table 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-overbed-table"
+      },
+      "jp-in-hs-patient-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 환자 락커 및 두꺼운 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-patient-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-patient-locker"
+      },
+      "jp-in-hs-sharps-bin": {
+        "reason": "Hydrogen 전수 감사 P0 (두꺼운 순흑색 직사각 테두리의 폐기물통) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-sharps-bin 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-sharps-bin"
+      },
+      "jp-in-hs-stretcher": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 들것) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-stretcher 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-stretcher"
+      },
+      "jp-in-hs-toy-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이 부족한 평면 장난감 선반 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-toy-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-hs-toy-shelf"
+      },
+      "jp-in-butsudan": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이 없는 평면 불단 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-butsudan 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-butsudan"
+      },
+      "jp-in-chigaidana": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 장식장 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-chigaidana 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-chigaidana"
+      },
+      "jp-in-fridge": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면이 전혀 없는 평면 냉장고) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fridge 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-fridge"
+      },
+      "jp-in-h2-old-tansu": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 정면 서랍장 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-old-tansu 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-h2-old-tansu"
+      },
+      "jp-in-ht-engawa-chairs": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 의자 실루엣 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-engawa-chairs 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ht-engawa-chairs"
+      },
+      "jp-in-ht-front": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 깊이 없는 평면 프론트 카운터) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-front 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ht-front"
+      },
+      "jp-in-ht-ice-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 제빙기 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-ice-machine 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ht-ice-machine"
+      },
+      "jp-in-ht-slipper-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 슬리퍼 선반 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-slipper-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ht-slipper-rack"
+      },
+      "jp-in-tansu": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 서랍장 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-tansu 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-tansu"
+      },
+      "jp-in-washing-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 세탁기 및 두꺼운 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-washing-machine 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-washing-machine"
+      },
+      "jp-in-as-bookshelf-dusty": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 깊이 없는 평면 책장) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-bookshelf-dusty 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-as-bookshelf-dusty"
+      },
+      "jp-in-as-shoe-locker-rot": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 낡은 신발장) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-shoe-locker-rot 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-as-shoe-locker-rot"
+      },
+      "jp-in-sc-bookshelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 책장) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-bookshelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-bookshelf"
+      },
+      "jp-in-sc-cleaning-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 청소함 락커) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-cleaning-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-cleaning-locker"
+      },
+      "jp-in-sc-fume-hood": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 흄 후드) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-fume-hood 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-fume-hood"
+      },
+      "jp-in-sc-instrument-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 악기 선반) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-instrument-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-instrument-shelf"
+      },
+      "jp-in-sc-med-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 약품 선반) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-med-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-med-shelf"
+      },
+      "jp-in-sc-shoe-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 신발장 락커) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-shoe-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-shoe-locker"
+      },
+      "jp-in-sc-specimen-case": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 표본 진열장) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-specimen-case 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sc-specimen-case"
+      },
+      "jp-in-pb-changer": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 동전교환기 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-changer 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-changer"
+      },
+      "jp-in-pb-dryer": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 건조기 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-dryer 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-dryer"
+      },
+      "jp-in-pb-file-cabinet": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 파일 캐비닛) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-file-cabinet 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-file-cabinet"
+      },
+      "jp-in-pb-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 녹색 락커 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-locker"
+      },
+      "jp-in-pb-lost-found-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 분실물 선반) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-lost-found-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-lost-found-shelf"
+      },
+      "jp-in-pb-magazine-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 잡지 진열대 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-magazine-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-magazine-rack"
+      },
+      "jp-in-pb-milk-fridge": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 우유 냉장고 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-milk-fridge 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-milk-fridge"
+      },
+      "jp-in-pb-steel-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 철제 락커 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-steel-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-steel-locker"
+      },
+      "jp-in-pb-vending": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 자판기 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-vending 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-vending"
+      },
+      "jp-in-pb-washer": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 세탁기 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-washer 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-pb-washer"
+      },
+      "jp-in-cv-atm": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 ATM 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cv-atm 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-cv-atm"
+      },
+      "jp-in-fd-fridge": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면이 전혀 없는 평면 냉장고) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-fridge 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-fd-fridge"
+      },
+      "jp-in-fd-ticket-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 식권 자판기 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-ticket-machine 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-fd-ticket-machine"
+      },
+      "jp-in-sh-barber-chair-e": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 이발소 의자) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-barber-chair-e 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-barber-chair-e"
+      },
+      "jp-in-sh-bread-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 빵 진열장) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-bread-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-bread-shelf"
+      },
+      "jp-in-sh-oven": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 오븐) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-oven 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-oven"
+      },
+      "jp-in-sh-proof-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 발효 랙) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-proof-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-proof-rack"
+      },
+      "jp-in-sh-returns-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 반납 선반) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-returns-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-returns-shelf"
+      },
+      "jp-in-sh-stock-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 재고 선반) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-stock-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-stock-shelf"
+      },
+      "jp-in-kr-manga-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 만화책 선반 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-manga-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-kr-manga-shelf"
+      },
+      "jp-in-kr-rental-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 대여 진열장 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-rental-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-kr-rental-shelf"
+      },
+      "jp-in-kr-speaker": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 스피커 박스 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-speaker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-kr-speaker"
+      },
+      "jp-in-of-cabinet": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 캐비닛) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-cabinet 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-of-cabinet"
+      },
+      "jp-in-of-desk-chair-e": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 의자 실루엣 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-desk-chair-e 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-of-desk-chair-e"
+      },
+      "jp-in-of-server-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 서버 랙 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-server-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-of-server-rack"
+      },
+      "jp-in-po-atm": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 ATM 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-atm 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-po-atm"
+      },
+      "jp-in-po-po-box": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 사서함 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-po-box 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-po-po-box"
+      },
+      "jp-in-po-sorting-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 깊이 부족한 평면 분류 선반 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-sorting-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-po-sorting-shelf"
+      },
+      "jp-in-cs-generator": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 발전기 박스 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-generator 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-cs-generator"
+      },
+      "jp-in-cs-item-helmet-shelf": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 헬멧 선반 및 검은 사각 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-item-helmet-shelf 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-cs-item-helmet-shelf"
+      },
+      "jp-in-mc-delivery-box": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 택배 보관함 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-mc-delivery-box 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-mc-delivery-box"
+      },
+      "jp-in-mc-meter-box": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 계량기함) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-mc-meter-box 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-mc-meter-box"
+      },
+      "jp-in-st-ticket-machine": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 승차권 발매기 및 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-ticket-machine 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-st-ticket-machine"
+      },
+      "jp-in-st-vending": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 자판기 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-vending 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-st-vending"
+      },
+      "jp-in-ug-locker": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 평면 락커) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-locker 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-ug-locker"
+      },
+      "jp-in-wh-pallet-rack": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 파렛트 랙 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-pallet-rack 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-wh-pallet-rack"
+      },
+      "jp-in-wh-vending-dark": {
+        "reason": "Hydrogen 전수 감사 P0 (윗면 없는 평면 자판기 및 두꺼운 검은 테두리) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-vending-dark 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-wh-vending-dark"
+      },
+      "jp-in-of-desk-chair-w": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 의자 실루엣 및 검은 외곽선) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-desk-chair-w 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-of-desk-chair-w"
+      },
+      "jp-in-sh-barber-chair-w": {
+        "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 이발소 의자) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-barber-chair-w 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-in-sh-barber-chair-w"
+      },
+      "jp-prop-ad-truck-r": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 광고 트럭) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-ad-truck-r 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-ad-truck-r"
+      },
+      "jp-prop-bus-r": {
+        "reason": "Hydrogen 전수 감사 P0 (3/4 윗면 없는 순수 2D 측면 버스) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-bus-r 로 대체 (2026-12-01)",
+        "replacedBy": "jp-ogv2-prop-bus-r"
       }
     },
     "modern_campus": {
