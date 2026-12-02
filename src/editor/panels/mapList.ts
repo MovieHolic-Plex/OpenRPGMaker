@@ -193,7 +193,8 @@ export function syncMountedMapListActiveSelection(container: HTMLElement | null 
   }
   if (!nextRow) return false;
   // 접힌 부모 맵을 클릭해 펼쳐야 하는 경우는 자식 행을 그려야 하므로 전체 렌더로 넘긴다.
-  if (nextRow.querySelector('[aria-expanded="false"]') && !collapsedMapIds.has(activeId)) return false;
+  // 리프 행의 숨은 토글·닫힌 대화 팝오버 버튼이 아닌 행 자체의 aria-expanded 만 본다.
+  if (nextRow.getAttribute("aria-expanded") === "false" && !collapsedMapIds.has(activeId)) return false;
   for (const row of rows) {
     const id = row.dataset.testid?.replace("map-tree-node-", "") ?? "";
     const isActive = id === activeId;

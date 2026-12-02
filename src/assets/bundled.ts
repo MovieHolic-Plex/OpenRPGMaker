@@ -523,41 +523,19 @@ function registerInteractivePropFrames(
   }
 }
 
-/** 호버 미리보기·동적 배치 등에서 단일 상호작용 오브젝트 텍스처를 씬에 싣고 프레임을 등록한다. */
-export function ensureInteractivePropTexture(
+interface DeferredInteractivePropEntry {
+  readonly prop: InteractivePropEntry;
+  readonly project?: Project;
+}
+const deferredInteractivePropLoads = new WeakMap<Phaser.Scene, Map<string, DeferredInteractivePropEntry>>();
+
+function queueInteractivePropImage(
   scene: Phaser.Scene,
+  inFlight: Set<string>,
+  key: string,
   prop: InteractivePropEntry,
   project?: Project,
-  onRegistered?: () => void,
-): boolean {
-  const key = interactivePropSpriteId(prop.id);
-  if (scene.textures.exists(key)) {
-    registerInteractivePropTextureFrames(scene, key, prop);
-    return scene.textures.get(key).has(interactivePropFrameName(0));
-  }
-  const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
-  bundledLoadsInFlight.set(scene, inFlight);
-  if (onRegistered) registerBundledLoadCallback(scene, key, onRegistered);
-  if (inFlight.has(key)) return false;
-  // Phaser 로더가 이미 LOADING/PROCESSING 중이면 start() 가 무시되고 list.clear() 로
-  // 파일이 버려질 수 있다 — 현재 배치가 끝난 직후 재시도한다.
-  if (isLoaderBusy(scene)) {
-    inFlight.add(key);
-    scene.load.once("complete", () => {
-      inFlight.delete(key);
-      if (!isSceneActiveForLoad(scene)) {
-        clearBundledLoadCallbacks(scene, key);
-        return;
-      }
-      if (scene.textures.exists(key)) {
-        registerInteractivePropTextureFrames(scene, key, prop);
-        flushBundledLoadCallbacks(scene, key);
-        return;
-      }
-      ensureInteractivePropTexture(scene, prop, project);
-    });
-    return false;
-  }
+): void {
   inFlight.add(key);
   const finish = (): void => {
     inFlight.delete(key);
@@ -577,6 +555,65 @@ export function ensureInteractivePropTexture(
   scene.load.once(`filecomplete-image-${key}`, onComplete);
   scene.load.on("loaderror", onError);
   scene.load.image(key, withInlineAsset(interactivePropStripUrl(prop, project)));
+}
+
+/** 호버 미리보기·동적 배치 등에서 단일 상호작용 오브젝트 텍스처를 씬에 싣고 프레임을 등록한다. */
+export function ensureInteractivePropTexture(
+  scene: Phaser.Scene,
+  prop: InteractivePropEntry,
+  project?: Project,
+  onRegistered?: () => void,
+): boolean {
+  const key = interactivePropSpriteId(prop.id);
+  if (scene.textures.exists(key)) {
+    registerInteractivePropTextureFrames(scene, key, prop);
+    return scene.textures.get(key).has(interactivePropFrameName(0));
+  }
+  const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
+  bundledLoadsInFlight.set(scene, inFlight);
+  if (onRegistered) registerBundledLoadCallback(scene, key, onRegistered);
+  if (inFlight.has(key)) return false;
+  // Phaser 로더가 이미 LOADING/PROCESSING 중이면 start() 가 무시되고 list.clear() 로
+  // 파일이 버려질 수 있다 — 씬별 배치에 모아 두었다가 현재 로드가 끝날 때 한꺼번에 시작한다.
+  if (isLoaderBusy(scene)) {
+    inFlight.add(key);
+    let batch = deferredInteractivePropLoads.get(scene);
+    const shouldArm = !batch;
+    if (!batch) {
+      batch = new Map();
+      deferredInteractivePropLoads.set(scene, batch);
+    }
+    batch.set(key, { prop, project });
+    if (shouldArm) {
+      scene.load.once("complete", () => {
+        const pending = deferredInteractivePropLoads.get(scene);
+        deferredInteractivePropLoads.delete(scene);
+        if (!pending || pending.size === 0) return;
+        for (const k of pending.keys()) inFlight.delete(k);
+        if (!isSceneActiveForLoad(scene)) {
+          for (const k of pending.keys()) clearBundledLoadCallbacks(scene, k);
+          return;
+        }
+        let queued = 0;
+        for (const [k, entry] of pending) {
+          if (scene.textures.exists(k)) {
+            registerInteractivePropTextureFrames(scene, k, entry.prop);
+            flushBundledLoadCallbacks(scene, k);
+            continue;
+          }
+          if (isLoaderBusy(scene)) {
+            ensureInteractivePropTexture(scene, entry.prop, entry.project);
+            continue;
+          }
+          queueInteractivePropImage(scene, inFlight, k, entry.prop, entry.project);
+          queued += 1;
+        }
+        if (queued > 0) scene.load.start();
+      });
+    }
+    return false;
+  }
+  queueInteractivePropImage(scene, inFlight, key, prop, project);
   scene.load.start();
   return false;
 }

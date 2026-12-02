@@ -97,8 +97,12 @@ export function overlappingEventPairs(
   const rawPairs: Array<readonly [number, number]> = [];
   for (let i = 0; i < n; i += 1) {
     const { rect } = rects[i]!;
-    for (let y = rect.top; y <= rect.bottom; y += 1) {
-      for (let x = rect.left; x <= rect.right; x += 1) {
+    const minY = Math.floor(rect.top);
+    const maxY = Math.floor(rect.bottom);
+    const minX = Math.floor(rect.left);
+    const maxX = Math.floor(rect.right);
+    for (let y = minY; y <= maxY; y += 1) {
+      for (let x = minX; x <= maxX; x += 1) {
         const key = `${x},${y}`;
         let list = buckets.get(key);
         if (!list) {
@@ -111,7 +115,9 @@ export function overlappingEventPairs(
           const pairKey = prev * n + i;
           if (!seenPairs.has(pairKey)) {
             seenPairs.add(pairKey);
-            rawPairs.push([prev, i]);
+            if (rectsOverlap(rects[prev]!.rect, rect)) {
+              rawPairs.push([prev, i]);
+            }
           }
         }
         list.push(i);

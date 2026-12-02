@@ -59,13 +59,19 @@ async function decodeTilesetSource(url: string, gen: number): Promise<CanvasImag
   }
   const image = getTilesetImage(url);
   if (!image.complete || image.naturalWidth <= 0) {
-    if (image.complete && image.naturalWidth === 0) return null;
+    if (image.complete && image.naturalWidth === 0) {
+      if (imageCache.get(url) === image) imageCache.delete(url);
+      return null;
+    }
     const loaded = await new Promise<boolean>((resolve) => {
       if (image.complete) { resolve(image.naturalWidth > 0); return; }
       image.addEventListener("load", () => resolve(image.naturalWidth > 0), { once: true });
       image.addEventListener("error", () => resolve(false), { once: true });
     });
-    if (!loaded) return null;
+    if (!loaded) {
+      if (imageCache.get(url) === image) imageCache.delete(url);
+      return null;
+    }
   }
   if (typeof createImageBitmap === "function") {
     try {
