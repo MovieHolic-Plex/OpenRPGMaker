@@ -6,6 +6,48 @@
 
 <!-- releases -->
 
+## 0.508.0 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — 드래그 선택 바 프롬프트 우선 + 미니 글리프 독(타이핑 시 자동 숨김) (#5712) (`37880fa`)
+
+### 기능
+
+- **editor** — 드래그 선택 바 프롬프트 우선 + 미니 글리프 독(타이핑 시 자동 숨김) (#5712) (`37880fa`)
+
+## 0.507.0 — 2026-12-02
+
+### 주요 변경
+
+- **start** — playable 16-bit tile-grounded first-run blades & combat impact overhaul (#5710) (`758a0f0`)
+- **test** — databaseSkillItemForms 가 지금 번들 전투 효과 그림을 쓴다 — 기준선에서 뺌 (#5185) (#5711) (`5b954bd`)
+
+### 기능
+
+- **start** — playable 16-bit tile-grounded first-run blades & combat impact overhaul (#5710) (`758a0f0`)
+
+### 수정
+
+- **test** — databaseSkillItemForms 가 지금 번들 전투 효과 그림을 쓴다 — 기준선에서 뺌 (#5185) (#5711) (`5b954bd`)
+
+## 0.506.0 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — 현대 기물 편집기 도입 및 기물·이벤트 우클릭 메뉴 전면 개편 (#5705) (`61e70aa`)
+- **test** — structureKitFromSelection 저장 시험이 합본 마을 시작 프로젝트를 쓴다 — 기준선에서 뺌 (#5185) (#5709) (`ed0e612`)
+- **test** — eventActions 상점 시험이 교체할 첫 명령을 깐다 — 기준선에서 뺌 (#5185) (#5708) (`f9c4728`)
+
+### 기능
+
+- **editor** — 현대 기물 편집기 도입 및 기물·이벤트 우클릭 메뉴 전면 개편 (#5705) (`61e70aa`)
+
+### 수정
+
+- **test** — structureKitFromSelection 저장 시험이 합본 마을 시작 프로젝트를 쓴다 — 기준선에서 뺌 (#5185) (#5709) (`ed0e612`)
+- **test** — eventActions 상점 시험이 교체할 첫 명령을 깐다 — 기준선에서 뺌 (#5185) (#5708) (`f9c4728`)
+
 ## 0.505.0 — 2026-12-01
 
 ### 주요 변경

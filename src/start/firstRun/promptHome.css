@@ -30,9 +30,17 @@
   background: linear-gradient(180deg, rgba(8, 9, 13, 0.78) 0%, transparent 100%);
   color: #f8fafc;
 }
+.fr-top-left { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .fr-brand { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--font-14); font-weight: var(--font-weight-semibold); white-space: nowrap; }
 .fr-brand-mark { display: inline-grid; flex: none; }
 .fr-brand-mark svg { display: block; width: 18px; height: 18px; }
+.fr-brand-hint {
+  display: inline-flex; align-items: center; padding-left: var(--space-3);
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(248, 250, 252, 0.72); font-size: var(--font-13); font-weight: var(--font-weight-medium);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.fr-brand-hint[hidden] { display: none; }
 .fr-locale {
   display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--hit-min); padding: 0 var(--space-3);
   border: var(--stroke-1) solid var(--border-default); border-radius: var(--radius-pill);
@@ -92,7 +100,7 @@
   flex: 1 1 auto;
   width: 100%;
   min-height: 0;
-  overflow: hidden;
+  overflow: clip;
   background: #090a0f;
   user-select: none;
 }
@@ -147,221 +155,223 @@
   background-size: cover;
   background-position: center;
   image-rendering: pixelated;
-  transform: scale(1.03);
-  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.01);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .fr-blade-art.is-rpg { background-position: center 45%; }
 .fr-blade-art.is-story { filter: sepia(0.22) saturate(1.18) brightness(0.92); }
 .fr-blade-art.is-souls { filter: brightness(0.76) contrast(1.12); }
-.fr-blade-art.is-horror { background-position: center 75%; filter: saturate(0.25) brightness(0.32) contrast(1.2); }
-.fr-blade.is-active .fr-blade-art { transform: scale(1.08); }
+.fr-blade-art.is-horror { background-position: center 62%; filter: saturate(0.82) brightness(0.9) contrast(1.08); }
+.fr-blade.is-active .fr-blade-art { transform: scale(1.03); }
+.fr-blade-aura {
+  display: none;
+}
 
-/* ── 실제 OPRN 도트 에셋 라이브 씬 (AI 키비주얼 대체) ──────────────────────── */
-.fr-scene { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
-.fr-scene-px { image-rendering: pixelated; display: block; }
-.fr-scene-fill { width: 100%; height: 100%; object-fit: contain; }
-.fr-scene-f1, .fr-scene-f2 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.fr-blade:not(.is-active) .fr-scene-f2 { opacity: 0; }
-.fr-scene-hud { opacity: 0; transition: opacity 0.28s ease 0.1s; }
+/* ── 1단계 사선 블레이드 실시간 480×270 오토플레이 캔버스 ──────────────────── */
+.fr-scene {
+  position: absolute; inset: 0; pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.24s ease 0.04s;
+}
+.fr-blade.is-active .fr-scene { opacity: 1; }
+.fr-blade-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+.fr-scene-hud { opacity: 0; transition: opacity 0.24s ease 0.08s; }
 .fr-blade.is-active .fr-scene-hud { opacity: 1; }
+.fr-scene::after,
+.fr-stage-actor-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 110px 30px rgba(220, 38, 38, 0.78),
+    inset 0 0 0 5px rgba(248, 113, 113, 0.72);
+  background: radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0) 46%, rgba(185, 28, 28, 0.34) 100%);
+  transition: opacity 0.14s ease-out;
+}
+.fr-scene.is-hurt::after,
+.fr-stage-actor-layer.is-hurt::after {
+  opacity: 1;
+}
 .fr-blades-track.is-locked .fr-scene-hud,
 .fr-blades-track.is-locked .fr-blade-live-tag { opacity: 0; visibility: hidden; }
-.fr-blades-track.is-locked .fr-blade.is-active .fr-scene-dmg { animation: none; }
+.fr-blade-live-tag { display: none; }
 
-.fr-blade-live-tag {
-  position: absolute; top: 68px; left: 76px; z-index: 8;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 11px; border-radius: 999px;
-  background: rgba(9, 10, 15, 0.68); backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(248, 250, 252, 0.92); font-size: 11px; font-weight: 700;
-  opacity: 0; transform: translateY(-4px); pointer-events: none;
-  transition: opacity 0.26s ease 0.12s, transform 0.26s ease 0.12s;
+.fr-blade-boss-hud {
+  position: absolute;
+  left: 50%;
+  top: 86px;
+  transform: translateX(-50%);
+  width: clamp(190px, 34%, 300px);
+  z-index: 7;
 }
-.fr-blade:first-child .fr-blade-live-tag { left: 124px; }
-.fr-blade.is-active .fr-blade-live-tag { opacity: 1; transform: translateY(0); }
-.fr-blade-live-dot {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: rgb(74 222 128); box-shadow: 0 0 8px rgb(74 222 128);
-  animation: frLivePulse 1.3s ease-in-out infinite;
+.fr-blade-boss-name {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(254, 226, 200, 0.94);
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.96);
+  margin-bottom: 4px;
 }
-
-/* 1. 왕도 판타지 RPG — 16비트 턴제 보스전 */
-.fr-scene-rpg-dragon {
-  position: absolute; left: 14%; top: 20%;
-  width: clamp(200px, 34vh, 330px); height: clamp(200px, 34vh, 330px);
-  filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.45));
+.fr-blade-boss-track {
+  position: relative;
+  height: 6px;
+  background: rgba(8, 10, 14, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
 }
-.fr-blade.is-active .fr-scene-rpg-dragon .fr-scene-f1 { animation: frSwapA 1.6s steps(1) infinite; }
-.fr-blade.is-active .fr-scene-rpg-dragon .fr-scene-f2 { animation: frSwapB 1.6s steps(1) infinite; }
-.fr-scene-rpg-party {
-  position: absolute; right: 17%; top: 38%;
-  display: flex; flex-direction: column; gap: 8px;
+.fr-blade-boss-trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: rgb(254 240 138);
+  transition: width 0.18s linear;
 }
-.fr-scene-rpg-char {
-  width: clamp(44px, 7.2vh, 66px); height: clamp(58px, 9.5vh, 88px);
-  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.55));
+.fr-blade-boss-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, rgb(153 27 27), rgb(239 68 68));
+  transition: width 0.12s ease-out;
 }
-.fr-scene-rpg-char:nth-child(2) { margin-left: 22px; }
-.fr-scene-rpg-char:nth-child(3) { margin-left: 8px; }
-.fr-blade.is-active .fr-scene-rpg-char { animation: frSceneBob 0.9s ease-in-out infinite; }
-.fr-blade.is-active .fr-scene-rpg-char:nth-child(2) { animation-delay: 0.25s; }
-.fr-blade.is-active .fr-scene-rpg-char:nth-child(3) { animation-delay: 0.5s; }
-.fr-scene-dmg {
-  position: absolute; left: 32%; top: 25%;
-  font-family: var(--font-mono); font-size: clamp(20px, 3vh, 28px); font-weight: 900;
-  color: rgb(253 224 71); text-shadow: 0 2px 0 rgb(124 45 18), 0 0 12px rgba(0, 0, 0, 0.8);
+.fr-blade-boss-track.is-hit,
+.fr-game-boss-track.is-hit {
+  animation: frHudShake 0.22s steps(3, end);
+  border-color: rgba(254, 240, 138, 0.85);
 }
-.fr-blade.is-active .fr-scene-dmg { animation: frDmgFloat 1.6s ease-out infinite; }
-
-/* 2. 몬스터 수집 모험 — 1:1 배틀 */
-.fr-scene-mon-hud {
-  position: absolute; left: 16%; top: 24%; min-width: 176px;
-  padding: 9px 13px; border-radius: 9px;
-  background: rgba(15, 23, 42, 0.84); border: 2px solid rgba(248, 250, 252, 0.28);
-  color: rgb(248 250 252); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+.fr-blade-player-hp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 7px;
 }
-.fr-scene-mon-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
-.fr-scene-mon-hp { height: 8px; margin-top: 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
-.fr-scene-mon-hp-fill { display: block; height: 100%; width: 74%; border-radius: 4px; background: linear-gradient(90deg, rgb(34 197 94), rgb(134 239 172)); }
-.fr-scene-mon-enemy {
-  position: absolute; right: 20%; top: 24%;
-  width: clamp(120px, 21vh, 196px); height: clamp(120px, 21vh, 196px);
-  object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.45));
+.fr-blade-player-hp.is-hit,
+.fr-game-player-hp.is-hit {
+  animation: frHudShake 0.34s steps(4, end);
 }
-.fr-blade.is-active .fr-scene-mon-enemy { animation: frMonBounce 1.1s ease-in-out infinite; }
-.fr-scene-mon-trainer {
-  position: absolute; left: 16%; bottom: 25%;
-  width: clamp(114px, 20vh, 184px); height: clamp(114px, 20vh, 184px);
-  object-fit: contain; filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5));
+.fr-blade-player-hp-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: rgb(226 232 240);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
 }
-
-/* 3. 기억을 걷는 스토리 — 황혼 벽돌 거리 컷신 */
-.fr-scene-story-glow {
-  position: absolute; inset: 0;
-  background: radial-gradient(circle at 72% 28%, rgba(251, 146, 60, 0.34), transparent 56%);
+.fr-blade-player-hp-track {
+  position: relative;
+  width: 158px;
+  height: 8px;
+  background: rgba(8, 10, 14, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.78);
 }
-.fr-scene-story-pair {
-  position: absolute; left: 50%; top: 53%; transform: translateX(-50%);
-  display: flex; align-items: flex-end; gap: clamp(28px, 4vw, 44px);
+.fr-blade-player-hp.is-hit .fr-blade-player-hp-track,
+.fr-game-player-hp.is-hit .fr-game-player-hp-track {
+  border-color: rgb(248 113 113);
+  box-shadow: 0 0 14px rgba(239, 68, 68, 0.75);
 }
-.fr-scene-story-char {
-  width: clamp(50px, 8.2vh, 76px); height: clamp(66px, 11vh, 100px);
-  object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.55));
+.fr-blade-player-hp-trail,
+.fr-game-player-hp-trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: rgb(251 146 60);
+  transition: width 0.22s linear;
 }
-.fr-scene-story-emote {
-  position: absolute; left: 50%; top: 43%; transform: translateX(-50%);
-  padding: 4px 12px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92); color: rgb(30 27 75);
-  font-size: 13px; font-weight: 800; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+.fr-blade-player-hp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, rgb(22 163 74), rgb(74 222 128));
+  transition: width 0.1s ease-out;
 }
-.fr-blade.is-active .fr-scene-story-emote { animation: frSceneBob 1.8s ease-in-out infinite; }
-.fr-scene-petal {
-  position: absolute; width: 8px; height: 6px; border-radius: 60% 0 60% 0;
-  background: rgb(251 207 232); opacity: 0;
+.fr-blade-player-hp-fill.is-warn,
+.fr-game-player-hp-fill.is-warn {
+  background: linear-gradient(90deg, rgb(217 119 6), rgb(250 204 21));
 }
-.fr-blade.is-active .fr-scene-petal { animation: frPetalFall 4.2s linear infinite; }
-.fr-scene-p1 { left: 26%; top: 10%; animation-delay: 0s; }
-.fr-scene-p2 { left: 48%; top: 6%; animation-delay: 1.1s; }
-.fr-scene-p3 { left: 68%; top: 14%; animation-delay: 2.3s; }
-.fr-scene-p4 { left: 36%; top: 20%; animation-delay: 3.1s; }
-
-/* 4. 고난이도 액션 RPG — 화산 보스전 + 화톳불 */
-.fr-scene-souls-glow {
-  position: absolute; left: 10%; top: 44%; width: 220px; height: 220px;
-  background: radial-gradient(circle, rgba(251, 146, 60, 0.48) 0%, transparent 68%);
+.fr-blade-player-hp-fill.is-danger,
+.fr-game-player-hp-fill.is-danger {
+  background: linear-gradient(90deg, rgb(185 28 28), rgb(248 113 113));
 }
-.fr-blade.is-active .fr-scene-souls-glow { animation: frFireFlicker 0.7s ease-in-out infinite alternate; }
-.fr-scene-boss-bar {
-  position: absolute; left: 50%; top: 21%; transform: translateX(-50%);
-  width: clamp(220px, 34%, 320px); text-align: center;
+.fr-blade-player-hp-num,
+.fr-game-player-hp-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 900;
+  min-width: 50px;
+  color: rgb(248 250 252);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
 }
-.fr-scene-boss-name { font-size: 12px; font-weight: 700; color: rgba(254, 215, 170, 0.94); letter-spacing: 0.08em; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9); }
-.fr-scene-boss-hp { height: 7px; margin-top: 5px; background: rgba(0, 0, 0, 0.65); border: 1px solid rgba(255, 255, 255, 0.22); }
-.fr-scene-boss-hp-fill { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, rgb(153 27 27), rgb(239 68 68)); }
-.fr-scene-souls-camp {
-  position: absolute; left: 17%; top: 53%;
-  width: clamp(54px, 8.6vh, 84px); height: clamp(54px, 8.6vh, 84px);
+.fr-blade-player-hp.is-hit .fr-blade-player-hp-num,
+.fr-game-player-hp.is-hit .fr-game-player-hp-num {
+  color: rgb(254 202 202);
 }
-.fr-blade.is-active .fr-scene-souls-camp .fr-scene-f1 { animation: frSwapA 0.45s steps(1) infinite; }
-.fr-blade.is-active .fr-scene-souls-camp .fr-scene-f2 { animation: frSwapB 0.45s steps(1) infinite; }
-.fr-scene-souls-knight {
-  position: absolute; left: 31%; top: 44%; transform: scaleX(-1);
-  width: clamp(86px, 14vh, 134px); height: clamp(86px, 14vh, 134px);
-  filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.65));
+@keyframes frHudShake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, 1px); }
+  50% { transform: translate(4px, -1px); }
+  75% { transform: translate(-2px, 1px); }
+  100% { transform: translate(0, 0); }
 }
-.fr-blade.is-active .fr-scene-souls-knight .fr-scene-f1 { animation: frSwapA 1.1s steps(1) infinite; }
-.fr-blade.is-active .fr-scene-souls-knight .fr-scene-f2 { animation: frSwapB 1.1s steps(1) infinite; }
-.fr-scene-souls-boss {
-  position: absolute; right: 16%; top: 26%; transform: scaleX(-1);
-  width: clamp(168px, 28vh, 270px); height: clamp(168px, 28vh, 270px);
-  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.65));
+.fr-blade-dialog {
+  position: absolute;
+  left: 50%;
+  bottom: 162px;
+  transform: translate(-50%, 6px);
+  width: min(440px, 76%);
+  padding: 11px 15px 13px;
+  background: rgba(11, 15, 28, 0.94);
+  border: 2px solid rgba(248, 250, 252, 0.86);
+  box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.95), 0 10px 28px rgba(0, 0, 0, 0.72);
+  border-radius: 2px;
+  z-index: 7;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
-.fr-blade.is-active .fr-scene-souls-boss .fr-scene-f1 { animation: frSwapA 1.3s steps(1) infinite; }
-.fr-blade.is-active .fr-scene-souls-boss .fr-scene-f2 { animation: frSwapB 1.3s steps(1) infinite; }
-
-/* 5. 심야 추격 호러 — 암전 학교 복도 + 손전등 광원 */
-.fr-scene-horror-cone {
-  position: absolute; left: 25%; top: 44%;
-  width: clamp(280px, 46vw, 480px); height: clamp(200px, 34vh, 320px);
-  background: conic-gradient(from 72deg at 10% 52%, transparent 0deg, rgba(254, 249, 195, 0.30) 12deg, rgba(254, 240, 138, 0.09) 28deg, transparent 42deg);
-  transform-origin: 10% 52%;
+.fr-blade.is-active .fr-blade-dialog.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
-.fr-blade.is-active .fr-scene-horror-cone { animation: frConeSweep 3.2s ease-in-out infinite alternate; }
-.fr-scene-horror-hero {
-  position: absolute; left: 26%; top: 57%;
-  width: clamp(46px, 7.6vh, 72px); height: clamp(62px, 10vh, 96px);
-  object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.85));
+.fr-blade-dialog-speaker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgb(253 224 71);
+  margin-bottom: 4px;
 }
-.fr-scene-horror-ghost {
-  position: absolute; right: 20%; top: 38%;
-  width: clamp(106px, 18vh, 172px); height: clamp(106px, 18vh, 172px);
-  filter: drop-shadow(0 0 16px rgba(148, 163, 184, 0.42));
+.fr-blade-dialog-text {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: rgb(248 250 252);
+  min-height: 19px;
+  word-break: keep-all;
 }
-.fr-scene-horror-ghost img { transform: scaleX(-1); }
-.fr-blade.is-active .fr-scene-horror-ghost { animation: frGhostDrift 2.6s ease-in-out infinite; }
-.fr-blade.is-active .fr-scene-horror-ghost .fr-scene-f1 { animation: frSwapA 1.4s steps(1) infinite; }
-.fr-blade.is-active .fr-scene-horror-ghost .fr-scene-f2 { animation: frSwapB 1.4s steps(1) infinite; }
-
-@keyframes frLivePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-@keyframes frSwapA { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
-@keyframes frSwapB { 0%, 55% { opacity: 0; } 56%, 100% { opacity: 1; } }
-@keyframes frSceneBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-@keyframes frMonBounce { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-9px) scaleY(1.03); } }
-@keyframes frDmgFloat {
-  0%, 45% { opacity: 0; transform: translateY(8px); }
-  55% { opacity: 1; transform: translateY(-2px); }
-  90% { opacity: 1; transform: translateY(-16px); }
-  100% { opacity: 0; transform: translateY(-20px); }
-}
-@keyframes frPetalFall {
-  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
-  15% { opacity: 0.9; }
-  85% { opacity: 0.8; }
-  100% { opacity: 0; transform: translate(56px, 320px) rotate(160deg); }
-}
-@keyframes frFireFlicker { from { opacity: 0.72; transform: scale(0.95); } to { opacity: 1; transform: scale(1.06); } }
-@keyframes frConeSweep { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
-@keyframes frGhostDrift { 0%, 100% { transform: translate(0, 0); opacity: 0.76; } 50% { transform: translate(-20px, -10px); opacity: 1; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .fr-blade-live-dot,
-  .fr-blade.is-active .fr-scene .fr-scene-f1,
-  .fr-blade.is-active .fr-scene .fr-scene-f2,
-  .fr-blade.is-active .fr-scene-rpg-char,
-  .fr-blade.is-active .fr-scene-dmg,
-  .fr-blade.is-active .fr-scene-mon-enemy,
-  .fr-blade.is-active .fr-scene-story-emote,
-  .fr-blade.is-active .fr-scene-petal,
-  .fr-blade.is-active .fr-scene-souls-glow,
-  .fr-blade.is-active .fr-scene-horror-cone,
-  .fr-blade.is-active .fr-scene-horror-ghost { animation: none; }
-  .fr-blade.is-active .fr-scene .fr-scene-f2 { opacity: 0; }
+.fr-blade-dialog-next {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  font-size: 9px;
+  color: rgba(248, 250, 252, 0.86);
+  animation: frDialogBlink 0.9s steps(2, end) infinite;
 }
 .fr-blade-vignette {
   position: absolute;
   inset: 0;
-  z-index: 6;
+  z-index: 4;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(7, 8, 12, 0.46) 0%, transparent 28%, rgba(7, 8, 12, 0.24) 52%, rgba(7, 8, 12, 0.78) 74%, rgba(7, 8, 12, 0.96) 100%);
 }
@@ -369,12 +379,13 @@
   position: absolute;
   left: 0; right: 0; bottom: 0;
   z-index: 9;
-  height: 2px;
-  background: var(--fr-blade-tone, #93c5fd);
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--fr-blade-tone, #93c5fd), rgba(255, 255, 255, 0.85), var(--fr-blade-tone, #93c5fd), transparent);
+  box-shadow: 0 0 18px var(--fr-blade-tone, #93c5fd);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
-.fr-blade.is-active .fr-blade-line { opacity: 0.9; }
+.fr-blade.is-active .fr-blade-line { opacity: 0.95; }
 
 .fr-blade-spine {
   position: absolute;
@@ -389,10 +400,14 @@
 .fr-blade-spine span {
   writing-mode: vertical-rl;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: rgba(255, 255, 255, 0.72);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
   white-space: nowrap;
 }
 
@@ -419,84 +434,1067 @@
 .fr-blades-track.is-locked .fr-blade.is-active .fr-blade-copy { opacity: 0; pointer-events: none; }
 .fr-blade-copy-left { display: flex; flex-direction: column; gap: 6px; max-width: 400px; }
 .fr-blade-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--fr-blade-tone, #93c5fd); }
-.fr-blade-title { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; color: #ffffff; text-shadow: 0 3px 16px rgba(0, 0, 0, 0.72); }
-.fr-blade-desc { margin: 0; font-size: 14px; color: rgba(241, 245, 249, 0.86); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
+.fr-blade-title { margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; word-break: keep-all; color: rgb(255 255 255); text-shadow: 0 3px 16px rgba(0, 0, 0, 0.72); }
+.fr-blade-desc { margin: 0; font-size: 14px; line-height: 1.45; word-break: keep-all; color: rgba(241, 245, 249, 0.86); text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85); }
 
 .fr-pick-btn {
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(255, 255, 255, 0.95);
-  color: #090a0f;
+  border: 0;
+  border-bottom: 2px solid var(--fr-blade-tone, rgb(147 197 253));
+  background: rgb(255 255 255);
+  color: rgb(9 10 15);
   font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 10px 20px;
-  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  padding: 11px 24px;
+  border-radius: 4px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: transform 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.44);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, opacity 0.15s ease;
 }
-.fr-pick-btn:hover:not(:disabled) { transform: translateY(-1px); background: #ffffff; }
+.fr-pick-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--fr-blade-tone, rgb(147 197 253)) 18%, rgb(255 255 255));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.54), 0 0 24px color-mix(in srgb, var(--fr-blade-tone, rgb(147 197 253)) 34%, transparent);
+}
 .fr-pick-btn:disabled { opacity: 0.55; cursor: progress; }
 
-/* ── 2단계: 미니멀 3키워드 조합 시트 ─────────────────────────────────────── */
-.fr-sheet {
+/* ── 2단계: 실제 무대 맵 배경 + 크리스탈 글래스 3키워드 조합 시트 ───────── */
+.fr-blades-track.has-stage-backdrop .fr-scene {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+.fr-stage-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 0.34s ease;
+}
+.fr-stage-backdrop.is-visible { opacity: 1; }
+.fr-stage-backdrop-img {
+  position: absolute;
+  inset: -14px;
+  background-size: cover;
+  background-position: center 42%;
+  image-rendering: pixelated;
+  opacity: 0;
+  transform: translate3d(var(--fr-cam-x, 0px), var(--fr-cam-y, 0px), 0) scale(1.04);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+.fr-stage-backdrop-img.is-front {
+  opacity: 1;
+  transform: translate3d(var(--fr-cam-x, 0px), var(--fr-cam-y, 0px), 0) scale(1.02);
+}
+.fr-stage-backdrop-aura { display: none; }
+.fr-stage-backdrop[data-blade="horror"] .fr-stage-backdrop-img { filter: saturate(0.85) brightness(0.92) contrast(1.05); }
+.fr-stage-backdrop[data-blade="souls"] .fr-stage-backdrop-img { filter: saturate(0.92) brightness(0.84) contrast(1.08); }
+.fr-stage-backdrop[data-blade="story"] .fr-stage-backdrop-img { filter: sepia(0.08) saturate(1.08) brightness(0.92); }
+.fr-stage-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  z-index: 13;
+  pointer-events: none;
+}
+.fr-stage-backdrop-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 36% at 14% 14%, rgba(6, 8, 14, 0.72) 0%, rgba(6, 8, 14, 0.24) 55%, transparent 100%),
+    radial-gradient(ellipse 30% 22% at 88% 12%, rgba(6, 8, 14, 0.64) 0%, transparent 100%),
+    linear-gradient(180deg, rgba(6, 8, 14, 0.44) 0%, transparent 18%, transparent 72%, rgba(6, 8, 14, 0.84) 90%, rgba(6, 8, 14, 0.96) 100%);
+}
+.fr-stage-actor-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+.fr-stage-actor-layer.is-visible { opacity: 1; }
+
+/* ── 2단계 실제 인게임 HUD (보스 체력바 · 16비트 대사창 · 데미지 팝업 · 키 안내) ── */
+.fr-game-boss-hud {
   position: absolute;
   left: 50%;
-  bottom: 28px;
-  width: min(860px, calc(100% - 48px));
-  max-height: calc(100% - 76px);
-  overflow-y: auto;
-  z-index: 30;
-  background: rgba(11, 13, 20, 0.88);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  padding: 18px 20px;
+  top: 74px;
+  transform: translateX(-50%);
+  width: clamp(220px, 28vw, 340px);
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+.fr-game-boss-hud.is-visible { opacity: 1; }
+.fr-game-boss-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: rgba(254, 226, 200, 0.94);
+  text-align: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.96);
+  margin-bottom: 4px;
+}
+.fr-game-boss-track {
+  position: relative;
+  height: 7px;
+  background: rgba(8, 10, 14, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.72);
+}
+.fr-game-boss-trail {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: rgb(254 240 138);
+  transition: width 0.08s linear;
+}
+.fr-game-boss-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, rgb(153 27 27), rgb(239 68 68));
+  transition: width 0.12s ease-out;
+}
+.fr-game-player-hp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.fr-game-player-hp-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: rgb(226 232 240);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
+}
+.fr-game-player-hp-track {
+  position: relative;
+  width: 192px;
+  height: 9px;
+  background: rgba(8, 10, 14, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+}
+.fr-game-player-hp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(90deg, rgb(22 163 74), rgb(74 222 128));
+  transition: width 0.1s ease-out;
+}
+.fr-game-dialog {
+  position: absolute;
+  left: 50%;
+  bottom: 162px;
+  transform: translate(-50%, 8px);
+  width: min(560px, calc(100% - 72px));
+  padding: 14px 18px 16px;
+  background: rgba(11, 15, 28, 0.94);
+  border: 2px solid rgba(248, 250, 252, 0.86);
+  box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.95), 0 12px 32px rgba(0, 0, 0, 0.76);
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+.fr-game-dialog.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.fr-game-dialog-speaker {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgb(253 224 71);
+  margin-bottom: 5px;
+}
+.fr-game-dialog-text {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgb(248 250 252);
+  min-height: 22px;
+  word-break: keep-all;
+}
+.fr-game-dialog-next {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 10px;
+  color: rgba(248, 250, 252, 0.86);
+  animation: frDialogBlink 0.9s steps(2, end) infinite;
+}
+@keyframes frDialogBlink {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.2; transform: translateY(2px); }
+}
+.fr-game-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 166px;
+  transform: translate(-50%, 6px);
+  padding: 6px 14px;
+  background: rgba(9, 12, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+  color: rgb(248 250 252);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fr-game-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.fr-game-pop-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fr-game-pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 900;
+  color: rgb(255 255 255);
+  text-shadow:
+    -2px -2px 0 rgb(10 12 20),
+    2px -2px 0 rgb(10 12 20),
+    -2px 2px 0 rgb(10 12 20),
+    2px 2px 0 rgb(10 12 20),
+    0 4px 10px rgba(0, 0, 0, 0.98);
+  white-space: nowrap;
+  animation: frGamePop 1.1s ease-out forwards;
+}
+.fr-game-pop.is-crit {
+  font-size: 32px;
+  color: rgb(253 224 71);
+}
+.fr-game-pop.is-loot {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgb(167 243 208);
+}
+.fr-game-pop.is-hurt {
+  font-size: 32px;
+  color: rgb(255 96 96);
+  text-shadow:
+    -2px -2px 0 rgb(40 5 10),
+    2px -2px 0 rgb(40 5 10),
+    -2px 2px 0 rgb(40 5 10),
+    2px 2px 0 rgb(40 5 10),
+    0 0 18px rgba(239, 68, 68, 0.95);
+}
+.fr-game-pop.is-dodge {
+  font-size: 13.5px;
+  color: rgb(103 232 249);
+}
+@keyframes frGamePop {
+  0% { opacity: 1; transform: translate(-50%, -4px) scale(1.22); }
+  16% { opacity: 1; transform: translate(-50%, -10px) scale(1.06); }
+  82% { opacity: 1; transform: translate(-50%, -22px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -30px) scale(0.95); }
+}
+.fr-game-ctrl-hint {
+  position: absolute;
+  left: 36px;
+  bottom: 158px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(248, 250, 252, 0.78);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.96);
+  transition: opacity 0.45s ease;
+}
+.fr-game-ctrl-hint.is-faded { opacity: 0; }
+.fr-stage-actor {
+  position: absolute;
+  transform: translate(-50%, -82%);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  will-change: left, top;
+}
+.fr-actor-sprite-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: transform 0.12s ease;
+}
+.fr-stage-actor.is-left .fr-actor-sprite {
+  transform: scaleX(-1);
+}
+.fr-actor-sprite {
+  height: 70px;
+  width: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.78));
+  animation: frActorIdle 1.6s ease-in-out infinite;
+}
+.fr-stage-actor.is-walking .fr-actor-sprite {
+  animation: frActorWalk 0.24s steps(2, end) infinite;
+}
+.fr-stage-actor.is-hop .fr-actor-sprite-wrap {
+  animation: frActorHop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fr-actor-shadow {
+  position: absolute;
+  bottom: -3px;
+  width: 44px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.22) 55%, transparent 78%);
+}
+.fr-actor-bubble {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 6px) scale(0.95);
+  width: max-content;
+  max-width: 248px;
+  padding: 6px 11px;
+  border-radius: 2px;
+  background: rgba(10, 12, 18, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.56);
+  color: rgb(248 250 252);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.38;
+  text-align: center;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
   opacity: 0;
-  transform: translate(-50%, 18px);
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fr-actor-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(10, 13, 22, 0.9);
+}
+.fr-actor-bubble.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+.fr-actor-emote {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  right: -14px;
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--fr-blade-tone, rgb(254 240 138));
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  transform: translateY(4px) scale(0.6);
+}
+.fr-actor-emote.is-pop {
+  animation: frEmotePop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.fr-stage-ripple {
+  position: absolute;
+  width: 38px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--fr-blade-tone, rgb(147 197 253));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--fr-blade-tone, rgb(147 197 253)) 65%, transparent);
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fr-stage-ripple.is-ping {
+  animation: frStageRipple 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.fr-stage-walk-hint {
+  position: absolute;
+  left: 56%;
+  top: 61%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.45;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.fr-stage-walk-hint kbd {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(9, 11, 18, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(241, 245, 249, 0.85);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+}
+.fr-stage-walk-hint.is-dismissed {
+  opacity: 0;
+  transform: translate(-50%, 6px);
+}
+@keyframes frActorIdle {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@keyframes frActorWalk {
+  0% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+  100% { translate: 0 0; }
+}
+@keyframes frActorHop {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-18px) scale(1.08, 0.94); }
+  70% { transform: translateY(2px) scale(0.95, 1.05); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes frEmotePop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.4); }
+  25% { opacity: 1; transform: translateY(-10px) scale(1.25); }
+  70% { opacity: 1; transform: translateY(-14px) scale(1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(0.85); }
+}
+@keyframes frStageRipple {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.75); }
+}
+.fr-stage-pill {
+  position: absolute;
+  top: 70px;
+  right: 36px;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 2px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-right: 2px solid var(--fr-blade-tone, rgb(147 197 253));
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.94);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.fr-stage-pill.is-visible { opacity: 1; transform: translateY(0); }
+.fr-stage-pill-dot { display: none; }
+.fr-stage-pill-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--fr-blade-tone, rgb(147 197 253));
+}
+.fr-stage-pill-name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: rgb(248 250 252);
+}
+
+/* ── 2단계: 풀스크린 시네마틱 디렉터 스테이지 (모달 박스 제거) ──────────── */
+.fr-sheet {
+  position: absolute;
+  inset: 54px 0 0 0;
+  z-index: 30;
+  padding: 18px 36px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .fr-sheet.is-open {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translateY(0);
   pointer-events: auto;
 }
-.fr-sheet-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.fr-sheet-title { margin: 0; font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; }
-.fr-ghost-pill {
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(248, 250, 252, 0.88);
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 7px 13px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.14s, transform 0.12s;
+.fr-dir-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 480px) auto;
+  justify-content: space-between;
+  align-items: start;
+  gap: 28px;
 }
-.fr-ghost-pill:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
-.fr-ghost-pill:active:not(:disabled) { transform: scale(0.97); }
-.fr-ghost-pill:disabled { opacity: 0.45; cursor: default; }
+.fr-dir-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.fr-dir-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.fr-dir-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0 0 14px;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(241, 245, 249, 0.78);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+.fr-dir-synopsis {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 470px;
+}
+.fr-headline-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.16s ease;
+}
+.fr-headline-slot:hover { border-bottom-color: rgba(255, 255, 255, 0.24); }
+.fr-headline-slot:focus-within { border-bottom-color: rgba(255, 255, 255, 0.75); }
+.fr-headline-slot.is-rolling .fr-slot-input { animation: frSlotRoll 0.22s ease; }
+.fr-headline-slot .fr-slot-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  color: rgb(255 255 255);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.92);
+}
+.fr-headline-slot .fr-slot-btns {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.fr-headline-slot:hover .fr-slot-btns,
+.fr-headline-slot:focus-within .fr-slot-btns,
+.fr-headline-slot.is-locked .fr-slot-btns {
+  opacity: 1;
+}
+.fr-token {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 4px 2px 6px 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+  transition: border-color 0.18s;
+}
+.fr-token:hover { border-bottom-color: rgba(255, 255, 255, 0.36); }
+.fr-token:focus-within { border-bottom-color: rgb(255 255 255); }
+.fr-token.is-locked { border-bottom-color: rgba(255, 255, 255, 0.52); }
+.fr-token.is-rolling .fr-slot-input { animation: frSlotRoll 0.22s ease; }
+.fr-token-role {
+  display: inline-block;
+  flex: none;
+  min-width: 30px;
+  padding: 0;
+  color: rgba(203, 213, 225, 0.68);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+}
+.fr-token .fr-slot-input {
+  flex: 1 1 auto;
+  min-width: 140px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(248, 250, 252, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+.fr-token .fr-slot-btns,
+.fr-slot.is-hero .fr-slot-btns {
+  opacity: 0;
+  transition: opacity 0.16s ease;
+}
+.fr-token:hover .fr-slot-btns,
+.fr-token:focus-within .fr-slot-btns,
+.fr-token.is-locked .fr-slot-btns,
+.fr-hero-pod:hover .fr-slot-btns,
+.fr-slot.is-hero:focus-within .fr-slot-btns,
+.fr-slot.is-hero.is-locked .fr-slot-btns {
+  opacity: 1;
+}
+.fr-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
-.fr-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.fr-slot {
-  background: rgba(255, 255, 255, 0.05);
+/* ── 우측 상단: 프레임리스 주인공 스트립 (글래스 카드·네온 링·레이저 스캔 제거) ── */
+.fr-hero-pod {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.fr-hero-pod::before { display: none; }
+.fr-hero-pod.is-dragover .fr-hero-stage {
+  outline: 1.5px solid rgb(255 255 255);
+}
+.fr-hero-stage {
+  position: relative;
+  flex: none;
+  height: 58px;
+  min-width: 58px;
+  padding: 0 6px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: rgba(8, 10, 16, 0.52);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  padding: 11px 13px 13px;
+  transition: border-color 0.16s, background-color 0.16s;
+}
+.fr-hero-stage:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(8, 10, 16, 0.72);
+}
+.fr-hero-cam-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+.fr-hero-cam-pill {
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: rgba(226, 232, 240, 0.84);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 1px 0;
+  border-radius: 0;
+  cursor: pointer;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+  transition: color 0.14s, border-color 0.14s;
+}
+.fr-hero-cam-pill:hover {
+  color: rgb(255 255 255);
+  border-bottom-color: rgb(255 255 255);
+}
+.fr-hero-cam-del {
+  border: 0;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.56);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+  transition: color 0.14s;
+}
+.fr-hero-cam-del:hover { color: rgb(248 113 113); }
+.fr-hero-stage-sprite {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.75));
+}
+.fr-hero-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px;
+}
+.fr-hero-pair-arrow {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.62);
+}
+.fr-hero-stage-photo {
+  width: 42px;
+  height: 42px;
+  border-radius: 2px;
+  object-fit: cover;
+  object-position: center 22%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+.fr-hero-stage-sprite.is-transformed {
+  height: 46px;
+}
+.fr-slot.is-hero {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  gap: 2px;
+  min-width: 176px;
+}
+.fr-slot.is-hero .fr-slot-role {
+  color: rgba(203, 213, 225, 0.64);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.92);
+}
+.fr-slot.is-hero .fr-slot-input {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: rgb(255 255 255);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+
+/* ── 하단: 프레임리스 에지 필름스트립 + 만들기 버튼 (모달 독 박스 제거) ────── */
+.fr-dir-dock {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 20px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.fr-dir-dock-cta {
+  display: flex;
+  align-items: center;
+}
+.fr-dir-dock-cta .fr-pick-btn {
+  padding: 15px 30px;
+  font-size: 14.5px;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  border-radius: 3px;
+  border-bottom: 0;
+}
+
+.fr-sheet-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 4px;
+}
+.fr-ghost-pill {
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+  color: rgba(226, 232, 240, 0.72);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  padding: 4px 0;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  transition: color 0.15s, border-color 0.15s, transform 0.12s;
+}
+.fr-ghost-pill.is-active {
+  border-bottom-color: var(--fr-blade-tone, rgb(255 255 255));
+  color: rgb(255 255 255);
+}
+.fr-ghost-pill:hover:not(:disabled) {
+  color: rgb(255 255 255);
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+.fr-ghost-pill.is-back:hover:not(:disabled) {
+  transform: translateX(-2px);
+}
+.fr-ghost-pill:active:not(:disabled) { opacity: 0.78; }
+.fr-ghost-pill:disabled { opacity: 0.4; cursor: default; }
+
+.fr-stage-picker {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color 0.16s, background-color 0.16s;
 }
-.fr-slot:focus-within { border-color: rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.09); }
-.fr-slot.is-locked { border-color: var(--fr-blade-tone, rgba(255, 255, 255, 0.55)); background: rgba(255, 255, 255, 0.08); }
+.fr-stage-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.fr-stage-picker-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: rgba(226, 232, 240, 0.78);
+  letter-spacing: 0.01em;
+}
+.fr-stage-scopes {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+}
+.fr-stage-scope {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: rgba(203, 213, 225, 0.56);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 2px 0 4px;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.fr-stage-scope:hover:not(:disabled) { color: rgba(255, 255, 255, 0.88); }
+.fr-stage-scope.is-active {
+  background: transparent;
+  color: rgb(255 255 255);
+  border-bottom-color: var(--fr-blade-tone, rgb(255 255 255));
+}
+.fr-stage-strip.is-genre {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+.fr-stage-strip.is-all {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+.fr-stage-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgb(15 23 42);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
+}
+.fr-stage-strip.is-all .fr-stage-card {
+  flex: 0 0 144px;
+  width: 144px;
+}
+.fr-stage-card:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.58);
+  transform: translateY(-2px);
+}
+.fr-stage-card.is-selected {
+  border-color: rgb(255 255 255);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85), 0 8px 20px rgba(0, 0, 0, 0.65);
+}
+.fr-stage-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+.fr-stage-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(7, 8, 12, 0.92) 100%);
+  pointer-events: none;
+}
+.fr-stage-card-tag { display: none; }
+.fr-stage-card-name {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 6px;
+  color: rgb(255 255 255);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.96);
+  pointer-events: none;
+}
+
+.fr-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fr-slot {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 14px;
+  padding: 11px 13px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: border-color 0.16s, background-color 0.16s, box-shadow 0.16s;
+}
+.fr-slot:focus-within {
+  border-color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.085);
+}
+.fr-slot.is-locked {
+  border-color: color-mix(in srgb, var(--fr-blade-tone, rgb(255 255 255)) 68%, rgba(255, 255, 255, 0.2));
+  background: color-mix(in srgb, var(--fr-blade-tone, rgb(255 255 255)) 8%, rgba(255, 255, 255, 0.05));
+}
+.fr-slot.is-dragover {
+  border-color: var(--fr-blade-tone, rgb(196 181 253));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fr-blade-tone, rgb(196 181 253)) 45%, transparent);
+}
+.fr-hero-photo-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 2px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px dashed color-mix(in srgb, var(--fr-blade-tone, rgb(196 181 253)) 52%, rgba(255, 255, 255, 0.2));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--fr-blade-tone, rgb(168 85 247)) 16%, transparent), rgba(255, 255, 255, 0.04));
+  color: rgba(241, 245, 249, 0.92);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.12s;
+}
+.fr-hero-photo-btn:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--fr-blade-tone, rgb(196 181 253));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--fr-blade-tone, rgb(168 85 247)) 26%, transparent), rgba(255, 255, 255, 0.08));
+}
+.fr-hero-photo-ico { font-size: 12px; line-height: 1; flex: none; }
+.fr-hero-photo-cta { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fr-hero-photo-pill {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(9, 10, 15, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--fr-blade-tone, rgb(196 181 253));
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.fr-hero-photo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 5px 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--fr-blade-tone, rgb(168 85 247)) 14%, rgba(9, 11, 18, 0.72));
+  border: 1px solid color-mix(in srgb, var(--fr-blade-tone, rgb(168 85 247)) 52%, rgba(255, 255, 255, 0.16));
+}
+.fr-hero-photo-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+}
+.fr-hero-photo-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.fr-hero-photo-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgb(255 255 255);
+  line-height: 1.2;
+}
+.fr-hero-photo-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--fr-blade-tone, rgb(196 181 253));
+  line-height: 1.25;
+}
+.fr-hero-photo-act,
+.fr-hero-photo-del {
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(248, 250, 252, 0.88);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 7px;
+  cursor: pointer;
+  flex: none;
+}
+.fr-hero-photo-del { padding: 3px 6px; font-size: 13px; line-height: 1; }
+.fr-hero-photo-act:hover,
+.fr-hero-photo-del:hover { background: rgba(255, 255, 255, 0.2); color: rgb(255 255 255); }
 .fr-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .fr-slot-role { font-size: 11px; font-weight: 700; color: rgba(203, 213, 225, 0.68); }
 .fr-slot-btns { display: inline-flex; align-items: center; gap: 3px; }
@@ -538,9 +1536,44 @@
   100% { opacity: 1; transform: translateY(0); }
 }
 
+.fr-sheet-preview {
+  margin: 0;
+  padding: 6px 11px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 999px;
+  background: rgba(9, 11, 18, 0.54);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: rgba(226, 232, 240, 0.82);
+  font-size: 11.5px;
+  line-height: 1.4;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.fr-sheet-preview-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fr-sheet-preview-badge {
+  flex: none;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fr-blade-tone, rgb(196 181 253)) 20%, rgba(9, 10, 15, 0.6));
+  border: 1px solid color-mix(in srgb, var(--fr-blade-tone, rgb(196 181 253)) 48%, transparent);
+  color: rgb(255 255 255);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fr-sheet-preview-badge[hidden] { display: none; }
 .fr-sheet-error { margin: 0; font-size: 12.5px; color: #fda4af; }
 .fr-sheet-error[hidden] { display: none; }
-.fr-sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fr-sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.fr-sheet-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 /* ── 기존 프롬프트 홈 · 내 게임 · 예제 ─────────────────────────────────── */
 .fr-main {
@@ -661,6 +1694,12 @@ details.fr-builtin > .fr-builtin-row { margin-top: var(--space-2); }
   background: var(--bg-overlay); color: var(--danger); font-size: var(--font-13); box-shadow: var(--shadow-pop);
 }
 
+@media (max-width: 960px) {
+  .fr-brand-hint { display: none; }
+  .fr-dir-main { grid-template-columns: 1fr; gap: 18px; }
+  .fr-dir-dock { grid-template-columns: 1fr; }
+}
+
 @media (max-width: 720px) {
   .fr-blades-track { left: 0; right: 0; flex-direction: column; }
   .fr-blade { transform: none; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.11); }
@@ -673,6 +1712,7 @@ details.fr-builtin > .fr-builtin-row { margin-top: var(--space-2); }
   .fr-blade:first-child .fr-blade-copy,
   .fr-blade:last-child .fr-blade-copy { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; }
   .fr-blade-title { font-size: 24px; }
+  .fr-stage-strip.is-genre { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fr-slots { grid-template-columns: 1fr; }
 }
 

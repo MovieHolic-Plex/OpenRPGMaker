@@ -1,8 +1,8 @@
 // editor/panels/canvasCommandBar.ts
-// 안 D(퀵액션 + ⌘K 분리, 2026-12-01):
 // 평상시에는 우하단 조수 패널이 유일한 상시 입력창이며, 슬림 하단 바(.is-slim)는 숨어 있어 중복 입력창이 뜨지 않는다.
 // 아래 두 순간에만 하단 중앙에 나타난다:
-//  1) 영역을 드래그했을 때(.has-selection) — selection-action-chips 가 꽂혀 원클릭 퀵 액션 바로 뜬다.
+//  1) 영역을 드래그했을 때(.has-selection) — selection-action-chips 가 꽂혀 프롬프트 입력이 먼저 뜨고,
+//     바 위 미니 글리프 독(빈 입력일 때만 표시)에서 맵 디렉팅·NPC 추가·몹 조우·구역 태그를 1클릭으로 연다.
 //  2) 빠른 지시(Ctrl/Cmd+Shift+K 또는 ⌘K 「조수: 빠른 지시 바 열기」)를 열었을 때(.is-quick-open) —
 //     한 줄 입력 스포트라이트로 떴다가 Enter(전송)·Esc·바깥 클릭 시 다시 사라진다.
 // 진행 중인 일은 바 바로 위 한 줄(canvasLiveLine.ts)이 말한다.

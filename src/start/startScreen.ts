@@ -424,8 +424,15 @@ export function mountStartScreen(host: HTMLElement, bridge: OprnBridgeStart | un
     if (!bridge) throw new Error(DESKTOP_ONLY_CREATE);
     const connected = await ensureAiConnected(selection.blade.title);
     const { brief, title, sentence } = firstRunBladeBrief(selection);
+    const heroPhoto = selection.heroPhoto;
+    const heroPhotoName = selection.keywords[1].trim() || "주인공";
     await launcherBriefHandler(bridge, {
-      ensureAiConnected: async () => connected, goEditor, storage: window.sessionStorage, allowWithoutAi: true, firstBuildText: sentence,
+      ensureAiConnected: async () => connected,
+      goEditor,
+      storage: window.sessionStorage,
+      allowWithoutAi: true,
+      firstBuildText: sentence,
+      ...(heroPhoto ? { referenceImages: [heroPhoto], heroPhoto, heroPhotoName } : {}),
     })(brief, title);
   });
   // 2026-11-04 Studio/런타임 분리(B안 · PR3): 홈은 처음 온 사람이든 다시 온 사람이든 프롬프트 한 장이다.
