@@ -144,16 +144,21 @@ export function recordMapVqaLedger(book: VqaFinding[], store: TodoStore, round: 
   for (const f of book) {
     if (!seen.has(f) && photographed(round, f.defect)) {
       f.gone = true;
+      const live = f.itemId ? store.get(f.itemId) : undefined;
+      if (live && live.status !== "dropped" && live.status !== "completed") {
+        store.done(live, { pass: true, detail: `화면 검수 ${round.round}판에서 사라짐` }, "auto");
+      }
     }
   }
 }
 
-/** 보정이 맵을 기준선 상태로 되돌려 바뀐 맵이 0개가 되었을 때, 이번 턴 mapVqa 가 기록한 맵 결함을 사라짐으로 정리한다. */
-export function clearMapVqaLedger(book: VqaFinding[]): void {
+/** 보정이 일부 또는 모든 맵을 기준선 상태로 되돌렸을 때, 더 이상 변경되지 않은(changedMapIds 밖의) 맵 결함을 사라짐으로 정리한다. */
+export function clearMapVqaLedger(book: VqaFinding[], changedMapIds?: ReadonlySet<string>): void {
   for (const f of book) {
-    if (f.seen && !f.gone && (!f.defect.target || f.defect.target.kind === "map")) {
-      f.gone = true;
-    }
+    if (!f.seen || f.gone) continue;
+    if (f.defect.target && f.defect.target.kind !== "map") continue;
+    if (changedMapIds && f.defect.target?.ref && changedMapIds.has(f.defect.target.ref)) continue;
+    f.gone = true;
   }
 }
 

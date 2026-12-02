@@ -157,6 +157,10 @@ export function turnVqa(turn: TurnContext) {
       state.vqaDone = true;
       return empty;
     }
+    // 일부 맵(A)이 기준선으로 복원되고 다른 맵(B)만 바뀐 채 남은 경우, A 의 앞 판 결함만 장부에서 정리하고 B 는 유지한다.
+    if (vqaRounds.length > 0) {
+      clearMapVqaLedger(vqaBook, changed);
+    }
     const fingerprint = projectFingerprint(env.ctx.project);
     const prevRound = vqaRounds.at(-1);
     if (prevRound && !prevRound.problem && fingerprint && (fingerprint === lastMapVqaFingerprint || fingerprint === state.vqaReviewedFingerprint)) {

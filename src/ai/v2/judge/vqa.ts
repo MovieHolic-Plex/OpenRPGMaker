@@ -426,7 +426,7 @@ export function vqaDefectLine(d: VqaDefect, index: number, project?: Project): s
 const SPARSE_ROOM = /빈 바닥|맨바닥|빈 방|텅 빈|empty room|bare floor|(방|실|복도|바닥|공간|교실|room|office|classroom|floor|corridor|hall)[^.。\n]{0,24}(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)|(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)[^.。\n]{0,24}(방|실|복도|바닥|공간|room|floor|corridor|hall)/i;
 
 /** 깨진 지형(절벽·오토타일 이음매·물 위 나무/소품·끊긴 계단/다리) 결함 — audit_terrain → repair_terrain 으로 고친다. */
-const TERRAIN_DEFECT = /절벽[^.。\n]{0,20}(깨|잘|끊|열|어긋|고아|부자연)|오토타일|이음매|직각\s*(물가|경계|호숫가)|물\s*위[^.。\n]{0,16}(나무|소품|기물|떠)|고립\s*(고원|언덕)|계단[^.。\n]{0,16}(끊|없|공중)|다리\s*잔재|broken cliff|autotile seam|floating (tree|prop|stair)|unreachable plateau/iu;
+const TERRAIN_DEFECT = /절벽[^.。\n]{0,20}(깨|잘|끊|열|어긋|고아|부자연)|오토타일|이음매|직각\s*(물가|경계|호숫가)|물\s*위(?!가\s*아니)(?:에|\s)[^.。\n]{0,16}(나무|소품|기물|떠)|고립\s*(고원|언덕)|계단[^.。\n]{0,16}(끊|없|공중)|다리\s*잔재|broken cliff|autotile seam|floating (tree|prop|stair)|unreachable plateau/iu;
 
 /**
  * 고치기 차례의 자기완결 머리글(J78): 고치기 차례는 앞 대화를 비우고 시작한다(로컬 Claude CLI 가 긴 실행 끝에 「Autocompact is thrashing」으로
