@@ -1,0 +1,3268 @@
+{
+  "items": [
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-rock-small.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-rock-small"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bench-red.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-bench-red"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-boat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-boat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bucket-stack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-bucket-stack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-haystack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-haystack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-bathtub.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-bathtub"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-buckets.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-buckets"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-cash-box.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-cash-box"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-chabudai.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-chabudai"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-irori.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-irori"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-scroll.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-scroll"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-shop-counter.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-shop-counter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-tea-set.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-tea-set"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-water-jar.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-water-jar"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-writing-desk.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-writing-desk"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-zataku.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-zataku"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-komainu.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-komainu"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-komainu-l.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-komainu-l"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-palanquin.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-palanquin"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-pots.png",
+      "kind": "organic",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-pots"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-rice-bales.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-rice-bales"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-rock-big.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-rock-big"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-wall-plaster-v.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-wall-plaster-v"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-azalea.png",
+      "kind": "organic",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-azalea"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bamboo.png",
+      "kind": "organic",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-bamboo"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bench-parasol.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-bench-parasol"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-boat-cargo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-boat-cargo"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-castle-wall-v.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-castle-wall-v"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-andon.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-andon"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-armor.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-armor"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-go-board.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-go-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-hibachi.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-hibachi"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-meal-tray.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-meal-tray"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-sword-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-sword-rack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-taiko.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-taiko"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-tansu.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-tansu"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-tokonoma.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-tokonoma"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-weapon-rack.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-weapon-rack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-window-shoji.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-in-window-shoji"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-jizo.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-jizo"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-lantern-snow.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-lantern-snow"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-lantern-stone.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-lantern-stone"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-notice-board.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-notice-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-offering-box.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-offering-box"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-sake-barrels.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-sake-barrels"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-tsukubai.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-tsukubai"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-well.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "id": "se-ogv2-well"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-anim-ped-signal-ew.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-anim-ped-signal-ew"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-anim-ped-signal-ns.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-anim-ped-signal-ns"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r10-home-cat-bed.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-in-r10-home-cat-bed"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r10-home-school-bag.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-in-r10-home-school-bag"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r11-home-tatami-h.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-in-r11-home-tatami-h"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r11-home-tatami-v.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-in-r11-home-tatami-v"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r11-kinder-play-mat.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-in-r11-kinder-play-mat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-barrier-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-barrier-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-barrier-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-barrier-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bench-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bench-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bench-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench2-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bench2-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench2-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bench2-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bigpot-a.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bigpot-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bigpot-b.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bigpot-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bike-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bike-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-row-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bike-row-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-row-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bike-row-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-a-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-board-a-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-a-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-board-a-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-b-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-board-b-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-b-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-board-b-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bollard-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bollard-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-boxes-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-boxes-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-boxes-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-boxes-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-boxes-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-boxes-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bus-shelter-a.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bus-shelter-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bus-shelter-b.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bus-shelter-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bus-shelter-c.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-bus-shelter-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-busstop-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-busstop-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-cone-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-cone-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-cone-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-cone-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-conifer-a.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-conifer-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-conifer-b.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-conifer-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-fence-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-fence-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-fence-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-fence-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-fountain-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-fountain-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hoarding-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-hoarding-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hoarding-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-hoarding-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hoarding-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-hoarding-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hydrant-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-hydrant-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-kiosk-a.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-kiosk-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-kiosk-b.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-kiosk-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-kiosk-c.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-kiosk-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ledger.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ledger"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-mailbox-red-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-mailbox-red-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-mailbox-red-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-mailbox-red-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-mailbox-red-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-mailbox-red-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-meter-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-meter-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-meter-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-meter-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-meter-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-meter-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-moto-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-moto-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-newsstand-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-newsstand-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-newsstand-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-newsstand-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-newsstand-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-newsstand-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-note.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-note"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-park-lamp-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-park-lamp-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-park-lamp-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-park-lamp-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-park-lamp-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-park-lamp-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-g-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ped-signal-g-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-g-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ped-signal-g-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-g-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ped-signal-g-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-r-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ped-signal-r-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-r-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ped-signal-r-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-r-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-ped-signal-r-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-phone-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-phone-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-phone-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-phone-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-phone-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-phone-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-planter-a.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-planter-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-planter-b.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-planter-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-planter-c.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-planter-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-pole-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-pole-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-pond-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-pond-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-postbox-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-postbox-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-postbox-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-postbox-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-postbox-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-postbox-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-recycle3-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-recycle3-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-recycle3-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-recycle3-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-recycle3-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-recycle3-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-rubble.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-rubble"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-sand-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-sand-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-sand-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-sand-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-sand-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-sand-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-shelter-b.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-shelter-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-shrub-a.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-shrub-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-shrub-b.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-shrub-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-signboard-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-signboard-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-signboard-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-signboard-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-signboard-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-signboard-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-stall-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-stall-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-stall-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-stall-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-a.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-subway-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-b.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-subway-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-c.png",
+      "kind": "structure",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-subway-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-sign-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-subway-sign-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-sign-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-subway-sign-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-sign-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-subway-sign-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-taxi-stand-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-taxi-stand-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-terrace-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-terrace-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-terrace-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-terrace-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-terrace-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-terrace-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trash-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-trash-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trashbags-a.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-trashbags-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trashbags-b.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-trashbags-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trashbags-c.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-trashbags-c"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-tree-a.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "id": "mc-ogv2-prop-tree-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-ball-net.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-ball-net"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-bldg-supermarket.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-bldg-supermarket"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-bus-stop-sign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-bus-stop-sign"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-door-machiya.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-door-machiya"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-door-noren.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-door-noren"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-fujidana.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-fujidana"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-goal-l.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-goal-l"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-goal-r.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-goal-r"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-hydrant-sign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-hydrant-sign"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-lot-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-lot-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-lot-sandbox.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-lot-sandbox"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-mark-lockplate.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-mark-lockplate"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-overpass-deck-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-overpass-deck-red"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-platform-edge.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-platform-edge"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-pool.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-pool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-postbox-red.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-postbox-red"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-pots.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-pots"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-a-frame.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-a-frame"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-arch-shotengai.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-arch-shotengai"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-arch-shotengai2.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-arch-shotengai2"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-arch-centergai.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-arch-centergai"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-barricade3.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-barricade3"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-bench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-bike-rack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-bike-rack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-bollard.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-bollard"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-cat-loaf.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-cat-loaf"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-cat-sit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-cat-sit"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-cone.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-cone"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-garbage-net.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-garbage-net"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-iron-stair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-iron-stair"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-iron-stair-r.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-iron-stair-r"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-maid-flyer-stand.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-maid-flyer-stand"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-metro-exit.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-metro-exit"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-0.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nakamise-back-0"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-1.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nakamise-back-1"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-2.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nakamise-back-2"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-3.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nakamise-back-3"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nobori-aka.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nobori-aka"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nobori-midori.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nobori-midori"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nobori-sora.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-nobori-sora"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-planter.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-planter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-pot.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-pot"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-roadsign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-roadsign"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-stairs-stone8.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-stairs-stone8"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-stairs-stone15.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-stairs-stone15"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-theatre-front8.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-theatre-front8"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-vent-tower.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-vent-tower"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-viaduct6.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-viaduct6"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-wall-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-wall-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-wall-hedge.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-wall-hedge"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-wall-tsuiji.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-wall-tsuiji"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-yuyake-stairs.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-yuyake-stairs"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rail-xing-bars.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rail-xing-bars"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-big-setback.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-big-setback"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-mixed-tenant.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-mixed-tenant"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-office-slide.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-office-slide"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-office-shutter.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-office-shutter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-setback-shop.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-setback-shop"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-shutter-office.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-shutter-office"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-wide-konbini.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-recipe-wide-konbini"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-bamboo-clump.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-bamboo-clump"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-kakashi.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-kakashi"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-moss-buddha.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-moss-buddha"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-ropeway.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-ropeway"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-stone-ruin.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-stone-ruin"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-sunflower.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-sunflower"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-tetrapod.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-rg-tetrapod"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-5-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-5-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-5-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-5-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-6-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-6-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-6-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-6-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-7-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-7-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-7-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-7-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-8-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-8-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-8-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-8-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-9-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-9-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-9-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-apartment-9-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-5-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-office-5-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-5-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-office-5-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-6-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-office-6-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-6-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-office-6-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-7-L.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-office-7-L"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-7-R.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-sf-office-7-R"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-side-stair-l.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-side-stair-l"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-side-stair-r.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-side-stair-r"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-carport.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-carport"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-0.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-earth-accent-0"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-1.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-earth-accent-1"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-2.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-earth-accent-2"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-3.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-earth-accent-3"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-4.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-earth-accent-4"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-5.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-earth-accent-5"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-hedge-sl.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-hedge-sl"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-hedge-sr.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-hedge-sr"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lane-patch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-lane-patch"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lane-trench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-lane-trench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lawn-accent-3.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-lawn-accent-3"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lawn-accent-4.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-lawn-accent-4"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-tarmac-patch-big.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-tarmac-patch-big"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-stage-platform.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-stage-platform"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-backwall.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-backwall"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-exit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-sign-exit"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-exit-up.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-sign-exit-up"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-line.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-sign-line"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-line-down.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-sign-line-down"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-station-sign-hang.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-station-sign-hang"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-e.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-wall-e"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-wall-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-se.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-wall-se"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-sw.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-wall-sw"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-w.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-wall-w"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-subway-wall"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-torii.png",
+      "kind": "structure",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-torii"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-tsutsuji-3.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-tsutsuji-3"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-underpass-entrance.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-underpass-entrance"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-via-pier.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-via-pier"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-via-span.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-via-span"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-am-arcade-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-am-arcade-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-am-pachinko-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-am-pachinko-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-am-ashtray-stand.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-am-ashtray-stand"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-andon.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-andon"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-chair-toppled.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-chair-toppled"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-desk-toppled.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-desk-toppled"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-exit-light.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-exit-light"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-floor-hole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-floor-hole"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-item-diary.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-item-diary"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-music-chair-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-music-chair-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-podium-broken.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-podium-broken"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-puddle.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-puddle"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-bookshelf-fallen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-bookshelf-fallen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-piano-broken.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-as-piano-broken"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bath-bucket.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bath-bucket"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bath-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bath-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bathtub.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bathtub"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bathtub-lid.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bathtub-lid"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bed-side-table.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bed-side-table"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bed-single.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bed-single"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bed-double.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-bed-double"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-chabudai.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-chabudai"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-item-blueprint.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-item-blueprint"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-item-toolbox.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-item-toolbox"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-puddle.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-puddle"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-barrier.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-barrier"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-fire-hose.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-fire-hose"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ladder-down.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-ladder-down"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ladder-up.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-ladder-up"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-pillar.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-pillar"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-fallen-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-fallen-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-tarp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-tarp"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ramp-down.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-ramp-down"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ramp-up.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-ramp-up"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-steel-beam.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-steel-beam"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-car-a.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-car-a"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-car-b.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-car-b"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cushion-floor.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cushion-floor"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-baskets.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cv-baskets"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-coffee.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cv-coffee"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-checkout.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cv-checkout"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-back-shelf.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cv-back-shelf"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-desk-study.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-desk-study"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-dresser-low.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-dresser-low"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fd-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-noren.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fd-noren"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-menu-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fd-menu-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-zashiki.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fd-zashiki"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-floor-lamp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-floor-lamp"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fr-kids-chair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fr-kids-chair"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fr-pass-window.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fr-pass-window"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-futon.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-futon"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-genkan-mat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-genkan-mat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-getabako-narrow.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-getabako-narrow"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-getabako.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-getabako"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-ball-cart.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-ball-cart"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-score-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-score-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-vault-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-vault-box"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-wall-bars.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-wall-bars"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-curtain.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-curtain"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-shoe-cubby.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-shoe-cubby"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-upright-piano.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-upright-piano"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-cubby.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-cubby"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-hoop-e.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-hoop-e"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-hoop-w.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-gy-hoop-w"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-ac-outdoor.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-ac-outdoor"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-garden-step.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-garden-step"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-genkan-door-steel.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-genkan-door-steel"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-hibachi.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-hibachi"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-planter.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-planter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-railing-metal.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-railing-metal"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-sandals.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-sandals"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-shoji-door.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-shoji-door"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-laundry-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-laundry-pole"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-old-sink.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-old-sink"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-chair-fallen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-chair-fallen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-glass.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-glass"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-item-medkit.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-item-medkit"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-nurse-station.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-nurse-station"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-papers.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-papers"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-puddle.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-puddle"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-emergency-light.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-emergency-light"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-op-table.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-op-table"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-bed-overturned.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-bed-overturned"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-ceiling-fallen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-ceiling-fallen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-light-flicker.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-light-flicker"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-op-light.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-op-light"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-pipes.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-pipes"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-shelf-fallen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-shelf-fallen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-xray-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-xray-box"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-bench-torn-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-bench-torn-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-bench-torn-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-bench-torn-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-morgue-drawers.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hp-morgue-drawers"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-bed-headwall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-bed-headwall"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-wheelchair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-wheelchair"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-ward-bed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-ward-bed"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-kids-mat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-kids-mat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-pickup-window.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-pickup-window"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-tv-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-tv-wall"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-xray-viewer.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-xray-viewer"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-bench-row-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-bench-row-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-bench-row-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-bench-row-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-front-counter.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-front-counter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-nurse-counter.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-nurse-counter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-genkan-step.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-genkan-step"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-luggage-rack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-luggage-rack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-bamboo-fence.png",
+      "kind": "organic",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-bamboo-fence"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-guest-futon.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-guest-futon"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-stone-lantern.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-stone-lantern"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-tea-set-table.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-tea-set-table"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-single-bed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ht-single-bed"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kitchen-sink.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kitchen-sink"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kitchen-worktop.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kitchen-worktop"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-poster.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kr-poster"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-reclining-seat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kr-reclining-seat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-speaker-hang.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kr-speaker-hang"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-booth.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kr-booth"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-booth-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kr-booth-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-screen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kr-screen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-laundry-basket.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-laundry-basket"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-light-switch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-light-switch"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-mc-autolock.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-mc-autolock"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-mc-mailboxes.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-mc-mailboxes"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-mc-stairwell-down.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-mc-stairwell-down"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-step.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ml-step"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-display-table.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ml-display-table"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-torso-stand.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ml-torso-stand"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ml-bench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-screen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ml-screen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-copier.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-copier"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-e.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-desk-e"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-desk-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-desk-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-w.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-desk-w"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-directory.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-directory"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-elevator-button.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-elevator-button"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-partition.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-partition"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-boss-desk-e.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-boss-desk-e"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-boss-desk-w.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-boss-desk-w"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-boss-desk.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-boss-desk"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-mailbox-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-mailbox-wall"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-window-blind.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-window-blind"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-stairwell-down.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-stairwell-down"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-whiteboard.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-of-whiteboard"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-oshiire.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-oshiire"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-desk-wagon.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-desk-wagon"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-projector-screen.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-projector-screen"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-security-desk.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-security-desk"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-standing-table.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-standing-table"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-whiteboard-wall.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-whiteboard-wall"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-wash-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-wash-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-bandai.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-bandai"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-basket-shelf.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-basket-shelf"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-curtain.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-curtain"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-exam-bed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-exam-bed"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-massage-chair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-massage-chair"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-med-cabinet.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-med-cabinet"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-office-chair-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-office-chair-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-office-chair-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-office-chair-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-wash-station.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-wash-station"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-doctor-desk.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-doctor-desk"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-map-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-map-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-mural.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-pb-mural"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-mail-bag.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-po-mail-bag"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-counter.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-po-counter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-mail-cart.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-po-mail-cart"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-poster.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-po-poster"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-staff-desk.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-po-staff-desk"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-rug.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-rug"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-chair-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-chair-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-lab-stool.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-lab-stool"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-music-chair-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-music-chair-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-podium.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-podium"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-staff-chair-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-staff-chair-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-staff-chair-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-staff-chair-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-sunoko.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-sunoko"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-copy-machine.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-copy-machine"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-lab-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-lab-bench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-music-stand.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-music-stand"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-scale.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-scale"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-sink.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-sink"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-urinal.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-urinal"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-nurse-bed.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-nurse-bed"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-book-island.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-book-island"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-whiteboard.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-whiteboard"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-back-locker.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-back-locker"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-piano.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-piano"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-washstand.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-washstand"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-water-tank.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-water-tank"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-blackboard.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sc-blackboard"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-consult.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-consult"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-tray-stand.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-tray-stand"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-barber-chair-n.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-barber-chair-n"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-barber-chair-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-barber-chair-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-dough-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-dough-bench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-fish-ice.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-fish-ice"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-shampoo.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-shampoo"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-shutter-2.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-shutter-2"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-washer.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-washer"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-wrap-table.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-wrap-table"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-shutter.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-shutter"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-waiting-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sh-waiting-bench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-shoes-pair.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-shoes-pair"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-shoji-window.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-shoji-window"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-slippers.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-slippers"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-edge.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-edge"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-car-door-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-car-door-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-car-end.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-car-end"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-strap.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-strap"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-long-seat-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-long-seat-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-pole"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-priority-seat-s.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-priority-seat-s"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-office-window.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-office-window"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-timetable.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-timetable"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-fare-map.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-fare-map"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-long-seat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-long-seat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-priority-seat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-st-priority-seat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sx-class-plate.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sx-class-plate"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sx-hydrant-box.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sx-hydrant-box"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sx-pa-speaker.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sx-pa-speaker"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet-handwash.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-toilet-handwash"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet-mat.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-toilet-mat"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet-paper.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-toilet-paper"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-toilet"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-towel-rack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-towel-rack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-tv-board.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-tv-board"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-debris.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-debris"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-item-firstaid.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-item-firstaid"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-item-lantern.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-item-lantern"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-item-toolbox.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-item-toolbox"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-pipe-h.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-pipe-h"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-pipe-v.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-pipe-v"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-puddle.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-puddle"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-light-emergency.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-light-emergency"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-light-off.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-light-off"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-rat-hole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-rat-hole"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-cable-rack.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ug-cable-rack"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wall-clock.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wall-clock"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wardrobe.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wardrobe"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-catwalk-rail.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-catwalk-rail"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-crate.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-crate"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-debris-paper.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-debris-paper"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-drum.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-drum"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-fallen-panel.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-fallen-panel"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-glass-shards.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-glass-shards"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-item-bag.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-item-bag"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-item-safe.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-item-safe"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-ladder-hatch.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-ladder-hatch"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-puddle.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-puddle"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-rope-coil.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-rope-coil"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-rubble.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-rubble"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-chain-hoist.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-chain-hoist"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-emergency-lamp.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-emergency-lamp"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-exit-sign.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-exit-sign"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-item-manifest.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-item-manifest"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-light-hang.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-light-hang"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-mall-bench.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-mall-bench"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-pallet.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-pallet"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-fluor-broken.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-fluor-broken"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-fountain-dry.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-fountain-dry"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-office-cabin.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-office-cabin"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-tarp-pile.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-tarp-pile"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-v.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-container-v"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-v-blue.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-container-v-blue"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-v-green.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-container-v-green"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-h.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-container-h"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-h-blue.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-container-h-blue"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-h-green.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-container-h-green"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-window-sash-small.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-window-sash-small"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-window-sash.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-window-sash"
+    },
+    {
+      "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-zataku.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-zataku"
+    }
+  ]
+}
