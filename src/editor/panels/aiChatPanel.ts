@@ -216,7 +216,6 @@ import { createDeckMoveChrome } from "./aiDeckMoveChrome";
 import { createDeckRail, deckStateOfTone, type DeckState } from "./aiDeckRail";
 import { regionFromToolCall, renderMapChip } from "./aiMapChip";
 import { toolIconKey } from "./aiToolLabels";
-import { renderPreferenceMemorySettings } from "./aiPreferenceMemorySettings";
 import { createCollapsedUndoButton, createDirectorRestoreButton, setRestoreButtonState } from "./aiDirectorChrome";
 import { openAiSettingsModal, registerAiSettingsPanel } from "./aiSettingsModal";
 import { buildMapPlacementContext, formatChestRewardHint } from "@/ai/mapPlacementContext";
@@ -5479,13 +5478,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   });
   toolbar.inert = true;
 
-  // "AI 가 기억한 내 성향" — 컴포저 ⌾ 버튼이 여는 팝오버의 내용.
-  // 스코프를 **함수로** 넘긴다. `conversationScope` 는 '새 대화'·프로젝트 전환에서 재대입되는
-  // let 이라, 값으로 굳히면 프로젝트를 바꾼 뒤에도 이전 프로젝트 성향이 목록에 남는다.
-  const preferenceMemory = renderPreferenceMemorySettings({
-    projectScopeKey: () => scopeOf(viewed),
-  });
-
   // 맥락 게이지: 숫자는 전부 세션이 계산한다(자동 압축 임계와 동일 입력). 세션이 아직 없으면
   // usage 는 null 이고 게이지는 "맥락 —" 으로 남는다.
   let compactChip: HTMLButtonElement | null = null;
@@ -5561,9 +5553,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     contextMeterPopover: contextMeter.popover,
     onNewChat: () => startNewConversation("manual"),
     onPopoverChange: () => syncCommandBarClearance(),
-    preferenceContent: preferenceMemory.element,
-    // 대화 중 증류가 목록을 바꾼다 — 열 때마다 다시 읽어야 방금 배운 성향이 보인다.
-    onPreferenceOpen: () => preferenceMemory.refresh(),
     planningContent: planningReuse.content,
     // 팝오버를 여는 순간의 상자가 진상이다 — 맵 전환·항목 삭제가 그 사이에 있었을 수 있다.
     onPlanningOpen: () => planningReuse.refresh(),
@@ -5746,9 +5735,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   composerShell.newChatButton.addEventListener("click", () => { if (composerPopoverKind() === "menu") openComposerPopover(null); });
   // 상태 문장은 레일이 든다 — 컴포저 행의 상태 그룹은 멈추기 버튼 자리만 남는다.
   rail.statusSlot.append(status);
-  // ⋯ 메뉴·성향·맥락 팝오버는 토글이 있는 레일 아래 오른쪽에 붙는다 — 열림/닫힘 기계는 컴포저 것 그대로.
+  // ⋯ 메뉴·기획·맥락 팝오버는 토글이 있는 레일 아래 오른쪽에 붙는다 — 열림/닫힘 기계는 컴포저 것 그대로.
   // 컴포저 위로 띄우면 기록과 레일을 덮어 토글 자신이 가려진다(실측 2026-09-03).
-  rail.root.append(commandMenu, composerShell.preferencePopover, composerShell.planningPopover, contextMeter.popover);
+  rail.root.append(commandMenu, composerShell.planningPopover, contextMeter.popover);
   // 팀 패널: 레일 아래 접힌 막대. 유휴 상태(본문 숨김)에서도 「누가 무엇을 하는지」 한 줄이 보인다.
   const teamPanel = createTeamPanel(loadAiConfig().piTeam ?? DEFAULT_PI_TEAM, { alwaysVisible: true });
   const deck = el("div", {

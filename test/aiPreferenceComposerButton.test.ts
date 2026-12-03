@@ -82,6 +82,7 @@ afterEach(() => {
 
 function renderComposerWithPreference(): { root: FakeElement; dispose: () => void } {
   const pref = renderPreferenceMemorySettings({ projectScopeKey: () => "test-scope" });
+  let container: HTMLElement | null = null;
   const shell = createComposerElements({
     input: el("textarea") as HTMLTextAreaElement,
     collapseButton: el("button") as HTMLButtonElement,
@@ -96,6 +97,7 @@ function renderComposerWithPreference(): { root: FakeElement; dispose: () => voi
     onNewChat: () => {},
     preferenceContent: pref.element,
     onPreferenceOpen: () => pref.refresh(),
+    isInside: (target) => (container ?? shell.commandBar).contains(target),
   });
   const root = el("div", {
     children: [
@@ -106,6 +108,7 @@ function renderComposerWithPreference(): { root: FakeElement; dispose: () => voi
       shell.commandBar,
     ],
   });
+  container = root;
   return { root: root as unknown as FakeElement, dispose: () => shell.dispose() };
 }
 
