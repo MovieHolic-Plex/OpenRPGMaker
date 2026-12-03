@@ -741,8 +741,9 @@
 
 .weighted-branch-destination .event-record-picker-trigger {
   min-height: var(--space-6);
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .event-command-menu-label,

@@ -67,6 +67,7 @@ const HANDWRITTEN_FIELDLESS_BODIES: readonly string[] = [
   "m2-067-key-input-processing",
   "m2-071-change-tile",
   "m2-086-erase-event",
+  "m2-211-weighted-branch",
 ];
 
 function sorted(list: readonly string[]): string[] {

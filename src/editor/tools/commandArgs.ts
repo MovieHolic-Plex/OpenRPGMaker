@@ -129,6 +129,12 @@ function collectKindShapeFailures(label: string, value: unknown): string[] {
     if (raw.kind === "text" && typeof raw.body === "string" && /[(（]\s*\d{1,3}\s*,\s*\d{1,3}\s*[)）]/u.test(raw.body)) {
       failures.push(`${path}.body: 대사에 좌표 괄호 (x,y) 를 쓰지 않습니다 — 플레이어에게 엔진 좌표가 보입니다. 장소 이름(「북쪽 엘리베이터」 「산책로 끝 전망대」)으로 바꾸세요.`);
     }
+    if (raw.kind === "chance" && !Array.isArray(raw.branches)) {
+      failures.push(`${path}: 확률(chance)은 branches 배열을 한 명령 안에 담습니다 — 각 항목은 {label?, weight, then:[]} 입니다. `
+        + `실제 branches ${describeValue(raw.branches)}. `
+        + `예: {kind:"chance",branches:[{label:"물약",weight:70,then:[{kind:"changeItem",itemId:"item_potion",op:"+=",amount:1}]},{label:"없음",weight:30,then:[]}]}`);
+      continue;
+    }
     if (raw.kind === "fork" && (!isRecord(raw.condition) || !Array.isArray(raw.then))) {
       failures.push(`${path}: 조건 분기(fork)는 condition 객체 하나와 then 배열을 한 명령 안에 담습니다 — 뒤따르는 명령을 형제로 두는 「조건 시작/끝」 표기가 아닙니다. `
         + `실제 condition ${describeValue(raw.condition)}, then ${describeValue(raw.then)}. `
@@ -155,6 +161,13 @@ function nestedKindShapeFailures(path: string, command: RecordValue): string[] {
         ...collectKindShapeFailures(`${path}.then`, command.then),
         ...(command.else === undefined ? [] : collectKindShapeFailures(`${path}.else`, command.else)),
       ];
+    case "chance": {
+      const branches = Array.isArray(command.branches) ? command.branches : [];
+      return branches.flatMap((branch, index) => {
+        if (!isRecord(branch)) return [];
+        return collectKindShapeFailures(`${path}.branches[${index}].then`, branch.then);
+      });
+    }
     case "loop":
       return collectKindShapeFailures(`${path}.body`, command.body);
     case "shop":

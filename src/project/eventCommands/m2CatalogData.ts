@@ -333,6 +333,7 @@ export const EXISTING_KIND_BY_TITLE: Partial<Record<string, Command["kind"]>> = 
   "Advanced Dialogue": "text",
   "Transfer Player": "transfer",
   "Wait": "wait",
+  "Weighted Branch": "chance",
 };
 
 /**
@@ -365,6 +366,10 @@ export const DEPRECATED_M2_COMMAND_IDS: Partial<Record<string, M2CommandDeprecat
   "m2-054-show-animation": { supersededByKind: "showAnimation", reason: MERGED_INTO_NATIVE_REASON },
   "m2-050-set-weather-effects": { supersededByKind: "setWeather", reason: MERGED_INTO_NATIVE_REASON },
   "m2-066-play-movie": { supersededByKind: "playMovie", reason: MERGED_INTO_NATIVE_REASON },
+  "m2-211-weighted-branch": {
+    supersededByKind: "chance",
+    reason: "가중 분기(확률로 결과 뽑기)는 네이티브 「확률」 명령으로 통합했다. 저장된 행은 로드 시 chance 로 정규화되고, 각 결과의 then 에 명령을 넣을 수 있다(project/io/rewriteLegacyDialogue.ts).",
+  },
   "m2-209-advanced-dialogue": {
     supersededBy: "m2-001-show-text",
     reason:

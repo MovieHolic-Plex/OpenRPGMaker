@@ -1,3 +1,5 @@
+import { chanceResultValue, pickChanceIndex } from "@/project/eventCommands/chanceCommand";
+import { createRngState, nextRngFloat, type RngState } from "@/util/rng";
 import type { QuickJSContext, QuickJSHandle, QuickJSRuntime, QuickJSWASMModule } from "quickjs-emscripten-core";
 import { calendarOptionsOf, evalActorQueryCondition, type ActorQuerySession } from "@/project/conditionActorQueries";
 import { authoredChoiceIndex, choiceView, choicesHaveConditions, type ChoiceView } from "@/project/choiceView";
@@ -92,6 +94,8 @@ export type BattleEventRuntimeState = {
   // 전투가 실제로 쓴 관계 키만 모은다. 스냅숏에 지도 전체를 실으면 전투 중 맵에서 지운
   // 관계를 write-back 이 되살린다(setRelationshipState 는 single 을 삭제로 처리한다).
   relationshipWrites?: Record<string, RelationshipState>;
+  /** 전투 이벤트 확률 명령용 RNG. 세션에서 복제하거나 트룹 id로 심는다. */
+  rng?: RngState;
 };
 
 // Condition evaluation must read session-derived state through this declared surface.
@@ -216,7 +220,7 @@ export type BattleEventRuntime = {
 // promoteActor 는 잎이 아니라 여기 속한다 — success/failure 분기를 fork 와 같은 활성 프레임으로
 // 쌓아야 분기 안 gotoLabel 이 상위 라벨로 점프할 수 있다(맵 인터프리터 pushFrame 과 동형).
 // 나머지(잎) kind 만 executeBattleEventCommand 로 위임 — assertNever 전수 분류는 잎 유니온 기준.
-type BattleControlFlowKind = "wait" | "inputWait" | "text" | "fork" | "choices" | "label" | "gotoLabel" | "loop" | "breakLoop" | "promoteActor";
+type BattleControlFlowKind = "wait" | "inputWait" | "text" | "fork" | "chance" | "choices" | "label" | "gotoLabel" | "loop" | "breakLoop" | "promoteActor";
 type BattleLeafCommand = Exclude<Command, { kind: BattleControlFlowKind }>;
 
 // pc 기반 실행 프레임: 트룹 페이지/커먼 이벤트 본문과 fork/choices 분기, 루프 본문이 쌓인다.
@@ -254,6 +258,12 @@ const OWNERLESS_CONDITION_DETAIL: Record<OwnerlessConditionKind, string> = {
 
 const MAX_BATTLE_LOOP_ITERATIONS = 10_000;
 const MAX_BATTLE_LABEL_JUMPS = 10_000;
+
+
+function battleEventChanceRng(state: BattleEventRuntimeState): RngState {
+  state.rng ??= createRngState(1);
+  return state.rng;
+}
 
 export function createBattleEventRuntime(options: BattleEventRuntimeOptions): BattleEventRuntime {
   const firedBattleEventPageIds = new Set<string>();
@@ -558,6 +568,17 @@ export function createBattleEventRuntime(options: BattleEventRuntimeOptions): Ba
         case "fork": {
           const branch = evaluateCondition(command.condition) ? command.then : command.else ?? [];
           if (branch.length > 0) frames.push({ commands: branch, pc: 0 });
+          break;
+        }
+        case "chance": {
+          const picked = pickChanceIndex(command.branches, nextRngFloat(battleEventChanceRng(options.state), "chance"));
+          if (picked !== undefined) {
+            if (command.resultVariableId?.trim()) {
+              options.state.variables[command.resultVariableId.trim()] = chanceResultValue(command.branches, picked, command.resultIndexBase ?? 1);
+            }
+            const branch = command.branches[picked]?.then ?? [];
+            if (branch.length > 0) frames.push({ commands: branch, pc: 0 });
+          }
           break;
         }
         case "choices": {
