@@ -1,0 +1,105 @@
+[
+  {
+    "id": "wl-f18-tree-scorched-snag-oak",
+    "name": "방사능 버섯과 까마귀 둥지가 얹힌 그을린 고사 참나무",
+    "type": "prop",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "wasteland-ruins",
+      "prop",
+      "tree",
+      "snag",
+      "oak",
+      "crow-nest",
+      "rad-fungus",
+      "mutant-flora"
+    ],
+    "description": "벼락과 열폭풍에 잿빛으로 뒤틀려 말라죽은 거대 참나무 가지 사이에 변이 까마귀 둥지가 틀어져 있고 뿌리 밑동마다 청록빛 방사능 말굽버섯 군락이 발광하는 황무지 고사목"
+  },
+  {
+    "id": "wl-f18-prop-biolume-spore-cluster",
+    "name": "갈라진 콘크리트와 녹슨 드럼통의 발광 변이 포자버섯 군락",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "prop",
+      "mutant-flora",
+      "mushroom",
+      "bioluminescent",
+      "spores",
+      "barrel"
+    ],
+    "description": "균사체 균열이 번진 깨진 도로 콘크리트와 파열된 녹슨 철제 드럼통을 뚫고 청록·에메랄드빛 거대 발광 버섯갓과 포자 주머니가 솟아올라 형광 포자를 뿜는 변이 균류 군락"
+  },
+  {
+    "id": "wl-f18-prop-burn-barrel-hobo-camp",
+    "name": "타공 드럼통 모닥불과 폐차 시트 소파 노숙 야영지",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "prop",
+      "burn-barrel",
+      "camp",
+      "campfire",
+      "car-seat",
+      "salvage"
+    ],
+    "description": "구멍 뚫린 녹슨 드럼통 화로에서 따뜻한 불꽃과 불티가 타오르고 블록 위에 얹은 낡은 폐차 가죽시트 소파, 뒤집은 플라스틱 우유상자 스툴, 김이 피어오르는 양철 커피포트가 둘러선 황무지 야영지"
+  },
+  {
+    "id": "wl-f18-prop-rusted-vending-relic",
+    "name": "마른 덩굴이 감긴 기울어진 구시대 탄산음료 자판기 유물",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "wasteland-ruins",
+      "prop",
+      "vending-machine",
+      "pre-war",
+      "relic",
+      "salvage",
+      "vines"
+    ],
+    "description": "병 실루엣 아이콘만 남은 바랜 적백 철제 외함에 마른 가시덩굴이 뒤엉키고 깨진 전면 유리창과 배출구 밖으로 형광 탄산병들이 쏟아져 나온 기울어진 구시대 자판기"
+  },
+  {
+    "id": "wl-f18-prop-rad-sludge-drum-spill",
+    "name": "청록 방사능 폐액이 유출된 전도된 생물재해 드럼통 더미",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland-ruins",
+      "prop",
+      "biohazard",
+      "rad-sludge",
+      "drums",
+      "toxic",
+      "hazard"
+    ],
+    "description": "갈라진 아스팔트 위에 쓰러진 황색·건메탈 방사능 드럼통 파열구에서 기포가 끓어오르는 형광 청록빛 독성 슬러지 웅덩이가 흘러나온 위험 구역 소품"
+  },
+  {
+    "id": "wl-f18-prop-brahmin-scrap-trough",
+    "name": "반절 주물 욕조 가축 여물·물 구유와 밧줄 말뚝",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland-ruins",
+      "prop",
+      "trough",
+      "brahmin",
+      "ranch",
+      "bathtub",
+      "salvage"
+    ],
+    "description": "시멘트 블록 위에 용접해 얹고 철판 칸막이로 물칸과 여물칸을 나눈 구시대 법랑 주물 욕조 구유에 줄무늬 변이 호박 사료가 가득 담기고 옆에 밧줄 매듭 말뚝이 선 황무지 목장 구유"
+  }
+]

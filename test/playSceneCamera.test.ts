@@ -340,6 +340,33 @@ describe("playSceneCamera", () => {
       // 640x480 캔버스, 배율 1 → 세계 640x480 이 보인다. 맵은 384x256 이라 양옆 128, 위아래 112 여백.
       expect(camera.bounds).toEqual([-128, -112, 640, 480]);
     });
+
+    it("깎아지른(sheer) 지형에서 남쪽 끝 전체가 들려 있으면 하단 연장 여백(bottomInset)만큼 카메라 경계를 줄인다", () => {
+      const { scene, camera } = mixedScene(16, 1);
+      const W = 24, H = 20;
+      const levels = new Array<number>(W * H).fill(1);
+      scene.map = {
+        ...scene.map,
+        width: W,
+        height: H,
+        lowerTiles: new Array<number>(W * H).fill(0),
+        upperTiles: new Array<number>(W * H).fill(-1),
+        relief: { width: W, height: H, levels, ramps: new Array<number>(W * H).fill(0), style: "sheer" },
+      };
+      applyStoredCameraState(scene);
+      // topOverhang = 3*16 = 48, bottomInset = 3*16 = 48 → y=-48, height = 20*16 + 48 - 48 = 320
+      expect(camera.bounds).toEqual([0, -48, 384, 320]);
+
+      // 남쪽 끝에 0단 빈 곳(하늘)이 하나라도 있으면 bottomInset = 0 → 하단 여백 유지
+      const mixedLevels = [...levels];
+      mixedLevels[(H - 1) * W] = 0;
+      scene.map = {
+        ...scene.map,
+        relief: { width: W, height: H, levels: mixedLevels, ramps: new Array<number>(W * H).fill(0), style: "sheer" },
+      };
+      applyStoredCameraState(scene);
+      expect(camera.bounds).toEqual([0, -48, 384, 368]);
+    });
   });
 });
 

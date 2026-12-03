@@ -54,7 +54,7 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
  */
 const WHOLE_GAME_LATER: ReadonlySet<string> = new Set([
   "edit_place", "make_place", "set_project_settings", "upsert_event", "set_opening", "upsert_actor",
-  "add_scene", "draw_object", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
+  "add_scene", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
   "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
 ]);
 /** 게임 하나 요청에는 요청 묶음 밖이라도 처음부터 싣는다 — list_endings 는 잇는 턴 10번에 10번 불렸다(167자). */
@@ -245,7 +245,7 @@ const REGION_DIRECT_UP_FRONT: readonly string[] = [
   "list_spatial_designs", "stamp_object", "tile_erase", "show_map_region", "find_empty_ground", "furnish_outdoor_area",
   "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "inspect_terrain",
   "read_tileset_reference", "lay_beodeul_grass", "place_props", "paint_road", "paint_tiles", "set_tile_passability", "fill_region", "fill_region_wfc", "create_transfer_pair",
-  "find_events", "upsert_event", "remove_event", "store_search", "store_install", "draw_object",
+  "find_events", "upsert_event", "remove_event", "store_search", "store_install",
   "move_object", "dress_room", "place_npc", "add_people", "add_event",
   "list_tileset_references", "read_tileset_reference", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];

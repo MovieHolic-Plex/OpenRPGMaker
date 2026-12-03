@@ -1,0 +1,118 @@
+[
+  {
+    "id": "sn-f18-in-sauna-stone-stove",
+    "name": "북유럽 통나무 사우나 달군 강돌 스토브·비흐타 물통",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "sauna",
+      "kiuas",
+      "stove",
+      "river-stones",
+      "vihta"
+    ],
+    "description": "피오르 점판암 방화판 위 붉게 달아오른 화덕과 잉걸불 열기가 배어 나오는 검은 강돌 더미를 가득 올린 주철 키우아스 스토브, 연통 파이프, 삼나무 국자와 자작나무 비흐타 잎다발 물통."
+  },
+  {
+    "id": "sn-f18-in-sauna-tiered-bench",
+    "name": "북유럽 사우나 2단 삼나무 계단 벤치·아로마 세트",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "sauna",
+      "bench",
+      "cedar",
+      "towel",
+      "aroma-oil"
+    ],
+    "description": "밝은 북방 삼나무 살대로 짠 2단 계단형 사우나 벤치 위로 곡선 목재 머리받침, 깔끔히 접은 순백 리넨 타월 더미와 롤 타월, 솔잎·유칼립투스·자작나무 아로마 오일병 3종과 모래시계를 갖춘 휴식 벤치."
+  },
+  {
+    "id": "sn-f18-in-frost-crystal-altar",
+    "name": "빙하 화강암·셀레스트 실크 부유 서리수정 성소 제단",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "sanctum",
+      "altar",
+      "frost-crystal",
+      "chalice",
+      "glacial"
+    ],
+    "description": "세로 홈 기둥과 기하 문양 감실을 조각한 빙하 화강암 제단과 은빛 눈꽃별 셀레스트 실크 제단보 위로 시안빛 부유 서리수정 결정과 쌍둥이 은제 성배·서리 촛대가 놓인 북방 성소 제단."
+  },
+  {
+    "id": "sn-f18-in-dwarven-frost-anvil-forge",
+    "name": "설산 드워프 석조 화로·뿔모루 서리룬 대검 단조대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "smithy",
+      "forge",
+      "anvil",
+      "dwarven",
+      "broadsword"
+    ],
+    "description": "백열 석탄불이 타오르는 드워프 화강암 후드 화로와 철제 테두리 가문비 그루터기 위 광택 뿔모루, 기하 서리 결정을 새긴 단조 대검과 대장장이 집게·망치를 갖춘 실내 대장간 화덕 세트."
+  },
+  {
+    "id": "sn-f18-in-mead-brewing-tuns",
+    "name": "북방 벌꿀술 철제테 대형 발효통 쌍·구리 배관 양조대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "mead",
+      "brewery",
+      "fermentation-vat",
+      "copper-pipe",
+      "honey"
+    ],
+    "description": "중후한 목재 가대 위 철제 테를 두른 한 쌍의 북방 벌꿀술 발효통과 거품 이는 황금 맥아즙·당화 주걱, 상부 아치형 구리 이송관·밸브와 시음통, 야생화 꿀단지 2종 및 밀랍 봉인 석기 술병."
+  },
+  {
+    "id": "sn-f18-in-polar-bear-pelt-rug",
+    "name": "진홍 펠트 테두리 순백 북극곰 통가죽 바닥 융단",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "place": "decal",
+    "passage": "walkable",
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "rug",
+      "pelt",
+      "polar-bear",
+      "arctic-white",
+      "crimson-felt"
+    ],
+    "description": "노란 기가 전혀 없는 순백의 북극곰 통모피와 입체 박제 머리·검은 발톱을 진홍색 펠트 테두리와 은백색 스티치로 마감해 바닥에 평평하게 펼친 북방 귀족 실내 융단."
+  }
+]

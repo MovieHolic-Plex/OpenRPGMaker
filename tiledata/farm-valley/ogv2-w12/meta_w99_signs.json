@@ -1,0 +1,16 @@
+[
+  {
+    "id": "fm-sign-ko-farmers-market",
+    "name": "농산물 직판장 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 5,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "한국어",
+      "직판장"
+    ],
+    "description": "농산물 직판장 픽토그램 본체의 sign 슬롯에 덧씌우는 한국어('직판장') 간판 플레이트."
+  }
+]

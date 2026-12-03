@@ -1,0 +1,202 @@
+[
+  {
+    "id": "fm-f18-in-stainless-milk-vat",
+    "name": "유제품 살균 우유 탱크",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "creamery",
+      "dairy",
+      "milk-vat",
+      "pasteurizer",
+      "stainless",
+      "low-furniture"
+    ],
+    "description": "상단 구동 모터와 교반 패들이 달린 반개방형 원통 스테인리스 살균 탱크로, 따뜻한 우유 소용돌이와 온도 다이얼, 황동 배출 밸브 및 우유 양동이를 갖춘 3/4 유제품 우유 탱크."
+  },
+  {
+    "id": "fm-f18-in-cheese-aging-shelf",
+    "name": "치즈 휠 숙성 나무 선반",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "creamery",
+      "dairy",
+      "cheese-wheel",
+      "gouda",
+      "cheddar",
+      "brie",
+      "tall-furniture"
+    ],
+    "description": "삼나무 3단 살대 선반 위에 웨지가 잘린 황금 밀랍 고다, 숙성 체다, 백곰팡이 브리, 허브 톰과 대형 그뤼에르 치즈 휠이 풍성하게 적재된 3/4 치즈 숙성 선반."
+  },
+  {
+    "id": "fm-f18-in-butter-packing-table",
+    "name": "수제 버터 성형 작업대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "creamery",
+      "dairy",
+      "butter",
+      "butcher-block",
+      "milk-bottles",
+      "low-furniture"
+    ],
+    "description": "청결한 단풍나무 엔드그레인 작업대 위에 유산지와 황금 버터 블록, 참나무 버터 성형 몰드·패들, 철사 바구니에 담긴 유리 우유병 3개가 정갈히 놓인 3/4 수제 버터 작업대."
+  },
+  {
+    "id": "fm-f18-in-saddle-tack-rack",
+    "name": "가죽 안장·고삐 거치대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "barn",
+      "stable",
+      "saddle",
+      "tack-rack",
+      "bridle",
+      "low-furniture"
+    ],
+    "description": "튼튼한 A자형 참나무 거치대 위에 스티치 장식의 밤색 가죽 승마 안장과 등자, 재갈 달린 가죽 고삐, 하단 털손질 브러시와 발굽 정리 도구를 갖춘 3/4 안장 거치대."
+  },
+  {
+    "id": "fm-f18-in-vet-exam-table",
+    "name": "가축 진료 검사대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "barn",
+      "veterinary",
+      "exam-table",
+      "emerald-cross",
+      "stethoscope",
+      "low-furniture"
+    ],
+    "description": "에메랄드 그린 십자 배지(green[4])가 부착된 민트 에나멜 수납 하부장과 청결한 스테인리스 상판, 청록 매트 위 청진기·거즈 붕대 트레이·소독약 병을 갖춘 3/4 가축 진료 검사대."
+  },
+  {
+    "id": "fm-f18-in-incubator-brooder",
+    "name": "병아리 온열 부화기",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "coop",
+      "barn",
+      "incubator",
+      "brooder",
+      "eggs",
+      "low-furniture"
+    ],
+    "description": "따스한 호박빛 보온 램프가 비치는 유리 상판 삼나무 부화기 안에 크림색·점박이·청계 유정란들이 짚 베드 위에 포근히 안치되고 황동 온습도계를 갖춘 3/4 병아리 온열 부화기."
+  },
+  {
+    "id": "fm-f18-in-coal-bellows-forge",
+    "name": "시골 대장간 풀무 화덕",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "smithy",
+      "forge",
+      "bellows",
+      "hearth",
+      "blacksmith",
+      "tall-furniture"
+    ],
+    "description": "리벳 철제 연통 후드와 자연석 화덕 위에 주황·백열 석탄 불꽃이 타오르고 우측 가죽 주름 풀무와 단조 집게·석탄 보관 아치가 어우러진 3/4 시골 대장간 풀무 화덕."
+  },
+  {
+    "id": "fm-f18-in-anvil-stump-quench",
+    "name": "모루 나무토막·담금질 물통",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "smithy",
+      "anvil",
+      "quench-barrel",
+      "hammer",
+      "blacksmith",
+      "low-furniture"
+    ],
+    "description": "굵은 참나무 그루터기에 단단히 고정된 뿔 달린 강철 모루와 달궈진 말편자·대장간 망치, 옆에서 하얀 수증기가 피어오르는 참나무 담금질 물통으로 구성된 3/4 모루 세트."
+  },
+  {
+    "id": "fm-f18-in-plowshare-rack",
+    "name": "쟁기날·낫 수리 선반",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "smithy",
+      "plowshare",
+      "scythe",
+      "sickle",
+      "whetstone",
+      "low-furniture"
+    ],
+    "description": "묵직한 참나무 거치 선반에 연마된 강철 보습(쟁기날) 한 쌍과 큰 낫·손낫, 숫돌 물받이와 구리 기름병이 정돈되어 거치된 3/4 쟁기날·낫 수리 선반."
+  },
+  {
+    "id": "fm-f18-in-carpentry-sawbench",
+    "name": "목공 대패·톱 작업대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "carpentry",
+      "workbench",
+      "hand-plane",
+      "backsaw",
+      "mallet",
+      "low-furniture"
+    ],
+    "description": "전면 목공 바이스가 달린 너도밤나무 작업대 위에 곱슬거리는 대패밥과 서양 대패, 황동 등대톱, 나무 망치가 놓이고 하단 선반에 목재가 적재된 3/4 목공 작업대."
+  },
+  {
+    "id": "fm-f18-in-horseshoe-wall-board",
+    "name": "편자·연장 벽걸이 판",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "smithy",
+      "wall-mounted",
+      "hanging",
+      "horseshoe",
+      "pincers",
+      "rasp"
+    ],
+    "description": "불에 그을린 탄화 참나무 벽걸이 명판 위에 행운을 부르는 U자형 철제·황동 말편자 두 개와 발굽 집게(pincers), 교차 눈금 줄(rasp)이 걸린 벽걸이 수납판."
+  }
+]

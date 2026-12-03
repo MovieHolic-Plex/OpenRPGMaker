@@ -22,6 +22,7 @@ import { RELIEF_MAX_LEVEL } from "@/project/relief/types";
 import { reliefPaintsCell } from "@/project/relief/screen";
 import { prepareReliefRead, reliefGroundAvailable, reliefTilesetImage } from "./reliefGroundSurface";
 import { ensureTilesetTexture } from "./tilesetImage";
+import { renderEditSceneSignboards } from "./editSceneSignboards";
 import { cellLift, reliefLiftField } from "@/project/relief/screen";
 import { terrainReachability } from "@/project/terrainReachability";
 import { renderTerrainDesignOverlay } from "./terrainDesignOverlay";
@@ -309,6 +310,14 @@ function renderTiles(context: EditSceneRenderContext, map: GameMap, mapOnlyCaptu
       tileObjectsUpdated += renderTileCellLayer(context, map, activeLayer, "upper", x, y).length;
     }
   }
+  tileObjectsUpdated += renderEditSceneSignboards(
+    context.scene,
+    context.upperTileLayer,
+    map,
+    tileset,
+    window,
+    activeLayer === "lower" ? 0.55 : 1,
+  );
   return tileObjectsUpdated;
 }
 

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "fm-f18-in-giant-oak-cask",
+    "name": "와이너리 대형 숙성 참나무 통",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "winery",
+      "cellar",
+      "oak-cask",
+      "tun-barrel",
+      "brass-tap",
+      "wine"
+    ],
+    "description": "육중한 참나무 받침목 위에 쇠테를 두른 초대형 수평 숙성 오크통이 얹히고, 정면 포도 부조 문양과 대형 황동 수도꼭지·시음 크리스털 고블릿을 곁들인 와이너리 셀러 주 기물."
+  },
+  {
+    "id": "fm-f18-in-wine-bottle-wall",
+    "name": "와인병 격자 지하 벽장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "winery",
+      "cellar",
+      "wine-rack",
+      "diamond-lattice",
+      "bottles",
+      "walnut"
+    ],
+    "description": "짙은 호두나무 마름모 격자 칸마다 루비빛 적포도주와 에메랄드빛 백포도주 병목이 빼곡히 꽂히고 상판에 매그넘 병과 촛대·시음잔이 놓인 지하 와인 벽장."
+  },
+  {
+    "id": "fm-f18-in-tasting-bar-counter",
+    "name": "시음회 참나무 바 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "winery",
+      "tasting-bar",
+      "counter",
+      "decanter",
+      "cheese-platter",
+      "grapes"
+    ],
+    "description": "광택 나는 참나무 상판 위에 루비 와인 크리스털 디캔터와 3종 시음 글라스 플라이트, 숙성 치즈 플래터, 싱그러운 보랏빛 포도송이가 차려진 와이너리 시음 바 카운터."
+  },
+  {
+    "id": "fm-f18-in-grape-crusher-vat",
+    "name": "포도 으깸 발효 나무통",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "winery",
+      "fermentation",
+      "grape-vat",
+      "crusher",
+      "mash-paddle",
+      "bucket"
+    ],
+    "description": "쇠테를 두른 넓은 개방형 참나무 통 안에 으깬 보랏빛 포도 과즙이 거품을 내며 가득 차고, 나무 매시 패들과 과즙 받이 양동이가 어우러진 발효 나무통."
+  },
+  {
+    "id": "fm-f18-in-copper-alembic-still",
+    "name": "구리 증류기 알렘빅",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "winery",
+      "distillery",
+      "copper-still",
+      "alembic",
+      "brandy",
+      "brick-furnace"
+    ],
+    "description": "이글거리는 적벽돌 화덕 위에 황동 압력계가 달린 양파 돔형 순동 증류 솥과 백조목 냉각관, 냉각수 통·유리 증류액 플라스크가 연결된 전통 구리 알렘빅."
+  },
+  {
+    "id": "fm-f18-in-tavern-tap-bar",
+    "name": "사과주 주점 생맥주 탭 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "tavern",
+      "pub",
+      "cider-bar",
+      "draft-taps",
+      "foaming-mugs",
+      "counter"
+    ],
+    "description": "4구 황동 생맥주·사과주 드래프트 풀 탭과 하얀 거품이 넘치는 황금빛 에일·사이더 잔, 붉은 줄무늬 바 타월이 걸린 3/4 시점 시골 주점 탭 카운터."
+  },
+  {
+    "id": "fm-f18-in-bakery-glass-case",
+    "name": "시골 빵집 유리 진열장",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "bakery",
+      "showcase",
+      "glass-case",
+      "croissant",
+      "berry-tart",
+      "bread"
+    ],
+    "description": "황동 몰딩 경사 유리 쇼케이스 안에 노릇한 초승달 크루아상과 딸기·블루베리 타르트, 땋은 브리오슈와 사워도우 빵이 2단으로 진열된 시골 빵집 진열장."
+  },
+  {
+    "id": "fm-f18-in-country-booth-table",
+    "name": "주점 체크무늬 부스 식탁",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "tavern",
+      "bakery",
+      "booth-table",
+      "gingham",
+      "cider-pitcher",
+      "pie"
+    ],
+    "description": "붉은 쿠션이 깔린 마주 보는 참나무 하이백 부스 벤치 사이에 빨간 깅엄 체크 식탁보를 덮고 사과주 피처와 격자 크러스트 파이를 차린 시골 주점 부스 식탁."
+  },
+  {
+    "id": "fm-f18-in-hearth-stew-cauldron",
+    "name": "주점 무쇠 솥 벽난로 화덕",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "tavern",
+      "hearth",
+      "fireplace",
+      "cauldron",
+      "stew",
+      "copper-ladle"
+    ],
+    "description": "넓은 강돌 아치 벽난로와 참나무 벽난로 선반 아래 회전식 단조 쇠 크레인에 매달린 무쇠 솥에서 황금빛 스튜가 보글보글 끓고 구리 국자가 걸린 주점 화덕."
+  },
+  {
+    "id": "fm-f18-in-bread-cooling-rack",
+    "name": "갓 구운 식빵 식힘 선반",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "bakery",
+      "cooling-rack",
+      "bread-loaves",
+      "muffins",
+      "sourdough",
+      "wrought-iron"
+    ],
+    "description": "장식 스크롤 단조 철제 프레임과 소나무 살 선반 4단 위에 베리 머핀, 갓 구운 산형 식빵, 밀가루 뿌린 사워도우와 바게트 바구니가 가득 놓인 빵 식힘 선반."
+  },
+  {
+    "id": "fm-f18-in-upright-country-piano",
+    "name": "시골 주점 업라이트 피아노",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "tavern",
+      "saloon",
+      "upright-piano",
+      "walnut",
+      "candlesticks",
+      "music"
+    ],
+    "description": "따스한 호두나무 원목 케이스에 상아·흑단 88건반이 열려 있고, 좌우 황동 촛대 벽등과 오선지 악보, 3연 황동 페달을 갖춘 시골 주점 업라이트 피아노."
+  }
+]

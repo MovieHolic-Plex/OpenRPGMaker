@@ -2,7 +2,7 @@
 // 에셋 스토어 조수 도구(2026-10-07). 위키: openwiki/asset-store.md 「조수와 스토어」.
 //
 // 흐름(사용자 결정): 프로젝트에 맞는 타일이 없으면 ask_missing_tiles 로 묻는다 → 카드가 스토어 검색 결과를 보여 준다 →
-// 사용자가 넣기를 누르거나, 스토어에도 없으면 직접 그리기·있는 타일로 대신하기를 고른다.
+// 사용자가 넣기를 누르거나, 스토어에도 없으면 있는 타일로 대신하기를 고른다.
 //
 // 스토어 통신은 데스크톱 다리(window.oprn.store)가 한다. run 은 동기라서 prepare 에서 미리 받아 두고 run 이 꺼내 쓴다.
 // 올리기·숨기기는 도구가 직접 하지 않는다 — 제안만 돌려주고, 패널 카드(aiStoreCard.ts)에서 사용자가 눌러야 실행된다.
@@ -14,7 +14,6 @@ import type { MyStoreItem } from "@/assetStore/bridgeTypes";
 import type { PreparedStoreItem } from "@/editor/assetStore/storeApply";
 import { addStoreProfiles } from "@/editor/assetStore/storeProfiles";
 import { aiMadeAssets, applyPackToProject, storeAppearanceId } from "@/assetStore/pack";
-import { isObjectGenRequest, type ObjectGenRequest } from "@/editor/workshop/objectRequest";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import type { Project } from "@/project/types";
 import { registerSfxStyleApply } from "./musicAuthoringTools";
@@ -708,20 +707,20 @@ export interface StoreReviewReplyProposal {
   readonly author: string;
 }
 
-/** 조수 카드 요청 — 스토어 넷 + 없는 기물 그리기(generate_missing_object, objectGenTool.ts). 카드는 aiStoreCard.ts 가 갈라 띄운다. */
-export type StoreCardRequest = MissingTilesQuestion | StoreMusicChoice | StoreSoundChoice | StorePublishProposal | StoreVisibilityProposal | StoreGamePostProposal | StoreReviewReplyProposal | ObjectGenRequest;
+/** 조수 카드 요청 — 스토어 제안/질문 카드. 카드는 aiStoreCard.ts 가 갈라 띄운다. */
+export type StoreCardRequest = MissingTilesQuestion | StoreMusicChoice | StoreSoundChoice | StorePublishProposal | StoreVisibilityProposal | StoreGamePostProposal | StoreReviewReplyProposal;
 
 export function isStoreCardRequest(value: unknown): value is StoreCardRequest {
   const kind = (value as { kind?: unknown } | null)?.kind;
   if (kind === "store-music-choice") return (value as StoreMusicChoice).autoInstall !== true && Array.isArray((value as StoreMusicChoice).tracks) && (value as StoreMusicChoice).tracks.length > 0;
   if (kind === "store-sound-choice") return (value as StoreSoundChoice).autoInstall !== true && Array.isArray((value as StoreSoundChoice).sounds) && (value as StoreSoundChoice).sounds.length > 0;
-  return kind === "store-missing-tiles" || kind === "store-publish-proposal" || kind === "store-visibility-proposal" || kind === "store-game-post-proposal" || kind === "store-review-reply-proposal" || isObjectGenRequest(value);
+  return kind === "store-missing-tiles" || kind === "store-publish-proposal" || kind === "store-visibility-proposal" || kind === "store-game-post-proposal" || kind === "store-review-reply-proposal";
 }
 
 const askMissingTiles: ToolDefinition = {
   name: "ask_missing_tiles",
   description: "요청을 만들 타일·그림이 프로젝트에 없을 때 사용자에게 묻는다. 화면에 질문 카드가 뜨고, 카드가 스토어를 검색해 결과를 보여 준다 — "
-    + "사용자는 스토어 것을 넣거나, 직접 그리기나 있는 타일로 대신하기를 고른다. 직접 그리기는 공방을 연다(손 도트 실내 맵은 실내 기물, 그 밖의 16px 맵은 그 맵 칩셋의 맵 기물) — 사용자가 칩셋에 넣으면 물체 id(workshop:…)가 후속 요청으로 온다. "
+    + "사용자는 스토어 것을 넣거나 있는 타일로 대신하기를 고른다. "
     + "부른 뒤에는 더 칠하지 말고 이 턴을 끝내라 — 사용자의 답이 다음 요청으로 온다. "
     + "프로젝트의 타일셋·참고문서·공용 장소로 만들 수 있으면 부르지 말고 그걸 써라.",
   mode: "read",
@@ -730,7 +729,7 @@ const askMissingTiles: ToolDefinition = {
     type: "object",
     properties: {
       need: { type: "string", description: "무엇이 없는지 사용자에게 보여 줄 쉬운 한국어 한두 문장(예: 「눈 덮인 신전을 만들 타일이 프로젝트에 없어요.」)" },
-      query: { type: "string", description: "스토어 검색어(짧게, 예: 신전, 설원, 상점 실내). 공방에서 그릴 때 새 기물 이름으로도 쓴다" },
+      query: { type: "string", description: "스토어 검색어(짧게, 예: 신전, 설원, 상점 실내)" },
       kind: { type: "string", enum: STORE_ITEM_KINDS, description: "찾을 종류. 맵 타일이면 tileset" },
       purpose: { type: "string", description: "만들려는 것의 용도(예: snow_temple). 후속 요청에 그대로 돌려준다." },
     },

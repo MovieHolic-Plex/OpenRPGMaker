@@ -1,0 +1,104 @@
+[
+  {
+    "id": "mu-f18-prop-plum-blossom-poles",
+    "name": "경공 수련 구궁 매화장 기둥진",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "training",
+      "plum-blossom-poles",
+      "qinggong",
+      "martial-arts",
+      "courtyard"
+    ],
+    "description": "음각 매화 문양을 새긴 강남 청석 연무대 위로 무쇠 테와 삼줄을 감은 고저차 삼나무 기둥 아홉 본이 입체적으로 솟아오른 무림 경공 수련용 매화장"
+  },
+  {
+    "id": "mu-f18-prop-archery-straw-targets",
+    "name": "문파 궁술 수련 짚단 과녁과 각궁 거치대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "archery",
+      "target",
+      "bow-rack",
+      "quiver",
+      "training"
+    ],
+    "description": "주칠 삼각 거치대 위에 올린 두툼한 짚단 동심원 과녁 한 쌍에 깃털 죽시가 명중해 꽂혀 있고 옆에 자단목 각궁 거치대와 청죽 화살통을 갖춘 궁술 수련장 소품"
+  },
+  {
+    "id": "mu-f18-prop-stone-lock-weights",
+    "name": "외공 근력 단련 청석 석쇄와 무쇠 역기",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "stone-lock",
+      "weights",
+      "barbell",
+      "strength",
+      "training"
+    ],
+    "description": "비단 테두리 연무장 멍석 위에 대·중·소 3단 크기로 깎은 청석 석쇄와 송진가루 백자 사발, 자단 거치대에 얹힌 무쇠 원반 석담 역기를 함께 배치한 외공 단련 기구"
+  },
+  {
+    "id": "mu-f18-prop-palace-lantern-post",
+    "name": "자단 주칠 쌍육각 비단 궁등 가로등주",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "lantern",
+      "palace-lantern",
+      "streetlamp",
+      "silk",
+      "glow"
+    ],
+    "description": "연꽃 조각 청석 좌대와 청기와 소첨 지붕을 얹은 자단·주칠 기둥 양옆 운문 가로보에 진홍 비단 유소가 달린 쌍육각 비단 궁등을 매달아 은은한 등불을 밝히는 강호 가로등주"
+  },
+  {
+    "id": "mu-f18-prop-bamboo-waterwheel-mill",
+    "name": "강남 청죽 수차와 도수관 물확",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "waterwheel",
+      "bamboo",
+      "canal",
+      "jiangnan",
+      "water"
+    ],
+    "description": "청자빛 강남 수로 위에서 힘차게 돌며 청죽 물통으로 퍼 올린 맑은 시냇물을 고가 반원 대나무 홈통을 따라 청석 물확으로 쏟아내는 대형 삼나무·청죽 수차"
+  },
+  {
+    "id": "mu-f18-prop-courtyard-lotus-vat",
+    "name": "만개한 연꽃과 비단잉어 청화백자 대수조",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "porcelain",
+      "lotus",
+      "koi",
+      "vat",
+      "courtyard"
+    ],
+    "description": "구름발 청석 받침대 위에 코발트 보상당초문을 정교하게 그려 구운 대형 청화백자 수조 안으로 맑은 물속 황금 비단잉어가 노닐고 비취 연잎과 연분홍 연꽃이 피어난 중정 수조"
+  }
+]

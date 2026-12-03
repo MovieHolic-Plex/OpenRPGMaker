@@ -88,6 +88,9 @@ import { applyMapDefaultLighting } from "@/project/lightingRules";
 import { initializeFieldSpawnsForScene } from "@/player/playSceneFieldSpawns";
 import { renderFarmOverlays } from "@/player/playSceneFarming";
 import { renderPlaceableOverlays, syncForageWarnings } from "@/player/playScenePlaceables";
+import { renderPlaySceneSignboards } from "@/player/playSceneSignboards";
+import { runtimeUiLocale } from "@/player/runtimeUiStrings";
+import type { SupportedLocale } from "@/i18n/locale";
 import { eventMayMatchTrigger, initialRuntimeEventPositions,
 runtimeEventViewsForMap,
 type RuntimeEventView, } from "@/project/runtimeEventState"
@@ -158,6 +161,7 @@ interface TileLayerSignature {
   readonly relief: number;
   readonly overlays: string;
   readonly crops: unknown;
+  readonly signLocale: SupportedLocale;
 }
 
 const tileLayerSignatures = new WeakMap<object, TileLayerSignature>();
@@ -447,6 +451,10 @@ export function renderTiles<
   }
   renderFarmOverlays(scene, store.getCurrent().database.crops ?? []);
   renderPlaceableOverlays(scene);
+  renderPlaySceneSignboards(scene, tileset, pass.textureKey, (image) => {
+    bumpPerfCounter(scene, "tileObjectsCreated");
+    trackRootYSortTile(scene, image);
+  });
   renderEvents(scene);
 }
 
@@ -536,6 +544,7 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
     relief: reliefSignature(map.relief),
     overlays: mapOverlaysSignature(map.id, session),
     crops: project.database.crops,
+    signLocale: runtimeUiLocale(project),
   };
 }
 
@@ -574,6 +583,7 @@ function sameTileLayerSignature(left: TileLayerSignature, right: TileLayerSignat
     && left.relief === right.relief
     && left.overlays === right.overlays
     && left.crops === right.crops
+    && left.signLocale === right.signLocale
   );
 }
 

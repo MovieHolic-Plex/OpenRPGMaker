@@ -1,0 +1,219 @@
+[
+  {
+    "id": "hg-f18-in-wall-lab",
+    "name": "각성센터 무균 스틸 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "wall",
+      "lab",
+      "awakening-center",
+      "cleanroom",
+      "steel",
+      "cyan-led"
+    ],
+    "description": "상단 천장 배관 소핏(y=0..5)과 매립형 시안 LED 라인 조명, 무균 화이트 폴리머 상부 모듈 벽면, 브러시드 스틸 다도 레일과 다크 슬레이트 걸레받이로 마감된 48px 수평 연속 각성센터 내벽."
+  },
+  {
+    "id": "hg-f18-in-wall-armory",
+    "name": "룬 병기고 티타늄 장갑 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "wall",
+      "armory",
+      "titanium",
+      "bunker",
+      "mana-conduit",
+      "pegboard"
+    ],
+    "description": "중장갑 I-빔 천장 헤더와 리벳 건메탈 티타늄 방폭 패널, 사파이어 블루 발광 마력 도관 채널, 전술 장비가 거치된 타공 페그보드 띠와 중량 바닥 트림을 갖춘 48px 수평 연속 룬 병기고 내벽."
+  },
+  {
+    "id": "hg-f18-in-wall-auction",
+    "name": "성유물 경매장 흑단·금장 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "wall",
+      "auction",
+      "vip",
+      "ebony",
+      "gold",
+      "sconce"
+    ],
+    "description": "금장 치형 크라운 몰딩과 세로 홈 석조 필라스터, 황동 크리스탈 벽등이 빛나는 로열 네이비 다마스크 상부 벽면, 흑단·금장 웨인스코팅으로 구성된 48px 수평 연속 성유물 경매장 내벽."
+  },
+  {
+    "id": "hg-f18-in-wall-clinic",
+    "name": "헌터 병동 항마 바이오 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "wall",
+      "clinic",
+      "hospital",
+      "bio-mana",
+      "emerald-teal",
+      "sterile"
+    ],
+    "description": "항마 바이오 정화 루버 소핏과 청결한 아이보리·민트 항균 상부 패널, 적색과 십자 기호를 배제한 에메랄드·틸 바이오 마나 범퍼 핸드레일 및 위생 코브 걸레받이를 갖춘 48px 수평 연속 헌터 병동 내벽."
+  },
+  {
+    "id": "hg-f18-in-security-scanner-gate",
+    "name": "마력 파장 보안 검색대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "security",
+      "scanner",
+      "gate",
+      "arch",
+      "tall-furniture"
+    ],
+    "description": "3/4 시점 상부 브리지 데크의 녹색 통과 표시등과 양쪽 기둥 내측의 발광 시안 마력 파장 센서 바, 정전기 방지 바닥 램프를 갖춘 공항형 헌터 보안 검색대."
+  },
+  {
+    "id": "hg-f18-in-glass-partition",
+    "name": "강화 마력유리 관측 격벽",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "glass",
+      "partition",
+      "divider",
+      "observation",
+      "low-furniture"
+    ],
+    "description": "뚜렷한 3/4 브러시드 스틸 상단 레일 평면과 스탠션 기둥 사이에 청색 강화 마력 안전유리 2연 패널을 끼운 각성 측정실 관측 격벽."
+  },
+  {
+    "id": "hg-f18-in-rank-reader-monolith",
+    "name": "S급 마력 측정 크리스탈 단말기",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "rank-reader",
+      "crystal-orb",
+      "monolith",
+      "s-rank",
+      "tall-furniture"
+    ],
+    "description": "팔각 다크스틸 단상 기둥과 4조 티타늄 크래들 위에 빛나는 다면체 보라·시안 마력 구체와 헌터 손바닥 접촉 패드, 무문자 홀로그램 파형·등급 막대 표시기를 갖춘 S급 마력 측정 단말기."
+  },
+  {
+    "id": "hg-f18-in-awakening-capsule-row",
+    "name": "마력 정밀 스캔 캡슐 세트",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "capsule",
+      "scanner-pod",
+      "bio-mana",
+      "diagnostic",
+      "tall-furniture"
+    ],
+    "description": "브러시드 스틸 상부 돔 하우징과 발광 시안 바이오 마나 유리 캐노피, 중앙 레귤레이터 스파인 및 바닥 케이블 매니폴드로 연결된 2연 마력 정밀 스캔 캡슐 세트."
+  },
+  {
+    "id": "hg-f18-in-license-issue-desk",
+    "name": "헌터 라이선스 발급 데스크",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "reception",
+      "desk",
+      "license",
+      "smart-card",
+      "low-furniture"
+    ],
+    "description": "곡선형 다크 네이비·화이트 폴리머 3/4 리셉션 카운터 위에 듀얼 평면 모니터와 스마트카드 인코더 패드, 금장·은장 헌터 라이선스 카드 묶음이 정갈히 놓인 발급 데스크."
+  },
+  {
+    "id": "hg-f18-in-waiting-bench-row",
+    "name": "각성 대기실 가죽 벤치",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "bench",
+      "seating",
+      "leather",
+      "waiting-room",
+      "low-furniture"
+    ],
+    "description": "크롬 빔 프레임과 T자 알루미늄 다리, 양끝 곡선 크롬 팔걸이 위에 3연 다크 네이비 가죽 시트 쿠션을 얹은 3/4 시점 각성 대기실 벤치."
+  },
+  {
+    "id": "hg-f18-in-mana-output-screen",
+    "name": "마력 파형 분석 월 스크린",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "wall-mounted",
+      "hanging",
+      "screen",
+      "waveform",
+      "radar"
+    ],
+    "description": "무문자(ZERO letters/numbers) 발광 시안·골드 이중 사인파 마력 공명 그래프와 우측 원형 레이더 게이지를 표시하는 와이드 다크 베젤 벽걸이 분석 스크린."
+  },
+  {
+    "id": "hg-f18-in-observer-control-console",
+    "name": "측정관 통합 관제 콘솔",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "indoor",
+      "awakening-center",
+      "console",
+      "control-desk",
+      "telemetry",
+      "sliders",
+      "low-furniture"
+    ],
+    "description": "상단 3연 텔레메트리 모니터 브리지와 발광 전동 슬라이더 뱅크, 중앙 홀로 매트릭스·댐퍼 레버, 우측 원형 긴급 봉인 버튼을 갖춘 3/4 측정관 통합 관제 콘솔."
+  }
+]

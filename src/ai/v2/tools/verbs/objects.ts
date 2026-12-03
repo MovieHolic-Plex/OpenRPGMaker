@@ -5,7 +5,6 @@ import { adoptExactInterior, interiorMoveObjects, type ObjectEdit } from "../../
 import type { PlaceSpec } from "../../shared/types";
 import { resolveWhere } from "../../place/where";
 import { findMap } from "../../place/cells";
-import { takeObjectPlan } from "../../place/drawObject";
 import { tileMoveObjects } from "../../place/builders/tileMove";
 import { POINT } from "../placeSchema";
 import { text } from "../support";
@@ -16,8 +15,8 @@ import { formatNonEntrancePartsNote, type ResolvedKitPart } from "@/project/kitS
 export function objectVerbs(c: VerbContext) {
   const { env, session, run, finishPlace, finishContent } = c;
   const placeObject: PiToolShape = {
-    name: "place_object", label: "그린 물건 놓기", concurrency: "exclusive",
-    description: "Place a workshop-drawn object or a tileset/same-style object (objectId or exact Korean/English name) on the map. Spot = a word (where) or the cell given by the critic or a follow-up (at). If blocked, the function moves it to nearby free floor.",
+    name: "place_object", label: "물건 놓기", concurrency: "exclusive",
+    description: "Place a tileset/store/same-style object (objectId or exact Korean/English name) on the map. Spot = a word (where) or the cell given by the critic or a follow-up (at). If blocked, the function moves it to nearby free floor.",
     parameters: { type: "object", properties: { mapId: { type: "string" }, objectId: { type: "string" }, where: { type: "string" }, at: POINT }, required: ["mapId", "objectId"] },
     async execute(id, params) {
       const p = params as { mapId: string; objectId: string; where?: string; at?: { x: number; y: number } };
@@ -26,9 +25,7 @@ export function objectVerbs(c: VerbContext) {
       const rawId = String(p.objectId ?? "").trim();
       const sameKitPrefix = `kit:${map.tilesetId}/`;
       const objectId = rawId.startsWith(sameKitPrefix) ? rawId.slice(sameKitPrefix.length) : rawId;
-      // where·at 이 없으면 draw_object 가 크기에 맞춰 미리 정한 자리(있으면).
-      const plan = !p.where && !p.at ? takeObjectPlan(session, p.mapId, objectId) : undefined;
-      const first = plan ? plan.base : p.at && !p.where ? p.at : resolveWhere(env.ctx.project, map, p.where, { ...(p.at ? { at: p.at } : {}), lockRegion: env.ctx.lockRegion }).cell;
+      const first = p.at && !p.where ? p.at : resolveWhere(env.ctx.project, map, p.where, { ...(p.at ? { at: p.at } : {}), lockRegion: env.ctx.lockRegion }).cell;
       const tried: string[] = [];
       let placed: { ok: boolean; summary: string } | undefined;
       let notFound = false;
@@ -61,7 +58,7 @@ export function objectVerbs(c: VerbContext) {
             ? ` · 입구 문 ${entrances.map((e) => `(${e.x},${e.y})${(e.width ?? 1) > 1 ? ` 폭${e.width}` : ""}${e.front ? ` [문앞 (${e.front.x},${e.front.y})]` : ""}`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
             : "";
           const partsNote = data?.parts?.length ? formatNonEntrancePartsNote(data.parts) : "";
-          placed = { ok: true, summary: `${objectId} 를 (${base.x},${base.y})에 놓았다${plan && !r ? ` — draw_object 가 미리 정한 자리${plan.how ? `(${plan.how})` : ""}` : ""}${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}${doorNote}${partsNote}` };
+          placed = { ok: true, summary: `${objectId} 를 (${base.x},${base.y})에 놓았다${r ? ` — 처음 자리 (${first.x},${first.y})가 막혀 옮겼다` : ""}${doorNote}${partsNote}` };
         }
         else {
           const msg = String(res.summary).slice(0, 200);

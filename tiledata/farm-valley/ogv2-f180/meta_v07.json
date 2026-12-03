@@ -1,0 +1,110 @@
+[
+  {
+    "id": "fm-f18-str-pigpen-trough",
+    "name": "통나무 돼지우리·여물통",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "livestock",
+      "pigpen",
+      "trough",
+      "shelter",
+      "mud",
+      "ranch"
+    ],
+    "description": "구석의 너와 지붕 쉼터 아래 포근한 밀짚 잠자리와 윤기 나는 진흙 목욕 웅덩이, 쇠테 보강 나무 여물통·여닫이 목책 문(동물 미포함)을 갖춘 3/4 통나무 돼지우리."
+  },
+  {
+    "id": "fm-f18-str-sheep-shearing-pen",
+    "name": "양털 깎기 목책 우리",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "livestock",
+      "sheep-pen",
+      "shearing",
+      "wool",
+      "hurdle-fence",
+      "ranch"
+    ],
+    "description": "하얗게 회칠한 목책 울타리와 향긋한 건초 시렁, 나무 양털 깎기 평상 위 가위·양털 꾸러미, 눈처럼 흰 양털이 수북한 왕골 바구니(동물 미포함)를 갖춘 양털 깎기 목책 우리."
+  },
+  {
+    "id": "fm-f18-str-duck-pond-coop",
+    "name": "오리 연못 집",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "livestock",
+      "duck-coop",
+      "pond",
+      "a-frame",
+      "water-basin",
+      "ranch"
+    ],
+    "description": "아담한 A자 박공 싱글 지붕 오리집 출입구에서 미끄럼 방지 나무 경사로가 둥근 강돌 연석으로 두른 청록빛 연못(수련·부들 포함, 동물 미포함)으로 내려가는 오리 연못 집."
+  },
+  {
+    "id": "fm-f18-str-goat-rock-pen",
+    "name": "산양 바위 놀이터 우리",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "livestock",
+      "goat-pen",
+      "boulders",
+      "plank-bridge",
+      "salt-lick",
+      "ranch"
+    ],
+    "description": "돌담·통나무 목책 울타리 안에 층층이 오르는 평평한 암벽 바위 두 봉우리와 공중 널빤지 구름다리, 분홍 암염 소금 기둥(동물 미포함)을 배치한 산양 바위 놀이터 우리."
+  },
+  {
+    "id": "fm-f18-prop-rabbit-hutch-pair",
+    "name": "나무 토끼장 한 쌍",
+    "type": "structure",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "livestock",
+      "rabbit-hutch",
+      "cedar",
+      "wire-mesh",
+      "carrot-basket",
+      "ranch"
+    ],
+    "description": "따스한 싱글 지붕 아래 철망 문·물병·밀짚 침상이 나란히 놓인 한 쌍의 고상식 삼나무 토끼장과 다리 밑에 갓 수확한 당근 바구니(동물 미포함)를 둔 나무 토끼장."
+  },
+  {
+    "id": "fm-f18-prop-milking-stanchion",
+    "name": "착유 나무 틀·우유통",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "livestock",
+      "dairy",
+      "milking-stanchion",
+      "stool",
+      "milk-pail",
+      "ranch"
+    ],
+    "description": "사료통이 달린 원목 헤드락 착유 고정 틀과 착유 평상, 세 발 달린 나무 의자, 흰 우유가 가득 담긴 스테인리스 우유통·원유 깡통(동물 미포함)으로 구성된 착유 나무 틀."
+  }
+]

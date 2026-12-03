@@ -224,10 +224,10 @@ describe("aiV2PlayFixes5", () => {
       expect(edit.summary).not.toContain("re-laid only by variant");
       expect(session.placeOf(mapId)!.rounds).toBe(rounds0);
       expect(JSON.stringify(ctx.project.maps[mapId]!.upperTiles)).not.toBe(before);
-      // 칩셋에 없는 이름만 오면 예전처럼 draw_object 를 이른다.
+      // 칩셋에 없는 이름만 오면 find_pieces / store_search 를 이른다.
       const none = await call("edit_place", { patch: { mapId, addAnchors: [{ what: "zzqx 없는 물건", near: { x: 27, y: 1 } }] } });
       expect(none.ok).toBe(false);
-      expect(none.summary).toContain("draw_object");
+      expect(none.summary).toContain("find_pieces");
     }, 180_000);
   });
   // N7(r7a-harbour `003.1` ~ `003.5`): 없는 id 로 todo start 를 하면 목록 전문을 붙여 4,000자에서 끊었다 — 모델은 다른 id 를 다섯 번 넣어 보았다.
@@ -475,10 +475,10 @@ describe("aiV2PromptBudget", () => {
       expect(V2_CORE_PROMPT).not.toContain("pass only coordinates the critic gave you");
       expect(GAME_CARD).toContain("move_event{eventId, dx,dy | where}");
     });
-    it("a missing object is drawn first; the nearest existing object is the fallback, said in the report", () => {
+    it("a missing object checks store_search first; the nearest existing object is the fallback, said in the report", () => {
       expect(V2_CORE_PROMPT).toContain("Do not quietly swap in a similar object");
-      expect(GAME_CARD).toContain("draw_object first (core rule)");
-      expect(GAME_CARD).not.toContain("do not stop at a draw_object card");
+      expect(GAME_CARD).toContain("check store_search / list_spatial_designs first");
+      expect(GAME_CARD).not.toContain("draw_object");
     });
     it("new NPCs are stood with add_people, not the hidden place_npc", () => {
       expect(GAME_CARD).not.toContain("place_npc");

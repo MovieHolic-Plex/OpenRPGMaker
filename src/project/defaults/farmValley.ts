@@ -40,6 +40,7 @@ export function createFarmValleyTileset(): TilesetDef {
     animationStrips: structuredClone(data().animationStrips),
     structureKits: structuredClone(data().structureKits) as unknown as StructureKitDef[],
     referenceDocuments: farmValleyBundledReferenceDocuments(),
+    roomKit: { builtin: FARM_VALLEY_ID },
   };
 }
 
@@ -104,6 +105,7 @@ export function ensureFarmValleyTileset(tileset: TilesetDef, project?: Relocatio
   if (tileset.id !== FARM_VALLEY_ID || !isFarmValleyTileset(tileset)) return false;
   let changed = false;
   if (tileset.family !== FARM_VALLEY_FAMILY) { tileset.family = FARM_VALLEY_FAMILY; changed = true; }
+  if (!tileset.roomKit) { tileset.roomKit = { builtin: FARM_VALLEY_ID }; changed = true; }
   if (tileset.tilesPerRow === sheet.tilesPerRow) {
     const tail = settleThemeBundleTail(tileset, project, { count: sheet.count, fresh: createFarmValleyTileset, owned: isOwned, signature: shapeSignature, bundleSignature: bundleShape });
     if (tail !== undefined) return tail || changed;

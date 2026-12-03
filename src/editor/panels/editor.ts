@@ -39,7 +39,6 @@ import { installEditorToolHook } from "@/editor/editorToolHook";
 import { cleanupProjectE2EBridge } from "@/editor/editorToolHook";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { renderAiChatPanel, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
-import { mountAgentModeDock } from "@/editor/agentMode/agentModeDock";
 import { createAiSidebarWorkspace } from "@/editor/panels/aiSidebarWorkspace";
 import { mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
 import { mountEditorMoodPreview } from "@/editor/editorMoodPreview";
@@ -195,7 +194,6 @@ let unsubMapBackgroundPreview: (() => void) | null = null;
 let lastRenderedLocationLayerEnabled: boolean | null = null;
 let unsubWorkspace: (() => void) | null = null;
 let disposeFirstBuildTheater: (() => void) | null = null;
-let disposeAgentModeDock: (() => void) | null = null;
 // 좌측 도크 마운트 — 패널 호스트를 레이아웃 데이터에서 만든 결과. 구성이 바뀔 때만 다시 짓는다.
 let leftDock: DockMount | null = null;
 
@@ -405,10 +403,6 @@ export function renderEditor(main: HTMLElement): void {
   const suggestionPeek = aiPanel.querySelector<HTMLElement>(".ai-suggestion-peek");
   if (suggestionPeek) canvasArea.append(suggestionPeek);
   main.append(layout, projectExportNodeElement());
-  // 공방 작업 줄(내려받기 관리자처럼 오른쪽 아래) — 작업이 있을 때만 보인다. 새로 고침 뒤 남은 작업도 여기서 다시 잇는다.
-  void import("@/editor/workshop/queue/queueDock").then(({ mountWorkshopQueueDock }) => mountWorkshopQueueDock()).catch((error: unknown) => {
-    console.warn("[workshop-queue] 작업 줄을 붙이지 못했다:", error);
-  });
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = null;
 
@@ -421,8 +415,6 @@ export function renderEditor(main: HTMLElement): void {
   authoringJourneyRoot = authoringJourney;
 
   mountAssistantOverlay();
-  disposeAgentModeDock?.();
-  disposeAgentModeDock = mountAgentModeDock(chatFloatHost);
   applyLayout();
   applyLeftDockLayout();
   refreshPanels();
@@ -660,7 +652,6 @@ function applyLeftDockLayout(): void {
 }
 
 export function teardownEditor(): void {
-  void import("@/editor/workshop/queue/queueDock").then(({ unmountWorkshopQueueDock }) => unmountWorkshopQueueDock()).catch(() => undefined);
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = null;
   panelRefreshEpoch += 1;
@@ -737,8 +728,6 @@ export function teardownEditor(): void {
   disposeWorldBoardHotkeys = null;
   disposeCanvasPortalBadges?.();
   disposeCanvasPortalBadges = null;
-  disposeAgentModeDock?.();
-  disposeAgentModeDock = null;
   chatFloatRoot = null;
   aiDockRoot = null;
   aiChatPanelRoot = null;

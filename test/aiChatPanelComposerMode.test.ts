@@ -1349,7 +1349,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     const panel = renderAiChatPanel({ clock: () => 70_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
-    const recoverBtn = findByTestId(panel, "ai-command-menu-recover-conversations");
+    const recoverBtn = findByTestId(panel, "ai-more-recover-conversations");
     expect(recoverBtn).not.toBeNull();
     recoverBtn!.click();
     await whenAiChatPanelSettled();

@@ -1,0 +1,1360 @@
+{
+  "kitId": "prehistoric-bgen-v1",
+  "title": "선사 원시부족(prehistoric) 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "매머드 상아·갈비뼈·억새이엉·흑요석 거석·적토 벽화 모듈 28종 + 5대 선사 부족 성소 랜드마크",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/prehistoric.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "prehistoric",
+    "primal",
+    "mammoth",
+    "obsidian",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "pr_roof_thatch_l",
+      "name": "선사 억새이엉·갈비뼈 3/4 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "pr_roof_thatch_l.png"
+    },
+    {
+      "id": "pr_roof_thatch_mA",
+      "name": "선사 억새이엉·갈비뼈 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "pr_roof_thatch_mA.png"
+    },
+    {
+      "id": "pr_roof_thatch_mB",
+      "name": "선사 가죽패치·매머드늑골 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "pr_roof_thatch_mB.png"
+    },
+    {
+      "id": "pr_roof_thatch_r",
+      "name": "선사 억새이엉·갈비뼈 3/4 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "pr_roof_thatch_r.png"
+    },
+    {
+      "id": "pr_gable_valley_4w",
+      "name": "선사 4칸 이엉 박공 골지붕 연결",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "pr_gable_valley_4w.png"
+    },
+    {
+      "id": "pr_gable_slope_4w",
+      "name": "선사 4칸 이엉 사선 박공 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "pr_gable_slope_4w.png"
+    },
+    {
+      "id": "pr_gable_front_4w",
+      "name": "선사 매머드 두개골·상아 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "pr_gable_front_4w.png"
+    },
+    {
+      "id": "pr_wall_log1f_l",
+      "name": "선사 1층 귀틀 통나무·현무암 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_wall_log1f_l.png"
+    },
+    {
+      "id": "pr_wall_log1f_mA",
+      "name": "선사 1층 통나무·현무암 외벽 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_wall_log1f_mA.png"
+    },
+    {
+      "id": "pr_wall_log1f_mB",
+      "name": "선사 1층 거석 현무암·뼈주술 외벽 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_wall_log1f_mB.png"
+    },
+    {
+      "id": "pr_wall_log1f_r",
+      "name": "선사 1층 귀틀 통나무·현무암 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_wall_log1f_r.png"
+    },
+    {
+      "id": "pr_wall_ochre2f_l",
+      "name": "선사 2층 적토 벽화 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "pr_wall_ochre2f_l.png"
+    },
+    {
+      "id": "pr_wall_ochre2f_mA",
+      "name": "선사 2층 태양나선 적토 벽화 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "pr_wall_ochre2f_mA.png"
+    },
+    {
+      "id": "pr_wall_ochre2f_mB",
+      "name": "선사 2층 무두질 가죽휘장 통나무 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "pr_wall_ochre2f_mB.png"
+    },
+    {
+      "id": "pr_wall_ochre2f_r",
+      "name": "선사 2층 적토 벽화 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "pr_wall_ochre2f_r.png"
+    },
+    {
+      "id": "pr_win_bone_totem",
+      "name": "선사 상아뼈 격자 횃불 창문",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "pr_win_bone_totem.png"
+    },
+    {
+      "id": "pr_portal_mammoth_4w",
+      "name": "선사 거대 매머드 상아 아치 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "pr_portal_mammoth_4w.png"
+    },
+    {
+      "id": "pr_portal_obsidian_altar_4w",
+      "name": "선사 흑요석 거석 삼석탑·성화 제단문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "pr_portal_obsidian_altar_4w.png"
+    },
+    {
+      "id": "pr_skybridge_rope_4w",
+      "name": "선사 절벽 통나무·덩굴 출렁 구름다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "pr_skybridge_rope_4w.png"
+    },
+    {
+      "id": "pr_piloti_log_3w",
+      "name": "선사 통나무·뼈결속 개방 회랑",
+      "role": "piloti_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_piloti_log_3w.png"
+    },
+    {
+      "id": "pr_porch_col_totem_3h",
+      "name": "선사 전고 주술 토템 기둥",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 48,
+      "file": "pr_porch_col_totem_3h.png"
+    },
+    {
+      "id": "pr_terrace_megalith_stair_6w",
+      "name": "선사 현무암 거석 축대·적토 제단 대계단",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_terrace_megalith_stair_6w.png"
+    },
+    {
+      "id": "pr_terrace_basalt_wall_2w",
+      "name": "선사 현무암·흑요석 거석 축대 벽",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_terrace_basalt_wall_2w.png"
+    },
+    {
+      "id": "pr_chimney_kiln_2w",
+      "name": "선사 화산석 화덕 연기구멍 굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "pr_chimney_kiln_2w.png"
+    },
+    {
+      "id": "pr_tower_shaman_thatch_4w",
+      "name": "선사 3/4 원추·사모 이엉 주술 감시탑 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 14,
+      "file": "pr_tower_shaman_thatch_4w.png"
+    },
+    {
+      "id": "pr_tower_shaft_ochre_4w",
+      "name": "선사 적토 벽화·귀틀 주술탑 몸체",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "pr_tower_shaft_ochre_4w.png"
+    },
+    {
+      "id": "pr_tower_base_megalith_4w",
+      "name": "선사 선돌 거석 현무암 탑 기단",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "pr_tower_base_megalith_4w.png"
+    },
+    {
+      "id": "pr_crown_mammoth_tusks_4w",
+      "name": "선사 거대 교차 매머드 상아·태양토템 크라운",
+      "role": "crown",
+      "w": 4,
+      "h": 2,
+      "file": "pr_crown_mammoth_tusks_4w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "pr-bgen-mammoth-chieftain-greathall",
+      "name": "매머드 갈비뼈 대족장 연회장",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "대족장 연회장",
+        "en": "MAMMOTH GREATHALL",
+        "ja": "大族長マンモス館",
+        "zh": "猛犸大酋长厅"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "mammoth",
+        "chieftain",
+        "greathall",
+        "tribal"
+      ],
+      "description": "거대 매머드 상아·갈비뼈 지붕 용마루와 두꺼운 억새 이엉 사면 아래 주술 토템 기둥 대현관과 거석 계단이 돌출된 대족장 연회장",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mA",
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_crown_mammoth_tusks_4w",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "pr_piloti_log_3w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "pr_wall_log1f_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "pr_wall_log1f_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "pr_wall_log1f_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "pr_wall_log1f_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "pr_wall_log1f_mB",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "pr_wall_log1f_mA",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "pr_piloti_log_3w",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "pr_gable_valley_4w",
+          "slope": "pr_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "pr_gable_front_4w"
+        },
+        {
+          "part": "pr_portal_mammoth_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "pr_terrace_megalith_stair_6w",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "pr_porch_col_totem_3h",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "pr_porch_col_totem_3h",
+          "x": 9,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "pr-bgen-obsidian-ziggurat-altar",
+      "name": "흑요석 태양 화산 제단",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "흑요석 태양제단",
+        "en": "OBSIDIAN SUN ALTAR",
+        "ja": "黒曜石太陽祭壇",
+        "zh": "黑曜石太阳祭坛"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "obsidian",
+        "ziggurat",
+        "altar",
+        "volcano"
+      ],
+      "description": "현무암·흑요석 거석 축대와 광폭 제단 돌계단 위로 화톳불 삼석탑 성소문과 교차 상아 태양토템이 솟은 화산 제단",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 12,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_crown_mammoth_tusks_4w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 12,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 12,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_portal_obsidian_altar_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "pr_terrace_basalt_wall_2w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "pr_terrace_basalt_wall_2w",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "pr_terrace_megalith_stair_6w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "pr_terrace_basalt_wall_2w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "pr_terrace_basalt_wall_2w",
+          "x": 12,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "pr-bgen-cliff-ropebridge-lodge",
+      "name": "절벽 공룡조련사 쌍둥이 움집",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 10,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "공룡조련사 움집",
+        "en": "RAPTOR CLIFF LODGE",
+        "ja": "恐竜調教師の双子館",
+        "zh": "驯龙师悬崖双屋"
+      },
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "dinosaur",
+        "tamer",
+        "ropebridge",
+        "lodge"
+      ],
+      "description": "1층 공룡 협곡 통로가 열리고 2층 통나무·덩굴 출렁다리가 동·서 조련사 움집 타워를 연결하는 절벽 거점",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_chimney_kiln_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB",
+            "pr_wall_ochre2f_mA"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mB",
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 1,
+          "w": 5,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_crown_mammoth_tusks_4w",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB",
+            "pr_wall_ochre2f_mA"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mB",
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_wall_log1f_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "pr_portal_mammoth_4w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "pr_skybridge_rope_4w",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "pr-bgen-volcano-flint-courtyard",
+      "name": "화산석 부싯돌 공방 부락",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "부싯돌 공방부락",
+        "en": "FLINT FORGE COMPOUND",
+        "ja": "火打石工房集落",
+        "zh": "火山燧石工坊寨"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "flint",
+        "craft",
+        "courtyard",
+        "village"
+      ],
+      "description": "화산석 화덕 연기구멍 굴뚝이 솟은 북측 대장채와 좌·우 통나무 석조 작업채가 ㄷ자 마당을 감싸는 부싯돌 공방 부락",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mA",
+            "pr_roof_thatch_mB"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "part": "pr_chimney_kiln_2w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "pr_chimney_kiln_2w",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mB",
+            "pr_wall_ochre2f_mA"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "part": "pr_portal_mammoth_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "pr_terrace_megalith_stair_6w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA"
+          ],
+          "right": "pr_wall_ochre2f_mB"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "pr_wall_ochre2f_mB",
+          "mids": [
+            "pr_wall_ochre2f_mA"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mA",
+            "pr_wall_log1f_mB"
+          ],
+          "right": "pr_wall_log1f_r"
+        }
+      ]
+    },
+    {
+      "id": "pr-bgen-totem-shaman-watchtower",
+      "name": "고대 거석 토템 무당 신전",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "거석 토템 신전",
+        "en": "TOTEM SHAMAN TEMPLE",
+        "ja": "巨石トーテム神殿",
+        "zh": "巨石图腾祭司殿"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "tags": [
+        "prehistoric",
+        "shaman",
+        "totem",
+        "temple",
+        "watchtower"
+      ],
+      "description": "3/4 이엉 사모지붕 주술 감시탑이 선돌 거석 기단 위에 솟고 좌측으로 적토 동굴벽화 본당과 제단 계단이 이어지는 무당 신전",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "pr_roof_thatch_l",
+          "mids": [
+            "pr_roof_thatch_mB",
+            "pr_roof_thatch_mA"
+          ],
+          "right": "pr_roof_thatch_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "pr_wall_ochre2f_l",
+          "mids": [
+            "pr_wall_ochre2f_mA",
+            "pr_wall_ochre2f_mB"
+          ],
+          "right": "pr_wall_ochre2f_r"
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "pr_win_bone_totem",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "pr_wall_log1f_l",
+          "mids": [
+            "pr_wall_log1f_mB",
+            "pr_wall_log1f_mA"
+          ],
+          "right": "pr_wall_log1f_mB"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "pr_gable_valley_4w",
+          "slope": "pr_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "pr_gable_front_4w"
+        },
+        {
+          "part": "pr_portal_obsidian_altar_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "pr_terrace_megalith_stair_6w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "pr_tower_base_megalith_4w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "pr_tower_shaft_ochre_4w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "pr_tower_shaft_ochre_4w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "pr_tower_shaman_thatch_4w",
+          "x": 8,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

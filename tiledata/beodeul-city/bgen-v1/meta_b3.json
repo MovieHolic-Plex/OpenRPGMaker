@@ -1,0 +1,967 @@
+{
+  "parts": [
+    {
+      "id": "cg_tower_slate_clock_top",
+      "name": "버들 청석 사모지붕 대시계탑 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "file": "cg_tower_slate_clock_top.png"
+    },
+    {
+      "id": "cg_tower_clock_shaft_4w",
+      "name": "버들 시계탑 석조 스테인드글라스 탑신",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cg_tower_clock_shaft_4w.png"
+    },
+    {
+      "id": "cg_tower_belfry_frieze_4w",
+      "name": "버들 시계탑 석조 난간 프리즈 탑신",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 1,
+      "file": "cg_tower_belfry_frieze_4w.png"
+    },
+    {
+      "id": "cg_tower_clock_base_4w",
+      "name": "버들 시계탑 문장·철창 화강암 기단부",
+      "role": "tower_base",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "cg_tower_clock_base_4w.png"
+    },
+    {
+      "id": "cg_portal_city_hall_arch",
+      "name": "버들 시청사 스테인드글라스 대아치문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "cg_portal_city_hall_arch.png"
+    },
+    {
+      "id": "cg_win_civic_council_2w",
+      "name": "버들 시청사 참사회 아치 쌍창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "cg_win_civic_council_2w.png"
+    },
+    {
+      "id": "cg_chimney_alchemist_flue",
+      "name": "버들 연금술 화로 동테 석조 굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "cg_chimney_alchemist_flue.png"
+    },
+    {
+      "id": "cg_gable_alchemist_4w",
+      "name": "버들 연금술 에메랄드 원형창 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "cg_gable_alchemist_4w.png"
+    },
+    {
+      "id": "cg_wall_alchemist_wing_1f",
+      "name": "버들 약재상 포션 진열창·약초화단 1층 익랑",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_wall_alchemist_wing_1f.png"
+    },
+    {
+      "id": "cg_portal_apothecary_shopfront",
+      "name": "버들 약재상 포션창·약연현판 출입구",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "file": "cg_portal_apothecary_shopfront.png"
+    },
+    {
+      "id": "cg_porch_herb_l",
+      "name": "버들 약초 베란다 마루 좌측",
+      "role": "porch_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_porch_herb_l.png"
+    },
+    {
+      "id": "cg_porch_herb_mA",
+      "name": "버들 약초 베란다 마루 중앙 A",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_porch_herb_mA.png"
+    },
+    {
+      "id": "cg_porch_herb_mB",
+      "name": "버들 약초 베란다 마루 중앙 B",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_porch_herb_mB.png"
+    },
+    {
+      "id": "cg_porch_herb_r",
+      "name": "버들 약초 베란다 마루 우측",
+      "role": "porch_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_porch_herb_r.png"
+    },
+    {
+      "id": "cg_veranda_herb_col_l",
+      "name": "버들 약초 베란다 통기둥 좌측",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 50,
+      "file": "cg_veranda_herb_col_l.png"
+    },
+    {
+      "id": "cg_veranda_herb_col_ml",
+      "name": "버들 약초 베란다 통기둥 중앙좌",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 50,
+      "file": "cg_veranda_herb_col_ml.png"
+    },
+    {
+      "id": "cg_veranda_herb_col_mr",
+      "name": "버들 약초 베란다 통기둥 중앙우",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 50,
+      "file": "cg_veranda_herb_col_mr.png"
+    },
+    {
+      "id": "cg_veranda_herb_col_r",
+      "name": "버들 약초 베란다 통기둥 우측",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 50,
+      "file": "cg_veranda_herb_col_r.png"
+    },
+    {
+      "id": "cg_veranda_herb_beam",
+      "name": "버들 약초다발 처마 대들보",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "file": "cg_veranda_herb_beam.png"
+    },
+    {
+      "id": "cg_porch_overbite_stair",
+      "name": "버들 베란다 오버바이트 4단 석계단",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_porch_overbite_stair.png"
+    },
+    {
+      "id": "cg_chimney_blast_furnace",
+      "name": "버들 대장길드 거대 철테 용광로 굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "cg_chimney_blast_furnace.png"
+    },
+    {
+      "id": "cg_portal_foundry_furnace_gate",
+      "name": "버들 대장길드 용광로 철갑 대아치문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "cg_portal_foundry_furnace_gate.png"
+    },
+    {
+      "id": "cg_arcade_armory_bay",
+      "name": "버들 1층 3/4 무기거치대·주괴 대장간 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_arcade_armory_bay.png"
+    },
+    {
+      "id": "cg_rotunda_library_dome_6w",
+      "name": "버들 왕립 대도서관 3/4 타원 청석 대원형돔",
+      "role": "crown",
+      "w": 6,
+      "h": 4,
+      "projection": "radial_34",
+      "minEllipseSagPx": 18,
+      "minEllipseRatio": 0.42,
+      "file": "cg_rotunda_library_dome_6w.png"
+    },
+    {
+      "id": "cg_gable_valley_6w",
+      "name": "버들 대도서관 6칸 청석 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 6,
+      "h": 2,
+      "file": "cg_gable_valley_6w.png"
+    },
+    {
+      "id": "cg_gable_pediment_6w",
+      "name": "버들 대도서관 황금서적 부조 페디먼트 6w",
+      "role": "gable_front",
+      "w": 6,
+      "h": 2,
+      "file": "cg_gable_pediment_6w.png"
+    },
+    {
+      "id": "cg_portal_library_colonnade_6w",
+      "name": "버들 대도서관 6열주 코린트 대포티코",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 3,
+      "file": "cg_portal_library_colonnade_6w.png"
+    },
+    {
+      "id": "cg_stair_library_6w",
+      "name": "버들 대도서관 백대리석 4단 열주 대계단",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 1,
+      "grounded": true,
+      "file": "cg_stair_library_6w.png"
+    },
+    {
+      "id": "cg_piloti_library_loggia_4w",
+      "name": "버들 대도서관 1층 개방 아치 필로티 회랑",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cg_piloti_library_loggia_4w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "bd-bgen-clocktower-city-hall",
+      "name": "버들항 청석 사모시계탑·테라코타 시청사",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 3,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "버들항 시청",
+        "en": "CITY HALL",
+        "ja": "柳港市庁",
+        "zh": "柳港市政厅"
+      },
+      "description": "테라코타 우진각 지붕과 반목조 참사회 홀 우측으로 5층 청석 사모지붕 황동 대시계탑이 남향 전진 돌출하고, 1층 스테인드글라스 아치 대문이 열리는 버들항 시청사.",
+      "tags": [
+        "beodeul",
+        "civic",
+        "city-hall",
+        "clocktower",
+        "government"
+      ],
+      "stamps": [
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_mB"
+        },
+        {
+          "part": "cg_win_civic_council_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cg_win_civic_council_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "tc_win_amber_lit",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_mB"
+        },
+        {
+          "part": "tc_win_amber_lit",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "tc_win_amber_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cg_portal_city_hall_arch",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cg_tower_clock_base_4w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "cg_tower_clock_shaft_4w",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "cg_tower_belfry_frieze_4w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "cg_tower_slate_clock_top",
+          "x": 9,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-alchemist-apothecary-lodge",
+      "name": "왕립 연금술·약재상 약초 베란다 회관",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 11,
+      "h": 9,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "왕립 약재·연금관",
+        "en": "APOTHECARY",
+        "ja": "王立薬草錬金館",
+        "zh": "皇家炼金药铺"
+      },
+      "description": "말린 라벤더·약초 다발이 걸린 7칸 참나무 통기둥 베란다와 오버바이트 석계단 옆으로 에메랄드 증류기 원형창 반목조 박공익랑과 동테 연금 화로 굴뚝이 솟은 왕립 연금술·약재상 회관.",
+      "tags": [
+        "beodeul",
+        "guild",
+        "alchemist",
+        "apothecary",
+        "potion",
+        "shop"
+      ],
+      "stamps": [
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 11,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "part": "tc_wall_stone1f_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cg_portal_apothecary_shopfront",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc_wall_stone1f_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "tc_wall_stone1f_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "tc_win_amber_lit",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cg_porch_herb_l",
+          "mids": [
+            "cg_porch_herb_mA",
+            "cg_porch_herb_mB",
+            "cg_porch_herb_mA",
+            "cg_porch_herb_mB",
+            "cg_porch_herb_mA"
+          ],
+          "right": "cg_porch_herb_r",
+          "stairPart": "cg_porch_overbite_stair",
+          "stairDx": 1,
+          "stairDy": 1
+        },
+        {
+          "part": "cg_veranda_herb_beam",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cg_veranda_herb_beam",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "cg_veranda_herb_beam",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "cg_veranda_herb_col_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cg_veranda_herb_col_ml",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cg_veranda_herb_col_mr",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cg_veranda_herb_col_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 7,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "cg_gable_alchemist_4w"
+        },
+        {
+          "part": "cg_wall_alchemist_wing_1f",
+          "x": 7,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-blacksmith-foundry-courtyard",
+      "name": "대장장이 길드 거대 용광로·모루 ㄷ자 공방",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "대장장이 공방",
+        "en": "IRON FOUNDRY",
+        "ja": "鍛冶ギルド工房",
+        "zh": "铁匠熔炉工坊"
+      },
+      "passableCells": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "description": "거대 철테 석조 용광로 굴뚝이 솟은 중앙 제련소 본관과 좌측 화덕·모루 대장간 익랑, 우측 도검 거치대·주괴 주조 익랑이 포석 작업 중정을 ㄷ자로 감싸는 대장장이 길드 총공방.",
+      "tags": [
+        "beodeul",
+        "guild",
+        "blacksmith",
+        "foundry",
+        "forge",
+        "armory"
+      ],
+      "stamps": [
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cg_chimney_blast_furnace",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "cg_portal_foundry_furnace_gate",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "tc_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_mB"
+        },
+        {
+          "part": "tc_arcade_forge_bay",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 8,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "tc_gable_front_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 4,
+          "left": "tc_wall_stone1f_mA",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "cg_arcade_armory_bay",
+          "x": 8,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-grand-library-rotunda",
+      "name": "왕립 대도서관 청석 원형돔 로툰다 & 6열주 포티코",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "왕립 대도서관",
+        "en": "GRAND LIBRARY",
+        "ja": "王立大図書館",
+        "zh": "皇家大图书馆"
+      },
+      "description": "혼천의 금빛 첨탑이 솟은 3/4 타원 청석 대원형 돔 열람실 앞으로 황금 서적 부조 페디먼트와 6열주 코린트 대포티코·백대리석 대계단이 돌출하고 좌우 1층 아치 필로티 회랑이 펼쳐진 왕립 대도서관.",
+      "tags": [
+        "beodeul",
+        "civic",
+        "library",
+        "rotunda",
+        "dome",
+        "academy"
+      ],
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 14,
+          "y": 2
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_r",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cg_piloti_library_loggia_4w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cg_piloti_library_loggia_4w",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "part": "cg_gable_valley_6w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "cg_rotunda_library_dome_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "cg_gable_pediment_6w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cg_portal_library_colonnade_6w",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "cg_stair_library_6w",
+          "x": 5,
+          "y": 10
+        }
+      ]
+    }
+  ]
+}

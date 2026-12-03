@@ -43,6 +43,17 @@ export function reliefTopOverhangPx(map: Pick<GameMap, "relief">, tileSize: numb
   return field.topOverhang * tileSize;
 }
 
+/**
+ * 깎아지른(sheer) 양식에서 남쪽 끝 전체가 위로 들려 맵 아래(map.height·tile)와 마지막 실제 칸 사이에
+ * 남는 연장 여백(px). 카메라·조명 하단 경계에서 이만큼 빼면 플레이 화면이 마지막 행에 딱 맞춰 멈춘다.
+ * 0단 하늘·협곡이 남쪽 끝에 닿아 있거나 일반 지형이면 0이다.
+ */
+export function reliefBottomInsetPx(map: Pick<GameMap, "relief">, tileSize: number): number {
+  const field = reliefFieldOf(map.relief);
+  if (!field) return 0;
+  return field.bottomInset * tileSize;
+}
+
 interface ReliefImage {
   setOrigin(x: number, y: number): unknown;
   setDepth(depth: number): unknown;

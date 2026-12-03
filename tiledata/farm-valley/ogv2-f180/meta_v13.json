@@ -1,0 +1,165 @@
+[
+  {
+    "id": "fm-f18-in-wall-store",
+    "name": "시골 잡화점 초록 웨인스코팅 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "general-store",
+      "wainscoting",
+      "beadboard",
+      "sage-green",
+      "plaster"
+    ],
+    "description": "48px 수평 주기 이음매를 갖춘 세이지 그린 비드보드 웨인스코팅과 크림 회벽, 참나무 허리몰딩·천장 코니스 구조의 시골 잡화점 2단 내벽."
+  },
+  {
+    "id": "fm-f18-in-wall-tavern",
+    "name": "사과주 주점 참나무 반목조 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "tavern",
+      "pub",
+      "half-timber",
+      "oak",
+      "sconce"
+    ],
+    "description": "따스한 황토빛 회벽과 참나무 반목조 기둥·대각 가새, 어두운 참나무 다도 패널링과 황동 벽등 장식이 어우러진 48px 연속 주기 사과주 주점 내벽."
+  },
+  {
+    "id": "fm-f18-in-wall-winery",
+    "name": "와이너리 지하 아치 석조 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "winery",
+      "cellar",
+      "stone-arch",
+      "brick",
+      "torch"
+    ],
+    "description": "차분하게 다듬은 지하 저장고 회청색 마름돌 기둥과 붉은 벽돌 부수아르(voussoir) 매입 아치, 단조 쇠 횃불 브래킷을 갖춘 와이너리 셀러 내벽."
+  },
+  {
+    "id": "fm-f18-in-wall-smithy",
+    "name": "시골 대장간 그을린 화강석 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "smithy",
+      "forge",
+      "fieldstone",
+      "granite",
+      "tool-rail"
+    ],
+    "description": "화덕 연기에 그을린 적벽돌 상부 벽면과 집게·망치·말편자·줄이 걸린 쇠 공구 걸이대, 거친 화강암 자연석 하부 기초로 이루어진 시골 대장간 내벽."
+  },
+  {
+    "id": "fm-f18-in-wall-creamery",
+    "name": "유제품 공방 청결 백타일 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall",
+      "creamery",
+      "dairy",
+      "subway-tile",
+      "ceramic",
+      "pine"
+    ],
+    "description": "따뜻한 꿀빛 소나무 상부 프리즈와 스카이블루 유약 테두리·체크 띠장, 청결한 순백 서브웨이 세라믹 타일 하부로 마감한 유제품 공방 내벽."
+  },
+  {
+    "id": "fm-f18-in-seed-packet-rack",
+    "name": "종자 봉투 회전·계단 진열대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "general-store",
+      "seed-rack",
+      "seeds",
+      "display",
+      "gardening",
+      "tall-furniture"
+    ],
+    "description": "무문자(ZERO text) 작물 그림 아이콘이 그려진 빨강·노랑·초록·파랑 씨앗 봉투들이 4단 계단식 원목 선반에 가득 꽂히고 하단 씨앗 서랍장을 갖춘 잡화점 종자 진열대."
+  },
+  {
+    "id": "fm-f18-in-general-cash-counter",
+    "name": "잡화점 황동 금전등록기 카운터",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "general-store",
+      "counter",
+      "cash-register",
+      "scale",
+      "candy-jar",
+      "shop"
+    ],
+    "description": "빈티지 황동 금전등록기와 노끈 실패, 황동 양팔 접시저울, 알록달록한 사탕 유리병이 참나무 상판 위에 정갈히 놓인 3/4 시점 시골 잡화점 계산 카운터."
+  },
+  {
+    "id": "fm-f18-in-bulk-grain-bins",
+    "name": "곡물·사료 벌크 나무통 진열대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "general-store",
+      "grain-bins",
+      "corn",
+      "oats",
+      "wheat",
+      "beans"
+    ],
+    "description": "경사진 유리 덮개 너머로 황금 옥수수·압착 귀리·호박빛 통밀·붉은 팥이 가득 담긴 네 칸의 원목 벌크 통에 양철 곡물 스쿱을 곁들인 곡물·사료 진열대."
+  },
+  {
+    "id": "fm-f18-in-farm-tool-wall",
+    "name": "농기구·밀짚모자 벽걸이 판",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall-mounted",
+      "hanging",
+      "pegboard",
+      "watering-can",
+      "straw-hat",
+      "tools"
+    ],
+    "description": "참나무 테두리 타공 보드 위에 구리 물뿌리개와 붉은 손잡이 전정가위, 모종삽·삼지창 호미 한 쌍, 붉은 리본 밀짚모자가 나란히 걸린 벽걸이 수납판."
+  }
+]

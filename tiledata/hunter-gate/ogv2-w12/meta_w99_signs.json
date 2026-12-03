@@ -1,0 +1,98 @@
+[
+  {
+    "id": "hg-sign-ko-assoc-hq",
+    "name": "헌터협회 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 5,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "간판",
+      "한국어",
+      "헌터협회",
+      "본부"
+    ],
+    "description": "대한헌터협회 본부 청사 픽토그램 본체의 sign 슬롯(dx=2, dy=6, 5x1)에 덧씌우는 한국어('헌터협회' + 황금 날개 성배 문장) 간판 플레이트."
+  },
+  {
+    "id": "hg-sign-ko-guild-tower",
+    "name": "발할라길드 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 4,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "간판",
+      "한국어",
+      "길드",
+      "발할라길드"
+    ],
+    "description": "대형 S급 길드 사옥 픽토그램 본체의 sign 슬롯(dx=2, dy=6, 4x1)에 덧씌우는 한국어('발할라길드') 흑요 스틸·청색 네온 간판 플레이트."
+  },
+  {
+    "id": "hg-sign-ko-mana-exchange",
+    "name": "마정석거래소 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 5,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "간판",
+      "한국어",
+      "거래소",
+      "마정석거래소"
+    ],
+    "description": "마정석 감정·환전 거래소 픽토그램 본체의 sign 슬롯(dx=1, dy=4, 5x1)에 덧씌우는 한국어('마정석거래소') 황금 테두리 간판 플레이트."
+  },
+  {
+    "id": "hg-sign-ko-artifact-shop",
+    "name": "아티팩트상점 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 4,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "간판",
+      "한국어",
+      "상점",
+      "아티팩트상점"
+    ],
+    "description": "각성자 전용 무구·포션 상점 픽토그램 본체의 sign 슬롯(dx=1, dy=3, 4x1)에 덧씌우는 한국어('아티팩트상점') 파시아 간판 플레이트."
+  },
+  {
+    "id": "hg-sign-ko-awakening-clinic",
+    "name": "각성치유센터 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 4,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "간판",
+      "한국어",
+      "병원",
+      "각성치유센터"
+    ],
+    "description": "이능력 치료·마력 회복 센터 픽토그램 본체의 sign 슬롯(dx=1, dy=4, 4x1)에 덧씌우는 한국어('각성치유센터' + 에메랄드 의료 십자, 적십자 무사용) 간판 플레이트."
+  },
+  {
+    "id": "hg-sign-ko-raid-outpost",
+    "name": "전초기지 한글 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 4,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "hunter-gate",
+      "간판",
+      "한국어",
+      "벙커",
+      "전초기지"
+    ],
+    "description": "게이트 앞 현장 지휘 컨테이너 전초기지 픽토그램 본체의 sign 슬롯(dx=1, dy=2, 4x1)에 덧씌우는 한국어('전초기지' + 전술 레이더 조준선) 간판 플레이트."
+  }
+]

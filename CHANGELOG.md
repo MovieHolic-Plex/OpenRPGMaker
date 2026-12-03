@@ -6,6 +6,30 @@
 
 <!-- releases -->
 
+## 0.517.2 — 2026-12-03
+
+### 주요 변경
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+### 수정
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+
+### 성능
+
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify assistant top rail and trim overflow menu (#5742) (`f3909d6`)
+
+</details>
+
 ## 0.517.1 — 2026-12-02
 
 ### 주요 변경

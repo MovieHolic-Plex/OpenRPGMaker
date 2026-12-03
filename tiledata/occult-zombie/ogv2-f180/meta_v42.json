@@ -1,0 +1,207 @@
+[
+  {
+    "id": "oz-f18-in-chalkboard-podium",
+    "name": "교실 칠판·교탁 세트",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "classroom",
+      "chalkboard",
+      "podium",
+      "tall-furniture"
+    ],
+    "description": "상단 방송 스피커와 분필받이·칠판지우개가 달린 진녹색 한국 교실 칠판(순수 기하 도형 판서) 앞에 목재 교단과 출석부 놓인 교탁이 배치된 교실 전면 세트."
+  },
+  {
+    "id": "oz-f18-in-school-steel-lockers",
+    "name": "교실 뒤편 철제 사물함장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "classroom",
+      "lockers",
+      "talisman",
+      "tall-furniture"
+    ],
+    "description": "청회색 교실 뒤편 12칸 철제 사물함장으로, 찌그러져 반쯤 열린 문틈 사이로 학생 배낭 끈이 늘어져 나오고 옆 칸 이음매에 노란 부적이 붙어 있는 기물."
+  },
+  {
+    "id": "oz-f18-in-student-desk-cluster",
+    "name": "어질러진 학생 책걸상 묶음",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "classroom",
+      "desk",
+      "chair",
+      "low-furniture"
+    ],
+    "description": "펼쳐진 교과서와 필통, 검붉은 얼룩이 남은 목재 상판·철제 프레임 한국식 학생 책상 한 쌍과 바닥에 옆으로 쓰러진 의자 묶음."
+  },
+  {
+    "id": "oz-f18-in-desk-chair-barricade",
+    "name": "교실 문 바리케이드 책걸상 더미",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "classroom",
+      "barricade",
+      "survivor",
+      "low-furniture"
+    ],
+    "description": "모로 세운 학생 책상과 뒤집어 얹은 의자 다리들 사이로 대걸레 자루를 꽂고 녹색 호스로 단단히 동여맨 교실 생존자 방어 바리케이드."
+  },
+  {
+    "id": "oz-f18-in-anatomy-model-cabinet",
+    "name": "과학실 인체모형·표본 진열장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "science-room",
+      "anatomy",
+      "specimen",
+      "tall-furniture"
+    ],
+    "description": "유리문 너머로 반쪽 두개골·늑골·장기가 드러난 해부학 인체모형과 청록·호박색 포르말린 액침 표본병들이 진열된 과학실 목재 유리 진열장."
+  },
+  {
+    "id": "oz-f18-in-pa-broadcast-console",
+    "name": "학교 방송실 믹서·마이크 콘솔",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "broadcast-room",
+      "mixer",
+      "microphone",
+      "low-furniture"
+    ],
+    "description": "백라이트 아날로그 VU 미터 믹서 보드와 적색 온에어 표시등이 켜진 구즈넥 방송 마이크, 카세트·CD 데크 및 헤드폰이 놓인 학교 방송실 콘솔 책상."
+  },
+  {
+    "id": "oz-f18-in-occult-circle-rug",
+    "name": "분필·촛불 분신사바 주술진",
+    "type": "ground_deco",
+    "w": 3,
+    "h": 3,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "occult",
+      "ritual-circle",
+      "candles",
+      "ground-deco"
+    ],
+    "description": "그을린 교실 바닥 위에 흰 분필로 그린 이중 원·육망성 기하 주술진과 네 방향에 타오르는 몽당 촛불, 붉은 부적 조각 및 빨간 연필이 놓인 보행 가능 바닥 장식."
+  },
+  {
+    "id": "oz-f18-in-infirmary-cot-screen",
+    "name": "보건실 침대·커튼 가림막",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "infirmary",
+      "cot",
+      "emerald-cross",
+      "low-furniture"
+    ],
+    "description": "민트색 접이식 가림막 앞에 배치된 흰 철제 보건실 침대와 민트 담요, 선명한 에메랄드 녹색 십자(적색 0픽셀) 구급상자 세트."
+  },
+  {
+    "id": "oz-f18-in-cleaning-broom-locker",
+    "name": "교실 청소도구함",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "classroom",
+      "cleaning-locker",
+      "broom",
+      "tall-furniture"
+    ],
+    "description": "반쯤 열린 우측 철문 안으로 빗자루·대걸레·파란 양동이·청록 쓰레받기가 보이고 상단에 분무기와 노란 걸레가 얹힌 한국 교실 청소도구함."
+  },
+  {
+    "id": "oz-f18-in-music-room-piano-bust",
+    "name": "음악실 검은 피아노·석고상",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "music-room",
+      "piano",
+      "plaster-bust",
+      "tall-furniture"
+    ],
+    "description": "상판 위에 고전 백색 석고상과 목재 메트로놈이 놓이고 열린 건반과 악보에 핏자국이 스민 유광 흑색 음악실 업라이트 피아노."
+  },
+  {
+    "id": "oz-f18-in-science-sink-burners",
+    "name": "과학실 흑색 실험대·알코올램프",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "science-room",
+      "lab-bench",
+      "alcohol-lamp",
+      "low-furniture"
+    ],
+    "description": "구즈넥 수전과 개수대, 삼발이 위 시약 플라스크·비커, 푸른 불꽃이 타오르는 유리 알코올램프가 놓인 과학실 내산 흑색 슬레이트 실험대."
+  },
+  {
+    "id": "oz-f18-in-trophy-shield-case",
+    "name": "본관 복도 우승기·트로피 진열장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "school",
+      "hallway",
+      "trophy-case",
+      "banner",
+      "tall-furniture"
+    ],
+    "description": "금이 간 유리문 안으로 금술 달린 다홍·청색 우승기와 금·은 우승컵, 방패 상패, 메달이 진열된 본관 복도 목재 트로피 진열장."
+  }
+]

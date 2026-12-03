@@ -473,7 +473,7 @@ export function placeVerbs(c: VerbContext) {
       if (result.ok && builder.id === "village" && DUNGEON_PLACE_WORD.test(String(task ?? "")) && ![...session.places.values()].some((r) => r.builder === "dungeon")) {
         const mapId = result.mapIds[0]; const side = requestedDungeonSide(String(task ?? ""));
         const KO = { north: "북", south: "남", east: "동", west: "서" } as const;
-        if (mapId) result = { ...result, warnings: [...result.warnings, `요청에 들어가는 장소(동굴·던전)가 있다 — 그림 한 장(draw_object)이나 마을 앵커가 아니라 make_place type "cave"(또는 "dungeon")로 짓는다. 이 마을(${mapId})을 지은 뒤 바로 부르면 짓기가 마을${side ? ` ${KO[side]}쪽 가장자리 길 끝` : "의 그 방향 가장자리 길"} 칸에 바깥 문을 잇는다${side ? `(던전 설계 entrance 는 마을에서 들어오는 쪽 = ${OPP_SIDE[side]})` : ""}.`] };
+        if (mapId) result = { ...result, warnings: [...result.warnings, `요청에 들어가는 장소(동굴·던전)가 있다 — 마을 앵커가 아니라 make_place type "cave"(또는 "dungeon")로 짓는다. 이 마을(${mapId})을 지은 뒤 바로 부르면 짓기가 마을${side ? ` ${KO[side]}쪽 가장자리 길 끝` : "의 그 방향 가장자리 길"} 칸에 바깥 문을 잇는다${side ? `(던전 설계 entrance 는 마을에서 들어오는 쪽 = ${OPP_SIDE[side]})` : ""}.`] };
       }
       // 자동 견본·티어 덧붙이기 배제(2026-12-02): 모델의 spec 을 그대로 기록한다.
       const placed = await finishPlace(id, "make_place", params, spec, builder.id, result, 0);
@@ -665,7 +665,7 @@ export function placeVerbs(c: VerbContext) {
             }
             if (placed.length) {
               const summary = `Placed on the standing map (not re-laid, no repair round used): ${placed.join(" · ")}. Each stands on free ground without cutting a walking path.`
-                + (missed.length ? ` Not placed — no chipset object with that name, or no free ground for it: ${missed.map((w) => `«${w}»`).join(", ")}; draw_object({"object":{"what":<name>,"mapId":"${patch.mapId}"}}) asks the workshop for it.` : "");
+                + (missed.length ? ` Not placed — no chipset object with that name, or no free ground for it: ${missed.map((w) => `«${w}»`).join(", ")}; search the asset store (store_search) or pick the nearest existing object.` : "");
               return finishContent(id, "edit_place", params, { ok: true, mapIds: [patch.mapId], summary, warnings: [], missingArt: [], calls: run.calls.slice(from) });
             }
           }

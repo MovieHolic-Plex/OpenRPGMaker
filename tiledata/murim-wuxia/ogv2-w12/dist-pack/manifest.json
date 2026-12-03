@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "무림 강호 Wave12 대증설 스토어 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 murim-wuxia Wave 1+2 expansion (36 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 murim-wuxia Wave 1+2 pack (42 sprites, murim-wuxia.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_murim-wuxia-ogv2-w12",
         "name": "murim-wuxia-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "2b64e1912c9ed69b2667671ffb087afa01a47110b603447bb39ca02e9946d190",
+        "blob": "07ed367204e63df123ce69b4d67891c19e69fc21047f3173718f31f74a39d8a8",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 688,
+          "height": 704,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 674
+          "frameCount": 698
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 674,
+        "count": 698,
         "passability": [
           {
             "up": true,
@@ -1266,12 +1266,6 @@
             "right": true
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
             "up": false,
             "down": false,
             "left": false,
@@ -1450,6 +1444,18 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -1750,6 +1756,12 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1792,6 +1804,18 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -1978,18 +2002,6 @@
             "down": true,
             "left": true,
             "right": true
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
           },
           {
             "up": false,
@@ -2440,12 +2452,6 @@
             "down": false,
             "left": false,
             "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
           },
           {
             "up": true,
@@ -2472,12 +2478,6 @@
             "right": true
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
             "up": false,
             "down": false,
             "left": false,
@@ -2716,6 +2716,18 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -2932,18 +2944,12 @@
             "down": false,
             "left": false,
             "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": true,
@@ -2964,10 +2970,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -2982,10 +2988,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -3000,10 +3006,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -3016,6 +3022,12 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -3160,6 +3172,18 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -3244,6 +3268,18 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -4090,6 +4126,114 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -4296,7 +4440,6 @@
           "upper",
           "upper",
           "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -4327,10 +4470,12 @@
           "lower",
           "lower",
           "lower",
+          "upper",
           "upper",
           "upper",
           "upper",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4384,7 +4529,10 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "upper",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4415,7 +4563,6 @@
           "lower",
           "upper",
           "upper",
-          "lower",
           "lower",
           "lower",
           "lower",
@@ -4460,7 +4607,6 @@
           "lower",
           "lower",
           "lower",
-          "lower",
           "upper",
           "upper",
           "upper",
@@ -4492,8 +4638,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
           "upper",
           "upper",
           "upper",
@@ -4541,6 +4685,8 @@
           "upper",
           "upper",
           "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4574,9 +4720,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -4589,6 +4732,9 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -4612,6 +4758,8 @@
           "upper",
           "upper",
           "upper",
+          "lower",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -4628,6 +4776,8 @@
           "lower",
           "upper",
           "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -4766,9 +4916,51 @@
           "lower",
           "lower",
           "lower",
-          "lower"
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -8630,22 +8822,6 @@
             "confidence": "high"
           },
           {
-            "label": "약왕곡 약초 건조 정자 공방 (1,1)",
-            "description": "Part of kit mu-w12-herb-drying-pavilion. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "murim",
-              "wuxia",
-              "apothecary",
-              "herbs",
-              "building"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "약왕곡 약초 건조 정자 공방 (2,1)",
             "description": "Part of kit mu-w12-herb-drying-pavilion. Stamp as a whole kit.",
             "role": "building",
@@ -9242,6 +9418,40 @@
           },
           {
             "label": "강호 나루터 목조 선착장 (4,1)",
+            "description": "Part of kit mu-w12-river-ferry-dock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "dock",
+              "ferry",
+              "boat",
+              "structure"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 나루터 목조 선착장 (5,1)",
+            "description": "Part of kit mu-w12-river-ferry-dock. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "dock",
+              "ferry",
+              "boat",
+              "structure"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 나루터 목조 선착장 (6,1)",
             "description": "Part of kit mu-w12-river-ferry-dock. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -10148,6 +10358,56 @@
             "confidence": "high"
           },
           {
+            "label": "강호 고갯길 차막 노점 (4,3)",
+            "description": "Part of kit mu-w12-tea-stall-canopy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "tea-stall",
+              "market",
+              "prop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 산명가 점술 좌판 (1,1)",
+            "description": "Part of kit mu-w12-diviner-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "diviner",
+              "bagua",
+              "stall",
+              "prop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 산명가 점술 좌판 (2,1)",
+            "description": "Part of kit mu-w12-diviner-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "diviner",
+              "bagua",
+              "stall",
+              "prop"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "강호 산명가 점술 좌판 (3,1)",
             "description": "Part of kit mu-w12-diviner-stall. Stamp as a whole kit.",
             "role": "prop",
@@ -10849,24 +11109,6 @@
             "confidence": "high"
           },
           {
-            "label": "장경각 삼층 목탑 (1,4)",
-            "description": "Part of kit mu-w12-sutra-pagoda. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "murim",
-              "sect",
-              "pagoda",
-              "shaolin",
-              "sutra",
-              "tower",
-              "building"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "장경각 삼층 목탑 (2,4)",
             "description": "Part of kit mu-w12-sutra-pagoda. Stamp as a whole kit.",
             "role": "building",
@@ -10922,24 +11164,6 @@
           },
           {
             "label": "장경각 삼층 목탑 (5,4)",
-            "description": "Part of kit mu-w12-sutra-pagoda. Stamp as a whole kit.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "murim",
-              "sect",
-              "pagoda",
-              "shaolin",
-              "sutra",
-              "tower",
-              "building"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "장경각 삼층 목탑 (6,4)",
             "description": "Part of kit mu-w12-sutra-pagoda. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -12055,23 +12279,6 @@
             "confidence": "high"
           },
           {
-            "label": "천마신교 흑요석 혈단 (1,1)",
-            "description": "Part of kit mu-w12-demon-blood-altar. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "murim",
-              "demon-cult",
-              "altar",
-              "obsidian",
-              "blood",
-              "brazier"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "천마신교 흑요석 혈단 (2,1)",
             "description": "Part of kit mu-w12-demon-blood-altar. Stamp as a whole kit.",
             "role": "prop",
@@ -12124,23 +12331,6 @@
           },
           {
             "label": "천마신교 흑요석 혈단 (5,1)",
-            "description": "Part of kit mu-w12-demon-blood-altar. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "murim",
-              "demon-cult",
-              "altar",
-              "obsidian",
-              "blood",
-              "brazier"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "천마신교 흑요석 혈단 (6,1)",
             "description": "Part of kit mu-w12-demon-blood-altar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -12837,6 +13027,23 @@
             "confidence": "high"
           },
           {
+            "label": "은거지 검총 칼무덤 (1,1)",
+            "description": "Part of kit mu-w12-sword-graveyard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "sword-graveyard",
+              "greatsword",
+              "hermit",
+              "blades",
+              "mound"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "은거지 검총 칼무덤 (2,1)",
             "description": "Part of kit mu-w12-sword-graveyard. Stamp as a whole kit.",
             "role": "prop",
@@ -12872,6 +13079,23 @@
           },
           {
             "label": "은거지 검총 칼무덤 (4,1)",
+            "description": "Part of kit mu-w12-sword-graveyard. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "sword-graveyard",
+              "greatsword",
+              "hermit",
+              "blades",
+              "mound"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은거지 검총 칼무덤 (5,1)",
             "description": "Part of kit mu-w12-sword-graveyard. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -13434,8 +13658,8 @@
             "label": "산곡 청죽 세로 출렁다리 (1,1)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13451,8 +13675,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,1)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13468,8 +13692,8 @@
             "label": "산곡 청죽 세로 출렁다리 (3,1)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13486,7 +13710,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13502,8 +13726,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,2)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13520,7 +13744,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13537,7 +13761,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13553,8 +13777,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,3)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13571,7 +13795,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13588,7 +13812,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13604,8 +13828,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,4)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13622,7 +13846,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13639,7 +13863,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13655,8 +13879,8 @@
             "label": "산곡 청죽 세로 출렁다리 (2,5)",
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -13673,7 +13897,7 @@
             "description": "Part of kit mu-w12-bamboo-bridge-v. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "murim",
               "bridge",
@@ -14213,6 +14437,40 @@
             "confidence": "high"
           },
           {
+            "label": "화산파 단풍 고목 (1,4)",
+            "description": "Part of kit mu-w12-red-maple-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "tree",
+              "maple",
+              "mount-hua",
+              "crimson",
+              "organic"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화산파 단풍 고목 (2,4)",
+            "description": "Part of kit mu-w12-red-maple-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "tree",
+              "maple",
+              "mount-hua",
+              "crimson",
+              "organic"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "화산파 단풍 고목 (3,4)",
             "description": "Part of kit mu-w12-red-maple-tree. Stamp as a whole kit.",
             "role": "prop",
@@ -14315,6 +14573,23 @@
             "confidence": "high"
           },
           {
+            "label": "산정 육각 바둑 정자 (1,1)",
+            "description": "Part of kit mu-w12-stone-chess-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "pavilion",
+              "weiqi",
+              "baduk",
+              "hexagonal",
+              "mountain"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "산정 육각 바둑 정자 (2,1)",
             "description": "Part of kit mu-w12-stone-chess-pavilion. Stamp as a whole kit.",
             "role": "prop",
@@ -14333,6 +14608,23 @@
           },
           {
             "label": "산정 육각 바둑 정자 (3,1)",
+            "description": "Part of kit mu-w12-stone-chess-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "pavilion",
+              "weiqi",
+              "baduk",
+              "hexagonal",
+              "mountain"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산정 육각 바둑 정자 (4,1)",
             "description": "Part of kit mu-w12-stone-chess-pavilion. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15505,7 +15797,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (1,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (1,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15514,7 +15806,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15522,7 +15815,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (2,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (2,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15531,7 +15824,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15539,7 +15833,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (3,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (3,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15548,7 +15842,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15556,7 +15851,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (4,1)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (4,1)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15565,7 +15860,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15573,7 +15869,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (1,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (1,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15582,7 +15878,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15590,7 +15887,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (2,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (2,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15599,7 +15896,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15607,7 +15905,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (3,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (3,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15616,7 +15914,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -15624,7 +15923,7 @@
             "confidence": "high"
           },
           {
-            "label": "무관 '무(武)' 대자 족자와 쌍검 현판 (4,2)",
+            "label": "무관 수묵 쌍룡보검도 족자와 쌍검 현판 (4,2)",
             "description": "Part of kit mu-w12-in-calligraphy-wall. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -15633,7 +15932,8 @@
               "murim",
               "indoor",
               "wall",
-              "calligraphy",
+              "scroll",
+              "dragon",
               "sword",
               "dojo"
             ],
@@ -16744,6 +17044,312 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "용문표국 한글 목각 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-escort-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "용문표국"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용문표국 한글 목각 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-escort-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "용문표국"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용문표국 한글 목각 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-escort-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "용문표국"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태백객잔 한글 목각 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-grand-inn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "태백객잔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태백객잔 한글 목각 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-grand-inn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "태백객잔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "태백객잔 한글 목각 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-grand-inn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "태백객잔"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취홍루 한글 화방 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-courtesan-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "취홍루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취홍루 한글 화방 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-courtesan-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "취홍루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "취홍루 한글 화방 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-courtesan-pavilion. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "취홍루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀시암방 한글 암시장 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-black-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "귀시암방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀시암방 한글 암시장 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-black-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "귀시암방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "귀시암방 한글 암시장 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-black-market. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "귀시암방"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕당 한글 약방 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-medicine-hall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "약왕당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕당 한글 약방 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-medicine-hall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "약왕당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약왕당 한글 약방 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-medicine-hall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "약왕당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천하제일문 한글 산문 현판 (오버레이) (1,1)",
+            "description": "Part of kit mu-sign-ko-shanmen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "천하제일문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천하제일문 한글 산문 현판 (오버레이) (2,1)",
+            "description": "Part of kit mu-sign-ko-shanmen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "천하제일문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천하제일문 한글 산문 현판 (오버레이) (3,1)",
+            "description": "Part of kit mu-sign-ko-shanmen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim",
+              "wuxia",
+              "간판",
+              "현판",
+              "한국어",
+              "천하제일문"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -16914,7 +17520,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "용문표국 본채 대문·망루·청기와 겹처마·표기 깃발·백회벽과 주칠 기둥",
+              "description": "용문표국 본채 대문·망루·청기와 겹처마·황금 반룡 표기 문장 현판·용문장 깃발·백회벽과 주칠 기둥",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17124,7 +17730,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "용문객잔 이층 목조 대주루(2층 난간 홍등·청기와 용마루·1층 열린 주방/술독)",
+              "description": "용문객잔 이층 목조 대주루(황금 주호·김 나는 찻사발 픽토그램 현판·호리병 주렴기·2층 난간 홍등·1층 열린 주방)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17298,7 +17904,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "취홍루 강남 수변 화방 기루(분홍 비단 휘장·조각 난간·유리기와)",
+              "description": "취홍루 강남 수변 화방 기루(진홍 모란연화·비파 픽토그램 현판·분홍 비단 휘장·조각 난간·유리기와)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17440,7 +18046,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "귀시 암시장 비밀 전당포(검푸른 기와·해골 등롱·철창 창구)",
+              "description": "귀시 암시장 비밀 전당포(귀면·방공동전 픽토그램 현판·고동전 당포기·검푸른 기와·귀화 등롱·철창 창구)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17481,11 +18087,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
                   199,
                   200,
                   201,
                   202,
-                  203,
                   -1
                 ]
               },
@@ -17499,12 +18105,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  203,
                   204,
                   205,
                   206,
                   207,
-                  208,
-                  209
+                  208
                 ]
               },
               {
@@ -17517,12 +18123,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  209,
                   210,
                   211,
                   212,
                   213,
-                  214,
-                  215
+                  214
                 ]
               },
               {
@@ -17535,12 +18141,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  215,
                   216,
                   217,
                   218,
                   219,
-                  220,
-                  221
+                  220
                 ]
               },
               {
@@ -17553,12 +18159,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  221,
                   222,
                   223,
                   224,
                   225,
-                  226,
-                  227
+                  226
                 ]
               },
               {
@@ -17571,18 +18177,18 @@
                   -1
                 ],
                 "upperTiles": [
+                  227,
                   228,
                   229,
                   230,
                   231,
-                  232,
-                  233
+                  232
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "약왕곡 약초 건조 정자 공방(채반 위 오색 약재·호리병 간판)",
+              "description": "약왕곡 약초 건조 정자 공방(비취 약호리병·오엽산삼 픽토그램 현판·채반 위 오색 약재·호리병 간판)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -17623,12 +18229,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  233,
                   234,
                   235,
                   236,
                   237,
-                  -1,
-                  -1
+                  238
                 ]
               },
               {
@@ -17641,12 +18247,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  238,
                   239,
                   240,
                   241,
                   242,
-                  243
+                  243,
+                  244
                 ]
               },
               {
@@ -17659,12 +18265,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  244,
                   245,
                   246,
                   247,
                   248,
-                  249
+                  249,
+                  250
                 ]
               },
               {
@@ -17677,12 +18283,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  250,
                   251,
                   252,
                   253,
                   254,
-                  255
+                  255,
+                  256
                 ]
               }
             ],
@@ -17730,12 +18336,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  256,
                   257,
                   258,
                   259,
                   260,
-                  261
+                  261,
+                  262
                 ]
               },
               {
@@ -17748,12 +18354,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  262,
                   263,
                   264,
                   265,
                   266,
-                  267
+                  267,
+                  268
                 ]
               },
               {
@@ -17766,12 +18372,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  268,
                   269,
                   270,
                   271,
                   272,
-                  273
+                  273,
+                  274
                 ]
               },
               {
@@ -17784,12 +18390,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  274,
                   275,
                   276,
                   277,
                   278,
-                  279
+                  279,
+                  280
                 ]
               }
             ],
@@ -17835,10 +18441,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  280,
                   281,
                   282,
-                  283
+                  283,
+                  284
                 ]
               },
               {
@@ -17849,10 +18455,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  284,
                   285,
                   286,
-                  287
+                  287,
+                  288
                 ]
               },
               {
@@ -17863,10 +18469,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  288,
                   289,
                   290,
-                  -1
+                  291,
+                  292
                 ]
               }
             ],
@@ -17910,21 +18516,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  -1,
-                  291
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  292,
                   293,
-                  294
+                  294,
+                  295
                 ]
               },
               {
@@ -17934,9 +18528,21 @@
                   -1
                 ],
                 "upperTiles": [
-                  295,
                   296,
-                  297
+                  297,
+                  298
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  299,
+                  300,
+                  301
                 ]
               }
             ],
@@ -17982,10 +18588,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  298,
-                  299,
-                  300,
-                  301
+                  302,
+                  303,
+                  304,
+                  305
                 ]
               },
               {
@@ -17996,10 +18602,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  302,
-                  303,
-                  304,
-                  305
+                  306,
+                  307,
+                  308,
+                  309
                 ]
               }
             ],
@@ -18043,9 +18649,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  306,
-                  307,
-                  308
+                  310,
+                  311,
+                  312
                 ]
               },
               {
@@ -18055,9 +18661,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  309,
-                  310,
-                  311
+                  313,
+                  314,
+                  315
                 ]
               }
             ],
@@ -18103,10 +18709,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  312,
-                  313,
-                  314,
-                  315
+                  316,
+                  317,
+                  318,
+                  319
                 ]
               },
               {
@@ -18117,10 +18723,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  316,
-                  317,
-                  318,
-                  319
+                  320,
+                  321,
+                  322,
+                  323
                 ]
               }
             ],
@@ -18170,27 +18776,9 @@
                 "upperTiles": [
                   -1,
                   -1,
-                  320,
-                  321,
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  -1,
-                  322,
-                  323,
                   324,
                   325,
+                  -1,
                   -1
                 ]
               },
@@ -18204,12 +18792,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
                   326,
                   327,
                   328,
                   329,
-                  330,
-                  331
+                  -1
                 ]
               },
               {
@@ -18222,12 +18810,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  330,
+                  331,
                   332,
                   333,
                   334,
-                  335,
-                  336,
-                  337
+                  335
                 ]
               },
               {
@@ -18240,12 +18828,30 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
+                  336,
+                  337,
                   338,
                   339,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   340,
                   341,
                   342,
-                  343
+                  343,
+                  344,
+                  345
                 ]
               },
               {
@@ -18258,12 +18864,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  344,
-                  345,
                   346,
                   347,
                   348,
-                  349
+                  349,
+                  350,
+                  351
                 ]
               },
               {
@@ -18276,12 +18882,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  350,
-                  351,
                   352,
                   353,
                   354,
-                  355
+                  355,
+                  356,
+                  357
                 ]
               },
               {
@@ -18294,12 +18900,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  356,
-                  357,
                   358,
                   359,
                   360,
-                  361
+                  361,
+                  362,
+                  363
                 ]
               },
               {
@@ -18312,18 +18918,18 @@
                   -1
                 ],
                 "upperTiles": [
-                  362,
-                  363,
                   364,
                   365,
                   366,
-                  367
+                  367,
+                  368,
+                  369
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·장경각 현판)",
+              "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·금빛 팔정법륜 쌍연화 픽토그램 현판)",
               "placementRules": "",
               "tags": [
                 "murim",
@@ -18368,27 +18974,9 @@
                 "upperTiles": [
                   -1,
                   -1,
-                  368,
-                  369,
                   370,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  -1,
                   371,
                   372,
-                  373,
-                  374,
                   -1
                 ]
               },
@@ -18402,12 +18990,30 @@
                   -1
                 ],
                 "upperTiles": [
+                  -1,
+                  373,
+                  374,
                   375,
                   376,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   377,
                   378,
                   379,
-                  380
+                  380,
+                  381,
+                  382
                 ]
               },
               {
@@ -18420,12 +19026,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  381,
-                  382,
                   383,
                   384,
                   385,
-                  386
+                  386,
+                  387,
+                  388
                 ]
               },
               {
@@ -18438,12 +19044,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  387,
-                  388,
                   389,
                   390,
                   391,
-                  392
+                  392,
+                  393,
+                  394
                 ]
               },
               {
@@ -18456,12 +19062,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  393,
-                  394,
                   395,
                   396,
                   397,
-                  398
+                  398,
+                  399,
+                  400
                 ]
               }
             ],
@@ -18510,12 +19116,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  399,
-                  400,
+                  -1,
                   401,
                   402,
                   403,
-                  404
+                  404,
+                  -1
                 ]
               },
               {
@@ -18725,11 +19331,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
                   445,
                   446,
                   447,
-                  -1
+                  448,
+                  449
                 ]
               },
               {
@@ -18741,11 +19347,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  448,
-                  449,
                   450,
                   451,
-                  452
+                  452,
+                  453,
+                  454
                 ]
               },
               {
@@ -18757,11 +19363,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  453,
-                  454,
                   455,
                   456,
-                  457
+                  457,
+                  458,
+                  459
                 ]
               },
               {
@@ -18773,11 +19379,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  458,
-                  459,
                   460,
                   461,
-                  462
+                  462,
+                  463,
+                  464
                 ]
               }
             ],
@@ -18823,24 +19429,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  463,
-                  464,
                   465,
-                  466
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  466,
                   467,
-                  468,
-                  469,
-                  470
+                  468
                 ]
               },
               {
@@ -18851,10 +19443,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  469,
+                  470,
                   471,
-                  472,
+                  472
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   473,
-                  474
+                  474,
+                  475,
+                  476
                 ]
               }
             ],
@@ -18898,9 +19504,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  475,
-                  476,
-                  477
+                  477,
+                  478,
+                  479
                 ]
               },
               {
@@ -18910,9 +19516,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  478,
-                  479,
-                  480
+                  480,
+                  481,
+                  482
                 ]
               }
             ],
@@ -18951,62 +19557,62 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  481,
-                  482,
-                  483
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  483,
                   484,
-                  485,
-                  486
+                  485
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  486,
                   487,
-                  488,
-                  489
+                  488
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  489,
                   490,
-                  491,
-                  492
+                  491
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
+                  492,
+                  493,
+                  494
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1
+                ]
+              },
+              {
+                "tiles": [
+                  495,
+                  496,
+                  497
                 ],
                 "upperTiles": [
-                  493,
-                  494,
-                  495
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -19026,7 +19632,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -19052,52 +19658,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  496,
-                  497,
                   498,
-                  499
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  499,
                   500,
-                  501,
+                  501
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   502,
-                  503
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  503,
                   504,
-                  505,
+                  505
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   506,
-                  507
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  507,
                   508,
-                  509,
-                  510,
-                  511
+                  509
                 ]
               },
               {
@@ -19108,10 +19700,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  510,
+                  511,
                   512,
-                  513,
+                  513
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   514,
-                  515
+                  515,
+                  516,
+                  517
                 ]
               }
             ],
@@ -19157,38 +19763,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  516,
-                  517,
                   518,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   519,
                   520,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   521,
-                  522
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  522,
                   523,
-                  524,
-                  525,
-                  526
+                  524
                 ]
               },
               {
@@ -19199,8 +19791,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  -1,
+                  525,
+                  526,
                   527,
                   528
                 ]
@@ -19217,6 +19809,20 @@
                   530,
                   531,
                   532
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  533,
+                  534,
+                  535,
+                  536
                 ]
               }
             ],
@@ -19262,38 +19868,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  533,
-                  534,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  535,
-                  536,
                   537,
-                  538
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  538,
                   539,
-                  540,
-                  541,
-                  542
+                  540
                 ]
               },
               {
@@ -19304,10 +19882,38 @@
                   -1
                 ],
                 "upperTiles": [
+                  541,
+                  542,
                   543,
-                  544,
+                  544
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   545,
-                  546
+                  546,
+                  547,
+                  548
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  549,
+                  550,
+                  551,
+                  552
                 ]
               }
             ],
@@ -19353,52 +19959,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  547,
-                  548,
-                  549,
-                  550
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  551,
-                  552,
                   553,
-                  554
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  554,
                   555,
-                  556,
+                  556
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   557,
-                  558
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  558,
                   559,
-                  560,
-                  561,
-                  562
+                  560
                 ]
               },
               {
@@ -19409,10 +19987,38 @@
                   -1
                 ],
                 "upperTiles": [
+                  561,
+                  562,
                   563,
-                  564,
+                  564
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   565,
-                  566
+                  566,
+                  567,
+                  568
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  569,
+                  570,
+                  571,
+                  572
                 ]
               }
             ],
@@ -19458,24 +20064,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  567,
-                  568,
-                  569,
-                  570
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  571,
-                  572,
                   573,
-                  574
+                  574,
+                  575,
+                  576
                 ]
               },
               {
@@ -19486,10 +20078,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  575,
-                  576,
                   577,
-                  578
+                  578,
+                  579,
+                  580
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  581,
+                  582,
+                  583,
+                  584
                 ]
               }
             ],
@@ -19534,33 +20140,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  579,
-                  580,
-                  581
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  582,
-                  583,
-                  584
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   585,
                   586,
                   587
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  588,
+                  589,
+                  590
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  591,
+                  592,
+                  593
                 ]
               }
             ],
@@ -19605,9 +20211,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  588,
-                  589,
-                  590
+                  594,
+                  595,
+                  596
                 ]
               },
               {
@@ -19617,9 +20223,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  591,
-                  592,
-                  593
+                  597,
+                  598,
+                  599
                 ]
               }
             ],
@@ -19664,33 +20270,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  594,
-                  595,
-                  596
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  597,
-                  598,
-                  599
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   600,
                   601,
                   602
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  603,
+                  604,
+                  605
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  606,
+                  607,
+                  608
                 ]
               }
             ],
@@ -19723,7 +20329,7 @@
           {
             "id": "mu-w12-in-calligraphy-wall",
             "kind": "section",
-            "name": "무관 '무(武)' 대자 족자와 쌍검 현판",
+            "name": "무관 수묵 쌍룡보검도 족자와 쌍검 현판",
             "width": 4,
             "height": 2,
             "tileSize": 16,
@@ -19736,10 +20342,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  603,
-                  604,
-                  605,
-                  606
+                  609,
+                  610,
+                  611,
+                  612
                 ]
               },
               {
@@ -19750,25 +20356,26 @@
                   -1
                 ],
                 "upperTiles": [
-                  607,
-                  608,
-                  609,
-                  610
+                  613,
+                  614,
+                  615,
+                  616
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "무관 정면 '무(武)' 대자 족자와 쌍검 벽걸이 현판",
+              "description": "무관 정면 수묵 쌍룡희주·보검도 족자와 쌍검 벽걸이 현판 (무문자 만국공통 화폭)",
               "placementRules": "",
               "tags": [
                 "murim",
                 "indoor",
                 "wall",
-                "calligraphy",
+                "scroll",
+                "dragon",
                 "sword",
                 "dojo",
-                "무관 '무(武)' 대자 족자와 쌍검 현판",
+                "무관 수묵 쌍룡보검도 족자와 쌍검 현판",
                 "mu-w12-in-calligraphy-wall"
               ],
               "role": "prop",
@@ -19798,9 +20405,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  611,
-                  612,
-                  613
+                  617,
+                  618,
+                  619
                 ]
               },
               {
@@ -19810,9 +20417,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  614,
-                  615,
-                  616
+                  620,
+                  621,
+                  622
                 ]
               }
             ],
@@ -19858,24 +20465,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  617,
-                  618,
-                  619,
-                  620
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  621,
-                  622,
                   623,
-                  624
+                  624,
+                  625,
+                  626
                 ]
               },
               {
@@ -19886,10 +20479,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  625,
-                  626,
                   627,
-                  628
+                  628,
+                  629,
+                  630
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  631,
+                  632,
+                  633,
+                  634
                 ]
               }
             ],
@@ -19936,38 +20543,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  629,
-                  630,
-                  631,
-                  632
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  633,
-                  634,
                   635,
-                  636
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  636,
                   637,
-                  638,
-                  639,
-                  640
+                  638
                 ]
               },
               {
@@ -19978,10 +20557,38 @@
                   -1
                 ],
                 "upperTiles": [
+                  639,
+                  640,
                   641,
-                  642,
+                  642
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   643,
-                  644
+                  644,
+                  645,
+                  646
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  647,
+                  648,
+                  649,
+                  650
                 ]
               }
             ],
@@ -20027,9 +20634,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  645,
-                  646,
-                  647
+                  651,
+                  652,
+                  653
                 ]
               },
               {
@@ -20039,9 +20646,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  648,
-                  649,
-                  650
+                  654,
+                  655,
+                  656
                 ]
               }
             ],
@@ -20086,33 +20693,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  651,
-                  652,
-                  653
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  654,
-                  655,
-                  656
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   657,
                   658,
                   659
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  660,
+                  661,
+                  662
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  663,
+                  664,
+                  665
                 ]
               }
             ],
@@ -20158,10 +20765,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  660,
-                  661,
-                  662,
-                  663
+                  666,
+                  667,
+                  668,
+                  669
                 ]
               },
               {
@@ -20172,10 +20779,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  664,
-                  665,
-                  666,
-                  667
+                  670,
+                  671,
+                  672,
+                  673
                 ]
               }
             ],
@@ -20219,8 +20826,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  668,
-                  669
+                  674,
+                  675
                 ]
               },
               {
@@ -20229,8 +20836,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  670,
-                  671
+                  676,
+                  677
                 ]
               },
               {
@@ -20239,8 +20846,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  672,
-                  673
+                  678,
+                  679
                 ]
               }
             ],
@@ -20270,24 +20877,306 @@
                 "dy": 2
               }
             }
+          },
+          {
+            "id": "mu-sign-ko-escort-hq",
+            "kind": "section",
+            "name": "용문표국 한글 목각 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  680,
+                  681,
+                  682
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "용문표국 본채 대문 픽토그램 본체의 sign 슬롯(dx=2, dy=4)에 덧씌우는 주칠 금자 한국어('용문표국') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "용문표국",
+                "용문표국 한글 목각 현판 (오버레이)",
+                "mu-sign-ko-escort-hq"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-grand-inn",
+            "kind": "section",
+            "name": "태백객잔 한글 목각 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  683,
+                  684,
+                  685
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강호 이층 대주루 객잔 픽토그램 본체의 sign 슬롯(dx=2, dy=5)에 덧씌우는 삼나무 금자 한국어('태백객잔') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "태백객잔",
+                "태백객잔 한글 목각 현판 (오버레이)",
+                "mu-sign-ko-grand-inn"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-courtesan-pavilion",
+            "kind": "section",
+            "name": "취홍루 한글 화방 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  686,
+                  687,
+                  688
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강남 화방 기루 픽토그램 본체의 sign 슬롯(dx=2, dy=4)에 덧씌우는 자단목 모란 금자 한국어('취홍루') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "취홍루",
+                "취홍루 한글 화방 현판 (오버레이)",
+                "mu-sign-ko-courtesan-pavilion"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-black-market",
+            "kind": "section",
+            "name": "귀시암방 한글 암시장 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  689,
+                  690,
+                  691
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "귀시 암시장 비밀 전당포 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 초목 청동록 한국어('귀시암방') 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "귀시암방",
+                "귀시암방 한글 암시장 현판 (오버레이)",
+                "mu-sign-ko-black-market"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-medicine-hall",
+            "kind": "section",
+            "name": "약왕당 한글 약방 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  692,
+                  693,
+                  694
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "약왕곡 약초 공방 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 비취 금자 한국어('약왕당') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "약왕당",
+                "약왕당 한글 약방 현판 (오버레이)",
+                "mu-sign-ko-medicine-hall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mu-sign-ko-shanmen",
+            "kind": "section",
+            "name": "천하제일문 한글 산문 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  695,
+                  696,
+                  697
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "명문정파 산문·장경각 픽토그램 본체의 sign 슬롯(dx=1, dy=6)에 덧씌우는 군청 금자 한국어('천하제일문') 대현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "murim",
+                "wuxia",
+                "간판",
+                "현판",
+                "한국어",
+                "천하제일문",
+                "천하제일문 한글 산문 현판 (오버레이)",
+                "mu-sign-ko-shanmen"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "5ef67edd1de36df14c82381d02e451b708b6bfe37c3343a7d54a99a867c8a450"
+    "b0f1196e07120cd7504e6da26f8db70f7ceb7309bd13c444b88fe309f1fd0a14"
   ],
   "blobs": [
     {
-      "sha256": "2b64e1912c9ed69b2667671ffb087afa01a47110b603447bb39ca02e9946d190",
+      "sha256": "07ed367204e63df123ce69b4d67891c19e69fc21047f3173718f31f74a39d8a8",
       "mime": "image/png",
-      "bytes": 77602
+      "bytes": 132645
     },
     {
-      "sha256": "5ef67edd1de36df14c82381d02e451b708b6bfe37c3343a7d54a99a867c8a450",
+      "sha256": "b0f1196e07120cd7504e6da26f8db70f7ceb7309bd13c444b88fe309f1fd0a14",
       "mime": "image/png",
-      "bytes": 95367
+      "bytes": 154354
     }
   ]
 }
