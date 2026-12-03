@@ -257,7 +257,7 @@ const resKey = (s: string): string => {
 export function pickPersonGraphic(project: Project, map: GameMap, role: string | undefined, looks: string | undefined, ownFace = false): PersonGraphic | undefined {
   for (const candidate of [looks, role]) {
     const exact = resolveExplicitChip(project, candidate);
-    if (exact) return exact;
+    if (exact && familyFits(map, exact.textureKey, false, project)) return exact;
   }
 
   const monsterOk = monsterAssetCatalogFilters(project, activeMonsterTurn())?.charset;
