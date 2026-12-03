@@ -3,6 +3,7 @@ import {
   computeWaterReflectionSlices,
   LIQUID_LAVA,
   LIQUID_WATER,
+  type WaterReflectionSlice,
 } from "@/player/playSceneWaterFx";
 import { RELIEF_LIFTED_SHADOW_DEPTH, reliefRowDepth } from "@/player/playSceneRelief";
 import { reliefLiftField } from "@/project/relief/screen";
@@ -15,12 +16,45 @@ function makeMasks(w: number, h: number, waterCells: readonly [number, number][]
   return { liquidMask, coveredMask };
 }
 
+/**
+ * Phaser 4.2.1 WebGL `TransformerImage.js` (L115-177) 와 동일한 변환으로
+ * 슬라이스 1장이 실제 화면에 차지하는 사각형([left, right] × [top, bottom])을 계산한다.
+ */
+function renderedQuadBounds(s: WaterReflectionSlice, frameW: number, frameH: number) {
+  const displayOriginX = frameW * s.originX;
+  const displayOriginY = frameH * s.originY;
+  let lx = -displayOriginX + s.cropX;
+  let ly = -displayOriginY + s.cropY;
+  let fx = 1;
+  let fy = 1;
+  if (s.flipX) {
+    lx += -frameW + displayOriginX * 2;
+    fx = -1;
+  }
+  if (s.flipY) {
+    ly += -frameH + displayOriginY * 2;
+    fy = -1;
+  }
+  const sx = s.scaleX * fx;
+  const sy = s.scaleY * fy;
+  const x0 = s.x + lx * sx;
+  const x1 = s.x + (lx + s.cropW) * sx;
+  const y0 = s.y + ly * sy;
+  const y1 = s.y + (ly + s.cropH) * sy;
+  return {
+    left: Math.min(x0, x1),
+    right: Math.max(x0, x1),
+    top: Math.min(y0, y1),
+    bottom: Math.max(y0, y1),
+  };
+}
+
 describe("playSceneWaterFx — 물가 캐릭터 거울상 클리핑·지형·예외 처리", () => {
   const W = 8;
   const H = 8;
   const SIZE = 16;
 
-  it("1칸 폭 가로 개울에서는 건너편 육지(pty+2)로 머리가 삐져나오지 않게 수면 행에만 잘린다", () => {
+  it("1칸 폭 가로 개울에서는 실제 렌더 쿼드가 건너편 육지(80px 이하)로 삐져나오지 않고 정확히 66..80 에 놓인다", () => {
     const { liquidMask, coveredMask } = makeMasks(W, H, [[2, 4], [3, 4], [4, 4]]);
     const slices = computeWaterReflectionSlices({
       map: { width: W, height: H },
@@ -33,29 +67,38 @@ describe("playSceneWaterFx — 물가 캐릭터 거울상 클리핑·지형·예
     expect(slices).toHaveLength(1);
     const s = slices[0]!;
     expect(s.waterRow).toBe(4);
-    expect(s.originY).toBe(0);
-    // refTop = 64 + 2 = 66, row 4 bottom = 80 → 표시 높이 14px (14 / 0.82 ≈ 17.07px 만 잘림)
-    expect(s.y + s.cropY * s.scaleY).toBeGreaterThanOrEqual(4 * SIZE);
-    expect(s.y + (s.cropY + s.cropH) * s.scaleY).toBeLessThanOrEqual(5 * SIZE);
+    expect(s.flipY).toBe(false);
+    expect(s.scaleY).toBeLessThan(0);
+    const quad = renderedQuadBounds(s, 24, 32);
+    expect(quad.top).toBeCloseTo(66, 5);
+    expect(quad.bottom).toBeCloseTo(80, 5);
+    expect(quad.left).toBeCloseTo(44, 5);
+    expect(quad.right).toBeCloseTo(68, 5);
   });
 
-  it("1칸 폭 세로 수로에서는 24px 캐릭터가 좌우 석축·육지로 삐져나오지 않게 16px 로 좌우 클리핑된다", () => {
+  it("1칸 폭 세로 수로에서는 flipX 여부와 무관하게 실제 렌더 쿼드가 48..64(16px 수로) 안에만 놓인다", () => {
     const { liquidMask, coveredMask } = makeMasks(W, H, [[3, 4], [3, 5]]);
-    const slices = computeWaterReflectionSlices({
-      map: { width: W, height: H },
-      size: SIZE,
-      liquidMask,
-      coveredMask,
-      player: { x: 3 * SIZE + 8, y: 4 * SIZE, frameWidth: 24, frameHeight: 32 },
-      tick: 0,
-    });
-    expect(slices).toHaveLength(2);
-    for (const s of slices) {
-      const left = s.x - 24 * s.originX + s.cropX * s.scaleX;
-      const right = left + s.cropW * s.scaleX;
-      expect(left).toBeGreaterThanOrEqual(3 * SIZE);
-      expect(right).toBeLessThanOrEqual(4 * SIZE);
-      expect(s.cropW).toBe(16);
+    for (const flipX of [false, true]) {
+      const slices = computeWaterReflectionSlices({
+        map: { width: W, height: H },
+        size: SIZE,
+        liquidMask,
+        coveredMask,
+        player: { x: 3 * SIZE + 8, y: 4 * SIZE, flipX, frameWidth: 24, frameHeight: 32 },
+        tick: 0,
+      });
+      expect(slices).toHaveLength(2);
+      for (const s of slices) {
+        expect(s.flipX).toBe(false);
+        expect(s.cropW).toBe(16);
+        const quad = renderedQuadBounds(s, 24, 32);
+        expect(quad.left).toBeCloseTo(3 * SIZE, 5);
+        expect(quad.right).toBeCloseTo(4 * SIZE, 5);
+      }
+      expect(renderedQuadBounds(slices[0]!, 24, 32).top).toBeCloseTo(66, 5);
+      expect(renderedQuadBounds(slices[0]!, 24, 32).bottom).toBeCloseTo(80, 5);
+      expect(renderedQuadBounds(slices[1]!, 24, 32).top).toBeCloseTo(80, 5);
+      expect(renderedQuadBounds(slices[1]!, 24, 32).bottom).toBeCloseTo(66 + 32 * 0.82, 5);
     }
   });
 
@@ -121,11 +164,11 @@ describe("playSceneWaterFx — 물가 캐릭터 거울상 클리핑·지형·예
       playerLiftPx: 3 * SIZE,
     });
     expect(slices.length).toBeGreaterThanOrEqual(1);
-    expect(slices[0]!.y).toBe(4 * SIZE - 3 * SIZE + 2);
+    expect(renderedQuadBounds(slices[0]!, 24, 32).top).toBeCloseTo(4 * SIZE - 3 * SIZE + 2, 5);
     expect(slices[0]!.depth).toBe(reliefRowDepth(4, SIZE, RELIEF_LIFTED_SHADOW_DEPTH + 0.01));
   });
 
-  it("다리 위·탈것 탑승·용암에서는 반사를 끄고, 점프 중에는 originY=0 을 유지하며 아래로 밀리고 옅어진다", () => {
+  it("다리 위·탈것 탑승·용암에서는 반사를 끄고, 점프 중에는 아래로 밀리며 옅어지고 비바닥 앵커도 보정된다", () => {
     const { liquidMask, coveredMask } = makeMasks(W, H, [[3, 3], [3, 4], [3, 5]], [[3, 3]]);
     // 다리 위(수면 칸 + covered)
     expect(computeWaterReflectionSlices({
@@ -159,8 +202,18 @@ describe("playSceneWaterFx — 물가 캐릭터 거울상 클리핑·지형·예
       player: { x: 3 * SIZE + 8, y: 4 * SIZE, originY: 1.25, frameWidth: 24, frameHeight: 32 }, tick: 0,
     });
     expect(hopping.length).toBeGreaterThanOrEqual(1);
-    expect(hopping[0]!.originY).toBe(0);
-    expect(hopping[0]!.y).toBe(ground[0]!.y + 8);
+    expect(renderedQuadBounds(hopping[0]!, 24, 32).top).toBeCloseTo(renderedQuadBounds(ground[0]!, 24, 32).top + 8, 5);
     expect(hopping[0]!.alpha).toBeLessThan(ground[0]!.alpha);
+
+    // 저작된 발 앵커가 프레임 바닥 위(baseOrigin.y = 0.75)일 때도 반사 하단이 위로 당겨져 수면에서 내려앉지 않는다
+    const raisedAnchor = computeWaterReflectionSlices({
+      map: { width: W, height: H }, size: SIZE, ...clean,
+      baseOrigin: { x: 0.5, y: 0.75 },
+      player: { x: 3 * SIZE + 8, y: 4 * SIZE, originY: 0.75, frameWidth: 24, frameHeight: 32 }, tick: 0,
+    });
+    expect(raisedAnchor.length).toBeGreaterThanOrEqual(1);
+    const raisedBottom = renderedQuadBounds(raisedAnchor[raisedAnchor.length - 1]!, 24, 32).bottom;
+    const groundBottom = renderedQuadBounds(ground[ground.length - 1]!, 24, 32).bottom;
+    expect(raisedBottom).toBeLessThan(groundBottom);
   });
 });

@@ -85,6 +85,7 @@ export interface WaterReflectionSlice {
   readonly scaleX: number;
   readonly scaleY: number;
   readonly flipX: boolean;
+  readonly flipY: boolean;
   readonly alpha: number;
   readonly cropX: number;
   readonly cropY: number;
@@ -239,22 +240,33 @@ export function computeWaterReflectionSlices(input: {
       const clipR = Math.min(refRight, (runEnd + 1) * size);
       if (clipR - clipL < 1) continue;
 
-      const cropX = Math.max(0, (clipL - refLeft) / absScaleX);
-      const cropY = Math.max(0, (clipT - refTop) / reflectScaleY);
-      const cropW = Math.min(frameW - cropX, (clipR - clipL) / absScaleX);
-      const cropH = Math.min(frameH - cropY, (clipB - clipT) / reflectScaleY);
+      // Phaser 4.2.1 WebGL(TransformerImage)과 CanvasRenderer 의 flipY+setCrop 좌표 차이를 피하기 위해
+      // flipX/flipY 는 false, origin=(0,0) 으로 고정하고 음수 scale 로 반전한다.
+      // 이 경우 두 렌더러 모두 로컬 [cropX..cropX+cropW] × [cropY..cropY+cropH] 를 정확히 [clipL..clipR] × [clipT..clipB] 에 사상한다.
+      const uL = Math.max(0, (clipL - refLeft) / absScaleX);
+      const uR = Math.min(frameW, (clipR - refLeft) / absScaleX);
+      const uT = Math.max(0, (clipT - refTop) / reflectScaleY);
+      const uB = Math.min(frameH, (clipB - refTop) / reflectScaleY);
+      const cropW = uR - uL;
+      const cropH = uB - uT;
       if (cropW < 0.5 || cropH < 0.5) continue;
+
+      const cropX = flipX ? frameW - uR : uL;
+      const cropY = frameH - uB;
+      const spriteX = flipX ? refRight : refLeft;
+      const spriteY = refBottom;
 
       slices.push({
         waterRow: ty,
         depth,
-        x: refX,
-        y: refY,
-        originX: baseOrigin.x,
+        x: spriteX,
+        y: spriteY,
+        originX: 0,
         originY: 0,
-        scaleX: absScaleX,
-        scaleY: reflectScaleY,
-        flipX,
+        scaleX: flipX ? -absScaleX : absScaleX,
+        scaleY: -reflectScaleY,
+        flipX: false,
+        flipY: false,
         alpha,
         cropX,
         cropY,
@@ -795,9 +807,7 @@ export function updateWaterFx(scene: PlaySceneContext): void {
     const slice = slices[i]!;
     let ref = state.reflectionSprites[i];
     if (!ref || ref.active === false) {
-      ref = scene.add
-        .sprite(slice.x, slice.y, player.texture.key, player.frame?.name)
-        .setFlipY(true);
+      ref = scene.add.sprite(slice.x, slice.y, player.texture.key, player.frame?.name);
       state.reflectionSprites[i] = ref;
     }
     if (ref.texture.key !== player.texture.key || ref.frame?.name !== player.frame?.name) {
@@ -809,7 +819,7 @@ export function updateWaterFx(scene: PlaySceneContext): void {
       .setPosition(slice.x, slice.y)
       .setScale(slice.scaleX, slice.scaleY)
       .setFlipX(slice.flipX)
-      .setFlipY(true)
+      .setFlipY(slice.flipY)
       .setTint(tone.reflectTint)
       .setAlpha(slice.alpha)
       .setVisible(true);
