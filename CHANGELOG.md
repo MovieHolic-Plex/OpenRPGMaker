@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.523.0 — 2026-12-03
+
+### 주요 변경
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
+### 기능
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
 ## 0.522.2 — 2026-12-03
 
 <details>
