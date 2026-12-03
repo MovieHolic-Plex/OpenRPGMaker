@@ -163,7 +163,9 @@ function syncRuntimeCameraBounds(camera: Phaser.Cameras.Scene2D.Camera, map: Gam
   const mapHeight = Math.max(tile, map.height * tile + overhang - bottomInset);
   const paddingX = Math.max(0, (viewWidth - mapWidth) / 2);
   const paddingY = Math.max(0, (viewHeight - mapHeight) / 2);
-  camera.setBounds(-paddingX, -paddingY - overhang, Math.max(viewWidth, mapWidth), Math.max(viewHeight, mapHeight));
+  const boundsX = paddingX === 0 ? 0 : -paddingX;
+  const boundsY = paddingY + overhang === 0 ? 0 : -(paddingY + overhang);
+  camera.setBounds(boundsX, boundsY, Math.max(viewWidth, mapWidth), Math.max(viewHeight, mapHeight));
 }
 
 export function calculateScrollMapPanTarget(input: ScrollMapPanInput): ScrollMapPanTarget {
